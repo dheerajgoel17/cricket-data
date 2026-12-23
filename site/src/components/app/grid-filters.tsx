@@ -1,8 +1,8 @@
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { FilterSheet } from "./filter-sheet";
 import { useEffect, useState } from "react";
 import { FilterButton } from "@/components/app/chip";
-import { ScrollRow } from "@/components/app/scroll-row";
-import { ActiveChip, Chip } from "./chip";
+import { Chip } from "./chip";
 import { LineStepper } from "./line-stepper";
 import { PillGroup } from "./pill-group";
 
@@ -64,19 +64,14 @@ export function GridFilterBar({ stat, line, games, hit, items, setQ }: {
     else if (key === "hit") setQ({ hit: "" });
   };
   return (
-    <div className="flex flex-col gap-snug">
-      <div className="-mx-gutter flex items-center gap-snug px-gutter">
-        <PillGroup chips layoutId="fx-stat" label="Stat" value={stat} onChange={(v) => setQ({ stat: v })} items={items} className="min-w-0 flex-1" />
-        <FilterButton label={`L${games}`} count={active.length} onClick={() => setOpen(true)} />
-      </div>
-      {active.length > 0 && (
-        <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter" aria-label="Active filters">
-          {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => clearKey(f.key)} />)}
-          <button type="button" onClick={() => setQ({ line: "", n: "", ...(hit !== undefined ? { hit: "" } : {}) })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
-        </ScrollRow>
-      )}
+    <>
+      <FilterBar active={active.map((f) => ({ ...f, onRemove: () => clearKey(f.key) }))} onClear={() => setQ({ line: "", n: "", ...(hit !== undefined ? { hit: "" } : {}) })}>
+        <ChipRow end={<FilterButton label={`L${games}`} count={active.length} onClick={() => setOpen(true)} />}>
+          <PillGroup chips layoutId="fx-stat" label="Stat" value={stat} onChange={(v) => setQ({ stat: v })} items={items} />
+        </ChipRow>
+      </FilterBar>
       <GridLineSheet open={open} onOpenChange={setOpen} line={line} games={games} hit={hit}
         onApply={({ line: l, games: g, hit: h }) => setQ({ line: l === DEFAULT_LINE ? "" : l, n: g === DEFAULT_GAMES ? "" : g, ...(hit !== undefined ? { hit: h === DEFAULT_HIT ? "" : h } : {}) })} />
-    </div>
+    </>
   );
 }

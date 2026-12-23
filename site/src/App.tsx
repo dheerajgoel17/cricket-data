@@ -40,7 +40,7 @@ const AboutPage = page(() => import("@/pages/Simple"), "AboutPage"), PlayersPage
 const UmpiresPage = page(() => import("@/pages/Simple"), "UmpiresPage");
 const AuthCallbackPage = page(() => import("@/pages/AuthCallback"), "AuthCallbackPage");
 const PrivacyPage = page(() => import("@/pages/Legal"), "PrivacyPage"), TermsPage = page(() => import("@/pages/Legal"), "TermsPage"), DisclaimerPage = page(() => import("@/pages/Legal"), "DisclaimerPage");
-const TeamPage = lazy(() => import("@/pages/Markets").then((m) => ({ default: () => <m.MarketPage kind="team" /> })));
+const TeamPage = lazy(() => import("@/pages/Team").then((m) => ({ default: m.TeamPage })));
 const VenuePage = lazy(() => import("@/components/app/fixture-ground").then((m) => ({ default: m.VenueGroundPage })));
 const Umpire = lazy(() => import("@/pages/Umpire").then((m) => ({ default: m.UmpirePage })));
 const AdminAdsPage = page(() => import("@/pages/AdminAds"), "AdminAdsPage");

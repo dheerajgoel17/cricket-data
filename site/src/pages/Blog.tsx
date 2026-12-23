@@ -1,3 +1,4 @@
+import { SponsorStory } from "@/components/app/sponsor-banner";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/app/empty-state";
 import { BlogArticleFrame, BlogCover, BlogKeyPoints, BlogLayout, BlogSectionHeading } from "@/components/app/blog-editorial";
 import { blogIndexHref, blogStoryHref } from "@/lib/blog-host";
-import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, type BlogPost } from "@/lib/blog";
+import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, splitStory, type BlogPost } from "@/lib/blog";
 import { setTitle, useShare } from "@/lib/title";
 import { REPORT_LIVE, currentKey, parseReportSlug, reportKeys, reportSlug, reportWindow } from "@cricket/engine/tip-report.js";
 import { ReportBody, ReportSkeleton, useReport, useReportNews } from "./TipsterReport";
@@ -86,9 +87,11 @@ function IndexPage() {
           {posts.filter((p) => p.slug !== lead.slug).map((p) => <StoryTeaser key={p.slug} title={p.title} category={p.category} age={blogAgo(p.date)} excerpt={p.excerpt} byline={`By ${p.author} · ${p.readingMinutes} min read`} cover={p.cover} href={storyHref(p.slug)} />)}
         </div></Card>
       </section> : null}
+      <SponsorStory slot="blog_index" />
       <section aria-labelledby="journal-reports-heading" className="journal-feature">
         <BlogSectionHeading id="journal-reports-heading" title="Tipster reports" detail="Updated with results" />
         <div className="journal-report-grid"><CurrentReportCard kind="week" /><CurrentReportCard kind="month" /></div>
+        {earlierReports.length ? <div className="pt-stack empty:hidden"><SponsorStory slot="blog_reports" look="orange" /></div> : null}
         {earlierReports.length ? <Card className="mt-4 gap-0 overflow-hidden rounded-md py-0 shadow-none"><div className="journal-feature-list">
           {earlierReports.map(({ kind, key }) => {
             const window = reportWindow(kind, key);
@@ -132,6 +135,7 @@ function StoryPageInner({ slug }: { slug?: string }) {
   useShare(post?.cover || "", post?.excerpt || "");
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
   if (!post) return <EmptyState title="That story does not exist" body="It may have moved." action={<Button asChild variant="secondary" size="sm"><Link to={blogIndexHref()}>Blog home</Link></Button>} />;
+  const [top, rest] = splitStory(post.html);
   return <BlogArticleFrame
     title={post.title}
     category={`${post.category} / ${formatBlogDate(post.date)}`}
@@ -142,8 +146,11 @@ function StoryPageInner({ slug }: { slug?: string }) {
     slug={post.slug}
   ><div className="journal-prose">
     {post.keyPoints.length ? <BlogKeyPoints items={post.keyPoints} /> : null}
-    <div dangerouslySetInnerHTML={{ __html: post.html }} />
-  </div></BlogArticleFrame>;
+    <div dangerouslySetInnerHTML={{ __html: top }} />
+  </div>
+  {rest ? <><div className="py-section empty:hidden"><SponsorStory slot="blog_mid" look="orange" /></div>
+    <div className="journal-prose"><div dangerouslySetInnerHTML={{ __html: rest }} /></div></> : null}
+  </BlogArticleFrame>;
 }
 
 export const BlogIndexPage = () => <BlogLayout><IndexPage /></BlogLayout>;

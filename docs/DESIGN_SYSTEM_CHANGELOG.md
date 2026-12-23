@@ -15,6 +15,30 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Sponsor ads through the blog
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorStorySide`, `SponsorStory` `look`), `blog-editorial.tsx`, `pages/Blog.tsx`, `pages/TipsterReport.tsx`, `lib/blog.ts` (`splitStory`).
+- **Change:** the blog has the phone strip (at the very bottom: it has no tab bar), the tall card beside a story from 1280 px, one card in the middle of a story or report, and one before the older reports.
+- **Callers:** blog index, stories, tipster reports. Re-check at 375, 1024 and 1440.
+
+### 2026-12-23 — FilterBar and ChipRow, one filter row
+
+- **Path:** new `site/src/components/app/filter-bar.tsx`; `pill-group.tsx`, `pill-tabs.tsx`.
+- **Change:** a page's chip row is `FilterBar` > `ChipRow`; the gutter, gaps, sticky band, button at the right and applied filters are set there. `PillGroup chips` is the control height (was 32 px beside a 36 px button). `PillTabs` is the segmented control, no longer an underline, and takes the page's filters in `filters`; `scrollable` is gone (it always scrolls). The team squad's role filter is a segmented switch beside its heading. `filter-bar.test.tsx` fails on a hand-built row.
+- **Callers:** Props, Match Fancy, Player, Tips, Leagues, Grid / Custom line, Odd / Even, Umpire, Team, Ground, the shared market explorer, league page tabs. The fixture page's tab bar keeps `StickyFilterBand` (it holds the pinned score strip).
+
+### 2026-12-23 — Team and ground pages, one layout
+
+- **Path:** `site/src/pages/Team.tsx` (was the team half of `Markets.tsx`), `components/app/fixture-ground.tsx`, new `components/app/insight-cards.tsx`, `match-markets.tsx`, `ground-mark.tsx`.
+- **Change:** both pages are a coloured hero, section tabs, one format row, then cards that each answer one question. `InsightCard` (title, one figure, the picture behind it) holds `RateRows` (separate rates), `SplitBar` (two shares of a whole), `RangeRow` (usual range and average), `PhaseBars`, `RankRows` (ranking with a bar against the leader) and `FactRows`. `MatchMarkets` is the market explorer both pages share, in place of the team page's raw tables; past 40 matches its bars show the last 40. `GroundMark` is our own drawing of a ground, `GROUND_ACCENT` its turf colour. `Squad` rows end with runs or wickets. `GroundPhaseHeat` is gone (`PhaseBars` over the same `groundPhaseHeat` rows).
+- **Callers:** `/team/:id`, `/venue/:id`, `/fixture/:id/ground`, and the Ground tab of a match (same cards, no hero or tabs).
+
+### 2026-12-23 — Sponsor cards inside phone pages
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorFeed`, `useFeedAds`, `SponsorMatchCard` `chart`), `site/src/lib/sponsor.ts` (`feedSpots`, `stripPath`), `site/src/lib/sponsor-copy.ts` (`holdCopy`), `hot-props.tsx`, `hot-home.tsx`, `tournament-stats.tsx`, `Lists.tsx`, `Tips.tsx`, `Fixtures.tsx`, `Player.tsx`, `Markets.tsx`, `DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** phones and tablets had one swiped-to card and the strip. The compact card now also sits inside the Home, Player props, Fancy and Tips lists (three at most each), and a taller one with the example trading screen on match, player, league, team and ground pages. Every other sub page has one too: inside the directories (`DirectoryList`), at the foot of a match's sub pages, umpires and tools (`SponsorFoot`), and in the blog (`SponsorStory`). The strip and side column cover all of them. Messages now name real coming matches and competitions (`lib/sponsor-fixtures.ts`). At the maintainer's request.
+- **Callers:** from `lg` only the messages, the side column's extra pages and the blog change. Re-check at 375, 820 and 1440.
+
 ### 2026-12-23 — No link or filter button alone on a row
 
 - **Change:** a page's one extra link or its `FilterButton` sits at the right end of the pill row, never on a row of its own. New `RowEndLink` (`components/app/chip.tsx`): a link with `FilterButton`'s look and place. Tips ("Reports", was a green text link above the pills) and Leagues ("See all", was a loose link above them) use it. Match Fancy's filter joins the team chips when there is no line-phase control, Toss's sits in the header of "Tosses by team", and a team's or ground's Markets filter in the format row or the section header.

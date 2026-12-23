@@ -60,6 +60,24 @@ MARKETS = [
 ]
 
 
+def test_to_score_priced_as_yes_no_is_a_milestone_line():
+    # the book also prices "To score N" with Yes / No runners, not only Over / Under N-0.5
+    yn = named("To score 50 - Brathwaite, Eboni", [("Yes", 6.0), ("No", 1.12)], 30)
+    big = named("To score 100 - Matthews, Hayley", [("No", 1.04), ("Yes", 11.0)], 31)
+    combo = named("To Score 75 - Matthews, Hayley + Taylor, Stafanie", [("Yes", 9.0), ("No", 1.05)], 32)
+    one = named("To score 50 - Ameen, Sidra", [("Yes", 4.0)], 33)
+    rows, _, cat, left = feedh.parse_event(event([yn, big, combo, one]), "feedh_d", STAMP)
+    ms = [(r["player"], r["side"], r["line"], r["back"], r["selection"]) for r in rows if r["market_type"] == "batter_milestone"]
+    assert ms == [("Eboni Brathwaite", "over", 49.5, 6.0, "Eboni Brathwaite 50+ yes"),
+                  ("Eboni Brathwaite", "under", 49.5, 1.12, "Eboni Brathwaite 50+ no"),
+                  ("Hayley Matthews", "over", 99.5, 11.0, "Hayley Matthews 100+ yes"),
+                  ("Hayley Matthews", "under", 99.5, 1.04, "Hayley Matthews 100+ no")]
+    mapped = {x["name"]: (x["mapped"], x["line"]) for x in cat}
+    assert mapped["To score 50 - Brathwaite, Eboni"] == ("batter_milestone", 49.5)
+    assert mapped["To score 50 - Ameen, Sidra"] == (None, None)  # one side only: not a line
+    assert left["To score 50 - Ameen, Sidra"] == 1
+
+
 def test_mapped_player_lines_fancy_and_the_full_catalogue():
     rows, fx, cat, left = feedh.parse_event(event(MARKETS), "feedh_d", STAMP)
     runs = [(r["player"], r["side"], r["line"], r["back"]) for r in rows if r["market_type"] == "batter_runs"]

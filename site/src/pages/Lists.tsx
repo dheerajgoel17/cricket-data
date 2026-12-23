@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,14 @@ import { fancyMarketPath } from "@/lib/fancy-path";
 import { TabTitle } from "@/lib/header-slot";
 import { hotDay, hotDayCells, matchChipId } from "@/lib/hot-lines";
 import { playState } from "@/lib/play-state";
+import { feedSpots } from "@/lib/sponsor";
 import { setTitle } from "@/lib/title";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/app/empty-state";
 import { HotProps } from "@/components/app/hot-props";
 import { LiveScore, MatchChip, NO_SCORE, startsIn } from "@/components/app/fixture-card";
 import { FancyLines, fancyFm } from "@/components/app/match-fancy";
-import { SponsorBanner } from "@/components/app/sponsor-banner";
+import { SponsorBanner, SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
 import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "@/components/app/pill-group";
 import { useFancyCards } from "@/hooks/useFancyCards";
@@ -84,6 +85,7 @@ export function FancyPage() {
     const days = scored.map((r: any) => hotDay(r.f.start, r.f.fmt)).filter((d) => d >= 0 && d !== Number(day));
     return hotDayCells().find((c) => c.key === String(days.sort((a, b) => Math.abs(a - Number(day)) - Math.abs(b - Number(day)))[0]));
   }, [scored, day]);
+  const ads = useFeedAds() ? feedSpots(rows.length, 1, 3) : [];
   const title = <TabTitle>Fancy</TabTitle>;
   if (!ready) return <>{title}<DateStripSkeleton flush /><RowsSkeleton /></>;
   return (
@@ -121,7 +123,12 @@ export function FancyPage() {
         />
       ) : (
         <CardGrid>
-          {rows.map((r: any, i: number) => <FancyCard key={r.f.id || `${r.f.a}${r.f.b}${r.f.start}`} {...r} i={i} />)}
+          {rows.map((r: any, i: number) => (
+            <Fragment key={r.f.id || `${r.f.a}${r.f.b}${r.f.start}`}>
+              <FancyCard {...r} i={i} />
+              {ads.includes(i) ? <SponsorFeed slot={`fancy_feed_${ads.indexOf(i) + 1}`} /> : null}
+            </Fragment>
+          ))}
         </CardGrid>
       )}
     </div>

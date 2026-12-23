@@ -1,5 +1,7 @@
 // A team's squad for the team page: the players who turned out in its last fixtures of a format, with the role from the profiles table (PROJECT_GUIDE 5.9). Pure, shared by the site and the app.
 
+import { battingTotals, bowlingTotals } from "./tournament.js";
+
 const GROUP = { BAT: "bat", WK: "bat", BWL: "bowl", AR: "ar" };
 export const SQUAD_GROUPS = [["all", "All"], ["bat", "Bat"], ["bowl", "Bowl"], ["ar", "AR"]];
 
@@ -50,3 +52,20 @@ export function squadCounts(rows) {
 }
 
 export const filterSquad = (rows, group) => (group === "all" ? rows : rows.filter((r) => r.group === group));
+
+/**
+ * What the squad did for `team` in the matches `ms` (one format, the caller's): `Map(p -> { inns, runs, hs, sr, wkts, econ, spells })`. Runs or wickets made for another side are left out, as is a player with neither.
+ */
+export async function squadFigures(store, team, players, ms) {
+  const want = new Set(ms), mine = (p) => (r) => want.has(r.m) && r.t === team && ((r.p = p), true);
+  const rows = await Promise.all(players.map(async (p) => { const { bat, bowl } = await store.playerRows(p); return { bat: bat.filter(mine(p)), bowl: bowl.filter(mine(p)) }; }));
+  const bats = battingTotals(rows.flatMap((r) => r.bat)), bowls = bowlingTotals(rows.flatMap((r) => r.bowl)), out = new Map();
+  for (const p of players) {
+    const b = bats.get(p), w = bowls.get(p);
+    if (b || w) out.set(p, { inns: b?.inns ?? 0, runs: b?.runs ?? 0, hs: b?.hs?.r ?? null, sr: b?.sr ?? null, wkts: w?.wkts ?? 0, econ: w?.econ ?? null, spells: w?.inns ?? 0 });
+  }
+  return out;
+}
+
+/** The top `n` of `squadFigures` by "runs" or "wkts", best first; nobody with none. */
+export const squadLeaders = (figures, key, n = 5) => [...figures].filter(([, f]) => f[key] > 0).sort((x, y) => y[1][key] - x[1][key] || x[0] - y[0]).slice(0, n).map(([p, f]) => ({ p, ...f }));

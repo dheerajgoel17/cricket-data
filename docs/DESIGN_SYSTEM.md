@@ -140,7 +140,8 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Sticky filter band | `StickyFilterBand` (+ `useHeaderFlush(true)` when flush) | Web sticky chip recipe. **App does not mirror it 1:1** — Player uses BlurBar; Props filters scroll in FlashList header; Fixture CapsuleTabs scroll (sticky fights absolute BlurBar); Ground sticks only the short section control; Fancy detail keeps MatchHeader + scrolling filters |
 | Detail board | `DetailSplit`, `StickyPanel` | Player / Match Fancy / Ground chart + sticky Lines rail at `lg+` (game log stays in bottom tabs) |
 | Card directory | `CardGrid` | Fancy list — 1 → 2 (`md`) → 3 (`xl`) |
-| Chips / filters | `Chip`, `PillGroup`, `PillTabs`, `ScreenerFilters` | Format, scope, section tabs, screener; `PillTabs` = documented twin of `PillGroup` (taller control) |
+| Filter rows | `FilterBar` + `ChipRow` (`components/app/filter-bar.tsx`) | The only way to lay out a chip row on a page: gutter, 10 px gaps, the one button at the right, applied filters with Clear all, and `sticky` for the band under the header. A page passes chips and handlers, never spacing. Every chip and button in it is the control height (36 px) |
+| Chips / filters | `Chip`, `PillGroup`, `PillTabs`, `ScreenerFilters` | Format, scope, section tabs, screener; `PillTabs` = `PillGroup sub` over panels, same track and thumb, with a `filters` slot for the page's `FilterBar` |
 | Active filter chip | screener / ground filter dismissibles | Clearable “on” filters |
 | Dense stats table | `DataTable` (`bleed`, `TABLE_HEAD`; `sortValues` = tap-to-sort headers with a turning arrow, `onRowPress`; pure maths `ui/table-sort.ts`) | Player Lines / Splits / When it hits / Research; ResultView |
 | Book quotes table | `BookTable` / odds rows | Next-match / priced books; app twin `mobile/src/ui/book-table.tsx` |

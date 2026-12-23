@@ -35,7 +35,7 @@ import { Field, NativeSelect, useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { GridFilterBar } from "@/components/app/grid-filters";
 import { HotProps } from "@/components/app/hot-props";
-import { SponsorBanner } from "@/components/app/sponsor-banner";
+import { SponsorBanner, SponsorFeed } from "@/components/app/sponsor-banner";
 import { MatchFancy } from "@/components/app/match-fancy";
 import { TrendCards } from "@/components/app/grid";
 import { OddEven } from "@/pages/OddEven";
@@ -241,7 +241,7 @@ export function FixturePage() {
           {tab === "innings" && <FixtureInningsCharts fx={fx} />}
           {tab === "ground" && (
             <>
-              <FixtureWinProb fx={fx} />
+              {Date.parse(fx.start) > Date.now() ? null : <FixtureWinProb fx={fx} />}
               <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />
             </>
           )}
@@ -250,6 +250,7 @@ export function FixturePage() {
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
           {tab === "fancy" && <SavedInplay doc={saved} sides={[fx.a, fx.b]} book={doc} />}
           {tab === "fancy" && <SponsorBanner slot="match_fancy" />}
+          {tab !== "props" && <SponsorFeed chart slot="match_page" className="pt-snug" />}
               </motion.div>
             </AnimatePresence>
           </AnimatedHeight>
