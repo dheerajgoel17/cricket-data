@@ -1,63 +1,73 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useLocation } from "react-router-dom";
 import { track } from "@/lib/analytics";
 import { isDesignHost } from "@/lib/design-host";
 import { railPath, SPONSOR, sponsorAllowed, stripPath } from "@/lib/sponsor";
+import { markCopySeen, nextCopy, type SponsorCopy } from "@/lib/sponsor-copy";
 import { useGeo } from "@/lib/useCountry";
 import { cn } from "@/lib/utils";
 import { TipRunIcon, TipRunLogo } from "./tiprun-logo";
 import "./sponsor-banner.css";
 
-/** The offer as rotating lines; a screen reader gets it once, whole. */
-const Frames = ({ className }: { className?: string }) => (
-  <span className={cn("sp-display sp-head", className)}>
-    <span className="sr-only">Get up to $10 in trading credits: $5 at sign-up, $5 after your first trade.</span>
-    <span aria-hidden className="sp-frames">
-      <span>Get up to <span className="sp-accent">$10</span> in credits</span>
-      <span><span className="sp-accent">$5</span> credit at sign-up</span>
-      <span><span className="sp-accent">$5</span> after your first trade</span>
-    </span>
+/** A line with its `*…*` words in the accent colour. */
+const Line = ({ text }: { text: string }) => <span>{text.split("*").map((t, i) => (i % 2 ? <span key={i} className="sp-accent">{t}</span> : t))}</span>;
+
+/** The message as rotating lines; a screen reader gets it once, whole. The key restarts the loop when the message changes. */
+const Frames = ({ copy, say, className }: { copy: SponsorCopy; say?: boolean; className?: string }) => (
+  <span key={copy.id} className={cn("sp-display sp-head", className)}>
+    <span className="sr-only">{copy.lines[0].replaceAll("*", "")}{say ? ` ${copy.sub}` : ""}</span>
+    <span aria-hidden className="sp-frames">{copy.lines.map((l) => <Line key={l} text={l} />)}</span>
   </span>
 );
 
-const link = (slot: string) => ({ href: SPONSOR.href, target: "_blank", rel: "noopener noreferrer sponsored", onClick: () => track("ad_click", { slot, source: SPONSOR.id }) });
+/** The message a placement carries: a new one on every page, or the one given (the design catalogue). */
+function useCopy(slot: string, fixed?: SponsorCopy): SponsorCopy {
+  const { pathname } = useLocation();
+  return useMemo(() => fixed ?? nextCopy(slot, pathname), [slot, pathname, fixed]);
+}
+
+const link = (slot: string, copy: SponsorCopy) => ({ href: SPONSOR.href, target: "_blank", rel: "noopener noreferrer sponsored", onClick: () => track("ad_click", { slot, source: SPONSOR.id, copy: copy.id }) });
 
 const seen = new Set<string>();
-/** One `ad_view` per placement per page load, when at least half of it is on screen: clicks alone cannot say which creative works. */
-function useAdView(slot: string) {
+/** One `ad_view` per placement and message per page load, when at least half of it is on screen: clicks alone cannot say which message works. */
+function useAdView(slot: string, copy: string) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el || seen.has(slot) || typeof IntersectionObserver === "undefined") return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(([e]) => {
-      if (!e?.isIntersecting || seen.has(slot)) return;
-      seen.add(slot);
-      track("ad_view", { slot, source: SPONSOR.id });
+      if (!e?.isIntersecting) return;
       io.disconnect();
+      markCopySeen(copy);
+      const key = `${slot}:${copy}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      track("ad_view", { slot, source: SPONSOR.id, copy });
     }, { threshold: 0.5 });
     io.observe(el);
     return () => io.disconnect();
-  }, [slot]);
+  }, [slot, copy]);
   return ref;
 }
 
 const Terms = () => <a href={SPONSOR.terms} target="_blank" rel="noopener noreferrer nofollow" className="relative z-10 underline underline-offset-2">TipRun’s terms apply</a>;
 
-/** The static banner, in the sponsor's own look, always labelled as an ad with its age limit and the offer's real terms. */
-export function SponsorCard({ slot, className }: { slot: string; className?: string }) {
+/** The static banner, in the sponsor's own look, always labelled as an ad with its age limit and the risk. */
+export function SponsorCard({ slot, className, copy: fixed }: { slot: string; className?: string; copy?: SponsorCopy }) {
+  const copy = useCopy(slot, fixed);
   return (
-    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className={cn("tiprun-panel flex flex-col gap-snug p-inset", className)}>
+    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className={cn("tiprun-panel flex flex-col gap-snug p-inset", className)}>
       <div className="flex items-center justify-between gap-snug">
         <TipRunLogo />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
       </div>
       <div className="flex flex-col gap-snug md:flex-row md:items-center md:justify-between md:gap-section">
         <div className="flex min-w-0 flex-col gap-tight">
-          <p className="sp-display sp-head text-title leading-tight">Get up to <span className="sp-accent">$10</span> in trading credits</p>
-          <p className="text-footnote">$5 at sign-up, $5 after your first trade.</p>
+          <p className="sp-display sp-head text-title leading-tight"><Line text={copy.lines[0]} /></p>
+          <p className="text-footnote">{copy.sub}</p>
         </div>
-        <a {...link(slot)} className="sp-cta flex min-h-control shrink-0 items-center justify-center px-section text-callout outline-none focus-visible:ring-2 focus-visible:ring-ring">Get started</a>
+        <a {...link(slot, copy)} className="sp-cta flex min-h-control shrink-0 items-center justify-center px-section text-callout outline-none focus-visible:ring-2 focus-visible:ring-ring">{copy.cta}</a>
       </div>
       <p className="sp-muted text-caption">Real-money trading: you can lose what you put in. <Terms />.</p>
     </aside>
@@ -65,18 +75,19 @@ export function SponsorCard({ slot, className }: { slot: string; className?: str
 }
 
 /** Animated, the size of a match card: the second card in Home's match rail. The whole card is the link. */
-export function SponsorMatchCard({ slot }: { slot: string }) {
+export function SponsorMatchCard({ slot, copy: fixed }: { slot: string; copy?: SponsorCopy }) {
+  const copy = useCopy(slot, fixed);
   return (
-    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex h-full flex-col justify-between gap-snug p-inset">
+    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex h-full flex-col justify-between gap-snug p-inset">
       <div className="flex items-center justify-between gap-snug">
         <TipRunLogo />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
       </div>
       <div className="flex flex-col gap-tight">
-        <Frames className="text-title leading-tight" />
+        <Frames copy={copy} className="text-title leading-tight" />
         <div className="flex items-center justify-between gap-snug">
-          <span className="text-footnote">$5 at sign-up, $5 after your first trade</span>
-          <a {...link(slot)} className="sp-cta sp-shine shrink-0 px-snug py-tight text-footnote outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">Get started</a>
+          <span className="text-footnote">{copy.sub}</span>
+          <a {...link(slot, copy)} className="sp-cta sp-shine shrink-0 px-snug py-tight text-footnote outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">{copy.cta}</a>
         </div>
         <p className="sp-muted text-caption">You can lose what you put in. <Terms />.</p>
       </div>
@@ -85,33 +96,35 @@ export function SponsorMatchCard({ slot }: { slot: string }) {
 }
 
 /** Animated, one slim row: edge to edge, no border. */
-export function SponsorStripBar({ slot, onClose }: { slot: string; onClose?: () => void }) {
+export function SponsorStripBar({ slot, onClose, copy: fixed }: { slot: string; onClose?: () => void; copy?: SponsorCopy }) {
+  const copy = useCopy(slot, fixed);
   return (
-    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel sp-bar relative flex w-full items-center gap-snug">
+    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className="tiprun-panel sp-bar relative flex w-full items-center gap-snug">
       <TipRunIcon />
       <span className="flex min-w-0 flex-1 flex-col py-tight">
-        <Frames className="truncate text-callout leading-tight" />
+        <Frames copy={copy} say className="truncate text-callout leading-tight" />
         <span className="sp-muted text-caption">TipRun · Sponsored · 18+ · Risk of loss</span>
       </span>
-      <a {...link(slot)} aria-label="Get started with TipRun" className="sp-cta sp-shine shrink-0 px-snug py-tight text-footnote outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">Join</a>
+      <a {...link(slot, copy)} aria-label="Get started with TipRun" className="sp-cta sp-shine shrink-0 px-snug py-tight text-footnote outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">Join</a>
       {onClose ? <button type="button" aria-label="Close ad" onClick={onClose} className="relative z-10 grid size-control shrink-0 place-items-center outline-none focus-visible:ring-2 focus-visible:ring-ring"><XMarkIcon className="size-4" aria-hidden /></button> : null}
     </aside>
   );
 }
 
 /** Animated, tall and narrow: the desktop side column. The whole card is the link. */
-export function SponsorTowerCard({ slot }: { slot: string }) {
+export function SponsorTowerCard({ slot, copy: fixed }: { slot: string; copy?: SponsorCopy }) {
+  const copy = useCopy(slot, fixed);
   return (
-    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex flex-col gap-section p-inset">
+    <aside ref={useAdView(slot, copy.id)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex flex-col gap-section p-inset">
       <div className="flex flex-col items-start gap-snug">
         <span className="sp-muted text-caption">Sponsored · 18+</span>
         <TipRunLogo />
       </div>
       <div className="flex flex-col gap-snug">
-        <Frames className="text-display leading-tight" />
-        <span className="text-footnote">$5 at sign-up, $5 after your first trade</span>
+        <Frames copy={copy} className="text-display leading-tight" />
+        <span className="text-footnote">{copy.sub}</span>
       </div>
-      <a {...link(slot)} className="sp-cta sp-shine flex min-h-control items-center justify-center text-callout outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">Get started</a>
+      <a {...link(slot, copy)} className="sp-cta sp-shine flex min-h-control items-center justify-center text-callout outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">{copy.cta}</a>
       <p className="sp-muted text-caption">Real-money trading: you can lose what you put in. <Terms />.</p>
     </aside>
   );

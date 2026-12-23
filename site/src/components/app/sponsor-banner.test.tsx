@@ -1,18 +1,23 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, it, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
 import { adsAllowed } from "@/lib/ads";
 import { railPath, sponsorAllowed, stripPath } from "@/lib/sponsor";
-import { MemoryRouter } from "react-router-dom";
+import { markCopySeen, nextCopy, resetCopy, SPONSOR_COPY } from "@/lib/sponsor-copy";
+import { MemoryRouter, useNavigate } from "react-router-dom";
 import { SponsorBanner, SponsorRail, SponsorStrip } from "./sponsor-banner";
 
 const at = (country: string, region = "") => sponsorAllowed({ country, region });
 const show = (geo: unknown, ok = true) => {
   const f = vi.fn().mockResolvedValue({ ok, json: async () => geo });
   vi.stubGlobal("fetch", f);
-  const r = render(<QueryClientProvider client={new QueryClient()}><SponsorBanner slot="props" /></QueryClientProvider>);
+  const r = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><SponsorBanner slot="props" /></MemoryRouter></QueryClientProvider>);
   return { ...r, f };
 };
+/** The message an ad shows, found by its own sentence. */
+const said = (ad: HTMLElement) => SPONSOR_COPY.find((c) => ad.textContent?.includes(c.sub));
+const only = (id: string) => SPONSOR_COPY.filter((c) => c.id !== id).forEach((c) => markCopySeen(c.id));
+beforeEach(() => { sessionStorage.clear(); resetCopy(); });
 afterEach(() => vi.unstubAllGlobals());
 
 describe("sponsorAllowed", () => {
@@ -27,13 +32,14 @@ describe("sponsorAllowed", () => {
 });
 
 test("the banner is labelled, states the real offer and carries the referral link", async () => {
+  only("offer");
   show({ country: "IN", region: "" });
   const link = await screen.findByRole("link", { name: "Get started" });
   expect(link).toHaveAttribute("href", "https://app.tiprun.fun?ref=dc3d08c5f47a");
   expect(link.getAttribute("rel")).toContain("sponsored");
   const ad = screen.getByRole("complementary", { name: "Sponsored by TipRun" });
   expect(ad).toHaveTextContent("Sponsored · 18+");
-  expect(ad).toHaveTextContent("$5 at sign-up, $5 after your first trade");
+  expect(ad).toHaveTextContent("$5 at sign-up, $5 after your first trade. Paid back as fee rebates.");
   expect(ad).toHaveTextContent("you can lose what you put in");
 });
 
@@ -51,13 +57,13 @@ test("the phone strip is on the tabs, a match and a player, never on legal or ad
   for (const p of ["/terms-of-use", "/privacy-policy", "/docs", "/admin/ads", "/auth/callback", "/about"]) expect(stripPath(p), p).toBe(false);
 });
 
-test("the phone strip states the whole offer to a screen reader and stays closed for the visit", async () => {
+test("the phone strip says its whole message to a screen reader and stays closed for the visit", async () => {
   sessionStorage.clear();
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country: "IN" }) }));
   const strip = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><SponsorStrip /></MemoryRouter></QueryClientProvider>);
   const first = strip();
   const ad = await screen.findByRole("complementary", { name: "Sponsored by TipRun" });
-  expect(ad).toHaveTextContent("$5 at sign-up, $5 after your first trade");
+  expect(said(ad)).toBeDefined();
   expect(ad).toHaveTextContent("Sponsored · 18+");
   fireEvent.click(screen.getByRole("button", { name: "Close ad" }));
   expect(screen.queryByRole("complementary")).toBeNull();
@@ -93,7 +99,54 @@ test.each([["/fixture/x", "IN", true], ["/", "IN", false], ["/fixture/x", "AU", 
   }
   const ad = await screen.findByRole("complementary", { name: "Sponsored by TipRun" });
   expect(ad).toHaveTextContent("Sponsored · 18+");
-  expect(ad).toHaveTextContent("$5 at sign-up, $5 after your first trade");
+  expect(said(ad)).toBeDefined();
   expect(ad).toHaveTextContent("you can lose what you put in");
-  expect(screen.getByRole("link", { name: "Get started" })).toHaveAttribute("rel", expect.stringContaining("sponsored"));
+  expect(screen.getByRole("link", { name: said(ad)!.cta })).toHaveAttribute("rel", expect.stringContaining("sponsored"));
+});
+
+describe("the messages", () => {
+  const plain = (t: string) => t.replaceAll("*", "");
+  it("fit the phone strip and are all different", () => {
+    for (const c of SPONSOR_COPY) for (const l of c.lines) {
+      expect(plain(l).length, l).toBeLessThanOrEqual(25);
+      expect(l.split("*").length % 2, l).toBe(1); // accent marks in pairs
+    }
+    for (const of of [(c: (typeof SPONSOR_COPY)[number]) => c.lines[0], (c: (typeof SPONSOR_COPY)[number]) => c.sub]) expect(new Set(SPONSOR_COPY.map(of)).size).toBe(SPONSOR_COPY.length);
+  });
+  it("say how the credit is paid when they name it, and never promise a win or free money", () => {
+    for (const c of SPONSOR_COPY) {
+      const all = plain([...c.lines, c.sub].join(" "));
+      if (/credit|\$5|\$10/.test(all)) { expect(c.sub, c.id).toMatch(/paid back as fee rebates/i); expect(c.lines, c.id).toContain("Paid back as fee rebates"); }
+      expect(all, c.id).not.toMatch(/free|guarantee|risk.free|\bsure\b|easy|\bwin\b|profit/i);
+    }
+  });
+  it("are all seen before one comes back", () => {
+    const ids = SPONSOR_COPY.map(() => { const c = nextCopy("phone_strip", "/"); markCopySeen(c.id); return c.id; });
+    expect(new Set(ids).size).toBe(SPONSOR_COPY.length);
+  });
+  it("start with one about the page", () => {
+    for (const [path, ids] of [["/props", ["fifty", "player_call"]], ["/fixture/x", ["this_over", "exit"]], ["/tips", ["own_tip"]], ["/team/3", ["tournaments"]]] as const) {
+      resetCopy();
+      expect(ids, path).toContain(nextCopy("side_rail", path).id);
+    }
+  });
+  it("differ between two ads on one screen", () => {
+    for (let i = 0; i < 30; i++) { resetCopy(); expect(nextCopy("home_card", "/tips").id).not.toBe(nextCopy("phone_strip", "/tips").id); }
+  });
+  it("carry on after a reload", () => {
+    const first = nextCopy("side_rail", "/tips").id;
+    markCopySeen(first);
+    resetCopy(); // a new page load: only the visit's storage is left
+    expect(nextCopy("side_rail", "/tips").id).not.toBe(first);
+  });
+});
+
+test("the side column says something new on the next page", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country: "IN" }) }));
+  const Go = () => { const go = useNavigate(); return <button onClick={() => { void go("/tips"); }}>go</button>; };
+  render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/props"]}><Go /><SponsorRail /></MemoryRouter></QueryClientProvider>);
+  const ad = await screen.findByRole("complementary", { name: "Sponsored by TipRun" });
+  expect(["fifty", "player_call"]).toContain(said(ad)!.id);
+  fireEvent.click(screen.getByRole("button", { name: "go" }));
+  expect(said(screen.getByRole("complementary", { name: "Sponsored by TipRun" }))!.id).toBe("own_tip");
 });

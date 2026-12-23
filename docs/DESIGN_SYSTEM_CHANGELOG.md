@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Sponsor messages that change
+
+- **Path:** `site/src/lib/sponsor-copy.ts`, `site/src/components/app/sponsor-banner.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** the four sponsor creatives take their words from a pool of 11 messages: a new one on every page, one about the page first, never the same on two ads at once. The creatives accept a fixed `copy` for the catalogue, which shows every message. The welcome credit now says it is paid back as fee rebates. Look and sizes are unchanged.
+- **Callers:** Home, the phone strip, the side column and the static banner. Re-check the longest lines at 375.
+
 ### 2026-12-23 — Sponsor side column on desktop inside pages
 
 - **Path:** `site/src/components/app/sponsor-banner.tsx`, `site/src/lib/sponsor.ts`, `site/src/components/layout/Shell.tsx`, `site/src/components/app/{page,hot-props}.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
