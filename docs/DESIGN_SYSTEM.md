@@ -167,6 +167,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 See [Floating navigation dock](#floating-navigation-dock) for the shared app and mobile web behavior.
 | Star / save | `star.tsx` (Heroicons) | Saved props / players / teams |
 | Ads | `AdSlot` | Catalogue cleared; remount when remapped; empty = no layout |
+| Direct sponsor | `SponsorBanner` | Sponsor's own brand, scoped to its CSS file; always "Sponsored · 18+"; hidden = no layout |
 
 ### Responsive variants
 
@@ -316,6 +317,7 @@ A new status = a new tone (or surface) here, with the web + app twins, the `/des
 | Ask LLM UI | removed (`/ask` → `/`) | — |
 | ResultView | `/pair`, team markets | — (web-only) |
 | Ads | `AdSlot` | — (web-only; catalogue cleared) |
+| Direct sponsor | `SponsorBanner` | — (web-only) |
 
 When adding a web-only widget the app also needs, design the twin here first; do not force the web component into Metro.
 

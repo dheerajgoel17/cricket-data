@@ -29,6 +29,7 @@ import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
+import { SponsorCard } from "@/components/app/sponsor-banner";
 import { Note } from "@/components/app/note";
 import { BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
 import { Card } from "@/components/ui/card";
@@ -626,6 +627,9 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame title="Unknown / error" description="Same EmptyState job with a retry action.">
           <EmptyState compact title="Couldn’t load props" body="Check the connection and try again." action={<Button type="button" variant="secondary" size="sm">Retry</Button>} />
+        </PreviewFrame>
+        <PreviewFrame title="SponsorBanner" description="A direct sponsor, in the sponsor’s own colours and type (scoped to its CSS file, never product tokens). Always marked Sponsored · 18+ with the offer’s real terms. Draws nothing where the viewer cannot sign up." canvasClassName="items-stretch" source="components/app/sponsor-banner.tsx">
+          <SponsorCard slot="design_system" />
         </PreviewFrame>
         <PreviewFrame title="Note" description="How numbers are worked out — not warnings." source="components/app/note.tsx">
           <Note title="Reading tip" items={["Fair price is 1 ÷ historical hit rate.", "Void and DNP rules stay intact across formats."]} />

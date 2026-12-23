@@ -1,0 +1,23 @@
+/* The sponsor's brand, not ours: its colours and typefaces stay in this file and never become product tokens. The font files load only when the banner is on screen. */
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/sora/latin-400.css";
+@import "@fontsource/sora/latin-600.css";
+
+.sponsor-tiprun {
+  --sp-bg: #0d0b09;
+  --sp-text: #f3ede4;
+  --sp-muted: #b3aaa0;
+  --sp-accent: #ff6b1a;
+  --sp-on-accent: #1a0e05;
+  background: radial-gradient(90% 160% at 100% 100%, rgb(255 107 26 / 0.2), transparent 70%), var(--sp-bg);
+  border: 1px solid var(--sp-accent);
+  color: var(--sp-text);
+  font-family: Sora, system-ui, sans-serif;
+}
+.sponsor-tiprun .sp-display { font-family: "Space Grotesk", Sora, system-ui, sans-serif; letter-spacing: -0.025em; }
+.sponsor-tiprun .sp-word { font-weight: 500; }
+.sponsor-tiprun .sp-head { font-weight: 700; }
+.sponsor-tiprun .sp-accent { color: var(--sp-accent); }
+.sponsor-tiprun .sp-muted { color: var(--sp-muted); }
+.sponsor-tiprun .sp-cta { background: var(--sp-accent); color: var(--sp-on-accent); font-weight: 600; }

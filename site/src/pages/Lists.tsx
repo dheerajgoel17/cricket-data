@@ -16,6 +16,7 @@ import { EmptyState } from "@/components/app/empty-state";
 import { HotProps } from "@/components/app/hot-props";
 import { LiveScore, MatchChip, NO_SCORE, startsIn } from "@/components/app/fixture-card";
 import { FancyLines, fancyFm } from "@/components/app/match-fancy";
+import { SponsorBanner } from "@/components/app/sponsor-banner";
 import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "@/components/app/pill-group";
 import { useFancyCards } from "@/hooks/useFancyCards";
@@ -50,6 +51,7 @@ export function PropsPage() {
   return (
     <div className="flex flex-col gap-stack">
       <TabTitle>Player props</TabTitle>
+      <SponsorBanner slot="props" />
       <HotProps syncUrl />
     </div>
   );
@@ -83,6 +85,7 @@ export function FancyPage() {
   return (
     <div className="flex flex-col gap-stack">
       {title}
+      <SponsorBanner slot="fancy" />
       {scored.length > 0 ? (
         <>
           <DateStrip layoutId="fancy-day" label="Day" value={day} onChange={(v) => setFilter({ day: v, match: "all" })} cells={hotDayCells()} />

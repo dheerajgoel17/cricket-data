@@ -1,0 +1,18 @@
+import type { Geo } from "@/lib/useCountry";
+
+/** The one direct sponsor. Its words follow the offer on its own welcome screen: credits, not cash. */
+export const SPONSOR = {
+  id: "tiprun",
+  href: "https://app.tiprun.fun?ref=dc3d08c5f47a",
+  terms: "https://tiprun.gitbook.io/tiprun/legal/terms-of-use",
+} as const;
+
+/** Where the sponsor's own terms (section 2, read 2026-12-23) do not let people use it: the US and its territories, UK, France and its overseas departments, Singapore, Poland, Thailand, Australia, Belgium, Taiwan, Netherlands. */
+const BARRED = new Set(["US", "PR", "GU", "VI", "AS", "MP", "UM", "GB", "FR", "GP", "MQ", "GF", "RE", "YT", "SG", "PL", "TH", "AU", "BE", "TW", "NL"]);
+
+/** Shown only where the viewer can sign up. An unknown place shows nothing; Canada needs a known region, because Ontario is barred. */
+export function sponsorAllowed({ country, region }: Geo): boolean {
+  if (!/^[A-Z]{2}$/.test(country) || country === "XX" || BARRED.has(country)) return false; // XX = the edge could not tell; T1 (Tor) fails the pattern
+  if (country === "CA") return !!region && region !== "ON";
+  return true;
+}

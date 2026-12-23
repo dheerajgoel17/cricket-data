@@ -35,6 +35,7 @@ import { Field, NativeSelect, useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { GridFilterBar } from "@/components/app/grid-filters";
 import { HotProps } from "@/components/app/hot-props";
+import { SponsorBanner } from "@/components/app/sponsor-banner";
 import { MatchFancy } from "@/components/app/match-fancy";
 import { TrendCards } from "@/components/app/grid";
 import { OddEven } from "@/pages/OddEven";
@@ -248,6 +249,7 @@ export function FixturePage() {
           {tab === "oddeven" && <OddEven embedded fx={fx} q={q} setQ={setQ} />}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
           {tab === "fancy" && <SavedInplay doc={saved} sides={[fx.a, fx.b]} book={doc} />}
+          {tab === "fancy" && <SponsorBanner slot="match_fancy" />}
               </motion.div>
             </AnimatePresence>
           </AnimatedHeight>

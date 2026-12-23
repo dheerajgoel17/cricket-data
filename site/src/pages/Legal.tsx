@@ -4,7 +4,7 @@ import { LEGAL_NAV } from "@/components/layout/nav";
 import { setTitle } from "@/lib/title";
 import { Crumbs, Muted, PageTitle } from "@/components/app/page";
 
-const UPDATED = "31 October 2026";
+const UPDATED = "23 December 2026";
 
 function LegalNav({ current }: { current: string }) {
   return (
@@ -28,7 +28,7 @@ function LegalDoc({ title, sub, path, crumbs, children }: { title: string; sub: 
       <p className="text-footnote text-muted-foreground">Last updated {UPDATED}.</p>
       <div className="flex flex-col gap-stack text-callout text-muted-foreground [&_h2]:text-body [&_h2]:font-label [&_h2]:text-foreground [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-tight">{children}</div>
       <LegalNav current={path} />
-      <Muted>Fancy.cash is a free cricket stats and data site. It does not offer, promote or encourage gambling.</Muted>
+      <Muted>Fancy.cash is a free cricket stats and data site. It takes no wagers. Some pages carry paid sponsor banners, marked “Sponsored”.</Muted>
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function PrivacyPage() {
         <li><b>Host analytics</b> (when enabled on the host) counts visits without cookies and without personal data.</li>
         <li><b>Google Analytics 4</b> loads only when a measurement id is configured at build. The tag records the path, referrer, device class, language, and an anonymous country/region from the edge request headers. Headless and crawler browsers are flagged as bots. You can block the tag with a browser privacy tool.</li>
         <li><b>Google AdSense</b> shows ads on some pages. Google and its partners may use cookies or similar identifiers to serve and measure ads, including ads based on your earlier visits to this and other sites. Where the law requires it (for example in the EEA and the UK) ads load only after you choose in the consent message. You can manage ad personalisation at Google's ad settings page or opt out with a browser privacy tool.</li>
-        <li><b>Direct ads</b> (for example a creative hosted by us for a partner) may appear in the same banner slots. Those use a click-through link the partner supplies; they are not AdSense.</li>
+        <li><b>Direct ads</b> (for example a creative hosted by us for a partner) may appear on some pages, marked as sponsored. Those use a click-through link the partner supplies, which can carry our referral code; they are not AdSense. We use the country and region from the edge request to decide whether to show one, and count taps on it.</li>
       </ul>
 
       <h2>What we do not do</h2>
@@ -87,7 +87,10 @@ export function TermsPage() {
   return (
     <LegalDoc title="Terms of use" sub="Fancy.cash is free cricket stats and data. It is not a betting service." path="/terms-of-use" crumbs="Terms">
       <h2>The service</h2>
-      <p>Fancy.cash publishes cricket statistics from open ball-by-ball data and provisional scorecards: hit rates, form, partnerships, grounds and match markets. Where a book has listed a decimal price, that figure is shown as market data next to the history, so you can see what was priced. The site is informational. It does not offer, promote or encourage gambling. It is not a bookmaker, exchange or broker. You cannot stake money here, and we do not send you to place a bet.</p>
+      <p>Fancy.cash publishes cricket statistics from open ball-by-ball data and provisional scorecards: hit rates, form, partnerships, grounds and match markets. Where a book has listed a decimal price, that figure is shown as market data next to the history, so you can see what was priced. The site is informational. It is not a bookmaker, exchange or broker, and you cannot stake money here.</p>
+
+      <h2>Sponsors</h2>
+      <p>Some pages carry a paid banner, marked “Sponsored”. A sponsor can be a service where people trade or stake real money, its link can be a referral link, and we may be paid when you use it. Sponsored services are for adults (18 or over) and are not available everywhere; you can lose money on them. A sponsor has no say in the numbers on this site, and a banner is not a recommendation or a tip. What happens on a sponsor’s site is between you and them, under their terms.</p>
 
       <h2>How to read the numbers</h2>
       <p>Hit rates, fair prices and “edge” figures are historical rates on the filtered sample. They are not a prediction, not a tip, and not a recommendation to wager. Models are rough. Small samples mislead. Void and DNP rules are described on <Link to="/about" className="text-primary underline underline-offset-2">Rules &amp; data</Link>.</p>
@@ -118,15 +121,15 @@ export function TermsPage() {
 
 export function DisclaimerPage() {
   return (
-    <LegalDoc title="Docs" sub="A cricket stats and data site. We do not offer, promote or encourage gambling." path="/docs" crumbs="Docs">
+    <LegalDoc title="Docs" sub="A cricket stats and data site. We take no wagers." path="/docs" crumbs="Docs">
       <h2>What this site is</h2>
       <p>Fancy.cash is a free cricket statistics site. The numbers come from ball-by-ball data and scorecards: how often a player has cleared a line, form, grounds, partnerships and match markets. Where books have published a decimal price, we show that price as data next to the history, with the book’s mark so you can see the source.</p>
 
       <h2>What this site is not</h2>
       <ul>
         <li>Not a bookmaker, betting exchange or broker.</li>
-        <li>No wallet, no stake, no payout, no “bet now” and no affiliate offers.</li>
-        <li>We do not promote or encourage gambling, and we do not tell you to wager.</li>
+        <li>No wallet, no stake and no payout on this site.</li>
+        <li>We do not tell you to wager. Some pages carry paid sponsor banners, marked “Sponsored”, and their links can be referral links; sponsors do not affect the numbers.</li>
       </ul>
 
       <h2>How to use the numbers</h2>
