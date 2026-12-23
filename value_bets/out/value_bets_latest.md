@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-23 08:15 IST
+# Cricket value bets - 2026-12-23 09:01 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 18 prices
-- **smarkets**: ok, 409 prices
+- **smarkets**: ok, 396 prices
 - **feedl**: ok, 610 prices, 17 events
 - **feedk**: ok, 299 prices, 5 events
 - **feedg**: ok, 24 prices, 3 events
 - **feedf**: ok, 168 prices, 3 events
 - **feede**: ok, 306 prices, 10 events
 - **feedj**: ok, 513 prices, 6 events
-- **feedh**: ok, 1298 prices, 67 events
-- **feedi**: ok, 1520 prices, 28 events
+- **feedh**: ok, 1298 prices, 49 events
+- **feedi**: ok, 1440 prices, 30 events
 
-Matches starting in next 168h: **24**, markets priced: **265**, value bets: **1** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **249**, value bets: **1** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -25,4 +25,4 @@ Matches starting in next 168h: **24**, markets priced: **265**, value bets: **1*
 
 Unmatched team names (add to mappings/teams.csv): Acme (male), Acme D3 (male), Amucc (male), GHK Properties (male), Melbourne Pirates (male), Punjab U23 (male), Seven Rings Cement (male), Tamil Nadu U23 (male), Victorian Royals (male), Walton (male), Z Sports (male)
 
-Runtime 215.4s. Snapshot: `odds_20261223T024531Z.jsonl.gz`
+Runtime 173.1s. Snapshot: `odds_20261223T033106Z.jsonl.gz`
