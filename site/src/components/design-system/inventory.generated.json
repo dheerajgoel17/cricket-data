@@ -1957,6 +1957,7 @@
       "BlogTipCallout"
     ],
     "dependencies": [
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/card.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/table.tsx",
@@ -2296,6 +2297,7 @@
       "HotHome"
     ],
     "dependencies": [
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/home-phase-bar.tsx",
@@ -2335,6 +2337,7 @@
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/home-phase-bar.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/app/book-badge.tsx",
       "site/src/components/app/book-table.tsx",
@@ -2695,6 +2698,7 @@
       "site/src/components/ui/badge.tsx",
       "site/src/components/ui/card.tsx",
       "site/src/components/ui/table.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/empty-state.tsx"
     ]
   },
@@ -2923,8 +2927,11 @@
     "exports": [
       "SponsorBanner",
       "SponsorCard",
+      "SponsorFeed",
+      "SponsorFoot",
       "SponsorMatchCard",
       "SponsorRail",
+      "SponsorStory",
       "SponsorStrip",
       "SponsorStripBar",
       "SponsorTowerCard"
@@ -3040,6 +3047,7 @@
       "TournamentStats"
     ],
     "dependencies": [
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/badge.tsx",
       "site/src/components/ui/popover.tsx",
       "site/src/components/ui/table.tsx",
@@ -3632,6 +3640,7 @@
       "BlogPostPage"
     ],
     "dependencies": [
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/card.tsx",
       "site/src/components/ui/skeleton.tsx",
@@ -3821,6 +3830,7 @@
       "site/src/components/app/page.tsx",
       "site/src/components/app/player-name.tsx",
       "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/result.tsx",
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/fixture-card.tsx",
@@ -3875,6 +3885,7 @@
       "site/src/components/app/portrait.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/result.tsx",
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/line-stepper.tsx",
@@ -3925,6 +3936,7 @@
       "site/src/components/app/note.tsx",
       "site/src/components/app/tip-card.tsx",
       "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/forms.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/skeletons.tsx"

@@ -25,6 +25,7 @@ import { StarButton } from "@/components/app/star";
 import { Crumbs, DataTable, DirectoryList, Section, Muted, OddsText, PageTitle, Panel, StickyFilterBand } from "@/components/app/page";
 import { PlayerName } from "@/components/app/player-name";
 import { EmptyState } from "@/components/app/empty-state";
+import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { ResultView } from "@/components/app/result";
 import { ListSkeleton } from "@/components/app/skeletons";
 import { FixtureCard } from "@/components/app/fixture-card";
@@ -194,6 +195,7 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
             : top.isError ? <EmptyState title="Could not load batting leaders" body="Try another format or reload the page." /> : <ListSkeleton rows={4} />}
         </TabsContent>
       </PillTabs>
+      <SponsorFeed chart slot={`${kind}_page`} />
       {nextFx && (
         <Section title="Next match">
           <div className="w-full max-w-(--fixture-card)"><FixtureCard f={nextFx} /></div>

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isMultiDay } from "@cricket/engine/util.js";
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useId, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDownIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
@@ -10,6 +10,7 @@ import { useData } from "@/lib/data";
 import { track } from "@/lib/analytics";
 import { abbr } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -141,7 +142,12 @@ function Lists({ ed, result }: { ed: any; result: any }) {
         </div>)}
       <AnimatedHeight>
         <div className="grid items-start gap-stack lg:grid-cols-2">
-          {group.boards.map((b: Board) => <BoardCard key={b.id} b={b} />)}
+          {group.boards.map((b: Board, i: number) => (
+            <Fragment key={b.id}>
+              <BoardCard b={b} />
+              {i === 0 ? <SponsorFeed chart slot="league_page" /> : null}
+            </Fragment>
+          ))}
         </div>
       </AnimatedHeight>
     </>
