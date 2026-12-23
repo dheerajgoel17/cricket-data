@@ -2,7 +2,7 @@
 // Prices are decimal back prices as published. Optional `expected` / `model_prob` are the pipeline NB fit, copied through
 // when present and omitted when the model did not fit that line. Pure functions, unit-tested.
 import { bookDisplayName, bookLogoStem } from "./books.js";
-import { SAME_SIDE, canonFmt, isMultiDay, genderClash, genderOf } from "./util.js";
+import { SAME_SIDE, canonFmt, isMultiDay, genderClash, genderOf, WOMEN_TAG } from "./util.js";
 
 export const BOOK_NAMES = { bet365: "bet365", smarkets: "Smarkets", betfair: "Betfair", matchbook: "Matchbook", polymarket: "Polymarket" };
 /** Display name for a feed source: stem books via books.js (handles moviodds_bet365, FairWin247 Premium, …); exchanges via BOOK_NAMES. */
@@ -222,7 +222,7 @@ export const teamKey = (n) => {
   const s = String(n || "");
   let key = teamKeys.get(s);
   if (key !== undefined) return key;
-  const k = s.toLowerCase().replace(/\((?:w|wom)\)|women'?s?|\swom$|\sw$/g, "").replace(/[^a-z0-9]/g, "");
+  const k = s.toLowerCase().replace(WOMEN_TAG, "").replace(/[^a-z0-9]/g, "");
   key = SAME_SIDE[k] || k;
   if (teamKeys.size > 5000) teamKeys.clear();
   teamKeys.set(s, key);

@@ -290,6 +290,14 @@ test("sameFixture knows a side the books and the schedule name differently (the 
   assert.equal(teamKey("Northern Districts"), teamKey("Northern Brave"));
 });
 
+test("sameFixture folds a book's (Wom) spelling to the schedule's Women side", () => {
+  const fx = { a: "New Zealand Women", b: "Bangladesh Women", start: "2026-12-17T22:00Z", fmt: "ODI" };
+  const line = { match: "New Zealand (Wom) vs Bangladesh (Wom)", start_utc: "2026-12-17T22:00:00Z", fmt: "ODI", books: [{ source: "x", over: 1.9, under: 1.9 }] };
+  assert.equal(teamKey("New Zealand (Wom)"), "newzealand");
+  assert.equal(teamKey("Bangladesh (Wom)"), "bangladesh");
+  assert.equal(sameFixture(line, fx), true);
+});
+
 test("withArchive puts a stored result on the archived line it belongs to, matched by id and stat, and leaves the others without one", () => {
   const entry = { ...ENTRY, results: [{ pid: "ab12", stat: "runs", value: 31 }, { pid: "ab12", stat: "sixes", value: 2 }, { pid: "zz99", stat: "runs", value: 5 }],
     lines: [...ENTRY.lines, { ...ENTRY.lines[0], stat: "fours", line: 2.5 }, { ...ENTRY.lines[0], pid: "cd34", line: 22.5 }] };

@@ -59,6 +59,9 @@ export function genderOf(row) {
 /** Men's and women's sides share names and can play on the same day: two rows that each state a gender must state the same one. */
 export const genderClash = (x, y) => { const a = genderOf(x), b = genderOf(y); return !!a && !!b && a !== b; };
 
+/** The women's-side tags a team name can carry; the same fold as WOMEN in src/cricket_site/sides.py so a book's "(Wom)" names the same side as "Women". */
+export const WOMEN_TAG = /\(\s*(?:w|wom|women)\s*\)|\bwomen(?:['’]?s)?\b|\bladies\b|\bwom$|\sw$/gi;
+
 export function norm(s) {
   return String(s ?? "")
     .normalize("NFKD")

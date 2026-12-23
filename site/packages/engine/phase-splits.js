@@ -1,9 +1,9 @@
 // Team PP / middle / death from matches.json `ov`, and batter × phase helpers for `ph` companion columns.
 // Pure: a missing tape is null — never a fake zero. Keep windows equal to parse.py PHASE_WINDOWS.
-import { FORMATS, SAME_SIDE } from "./util.js";
+import { FORMATS, SAME_SIDE, WOMEN_TAG } from "./util.js";
 
 function teamKey(n) {
-  const k = String(n || "").toLowerCase().replace(/\(w\)|women'?s?|\sw$/g, "").replace(/[^a-z0-9]/g, "");
+  const k = String(n || "").toLowerCase().replace(WOMEN_TAG, "").replace(/[^a-z0-9]/g, "");
   return SAME_SIDE[k] || k;
 }
 
