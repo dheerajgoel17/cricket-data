@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-24"
-title: "India vs Sri Lanka: 2nd T20I at Cuttack preview"
-excerpt: "India lead the T20 series after a Rajkot win and meet Sri Lanka again in Cuttack, with their bowling depth under scrutiny."
+title: "India vs Sri Lanka: Cuttack T20 preview"
+excerpt: "India lead the series after a five-wicket win in Rajkot, but their bowling remains a concern ahead of the second T20I in Cuttack."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,52 +10,55 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["India won the series opener in Rajkot by five wickets","Barabati Stadium has hosted 35 T20 matches"]
+keyPoints: ["India won the first T20I by five wickets in Rajkot.","Sri Lanka's top order struggled against Axar Patel in the opener.","Barabati Stadium has hosted 35 matches, with an average first-innings score of 157.","India have won 5 of the last 8 T20 meetings between the sides."]
 previewFixture: "2026-12-24-india-v-sri-lanka"
-previewInputs: "10kt2h0"
-previewUpdated: "2026-12-23T16:43Z"
+previewInputs: "rvps4l"
+previewUpdated: "2026-12-23T17:20Z"
 ---
 
 ## Match overview
 
-India and Sri Lanka meet in the second T20I of their three-match series at Barabati Stadium, Cuttack, with the hosts looking to seal the series after winning the opener in Rajkot by five wickets.
+India and Sri Lanka meet in the second T20I of their three-match series at Barabati Stadium in Cuttack on Thursday. India lead after a five-wicket win in Rajkot, where Abhishek Sharma and Vaibhav Sooryavanshi set up the chase.
 
-Al Jazeera notes that India, the reigning T20 world champions, are wrapping up the year with this series after a 2-1 ODI series win over Sri Lanka.
+Rediff.com reports that India's left-handed top three has been impressive but that the bowling attack remains a concern, with Jasprit Bumrah rested. Sri Lanka will look to their captain, Kusal Mendis, and Dasun Shanaka for a response.
+
+*From: Rediff.com, Al Jazeera.*
 
 ## Venue, pitch and conditions
 
-Barabati Stadium has hosted 35 T20 matches, with an average first-innings score of 157 and the side batting first winning 51 per cent of decided games.
+Barabati Stadium has hosted 35 T20 matches, with an average first-innings score of 157 and 51 per cent of matches won by the side batting first.
 
-Prameyanews.com reports that the Cuttack administration and the Odisha Cricket Association have finalised security, crowd management and spectator arrangements, with gates opening at 4pm, three hours before the scheduled start.
+Deccan Chronicle and prameyanews.com report that the stadium is ready for a packed house, with security and crowd arrangements in place.
 
-*From: prameyanews.com.*
+*From: Deccan Chronicle, prameyanews.com.*
 
 ## Form and head-to-head
 
-India have won 3 of their last 5 T20 matches, including the series opener against Sri Lanka on 22 December, after a run of two wins and two losses against New Zealand in October and November.
+India have won 3 and lost 2 of their last 5 T20Is, including a win over Sri Lanka on 22 December. Sri Lanka have won 2 and lost 3 of their last 5, with that defeat to India the most recent result.
 
-Sri Lanka have won 2 of their last 5, with the Rajkot defeat following a win and two losses against Pakistan and a win over Bangladesh in October. In the last 8 meetings in this format, India have won 5 and Sri Lanka 1, with 2 undecided.
+In the last 8 meetings in this format, India have won 5, Sri Lanka 1, and 2 were not decided.
+
+*From: Rediff.com.*
 
 ## Expected XIs
 
-Rediff.com reports that India may stick with the winning combination but could reconsider their bowling mix, with Mohammed Siraj and Gurnoor Brar as alternatives.
-
-Al Jazeera's squad list for Sri Lanka also includes Pathum Nissanka, Lahiru Udara and Sineth Jayawardena.
+Rediff.com suggests India may stick with the winning combination but could consider five specialist bowling options, with Mohammed Siraj and Gurnoor Brar as alternatives. It also notes Dushmantha Chameera as a possible pace option for Sri Lanka.
 
 *From: Rediff.com, Al Jazeera.*
 
 ## Key players
 
-Rediff.com singles out Axar Patel for a career-best 4/26 in Rajkot and Varun Chakravarthy for his support with the ball, while noting that Kamindu Mendis's 58 off 26 balls and Lahiru Udara's 45 exposed India's sixth-bowling-option problem. It also highlights the left-handed top three of Vaibhav Sooryavanshi, Abhishek Sharma and Ishan Kishan.
+Rediff.com singles out Abhishek Sharma and Vaibhav Sooryavanshi for their batting in the opener, and Axar Patel for a career-best 4/26. It also notes Kamindu Mendis's 58 off 26 balls and Lahiru Udara's 45 for Sri Lanka.
 
-ICC reports that Chakravarthy, who took 1/20 in Rajkot, is targeting a place in India's 2027 World Cup plans after a frustrating year of injuries. Rediff.com adds that Sri Lanka need more from Pathum Nissanka and captain Kusal Mendis, both of whom fell cheaply to Axar in Rajkot.
+ICC reports that Varun Chakravarthy took 1/20 in Rajkot and is aiming for a place in the 2027 Cricket World Cup squad.
 
-*From: Rediff.com, ICC.*
+*From: Rediff.com, ICC, Al Jazeera.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
+- [Cricket Fever Grips Odisha As India, Sri Lanka Teams Arrive in Bhubaneswar](https://www.deccanchronicle.com/nation/cricket-fever-grips-odisha-as-india-sri-lanka-teams-arrive-in-bhubaneswar-2016866) (Deccan Chronicle)
 - [India Vs Sri Lanka match: Barabati stadium gears up for Cricket spectacle](https://www.prameyanews.com/india-vs-sri-lanka-match-barabati-stadium-gears-up-for-cricket-spectacle) (prameyanews.com)
 - [India eye series win in Cuttack but bowling concerns remain](https://www.rediff.com/cricket/report/india-eye-series-win-in-cuttack-but-bowling-concerns-remain-sri-lanka/20261223.htm) (Rediff.com)
 - [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
