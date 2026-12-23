@@ -13,5 +13,10 @@
   "edge": 0.0737,
   "start_utc": "2026-12-26T07:05:00Z",
   "alerted_at": "2026-12-23T04:33:53.349248+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-26|batter_milestone||UT Khawaja 50+ no|49.5|under": {
+  "edge": 0.051,
+  "start_utc": "2026-12-26T07:05:00Z",
+  "alerted_at": "2026-12-23T05:33:56.025792+00:00"
  }
 }
