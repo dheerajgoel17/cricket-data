@@ -1,7 +1,7 @@
 ---
 slug: "adelaide-strikers-vs-sydney-thunder-t20-preview-2026-12-23"
-title: "Adelaide Strikers vs Sydney Thunder: BBL16 Match 10 preview"
-excerpt: "Adelaide Strikers host Sydney Thunder at Adelaide Oval on Wednesday, with both sides at 1-1 and the Strikers holding a 7-1 edge in the last eight meetings."
+title: "Adelaide Strikers vs Sydney Thunder, BBL 2026-27 Match 10: Preview"
+excerpt: "Adelaide Strikers host Sydney Thunder at Adelaide Oval on Wednesday, a rematch of their December 16 opener that the Strikers won by 18 runs."
 category: "Match preview"
 date: "2026-12-23"
 author: "The Fancy Desk"
@@ -10,24 +10,45 @@ coverText: ["Adelaide Strikers","Sydney Thunder","T20"]
 coverAlt: "Adelaide Strikers v Sydney Thunder T20 match preview"
 featured: false
 tags: ["match preview","Adelaide Strikers","Sydney Thunder","Big Bash League 2026-27"]
-keyPoints: ["Both teams have won one and lost one of their opening two BBL16 matches","Strikers beat Thunder by 18 runs in the December 16 opener in Canberra","Strikers lead the last eight head-to-head meetings 7-1","Thunder are without Sam Konstas and James Bazley, per Tapmad"]
+keyPoints: ["Strikers beat Thunder by 18 runs in Canberra on December 16","Thunder lose Sam Konstas to Test duty and James Bazley to a groin strain","Strikers quick Henry Thornton is out with a knee injury, Tom Straker comes into the squad","Adelaide Oval hosts its first game of BBL 16"]
 previewFixture: "2026-12-23-adelaide-strikers-v-sydney-thunder"
-previewInputs: "1yaxgua"
-previewUpdated: "2026-12-22T23:20Z"
+previewInputs: "1ha9l1t"
+previewUpdated: "2026-12-23T00:20Z"
 ---
 
 ## Match overview
 
-Both sides sit at 1-1 and are looking to move up the table.
+Adelaide Strikers and Sydney Thunder meet at Adelaide Oval on Wednesday for the second time in a week, with the Strikers having won the December 16 clash in Canberra by 18 runs. Both sides are 1-1 in BBL 16 and are looking to move up the table.
 
-Tapmad's preview frames the game around that earlier result, noting the Thunder have a chance to settle the score, while BDCricTime says the Strikers will be keen to return to winning ways after a defeat to the Melbourne Stars.
+The Strikers are coming off a loss to the Melbourne Stars at the MCG, while the Thunder beat the Sydney Sixers by five runs on DLS in the Sydney Smash.
 
-## Form and head-to-head
+## Venue, pitch and conditions
 
-The Strikers have won two and lost three of their last five, including the December 16 win over the Thunder and a December 18 loss to the Melbourne Stars. The Thunder have the same 2-3 record over their last five, beating the Sydney Sixers on December 19 after losing to the Strikers three days earlier.
+One preview describes Adelaide Oval as a surface that generally offers consistent bounce and good carry, with a fast outfield, though fast bowlers can get movement with the new ball and spinners may come into it in the middle overs.
 
-In the last eight meetings between the sides, the Strikers hold a 7-1 advantage.
+The forecast for Adelaide on December 23 is cloudy with showers possible and thunderstorms on the cards, according to one preview.
+
+*From: Tapmad, BDCricTime.*
+
+## Expected XIs
+
+Cricket.com.au reports the Strikers squad with Tom Straker replacing the injured Henry Thornton, and the Thunder squad with Wes Agar and Aidan O'Connor in for Sam Konstas and James Bazley.
+
+*From: Tapmad, cricket.com.au.*
+
+## Key players
+
+David Warner is highlighted for his 102 runs in two matches, including 76 against Adelaide, while Ben Stokes is noted for his 34 off 26 balls in the opener.
+
+Other players mentioned include Lloyd Pope, Lockie Ferguson, Trent Boult, Daniel Sams, Chris Green, Cameron Bancroft and Sam Billings.
+
+*From: Betseeker, Tapmad, BDCricTime, cricket.com.au.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
+
+- [BBL Tips - Adelaide Strikers v Sydney Thunder - Match 10](https://www.betseeker.com.au/cricket-tips/bbl-tips/bbl-tips-adelaide-strikers-v-sydney-thunder-match-10/) (Betseeker)
+- [Adelaide Strikers vs Sydney Thunder BBL Preview: Pitch Report, Playing XI, Prediction and Live Streaming](https://www.tapmad.com/blog/adelaide-strikers-vs-sydney-thunder-bbl-preview-playing-xi-and-prediction/9499-2-0) (Tapmad)
+- [Adelaide Strikers vs Sydney Thunder BBL 2026-27 Match 10, Dream 11 Prediction Fantasy Cricket](https://bdcrictime.com/adelaide-strikers-vs-sydney-thunder-bbl-2026-27-match-10-dream-11-prediction-fantasy-cricket) (BDCricTime)
+- [Adelaide Strikers v Sydney Thunder: match preview](https://www.cricket.com.au/news/4627250/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
