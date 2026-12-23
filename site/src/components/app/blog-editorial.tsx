@@ -1,4 +1,4 @@
-import { SponsorStory } from "@/components/app/sponsor-banner";
+import { SponsorStory, SponsorStorySide, SponsorStrip } from "@/components/app/sponsor-banner";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
@@ -12,7 +12,7 @@ import { REPORT_LIVE } from "@cricket/engine/tip-report.js";
 
 export function BlogLayout({ children }: { children: ReactNode }) {
   const product = (path: string, label: string) => <a href={productHref(path)} className="text-callout text-muted-foreground transition-colors hover:text-foreground">{label}</a>;
-  return <div className="journal flex min-h-svh flex-col">
+  return <div className="journal flex min-h-svh flex-col pb-[var(--phone-ad-h,0px)] lg:pb-0">
     <a href="#blog-main" className="sr-only z-[70] focus:not-sr-only focus:fixed focus:left-gutter focus:top-snug focus:rounded-lg focus:bg-card focus:p-snug">Skip to content</a>
     <header className="journal-header" style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <div className="journal-masthead"><div className="mx-auto flex h-header max-w-7xl items-center justify-between gap-inset px-gutter">
@@ -47,6 +47,7 @@ export function BlogLayout({ children }: { children: ReactNode }) {
           {product("/", "Fixtures")}{product("/props", "Player props")}{product("/tips", "Live tipster feed")}{product("/glossary", "Stats explained")}{product("/about", "How the numbers work")}</nav>
       </div>
     </footer>
+    <SponsorStrip />
   </div>;
 }
 
@@ -106,7 +107,7 @@ export function BlogArticleFrame({ title, category, summary, byline, cover, cove
   const [author, ...meta] = byline.replace(/^By /, "").split(" · ");
   return <div className="journal-article-page">
     <Crumbs items={[["Blog", blogIndexHref()], [title]]} />
-    <div className="journal-article-grid"><article className="journal-article">
+    <div className="journal-article-grid"><div className="flex w-full items-start justify-center gap-section"><article className="journal-article">
       <header className="journal-article-head"><p className="journal-kicker">{category}</p><h1>{title}</h1><p className="journal-byline">Published by {author}{meta.length ? ` · ${meta.join(" · ")}` : ""}</p></header>
       <BlogCover src={cover} alt={coverAlt} />
       <Card className="journal-author gap-0 rounded-md shadow-none"><BrandMark className="size-11 shrink-0" /><div><strong>{author}</strong><p>Cricket stories, match context and records from Fancy.cash.</p></div></Card>
@@ -114,6 +115,6 @@ export function BlogArticleFrame({ title, category, summary, byline, cover, cove
       <div className="journal-article-body">{children}<div className="pt-section empty:hidden"><SponsorStory slot="blog_story" /></div></div>
       <BlogShare title={title} path={blogStoryHref(slug)} />
       <Link className="journal-back" to={blogIndexHref()}>← Back to the Blog</Link>
-    </article><BlogRelated current={slug} /></div>
+    </article><SponsorStorySide /></div><BlogRelated current={slug} /></div>
   </div>;
 }

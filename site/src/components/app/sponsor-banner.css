@@ -43,6 +43,7 @@
 /* Above the floating phone dock; Shell reserves the same height so nothing at the foot of a page is covered. */
 .phone-strip { position: fixed; inset-inline: 0; bottom: calc(var(--phone-dock-h, 0px) + 0.5rem); z-index: 55; pointer-events: none; }
 .phone-strip > * { pointer-events: auto; }
+.journal .phone-strip { bottom: 0; background: #1a1a1a; padding-bottom: env(safe-area-inset-bottom); } /* the blog has no bottom bar to sit above */
 .tiprun-panel.sp-bar { border: 0; min-height: 3rem; padding-inline: max(var(--gutter), env(safe-area-inset-left)) env(safe-area-inset-right); }
 
 /* The side column's trading screen (sponsor-market.tsx). */

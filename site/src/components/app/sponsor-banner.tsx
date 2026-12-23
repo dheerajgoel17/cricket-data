@@ -183,9 +183,21 @@ export function SponsorFoot() {
   return footPath(pathname) ? <SponsorFeed chart slot="page_foot" className="pt-section" /> : null;
 }
 
-/** In the blog, at every width: it has no side column or strip. */
-export function SponsorStory({ slot }: { slot: string }) {
-  return useSponsor() ? <div className="mx-auto w-full max-w-xl"><SponsorMatchCard slot={slot} look="dark" /></div> : null;
+/** In the blog, at every width: a card between the parts of a page. */
+export function SponsorStory({ slot, look = "dark" }: { slot: string; look?: "orange" | "dark" }) {
+  return useSponsor() ? <div className="mx-auto w-full max-w-xl"><SponsorMatchCard slot={slot} look={look} /></div> : null;
+}
+
+const STORY_SIDE = "(min-width: 1280px)";
+
+/** The column beside a blog story, from 1280 px (the story keeps its full measure there); it stays in view while the story scrolls. */
+export function SponsorStorySide() {
+  const wide = useWidth(STORY_SIDE);
+  return useSponsor() && wide ? (
+    <div className="hidden w-64 shrink-0 self-stretch xl:block">
+      <div className="sticky top-section h-[min(42rem,calc(100dvh-2*var(--space-section)))]"><SponsorTowerCard slot="blog_side" /></div>
+    </div>
+  ) : null;
 }
 
 /** The side column right of a desktop inside page, from 1400 px (narrower, the props table has no room left for the player names); it stays in view while the page scrolls. */
