@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Fancy's date row sits where Player props' does
+
+- **Path:** `site/src/pages/Lists.tsx`
+- **Change:** Fancy's `DateStrip` and its skeleton take `flush`, so on phones and tablets the days start at the same height under the title on both tabs (they were one stack gap lower on Fancy).
+- **Callers:** Fancy only. Re-check at 375 and 820.
+
 ### 2026-12-23 — Sponsor messages that change
 
 - **Path:** `site/src/lib/sponsor-copy.ts`, `site/src/components/app/sponsor-banner.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`

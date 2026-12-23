@@ -85,14 +85,14 @@ export function FancyPage() {
     return hotDayCells().find((c) => c.key === String(days.sort((a, b) => Math.abs(a - Number(day)) - Math.abs(b - Number(day)))[0]));
   }, [scored, day]);
   const title = <TabTitle>Fancy</TabTitle>;
-  if (!ready) return <>{title}<DateStripSkeleton /><RowsSkeleton /></>;
+  if (!ready) return <>{title}<DateStripSkeleton flush /><RowsSkeleton /></>;
   return (
     <div className="flex flex-col gap-stack">
       {title}
       <SponsorBanner slot="fancy" />
       {scored.length > 0 ? (
         <>
-          <DateStrip layoutId="fancy-day" label="Day" value={day} onChange={(v) => setFilter({ day: v, match: "all" })} cells={hotDayCells()} />
+          <DateStrip layoutId="fancy-day" label="Day" value={day} onChange={(v) => setFilter({ day: v, match: "all" })} cells={hotDayCells()} flush />
           {matchChips.length > 0 ? (
             <PillGroup
               layoutId="fancy-match"
