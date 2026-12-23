@@ -1132,6 +1132,21 @@ def journal_paths() -> list[str]:
     return paths
 
 
+def journal_dates() -> dict[str, str]:
+    """Each Markdown story's path and the day it last changed (`updated`, else `previewUpdated`, else `date`), for the sitemap."""
+    root = Path(__file__).resolve().parents[2] / "site" / "content" / "blog"
+    out: dict[str, str] = {}
+    for file in sorted(root.glob("*.md")) if root.is_dir() else []:
+        head = file.read_text(encoding="utf-8").split("\n---", 1)[0]
+        slug = re.search(r"^slug:\s*[\"']?([^\"'\n]+)", head, re.M)
+        for key in ("updated", "previewUpdated", "date"):
+            found = re.search(rf"^{key}:\s*[\"']?(\d{{4}}-\d{{2}}-\d{{2}})", head, re.M)
+            if found:
+                out[f"/blog/{(slug.group(1) if slug else file.stem).strip()}"] = found.group(1)
+                break
+    return out
+
+
 def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixtures: list[dict] | None = None) -> int:
     """sitemap.xml + robots.txt next to the site (real paths such as /player/12: the app uses path routes)."""
     if not site_url:
@@ -1157,7 +1172,8 @@ def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixt
     urls += [f"{base}/fixture/{f['id']}" for f in fixtures or []]
     urls += [f"{base}{p}" for p in journal_paths()]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    dated = {f"{base}{p}": d for p, d in journal_dates().items()}
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{dated.get(u, today)}</lastmod></url>" for u in urls)
     root = out.parent
     (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>", encoding="utf-8")
     (root / "robots.txt").write_text(

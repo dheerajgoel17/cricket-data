@@ -36,7 +36,10 @@ keyPoints: ["The 80% rule is a minimum, not a guarantee", "It is about a match c
 - `title`, `slug`, `excerpt`, `category`, `date`, `author`, `cover` and `coverAlt` are the publication fields. Only one story should have `featured: true` (the newest featured story is the cover story).
 - `keyPoints` is an optional array of 2–4 short bullets. It renders as the green-accented Key points box under the standfirst (the at-a-glance layer of the supplied match-tips reference).
 - `readingMinutes` is computed from the body (220 words a minute, minimum 1) unless you put a number in frontmatter.
-- `tags` are optional.
+- `tags` are optional. They choose the related links a crawler sees under each story.
+- `updated` (`YYYY-MM-DD`, optional) is the day of a later edit: it becomes the modified date in the structured data and the sitemap.
+- `coverLines` (three headline lines) lets `scripts/match_cover.py` draw the cover of a story that is not a match preview.
+- Keep `title` to about 60 characters; search results cut off the rest.
 
 ### Supported Markdown
 
