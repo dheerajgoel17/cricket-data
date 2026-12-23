@@ -18,11 +18,11 @@ import { STATS } from "@cricket/engine/rules.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useData } from "@/lib/data";
 import { collectGrid } from "@/lib/grid";
-import { liveBlurb, liveBoard, liveCard, nextTestDayLine, sessionBadge, sessionLabel, teamKey, teamScore, scoreLabel } from "@cricket/engine/live.js";
+import { fixtureScoreTitle, fixtureSideScore, liveBlurb, liveBoard, nextTestDayLine, sessionBadge, sessionLabel, teamKey, scoreLabel } from "@cricket/engine/live.js";
 import { playState } from "@/lib/play-state";
 import { dayKey, dayLabel, fixtureStart, fixtureWhen, localTime } from "@/lib/format";
 import { formatCountdown, useNow } from "@/lib/clock";
-import { setTitle } from "@/lib/title";
+import { fixturePageTitle, setTitle } from "@/lib/title";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
 import { fixtureBooks } from "@cricket/engine/lines.js";
 import { savedRows } from "@cricket/engine/inplay-lines.js";
@@ -80,15 +80,7 @@ function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: bool
   const blurb = nextDay || rawBlurb || (final ? f.result || "" : state === "started" ? NO_SCORE : "");
   const sides: [string, number][] = [[f.a, f.a_ix], [f.b, f.b_ix]];
   const knownSides = sides.filter(([, i]) => i >= 0);
-  const innings = liveCard(match);
-  const scores = sides.map(([name]) => {
-    const score = teamScore(match, name);
-    if (score?.display) return score;
-    const teamInnings = innings.filter((i: any) => i.runs != null && teamKey(i.team) === teamKey(name));
-    if (!teamInnings.length) return null;
-    const display = teamInnings.map((i: any) => i.wkts == null ? String(i.runs) : `${i.runs}/${i.wkts}`).join(" & ");
-    return { display, overs: teamInnings.length === 1 ? teamInnings[0].overs : null };
-  });
+  const scores = sides.map(([name]) => fixtureSideScore(match, name));
   const batTeam = on && !session ? liveBoard(match)?.batters?.[0]?.team : "";
   const batNow = batTeam ? teamKey(batTeam) : "";
   const start = `${dayLabel(dayKey(f))}${timed ? `, ${localTime(when)}` : ""}`;
@@ -189,7 +181,7 @@ export function FixturePage() {
     setTimeout(align, 420); // the body's height finishes animating after ~300 ms: settle exactly on its top
   };
   usePreloadTeams(fx ? [fx.a, fx.b] : []);
-  setTitle(fx ? `${fx.a} v ${fx.b}: stats, props and listed lines` : "Match preview, player grid and trends");
+  setTitle(fx ? fixturePageTitle(fx, match) : "Match preview, player grid and trends");
   // Soft archive / books fetch: keep header + chrome when fx is already known from the cached schedule (Player → fixture). Full skeleton only on cold first load.
   if (isLoading && !fx) return <div className="flex flex-col gap-stack"><MatchHeaderSkeleton /><RowsSkeleton /></div>;
   if (!fx) return (
@@ -204,13 +196,13 @@ export function FixturePage() {
     return <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="detail" />;
   }
   if (cardDetail) {
-    setTitle(`${fx.a} v ${fx.b} scorecard`);
+    setTitle(fixturePageTitle(fx, match, "scorecard"));
     return (
       <div className="flex flex-col gap-stack">
         <button type="button" aria-label="Back" onClick={() => (history.length > 1 ? nav(-1) : nav(`/fixture/${fx.id}`))} className="hidden size-control place-items-center rounded-full bg-secondary text-primary lg:grid">
           <ChevronLeftIcon className="size-5" />
         </button>
-        <PageTitle sub={match?.session || liveBlurb(match) || undefined}>Scorecard</PageTitle>
+        <PageTitle sub={[fixtureScoreTitle(fx, match), match?.session || liveBlurb(match)].filter(Boolean).join(" · ") || undefined}>Scorecard</PageTitle>
         {hasCard(match) ? <ScorecardBody match={match} teams={known} limitBalls={INNINGS_BALLS[fx.fmt || ""]} /> : <EmptyState art="match" title="No scorecard yet" body="There is no card for this match from our source yet. It shows here once play has started." />}
       </div>
     );

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { CARD_V, cardPath } from "@cricket/engine/card-path.js";
+import { fixtureScoreTitle } from "@cricket/engine/live.js";
 import { fullTitle, pageMeta, shareMetas } from "./seo.js";
 
 const meta = (attr: "name" | "property", key: string, value: string) => {
@@ -25,6 +26,16 @@ export const useShare = (image: string, description: string) => useEffect(() => 
 /** Sets the document title (one call per page render is fine). The description, canonical link and share tags follow it in `syncMeta`. */
 export function setTitle(t: string) { if (typeof document !== "undefined") document.title = fullTitle(t); }
 export const useTitle = (t: string) => useEffect(() => { document.title = fullTitle(t); }, [t]);
+
+/**
+ * The browser title for a fixture score page. Once a side has a total the score leads — live pages say "live score" —
+ * so a tab follows the game as the live query refreshes; the standalone scorecard keeps the word scorecard.
+ */
+export function fixturePageTitle(fx: { a: string; b: string }, match: { status?: string; [key: string]: unknown } | null | undefined, kind: "match" | "scorecard" = "match"): string {
+  const score = fixtureScoreTitle(fx, match);
+  if (kind === "scorecard") return score ? `${score}${match?.status === "live" ? " live" : ""} scorecard` : `${fx.a} v ${fx.b} scorecard`;
+  return score ? `${score}: ${match?.status === "live" ? "live score, " : ""}stats, props and listed lines` : `${fx.a} v ${fx.b}: stats, props and listed lines`;
+}
 
 /** Brings the description, canonical link, robots hint and Open Graph / Twitter / Discord tags in line with the current path and title. */
 export function syncMeta(pathname: string, canonicalPathname = pathname) {
