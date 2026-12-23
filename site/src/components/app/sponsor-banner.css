@@ -48,5 +48,6 @@
 }
 
 /* Above the floating phone dock; Shell reserves the same height so nothing at the foot of a page is covered. */
-.sponsor-strip { position: fixed; inset-inline: 0; bottom: calc(var(--phone-dock-h, 0px) + 0.5rem); z-index: 55; padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); pointer-events: none; }
+.sponsor-strip { position: fixed; inset-inline: 0; bottom: calc(var(--phone-dock-h, 0px) + 0.5rem); z-index: 55; pointer-events: none; }
 .sponsor-strip > * { pointer-events: auto; }
+.sponsor-tiprun.sp-bar { border: 0; padding-inline: max(var(--gutter), env(safe-area-inset-left)) env(safe-area-inset-right); }

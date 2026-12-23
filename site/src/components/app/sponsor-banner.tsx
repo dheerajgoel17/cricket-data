@@ -95,10 +95,10 @@ export function SponsorMatchCard({ slot }: { slot: string }) {
   );
 }
 
-/** Animated, one slim row. */
+/** Animated, one slim row: edge to edge, no border. */
 export function SponsorStripBar({ slot, onClose }: { slot: string; onClose?: () => void }) {
   return (
-    <aside ref={useAdView(slot)} aria-label="Advertisement" className="sponsor-tiprun relative flex w-full items-center gap-snug pl-snug">
+    <aside ref={useAdView(slot)} aria-label="Advertisement" className="sponsor-tiprun sp-bar relative flex w-full items-center gap-snug">
       <Mark move />
       <span className="flex min-w-0 flex-1 flex-col py-tight">
         <Frames className="truncate text-callout leading-tight" />
