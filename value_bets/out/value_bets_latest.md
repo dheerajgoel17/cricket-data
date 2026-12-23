@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-23 08:00 IST
+# Cricket value bets - 2026-12-23 08:15 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -12,7 +12,7 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feede**: ok, 306 prices, 10 events
 - **feedj**: ok, 513 prices, 6 events
 - **feedh**: ok, 1298 prices, 67 events
-- **feedi**: ok, 1516 prices, 28 events
+- **feedi**: ok, 1520 prices, 28 events
 
 Matches starting in next 168h: **24**, markets priced: **265**, value bets: **1** (new alerts: 0). Min edge 5%.
 
@@ -25,4 +25,4 @@ Matches starting in next 168h: **24**, markets priced: **265**, value bets: **1*
 
 Unmatched team names (add to mappings/teams.csv): Acme (male), Acme D3 (male), Amucc (male), GHK Properties (male), Melbourne Pirates (male), Punjab U23 (male), Seven Rings Cement (male), Tamil Nadu U23 (male), Victorian Royals (male), Walton (male), Z Sports (male)
 
-Runtime 177.9s. Snapshot: `odds_20261223T023053Z.jsonl.gz`
+Runtime 215.4s. Snapshot: `odds_20261223T024531Z.jsonl.gz`
