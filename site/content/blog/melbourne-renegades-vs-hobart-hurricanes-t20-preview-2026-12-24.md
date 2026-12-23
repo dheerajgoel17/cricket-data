@@ -1,7 +1,7 @@
 ---
 slug: "melbourne-renegades-vs-hobart-hurricanes-t20-preview-2026-12-24"
 title: "Renegades host Hurricanes at Junction Oval after Fraser-McGurk's record century"
-excerpt: "Melbourne Renegades meet Hobart Hurricanes at Junction Oval on Christmas Eve, with both sides carrying one win from their last five matches."
+excerpt: "Melbourne Renegades meet Hobart Hurricanes at Junction Oval on Christmas Eve, with both sides carrying 1 win from 5 recent matches and the Renegades buoyed by Jake Fraser-McGurk's record-breaking century."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,45 +10,38 @@ coverText: ["Melbourne Renegades","Hobart Hurricanes","T20"]
 coverAlt: "Melbourne Renegades v Hobart Hurricanes T20 match preview"
 featured: false
 tags: ["match preview","Melbourne Renegades","Hobart Hurricanes","BBL 2026-27"]
-keyPoints: ["Hurricanes were already without Mitch Owen and Riley Meredith through injury","Renegades have won 2 of the last 8 meetings between the sides"]
+keyPoints: ["Both teams have 1 win and 4 losses in their last 5 matches.","The Hurricanes are without Mitch Owen and Riley Meredith, according to their own report.","Hobart have won 6 of the last 8 meetings between the sides."]
 previewFixture: "2026-12-24-melbourne-renegades-v-hobart-hurricanes"
-previewInputs: "17x9y2h"
-previewUpdated: "2026-12-23T00:20Z"
+previewInputs: "qunfdt"
+previewUpdated: "2026-12-23T01:20Z"
 ---
 
 ## Match overview
 
-Melbourne Renegades face Hobart Hurricanes in a BBL 2026-27 T20 at Junction Oval, Melbourne, starting 2026-12-24 08:15 UTC. The Age reports that Jake Fraser-McGurk struck the fastest century in BBL history, a 32-ball ton, as the Renegades beat the Sydney Sixers by 25 runs in their most recent match.
+Melbourne Renegades face Hobart Hurricanes in a T20 fixture at Junction Oval, Melbourne, on 24 December 2026.
 
-The Hurricanes' own report says they were bowled out for 130 and lost by six wickets to the Perth Scorchers, and that they are still seeking their first points of the campaign.
+The figures show both teams with 1 win and 4 losses from their last 5 matches, and Hobart holding a 6-2 edge in the last 8 meetings between the sides.
 
-*From: The Age, Hobart Hurricanes.*
-
-> "I think it was a huge monkey off the back" (The Age)
+*From: The Age, Brisbane Times, Hobart Hurricanes.*
 
 ## Form and head-to-head
 
-Both teams have won 1 and lost 4 of their last 5 matches. The Renegades' sequence runs L, L, L, L, W, with the win coming against the Sydney Sixers on 2026-12-22.
+The Renegades' last 5 results read L, L, L, L, W, the win coming against the Sydney Sixers on 22 December. The Hurricanes' last 5 read L, W, L, L, L, with their most recent outing a six-wicket defeat to the Perth Scorchers.
 
-The Hurricanes' sequence runs L, W, L, L, L, their win coming against the Melbourne Stars on 2026-01-21. In the last 8 meetings between the sides, the Renegades have won 2 and the Hurricanes 6.
-
-*From: The Age, Hobart Hurricanes.*
-
-## Expected XIs
-
-The Age reports that the Renegades lost Chris Lynn in the warm-up before the Sixers match, while Josh Brown and Jonny Bairstow also batted in that game.
+Across the last 8 meetings in this format, the Hurricanes have won 6 and the Renegades 2.
 
 *From: The Age, Hobart Hurricanes.*
 
 ## Key players
 
-The Hurricanes' report highlights Shai Hope (27 from 23) as their top scorer against Perth, with Nikhil Chaudhary (24 off 18), Tim David (19) and Beau Webster (10) the only others in double figures, and notes Lance Morris's 5-11 for the Scorchers.
+The Age and Brisbane Times both report that Jake Fraser-McGurk struck the fastest century in BBL history, reaching 100 off 32 balls and finishing with 136 off 50 balls, the fourth-highest individual score in the competition.
 
-*From: The Age, Hobart Hurricanes.*
+*From: The Age, Brisbane Times, Hobart Hurricanes.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
 - [Renegades star shatters BBL’s record for fastest century](https://www.theage.com.au/sport/cricket/fraser-berserk-renegades-star-shatters-bbl-s-record-for-fastest-century-20261222-p61ocq.html) (The Age)
+- [Renegades star shatters BBL’s record for fastest century](https://www.brisbanetimes.com.au/sport/cricket/fraser-berserk-renegades-star-shatters-bbl-s-record-for-fastest-century-20261222-p61ocq.html) (Brisbane Times)
 - [Hurricanes scorched by Perth](https://www.hobarthurricanes.com.au/news/4626514/hurricanes-scorched-by-perth) (Hobart Hurricanes)
