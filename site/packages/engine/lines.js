@@ -222,7 +222,7 @@ export const teamKey = (n) => {
   const s = String(n || "");
   let key = teamKeys.get(s);
   if (key !== undefined) return key;
-  const k = s.toLowerCase().replace(/\(w\)|women'?s?|\sw$/g, "").replace(/[^a-z0-9]/g, "");
+  const k = s.toLowerCase().replace(/\((?:w|wom)\)|women'?s?|\swom$|\sw$/g, "").replace(/[^a-z0-9]/g, "");
   key = SAME_SIDE[k] || k;
   if (teamKeys.size > 5000) teamKeys.clear();
   teamKeys.set(s, key);
@@ -275,12 +275,17 @@ export function lineFmt(line, doc) {
   return peer ? canonFmt(peer.fmt) : "";
 }
 
+// New Zealand's men and women play the same six sides on the same day, so there the name's women marker has to agree with the fixture.
+const NZ_SIDES = new Set(["auckland", "wellington", "otago", "canterbury", "centralstags", "northernbrave"]);
+const WOMEN_NAME = /\((?:w|wom|women)\)|\bwomen\b|\bwom\b|\sw(?=\s+vs\s|$)/i;
+
 /** Same two sides, same format, starts within the book window. A T20 in a Test series must not price the Test. */
 export function sameFixture(line, fixture, doc) {
   const a = teamKey(fixture?.a), b = teamKey(fixture?.b);
   if (!a || !b) return false;
   const [x, y] = sidesOf(line);
   if (!x || !y || !((x === a && y === b) || (x === b && y === a))) return false;
+  if (fixture.gender && NZ_SIDES.has(a) && NZ_SIDES.has(b) && WOMEN_NAME.test(line.match || `${line.home} vs ${line.away}`) !== (fixture.gender === "female")) return false;
   const lf = lineFmt(line, doc), ff = canonFmt(fixture?.fmt);
   if (!sameFmt(lf, ff)) return false;
   const t = startMs(fixture), u = line?.start_utc ? Date.parse(line.start_utc) : NaN;
@@ -406,7 +411,7 @@ export const isFixtureId = (id) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$/.
 export function archiveFixture(entry, teamIx, now = Date.now()) {
   if (!entry?.id) return null;
   const [pa, pb] = String(entry.match || "").split(/\s+vs\s+/i);
-  const f = entry.fixture || { start: entry.start_utc, fmt: entry.lines?.[0]?.fmt || "", gender: /\(w\)|women/i.test(entry.match || "") ? "female" : "male", a: pa, b: pb, venue: "", series: entry.competition || "" };
+  const f = entry.fixture || { start: entry.start_utc, fmt: entry.lines?.[0]?.fmt || "", gender: WOMEN_NAME.test(entry.match || "") ? "female" : "male", a: pa, b: pb, venue: "", series: entry.competition || "" };
   const age = now - Date.parse(f.start);
   return { ...f, id: entry.id, a_ix: teamIx?.(f.a, f.gender) ?? -1, b_ix: teamIx?.(f.b, f.gender) ?? -1, status: age > keepMsFor(f.fmt) ? "Completed" : age > 0 ? "Started" : "", result: "", source: "archive" };
 }

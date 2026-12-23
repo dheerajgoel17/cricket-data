@@ -34,7 +34,9 @@ SAME_SIDE = {"aucklandaces": "auckland", "canterburykings": "canterbury", "welli
              "banglatigers": "unitedtigers", "delhibulls": "uaebulls", "royalchamps": "royaldesertchampions", "keralam": "kerala",
              "westernaustraliawarriors": "westernaustralia", "southaustraliaredbacks": "southaustralia", "tasmaniatigers": "tasmania",
              "tasmaniantigers": "tasmania", "newsouthwalesblues": "newsouthwales", "queenslandbulls": "queensland",
-             "northwest": "northwestdragons", "northwestcricket": "northwestdragons", "peshawarwhites": "peshawarregionwhites", "peshawarblues": "peshawarregionblues", "sialkotblues": "sialkotregionblues", "pdc": "puducherry", "pondicherry": "puducherry", "sascorpions": "southaustralia", "southaustraliascorpions": "southaustralia", "africa": "southafrica", "limpopo": "limpopoimpalas"}
+             "northwest": "northwestdragons", "northwestcricket": "northwestdragons", "peshawarwhites": "peshawarregionwhites", "peshawarblues": "peshawarregionblues", "sialkotblues": "sialkotregionblues", "pdc": "puducherry", "pondicherry": "puducherry", "sascorpions": "southaustralia", "southaustraliascorpions": "southaustralia", "africa": "southafrica", "limpopo": "limpopoimpalas",
+             "centraldistrictsstags": "centralstags", "northerndistrictsknights": "northernbrave", "centralhinds": "centralstags", "aucklandhearts": "auckland",
+             "otagosparks": "otago", "wellingtonblaze": "wellington", "canterburymagicians": "canterbury"}
 
 _YOUTH_COMP = re.compile(r"\b(?:u|under)[\s-]?(1[2-9]|2[0-3])s?\b", re.I)
 
@@ -46,6 +48,22 @@ def one_day(*texts) -> bool:
     """Does this competition name say 50-over cricket outright? Such a match is never a Test, whatever else it is called ("Shield", "Trophy") or whatever a book offers on it."""
     t = " ".join(str(x or "") for x in texts)
     return bool(_ONE_DAY.search(t)) and not _ASHES_OR_TEST.search(t)
+
+
+def series_fmt(competition: str | None) -> str:
+    """The format a competition's name settles on its own, or "". New Zealand's Super Smash (men and women) is T20 and says so nowhere in its name."""
+    return "T20" if re.search(r"\bsuper[\s-]?smash\b", competition or "", re.I) else ""
+
+
+# The six New Zealand domestic sides under the names their history is filed under (``ONE_TEAM``), by side key.
+_NZ_SIDES = {"auckland": "Auckland", "wellington": "Wellington", "otago": "Otago", "canterbury": "Canterbury",
+             "centralstags": "Central Stags", "northernbrave": "Northern Brave"}
+
+
+def nz_sides(a: str, b: str) -> tuple[str, str]:
+    """A New Zealand domestic pairing under the Base team names, whichever nickname a book used; any other pairing is returned as it is."""
+    na, nb = _NZ_SIDES.get(side_key(a)), _NZ_SIDES.get(side_key(b))
+    return (na, nb) if na and nb else (a, b)
 
 
 def match_gender(a: str | None, b: str | None, competition: str | None = None, hint: str | None = None) -> str:
@@ -368,7 +386,9 @@ def scoped_sides(a: str, b: str, competition: str | None, gender: str, start_utc
     if (start_utc or "")[:10] == "2026-11-18" and keys == {"zimbabwea", "republicofirelanda"}:
         canonical = ("Zimbabwe A", "Ireland A")
         return canonical if _raw_key(a) == "zimbabwea" else (canonical[1], canonical[0])
-    if re.search(r"\bford trophy\b", comp) and keys & {"otago", "otagovolts"}:
+    if re.search(r"\bsuper smash\b", comp):
+        aliases = {"central": "Central Stags"}
+    elif re.search(r"\bford trophy\b", comp) and keys & {"otago", "otagovolts"}:
         aliases = {"central": "Central Stags"}
     elif re.search(r"\bplunket shield\b", comp):
         aliases = {"centraldistrictsstags": "Central Stags", "northerndistrictsknights": "Northern Districts"}
