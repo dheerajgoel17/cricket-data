@@ -15,7 +15,7 @@ on:
         default: "1500"
   push:
     branches: [main]
-    paths: ["site/**", "state/**", "src/cricket_site/**", "src/cricket_data/cricsheet.py", "scripts/download_base_archive.py", ".github/workflows/site.yml"]
+    paths: ["site/**", "state/**", "scheduler/**", "src/cricket_site/**", "src/cricket_data/cricsheet.py", "scripts/download_base_archive.py", ".github/workflows/site.yml"]
   pull_request:
     paths: ["site/**", "state/**", "src/cricket_site/**", "tests/site/**", "src/cricket_data/cricsheet.py", "scripts/download_base_archive.py", "scripts/make_site_fixture.py", ".github/workflows/site.yml"]
 
@@ -266,11 +266,29 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4.166.0 deploy
+      # The scheduler Worker (scheduler/) bundles slots.js, so a new or changed job slot starts only once it is deployed. It used to be deployed by hand and could fall
+      # behind main. Deployed here only on a push to main that changed scheduler/ (read from the compare API: the checkout is shallow). Its dispatch token is a Worker
+      # secret and a deploy keeps it. A failure is a warning (optional below): the Worker already deployed keeps running.
+      - name: Deploy the scheduler Worker when scheduler/ changed
+        id: scheduler
+        if: github.ref_name == 'main' && github.event_name == 'push'
+        continue-on-error: true
+        working-directory: scheduler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          changed=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BEFORE...$AFTER" --jq '.files[].filename' | grep -c '^scheduler/' || true)
+          if [ "$changed" = "0" ]; then echo "scheduler/ unchanged: not deployed"; exit 0; fi
+          npx --yes wrangler@4.166.0 deploy
       - name: Fail the run if a step failed
         if: always()
         env:
           STEPS: ${{ toJSON(steps) }}
-        run: python3 scripts/report_failed_steps.py --optional news,base_download,grade_inplay
+        run: python3 scripts/report_failed_steps.py --optional news,base_download,grade_inplay,scheduler
 
       - name: Run manifest
         if: always() && github.event_name != 'pull_request'
