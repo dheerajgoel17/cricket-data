@@ -377,8 +377,7 @@ html, body, #root {
 .journal-report-card .journal-secondary-title { font-size: 1.25rem; }
 .journal-cover { background: var(--secondary); border-radius: var(--radius-sm); }
 .journal-cover img { display: block; }
-.journal-lead-link { position: relative; display: block; }
-.journal-lead .journal-cover img { aspect-ratio: 1.6; }
+.journal-lead-link { display: block; }
 .journal-lead-caption { display: flex; flex-direction: column; gap: .35rem; padding: 1rem; }
 .journal-lead-caption .journal-deck { margin-top: .35rem; }
 .journal-feature-list { display: flex; flex-direction: column; min-width: 0; padding: 0 1rem; }
@@ -436,14 +435,10 @@ html, body, #root {
 .journal-section-heading { border: 0; padding: 0; margin: 0 0 .9rem; }
 .journal-section-heading span:first-child { font-size: 1.3rem; }
 .journal-feature-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-.journal-lead { position: relative; min-width: 0; border-radius: 2px; }
-.journal-lead-link { height: 100%; }
-.journal-lead .journal-cover, .journal-lead .journal-cover img { height: 100%; min-height: 22rem; }
-.journal-lead .journal-cover img { aspect-ratio: 1.55; object-fit: cover; }
-.journal-lead-caption { position: absolute; inset: auto 0 0; z-index: 1; gap: .25rem; padding: 2.8rem 1rem .8rem; background: linear-gradient(transparent, color-mix(in srgb, var(--background) 97%, transparent) 78%); pointer-events: none; }
-.journal-lead-caption a { pointer-events: auto; }
-.journal-lead-caption .journal-deck, .journal-lead-caption .journal-byline { display: none; }
-.journal-lead-caption .journal-kicker { color: var(--primary); }
+/* The story list sets the row height: the lead keeps its own (never stretched, or the cover is cropped to a blow-up) and follows the scroll. */
+.journal-feature-grid { overflow: clip; }
+.journal-lead { position: sticky; top: var(--spacing-inset); align-self: start; min-width: 0; overflow: visible; border-radius: 2px; }
+.journal-lead .journal-cover img { aspect-ratio: 16/9; object-fit: cover; }
 .journal-lead-title { font-size: clamp(1.1rem, 1.7vw, 1.55rem); }
 .journal-lead-title, .journal-secondary-title { letter-spacing: -.02em; line-height: 1.28; }
 .journal-secondary-title { font-size: .95rem; }
@@ -460,15 +455,19 @@ html, body, #root {
 .journal-article { display: flex; flex-direction: column; gap: 1.25rem; max-width: 900px; }
 .journal-article-head { gap: .75rem; }
 .journal-article-head h1 { max-width: none; font-size: clamp(1.9rem, 3vw, 2.55rem); letter-spacing: -.025em; line-height: 1.17; }
-.journal-article > .journal-cover img { aspect-ratio: 1.6; }
-.journal-author { display: flex; flex-direction: row; align-items: center; gap: .8rem; padding: .8rem; background: var(--card); border-radius: 2px; }
-.journal-author strong { font-size: .9rem; }
-.journal-author p { color: var(--muted-foreground); font-size: .83rem; line-height: 1.4; }
+/* Narrower than the column so the text starts on the first screen; 16:9 keeps the cover art whole. */
+.journal-article > .journal-cover, .journal-loading-article .journal-loading-cover { width: 100%; max-width: 40rem; }
+.journal-article > .journal-cover img { aspect-ratio: 16/9; }
 .journal-standfirst { max-width: none; padding: 1.1rem 1.3rem; background: var(--card); border-left: 3px solid var(--primary); font-size: 1.04rem; font-weight: 700; line-height: 1.55; }
 .journal-rail { max-width: 1200px; border-top: 1px solid var(--hairline); padding-top: 1rem; }
 .journal-rail-number { color: var(--primary); }
-@media (max-width: 800px) { .journal-feature-grid { grid-template-columns: 1fr; } .journal-lead .journal-cover img { max-height: 32rem; } }
-@media (max-width: 700px) { .journal-lead .journal-cover img { min-height: 17rem; } .journal-article { gap: 1rem; } .journal-secondary .journal-deck { display: none; } }
+.journal-report-list { margin-top: var(--spacing-inset); }
+.journal-report-list li { border-bottom: 1px solid var(--hairline); }
+.journal-report-list li:last-child { border-bottom: 0; }
+.journal-report-list a { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-inset); min-height: 3rem; padding: .7rem 1rem; font-size: .95rem; font-weight: 700; }
+.journal-report-list a:hover { color: var(--primary); }
+@media (max-width: 800px) { .journal-feature-grid { grid-template-columns: 1fr; } .journal-lead { position: static; } }
+@media (max-width: 700px) { .journal-article { gap: 1rem; } .journal-secondary .journal-deck { display: none; } }
 
 /* Blog stories written in Markdown (site/content/blog): tables, price chips, figures, quotes, code. */
 .journal-prose { display: flex; flex-direction: column; gap: 1.3rem; color: color-mix(in srgb, var(--foreground) 85%, var(--background)); font-size: 1rem; line-height: 1.7; }
@@ -507,10 +506,17 @@ html, body, #root {
 .journal-prose .fj-table tbody tr:hover { background: var(--surface-hover); }
 .journal :is(.skeleton-shimmer) { background: var(--accent); background-image: none; animation: none; border-radius: 2px; }
 .journal-loading-article { max-width: 900px; align-self: center; }
-.journal-loading-cover { min-height: 24rem; background: radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--primary) 32%, var(--background)) 0, color-mix(in srgb, var(--primary) 14%, var(--background)) 14%, transparent 32%), var(--background); }
-.journal-report-grid .journal-loading-cover { min-height: 0; aspect-ratio: 16 / 9; }
+.journal-loading-cover { aspect-ratio: 16 / 9; background: radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--primary) 32%, var(--background)) 0, color-mix(in srgb, var(--primary) 14%, var(--background)) 14%, transparent 32%), var(--background); }
 .journal-skeleton-table { border: 1px solid var(--hairline); border-radius: 2px; background: var(--card); }
 .journal-report-skeleton .journal-key-points { border: 1px solid var(--hairline); border-top: 3px solid var(--primary); border-radius: 2px; padding: 1.1rem 1.3rem; }
 .journal-skeleton-row { display: grid; grid-template-columns: 1fr 4rem 4rem; align-items: center; gap: 1rem; min-height: 2.7rem; padding: .7rem 1rem; border-top: 1px solid var(--hairline); }
 .journal-skeleton-head { border-top: 0; background: var(--secondary); }
-@media (max-width: 700px) { .journal-loading-cover { min-height: 17rem; } .journal-skeleton-row { gap: .5rem; } }
+@media (max-width: 700px) { .journal-skeleton-row { gap: .5rem; } }
+
+/* A right-edge fade says a wide table or the nav goes on. Driven by the box's own scroll: none when it fits, gone at the end. */
+@property --journal-edge { syntax: "<color>"; inherits: false; initial-value: black; }
+@supports (animation-timeline: scroll()) {
+  .journal-site-nav, .journal-prose .fj-table-wrap { mask-image: linear-gradient(to right, black calc(100% - 2.5rem), var(--journal-edge)); animation: journal-edge-fade linear; animation-timeline: scroll(self inline); }
+  @media (prefers-reduced-motion: reduce) { .journal-site-nav, .journal-prose .fj-table-wrap { animation-duration: auto !important; } }
+}
+@keyframes journal-edge-fade { from, 90% { --journal-edge: transparent; } to { --journal-edge: black; } }

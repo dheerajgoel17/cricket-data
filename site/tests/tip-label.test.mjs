@@ -80,3 +80,8 @@ test("most-expensive-player auction picks and match top-score parlays label clea
   assert.equal(tipResult(top), "₹28 crore");
   assert.equal(tipTitle({ kind: "fancy", market: "match_top_score", side: "over", line: 99.5 }), "Highest batter score in the match over 99.5");
 });
+
+test("a market with no name of its own never shows its raw key", () => {
+  assert.equal(tipTitle({ kind: "fancy", market: "match_total_runs", side: "over", line: 332.5 }), "Match total runs over 332.5");
+  assert.equal(tipTitle({ kind: "fancy", market: "some_new_market", side: "over", line: 2 }), "Some new market over 2");
+});

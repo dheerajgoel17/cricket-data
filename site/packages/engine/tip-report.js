@@ -314,7 +314,7 @@ export function buildReport({ kind, key, tips = [], prev = [], now = Date.now() 
     if (keyPoints.length < 4 && laggard && laggard.units < 0) keyPoints.push(`${laggard.name} had the toughest ${unitWord} at ${u(laggard.units)}`);
 
     paragraphs.push(
-      `${live ? `So far this ${unitWord}, ` : `Over the ${unitWord}, `}${plural(tipsters.length, "tipster")} had ${plural(totals.settled, "pick")} settled: ${record(totals)}${totals.strike == null ? "" : `, a ${pct(totals.strike)} strike rate`}, for ${u(totals.units)} in flat paper units${totals.roi == null ? "" : ` (${pct(totals.roi)} return on the units staked)`}. ${profitable} of ${tipsters.length} ${live ? "are in profit so far" : "finished in profit"}.`,
+      `${live ? `So far this ${unitWord}, ` : `Over the ${unitWord}, `}${plural(tipsters.length, "tipster")} had ${plural(totals.settled, "pick")} settled: ${record(totals)}${totals.strike == null ? "" : `, a ${pct(totals.strike)} strike rate`}, for ${u(totals.units)} in flat paper units${totals.roi == null ? "" : ` (${pct(totals.roi)} return on the units staked)`}. ${profitable} of ${tipsters.length} ${live ? `${profitable === 1 ? "is" : "are"} in profit so far` : "finished in profit"}.`,
     );
     if (prevTotals && prevTotals.settled) {
       const d = r2(totals.units - prevTotals.units);

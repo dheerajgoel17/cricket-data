@@ -15,6 +15,16 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Blog article top, report list and scroll cues
+- **Path:** `site/src/components/app/{blog-editorial.tsx,skeletons.tsx}`, `site/src/pages/{Blog.tsx,DesignSystem.tsx}`, `site/src/index.css`.
+- **Change:** the article drops the author card (the byline already names the author), puts the standfirst above a narrower 16:9 cover, and its skeleton matches. New `BlogReportList` (title and date rows) replaces the thumbnail teasers for finished reports. The blog nav and prose tables fade at the right edge while there is more to scroll.
+- **Callers:** `/blog`, all blog articles, the design catalogue.
+
+### 2026-12-23 — Blog lead story keeps its own height
+- **Path:** `site/src/index.css`.
+- **Change:** the lead cover is no longer stretched to the story list's height (it was cropped to an unreadable blow-up once the list grew). It shows whole at 16:9 with category, title, summary and byline under it, and stays in view while the list scrolls.
+- **Callers:** `/blog` "Latest stories". CSS only; no component API, variant or token change.
+
 ### 2026-12-23 — Sponsor ads through the blog
 
 - **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorStorySide`, `SponsorStory` `look`), `blog-editorial.tsx`, `pages/Blog.tsx`, `pages/TipsterReport.tsx`, `lib/blog.ts` (`splitStory`).
