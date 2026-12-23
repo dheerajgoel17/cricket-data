@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-23T15:26:01Z",
+ "generated_at_utc": "2026-12-23T15:39:16Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -306,8 +306,8 @@
    "bat_first": false
   },
   {
-   "alert_id": "2026-12-27-central-v-wellington|team_total_sixes|Central Stags|0|under",
-   "fixture_id": "2026-12-27-central-v-wellington",
+   "alert_id": "2026-12-27-central-districts-stags-v-wellington-firebirds|team_total_sixes|Central Stags|0|under",
+   "fixture_id": "2026-12-27-central-districts-stags-v-wellington-firebirds",
    "match": "Central Stags vs Wellington",
    "format": "T20",
    "series": "",
@@ -327,6 +327,29 @@
    "edge": 0.2789,
    "edge_pct": 27.9,
    "bat_first": false
+  },
+  {
+   "alert_id": "2026-12-24-melbourne-renegades-v-hobart-hurricanes|overs_12_bf|Melbourne Renegades|0|under",
+   "fixture_id": "2026-12-24-melbourne-renegades-v-hobart-hurricanes",
+   "match": "Melbourne Renegades vs Hobart Hurricanes",
+   "format": "T20",
+   "series": "BBL 2026-27",
+   "start_utc": "2026-12-24T08:15:00Z",
+   "start_ist": "2026-12-24 13:45 IST",
+   "key": "overs_12_bf",
+   "team": "Melbourne Renegades",
+   "inn": 0,
+   "side": "under",
+   "line": 96.5,
+   "best_odds": 1.95,
+   "best_source": "bc.game",
+   "hits": 15,
+   "played": 20,
+   "window": 20,
+   "chance": 0.6557,
+   "edge": 0.2787,
+   "edge_pct": 27.9,
+   "bat_first": true
   },
   {
    "alert_id": "2026-12-26-sydney-sixers-v-brisbane-heat|match_sixes||0|under",
@@ -467,8 +490,8 @@
    "bat_first": false
   },
   {
-   "alert_id": "2026-12-27-central-v-wellington|team_total_highest_over|Central Stags|0|under",
-   "fixture_id": "2026-12-27-central-v-wellington",
+   "alert_id": "2026-12-27-central-districts-stags-v-wellington-firebirds|team_total_highest_over|Central Stags|0|under",
+   "fixture_id": "2026-12-27-central-districts-stags-v-wellington-firebirds",
    "match": "Central Stags vs Wellington",
    "format": "T20",
    "series": "",
@@ -490,8 +513,8 @@
    "bat_first": false
   },
   {
-   "alert_id": "2026-12-27-central-v-wellington|overs_1|Central Stags|0|over",
-   "fixture_id": "2026-12-27-central-v-wellington",
+   "alert_id": "2026-12-27-central-districts-stags-v-wellington-firebirds|overs_1|Central Stags|0|over",
+   "fixture_id": "2026-12-27-central-districts-stags-v-wellington-firebirds",
    "match": "Central Stags vs Wellington",
    "format": "T20",
    "series": "",
@@ -559,8 +582,8 @@
    "bat_first": false
   },
   {
-   "alert_id": "2026-12-27-auckland-v-northern-districts|overs_10|Northern Brave|0|under",
-   "fixture_id": "2026-12-27-auckland-v-northern-districts",
+   "alert_id": "2026-12-27-auckland-aces-v-northern-districts-knights|overs_10|Northern Brave|0|under",
+   "fixture_id": "2026-12-27-auckland-aces-v-northern-districts-knights",
    "match": "Auckland vs Northern Brave",
    "format": "T20",
    "series": "",
@@ -579,29 +602,6 @@
    "chance": 0.5351,
    "edge": 0.2093,
    "edge_pct": 20.9,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2026-12-24-melbourne-renegades-v-hobart-hurricanes|fow1|Melbourne Renegades|0|under",
-   "fixture_id": "2026-12-24-melbourne-renegades-v-hobart-hurricanes",
-   "match": "Melbourne Renegades vs Hobart Hurricanes",
-   "format": "T20",
-   "series": "BBL 2026-27",
-   "start_utc": "2026-12-24T08:15:00Z",
-   "start_ist": "2026-12-24 13:45 IST",
-   "key": "fow1",
-   "team": "Melbourne Renegades",
-   "inn": 0,
-   "side": "under",
-   "line": 19.5,
-   "best_odds": 1.909,
-   "best_source": "FairWin247 Fancy",
-   "hits": 14,
-   "played": 20,
-   "window": 20,
-   "chance": 0.6329,
-   "edge": 0.2083,
-   "edge_pct": 20.8,
    "bat_first": false
   },
   {
@@ -651,8 +651,8 @@
    "bat_first": false
   },
   {
-   "alert_id": "2026-12-27-auckland-v-northern-districts|overs_8|Northern Brave|0|under",
-   "fixture_id": "2026-12-27-auckland-v-northern-districts",
+   "alert_id": "2026-12-27-auckland-aces-v-northern-districts-knights|overs_8|Northern Brave|0|under",
+   "fixture_id": "2026-12-27-auckland-aces-v-northern-districts-knights",
    "match": "Auckland vs Northern Brave",
    "format": "T20",
    "series": "",
@@ -674,8 +674,8 @@
    "bat_first": false
   },
   {
-   "alert_id": "2026-12-27-auckland-v-northern-districts|overs_1|Auckland|0|over",
-   "fixture_id": "2026-12-27-auckland-v-northern-districts",
+   "alert_id": "2026-12-27-auckland-aces-v-northern-districts-knights|overs_1|Auckland|0|over",
+   "fixture_id": "2026-12-27-auckland-aces-v-northern-districts-knights",
    "match": "Auckland vs Northern Brave",
    "format": "T20",
    "series": "",
