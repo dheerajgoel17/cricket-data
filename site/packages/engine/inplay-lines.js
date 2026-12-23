@@ -6,7 +6,7 @@
 //   everything else                pick: the market's name and its outcomes with their prices (top batter, method of dismissal, milestones, match winner, ...)
 // A price is decimal, back only, exactly as listed. Props takes live player markets. Match Fancy takes the other displayed markets;
 // the ones our overs tape can judge (`keepLiveOu`: runs over a stretch of overs, in one over, at the fall of a numbered wicket) are also scored and open a market page.
-import { isMultiDay } from "./util.js";
+import { genderClash, genderOf, isMultiDay } from "./util.js";
 import { namesMatch, teamKey } from "./live.js";
 
 /** The scope of a line (as `lines.js` `lineScope`): 0 the whole match, 1 or 2 the batter's own side's innings of a Test. */
@@ -292,7 +292,7 @@ const near = (a, b) => { const x = Date.parse(a), y = Date.parse(b); return !Num
 /** Compare kickoffs for both exact side names and aliases, since the same teams can play more than once. */
 function samePair(e, m, startOf = e.start_utc) {
   const [eh, ea] = e.home ? [e.home, e.away] : splitMatch(e.match);
-  if (!near(startOf, m.kickoff)) return false;
+  if (!near(startOf, m.kickoff) || genderClash(e, m)) return false;
   if (pairOf(eh, ea) === pairOf(m.home, m.away)) return true;
   return (sameTeam(eh, m.home) && sameTeam(ea, m.away)) || (sameTeam(eh, m.away) && sameTeam(ea, m.home));
 }
@@ -440,19 +440,23 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
   const live = [];
   for (const m of started) {
     // the match as the books priced it before the start; else the site's own fixture for it (a match no book priced still gets its live lines)
-    let ref = lines.find((x) => samePair(x, m)) || fancy.find((x) => samePair(x, m));
+    // a women's offer does not borrow an unmarked line while the men of both sides play at the same time: it is most likely theirs
+    const female = genderOf(m) === "female";
+    const menPlay = female && (fixtures || []).some((f) => f.gender === "male" && samePair({ home: f.a, away: f.b, gender: "male" }, { ...m, gender: "male" }, f.start));
+    const usable = (x) => samePair(x, m) && !(menPlay && !genderOf(x));
+    let ref = lines.find(usable) || fancy.find(usable);
     if (!ref) {
-      const fx = (fixtures || []).find((f) => samePair({ home: f.a, away: f.b }, m, f.start));
-      if (fx) ref = { match: `${fx.a} vs ${fx.b}`, home: fx.a, away: fx.b, start_utc: fx.start, fmt: fx.fmt, competition: fx.series || "", fromFixture: true };
+      const fx = (fixtures || []).find((f) => samePair({ home: f.a, away: f.b, gender: f.gender }, m, f.start));
+      if (fx) ref = { match: `${fx.a} vs ${fx.b}`, home: fx.a, away: fx.b, start_utc: fx.start, fmt: fx.fmt, competition: fx.series || "", ...(fx.gender === "female" ? { gender: fx.gender } : {}), fromFixture: true };
     }
     if (!ref) continue;
     const pair = pairOf(ref), [refHome, refAway] = ref.home ? [ref.home, ref.away] : splitMatch(ref.match);
-    const info = { home: refHome, away: refAway, start_utc: ref.start_utc, fmt: ref.fmt, competition: ref.competition };
+    const info = { home: refHome, away: refAway, start_utc: ref.start_utc, fmt: ref.fmt, competition: ref.competition, ...(female ? { gender: "female" } : {}) };
     const label = ref.match || `${refHome} vs ${refAway}`, markets = [], addLines = [], addFancy = [];
     // a batter the books priced before the start is linked through those lines (the same book spells him the same way: "M Taha"); anyone else through `resolve`
     const innsOf = (team) => (isMultiDay(ref.fmt) && innOf ? innOf(team || "", [refHome, refAway]) || 0 : 0);
     const sides = [refHome, refAway];
-    const known = lines.filter((x) => x.pid && samePair(x, m));
+    const known = lines.filter((x) => x.pid && usable(x));
     const link = (name) => {
       const exact = known.filter((x) => [x.book_name, x.player].some((n) => flat(n) === flat(name)));
       const hits = exact.length ? exact : known.filter((x) => namesMatch(x.book_name || x.player, name) || namesMatch(x.player, name));
@@ -539,7 +543,7 @@ export function playerLines(pre, merged, pid, asked = {}) {
   const add = [], drop = new Set();
   for (const l of merged.lines || []) {
     if (l.pid !== pid || !l.books?.some((b) => b.live)) continue;
-    const there = pre.lines.filter((p) => p.pid === pid && p.stat === l.stat && lineScope(p) === lineScope(l) && samePair(p, { home: l.home, away: l.away, kickoff: l.start_utc }));
+    const there = pre.lines.filter((p) => p.pid === pid && p.stat === l.stat && lineScope(p) === lineScope(l) && samePair(p, { home: l.home, away: l.away, competition: l.competition, kickoff: l.start_utc }));
     if (there.length) {
       const want = asked.stat === l.stat ? asked.line : null;
       if (!Number.isFinite(want) || there.some((p) => p.line === want) || there.some((p) => Math.abs(p.line - want) < Math.abs(l.line - want))) continue;
@@ -645,7 +649,7 @@ export function liveRows(doc, fixture) {
 
 function fixtureMarkets(doc, fixture) {
   if (!fixture?.a || !fixture?.b) return [];
-  const same = (m) => near(fixture.start, m.start_utc) && ((sameTeam(m.home, fixture.a) && sameTeam(m.away, fixture.b)) || (sameTeam(m.home, fixture.b) && sameTeam(m.away, fixture.a)));
+  const same = (m) => near(fixture.start, m.start_utc) && !genderClash(fixture, m) && ((sameTeam(m.home, fixture.a) && sameTeam(m.away, fixture.b)) || (sameTeam(m.home, fixture.b) && sameTeam(m.away, fixture.a)));
   return (doc?.live || []).find(same)?.markets || [];
 }
 

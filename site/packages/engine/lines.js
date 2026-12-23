@@ -2,7 +2,7 @@
 // Prices are decimal back prices as published. Optional `expected` / `model_prob` are the pipeline NB fit, copied through
 // when present and omitted when the model did not fit that line. Pure functions, unit-tested.
 import { bookDisplayName, bookLogoStem } from "./books.js";
-import { SAME_SIDE, canonFmt, isMultiDay } from "./util.js";
+import { SAME_SIDE, canonFmt, isMultiDay, genderClash, genderOf } from "./util.js";
 
 export const BOOK_NAMES = { bet365: "bet365", smarkets: "Smarkets", betfair: "Betfair", matchbook: "Matchbook", polymarket: "Polymarket" };
 /** Display name for a feed source: stem books via books.js (handles moviodds_bet365, FairWin247 Premium, …); exchanges via BOOK_NAMES. */
@@ -275,9 +275,8 @@ export function lineFmt(line, doc) {
   return peer ? canonFmt(peer.fmt) : "";
 }
 
-// New Zealand's men and women play the same six sides on the same day, so there the name's women marker has to agree with the fixture.
+// New Zealand's men and women play the same six sides on the same day and the books do mark the women, so there an unmarked line is the men's.
 const NZ_SIDES = new Set(["auckland", "wellington", "otago", "canterbury", "centralstags", "northernbrave"]);
-const WOMEN_NAME = /\((?:w|wom|women)\)|\bwomen\b|\bwom\b|\sw(?=\s+vs\s|$)/i;
 
 /** Same two sides, same format, starts within the book window. A T20 in a Test series must not price the Test. */
 export function sameFixture(line, fixture, doc) {
@@ -285,7 +284,7 @@ export function sameFixture(line, fixture, doc) {
   if (!a || !b) return false;
   const [x, y] = sidesOf(line);
   if (!x || !y || !((x === a && y === b) || (x === b && y === a))) return false;
-  if (fixture.gender && NZ_SIDES.has(a) && NZ_SIDES.has(b) && WOMEN_NAME.test(line.match || `${line.home} vs ${line.away}`) !== (fixture.gender === "female")) return false;
+  if (fixture.gender && (genderClash(fixture, line) || (NZ_SIDES.has(a) && NZ_SIDES.has(b) && (genderOf(line) === "female") !== (fixture.gender === "female")))) return false;
   const lf = lineFmt(line, doc), ff = canonFmt(fixture?.fmt);
   if (!sameFmt(lf, ff)) return false;
   const t = startMs(fixture), u = line?.start_utc ? Date.parse(line.start_utc) : NaN;
@@ -411,7 +410,7 @@ export const isFixtureId = (id) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$/.
 export function archiveFixture(entry, teamIx, now = Date.now()) {
   if (!entry?.id) return null;
   const [pa, pb] = String(entry.match || "").split(/\s+vs\s+/i);
-  const f = entry.fixture || { start: entry.start_utc, fmt: entry.lines?.[0]?.fmt || "", gender: WOMEN_NAME.test(entry.match || "") ? "female" : "male", a: pa, b: pb, venue: "", series: entry.competition || "" };
+  const f = entry.fixture || { start: entry.start_utc, fmt: entry.lines?.[0]?.fmt || "", gender: [entry, ...(entry.lines || []), ...(entry.fancy || [])].some((r) => genderOf(r) === "female") ? "female" : "male", a: pa, b: pb, venue: "", series: entry.competition || "" };
   const age = now - Date.parse(f.start);
   return { ...f, id: entry.id, a_ix: teamIx?.(f.a, f.gender) ?? -1, b_ix: teamIx?.(f.b, f.gender) ?? -1, status: age > keepMsFor(f.fmt) ? "Completed" : age > 0 ? "Started" : "", result: "", source: "archive" };
 }
