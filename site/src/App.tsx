@@ -18,6 +18,7 @@ function NotFoundPage() {
   return (
     <EmptyState
       titleAs="h1"
+      art="search"
       title="Page not found"
       body="This address may have changed."
       action={<Button asChild variant="secondary" className="h-control rounded-full"><Link to="/">Back to fixtures</Link></Button>}

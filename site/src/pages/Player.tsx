@@ -510,7 +510,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
             </div>
           </div>
           {dismissProfile?.n ? (
-            <div className="max-w-xs">
+            <div className={cn("pb-snug", CARD)}>
               <DismissalMix profile={dismissProfile} caption={dismissCaption} />
             </div>
           ) : null}

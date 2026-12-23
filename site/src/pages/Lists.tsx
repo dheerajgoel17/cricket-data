@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ChevronRightIcon, PuzzlePieceIcon } from "@heroicons/react/24/outline";
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
+import { Button } from "@/components/ui/button";
 import { liveBlurb, nextTestDayLine, sessionBadge, sessionLabel, teamScore } from "@cricket/engine/live.js";
 import { motion } from "motion/react";
 import { useNow } from "@/lib/clock";
@@ -79,7 +80,10 @@ export function FancyPage() {
   const matchChips = useMemo(() => dayCards.map((r: any) => ({ id: fxChip(r.f), a: r.f.a, b: r.f.b, start: r.f.start, fmt: r.f.fmt, series: r.f.series })), [dayCards]);
   const pick = matchChips.some((c) => c.id === match) ? match : "all";
   const rows = useMemo(() => (pick === "all" ? dayCards : dayCards.filter((r: any) => fxChip(r.f) === pick)), [dayCards, pick]);
-  const otherDay = useMemo(() => scored.some((r: any) => { const d = hotDay(r.f.start, r.f.fmt); return d >= 0 && d !== Number(day); }), [scored, day]);
+  const nextDay = useMemo(() => { // the nearest other day with lines, so an empty day has a way on
+    const days = scored.map((r: any) => hotDay(r.f.start, r.f.fmt)).filter((d) => d >= 0 && d !== Number(day));
+    return hotDayCells().find((c) => c.key === String(days.sort((a, b) => Math.abs(a - Number(day)) - Math.abs(b - Number(day)))[0]));
+  }, [scored, day]);
   const title = <TabTitle>Fancy</TabTitle>;
   if (!ready) return <>{title}<DateStripSkeleton /><RowsSkeleton /></>;
   return (
@@ -104,15 +108,16 @@ export function FancyPage() {
       ) : null}
       {!scored.length ? (
         <EmptyState
-          icon={<PuzzlePieceIcon />}
+          art="chart"
           title="No fancy lines yet"
           body="They open a day or two before a match, once there are past matches to score them on."
         />
       ) : !rows.length ? (
         <EmptyState
-          icon={<PuzzlePieceIcon />}
+          art="chart"
           title={day === "0" ? "No fancy lines today" : "No fancy lines for this day"}
-          body={otherDay ? "Lines are priced on other days — pick another chip above." : "Lines usually land a day or two before the toss."}
+          body="Lines usually land a day or two before the toss."
+          action={nextDay ? <Button variant="secondary" className="h-control rounded-full px-inset text-callout" onClick={() => setFilter({ day: nextDay.key, match: "all" })}>See {nextDay.weekday} {nextDay.day}</Button> : undefined}
         />
       ) : (
         <CardGrid>

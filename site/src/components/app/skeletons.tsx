@@ -47,11 +47,11 @@ export function RowsSkeleton({ rows = 6 }: { rows?: number }) {
 /** Day strip (DateStrip): weekday over a date circle on the row hairline, edge to edge — same height as the real strip. */
 export function DateStripSkeleton({ cells = 7, flush }: { cells?: number; flush?: boolean }) {
   return (
-    <div data-skeleton="date-strip" aria-hidden className={cn("-mx-gutter flex items-start overflow-hidden border-b border-hairline px-gutter", flush && "-mt-stack")}>
+    <div data-skeleton="date-strip" aria-hidden className={cn("-mx-gutter flex items-start overflow-hidden border-b border-hairline px-gutter lg:mx-0 lg:h-control lg:w-160 lg:max-w-full lg:items-center lg:rounded-full lg:border-b-0 lg:bg-card", flush && "max-lg:-mt-stack")}>
       {Array.from({ length: cells }, (_, i) => (
-        <div key={i} className="flex w-[calc(100%/7)] flex-none flex-col items-center gap-tight pb-snug pt-snug" style={{ opacity: 1 - i * 0.08 }}>
+        <div key={i} className="flex w-[calc(100%/7)] flex-none flex-col items-center gap-tight pb-snug pt-snug lg:py-0" style={{ opacity: 1 - i * 0.08 }}>
           <Skeleton className="h-3 w-8" />
-          <Skeleton className="size-6 rounded-full" />
+          <Skeleton className="size-6 rounded-full lg:hidden" />
         </div>
       ))}
     </div>

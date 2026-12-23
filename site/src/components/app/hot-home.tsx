@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ChartBarIcon } from "@heroicons/react/24/outline";
+import { Button } from "@/components/ui/button";
 import { modelSide, sideRate } from "@cricket/engine/props-view.js";
 import { sameFixture } from "@cricket/engine/lines.js";
 import { liveForFixture, lineNotIn, lineStanding } from "@cricket/engine/live.js";
@@ -34,7 +34,7 @@ type FxBlock = { f: any; items: MixItem[] };
  * Compact scan list below `lg`; one dense mixed table from `lg` (not separate PropLines / FancyLines).
  * Fixture pages keep full PropLines / FancyLines.
  */
-export function HotHome({ phase }: { phase?: HomePhase } = {}) {
+export function HotHome({ phase, onPhase }: { phase?: HomePhase; onPhase?: (p: HomePhase) => void } = {}) {
   const nav = useNavigate();
   const live = useLiveDoc();
   const { identity } = useData();
@@ -129,7 +129,8 @@ export function HotHome({ phase }: { phase?: HomePhase } = {}) {
         </div>
       ) : (
         <EmptyState
-          icon={<ChartBarIcon />}
+          art={phase === "live" ? "match" : "rows"}
+          action={phase && phase !== "pre" && onPhase ? <Button variant="secondary" className="h-control rounded-full px-inset text-callout" onClick={() => onPhase("pre")}>See pre-match</Button> : undefined}
           title={phase ? EMPTY_PHASE[phase].title : "No priced lines yet"}
           body={phase ? EMPTY_PHASE[phase].body : "Player props and fancy for today's fixtures show up here once the books list them."}
         />

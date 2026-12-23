@@ -389,10 +389,10 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
       <FancyFilters open={filtersOpen} onOpenChange={setFiltersOpen} win={win} here={here} venueName={venueName} hasVenue={venueIdx.length > 0}
         onApply={({ win: w, here: h }) => set({ mw: w === 10 ? "" : String(w), mv: h ? "1" : "" })} />
 
-      {doc.isLoading ? <FancySkeleton /> : !ms.length ? <EmptyState title="Not enough history" body={`No ${fmt} matches to base these markets on yet.`} /> : (
+      {doc.isLoading ? <FancySkeleton /> : !ms.length ? <EmptyState art="chart" title="Not enough history" body={`No ${fmt} matches to base these markets on yet.`} /> : (
         <>
           {mode === "list" && overview.length === 0 && shownLive.length === 0 && (
-            <EmptyState title="No bookmaker lines" body="No priced fancy markets for this scope yet." />)}
+            <EmptyState art="chart" title="No bookmaker lines" body="No priced fancy markets for this scope yet." />)}
           {mode === "list" && (listRows.length > 0 || shownLive.length > 0) && (
             <section className="flex flex-col gap-snug" aria-label="Bookmaker lines">
               {!phaseRows.length ? (
