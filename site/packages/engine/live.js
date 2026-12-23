@@ -5,7 +5,7 @@ import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
 import { SAME_START_MS } from "./meeting.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, bookTimeFits, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
-import { SAME_SIDE, norm, surnamesEq, isMultiDay, sourceMatchKey, sameSourceMatchId } from "./util.js";
+import { SAME_SIDE, norm, surnamesEq, isMultiDay, sourceMatchKey, sameSourceMatchId, genderClash, genderOf } from "./util.js";
 
 export const LIVE_TTL_MS = 15_000;
 export const LIVE_SCORE_TTL_MS = 3_000;
@@ -345,8 +345,9 @@ export function bookFixtures(doc) {
     if (!b || !l.start_utc) continue;
     const k = `${l.match}|${l.start_utc}`;
     const cur = seen.get(k), fmt = l.fmt || "";
-    if (!cur) seen.set(k, { a: teamKey(a), b: teamKey(b), t: Date.parse(l.start_utc), fmt });
-    else if (!cur.fmt && fmt) cur.fmt = fmt;
+    const gender = genderOf(l);
+    if (!cur) seen.set(k, { a: teamKey(a), b: teamKey(b), t: Date.parse(l.start_utc), fmt, ...(gender ? { gender } : {}) });
+    else { if (!cur.fmt && fmt) cur.fmt = fmt; if (!cur.gender && gender) cur.gender = gender; }
   }
   return [...seen.values()];
 }
@@ -356,7 +357,7 @@ export function fixtureInBooks(books, fixture) {
   const a = teamKey(fixture.a), b = teamKey(fixture.b), t = fixture.start ? Date.parse(fixture.start) : NaN;
   if (!a || !b) return false;
   return books.some((m) => ((m.a === a && m.b === b) || (m.a === b && m.b === a))
-    && sameFmt(fixture.fmt, m.fmt)
+    && sameFmt(fixture.fmt, m.fmt) && !genderClash(fixture, m)
     && (!Number.isFinite(t) || bookTimeFits(m.t, t, fixture.fmt, m.fmt)));
 }
 
@@ -402,12 +403,12 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     if (!Number.isFinite(b.t) || b.t > now) continue;
     const there = (listed || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));
-      return n.includes(b.a) && n.includes(b.b) && sameFmt(m.fmt, b.fmt)
+      return n.includes(b.a) && n.includes(b.b) && sameFmt(m.fmt, b.fmt) && !genderClash(m, b)
         && (!m.start || Math.abs(Date.parse(m.start) - b.t) < sameMatchWindowFor(m.fmt, b.fmt));
     });
     if (there) continue;
     // our schedule's own start must have passed: a book's time having passed says nothing about a match we list for a later day
-    const f = (schedule || []).find((r) => r.url && r.start_utc && sameFmt(r.format, b.fmt)
+    const f = (schedule || []).find((r) => r.url && r.start_utc && sameFmt(r.format, b.fmt) && !genderClash(r, b)
       && Date.parse(r.start_utc) <= now && bookTimeFits(b.t, Date.parse(r.start_utc), r.format, b.fmt)
       && ((teamKey(r.team_a) === b.a && teamKey(r.team_b) === b.b) || (teamKey(r.team_a) === b.b && teamKey(r.team_b) === b.a)));
     if (!f || out.some((m) => sameSourceMatchId(m.id, f.match_id))) continue;
@@ -422,7 +423,7 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     const overdue = !result && isPastMaxLength(f, now);
     // "live" from a Completed row with no result is a guess: shown only once the match page has been read (right after a restart a finished game came back "live" with no score)
     const guessed = f.status === "Completed" && !result && !overdue;
-    out.push({ id: f.match_id, status: (f.status === "Completed" && result) || overdue ? "final" : "live", ...(overdue ? { overdue: true } : {}), ...(guessed ? { guessed: true } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
+    out.push({ id: f.match_id, status: (f.status === "Completed" && result) || overdue ? "final" : "live", ...(overdue ? { overdue: true } : {}), ...(guessed ? { guessed: true } : {}), ...(f.gender ? { gender: f.gender } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
       summary, note: "", session: sessionLabel(summary) || (betweenDays ? "Stumps" : ""),
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
@@ -444,11 +445,11 @@ export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
     if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || isPastMaxLength(f, now)) continue; // our Live word is not moved on for every match: past its longest length a match is over
     const there = ids.has(String(f.match_id)) || ids.has(sourceMatchKey(f.match_id)) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));
-      return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));
+      return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && !genderClash(f, m) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));
     });
     if (there) continue;
     ids.add(String(f.match_id)); ids.add(sourceMatchKey(f.match_id));
-    out.push({ id: f.match_id, status: "live", fmt: f.format, start: new Date(t).toISOString(), summary: "", note: "", session: "",
+    out.push({ id: f.match_id, status: "live", ...(f.gender ? { gender: f.gender } : {}), fmt: f.format, start: new Date(t).toISOString(), summary: "", note: "", session: "",
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
   return out;
@@ -474,7 +475,7 @@ export function pricedLive(matches, books) {
   return (matches || []).filter((m) => {
     const names = (m.teams || []).map((x) => teamKey(x.name));
     const t = m.start ? Date.parse(m.start) : NaN;
-    return books.some((b) => names.includes(b.a) && names.includes(b.b) && sameFmt(m.fmt, b.fmt)
+    return books.some((b) => names.includes(b.a) && names.includes(b.b) && sameFmt(m.fmt, b.fmt) && !genderClash(m, b)
       && (!Number.isFinite(t) || Math.abs(t - b.t) < sameMatchWindowFor(m.fmt, b.fmt)));
   });
 }
@@ -1382,7 +1383,7 @@ export function liveForFixture(doc, fixture) {
   let fits = [];
   for (const m of matches) {
     const names = (m.teams || []).map((x) => teamKey(x.name));
-    if (!(names.includes(a) && names.includes(b))) continue;
+    if (!(names.includes(a) && names.includes(b)) || genderClash(fixture, m)) continue;
     if (!sameFmt(fixture.fmt, m.fmt)) continue; // bilateral tour: live ODI/T20 must not paint a later Test (or the other way round)
     const mt = m.start ? Date.parse(m.start) : NaN;
     // Missing start on either side: still allow a live hit (books sometimes omit kick-off). Outside the window: never — next game of the tour.
@@ -1825,7 +1826,7 @@ export function lineBelongs(match, l) {
   if (sides.size !== 2) return false;
   const [a, b] = String(l?.match).split(/\s+vs\s+/i);
   if (!b || !sides.has(teamKey(a)) || !sides.has(teamKey(b))) return false;
-  if (!sameFmt(match?.fmt, l.fmt)) return false;
+  if (!sameFmt(match?.fmt, l.fmt) || genderClash(match, l)) return false;
   const t = match?.start ? Date.parse(match.start) : NaN;
   return !(Number.isFinite(t) && l.start_utc && Math.abs(Date.parse(l.start_utc) - t) >= sameMatchWindowFor(match?.fmt, l.fmt));
 }
