@@ -10,6 +10,7 @@ import { fixtureState } from "@/hooks/useEngine";
 import { useHomeRail } from "@/hooks/useHomeRail";
 import { useLiveDoc } from "@/hooks/useLive";
 import { FixtureRail } from "@/components/app/fixture-card";
+import { SponsorMatchCard, useSponsor } from "@/components/app/sponsor-banner";
 import { HomePropsSkeleton, RailSkeleton } from "@/components/app/skeletons";
 
 const HotHome = lazy(() => import("@/components/app/hot-home").then((m) => ({ default: m.HotHome })));
@@ -19,6 +20,7 @@ export function HomePage() {
   // matches in play first, then those starting within 24 hours, then later games up to 10 days; inside each the viewer's own team, then the biggest matches (src/lib/priority.ts, settings in config/home_rail.json)
   const { ready, fixtures } = useHomeRail();
   const live = useLiveDoc();
+  const sponsor = useSponsor();
   const [q, setQ] = useQ();
   const stateOf = (f: any) => fixtureState(f, liveForFixture(live.data, f)?.status);
   // every priced match, then the live ones without prices (`useHomeRail` orders them)
@@ -30,8 +32,8 @@ export function HomePage() {
       <h1 className="sr-only">Cricket fixtures</h1>
       <HomePhaseBar value={phase} counts={ready ? counts : null} onChange={(p) => setQ({ view: p })} />
       <div className="flex flex-col gap-section pt-stack">
-        {ready ? <FixtureRail fx={shown} /> : firstHomeRail && !q.view ? <section aria-label="Matches" dangerouslySetInnerHTML={{ __html: firstHomeRail }} /> : <RailSkeleton />}
-        <Suspense fallback={<HomePropsSkeleton />}><HotHome phase={phase} /></Suspense>
+        {ready ? <FixtureRail fx={shown} second={sponsor ? <SponsorMatchCard slot="home_card" /> : null} /> : firstHomeRail && !q.view ? <section aria-label="Matches" dangerouslySetInnerHTML={{ __html: firstHomeRail }} /> : <RailSkeleton />}
+        <Suspense fallback={<HomePropsSkeleton />}><HotHome phase={phase} onPhase={(p) => setQ({ view: p })} /></Suspense>
       </div>
     </div>
   );

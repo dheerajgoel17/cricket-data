@@ -18,6 +18,8 @@ UA = "Mozilla/5.0 (compatible; cricket-props-hub-tips-poll/0.1)"
 # Snowflake epoch (ms) used when created_at is missing.
 _SNOWFLAKE_EPOCH_MS = 1288834974657
 FEED_TRIES = 3
+# The mirror's default profile-timeline query fails upstream (404/500); its replies query still returns the timeline.
+FEED_QUERY = "?with_replies=1"
 
 
 def read_failed(diagnostics: dict[str, str]) -> bool:
@@ -37,6 +39,58 @@ def feed_base() -> str:
 def relay_url() -> str:
     """The site's token-gated relay that reads X timelines from Cloudflare's network (GitHub's addresses can be refused); empty when off."""
     return (os.environ.get("TIPS_X_RELAY_URL") or "").rstrip("/") if os.environ.get("TIPS_INGEST_TOKEN") else ""
+
+def api_base() -> str:
+    """An optional public JSON timeline API fallback (host from env), used when the relay/mirror surfaces fail."""
+    return (os.environ.get("TIPS_X_API_BASE") or "").rstrip("/")
+
+
+def parse_profile_api(body: str, *, handle: str = "", after_id: int = 0, since: datetime | None = None) -> list[dict[str, Any]]:
+    """Posts from a public X profile JSON (the fallback used when the relay/mirror is unavailable), oldest first."""
+    try:
+        data = json.loads(body)
+    except ValueError:
+        return []
+    results = data.get("results") if isinstance(data, dict) else None
+    if not isinstance(results, list):
+        return []
+    since_utc = since.astimezone(timezone.utc) if since is not None and since.tzinfo else (since.replace(tzinfo=timezone.utc) if since is not None else None)
+    out: list[dict[str, Any]] = []
+    for r in results:
+        if not isinstance(r, dict) or r.get("type") not in (None, "status"):
+            continue
+        sid = str(r.get("id") or "")
+        if not sid.isdigit() or int(sid) <= after_id:
+            continue
+        author = r.get("author") if isinstance(r.get("author"), dict) else {}
+        if handle and author.get("screen_name") and str(author["screen_name"]).casefold() != handle.casefold():
+            continue
+        text = str(r.get("text") or "").strip()
+        if not text:
+            continue
+        posted = ""
+        ts = r.get("created_timestamp")
+        try:
+            if ts is not None:
+                posted = datetime.fromtimestamp(int(ts), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            else:
+                dt = parsedate_to_datetime(str(r.get("created_at") or ""))
+                posted = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        except (TypeError, ValueError, OSError):
+            posted = ""
+        if since_utc and posted:
+            try:
+                if datetime.fromisoformat(posted.replace("Z", "+00:00")).astimezone(timezone.utc) < since_utc:
+                    continue
+            except ValueError:
+                pass
+        post = {"id": sid, "text": text, "posted_at": posted, "url": f"https://x.com/{handle}/status/{sid}"}
+        reply = r.get("replying_to")
+        if reply:
+            post["reply_to"] = str(reply)
+        out.append(post)
+    out.sort(key=lambda p: int(p["id"]))
+    return out
 
 
 def _feed_photo(markup: str) -> str:
@@ -70,6 +124,11 @@ def parse_feed(xml: str, *, handle: str = "", after_id: int = 0, since: datetime
         photo = _feed_photo(markup)
         text = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", markup))
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(" ".join(line.split()) for line in text.splitlines())).strip()
+        quoted = re.search(r"<blockquote\b[^>]*>(.*?)</blockquote>", markup, re.S | re.I)
+        quoted_text = ""
+        if quoted:
+            qt = re.sub(r"<[^>]+>", " ", re.sub(r"<br\s*/?>|</p>", "\n", quoted[1]))
+            quoted_text = re.sub(r"\s+", " ", qt).strip()[:1200]
         try:
             posted = parsedate_to_datetime(when[1]).astimezone(timezone.utc) if when else None
         except (TypeError, ValueError):
@@ -79,7 +138,7 @@ def parse_feed(xml: str, *, handle: str = "", after_id: int = 0, since: datetime
         author, sid = status.groups()
         out.append({"id": sid, "text": text, "posted_at": posted.strftime("%Y-%m-%dT%H:%M:%SZ") if posted else normalize_posted_at("", sid),
                     "url": f"https://x.com/{author}/status/{sid}",
-                    **({"photo_url": photo} if photo else {})})
+                    **({"photo_url": photo} if photo else {}), **({"quoted_text": quoted_text} if quoted_text else {})})
     return sorted(out, key=lambda p: int(p["id"]))
 
 
@@ -197,10 +256,25 @@ def fetch_handle_timeline(
         except (urllib.error.URLError, TimeoutError, ValueError) as exc:
             if diagnostics is not None:
                 diagnostics["relay"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+    if api := api_base():
+        try:
+            req = urllib.request.Request(f"{api}/2/profile/{urllib.parse.quote(user, safe='')}/statuses?with_replies=1", headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=25) as r:  # noqa: S310 — host from env
+                body = r.read().decode("utf-8", "replace")
+            posts = parse_profile_api(body, handle=user, after_id=after_id, since=since)
+            time.sleep(max(0.0, pause))
+            if diagnostics is not None:
+                diagnostics.update(status="ok" if posts else "no_new_posts", via="api")
+                for key in ("feed", "feed_says"):
+                    diagnostics.pop(key, None)
+            return posts
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            if diagnostics is not None:
+                diagnostics["api"] = f"http_{exc.code}" if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
     if mirror := feed_base():  # the full timeline as RSS first: it is not throttled like the embed surface; the embed below is the fallback
         for attempt in range(FEED_TRIES):  # the mirror answers "not found" or an empty page now and then and works a moment later
             try:
-                req = urllib.request.Request(f"{mirror}/{user}/feed.xml", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
+                req = urllib.request.Request(f"{mirror}/{user}/feed.xml{FEED_QUERY}", headers={"User-Agent": UA, "Accept": "application/rss+xml,text/xml"})
                 with urllib.request.urlopen(req, timeout=20) as r:  # noqa: S310 — host from env
                     body = r.read().decode("utf-8", "replace")
                 posts = _read_feed(body, user, after_id, since)

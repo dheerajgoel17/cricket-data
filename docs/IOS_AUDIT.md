@@ -1,5 +1,7 @@
 # iOS-feel audit (2026-12-11)
 
+> **2026-12-21 update:** the web `material` glass was removed — web surfaces are solid now (see [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) “Surfaces and chrome”). This audit is the historical record of the 2026-12-11 pass.
+
 Goal: the site and app feel like an iOS app (Apple Music is the reference), without a rebrand (green accent, Satoshi + Barlow Condensed stay unless decided below).
 
 ## Reference: a public Apple Music clone, sampled live

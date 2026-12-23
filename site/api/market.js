@@ -1,9 +1,9 @@
-// GET /api/market?a=<side>&b=<side>&start=<ISO>[&id=<the live source's match id>] -> the match's logged source prices as chart series ({ asOf, fav, match[], session[], lambi[] }, engine/market-series.js), wrapped with DATA_WRAP_KEY when set.
+// GET /api/market?a=<side>&b=<side>&start=<ISO>[&id=<the live source's match id>][&brief=1 (only the first and latest match odds)] -> the match's logged source prices as chart series ({ asOf, fav, match[], session[], lambi[] }, engine/market-series.js), wrapped with DATA_WRAP_KEY when set.
 // In production the site Worker saves the prices itself (cloudflare/market-store.js) and passes them in; the Supabase table market_log holds what was logged before that (read with the
 // public key, nothing is written here). The two sides are the live source's own names
 // (the live match's teams), the start is the match's kickoff: rows of the same two sides within 12 hours of it are read, and only the one meeting's are served (`marketMeeting`).
 import { pairOf } from "@cricket/engine/inplay-log.js";
-import { shapeSeries } from "@cricket/engine/market-series.js";
+import { briefSeries, shapeSeries } from "@cricket/engine/market-series.js";
 import { marketMeeting } from "@cricket/engine/meeting.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 
@@ -54,7 +54,10 @@ export const marketHandler = (saved = async () => []) => async function handler(
     const msg = failed.name === "TimeoutError" ? "timeout" : String(failed.message || "unavailable").slice(0, 80);
     return send(res, 502, emptySeries({ error: msg }));
   }
-  return send(res, 200, shapeSeries(marketMeeting(rows, asked)));
+  const series = shapeSeries(marketMeeting(rows, asked));
+  if (String(q.brief || "") !== "1") return send(res, 200, series);
+  res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600"); // the first price does not change, and the page adds the current one itself
+  return send(res, 200, briefSeries(series));
 };
 
 export default marketHandler();

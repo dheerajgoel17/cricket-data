@@ -2,7 +2,7 @@
 // The Home rail's order, built from the shared pieces: engine matching (`live.js`, `lines.js`) and the ranking in site/src/lib/priority.ts.
 // The composition below mirrors `usePricedFixtures` (site/src/hooks/useEngine.ts) and `useHomeRail` (site/src/hooks/useHomeRail.ts), which are
 // React hooks and cannot be imported. Phase 1 moves it into the engine so there is one copy; until then a change to those two files needs the same change here.
-import { fixtureInBooks, bookFixtures, homeRailLive, liveForFixture, teamTotalsPresent } from "@cricket/engine/live.js";
+import { fixtureInBooks, bookFixtures, liveForFixture, liveOnHome, teamTotalsPresent } from "@cricket/engine/live.js";
 import { keepMsFor } from "@cricket/engine/lines.js";
 import { seriesChips as sharedSeriesChips } from "@cricket/engine/props-view.js";
 import { countPhases, phaseOf, pickHomePhase, type HomePhase } from "@site/lib/home-phase";
@@ -83,7 +83,7 @@ export function buildRail({ fixtures, lines, live, rail = DEFAULT_RAIL, home = n
     if (state === "upcoming") return upcoming.has(f);
     if (state === "live") {
       const hit = liveOf(f);
-      if (hit && !homeRailLive(hit)) return false;
+      if (hit && !liveOnHome(hit)) return false;
     }
     return true;
   });

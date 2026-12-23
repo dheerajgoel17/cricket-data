@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { gzipSync } from "node:zlib";
 import { identityIndex } from "../packages/engine/identity.js";
 import { gradeOffers } from "../scripts/grade-inplay.mjs";
 import { historyStorage } from "../scripts/inplay-storage.mjs";
@@ -32,6 +33,23 @@ test("a compressed history chunk survives a new worker and is readable for gradi
   const chunks = [];
   for await (const rows of next.chunks("2026-11-10")) chunks.push(...rows);
   assert.deepEqual(chunks, [row]);
+});
+
+test("a transient storage refusal is retried, and a persistent one still throws", async () => {
+  const sleeps = [];
+  let calls = 0;
+  const flaky = historyStorage({
+    base: "https://db.invalid", key: "sb_secret_test", wait: async (ms) => sleeps.push(ms),
+    fetchImpl: async () => (++calls < 3 ? new Response(null, { status: 503 }) : new Response(gzipSync(JSON.stringify({ counts: {} })))),
+  });
+  assert.deepEqual(await flaky.loadSummary(), { counts: {} });
+  assert.equal(calls, 3);
+  assert.deepEqual(sleeps, [1000, 2000]);
+  const dead = historyStorage({
+    base: "https://db.invalid", key: "sb_secret_test", wait: async () => {},
+    fetchImpl: async () => new Response(null, { status: 503 }),
+  });
+  await assert.rejects(dead.loadSummary(), /history read HTTP 503/);
 });
 
 test("grading isolates formats, skips void or ambiguous matches and counts the earliest offer once", () => {

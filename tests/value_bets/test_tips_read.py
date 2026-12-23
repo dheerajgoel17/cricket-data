@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from value_bets import tips_read
+from value_bets import tips_parse, tips_read
 from value_bets.tips_read import ACTIONABLE, rules_intent, verdict
 
 GOLDEN = json.loads((Path(__file__).parent / "golden_tips.json").read_text(encoding="utf-8"))
@@ -97,23 +97,95 @@ def test_an_entry_is_clear_only_when_its_plays_check_out_against_the_post():
     assert tips_read.clear({**entry, "plays": [play]}, "chatter", "Loss\n\nBAN 66 Yes")  # the rules missed the play: the model's checked plays stand
 
 
-def test_readers_follow_the_keys_that_are_set(monkeypatch):
-    for k in ("OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
+def test_readers_put_deploy_first_and_cloudflare_second(monkeypatch):
+    for k in ("DEPLOY_API_KEY", "TIPS_CLOUDFLARE_API_BASE", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "TIPS_AI_READERS"):
         monkeypatch.delenv(k, raising=False)
     assert tips_read.readers() == []
-    monkeypatch.setenv("GROQ_API_KEY", "g")
-    monkeypatch.setenv("GEMINI_API_KEY", "m")
-    assert [r["name"] for r in tips_read.readers()] == ["groq", "gemini"]
+    monkeypatch.setenv("DEPLOY_API_KEY", "d")
+    assert [r["name"] for r in tips_read.readers()] == ["deploy"]
+    assert tips_read.readers()[0]["model"] == tips_read.DEPLOY_MODEL
     monkeypatch.setenv("TIPS_CLOUDFLARE_API_BASE", "https://example.invalid/client/v4")
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "acct")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
-    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini"]
-    monkeypatch.setenv("OPENROUTER_API_KEY", "o")
-    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "groq", "gemini", "openrouter"]  # the last resort goes last
-    monkeypatch.setenv("TIPS_AI_READERS", "gemini,cloudflare")
-    assert [r["name"] for r in tips_read.readers()] == ["gemini", "cloudflare"]
+    assert [r["name"] for r in tips_read.readers()] == ["deploy", "cloudflare"]
+    monkeypatch.setenv("TIPS_AI_READERS", "cloudflare,deploy")
+    assert [r["name"] for r in tips_read.readers()] == ["cloudflare", "deploy"]
     monkeypatch.setenv("TIPS_AI_READ", "1")
     assert tips_read.enabled()
+
+
+def test_the_deploy_reader_gets_the_picture_as_an_image_part(monkeypatch, tmp_path):
+    import io
+
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "deploy", "endpoint": "https://d.invalid/v1", "token": "t", "model": "m"}
+    photo = {"inline_data": {"mime_type": "image/jpeg", "data": "QUJD"}}
+    tips_read._ask(reader, "post", [], [], photo)
+    content = seen["body"]["messages"][1]["content"]
+    assert content[0] == {"type": "text", "text": content[0]["text"]}
+    assert content[1]["type"] == "image_url" and content[1]["image_url"]["url"] == "data:image/jpeg;base64,QUJD"
+
+
+def test_read_uses_telegram_image_bytes_when_given(monkeypatch):
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}])
+    tips_read._STATE.update({"history": {}, "entries": {}})
+    seen = {}
+    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="", thread="", hint="": seen.update(photo=photo, img=img, thread=thread, hint=hint) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
+    photo = {"inline_data": {"mime_type": "image/png", "data": "QUJD"}}
+    tips_read.read("Back this", "t", photo_data=photo)
+    assert seen["photo"] == photo
+
+
+def test_the_deploy_reader_gets_a_json_object_reply_with_reasoning_off(monkeypatch, tmp_path):
+    import io
+
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "deploy", "endpoint": "https://d.invalid/v1", "token": "t", "model": tips_read.DEPLOY_MODEL}
+    got = tips_read._ask(reader, "post", [], [], None)
+    assert got and got["intent"] == "chatter"
+    assert seen["body"]["reasoning_effort"] == "none" and seen["body"]["response_format"] == {"type": "json_object"}
+
+
+def test_a_line_text_that_also_names_the_overs_uses_the_line_number():
+    text = "Delhi 20 Over Runs 218 Yes #SMAT"
+    play = {"market": "team_total_runs", "subject": "Delhi", "stat": "", "side_word": "yes", "line_text": "20 Over Runs 218",
+            "price_text": "", "action": "back", "number": "", "quote": "Delhi 20 Over Runs 218 Yes"}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_runs", "Delhi", "over", 217.5)
+
+
+def test_an_over_prefixed_line_text_still_reads_the_number(monkeypatch):
+    text = "Bangladesh Over 233.5 @ Evens 🏏"
+    play = {"market": "team_total_runs", "subject": "Bangladesh", "stat": "", "side_word": "over", "line_text": "Over 233.5",
+            "price_text": "Evens", "action": "back", "number": "", "quote": "Bangladesh Over 233.5 @ Evens"}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["market"], pick["side"], pick["line"]) == ("team_total_runs", "over", 233.5)
 
 
 def test_an_accepted_exit_removes_its_entry_from_the_open_list(monkeypatch):
@@ -159,7 +231,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
     monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}, {"name": "b"}])
     tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "seeded": set()})
     seen = {}
-    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="": seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
+    monkeypatch.setattr(tips_read, "read", lambda text, key, photo="", fixtures=None, rules="", img="", thread="", hint="", photo_data=None: seen.update(history=list(tips_read._STATE["history"][key]), entries=list(tips_read._STATE["entries"][key])) or (None, None))
     loads = []
 
     def context(key):
@@ -174,7 +246,7 @@ def test_the_models_start_from_what_the_tipster_posted_in_the_last_day(monkeypat
 
 def _reader_call(monkeypatch, tmp_path, behaviour):
     monkeypatch.setattr(tips_read, "BREAKER_FILE", tmp_path / "breaker.json")
-    monkeypatch.setattr(tips_read, "GAPS", {"cloudflare": 0, "groq": 0, "gemini": 0})
+    monkeypatch.setattr(tips_read, "GAPS", {"cloudflare": 0, "deploy": 0})
     monkeypatch.setattr(tips_read.time, "sleep", lambda s: None)
     tips_read._STATE.update({"calls": 0, "errors": 0, "spent": 0.0, "skipped": 0, "tripped": [], "last": {}, "eval": False})
     calls = []
@@ -197,7 +269,7 @@ def test_a_provider_that_says_limit_reached_is_rested_not_retried_on_every_post(
     assert len(calls) == 1 and tips_read._STATE["tripped"] == ["cloudflare"]  # one call, no retry waits
     assert tips_read._ask(reader, "post 2", [], [], None) is None
     assert len(calls) == 1 and tips_read._STATE["skipped"] == 1  # rested: not asked again
-    assert tips_read._breaker_open("cloudflare") and not tips_read._breaker_open("groq")
+    assert tips_read._breaker_open("cloudflare") and not tips_read._breaker_open("deploy")
 
 
 def test_a_busy_moment_gets_one_retry_and_a_good_answer_resets_nothing_else(monkeypatch, tmp_path):
@@ -219,7 +291,7 @@ def test_a_busy_moment_gets_one_retry_and_a_good_answer_resets_nothing_else(monk
             return False
 
     calls = _reader_call(monkeypatch, tmp_path, lambda req: (Ctx(flaky(req).read())))
-    reader = {"name": "groq", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
+    reader = {"name": "deploy", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
     got = tips_read._ask(reader, "Some batting", [], [], None)
     assert got and got["intent"] == "chatter" and len(calls) == 2 and not tips_read._STATE["tripped"]
 
@@ -227,7 +299,7 @@ def test_a_busy_moment_gets_one_retry_and_a_good_answer_resets_nothing_else(monk
 def test_past_the_time_budget_the_models_are_skipped_and_the_rules_decide(monkeypatch, tmp_path):
     calls = _reader_call(monkeypatch, tmp_path, lambda req: (_ for _ in ()).throw(AssertionError("must not be called")))
     tips_read._STATE["spent"] = tips_read.BUDGET_SECONDS + 1
-    reader = {"name": "groq", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
+    reader = {"name": "deploy", "endpoint": "https://g.invalid/v1", "token": "t", "model": "m"}
     assert tips_read._ask(reader, "post", [], [], None) is None and calls == []
 
 
@@ -275,6 +347,24 @@ def test_a_models_plays_become_picks_only_with_words_and_numbers_from_the_post()
     assert (exchange["side"], exchange["line"], exchange["odds"], exchange["units"]) == ("over", 207.5, 2.0, 0.5)
     fow = tips_read.play_pick({"market": "fall_of_wicket", "subject": "Adelaide", "stat": "", "side_word": "Over", "line_text": "119.5", "price_text": "1.90", "action": "back", "number": "4", "quote": ""}, "Adelaide Fall Of 1st 4 Wickets Over 119.5 @ 1.90")
     assert fow["market"] == "fow_4" and fow["line"] == 119.5
+
+
+def test_a_session_play_keeps_the_bat_first_condition_from_the_post():
+    text = "MIE 10 Over Runs\n\n78 Not 🔻\n\n#ILT20\n\nValid only if MI E Bats First"
+    play = {"market": "session_runs", "subject": "MIE", "stat": "", "side_word": "Not", "line_text": "78", "price_text": "", "action": "back", "number": "10", "quote": ""}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["market"], pick["side"], pick["line"]) == ("overs_10_bf", "under", 77.5)
+    assert tips_read.same_bets([tips_parse.parse_tip_text(text)], [pick])
+    assert tips_read.play_pick(play, text.replace("Valid only if MI E Bats First", ""))["market"] == "overs_10"
+
+
+def test_a_team_total_play_keeps_the_bat_first_condition_and_the_parser_innings_scope():
+    text = "IND W 50 Over Runs\n\n282 Not 🔻\n\nValid only if IND W Bats First"
+    play = {"market": "team_total_runs", "subject": "IND W", "stat": "runs", "side_word": "Not", "line_text": "282",
+            "price_text": "", "action": "back", "number": "", "quote": ""}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["market"], pick["side"], pick["line"]) == ("team_total_runs_bf", "under", 281.5)
+    assert tips_read.play_pick(play, text.replace("Valid only if IND W Bats First", ""))["market"] == "team_total_runs"
 
 
 def test_two_readers_must_find_the_same_plays_and_one_reader_stands_alone_when_the_other_is_resting():
@@ -339,28 +429,28 @@ def test_a_whole_match_line_the_parser_missed_is_read_from_the_models_plays_with
 
 
 def test_the_poll_log_line_says_which_readers_answered_and_what_fell_back(monkeypatch):
-    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "cloudflare"}, {"name": "groq"}])
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "cloudflare"}, {"name": "deploy"}])
     saved = dict(tips_read._STATE)
     try:
         tips_read._STATE.update({"calls": 0, "errors": 0, "skipped": 0, "unverified": 0, "answered": {}, "held": [], "solo": 0, "plays_used": 0})
         assert tips_read.status_line() == ""  # nothing read: no line
-        tips_read._STATE.update({"calls": 2, "errors": 1, "answered": {"groq": 2}, "solo": 2, "last_error": "cloudflare: HTTPError 429"})
+        tips_read._STATE.update({"calls": 2, "errors": 1, "answered": {"deploy": 2}, "solo": 2, "last_error": "cloudflare: HTTPError 429"})
         line = tips_read.status_line()
-        assert line.startswith("AI READER answered[cloudflare=0 groq=2]") and "one_reader=2" in line and "last_error=cloudflare: HTTPError 429" in line
+        assert line.startswith("AI READER answered[cloudflare=0 deploy=2]") and "one_reader=2" in line and "last_error=cloudflare: HTTPError 429" in line
     finally:
         tips_read._STATE.clear()
         tips_read._STATE.update(saved)
 
 
-def test_the_image_goes_to_the_models_as_ocr_text_not_as_a_picture(monkeypatch):
+def test_the_image_and_its_ocr_text_are_both_given_to_the_reader(monkeypatch):
     shared = [{"name": "a"}]
     monkeypatch.setattr(tips_read, "readers", lambda: shared)
     tips_read._STATE.update({"history": {}, "entries": {}})
     seen = {}
     monkeypatch.setattr(tips_read, "_photo", lambda url: {"inline_data": {}})
-    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
+    monkeypatch.setattr(tips_read, "_ask", lambda reader, text, history, entries, photo, fixtures=None, img="", thread="", hint="": seen.update(photo=photo, img=img) or {"intent": "chatter", "closes": None, "plays": [], "note": ""})
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "12:41 5G Over 243.5 1.90")
-    assert seen == {"photo": None, "img": "12:41 5G Over 243.5 1.90"}  # text stands in for the picture
+    assert seen == {"photo": {"inline_data": {}}, "img": "12:41 5G Over 243.5 1.90"}  # OCR text and the picture both go
     tips_read.read("Back this", "t", "https://x.invalid/p.png", None, "chatter", "")
     assert seen["photo"] == {"inline_data": {}}  # OCR found nothing: the picture still goes to a reader that can see it
 
@@ -381,12 +471,71 @@ def test_the_prompt_explains_the_image_text():
     assert "IMG:" in tips_read.PROMPT
 
 
+def test_the_prompt_reads_a_tick_after_an_exchange_selection_as_a_pick_marker():
+    assert "tick after an exchange selection is a pick marker" in tips_read.PROMPT
+    assert "SA W 10 Over Runs #Pick1 58 Yes" in tips_read.PROMPT
+
+
+def test_the_reader_prompt_carries_the_reply_or_quote_context(monkeypatch, tmp_path):
+    import io
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "cloudflare", "endpoint": "https://cf.invalid/v1", "token": "t", "model": "m"}
+    tips_read._ask(reader, "POST TEXT", [], [], None, thread="Quoted post: NZ Backed @ 4.3")
+    prompt = seen["body"]["messages"][1]["content"]
+    assert "REPLY / QUOTE CONTEXT" in prompt and "Quoted post: NZ Backed @ 4.3" in prompt
+
+
+def test_vet_passes_the_thread_context_to_the_reader(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}])
+    seen = {}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: seen.update(k) or (None, None))
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "seeded": set()})
+    tips_read.vet([], "some post", "t", "x:1", thread="Reply parent: old pick")
+    assert seen.get("thread") == "Reply parent: old pick"
+
+
+
 def test_a_performance_line_is_points_even_when_the_model_says_runs():
     text = "Holder player performance 30 yes"
     play = {"market": "player_stat", "subject": "Holder", "stat": "runs", "side_word": "yes", "line_text": "30", "quote": text}
     pick = tips_read.play_pick(play, text)
     assert pick["stat"] == "points" and pick["line"] == 29.5
     assert tips_read.play_pick(play, "Holder runs 30 yes")["stat"] == "runs"  # a plain runs line stays runs
+
+def test_ppp_is_player_performance_points_even_when_the_model_says_runs():
+    text = "M Kapp over 100.5 PPP"
+    play = {"market": "player_stat", "subject": "M Kapp", "stat": "runs", "side_word": "over", "line_text": "100.5", "quote": text}
+    pick = tips_read.play_pick(play, text)
+    assert pick["stat"] == "points" and pick["line"] == 100.5
+    assert "PPP" in tips_read.PROMPT and "whole-match" in tips_read.PROMPT
+
+
+def test_a_model_play_accepts_plural_unders_and_the_split_unit():
+    text = "AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook. Can't see them getting near this total #AUSWvsSLW"
+    play = {"market": "team_total_runs", "subject": "AUS women", "stat": "runs", "side_word": "unders", "line_text": "340.5",
+            "price_text": "1.87", "action": "back", "number": "", "quote": "AUS women 340.5 UNDERS @ 1.87"}
+    pick = tips_read.play_pick(play, text)
+    assert pick and (pick["market"], pick["team"], pick["side"], pick["line"], pick["units"]) == ("team_total_runs", "AUS women", "under", 340.5, 1.0)
+    assert tips_read.play_pick({**play, "side_word": "under"}, text)["line"] == 340.5  # the model normalises UNDERS to under
+    text2 = "AUS W Total Fours\n\n36 Yes\n\nAUS W 50 Over Runs\n\n336 Not\n\n5 Units evenly for both"
+    play2 = {"market": "team_total_runs", "subject": "AUS W", "stat": "runs", "side_word": "not", "line_text": "336",
+             "price_text": "", "action": "back", "number": "", "quote": "AUS W 50 Over Runs\n\n336 Not"}
+    assert tips_read.play_pick(play2, text2)["units"] == 2.5
+
 
 def test_ai_cannot_rename_a_fully_named_team_when_its_fixture_is_missing(monkeypatch):
     monkeypatch.setattr(tips_read, "enabled", lambda: True)
@@ -444,22 +593,24 @@ def test_gate_counts_a_bet_only_when_the_parser_and_the_readers_read_the_same_on
     assert [r["pick"].get("kind") for r in rows] == ["fancy"] and tips_read.usage()["untracked"] == []
 
 
-def test_gate_keeps_a_post_as_text_when_the_parser_and_the_readers_read_different_bets(monkeypatch):
+def test_llm_primary_uses_the_readers_play_when_the_parser_read_a_different_bet(monkeypatch):
     post = "ADKR 6 Over Runs\n46 Yes"
     play = {"market": "session_runs", "subject": "ADKR", "side_word": "Yes", "line_text": "46", "number": "6", "action": "back", "quote": "46 Yes"}
     _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""})
     parser = [{"id": "tg:c:9", "text": post, "pick": {"intent": "tip", "kind": "fancy", "team": "ADKR", "market": "overs_6", "side": "under", "line": 45.5}}]
     rows = tips_read.vet(parser, post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY)
-    assert rows == _TEXT_ONLY("the parser and the readers read different bets")
-    assert tips_read.usage()["untracked"] == [{"id": "tg:c:9", "why": "the parser and the readers read different bets", "parser": 1, "models": 1}]
+    assert [r["pick"]["side"] for r in rows] == ["over"]  # the validated reader play, not the parser's different side
+    assert tips_read.usage()["untracked"] == [] and tips_read.usage()["plays_used"] == 1
 
 
-def test_gate_keeps_a_bet_only_the_readers_found_as_text(monkeypatch):
-    """The Dec 14 Phil Salt case without an open line to repeat: the rules read chatter, the readers built a player bet. It is not graded."""
+def test_llm_primary_uses_a_play_only_the_readers_found(monkeypatch):
+    """The readers built a player bet the rules did not see: the validated play counts now that the LLM is the primary reader."""
     note = "Phil Salt getting out made it as great value pick go for 46 Yes"
     play = {"market": "player_stat", "subject": "Phil Salt", "stat": "runs", "side_word": "Yes", "line_text": "46", "action": "back", "quote": "go for 46 Yes"}
     _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [play], "note": ""})
-    assert tips_read.vet([], note, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the parser found no bet the readers read")
+    rows = tips_read.vet([], note, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY)
+    assert [(r["pick"]["kind"], r["pick"]["player_name"], r["pick"]["line"]) for r in rows] == [("prop", "Phil Salt", 45.5)]
+    assert tips_read.usage()["untracked"] == [] and tips_read.usage()["plays_used"] == 1
 
 
 def test_gate_holds_a_parser_bet_when_no_reader_answers(monkeypatch):
@@ -484,3 +635,50 @@ def test_gate_counts_a_side_backed_when_the_readers_name_that_side_instead_of_a_
     assert tips_read.vet([dict(r, pick=dict(r["pick"])) for r in parser], post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the readers found no bet the parser read")
     _gate_setup(monkeypatch, {"intent": "entry", "closes": None, "side": "", "plays": [], "note": ""})  # no side, no play: still text
     assert tips_read.vet([dict(r, pick=dict(r["pick"])) for r in parser], post, "tc", "tg:c:9", rebuild=_REBUILT, untracked=_TEXT_ONLY) == _TEXT_ONLY("the readers found no bet the parser read")
+
+
+def test_the_reader_prompt_carries_the_parser_reading_as_a_hint(monkeypatch, tmp_path):
+    import io
+
+    seen = {}
+
+    class Ctx(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def answer(req):
+        seen["body"] = json.loads(req.data or b"{}")
+        return Ctx(json.dumps({"choices": [{"message": {"content": json.dumps({"intent": "chatter", "closes": None, "side": "", "plays": [], "note": ""})}}]}).encode())
+
+    _reader_call(monkeypatch, tmp_path, answer)
+    reader = {"name": "deploy", "endpoint": "https://d.invalid/v1", "token": "t", "model": "m"}
+    hint = tips_read.parser_hint([{"pick": {"kind": "fancy", "market": "overs_10_bf", "team": "MIE", "side": "under", "line": 77.5}}], "entry")
+    tips_read._ask(reader, "POST TEXT", [], [], None, hint=hint)
+    prompt = seen["body"]["messages"][1]["content"]
+    assert "PARSER HINT" in prompt and '"market": "overs_10_bf"' in prompt and '"intent": "entry"' in prompt
+
+
+def test_vet_passes_the_parser_reading_to_the_reader(monkeypatch):
+    monkeypatch.setenv("TIPS_AI_READ", "1")
+    monkeypatch.setattr(tips_read, "readers", lambda: [{"name": "a"}])
+    seen = {}
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: seen.update(k) or (None, None))
+    tips_read._STATE.update({"history": {}, "entries": {}, "held": [], "unverified": 0, "seeded": set()})
+    rows = [{"id": "x:1", "pick": {"intent": "tip", "kind": "fancy", "team": "MIE", "market": "overs_10_bf", "side": "under", "line": 77.5}}]
+    tips_read.vet(rows, "some post", "t", "x:1")
+    assert "overs_10_bf" in seen.get("hint", "") and "entry" in seen.get("hint", "")
+
+
+
+def test_validator_holds_an_ambiguous_stake_play_instead_of_guessing(monkeypatch):
+    post = "BANGLADESH Over 233.5 @ Evens\n\nIf u bet 0.8 unit on Ben stokes So invest shai hope on 0.4 or 0.3 unit"
+    reading = {"intent": "entry", "closes": None, "side": "", "plays": [RAHUL_PLAYS[0]], "note": ""}
+    _gate_setup(monkeypatch, reading)
+    rows = [{"id": "tg:c:1", "pick": {"kind": "fancy", "market": "team_total_runs", "team": "Bangladesh", "side": "over",
+                                      "line": 233.5, "action": "back", "units": 1, "intent": "tip"}}]
+    out = tips_read.vet(rows, post, "t", "tg:c:1", rebuild=_REBUILT, untracked=_TEXT_ONLY)
+    assert out == []
+    assert any(h["why"].startswith("validator:") and "ambiguous stake: 0.4 or 0.3 units" in h["why"] for h in tips_read._STATE["held"])

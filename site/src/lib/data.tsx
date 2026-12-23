@@ -69,11 +69,12 @@ async function boot(isHome: boolean) {
 const retryable = (e: unknown) => /HTTP 403|empty|Unexpected token/.test(String((e as Error)?.message || e));
 
 /** Loads the generated data files once (matches, players index, photos map, identity table) and shares the engine objects with every page. */
-export function DataProvider({ children, eagerHistory = false }: { children: ReactNode; eagerHistory?: boolean }) {
+export function DataProvider({ children, eagerHistory = false, bypass = false }: { children: ReactNode; eagerHistory?: boolean; bypass?: boolean }) {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   useEffect(() => {
+    if (bypass) return;
     let live = true;
     setError(null);
     setData(null);
@@ -98,7 +99,7 @@ export function DataProvider({ children, eagerHistory = false }: { children: Rea
       } catch (e) { if (live) setError((e as Error).message); }
     })();
     return () => { live = false; };
-  }, [tick, eagerHistory]);
+  }, [tick, eagerHistory, bypass]);
   const store = data?.store;
   const loadHistory = useCallback(async () => {
     if (!store) return;
@@ -108,6 +109,7 @@ export function DataProvider({ children, eagerHistory = false }: { children: Rea
   useEffect(() => {
     if (eagerHistory) void loadHistory().catch((e: Error) => setError(e.message));
   }, [eagerHistory, loadHistory]);
+  if (bypass) return <>{children}</>;
   if (error) {
     const local = typeof location !== "undefined" && /localhost|127\.0\.0\.1/.test(location.hostname);
     return (

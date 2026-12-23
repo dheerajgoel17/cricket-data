@@ -106,7 +106,20 @@ export function DismissalMix({ profile, caption }: { profile: { n: number; bucke
     );
   }
   const total = slices.reduce((t: number, s: { n: number }) => t + s.n, 0);
-  if (slices.length >= 3) return <OutcomeDonut slices={slices} center={String(total)} caption={caption} />;
+  if (slices.length >= 3) return (
+    <View style={styles.mix}>
+      <OutcomeDonut slices={slices} center={String(total)} caption={caption} />
+      <View style={styles.mixKey}>
+        {slices.map((s: Slice) => (
+          <View key={s.key} style={styles.kindRow}>
+            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: s.color }} />
+            <Text style={[styles.kindKey, { flex: 1 }]} numberOfLines={1}>{s.key}</Text>
+            <Text style={styles.kindN}>{s.n}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
+  );
   return <KindBars slices={slices} caption={caption} />;
 }
 
@@ -260,6 +273,8 @@ function HatchStub({ i, active }: { i: number; active: SharedValue<number> }) {
 
 const styles = StyleSheet.create({
   gauge: { alignItems: "center", gap: space.hair },
+  mix: { flexDirection: "row", alignItems: "center", gap: space.section },
+  mixKey: { flex: 1, gap: space.hair },
   caption: { ...type.caption, color: color["muted-foreground"] },
   kindTrack: { flexDirection: "row", height: 8, width: "100%", minWidth: 120, overflow: "hidden", borderRadius: 99, backgroundColor: color.border },
   kindRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug, width: "100%", minWidth: 120 },

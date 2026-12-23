@@ -14,7 +14,8 @@ import { TAB_NAV } from "./nav";
 initialize({ mode: "ios" });
 for (const define of [defineLabel, defineTabBar, defineTabButton, defineIcon]) define();
 
-const ICON: Record<string, [string, string]> = {
+/** Outline and filled icon of each section; the desktop sidebar uses the same ones. */
+export const TAB_ICON: Record<string, [string, string]> = {
   "/": [calendarOutline, calendar], "/props": [statsChartOutline, statsChart], "/fancy": [diceOutline, dice], "/tips": [bulbOutline, bulb], "/leagues": [trophyOutline, trophy],
 };
 
@@ -90,7 +91,7 @@ export function IosTabBar() {
             event.stopPropagation();
           }}>
           {TAB_NAV.map(({ to, label }) => {
-            const on = to === current, [outline, filled] = ICON[to] ?? ICON["/"];
+            const on = to === current, [outline, filled] = TAB_ICON[to] ?? TAB_ICON["/"];
             return (
               <ion-tab-button key={to} tab={to} selected={on} aria-current={on ? "page" : undefined} onClick={() => open(to)}>
                 <ion-icon icon={on ? filled : outline} aria-hidden="true" />
@@ -103,7 +104,7 @@ export function IosTabBar() {
       {active && (
         <button type="button" className="phone-tab-dock-compact" inert={!compact}
           aria-label={`Show navigation tabs, current section ${active.label}`} onClick={() => setCollapsed(false)}>
-          <ion-icon icon={(ICON[active.to] ?? ICON["/"])[1]} aria-hidden="true" />
+          <ion-icon icon={(TAB_ICON[active.to] ?? TAB_ICON["/"])[1]} aria-hidden="true" />
         </button>
       )}
     </div>

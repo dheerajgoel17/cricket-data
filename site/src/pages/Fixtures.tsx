@@ -35,6 +35,7 @@ import { Field, NativeSelect, useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { GridFilterBar } from "@/components/app/grid-filters";
 import { HotProps } from "@/components/app/hot-props";
+import { SponsorBanner, SponsorFeed } from "@/components/app/sponsor-banner";
 import { MatchFancy } from "@/components/app/match-fancy";
 import { TrendCards } from "@/components/app/grid";
 import { OddEven } from "@/pages/OddEven";
@@ -193,7 +194,7 @@ export function FixturePage() {
   if (isLoading && !fx) return <div className="flex flex-col gap-stack"><MatchHeaderSkeleton /><RowsSkeleton /></div>;
   if (!fx) return (
     <div className="flex flex-col items-stretch gap-snug pt-snug">
-      <EmptyState titleAs="h1" title="Fixture gone" body="That match is no longer in the schedule." />
+      <EmptyState titleAs="h1" art="match" title="Fixture gone" body="That match is no longer in the schedule." />
       <Button asChild variant="secondary" className="w-fit rounded-full"><Link to="/">Back to fixtures</Link></Button>
     </div>
   );
@@ -210,7 +211,7 @@ export function FixturePage() {
           <ChevronLeftIcon className="size-5" />
         </button>
         <PageTitle sub={match?.session || liveBlurb(match) || undefined}>Scorecard</PageTitle>
-        {hasCard(match) ? <ScorecardBody match={match} teams={known} limitBalls={INNINGS_BALLS[fx.fmt || ""]} /> : <EmptyState title="No scorecard yet" body="There is no card for this match from our source yet. It shows here once play has started." />}
+        {hasCard(match) ? <ScorecardBody match={match} teams={known} limitBalls={INNINGS_BALLS[fx.fmt || ""]} /> : <EmptyState art="match" title="No scorecard yet" body="There is no card for this match from our source yet. It shows here once play has started." />}
       </div>
     );
   }
@@ -240,7 +241,7 @@ export function FixturePage() {
           {tab === "innings" && <FixtureInningsCharts fx={fx} />}
           {tab === "ground" && (
             <>
-              <FixtureWinProb fx={fx} />
+              {Date.parse(fx.start) > Date.now() ? null : <FixtureWinProb fx={fx} />}
               <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />
             </>
           )}
@@ -248,6 +249,8 @@ export function FixturePage() {
           {tab === "oddeven" && <OddEven embedded fx={fx} q={q} setQ={setQ} />}
           {tab === "fancy" && <MatchFancy fx={fx} teams={known} fmt={fmt} q={q} setQ={setQ} doc={doc} mode="list" />}
           {tab === "fancy" && <SavedInplay doc={saved} sides={[fx.a, fx.b]} book={doc} />}
+          {tab === "fancy" && <SponsorBanner slot="match_fancy" />}
+          {tab !== "props" && <SponsorFeed chart slot="match_page" className="pt-snug" />}
               </motion.div>
             </AnimatePresence>
           </AnimatedHeight>
@@ -282,7 +285,7 @@ export function TrendsPage() {
         </div>
         <GridFilterBar {...{ stat, line, setQ }} games={n} hit={q.hit || "0.6"} items={STAT_OPTIONS} />
       </>}
-      {!sel ? <EmptyState title="No fixtures to trend" body="No upcoming matches with known teams right now." /> : (
+      {!sel ? <EmptyState art="match" title="No fixtures to trend" body="No upcoming matches with known teams right now." /> : (
         <div className="flex flex-col gap-snug"><h2 className="text-body font-label">{sel.a} v {sel.b}</h2>
           {grids.data ? <TrendCards grids={grids.data} line={line} minHit={Number(q.hit || 0.6)} stat={stat} /> : <ListSkeleton rows={4} />}
           <Muted>Players whose last {n} {fmt} games for their team cleared {(STATS as any)[stat].label.toLowerCase()} over {line}. Games he did not feature in are excluded.</Muted></div>)}

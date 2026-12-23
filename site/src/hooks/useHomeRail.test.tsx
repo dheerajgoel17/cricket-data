@@ -58,15 +58,48 @@ describe("keepFinished", () => {
 });
 
 describe("useHomeRail", () => {
-  it("hides a schedule-only live from Home while keeping other fixtures", async () => {
+  it("shows a schedule-only live from Home too, whatever the old home-strip flag said", async () => {
     const { result } = run();
     feeds.fixtures.resolve(SCHEDULE); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
     const body: any = liveBody(["Namibia", "Oman", 1, "live"], ["Pakistan", "Sri Lanka", 2, "live"]);
     body.matches[0].homeLive = false;
     feeds.live.resolve(body);
     await flush();
-    expect(names({ current: result.current.rail })).toEqual(["Pakistan v Sri Lanka", "India v Australia"]);
+    expect(names({ current: result.current.rail })).toEqual(["Pakistan v Sri Lanka", "Namibia v Oman", "India v Australia"]);
     expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
+  });
+
+  it("keeps a live match with no score yet off Home while it stays in the fixture/search data", async () => {
+    const { result } = run();
+    feeds.fixtures.resolve(SCHEDULE); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
+    const body: any = liveBody(["Namibia", "Oman", 1, "live"]);
+    body.matches[0].teams = body.matches[0].teams.map((t: any) => ({ ...t, display: "", runs: null, wkts: null }));
+    feeds.live.resolve(body);
+    await flush();
+    expect(names({ current: result.current.rail })).not.toContain("Namibia v Oman");
+    expect(result.current.priced.fixtures.some((f: any) => f.a === "Namibia")).toBe(true);
+  });
+
+  it("shows a toss-complete match under In play before the first ball", async () => {
+    const { result } = run();
+    feeds.fixtures.resolve(SCHEDULE); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
+    const body: any = liveBody(["Namibia", "Oman", 1, "live"]);
+    body.matches[0].teams = body.matches[0].teams.map((t: any) => ({ ...t, display: "", runs: null, wkts: null }));
+    body.matches[0].summary = "Namibia opt to Bowl";
+    feeds.live.resolve(body);
+    await flush();
+    expect(names({ current: result.current.rail })[0]).toBe("Namibia v Oman");
+  });
+
+  it("keeps a live Test at stumps on Home, whatever the old home-strip flag said", async () => {
+    const { result } = run();
+    const test = fx("Australia", "New Zealand", -1, { fmt: "Test", id: "ausnz" });
+    feeds.fixtures.resolve([...SCHEDULE, test]); feeds.lines.resolve(BOOK); feeds.rail.resolve(null);
+    const body: any = liveBody(["Australia", "New Zealand", -1, "live"]);
+    body.matches[0] = { ...body.matches[0], fmt: "Test", session: "Stumps", homeLive: false };
+    feeds.live.resolve(body);
+    await flush();
+    expect(names({ current: result.current.rail })).toContain("Australia v New Zealand");
   });
 
   it("shows nothing while the bookmaker lines are out, rather than the whole unpriced schedule", async () => {

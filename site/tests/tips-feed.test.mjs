@@ -229,3 +229,71 @@ test("Match Adda cards expose attribution and structured legs without original p
     global.fetch = original;
   }
 });
+
+test("record mode returns the window's settled and open tips without the posts' words", async () => {
+  const tip = { id: "r1", kind: "prop", side: "over", line: 24.5, status: "won", pnl_u: 1, odds: 2, tipster_key: "a", posted_at: "2026-12-15T10:00:00Z", text: "Kohli over 24.5 runs @ 2.00" };
+  const open = { ...tip, id: "r2", status: "open", pnl_u: null };
+  const original = global.fetch, urls = [];
+  global.fetch = async (url) => {
+    urls.push(String(url));
+    const u = String(url);
+    return { ok: true, json: async () => (u.includes("status=in.(won,lost,push,void)") && u.includes("&limit=1000") ? [tip] : u.includes("status=eq.open") ? [open] : u.includes("order=posted_at.asc&limit=1") ? [{ posted_at: "2026-11-01T00:00:00Z" }] : []) };
+  };
+  try {
+    const feed = await loadTips({ record: "1", from: "2026-12-14T00:00:00Z", to: "2026-12-21T00:00:00Z" }, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.record.map((t) => t.id), ["r1"]);
+    assert.deepEqual(feed.open.map((t) => t.id), ["r2"]);
+    assert.equal(feed.first, "2026-11-01T00:00:00Z");
+    assert.equal("text" in feed.record[0], false);
+    assert.match(feed.record[0].note, /Kohli over 24\.5 runs/);
+    assert.ok(urls.every((u) => !u.includes("record=")));
+    assert.equal((await loadTips({ record: "1" }, { base: "https://example.invalid", key: "k" })).error, "record needs from and to");
+  } finally {
+    global.fetch = original;
+  }
+});
+
+test("record mode never exposes a private tipster's post as a note", async () => {
+  const tip = { id: "private", kind: "prop", side: "over", line: 24.5, player_name: "Batter", stat: "runs",
+    status: "won", pnl_u: 1, odds: 2, tipster_key: "match_adda_plays", posted_at: "2026-12-15T10:00:00Z", text: "Batter over 24.5 runs. Private reasoning behind this pick" };
+  const original = global.fetch;
+  global.fetch = async (url) => ({ ok: true, json: async () => String(url).includes("status=in.(won,lost,push,void)") ? [tip] : [] });
+  try {
+    const feed = await loadTips({ record: "1", from: "2026-12-14T00:00:00Z", to: "2026-12-21T00:00:00Z" }, { base: "https://example.invalid", key: "k" });
+    assert.equal(feed.record.length, 1);
+    assert.equal("note" in feed.record[0], false);
+    assert.doesNotMatch(JSON.stringify(feed), /Private reasoning/);
+  } finally {
+    global.fetch = original;
+  }
+});
+
+test("the report feed asks for created_at and keeps the corrected sheet row over its stale copy", async () => {
+  const base = { tipster_key: "edgegod", kind: "prop", market: "", team: "", player_name: "Mark Chapman", stat: "points",
+    match_key: "Sydney Thunder vs Adelaide Strikers", side: "over", line: 25.5, inn: 0, action: "back", status: "won", result_value: 59,
+    posted_at: "2026-12-16T12:00:00Z", settled_at: "2026-12-16T14:00:00Z" };
+  const stale = { ...base, id: "old", source: "sheet", odds: 2, units: 1, pnl_u: 1, text: "SYT vs ADS\nMark Chapman 26 yes @ 2 · 1u",
+    created_at: "2026-12-16T05:00:20.444081+00:00" };
+  const corrected = { ...stale, id: "new", odds: 1.83, pnl_u: 0.83, text: "SYT vs ADS\nMark Chapman 26 yes @ 1.83 · 1u",
+    created_at: "2026-12-16T09:57:21.413025+00:00" };
+  const original = global.fetch, urls = [];
+  global.fetch = async (url) => {
+    const u = String(url); urls.push(u);
+    if (u.includes("/tipsters?")) return { ok: true, json: async () => [] };
+    if (u.includes("select=posted_at")) return { ok: true, json: async () => [{ posted_at: stale.posted_at }] };
+    if (u.includes("status=eq.open")) return { ok: true, json: async () => [] };
+    // emulate Supabase returning only the selected columns
+    const select = new URL(u).searchParams.get("select") || "*";
+    const keys = select === "*" ? null : select.split(",");
+    const rows = [stale, corrected].map((row) => keys ? Object.fromEntries(keys.filter((k) => k in row).map((k) => [k, row[k]])) : row);
+    return { ok: true, json: async () => rows };
+  };
+  try {
+    const feed = await loadTips({ record: "1", from: "2026-12-16T00:00:00Z", to: "2026-12-17T00:00:00Z" },
+      { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.record.map((row) => [row.id, row.odds, row.pnl_u]), [["new", 1.83, 0.83]]);
+    assert.ok(urls.some((u) => u.includes("created_at") && u.includes("status=in.(won,lost,push,void)")));
+  } finally {
+    global.fetch = original;
+  }
+});

@@ -38,9 +38,9 @@ const routes = new Map([
 // Read routes that answer per query. Each visitor's request used to reach the database (their `s-maxage` does nothing for a Worker's own response), so one answer
 // per query is now kept at this edge, never longer than the clients' own poll: the seconds it is kept, and the only query names that make a different answer.
 const QUERY_CACHE = new Map([
-  ["/api/tips", { seconds: 30, params: ["from", "limit", "source", "status", "tipster", "to"] }], // polled every 60 s
+  ["/api/tips", { seconds: 30, params: ["from", "limit", "record", "source", "status", "tipster", "to"] }], // polled every 60 s
   ["/api/trail", { seconds: 15, params: ["a", "b", "start"] }], // polled every 15 s while a match is on
-  ["/api/market", { seconds: 15, params: ["a", "b", "start", "id"] }],
+  ["/api/market", { seconds: 15, params: ["a", "b", "start", "id", "brief"] }],
 ]);
 const POST_BODY = new Set([adsAdmin, tipsIngest]);
 const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 512_000]]);

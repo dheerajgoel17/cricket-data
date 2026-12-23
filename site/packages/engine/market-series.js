@@ -205,3 +205,29 @@ export function offeredNow(was, markets, now = Date.now()) {
   const on = !!s && [s.a, s.b].some((v) => Number(v) > 0);
   return on || (was?.on && was.overs === overs) ? { overs, t: now, on } : was;
 }
+
+/** A series cut to its first and latest match odds: all the tape needs. */
+export const briefSeries = (s) => ({ ...s, match: s.match.length > 2 ? [s.match[0], s.match.at(-1)] : s.match, session: [], lambi: [] });
+
+/**
+ * Where a live match's odds stood when they were first logged and where they are now, for the side that is favourite now: `{ name, from, to }`, or null when there is no move to show (one price
+ * only, or an earlier price of this side that is not known: a match that can be drawn whose favourite changed, with no three-way board).
+ */
+export function oddsMove(series, match) {
+  const data = withNow(series, match, Date.now()), points = data?.match || [], teams = match?.teams || [], last = points.at(-1);
+  if (points.length < 2) return null;
+  const label = [...points].reverse().find((p) => p.fav)?.fav || "";
+  let run = [], name = "";
+  const board = selectionBoard(points, match?.markets?.match3);
+  if (board) {
+    const fav = [...board].sort((a, b) => a.back - b.back)[0], i = ["home", "away"].indexOf(fav.id);
+    name = fav.name || fav.abbr;
+    run = selectionRun(points, [board[0], board[2]], i < 0 ? "draw" : i);
+  } else {
+    const i = favIndex(label, teams), sides = sideSeries(points, teams, match?.fmt);
+    if (sides && i >= 0) { name = teams[i].name; run = i === 0 ? sides.a : sides.b; }
+    else { const r = favRun(points, teams); name = r.name; if (r.points[0]?.t === points[0].t) run = r.points; }
+  }
+  const from = run[0]?.back, to = run.at(-1)?.back;
+  return name && from > 1 && to > 1 && from !== to && last ? { name, from, to } : null;
+}

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-19",
   "date": "2025-12-04",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "B6V",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5NI",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5K4",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7OL",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7BB",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7BK",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8EX",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5OE",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "9",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "MAQ",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "16E",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "2"
@@ -225,6 +236,7 @@
       "runs": "4",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "5NZ",
       "stumpings": "0",
       "team": "Gujarat",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "CW",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "EO",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -282,6 +296,7 @@
       "runs": "10",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "C3",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "1"
@@ -301,6 +316,7 @@
       "runs": "0",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "D0P",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "3"
@@ -320,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "139",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "30",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "173",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5KQ",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -371,13 +390,13 @@
       "match_id": "crex-brd-vs-guj-75th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKW",
       "opponent": "Gujarat",
       "player": "Jitesh Sharma",
-      "player_id": "a66ba8eb",
+      "player_id": "800d2d97",
       "points": "11",
       "run_outs": "0",
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
-      "split_from": "0ebaa16a",
+      "source_player_id": "CY",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -397,6 +416,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "60N",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -416,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5U1",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"
@@ -435,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "A0H",
       "stumpings": "0",
       "team": "Baroda",
       "wickets": "0"

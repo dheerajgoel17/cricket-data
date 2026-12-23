@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
@@ -42,4 +43,10 @@ describe("LeaguesPage", () => {
     fireEvent.click(screen.getByRole("radio", { name: /^Big Bash League/ }));
     expect(screen.getByText("stats for 1")).toBeInTheDocument();
   });
+});
+
+it("keeps the link to every league at the end of the pill row", () => {
+  const src = readFileSync("src/pages/Leagues.tsx", "utf8") + readFileSync("src/pages/Tips.tsx", "utf8");
+  expect(src.match(/<\/?PillGroup|<RowEndLink/g)?.filter((x) => x === "<RowEndLink")).toHaveLength(2);
+  expect(src).not.toMatch(/hover:underline|justify-end/);
 });

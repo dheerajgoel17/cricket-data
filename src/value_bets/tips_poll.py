@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import json
 import os
@@ -207,20 +208,22 @@ def _payload(
     avatar: str = "",
     parent_id: str = "",
     announced_pick: dict[str, Any] | None = None,
+    rule_text: str = "",
 ) -> dict[str, Any] | None:
     """Build the announced pick or position update from a post."""
-    if tips_parse.is_conditional_entry(text) or tips_parse.is_personal_slip(text) or (announced_pick is None and tips_parse.is_slip(text)):
+    decision = rule_text.strip() or text
+    if tips_parse.is_conditional_entry(decision) or tips_parse.is_personal_slip(decision) or (announced_pick is None and tips_parse.is_slip(text)):
         return None  # a resulted slip is a record; a bet slip is read bet by bet (`announced_bundle`), never as one junk pick
     pick = announced_pick or tips_parse.parse_tip_text(
-        tips_parse.tip_market_text(text, str(tipster.get("tipster_key") or tipster.get("key") or "")))
-    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(text) and not tips_parse.is_profit_shift(text):
+        tips_parse.tip_market_text(decision, str(tipster.get("tipster_key") or tipster.get("key") or "")))
+    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(decision) and not tips_parse.is_profit_shift(decision):
         from . import tips_ai
 
         recovered = tips_ai.recover_pick(text) if not (pick and pick.get("intent") == "result_update") else None
         if recovered:
             pick = recovered
     intent = (pick or {}).get("intent") or "commentary"
-    if tips_parse.is_position_update(text) or tips_parse.is_profit_shift(text):
+    if tips_parse.is_position_update(decision) or tips_parse.is_profit_shift(decision):
         return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
                 "tipster_name": tipster.get("name"), "posted_at": posted_at, "text": text, "url": url, "parent_id": parent_id}
     # Only structured tips are ingested. Result-only / personal win posts are skipped.
@@ -303,26 +306,28 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
     return [r for r in rows if not (r.get("pick") and _pick_key(r) in seen)]
 
 
-def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", **kwargs) -> list[dict]:
+def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", thread: str = "",
+                    photo_data: dict | None = None, caption: str = "", **kwargs) -> list[dict]:
     """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
-    if not kwargs.get("parent_id") and tips_parse.cashout_odds(text) is not None and tips_parse.exit_selection(text):
+    decision = caption.strip() or text  # the caption decides entry/exit; OCR board text must not turn a bet into a CASHOUT
+    if not kwargs.get("parent_id") and tips_parse.cashout_odds(decision) is not None and tips_parse.exit_selection(decision):
         # "Green out Stars 1.12" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
         key = str(tipster.get("tipster_key") or tipster.get("key") or "")
         if parent := _unreplied_exit_parent(key, str(kwargs.get("posted_at") or ""), ext_id):
             kwargs = {**kwargs, "parent_id": parent}
-    if tips_parse.loss_removal(text):
+    if tips_parse.loss_removal(decision):
         # Keep only a native reply; do not ask the pick model to reinterpret these words.
-        return _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs) if kwargs.get("parent_id") else []
+        return _read_rows(tipster, ext_id=ext_id, text=text, image=image, rule_text=decision, **kwargs) if kwargs.get("parent_id") else []
     if tips_auction.is_auction_bid(text):
-        if kwargs.get("parent_id") or _is_update(text) or tips_parse.is_outcome_caption(text):
+        if kwargs.get("parent_id") or _is_update(decision) or tips_parse.is_outcome_caption(decision):
             return []
         pick = tips_auction.auction_pick(text, str(kwargs.get("source") or ""), str(kwargs.get("url") or ""))
         row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None
         return [row] if row else []  # never hand unknown or auction-recap text to match or model parsing
-    if tips_parse.is_unpriced_exit(text) or tips_parse.is_exit_advice(text):
+    if tips_parse.is_unpriced_exit(decision) or tips_parse.is_exit_advice(decision):
         # A deterministic reply is a position note, not a pick to reinterpret.
-        return _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
-    rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, **kwargs)
+        return _read_rows(tipster, ext_id=ext_id, text=text, image=image, rule_text=decision, **kwargs)
+    rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, rule_text=decision, **kwargs)
     rows = _board_odds(rows, text, photo_url)
     fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
 
@@ -335,11 +340,6 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
         return [_untracked_row(tipster, ext_id=ext_id, text=text, why=why, **kwargs)]
 
     explicit_pp = bool(re.search(r"\b(?:pp|(?:player\s+)?performance)\b", text, re.I))
-    explicit_team_stat = any(
-        (r.get("pick") or {}).get("kind") == "fancy"
-        and tips_read.explicit_team_market(str((r.get("pick") or {}).get("team") or "").strip(), text)
-        for r in rows
-    )
 
     deterministic = any(
         str((r.get("pick") or {}).get("market") or "").startswith("day_")
@@ -349,11 +349,12 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     )  # a reader may vet the post, but cannot replace an explicit performance/count market
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
-                        photo_url, fixtures, _recent_context, None if deterministic or explicit_team_stat else rebuild, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
+                        photo_url, fixtures, _recent_context, None if deterministic else rebuild,
+                        thread=thread, photo_data=photo_data, rules_text=decision, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
-                          "public": _is_public(tipster),
+                          "public": _is_public(tipster), "thread": thread, "caption": caption,
                           "photo_url": photo_url, "why": str(held[-1].get("why") or ""), "entry": "entry" in [held[-1].get("rules"), *(held[-1].get("models") or [])],
                           "kwargs": {k: v for k, v in kwargs.items() if v is None or isinstance(v, (str, int, float, bool))}}
     if EXPLAIN is not None:
@@ -451,7 +452,7 @@ def _retry_held(tipsters: list[dict], held: list[dict], now: datetime) -> tuple[
         else:
             _HOLDS.pop(hold["id"], None)
             rows = _announced_rows(tipster, ext_id=hold["id"], text=hold["text"], image=hold.get("image") or "", photo_url=hold.get("photo_url") or "",
-                                   **(hold.get("kwargs") or {}))
+                                   thread=str(hold.get("thread") or ""), caption=str(hold.get("caption") or ""), **(hold.get("kwargs") or {}))
             again = _HOLDS.pop(hold["id"], None)
             if rows:
                 released.extend(rows)
@@ -591,23 +592,24 @@ def _too_new(post: dict, now: datetime, since: datetime | None) -> bool:
     return bool(stamp and (now - stamp).total_seconds() < SETTLE_IN_S)
 
 
-def _read_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", **kwargs) -> list[dict]:
-    if _is_update(text):
-        row = _payload(tipster, ext_id=ext_id, text=text, **kwargs)
+def _read_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", rule_text: str = "", **kwargs) -> list[dict]:
+    decision = rule_text.strip() or text
+    if _is_update(decision):
+        row = _payload(tipster, ext_id=ext_id, text=text, rule_text=rule_text, **kwargs)
         return [row] if row else []
-    if tips_parse.is_outcome_caption(text):
+    if tips_parse.is_outcome_caption(decision):
         return []  # do not turn attached/quoted lines into picks or trust the outcome as a grade
     if tips_parse.is_parlay_post(text):
         pick = tips_parse.parse_parlay(text, image=image)
         row = _payload(tipster, ext_id=ext_id, text=text, announced_pick=pick, **kwargs) if pick else None
         return [row] if row else []
-    picks = tips_parse.announced_bundle(text)
+    picks = tips_parse.announced_bundle(decision)
     if not picks:
-        row = _payload(tipster, ext_id=ext_id, text=text, **kwargs)
+        row = _payload(tipster, ext_id=ext_id, text=text, rule_text=rule_text, **kwargs)
         return [row] if row else []
     return [row for i, pick in enumerate(picks) if
             (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
-                             announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
+                             announced_pick={k: v for k, v in pick.items() if k != "line_text"}, rule_text=rule_text, **kwargs))]
 
 
 def _check_coverage(tips: list[dict], diagnostics: dict[str, Any]) -> None:
@@ -806,6 +808,9 @@ def collect(
                 from . import tips_ocr
 
                 caption = tips_ocr.market_context(caption, tips_ocr.ocr_public_photo(p["photo_url"]), parsed["line"])
+            reply_text = captions.get(str(p.get("reply_to") or ""), "") if p.get("reply_to") else ""
+            thread = (("Reply parent: " + reply_text.strip()[:1200]) if reply_text.strip() else "") + (
+                ("\nQuoted post: " + str(p.get("quote_text") or "").strip()[:1200]) if p.get("quote_text") else "")
             rows = _announced_rows(
                 t,
                 source="telegram",
@@ -817,6 +822,8 @@ def collect(
                 avatar=face,
                 photo_url=str(p.get("photo_url") or ""),
                 parent_id=shared.get(parent, parent),
+                thread=thread,
+                caption=caption,
             )
             if not rows and tips_parse.is_parlay_post(caption):
                 stats["unreadable_parlays"] = stats.get("unreadable_parlays", 0) + 1
@@ -832,7 +839,7 @@ def collect(
         try:
             priv_page: list[dict[str, Any]] = []
             priv_posts = tips_tg_private.fetch_private_channels(private, tg_state, since=since, until=until, diagnostics=private_status, avatars=avatars,
-                                                                audit=audit_posts is not None or evidence is not None, media=evidence is not None,
+                                                                audit=audit_posts is not None or evidence is not None, media=True,
                                                                 observed=priv_page if book is not None else None)
             have = {(str(p.get("channel")), int(p["id"])) for p in priv_posts}
             for edited in archive(priv_page):  # edited within a minute: the edited words are the pick, under the same id
@@ -854,6 +861,7 @@ def collect(
             _say_tg_read(key, diagnostics[f"telegram:{key}"]["status"])
         private_context: dict[str, list[str]] = {}
         private_captions: dict[str, dict[str, str]] = {}
+        private_texts: dict[tuple[str, str], str] = {(str(p.get("channel")), str(p.get("id"))): str(p.get("text") or "") for p in priv_posts}
         if audit_posts is not None:
             priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))
             for post in priv_posts:
@@ -873,6 +881,14 @@ def collect(
             by_key = next((t for t in private if t.get("tipster_key") == p.get("tipster_key")), None)
             if by_key:
                 owner = by_key
+            reply_text = private_texts.get((chan, str(p.get("reply_to") or "")), "") if p.get("reply_to") else ""
+            thread = (("Reply parent: " + reply_text.strip()[:1200]) if reply_text.strip() else "") + (
+                ("\nQuoted post: " + str(p.get("quote_text") or "").strip()[:1200]) if p.get("quote_text") else "")
+            img = p.get("image") or b""
+            photo_data = None
+            if img:
+                mime = "image/png" if img[:8] == b"\x89PNG\r\n\x1a\n" else "image/webp" if img[:4] == b"RIFF" and img[8:12] == b"WEBP" else "image/jpeg"
+                photo_data = {"inline_data": {"mime_type": mime, "data": base64.b64encode(img).decode()}}
             rows = _announced_rows(
                 owner,
                 source="telegram",
@@ -882,6 +898,9 @@ def collect(
                 url=p.get("url") or "",
                 avatar=str(p.get("avatar") or ""),
                 parent_id=tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else "",
+                thread=thread,
+                photo_data=photo_data,
+                caption=p.get("caption") or "",
             )
             if p.get("reply_to") and rows:
                 rows = drop_receipts(rows, announced.get(int(p["reply_to"]), []))
@@ -958,6 +977,8 @@ def collect(
                 posted_at=p.get("posted_at") or "",
                 url=p.get("url") or "",
                 parent_id=tips_parse.tip_id_twitter(p["reply_to"]) if p.get("reply_to") else "",
+                thread=("Quoted post: " + p["quoted_text"].strip()[:1200]) if p.get("quoted_text") else "",
+                caption=caption,
             )
             tips.extend(rows)
             try:

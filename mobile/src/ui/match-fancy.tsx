@@ -15,7 +15,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fancyByLine, fancyFor, fancyHeadline } from "@cricket/engine/lines.js";
-import { askedSessionChip, BAT_FIRST_TAG, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, buildOverview, fancyFm, fancySample, firstInnsMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { askedSessionChip, BAT_FIRST_TAG, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, batFirstSamples, buildOverview, fancyFm, fancySample, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
 import { displayStanding, fancyStanding } from "@cricket/engine/live.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { fancyShareText } from "@cricket/engine/share-text.js";
@@ -135,7 +135,9 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
     return [...pre, ...extra];
   }, [doc, fxInfo, key, team, inn, scope, fx.a, fx.b]);
   const batFirstNow = batFirstBooked(bookedNow, inn, scope) as boolean;
-  const scoredMs = useMemo(() => (hist && batFirstNow ? (firstInnsMs(store, ms, scope) as number[]) : ms), [ms, batFirstNow, hist, store, scope]);
+  // "If bats first" lines read their own history: the side's last `win` batting first
+  const batFirstOf = useMemo(() => (batFirstSamples as any)(store, { fmt: fmtIdx, gender, lastN: win, venue: useHere ? venueIdx : undefined, here: venueIdx }) as (team: number) => { ms: number[]; ground?: number[] }, [store, fmtIdx, gender, win, useHere, venueIdx]);
+  const scoredMs = useMemo(() => (hist && batFirstNow ? batFirstOf(scope).ms : ms), [ms, batFirstNow, batFirstOf, hist, scope]);
   const run = (k: string, line?: number | null, from = scoredMs): any => (scoreMarket as any)(store, from, scope, k, line, inn);
 
   // every market the books price, scored on the same matches and ranked by the better side's edge
@@ -144,7 +146,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
     const ground = venueIdx.length ? hereMatches(10) : undefined;
     const inns = scope < 0 ? [0] : (FANCY_INNS as number[]);
     const fancyDoc = doc?.fancy || [];
-    return inns.flatMap((n) => (buildOverview as any)({ store, doc, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : TEAM_KEYS, label: marketLabel, ground, inn: n }))
+    return inns.flatMap((n) => (buildOverview as any)({ store, doc, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : TEAM_KEYS, label: marketLabel, ground, inn: n, batFirstOf }))
       .map((r: any) => {
         const dual = !!r.live && isDualLiveFancy(fancyDoc, r);
         const settleLine = r.live && !dual && r.opened != null ? r.opened : r.line;
@@ -152,7 +154,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
         return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
       })
       .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
-  }, [doc, ms, fxInfo, team, scope, hist, store, liveMatch, venueIdx, fx.venue]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [doc, ms, fxInfo, team, scope, hist, store, liveMatch, venueIdx, fx.venue, batFirstOf]); // eslint-disable-line react-hooks/exhaustive-deps
   const listRows = overview; // phase tabs split live vs pre; toss has its own tab (ui/toss.tsx)
 
   const liveList = useMemo(() => (mode === "list" ? (liveRows as (d: any, f: any) => any[])(doc, { a: fx.a, b: fx.b }) : []), [doc, fx.a, fx.b, mode]);
@@ -238,7 +240,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   // how this market has gone at the ground, set against the sample on screen
   const ground = useMemo(() => {
     if (!store || !rep || key === "top_batter" || venueIdx.length === 0) return null;
-    const vms = batFirstNow ? (firstInnsMs(store, hereMatches(10), scope) as number[]) : hereMatches(10);
+    const vms = batFirstNow ? batFirstOf(scope).ground ?? [] : hereMatches(10);
     if (vms.length < HERE_MIN) return null;
     const r = run(key, line, vms).summary, n = vms.length;
     const share = (hit: number, total: number) => (total ? hit / total : 0);
@@ -255,7 +257,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
     if (!rep) return;
     const pO = rep.summary.pOver, pU = rep.summary.pUnder;
     const lean = pO != null && pU != null && pO !== pU ? (pO > pU ? "over" : "under") : null;
-    const vms = venueIdx.length ? (batFirstNow ? (firstInnsMs(store, hereMatches(10), scope) as number[]) : hereMatches(10)) : [];
+    const vms = venueIdx.length ? (batFirstNow ? batFirstOf(scope).ground ?? [] : hereMatches(10)) : [];
     const url = shareFixtureUrl(SITE_URL, fx.id);
     const text = (fancyShareText as any)({ a: fx.a, b: fx.b, label: [innTag(inn, isMultiDay(fx.fmt), key), batFirstNow ? BAT_FIRST_TAG : "", team ? `${team[0]} ` : "", marketLabel(key)].filter(Boolean).join(" ").replace(/\s+/g, " "), line, side: lean, price: lean ? (bookHere as any)?.[lean] : null, values: rep.values, ground: venueName, groundValues: vms.length ? run(key, line, vms).values : [], url });
     void Share.share({ message: text || url, title: `${fx.a} v ${fx.b}` });

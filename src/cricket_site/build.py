@@ -52,7 +52,17 @@ from .parse import (
     squad_quality,
     style_bucket,
 )
-from .sides import SAME_SIDE, find_scheduled, one_day, one_team, same_pair, youth_sides
+from .sides import (
+    SAME_SIDE,
+    find_scheduled,
+    match_gender,
+    nz_sides,
+    one_day,
+    one_team,
+    same_pair,
+    series_fmt,
+    youth_sides,
+)
 
 NSHARD = 64
 SCHEMA = 1
@@ -1104,6 +1114,49 @@ AI_CRAWLERS = ("GPTBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Go
                "SemrushBot", "AhrefsBot", "MJ12bot", "DotBot", "DataForSeoBot", "PetalBot")
 
 
+def tipster_report_paths(now: datetime, first: str = "2026-11-02") -> list[str]:
+    """One page per finished week (Monday, India time) and month of the tipster reports, from the first full week of data."""
+    ist = now + timedelta(hours=5, minutes=30)
+    day = datetime.strptime(first, "%Y-%m-%d")
+    today = datetime(ist.year, ist.month, ist.day)
+    out: list[str] = []
+    while day + timedelta(days=7) <= today:
+        out.append(f"/blog/tipster-report-week-{day:%Y-%m-%d}")
+        day += timedelta(days=7)
+    y, m = 2026, 11
+    while (y, m) < (ist.year, ist.month):
+        out.append(f"/blog/tipster-report-month-{y}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def journal_paths() -> list[str]:
+    """The Fancy Journal index plus every Markdown story in site/content/blog (slug is the frontmatter value, else the filename)."""
+    root = Path(__file__).resolve().parents[2] / "site" / "content" / "blog"
+    paths = ["/blog", "/blog/tipster-report-week", "/blog/tipster-report-month"]  # the two reports that are always live (built in the browser from settled tips)
+    paths += tipster_report_paths(datetime.now(timezone.utc))
+    for file in sorted(root.glob("*.md")) if root.is_dir() else []:
+        text = file.read_text(encoding="utf-8")
+        found = re.search(r"^slug:\s*[\"']?([^\"'\n]+)", text, re.M)
+        paths.append(f"/blog/{(found.group(1) if found else file.stem).strip()}")
+    return paths
+
+
+def journal_dates() -> dict[str, str]:
+    """Each Markdown story's path and the day it last changed (`updated`, else `previewUpdated`, else `date`), for the sitemap."""
+    root = Path(__file__).resolve().parents[2] / "site" / "content" / "blog"
+    out: dict[str, str] = {}
+    for file in sorted(root.glob("*.md")) if root.is_dir() else []:
+        head = file.read_text(encoding="utf-8").split("\n---", 1)[0]
+        slug = re.search(r"^slug:\s*[\"']?([^\"'\n]+)", head, re.M)
+        for key in ("updated", "previewUpdated", "date"):
+            found = re.search(rf"^{key}:\s*[\"']?(\d{{4}}-\d{{2}}-\d{{2}})", head, re.M)
+            if found:
+                out[f"/blog/{(slug.group(1) if slug else file.stem).strip()}"] = found.group(1)
+                break
+    return out
+
+
 def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixtures: list[dict] | None = None) -> int:
     """sitemap.xml + robots.txt next to the site (real paths such as /player/12: the app uses path routes)."""
     if not site_url:
@@ -1127,8 +1180,10 @@ def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixt
     vcnt = Counter(m.get("venue") or "?" for m in A.get("ms") or [])
     urls += [f"{base}/venue/{vix[v]}" for v, c in vcnt.most_common(400) if c >= 8 and v in vix]
     urls += [f"{base}/fixture/{f['id']}" for f in fixtures or []]
+    urls += [f"{base}{p}" for p in journal_paths()]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    body = "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls)
+    dated = {f"{base}{p}": d for p, d in journal_dates().items()}
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{dated.get(u, today)}</lastmod></url>" for u in urls)
     root = out.parent
     (root / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>", encoding="utf-8")
     (root / "robots.txt").write_text(
@@ -1158,11 +1213,12 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
         return []
     now = now or datetime.now(timezone.utc)
     now_min = now.timestamp() // 60
-    held = [(frozenset((_side(r["a"]), _side(r["b"]))), _minutes(r["start"]), 6 * 24 * 60 if r["fmt"] in ("Test", "FC") else 14 * 60) for r in rows]  # a Test is priced day by day: any day is the same match
+    held = [(frozenset((_side(r["a"]), _side(r["b"]))), _minutes(r["start"]), 6 * 24 * 60 if r["fmt"] in ("Test", "FC") else 14 * 60, r.get("gender") == "female") for r in rows]  # a Test is priced day by day: any day is the same match
     sched = [(r, r["a"], r["b"], _minutes(r["start"]) * 60, r.get("gender") == "female") for r in rows if r["fmt"] not in ("Test", "FC")]  # for a name no side key joins (``find_scheduled``)
     withdrawn = set(json.loads((UNTRACKED.parent / "withdrawn_fixtures.json").read_text(encoding="utf-8")))
     out = []
-    archived_starts: list[tuple[frozenset[str], int, int, str]] = []
+    archived_starts: list[tuple[frozenset[str], int, int, str, dict]] = []
+    richness: dict[int, int] = {}  # id(row) -> lines held by the archive file its page opens
     for f in sorted((vb_dir.parent / "archive").glob("*/*.json")):
         if f.stem in withdrawn:
             continue
@@ -1175,14 +1231,14 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
         except (ValueError, KeyError, TypeError, OSError):
             continue
         pair = frozenset((_side(a), _side(b)))
-        if any(same_pair(pair, k) and abs(mins - m) < w for k, m, w in held):
-            continue
         fx = d.get("fixture") or {}
-        fmt = fx.get("fmt") or next((x["fmt"] for x in d.get("lines", []) if x.get("fmt")), "")
+        women = fx.get("gender") == "female" if fx.get("gender") else match_gender(a, b, d.get("competition")) == "female"
+        if any(same_pair(pair, k) and abs(mins - m) < w and (g or not women) for k, m, w, g in held):
+            continue  # a match marked as the women's is never the men's row of the same two sides; an unmarked one may be either
+        fmt = fx.get("fmt") or next((x["fmt"] for x in d.get("lines", []) if x.get("fmt")), "") or series_fmt(d.get("competition"))
         if fmt == "Test" and one_day(d.get("competition")):
             fmt = "ODI"  # saved before the reader knew this competition is one-day; saved files are never rewritten, so it is read right here
-        women = bool(re.search(r"\(w\)|women", f"{a} {b}", re.I))
-        if fmt not in ("Test", "FC") and find_scheduled(a, b, mins * 60, (fx.get("gender") == "female") if fx.get("gender") else women, sched) is not None:
+        if fmt not in ("Test", "FC") and find_scheduled(a, b, mins * 60, women, sched, d.get("competition")) is not None:
             continue  # the schedule lists this match under the names it uses (the book said "Bangla Tigers v Royal Champs" for United Tigers v Royal Desert Champions): one fixture, not two
         if coverage and coverage[0] <= mins <= coverage[1] and not (fx.get("result") or "").strip():
             if fmt not in ("Test", "FC") or not fx or mins > now_min:
@@ -1207,10 +1263,13 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
         public_min = _minutes(public_start)
         window = keep_min if fmt in ("Test", "FC") else 14 * 60
         # Old archive files can price the same unscheduled match on either side of UTC midnight.
-        if any(gender == g and same_pair(public_pair, k) and abs(public_min - m) < max(w, window)
-               for k, m, w, g in archived_starts):
+        held_lines = len(d.get("lines") or []) + len(d.get("fancy") or [])
+        kept = next((x for k, m, w, g, x in archived_starts if gender == g and same_pair(public_pair, k) and abs(public_min - m) < max(w, window)), None)
+        if kept is not None:  # one match filed under two spellings: one row, with the format either file knows, opening the file with the most lines
+            kept["fmt"] = kept["fmt"] or fmt
+            if "archive_id" in kept and held_lines > richness[id(kept)]:
+                kept["archive_id"], richness[id(kept)] = f.stem, held_lines
             continue
-        archived_starts.append((public_pair, public_min, window, gender))
         row = {"start": public_start, "fmt": fmt, "gender": gender,
                "a": fx.get("a") or a.strip(), "b": fx.get("b") or b.strip(), "venue": fx.get("venue") or "",
                "series": fx.get("series") or "", "status": status, "result": fx.get("result") or "", "source": "books"}
@@ -1219,7 +1278,17 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
             row["match_id"] = fx["match_id"]
         if fx.get("url"):
             row["url"] = fx["url"]
+        if not fx:
+            row["archive_id"], richness[id(row)] = f.stem, held_lines
+        archived_starts.append((public_pair, public_min, window, gender, row))
         out.append(row)
+    for row in out:
+        # Base names for a book's nicknames, so the sides have a team and a logo. The page is then found by the archive file's id, which the new names need not spell.
+        names = nz_sides(row["a"], row["b"]) if row["fmt"] == "T20" else (row["a"], row["b"])
+        if names == (row["a"], row["b"]):
+            row.pop("archive_id", None)
+        else:
+            row["a"], row["b"] = names
     return out
 
 
@@ -1599,7 +1668,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
     out, seen = [], set()
     canon = {(_norm_team(t), gg): t for (t, gg) in team_ix}
     for r in sorted(rows, key=lambda r: r["start"]):
-        key = (r["start"][:10], frozenset((_side(r["a"]), _side(r["b"]))))
+        key = (r["start"][:10], frozenset((_side(r["a"]), _side(r["b"]))), r["gender"])
         if key in seen:
             continue
         seen.add(key)
@@ -1607,7 +1676,7 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
         for side in ("a", "b"):
             n = canon.get((_norm_team(one_team(r[side])), g))
             r[side + "_ix"] = team_ix.get((n, g), -1) if n else -1
-        r["id"] = f"{r['start'][:10]}-{_slug(r['a'])}-v-{_slug(r['b'])}"
+        r["id"] = r.pop("archive_id", None) or f"{r['start'][:10]}-{_slug(r['a'])}-v-{_slug(r['b'])}"
         out.append(r)
     return out
 
@@ -1661,7 +1730,7 @@ def build_lines(vb_dir: Path | None) -> dict:
     if f and f.exists():
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
-            return _public({"generated_at_utc": d.get("generated_at_utc", ""), "lines": d.get("lines", []), "events": d.get("events", []), "fancy": d.get("fancy", []), "moves": d.get("moves", [])})
+            return _public({"generated_at_utc": d.get("generated_at_utc", ""), "lines": d.get("lines", []), "events": d.get("events", []), "fancy": d.get("fancy", []), "moves": d.get("moves", []), **({"price_moves": d["price_moves"]} if d.get("price_moves") else {})})
         except ValueError:
             pass  # a half-written file must not fail the site build
     return {"generated_at_utc": "", "lines": [], "events": [], "fancy": [], "moves": []}

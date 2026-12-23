@@ -488,6 +488,142 @@
           "state": "accept"
         }
       ]
+    },
+    {
+      "name": "tc-edge-22-nov-screenshots",
+      "posts": [
+        {
+          "id": "i1",
+          "text": "IND 1st Inns Runs\n\n579 Yes ✅️\n\nAvailable at FairWin247.pro \n\n#NZvIND",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "team_total_runs",
+              "over",
+              578.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "i2",
+          "text": "You Beauty 🦋💚\n\nIND 1st Inns Runs 579 Yes ✅️ Available at https://FairWin247.pro #NZvIND",
+          "want": "chatter",
+          "rules": "chatter",
+          "models": [
+            {
+              "intent": "chatter"
+            },
+            {
+              "intent": "chatter"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "d1",
+          "text": "Delhi 20 Over Runs 218 Yes #SMAT",
+          "want": "entry",
+          "rules": "entry",
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "d2",
+          "text": "You Beauty 🦋💚\n\nTC Fam absolutely Feasted 💯\n\nDelhi 20 Over Runs 218 Yes ✅️ Available at https://FairWin247.pro #SMAT",
+          "want": "chatter",
+          "rules": "chatter",
+          "models": [
+            {
+              "intent": "chatter"
+            },
+            {
+              "intent": "chatter"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "m1",
+          "text": "MIE 10 Over Runs\n\n78 Not 🔻\n\nAvailable at https://FairWin247.pro\n\n#ILT20\n\nValid only if MI E Bats First",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "overs_10_bf",
+              "under",
+              77.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        },
+        {
+          "id": "g1",
+          "text": "Streak Broken\n\nThought this will cruise too. Disappointed\n\nGG 20 Over Runs 181 Yes ✅️ Available at https://FairWin247.pro #ILT20",
+          "want": "chatter",
+          "rules": "chatter",
+          "models": [
+            {
+              "intent": "chatter"
+            },
+            {
+              "intent": "chatter"
+            }
+          ],
+          "state": "accept"
+        }
+      ]
+    },
+    {
+      "name": "melbourne-stars-3-wkt-runs-2026-12-20",
+      "posts": [
+        {
+          "id": "w1",
+          "text": "Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻",
+          "want": "entry",
+          "rules": "entry",
+          "plays": [
+            [
+              "fow_3",
+              "under",
+              79.5
+            ]
+          ],
+          "models": [
+            {
+              "intent": "entry"
+            },
+            {
+              "intent": "entry"
+            }
+          ],
+          "state": "accept"
+        }
+      ]
     }
   ]
 }

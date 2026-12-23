@@ -1,0 +1,64 @@
+/* The sponsor's brand, not ours (colours from its brand kit v1.0): its colours and typefaces stay in this file and never become product tokens. The font files load only when the banner is on screen. */
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/sora/latin-400.css";
+@import "@fontsource/sora/latin-600.css";
+
+.tiprun-panel {
+  --sp-bg: #1a1a1a;
+  --sp-text: #fff;
+  --sp-muted: rgb(245 245 245 / 0.7);
+  --sp-accent: #ff6b1a;
+  --sp-on-accent: #1a1a1a;
+  background: var(--sp-bg);
+  border: 1px solid #ff6b1a;
+  color: var(--sp-text);
+  font-family: Sora, system-ui, sans-serif;
+}
+.tiprun-panel .sp-display { font-family: "Space Grotesk", Sora, system-ui, sans-serif; letter-spacing: -0.025em; }
+.tiprun-panel .sp-head { font-weight: 700; }
+.tiprun-panel .sp-accent { color: var(--sp-accent); }
+/* The orange look, for the smaller cards on some pages (`orangeAt`): near-black words and button, since white words are hard to read on it, and the kit's white logo for coloured backgrounds. */
+.tiprun-panel.sp-orange { --sp-bg: #ff6b1a; --sp-text: #1a1a1a; --sp-muted: rgb(26 26 26 / 0.86); --sp-accent: #1a1a1a; --sp-on-accent: #fff; }
+.tiprun-panel.sp-orange .sp-accent { background: #1a1a1a; color: #fff; padding-inline: 0.18em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.tiprun-panel .sp-muted { color: var(--sp-muted); }
+.tiprun-panel .sp-cta { background: var(--sp-accent); color: var(--sp-on-accent); font-weight: 600; }
+
+/* The animated creatives: one 9 s loop, played three times (27 s), then at rest on the first line. Reduced motion shows that resting state from the start. */
+.tiprun-panel .sp-frames { display: grid; }
+.tiprun-panel .sp-frames > * { grid-area: 1 / 1; opacity: 0; animation: 9s ease-in-out 3 both; }
+.tiprun-panel .sp-frames > :nth-child(1) { opacity: 1; animation-name: sp-frame-1; animation-fill-mode: none; }
+.tiprun-panel .sp-frames > :nth-child(2) { animation-name: sp-frame-2; }
+.tiprun-panel .sp-frames > :nth-child(3) { animation-name: sp-frame-3; }
+.tiprun-panel .sp-shine { position: relative; overflow: hidden; }
+.tiprun-panel .sp-shine::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%); transform: translateX(-100%); animation: sp-shine 4.5s ease-in-out 6; pointer-events: none; }
+
+@keyframes sp-frame-1 { 0%, 30% { opacity: 1; transform: none; } 33% { opacity: 0; transform: translateY(-0.4em); } 96% { opacity: 0; transform: translateY(0.4em); } 100% { opacity: 1; transform: none; } }
+@keyframes sp-frame-2 { 0%, 33% { opacity: 0; transform: translateY(0.4em); } 37%, 62% { opacity: 1; transform: none; } 65%, 100% { opacity: 0; transform: translateY(-0.4em); } }
+@keyframes sp-frame-3 { 0%, 65% { opacity: 0; transform: translateY(0.4em); } 69%, 93% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: translateY(-0.4em); } }
+@keyframes sp-shine { 0%, 55% { transform: translateX(-100%); } 80%, 100% { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tiprun-panel .sp-frames > *, .tiprun-panel .sp-shine::before { animation: none; }
+}
+
+/* Above the floating phone dock; Shell reserves the same height so nothing at the foot of a page is covered. */
+.phone-strip { position: fixed; inset-inline: 0; bottom: calc(var(--phone-dock-h, 0px) + 0.5rem); z-index: 55; pointer-events: none; }
+.phone-strip > * { pointer-events: auto; }
+.journal .phone-strip { bottom: 0; background: #1a1a1a; padding-bottom: env(safe-area-inset-bottom); } /* the blog has no bottom bar to sit above */
+.tiprun-panel.sp-bar { border: 0; min-height: 3rem; padding-inline: max(var(--gutter), env(safe-area-inset-left)) env(safe-area-inset-right); }
+
+/* The side column's trading screen (sponsor-market.tsx). */
+.sp-market { background: rgb(255 255 255 / 0.05); }
+.sp-market .sp-grid { stroke: rgb(255 255 255 / 0.1); fill: none; }
+.sp-market .sp-area { fill: rgb(255 107 26 / 0.18); }
+.sp-market .sp-line { fill: none; stroke: var(--sp-accent); stroke-width: 2; stroke-linejoin: round; }
+.sp-market .sp-dot { position: absolute; right: -4px; width: 8px; height: 8px; margin-top: -4px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 4px rgb(255 107 26 / 0.35); }
+.sp-market .sp-yes { background: var(--sp-accent); color: var(--sp-on-accent); }
+.sp-market .sp-no { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); }
+.sp-market .sp-ask, .sp-market .sp-bid { position: absolute; inset-block: 0; right: 0; transition: width 0.4s ease-out; }
+.sp-market .sp-ask { background: rgb(255 255 255 / 0.1); }
+.sp-market .sp-bid { background: rgb(255 107 26 / 0.28); }
+/* a short window keeps the chart and drops the order book, then the whole screen, never the button or the risk line */
+@media (max-height: 800px) { .sp-market .sp-book { display: none; } }
+@media (max-height: 620px) { .tiprun-panel .sp-market { display: none; } }
+/* inside a phone page the chart keeps its place and the order book goes */
+.sp-feed-market .sp-book { display: none; }

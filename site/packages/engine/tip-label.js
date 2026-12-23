@@ -5,6 +5,7 @@ const STAT = { runs: "runs", fours: "fours", sixes: "sixes", wickets: "wickets",
 const TEAM_STAT = { team_total_runs: "runs", team_total_fours: "fours", team_total_sixes: "sixes" };
 const MATCH = {
   first_innings_top_score: "First innings highest batter score",
+  match_top_score: "Highest batter score in the match",
   match_total_boundaries: "Match boundaries",
   match_total_boundary_free_overs: "Overs without a boundary",
   match_total_fours: "Match fours",
@@ -30,6 +31,7 @@ export function tipTitle(t) {
     return pick ? `${t.exit_how === "green" ? "Green-up" : "Exit"} · ${pick}` : t.exit_how === "green" ? "Green-up" : "Exit";
   }
   if (t?.kind === "parlay") return t.legs?.length ? `${t.legs?.length}-leg parlay` : "Parlay";
+  if (t?.market === "team_most_fours") return `${t.team || "Team"} most fours`;
   if (!t || t.line == null || !t.side) return null;
   const end = `${t.side} ${num(Number(t.line))}`;
   if (t.kind === "prop") return upper(`${t.player_name || "Player"} ${end}${t.stat ? ` ${STAT[t.stat] || t.stat}` : ""}`);
@@ -37,6 +39,8 @@ export function tipTitle(t) {
   const market = String(t.market || "");
   const auction = /^ipl_auction_(20\d{2})_winning_bid$/.exec(market);
   if (auction) return `${t.player_name || "Player"} · IPL ${auction[1]} winning bid ${t.side} ${auctionINR(t.line)}`;
+  const topAuction = /^ipl_auction_(20\d{2})_most_expensive$/.exec(market);
+  if (topAuction) return `${t.player_name || "Player"} · IPL ${topAuction[1]} most expensive player`;
   const lay = t.action === "lay";
   if (market === "match_winner_super_over") return `${t.team || "Team"} to ${lay ? "lose" : "win"} (incl. Super Over)`;
   if (market === "match_winner") return `${t.team || "Team"} to ${lay ? "lose" : "win"}`;
@@ -62,7 +66,7 @@ const auctionINR = (value) => {
 
 export function tipResult(tip) {
   if (tip?.result_value == null) return "–";
-  return /^ipl_auction_20\d{2}_winning_bid$/.test(tip.market || "") ? auctionINR(tip.result_value) : String(tip.result_value);
+  return /^ipl_auction_20\d{2}_(?:winning_bid|most_expensive)$/.test(tip.market || "") ? auctionINR(tip.result_value) : String(tip.result_value);
 }
 
 const NOISE = /\s*(?:\bbet\s+)?available\s+at\b.*$/i;

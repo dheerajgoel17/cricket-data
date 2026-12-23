@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { cashoutOdds, classifyTipIntent, exitSelection, isPositionUpdate, parseOddsWords, parseTipText, profitShift, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
+import { cashoutOdds, classifyTipIntent, exitSelection, isPositionUpdate, isRecapPost, parseOddsWords, parseTipText, profitShift, tipIdTelegram, tipIdTwitter } from "@cricket/engine/tips-parse.js";
 
 test("prop over with stat and odds", () => {
   const p = parseTipText("Virat Kohli Over 24.5 runs @ 1.85");
@@ -268,6 +268,14 @@ test("a reaction with a result mark that repeats an earlier pick is a recap, not
   assert.equal(classifyTipIntent(text, parseTipText(text.split("\n").pop())), "result_update");
 });
 
+test("celebration wording without a result mark still reads as a recap", () => {
+  for (const text of ["You Beauty 🦋💚\n\nTC Fam absolutely Feasted 💯\n\nDelhi 20 Over Runs 218 Yes ✅️ Available at https://FairWin247.pro #SMAT",
+    "Streak Broken\n\nThought this will cruise too. Disappointed\n\nGG 20 Over Runs 181 Yes ✅️ Available at https://FairWin247.pro #ILT20"]) {
+    assert.equal(isRecapPost(text), false);  // no tick/cross/trophy on the lead line
+    assert.equal(classifyTipIntent(text, parseTipText(text)), "result_update");
+  }
+});
+
 test("performance lines read as points beneath a fixture header and a done-and-dusted quote stays a recap", () => {
   const text = "TODAY MATCH\n\nAUS VS ENG\n\nSAM CURRAN PERFORMANCE OVER 36.5\n\n#AUSvENG";
   const pick = parseTipText(text);
@@ -309,6 +317,8 @@ test("team and match sixes are distinct with a fixture header", () => {
 test("an outcome caption is not a new tip; Holder PP Yes is player performance", () => {
   assert.notEqual(parseTipText("Void\nBAN W 20 Over Runs 148 Yes")?.intent, "tip");
   assert.notEqual(parseTipText("Straight loss\nBAN W 20 Over Runs 148 Yes")?.intent, "tip");
+  assert.notEqual(parseTipText("Loss BAN 10 Over Runs 66 Yes ✅️ Available at x.invalid")?.intent, "tip");
+  assert.notEqual(parseTipText("Done ✅️ SA 10 Over Runs 61 Yes ✅️ Available at x.invalid")?.intent, "tip");
   const pick = parseTipText("WI v NZ\nJason Holder PP Yes 52");
   assert.deepEqual([pick.kind, pick.player_name, pick.stat, pick.line], ["prop", "Jason Holder", "points", 51.5]);
 });

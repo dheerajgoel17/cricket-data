@@ -113,7 +113,9 @@ async def _fetch_async(
             peer, floor = key, 0
             if binding_env := tipster_settings.setting(tipster_key, "forward_binding_env"):
                 binding = _forward_binding(binding_env)
-                if not binding or since or until or audit or media:
+                # media=True is how the normal poll gives the image to the reader. It is not an audit/backfill mode:
+                # forward-bound channels must still be read on every normal poll (GUARD: no since/until/audit).
+                if not binding or since or until or audit:
                     if diagnostics is not None:
                         diagnostics[tipster_key] = "missing_configuration" if not binding else "forward_only"
                     continue
@@ -212,6 +214,11 @@ async def _fetch_async(
                     if media:
                         reply = getattr(msg, "reply_to", None)
                         fwd = getattr(msg, "fwd_from", None)
+                        if photo and not raw:
+                            try:  # the image goes to the LLM even when the caption alone was a valid pick
+                                raw.append(await client.download_media(msg, file=bytes) or b"")
+                            except Exception:
+                                pass
                         row.update(
                             media_kind=_media_kind(msg),
                             caption=caption, ocr=ocr, image=raw[0] if raw else b"",

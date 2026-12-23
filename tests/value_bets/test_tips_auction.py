@@ -99,3 +99,24 @@ def test_auction_patch_reads_only_official_final_rows(tmp_path):
     path.write_text(json.dumps([dict(evidence, state="unsold", sold_inr=None)]))
     [(_, patch)] = settlement_patches([tip], tmp_path, tmp_path)
     assert (patch["status"], patch["result_value"], patch["pnl_u"]) == ("void", None, 0)
+
+
+def test_most_expensive_auction_grades_against_the_top_sold_player():
+    from value_bets.tips_auction import MOST_EXPENSIVE, auction_result, is_auction_tip
+
+    rows = [
+        {"season": 2027, "player": "Matheesha Pathirana", "state": "sold", "sold_inr": 280_000_000,
+         "official_url": "https://www.iplt20.com/auction/2027", "final": True},
+        {"season": 2027, "player": "Ben Stokes", "state": "sold", "sold_inr": 140_000_000,
+         "official_url": "https://www.iplt20.com/auction/2027", "final": True},
+        {"season": 2027, "player": "Shai Hope", "state": "sold", "sold_inr": 38_000_000,
+         "official_url": "https://www.iplt20.com/auction/2027", "final": True},
+    ]
+    tip = {"market": "ipl_auction_2027_most_expensive", "kind": "fancy", "match_key": "IPL 2027 Player Auction",
+           "player_name": "Ben Stokes", "side": "over", "line": 0.5, "odds": 2.5, "units": 0.8, "status": "open"}
+    assert MOST_EXPENSIVE.fullmatch(tip["market"]) and is_auction_tip(tip)
+    assert auction_result(tip, rows) == ("lost", 280_000_000)
+    top = {**tip, "player_name": "Matheesha Pathirana"}
+    assert auction_result(top, rows) == ("won", 280_000_000)
+    assert auction_result({**tip, "match_key": "IPL 2026 Player Auction"}, rows) is None
+    assert auction_result({**tip, "side": "under", "player_name": "Ben Stokes"}, rows) == ("won", 280_000_000)

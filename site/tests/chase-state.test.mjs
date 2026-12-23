@@ -1,6 +1,16 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { wicketsAtOver, chaseState, chaseTape, chaseWinProb, winProbSeries } from "../packages/engine/chase-state.js";
+import { wicketsAtOver, chaseState, chaseTape, chaseWinProb, winProbSeries, matchIndexForFixture } from "../packages/engine/chase-state.js";
+
+test("matchIndexForFixture does not hand an upcoming fixture the previous day's meeting", () => {
+  const store = {
+    n: 1, teams: [{ n: "Alpha" }, { n: "Beta" }], index: { formats: ["T20"] },
+    M: { id: ["old"], d: ["2026-12-21"], f: [0], a: [0], b: [1], inn: [[[0, 150, 5, 120]]] },
+  };
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2026-12-22T22:00Z", fmt: "T20", status: "Upcoming" };
+  assert.equal(matchIndexForFixture(store, fx), -1);
+  assert.equal(matchIndexForFixture(store, { ...fx, status: "Completed" }), 0);
+});
 
 test("wicketsAtOver counts FOW at or below the over total", () => {
   const ov = [8, 15, 22, 30];

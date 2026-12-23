@@ -103,6 +103,13 @@ test("matchIndexForFixture matches sides, format and start day", () => {
   assert.equal(matchIndexForFixture(store, { a: "Alpha", b: "Beta", start: "2024-06-01T18:00:00Z", fmt: "T20" }), -1);
 });
 
+test("matchIndexForFixture leaves an upcoming fixture without a row, not the previous day's meeting", () => {
+  const store = tapeStore([{ d: "2024-01-10", a: 0, b: 1, f: 0, inn: [], ov: [] }]);
+  const fx = { a: "Alpha", b: "Beta", a_ix: 0, b_ix: 1, start: "2024-01-11T18:00:00Z", fmt: "T20", status: "Upcoming" };
+  assert.equal(matchIndexForFixture(store, fx), -1);
+  assert.equal(matchIndexForFixture(store, { ...fx, status: "Completed" }), 0);
+});
+
 test("0 balls in a phase is no sample, not a duck", () => {
   const ph = { r: [12, 0, 6], b: [8, 0, 4], f: [2, 0, 0], s: [0, 0, 1] };
   assert.equal(phaseFacedRuns(ph, 0), 12);

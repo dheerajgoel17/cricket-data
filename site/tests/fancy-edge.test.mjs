@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, batFirstSamples, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket } from "@cricket/engine/fancy-edge.js";
 import { loadFixture } from "./helpers.mjs";
 import { Store } from "@cricket/engine/store.js";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -107,6 +107,17 @@ test("a line that voids when the side bowls first is scored on the matches it ba
   assert.equal(r.batFirst, true);
   assert.deepEqual([r.hits, r.played], [12, 12]); // matches 8-19, all under 160.5
   near(r.edge, (12 + 10 * (20 / 39)) / 22 * 1.9 - 1); // 0.4791
+});
+
+test("an If bats first line reads the side's last N batting first, not the bat-first ones among its last N", () => {
+  const store = synthetic({ fi: (m) => m % 2 }); // Alpha bats first in the ten even matches, Beta in the ten odd ones
+  const batFirstOf = batFirstSamples(store, { fmt: 0, gender: 0, lastN: 10, here: [0] });
+  assert.deepEqual(batFirstOf(0).ms, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]);
+  assert.equal(batFirstOf(1).ms.length, 10);
+  assert.equal(batFirstOf(0).ground.length, 10);
+  const ms = fancySample(store, { fmt: 0, gender: 0, teams: [["Alpha", 0], ["Beta", 1]], scope: 0, lastN: 10 });
+  const r = marketRow({ store, doc: doc(row("team_total_runs", 160.5, 1.9, { team: "Alpha", bat_first: true })), fxInfo: { a: "Alpha", b: "Beta", fmt: "T20", startMs: Date.parse(START) }, ms, scope: 0, teamName: "Alpha", key: "team_total_runs_bf", batFirstOf });
+  assert.deepEqual([r.hits, r.played, r.at.n], [8, 10, 10]); // matches 0 and 2 are over (180); ten bars, not the five among matches 10-19
 });
 
 test("a team's Runs line that stands either way and the same line that voids if it bowls first are two markets", () => {

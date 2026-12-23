@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-22",
   "date": "2026-11-07",
   "event": "Nepal Premier League",
   "gender": "male",
@@ -29,12 +30,13 @@
       "match_id": "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF",
       "opponent": "Lumbini Lions",
       "player": "Sahil Patel",
-      "player_id": "",
+      "player_id": "0b74c729",
       "points": "68",
       "run_outs": "0",
       "runs": "38",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "I1L",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -48,12 +50,13 @@
       "match_id": "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF",
       "opponent": "Lumbini Lions",
       "player": "David Warner",
-      "player_id": "",
+      "player_id": "dcce6f09",
       "points": "66",
       "run_outs": "0",
       "runs": "66",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4O",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "9",
       "runs_conceded": "24",
       "sixes": "1",
+      "source_player_id": "YT",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "2"
@@ -86,12 +90,13 @@
       "match_id": "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF",
       "opponent": "Lumbini Lions",
       "player": "Sahan Arachchige",
-      "player_id": "",
+      "player_id": "c05f9d20",
       "points": "64",
       "run_outs": "0",
       "runs": "34",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4XN",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -105,12 +110,13 @@
       "match_id": "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF",
       "opponent": "Lumbini Lions",
       "player": "William Bosisto",
-      "player_id": "",
+      "player_id": "04ef663a",
       "points": "10",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "20N",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "1",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "6Z2",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -143,12 +150,13 @@
       "match_id": "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF",
       "opponent": "Lumbini Lions",
       "player": "Jahandad Khan",
-      "player_id": "",
+      "player_id": "22d73540",
       "points": "86",
       "run_outs": "0",
       "runs": "6",
       "runs_conceded": "23",
       "sixes": "1",
+      "source_player_id": "CQD",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "4"
@@ -162,12 +170,13 @@
       "match_id": "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF",
       "opponent": "Lumbini Lions",
       "player": "Mohammad Aadil Alam",
-      "player_id": "",
+      "player_id": "70ced7f2",
       "points": "1",
       "run_outs": "0",
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7SJ",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -181,12 +190,13 @@
       "match_id": "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF",
       "opponent": "Lumbini Lions",
       "player": "Santosh Yadav",
-      "player_id": "",
+      "player_id": "ef342bdb",
       "points": "22",
       "run_outs": "0",
       "runs": "2",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "72V",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4O3",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "69O",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "11",
       "runs_conceded": "24",
       "sixes": "1",
+      "source_player_id": "68B",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "2"
@@ -263,6 +276,7 @@
       "runs": "12",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "72D",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "2"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "4G6",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"
@@ -301,6 +316,7 @@
       "runs": "6",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "3JV",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"
@@ -320,6 +336,7 @@
       "runs": "1",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "7SK",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "4",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "J8",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "16",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "FUZ",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "2"
@@ -377,6 +396,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "69P",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FH",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "YS",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6OL",
       "stumpings": "0",
       "team": "Lumbini Lions",
       "wickets": "0"

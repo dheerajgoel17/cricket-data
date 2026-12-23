@@ -59,6 +59,27 @@ test("qualifying in-play quotes can open a source-live scorecard without pre-mat
   }
 });
 
+test("a match the source's lists dropped mid-game keeps its in-play flag once its page proves it live", async () => {
+  // 22 Dec 2026: the schedule file read Completed (no result) mid-chase, the lists no longer had the match, and every in-play line left the site
+  const offer = { home: "West Indies", away: "Bangladesh", kickoff: START, lines: [{ kind: "player_runs", player: "Kavem Hodge", line: 24.5 }] };
+  for (const status of ["Completed", "Started"]) {
+    const csv = `start_utc,match_id,format,team_a,team_b,status,url,result\n${START},LIVE1,Test,West Indies,Bangladesh,${status},/match/live,\n`;
+    const body = await createFeed({
+      base: () => "https://src.test",
+      booksUrl: "books",
+      scheduleUrl: "schedule.csv",
+      getJson: async () => ({ lines: [{ match: "West Indies vs Bangladesh", start_utc: START, fmt: "Test" }] }),
+      getText: async () => csv,
+      loadIdentity: async () => NO_IDENTITY,
+      loadInplay: async () => ({ matches: [offer] }),
+      getHtml: async (url) => (url.includes("/match/live") ? livePage : ""),
+      cardBudgetMs: Infinity,
+      now: () => Date.parse(START) + 3600e3,
+    }).snapshot();
+    assert.deepEqual(body.matches.map((m) => [m.id, m.status, !!m.inplayPriced]), [["LIVE1", "live", true]], status);
+  }
+});
+
 test("snapshot returns live cards without waiting on a slow finished card", async () => {
   assert.equal(CARD_BUDGET_MS, 700);
   const calls = [];
@@ -378,9 +399,28 @@ test("every match in play is published: priced first, then unpriced ones, and a 
   // Source A page proves live (FC1) or final (FC2); a silent schedule-only page (FC3) is dropped
   assert.deepEqual(body.matches.map((m) => [m.id, m.status, m.fmt]), [["LIVE1", "live", "Test"], ["FC1", "live", "FC"], ["FC2", "final", "FC"]]);
   assert.equal(body.matches[1].teams[0].runs, 379);
-  assert.equal(body.matches[0].homeLive, true);
-  assert.equal(body.matches[1].homeLive, false);
   assert.ok(body.matches.every((m) => !("url" in m)));
+});
+
+test("a source Test whose id is a schedule long link slug takes our schedule row's FC format", async () => {
+  // the source calls a first-class game Test; our schedule row (long link slug ending in the source key) says FC
+  const long = "vic-v-qld-shield-match-updates-ABC1";
+  const csv = "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+    + `${START},${long},Shield,FC,male,West Indies,Bangladesh,V,Live,/match/vic-v-qld-shield-match-updates-ABC1,\n`;
+  const src = pageHtml({ [FIXTURE]: [{
+    team1: "West Indies", team2: "Bangladesh", t1SName: "WI", t2SName: "BAN",
+    s1: "13-1", o1: "4.3", t: Date.parse(START), status: 1, winningTeam: -1, w: -1,
+    statusText: "Live", fo: "Test", mf: "ABC1", link: "/match/vic-v-qld-shield-match-updates-ABC1",
+  }] });
+  const feed = createFeed({
+    base: () => "https://src.test", getJson: async () => ({}), getText: async () => csv,
+    loadIdentity: async () => NO_IDENTITY, cardBudgetMs: Infinity, now: () => Date.parse(START) + 3600e3,
+    getHtml: async (url) => url === "https://src.test/" ? pageHtml({ [FIXTURE]: [] })
+      : url.endsWith("/schedule") ? src : url.includes("/match/") ? livePage : "",
+  });
+  const hit = (await feed.snapshot()).matches.find((m) => m.id === "ABC1");
+  assert.ok(hit, "the source Test is on the live body");
+  assert.equal(hit.fmt, "FC", "our schedule row, found by the source key ending its long id, says FC");
 });
 
 test("the compact top-matches home shape counts as a successful read, not an unread list", async () => {
@@ -392,10 +432,10 @@ test("the compact top-matches home shape counts as a successful read, not an unr
   });
   const body = await feed.snapshot();
   assert.equal("unread" in body, false);
-  assert.equal(body.matches.find((m) => m.id === "LIVE1")?.homeLive, true);
+  assert.equal(body.matches.find((m) => m.id === "LIVE1")?.status, "live");
 });
 
-test("an unavailable home list does not hide every live match from the rail", async () => {
+test("an unavailable home list leaves the live matches in the feed", async () => {
   const feed = createFeed({
     base: () => "https://src.test", getJson: async () => ({}), getText: async () => "",
     loadIdentity: async () => NO_IDENTITY, now: () => Date.parse(START) + 3600e3,
@@ -403,7 +443,7 @@ test("an unavailable home list does not hide every live match from the rail", as
   });
   const hit = (await feed.snapshot()).matches.find((m) => m.id === "LIVE1");
   assert.equal(hit.status, "live");
-  assert.equal("homeLive" in hit, false);
+  assert.equal("homeLive" in hit, false, "the rail no longer reads a home-strip flag");
 });
 
 test("a first-class match whose id our schedule has stale is read from the page the source links it by now", async () => {
@@ -509,7 +549,7 @@ test("a match our file calls Completed with no result is not published live befo
   assert.equal(read?.status, "live", "once its page says it is on, it is shown");
 });
 
-test("a home page that lists fixtures but no live ones does not tag every life homeLive:false", async () => {
+test("a home page that lists fixtures but no live ones is still a successful read", async () => {
   // the shape the source's home page actually had on 2026-12-16: 20 fixtures, none of them in play, no desktopTopMatchesRaw
   const rows = Array.from({ length: 20 }, (_, i) => ({
     team1: `Team A${i}`, team2: `Team B${i}`, t1SName: `A${i}`, t2SName: `B${i}`,
@@ -524,7 +564,7 @@ test("a home page that lists fixtures but no live ones does not tag every life h
   });
   const hit = (await feed.snapshot()).matches.find((m) => m.id === "LIVE1");
   assert.equal(hit.status, "live");
-  assert.equal("homeLive" in hit, false, "no live match on the home page is not a list of zeros");
+  assert.equal("homeLive" in hit, false, "there is no home-strip flag to go false");
 });
 
 test("no listed match is in play past its longest length, a frozen chase included; a Test inside its days and a one-day game in progress are left alone", async () => {

@@ -1,12 +1,14 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { LightBulbIcon } from "@heroicons/react/24/outline";
-import { StickyFilterBand } from "@/components/app/page";
+import { RowEndLink } from "@/components/app/chip";
 import { Button } from "@/components/ui/button";
 import { tipsterNote } from "@cricket/engine/tipster-note.js";
 import { Note } from "@/components/app/note";
 import { type TipRow, type TipsterAgg, TipCard, TipsHero, TipsterLabel, pnlSeries, summarize, units } from "@/components/app/tip-card";
 import { EmptyState } from "@/components/app/empty-state";
+import { SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
+import { feedSpots } from "@/lib/sponsor";
 import { useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { track } from "@/lib/analytics";
@@ -42,6 +44,7 @@ function groupByDay(tips: TipRow[]): [string, TipRow[]][] {
 export function TipsPage() {
   setTitle("Cricket tipster tips: tracked picks and records");
   const [q, setQ] = useQ();
+  const ads = useFeedAds();
   const tipster = q.t || "";
   const status = q.s || "";
   const period = /^\d{4}-\d{2}$/.test(q.p || "") ? q.p : "";
@@ -69,6 +72,8 @@ export function TipsPage() {
   const sum = tipster ? summarize(tipsters.filter((a) => a.tipster_key === tipster)) : all;
   const note = tipster ? tipsterNote(tipster) : null;
   const days = groupByDay(tips);
+  const inOrder = days.flatMap(([, rows]) => rows);
+  const adAfter = new Map(ads ? feedSpots(inOrder.length, 3, 8).map((at, i) => [inOrder[at]!.id, i + 1]) : []);
   const order = new Map(tips.slice(0, 8).map((x, i) => [x.id, i])); // the first screenful of cards rises in; the rest appear at once
   // The curve comes with the feed (the tipster and month, not the status shown); an older feed without it falls back to the tips on the page.
   const pnl = feed.data?.curve ? cumulative(feed.data.curve) : pnlSeries(tips);
@@ -79,30 +84,30 @@ export function TipsPage() {
       <TabTitle>Tips</TabTitle>
       {(chipTipsters.length > 0 || tipster) && (
         <>
-          <div className="-mx-gutter">
-            <PillGroup className="px-gutter" layoutId="tips-tipster" label="Tipster" value={tipster || "all"}
+          <FilterBar><ChipRow end={<RowEndLink to="/blog" label="Weekly and monthly tipster reports">Reports</RowEndLink>}>
+            <PillGroup layoutId="tips-tipster" label="Tipster" value={tipster || "all"}
               onChange={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { tipster: next }); setQ({ t: next }); }}
               items={[["all", "All tipsters"], ...chipTipsters.map((a): [string, ReactNode] => [a.tipster_key, <TipsterLabel key={a.tipster_key} a={a} />])]} />
-          </div>
+          </ChipRow></FilterBar>
           <TipsHero name={tipster ? seen.current.tipsters.get(tipster)?.tipster_name || tipster : "All tipsters"} sum={sum} series={pnl}
             periods={monthChips(seen.current.first)} period={period}
             onPeriod={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { period: next }); setQ({ p: next }); }} />
           {note ? <Note title={note.title} items={note.items} /> : null}
         </>
       )}
-      <StickyFilterBand>
-        <div className="flex min-w-0 items-center px-gutter py-snug">
-          <PillGroup chips className="min-w-0 flex-1" layoutId="tips-status" label="Status" value={status || "all"}
+      <FilterBar sticky>
+        <ChipRow>
+          <PillGroup chips layoutId="tips-status" label="Status" value={status || "all"}
             onChange={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { status: next }); setQ({ s: next }); }} items={STATUS_ITEMS} />
-        </div>
-      </StickyFilterBand>
+        </ChipRow>
+      </FilterBar>
       {loading ? <RowsSkeleton /> : null}
       {failed && (
-        <EmptyState icon={<LightBulbIcon />} title="Could not load tips"
+        <EmptyState title="Could not load tips"
           action={<Button variant="secondary" size="sm" onClick={() => void feed.refetch()}>Try again</Button>} />
       )}
       {!loading && !failed && tips.length === 0 && (
-        <EmptyState icon={<LightBulbIcon />} title={filtered ? "No tips match these filters" : "No tips yet"}
+        <EmptyState title={filtered ? "No tips match these filters" : "No tips yet"}
           action={filtered ? <Button variant="secondary" size="sm" onClick={clear}>Clear filters</Button> : undefined} />
       )}
       {!loading && !failed && tips.length > 0 ? (
@@ -111,7 +116,12 @@ export function TipsPage() {
             <div key={day} className="flex flex-col gap-snug">
               <h2 className="label-cap text-footnote font-emphasis text-muted-foreground">{day}</h2>
               <div className="grid grid-cols-[minmax(0,1fr)] gap-snug md:grid-cols-2">
-                {rows.map((tip) => <TipCard key={tip.id} tip={tip} index={order.get(tip.id)} onOpen={() => track("tips_open", { id: tip.id, tipster: tip.tipster_key })} />)}
+                {rows.map((tip) => (
+                  <Fragment key={tip.id}>
+                    <TipCard tip={tip} index={order.get(tip.id)} onOpen={() => track("tips_open", { id: tip.id, tipster: tip.tipster_key })} />
+                    {adAfter.has(tip.id) ? <SponsorFeed slot={`tips_feed_${adAfter.get(tip.id)}`} /> : null}
+                  </Fragment>
+                ))}
               </div>
             </div>
           ))}

@@ -6,7 +6,9 @@ import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { feedSpots } from "@/lib/sponsor";
 import { cn } from "@/lib/utils";
+import { SponsorFeed, useFeedAds } from "./sponsor-banner";
 import { EmptyState } from "./empty-state";
 
 export const PageTitle = ({ children, sub }: { children: ReactNode; sub?: ReactNode }) => (
@@ -81,7 +83,7 @@ export function StickyFilterBand({ children, className }: { children: ReactNode;
   const wash = usePageWashColor(), scrolled = useScrolled();
   const clear = !!wash && !scrolled; // over a page wash the band is clear until it sticks
   return (
-    <div className={cn("sticky top-header z-30 -mx-gutter transition-colors duration-200", "border-b", clear ? "border-transparent bg-transparent" : "border-hairline bg-background/85 backdrop-blur-xl backdrop-saturate-150", className)}>
+    <div className={cn("sticky top-header z-30 -mx-gutter transition-colors duration-200", "border-b", clear ? "border-transparent bg-transparent" : "border-hairline chrome-bar", className)}>
       {children}
     </div>
   );
@@ -113,7 +115,7 @@ export function StickyPanel({ children, className, label }: { children: ReactNod
 
 /** Directory / card surfaces: one column on phone, two from `md`, three from `xl`. */
 export function CardGrid({ children, className, ...rest }: { children: ReactNode; className?: string } & HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("grid grid-cols-1 gap-stack md:grid-cols-2 xl:grid-cols-3", className)} {...rest}>{children}</div>;
+  return <div className={cn("grid grid-cols-1 gap-stack md:grid-cols-2 xl:grid-cols-3 min-[1400px]:max-[1700px]:group-has-data-rail/page:grid-cols-2", className)} {...rest}>{children}</div>;
 }
 
 export const Chips = ({ list }: { list: [string, unknown][] }) => (
@@ -205,10 +207,12 @@ export function Section({ title, count, aside, children, label, className }: { t
 
 /** Directory rows (teams, venues, players): inset grouped card (iOS Settings style) with separators inset to the text (they start after the crest / face), crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page. */
 export function DirectoryList({ rows, label }: { rows: { key: string | number; to: string; media?: ReactNode; title: string; sub?: ReactNode; end?: ReactNode }[]; label: string }) {
+  const ads = useFeedAds() ? feedSpots(rows.length, 6, 15) : [];
   return (
     <ul aria-label={label} className="animate-in fade-in-0 duration-200 motion-reduce:animate-none overflow-hidden rounded-2xl bg-card">
-      {rows.map((r) => (
-        <li key={r.key} className={cn("relative before:absolute before:right-0 before:top-0 before:h-px before:bg-hairline first:before:hidden", r.media ? "before:left-[calc(var(--gutter)+3.75rem)]" : "before:left-gutter")}>
+      {rows.map((r, i) => (
+        <Fragment key={r.key}>
+        <li className={cn("relative before:absolute before:right-0 before:top-0 before:h-px before:bg-hairline first:before:hidden", r.media ? "before:left-[calc(var(--gutter)+3.75rem)]" : "before:left-gutter")}>
           <Item asChild size="sm" className="min-h-row rounded-none border-0 px-gutter py-snug transition-colors hover:bg-accent/40 active:bg-accent">
             <Link to={r.to}>
               {r.media ? <ItemMedia>{r.media}</ItemMedia> : null}
@@ -220,6 +224,8 @@ export function DirectoryList({ rows, label }: { rows: { key: string | number; t
             </Link>
           </Item>
         </li>
+        {ads.includes(i) ? <li className="p-snug"><SponsorFeed slot={`list_feed_${ads.indexOf(i) + 1}`} /></li> : null}
+        </Fragment>
       ))}
     </ul>
   );

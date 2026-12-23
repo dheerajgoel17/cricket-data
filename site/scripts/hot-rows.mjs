@@ -30,16 +30,18 @@ export async function buildDoc({ dataDir, linesPath, now = Date.now(), fancyOut 
   if (fancyOut) {
     await store.loadColumns(["ov", "fow", "fowb"]); // the seed's compact matches keep the columns the fancy scorer reads
     const home = await read(join(dataDir, "lines.json"));
-    const cards = {};
+    const cards = {}, batFirst = new Set();
     for (const f of fixtures) {
       const startMs = f.start.length > 10 ? Date.parse(f.start) : NaN;
       if (!f.id || f.noProps || !Number.isFinite(startMs) || startMs < now - keepMsFor(f.fmt) || startMs > now + 11 * 864e5 || !fixtureBooks(home, f).fancy) continue;
-      const { ms, ground, teams } = fancyInputs(store, f);
-      const rows = collectOverview({ store, doc: home, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, ground, teams });
+      const { ms, ground, teams, batFirstOf } = fancyInputs(store, f);
+      const rows = collectOverview({ store, doc: home, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, ground, teams, batFirstOf });
+      // the "If bats first" history reaches further back than `ms`: its matches go into the compact set too, so a fresh quote can be scored on it
+      for (const [, team] of teams) if (team >= 0) { const bf = batFirstOf(team); for (const m of [...bf.ms, ...(bf.ground || [])]) batFirst.add(m); }
       cards[f.id] = { ms, ground: ground || [], rows };
     }
     // A fresh quote can use the exact same historical sample without downloading the full archive.
-    const indices = [...new Set(Object.values(cards).flatMap(({ ms, ground }) => [...ms, ...ground]))].sort((a, b) => a - b);
+    const indices = [...new Set([...batFirst, ...Object.values(cards).flatMap(({ ms, ground }) => [...ms, ...ground])])].sort((a, b) => a - b);
     const compactIndex = new Map(indices.map((match, index) => [match, index]));
     const matches = Object.fromEntries(Object.entries(store.M).map(([key, values]) => [
       key, Array.isArray(values) && values.length === store.n ? indices.map((m) => values[m]) : values,

@@ -29,6 +29,23 @@ export function OutcomeDonut({ slices, center, caption }: { slices: Slice[]; cen
   );
 }
 
+/** What each colour of a mix stands for: name, count, share. */
+function KindKey({ slices, className }: { slices: Slice[]; className?: string }) {
+  const total = slices.reduce((t, s) => t + s.n, 0) || 1;
+  return (
+    <ul className={cn("grid min-w-0 gap-x-section gap-y-tight", className)}>
+      {slices.map((s) => (
+        <li key={s.key} className="flex min-w-0 items-center gap-snug text-footnote">
+          <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: s.color }} />
+          <span className="min-w-0 flex-1 truncate text-muted-foreground first-letter:uppercase">{s.key}</span>
+          <b className="font-condensed text-callout tabular-nums">{s.n}</b>
+          <span className="w-8 text-right font-condensed tabular-nums text-muted-foreground">{Math.round((s.n / total) * 100)}%</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function KindBars({ slices, caption }: { slices: Slice[]; caption: string }) {
   const total = slices.reduce((t, s) => t + s.n, 0) || 1;
   return (
@@ -52,7 +69,7 @@ function KindBars({ slices, caption }: { slices: Slice[]; caption: string }) {
 }
 
 /**
- * Batter how-out (or bowler-credited kinds): donut when three or more slices, bars otherwise.
+ * Batter how-out (or bowler-credited kinds): donut with every kind named beside it when three or more slices, bars otherwise.
  * All-unknown (provisional k=-1) reads "not recorded", never guessed zeros.
  */
 export function DismissalMix({ profile, caption }: { profile: MixProfile | null | undefined; caption: string }) {
@@ -68,7 +85,12 @@ export function DismissalMix({ profile, caption }: { profile: MixProfile | null 
     );
   }
   const total = slices.reduce((t: number, s: { n: number }) => t + s.n, 0);
-  if (slices.length >= 3) return <OutcomeDonut slices={slices} center={String(total)} caption={caption} />;
+  if (slices.length >= 3) return (
+    <div className="flex items-center gap-section">
+      <OutcomeDonut slices={slices} center={String(total)} caption={caption} />
+      <KindKey slices={slices} className={cn("flex-1", slices.length > 3 && "sm:grid-cols-2")} />
+    </div>
+  );
   return <KindBars slices={slices} caption={caption} />;
 }
 

@@ -8,6 +8,28 @@ from value_bets.tips_parse import (
 from value_bets.tips_settle import tip_pnl_u
 
 
+def test_a_team_over_runs_line_is_a_team_total_not_an_empty_prop():
+    pick = parse_tip_text("Eng over 438 Runs | 2.00")
+    assert pick and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_runs", "Eng", "over", 438.0)
+
+
+def test_team_dismissals_is_a_team_market_and_a_season_is_not_a_stake():
+    text = "Adelaide strickers dismissals over 5.5 \n\nBbl bet 2026 \n\nAdelaide vs thunder match \n\nAvailable on stakeline.games sportsbook\n\nLive bet"
+    pick = parse_tip_text(text)
+    assert (pick["kind"], pick["market"], pick["side"], pick["line"], pick["units"]) == ("fancy", "team_dismissals", "over", 5.5, 1.0)
+
+
+def test_plural_unders_is_a_team_total_line_and_split_units_are_half_each():
+    text = ("SL W v AUS W 2nd ODI\n\n#PreMatch\n\nAUS W Total Fours\n\n36 Yes ✅️\n\nAUS W 50 Over Runs\n\n336 Not 🔻\n\n"
+            "5 Units evenly for both. We are atleast winning one if not two\n\nBoth picks valid only if AUS W Bats First")
+    pick = parse_tip_text(text)
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"]) == ("fancy", "team_total_fours_bf", "AUS W", "over", 35.5)
+    assert pick["units"] == 2.5 and pick["odds"] == 2.0  # the "5 Units" after the blank "Available at" is not odds
+    aus = parse_tip_text("AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook. Can't see them getting near this total #AUSWvsSLW")
+    assert (aus["kind"], aus["market"], aus["team"], aus["side"], aus["line"]) == ("fancy", "team_total_runs", "AUS women", "under", 340.5)
+
+
 def test_prop_and_ids():
     p = parse_tip_text("Virat Kohli Over 24.5 runs @ 1.85")
     assert p["kind"] == "prop"
@@ -363,6 +385,15 @@ def test_a_reaction_with_a_result_mark_that_repeats_a_pick_is_not_a_new_play():
     assert not is_recap_post("Team A Over 150.5 yes ✅\n\nGood conditions")  # the mark is on a play line (it has a number)
 
 
+def test_celebration_wording_without_a_result_mark_still_reads_as_a_recap():
+    from value_bets.tips_parse import classify_tip_intent, is_recap_post, parse_tip_text
+
+    for text in ("You Beauty 🦋💚\n\nTC Fam absolutely Feasted 💯\n\nDelhi 20 Over Runs 218 Yes ✅️ Available at https://FairWin247.pro #SMAT",
+                 "Streak Broken\n\nThought this will cruise too. Disappointed\n\nGG 20 Over Runs 181 Yes ✅️ Available at https://FairWin247.pro #ILT20"):
+        assert not is_recap_post(text)  # no tick/cross/trophy on the lead line
+        assert classify_tip_intent(text, parse_tip_text(text)) == "result_update"
+
+
 def test_performance_line_below_fixture_is_a_points_pick_and_quoted_recap_is_not_a_new_pick():
     from value_bets.tips_parse import parse_tip_text
 
@@ -483,3 +514,38 @@ def test_a_players_to_face_balls_line_is_the_balls_she_faces():
         assert (pick["kind"], pick["player_name"], pick["stat"], pick["line"]) == ("prop", name, "balls", line)
     assert parse_tip_text("Sam Cole Over 30.5 Balls @ 1.9")["stat"] == "balls"
     assert parse_tip_text("Sam Cole To Score Over 30.5 @ 1.9")["stat"] == "runs"
+
+
+def test_a_short_3_wkt_runs_line_is_the_fall_of_wicket_score_not_a_team_total():
+    pick = parse_tip_text("Melbourne Stars 3 Wkt Runs\n\n80 Not 🔻")
+    assert pick is not None and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"], pick["odds"]) == (
+        "fancy", "fow_3", "Melbourne Stars", "under", 79.5, 2
+    )
+
+
+def test_a_second_innings_session_after_the_line_is_a_team_session_not_a_player_prop():
+    text = ("Australia over 48.5 in 15 overs - 2nd Innings of the current test \n\n2U \n\nDepends 70% on Travis Head who will go for the win. "
+            "If that doesn't work out, AUS will shut shop. \n\n3s RR for 12 overs is worth the go here")
+    pick = parse_tip_text(text)
+    assert pick is not None and pick["intent"] == "tip"
+    assert (pick["kind"], pick["market"], pick["team"], pick["side"], pick["line"], pick["inn"], pick["units"]) == (
+        "fancy", "overs_15", "Australia", "over", 48.5, 2, 2.0
+    )
+    assert parse_tip_text("Australia over 48.5 in 15 overs")["market"] == "overs_15"
+
+
+def test_fall_of_wicket_after_chatter_and_result_leads():
+    for text, market, line in (
+        ("They Are So Bad That Couldn\u2019t Perform At There Home \U0001F3CF Australia Fall Of 5 Wickets Over 179.5 @ 1.90 \U0001F3CF #AUSvENG", "fow_5", 179.5),
+        ("Soft Dismissal For Kartik Sharma \u274c Rajasthan Fall Of 4th Wicket Over 93.5 @ 1.90 \U0001F3CF #SMAT", "fow_4", 93.5),
+    ):
+        pick = parse_tip_text(text)
+        assert (pick["market"], pick["line"], pick["intent"]) == (market, line, "tip")
+    for text in ("Loss BAN 10 Over Runs 66 Yes \u2705\ufe0f Available at x.invalid", "Done \u2705\ufe0f SA 10 Over Runs 61 Yes", "Easily Done \u2705\ufe0f HH 20 Over Runs 200 Yes"):
+        assert parse_tip_text(text)["intent"] == "result_update"
+
+
+def test_team_10_over_line_with_pick_suffix_and_quote_on_next_line():
+    got = parse_tip_text("SA W 10 Over Runs #Pick1\n\n58 Yes ✅️\n\nAvailable at https://FairWin247.pro\n\n#SAWvINDW")
+    assert (got["kind"], got["team"], got["market"], got["side"], got["line"], got["odds"], got["units"]) == ("fancy", "SA W", "overs_10", "over", 57.5, 2.0, 1.0)
