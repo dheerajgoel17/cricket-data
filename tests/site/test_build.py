@@ -1297,3 +1297,30 @@ def test_a_womens_book_match_is_not_the_mens_schedule_row_of_the_same_sides(tmp_
     mens = [{"start": "2026-12-27T03:15Z", "fmt": "T20", "gender": "male", "a": "Auckland", "b": "Northern Brave"}]
     rows = B._unscheduled_priced(tmp_path / "out", mens, now=datetime(2026, 12, 23, tzinfo=timezone.utc))
     assert [(r["gender"], r["a"], r["b"], r["fmt"]) for r in rows] == [("female", "Auckland", "Northern Brave", "T20")]
+
+
+def test_south_african_book_spellings_are_one_first_class_fixture_under_base_names(tmp_path):
+    """Three first-class matches the books list before the schedule does, six archive files; the two without a competition have no format of their own."""
+    arc = tmp_path / "archive" / "2026-12"
+    arc.mkdir(parents=True)
+
+    def put(match, competition, lines):
+        slug = match.lower().replace(" vs ", "-v-").replace(" ", "-")
+        (arc / f"2026-12-27-{slug}.json").write_text(json.dumps({"match": match, "start_utc": "2026-12-27T08:00:00Z", "competition": competition,
+                                                                  "fixture": None, "lines": [{"fmt": "Test"}] * lines, "fancy": [{}]}), encoding="utf-8")
+
+    put("Knights vs Titans", "First Class Series South Africa, Group Stage", 2)
+    put("Peyper Knights vs Titans", "South Africa. 1st Class Series", 3)
+    put("VKB Knights vs Titans", None, 0)
+    put("Boland Paarl Rocks vs Western Province", None, 0)
+    put("Rocks vs Western Province", "First Class Series South Africa, Group Stage", 2)
+    put("North West vs Dolphins", "First Class Series South Africa, Group Stage", 2)
+
+    teams = ("Knights", "Titans", "Boland", "Western Province", "North West Dragons", "Dolphins")
+    rows = B.build_fixtures(tmp_path, tmp_path / "out", {(t, 0): i for i, t in enumerate(teams)}, datetime(2026, 12, 23, tzinfo=timezone.utc))
+
+    assert sorted((r["a"], r["b"], r["fmt"]) for r in rows) == [
+        ("Boland", "Western Province", "Test"), ("Knights", "Titans", "Test"), ("North West Dragons", "Dolphins", "Test")]
+    assert all(r["a_ix"] >= 0 and r["b_ix"] >= 0 for r in rows)
+    ids = {r["a"]: r["id"] for r in rows}  # each page opens the file holding the most lines
+    assert ids["Knights"] == "2026-12-27-peyper-knights-v-titans" and ids["Boland"] == "2026-12-27-rocks-v-western-province"
