@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { RowEndLink } from "@/components/app/chip";
 import { StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
 import { tipsterNote } from "@cricket/engine/tipster-note.js";
@@ -82,13 +82,13 @@ export function TipsPage() {
   return (
     <div className="flex flex-col gap-stack">
       <TabTitle>Tips</TabTitle>
-      <Link to="/blog" className="text-callout text-primary hover:underline">Weekly and monthly tipster records →</Link>
       {(chipTipsters.length > 0 || tipster) && (
         <>
-          <div className="-mx-gutter">
-            <PillGroup className="px-gutter" layoutId="tips-tipster" label="Tipster" value={tipster || "all"}
+          <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
+            <PillGroup className="min-w-0 flex-1" layoutId="tips-tipster" label="Tipster" value={tipster || "all"}
               onChange={(v) => { const next = v === "all" ? "" : v; track("tips_filter", { tipster: next }); setQ({ t: next }); }}
               items={[["all", "All tipsters"], ...chipTipsters.map((a): [string, ReactNode] => [a.tipster_key, <TipsterLabel key={a.tipster_key} a={a} />])]} />
+            <RowEndLink to="/blog" label="Weekly and monthly tipster reports">Reports</RowEndLink>
           </div>
           <TipsHero name={tipster ? seen.current.tipsters.get(tipster)?.tipster_name || tipster : "All tipsters"} sum={sum} series={pnl}
             periods={monthChips(seen.current.first)} period={period}

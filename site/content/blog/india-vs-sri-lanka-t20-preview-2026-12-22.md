@@ -1,6 +1,6 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-22"
-title: "India vs Sri Lanka, 1st T20I: Rajkot hosts series opener as Sooryavanshi and Iyer draw focus"
+title: "India vs Sri Lanka, 1st T20I preview: Rajkot opener"
 excerpt: "India meet Sri Lanka in the first T20I at the Niranjan Shah Cricket Stadium in Rajkot on Tuesday, with Vaibhav Sooryavanshi expected to make his home international debut and Shreyas Iyer leading the side."
 category: "Match preview"
 date: "2026-12-22"

@@ -166,6 +166,7 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
       <Field label="To"><Input name="until" type="date" defaultValue={q.until} /></Field>
       <Field label="Last N"><Input name="last" type="number" min="1" defaultValue={q.last} /></Field>
     </LiveForm>);
+  const filterBtn = <FilterButton label={filtersOpen ? "Hide" : "Filters"} count={activeFilters} onClick={() => setFiltersOpen((o) => !o)} />;
   const tabs: [string, string][] = isTeam ? [["squad", "Squad"], ["markets", "Markets"], ["top", "Top batter"]] : [["markets", "Markets"], ["top", "Top batter"]];
   return (
     <div className="flex flex-col gap-stack">
@@ -181,13 +182,14 @@ export function MarketPage({ kind }: { kind: "team" | "venue" }) {
       <datalist id="dl-teams">{[...new Set<string>(store.teams.map((t: any) => t.n))].map((n) => <option key={n} value={n} />)}</datalist>
       <PillTabs layoutId="mk-tab" scrollable tabs={tabs} value={tab} onChange={(t) => setQ({ tab: t })}>
         {isTeam && offeredFormats.length > 1 && (
-          <div className="-mx-gutter px-gutter">
-            <PillGroup chips layoutId="team-format" label="Format" value={fmtName} onChange={(next) => setQ({ fmt: next })}
+          <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter">
+            <PillGroup chips className="min-w-0 flex-1" layoutId="team-format" label="Format" value={fmtName} onChange={(next) => setQ({ fmt: next })}
               items={offeredFormats.map((f: string) => [f, f])} />
+            {tab === "markets" ? filterBtn : null}
           </div>
         )}
         {isTeam && <TabsContent value="squad" className="flex flex-col gap-stack"><Squad teamIdx={idx} fmt={fmtName} /></TabsContent>}
-        <TabsContent value="markets" className="flex flex-col gap-stack"><div className="flex justify-end"><FilterButton label={filtersOpen ? "Hide" : "Filters"} count={activeFilters} onClick={() => setFiltersOpen((o) => !o)} /></div>{form}{res.data ? <ResultView r={res.data} /> : <ListSkeleton rows={4} />}</TabsContent>
+        <TabsContent value="markets" className="flex flex-col gap-stack">{isTeam && offeredFormats.length > 1 ? null : <div className="flex items-center justify-between gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">{fmtName} markets</h2>{filterBtn}</div>}{form}{res.data ? <ResultView r={res.data} /> : <ListSkeleton rows={4} />}</TabsContent>
         <TabsContent value="top" className="flex flex-col gap-stack">
           {top.data ? (isTeam ? <TeamBattingLeaders result={top.data} format={fmtName} /> : <ResultView r={top.data} />)
             : top.isError ? <EmptyState title="Could not load batting leaders" body="Try another format or reload the page." /> : <ListSkeleton rows={4} />}

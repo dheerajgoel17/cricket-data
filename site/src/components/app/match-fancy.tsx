@@ -366,7 +366,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
                 <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
               </span>
             </div>
-          ) : (
+          ) : scopes.length > 1 ? null : (
             <div className="-mx-gutter flex min-w-0 items-center justify-end gap-snug px-gutter py-tight">
               <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />
             </div>
@@ -376,6 +376,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
               <PillGroup chips layoutId="fancy-scope" label="Scope" resetValue="-1" value={String(scope)} onChange={setScope}
                 className="min-w-0 flex-1"
                 items={scopes.map(([v, label]) => [v, v === "-1" ? "Match" : <span key={v} className="flex items-center gap-tight"><TeamBadge name={label} size="xs" />{abbr(label)}</span>] as [string, React.ReactNode])} />
+              {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? null : <FilterButton label={`L${win}`} count={activeFilters.length} onClick={() => setFiltersOpen(true)} />}
             </div>
           ) : null}
           {activeFilters.length > 0 && (
