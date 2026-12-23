@@ -44,7 +44,9 @@ export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
   const figures = useSquadFigures(teamIdx, fmt).data;
   if (!rows.length) return <EmptyState title="No squad yet" body={`No recent ${fmt} players for this team.`} />;
   const counts: Record<string, number> = squadCounts(rows);
-  const shown = filterSquad(rows, group);
+  // who has played this format lately comes first: the list also holds regulars of the other formats
+  const lately = (r: any) => (figures?.has(r.p) ? 0 : 1);
+  const shown = [...filterSquad(rows, group)].sort((x: any, y: any) => lately(x) - lately(y));
   return (
     <div className="flex flex-col gap-snug">
       <PillGroup chips layoutId="squad-role" label="Role" value={group} onChange={setGroup} items={(SQUAD_GROUPS as string[][]).map(([id, label]) => [id, `${label} ${counts[id]}`])} />
