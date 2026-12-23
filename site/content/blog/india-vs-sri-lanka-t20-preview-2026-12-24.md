@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-24"
-title: "India eye series win in Cuttack on landmark 2,000th international"
-excerpt: "India, 1-0 up after a five-wicket win in Rajkot, meet Sri Lanka in Cuttack in what will be the men's side's 2,000th international match."
+title: "India eye series win in Cuttack as Sri Lanka seek to level"
+excerpt: "India take a 1-0 lead into the second T20I at Barabati Stadium, where a win would seal the series against Sri Lanka."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,63 +10,54 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["The second T20I in Cuttack is India's 2,000th men's international","India have won 3 of their last 5 T20Is; Sri Lanka have won 2 of their last 5","India have won 5 of the last 8 meetings between the sides in this format"]
+keyPoints: ["India have won 3 of their last 5 T20Is; Sri Lanka have won 2 of their last 5","India have won 5 of the last 8 meetings between the sides in this format","The match is India's 2,000th men's international"]
 previewFixture: "2026-12-24-india-v-sri-lanka"
-previewInputs: "19edqnp"
-previewUpdated: "2026-12-23T10:20Z"
+previewInputs: "104pg5v"
+previewUpdated: "2026-12-23T11:20Z"
 ---
 
 ## Match overview
 
-India and Sri Lanka meet in the second T20I of a three-match series at the Barabati Stadium in Cuttack, with the hosts holding a 1-0 lead.
+India host Sri Lanka in the second T20I of a three-match series at Barabati Stadium, Cuttack, with the hosts holding a 1-0 lead after winning the opener in Rajkot by five wickets. A victory would seal the series for India, while Sri Lanka need a win to keep the contest alive.
 
-Rediff.com frames the game as a chance for India to seal the series, while pointing to bowling as the area that will draw most scrutiny. Sri Lanka, beaten by five wickets in Rajkot, will look to level the series.
-
-*From: Yahoo Sports, Rediff.com.*
+*From: Yahoo Sports, Rediff.com, Al Jazeera.*
 
 ## Venue, pitch and conditions
 
-The figures for the Barabati Stadium show 35 matches there, an average first-innings score of 157 and a bat-first win percentage of 51, with all 35 decided. No source in this set reports a pitch report or weather conditions for the Cuttack match.
+Barabati Stadium has hosted 35 matches, with an average first-innings score of 157 and the side batting first winning 51 per cent of decided games.
 
-*From: Yahoo Sports.*
+*From: prameyanews.com.*
 
 ## Form and head-to-head
 
-India have won 3 and lost 2 of their last 5 T20Is, including a win over Sri Lanka on 2026-12-22. Sri Lanka have won 2 and lost 3 of their last 5, with that same defeat to India the most recent result.
+India have won 3 and lost 2 of their last 5 T20Is, including a win over Sri Lanka on 22 December. Sri Lanka have won 2 and lost 3 of their last 5, with that defeat to India the most recent result.
 
-In the last 8 meetings between the teams in this format, India have won 5, Sri Lanka 1, with 2 other results.
+In the last 8 meetings between the sides in this format, India have won 5, Sri Lanka 1, with 2 matches not decided.
 
 ## Expected XIs
 
-Al Jazeera's squad list for Sri Lanka also includes Pathum Nissanka, Lahiru Udara and Sineth Jayawardena.
-
-Rediff.com reports that Jasprit Bumrah is rested as part of workload management, and Al Jazeera notes that Sanju Samson was left out of the series, with Prabhsimran Singh coming in.
+One preview suggests India may stick with the winning combination but could reconsider their bowling mix, while Sri Lanka might consider bringing in Dushmantha Chameera for extra pace.
 
 *From: Rediff.com, Al Jazeera.*
 
-## What the previews predict
-
-Rediff.com expects India to be favourites to seal the series, though it warns that their bowling frailties could be tested, especially if Sri Lanka's top order, particularly Pathum Nissanka and Kusal Mendis, improves on their cheap dismissals in Rajkot. No other source in this set offers a prediction.
-
-*From: Rediff.com.*
-
 ## Key players
 
-Rediff.com highlights India's all-left-handed top three of Vaibhav Sooryavanshi, Abhishek Sharma and Ishan Kishan, and singles out Axar Patel's career-best 4/26 in Rajkot along with Varun Chakravarthy's support with the ball. It also notes Kamindu Mendis's 58 off 26 balls and Lahiru Udara's 45 as evidence that India's attack can be challenged.
+Abhishek Sharma is singled out after his 48 off 19 balls in Rajkot, with one report noting he is working on his left-arm spin to contribute as an all-rounder.
 
-The Indian Express and Times of India headlines point to Abhishek and Sooryavanshi as the batting story of the opener.
+Axar Patel is highlighted for his career-best T20I figures of 4/26, while Varun Chakravarthy's 1/20 is described as an economical spell that controlled the middle overs.
 
-ICC reports that Varun Chakravarthy, who took 1/20 in Rajkot, is aiming for a place in India's 2027 World Cup plans after a frustrating year of injuries. Al Jazeera notes that Sri Lanka captain Kusal Mendis struck two centuries in the preceding ODI series.
+For Sri Lanka, Kamindu Mendis's 58 off 26 balls and Lahiru Udara's 45 are cited as evidence the attack can be challenged, while Pathum Nissanka and Kusal Mendis are said to need bigger contributions.
 
-*From: Rediff.com, Moneycontrol.com, ICC, Daily Excelsior, Al Jazeera.*
+*From: Rediff.com, ICC, Daily Excelsior.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
+- [Abhishek Sharma wants to be more than just India's opener](https://www.rediff.com/cricket/report/abhishek-sharma-wants-to-be-more-than-just-indias-opener/20261223.htm) (Rediff.com)
+- [India Vs Sri Lanka match: Barabati stadium gears up for Cricket spectacle](https://www.prameyanews.com/india-vs-sri-lanka-match-barabati-stadium-gears-up-for-cricket-spectacle) (prameyanews.com)
 - [IND vs SL 2nd T20I marks India's 2,000th international match: Breakdown &amp; full list of milestone matches since 1932](https://sports.yahoo.com/cricket/articles/ind-vs-sl-2nd-t20i-085158750.html) (Yahoo Sports)
 - [India eye series win in Cuttack but bowling concerns remain](https://www.rediff.com/cricket/report/india-eye-series-win-in-cuttack-but-bowling-concerns-remain-sri-lanka/20261223.htm) (Rediff.com)
-- ['Preparing for exams': Vaibhav Sooryavanshi's dugout pictures go viral during India vs Sri...](https://www.moneycontrol.com/sports/cricket/watch-preparing-for-exams-vaibhav-sooryavanshi-s-dugout-video-goes-viral-during-india-vs-sri-lanka-t20i-article-14110055.html) (Moneycontrol.com)
 - [Abhishek, Sooryavanshi: India's new T20 opening storm!](https://www.rediff.com/cricket/report/abhishek-sooryavanshi-indias-new-t20-opening-storm/20261223.htm) (Rediff.com)
 - [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
 - [Sooryavanshi becomes youngest to play men’s Int’l cricket in India](https://www.dailyexcelsior.com/sooryavanshi-becomes-youngest-to-play-mens-intl-cricket-in-india/) (Daily Excelsior)
