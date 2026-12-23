@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ReportBody, useReportNews } from "./TipsterReport";
 import type { Report } from "@/lib/tip-report-feed";
+vi.mock("@/components/app/sponsor-banner", async (orig) => ({ ...(await orig<object>()), SponsorStory: () => null }));
 
 const posted_at = "2026-12-15T10:00:00Z";
 const base = { tipster_key: "one", tipster_name: "One", posted_at, match_key: "India vs Australia",

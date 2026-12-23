@@ -21,7 +21,10 @@ import { LeagueBadge, PlayerFace, TeamBadge, TeamFlag } from "@/components/app/b
 import { BroadcasterBadge } from "@/components/app/broadcaster-badge";
 import { FormChips } from "@/components/app/recent-form";
 import { BookTable } from "@/components/app/book-table";
-import { ActiveChip, Chip } from "@/components/app/chip";
+import { ActiveChip, Chip, FilterButton, RowEndLink } from "@/components/app/chip";
+import { ChipRow, FilterBar } from "@/components/app/filter-bar";
+import { GroundMark } from "@/components/app/ground-mark";
+import { InsightCard, RangeRow, RateRows, SplitBar } from "@/components/app/insight-cards";
 import { EmptyState } from "@/components/app/empty-state";
 import { FancyFilters } from "@/components/app/fancy-filters";
 import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
@@ -454,6 +457,16 @@ export function DesignSystemPage() {
         <div className="grid grid-cols-2 gap-snug sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {colors.map(([name, value]) => <Swatch key={name} name={name} value={String(value)} />)}
         </div>
+        <PreviewFrame title="InsightCard" description="Team and ground pages: one question a card. SplitBar for two shares of a whole, RateRows for separate rates, RangeRow for a usual range with its average.">
+          <div className="grid w-full gap-stack sm:grid-cols-3">
+            <InsightCard title="Who wins here" aside="Example"><SplitBar a={{ label: "Batting first", pct: 46 }} b={{ label: "Chasing", pct: 54 }} /></InsightCard>
+            <InsightCard title="Won batting first or chasing" aside="Example"><RateRows rows={[{ label: "Batting first", pct: 43, sub: "3 of 7" }, { label: "Chasing", pct: 77, sub: "10 of 13" }]} /></InsightCard>
+            <InsightCard title="Runs an innings" aside="Example"><RangeRow label="1st innings" low={110} high={184} avg={150} max={200} /></InsightCard>
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="GroundMark · RowEndLink" description="Our own ground picture (the ground page's crest); and the one extra link of a page, at the end of its pill row.">
+          <div className="flex items-center gap-stack"><GroundMark /><RowEndLink to="/competitions" label="All competitions">See all</RowEndLink></div>
+        </PreviewFrame>
         <PreviewFrame title="HeroWash" description="Hero-bound wash in document flow (app EntityHeroWash twin). Scrolls away with identity — not a fixed screen wash. Player / team heroes only. Sticky app chrome: BlurBar merge clear at rest, useChromeScrim solid elevated after scroll (fixture + player). Unknown sides soft-brand." source="components/app/hero-wash.tsx · engine/entity-accents.js · mobile ui/blur-bar.tsx" canvasClassName="items-stretch bg-background p-0">
           <div className="grid w-full gap-stack sm:grid-cols-2">
             <HeroWash accent={sideAccent("India")} className="overflow-hidden rounded-[var(--card-radius)] border border-hairline">
@@ -565,13 +578,22 @@ export function DesignSystemPage() {
           <Chip on={!chipOn} onClick={() => setChipOn((v) => !v)}>Wickets</Chip>
           <ActiveChip label="Format" value="T20" onRemove={() => undefined} />
         </PreviewFrame>
+        <PreviewFrame title="FilterBar + ChipRow" description="The control rows of every page: gutter, gaps, the button at the right and the applied filters are set here, never by the page. sticky puts it in the band under the header." source="components/app/filter-bar.tsx" canvasClassName="items-stretch">
+          <div className="w-full overflow-hidden px-gutter">
+            <FilterBar active={[{ key: "g", label: "Gender", value: "Men", onRemove: () => undefined }]} onClear={() => undefined}>
+              <ChipRow end={<FilterButton count={1} onClick={() => undefined} />}>
+                <PillGroup chips layoutId="ds-bar" label="Format" value={pill} onChange={setPill} items={[["t20", "T20"], ["odi", "ODI"], ["test", "Test"]]} />
+              </ChipRow>
+            </FilterBar>
+          </div>
+        </PreviewFrame>
         <PreviewFrame title="PillGroup — default" description="Parent filters; selected = primary fill." source="components/app/pill-group.tsx">
           <PillGroup layoutId="ds-pill" label="Format" value={pill} onChange={setPill} items={[["t20", "T20"], ["odi", "ODI"], ["test", "Test"]]} />
         </PreviewFrame>
         <PreviewFrame title="PillGroup — segmented" description="Raised thumb in a track (Over / Under).">
           <PillGroup segmented layoutId="ds-seg" label="Side" value={seg} onChange={setSeg} items={[["over", "Over"], ["under", "Under"]]} />
         </PreviewFrame>
-        <PreviewFrame title="PillGroup — sub" description="Quiet underline row. Put hairline on the parent. Fixture Props / Match Fancy use this for Pre-match | In-play (`linePhase`); on the In-play tab the In play line badge is hidden (Suspended still shows)." canvasClassName="items-end bg-background">
+        <PreviewFrame title="PillGroup — sub" description="Grey track, raised thumb: section and phase switches. Fixture Props / Match Fancy use this for Pre-match | In-play (`linePhase`); on the In-play tab the In play line badge is hidden (Suspended still shows)." canvasClassName="items-end bg-background">
           <div className="w-full border-b border-hairline">
             <PillGroup sub layoutId="ds-sub" label="Line phase" value={sub} onChange={setSub} items={[["inplay", "In-play"], ["pre", "Pre-match"]]} />
           </div>
@@ -611,7 +633,7 @@ export function DesignSystemPage() {
         <PreviewFrame title="DateStrip" description="Day filter on Props and Fancy: weekday over two-digit date, selected = primary pill behind the number + underline on the row hairline." source="components/app/date-strip.tsx" canvasClassName="items-end bg-background">
           <div className="w-full px-gutter"><DateStrip layoutId="ds-day" label="Day" value={day} onChange={setDay} cells={hotDayCells()} /></div>
         </PreviewFrame>
-        <PreviewFrame title="PillTabs" description="Twin of PillGroup for TabsContent panels." source="components/app/pill-tabs.tsx">
+        <PreviewFrame title="PillTabs" description="Section tabs: PillGroup sub over TabsContent panels. filters takes the page's sticky FilterBar." source="components/app/pill-tabs.tsx">
           <PillTabs layoutId="ds-tabs" value={tab} onChange={setTab} tabs={[["log", "Game log"], ["splits", "Splits"], ["hits", "When it hits"]]}>
             <p className="text-callout text-muted-foreground">Active panel: {tab}</p>
           </PillTabs>

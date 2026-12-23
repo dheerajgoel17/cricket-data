@@ -16,6 +16,7 @@ from cricket_site.sides import (
     hallyburton_history_sides,
     match_gender,
     scoped_sides,
+    series_fmt,
     verified_event_context,
     youth_sides,
 )
@@ -370,7 +371,7 @@ def detect_fmt(texts, has_draw, fixture_fmt, last_meeting_fmt):
     # whole words only: the texts include every market name, and "Fastest 50" / "Latest" / "Contest" must not make a T20 a Test
     if re.search(r"\btests?\b|\bfirst[ -]class\b|\bshield\b|trophy-grade|\branji\b", t):
         return "MULTI", "name"
-    if "t20" in t or "the hundred" in t or "twenty20" in t or "bash" in t or "premier league" in t:
+    if "t20" in t or "the hundred" in t or "twenty20" in t or "bash" in t or "premier league" in t or series_fmt(t):
         return "T20", "name"
     if ("odi" in t or "one day" in t or "one-day" in t or "50 over" in t or "50-over" in t or "pro50" in t or "pro 50" in t
             or "ford trophy" in t or "hazare" in t or "league 2" in t or "list a" in t):

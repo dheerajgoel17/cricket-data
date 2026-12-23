@@ -13,7 +13,8 @@ import { groundSummary, pctileBand } from "@/lib/ground";
 const data = vi.hoisted(() => ({ store: null as any }));
 vi.mock("@/lib/data", () => ({ useData: () => ({ store: data.store }), useDataMaybe: () => null }));
 
-import { GroundPhaseHeat } from "./phase-heat";
+import { groundPhaseHeat } from "@cricket/engine/phase-splits.js";
+import { PhaseBars, RateRows, SplitBar } from "./insight-cards";
 import { DismissalMix } from "./viz";
 import { FixtureInningsCharts } from "./innings-charts";
 import { FixtureWinProb } from "./win-prob";
@@ -55,7 +56,7 @@ describe("stats widgets on the fixture", () => {
     expect(screen.getAllByLabelText("Beta chase win probability").length).toBeGreaterThan(0);
   });
 
-  it("GroundPhaseHeat and the p10–p90 bands read the ground's T20s", () => {
+  it("PhaseBars and the p10–p90 bands read the ground's T20s", () => {
     const venue = data.store.index.venues.findIndex((v: any) => (v?.n ?? v) === "Beta Oval");
     expect(venue).toBeGreaterThanOrEqual(0);
     const ms = selectMatches(data.store, { fmt: 0, venue: [venue] }) as number[];
@@ -63,11 +64,18 @@ describe("stats widgets on the fixture", () => {
     const s = groundSummary(data.store, ms, "T20");
     expect(pctileBand(s.firstPct)).not.toBe("—");
     expect(pctileBand(s.powerplayPct)).not.toBe("—");
-    render(<GroundPhaseHeat store={data.store} ms={ms} fmt="T20" fx={T20_00} />);
-    const [heat] = screen.getAllByLabelText("Phase runs");
+    const model = groundPhaseHeat(data.store, ms, "T20", T20_00) as any;
+    render(<PhaseBars cols={model.cols} rows={model.rows} />);
+    const heat = screen.getByRole("group", { name: "PP" });
     expect(within(heat).getByText("Alpha")).toBeInTheDocument(); // this match, first innings
     expect(within(heat).getByText("1st inns avg")).toBeInTheDocument();
     expect(within(heat).getByText("PP")).toBeInTheDocument();
+  });
+
+  it("SplitBar shows both shares; RateRows shows a dash for a side with no such match, never 0%", () => {
+    render(<><SplitBar a={{ label: "Batting first", pct: 46.4 }} b={{ label: "Chasing", pct: 53.6 }} /><RateRows rows={[{ label: "First", pct: 75, sub: "3 of 4" }, { label: "Second", pct: null, sub: "0 of 0" }]} /></>);
+    for (const t of ["46%", "54%", "75%", "—"]) expect(screen.getByText(t)).toBeInTheDocument();
+    expect(screen.queryByText("0%")).toBeNull();
   });
 
   it("DismissalMix shows a bowler's credited kinds from kd", async () => {

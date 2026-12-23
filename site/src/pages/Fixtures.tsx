@@ -241,7 +241,7 @@ export function FixturePage() {
           {tab === "innings" && <FixtureInningsCharts fx={fx} />}
           {tab === "ground" && (
             <>
-              <FixtureWinProb fx={fx} />
+              {Date.parse(fx.start) > Date.now() ? null : <FixtureWinProb fx={fx} />}
               <FixtureGroundPanel embedded venue={fx.venue} fixtureId={fx.id} from={{ a: fx.a, b: fx.b, series: fx.series, start: fx.start, status: fx.status, gender: fx.gender, fmt: fx.fmt }} />
             </>
           )}

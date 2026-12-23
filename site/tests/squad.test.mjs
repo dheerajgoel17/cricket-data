@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { filterSquad, roleGroup, squadCounts, squadPlayers, squadRows } from "../packages/engine/squad.js";
+import { filterSquad, roleGroup, squadCounts, squadFigures, squadLeaders, squadPlayers, squadRows } from "../packages/engine/squad.js";
 
 // two fixtures of format 0 for team 1 (matches 0 and 2), one for another team (1); players: 0,1 are team 1's regulars, 2 is team 1's but not seen since, 3 is another team's
 const store = {
@@ -44,4 +44,15 @@ test("a player without a profile stays in All with no role", () => {
   assert.equal(rows[0].role, "");
   assert.equal(rows[0].detail, "");
   assert.equal(squadCounts(rows).all, 1);
+});
+
+test("squad figures: only this side's rows in the given matches; leaders skip a zero", async () => {
+  const bat = (m, t, r) => ({ m, t, i: 0, r, b: 20, f: 0, s: 0, k: 1 }), bowl = (m, t, w) => ({ m, t, i: 0, w, c: 24, n: 24 });
+  const rows = { 0: { bat: [bat(0, 1, 40), bat(2, 1, 25), bat(1, 9, 99), bat(5, 1, 70)], bowl: [] }, 1: { bat: [bat(0, 1, 0)], bowl: [bowl(0, 1, 2), bowl(2, 1, 3)] }, 2: { bat: [], bowl: [] } };
+  const f = await squadFigures({ playerRows: async (p) => rows[p] }, 1, [0, 1, 2], [0, 1, 2]); // match 1 was for side 9, match 5 is outside the window
+  assert.deepEqual([f.get(0).runs, f.get(0).hs, f.get(0).inns], [65, 40, 2]);
+  assert.deepEqual([f.get(1).wkts, f.get(1).econ], [5, 6]);
+  assert.equal(f.has(2), false);
+  assert.deepEqual(squadLeaders(f, "runs").map((x) => x.p), [0]);
+  assert.deepEqual(squadLeaders(f, "wkts").map((x) => x.p), [1]);
 });

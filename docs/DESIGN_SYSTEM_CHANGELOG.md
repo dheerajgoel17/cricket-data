@@ -25,6 +25,24 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Change:** the lead cover is no longer stretched to the story list's height (it was cropped to an unreadable blow-up once the list grew). It shows whole at 16:9 with category, title, summary and byline under it, and stays in view while the list scrolls.
 - **Callers:** `/blog` "Latest stories". CSS only; no component API, variant or token change.
 
+### 2026-12-23 — Sponsor ads through the blog
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorStorySide`, `SponsorStory` `look`), `blog-editorial.tsx`, `pages/Blog.tsx`, `pages/TipsterReport.tsx`, `lib/blog.ts` (`splitStory`).
+- **Change:** the blog has the phone strip (at the very bottom: it has no tab bar), the tall card beside a story from 1280 px, one card in the middle of a story or report, and one before the older reports.
+- **Callers:** blog index, stories, tipster reports. Re-check at 375, 1024 and 1440.
+
+### 2026-12-23 — FilterBar and ChipRow, one filter row
+
+- **Path:** new `site/src/components/app/filter-bar.tsx`; `pill-group.tsx`, `pill-tabs.tsx`.
+- **Change:** a page's chip row is `FilterBar` > `ChipRow`; the gutter, gaps, sticky band, button at the right and applied filters are set there. `PillGroup chips` is the control height (was 32 px beside a 36 px button). `PillTabs` is the segmented control, no longer an underline, and takes the page's filters in `filters`; `scrollable` is gone (it always scrolls). The team squad's role filter is a segmented switch beside its heading. `filter-bar.test.tsx` fails on a hand-built row.
+- **Callers:** Props, Match Fancy, Player, Tips, Leagues, Grid / Custom line, Odd / Even, Umpire, Team, Ground, the shared market explorer, league page tabs. The fixture page's tab bar keeps `StickyFilterBand` (it holds the pinned score strip).
+
+### 2026-12-23 — Team and ground pages, one layout
+
+- **Path:** `site/src/pages/Team.tsx` (was the team half of `Markets.tsx`), `components/app/fixture-ground.tsx`, new `components/app/insight-cards.tsx`, `match-markets.tsx`, `ground-mark.tsx`.
+- **Change:** both pages are a coloured hero, section tabs, one format row, then cards that each answer one question. `InsightCard` (title, one figure, the picture behind it) holds `RateRows` (separate rates), `SplitBar` (two shares of a whole), `RangeRow` (usual range and average), `PhaseBars`, `RankRows` (ranking with a bar against the leader) and `FactRows`. `MatchMarkets` is the market explorer both pages share, in place of the team page's raw tables; past 40 matches its bars show the last 40. `GroundMark` is our own drawing of a ground, `GROUND_ACCENT` its turf colour. `Squad` rows end with runs or wickets. `GroundPhaseHeat` is gone (`PhaseBars` over the same `groundPhaseHeat` rows).
+- **Callers:** `/team/:id`, `/venue/:id`, `/fixture/:id/ground`, and the Ground tab of a match (same cards, no hero or tabs).
+
 ### 2026-12-23 — Sponsor cards inside phone pages
 
 - **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorFeed`, `useFeedAds`, `SponsorMatchCard` `chart`), `site/src/lib/sponsor.ts` (`feedSpots`, `stripPath`), `site/src/lib/sponsor-copy.ts` (`holdCopy`), `hot-props.tsx`, `hot-home.tsx`, `tournament-stats.tsx`, `Lists.tsx`, `Tips.tsx`, `Fixtures.tsx`, `Player.tsx`, `Markets.tsx`, `DesignSystem.tsx`, `docs/SITE.md`

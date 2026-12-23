@@ -2109,6 +2109,20 @@
     ]
   },
   {
+    "path": "site/src/components/app/filter-bar.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "ChipRow",
+      "FilterBar"
+    ],
+    "dependencies": [
+      "site/src/components/app/chip.tsx",
+      "site/src/components/app/page.tsx",
+      "site/src/components/app/scroll-row.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/filter-sheet.tsx",
     "platform": "web",
     "route": false,
@@ -2154,18 +2168,23 @@
       "site/src/components/app/chip.tsx",
       "site/src/components/ui/skeleton.tsx",
       "site/src/components/ui/button.tsx",
-      "site/src/components/ui/popover.tsx",
-      "site/src/components/app/chip.tsx",
       "site/src/components/app/fixture-card.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/skeletons.tsx",
-      "site/src/components/app/animated-number.tsx",
-      "site/src/components/app/mini-bars.tsx",
       "site/src/components/app/ground-filters.tsx",
-      "site/src/components/app/phase-heat.tsx"
+      "site/src/components/ui/tabs.tsx",
+      "site/src/components/app/entity-hero.tsx",
+      "site/src/components/app/forms.tsx",
+      "site/src/components/app/ground-mark.tsx",
+      "site/src/components/app/hero-wash.tsx",
+      "site/src/components/app/insight-cards.tsx",
+      "site/src/components/app/filter-bar.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
+      "site/src/components/app/match-markets.tsx",
+      "site/src/components/app/pill-tabs.tsx"
     ]
   },
   {
@@ -2192,9 +2211,9 @@
       "GridLineSheet"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx",
-      "site/src/components/app/scroll-row.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/app/line-stepper.tsx",
       "site/src/components/app/pill-group.tsx"
@@ -2230,6 +2249,15 @@
       "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/chip.tsx"
     ]
+  },
+  {
+    "path": "site/src/components/app/ground-mark.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "GroundMark"
+    ],
+    "dependencies": []
   },
   {
     "path": "site/src/components/app/heat-grid.tsx",
@@ -2329,14 +2357,13 @@
       "RateCell"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/status-label.tsx",
       "site/src/components/app/chip.tsx",
-      "site/src/components/app/scroll-row.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/skeletons.tsx",
       "site/src/components/app/tick.tsx",
       "site/src/components/app/empty-state.tsx",
-      "site/src/components/app/page.tsx",
       "site/src/components/app/home-phase-bar.tsx",
       "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/button.tsx",
@@ -2348,7 +2375,6 @@
       "site/src/components/app/mini-bars.tsx",
       "site/src/components/app/result-stamp.tsx",
       "site/src/components/app/fixture-card.tsx",
-      "site/src/components/app/chip.tsx",
       "site/src/components/app/screener-filters.tsx",
       "site/src/components/app/star.tsx",
       "site/src/components/app/player-name.tsx",
@@ -2369,6 +2395,23 @@
     "dependencies": [
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/insight-cards.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "FactRows",
+      "InsightCard",
+      "PhaseBars",
+      "RangeRow",
+      "RankRows",
+      "RateRows",
+      "SplitBar"
+    ],
+    "dependencies": [
+      "site/src/components/ui/card.tsx"
     ]
   },
   {
@@ -2526,8 +2569,8 @@
       "TEAM"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/chip.tsx",
-      "site/src/components/app/scroll-row.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/item.tsx",
       "site/src/components/ui/popover.tsx",
@@ -2538,7 +2581,6 @@
       "site/src/components/app/book-table.tsx",
       "site/src/components/app/line-ladder.tsx",
       "site/src/components/app/page.tsx",
-      "site/src/components/app/chip.tsx",
       "site/src/components/app/fancy-filters.tsx",
       "site/src/components/app/animated-height.tsx",
       "site/src/components/app/animated-number.tsx",
@@ -2552,6 +2594,24 @@
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/skeletons.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/match-markets.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "MatchMarkets"
+    ],
+    "dependencies": [
+      "site/src/components/ui/popover.tsx",
+      "site/src/components/app/animated-number.tsx",
+      "site/src/components/app/badges.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/filter-bar.tsx",
+      "site/src/components/app/mini-bars.tsx",
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/page.tsx"
     ]
   },
   {
@@ -2708,7 +2768,6 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "GroundPhaseHeat",
       "PlayerPhaseHeat",
       "TeamPhaseHeat"
     ],
@@ -2722,7 +2781,8 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "PillGroup"
+      "PillGroup",
+      "SEGMENT"
     ],
     "dependencies": [
       "site/src/components/ui/toggle-group.tsx"
@@ -2736,7 +2796,8 @@
       "PillTabs"
     ],
     "dependencies": [
-      "site/src/components/ui/tabs.tsx"
+      "site/src/components/ui/tabs.tsx",
+      "site/src/components/app/pill-group.tsx"
     ]
   },
   {
@@ -2933,6 +2994,7 @@
       "SponsorMatchCard",
       "SponsorRail",
       "SponsorStory",
+      "SponsorStorySide",
       "SponsorStrip",
       "SponsorStripBar",
       "SponsorTowerCard"
@@ -2956,11 +3018,13 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "Squad"
+      "Squad",
+      "TEAM"
     ],
     "dependencies": [
       "site/src/components/ui/item.tsx",
       "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/page.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/player-name.tsx",
@@ -3664,6 +3728,9 @@
       "site/src/components/app/recent-form.tsx",
       "site/src/components/app/book-table.tsx",
       "site/src/components/app/chip.tsx",
+      "site/src/components/app/filter-bar.tsx",
+      "site/src/components/app/ground-mark.tsx",
+      "site/src/components/app/insight-cards.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/fancy-filters.tsx",
       "site/src/components/app/forms.tsx",
@@ -3763,6 +3830,7 @@
       "LeaguesPage"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/app/empty-state.tsx",
@@ -3813,28 +3881,16 @@
     "route": true,
     "exports": [
       "CompetitionsPage",
-      "LeaguePage",
-      "MarketPage"
+      "LeaguePage"
     ],
     "dependencies": [
-      "site/src/components/app/chip.tsx",
       "site/src/components/ui/tabs.tsx",
-      "site/src/components/ui/input.tsx",
       "site/src/components/app/forms.tsx",
       "site/src/components/app/entity-hero.tsx",
-      "site/src/components/app/hero-wash.tsx",
       "site/src/components/app/pill-tabs.tsx",
-      "site/src/components/app/pill-group.tsx",
-      "site/src/components/app/squad.tsx",
       "site/src/components/app/badges.tsx",
-      "site/src/components/app/star.tsx",
       "site/src/components/app/page.tsx",
-      "site/src/components/app/player-name.tsx",
       "site/src/components/app/empty-state.tsx",
-      "site/src/components/app/sponsor-banner.tsx",
-      "site/src/components/app/result.tsx",
-      "site/src/components/app/skeletons.tsx",
-      "site/src/components/app/fixture-card.tsx",
       "site/src/components/app/tournament-stats.tsx"
     ]
   },
@@ -3846,6 +3902,7 @@
       "OddEven"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/badges.tsx",
@@ -3863,6 +3920,7 @@
       "PlayerPage"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/filter-sheet.tsx",
       "site/src/components/app/market-panel.tsx",
       "site/src/components/app/live-spot.tsx",
@@ -3894,8 +3952,7 @@
       "site/src/components/app/phase-heat.tsx",
       "site/src/components/app/matchup-splits.tsx",
       "site/src/components/app/tick.tsx",
-      "site/src/components/ui/popover.tsx",
-      "site/src/components/app/chip.tsx"
+      "site/src/components/ui/popover.tsx"
     ]
   },
   {
@@ -3924,6 +3981,38 @@
     ]
   },
   {
+    "path": "site/src/pages/Team.tsx",
+    "platform": "web",
+    "route": true,
+    "exports": [
+      "TeamPage"
+    ],
+    "dependencies": [
+      "site/src/components/ui/tabs.tsx",
+      "site/src/components/ui/input.tsx",
+      "site/src/components/app/badges.tsx",
+      "site/src/components/app/chip.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/sponsor-banner.tsx",
+      "site/src/components/app/entity-hero.tsx",
+      "site/src/components/app/filter-bar.tsx",
+      "site/src/components/app/fixture-card.tsx",
+      "site/src/components/app/forms.tsx",
+      "site/src/components/app/hero-wash.tsx",
+      "site/src/components/app/insight-cards.tsx",
+      "site/src/components/app/match-markets.tsx",
+      "site/src/components/app/mini-bars.tsx",
+      "site/src/components/app/page.tsx",
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/pill-tabs.tsx",
+      "site/src/components/app/player-name.tsx",
+      "site/src/components/app/recent-form.tsx",
+      "site/src/components/app/skeletons.tsx",
+      "site/src/components/app/squad.tsx",
+      "site/src/components/app/star.tsx"
+    ]
+  },
+  {
     "path": "site/src/pages/Tips.tsx",
     "platform": "web",
     "route": true,
@@ -3931,8 +4020,8 @@
       "TipsPage"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/chip.tsx",
-      "site/src/components/app/page.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/app/note.tsx",
       "site/src/components/app/tip-card.tsx",
@@ -3952,6 +4041,7 @@
       "ReportSkeleton"
     ],
     "dependencies": [
+      "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/card.tsx",
       "site/src/components/ui/skeleton.tsx",
       "site/src/components/app/blog-editorial.tsx"
@@ -4005,6 +4095,7 @@
       "UmpireSummaryStrip"
     ],
     "dependencies": [
+      "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/pill-group.tsx",
