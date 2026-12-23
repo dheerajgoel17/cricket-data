@@ -2913,7 +2913,9 @@
       "SponsorStrip",
       "SponsorStripBar"
     ],
-    "dependencies": []
+    "dependencies": [
+      "site/src/components/app/tiprun-logo.tsx"
+    ]
   },
   {
     "path": "site/src/components/app/squad.tsx",
@@ -2992,6 +2994,16 @@
       "site/src/components/app/line-plot.tsx",
       "site/src/components/app/result-stamp.tsx"
     ]
+  },
+  {
+    "path": "site/src/components/app/tiprun-logo.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "TipRunIcon",
+      "TipRunLogo"
+    ],
+    "dependencies": []
   },
   {
     "path": "site/src/components/app/tournament-stats.tsx",

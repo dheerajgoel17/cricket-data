@@ -67,3 +67,11 @@ test("the phone strip states the whole offer to a screen reader and stays closed
   expect(again.container).toBeEmptyDOMElement();
   sessionStorage.clear();
 });
+
+test("the logo is the supplied file, whole and still", async () => {
+  show({ country: "IN", region: "" });
+  const logo = await screen.findByRole("img", { name: "TipRun" });
+  expect(logo).toHaveAttribute("viewBox", "1102 955 4399 1023"); // the artwork spans x 1104 to 5498.2, y 957.8 to 1976
+  expect(logo.querySelectorAll("path")).toHaveLength(5);
+  expect(logo.closest(".sp-frames, .sp-shine")).toBeNull();
+});
