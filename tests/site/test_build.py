@@ -1263,3 +1263,37 @@ def test_a_finished_row_with_no_source_doc_gets_its_card_from_base_by_identity(t
     twin.pop("archivedFinal")
     B._attach_completed_cards([twin], tmp_path, {}, z)
     assert "archivedFinal" not in twin and twin["status"] == "Started"
+
+
+def test_super_smash_book_spellings_are_one_t20_fixture_under_base_names(tmp_path):
+    """The books list a New Zealand match before the schedule does, each under its own nicknames and none with a format."""
+    arc = tmp_path / "archive" / "2026-12"
+    arc.mkdir(parents=True)
+
+    def put(slug, match, start, competition, fancy=0):
+        (arc / f"2026-12-27-{slug}.json").write_text(json.dumps(
+            {"match": match, "start_utc": start, "competition": competition, "fixture": None, "lines": [], "fancy": [{}] * fancy}), encoding="utf-8")
+
+    put("auckland-aces-v-northern-districts-knights", "Auckland Aces vs Northern Districts Knights", "2026-12-27T03:15:00Z", None, fancy=1)
+    put("auckland-v-northern-districts", "Auckland vs Northern Districts", "2026-12-27T03:15:00Z", "super-smash", fancy=3)
+    put("central-districts-stags-v-wellington-firebirds", "Central Districts Stags vs Wellington Firebirds", "2026-12-27T02:45:00Z", None)
+    put("central-v-wellington", "Central vs Wellington", "2026-12-27T02:45:00Z", "Super Smash")
+    put("central-hinds-women-v-wellington-blaze-women", "Central Hinds (Women) vs Wellington Blaze (Women)", "2026-12-27T00:00:00Z", "Super Smash. Women")
+
+    team_ix = {(t, g): i for i, (t, g) in enumerate((t, g) for t in ("Auckland", "Northern Brave", "Central Stags", "Wellington") for g in (0, 1))}
+    rows = B.build_fixtures(tmp_path, tmp_path / "out", team_ix, datetime(2026, 12, 23, tzinfo=timezone.utc))
+
+    assert [(r["fmt"], r["gender"], r["a"], r["b"]) for r in rows] == [
+        ("T20", "female", "Central Stags", "Wellington"), ("T20", "male", "Central Stags", "Wellington"), ("T20", "male", "Auckland", "Northern Brave")]
+    assert all(r["a_ix"] >= 0 and r["b_ix"] >= 0 for r in rows)
+    assert rows[2]["id"] == "2026-12-27-auckland-v-northern-districts"  # the page opens the file holding the most lines
+
+
+def test_a_womens_book_match_is_not_the_mens_schedule_row_of_the_same_sides(tmp_path):
+    arc = tmp_path / "archive" / "2026-12"
+    arc.mkdir(parents=True)
+    (arc / "2026-12-27-auckland-hearts-wom-v-northern-brave-wom.json").write_text(json.dumps(
+        {"match": "Auckland Hearts (Wom) vs Northern Brave (Wom)", "start_utc": "2026-12-27T00:30:00Z", "competition": "Super Smash, Women", "fixture": None, "lines": []}), encoding="utf-8")
+    mens = [{"start": "2026-12-27T03:15Z", "fmt": "T20", "gender": "male", "a": "Auckland", "b": "Northern Brave"}]
+    rows = B._unscheduled_priced(tmp_path / "out", mens, now=datetime(2026, 12, 23, tzinfo=timezone.utc))
+    assert [(r["gender"], r["a"], r["b"], r["fmt"]) for r in rows] == [("female", "Auckland", "Northern Brave", "T20")]
