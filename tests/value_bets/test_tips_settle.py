@@ -46,6 +46,55 @@ def test_fancy_uses_real_totals_and_void_rules():
     assert settle_one(batting_first, [], [MATCH], scorecard=lambda _: score)["status"] == "void"
 
 
+def test_reread_keeps_team_dismissals_out_of_the_player_prop_bucket():
+    tip = {"id": "tg:Rockingbets0105:2832", "source": "telegram", "tipster_key": "rocking_bets", "status": "open", "kind": "fancy",
+           "market": "team_dismissals", "team": "Adelaide Strikers", "side": "over", "line": 5.5, "units": 1.0, "inn": 0,
+           "text": "Adelaide strickers dismissals over 5.5 \n\nBbl bet 2026 \n\nAdelaide vs thunder match \n\nAvailable on stakeline.games sportsbook\n\nLive bet"}
+    got = tips_settle.reread(tip)
+    assert got is not None and got["market"] == "team_dismissals" and got["stat"] == "" and got["units"] == 1.0
+
+
+def test_a_player_tip_with_a_garbled_fixture_header_still_finds_the_single_candidate():
+    match = {"date": "2026-12-17", "team_a": "Hobart Hurricanes", "team_b": "Brisbane Heat", "gender": "male",
+             "match_type": "T20", "result": "win", "winner": "Brisbane Heat",
+             "players": [{"player": "BR McDermott", "player_id": "p1", "team": "Hobart Hurricanes", "points": "12"}]}
+    tip = {"kind": "prop", "posted_at": "2026-12-17T05:50:45+00:00", "side": "over", "line": 24.5, "odds": 2.0,
+           "units": 1.95, "player_name": "Ben Mcdermott", "stat": "points", "inn": 0,
+           "match_a": "PREMATCH HBH", "match_b": "BRH Tim David", "match_key": "PREMATCH HBH vs BRH Tim David"}
+    got = settle_one(tip, [], [match], scorecard=lambda _: None)
+    assert (got["status"], got["result_value"], got["player_name"], got["pnl_u"]) == ("lost", 12, "BR McDermott", -1.95)
+    assert settle_one(tip, [], [match, {**match, "team_b": "Melbourne Stars"}], scorecard=lambda _: None) is None  # two candidates stay open
+
+
+def test_national_codes_are_case_insensitive_and_aus_women_is_aus_w():
+    from value_bets.tips_settle import _team_match
+
+    assert _team_match("Eng", ("South Africa", "England"), False) == "England"
+    assert _team_match("AUS women", ("Sri Lanka Women", "Australia Women"), True) == "Australia Women"
+    assert _team_match("AUS Women's", ("Sri Lanka Women", "Australia Women"), True) == "Australia Women"
+
+
+def test_aus_women_team_total_voids_on_a_no_result_match_after_normalising_the_code():
+    tip = {**TIP, "team": "AUS women", "market": "team_total_runs", "side": "under", "line": 340.5,
+           "posted_at": "2026-12-18T05:11:06+00:00", "match_key": "AUSW vs SLW", "match_a": "AUSW", "match_b": "SLW"}
+    match = {**MATCH, "date": "2026-12-18", "team_a": "Sri Lanka Women", "team_b": "Australia Women",
+             "gender": "female", "match_type": "ODI", "result": "no result"}
+    score = {"innings": [{"team": "Australia Women", "runs": 170, "balls": 164, "wkts": 1},
+                         {"team": "Sri Lanka Women", "runs": 40, "balls": 34, "wkts": 3}],
+             "fmt": 1, "overs": 50, "bpo": 6, "winner": "", "res": 0, "dls": 0}
+    got = settle_one(tip, [], [match], scorecard=lambda _: score)
+    assert (got["status"], got["result_value"], got["pnl_u"], got["team"]) == ("void", None, 0.0, "Australia Women")
+
+
+def test_team_dismissals_grades_wickets_lost_by_that_side():
+    tip = {**TIP, "team": "North Stars", "market": "team_dismissals", "line": 5.5, "text": "North Stars dismissals over 5.5"}
+    score = card(innings("North Stars", 150, wkts=3), innings("South", 151))
+    got = settle_one(tip, [], [MATCH], scorecard=lambda _: score)
+    assert (got["result_value"], got["status"], got["market"]) == (3, "lost", "team_total_wickets")
+    two_big = card(innings("North Stars", 150, wkts=7), innings("South", 151))
+    assert settle_one(tip, [], [MATCH], scorecard=lambda _: two_big)["status"] == "won"
+
+
 def test_session_requires_checkpoint_or_natural_end():
     tip = {**TIP, "text": "South over 40 in 6 overs"}
     quick_chase = card(innings("North Stars", 35), innings("South", 36, balls=23))
@@ -996,6 +1045,19 @@ def test_the_first_sighting_of_a_result_is_carried_and_old_ones_are_dropped():
     assert again == ended  # the first sighting stays
 
 
+def test_schedule_for_the_stuck_alert_includes_completed_store_matches_dropped_from_upcoming(tmp_path):
+    from value_bets.tips_settle import _schedule
+
+    fixtures = tmp_path / "fixtures"
+    fixtures.mkdir()
+    (fixtures / "upcoming.csv").write_text("match_id,start_utc,format,gender,team_a,team_b,status,result\n", encoding="utf-8")
+    Store(tmp_path).upsert([MatchRecord("1545501", "2026-12-17", "T20", team_a="Hobart Hurricanes", team_b="Brisbane Heat",
+                                        gender="male", result="win", winner="Brisbane Heat", source="cricsheet")])
+    row = next(r for r in _schedule(tmp_path) if r["match_id"] == "1545501")
+    assert (row["team_a"], row["team_b"], row["status"], row["format"]) == ("Hobart Hurricanes", "Brisbane Heat", "Completed", "T20")
+    assert row["start_utc"] == "2026-12-17T12:00Z"
+
+
 def test_a_tip_is_pinned_to_one_fixture_or_none():
     from value_bets.tips_settle import tip_fixture
 
@@ -1021,3 +1083,24 @@ def test_the_settle_run_writes_the_alerts_file_and_carries_the_sightings(tmp_pat
     body = json.loads(out.read_text())
     assert seen == {"eag-v-tus": "2026-12-15T13:00:00Z"}
     assert body["open_after_end"] == [{"match": "Eagles v Tuskers"}] and body["ended"] == seen and body["tip_late_hours"] == 6 and body["generated_at_utc"]
+
+
+def test_reread_keeps_an_explicit_stake_on_a_model_quote_and_does_not_make_aus_a_player():
+    from value_bets.tips_settle import reread
+
+    # The saved text is the reader's one-line quote, which omits the original 2U and the scope words.
+    tip = {"id": "tg:-1003486087344:1234", "source": "telegram", "tipster_key": "edgegod", "status": "open",
+           "kind": "fancy", "market": "overs_15", "team": "Australia", "side": "over", "line": 48.5, "inn": 2,
+           "odds": 1.85, "units": 2, "text": "Australia over 48.5 in 15 overs - 2nd Innings of the current test"}
+    got = reread(tip)
+    assert got is None or (got.get("market") == "overs_15" and got.get("units") == 2)
+
+
+def test_match_top_score_uses_the_best_batting_score_across_both_innings():
+    from value_bets.tips_settle import _match_total
+
+    score = {"fmt": 2, "res": 0, "innings": [{"bat": {"a": {"r": 64}, "b": {"r": 20}}}, {"bat": {"c": {"r": 105}}}]}
+    assert _match_total(score, "match_top_score", 99.5) == (105, False)
+    assert _match_total(score, "first_innings_top_score", 99.5) == (64, False)
+    score["innings"][1].pop("bat")
+    assert _match_total(score, "match_top_score", 99.5) == (64, False)

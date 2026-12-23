@@ -2,35 +2,61 @@
 // text body that the app replaces on load), so a crawler or a link preview sees the page without running the app. Static pages, the upcoming fixtures and the
 // biggest players, teams and competitions of the sitemap. Every other path still gets the app's shell (dist/index.html), which sets its tags in the browser.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, fullTitle, pageMeta, shareMetas } from "../src/lib/seo.js";
+import { markdownToHtml, parseBlogDocument } from "../packages/engine/blog.js";
+import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, clipDesc, fullTitle, pageMeta, shareMetas } from "../src/lib/seo.js";
 import { bookFixtures, fixtureInBooks } from "@cricket/engine/live.js";
 import { isFixtureId, keepMsFor } from "@cricket/engine/lines.js";
 import { cardPath } from "@cricket/engine/card-path.js";
+import { reportWindow } from "@cricket/engine/tip-report.js";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const LIMITS = { player: 300, team: 150, league: 100, venue: 150 };
 
 /** The head tags of one page. `url` is absolute when SITE_URL is known; without it there is no canonical link or absolute image. */
-export function headTags({ title, description, url = "", image = "", type = "website", noindex = false, jsonld = [], ogUrl = "" }) {
+export function headTags({ title, description, url = "", image = "", type = "website", noindex = false, jsonld = [], ogUrl = "", imageSize = null, extra = [] }) {
   const t = fullTitle(title);
   const share = shareMetas({ title: t, description, url: ogUrl || url, image, alt: t });
   if (type && type !== "website") share[0] = ["property", "og:type", type];
+  if (imageSize) for (const s of share) {
+    if (s[1] === "og:image:width") s[2] = String(imageSize[0]);
+    if (s[1] === "og:image:height") s[2] = String(imageSize[1]);
+  }
   return [
     `<title>${esc(t)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`,
     url ? `<link rel="canonical" href="${esc(url)}" />` : "",
-    ...share.map(([attr, key, value]) => `<meta ${attr}="${key}" content="${esc(value)}" />`),
+    ...[...share, ...extra].map(([attr, key, value]) => `<meta ${attr}="${key}" content="${esc(value)}" />`),
     image ? `<link rel="image_src" href="${esc(image)}" />` : "",
     ...jsonld.map(ld),
   ].filter(Boolean).join("\n    ");
 }
 
-const NAV = [["/", "Fixtures and hot props"], ["/players", "Players"], ["/teams", "Teams and venues"], ["/leagues", "Leagues"], ["/competitions", "Competitions"], ["/glossary", "Stats explained"], ["/about", "Rules and data"]];
+export const JOURNAL_DIR = join(import.meta.dirname, "..", "content", "blog");
+/** Every blog story, from the same Markdown files the app imports. */
+export function journalPosts() {
+  if (!existsSync(JOURNAL_DIR)) return [];
+  return readdirSync(JOURNAL_DIR).filter((f) => f.endsWith(".md")).map((file) => {
+    const post = parseBlogDocument(readFileSync(join(JOURNAL_DIR, file), "utf8"), file.replace(/\.md$/, ""));
+    return { ...post, html: markdownToHtml(post.body) };
+  }).sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || String(a.slug).localeCompare(String(b.slug)));
+}
+
+/** Story covers are drawn at this size (scripts/match_cover.py), not the share cards' 1200×630. */
+const COVER_SIZE = [1672, 941];
+
+/** Up to four other stories, those sharing the most tags first: the links a crawler follows from one story to the next. */
+export function relatedPosts(post, posts, n = 4) {
+  const tags = new Set(post.tags || []);
+  const shared = (p) => (p.tags || []).filter((t) => tags.has(t)).length;
+  return posts.filter((p) => p.slug !== post.slug).sort((a, b) => shared(b) - shared(a)).slice(0, n);
+}
+
+const NAV = [["/", "Fixtures and hot props"], ["/blog", "Fancy.cash Blog"], ["/players", "Players"], ["/teams", "Teams and venues"], ["/leagues", "Leagues"], ["/competitions", "Competitions"], ["/glossary", "Stats explained"], ["/about", "Rules and data"]];
 
 /** A short text body for crawlers; the app replaces it as soon as it starts. */
 export function bodyHtml(h1, text) {
@@ -83,6 +109,56 @@ export function pages({ site, index, fixtures, sitemap }) {
   for (const [seg, r] of Object.entries(ROUTES)) {
     if (!seg) continue;
     out.push([seg, { title: r.title, description: r.description, url: abs(`/${seg}`), image, noindex: !!r.noindex, jsonld: site ? [crumbs(site, [[BRAND, "/"], [r.title, `/${seg}`]])] : [] }]);
+  }
+  const posts = journalPosts();
+  const blogIndex = out.find(([path]) => path === "blog");
+  if (blogIndex) {
+    blogIndex[1].body = `<main><p><a href="/">Fancy.cash</a> / Blog</p><h1>Cricket stories &amp; analysis</h1><p>Weekly and monthly cricket reports with published calls, match context and tipster form.</p>${posts.map((p) => `<article><h2><a href="/blog/${esc(p.slug)}">${esc(p.title)}</a></h2><p>${esc(p.excerpt)}</p><p>${esc(p.category)} · ${esc(String(p.date))}</p></article>`).join("")}<article><h2><a href="/blog/tipster-report-week">Weekly tipster report</a></h2></article><article><h2><a href="/blog/tipster-report-month">Monthly tipster report</a></h2></article></main>`;
+  }
+  for (const p of posts) {
+    const path = `/blog/${p.slug}`;
+    const title = `${p.title} | ${BRAND}`;
+    const description = clipDesc(p.excerpt || pageMeta(path, title).description, 160);
+    const modified = p.updated || p.previewUpdated || p.date;
+    const related = relatedPosts(p, posts).map((r) => `<li><a href="/blog/${esc(r.slug)}">${esc(r.title)}</a></li>`).join("");
+    const cover = p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.coverAlt || p.title)}" width="${COVER_SIZE[0]}" height="${COVER_SIZE[1]}" />` : "";
+    out.push([`blog/${p.slug}`, {
+      title, description, url: abs(path), ogUrl: abs(path), image: site ? `${site}${p.cover || "/og.png"}` : "",
+      type: "article", h1: p.title, imageSize: p.cover ? COVER_SIZE : null,
+      extra: [["property", "article:published_time", p.date], ["property", "article:modified_time", modified], ["property", "article:section", p.category]],
+      body: `<main><p><a href="/blog">Fancy.cash Blog</a> / ${esc(p.category)}</p><article><h1>${esc(p.title)}</h1><p><time datetime="${esc(p.date)}">${esc(p.date)}</time> · ${esc(p.author)}</p>${cover}<p>${esc(p.excerpt)}</p>${Array.isArray(p.keyPoints) && p.keyPoints.length ? `<aside aria-label="Key points"><p>Key points</p><ul>${p.keyPoints.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></aside>` : ""}${p.html}</article>${related ? `<nav aria-label="Related stories"><h2>Related stories</h2><ul>${related}</ul></nav>` : ""}</main>`,
+      jsonld: [
+        { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, datePublished: p.date,
+          dateModified: modified, articleSection: p.category, inLanguage: "en", keywords: (p.tags || []).join(", ") || undefined,
+          author: { "@type": "Organization", name: p.author },
+          publisher: { "@type": "Organization", name: BRAND, url: site || undefined, logo: site ? { "@type": "ImageObject", url: `${site}/icon-512.png` } : undefined },
+          mainEntityOfPage: site ? `${site}${path}` : undefined, image: site ? `${site}${p.cover || "/og.png"}` : undefined },
+        ...(site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Blog", "/blog"], [p.title, path]])] : []),
+      ],
+    }]);
+  }
+  // the two tipster reports that are always live: the page is filled in by the browser from settled tips, the head and share image are fixed here for crawlers
+  for (const [kind, h1, text] of [["week", "Weekly tipster report", "The week's published calls, cricket context and tipster form, counted from settled tips."], ["month", "Monthly tipster report", "The month's published calls, cricket context and tipster form, counted from settled tips."]]) {
+    const path = `/blog/tipster-report-${kind}`;
+    out.push([`blog/tipster-report-${kind}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1,
+      body: `<main><p><a href="/blog">Fancy.cash Blog</a> / Tipster reports</p><article><h1>${esc(h1)}</h1><p>${esc(text)}</p></article></main>`,
+      jsonld: site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Blog", "/blog"], [h1, path]])] : [] }]);
+  }
+  // Past weeks/months get the same static shell as the live reports. The app fills in the counts; without this the sitemap
+  // and the blog index link to slugs that have no HTML and direct requests fall through to a 404.
+  for (const raw of sitemap) {
+    // build()'s loc regex can leave a protocol-relative host (//fancy.cash/blog/...); normalize before matching.
+    const p = raw.replace(/^(?:https?:)?\/\/[^/]+/, "");
+    const m = /^\/blog\/(tipster-report-(week|month))-(\d{4}-\d{2}(?:-\d{2})?)\/?$/.exec(p);
+    if (!m) continue;
+    const kind = m[2], key = m[3], w = reportWindow(kind, key);
+    if (!w) continue;
+    const slug = `${m[1]}-${key}`, path = `/blog/${slug}`;
+    const h1 = `${kind === "week" ? "Weekly" : "Monthly"} tipster report: ${w.label}`;
+    const text = kind === "week" ? "The week's published calls, cricket context and tipster form, counted from settled tips." : "The month's published calls, cricket context and tipster form, counted from settled tips.";
+    out.push([`blog/${slug}`, { title: `${h1} | ${BRAND}`, description: text, url: abs(path), ogUrl: abs(path), image: site ? `${site}/blog/covers/tipster-${kind}.webp` : "", type: "article", h1,
+      body: `<main><p><a href="/blog">Fancy.cash Blog</a> / Tipster reports</p><article><h1>${esc(h1)}</h1><p>${esc(text)}</p></article></main>`,
+      jsonld: site ? [crumbs(site, [[BRAND, "/"], ["Fancy.cash Blog", "/blog"], [h1, path]])] : [] }]);
   }
   for (const f of Array.isArray(fixtures) ? fixtures : []) {
     const name = `${f.a} v ${f.b}`, path = `/fixture/${f.id}`;

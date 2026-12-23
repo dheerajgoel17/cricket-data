@@ -49,7 +49,6 @@ jobs:
       VITE_ADSENSE_SLOT: ${{ vars.ADSENSE_SLOT }}
       VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       VITE_SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
-      VITE_ANDROID_APP_URL: ${{ vars.ANDROID_APP_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -78,20 +77,30 @@ jobs:
         run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
       - name: Restore today's Base download and player photos
         id: dl
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .sitecache
           # a new download whenever the official records in data/ change: a match that lands there drops its scraped copy, and an older download would not have it either
           key: site-dl7-${{ steps.day.outputs.d }}-${{ hashFiles('data/matches/*.csv.gz') }}
           restore-keys: |
             site-dl7-${{ steps.day.outputs.d }}-
+            site-dl7-  # an earlier day's archive stands in when today's download fails (it is only replaced by a download that validated)
       - name: Download Base ball-by-ball and the registers (once a day, and when the records change)
+        id: base_download
         if: steps.dl.outputs.cache-hit != 'true'
+        continue-on-error: true
         run: |
           python scripts/download_base_archive.py .sitecache/all_json.zip
           for f in people.csv names.csv venues.csv venue_names.csv; do
             curl -fsSL --retry 3 -o ".sitecache/$f" "$BASE_DATA_URL/register/$f" || echo "::warning::$f unavailable, so its register enrichment is skipped"
           done
+      - name: Keep today's Base download
+        # The downloader creates the final path only after validating the ZIP and its members.
+        if: steps.base_download.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .sitecache
+          key: ${{ steps.dl.outputs.cache-primary-key }}
       - name: Refresh verified player portraits stored as stock avatars
         id: portraits
         if: github.event_name != 'pull_request'
@@ -261,7 +270,7 @@ jobs:
         if: always()
         env:
           STEPS: ${{ toJSON(steps) }}
-        run: python3 scripts/report_failed_steps.py --optional news
+        run: python3 scripts/report_failed_steps.py --optional news,base_download,grade_inplay
 
       - name: Run manifest
         if: always() && github.event_name != 'pull_request'

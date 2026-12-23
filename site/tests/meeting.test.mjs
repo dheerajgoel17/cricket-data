@@ -26,6 +26,7 @@ test("a chart reads one meeting's prices, by the source's id or else by the star
   assert.deepEqual(backs(marketMeeting(rows, { start: FIRST })), [1.4, 1.5], "an app that sends no id");
   assert.deepEqual(backs(marketMeeting(rows, { start: "2026-12-11T06:30:00Z" })), [1.9, 2.1], "a start a few minutes off");
   assert.deepEqual(backs(marketMeeting(rows.map(({ match_id, ...r }) => r), { id: "A", start: FIRST })), [1.4, 1.5], "rows saved before ids were kept");
+  assert.deepEqual(backs(marketMeeting(rows, { id: "x-v-y-match-updates-A", start: FIRST })), [1.4, 1.5], "a long link id or a short source key are one match");
   assert.deepEqual(marketMeeting(rows.filter((r) => r.match_id === "A"), { id: "B", start: SECOND }), [], "a meeting with no prices shows none of the other's");
 });
 

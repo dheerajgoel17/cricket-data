@@ -113,7 +113,9 @@ async def _fetch_async(
             peer, floor = key, 0
             if binding_env := tipster_settings.setting(tipster_key, "forward_binding_env"):
                 binding = _forward_binding(binding_env)
-                if not binding or since or until or audit or media:
+                # media=True is how the normal poll gives the image to the reader. It is not an audit/backfill mode:
+                # forward-bound channels must still be read on every normal poll (GUARD: no since/until/audit).
+                if not binding or since or until or audit:
                     if diagnostics is not None:
                         diagnostics[tipster_key] = "missing_configuration" if not binding else "forward_only"
                     continue

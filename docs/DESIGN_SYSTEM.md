@@ -45,7 +45,7 @@ Radii: `radius-sm` 8 · `radius` 12 (`radius.control`) · card 16 · sheet 24 ·
 
 ### iOS feel (web, 2026-12-11; audit in [IOS_AUDIT.md](IOS_AUDIT.md))
 
-* **Materials:** `material` (menus, alerts, sheets, toasts: `--material` + blur 30 / saturate 1.8 + hairline), `chrome-bar` (the header once content scrolls under it; hairline only then), the dock and the desktop sidebar are blurred layers. Nothing is a bordered box.
+* **Surfaces (web, 2026-12-21):** opaque only — the web has no backdrop blur. `overlay-surface` is the one opaque popover tone for menus, alerts, sheets and toasts; `chrome-bar` is the solid canvas for the header and sticky filter band once content scrolls under them; the phone dock uses the opaque `card` tone and the desktop sidebar shows the page canvas. iOS 26 `Glass` stays native-exclusive. Nothing is a bordered box.
 * **Large Title:** tab pages (`TabTitle`) and `PageTitle` show the 34 px Large Title in the page; on phones the bar shows the small title only after it scrolls away. Fixtures and Home keep the wordmark.
 * **Segmented control:** section / phase switches (`PillGroup sub`, `HomePhaseBar`, shadcn `Tabs`) are the grey-track, raised-thumb control, never an underline. Chips stay for filters.
 * **Grouped lists:** a set of navigation rows (`DirectoryList`) is an inset grouped card with separators inset to the text. Dense data (Props rows, stats tables) stays flat and full-bleed.
@@ -133,14 +133,15 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Entity hero | `EntityHero` | Player / team / league / venue identity strip |
 | Page atmosphere / hero wash | `HeroWash` (+ `engine/entity-accents.js`) | Hero-bound wash on player/team (scrolls with identity); elevated canvas everywhere |
 | Page header (shell) | layout `Header` + `TabTitle` | Top chrome; tab pages (except Fixtures) put the title in the bar via `TabTitle` / `HeaderActions` — app twin is `AppHeader title=` |
-| Empty section | `EmptyState` | Any list / unknown / error that can be empty — **not** `EmptyNote` (deprecated alias only); a route-level empty state passes `titleAs="h1"` so the 404 keeps a real heading |
+| Empty section | `EmptyState` | Any list / unknown / error that can be empty — **not** `EmptyNote` (deprecated alias only); `art` picks the ghost drawn above the title, `action` is the one way on; a route-level empty state passes `titleAs="h1"` so the 404 keeps a real heading |
 | 404 | `EmptyState` in `App.tsx` | Catch-all `*` route |
 | Forms | `LiveForm`, `Field`, `Segmented` (`forms.tsx`) | Pair tool, contact-ish inputs, live filters |
 | Metric / stat tile | `Metric`, `StatTile`, `StatGridCards` | Glance figures on Player / Odds / ResultView |
 | Sticky filter band | `StickyFilterBand` (+ `useHeaderFlush(true)` when flush) | Web sticky chip recipe. **App does not mirror it 1:1** — Player uses BlurBar; Props filters scroll in FlashList header; Fixture CapsuleTabs scroll (sticky fights absolute BlurBar); Ground sticks only the short section control; Fancy detail keeps MatchHeader + scrolling filters |
 | Detail board | `DetailSplit`, `StickyPanel` | Player / Match Fancy / Ground chart + sticky Lines rail at `lg+` (game log stays in bottom tabs) |
 | Card directory | `CardGrid` | Fancy list — 1 → 2 (`md`) → 3 (`xl`) |
-| Chips / filters | `Chip`, `PillGroup`, `PillTabs`, `ScreenerFilters` | Format, scope, section tabs, screener; `PillTabs` = documented twin of `PillGroup` (taller control) |
+| Filter rows | `FilterBar` + `ChipRow` (`components/app/filter-bar.tsx`) | The only way to lay out a chip row on a page: gutter, 10 px gaps, the one button at the right, applied filters with Clear all, and `sticky` for the band under the header. A page passes chips and handlers, never spacing. Every chip and button in it is the control height (36 px) |
+| Chips / filters | `Chip`, `PillGroup`, `PillTabs`, `ScreenerFilters` | Format, scope, section tabs, screener; `PillTabs` = `PillGroup sub` over panels, same track and thumb, with a `filters` slot for the page's `FilterBar` |
 | Active filter chip | screener / ground filter dismissibles | Clearable “on” filters |
 | Dense stats table | `DataTable` (`bleed`, `TABLE_HEAD`; `sortValues` = tap-to-sort headers with a turning arrow, `onRowPress`; pure maths `ui/table-sort.ts`) | Player Lines / Splits / When it hits / Research; ResultView |
 | Book quotes table | `BookTable` / odds rows | Next-match / priced books; app twin `mobile/src/ui/book-table.tsx` |
@@ -155,17 +156,19 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
 | Charts | `chart.tsx` bars; `HitRateCurve` (`hit-rate-curve.tsx`, engine `hitRateCurve` in `windows.js`) for hit rate across lines from the same entries; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence); app twin `ui/hit-rate-curve.tsx`; innings Manhattan + worm in `innings-charts.tsx` / app `ui/innings-charts.tsx` (engine `innings-charts.js`); chase `WinProbPlot` in `win-prob.tsx` / app `ui/win-prob.tsx` (engine `chase-state.js`) | Player + ResultView histograms; player hit-rate-by-line curve; fixture Innings tab; fixture Ground win probability |
-| Dismissal mix | `DismissalMix` in `viz.tsx` (donut ≥3 slices, bars otherwise); app twin `charts.tsx`; maths `engine/how-out.js` | Player how-out / bowler-credited kinds. `k=-1` → “not recorded” |
+| Dismissal mix | `DismissalMix` in `viz.tsx` (donut ≥3 slices with every kind named beside it, bars otherwise); app twin `charts.tsx`; maths `engine/how-out.js` | Player how-out / bowler-credited kinds. `k=-1` → “not recorded” |
 | Contact mailto | `Contact` Card + mailto CTA | Support surface |
 | Legal doc | `Legal` pages | Privacy / terms / disclaimer |
 | Cards / panels | `Card`, `Panel`, `FixtureCard` | Match surfaces, reference blocks — **not** around bleed stats tables |
 | Skeletons | `skeletons.tsx` | Route-shaped loading |
 | Sheets / drawers | shadcn `Sheet` | Filters, game detail — not primary navigation |
-| Tab bar / sidebar | `IosTabBar`, desktop source list | Shell chrome |
+| Tab bar / sidebar | `IosTabBar`, `AppSidebar` (sections + matches) | Shell chrome |
+| Blog editorial layout | `BlogLayout`, `BlogArticleFrame`, `BlogCover`, `BlogSectionHeading`, `BlogKeyPoints`, `BlogTipCallout`, `BlogDataTable` (`components/app/blog-editorial.tsx`) built on shadcn `Card`, `Button` and `Table`; `BlogPageSkeleton` in `skeletons.tsx`; scoped `.journal*` layout rules in `index.css` | Blog listing and article routes use the shared product dark tokens: green masthead and accents, elevated canvas, current report cards, compact teasers for every finished report, attributed tip callouts, flat data tables and a 900px desktop article. Report articles use full period prose, selected calls across tipsters, market context and every tipster's form with one supporting timeline table. Static blog loading shapes match the report index. No sample articles, category tabs, view-all link, sidebar or ads. Catalogue preview under Data. |
 
 See [Floating navigation dock](#floating-navigation-dock) for the shared app and mobile web behavior.
 | Star / save | `star.tsx` (Heroicons) | Saved props / players / teams |
 | Ads | `AdSlot` | Catalogue cleared; remount when remapped; empty = no layout |
+| Direct sponsor | `SponsorBanner` | Sponsor's own brand, scoped to its CSS file; always "Sponsored · 18+"; hidden = no layout |
 
 ### Responsive variants
 
@@ -176,6 +179,21 @@ See [Floating navigation dock](#floating-navigation-dock) for the shared app and
 | `lg` (1024+) | Sidebar nav; `DetailSplit` + `StickyPanel` (asymmetric chart \| Lines rail); Fancy `CardGrid`; Fixture Form two teams; `lg:mx-0` ends table bleed |
 
 Details per surface: [Endpoint matrix (web)](#endpoint-matrix-web).
+
+### Surfaces and chrome (no glass)
+
+The web has one surface rule: **opaque, token-backed layers**. It uses no backdrop blur (`backdrop-filter`, `backdrop-blur-*`, `backdrop-saturate-*`) anywhere; `design-tokens.test.ts` fails on a new one.
+
+| Job | Recipe | Token |
+| --- | --- | --- |
+| Menus, dialogs, sheets, popovers, toasts, account menu | `overlay-surface` | `--popover` + 0.5px inset `--hairline` |
+| Header and `StickyFilterBand` once content is underneath | `chrome-bar` | `--background` (page-tinted on entity pages) |
+| Header flush with a card (`useHeaderFlush`) | `bg-card` | `--card` |
+| Desktop sidebar | transparent over the canvas | `--background` |
+| Phone dock | opaque capsule | `--card` + `--hairline` + shadow |
+| Journal header | solid ink | `#0c0c0e` |
+
+Cleared chrome at rest on a tinted entity page is allowed and turns solid on scroll; it is transparency, not blur. Alpha is for tints (chips, heat cells, hover fills), never for a surface that content scrolls under.
 
 ### Layer order and responsive guards
 
@@ -300,6 +318,7 @@ A new status = a new tone (or surface) here, with the web + app twins, the `/des
 | Ask LLM UI | removed (`/ask` → `/`) | — |
 | ResultView | `/pair`, team markets | — (web-only) |
 | Ads | `AdSlot` | — (web-only; catalogue cleared) |
+| Direct sponsor | `SponsorBanner` | — (web-only) |
 
 When adding a web-only widget the app also needs, design the twin here first; do not force the web component into Metro.
 

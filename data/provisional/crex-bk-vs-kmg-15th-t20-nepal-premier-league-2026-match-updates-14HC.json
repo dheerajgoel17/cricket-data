@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-23",
   "date": "2026-11-05",
   "event": "Nepal Premier League",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "5",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "NQ",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "72Y",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "JE0",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8PE",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5Y",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "726",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "ET",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "3",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "4U",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "FUG",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "3",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "CN",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "2",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "FVA",
       "stumpings": "0",
       "team": "Biratnagar Kings",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "YT",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -283,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "69O",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -342,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "6ZF",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -421,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6Z2",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -440,6 +456,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4O3",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"

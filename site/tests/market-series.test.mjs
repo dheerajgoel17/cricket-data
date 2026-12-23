@@ -175,3 +175,17 @@ test("a session line the page saw on offer stays ten minutes after it goes off, 
   assert.equal(sessionShown(off, groups, t, undefined, offeredNow(null, off, t)).session, null, "never seen on offer: the history decides");
   assert.equal(offeredNow(seen, { session: { a: "0", b: "0" }, session_overs: "10" }, t + min), seen, "another over window is not this one");
 });
+
+test("oddsMove: the favourite's price from the first logged to now, following a favourite that changed sides", async () => {
+  const { briefSeries, oddsMove } = await import("@cricket/engine/market-series.js");
+  const teams = [{ name: "India" }, { name: "Sri Lanka" }], pt = (t, back, lay, fav) => ({ t, back, lay, fav });
+  const match = (back, lay, name, fmt = "T20") => ({ status: "live", fmt, teams, innings: [], markets: { match: { back, lay }, fav: { name } } });
+  const series = (...m) => ({ asOf: null, fav: null, match: m, session: [{}], lambi: [{}] });
+  assert.deepEqual(oddsMove(series(pt(1, 1.8, 1.82, "India")), match(1.5, 1.52, "India")), { name: "India", from: 1.8, to: 1.5 });
+  // India laid at 1.5 is Sri Lanka backed at 1.5 / 0.5 = 3
+  assert.deepEqual(oddsMove(series(pt(1, 1.48, 1.5, "India")), match(1.6, 1.62, "Sri Lanka")), { name: "Sri Lanka", from: 3, to: 1.6 });
+  assert.equal(oddsMove(series(pt(1, 1.5, 1.52, "India")), match(1.5, 1.52, "India")), null); // has not moved
+  assert.equal(oddsMove(null, match(1.5, 1.52, "India")), null); // nothing logged before now
+  assert.equal(oddsMove(series(pt(1, 1.48, 1.5, "India")), match(1.6, 1.62, "Sri Lanka", "Test")), null); // a draw is possible: Sri Lanka's first price is not known
+  assert.deepEqual(briefSeries(series(pt(1, 2, 3), pt(2, 2, 3), pt(3, 4, 5))), { asOf: null, fav: null, match: [pt(1, 2, 3), pt(3, 4, 5)], session: [], lambi: [] });
+});

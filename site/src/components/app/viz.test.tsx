@@ -30,6 +30,7 @@ describe("DismissalMix", () => {
       { key: "caught", n: 6 }, { key: "bowled", n: 3 }, { key: "lbw", n: 3 },
     ] }} />);
     expect(screen.getByRole("img", { name: "How out 12" })).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["caught650%", "bowled325%", "lbw325%"]); // every colour is named, with its count and share
   });
 
   it("uses bars for a two-way split", () => {

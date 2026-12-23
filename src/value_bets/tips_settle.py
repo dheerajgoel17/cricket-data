@@ -185,7 +185,7 @@ def patch_tip(base: str, key: str, tip_id: str, payload: dict[str, Any], *, cash
 _TEAM_PICK = re.compile(
     r"(?P<team>[a-z][a-z .&'-]{0,45}?(?:\s+u\d{2})?)"
     r"(?:\s+(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?)?"
-    r"(?:\s+(?:total\s+)?(?P<stat>runs|fours|sixes))?\s+"
+    r"(?:\s+(?:total\s+)?(?P<stat>runs|fours|sixes|dismissals|wickets))?\s+"
     r"(?P<side>over|under|o|u)\s+(?P<line>\d+(?:\.\d+)?)"
     r"(?:\s+(?P<after>runs|fours|sixes))?"
     r"(?:\s+(?:backed|laid))?(?:\s+with\s+\d+(?:\.\d+)?\s+(?:points|units?))?"
@@ -193,7 +193,7 @@ _TEAM_PICK = re.compile(
     re.I,
 )
 _WOMEN = re.compile(r"\b(?:women'?s?|girls)\b|\(w\)|\sw$", re.I)
-_FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes"}
+_FANCY = {"team_total_runs": "runs", "team_total_fours": "fours", "team_total_sixes": "sixes", "team_dismissals": "dismissals", "team_total_wickets": "dismissals"}
 
 
 _NATIONAL = {
@@ -310,6 +310,9 @@ def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
+    name = _named_side(name)  # "Eng" is England: a national code is case-insensitive
+    if code_women := re.fullmatch(r"([A-Za-z]{2,4})\s+(?:women|womens|women's)", name.strip(), re.I):
+        name = code_women[1].upper() + " W"  # "AUS women" is the same side as the sheet's "AUS W"
     name = re.sub(r"\bgirls\b", "Women", name, flags=re.I)
     if squad := re.fullmatch(r"(.+?)\s+A", name.strip()):  # "AFRICA A" / "SA A" is the A side, never the senior team of that country
         base = squad[1]
@@ -449,6 +452,14 @@ def _matches_as_written(tip: dict, matches: list[dict], index: list[dict], team:
             hits = hits if len(hits) == 1 else []
         if hits:
             return hits
+    if not hits and (team or player or pid):
+        # OCR or a pre-#704 sheet header can leave the fixture pair unreadable ("PREMATCH HBH" / "BRH Tim David").
+        # The team/player and posting day are still evidence: only a single candidate from that search may settle.
+        loose = {**tip, "match_a": "", "match_b": "", "match_key": ""}
+        for ahead in (False, True):
+            loose_hits = _one_each(_matches_by(loose, matches, index, team, player, pid, False, ahead))
+            if loose_hits:
+                return loose_hits if len(loose_hits) == 1 else []
     if tip.get("match_a") and tip.get("match_b") and not tip.get("start_utc") and (posted := parse_ts(tip.get("posted_at"))):
         for n in (2, 3):  # a post that names both sides can come days early: the first later day with exactly that one match
             later = {**tip, "posted_at": (posted + timedelta(days=n)).isoformat()}
@@ -667,9 +678,14 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         row = rows[0]
         if not (row["wkts"] >= 10 or innings.index(row) < len(innings) - 1 or m.get("res") in (0, 1)):
             return None, False
+    elif m.get("dls") and stat in ("runs", "fours", "sixes"):
+        # An Indian-fancy team total is void when DLS reduces the match, even if it
+        # reaches the 80% threshold (owner ruling, Sydney Thunder over 172.5).
+        # settle_one still settles a line already passed before the reduction.
+        return None, True
     elif not qualifies(m):
         return None, True
-    field = {"runs": "runs", "fours": "f4", "sixes": "f6"}[stat]
+    field = {"runs": "runs", "fours": "f4", "sixes": "f6", "dismissals": "wkts"}[stat]
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
@@ -743,6 +759,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
         return None, True
     if stat == "first_innings_top_score":
         return max((b["r"] for b in innings[0].get("bat", {}).values()), default=None), False
+    if stat == "match_top_score":
+        return max((b["r"] for i in innings for b in i.get("bat", {}).values()), default=None), False
     if stat == "first_innings_runs_premium":
         return innings[0]["runs"], False
     if stat == "runs":
@@ -1260,8 +1278,9 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             if overs and value is None and match.get("result") == "no result" and any(
                     i["team"] == side and i["balls"] < overs * score["bpo"] and i["wkts"] < 10 for i in score["innings"]):
                 voided = True  # play stopped for good before the session's overs were bowled
+            stat_key = "wickets" if stat == "dismissals" else stat
             resolved = {"kind": "fancy", "team": side, "inn": inn, "player_id": None, "player_name": "", "stat": "",
-                        "market": tip["market"] if stat.startswith("fow") else (f"overs_{overs}" if overs else f"team_total_{stat}") + ("_bf" if bat_first else "")}
+                        "market": tip["market"] if stat.startswith("fow") else (f"overs_{overs}" if overs else f"team_total_{stat_key}") + ("_bf" if bat_first else "")}
     elif not hits and tip.get("kind") == "prop":
         candidates = _matches(tip, matches, index, "", player, pid)
         if len(candidates) == 1:
@@ -1812,7 +1831,7 @@ def reread(tip: dict) -> dict[str, Any] | None:
         if pick["kind"] == "prop" and pick.get("stat") == "points" and tip.get("stat") != "points":
             return {"stat": "points", "player_name": tip.get("player_name") or pick.get("player_name") or ""}
         return None
-    return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": pick.get("units") or tip.get("units") or 1,
+    return {**fresh, "player_name": pick.get("player_name") or "", "stat": pick.get("stat") or "", "units": tip.get("units") or pick.get("units") or 1,
             "odds": tip.get("odds") or pick.get("odds"), **sides}
 
 
@@ -1885,10 +1904,28 @@ ENDED_KEEP = timedelta(days=8)  # how long the first sighting of a fixture's res
 
 def _schedule(data_root: Path) -> list[dict]:
     path = data_root / "fixtures" / "upcoming.csv"
-    if not path.is_file():
-        return []
-    with path.open(encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
+    rows = []
+    if path.is_file():
+        with path.open(encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+    # The rolling upcoming file drops a fixture once its day is over. The result store keeps it; include those
+    # completed matches too so the "still open after the match" alert does not go blind to older open tips.
+    seen = {row.get("match_id") for row in rows if row.get("match_id")}
+    store = Store(data_root)
+    cutoff = (now_utc().date() - timedelta(days=45)).isoformat()
+    for file in sorted((data_root / "matches").glob("*.csv.gz")):
+        if file.name[:7] < cutoff[:7]:
+            continue
+        for match in store.read("matches", file.name[:7]):
+            mid = match.get("match_id")
+            if not mid or mid in seen or (match.get("date") or "") < cutoff:
+                continue
+            seen.add(mid)
+            rows.append({"start_utc": f"{match.get('date', '')}T12:00Z", "match_id": mid,
+                         "format": match.get("match_type") or "", "gender": match.get("gender") or "",
+                         "team_a": match.get("team_a") or "", "team_b": match.get("team_b") or "",
+                         "status": "Completed" if match.get("result") else "", "result": match.get("result") or ""})
+    return rows
 
 
 def _fixture_key(row: dict) -> str:
@@ -2019,6 +2056,9 @@ def main(argv: list[str] | None = None) -> int:
     ended = out.pop("_ended", {})
     if args.alerts_out and out.get("ok"):
         write_alerts(args.alerts_out, out["open_after_end_tips"], ended)
+    if out.get("open_after_end"):
+        print(f"::warning title=Tips open after their fixture ended::{out['open_after_end']} tips are still open "
+              f"more than {TIP_LATE.total_seconds() / 3600:g}h after the fixture finished", file=sys.stderr)
     print(json.dumps(out, indent=2))
     return 0 if out.get("ok") else 1
 

@@ -34,6 +34,7 @@ import { PillGroup } from "./pill-group";
 import { RowsSkeleton } from "./skeletons";
 import { EmptyState } from "./empty-state";
 import { Muted } from "./page";
+import { useKept } from "@/lib/use-kept";
 
 function newsWhen(raw: string) {
   const iso = /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw.slice(0, 10) : "";
@@ -153,8 +154,8 @@ export function MatchPreview({
   const liveSquads = useMemo(() => (match?.squads?.length ? match.squads : matchSquads(match)), [match]);
   const sheetForm = match?.sheetForm || [];
   const sheetH2h = match?.sheetH2h || [];
-  const [squadSide, setSquadSide] = useState(() => known[0]?.[0] || "");
-  const [pressKind, setPressKind] = useState("all");
+  const [squadSide, setSquadSide] = useKept("preview-squad", () => known[0]?.[0] || "");
+  const [pressKind, setPressKind] = useKept("preview-press", "all");
 
   const news = useQuery({
     queryKey: ["fx-match-news", fx?.a, fx?.b, fx?.series],

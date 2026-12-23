@@ -35,6 +35,9 @@
       "why": "rules read exit, the models read chatter"
     }
   ],
+  "shared_x": {
+    "tg:Rockingbets0105:2840": "x:2134683488825819429"
+  },
   "sheet": {
     "edgegod": [
       "sheet:edgegod:20261101:0dc1409152af",
@@ -217,22 +220,42 @@
       "sheet:edgegod:20261217:d63676fcd4f5",
       "sheet:edgegod:20261217:eb9e5d308e0b",
       "sheet:edgegod:20261218:2d63ba473e0e",
-      "sheet:edgegod:20261218:4cc6f5ce4a1c"
+      "sheet:edgegod:20261218:4cc6f5ce4a1c",
+      "sheet:edgegod:20261218:b5e787f05872",
+      "sheet:edgegod:20261220:50e93739a540",
+      "sheet:edgegod:20261220:9c79e9bba118",
+      "sheet:edgegod:20261220:adc579ce8d33",
+      "sheet:edgegod:20261220:cfa4af222b93",
+      "sheet:edgegod:20261221:b76930d80773",
+      "sheet:edgegod:20261221:f5c5f33f8cc1",
+      "sheet:edgegod:20261222:0f66ebc955c4",
+      "sheet:edgegod:20261222:1c95a59baa28",
+      "sheet:edgegod:20261222:343a2cd5faef",
+      "sheet:edgegod:20261222:35b11210a7ce",
+      "sheet:edgegod:20261222:3d0484dd3e20",
+      "sheet:edgegod:20261222:68be97b986b9",
+      "sheet:edgegod:20261222:89acd2fecead",
+      "sheet:edgegod:20261222:9ed915a13bef",
+      "sheet:edgegod:20261222:a7091c165472",
+      "sheet:edgegod:20261223:0cfcdeeb6d6d",
+      "sheet:edgegod:20261223:db0e5aec4f61",
+      "sheet:edgegod:20261224:87291b05ff94",
+      "sheet:edgegod:20261224:da711b529184"
     ]
   },
   "tg": {
-    "-1002046338074": 4314,
-    "-1003486087344": 1230,
-    "-1004459104170": 694,
-    "Rockingbets0105": 2833,
+    "-1002046338074": 4339,
+    "-1003486087344": 1254,
+    "-1004459104170": 721,
+    "Rockingbets0105": 2847,
     "ValueBets_28": 4182,
-    "match_adda_plays": 243
+    "match_adda_plays": 262
   },
   "x": {
-    "CricketRahul7": 2133527585858711935,
-    "Cricket___07": 2133493911696068841,
-    "TradeCric": 2133785833497124989,
-    "iamenaam": 2133808366866792526,
-    "kad75263": 2133472061947568450
+    "CricketRahul7": 2135356896433615303,
+    "Cricket___07": 2134250224050995230,
+    "TradeCric": 2135728630261325962,
+    "iamenaam": 2135331259585011863,
+    "kad75263": 2135288403294138553
   }
 }

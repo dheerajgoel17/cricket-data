@@ -28,7 +28,7 @@ const shard = {
   fld: {},
 };
 const store = new Store({}, index, M, async () => shard);
-vi.mock("@/lib/data", () => ({ useData: () => ({ store }) }));
+vi.mock("@/lib/data", () => ({ useDataMaybe: () => null, useData: () => ({ store }) }));
 
 const view = (season = "", onSeason = () => {}) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>

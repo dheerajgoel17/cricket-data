@@ -16,6 +16,7 @@ import { teamColor, teamColors } from "@/lib/team-colors";
 import { resolveBookPlayer } from "@/lib/book-player";
 import { useData } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useKept } from "@/lib/use-kept";
 
 type Side = [string, number];
 
@@ -238,7 +239,7 @@ const EDGE_CELLS = "[&_td:first-child]:w-full [&_td:first-child]:max-w-0 [&_td]:
  * No partnership / last-wkt / CRR strip here — that stays on the live strip above. So-far only, never settlement.
  */
 export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?: Side[]; /** The innings length in balls (T20 120, ODI 300 …): the fall-of-wickets track runs to it. Unknown: it runs to the overs so far. */ limitBalls?: number | null }) {
-  const [pick, setPick] = useState<string>();
+  const [pick, setPick] = useKept<string | undefined>(`scorecard:${match?.a ?? ""}`, undefined);
   const card = cardInns(match);
   if (!card.length) return null;
   const at = pick && card.some((i: any) => innId(i) === pick) ? card.findIndex((i: any) => innId(i) === pick) : card.length - 1;

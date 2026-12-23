@@ -15,6 +15,158 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Sponsor ads through the blog
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorStorySide`, `SponsorStory` `look`), `blog-editorial.tsx`, `pages/Blog.tsx`, `pages/TipsterReport.tsx`, `lib/blog.ts` (`splitStory`).
+- **Change:** the blog has the phone strip (at the very bottom: it has no tab bar), the tall card beside a story from 1280 px, one card in the middle of a story or report, and one before the older reports.
+- **Callers:** blog index, stories, tipster reports. Re-check at 375, 1024 and 1440.
+
+### 2026-12-23 — FilterBar and ChipRow, one filter row
+
+- **Path:** new `site/src/components/app/filter-bar.tsx`; `pill-group.tsx`, `pill-tabs.tsx`.
+- **Change:** a page's chip row is `FilterBar` > `ChipRow`; the gutter, gaps, sticky band, button at the right and applied filters are set there. `PillGroup chips` is the control height (was 32 px beside a 36 px button). `PillTabs` is the segmented control, no longer an underline, and takes the page's filters in `filters`; `scrollable` is gone (it always scrolls). The team squad's role filter is a segmented switch beside its heading. `filter-bar.test.tsx` fails on a hand-built row.
+- **Callers:** Props, Match Fancy, Player, Tips, Leagues, Grid / Custom line, Odd / Even, Umpire, Team, Ground, the shared market explorer, league page tabs. The fixture page's tab bar keeps `StickyFilterBand` (it holds the pinned score strip).
+
+### 2026-12-23 — Team and ground pages, one layout
+
+- **Path:** `site/src/pages/Team.tsx` (was the team half of `Markets.tsx`), `components/app/fixture-ground.tsx`, new `components/app/insight-cards.tsx`, `match-markets.tsx`, `ground-mark.tsx`.
+- **Change:** both pages are a coloured hero, section tabs, one format row, then cards that each answer one question. `InsightCard` (title, one figure, the picture behind it) holds `RateRows` (separate rates), `SplitBar` (two shares of a whole), `RangeRow` (usual range and average), `PhaseBars`, `RankRows` (ranking with a bar against the leader) and `FactRows`. `MatchMarkets` is the market explorer both pages share, in place of the team page's raw tables; past 40 matches its bars show the last 40. `GroundMark` is our own drawing of a ground, `GROUND_ACCENT` its turf colour. `Squad` rows end with runs or wickets. `GroundPhaseHeat` is gone (`PhaseBars` over the same `groundPhaseHeat` rows).
+- **Callers:** `/team/:id`, `/venue/:id`, `/fixture/:id/ground`, and the Ground tab of a match (same cards, no hero or tabs).
+
+### 2026-12-23 — Sponsor cards inside phone pages
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorFeed`, `useFeedAds`, `SponsorMatchCard` `chart`), `site/src/lib/sponsor.ts` (`feedSpots`, `stripPath`), `site/src/lib/sponsor-copy.ts` (`holdCopy`), `hot-props.tsx`, `hot-home.tsx`, `tournament-stats.tsx`, `Lists.tsx`, `Tips.tsx`, `Fixtures.tsx`, `Player.tsx`, `Markets.tsx`, `DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** phones and tablets had one swiped-to card and the strip. The compact card now also sits inside the Home, Player props, Fancy and Tips lists (three at most each), and a taller one with the example trading screen on match, player, league, team and ground pages. Every other sub page has one too: inside the directories (`DirectoryList`), at the foot of a match's sub pages, umpires and tools (`SponsorFoot`), and in the blog (`SponsorStory`). The strip and side column cover all of them. Messages now name real coming matches and competitions (`lib/sponsor-fixtures.ts`). At the maintainer's request.
+- **Callers:** from `lg` only the messages, the side column's extra pages and the blog change. Re-check at 375, 820 and 1440.
+
+### 2026-12-23 — No link or filter button alone on a row
+
+- **Change:** a page's one extra link or its `FilterButton` sits at the right end of the pill row, never on a row of its own. New `RowEndLink` (`components/app/chip.tsx`): a link with `FilterButton`'s look and place. Tips ("Reports", was a green text link above the pills) and Leagues ("See all", was a loose link above them) use it. Match Fancy's filter joins the team chips when there is no line-phase control, Toss's sits in the header of "Tosses by team", and a team's or ground's Markets filter in the format row or the section header.
+- **Shape:** buttons with the chip radius (`FilterButton`, `RowEndLink`) are true pills like the ones beside them; the squircle rule had squared them off.
+- **Callers:** Tips, Leagues, Match Fancy, Toss, Markets, and every `FilterButton`. Re-check at 375 and 1440.
+
+### 2026-12-23 — Tape of moved lines under the header
+
+- **Path:** `site/src/components/app/line-ticker.tsx`, `site/src/components/app/line-moves.tsx` (`moveLabel`), `site/src/components/layout/Shell.tsx`, `site/packages/engine/lines.js` (`tickerMoves`), `site/packages/engine/market-series.js` (`oddsMove`, `briefSeries`), `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** adds `LineTape`, a 36 px moving strip of real pre-match line moves (market, old line, new line, change), price moves at the same line ("over 24.5 @ 1.67 → 1.83") and live match odds (a red dot, "India to win @ 2.01 → 1.71"), at the maintainer's request. Green for up and red for down, as on a price tape; the "was 16.5" marks on rows stay amber.
+- **Callers:** Shell, on Fixtures, Player props and Fancy. Re-check at 375, 820 and 1440, and with reduced motion.
+
+### 2026-12-23 — Fancy's date row sits where Player props' does
+
+- **Path:** `site/src/pages/Lists.tsx`
+- **Change:** Fancy's `DateStrip` and its skeleton take `flush`, so on phones and tablets the days start at the same height under the title on both tabs (they were one stack gap lower on Fancy).
+- **Callers:** Fancy only. Re-check at 375 and 820.
+
+### 2026-12-23 — Sponsor messages that change
+
+- **Path:** `site/src/lib/sponsor-copy.ts`, `site/src/components/app/sponsor-banner.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** the four sponsor creatives take their words from a pool of 11 messages: a new one on every page, one about the page first, never the same on two ads at once. The creatives accept a fixed `copy` for the catalogue, which shows every message. The welcome credit now says it is paid back as fee rebates. The cards are the sponsor's orange on some pages and near-black on others (`orangeAt` in `lib/sponsor.ts`; the kit's white logo on both); the phone strip and the side column stay near-black. `SponsorTowerCard` fills the window's height, with an example trading screen (`sponsor-market.tsx`: price line, Yes / No, order book) that moves for 28 seconds and rests; reduced motion keeps it still.
+- **Callers:** Home, the phone strip, the side column and the static banner. Re-check the longest lines at 375.
+
+### 2026-12-23 — Sidebar, top bar, date row and empty states
+
+- **Path:** `site/src/components/layout/{AppSidebar,Shell,Header,IosTabBar,GlobalSearch}.tsx`, `site/src/components/app/{date-strip,hot-props,fixture-card,viz,skeletons,empty-state,hot-home}.tsx`, `mobile/src/ui/charts.tsx`, `site/src/components/layout/nav.ts`, `site/src/lib/header-slot.tsx`, `docs/SITE.md`
+- **Change:** the sidebar moves to its own file: taller rows, the phone dock's icons (filled and green on the current section, one icon set for both), a clear highlight, no "Play" label, and a Matches list below. The top bar has one desktop layout on every page: the logo in the sidebar's column, the section name at the content edge, a compact search and a Sign in button on the right, framed by hairlines. Match pages no longer lose the search and account or change the bar's colour. Signed out, the bar has Sign in and Sign up; both open the one sign-in window.
+- **Phone header:** `TabTitle` sits on the bar's own row, beside search and account, instead of on a second row under an empty bar.
+- **Date row (`DateStrip`):** from `lg` it is the segmented track of the other tabs, weekday and date on one line, as wide as its days. Phones keep the seven-day row.
+- **Props rows:** the match chips and the prop chips start on the same edge as the days and the table (`StickyFilterBand` already bleeds, so a row inside it must not bleed again). `MatchChip` crests sit side by side, so initials are never covered.
+- **`DismissalMix`:** the ring names every colour beside it with its count and share (web), and its count (app); no two kinds share a green.
+- **`EmptyState` (web):** centred, no box: a ghost of what belongs there (`art`: rows, match, chart, search) replaces `icon`, then a title, one line and one button that leads somewhere (See pre-match, the next day with lines, Clear filters). `compact` is the words alone in a dashed slot. The app's keeps its icon look for now.
+- **Callers:** every page from `lg`. Re-check Home, a match, a player and a team at 1024 and 1440, open and collapsed; Player props, Fancy, Tips and Leagues at 375.
+
+### 2026-12-23 — Sponsor side column on desktop inside pages
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx`, `site/src/lib/sponsor.ts`, `site/src/components/layout/Shell.tsx`, `site/src/components/app/{page,hot-props}.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** adds `SponsorTowerCard` (animated, tall and narrow) and `SponsorRail`, a 16rem sticky column right of the page from 1400 px, drawn only where the sponsor is shown. `SponsorBanner` now shows from `lg` to 1400 px, so a page never carries both. In the dense props table the prices and the hit rates no longer wrap from 1400 px. `CardGrid` shows two cards a row beside the column until 1700 px, where three fit again.
+- **Callers:** Shell on every path in `railPath`. Re-check `/props`, a match and a player at 1024, 1366, 1400 and 1440.
+
+### 2026-12-23 — SponsorBanner follows the sponsor's brand kit
+
+- **Path:** `site/src/components/app/tiprun-logo.tsx`, `sponsor-banner.tsx`, `sponsor-banner.css`
+- **Change:** the supplied white logo and icon replace the typed wordmark; the logo no longer moves (the offer lines and the button still do); minimum sizes and the kit's colours on a flat ground.
+- **Callers:** all three sponsor creatives. Re-check at 390 and 1280.
+
+### 2026-12-23 — SponsorBanner
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx`, `sponsor-banner.css`, `site/src/lib/sponsor.ts`, `site/src/lib/useCountry.ts` (`useGeo`), `site/src/components/app/fixture-card.tsx` (`FixtureRail` `second`), `site/src/components/layout/Shell.tsx`, `site/src/pages/DesignSystem.tsx`
+- **Change:** a labelled direct sponsor as a static banner, an animated match-size card and an animated phone strip, in the sponsor's own colours and typefaces, scoped to its CSS file. Hidden, with no layout, where the sponsor does not accept sign-ups or the place is unknown.
+- **Callers:** Home rail (card), phone strip on the tabs, match and player pages, static banner on `/props`, `/fancy` and the fixture Fancy tab from `lg`. Re-check at 390 and 1280.
+
+### 2026-12-21 — Fuller graded report articles
+
+- **Path:** `site/packages/engine/tip-report.js`, `site/src/pages/TipsterReport.tsx`, `site/src/lib/tip-report-feed.ts`, `docs/JOURNAL.md`, `docs/DESIGN_SYSTEM.md`
+- **Change:** report articles now draw selected calls from more tipsters, describe the busiest markets and include every tipster's form. Pick detail distinguishes a recorded result from a linked position close, and the period prose follows the corrected grade totals. The existing editorial components, tokens and catalogue remain the shared presentation.
+- **Callers:** live and past weekly and monthly report articles; check periods with both result and position grades.
+
+### 2026-12-21 — Report articles with attributed tip context
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/TipsterReport.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `site/packages/engine/tip-report.js`, `site/api/tips.js`
+- **Change:** weekly and monthly articles now lead with prose and selected open and settled calls. `BlogTipCallout` uses shared Card and product colors for the pick, result and a cleaned public post note; private transcripts remain hidden. Recent, relevant match news links appear only when available. The complete market, price and pick tables move to a native details appendix. The design catalogue previews the shared callout.
+- **Callers:** live and archived week and month report articles on both hosts. Check a report with open tips, settled tips and no tips.
+
+### 2026-12-21 — Web surfaces: no glass, one solid recipe
+
+- **Path:** `site/src/index.css`, `site/packages/tokens/tokens.json` (removes `material` / `material-border`), `site/src/components/ui/{dialog,sheet,popover,dropdown-menu,select,sonner}.tsx`, `site/src/components/layout/{Header,Shell}.tsx`, `site/src/components/app/page.tsx`, `site/src/pages/blog.css`, `site/src/pages/DesignSystem.tsx`, `site/src/lib/design-tokens.test.ts`, `docs/DESIGN_SYSTEM.md`, `docs/SITE.md`, `docs/IOS_AUDIT.md`
+- **Change:** audited every web backdrop-filter surface and removed glass from the web. Menus, dialogs, sheets, popovers, toasts and the account menu share the opaque `overlay-surface` (popover tone + inset hairline); the scrolled `Header` and `StickyFilterBand` share the solid `chrome-bar` (`--background`); the phone dock is solid `--card`; the desktop sidebar shows the page canvas; the Journal header is solid ink. Removed the `material` / `material-border` tokens and `.material` utility. The design-token test now fails if web source uses `backdrop-filter`, `backdrop-blur` or `backdrop-saturate` again.
+- **Callers:** every dialog / sheet / popover / dropdown / select / toast, the phone dock, header and sticky bands, sidebar, `/blog` header, `/design-system` iOS controls stage. Re-check at 390 and 1280, including a tinted player page.
+
+### 2026-12-21 — AndroidAppBanner removed
+
+- **Path:** deleted `site/src/components/app/android-app-banner.tsx`, `site/src/lib/android-app.ts`, `site/src/lib/android-app.test.ts`; `site/src/components/layout/Shell.tsx`, `site/src/pages/DesignSystem.tsx`, `site/src/lib/design-tokens.test.ts`, `site/src/components/design-system/inventory.generated.json`, `.github/workflows/site.yml`, `docs/SITE.md`, `docs/OPERATIONS.md`
+- **Change:** removed the Android web install banner (Download / dismiss strip above the header) and its eligibility and download helpers. `ANDROID_APP_URL` / `VITE_ANDROID_APP_URL` is no longer read. Asset Links + `related_applications` stay for Android App Links.
+- **Callers:** none — product shell and the `/design-system` catalogue no longer mount it.
+
+---
+
+### 2026-12-20 — Blog color alignment with product
+
+- **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
+- **Change:** the editorial layout now inherits the shared product dark tokens for canvas, cards, green accent and browser theme. The separate yellow and charcoal blog palette and `blog-dark` class are removed; the catalogue preview reads the values from `tokens.json`.
+- **Callers:** `/blog`, all blog articles and tipster reports on both hosts.
+
+### 2026-12-20 — Blog reading components
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/components/app/skeletons.tsx`, `site/src/pages/TipsterReport.tsx`, `site/src/pages/Blog.tsx`, `site/src/App.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`
+- **Change:** category links, key points and report tables are shared blog components; report tables use the shadcn Table primitive and match Markdown tables. The blog has its own static route and report skeletons, replacing the stats Shell loading flash. Article text, headings and table rows use one dark editorial style.
+- **Callers:** listing categories, all blog articles and live or archived tipster reports. Catalogue preview under Data.
+
+### 2026-12-20 — Dark cricket blog publication
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`, `site/src/pages/DesignSystem.tsx`
+- **Change:** the blog adopts the supplied dark cricket publication's yellow masthead, charcoal canvas, category tabs, image-led feature with overlaid headline, compact side headlines and article order (headline, metadata, full-width cover, author, summary, body). It keeps Fancy.cash branding and green covers, with no sidebar or ads. Blog colors are isolated under `blog-dark`.
+- **Callers:** `/blog`, cricket articles and tipster reports on both hosts. Check 390px and desktop widths.
+
+### 2026-12-20 — Blog light reading canvas
+
+- **Path:** `site/src/index.css`, `site/src/main.tsx`, `site/scripts/seo.mjs`
+- **Change:** the blog uses the shared light semantic roles, with a soft page background, white cards and a deep green accent. Blog HTML and browser chrome declare the light theme on direct visits; the product retains its dark theme.
+- **Callers:** `/blog`, blog articles and tipster reports on the product and blog hosts. Check contrast and cover balance at phone and desktop widths.
+
+### 2026-12-20 — Cricket blog lead and report feed compatibility
+
+- **Path:** `site/src/pages/Blog.tsx`, `site/src/components/app/blog-editorial.tsx`, `site/src/lib/tip-report-feed.ts`, `site/src/index.css`, `site/content/blog/`, `site/public/blog/covers/`
+- **Change:** the index now leads with cricket analysis stories and places tipster reports in a smaller section; the left sidebar and the tipster-first eyebrow are removed. New cricket covers keep the existing dark green cricket-ball treatment and bold headline type. The article uses a centered wide desktop canvas with the headline beside the cover and full-width tables. The report client reads bounded slices from an older tips feed when the dedicated record response is absent, and refuses partial totals.
+- **Callers:** `/blog`, cricket story routes and weekly/monthly tipster report routes. Review at phone and desktop widths.
+
+### 2026-12-20 — Blog editorial hierarchy
+
+- **Path:** `site/src/components/app/blog-editorial.tsx`, `site/src/pages/Blog.tsx`, `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/JOURNAL.md`
+- **Change:** the existing blog routes use a dark reading canvas, a desktop section rail, a large weekly lead report beside compact monthly and previous-week headlines, editorial archive rows, and a narrow article column with related reading. `BlogLayout`, `BlogArticleFrame`, `BlogCover` and `BlogSectionHeading` centralize the frame; listing and rail cards use shadcn `Card`, and actions use shadcn `Button`. The catalogue previews the shared heading and cover. Visible branding says Blog throughout.
+- **Callers:** `/blog` and `/blog/<slug>` on the product host, plus root and story routes on the blog host. Review at phone and desktop widths.
+### 2026-12-19 — Fancy.cash Journal: brand alignment
+
+- **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/content/blog/*.md`, `site/public/blog/covers/*.svg`, `docs/JOURNAL.md`
+- **Change:** corrects the Journal's first cream-and-vermilion editorial pass to the Fancy.cash identity: the real `BrandMark`, Fancy.cash wordmark + green Journal label, `--background`/`--card`/`--primary`/`--muted-foreground` tokens, Satoshi reading copy and Barlow Condensed display type. Pill category filters, rounded surface cards, a green CTA, green table headers and a dark footer replace the warm-paper styling and all five covers; the old identity colours are gone. Adds an optional `keyPoints` field rendered as the top Key points summary, following the supplied match-tips reference. Layout, `/blog` routing, static HTML and data-bypass references are unchanged.
+- **Callers:** `/blog`, `/blog/<slug>`, the About-page Journal link and the Journal previews in `docs/readme/journal*.jpg`. Re-check at 1440 and 390.
+- **PR:** #789
+
+### 2026-12-19 — Fancy Journal editorial sub-brand
+
+- **Path:** `site/src/pages/Blog.tsx`, `site/src/pages/blog.css`, `site/src/lib/blog.ts`, `site/packages/engine/blog.js`, `site/src/App.tsx`, `site/src/main.tsx`, `site/src/lib/data.tsx`, `site/scripts/seo.mjs`, `docs/JOURNAL.md`
+- **Change:** a separate publication surface at `/blog` and `/blog/<slug>`. It deliberately does not use the dark stats Shell: warm paper (`#f3eedf`), ink `#111813`, vermilion `#df3f20`, deep green `#173f31`, Barlow Condensed display against Georgia reading copy, a Fancy Journal masthead, oversized cover story and numbered story cards. Scoped `.fj` CSS plus `html.fj-on` (removed on leave); no existing design tokens changed. The direct `/blog` route bypasses the stats data provider so the blog loads without downloading match data. Supports Markdown images/figures, tables, lists, quotes, code and links; one cover story and category filters.
+- **Callers:** `/blog`, `/blog/:slug` only; the About page links to it. Static HTML/metadata, Article JSON-LD and sitemap URLs are generated for it. Authoring and launch notes: [docs/JOURNAL.md](JOURNAL.md).
+- **PR:** #788
+
 ### 2026-12-17 — Live-state contrast: selected match chips and scoreboard ink
 - **Path:** `site/src/components/app/{fixture-card,status-label,match-scoreboard,live-board}.tsx`
 - **Change:** the selected home match chip sits on the white action ink (`bg-action`), so its LIVE/session status label also switches to `text-action-foreground` instead of red/amber on green. The on-air pulse now uses `bg-current`, so it follows that ink automatically. The scoreboard's pale secondary ink moves from `text-white/70`–`/75` to `/85` (4.86:1 worst case after the 55% team-colour mix; Australia gold was 4.18 at /75), and live-batter links get a 24px-tall touch area. These states only appear when the schedule has a live match, so they were not in the pre-match audit data.
@@ -1482,3 +1634,23 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/lib/page-tint.ts`, `site/src/components/layout/Shell.tsx` (`PageWashLayer`), `site/packages/engine/entity-accents.js` (`FRANCHISE`), `site/src/components/app/{pill-group,skeletons}.tsx`, `site/src/components/ui/tabs.tsx`, `site/src/lib/skeleton-routes.ts` (`routeShape`), `site/src/main.tsx`
 - **Change:** the page theme is derived in HSL (one deep tone, surfaces a step lighter of the same hue) and the gradient layer that double-tinted the page is gone. Team colour resolves team, then franchise family, then crest or flag, then a fixed tone; "Chennai Super Kings" had a misspelled key and fell back to brand green. The segmented control (`PillGroup sub`, `Tabs`, `HomePhaseBar`) is fully rounded (`--chip-radius`) like the chips beside it. Loading: `RouteSkeleton` is the only page loading state; it is picked from the address, and the cold start (`AppSkeleton`), the lazy page chunk (`PageSkeleton` in the shell) and the history gate all render it, so a page no longer shows a home-shaped skeleton, then a list, then its own. The design host's own pulse blocks use `RowsSkeleton`.
 - **Callers:** every page that suspends; segmented controls site-wide.
+
+### 2026-12-20 — Journal: its own news site
+- **Path:** `site/src/pages/{Blog.tsx,blog.css,Blog.test.tsx}`, `site/src/lib/blog-host.ts`, `site/src/{App,main}.tsx`, `site/vercel.json`, `site/packages/engine/blog.js` (`[[1.85]]` price chip), `docs/JOURNAL.md`
+- **Change:** the Journal is re-laid-out as a separate news site rather than an app section: slim header with one button back to the stats, section pill chips, `Top Stories` and a flat image-led `Latest` grid (relative day times, `blogAgo`), story page with the Key points card, teal price chips, a market-data notice and share links. It can be served from a `blog.` host at the root (host rewrites in `vercel.json`, `isBlogHost` in the app). The page is light (white, soft green-grey surfaces, dark ink) with a dark header and footer; the theme is one variable block under `.fj`. Still scoped under `.fj`; product tokens unchanged; the condensed headings and the editorial masthead are gone.
+- **Callers:** `/blog`, `/blog/<slug>` and, once the domain is added, the `blog.` host. No shared component added; `BrandMark` is still imported from `layout/Header`.
+
+### 2026-12-20 — Journal: tipster reports on the app's own system
+- **Path:** `site/src/pages/{Blog.tsx,TipsterReport.tsx}`, `site/src/lib/{tip-report-feed.ts,title.ts}`, `site/src/index.css` (`.journal-prose`), `site/packages/engine/tip-report.js`, `site/public/blog/covers/tipster-{week,month}.webp`. The bespoke `blog.css` light theme is removed.
+- **Change:** the Journal drops its own palette and uses the app's tokens, `Card`, `Table`, `Section`, `DirectoryList` and `Skeleton`; its frame is a slim header and a footer (no sidebar or tab bar). A weekly and a monthly tipster record, each week and month its own article, as plain blog text and tables with a report skeleton and a date over the cover. A story's share image and description come from the story (`useShare`).
+- **Callers:** `/blog`, `/blog/tipster-report-*`, and the `blog.` host. No new shared component; `ReportSkeleton` stays in the report page file.
+
+### 2026-12-21 — Blog reports as articles
+- **Path:** `site/src/pages/{Blog.tsx,TipsterReport.tsx,DesignSystem.tsx}`, `site/src/index.css`, `docs/{JOURNAL.md,DESIGN_SYSTEM.md}`.
+- **Change:** finished weekly and monthly reports use the compact cricket story teaser in one date-ordered list. Report articles keep selected calls and a supporting timeline table; the archive list and record appendix are removed. The design catalogue describes the slimmer article recipe.
+- **Callers:** `/blog`, the Tipster reports category, and weekly and monthly report articles. No shared component API or token changed.
+
+### 2026-12-21 — Reports visible on the Blog home
+- **Path:** `site/src/components/app/{blog-editorial.tsx,skeletons.tsx}`, `site/src/pages/{Blog.tsx,DesignSystem.tsx}`, `site/src/index.css`, `docs/{DESIGN_SYSTEM.md,JOURNAL.md}`.
+- **Change:** the three seed stories and their covers are removed. The Blog home shows the current reports and every finished period in one list, with no category tabs or view-all link. The shared blog frame footer and loading state now match the reports-only index; the catalogue preview uses the report cover.
+- **Callers:** `/blog`, report articles and the design catalogue. No token or new variant.

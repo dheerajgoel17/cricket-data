@@ -4,6 +4,7 @@ import { bookFixtures, buildMatch, isPastMaxLength, SHEET_AHEAD_MS, cardFetchLis
 
 import { pageListsMatches } from "./live.js";
 import { shownLive } from "./inplay-lines.js";
+import { sameSourceMatchId, sourceMatchKey } from "./util.js";
 import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
@@ -70,39 +71,38 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       if (!homeRows.length && !homeTop && pageListsMatches(homeHtml)) unread.push("home");
       if (!listRows.length && pageListsMatches(schedule)) unread.push("schedule");
       for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
-      // If the home request fails, keep the old all-live rail instead of hiding every match.
-      // A home page that parses fixtures but names no live match is not evidence that nothing is live: the source's home
-      // page has dropped its live strip before. An empty set would tag every life `homeLive:false` and blank the rail, so it
-      // is treated like a home read that failed — no flag, and the rails keep showing lives until a later read names one.
-      const homeIds = top && !Array.isArray(top) && typeof top === "object"
-        ? new Set(Object.keys(top))
-        : homeRows.length ? new Set(homeRows.filter((m) => m.status === "live").map((m) => String(m.id || m.url))) : null;
-      const homeLiveIds = homeIds?.size ? homeIds : null;
       const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
       const sourceLive = available.filter((m) => m.status === "live");
-      const livePriced = new Set();
-      for (const offer of inplay?.matches || []) {
-        if (!(offer.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l))) continue;
+      const offers = (inplay?.matches || []).filter((o) => (o.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l)));
+      // the one row of `rows` an in-play offer is for: both sides and a start close by; null when none or more than one
+      const offered = (offer, rows) => {
         const a = teamKey(offer.home), b = teamKey(offer.away), at = Date.parse(offer.kickoff);
-        if (!a || !b || a === b || !Number.isFinite(at)) continue;
-        const candidates = sourceLive.filter((m) => {
+        if (!a || !b || a === b || !Number.isFinite(at)) return null;
+        const candidates = rows.filter((m) => {
           const names = m.teams.map((t) => teamKey(t.name));
           return names.includes(a) && names.includes(b) && Math.abs(Date.parse(m.start) - at) <= LIVE_BOOK_START_MS;
         });
-        if (candidates.length === 1) livePriced.add(candidates[0]);
-      }
+        return candidates.length === 1 ? candidates[0] : null;
+      };
+      const livePriced = new Set(offers.map((o) => offered(o, sourceLive)).filter(Boolean));
       for (const m of livePriced) if (!listed.includes(m)) listed.push(m);
       const mine = parseFixtureCsv(ours);
       const gaps = unlistedRows(listed, books, mine, base(), now());
       // Every match in play is published, priced or not. The priced ones come first (their pages are read first and the rail keeps them in front); then the rest of the source's
       // live list, then what only our schedule marks Live. The source calls a first-class match "Test"; our schedule row says which it is, and the fixture is matched on that.
-      const mineById = new Map(mine.map((r) => [r.match_id, r]));
-      const others = sourceLive.filter((m) => !listed.includes(m)).map((m) => (m.fmt === "Test" && mineById.get(m.id)?.format === "FC" ? { ...m, fmt: "FC" } : m))
-        .filter((m) => !gaps.some((g) => g.id === m.id));
+      const mineByKey = new Map(mine.flatMap((r) => [[String(r.match_id), r], [sourceMatchKey(r.match_id), r]]));
+      const others = sourceLive.filter((m) => !listed.includes(m)).map((m) => (m.fmt === "Test" && mineByKey.get(String(m.id))?.format === "FC" ? { ...m, fmt: "FC" } : m))
+        .filter((m) => !gaps.some((g) => sameSourceMatchId(g.id, m.id)));
       const scheduled = scheduledLive([...listed, ...gaps, ...others, ...available], mine, base(), now());
       for (const m of [...gaps, ...scheduled]) m.url = relinkByName(m.url, homeHtml, schedule); // the source may link the match by a newer id than our schedule has
       for (const m of scheduled) if (cache.get(m.url)?.pages.live?.status === "final") m.status = "final"; // our Live row is behind: its page is not asked again every round
-      const unpriced = new Set([...others, ...scheduled]);
+      // a match the source's lists dropped mid-game is shown from its page (a gap or schedule row): its in-play lines count as much as a listed one's
+      for (const offer of offers) {
+        if (offered(offer, sourceLive)) continue;
+        const m = offered(offer, [...gaps, ...scheduled].filter((x) => x.status === "live"));
+        if (m) livePriced.add(m);
+      }
+      const unpriced = new Set([...others, ...scheduled].filter((m) => !livePriced.has(m)));
       const rows = [...listed, ...gaps, ...unpriced];
       const pages = new Map(), fresh = new Set(), fast = new Set(), polls = new Set();
       const timed = (p) => { let id; return Promise.race([p, new Promise((_, rej) => { id = setTimeout(() => rej(new Error("timeout")), pageMs); })]).finally(() => clearTimeout(id)); };
@@ -209,9 +209,6 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         // shown as over with its score and no mid-match line (16 Dec 2026: three one-day games the source still listed read "live" for hours after their pages froze)
         const pub = notBeforeStart(m.overdue || isPastMaxLength(m, now()) ? closeOverdue(built) : built, now());
         if (livePriced.has(m) && pub.status === "live") pub.inplayPriced = true;
-        // The strip keys a match by the source's short id, while our schedule rows carry the long link slug ending in it
-        // (aus-vs-nz-...-117Z). Match either the raw id/URL or its trailing source key.
-        if (pub.status === "live" && homeLiveIds) pub.homeLive = [m.id, m.url].some((x) => homeLiveIds.has(String(x || "")) || homeLiveIds.has(matchKey(x)));
         if (stale.has(m)) pub.stale = true;
         pausedCheck(m, pub);
         return settle ? { ...pub, lines: settleLines(pub, booksDoc.lines, idn) } : pub; // a caller that never reads `lines` (the match-state writer without alerts) skips the matching

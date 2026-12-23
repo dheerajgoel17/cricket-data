@@ -1,5 +1,5 @@
 // Match-preview helpers: optional XI frequency (not shown as availability on Preview), head-to-head, series squad parse.
-// Pure over the store / live match. Injury / tournament squad links live in match-news.js. Never invents a probable XI.
+// Pure over the store / live match. Injury / tournament squad links live in match-news.js. Never invents a probable XI (the blog's match-preview articles, match-article.js, only report the press's, attributed).
 
 import { namesMatch, teamKey } from "./live.js";
 import { norm } from "./util.js";
