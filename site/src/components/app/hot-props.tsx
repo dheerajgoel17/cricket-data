@@ -2,7 +2,7 @@
 import { StatusLabel } from "@/components/app/status-label";
 import { FilterButton } from "@/components/app/chip";
 import { ScrollRow } from "@/components/app/scroll-row";
-import { useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -35,7 +35,9 @@ import { anyAge, byShard, hotDay, hotDayCells, hotDayLabels, hotLines, hotOrder,
 import { lineHomePhase, type HomePhase } from "@/lib/home-phase";
 import { abbr, odds, shortVenue } from "@/lib/format";
 import { useLinesLive } from "@/hooks/useLinesLive";
+import { feedSpots } from "@/lib/sponsor";
 import { cn } from "@/lib/utils";
+import { SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
 import { Button } from "@/components/ui/button";
 import { BookBadge } from "./book-badge";
 import { BookTable, SubLines, type SubLine } from "./book-table";
@@ -407,11 +409,14 @@ function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | 
   );
 }
 
-function CompactPropList({ rows, soFarOf, outOf, linePhase }: { rows: Row[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
+function CompactPropList({ rows, soFarOf, outOf, linePhase, ads = [] }: { rows: Row[]; ads?: number[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
   return (
     <ul className="-mx-gutter">
-      {rows.map((r) => (
-        <CompactPropItem key={rowKey(r)} r={r} soFar={soFarOf(r)} out={outOf(r)} linePhase={linePhase} />
+      {rows.map((r, i) => (
+        <Fragment key={rowKey(r)}>
+          <CompactPropItem r={r} soFar={soFarOf(r)} out={outOf(r)} linePhase={linePhase} />
+          {ads.includes(i) ? <li className="px-gutter py-snug"><SponsorFeed slot={`props_feed_${ads.indexOf(i) + 1}`} /></li> : null}
+        </Fragment>
       ))}
     </ul>
   );
@@ -480,6 +485,7 @@ export type PropLinesDensity = "auto" | "compact" | "dense";
  */
 export function PropLines({
   rows, win = "l10", onWin, bars = true, soFarOf, outOf, density = "auto", linePhase,
+  ads,
 }: {
   rows: Row[];
   win?: Win;
@@ -489,6 +495,8 @@ export function PropLines({
   outOf: (r: Row) => boolean;
   density?: PropLinesDensity;
   linePhase?: LinePhase;
+  /** Rows of the compact list with an ad after them (`feedSpots`). */
+  ads?: number[];
 }) {
   const showCompact = density === "auto" || density === "compact";
   const showDense = density === "auto" || density === "dense";
@@ -497,7 +505,7 @@ export function PropLines({
     <>
       {showCompact ? (
         <div className={density === "auto" ? "lg:hidden" : undefined}>
-          <CompactPropList rows={rows} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} />
+          <CompactPropList rows={rows} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} ads={ads} />
         </div>
       ) : null}
       {showDense ? (
@@ -537,6 +545,7 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
     } else setLocal(next);
   }, [sc, urlState, setParams, params]);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const feedAds = useFeedAds();
   const { day, stat, win, bars, team } = sc;
   const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt });
   const onThis = (r: Row) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: teams![0], b: teams![1], start, fmt }); // this match: the same two sides, a Test on any of its days, not the series' next game
@@ -715,6 +724,7 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
             onWin={(w) => update({ win: w })}
             bars={bars}
             linePhase={showPhase ? linePhase : undefined}
+            ads={feedAds ? feedSpots(rows.length, 5, 12) : undefined}
             soFarOf={soFarOf}
             outOf={(r) => lineNotIn(matchOf(r), asLine(r), identity)}
           />

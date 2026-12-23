@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { StickyFilterBand } from "@/components/app/page";
@@ -7,6 +7,8 @@ import { tipsterNote } from "@cricket/engine/tipster-note.js";
 import { Note } from "@/components/app/note";
 import { type TipRow, type TipsterAgg, TipCard, TipsHero, TipsterLabel, pnlSeries, summarize, units } from "@/components/app/tip-card";
 import { EmptyState } from "@/components/app/empty-state";
+import { SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
+import { feedSpots } from "@/lib/sponsor";
 import { useQ } from "@/components/app/forms";
 import { PillGroup } from "@/components/app/pill-group";
 import { track } from "@/lib/analytics";
@@ -42,6 +44,7 @@ function groupByDay(tips: TipRow[]): [string, TipRow[]][] {
 export function TipsPage() {
   setTitle("Cricket tipster tips: tracked picks and records");
   const [q, setQ] = useQ();
+  const ads = useFeedAds();
   const tipster = q.t || "";
   const status = q.s || "";
   const period = /^\d{4}-\d{2}$/.test(q.p || "") ? q.p : "";
@@ -69,6 +72,8 @@ export function TipsPage() {
   const sum = tipster ? summarize(tipsters.filter((a) => a.tipster_key === tipster)) : all;
   const note = tipster ? tipsterNote(tipster) : null;
   const days = groupByDay(tips);
+  const inOrder = days.flatMap(([, rows]) => rows);
+  const adAfter = new Map(ads ? feedSpots(inOrder.length, 3, 8).map((at, i) => [inOrder[at]!.id, i + 1]) : []);
   const order = new Map(tips.slice(0, 8).map((x, i) => [x.id, i])); // the first screenful of cards rises in; the rest appear at once
   // The curve comes with the feed (the tipster and month, not the status shown); an older feed without it falls back to the tips on the page.
   const pnl = feed.data?.curve ? cumulative(feed.data.curve) : pnlSeries(tips);
@@ -112,7 +117,12 @@ export function TipsPage() {
             <div key={day} className="flex flex-col gap-snug">
               <h2 className="label-cap text-footnote font-emphasis text-muted-foreground">{day}</h2>
               <div className="grid grid-cols-[minmax(0,1fr)] gap-snug md:grid-cols-2">
-                {rows.map((tip) => <TipCard key={tip.id} tip={tip} index={order.get(tip.id)} onOpen={() => track("tips_open", { id: tip.id, tipster: tip.tipster_key })} />)}
+                {rows.map((tip) => (
+                  <Fragment key={tip.id}>
+                    <TipCard tip={tip} index={order.get(tip.id)} onOpen={() => track("tips_open", { id: tip.id, tipster: tip.tipster_key })} />
+                    {adAfter.has(tip.id) ? <SponsorFeed slot={`tips_feed_${adAfter.get(tip.id)}`} /> : null}
+                  </Fragment>
+                ))}
               </div>
             </div>
           ))}

@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Sponsor cards inside phone pages
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx` (`SponsorFeed`, `useFeedAds`, `SponsorMatchCard` `chart`), `site/src/lib/sponsor.ts` (`feedSpots`, `stripPath`), `site/src/lib/sponsor-copy.ts` (`holdCopy`), `hot-props.tsx`, `hot-home.tsx`, `tournament-stats.tsx`, `Lists.tsx`, `Tips.tsx`, `Fixtures.tsx`, `Player.tsx`, `Markets.tsx`, `DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** phones and tablets had one swiped-to card and the strip. The compact card now also sits inside the Home, Player props, Fancy and Tips lists (three at most each), and a taller one with the example trading screen on match, player, league, team and ground pages. Every other sub page has one too: inside the directories (`DirectoryList`), at the foot of a match's sub pages, umpires and tools (`SponsorFoot`), and in the blog (`SponsorStory`). The strip and side column cover all of them. Messages now name real coming matches and competitions (`lib/sponsor-fixtures.ts`). At the maintainer's request.
+- **Callers:** from `lg` only the messages, the side column's extra pages and the blog change. Re-check at 375, 820 and 1440.
+
 ### 2026-12-23 — Tape of moved lines under the header
 
 - **Path:** `site/src/components/app/line-ticker.tsx`, `site/src/components/app/line-moves.tsx` (`moveLabel`), `site/src/components/layout/Shell.tsx`, `site/packages/engine/lines.js` (`tickerMoves`), `site/packages/engine/market-series.js` (`oddsMove`, `briefSeries`), `site/src/index.css`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`

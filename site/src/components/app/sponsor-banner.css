@@ -59,3 +59,5 @@
 /* a short window keeps the chart and drops the order book, then the whole screen, never the button or the risk line */
 @media (max-height: 800px) { .sp-market .sp-book { display: none; } }
 @media (max-height: 620px) { .tiprun-panel .sp-market { display: none; } }
+/* inside a phone page the chart keeps its place and the order book goes */
+.sp-feed-market .sp-book { display: none; }
