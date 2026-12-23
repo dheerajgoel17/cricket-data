@@ -6,21 +6,8 @@ import { isDesignHost } from "@/lib/design-host";
 import { SPONSOR, sponsorAllowed, stripPath } from "@/lib/sponsor";
 import { useGeo } from "@/lib/useCountry";
 import { cn } from "@/lib/utils";
+import { TipRunIcon, TipRunLogo } from "./tiprun-logo";
 import "./sponsor-banner.css";
-
-/** The sponsor's mark (three stumps under a bail), as drawn on its own site; `move` lets the stumps rise and the bail drop. */
-const Mark = ({ move }: { move?: boolean }) => (
-  <svg viewBox="0 0 1024 1024" fill="currentColor" aria-hidden className={cn("size-6 shrink-0", move && "sp-move")}>
-    <path d="M278 317H161v663h117z" /><path d="M570 148H453v832h117z" /><path d="M863 317H746v663h117z" /><path d="M980 44H44v117h936z" />
-  </svg>
-);
-
-const Brand = ({ move }: { move?: boolean }) => (
-  <span role="img" aria-label="TipRun" className="flex items-center gap-snug">
-    <Mark move={move} />
-    <span aria-hidden className="sp-display sp-word text-title leading-none">Tip<span className="sp-accent">Run</span></span>
-  </span>
-);
 
 /** The offer as rotating lines; a screen reader gets it once, whole. */
 const Frames = ({ className }: { className?: string }) => (
@@ -62,7 +49,7 @@ export function SponsorCard({ slot, className }: { slot: string; className?: str
   return (
     <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className={cn("tiprun-panel flex flex-col gap-snug p-inset", className)}>
       <div className="flex items-center justify-between gap-snug">
-        <Brand />
+        <TipRunLogo />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
       </div>
       <div className="flex flex-col gap-snug md:flex-row md:items-center md:justify-between md:gap-section">
@@ -80,17 +67,19 @@ export function SponsorCard({ slot, className }: { slot: string; className?: str
 /** Animated, the size of a match card: the second card in Home's match rail. The whole card is the link. */
 export function SponsorMatchCard({ slot }: { slot: string }) {
   return (
-    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex h-full flex-col gap-snug p-inset">
+    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex h-full flex-col justify-between gap-snug p-inset">
       <div className="flex items-center justify-between gap-snug">
-        <Brand move />
+        <TipRunLogo />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
       </div>
-      <Frames className="text-title leading-tight" />
-      <div className="flex items-center justify-between gap-snug">
-        <span className="text-footnote">$5 at sign-up, $5 after your first trade</span>
-        <a {...link(slot)} className="sp-cta sp-shine shrink-0 px-snug py-tight text-footnote outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">Get started</a>
+      <div className="flex flex-col gap-tight">
+        <Frames className="text-title leading-tight" />
+        <div className="flex items-center justify-between gap-snug">
+          <span className="text-footnote">$5 at sign-up, $5 after your first trade</span>
+          <a {...link(slot)} className="sp-cta sp-shine shrink-0 px-snug py-tight text-footnote outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">Get started</a>
+        </div>
+        <p className="sp-muted text-caption">You can lose what you put in. <Terms />.</p>
       </div>
-      <p className="sp-muted mt-auto text-caption">You can lose what you put in. <Terms />.</p>
     </aside>
   );
 }
@@ -99,7 +88,7 @@ export function SponsorMatchCard({ slot }: { slot: string }) {
 export function SponsorStripBar({ slot, onClose }: { slot: string; onClose?: () => void }) {
   return (
     <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel sp-bar relative flex w-full items-center gap-snug">
-      <Mark move />
+      <TipRunIcon />
       <span className="flex min-w-0 flex-1 flex-col py-tight">
         <Frames className="truncate text-callout leading-tight" />
         <span className="sp-muted text-caption">TipRun · Sponsored · 18+ · Risk of loss</span>

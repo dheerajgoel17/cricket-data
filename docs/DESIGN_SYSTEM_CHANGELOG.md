@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — SponsorBanner follows the sponsor's brand kit
+
+- **Path:** `site/src/components/app/tiprun-logo.tsx`, `sponsor-banner.tsx`, `sponsor-banner.css`
+- **Change:** the supplied white logo and icon replace the typed wordmark; the logo no longer moves (the offer lines and the button still do); minimum sizes and the kit's colours on a flat ground.
+- **Callers:** all three sponsor creatives. Re-check at 390 and 1280.
+
 ### 2026-12-23 — SponsorBanner
 
 - **Path:** `site/src/components/app/sponsor-banner.tsx`, `sponsor-banner.css`, `site/src/lib/sponsor.ts`, `site/src/lib/useCountry.ts` (`useGeo`), `site/src/components/app/fixture-card.tsx` (`FixtureRail` `second`), `site/src/components/layout/Shell.tsx`, `site/src/pages/DesignSystem.tsx`
