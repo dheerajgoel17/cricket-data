@@ -25,6 +25,10 @@ export const trailQuery = (a: string, b: string, start: string, live: boolean) =
 export const marketQuery = (a: string, b: string, start: string, live: boolean, id = "", open = true) =>
   queryOptions({ queryKey: ["market", a, b, start, id], queryFn: () => loadMarket(a, b, start, id), enabled: !!a && !!b && !!start, refetchInterval: live && open ? LIVE_TTL_MS : false, staleTime: !open ? Infinity : live ? LIVE_TTL_MS : 5 * 60_000, gcTime: FEED_GC_MS, retry: false });
 
+/** The first and latest logged match odds of a live match, for the tape under the header: read once a visit (the current price is on the live body already). */
+export const oddsOpenQuery = (a: string, b: string, start: string, id = "") =>
+  queryOptions({ queryKey: ["market-open", a, b, start, id], queryFn: () => loadMarket(a, b, start, id, true), enabled: !!a && !!b && !!start, staleTime: Infinity, gcTime: FEED_GC_MS, retry: false });
+
 /** The match-state table: one phase per match, refreshed by a job every few minutes. A body older than `STATE_MAX_AGE_MS` is not trusted (see `freshState`). */
 export const stateQuery = queryOptions({ queryKey: ["match-state"], queryFn: loadState, refetchInterval: 30_000, staleTime: 30_000, retry: false });
 export const STATE_MAX_AGE_MS = 20 * 60_000;

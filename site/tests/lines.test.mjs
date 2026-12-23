@@ -523,6 +523,12 @@ test("tickerMoves: moves still quoted on matches to come, one per market, newest
   ], fancy: [{ match: "India vs NZ", start_utc: "2026-10-27T07:00:00Z", fmt: "T20", key: "match_runs", scope: "match", line: 310.5, moved: { from: 300.5, to: 310.5, at: "2026-10-27T01:00:00Z" } }] };
   assert.deepEqual(tickerMoves(doc, NOW).map((m) => [m.pid || m.key, m.from, m.to]), [["ef56", 21.5, 10.5], ["cd34", 21.5, 20.5], ["ab12", 15.5, 17.5], ["match_runs", 300.5, 310.5]]);
   assert.equal(tickerMoves(doc, NOW, 2).length, 2);
+  const pm = (extra) => ({ t: "line", match: "India vs NZ", start_utc: "2026-10-27T07:00:00Z", pid: "still", stat: "runs", source: "bet365", kind: "bookmaker", line: 9.5, open: 1.67, price: 1.9, at: "2026-10-27T04:40:00Z", ...extra });
+  const priced = (...price_moves) => tickerMoves({ lines: doc.lines, price_moves }, NOW).filter((m) => m.what === "price").map((m) => [m.pid, m.line, m.from, m.to]);
+  assert.deepEqual(priced(pm()), [["still", 9.5, 1.67, 1.9]]);
+  assert.deepEqual(priced(pm({ open: 1.87 })), []); // 53.5% to 52.6%: under the step
+  assert.deepEqual(priced(pm({ price: 2.1 })), []); // no longer what the book quotes
+  assert.deepEqual(priced(pm({ pid: "ab12", line: 17.5 })), []); // its line moved: that is the entry
   assert.deepEqual(tickerMoves(null, NOW), []);
 });
 

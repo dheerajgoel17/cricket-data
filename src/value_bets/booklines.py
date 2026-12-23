@@ -358,6 +358,39 @@ def track_moves(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
     return public({"moves": sorted((m for m in moves.values() if keep(m)), key=lambda m: (m.get("start_utc") or "", m.get("match") or "", m.get("at") or ""))})["moves"]
 
 
+def _prices(doc: dict | None, meet) -> dict[tuple, tuple[float, dict]]:
+    """``{(kind, who, source, book kind, line): (over price, what it is)}`` for every line quoted on both sides, players and fancy."""
+    out: dict[tuple, tuple[float, dict]] = {}
+    rows = [("line", r, b) for r in (doc or {}).get("lines") or [] for b in r.get("books") or []] + [("fancy", r, r) for r in (doc or {}).get("fancy") or []]
+    for t, x, b in rows:
+        if x.get("line") is None or not b.get("source") or not (b.get("over") or 0) > 1 or not (b.get("under") or 0) > 1:
+            continue
+        m = {"t": t, **{k: x[k] for k in ("match", "start_utc", "pid", "player", "key", "scope", "team", "fmt", "stat", "inn") if x.get(k)}, "source": b["source"], "kind": b.get("kind"), "line": x["line"]}
+        out[(t, m["match"], meet(x), x.get("pid") or x.get("player") or x.get("key"), x.get("stat") or x.get("scope"), (x.get("team") or "") if t == "fancy" else "", x.get("inn", 0), m["source"], m["kind"], float(x["line"]))] = (b["over"], m)
+    return out
+
+
+def track_prices(book: dict, prev: dict | None, now: dt.datetime) -> list[dict]:
+    """The over prices that changed while the line stayed (runs over 24.5, 1.67 -> 1.83), published as ``book_lines.json`` ``price_moves``: ``{t, ..., source, kind, line, open, price, at, n}``,
+    ``open`` the first price this source was seen with at that line and ``price`` the one it quotes now. Same rules as ``track_moves``: only before the start, only one source against itself, back
+    to ``open`` is no move; an entry goes when its match starts or its line is no longer quoted. For the site's tape only: never archived, never read by pricing or settlement."""
+    meet = _meetings(book, prev)
+    before, after = _prices(prev, meet), _prices(book, meet)
+    old = {k: m for m in (prev or {}).get("price_moves") or [] if isinstance(m, dict) and m.get("match")
+           for k in [(m.get("t"), m["match"], meet(m), m.get("pid") or m.get("player") or m.get("key"), m.get("stat") or m.get("scope"), (m.get("team") or "") if m.get("t") == "fancy" else "", m.get("inn", 0), m.get("source"), m.get("kind"), float(m["line"]))]}
+    out = []
+    for k, (price, m) in after.items():
+        st = parse_ts(m.get("start_utc"))
+        if not st or st <= now or k not in before:
+            continue
+        was, had = before[k][0], old.get(k)
+        opened = had["open"] if had else was
+        if price == opened:
+            continue
+        out.append({**m, "open": opened, "price": price, "at": had["at"] if had and was == price else now.strftime("%Y-%m-%dT%H:%M:%SZ"), "n": (had["n"] if had else 0) + (was != price)})
+    return public({"m": sorted(out, key=lambda m: (m["start_utc"], m["match"], m["at"]))})["m"]
+
+
 SCHEDULE_START_DELTA = dt.timedelta(hours=12)  # books and the schedule often disagree on a start by hours (the join the pipeline's fixture match uses)
 
 
@@ -546,7 +579,7 @@ def one_name(docs: list) -> int:
         p = re.split(r"\s+vs\s+", str(name or ""), maxsplit=1, flags=re.I)
         return [x.strip() for x in p] if len(p) == 2 else []
 
-    rows = [x for doc in docs for kind in ("lines", "fancy", "events", "moves") for x in (doc or {}).get(kind) or []]
+    rows = [x for doc in docs for kind in ("lines", "fancy", "events", "moves", "price_moves") for x in (doc or {}).get(kind) or []]
     rows.sort(key=lambda x: not WOMEN.search(str(x.get("match") or "")))  # stable: a name marked as the women's comes first, so a match never loses that mark
     seen: dict = defaultdict(list)  # (side keys, women) -> [(start, name)]
     n = 0
