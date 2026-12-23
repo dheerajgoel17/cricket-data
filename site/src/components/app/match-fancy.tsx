@@ -24,7 +24,7 @@ import { BookTable } from "./book-table";
 import { LadderRow, type LadderPriced } from "./line-ladder";
 import { DetailSplit, StickyFilterBand, StickyPanel, TABLE_HEAD } from "./page";
 import { askedSessionChip, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, teamFancyKeys, BAT_FIRST_TAG, batFirstBooked, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, firstInnsMs as firstInns, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
-import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
+import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, dayN, inningsRunsMarket, oversLabel, oversN, sessionOf, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
@@ -84,10 +84,10 @@ const mainBookLine = (book: BookLine[]) => {
 };
 
 /** Every market the books price on these matches, scored on the same matches and ranked by the better side's edge: one row per market with the book's line(s), the edge, and the last ten results against the line (`engine/fancy-edge.js`). `inn` 1 or 2 is that side's own innings, scored only on that turn, never mixed into the match total. Live so-far is overlaid later (`fancyStanding`), not baked in here. */
-export const buildOverview = buildOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; scope: number; teamName: string | null; keys: [string, string][]; label: (k: string) => string; ground?: number[]; inn?: number; nameInLabel?: boolean }) => any[];
+export const buildOverview = buildOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; scope: number; teamName: string | null; keys: [string, string][]; label: (k: string) => string; ground?: number[]; inn?: number; nameInLabel?: boolean; bfMs?: number[]; keyMs?: Record<string, number[]> }) => any[];
 
 /** Whole-match markets plus each side's team totals, including a Test's own 1st/2nd innings lines, ranked by edge. */
-export const collectOverview = collectOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; teams: [string, number][]; ground?: number[] }) => any[];
+export const collectOverview = collectOverviewRows as (o: { store: any; doc: any; fxInfo: any; ms: number[]; teams: [string, number][]; ground?: number[]; bfMs?: number[]; inn2Ms?: Record<string, number[]>; keyMs?: Record<string, number[]> }) => any[];
 
 const bookSrc = (preferred?: string, books?: { source: string }[]) => preferred || books?.[0]?.source;
 
@@ -183,6 +183,16 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
   const here = q.mv === "1" && venueIdx.length > 0;
   const hereMatches = (n: number) => sampleMs(store, { fmt: fmtIdx, gender, teams, scope, lastN: n, venue: venueIdx }) as number[];
   const ms = useMemo(() => sampleMs(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: here ? venueIdx : undefined }) as number[], [store, teams, scope, fmtIdx, win, here, venueIdx]);
+  // the "If bats first" rows take their own last `win` bat-first matches, not the bat-first slice of `ms`
+  const bfMs = useMemo(() => sampleMs(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: here ? venueIdx : undefined, batFirst: true }) as number[], [store, teams, scope, fmtIdx, win, here, venueIdx]);
+  // a Test's own 2nd-innings rows likewise take the last `win` matches in which that side batted twice
+  const inn2Ms = useMemo(() => (scope >= 0 ? sampleMs(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: here ? venueIdx : undefined, ownInnings: 2 }) as number[] : []), [store, teams, scope, fmtIdx, win, here, venueIdx]);
+  // day / session markets take the last `win` matches that actually had a row for that day (match scope only)
+  const dayMs = useMemo(() => {
+    const out: Record<string, number[]> = {};
+    if (scope < 0) for (const [k] of MATCH_KEYS) if (dayN(k)) out[k] = sampleMs(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: here ? venueIdx : undefined, day: dayN(k), session: sessionOf(k) }) as number[];
+    return out;
+  }, [store, teams, scope, fmtIdx, win, here, venueIdx]);
   const bookedNow = useMemo(() => {
     if (!key || key === "top_batter") return [];
     const pre = fancyLines(doc.data, fxInfo, key, team?.[0] ?? null, inn);
@@ -190,7 +200,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
     return [...pre, ...extra];
   }, [doc.data, fxInfo, key, team, inn, scope, fx.a, fx.b]);
   const batFirstNow = batFirstBooked(bookedNow, inn, scope);
-  const scoredMs = useMemo(() => (batFirstNow ? firstInnsMs(store, ms, scope) : ms), [ms, batFirstNow, store, scope]);
+  const scoredMs = useMemo(() => (batFirstNow ? bfMs : inn === 2 ? inn2Ms : dayN(key) ? dayMs[key] ?? [] : ms), [ms, bfMs, inn2Ms, batFirstNow, inn, dayMs, key]);
   const run = (k: string, line?: number | null, ms_ = scoredMs) => scoreMarket(store, ms_, scope, k, line, inn);
 
   // every market the books price, scored on the same matches and ranked by the better side's edge (like the props list ranks by hit rate)
@@ -198,7 +208,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
     const ground = venueIdx.length ? hereMatches(10) : undefined;
     const inns = scope < 0 ? [0] : FANCY_INNS;
     const fancyDoc = doc.data?.fancy || [];
-    return inns.flatMap((n) => buildOverview({ store, doc: doc.data, fxInfo, ms, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : teamKeys, label: marketLabel, ground, inn: n }))
+    return inns.flatMap((n) => buildOverview({ store, doc: doc.data, fxInfo, ms: n === 2 ? inn2Ms : ms, bfMs, scope, teamName: team?.[0] ?? null, keys: scope < 0 ? MATCH_KEYS : teamKeys, label: marketLabel, ground, inn: n, keyMs: dayMs }))
       .map((r: any) => {
         const dual = !!r.live && isDualLiveFancy(fancyDoc, r);
         const settleLine = r.live && !dual && r.opened != null ? r.opened : r.line;
@@ -206,7 +216,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
         return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
       })
       .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
-  }, [doc.data, ms, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue, teamKeys]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [doc.data, ms, bfMs, inn2Ms, dayMs, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue, teamKeys]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const listRows = overview; // phase tabs split live vs pre; toss has its own tab (pages/Toss.tsx)
   const book = useMemo(() => byLine(bookedNow), [bookedNow]);

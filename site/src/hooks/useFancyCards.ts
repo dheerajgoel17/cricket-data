@@ -30,7 +30,7 @@ export function useFancyCards(phase?: HomePhase, preferSeeds = false) {
     queryKey: ["home-fancy-seed"],
     enabled: phase != null,
     staleTime: 10 * 60_000,
-    queryFn: async () => await loadJson("/data/home-fancy.json") as { v: number; build: string; lines_generated_at_utc: string; cards: Record<string, { ms: number[]; ground: number[]; rows: any[] }>; matches: any } | null,
+    queryFn: async () => await loadJson("/data/home-fancy.json") as { v: number; build: string; lines_generated_at_utc: string; cards: Record<string, { ms: number[]; ground: number[]; bfMs: number[]; inn2Ms: Record<string, number[]>; dayMs: Record<string, number[]>; rows: any[] }>; matches: any } | null,
   });
   // a finished match has nothing left to bet on: fancy lists the matches in play and to come (a finished match keeps its own page and its archive)
   const fixtures = useMemo(() => all.filter((f: any) => {
@@ -44,14 +44,14 @@ export function useFancyCards(phase?: HomePhase, preferSeeds = false) {
     staleTime: 10 * 60_000,
     queryFn: async () => {
       const out: any[] = [];
-      const home = seed.data?.v === 2 && seed.data.build === store.meta.built_at ? seed.data : null;
+      const home = seed.data?.v === 5 && seed.data.build === store.meta.built_at ? seed.data : null;
       const compact = home && new Store(store.meta, store.index, home.matches, store.get);
       for (const f of fixtures.filter((x: any) => !x.noProps && fixtureBooks(doc, x).fancy)) {
         const fx = { a: f.a, b: f.b, fmt: f.fmt, startMs: fixtureStart(f).getTime() };
         const saved = home?.cards[f.id];
         if (saved && compact) {
           const rows = home.lines_generated_at_utc === doc.generated_at_utc ? saved.rows : collectOverview({
-            store: compact, doc, fxInfo: fx, ms: saved.ms, teams: [[f.a, f.a_ix], [f.b, f.b_ix]], ground: saved.ground,
+            store: compact, doc, fxInfo: fx, ms: saved.ms, bfMs: saved.bfMs, inn2Ms: saved.inn2Ms, keyMs: saved.dayMs, teams: [[f.a, f.a_ix], [f.b, f.b_ix]], ground: saved.ground,
           });
           out.push({ f, ms: saved.ms, rows });
           await yieldToMain();
@@ -60,8 +60,8 @@ export function useFancyCards(phase?: HomePhase, preferSeeds = false) {
         if (preferSeeds && home) continue;
         await loadHistory();
         await store.loadColumns(["ov", "fow"]); // the scored markets read the over tape and fall-of-wicket runs
-        const { ms, ground, teams } = fancyInputs(store, f); // the sides' last matches and the ground's: the same ones the alerts are scored on (engine/fancy-edge.js)
-        out.push({ f, ms, rows: collectOverview({ store, doc, fxInfo: fx, ms, teams: teams as [string, number][], ground }) });
+        const { ms, ground, teams, bfMs, inn2Ms, dayMs } = fancyInputs(store, f); // the sides' last matches and the ground's: the same ones the alerts are scored on (engine/fancy-edge.js)
+        out.push({ f, ms, rows: collectOverview({ store, doc, fxInfo: fx, ms, teams: teams as [string, number][], ground, bfMs, inn2Ms, keyMs: dayMs }) });
         await yieldToMain();
       }
       return out;

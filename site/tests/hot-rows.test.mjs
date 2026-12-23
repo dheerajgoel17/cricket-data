@@ -133,13 +133,17 @@ test("a compact home sample reproduces scores after the odds change", async () =
   const fancyOut = join(data, "home-fancy.json");
   await buildDoc({ dataDir: data, linesPath: lines, fancyOut, now: NOW });
   const packed = JSON.parse(await readFile(fancyOut, "utf8"));
+  assert.equal(packed.v, 5);
   const card = packed.cards[f.id];
+  assert.ok(Array.isArray(card.bfMs), "the seed keeps the bat-first sample beside ms/ground");
+  assert.equal(typeof card.inn2Ms, "object");
+  assert.equal(typeof card.dayMs, "object");
   const compact = new Store(store.meta, store.index, packed.matches, store.get);
   const fxInfo = { a: f.a, b: f.b, fmt: f.fmt, startMs: Date.parse(f.start) };
   const doc = { ...original, fancy: [{ ...original.fancy[0], over: 1.95 }] };
   const full = collectOverview({ store, doc, fxInfo, ...fancyInputs(store, f) });
   assert.ok(full.length, "fixture has a priced overview");
-  assert.deepEqual(collectOverview({ store: compact, doc, fxInfo, ms: card.ms, ground: card.ground, teams: [[f.a, f.a_ix], [f.b, f.b_ix]] }), full);
+  assert.deepEqual(collectOverview({ store: compact, doc, fxInfo, ms: card.ms, bfMs: card.bfMs, inn2Ms: card.inn2Ms, keyMs: card.dayMs, ground: card.ground, teams: [[f.a, f.a_ix], [f.b, f.b_ix]] }), full);
 });
 
 test("live batter totals retain both distinct thresholds, including a suspended under-only quote", async () => {

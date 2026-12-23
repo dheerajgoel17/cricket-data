@@ -2,6 +2,7 @@
 // Rows: sides + crests / market and scope / Over and Under tiles (line, best price, book) / stat row (hit rate of the better side, at the ground, fair price) / last ten results against the line / brand.
 import { drawBrand, visibleBounds } from "./brand-draw.js";
 import { MATCH_KEYS, TEAM_KEYS, fancyInputs, fancySample, marketRow, parseFm } from "./fancy-edge.js";
+import { dayN, sessionOf } from "./markets.js";
 import { bookName } from "./lines.js";
 import { bookLogoStem } from "./books.js";
 import { FORMATS } from "./util.js";
@@ -20,9 +21,11 @@ export function fancyPosterFields(store, doc, fixtures, { id, fm, sc = -1, lastN
   const { ground, teams } = fancyInputs(store, f);
   const teamName = scope >= 0 ? teams.find(([, i]) => i === scope)?.[0] ?? null : null;
   if (scope >= 0 && !teamName) return null;
-  const ms = fancySample(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, teams, scope, lastN });
+  const fmtIdx = FORMATS.indexOf(f.fmt), gender = f.gender === "female" ? 1 : 0;
+  const ms = fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN, ownInnings: inn, day: dayN(key), session: sessionOf(key) });
+  const bfMs = scope >= 0 ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN, batFirst: true }) : [];
   const startMs = Date.parse(f.start);
-  const r = ms.length ? marketRow({ store, doc, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, scope, teamName, key, ground, inn }) : null;
+  const r = ms.length || bfMs.length ? marketRow({ store, doc, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, scope, teamName, key, ground, inn, bfMs }) : null;
   if (!r) return null;
   const mine = r.side === "over" ? r.over : r.under;
   return { kind: "fancy", id, key, inn, scope, label: labelOf(key, scope), team: teamName, a: f.a, b: f.b, fmt: f.fmt, series: f.series || "", female: f.gender === "female", batFirst: r.batFirst,

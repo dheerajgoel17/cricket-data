@@ -15,8 +15,8 @@ const near = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} is not
 // Matches 0-3: Alpha 180 + Beta 170 = 350 runs ("over" every line below); matches 4-19: Alpha 150 + Beta 140 = 290 ("under").
 // So every line below is under in 16 of 20 matches and over in 4, and the four over matches are the OLDEST (the last ten at the ground are all under).
 // Wickets: 11 matches with 14 in the match (over 12.5), 9 with 10. Alpha's sixes are known for only 14 matches (the other six are scrapes without them).
-function synthetic({ fi = (m) => 0 } = {}) {
-  const ids = Array.from({ length: WINDOW }, (_, m) => m), over = (m) => m < 4;
+function synthetic({ fi = (m) => 0, n = WINDOW } = {}) {
+  const ids = Array.from({ length: n }, (_, m) => m), over = (m) => m < 4;
   const aRuns = (m) => (over(m) ? 180 : 150), bRuns = (m) => (over(m) ? 170 : 140);
   const wk = (m) => (m % 20 < 11 ? [7, 7] : [5, 5]);
   const inn = ids.map((m) => [[0, aRuns(m), wk(m)[0], 0, 0, m >= 6 ? 8 : null], [1, bRuns(m), wk(m)[1], 0, 0, 0]]);
@@ -117,6 +117,64 @@ test("a team's Runs line that stands either way and the same line that voids if 
   assert.deepEqual([plain.batFirst, plain.line, plain.played], [false, 160.5, 20]); // every match, whoever batted first
   assert.deepEqual([bf.batFirst, bf.line, bf.played], [true, 170.5, 12]); // only the matches it batted first
   assert.deepEqual(fancyOverview({ store, doc: d, fxInfo, ms, teams: [["Alpha", 0], ["Beta", 1]], ground }).filter((r) => r.scope === 0).map((r) => r.key).sort(), ["team_total_runs", "team_total_runs_bf"]);
+});
+
+test("an If bats first market takes its own last window of bat-first matches, not the bat-first slice of the overall window", () => {
+  // 40 T20s: Alpha (0) batted first in 0-19, Beta (1) in 20-39. Alpha's last 20 have no bat-first innings at all.
+  const store = synthetic({ n: 40, fi: (m) => (m < 20 ? 0 : 1) }), f = fixture();
+  const { ms, bfMs } = fancyInputs(store, f), teams = [["Alpha", 0], ["Beta", 1]], fmt = FORMATS.indexOf("T20");
+  assert.equal(ms.length, 20);
+  assert.equal(ms.filter((m) => store.M.fi[m] === 0).length, 0);
+  assert.deepEqual(bfMs.filter((m) => store.M.fi[m] === 0), Array.from({ length: 20 }, (_, i) => i));
+  assert.deepEqual(fancySample(store, { fmt, gender: 0, teams, scope: 0, lastN: 10, batFirst: true }), Array.from({ length: 10 }, (_, i) => i + 10));
+  assert.deepEqual(fancySample(store, { fmt, gender: 0, teams, scope: -1, lastN: 10, batFirst: true }), []);
+  const fxInfo = { a: "Alpha", b: "Beta", fmt: "T20", startMs: Date.parse(START) };
+  // only the bat-first line: 16 of Alpha's 20 bat-first games are under 160.5 (the old slice had none)
+  const d = doc(row("team_total_runs", 160.5, 1.9, { team: "Alpha", bat_first: true, over: 1.9 }));
+  const bf = fancyOverview({ store, doc: d, fxInfo, ms, teams, bfMs }).find((r) => r.key === "team_total_runs_bf");
+  assert.ok(bf);
+  assert.deepEqual([bf.batFirst, bf.played, bf.hits, bf.side], [true, 20, 16, "under"]);
+  near(bf.edge, ((16 + 5) / 30) * 1.9 - 1);
+  assert.equal(fancyOverview({ store, doc: d, fxInfo, ms, teams }).some((r) => r.key === "team_total_runs_bf"), false); // no bfMs -> the old, empty slice
+});
+
+test("a side's own 2nd-innings sample is its last window of matches where it batted twice", () => {
+  // 40 T20s: Alpha bats twice in 0-19 (one extra innings) and once in 20-39, so its last 20 matches have no 2nd innings.
+  const store = synthetic({ n: 40 });
+  for (let m = 0; m < 20; m++) store.M.inn[m].push([0, 90, 3, 0, 0, null]);
+  const f = fixture(), teams = [["Alpha", 0], ["Beta", 1]];
+  const { ms, inn2Ms } = fancyInputs(store, f), fmt = FORMATS.indexOf("T20");
+  assert.deepEqual(inn2Ms[0], Array.from({ length: 20 }, (_, i) => i));
+  assert.deepEqual(fancySample(store, { fmt, gender: 0, teams, scope: 0, lastN: 10, ownInnings: 2 }), Array.from({ length: 10 }, (_, i) => i + 10));
+  assert.deepEqual(fancySample(store, { fmt, gender: 0, teams, scope: 0, lastN: 10, ownInnings: 3 }), []);
+  const fxInfo = { a: "Alpha", b: "Beta", fmt: "T20", startMs: Date.parse(START) };
+  const d = doc(row("team_total_runs", 95.5, 1.9, { team: "Alpha", inn: 2, over: 1.9 }));
+  const r = fancyOverview({ store, doc: d, fxInfo, ms, teams, inn2Ms }).find((x) => x.key === "team_total_runs" && x.inn === 2);
+  assert.ok(r);
+  assert.deepEqual([r.inn, r.played, r.hits, r.side], [2, 20, 20, "under"]);
+  near(r.edge, ((20 + 5) / 30) * 1.9 - 1);
+  assert.equal(fancyOverview({ store, doc: d, fxInfo, ms, teams }).some((x) => x.inn === 2), false); // no inn2Ms -> the old, empty slice
+});
+
+test("a day/session sample is the last matches that had that day, not the slice of the last window that did", () => {
+  const store = synthetic({ n: 40 });
+  store.M.f = store.M.f.map(() => FORMATS.indexOf("Test"));
+  // days 1 only in the first 20 matches (the last 20 never got there): day 1 whole = 250; its 1st session = 80.
+  store.M.dd = Array.from({ length: 40 }, (_, m) => (m < 20 ? [[1, 250, 5, 300, 0], [1, 80, 2, 90, 1]] : []));
+  const f = fixture({ fmt: "Test" }), teams = [["Alpha", 0], ["Beta", 1]], fmt = FORMATS.indexOf("Test");
+  const { ms, dayMs } = fancyInputs(store, f);
+  assert.deepEqual(ms, Array.from({ length: 20 }, (_, i) => i + 20));
+  assert.deepEqual(dayMs.day_1_runs, Array.from({ length: 20 }, (_, i) => i));
+  assert.deepEqual(dayMs.day_1_s1_runs, Array.from({ length: 20 }, (_, i) => i));
+  assert.deepEqual(dayMs.day_2_runs, []);
+  assert.deepEqual(fancySample(store, { fmt, gender: 0, teams, scope: -1, lastN: 10, day: 1 }), Array.from({ length: 10 }, (_, i) => i + 10));
+  const fxInfo = { a: "Alpha", b: "Beta", fmt: "Test", startMs: Date.parse(START) };
+  const d = doc(row("day_1_s1_runs", 90.5, 1.9, { over: 1.9, fmt: "Test" }));
+  const r = fancyOverview({ store, doc: d, fxInfo, ms, teams, keyMs: dayMs }).find((x) => x.key === "day_1_s1_runs");
+  assert.ok(r);
+  assert.deepEqual([r.played, r.hits, r.side], [20, 20, "under"]);
+  near(r.edge, ((20 + 5) / 30) * 1.9 - 1);
+  assert.equal(fancyOverview({ store, doc: d, fxInfo, ms, teams }).some((x) => x.key === "day_1_s1_runs"), false); // no keyMs -> the old, empty slice
 });
 
 test("fancyOverview ranks every market of both sides, best edge first", () => {

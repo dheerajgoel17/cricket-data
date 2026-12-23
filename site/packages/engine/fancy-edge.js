@@ -2,7 +2,7 @@
 // the pre-match edges worth announcing (site/scripts/fancy-alerts.mjs). Every number is the history of the two sides over a line the books list, through `sideEdge` (stats.js).
 import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb, sameFixture } from "./lines.js";
 import { liveRows, parseLiveOu, liveMarketSide } from "./inplay-lines.js";
-import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamFowReport, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
+import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, dayN, dayValues, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, sessionOf, sessionValues, teamFowReport, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS, isMultiDay } from "./util.js";
 import { teamKey } from "./live.js";
@@ -71,14 +71,16 @@ export const firstInnsMs = (store, ms, scope) => ms.filter((m) => store.M.fi[m] 
  * each side's edge, the better side, the same line at the ground, and the last ten results. When several books quote the same line at the same price, `overBook` / `underBook` name one face book; the rest stay in `books` for the +N accordion.
  * Null when the books list nothing or no match is scored.
  */
-export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, ground, inn = 0, live = null }) {
+export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, ground, inn = 0, live = null, bfMs }) {
   const booked = fancyFor(doc, fxInfo, k, teamName, inn, live);
   const all = fancyByLine(booked);
   // the first line both sides are priced on; else (an exchange quotes Yes and No on lines a gap apart) the first over line and the first under line, each on its own
   const { over: lo, under: lu } = fancyHeadline(all), b = lo ?? lu;
   if (!b) return null;
   const batFirst = isBf(k) ? inn === 0 && scope >= 0 && booked.length > 0 : batFirstBooked(booked, inn, scope);
-  const sample = batFirst ? firstInnsMs(store, ms, scope) : ms;
+  // a bat-first market is scored on its own window of bat-first matches when the caller supplies it (else the old slice of `ms`);
+  // `bfMs` may be both sides' windows, so keep only the matches this side's first innings was
+  const sample = batFirst ? (bfMs ? bfMs.filter((m) => store.M.fi[m] === scope) : firstInnsMs(store, ms, scope)) : ms;
   const groundSample = batFirst && ground ? firstInnsMs(store, ground, scope) : ground;
   const run = (line) => scoreMarket(store, sample, scope, k, line, inn);
   const so = lo ? run(lo.line).summary : null, su = lu ? run(lu.line).summary : null, base = so ?? su;
@@ -112,9 +114,9 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   const teamEntry = parsed.team != null ? (teams || []).find(([name]) => name === parsed.team || teamKey(name) === teamKey(parsed.team)) : null;
   const scope = teamEntry ? teamEntry[1] : -1;
   if (parsed.team && !(scope >= 0)) return null;
-  const ms = fancySample(store, { fmt, gender, teams: teams || [], scope, lastN });
-  if (!ms.length) return null;
   const k = parsed.key, inn = parsed.inn, line = m.line;
+  const ms = fancySample(store, { fmt, gender, teams: teams || [], scope, lastN, ownInnings: scope >= 0 ? inn : 0 });
+  if (!ms.length) return null;
   const books = [{ source: m.book || "live", over: m.over, under: m.under, live: true }];
   const run = (ln) => scoreMarket(store, ms, scope, k, ln, inn);
   const under = m.underLine ?? line;
@@ -163,19 +165,21 @@ export function scoreLiveParityRow({ store, m, sides, teams, fmt, gender, lastN 
 export const scoreLiveRow = (args) => scoreLiveOuRow(args) ?? scoreLiveParityRow(args);
 
 /** `marketRow` for each of `keys` (market keys; "top_batter" is a list, not a line), the best edge first. `inn` 1 or 2 is that side's own innings, scored only on that turn, never mixed into the match total. */
-export function overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys, ground, inn = 0, live = null }) {
+export function overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys, ground, inn = 0, live = null, bfMs, keyMs }) {
   if (!ms.length || !doc) return [];
-  const rows = keys.filter((k) => k !== "top_batter").flatMap((k) => marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, ground, inn, live }) ?? []);
+  const rows = keys.filter((k) => k !== "top_batter").flatMap((k) => marketRow({ store, doc, fxInfo, ms: keyMs?.[k] ?? ms, scope, teamName, key: k, ground, inn, live, bfMs }) ?? []);
   return rows.sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9));
 }
 
 /** Whole-match markets plus each side's team totals, including a Test's own 1st/2nd innings lines, best edge first. `teams` is [[name, team index]] of the two sides. */
-export function fancyOverview({ store, doc, fxInfo, ms, teams, ground }) {
+export function fancyOverview({ store, doc, fxInfo, ms, teams, ground, bfMs, inn2Ms, keyMs }) {
   // a live line is a row of its own beside the pre-match one (which stays: it is the bet we settle); with no live line in the doc every market is one row, as before
   const lanes = (doc?.fancy || []).some((l) => l.live) ? [false, true] : [null];
   const rows = lanes.flatMap((live) => [
-    ...overviewRows({ store, doc, fxInfo, ms, scope: -1, teamName: null, keys: MATCH_KEYS.map(([k]) => k), ground, live }),
-    ...teams.filter(([, i]) => i >= 0).flatMap(([name, i]) => FANCY_INNS.flatMap((inn) => overviewRows({ store, doc, fxInfo, ms, scope: i, teamName: name, keys: teamFancyKeys(doc, fxInfo).map(([k]) => k), ground, inn, live }))),
+    ...overviewRows({ store, doc, fxInfo, ms, scope: -1, teamName: null, keys: MATCH_KEYS.map(([k]) => k), ground, live, bfMs, keyMs }),
+    ...teams.filter(([, i]) => i >= 0).flatMap(([name, i]) => FANCY_INNS.flatMap((inn) => overviewRows({
+      store, doc, fxInfo, ms: inn === 2 && inn2Ms?.[i] ? inn2Ms[i] : ms, scope: i, teamName: name, keys: teamFancyKeys(doc, fxInfo).map(([k]) => k), ground, inn, live, bfMs, keyMs,
+    }))),
   ]);
   return rows.sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9));
 }
@@ -229,8 +233,33 @@ export function peerFancyFm(want, available) {
 /**
  * Matches a fancy chart / overview is scored on: one side's last `lastN`, or (Match scope) the newest `lastN` among either side's last `lastN`
  * — so L10 is ten bars (industry), not the raw union of both schedules.
+ * `batFirst` takes that window from the side's bat-first matches alone (the "_bf" lines); a match-scope read has none.
+ * `ownInnings` takes it from the matches where the side had that many innings (2 = its own second innings, a Test), not the
+ * matches it batted twice in inside the side's last N.
+ * `day` (and `session`, 1-3) takes a match-scope window from the matches that have a row for that day/session, not the slice of
+ * the last N that reached it.
  */
-export function fancySample(store, { fmt, gender, teams, scope, lastN, venue }) {
+export function fancySample(store, { fmt, gender, teams, scope, lastN, venue, batFirst = false, ownInnings = 0, day = 0, session = 0 }) {
+  if (day) {
+    if (scope >= 0) return [];
+    const pool = venue?.length
+      ? selectMatches(store, { fmt, gender, venue, lastN: 0 })
+      : [...new Set(teams.filter(([, i]) => i >= 0).flatMap(([, i]) => selectMatches(store, { fmt, gender, team: i, lastN: 0 })))].sort((a, b) => a - b);
+    return pool.filter((m) => (session ? sessionValues(store, [m], day, session) : dayValues(store, [m], day)).length > 0).slice(-lastN);
+  }
+  if (ownInnings) {
+    if (!(scope >= 0)) return [];
+    const base = venue?.length
+      ? selectMatches(store, { fmt, gender, venue, team: scope, lastN: 0 })
+      : selectMatches(store, { fmt, gender, team: scope, lastN: 0 });
+    return base.filter((m) => (store.M.inn?.[m] || []).filter((r) => r[0] === scope).length >= ownInnings).slice(-lastN);
+  }
+  if (batFirst) {
+    if (!(scope >= 0)) return [];
+    return venue?.length
+      ? selectMatches(store, { fmt, gender, venue, team: scope, lastN, teamFirst: true })
+      : selectMatches(store, { fmt, gender, team: scope, lastN, teamFirst: true });
+  }
   if (venue?.length) {
     return scope < 0
       ? selectMatches(store, { fmt, gender, venue, lastN })
@@ -301,24 +330,32 @@ const withLabel = (r, label, nameInLabel, test = false) => ({
 });
 
 /** `overviewRows` of `keys` ([key, label] pairs), each with its id and label. `label` names a key the pairs do not. */
-export function buildOverview({ store, doc, fxInfo, ms, scope, teamName, keys, label, ground, inn = 0, nameInLabel = false }) {
-  return overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys: keys.map(([k]) => k), ground, inn }).map((r) => withLabel(r, label, nameInLabel, isMultiDay(fxInfo?.fmt)));
+export function buildOverview({ store, doc, fxInfo, ms, scope, teamName, keys, label, ground, inn = 0, nameInLabel = false, bfMs, keyMs }) {
+  return overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys: keys.map(([k]) => k), ground, inn, bfMs, keyMs }).map((r) => withLabel(r, label, nameInLabel, isMultiDay(fxInfo?.fmt)));
 }
 
 /** `fancyOverview` with each row labelled ("Total runs", "IND · Runs"); `innScope` carries CMM / 1st INN for the meta line. */
-export function collectOverview({ store, doc, fxInfo, ms, teams, ground }) {
+export function collectOverview({ store, doc, fxInfo, ms, teams, ground, bfMs, inn2Ms, keyMs }) {
   const matchLabel = (k) => MATCH_KEYS.find(([id]) => id === k)?.[1] ?? MATCH_MARKETS[k]?.label ?? k;
   const teamLabel = (k) => TEAM_KEYS.find(([id]) => id === k)?.[1] ?? TEAM_TOTAL_MARKETS[k]?.label ?? (oversN(k) ? oversLabel(oversN(k)) : k);
-  return fancyOverview({ store, doc, fxInfo, ms, teams, ground }).map((r) => (r.scope < 0 ? withLabel(r, matchLabel, false, isMultiDay(fxInfo?.fmt)) : withLabel(r, teamLabel, true, isMultiDay(fxInfo?.fmt))));
+  return fancyOverview({ store, doc, fxInfo, ms, teams, ground, bfMs, inn2Ms, keyMs }).map((r) => (r.scope < 0 ? withLabel(r, matchLabel, false, isMultiDay(fxInfo?.fmt)) : withLabel(r, teamLabel, true, isMultiDay(fxInfo?.fmt))));
 }
 
-/** The matches a fixture's lines are scored on: each side's last `WINDOW` in the format, and the last `GROUND_WINDOW` at the ground (the data spells one ground several ways). `f` is a schedule row. */
+/** The matches a fixture's lines are scored on: each side's last `WINDOW` in the format, and the last `GROUND_WINDOW` at the ground (the data spells one ground several ways). `bfMs` is the
+ * same window of bat-first matches for the `_bf` lines (not the bat-first slice of `ms`). `f` is a schedule row. */
 export function fancyInputs(store, f) {
   const fmt = FORMATS.indexOf(f.fmt), gender = f.gender === "female" ? 1 : 0;
-  const ms = [...new Set([f.a_ix, f.b_ix].filter((i) => i >= 0).flatMap((i) => selectMatches(store, { fmt, gender, team: i, lastN: WINDOW })))].sort((x, y) => x - y);
+  const sides = [f.a_ix, f.b_ix].filter((i) => i >= 0);
+  const ms = [...new Set(sides.flatMap((i) => selectMatches(store, { fmt, gender, team: i, lastN: WINDOW })))].sort((x, y) => x - y);
+  const bfMs = [...new Set(sides.flatMap((i) => selectMatches(store, { fmt, gender, team: i, lastN: WINDOW, teamFirst: true })))].sort((x, y) => x - y);
+  const teams = [[f.a, f.a_ix], [f.b, f.b_ix]];
+  const inn2Ms = Object.fromEntries(sides.map((i) => [i, fancySample(store, { fmt, gender, teams, scope: i, lastN: WINDOW, ownInnings: 2 })]));
+  const dayMs = isMultiDay(f.fmt)
+    ? Object.fromEntries(MATCH_KEYS.filter(([k]) => dayN(k)).map(([k]) => [k, fancySample(store, { fmt, gender, teams, scope: -1, lastN: WINDOW, day: dayN(k), session: sessionOf(k) })]))
+    : {};
   const venue = venueIndices(store, f.venue);
   const ground = venue.length ? selectMatches(store, { fmt, gender, venue, lastN: GROUND_WINDOW }) : undefined;
-  return { ms, ground, teams: [[f.a, f.a_ix], [f.b, f.b_ix]] };
+  return { ms, ground, teams, bfMs, inn2Ms, dayMs };
 }
 
 const r4 = (x) => Math.round(x * 1e4) / 1e4;
@@ -336,7 +373,8 @@ export function fancyEdgeAlerts({ store, doc, fixtures, now = Date.now() }) {
     const start = String(f?.start || "").length > 10 ? Date.parse(f.start) : NaN;
     if (!(start > now) || !(f.a_ix >= 0) || !(f.b_ix >= 0) || f.noProps || !fixtureBooks(doc, f).fancy) continue;
     const fxInfo = { a: f.a, b: f.b, fmt: f.fmt, startMs: start }, id = f.id || `${f.start}|${f.a}|${f.b}`;
-    const rows = fancyOverview({ store, doc, fxInfo, ...fancyInputs(store, f) })
+    const inputs = fancyInputs(store, f);
+    const rows = fancyOverview({ store, doc, fxInfo, ...inputs, keyMs: inputs.dayMs })
       .filter((r) => r.edge != null && r.edge >= ALERT.MIN_EDGE && r.edge <= ALERT.MAX_EDGE && r.played >= ALERT.MIN_GAMES);
     for (const r of rows.slice(0, ALERT.PER_MATCH)) {
       const over = r.side === "over";
