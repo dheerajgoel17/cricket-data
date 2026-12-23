@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-23",
   "date": "2026-12-22",
   "event": "Oman D20 League",
   "gender": "male",
@@ -72,6 +73,7 @@
       "runs": "85",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "LCP",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "0"
@@ -91,6 +93,7 @@
       "runs": "17",
       "runs_conceded": "35",
       "sixes": "1",
+      "source_player_id": "XN",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "2"
@@ -110,6 +113,7 @@
       "runs": "35",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "7UZ",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "0"
@@ -129,6 +133,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "XV",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "1"
@@ -148,6 +153,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7TV",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "0"
@@ -167,6 +173,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "LB7",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "0"
@@ -186,6 +193,7 @@
       "runs": "13",
       "runs_conceded": "16",
       "sixes": "1",
+      "source_player_id": "F3G",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "1"
@@ -205,6 +213,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "A2V",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "0"
@@ -224,6 +233,7 @@
       "runs": "0",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "MK0",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "0"
@@ -243,6 +253,7 @@
       "runs": "0",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "B77",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "4"
@@ -262,6 +273,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "7WQ",
       "stumpings": "0",
       "team": "Majees Titans",
       "wickets": "1"
@@ -281,6 +293,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "F0O",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"
@@ -300,6 +313,7 @@
       "runs": "1",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "OBV",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "1"
@@ -319,6 +333,7 @@
       "runs": "48",
       "runs_conceded": "60",
       "sixes": "4",
+      "source_player_id": "7UJ",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "1"
@@ -338,6 +353,7 @@
       "runs": "26",
       "runs_conceded": "37",
       "sixes": "2",
+      "source_player_id": "8YI",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"
@@ -357,6 +373,7 @@
       "runs": "8",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "CPY",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"
@@ -376,6 +393,7 @@
       "runs": "29",
       "runs_conceded": "25",
       "sixes": "2",
+      "source_player_id": "Q1O",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "3"
@@ -395,6 +413,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "F0I",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"
@@ -414,6 +433,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7U5",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"
@@ -433,6 +453,7 @@
       "runs": "38",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "A33",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"
@@ -452,6 +473,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7QO",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"
@@ -471,6 +493,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "LB5",
       "stumpings": "0",
       "team": "Royal Oman Stallions",
       "wickets": "0"

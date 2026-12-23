@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-23",
   "date": "2026-11-06",
   "event": "Women's Victoria T20I Series",
   "gender": "female",
@@ -35,6 +36,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NQC",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B6G",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D6M",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B6I",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B6K",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "8RA",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "1",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "B6O",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "16",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "D6K",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "3"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "D6Q",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "2"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "D6N",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "O4Y",
       "stumpings": "0",
       "team": "Rwanda Women",
       "wickets": "2"
@@ -244,6 +256,7 @@
       "runs": "15",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "GJL",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "0"
@@ -263,6 +276,7 @@
       "runs": "4",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "FG6",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "11",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "B3E",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "3"
@@ -301,6 +316,7 @@
       "runs": "1",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "9FH",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "16",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "9FI",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "2"
@@ -339,6 +356,7 @@
       "runs": "3",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "MPS",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "1"
@@ -358,6 +376,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FG7",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B3F",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6RD",
       "stumpings": "1",
       "team": "United States Women",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "B3I",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7HH",
       "stumpings": "0",
       "team": "United States Women",
       "wickets": "0"

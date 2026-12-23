@@ -1,6 +1,6 @@
 {
  "checked": 37,
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "failed": 23,
  "mixed_ids": {
   "0f60513c": [
@@ -113,7 +113,7 @@
    "FFF"
   ]
  },
- "never_checked": 990,
+ "never_checked": 982,
  "score_mismatches": [
   {
    "field": "balls",
@@ -280,6 +280,34 @@
    "field": "runs",
    "match_id": "crex-hyd-vs-jk-62nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1434",
    "player": "Sunil Kumar",
+   "source": 1,
+   "stored": 0
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-hyh-vs-rar-19th-t20-national-t20-cup-silver-2026-match-updates-15NZ",
+   "player": "Mubasir Khan",
+   "source": 14,
+   "stored": 0
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-hyh-vs-rar-19th-t20-national-t20-cup-silver-2026-match-updates-15NZ",
+   "player": "Mubasir Khan",
+   "source": 27,
+   "stored": 0
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-hyh-vs-rar-19th-t20-national-t20-cup-silver-2026-match-updates-15NZ",
+   "player": "Shadab Khan",
+   "source": 1,
+   "stored": 0
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-hyh-vs-rar-19th-t20-national-t20-cup-silver-2026-match-updates-15NZ",
+   "player": "Shadab Khan",
    "source": 1,
    "stored": 0
   },
@@ -479,10 +507,6 @@
    "682b69a5",
    "9dc3ea7e"
   ],
-  "128": [
-   "4e59cde7",
-   "7dfb8890"
-  ],
   "129": [
    "977b841a",
    "c4c3d30d"
@@ -508,6 +532,10 @@
    "2b9f2db8",
    "c0d59d9c"
   ],
+  "152": [
+   "0ea54eca",
+   "1cf6090e"
+  ],
   "154": [
    "bb965e9a",
    "d14c28ef"
@@ -515,6 +543,10 @@
   "15C": [
    "51d1d312",
    "84378dcc"
+  ],
+  "15G": [
+   "9b6e1b3f",
+   "bacab852"
   ],
   "15K": [
    "6c19c6e5",
@@ -559,6 +591,10 @@
   "1BJ": [
    "36a7d031",
    "4b685e2d"
+  ],
+  "1BQ": [
+   "1f1b4c89",
+   "cd61a0c3"
   ],
   "1CO": [
    "5791b840",
@@ -635,6 +671,10 @@
   "1Y": [
    "54ad6146",
    "c3a96caf"
+  ],
+  "1YH": [
+   "18a17b0e",
+   "e1b9f3a9"
   ],
   "200": [
    "37c86e87",
@@ -790,6 +830,14 @@
    "1747ea18",
    "ac7b8ab4"
   ],
+  "4O1": [
+   "46a9bea1",
+   "d1ebcb57"
+  ],
+  "4U": [
+   "bbd41817",
+   "ff474dae"
+  ],
   "4WA": [
    "13ff9228",
    "dfb51f40"
@@ -834,6 +882,10 @@
   "5GC": [
    "0de6917c",
    "ee1b6c27"
+  ],
+  "5H5": [
+   "097051be",
+   "29e676b0"
   ],
   "5HB": [
    "70866750",
@@ -906,6 +958,10 @@
   "674": [
    "6be7b49d",
    "bc5f04ed"
+  ],
+  "68S": [
+   "aa710a58",
+   "d6adeef1"
   ],
   "692": [
    "4531f249",
@@ -1011,6 +1067,10 @@
    "996e8568",
    "baa27a67"
   ],
+  "7K": [
+   "693ec1b2",
+   "944533a5"
+  ],
   "7KA": [
    "575494db",
    "9fbbd0d5"
@@ -1030,6 +1090,10 @@
   "7NM": [
    "1d8ac803",
    "84212ffb"
+  ],
+  "7OY": [
+   "01e6d50d",
+   "025c4400"
   ],
   "7SA": [
    "5190ed8c",
@@ -1054,6 +1118,10 @@
   "7XP": [
    "736123bb",
    "b69cfe17"
+  ],
+  "7Y2": [
+   "a5c48ed1",
+   "d042d7cd"
   ],
   "7Y8": [
    "4de0779a",
@@ -1103,6 +1171,10 @@
    "372455c4",
    "c3510d3f"
   ],
+  "9K": [
+   "4c5d73db",
+   "588eac8c"
+  ],
   "9LV": [
    "60ef3ddb",
    "fe228109"
@@ -1126,6 +1198,10 @@
   "9V": [
    "26a85969",
    "f6fbcdec"
+  ],
+  "9ZD": [
+   "3fd72c43",
+   "58be5e46"
   ],
   "9ZS": [
    "d2c05733",
@@ -1158,6 +1234,10 @@
   "AW": [
    "9854b2e4",
    "cb932841"
+  ],
+  "AZ3": [
+   "5dd5404c",
+   "647e7d44"
   ],
   "B1Z": [
    "4b69c598",
@@ -1196,6 +1276,18 @@
    "30058fe5",
    "71139abf"
   ],
+  "B8S": [
+   "5cdf8304",
+   "de284b1b"
+  ],
+  "BDN": [
+   "996b051c",
+   "ecbad6c6"
+  ],
+  "BG": [
+   "1abb78f8",
+   "68b9d69c"
+  ],
   "BM": [
    "7b5b6311",
    "c0648856"
@@ -1223,6 +1315,10 @@
   "CCQ": [
    "4e0e1401",
    "5ffc0565"
+  ],
+  "CH": [
+   "a2f46292",
+   "ba86563e"
   ],
   "CMH": [
    "0dfbf3b5",
@@ -1516,9 +1612,17 @@
    "39c9ff80",
    "84287642"
   ],
+  "QL": [
+   "5463cb7a",
+   "b3705971"
+  ],
   "QMQ": [
    "dcdb87f2",
    "f88596a0"
+  ],
+  "R7": [
+   "185e6c0c",
+   "a0259207"
   ],
   "RJ": [
    "237ec05b",
@@ -1547,6 +1651,10 @@
   "VP": [
    "00823a96",
    "2b7cb97c"
+  ],
+  "VW": [
+   "33c6ab4c",
+   "eadc8924"
   ],
   "W8": [
    "5a618904",
