@@ -86,8 +86,9 @@
 @utility chrome-bar { background: var(--background); }
 /* One stacking layer for every portaled surface: above the header (50) and the floating dock (60), alongside a sheet. */
 @utility overlay-layer { z-index: 70; }
+/* Not a button in a pill row: a squircle at a full radius reads as a square beside the round pills. */
 @supports (corner-shape: squircle) {
-  .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, [data-slot="card"], [data-slot="button"], [data-slot="input"] { corner-shape: squircle; }
+  .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl, [data-slot="card"], [data-slot="button"]:not([class*="--chip-radius"]), [data-slot="input"] { corner-shape: squircle; }
 }
 
 @theme inline {

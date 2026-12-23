@@ -2010,7 +2010,8 @@
     "exports": [
       "ActiveChip",
       "Chip",
-      "FilterButton"
+      "FilterButton",
+      "RowEndLink"
     ],
     "dependencies": [
       "site/src/components/ui/button.tsx"
@@ -3753,6 +3754,7 @@
     ],
     "dependencies": [
       "site/src/components/app/badges.tsx",
+      "site/src/components/app/chip.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/forms.tsx",
       "site/src/components/app/pill-group.tsx",
@@ -3917,6 +3919,7 @@
       "TipsPage"
     ],
     "dependencies": [
+      "site/src/components/app/chip.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/app/note.tsx",

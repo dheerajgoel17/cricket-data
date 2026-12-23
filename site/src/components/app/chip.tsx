@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { AdjustmentsHorizontalIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Link } from "react-router-dom";
+import { AdjustmentsHorizontalIcon, ChevronRightIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -14,11 +15,17 @@ export function Chip({ on, onClick, children, className, ...rest }: { on?: boole
   );
 }
 
+const ROW_END = "relative h-control shrink-0 rounded-[var(--chip-radius)] bg-card px-snug text-callout shadow-none";
+
+/** A link that belongs to a pill row (all leagues, tipster reports): `FilterButton`'s look and place, at the row's end. Never a loose text link on a row of its own. */
+export const RowEndLink = ({ to, label, children }: { to: string; label: string; children: ReactNode }) => (
+  <Button asChild variant="secondary" size="sm" className={ROW_END}><Link to={to} aria-label={label}>{children}<ChevronRightIcon className="size-4 text-muted-foreground" aria-hidden /></Link></Button>
+);
+
 /** The one "open the filters" button (Props, Fancy, Grid, Ground, Player): icon, label, and the number of active filters as a badge on the corner. App twin: `FilterButton` in `mobile/src/ui/chips.tsx`. */
 export function FilterButton({ label = "Filters", count = 0, onClick }: { label?: ReactNode; count?: number; onClick: () => void }) {
   return (
-    <Button type="button" variant="secondary" size="sm" aria-label={`Filters${count ? `, ${count} active` : ""}`} onClick={onClick}
-      className="relative h-control shrink-0 rounded-[var(--chip-radius)] bg-card px-snug text-callout shadow-none">
+    <Button type="button" variant="secondary" size="sm" aria-label={`Filters${count ? `, ${count} active` : ""}`} onClick={onClick} className={ROW_END}>
       <AdjustmentsHorizontalIcon className="size-4" />{label}
       {count > 0 && <span className="absolute -right-hair -top-hair grid min-w-4 place-items-center rounded-full bg-action px-hair text-caption font-emphasis text-action-foreground ring-2 ring-background">{count}</span>}
     </Button>
