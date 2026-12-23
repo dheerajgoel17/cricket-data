@@ -29,7 +29,7 @@ import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
-import { SponsorCard, SponsorMatchCard, SponsorStripBar } from "@/components/app/sponsor-banner";
+import { SponsorCard, SponsorMatchCard, SponsorStripBar, SponsorTowerCard } from "@/components/app/sponsor-banner";
 import { Note } from "@/components/app/note";
 import { BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
 import { Card } from "@/components/ui/card";
@@ -631,6 +631,7 @@ export function DesignSystemPage() {
         <PreviewFrame title="SponsorBanner" description="A direct sponsor, in the sponsor’s own colours and type (scoped to its CSS file, never product tokens). Always marked Sponsored · 18+ with the offer’s real terms. Draws nothing where the viewer cannot sign up." canvasClassName="items-stretch" source="components/app/sponsor-banner.tsx">
           <SponsorCard slot="design_system" />
           <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" /></div>
+          <div className="w-58"><SponsorTowerCard slot="design_system" /></div>
           <SponsorStripBar slot="design_system" />
         </PreviewFrame>
         <PreviewFrame title="Note" description="How numbers are worked out — not warnings." source="components/app/note.tsx">

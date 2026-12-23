@@ -3,7 +3,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useLocation } from "react-router-dom";
 import { track } from "@/lib/analytics";
 import { isDesignHost } from "@/lib/design-host";
-import { SPONSOR, sponsorAllowed, stripPath } from "@/lib/sponsor";
+import { railPath, SPONSOR, sponsorAllowed, stripPath } from "@/lib/sponsor";
 import { useGeo } from "@/lib/useCountry";
 import { cn } from "@/lib/utils";
 import { TipRunIcon, TipRunLogo } from "./tiprun-logo";
@@ -99,11 +99,40 @@ export function SponsorStripBar({ slot, onClose }: { slot: string; onClose?: () 
   );
 }
 
+/** Animated, tall and narrow: the desktop side column. The whole card is the link. */
+export function SponsorTowerCard({ slot }: { slot: string }) {
+  return (
+    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex flex-col gap-section p-inset">
+      <div className="flex flex-col items-start gap-snug">
+        <span className="sp-muted text-caption">Sponsored · 18+</span>
+        <TipRunLogo />
+      </div>
+      <div className="flex flex-col gap-snug">
+        <Frames className="text-display leading-tight" />
+        <span className="text-footnote">$5 at sign-up, $5 after your first trade</span>
+      </div>
+      <a {...link(slot)} className="sp-cta sp-shine flex min-h-control items-center justify-center text-callout outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">Get started</a>
+      <p className="sp-muted text-caption">Real-money trading: you can lose what you put in. <Terms />.</p>
+    </aside>
+  );
+}
+
 export const useSponsor = () => sponsorAllowed(useGeo());
 
-/** The static banner on a page, from `lg` (phones have the strip): nothing, and no reserved space, where the viewer cannot sign up or their place is unknown. */
+/** The side column right of a desktop inside page, from 1400 px (narrower, the props table has no room left for the player names); it stays in view while the page scrolls. No column at all where the sponsor is not shown. */
+export function SponsorRail() {
+  const { pathname } = useLocation();
+  if (!(useSponsor() && railPath(pathname))) return null;
+  return (
+    <div data-rail className="hidden w-64 shrink-0 border-l border-hairline p-snug min-[1400px]:block">
+      <div className="sticky top-[calc(var(--header-h)+var(--space-snug))]"><SponsorTowerCard slot="side_rail" /></div>
+    </div>
+  );
+}
+
+/** The static banner on a page, from `lg` to 1400 px (phones have the strip, wider screens the side column): nothing, and no reserved space, where the viewer cannot sign up or their place is unknown. */
 export function SponsorBanner({ slot }: { slot: string }) {
-  return useSponsor() ? <SponsorCard slot={slot} className="max-lg:hidden" /> : null;
+  return useSponsor() ? <SponsorCard slot={slot} className="max-lg:hidden min-[1400px]:hidden" /> : null;
 }
 
 const CLOSED = "sponsor-strip-closed";

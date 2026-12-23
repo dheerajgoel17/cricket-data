@@ -3,7 +3,7 @@ import { Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarRail } from "@/components/ui/sidebar";
 import { Header } from "./Header";
-import { SponsorStrip } from "@/components/app/sponsor-banner";
+import { SponsorRail, SponsorStrip } from "@/components/app/sponsor-banner";
 import { IosTabBar } from "./IosTabBar";
 import { MAIN_NAV } from "./nav";
 import { useMetaSync } from "@/lib/title";
@@ -116,8 +116,11 @@ export function Shell() {
         <AppSidebar />
         <SidebarInset id="main" tabIndex={-1} className="min-w-0 overflow-x-clip bg-transparent">
           {/* No key={pathname}: remounting the outlet on every route flashed PageSkeleton / rail skeletons even when feeds were cached (Player → Fixture / Home). Scroll restore stays on pathname below. */}
-          <div ref={content} className="relative z-10 mx-auto w-full min-w-0 max-w-(--content-max) px-gutter pb-section pt-stack has-[[data-flush]]:pt-0">
-            <Suspense fallback={<PageSkeleton />}><Outlet /></Suspense>
+          <div className="group/page flex flex-1">
+            <div ref={content} className="relative z-10 mx-auto w-full min-w-0 flex-1 max-w-(--content-max) px-gutter pb-section pt-stack has-[[data-flush]]:pt-0">
+              <Suspense fallback={<PageSkeleton />}><Outlet /></Suspense>
+            </div>
+            <SponsorRail />
           </div>
         </SidebarInset>
       </div>
