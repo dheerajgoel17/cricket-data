@@ -11,6 +11,7 @@ const MATCH = {
   match_total_fours: "Match fours",
   match_total_first_over_runs: "First-over runs (both innings)",
   match_total_sixes: "Match sixes",
+  match_total_runs: "Match total runs",
   match_total_overs: "Overs bowled in the match",
   match_total_dismissals: "Dismissals in the match",
   match_total_six_hitters: "Six hitters in the match",
@@ -55,7 +56,7 @@ export function tipTitle(t) {
   if (fall) return upper(`${team} score at ${fall[1]}th wicket ${end}`);
   const session = /^overs_(\d+)(?:_bf)?$/.exec(market);
   if (session) return upper(`${team} ${inn}${session[1]} over runs ${end}`);
-  return upper(`${t.team || market || "Total"} ${end}`);
+  return upper(`${t.team || market.replace(/_/g, " ") || "Total"} ${end}`);
 }
 
 const auctionINR = (value) => {

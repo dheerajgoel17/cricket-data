@@ -58,6 +58,11 @@ export function BlogSectionHeading({ id, title, detail }: { id?: string; title: 
   return <h2 id={id} className="journal-section-heading"><span>{title}</span>{detail ? <span>{detail}</span> : null}</h2>;
 }
 
+/** Finished reports: title and date only, one row each (their covers are all alike). */
+export function BlogReportList({ items }: { items: { href: string; title: string }[] }) {
+  return <Card className="journal-report-list gap-0 overflow-hidden rounded-md py-0 shadow-none"><ul>{items.map((item) => <li key={item.href}><h3><Link to={item.href}>{item.title}<span aria-hidden="true">→</span></Link></h3></li>)}</ul></Card>;
+}
+
 export function BlogKeyPoints({ items }: { items: string[] }) {
   return <Card className="journal-key-points gap-0 rounded-sm py-0 shadow-none"><aside aria-label="Key points"><h2>Key points</h2><ul>{items.map((item) => <li key={item}>{item}</li>)}</ul></aside></Card>;
 }
@@ -108,9 +113,8 @@ export function BlogArticleFrame({ title, category, summary, byline, cover, cove
     <Crumbs items={[["Blog", blogIndexHref()], [title]]} />
     <div className="journal-article-grid"><article className="journal-article">
       <header className="journal-article-head"><p className="journal-kicker">{category}</p><h1>{title}</h1><p className="journal-byline">Published by {author}{meta.length ? ` · ${meta.join(" · ")}` : ""}</p></header>
-      <BlogCover src={cover} alt={coverAlt} />
-      <Card className="journal-author gap-0 rounded-md shadow-none"><BrandMark className="size-11 shrink-0" /><div><strong>{author}</strong><p>Cricket stories, match context and records from Fancy.cash.</p></div></Card>
       <p className="journal-standfirst">{summary}</p>
+      <BlogCover src={cover} alt={coverAlt} />
       <div className="journal-article-body">{children}<div className="pt-section empty:hidden"><SponsorStory slot="blog_story" /></div></div>
       <BlogShare title={title} path={blogStoryHref(slug)} />
       <Link className="journal-back" to={blogIndexHref()}>← Back to the Blog</Link>

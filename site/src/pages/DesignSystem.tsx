@@ -33,7 +33,7 @@ import { LineTape } from "@/components/app/line-ticker";
 import { SPONSOR_COPY } from "@/lib/sponsor-copy";
 import { SponsorCard, SponsorMatchCard, SponsorStripBar, SponsorTowerCard } from "@/components/app/sponsor-banner";
 import { Note } from "@/components/app/note";
-import { BlogCover, BlogDataTable, BlogKeyPoints, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
+import { BlogCover, BlogDataTable, BlogKeyPoints, BlogReportList, BlogSectionHeading, BlogTipCallout } from "@/components/app/blog-editorial";
 import { Card } from "@/components/ui/card";
 import { StatusLabel } from "@/components/app/status-label";
 import { AnimatedHeight } from "@/components/app/animated-height";
@@ -656,6 +656,7 @@ export function DesignSystemPage() {
               <BlogCover src="/blog/covers/tipster-week.webp" alt="Weekly tipster report cover" />
               <div className="p-inset"><p className="journal-kicker">Tipster reports</p><h3 className="text-title font-emphasis">Weekly tipster report</h3></div>
             </Card>
+            <BlogReportList items={[{ href: "/blog", title: "Weekly tipster report: 14–20 Dec 2026" }]} />
             <div className="journal-prose mt-4"><BlogKeyPoints items={["Wickets in hand change the shape of a chase.", "Compare the target with the overs still available."]} />
               <BlogTipCallout meta="Open · The Fancy Desk · Example match" title="Batter over 24.5 runs" detail="Posted at a listed decimal price of 2.00. The outcome has not been graded." note="The batter is expected to open." />
               <BlogDataTable head={["Day", "Story focus"]} rows={[["Monday", "Opening calls"], ["Tuesday", "Results and form"]]} />

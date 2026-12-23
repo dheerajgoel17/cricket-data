@@ -12,7 +12,7 @@ export function BlogPageSkeleton({ article = false }: { article?: boolean }) {
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-section px-gutter py-section" aria-hidden>
       {article ? <div className="journal-loading-article flex w-full flex-col gap-stack">
         <Skeleton className="h-3 w-28" /><Skeleton className="h-9 w-4/5" /><Skeleton className="h-3 w-56 max-w-full" />
-        <div className="journal-loading-cover" /><Skeleton className="h-16 w-full" />
+        <Skeleton className="h-16 w-full" /><div className="journal-loading-cover" />
       </div> : <>
         <Skeleton className="h-8 w-72 max-w-full" />
         <Skeleton className="h-6 w-40" />
