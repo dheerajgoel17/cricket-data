@@ -1,7 +1,7 @@
 ---
 slug: "melbourne-renegades-vs-hobart-hurricanes-t20-preview-2026-12-24"
-title: "Renegades host Hurricanes at Junction Oval after Fraser-McGurk's record century"
-excerpt: "Melbourne Renegades meet Hobart Hurricanes at Junction Oval on Christmas Eve, with both sides carrying 1 win from 5 recent matches and the Renegades buoyed by Jake Fraser-McGurk's record-breaking century."
+title: "Melbourne Renegades vs Hobart Hurricanes, BBL 2026-27: Match Preview"
+excerpt: "Both sides arrive at the Junction Oval with one win from five, but the Renegades carry the momentum of Jake Fraser-McGurk's record-breaking century."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,38 +10,63 @@ coverText: ["Melbourne Renegades","Hobart Hurricanes","T20"]
 coverAlt: "Melbourne Renegades v Hobart Hurricanes T20 match preview"
 featured: false
 tags: ["match preview","Melbourne Renegades","Hobart Hurricanes","BBL 2026-27"]
-keyPoints: ["Both teams have 1 win and 4 losses in their last 5 matches.","The Hurricanes are without Mitch Owen and Riley Meredith, according to their own report.","Hobart have won 6 of the last 8 meetings between the sides."]
+keyPoints: ["The Renegades have won 2 of the last 8 meetings between the sides.","The Junction Oval has averaged 145 for the first innings across 71 matches."]
 previewFixture: "2026-12-24-melbourne-renegades-v-hobart-hurricanes"
-previewInputs: "qunfdt"
-previewUpdated: "2026-12-23T01:20Z"
+previewInputs: "q2p6qx"
+previewUpdated: "2026-12-23T01:28Z"
 ---
 
 ## Match overview
 
-Melbourne Renegades face Hobart Hurricanes in a T20 fixture at Junction Oval, Melbourne, on 24 December 2026.
+Melbourne Renegades host Hobart Hurricanes at the Junction Oval on Christmas Eve, with both teams sitting on one win from five games. The Renegades ended a run of four defeats by beating the Sydney Sixers by 25 runs, a match dominated by Jake Fraser-McGurk's 136 from 50 balls.
 
-The figures show both teams with 1 win and 4 losses from their last 5 matches, and Hobart holding a 6-2 edge in the last 8 meetings between the sides.
+The Hurricanes have lost four of five and were bowled out for 130 in a six-wicket defeat to the Perth Scorchers, their second loss of the campaign. The two sides meet with little separating them in the table but contrasting recent moods.
 
-*From: The Age, Brisbane Times, Hobart Hurricanes.*
+*From: Oz Arab Media, The Tribune, The Age, Hobart Hurricanes.*
+
+> "I think it was a huge monkey off the back" (The Age)
+
+## Venue, pitch and conditions
+
+Figures for the Junction Oval show 71 matches, an average first-innings score of 145 and a bat-first win percentage of 43, with 67 of those games decided. No pitch report or weather forecast for this fixture appears in the sources.
+
+*From: Oz Arab Media.*
 
 ## Form and head-to-head
 
-The Renegades' last 5 results read L, L, L, L, W, the win coming against the Sydney Sixers on 22 December. The Hurricanes' last 5 read L, W, L, L, L, with their most recent outing a six-wicket defeat to the Perth Scorchers.
+The Renegades' last five results read L, L, L, L, W, with the win over the Sixers on 22 December following defeats to the Sydney Thunder, Perth Scorchers (twice) and Adelaide Strikers.
 
-Across the last 8 meetings in this format, the Hurricanes have won 6 and the Renegades 2.
+The Hurricanes' last five read L, W, L, L, L, their only win in that stretch coming against the Melbourne Stars on 21 January. In the last 8 meetings between the teams, the Hurricanes hold a 6-2 advantage.
 
-*From: The Age, Hobart Hurricanes.*
+*From: Oz Arab Media, The Tribune, The Age, Hobart Hurricanes.*
+
+## Expected XIs
+
+The Hurricanes' club report says the side was already without Mitch Owen and Riley Meredith following their opening defeat to the Brisbane Heat, and lists Shai Hope, Nikhil Chaudhary, Tim David, Beau Webster, Billy Stanlake and Rishad Hossain among those involved against Perth. No confirmed XI for this match is reported.
+
+No expected line-up for the Junction Oval fixture is given.
+
+*From: The Tribune, The Age, Hobart Hurricanes.*
+
+## What the previews predict
+
+None of the sources offers a prediction for this match. The Hurricanes' club report says only that they will look to kickstart their campaign against the Renegades on Christmas Eve.
+
+*From: Hobart Hurricanes.*
 
 ## Key players
 
-The Age and Brisbane Times both report that Jake Fraser-McGurk struck the fastest century in BBL history, reaching 100 off 32 balls and finishing with 136 off 50 balls, the fourth-highest individual score in the competition.
+The sources single out Jake Fraser-McGurk, whose 32-ball century is reported as the fastest in BBL history and whose 136 off 50 balls was the fourth-highest individual score in the competition.
 
-*From: The Age, Brisbane Times, Hobart Hurricanes.*
+The Tribune credits Sam Elliott and captain Will Sutherland with three wickets each in the Sixers win.
+
+*From: Oz Arab Media, The Tribune, The Age, Hobart Hurricanes.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
+- [Fraser-McGurk hits fastest BBL century in Renegades victory](https://ozarab.media/fraser-mcgurk-hits-fastest-bbl-century-in-renegades-victory/) (Oz Arab Media)
+- [BBL: McGurk, Sutherland shine as Renegades beat Sixers by 25 runs](https://www.tribuneindia.com/news/sports/bbl-mcgurk-sutherland-shine-as-renegades-beat-sixers-by-25-runs/) (The Tribune)
 - [Renegades star shatters BBL’s record for fastest century](https://www.theage.com.au/sport/cricket/fraser-berserk-renegades-star-shatters-bbl-s-record-for-fastest-century-20261222-p61ocq.html) (The Age)
-- [Renegades star shatters BBL’s record for fastest century](https://www.brisbanetimes.com.au/sport/cricket/fraser-berserk-renegades-star-shatters-bbl-s-record-for-fastest-century-20261222-p61ocq.html) (Brisbane Times)
 - [Hurricanes scorched by Perth](https://www.hobarthurricanes.com.au/news/4626514/hurricanes-scorched-by-perth) (Hobart Hurricanes)
