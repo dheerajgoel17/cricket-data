@@ -15,6 +15,17 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Sidebar, top bar, date row and empty states
+
+- **Path:** `site/src/components/layout/{AppSidebar,Shell,Header,IosTabBar,GlobalSearch}.tsx`, `site/src/components/app/{date-strip,hot-props,fixture-card,viz,skeletons,empty-state,hot-home}.tsx`, `mobile/src/ui/charts.tsx`, `site/src/components/layout/nav.ts`, `site/src/lib/header-slot.tsx`, `docs/SITE.md`
+- **Change:** the sidebar moves to its own file: taller rows, the phone dock's icons (filled and green on the current section, one icon set for both), a clear highlight, no "Play" label, and a Matches list below. The top bar has one desktop layout on every page: the logo in the sidebar's column, the section name at the content edge, a compact search and a Sign in button on the right, framed by hairlines. Match pages no longer lose the search and account or change the bar's colour. Signed out, the bar has Sign in and Sign up; both open the one sign-in window.
+- **Phone header:** `TabTitle` sits on the bar's own row, beside search and account, instead of on a second row under an empty bar.
+- **Date row (`DateStrip`):** from `lg` it is the segmented track of the other tabs, weekday and date on one line, as wide as its days. Phones keep the seven-day row.
+- **Props rows:** the match chips and the prop chips start on the same edge as the days and the table (`StickyFilterBand` already bleeds, so a row inside it must not bleed again). `MatchChip` crests sit side by side, so initials are never covered.
+- **`DismissalMix`:** the ring names every colour beside it with its count and share (web), and its count (app); no two kinds share a green.
+- **`EmptyState` (web):** centred, no box: a ghost of what belongs there (`art`: rows, match, chart, search) replaces `icon`, then a title, one line and one button that leads somewhere (See pre-match, the next day with lines, Clear filters). `compact` is the words alone in a dashed slot. The app's keeps its icon look for now.
+- **Callers:** every page from `lg`. Re-check Home, a match, a player and a team at 1024 and 1440, open and collapsed; Player props, Fancy, Tips and Leagues at 375.
+
 ### 2026-12-23 — Sponsor side column on desktop inside pages
 
 - **Path:** `site/src/components/app/sponsor-banner.tsx`, `site/src/lib/sponsor.ts`, `site/src/components/layout/Shell.tsx`, `site/src/components/app/{page,hot-props}.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`

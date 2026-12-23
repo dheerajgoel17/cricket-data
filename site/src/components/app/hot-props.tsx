@@ -4,7 +4,7 @@ import { FilterButton } from "@/components/app/chip";
 import { ScrollRow } from "@/components/app/scroll-row";
 import { useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { ChartBarIcon, ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
@@ -638,18 +638,18 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
   const calm = useReducedMotion();
   const priced = useMemo(() => (data || []).filter((r) => (teams ? onThis(r) : true)), [data, teams, start]);
-  if (!isLoading && !scoring && !priced.length && !otherDay && !quoted.length) return onFixture ? <EmptyState icon={<ChartBarIcon />} title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
+  if (!isLoading && !scoring && !priced.length && !otherDay && !quoted.length) return onFixture ? <EmptyState title="No player lines right now" body="No book is offering a player line for this match at the moment." /> : null;
   const waiting = !ordered.length && (isLoading || scoring); // rows are still coming in and none of those so far is in this window: not "no rows" yet
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   const filterBtn = <FilterButton count={active.length} onClick={() => setFiltersOpen(true)} />;
   const chipsRow = (
-    <div className="-mx-gutter flex min-w-0 items-center gap-snug px-gutter py-tight">
+    <div className={cn("flex min-w-0 items-center gap-snug px-gutter py-tight", !urlState && "-mx-gutter")}>
       <PillGroup chips layoutId="hot-stat" label="Prop type" resetValue={teams ? "all" : undefined} value={stat} onChange={(v) => update({ stat: v })} items={tabs} className="min-w-0 flex-1" />
       {!showPhase ? filterBtn : null}
     </div>
   );
   const activeRow = active.length > 0 ? (
-    <ScrollRow className="-mx-gutter flex items-center gap-snug px-gutter pb-tight" aria-label="Active filters">
+    <ScrollRow className={cn("flex items-center gap-snug px-gutter pb-tight", !urlState && "-mx-gutter")} aria-label="Active filters">
       {active.map((f) => <ActiveChip key={f.key} label={f.label} value={f.value} onRemove={() => update(clearFilter(sc, f.key))} />)}
       <button type="button" onClick={() => update({ ...DEFAULTS, stat: sc.stat })} className="h-control shrink-0 px-snug text-callout font-label text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Clear all</button>
     </ScrollRow>
@@ -666,7 +666,7 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
           label="Matches"
           value={pick}
           onChange={(v) => update({ match: v })}
-          className="w-auto max-w-full px-gutter"
+          className="-mx-gutter w-auto max-w-none px-gutter pt-tight"
           itemClassName="h-auto min-h-control whitespace-normal px-snug py-tight"
           items={[["all", "All"], ...matchChips.map((f) => [f.id, <MatchChip key={f.id} f={f} />] as [string, ReactNode])]}
         />
@@ -702,10 +702,10 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
         {waiting ? <RowsSkeleton /> : !rows.length ? (
           <div className="px-inset py-stack">
             <EmptyState
-              icon={<ChartBarIcon />}
               title={phase ? EMPTY_PHASE[phase].title : linePhase === "inplay" ? "No in-play lines" : active.length ? "No props match these filters" : "No rows in this window"}
-              body={phase ? EMPTY_PHASE[phase].body : linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : active.length ? "Clear a filter to see the rest of the day's lines." : "Open Filters to widen the day, match or sample window."}
-              action={active.length ? <button type="button" className="text-callout font-label text-primary underline-offset-2 hover:underline" onClick={() => update({ ...DEFAULTS, stat: sc.stat })}>Clear filters</button> : undefined}
+              body={phase ? EMPTY_PHASE[phase].body : linePhase === "inplay" ? "Live prices show here as the books list them." : active.length ? "Clear a filter to see the rest of the day's lines." : "Open Filters to widen the day, match or sample window."}
+              action={active.length ? <Button variant="secondary" className="h-control rounded-full px-inset text-callout" onClick={() => update({ ...DEFAULTS, stat: sc.stat })}>Clear filters</Button>
+                : linePhase === "inplay" && showPhase ? <Button variant="secondary" className="h-control rounded-full px-inset text-callout" onClick={() => setLinePhase("pre")}>See pre-match</Button> : undefined}
             />
           </div>
         ) : (

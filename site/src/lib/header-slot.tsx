@@ -27,17 +27,16 @@ export function HeaderActions({ children }: { children: ReactNode }) {
 }
 
 /**
- * Tab page title in the shell bar (app `AppHeader title=` twin). Phone swaps out the brand; from `lg` the brand stays and the title sits beside it.
+ * Tab page title in the shell bar, on the row of search and account, where Home has the wordmark: never a second row under an empty bar. From `lg` the bar names the section itself (`sectionTitle`), on every page.
  * Use on every tab except Fixtures / Home (those keep the wordmark). Search + account stay via Header for top-level owned bars.
  */
 export function TabTitle({ children }: { children: ReactNode }) {
-  const past = useScrolled(44);
   return (
     <>
       <HeaderActions>
-        <p aria-hidden className={`min-w-0 flex-1 truncate text-title font-emphasis tracking-tight transition-opacity duration-200 lg:opacity-100 ${past ? "opacity-100" : "opacity-0"}`}>{children}</p>
+        <p aria-hidden className="min-w-0 flex-1 truncate text-display font-emphasis leading-tight tracking-tight lg:hidden">{children}</p>
       </HeaderActions>
-      <h1 className="large-title lg:sr-only">{children}</h1>
+      <h1 className="sr-only">{children}</h1>
     </>
   );
 }

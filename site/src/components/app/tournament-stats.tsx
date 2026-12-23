@@ -3,7 +3,7 @@ import { isMultiDay } from "@cricket/engine/util.js";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ChartBarIcon, ChevronDownIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
 import { editionRows, editionSummary, editionsOf, boards as tournamentBoards, trendSeries, TREND_METRICS } from "@cricket/engine/tournament.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { useData } from "@/lib/data";
@@ -83,7 +83,7 @@ export function TournamentStats({ eventIdx, season, onSeason }: { eventIdx: numb
           <button type="button" onClick={() => rows.refetch()} className="h-control shrink-0 rounded-[var(--chip-radius)] bg-foreground px-snug text-callout font-label text-background active:opacity-70">Try again</button>
         </div>
       ) : !result ? <Loading done={read[0]} total={read[1]} />
-        : !result.groups.some((g: any) => g.boards.length) ? <EmptyState icon={<ChartBarIcon />} title="No player records yet" body="This season has no counted matches in the data yet." />
+        : !result.groups.some((g: any) => g.boards.length) ? <EmptyState title="No player records yet" body="This season has no counted matches in the data yet." />
         : <Lists ed={ed} result={result} />}
       {trend.length > 1 && <Trends points={trend} current={ed.key} onPick={onSeason} />}
     </div>
