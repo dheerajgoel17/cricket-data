@@ -376,9 +376,9 @@ test("in-play: dispatched when nothing ran this minute, left alone while its las
   assert.equal(gh.posts().length, 2);
 });
 
-test("the default Worker schedules the eight product jobs, but never compares score feed speed", async () => {
+test("the default Worker schedules the nine product jobs, but never compares score feed speed", async () => {
   const gh = fakeGithub(), res = await createScheduler({ fetchImpl: gh.fetchImpl }).tick(env, T);
-  assert.deepEqual(res.counts, { dispatched: 8, skipped: 0, failed: 0 });
+  assert.deepEqual(res.counts, { dispatched: 9, skipped: 0, failed: 0 });
   assert.ok(!gh.calls.some((c) => c.file === "score-log.yml"));
   assert.ok(gh.posts().some((c) => c.file === "inplay.yml"));
   assert.ok(gh.posts().some((c) => c.file === "tips-poll.yml"));
