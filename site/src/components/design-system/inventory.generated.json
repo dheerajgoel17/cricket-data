@@ -2917,8 +2917,18 @@
       "SponsorTowerCard"
     ],
     "dependencies": [
+      "site/src/components/app/sponsor-market.tsx",
       "site/src/components/app/tiprun-logo.tsx"
     ]
+  },
+  {
+    "path": "site/src/components/app/sponsor-market.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "SponsorMarket"
+    ],
+    "dependencies": []
   },
   {
     "path": "site/src/components/app/squad.tsx",

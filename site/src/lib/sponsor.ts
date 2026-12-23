@@ -22,3 +22,6 @@ export const stripPath = (pathname: string): boolean => /^\/(?:(?:props|fancy|ti
 
 /** Desktop inside pages with the side column. Home has its own card; legal, account and admin pages have none. */
 export const railPath = (pathname: string): boolean => /^\/(?:(?:props|fancy|tips|leagues)\/?|(?:fixture|player|team|league|venue)\/.+)$/.test(pathname);
+
+/** The smaller cards are the sponsor's orange on Home, Fancy, Tips and team pages, and near-black elsewhere (tables of green and red numbers sit beside them there). The phone strip and the side column are always near-black. */
+export const orangeAt = (pathname: string) => /^\/$|^\/(fancy|tips|team)\b/.test(pathname);
