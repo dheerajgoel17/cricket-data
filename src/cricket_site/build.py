@@ -54,9 +54,9 @@ from .parse import (
 )
 from .sides import (
     SAME_SIDE,
+    base_sides,
     find_scheduled,
     match_gender,
-    nz_sides,
     one_day,
     one_team,
     same_pair,
@@ -1219,6 +1219,7 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
     out = []
     archived_starts: list[tuple[frozenset[str], int, int, str, dict]] = []
     richness: dict[int, int] = {}  # id(row) -> lines held by the archive file its page opens
+    first_file: dict[int, str] = {}  # id(row) -> the file the row was made from
     for f in sorted((vb_dir.parent / "archive").glob("*/*.json")):
         if f.stem in withdrawn:
             continue
@@ -1280,12 +1281,13 @@ def _unscheduled_priced(vb_dir: Path | None, rows: list[dict], now: datetime | N
             row["url"] = fx["url"]
         if not fx:
             row["archive_id"], richness[id(row)] = f.stem, held_lines
+            first_file[id(row)] = f.stem
         archived_starts.append((public_pair, public_min, window, gender, row))
         out.append(row)
     for row in out:
         # Base names for a book's nicknames, so the sides have a team and a logo. The page is then found by the archive file's id, which the new names need not spell.
-        names = nz_sides(row["a"], row["b"]) if row["fmt"] == "T20" else (row["a"], row["b"])
-        if names == (row["a"], row["b"]):
+        names = base_sides(row["a"], row["b"], row["fmt"])
+        if names == (row["a"], row["b"]) and row.get("archive_id") == first_file.get(id(row)):
             row.pop("archive_id", None)
         else:
             row["a"], row["b"] = names

@@ -36,7 +36,9 @@ SAME_SIDE = {"aucklandaces": "auckland", "canterburykings": "canterbury", "welli
              "tasmaniantigers": "tasmania", "newsouthwalesblues": "newsouthwales", "queenslandbulls": "queensland",
              "northwest": "northwestdragons", "northwestcricket": "northwestdragons", "peshawarwhites": "peshawarregionwhites", "peshawarblues": "peshawarregionblues", "sialkotblues": "sialkotregionblues", "pdc": "puducherry", "pondicherry": "puducherry", "sascorpions": "southaustralia", "southaustraliascorpions": "southaustralia", "africa": "southafrica", "limpopo": "limpopoimpalas",
              "centraldistrictsstags": "centralstags", "northerndistrictsknights": "northernbrave", "centralhinds": "centralstags", "aucklandhearts": "auckland",
-             "otagosparks": "otago", "wellingtonblaze": "wellington", "canterburymagicians": "canterbury"}
+             "otagosparks": "otago", "wellingtonblaze": "wellington", "canterburymagicians": "canterbury",
+             "peyperknights": "knights", "vkbknights": "knights", "bolandpaarlrocks": "rocks", "dpworldlions": "lions", "fidelitytitans": "titans",
+             "hollywoodbetsdolphins": "dolphins", "warriorseasterncape": "warriors"}
 
 _YOUTH_COMP = re.compile(r"\b(?:u|under)[\s-]?(1[2-9]|2[0-3])s?\b", re.I)
 
@@ -60,10 +62,18 @@ _NZ_SIDES = {"auckland": "Auckland", "wellington": "Wellington", "otago": "Otago
              "centralstags": "Central Stags", "northernbrave": "Northern Brave"}
 
 
-def nz_sides(a: str, b: str) -> tuple[str, str]:
-    """A New Zealand domestic pairing under the Base team names, whichever nickname a book used; any other pairing is returned as it is."""
-    na, nb = _NZ_SIDES.get(side_key(a)), _NZ_SIDES.get(side_key(b))
-    return (na, nb) if na and nb else (a, b)
+# South Africa's provincial sides, the same way.
+_SA_SIDES = {"knights": "Knights", "titans": "Titans", "lions": "Lions", "warriors": "Warriors", "dolphins": "Dolphins", "rocks": "Boland",
+             "westernprovince": "Western Province", "northwestdragons": "North West Dragons"}
+
+
+def base_sides(a: str, b: str, fmt: str) -> tuple[str, str]:
+    """A New Zealand (T20) or South African (any format) domestic pairing under the Base team names, whichever nickname a book used; any other pairing is returned as it is."""
+    for names in (_NZ_SIDES, _SA_SIDES) if fmt == "T20" else (_SA_SIDES,):
+        na, nb = names.get(side_key(a)), names.get(side_key(b))
+        if na and nb:
+            return na, nb
+    return a, b
 
 
 def match_gender(a: str | None, b: str | None, competition: str | None = None, hint: str | None = None) -> str:

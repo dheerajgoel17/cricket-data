@@ -13,3 +13,10 @@ test("a New Zealand double header keeps the men's and women's lines apart", () =
   assert.ok(!sameFixture(women, m));
   assert.ok(!sameFixture(men, w));
 });
+
+test("a book's South African nickname prices the Base-named fixture", () => {
+  const start = "2026-12-27T08:00:00Z";
+  for (const [a, b, match] of [["Knights", "Titans", "VKB Knights vs Titans"], ["Knights", "Titans", "Peyper Knights vs Titans"], ["Boland", "Western Province", "Boland Paarl Rocks vs Western Province"], ["North West Dragons", "Dolphins", "North West vs Hollywoodbets Dolphins"]]) {
+    assert.ok(sameFixture({ match, start_utc: start, fmt: "Test" }, { a, b, fmt: "Test", gender: "male", start }), match);
+  }
+});
