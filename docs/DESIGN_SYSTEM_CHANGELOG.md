@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Team and ground pages, one layout
+
+- **Path:** `site/src/pages/Team.tsx` (was the team half of `Markets.tsx`), `components/app/fixture-ground.tsx`, new `components/app/insight-cards.tsx`, `match-markets.tsx`, `ground-mark.tsx`.
+- **Change:** both pages are a coloured hero, section tabs, one format row, then cards that each answer one question. `InsightCard` (title, one figure, the picture behind it) holds `RateRows` (separate rates), `SplitBar` (two shares of a whole), `RangeRow` (usual range and average), `PhaseBars`, `RankRows` (ranking with a bar against the leader) and `FactRows`. `MatchMarkets` is the market explorer both pages share, in place of the team page's raw tables; past 40 matches its bars show the last 40. `GroundMark` is our own drawing of a ground, `GROUND_ACCENT` its turf colour. `Squad` rows end with runs or wickets. `GroundPhaseHeat` is gone (`PhaseBars` over the same `groundPhaseHeat` rows).
+- **Callers:** `/team/:id`, `/venue/:id`, `/fixture/:id/ground`, and the Ground tab of a match (same cards, no hero or tabs).
+
 ### 2026-12-23 — No link or filter button alone on a row
 
 - **Change:** a page's one extra link or its `FilterButton` sits at the right end of the pill row, never on a row of its own. New `RowEndLink` (`components/app/chip.tsx`): a link with `FilterButton`'s look and place. Tips ("Reports", was a green text link above the pills) and Leagues ("See all", was a loose link above them) use it. Match Fancy's filter joins the team chips when there is no line-phase control, Toss's sits in the header of "Tosses by team", and a team's or ground's Markets filter in the format row or the section header.

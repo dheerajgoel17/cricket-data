@@ -64,7 +64,7 @@ function shapeToken(shape: SkeletonShape): string {
 
 describe("one skeleton per page, whatever layer is loading", () => {
   it.each([
-    ["/", "home"], ["/player/1132", "player"], ["/fixture/2026-12-09-a-v-b/fancy", "match"], ["/team/22", "list"], ["/teams", "list"],
+    ["/", "home"], ["/player/1132", "player"], ["/fixture/2026-12-09-a-v-b/fancy", "match"], ["/team/22", "ground"], ["/teams", "list"],
     ["/venue/7", "ground"], ["/leagues", "league"], ["/league/3", "league"], ["/props", "rows"], ["/fancy", "rows"], ["/tips/", "rows"], ["", "home"],
   ])("%s loads as %s", (path, shape) => { expect(routeShape(path)).toBe(shape); });
 

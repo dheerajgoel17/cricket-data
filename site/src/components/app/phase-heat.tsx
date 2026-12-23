@@ -3,29 +3,10 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { FORMATS } from "@cricket/engine/util.js";
 import { squadPlayers } from "@cricket/engine/squad.js";
-import { groundPhaseHeat, phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
+import { phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
 import { heatGridRows } from "@/lib/heat";
 import { HeatGrid } from "./heat-grid";
 import { Section } from "./page";
-import { useMatchColumns } from "@/hooks/useMatchColumns";
-
-function emptyCaption(rows: { values: (number | null)[] }[]) {
-  return rows.every((r) => r.values.every((v) => v == null))
-    ? "No over tape in this sample — not shown as zero."
-    : undefined;
-}
-
-/** Venue 1st/2nd phase averages, plus this match when the history row is in. */
-export function GroundPhaseHeat({ store, ms, fmt, fx }: { store: any; ms: number[]; fmt: string; fx?: any }) {
-  const ready = useMatchColumns(["ov"]);
-  const model = useMemo(() => (ready ? groundPhaseHeat(store, ms, fmt, fx) : null), [store, ms, fmt, fx, ready]);
-  if (!ready || !model) return null;
-  return (
-    <Section title="Phase runs" aside={<span className="text-footnote tabular-nums text-muted-foreground">PP · middle · death</span>}>
-      <HeatGrid title="Phase runs" cols={model.cols} rows={heatGridRows(model.rows)} caption={emptyCaption(model.rows)} />
-    </Section>
-  );
-}
 
 /** Last-N batting innings × phase for one player. Hidden when the shard has no `ph`. */
 export function PlayerPhaseHeat({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {

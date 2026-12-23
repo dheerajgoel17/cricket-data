@@ -21,7 +21,9 @@ import { LeagueBadge, PlayerFace, TeamBadge, TeamFlag } from "@/components/app/b
 import { BroadcasterBadge } from "@/components/app/broadcaster-badge";
 import { FormChips } from "@/components/app/recent-form";
 import { BookTable } from "@/components/app/book-table";
-import { ActiveChip, Chip } from "@/components/app/chip";
+import { ActiveChip, Chip, RowEndLink } from "@/components/app/chip";
+import { GroundMark } from "@/components/app/ground-mark";
+import { InsightCard, RangeRow, RateRows, SplitBar } from "@/components/app/insight-cards";
 import { EmptyState } from "@/components/app/empty-state";
 import { FancyFilters } from "@/components/app/fancy-filters";
 import { Field, LiveForm, NativeSelect } from "@/components/app/forms";
@@ -454,6 +456,16 @@ export function DesignSystemPage() {
         <div className="grid grid-cols-2 gap-snug sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {colors.map(([name, value]) => <Swatch key={name} name={name} value={String(value)} />)}
         </div>
+        <PreviewFrame title="InsightCard" description="Team and ground pages: one question a card. SplitBar for two shares of a whole, RateRows for separate rates, RangeRow for a usual range with its average.">
+          <div className="grid w-full gap-stack sm:grid-cols-3">
+            <InsightCard title="Who wins here" aside="Example"><SplitBar a={{ label: "Batting first", pct: 46 }} b={{ label: "Chasing", pct: 54 }} /></InsightCard>
+            <InsightCard title="Won batting first or chasing" aside="Example"><RateRows rows={[{ label: "Batting first", pct: 43, sub: "3 of 7" }, { label: "Chasing", pct: 77, sub: "10 of 13" }]} /></InsightCard>
+            <InsightCard title="Runs an innings" aside="Example"><RangeRow label="1st innings" low={110} high={184} avg={150} max={200} /></InsightCard>
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="GroundMark · RowEndLink" description="Our own ground picture (the ground page's crest); and the one extra link of a page, at the end of its pill row.">
+          <div className="flex items-center gap-stack"><GroundMark /><RowEndLink to="/competitions" label="All competitions">See all</RowEndLink></div>
+        </PreviewFrame>
         <PreviewFrame title="HeroWash" description="Hero-bound wash in document flow (app EntityHeroWash twin). Scrolls away with identity — not a fixed screen wash. Player / team heroes only. Sticky app chrome: BlurBar merge clear at rest, useChromeScrim solid elevated after scroll (fixture + player). Unknown sides soft-brand." source="components/app/hero-wash.tsx · engine/entity-accents.js · mobile ui/blur-bar.tsx" canvasClassName="items-stretch bg-background p-0">
           <div className="grid w-full gap-stack sm:grid-cols-2">
             <HeroWash accent={sideAccent("India")} className="overflow-hidden rounded-[var(--card-radius)] border border-hairline">
