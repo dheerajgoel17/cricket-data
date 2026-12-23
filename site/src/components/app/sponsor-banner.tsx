@@ -60,7 +60,7 @@ const Terms = () => <a href={SPONSOR.terms} target="_blank" rel="noopener norefe
 /** The static banner, in the sponsor's own look, always labelled as an ad with its age limit and the offer's real terms. */
 export function SponsorCard({ slot, className }: { slot: string; className?: string }) {
   return (
-    <aside ref={useAdView(slot)} aria-label="Advertisement" className={cn("sponsor-tiprun flex flex-col gap-snug p-inset", className)}>
+    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className={cn("tiprun-panel flex flex-col gap-snug p-inset", className)}>
       <div className="flex items-center justify-between gap-snug">
         <Brand />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
@@ -80,7 +80,7 @@ export function SponsorCard({ slot, className }: { slot: string; className?: str
 /** Animated, the size of a match card: the second card in Home's match rail. The whole card is the link. */
 export function SponsorMatchCard({ slot }: { slot: string }) {
   return (
-    <aside ref={useAdView(slot)} aria-label="Advertisement" className="sponsor-tiprun relative flex h-full flex-col gap-snug p-inset">
+    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel relative flex h-full flex-col gap-snug p-inset">
       <div className="flex items-center justify-between gap-snug">
         <Brand move />
         <span className="sp-muted shrink-0 text-caption">Sponsored · 18+</span>
@@ -98,7 +98,7 @@ export function SponsorMatchCard({ slot }: { slot: string }) {
 /** Animated, one slim row: edge to edge, no border. */
 export function SponsorStripBar({ slot, onClose }: { slot: string; onClose?: () => void }) {
   return (
-    <aside ref={useAdView(slot)} aria-label="Advertisement" className="sponsor-tiprun sp-bar relative flex w-full items-center gap-snug">
+    <aside ref={useAdView(slot)} aria-label="Sponsored by TipRun" className="tiprun-panel sp-bar relative flex w-full items-center gap-snug">
       <Mark move />
       <span className="flex min-w-0 flex-1 flex-col py-tight">
         <Frames className="truncate text-callout leading-tight" />
@@ -137,5 +137,5 @@ export function SponsorStrip() {
   }, [on]);
   if (!on) return null;
   const close = () => { setClosed(true); try { sessionStorage.setItem(CLOSED, "1"); } catch { /* storage blocked: closed until the next load */ } };
-  return <div ref={box} className="sponsor-strip lg:hidden"><SponsorStripBar slot="phone_strip" onClose={close} /></div>;
+  return <div ref={box} className="phone-strip lg:hidden"><SponsorStripBar slot="phone_strip" onClose={close} /></div>;
 }

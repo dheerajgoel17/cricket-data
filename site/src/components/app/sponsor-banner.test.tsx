@@ -31,7 +31,7 @@ test("the banner is labelled, states the real offer and carries the referral lin
   const link = await screen.findByRole("link", { name: "Get started" });
   expect(link).toHaveAttribute("href", "https://app.tiprun.fun?ref=dc3d08c5f47a");
   expect(link.getAttribute("rel")).toContain("sponsored");
-  const ad = screen.getByRole("complementary", { name: "Advertisement" });
+  const ad = screen.getByRole("complementary", { name: "Sponsored by TipRun" });
   expect(ad).toHaveTextContent("Sponsored · 18+");
   expect(ad).toHaveTextContent("$5 at sign-up, $5 after your first trade");
   expect(ad).toHaveTextContent("you can lose what you put in");
@@ -56,7 +56,7 @@ test("the phone strip states the whole offer to a screen reader and stays closed
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country: "IN" }) }));
   const strip = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><SponsorStrip /></MemoryRouter></QueryClientProvider>);
   const first = strip();
-  const ad = await screen.findByRole("complementary", { name: "Advertisement" });
+  const ad = await screen.findByRole("complementary", { name: "Sponsored by TipRun" });
   expect(ad).toHaveTextContent("$5 at sign-up, $5 after your first trade");
   expect(ad).toHaveTextContent("Sponsored · 18+");
   fireEvent.click(screen.getByRole("button", { name: "Close ad" }));
