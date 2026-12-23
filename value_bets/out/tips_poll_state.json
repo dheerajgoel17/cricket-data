@@ -1,4 +1,25 @@
 {
+  "held": [
+    {
+      "caption": "All the easy winners are somehow going down in the end with the variance. Will post 100 picks and see, everything will be quality. Apologies if any collapse comes\n\nSA W 10 Over Runs #Pick1 58 Yes \u2705\ufe0f Available at https://FairWin247.pro #SAWvINDW",
+      "entry": true,
+      "first_held_at": "2026-12-23T05:15:04.611122+00:00",
+      "id": "x:2135604221772738791",
+      "kwargs": {
+        "parent_id": "",
+        "posted_at": "2026-12-23T05:11:38Z",
+        "source": "twitter",
+        "url": "https://x.com/TradeCric/status/2135604221772738791"
+      },
+      "last_try_at": "2026-12-23T05:15:04.611122+00:00",
+      "public": false,
+      "sealed": "uMMqY6wd3ixh7fCjYCqVWhWq0A252bmcGZGRfRITFqKRC6/xcAWs8FNysY4m4kQBxPy5D4WljxY1ZIzZXrWkGnnRZ+LrYsW+oLdJg4YF/oE186QEq9yFoSxq84Htic7/w6W/I4drW00uPWBcQNt8gZ9p+UL3V2DxTvyIOz11lF8YJa/FeDz+e76PC7H6cf+AEMKRs0GLrBK8EvXKr3aYQ91yP0EkrfPPjwXS4mtXkNgUOBmDprUlvSa519ntVw8h53F75dKpZm4/rHazwjmUHAqJwIUW5FtWjz+tIVfx5k/Aj2wuvDAjNJxvyS/Ynfh7R0mhwVkRsCO6ZRIrry2K4KqvOUhyLiz40f9chdgBYGFo7GuDr2kKu8D7kQaDW+6RscUz20sWQ+CZFcw1XeX2ojw1Uf3cmzaWado=",
+      "thread": "Quoted post: SA W 10 Over Runs #Pick1 58 Yes \u2705\ufe0f Available at https://FairWin247.pro #SAWvINDW",
+      "tipster_key": "tc_edge",
+      "tries": 1,
+      "why": "rules read entry, the models read chatter"
+    }
+  ],
   "held_dropped": [
     {
       "entry": false,
@@ -242,7 +263,7 @@
   "tg": {
     "-1002046338074": 4337,
     "-1003486087344": 1250,
-    "-1004459104170": 717,
+    "-1004459104170": 719,
     "Rockingbets0105": 2845,
     "ValueBets_28": 4182,
     "match_adda_plays": 261
@@ -250,7 +271,7 @@
   "x": {
     "CricketRahul7": 2135356896433615303,
     "Cricket___07": 2134250224050995230,
-    "TradeCric": 2135397093464519009,
+    "TradeCric": 2135604221772738791,
     "iamenaam": 2135331259585011863,
     "kad75263": 2135288403294138553
   }
