@@ -1,7 +1,7 @@
 ---
 slug: "melbourne-renegades-vs-hobart-hurricanes-t20-preview-2026-12-24"
-title: "Melbourne Renegades v Hobart Hurricanes: BBL|16 preview"
-excerpt: "Both sides carry poor recent form into the Christmas Eve clash at Junction Oval, with the Renegades buoyed by Jake Fraser-McGurk's record hundred and the Hurricanes still seeking a first win."
+title: "Melbourne Renegades v Hobart Hurricanes, BBL 2026-27: match preview"
+excerpt: "Both sides arrive at Junction Oval on Christmas Eve with one win from five, and the Hurricanes hold a clear edge in recent meetings."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,39 +10,31 @@ coverText: ["Melbourne Renegades","Hobart Hurricanes","T20"]
 coverAlt: "Melbourne Renegades v Hobart Hurricanes T20 match preview"
 featured: false
 tags: ["match preview","Melbourne Renegades","Hobart Hurricanes","BBL 2026-27"]
-keyPoints: ["The Hurricanes have named an unchanged squad and are without captain Nathan Ellis, with Ben McDermott leading.","The Renegades are without Chris Lynn (shoulder) and have added Mustafizur Rahman.","Hobart have won 6 of the last 8 meetings between the sides."]
+keyPoints: ["Both teams have won one of their last five matches.","Hobart Hurricanes have won 6 of the last 8 meetings with the Renegades.","Hobart are unchanged and still without captain Nathan Ellis."]
 previewFixture: "2026-12-24-melbourne-renegades-v-hobart-hurricanes"
-previewInputs: "19275nw"
-previewUpdated: "2026-12-23T07:20Z"
+previewInputs: "12n3cm"
+previewUpdated: "2026-12-23T08:53Z"
 ---
 
 ## Match overview
 
-The Melbourne Renegades host the Hobart Hurricanes at Junction Oval on Christmas Eve, with the first ball at 7:15pm AEDT and the bat flip at 6:30pm AEDT, according to cricket.com.au.
+Melbourne Renegades host Hobart Hurricanes at Junction Oval on 24 December, with the first ball at 7:15pm AEDT and the bat flip at 6:30pm AEDT, according to cricket.com.au.
 
-The Hurricanes, by contrast, were bowled out for 130 in a six-wicket defeat to Perth.
+cricket.com.au reports that Mustafizur Rahman has joined the Renegades and is in line for his BBL debut, while Chris Lynn was withdrawn after a shoulder injury in the warm-up.
 
 *From: cricket.com.au, Hobart Hurricanes.*
 
 ## Form and head-to-head
 
-The figures show the Renegades with one win and four losses from their last five, including a win over the Sydney Sixers on 22 December. The Hurricanes also have one win and four losses in their last five, their sole victory coming against the Melbourne Stars on 21 January.
+The figures show both teams with one win and four losses from their last five matches. The Renegades lost four in a row before beating the Sydney Sixers on 22 December; the Hurricanes beat the Melbourne Stars on 21 January but have since lost to the Sydney Sixers, Brisbane Heat and Perth Scorchers.
 
-In the last 8 meetings in this format, the Hurricanes hold a 6-2 advantage over the Renegades.
-
-## Expected XIs
-
-cricket.com.au reports that the Renegades have added Mustafizur Rahman, who is in line for his BBL debut, while Chris Lynn is out with a shoulder injury. Will Sutherland is listed as captain.
-
-The club says Ellis is aiming to return at the Hurricanes' next home match on 29 December.
-
-*From: cricket.com.au, Hobart Hurricanes.*
+In the last 8 meetings in this format, the Hurricanes have won 6 and the Renegades 2.
 
 ## Key players
 
-cricket.com.au highlights Jake Fraser-McGurk's record-breaking 136 off 50 balls against the Sixers, and notes that Josh Brown has made a three-ball duck and a golden duck in his opening two innings. The preview also points to Adam Zampa, who has not taken a wicket in the Hurricanes' opening two matches, and to Nikhil Chaudhary's starts of 24 and 18.
+cricket.com.au singles out Jake Fraser-McGurk, whose 136 off 50 balls against the Sixers included the fastest BBL century, and notes that Josh Brown has two ducks to start the tournament.
 
-The Hurricanes' club report says Marcus Bean and Billy Stanlake will lead the attack, while Shai Hope top-scored with 27 in the loss to Perth.
+The Hurricanes' own report of the Perth loss notes Shai Hope top-scored with 27 from 23 balls and that Billy Stanlake took 2-46.
 
 *From: cricket.com.au, Hobart Hurricanes.*
 
