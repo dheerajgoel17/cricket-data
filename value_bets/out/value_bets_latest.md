@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-24 02:01 IST
+# Cricket value bets - 2026-12-24 03:01 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 38 prices
 - **smarkets**: ok, 481 prices
-- **feedk**: error - HTTPError: HTTP Error 410: Gone
+- **feedk**: ok, 340 prices, 6 events
 - **feedf**: ok, 150 prices, 2 events
 - **feedl**: ok, 1232 prices, 36 events
-- **feedg**: ok, 48 prices, 4 events
+- **feedg**: ok, 80 prices, 5 events
 - **feedh**: ok, 3892 prices, 88 events
 - **feede**: ok, 1166 prices, 32 events
 - **feedj**: ok, 842 prices, 14 events
-- **feedi**: ok, 2516 prices, 30 events
+- **feedi**: ok, 2489 prices, 30 events
 
-Matches starting in next 168h: **48**, markets priced: **611**, value bets: **7** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **48**, markets priced: **611**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,4 +37,4 @@ Matches starting in next 168h: **48**, markets priced: **611**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Amucc (male), Central Districts Stags (male), Citizens Bank (male), Karwan Cricket Club (male), Melbourne Pirates (male), Victorian Royals (male), Walton (male)
 
-Runtime 184.4s. Snapshot: `odds_20261223T203105Z.jsonl.gz`
+Runtime 323.8s. Snapshot: `odds_20261223T213106Z.jsonl.gz`
