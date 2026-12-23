@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — SponsorBanner
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx`, `sponsor-banner.css`, `site/src/lib/sponsor.ts`, `site/src/lib/useCountry.ts` (`useGeo`), `site/src/components/app/fixture-card.tsx` (`FixtureRail` `second`), `site/src/components/layout/Shell.tsx`, `site/src/pages/DesignSystem.tsx`
+- **Change:** a labelled direct sponsor as a static banner, an animated match-size card and an animated phone strip, in the sponsor's own colours and typefaces, scoped to its CSS file. Hidden, with no layout, where the sponsor does not accept sign-ups or the place is unknown.
+- **Callers:** Home rail (card), phone strip on the tabs, match and player pages, static banner on `/props`, `/fancy` and the fixture Fancy tab from `lg`. Re-check at 390 and 1280.
+
 ### 2026-12-21 — Fuller graded report articles
 
 - **Path:** `site/packages/engine/tip-report.js`, `site/src/pages/TipsterReport.tsx`, `site/src/lib/tip-report-feed.ts`, `docs/JOURNAL.md`, `docs/DESIGN_SYSTEM.md`
