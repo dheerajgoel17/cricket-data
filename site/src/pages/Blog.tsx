@@ -1,3 +1,4 @@
+import { SponsorStory } from "@/components/app/sponsor-banner";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -86,6 +87,7 @@ function IndexPage() {
           {posts.filter((p) => p.slug !== lead.slug).map((p) => <StoryTeaser key={p.slug} title={p.title} category={p.category} age={blogAgo(p.date)} excerpt={p.excerpt} byline={`By ${p.author} · ${p.readingMinutes} min read`} cover={p.cover} href={storyHref(p.slug)} />)}
         </div></Card>
       </section> : null}
+      <SponsorStory slot="blog_index" />
       <section aria-labelledby="journal-reports-heading" className="journal-feature">
         <BlogSectionHeading id="journal-reports-heading" title="Tipster reports" detail="Updated with results" />
         <div className="journal-report-grid"><CurrentReportCard kind="week" /><CurrentReportCard kind="month" /></div>

@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-23 19:00 IST
+# Cricket value bets - 2026-12-23 20:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 16 prices
-- **smarkets**: ok, 455 prices
+- **moviodds_bet365**: ok, 26 prices
+- **smarkets**: ok, 489 prices
 - **feedg**: ok, 16 prices, 2 events
 - **feedk**: ok, 308 prices, 5 events
 - **feedf**: ok, 150 prices, 2 events
-- **feedl**: ok, 1146 prices, 32 events
+- **feedl**: ok, 1228 prices, 36 events
+- **feedh**: ok, 2904 prices, 63 events
 - **feedj**: ok, 621 prices, 9 events
-- **feedh**: ok, 2595 prices, 60 events
-- **feede**: ok, 1166 prices, 29 events
-- **feedi**: ok, 3263 prices, 37 events
+- **feede**: ok, 1166 prices, 32 events
+- **feedi**: ok, 3733 prices, 42 events
 
-Matches starting in next 168h: **43**, markets priced: **535**, value bets: **5** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **51**, markets priced: **588**, value bets: **5** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -33,4 +33,4 @@ Matches starting in next 168h: **43**, markets priced: **535**, value bets: **5*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Acme (male), Amucc (male), Central (male), Central Districts Stags (male), Central Hinds (W) (female), GHK Properties (male), Karwan Cricket Club (male), Melbourne Pirates (male), Northern Districts Knights (male), Seven Rings Cement (male), Victorian Royals (male), Walton (male), Z Sports (male)
 
-Runtime 177.1s. Snapshot: `odds_20261223T133059Z.jsonl.gz`
+Runtime 268.4s. Snapshot: `odds_20261223T143049Z.jsonl.gz`

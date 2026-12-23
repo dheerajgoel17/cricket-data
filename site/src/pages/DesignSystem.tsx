@@ -659,6 +659,7 @@ export function DesignSystemPage() {
           <SponsorCard slot="design_system" copy={SPONSOR_COPY[0]} look="orange" />
           <SponsorCard slot="design_system" copy={SPONSOR_COPY[2]} look="dark" />
           <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[4]} look="orange" /></div>
+          <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[6]} look="dark" chart /></div>
           <div className="h-200 w-58"><SponsorTowerCard slot="design_system" copy={SPONSOR_COPY[7]} /></div>
           {SPONSOR_COPY.map((c) => <SponsorStripBar key={c.id} slot="design_system" copy={c} />)}
         </PreviewFrame>

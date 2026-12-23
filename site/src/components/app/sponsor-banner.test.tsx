@@ -2,11 +2,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
 import { adsAllowed } from "@/lib/ads";
-import { orangeAt, railPath, sponsorAllowed, stripPath } from "@/lib/sponsor";
-import { markCopySeen, nextCopy, resetCopy, SPONSOR_COPY } from "@/lib/sponsor-copy";
+import { feedSpots, footPath, orangeAt, railPath, sponsorAllowed, stripPath } from "@/lib/sponsor";
+import { holdCopy, markCopySeen, nextCopy, resetCopy, SPONSOR_COPY } from "@/lib/sponsor-copy";
 import { MemoryRouter, useNavigate } from "react-router-dom";
 import { examplePrice } from "./sponsor-market";
-import { SponsorBanner, SponsorRail, SponsorStrip } from "./sponsor-banner";
+import { SponsorBanner, SponsorFeed, SponsorRail, SponsorStrip } from "./sponsor-banner";
 
 const at = (country: string, region = "") => sponsorAllowed({ country, region });
 const show = (geo: unknown, ok = true) => {
@@ -21,11 +21,11 @@ const only = (id: string) => SPONSOR_COPY.filter((c) => c.id !== id).forEach((c)
 beforeEach(() => { sessionStorage.clear(); resetCopy(); });
 afterEach(() => vi.unstubAllGlobals());
 
-describe("sponsorAllowed", () => {
-  it("shows where the sponsor accepts sign-ups", () => { for (const c of ["IN", "AE", "NZ", "ZA", "LK"]) expect(at(c), c).toBe(true); });
-  it("hides in every place the sponsor's terms bar", () => { for (const c of ["US", "PR", "GB", "FR", "SG", "PL", "TH", "AU", "BE", "TW", "NL"]) expect(at(c), c).toBe(false); });
-  it("hides when the place is unknown", () => { for (const c of ["", "XX", "T1"]) expect(at(c), c).toBe(false); });
-  it("shows in Canada only with a region that is not Ontario", () => {
+describe("sponsorAllowed (can the viewer sign up)", () => {
+  it("yes where the sponsor accepts sign-ups", () => { for (const c of ["IN", "AE", "NZ", "ZA", "LK"]) expect(at(c), c).toBe(true); });
+  it("no in every place the sponsor's terms bar", () => { for (const c of ["US", "PR", "GB", "FR", "SG", "PL", "TH", "AU", "BE", "TW", "NL"]) expect(at(c), c).toBe(false); });
+  it("no when the place is unknown", () => { for (const c of ["", "XX", "T1"]) expect(at(c), c).toBe(false); });
+  it("yes in Canada only with a region that is not Ontario", () => {
     expect(at("CA", "BC")).toBe(true);
     expect(at("CA", "ON")).toBe(false);
     expect(at("CA")).toBe(false);
@@ -44,17 +44,23 @@ test("the banner is labelled, states the real offer and carries the referral lin
   expect(ad).toHaveTextContent("you can lose what you put in");
 });
 
-test.each([[{ country: "AU" }, true], [{ country: "" }, true], [{}, false]])("nothing is drawn for %j", async (geo, ok) => {
-  const { container, f } = show(geo, ok);
-  await waitFor(() => expect(f).toHaveBeenCalled());
-  await new Promise((r) => setTimeout(r, 20));
-  expect(container).toBeEmptyDOMElement();
+test.each([[{ country: "AU" }, true, "Not open in your country"], [{ country: "" }, true, "Not open in every country"], [{}, false, "Not open in every country"]])("for %j it shows with no sign-up offer and says so", async (geo, ok, note) => {
+  SPONSOR_COPY.filter((c) => !/credit/i.test(c.sub)).forEach((c) => markCopySeen(c.id)); // the offers would be next
+  show(geo, ok);
+  const ad = await screen.findByRole("complementary", { name: "Sponsored by TipRun" });
+  expect(ad).toHaveTextContent(note);
+  expect(ad).not.toHaveTextContent(/credit|\$5|\$10/);
+});
+
+test("no place note where people can sign up", async () => {
+  show({ country: "IN", region: "" });
+  expect(await screen.findByRole("complementary", { name: "Sponsored by TipRun" })).not.toHaveTextContent("Not open");
 });
 
 test("sponsor pages do not load the ad network", () => { for (const p of ["/props", "/fancy", "/fixture/x"]) expect(adsAllowed(p)).toBe(false); });
 
-test("the phone strip is on the tabs, a match and a player, never on legal or admin pages", () => {
-  for (const p of ["/", "/props", "/fancy", "/tips", "/leagues", "/fixture/x", "/player/42"]) expect(stripPath(p), p).toBe(true);
+test("the phone strip is on the tabs and the inside pages, never on legal or admin pages", () => {
+  for (const p of ["/", "/props", "/fancy", "/tips", "/leagues", "/fixture/x", "/player/42", "/team/3", "/league/9", "/venue/7"]) expect(stripPath(p), p).toBe(true);
   for (const p of ["/terms-of-use", "/privacy-policy", "/docs", "/admin/ads", "/auth/callback", "/about"]) expect(stripPath(p), p).toBe(false);
 });
 
@@ -88,7 +94,7 @@ test("the side column is on inside pages only, never on Home, legal, account or 
   for (const p of ["/", "/terms-of-use", "/privacy-policy", "/docs", "/admin/ads", "/auth/callback", "/about", "/blog/x"]) expect(railPath(p), p).toBe(false);
 });
 
-test.each([["/fixture/x", "IN", true], ["/", "IN", false], ["/fixture/x", "AU", false]])("side column on %s from %s: %s", async (path, country, shown) => {
+test.each([["/fixture/x", "IN", true], ["/", "IN", false], ["/fixture/x", "AU", true]])("side column on %s from %s: %s", async (path, country, shown) => {
   const f = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country }) });
   vi.stubGlobal("fetch", f);
   const { container } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[path]}><SponsorRail /></MemoryRouter></QueryClientProvider>);
@@ -176,4 +182,59 @@ test("the cards are orange on some pages, and the side column never is", async (
   const [column, banner] = await screen.findAllByRole("complementary", { name: "Sponsored by TipRun" });
   expect(column).not.toHaveClass("sp-orange");
   expect(banner).toHaveClass("sp-orange");
+});
+
+test("every sub page has a phone ad and a side column; legal, about, account and admin pages have none", () => {
+  const subs = ["/players", "/teams", "/umpires", "/umpire/x", "/competitions", "/trends", "/odds", "/glossary", "/pair", "/fixture/x/fancy", "/fixture/x/scorecard", "/fixture/x/ground"];
+  for (const p of subs) { expect(stripPath(p), p).toBe(true); expect(railPath(p), p).toBe(true); }
+  for (const p of ["/umpire/x", "/odds", "/fixture/x/fancy", "/fixture/x/scorecard", "/fixture/x/ground"]) expect(footPath(p), p).toBe(true);
+  for (const p of ["/fixture/x", "/fixture/x/", "/props", "/players", "/player/42", "/", "/about", "/admin/ads", "/terms-of-use"]) expect(footPath(p), p).toBe(false);
+  for (const p of ["/about", "/admin/ads", "/admin/card", "/auth/callback", "/privacy-policy", "/docs", "/terms-of-use"]) { expect(stripPath(p), p).toBe(false); expect(railPath(p), p).toBe(false); }
+});
+
+test("ads in a phone list: after the first few rows, then spaced, three at most", () => {
+  expect(feedSpots(0, 5, 12)).toEqual([]);
+  expect(feedSpots(2, 5, 12)).toEqual([1]); // a short list: at its end
+  expect(feedSpots(5, 5, 12)).toEqual([4]);
+  expect(feedSpots(17, 5, 12)).toEqual([4, 16]);
+  expect(feedSpots(200, 5, 12)).toEqual([4, 16, 28]);
+  expect(feedSpots(9, 1, 3)).toEqual([0, 3, 6]);
+});
+
+const feed = (country: string, chart = false, phone = true) => {
+  vi.stubGlobal("matchMedia", () => ({ matches: phone, addEventListener: () => {}, removeEventListener: () => {} }));
+  const f = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ country }) });
+  vi.stubGlobal("fetch", f);
+  return { f, ...render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={["/props"]}><SponsorFeed slot="props_feed_1" chart={chart} /></MemoryRouter></QueryClientProvider>) };
+};
+
+test("a phone page's ad is labelled, names the risk and marks its chart as an example", async () => {
+  feed("IN", true);
+  const ad = await screen.findByRole("complementary", { name: "Sponsored by TipRun" });
+  expect(ad).toHaveTextContent("Sponsored · 18+");
+  expect(ad).toHaveTextContent("You can lose what you put in");
+  expect(ad).toHaveTextContent("Example, not live prices");
+  expect(screen.getByRole("link", { name: said(ad)!.cta })).toHaveAttribute("rel", expect.stringContaining("sponsored"));
+});
+
+test("no phone page ad on a desktop", async () => {
+  const wide = feed("IN", false, false);
+  await waitFor(() => expect(wide.f).toHaveBeenCalled());
+  await new Promise((r) => setTimeout(r, 20));
+  expect(wide.container).toBeEmptyDOMElement();
+});
+
+test("a placement that leaves the page gives its message back", () => {
+  only("offer");
+  const { id } = nextCopy("props_feed_1", "/props"), leave = holdCopy("props_feed_1", id);
+  expect(id).toBe("offer");
+  expect(nextCopy("phone_strip", "/props").id).not.toBe("offer");
+  leave();
+  expect(nextCopy("phone_strip", "/props").id).toBe("offer");
+});
+
+it("keeps an ad inside each kind of page the foot of the page skips", async () => {
+  const { readFileSync } = await import("node:fs");
+  for (const [file, slot] of [["pages/Team.tsx", "team_page"], ["components/app/fixture-ground.tsx", "venue_page"], ["pages/Player.tsx", "player_page"], ["pages/Fixtures.tsx", "match_page"], ["components/app/tournament-stats.tsx", "league_page"]])
+    expect(readFileSync(`src/${file}`, "utf8"), file).toContain(`<SponsorFeed chart slot="${slot}"`);
 });

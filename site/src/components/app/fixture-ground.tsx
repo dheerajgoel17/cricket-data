@@ -41,6 +41,7 @@ import { GroundMark } from "@/components/app/ground-mark";
 import { HeroWash } from "@/components/app/hero-wash";
 import { FactRows, InsightCard, PhaseBars, RangeRow, SplitBar } from "@/components/app/insight-cards";
 import { ChipRow, FilterBar } from "@/components/app/filter-bar";
+import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { MatchMarkets } from "@/components/app/match-markets";
 import { PillTabs } from "@/components/app/pill-tabs";
 
@@ -378,6 +379,7 @@ export function VenueGroundPage() {
   return (
     <div className="flex flex-col gap-snug">
       <FixtureGroundPanel venue={store.venues[idx]} />
+      <SponsorFeed chart slot="venue_page" />
     </div>
   );
 }

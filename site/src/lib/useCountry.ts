@@ -4,8 +4,11 @@ export type Geo = { country: string; region: string };
 const NONE: Geo = { country: "", region: "" };
 
 /** The viewer's ISO country and region from the edge (`/api/geo`), once per visit; "" when unknown (local dev, headers missing). */
-export function useGeo(): Geo {
-  return useQuery({
+export const useGeo = (): Geo => useGeoState().geo;
+
+/** The same, and whether the answer is in (or could not be had). */
+export function useGeoState(): { geo: Geo; settled: boolean } {
+  const q = useQuery({
     queryKey: ["geo-country"],
     staleTime: Infinity,
     gcTime: Infinity,
@@ -16,7 +19,8 @@ export function useGeo(): Geo {
       const j = await r.json();
       return { country: String(j?.country || "").toUpperCase(), region: String(j?.region || "").toUpperCase() };
     },
-  }).data || NONE;
+  });
+  return { geo: q.data || NONE, settled: !q.isPending };
 }
 
 export const useCountry = (): string => useGeo().country;

@@ -3,7 +3,7 @@ import { Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Header } from "./Header";
-import { SponsorRail, SponsorStrip } from "@/components/app/sponsor-banner";
+import { SponsorFoot, SponsorRail, SponsorStrip } from "@/components/app/sponsor-banner";
 import { LineTicker } from "@/components/app/line-ticker";
 import { IosTabBar } from "./IosTabBar";
 import { AppSidebar } from "./AppSidebar";
@@ -93,7 +93,7 @@ export function Shell() {
             <div className="flex min-w-0 flex-1 flex-col">
               <LineTicker />
               <div ref={content} className="relative z-10 mx-auto w-full min-w-0 flex-1 max-w-(--content-max) px-gutter pb-section pt-stack has-[[data-flush]]:pt-0">
-                <Suspense fallback={<PageSkeleton />}><Outlet /></Suspense>
+                <Suspense fallback={<PageSkeleton />}><Outlet /><SponsorFoot /></Suspense>
               </div>
             </div>
             <SponsorRail />

@@ -17,6 +17,7 @@ import { useFixtures } from "@/hooks/useEngine";
 import { PlayerBadge, TeamBadge } from "@/components/app/badges";
 import { FilterButton } from "@/components/app/chip";
 import { EmptyState } from "@/components/app/empty-state";
+import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { EntityHero } from "@/components/app/entity-hero";
 import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { FixtureCard } from "@/components/app/fixture-card";
@@ -59,7 +60,7 @@ function Overview({ teamIdx, fmt, next }: { teamIdx: number; fmt: string; next: 
   const { store } = useData();
   const r = useMemo(() => teamRecord(store, teamIdx, FORMATS.indexOf(fmt), TEAM_WINDOW) as any, [store, teamIdx, fmt]);
   const nextCard = next ? <Section title="Next match"><FixtureCard f={next} /></Section> : null;
-  if (!r.n) return <>{nextCard}<EmptyState title={`No ${fmt} results yet`} body="Choose another format to see this side's record." /></>;
+  if (!r.n) return <>{nextCard}<EmptyState title={`No ${fmt} results yet`} body="Choose another format to see this side's record." /><SponsorFeed chart slot="team_page" /></>;
   const arm = (label: string, a: any) => ({ label, pct: a.winPct, sub: `${a.won} of ${a.n}` });
   const bars = r.firsts.slice(-BARS);
   return (
@@ -76,6 +77,7 @@ function Overview({ teamIdx, fmt, next }: { teamIdx: number; fmt: string; next: 
             <RateRows rows={[arm("Batting first", r.first), arm("Chasing", r.chase)]} />
           </InsightCard>
         ) : null}
+        <SponsorFeed chart slot="team_page" />
         {bars.length > 1 ? (
           <InsightCard title="Totals batting first" aside={matchCount(r.firsts.length)} value={r.firstAvg} unit="average" note={[r.firsts.length > BARS ? `Bars show the last ${BARS}.` : "", r.concededAvg == null ? "" : `Lets in ${r.concededAvg} on average when it bowls first (${matchCount(r.conceded.length)}).`].filter(Boolean).join(" ") || undefined} className="lg:col-span-2">
             <ValueBars values={bars.map((x: any) => x.runs)} line={r.firstAvg} labels={bars.map((x: any) => ({ text: abbr(store.teamName(x.opp)), date: shortDate(x.date) }))} />
@@ -147,6 +149,7 @@ export function TeamPage() {
             : <MatchMarkets ms={ms} fmt={fmt} team={idx} chips={CHIPS} market={q.tab === "top" ? "top_batter" : q.market} line={q.line ? Number(q.line) : null} where="for these filters" />}
         </TabsContent>
       </PillTabs>
+      {tab !== "overview" ? <SponsorFeed chart slot="team_page" /> : null}
     </div>
   );
 }

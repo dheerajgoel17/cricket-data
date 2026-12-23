@@ -62,6 +62,7 @@ import { sendShare, sendShareImage, sharePlayerUrl } from "@/lib/share";
 import { shareText } from "@cricket/engine/share-text.js";
 import { Crumbs, DataTable, DetailSplit, StickyPanel, TABLE_BLEED, TABLE_HEAD } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
+import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { LadderTable, SplitTables } from "@/components/app/result";
 import { PlayerSkeleton } from "@/components/app/skeletons";
 import { LineStepper } from "@/components/app/line-stepper";
@@ -624,6 +625,8 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
       </DetailSplit>
       </>
       )}
+
+      <SponsorFeed chart slot="player_page" />
 
       <PlayerPhaseHeat store={store} playerIdx={idx} fmt={fmt} />
 

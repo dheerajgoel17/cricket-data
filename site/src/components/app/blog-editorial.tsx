@@ -1,3 +1,4 @@
+import { SponsorStory } from "@/components/app/sponsor-banner";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
@@ -110,7 +111,7 @@ export function BlogArticleFrame({ title, category, summary, byline, cover, cove
       <BlogCover src={cover} alt={coverAlt} />
       <Card className="journal-author gap-0 rounded-md shadow-none"><BrandMark className="size-11 shrink-0" /><div><strong>{author}</strong><p>Cricket stories, match context and records from Fancy.cash.</p></div></Card>
       <p className="journal-standfirst">{summary}</p>
-      <div className="journal-article-body">{children}</div>
+      <div className="journal-article-body">{children}<div className="pt-section empty:hidden"><SponsorStory slot="blog_story" /></div></div>
       <BlogShare title={title} path={blogStoryHref(slug)} />
       <Link className="journal-back" to={blogIndexHref()}>← Back to the Blog</Link>
     </article><BlogRelated current={slug} /></div>
