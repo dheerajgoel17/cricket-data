@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-24"
-title: "India vs Sri Lanka, 2nd T20I at Barabati Stadium: preview"
-excerpt: "India lead the three-match T20I series after a five-wicket win in Rajkot and meet Sri Lanka again in Cuttack."
+title: "India vs Sri Lanka, 2nd T20I: Cuttack hosts series finale after Rajkot rout"
+excerpt: "India, 1-0 up after a five-wicket win in Rajkot, meet Sri Lanka at the Barabati Stadium in Cuttack for the second T20I of the three-match series."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,55 +10,62 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["Barabati Stadium has hosted 35 matches, with an average first-innings score of 157.","India have won 5 of the last 8 meetings between the sides in this format."]
 previewFixture: "2026-12-24-india-v-sri-lanka"
-previewInputs: "1anggev"
-previewUpdated: "2026-12-23T04:20Z"
+previewInputs: "1shjpg1"
+previewUpdated: "2026-12-23T05:20Z"
 ---
 
 ## Match overview
 
-India and Sri Lanka meet in the second T20I of their three-match series at Barabati Stadium in Cuttack, with the match starting at 19:00 local time. India lead the series after winning the opener in Rajkot by five wickets with 21 balls remaining.
+India and Sri Lanka move to Cuttack for the second T20I of their three-match series, with the hosts holding a 1-0 lead after a five-wicket win in Rajkot on Tuesday. The match is scheduled for 24 December at the Barabati Stadium, starting at 19:00 IST.
 
-Al Jazeera reports that India, the reigning T20 world champions, are using the series to close out the year, while Sri Lanka are looking to respond after their defeat in the first match.
+India chased down 169 in 16.3 overs in the opener, with Abhishek Sharma making 48 off 19 balls and Vaibhav Sooryavanshi 23 off nine as the openers put on 57 runs in 2.5 overs. Axar Patel's 4/26 earned him the Player of the Match award, while Kamindu Mendis top-scored for Sri Lanka with 58 off 26.
 
-*From: Al Jazeera.*
+*From: Rediff.com, Sportstar, VAVEL.com, Al Jazeera.*
 
 ## Venue, pitch and conditions
 
-Barabati Stadium has hosted 35 matches, with an average first-innings score of 157 and a bat-first win percentage of 51. All 35 matches have been decided.
+The Barabati Stadium in Cuttack has hosted 35 T20 matches, with an average first-innings score of 157 and the side batting first winning 51 per cent of those games.
 
-*From: Odisha TV.*
+Abhishek Sharma said after the Rajkot match that the surface slowed once the powerplay ended, though that was at a different venue.
+
+*From: Rediff.com.*
 
 ## Form and head-to-head
 
-India have won 3 and lost 2 of their last 5 T20Is, including a win against Sri Lanka on 22 December. Sri Lanka have won 2 and lost 3 of their last 5, with that loss to India the most recent result.
+India have won three of their last five T20Is, with two defeats, and beat Sri Lanka in Rajkot on 22 December. Sri Lanka have won two of their last five, losing three, including that Rajkot defeat.
 
-In the last 8 meetings between the teams in this format, India have won 5, Sri Lanka 1, and 2 were not decided.
+In the last eight meetings in this format, India have won five and Sri Lanka one, with two matches not decided.
 
-*From: Al Jazeera.*
+*From: Rediff.com, VAVEL.com.*
 
 ## Expected XIs
 
-Al Jazeera reports that Sanju Samson was left out of the series, with Prabhsimran Singh coming in, and that Shahbaz Ahmed and Mohammed Siraj are in the squad.
+One report expects Sooryavanshi to get a continuous run of games.
 
-*From: Al Jazeera.*
+*From: Sportstar, Al Jazeera.*
+
+## Toss view
+
+In the Rajkot opener, India won the toss and chose to field, according to one live report.
+
+*From: VAVEL.com.*
 
 ## Key players
 
-Al Jazeera's report on the first T20I highlights Axar Patel's career-best 4-26, Abhishek Sharma's 48 off 19 balls, and Vaibhav Sooryavanshi's nine-ball 23. It also notes Kamindu Mendis's 26-ball 58 for Sri Lanka.
+Axar Patel is highlighted for his career-best T20I figures of 4/26 and the Player of the Match award, while Varun Chakravarthy's 1/20 in four overs drew praise from captain Shreyas Iyer.
 
-The ICC reports that Varun Chakravarthy took 1/20 in the opening match and said he wants to push for selection in the 2027 Cricket World Cup after a frustrating year with injuries.
+For Sri Lanka, Kamindu Mendis is noted for his 58 off 26 balls, and captain Kusal Mendis is described as a key figure after his ODI series centuries.
 
-The Indian Express and NDTV Sports carry only headline information about live coverage and do not add team news.
-
-*From: ICC, Al Jazeera.*
+*From: Rediff.com, Sportstar, ICC, Daily Excelsior, VAVEL.com, Al Jazeera.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
+- [Abhishek, Sooryavanshi: India's new T20 opening storm!](https://www.rediff.com/cricket/report/abhishek-sooryavanshi-indias-new-t20-opening-storm/20261223.htm) (Rediff.com)
+- [Abhishek Sharma, Vaibhav Sooryavanshi usher in new era of PowerPlay dominance for India vs Sri Lanka](https://sportstar.thehindu.com/cricket/ind-vs-sl-1st-t20-i-abhishek-sharma-vaibhav-sooryavanshi-opener-india-v-sri-lanka-powerplay-dominance/article71847599.ece) (Sportstar)
 - [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
-- [India beat Sri Lanka by 5 wickets as Axar, Abhishek and Sooryavanshi shine](https://www.aljazeera.com/sports/2026/12/22/india-beat-sri-lanka-by-5-wickets-as-axar-abhishek-and-sooryavanshi-shine) (Al Jazeera)
-- [India, Sri Lanka players to get traditional Odia welcome at Bhubaneswar's Mayfair Hotel](https://odishatv.in/odisha/india-sri-lanka-players-to-get-traditional-odia-welcome-at-bhubaneswars-mayfair-hotel-12936825) (Odisha TV)
+- [Sooryavanshi becomes youngest to play men’s Int’l cricket in India](https://www.dailyexcelsior.com/sooryavanshi-becomes-youngest-to-play-mens-intl-cricket-in-india/) (Daily Excelsior)
+- [How Abhishek Sharma's explosive knock set the tone against Sri Lanka in Rajkot](https://www.vavel.com/en/cricket/2026/12/22/1284877-india-vs-sri-lanka-1st-t20-cricket-live-latest-score-wickets-and-updates.html) (VAVEL.com)
 - [India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming](https://www.aljazeera.com/sports/2026/12/21/india-sri-lanka-cricket-t20-series-schedule-time-teams-livestreaming) (Al Jazeera)
