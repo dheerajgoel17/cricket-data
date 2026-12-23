@@ -1,18 +1,18 @@
-# Cricket value bets - 2026-12-23 05:00 IST
+# Cricket value bets - 2026-12-23 06:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 20 prices
 - **smarkets**: ok, 425 prices
-- **feedl**: ok, 631 prices, 17 events
+- **feedl**: ok, 610 prices, 17 events
 - **feedf**: ok, 54 prices, 2 events
-- **feedk**: ok, 235 prices, 5 events
+- **feedk**: ok, 299 prices, 5 events
 - **feedg**: ok, 24 prices, 3 events
 - **feede**: ok, 306 prices, 10 events
-- **feedj**: ok, 432 prices, 5 events
+- **feedj**: ok, 513 prices, 6 events
 - **feedh**: ok, 1298 prices, 69 events
-- **feedi**: ok, 1536 prices, 28 events
+- **feedi**: ok, 1501 prices, 28 events
 
 Matches starting in next 168h: **25**, markets priced: **265**, value bets: **1** (new alerts: 0). Min edge 5%.
 
@@ -21,8 +21,8 @@ Matches starting in next 168h: **25**, markets priced: **265**, value bets: **1*
 | 12-23 13:45 IST | Adelaide Strikers vs Sydney Thunder | SW Billings (Sydney Thunder) to Score a Fifty in the Match | SW Billings 50+ no | 1.27 @ feedl | 1.20 | 0.8815 | 5.6% | 2.00% | medium |
 
 ### Why / notes per bet
-- **Adelaide Strikers vs Sydney Thunder / SW Billings (Sydney Thunder) to Score a Fifty in the Match / SW Billings 50+ no** - why: Model 88% vs market 79% for 50+ runs; form 20.6 runs/inn recency-weighted T20 (n_eff 100.3; last 5: 34, 4, 17, 23, 12), bats in 92% of games played; at Adelaide Oval, Adelaide: 5 inns avg 19.6; vs Adelaide Strikers: 9 inns avg 21.8; context adj: opposition strength +1%. Notes: 4 market source(s) for fair price; model 0.882 vs market 0.791; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Adelaide Strikers vs Sydney Thunder / SW Billings (Sydney Thunder) to Score a Fifty in the Match / SW Billings 50+ no** - why: Model 88% vs market 79% for 50+ runs; form 20.6 runs/inn recency-weighted T20 (n_eff 100.2; last 5: 34, 4, 17, 23, 12), bats in 92% of games played; at Adelaide Oval, Adelaide: 5 inns avg 19.6; vs Adelaide Strikers: 9 inns avg 21.8; context adj: opposition strength +1%. Notes: 4 market source(s) for fair price; model 0.882 vs market 0.791; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 Unmatched team names (add to mappings/teams.csv): Acme (male), Acme D3 (male), Amucc (male), GHK Properties (male), Melbourne Pirates (male), Punjab U23 (male), Seven Rings Cement (male), Tamil Nadu U23 (male), Victorian Royals (male), Walton (male), Z Sports (male)
 
-Runtime 208.0s. Snapshot: `odds_20261222T233046Z.jsonl.gz`
+Runtime 212.0s. Snapshot: `odds_20261223T003045Z.jsonl.gz`
