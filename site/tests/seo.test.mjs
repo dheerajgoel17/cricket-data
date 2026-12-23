@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { headTags, journalPosts, pages, render } from "../scripts/seo.mjs";
+import { headTags, journalPosts, pages, render, relatedPosts } from "../scripts/seo.mjs";
 import { ROUTES, UNLISTED, fullTitle, pageMeta, clipDesc, shareMetas, THEME, CARD_W, CARD_H } from "../src/lib/seo.js";
 
 const TPL = "<html><head><!--seo-head--></head><body><div id=\"root\"><!--seo-body--></div></body></html>";
@@ -150,4 +150,16 @@ test("the site address is SITE_URL, else the one in the sitemap the data build w
   writeFileSync(join(d, "sitemap.xml"), '<urlset><url><loc>https://fancy.cash/</loc></url><url><loc>https://fancy.cash/players</loc></url></urlset>');
   assert.equal(siteOf(d, ""), "https://fancy.cash");
   assert.equal(siteOf(d, "https://other.test/"), "https://other.test");
+});
+
+test("a blog story names its publisher as author, its real cover size and related stories", () => {
+  const list = pages({ site: "https://fancy.cash", index: {}, fixtures: [], sitemap: [] });
+  const posts = journalPosts();
+  const post = posts.find((p) => p.cover);
+  const html = render(BLOG_TPL, Object.fromEntries(list)[`blog/${post.slug}`]);
+  assert.match(html, /"author":\{"@type":"Organization"/);
+  assert.match(html, /<meta property="og:image:width" content="1672"/);
+  assert.match(html, /<meta property="article:published_time"/);
+  assert.match(html, /<nav aria-label="Related stories">/);
+  assert.ok(relatedPosts(post, posts).every((r) => r.slug !== post.slug));
 });

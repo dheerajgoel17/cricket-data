@@ -1,6 +1,6 @@
 ---
 slug: "new-zealand-women-vs-bangladesh-women-odi-preview-2026-12-22"
-title: "New Zealand Women vs Bangladesh Women, 3rd ODI at Bay Oval: White Ferns seek series sweep"
+title: "New Zealand Women vs Bangladesh Women: 3rd ODI preview"
 excerpt: "New Zealand Women, unbeaten in the series and dominant in recent meetings, meet a Bangladesh Women side still searching for a first win on tour at Bay Oval."
 category: "Match preview"
 date: "2026-12-22"

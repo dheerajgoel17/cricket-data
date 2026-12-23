@@ -1,6 +1,6 @@
 ---
 slug: "south-africa-women-vs-india-women-odi-preview-2026-12-22"
-title: "India Women eye 3-0 sweep over South Africa Women in Bloemfontein finale"
+title: "South Africa Women vs India Women: 3rd ODI preview"
 excerpt: "India Women, already 2-0 up, meet South Africa Women in the third and final ODI at Mangaung Oval, Bloemfontein, with a clean sweep on the line."
 category: "Match preview"
 date: "2026-12-22"
