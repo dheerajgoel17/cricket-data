@@ -4,7 +4,7 @@ import { bookFixtures, buildMatch, isPastMaxLength, SHEET_AHEAD_MS, cardFetchLis
 
 import { pageListsMatches } from "./live.js";
 import { shownLive } from "./inplay-lines.js";
-import { sameSourceMatchId, sourceMatchKey } from "./util.js";
+import { genderClash, sameSourceMatchId, sourceMatchKey } from "./util.js";
 import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
 export const BOOKS_URL = "https://raw.githubusercontent.com/dheerajgoel17/cricket-data/main/value_bets/out/book_lines.json";
@@ -71,6 +71,10 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       if (!homeRows.length && !homeTop && pageListsMatches(homeHtml)) unread.push("home");
       if (!listRows.length && pageListsMatches(schedule)) unread.push("schedule");
       for (const name of unread) console.error(`::error::live feed: the source's ${name} page lists matches but none could be read (its format may have changed)`);
+      const mine = parseFixtureCsv(ours);
+      const mineByKey = new Map(mine.flatMap((r) => [[String(r.match_id), r], [sourceMatchKey(r.match_id), r]]));
+      // the source's lists state no gender: our schedule's row does, so a women's line or offer never lands on the men's card of the same two sides
+      for (const m of available) { const g = (mineByKey.get(String(m.id)) || mineByKey.get(sourceMatchKey(m.id)))?.gender; if (g) m.gender = g; }
       const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
       const sourceLive = available.filter((m) => m.status === "live");
       const offers = (inplay?.matches || []).filter((o) => (o.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l)));
@@ -80,17 +84,15 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
         if (!a || !b || a === b || !Number.isFinite(at)) return null;
         const candidates = rows.filter((m) => {
           const names = m.teams.map((t) => teamKey(t.name));
-          return names.includes(a) && names.includes(b) && Math.abs(Date.parse(m.start) - at) <= LIVE_BOOK_START_MS;
+          return names.includes(a) && names.includes(b) && !genderClash(m, offer) && Math.abs(Date.parse(m.start) - at) <= LIVE_BOOK_START_MS;
         });
         return candidates.length === 1 ? candidates[0] : null;
       };
       const livePriced = new Set(offers.map((o) => offered(o, sourceLive)).filter(Boolean));
       for (const m of livePriced) if (!listed.includes(m)) listed.push(m);
-      const mine = parseFixtureCsv(ours);
       const gaps = unlistedRows(listed, books, mine, base(), now());
       // Every match in play is published, priced or not. The priced ones come first (their pages are read first and the rail keeps them in front); then the rest of the source's
       // live list, then what only our schedule marks Live. The source calls a first-class match "Test"; our schedule row says which it is, and the fixture is matched on that.
-      const mineByKey = new Map(mine.flatMap((r) => [[String(r.match_id), r], [sourceMatchKey(r.match_id), r]]));
       const others = sourceLive.filter((m) => !listed.includes(m)).map((m) => (m.fmt === "Test" && mineByKey.get(String(m.id))?.format === "FC" ? { ...m, fmt: "FC" } : m))
         .filter((m) => !gaps.some((g) => sameSourceMatchId(g.id, m.id)));
       const scheduled = scheduledLive([...listed, ...gaps, ...others, ...available], mine, base(), now());

@@ -110,7 +110,7 @@ describe("a started match (begun, no word that play is on)", () => {
   });
 
   test("a session delay without team totals stays on In play", () => {
-    const delayed = fx("syt-sys", "Sydney Thunder Women", "Sydney Sixers Women", -1, { status: "Upcoming" });
+    const delayed = fx("syt-sys", "Sydney Thunder Women", "Sydney Sixers Women", -1, { gender: "female", status: "Upcoming" });
     const lines = books(["Sydney Thunder Women vs Sydney Sixers Women", -1], ["India vs New Zealand", 3]);
     const live = {
       matches: [{

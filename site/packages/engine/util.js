@@ -38,7 +38,26 @@ export const SURNAME_ALIAS = {
 export const surnamesEq = (a, b) => a === b || (SURNAME_ALIAS[a] || []).includes(b);
 
 /** A side the books and the schedule name differently ("Auckland Aces" / "Auckland"), reduced to one team key. Kept equal to `SAME_SIDE` in src/value_bets/archive.py. */
-export const SAME_SIDE = { aucklandaces: "auckland", canterburykings: "canterbury", wellingtonfirebirds: "wellington", otagovolts: "otago", northerndistricts: "northernbrave", boland: "rocks", bolandrocks: "rocks", flexbrandsknights: "knights", southwesterndistricts: "gardenroutebadgers", easterns: "easternstorm", centraldistricts: "centralstags", central: "centralstags", eagles: "mashonalandeagles", tuskers: "matabelelandtuskers", uae: "unitedarabemirates", uaeu19: "unitedarabemiratesu19", englandlions: "englanda", banglatigers: "unitedtigers", delhibulls: "uaebulls", royalchamps: "royaldesertchampions", keralam: "kerala", westernaustraliawarriors: "westernaustralia", southaustraliaredbacks: "southaustralia", tasmaniatigers: "tasmania", tasmaniantigers: "tasmania", newsouthwalesblues: "newsouthwales", queenslandbulls: "queensland", northwest: "northwestdragons", northwestcricket: "northwestdragons", peshawarwhites: "peshawarregionwhites", peshawarblues: "peshawarregionblues", sialkotblues: "sialkotregionblues", pdc: "puducherry", pondicherry: "puducherry", sascorpions: "southaustralia", southaustraliascorpions: "southaustralia", africa: "southafrica", limpopo: "limpopoimpalas", centraldistrictsstags: "centralstags", northerndistrictsknights: "northernbrave", centralhinds: "centralstags", aucklandhearts: "auckland", otagosparks: "otago", wellingtonblaze: "wellington", canterburymagicians: "canterbury" };
+export const SAME_SIDE = { aucklandaces: "auckland", canterburykings: "canterbury", wellingtonfirebirds: "wellington", otagovolts: "otago", northerndistricts: "northernbrave", boland: "rocks", bolandrocks: "rocks", flexbrandsknights: "knights", southwesterndistricts: "gardenroutebadgers", easterns: "easternstorm", centraldistricts: "centralstags", central: "centralstags", eagles: "mashonalandeagles", tuskers: "matabelelandtuskers", uae: "unitedarabemirates", uaeu19: "unitedarabemiratesu19", englandlions: "englanda", banglatigers: "unitedtigers", delhibulls: "uaebulls", royalchamps: "royaldesertchampions", keralam: "kerala", westernaustraliawarriors: "westernaustralia", southaustraliaredbacks: "southaustralia", tasmaniatigers: "tasmania", tasmaniantigers: "tasmania", newsouthwalesblues: "newsouthwales", queenslandbulls: "queensland", northwest: "northwestdragons", northwestcricket: "northwestdragons", peshawarwhites: "peshawarregionwhites", peshawarblues: "peshawarregionblues", sialkotblues: "sialkotregionblues", pdc: "puducherry", pondicherry: "puducherry", sascorpions: "southaustralia", southaustraliascorpions: "southaustralia", africa: "southafrica", limpopo: "limpopoimpalas", centraldistrictsstags: "centralstags", northerndistrictsknights: "northernbrave", centralhinds: "centralstags", aucklandhearts: "auckland", otagosparks: "otago", wellingtonblaze: "wellington", canterburymagicians: "canterbury", peyperknights: "knights", vkbknights: "knights", bolandpaarlrocks: "rocks", dpworldlions: "lions", fidelitytitans: "titans", hollywoodbetsdolphins: "dolphins", warriorseasterncape: "warriors" };
+
+const WOMEN_NAME = /\((?:w|wom|women)\)|\bwomen\b|\bwom\b|\sw(?=\s+vs\s|$)/i;
+const WOMEN_COMP = /\bwomen|\bfemale\b|\bladies\b|\bwbbl\b|\bwpl\b|\bwcpl\b|\bhallyburton\b/i;
+const MEN_COMP = /\bmen(?:['’]?s)?\b/i;
+
+/**
+ * The gender a row states: a fixture, price line, live card or in-play offer. "female" from its own `gender`, a marked name or a women's competition; "male" from its own
+ * `gender` or a competition that says Men's; else "". Plenty of books mark neither, so "" is never read as men's.
+ */
+export function genderOf(row) {
+  if (row?.gender) return row.gender;
+  const names = [row?.match, row?.home, row?.away, row?.a, row?.b, ...(row?.teams || []).map((t) => t?.name)];
+  if (names.some((n) => n && WOMEN_NAME.test(n))) return "female";
+  const comp = `${row?.competition || ""} ${row?.league || ""} ${row?.series || ""}`;
+  return WOMEN_COMP.test(comp) === MEN_COMP.test(comp) ? "" : MEN_COMP.test(comp) ? "male" : "female";
+}
+
+/** Men's and women's sides share names and can play on the same day: two rows that each state a gender must state the same one. */
+export const genderClash = (x, y) => { const a = genderOf(x), b = genderOf(y); return !!a && !!b && a !== b; };
 
 /** The women's-side tags a team name can carry; the same fold as WOMEN in src/cricket_site/sides.py so a book's "(Wom)" names the same side as "Women". */
 export const WOMEN_TAG = /\(\s*(?:w|wom|women)\s*\)|\bwomen(?:['’]?s)?\b|\bladies\b|\bwom$|\sw$/gi;

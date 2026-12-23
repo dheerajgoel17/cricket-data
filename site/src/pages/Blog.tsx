@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/app/empty-state";
-import { BlogArticleFrame, BlogCover, BlogKeyPoints, BlogLayout, BlogSectionHeading } from "@/components/app/blog-editorial";
+import { BlogArticleFrame, BlogCover, BlogKeyPoints, BlogLayout, BlogReportList, BlogSectionHeading } from "@/components/app/blog-editorial";
 import { blogIndexHref, blogStoryHref } from "@/lib/blog-host";
 import { BLOG_POSTS, blogAgo, formatBlogDate, getBlogPost, splitStory, type BlogPost } from "@/lib/blog";
 import { setTitle, useShare } from "@/lib/title";
@@ -92,13 +92,7 @@ function IndexPage() {
         <BlogSectionHeading id="journal-reports-heading" title="Tipster reports" detail="Updated with results" />
         <div className="journal-report-grid"><CurrentReportCard kind="week" /><CurrentReportCard kind="month" /></div>
         {earlierReports.length ? <div className="pt-stack empty:hidden"><SponsorStory slot="blog_reports" look="orange" /></div> : null}
-        {earlierReports.length ? <Card className="mt-4 gap-0 overflow-hidden rounded-md py-0 shadow-none"><div className="journal-feature-list">
-          {earlierReports.map(({ kind, key }) => {
-            const window = reportWindow(kind, key);
-            const title = `${KIND_NAME[kind]} tipster report: ${window?.label || key}`;
-            return <StoryTeaser key={`${kind}-${key}`} title={title} category="Tipster reports" age={window?.label || key} excerpt={`Cricket context and published calls from ${window?.label || key}.`} byline="By The Fancy Desk" cover={COVER[kind]} href={storyHref(reportSlug(kind, key))} />;
-          })}
-        </div></Card> : null}
+        {earlierReports.length ? <BlogReportList items={earlierReports.map(({ kind, key }) => ({ href: storyHref(reportSlug(kind, key)), title: `${KIND_NAME[kind]} tipster report: ${reportWindow(kind, key)?.label || key}` }))} /> : null}
       </section>
     </div>
   );
