@@ -1,7 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { LightBulbIcon } from "@heroicons/react/24/outline";
 import { StickyFilterBand } from "@/components/app/page";
 import { Button } from "@/components/ui/button";
 import { tipsterNote } from "@cricket/engine/tipster-note.js";
@@ -100,11 +99,11 @@ export function TipsPage() {
       </StickyFilterBand>
       {loading ? <RowsSkeleton /> : null}
       {failed && (
-        <EmptyState icon={<LightBulbIcon />} title="Could not load tips"
+        <EmptyState title="Could not load tips"
           action={<Button variant="secondary" size="sm" onClick={() => void feed.refetch()}>Try again</Button>} />
       )}
       {!loading && !failed && tips.length === 0 && (
-        <EmptyState icon={<LightBulbIcon />} title={filtered ? "No tips match these filters" : "No tips yet"}
+        <EmptyState title={filtered ? "No tips match these filters" : "No tips yet"}
           action={filtered ? <Button variant="secondary" size="sm" onClick={clear}>Clear filters</Button> : undefined} />
       )}
       {!loading && !failed && tips.length > 0 ? (

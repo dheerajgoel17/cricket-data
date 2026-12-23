@@ -2295,6 +2295,7 @@
       "HotHome"
     ],
     "dependencies": [
+      "site/src/components/ui/button.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/home-phase-bar.tsx",
       "site/src/components/app/fixture-card.tsx",
@@ -3053,6 +3054,21 @@
     ]
   },
   {
+    "path": "site/src/components/layout/AppSidebar.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "AppSidebar",
+      "SIDE"
+    ],
+    "dependencies": [
+      "site/src/components/app/badges.tsx",
+      "site/src/components/app/status-label.tsx",
+      "site/src/components/ui/sidebar.tsx",
+      "site/src/components/layout/IosTabBar.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/layout/GlobalSearch.tsx",
     "platform": "web",
     "route": false,
@@ -3086,7 +3102,8 @@
     "platform": "web",
     "route": false,
     "exports": [
-      "IosTabBar"
+      "IosTabBar",
+      "TAB"
     ],
     "dependencies": []
   },
@@ -3102,7 +3119,8 @@
       "site/src/components/ui/sidebar.tsx",
       "site/src/components/layout/Header.tsx",
       "site/src/components/app/sponsor-banner.tsx",
-      "site/src/components/layout/IosTabBar.tsx"
+      "site/src/components/layout/IosTabBar.tsx",
+      "site/src/components/layout/AppSidebar.tsx"
     ]
   },
   {
@@ -3739,6 +3757,7 @@
       "PropsPage"
     ],
     "dependencies": [
+      "site/src/components/ui/button.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/hot-props.tsx",
       "site/src/components/app/fixture-card.tsx",

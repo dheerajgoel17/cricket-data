@@ -133,7 +133,7 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Entity hero | `EntityHero` | Player / team / league / venue identity strip |
 | Page atmosphere / hero wash | `HeroWash` (+ `engine/entity-accents.js`) | Hero-bound wash on player/team (scrolls with identity); elevated canvas everywhere |
 | Page header (shell) | layout `Header` + `TabTitle` | Top chrome; tab pages (except Fixtures) put the title in the bar via `TabTitle` / `HeaderActions` — app twin is `AppHeader title=` |
-| Empty section | `EmptyState` | Any list / unknown / error that can be empty — **not** `EmptyNote` (deprecated alias only); a route-level empty state passes `titleAs="h1"` so the 404 keeps a real heading |
+| Empty section | `EmptyState` | Any list / unknown / error that can be empty — **not** `EmptyNote` (deprecated alias only); `art` picks the ghost drawn above the title, `action` is the one way on; a route-level empty state passes `titleAs="h1"` so the 404 keeps a real heading |
 | 404 | `EmptyState` in `App.tsx` | Catch-all `*` route |
 | Forms | `LiveForm`, `Field`, `Segmented` (`forms.tsx`) | Pair tool, contact-ish inputs, live filters |
 | Metric / stat tile | `Metric`, `StatTile`, `StatGridCards` | Glance figures on Player / Odds / ResultView |
@@ -155,13 +155,13 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
 | Charts | `chart.tsx` bars; `HitRateCurve` (`hit-rate-curve.tsx`, engine `hitRateCurve` in `windows.js`) for hit rate across lines from the same entries; app `charts.tsx` adds a scrub crosshair (dashed vertical cursor snapped to the bar, dashed horizontal cursor with value, readout chip; maths in `chart-scrub.ts`, adapted from Candillon's Coinbase Pro chart, MIT; bars glide to a new height on the settle spring, adapted from Enzo Manuel Mangano's Miles bar chart, custom licence); app twin `ui/hit-rate-curve.tsx`; innings Manhattan + worm in `innings-charts.tsx` / app `ui/innings-charts.tsx` (engine `innings-charts.js`); chase `WinProbPlot` in `win-prob.tsx` / app `ui/win-prob.tsx` (engine `chase-state.js`) | Player + ResultView histograms; player hit-rate-by-line curve; fixture Innings tab; fixture Ground win probability |
-| Dismissal mix | `DismissalMix` in `viz.tsx` (donut ≥3 slices, bars otherwise); app twin `charts.tsx`; maths `engine/how-out.js` | Player how-out / bowler-credited kinds. `k=-1` → “not recorded” |
+| Dismissal mix | `DismissalMix` in `viz.tsx` (donut ≥3 slices with every kind named beside it, bars otherwise); app twin `charts.tsx`; maths `engine/how-out.js` | Player how-out / bowler-credited kinds. `k=-1` → “not recorded” |
 | Contact mailto | `Contact` Card + mailto CTA | Support surface |
 | Legal doc | `Legal` pages | Privacy / terms / disclaimer |
 | Cards / panels | `Card`, `Panel`, `FixtureCard` | Match surfaces, reference blocks — **not** around bleed stats tables |
 | Skeletons | `skeletons.tsx` | Route-shaped loading |
 | Sheets / drawers | shadcn `Sheet` | Filters, game detail — not primary navigation |
-| Tab bar / sidebar | `IosTabBar`, desktop source list | Shell chrome |
+| Tab bar / sidebar | `IosTabBar`, `AppSidebar` (sections + matches) | Shell chrome |
 | Blog editorial layout | `BlogLayout`, `BlogArticleFrame`, `BlogCover`, `BlogSectionHeading`, `BlogKeyPoints`, `BlogTipCallout`, `BlogDataTable` (`components/app/blog-editorial.tsx`) built on shadcn `Card`, `Button` and `Table`; `BlogPageSkeleton` in `skeletons.tsx`; scoped `.journal*` layout rules in `index.css` | Blog listing and article routes use the shared product dark tokens: green masthead and accents, elevated canvas, current report cards, compact teasers for every finished report, attributed tip callouts, flat data tables and a 900px desktop article. Report articles use full period prose, selected calls across tipsters, market context and every tipster's form with one supporting timeline table. Static blog loading shapes match the report index. No sample articles, category tabs, view-all link, sidebar or ads. Catalogue preview under Data. |
 
 See [Floating navigation dock](#floating-navigation-dock) for the shared app and mobile web behavior.

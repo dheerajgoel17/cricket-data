@@ -113,7 +113,7 @@ export function GlossaryPage() {
           </Accordion>
         </div>
       ) : (
-        <EmptyState title="Nothing matches" body="Try another search or clear the filters." />
+        <EmptyState art="search" title="Nothing matches" body="Try another search or clear the filters." />
       )}
     </div>
   );

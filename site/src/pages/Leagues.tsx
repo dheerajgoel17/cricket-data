@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRightIcon, TrophyIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { featuredEvents } from "@cricket/engine/tournament.js";
 import { useData } from "@/lib/data";
 import { useFixtures } from "@/hooks/useEngine";
@@ -39,7 +39,7 @@ export function LeaguesPage() {
     return (
       <>
         <TabTitle>Leagues</TabTitle>
-        <EmptyState icon={<TrophyIcon />} title="No leagues to show yet" body="Live and upcoming competitions appear here once the schedule and data are in." />
+        <EmptyState art="match" title="No leagues to show yet" body="Live and upcoming competitions appear here once the schedule and data are in." />
       </>
     );
   }

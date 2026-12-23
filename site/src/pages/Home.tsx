@@ -33,7 +33,7 @@ export function HomePage() {
       <HomePhaseBar value={phase} counts={ready ? counts : null} onChange={(p) => setQ({ view: p })} />
       <div className="flex flex-col gap-section pt-stack">
         {ready ? <FixtureRail fx={shown} second={sponsor ? <SponsorMatchCard slot="home_card" /> : null} /> : firstHomeRail && !q.view ? <section aria-label="Matches" dangerouslySetInnerHTML={{ __html: firstHomeRail }} /> : <RailSkeleton />}
-        <Suspense fallback={<HomePropsSkeleton />}><HotHome phase={phase} /></Suspense>
+        <Suspense fallback={<HomePropsSkeleton />}><HotHome phase={phase} onPhase={(p) => setQ({ view: p })} /></Suspense>
       </div>
     </div>
   );
