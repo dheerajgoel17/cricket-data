@@ -2413,6 +2413,18 @@
     ]
   },
   {
+    "path": "site/src/components/app/line-ticker.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "LineTape",
+      "LineTicker"
+    ],
+    "dependencies": [
+      "site/src/components/app/line-moves.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/live-board.tsx",
     "platform": "web",
     "route": false,
@@ -3129,6 +3141,7 @@
       "site/src/components/ui/sidebar.tsx",
       "site/src/components/layout/Header.tsx",
       "site/src/components/app/sponsor-banner.tsx",
+      "site/src/components/app/line-ticker.tsx",
       "site/src/components/layout/IosTabBar.tsx",
       "site/src/components/layout/AppSidebar.tsx"
     ]
@@ -3647,6 +3660,7 @@
       "site/src/components/app/line-ladder.tsx",
       "site/src/components/app/match-scoreboard.tsx",
       "site/src/components/app/market-panel.tsx",
+      "site/src/components/app/line-ticker.tsx",
       "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/note.tsx",
       "site/src/components/app/blog-editorial.tsx",

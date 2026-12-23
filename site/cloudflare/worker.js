@@ -40,7 +40,7 @@ const routes = new Map([
 const QUERY_CACHE = new Map([
   ["/api/tips", { seconds: 30, params: ["from", "limit", "record", "source", "status", "tipster", "to"] }], // polled every 60 s
   ["/api/trail", { seconds: 15, params: ["a", "b", "start"] }], // polled every 15 s while a match is on
-  ["/api/market", { seconds: 15, params: ["a", "b", "start", "id"] }],
+  ["/api/market", { seconds: 15, params: ["a", "b", "start", "id", "brief"] }],
 ]);
 const POST_BODY = new Set([adsAdmin, tipsIngest]);
 const POST_MAX = new Map([[adsAdmin, 8192], [tipsIngest, 512_000]]);

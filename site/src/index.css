@@ -194,6 +194,13 @@
 .ticker-roll-down { animation: ticker-roll-down 280ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
 
 /* Skeleton fill: a token-coloured shimmer the size of the real block, not a generic pulse. */
+/* Line moves under the header (line-ticker.tsx): two copies side by side, moved by one copy, so the loop has no seam. */
+@keyframes line-tape { to { transform: translateX(-50%); } }
+.line-tape > ul { animation: line-tape 64s linear infinite; }
+.line-tape:is(:hover, :focus-within, [data-paused]) > ul { animation-play-state: paused; }
+.line-tape:is(:focus-within, [data-paused]) { overflow-x: auto; scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) { .line-tape { overflow-x: auto; scrollbar-width: none; } .line-tape > ul { animation: none; } }
+
 @keyframes skeleton-shimmer {
   0% { background-position: 100% 0; }
   100% { background-position: -100% 0; }

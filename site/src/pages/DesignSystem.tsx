@@ -29,6 +29,7 @@ import { HeroWash, sideAccent } from "@/components/app/hero-wash";
 import { LadderRow, pricedFromBooks } from "@/components/app/line-ladder";
 import { MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { MoveChart, OddsGraph, OddsStrip } from "@/components/app/market-panel";
+import { LineTape } from "@/components/app/line-ticker";
 import { SPONSOR_COPY } from "@/lib/sponsor-copy";
 import { SponsorCard, SponsorMatchCard, SponsorStripBar, SponsorTowerCard } from "@/components/app/sponsor-banner";
 import { Note } from "@/components/app/note";
@@ -526,6 +527,9 @@ export function DesignSystemPage() {
           <Badge variant="miss">In play line</Badge>
           <Badge variant="hit">Hit</Badge>
           <Badge variant="pending">Open</Badge>
+        </PreviewFrame>
+        <PreviewFrame title="LineTape" description="The tape under the header on Fixtures, Player props and Fancy: live match odds (red dot), then moved lines and moved prices, newest first; green up, red down. It stops under the pointer, on focus and with its button; a row to scroll with reduced motion. Example moves here.">
+          <div className="w-full min-w-0"><LineTape hrefOf={() => "/props"} moves={[{ what: "odds" as const, t: "line" as const, player: "Home", match: "Home v Away", start_utc: "", from: 2.01, to: 1.71 }, { what: "price" as const, t: "line" as const, player: "F Bowler", stat: "wickets", line: 1.5, match: "Home v Away", start_utc: "", from: 1.67, to: 1.83 }, ...[["A Batter", 23.5, 20.5], ["B Opener", 21.5, 22.5], ["C Keeper", 28.5, 24.5], ["D Finisher", 16.5, 17.5], ["E Captain", 26.5, 29.5]].map(([player, from, to]) => ({ what: "line" as const, t: "line" as const, player: player as string, stat: "runs", match: "Home v Away", start_utc: "", from: from as number, to: to as number }))]} /></div>
         </PreviewFrame>
         <PreviewFrame title="LineMove" description="A book moved a pre-match line (amber, arrow = direction, 'was' = the line it left). Beside the name on prop and fancy rows; LineMovesStrip lists a match's moves above its tabs." source="components/app/live-spot.tsx">
           <div className="flex flex-wrap items-center gap-snug">

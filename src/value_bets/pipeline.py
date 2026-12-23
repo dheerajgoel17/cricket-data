@@ -644,6 +644,11 @@ def run():
     except Exception as e:
         book["moves"] = [m for m in (prev_book or {}).get("moves") or [] if isinstance(m, dict)]
         log(f"line moves not tracked: {e!r}")
+    try:  # the same for a price that changed while its line stayed: ``price_moves``, for the site's tape only
+        book["price_moves"] = booklines.track_prices(book, prev_book, now)
+    except Exception as e:
+        book["price_moves"] = [m for m in (prev_book or {}).get("price_moves") or [] if isinstance(m, dict)]
+        log(f"price moves not tracked: {e!r}")
     log(f"book lines: {len(book['lines'])} player lines from {len({x['source'] for r in book['lines'] for x in r['books']})} source(s)")
     n_inn = sum(1 for r in rows if r.get("inn"))
     if n_inn:
