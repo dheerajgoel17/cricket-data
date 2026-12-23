@@ -19,3 +19,6 @@ export function sponsorAllowed({ country, region }: Geo): boolean {
 
 /** Pages with the phone strip: the five tabs, a match and a player. Never the legal, account or admin pages. */
 export const stripPath = (pathname: string): boolean => /^\/(?:(?:props|fancy|tips|leagues)\/?|(?:fixture|player)\/.+)?$/.test(pathname);
+
+/** Desktop inside pages with the side column. Home has its own card; legal, account and admin pages have none. */
+export const railPath = (pathname: string): boolean => /^\/(?:(?:props|fancy|tips|leagues)\/?|(?:fixture|player|team|league|venue)\/.+)$/.test(pathname);

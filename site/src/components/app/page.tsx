@@ -113,7 +113,7 @@ export function StickyPanel({ children, className, label }: { children: ReactNod
 
 /** Directory / card surfaces: one column on phone, two from `md`, three from `xl`. */
 export function CardGrid({ children, className, ...rest }: { children: ReactNode; className?: string } & HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("grid grid-cols-1 gap-stack md:grid-cols-2 xl:grid-cols-3", className)} {...rest}>{children}</div>;
+  return <div className={cn("grid grid-cols-1 gap-stack md:grid-cols-2 xl:grid-cols-3 min-[1400px]:max-[1700px]:group-has-data-rail/page:grid-cols-2", className)} {...rest}>{children}</div>;
 }
 
 export const Chips = ({ list }: { list: [string, unknown][] }) => (

@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-23 — Sponsor side column on desktop inside pages
+
+- **Path:** `site/src/components/app/sponsor-banner.tsx`, `site/src/lib/sponsor.ts`, `site/src/components/layout/Shell.tsx`, `site/src/components/app/{page,hot-props}.tsx`, `site/src/pages/DesignSystem.tsx`, `docs/SITE.md`
+- **Change:** adds `SponsorTowerCard` (animated, tall and narrow) and `SponsorRail`, a 16rem sticky column right of the page from 1400 px, drawn only where the sponsor is shown. `SponsorBanner` now shows from `lg` to 1400 px, so a page never carries both. In the dense props table the prices and the hit rates no longer wrap from 1400 px. `CardGrid` shows two cards a row beside the column until 1700 px, where three fit again.
+- **Callers:** Shell on every path in `railPath`. Re-check `/props`, a match and a player at 1024, 1366, 1400 and 1440.
+
 ### 2026-12-23 — SponsorBanner follows the sponsor's brand kit
 
 - **Path:** `site/src/components/app/tiprun-logo.tsx`, `sponsor-banner.tsx`, `sponsor-banner.css`

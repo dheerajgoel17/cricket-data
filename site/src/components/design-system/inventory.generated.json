@@ -2910,8 +2910,10 @@
       "SponsorBanner",
       "SponsorCard",
       "SponsorMatchCard",
+      "SponsorRail",
       "SponsorStrip",
-      "SponsorStripBar"
+      "SponsorStripBar",
+      "SponsorTowerCard"
     ],
     "dependencies": [
       "site/src/components/app/tiprun-logo.tsx"
