@@ -55,6 +55,7 @@ import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
 import { PlayerAvatar } from "./portrait";
 import { DEFAULTS, activeFilters, clearFilter, enoughHistory, narrow, options, order, parseScreener, screenerParams, type Screener } from "@/lib/screener";
 import { T_ENTER } from "@/lib/motion";
+import { useKept } from "@/lib/use-kept";
 
 const MAX_ROWS = 30;
 type Win = "season" | "h2h" | "ven" | "l5" | "l10";
@@ -523,7 +524,7 @@ export function PropTable(props: { rows: Row[]; win: Win; onWin: (w: Win) => voi
 export function HotProps({ teams, start, fmt, archive, saved, archivedScore, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; archive?: any; saved?: any; archivedScore?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
   // The screener's filters: in the URL on the Props page (a link or a refresh restores the view, and going to a player and back keeps it), plain state elsewhere (home, a fixture's own page).
   const [params, setParams] = useSearchParams();
-  const [local, setLocal] = useState<Screener>(DEFAULTS);
+  const [local, setLocal] = useKept<Screener>(`screener:${teams?.join() ?? ""}`, DEFAULTS);
   const urlState = !!syncUrl && !teams;
   const paramText = params.toString();
   const sc = useMemo(() => (urlState ? parseScreener(new URLSearchParams(paramText)) : local), [urlState, paramText, local]);

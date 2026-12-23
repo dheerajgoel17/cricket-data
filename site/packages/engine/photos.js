@@ -28,6 +28,7 @@ export const TEAM_FILL = {
   "brampton blazers": "6P", dubai: "DE", "eastern cape iinyathi": "JC", "eastern storm": "JF",
   "emirates blues": "DD", "emirates red": "R1", "england champions": "VL", fujairah: "DH",
   "garden route badgers": "J9", "india a": "6S", "india champions": "VJ", "limpopo impalas": "JD",
+  "melbourne renegades": "4L",
   "mississauga skyhawks": "RC", "montreal warriors": "2K", "mpumalanga rhinos": "JA",
   "north west dragons": "JE", "northern cape heat": "J8", "pakistan u19 women": "NR", rocks: "JG",
   sharjah: "DG", "south africa champions": "VN", "south africa emerging": "16R",
