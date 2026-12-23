@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-23T18:11:34Z",
+ "generated_at_utc": "2026-12-23T18:38:55Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -741,6 +741,29 @@
    "edge": 0.17,
    "edge_pct": 17,
    "bat_first": true
+  },
+  {
+   "alert_id": "2026-12-26-south-africa-women-v-india-women|match_runouts||0|over",
+   "fixture_id": "2026-12-26-south-africa-women-v-india-women",
+   "match": "South Africa Women vs India Women",
+   "format": "T20",
+   "series": "IND-W vs SA-W 2026",
+   "start_utc": "2026-12-26T16:00:00Z",
+   "start_ist": "2026-12-26 21:30 IST",
+   "key": "match_runouts",
+   "team": null,
+   "inn": 0,
+   "side": "over",
+   "line": 0.5,
+   "best_odds": 1.65,
+   "best_source": "VBET",
+   "hits": 27,
+   "played": 36,
+   "window": 20,
+   "chance": 0.7087,
+   "edge": 0.1693,
+   "edge_pct": 16.9,
+   "bat_first": false
   },
   {
    "alert_id": "2026-12-26-south-africa-v-england|overs_10|England|1|over",
