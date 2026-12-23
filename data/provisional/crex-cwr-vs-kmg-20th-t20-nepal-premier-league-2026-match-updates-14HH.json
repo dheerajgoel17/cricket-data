@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-18",
   "date": "2026-11-09",
   "event": "Nepal Premier League",
   "gender": "male",
@@ -95,6 +96,7 @@
       "runs": "52",
       "runs_conceded": "15",
       "sixes": "4",
+      "source_player_id": "6Z2",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -154,6 +156,7 @@
       "runs": "20",
       "runs_conceded": "43",
       "sixes": "3",
+      "source_player_id": "YT",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -193,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4O3",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -252,6 +256,7 @@
       "runs": "5",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "69N",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "2"
@@ -271,6 +276,7 @@
       "runs": "1",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "72A",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "3"
@@ -290,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "FUH",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "0"
@@ -309,6 +316,7 @@
       "runs": "13",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "122",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "0"
@@ -328,6 +336,7 @@
       "runs": "2",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "FO",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "2"
@@ -347,6 +356,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "72K",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "0"
@@ -366,6 +376,7 @@
       "runs": "29",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "472",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "1"
@@ -385,6 +396,7 @@
       "runs": "55",
       "runs_conceded": "13",
       "sixes": "3",
+      "source_player_id": "83",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "0"
@@ -404,6 +416,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "17B",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "0"
@@ -423,6 +436,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7SU",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "0"
@@ -442,6 +456,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "730",
       "stumpings": "0",
       "team": "Chitwan Rhinos",
       "wickets": "0"

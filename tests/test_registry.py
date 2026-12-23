@@ -47,6 +47,19 @@ def test_committed_aliases_resolve_athapaththu():
     assert resolve("Athapaththu", "Sri Lanka", {}, aliases)[0] == "ac56b5a7"
 
 
+def test_committed_lahiru_udara_alias_links_the_initials_name():
+    root = Path(__file__).resolve().parents[1] / "data"
+    aliases = load_aliases(Store(root))
+    assert resolve("Lahiru Udara", "Sri Lanka", {}, aliases) == ("07b6c3c1", "alias", "")
+    for name in ("crex-afg-vs-sl-3rd-qtr-final-asian-games-mens-t20-2023-match-updates-MF7.json",
+                 "crex-eng-a-vs-sl-tour-sri-lanka-tour-of-england-2026-match-updates-13TF.json",
+                 "crex-eng-a-vs-sl-tour-sri-lanka-tour-of-england-2026-match-updates-13TG.json"):
+        doc = json.loads((root / "provisional" / name).read_text())
+        rows = [p for p in doc["players"] if p["player"] == "Lahiru Udara"]
+        assert rows and all(p["player_id"] == "07b6c3c1" for p in rows)
+    assert "Lahiru Udara" not in (root / "provisional_unmatched.csv").read_text()
+
+
 def test_resolve_initials_and_ambiguity():
     ros = {("england", "male"): {"a": ("HC Brook", "2026", 5), "b": ("JE Root", "2026", 5),
                                  "c": ("S Curran", "2026", 1), "d": ("SM Curran", "2026", 1)}}

@@ -60,6 +60,28 @@ jobs:
           path: .cache
           key: crex-index-${{ github.run_id }}
           restore-keys: crex-index-
+      - name: Today's date (cache key for the daily recent Base download)
+        id: day
+        run: echo "d=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore today's recent Base download
+        id: base_zip
+        uses: actions/cache/restore@v4
+        with:
+          path: .basecache
+          key: base-recent-${{ steps.day.outputs.d }}
+          restore-keys: base-recent-
+      - name: Download recent Base archive (once a day)
+        id: base_download
+        if: steps.base_zip.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: python scripts/download_base_archive.py .basecache/recently_added_30_json.zip recently_added_30_json.zip
+      - name: Keep today's recent Base download
+        # The downloader creates the final path only after validating the ZIP and its members.
+        if: steps.base_download.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .basecache
+          key: ${{ steps.base_zip.outputs.cache-primary-key }}
       - name: Health check (which layer would break?)
         id: health
         if: inputs.health_check || github.event.schedule == '17 3 * * *'  # daily; it downloads the sitemaps
@@ -83,10 +105,15 @@ jobs:
         run: |
           echo "started=$(date -u +%s)" >> "$GITHUB_OUTPUT"
           echo "batch_size=$BACKFILL_BATCH_SIZE" >> "$GITHUB_OUTPUT"
+          ARGS=()
+          if [ -s .basecache/recently_added_30_json.zip ]; then
+            echo "using the cached recent Base archive"
+            ARGS+=(--zip .basecache/recently_added_30_json.zip)
+          fi
           set +e
           cricket-data update --enable-scraper --provisional-days "$PROVISIONAL_DAYS" \
             --backfill-batch-size "$BACKFILL_BATCH_SIZE" \
-            --backfill-priority "$BACKFILL_PRIORITY" 2>&1 | tee scraper_output.log
+            --backfill-priority "$BACKFILL_PRIORITY" "${ARGS[@]}" 2>&1 | tee scraper_output.log
           rc=("${PIPESTATUS[@]}")
           set -e
           {
@@ -276,7 +303,7 @@ jobs:
         if: always()
         env:
           STEPS: ${{ toJSON(steps) }}
-        run: python3 scripts/report_failed_steps.py --optional health,scrape
+        run: python3 scripts/report_failed_steps.py --optional health,scrape,base_download
 
       - name: Open an issue if scraper infrastructure failed
         if: failure() && steps.check_failures.outputs.has_failures != 'true'

@@ -132,6 +132,13 @@ def test_the_committed_overrides_file_lists_each_player_once_and_marks_shared_ph
     assert len(I.load_overrides(f.parents[1])) == len(rows)
 
 
+def test_the_committed_overrides_link_lahiru_udara_to_his_source_player():
+    from pathlib import Path
+
+    data = Path(__file__).resolve().parents[2] / "data"
+    assert I.load_overrides(data).get("07b6c3c1") == "4XE"
+
+
 def test_a_minted_id_for_a_person_base_lists_by_initials_shares_the_face_but_not_the_link():
     """Dewan Marais: the scraped scorecards mint an id for the full name, Base has 'D Marais' (the photo matcher gave him the source page). The priced minted id is the
     same person, so he gets the picture; the identity link stays with the one id that holds it."""

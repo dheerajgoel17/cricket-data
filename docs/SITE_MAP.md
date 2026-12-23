@@ -19,10 +19,10 @@ odds are served from their own backend (bookmaker logos, plus a "Sportsbook Odds
 | `/odds-converter` | fractional/decimal/American converter | `/odds` | **decimal only** (house rule): implied probability, margin removal, EV, Kelly |
 | `/stats-explained` | glossary with category/difficulty filters | `/glossary` | markets, void rules, DNP, hit rate, fair odds |
 | `/free-tools`, `/features` | tools hub | `/tools` (and `/features`) | |
-| `/free-bets` | affiliate offers | not built | we run no affiliate links |
+| `/free-bets` | affiliate offers | not built | one labelled sponsor banner (docs/SITE.md "Ads"), no offers page |
 | `/betting-academy/*` | blog | not built | could reuse the glossary as articles |
 | `/saved`, login | favourites | removed from chrome (`/saved` → `/`); watchlist stars remain via account | optional free account |
-| footer | tools, popular leagues, resources, responsible gambling | unlisted `/privacy-policy`, `/terms-of-use`, `/docs` (typed URLs only; stats/data site; no gambling promotion) | |
+| footer | tools, popular leagues, resources, responsible gambling | unlisted `/privacy-policy`, `/terms-of-use`, `/docs` (typed URLs only; stats/data site; paid banners marked Sponsored) | |
 
 ## Routing and SEO
 The app routes on the URL hash internally, and also accepts path URLs (`/player/123`): `vercel.json` rewrites unknown paths to `index.html`

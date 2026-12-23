@@ -1,39 +1,39 @@
 {
- "generated_at_utc": "2026-12-17T21:47:26Z",
- "n": 295,
- "pnl_u": 27.837,
+ "generated_at_utc": "2026-12-23T14:40:55Z",
+ "n": 365,
+ "pnl_u": 16.751,
  "by": {
-  "model|?|batter_milestone": {
-   "n": 58,
-   "won": 34,
-   "lost": 19,
-   "push": 0,
-   "void": 5,
-   "pnl_u": 3.431
-  },
   "model|?|batter_runs": {
-   "n": 45,
-   "won": 22,
-   "lost": 12,
+   "n": 64,
+   "won": 29,
+   "lost": 22,
    "push": 0,
-   "void": 11,
-   "pnl_u": 6.768
+   "void": 13,
+   "pnl_u": 3.008
+  },
+  "model|?|batter_milestone": {
+   "n": 88,
+   "won": 49,
+   "lost": 32,
+   "push": 0,
+   "void": 7,
+   "pnl_u": -3.763
   },
   "model|?|batter_fours": {
-   "n": 103,
-   "won": 46,
-   "lost": 38,
+   "n": 116,
+   "won": 52,
+   "lost": 44,
    "push": 0,
-   "void": 19,
-   "pnl_u": 7.501
+   "void": 20,
+   "pnl_u": 7.76
   },
   "model|?|bowler_wickets": {
-   "n": 19,
-   "won": 6,
-   "lost": 5,
+   "n": 21,
+   "won": 7,
+   "lost": 6,
    "push": 0,
    "void": 8,
-   "pnl_u": 3.636
+   "pnl_u": 5.386
   },
   "model|?|bowler_milestone": {
    "n": 9,
@@ -44,12 +44,12 @@
    "pnl_u": 0.333
   },
   "model|?|batter_sixes": {
-   "n": 60,
-   "won": 21,
-   "lost": 22,
+   "n": 66,
+   "won": 23,
+   "lost": 26,
    "push": 0,
    "void": 17,
-   "pnl_u": 4.548
+   "pnl_u": 2.407
   },
   "model|T20|batter_runs": {
    "n": 1,

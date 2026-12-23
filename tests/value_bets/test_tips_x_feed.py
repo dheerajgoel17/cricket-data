@@ -208,3 +208,34 @@ def test_feed_keeps_a_quoted_post_as_context_not_as_this_tweet_s_own_words():
     post = tips_x.parse_feed(xml)[0]
     assert post["quoted_text"] == "NZ Backed @ 4.3"
     assert "Winner From X" in post["text"]
+
+
+def test_the_json_timeline_fallback_reads_own_posts_only(monkeypatch):
+    import json
+    monkeypatch.delenv("TIPS_X_RELAY_URL", raising=False)
+    monkeypatch.delenv("TIPS_X_FEED_BASE", raising=False)
+    monkeypatch.delenv("TIPS_X_SYNDICATION_BASE", raising=False)
+    monkeypatch.setenv("TIPS_X_API_BASE", "https://api.invalid")
+    monkeypatch.setattr(tips_x.time, "sleep", lambda s: None)
+
+    class Resp:
+        def __init__(self, body):
+            self.body = body
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return self.body.encode()
+
+    payload = {"code": 200, "results": [
+        {"type": "status", "id": "2135397093464519009", "text": "SA W 10 Over Runs #Pick1\n\n58 Yes ✅️", "created_timestamp": 1797953315, "author": {"screen_name": "TradeCric"}},
+        {"type": "status", "id": "2135397093464519008", "text": "reply from another account", "created_timestamp": 1797953314, "author": {"screen_name": "someone"}},
+        {"type": "status", "id": "2135397090000000000", "text": "older own post", "created_timestamp": 1797953310, "author": {"screen_name": "TradeCric"}},
+    ]}
+    seen = []
+    monkeypatch.setattr(tips_x.urllib.request, "urlopen", lambda req, timeout=0: seen.append(req.full_url) or Resp(json.dumps(payload)))
+    diag = {}
+    posts = tips_x.fetch_handle_timeline("TradeCric", after_id=2135397090000000000, diagnostics=diag)
+    assert [p["id"] for p in posts] == ["2135397093464519009"]
+    assert posts[0]["posted_at"] == "2026-12-22T15:28:35Z"
+    assert seen == ["https://api.invalid/2/profile/TradeCric/statuses?with_replies=1"]
+    assert diag == {"status": "ok", "via": "api"}
+    assert not tips_x.read_failed(diag)

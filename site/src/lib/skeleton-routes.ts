@@ -24,7 +24,7 @@ export const SKELETON_ROUTES: readonly SkeletonRoute[] = [
   { id: "fixture/ground", page: "Fixture · Ground", shape: "ground", file: "components/app/fixture-ground.tsx" },
   { id: "player", page: "Player page", shape: "player", file: "pages/Player.tsx" },
   { id: "umpire", page: "Umpire page", shape: "list", file: "pages/Umpire.tsx" },
-  { id: "markets/team", page: "Team / ground markets", shape: "list", file: "pages/Markets.tsx" },
+  { id: "markets/team", page: "Team page", shape: "ground", file: "pages/Team.tsx" },
   { id: "scorecard", page: "Scorecard route", shape: "scorecard", file: "components/app/skeletons.tsx" },
   { id: "leagues", page: "Leagues · tournament stats", shape: "league", file: "components/app/tournament-stats.tsx" },
 ] as const;
@@ -37,8 +37,8 @@ export function routeShape(pathname: string): RouteShape {
   if (p === "/") return "home";
   if (p.startsWith("/player/")) return "player";
   if (p.startsWith("/fixture/")) return "match";
-  if (/^\/venue\/[^/]+$/.test(p)) return "ground";
-  if (/^\/team\/[^/]+$/.test(p) || /^\/umpire\/[^/]+$/.test(p) || p === "/teams" || p === "/players" || p === "/umpires" || p === "/pair" || p === "/odds" || p === "/glossary") return "list";
+  if (/^\/(venue|team)\/[^/]+$/.test(p)) return "ground"; // one layout: hero, tabs, cards
+  if (/^\/umpire\/[^/]+$/.test(p) || p === "/teams" || p === "/players" || p === "/umpires" || p === "/pair" || p === "/odds" || p === "/glossary") return "list";
   if (p === "/leagues" || p === "/competitions" || p.startsWith("/league/")) return "league";
   return "rows"; // props, fancy, tips, and anything else
 }

@@ -14,6 +14,14 @@ const linkRel = (rel: string, href: string) => {
   el.href = href;
 };
 
+let share = { image: "", description: "" };
+/** A page with its own share picture and description (a blog story): set while it is open, `syncMeta` reads it. */
+export const useShare = (image: string, description: string) => useEffect(() => {
+  share = { image, description };
+  syncMeta(location.pathname);
+  return () => { share = { image: "", description: "" }; };
+}, [image, description]);
+
 /** Sets the document title (one call per page render is fine). The description, canonical link and share tags follow it in `syncMeta`. */
 export function setTitle(t: string) { if (typeof document !== "undefined") document.title = fullTitle(t); }
 export const useTitle = (t: string) => useEffect(() => { document.title = fullTitle(t); }, [t]);
@@ -25,16 +33,16 @@ export function syncMeta(pathname: string, canonicalPathname = pathname) {
   const path = canonicalPathname === "/" ? "/" : canonicalPathname.replace(/\/+$/, "");
   const url = `${location.origin}${path}`;
   const kind = /^\/(player|fixture|venue)\/([^/?#]+)/.exec(path);
-  const image = kind
+  const image = share.image ? `${location.origin}${share.image}` : kind
     ? `${location.origin}${cardPath(kind[1] === "player" ? { p: kind[2] } : kind[1] === "venue" ? { v: kind[2] } : { f: kind[2] })}`
     : `${location.origin}/og.png?v=${CARD_V}`;
   const ogUrl = kind ? `${location.origin}/share${path}` : url;
   let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
   link.href = url;
-  meta("name", "description", description);
+  meta("name", "description", share.description || description);
   meta("name", "robots", noindex ? "noindex, follow" : "index, follow, max-image-preview:large");
-  for (const [attr, key, value] of shareMetas({ title: document.title, description, url: ogUrl, image, alt: document.title })) {
+  for (const [attr, key, value] of shareMetas({ title: document.title, description: share.description || description, url: ogUrl, image, alt: document.title })) {
     meta(attr, key, value);
   }
   linkRel("image_src", image);

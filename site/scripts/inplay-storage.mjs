@@ -4,13 +4,28 @@ import { dbHeaders } from "./inplay-log.mjs";
 
 const bucket = "inplay-history";
 const pairKey = (pair) => createHash("sha256").update(pair).digest("hex");
+const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function historyStorage({ base, key, fetchImpl = fetch }) {
+export function historyStorage({ base, key, fetchImpl = fetch, wait = sleep, retries = 3 }) {
   async function request(path, { method = "GET", body, type = "application/json", upsert = false } = {}) {
-    return fetchImpl(`${base}/storage/v1/object/${path}`, {
-      method, body, signal: AbortSignal.timeout(15_000),
-      headers: { ...dbHeaders(key), "Content-Type": type, ...(upsert ? { "x-upsert": "true" } : {}) },
-    });
+    const url = `${base}/storage/v1/object/${path}`;
+    for (let attempt = 0; ; attempt++) {
+      let res;
+      try {
+        res = await fetchImpl(url, {
+          method, body, signal: AbortSignal.timeout(15_000),
+          headers: { ...dbHeaders(key), "Content-Type": type, ...(upsert ? { "x-upsert": "true" } : {}) },
+        });
+      } catch (err) {
+        if (attempt >= retries) throw err;
+        await wait(1000 * 2 ** attempt);
+        continue;
+      }
+      if (!RETRY_STATUS.has(res.status) || attempt >= retries) return res;
+      if (res.body) await res.body.cancel().catch(() => {});
+      await wait(1000 * 2 ** attempt);
+    }
   }
 
   async function read(path, missing = false) {

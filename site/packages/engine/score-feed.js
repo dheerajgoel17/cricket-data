@@ -8,6 +8,7 @@
  * checks the decoding on one snapshot, with no timing noise. Teams and players are the source's keys; names come from the page.
  */
 import { idMaps, isResultLine, oversToBalls, pageState, parseCardRows, stateAt, strikeRate } from "./live.js";
+import { sourceMatchKey } from "./util.js";
 
 const num = (x) => { const n = parseInt(String(x ?? "").replace(/[^\d-]/g, ""), 10); return Number.isFinite(n) ? n : 0; };
 const text = (x) => String(x || "").replace(/<[^>]*>/g, "").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, "").replace(/\s+/g, " ").trim();
@@ -25,9 +26,7 @@ function feedScore(raw) {
   return m ? score(m[1], m[2], m[3]) : { ...NO_SCORE };
 }
 
-export function matchKey(url) {
-  return String(url || "").replace(/\/+$/, "").split("-").pop() || "";
-}
+export const matchKey = sourceMatchKey;
 
 export function isMultiDay(fmt) {
   return /test|^fc$|first.?class/i.test(String(fmt || ""));

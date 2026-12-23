@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BOOK_KEEP_MS, BOOK_WINDOW_MS, SCOPE_LABEL, TEST_KEEP_MS, archiveFixture, bookFormatFor, bookLinesFor, bookName, bookQuotes, bookScopesFor, bookStatsFor, fancyByLine, fancyFor, fancyHeadline, fixtureBooks, isFixtureId, keepMsFor, lineProb, lineScope, ofBookMatch, overProb, sameFixture, sameFixtureId, sameFmt, sameMatchWindow, sameMatchWindowFor, teamKey, preMatchBooks, withArchive, withMoves, fixtureMoves } from "@cricket/engine/lines.js";
+import { BOOK_KEEP_MS, BOOK_WINDOW_MS, SCOPE_LABEL, TEST_KEEP_MS, archiveFixture, bookFormatFor, bookLinesFor, bookName, bookQuotes, bookScopesFor, bookStatsFor, fancyByLine, fancyFor, fancyHeadline, fixtureBooks, isFixtureId, keepMsFor, lineProb, lineScope, ofBookMatch, overProb, sameFixture, sameFixtureId, sameFmt, sameMatchWindow, sameMatchWindowFor, teamKey, preMatchBooks, withArchive, withMoves, fixtureMoves, tickerMoves } from "@cricket/engine/lines.js";
 
 const NOW = Date.parse("2026-10-27T05:00:00Z");
 const L = (line, over, under, extra = {}) => ({ pid: "ab12", stat: "runs", fmt: "T20", line, match: "India vs NZ", competition: "T20I",
@@ -517,6 +517,27 @@ test("withMoves stamps the moved line on that source's entry only, before the st
   assert.equal(withMoves(doc, Date.parse("2026-10-27T07:30:00Z")).lines[0].books[0].moved, undefined); // started: not a pre-match move
   assert.equal(withMoves({ lines: doc.lines }, NOW).lines, doc.lines); // no moves, the same doc
   assert.equal(fixtureMoves(doc, fx, NOW).length, 2);
+});
+
+test("tickerMoves: moves still quoted on matches to come, one per market, newest first", () => {
+  const b = (from, to, at, extra = {}) => ({ source: "bet365", kind: "bookmaker", over: 1.9, under: 1.9, moved: { from, to, at, n: 1 }, ...extra });
+  const doc = { lines: [
+    L(17.5, 1.9, 1.9, { books: [b(16.5, 17.5, "2026-10-27T03:00:00Z"), b(15.5, 17.5, "2026-10-27T04:00:00Z")] }), // two books moved it: the later one
+    L(20.5, 1.9, 1.9, { pid: "cd34", books: [b(21.5, 20.5, "2026-10-27T04:30:00Z")] }),
+    L(10.5, 1.9, 1.9, { pid: "ef56", books: [b(21.5, 10.5, "2026-10-27T04:30:00Z")] }), // same run, bigger share of the old line
+    L(9.5, 1.9, 1.9, { pid: "gone", start_utc: "2026-10-27T04:00:00Z", books: [b(8.5, 9.5, "2026-10-27T03:59:00Z")] }), // started
+    L(9.5, 1.9, 1.9, { pid: "live", books: [b(8.5, 9.5, "2026-10-27T04:50:00Z", { live: true })] }),
+    L(9.5, 1.9, 1.9, { pid: "still" }), // never moved
+  ], fancy: [{ match: "India vs NZ", start_utc: "2026-10-27T07:00:00Z", fmt: "T20", key: "match_runs", scope: "match", line: 310.5, moved: { from: 300.5, to: 310.5, at: "2026-10-27T01:00:00Z" } }] };
+  assert.deepEqual(tickerMoves(doc, NOW).map((m) => [m.pid || m.key, m.from, m.to]), [["ef56", 21.5, 10.5], ["cd34", 21.5, 20.5], ["ab12", 15.5, 17.5], ["match_runs", 300.5, 310.5]]);
+  assert.equal(tickerMoves(doc, NOW, 2).length, 2);
+  const pm = (extra) => ({ t: "line", match: "India vs NZ", start_utc: "2026-10-27T07:00:00Z", pid: "still", stat: "runs", source: "bet365", kind: "bookmaker", line: 9.5, open: 1.67, price: 1.9, at: "2026-10-27T04:40:00Z", ...extra });
+  const priced = (...price_moves) => tickerMoves({ lines: doc.lines, price_moves }, NOW).filter((m) => m.what === "price").map((m) => [m.pid, m.line, m.from, m.to]);
+  assert.deepEqual(priced(pm()), [["still", 9.5, 1.67, 1.9]]);
+  assert.deepEqual(priced(pm({ open: 1.87 })), []); // 53.5% to 52.6%: under the step
+  assert.deepEqual(priced(pm({ price: 2.1 })), []); // no longer what the book quotes
+  assert.deepEqual(priced(pm({ pid: "ab12", line: 17.5 })), []); // its line moved: that is the entry
+  assert.deepEqual(tickerMoves(null, NOW), []);
 });
 
 test("ODI numeric run sessions stay distinct from totals, conditional per side, and within their fixture", async () => {

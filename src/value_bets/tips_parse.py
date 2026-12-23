@@ -29,7 +29,7 @@ _VS = re.compile(
     re.I,
 )
 _PROP = re.compile(
-    r"([A-Za-z][A-Za-z .'-]{1,40}?(?:\s+(?:U|Under\s?)\d{2})?)\s+\b(over|under|o|u)\b\s+(\d+(?:\.\d+)?)"
+    r"([A-Za-z][A-Za-z .'-]{1,40}?(?:\s+(?:U|Under\s?)\d{2})?)\s+\b(over|under|overs|unders|o|u)\b\s+(\d+(?:\.\d+)?)"
     r"(?:\s+\b(runs?|balls?|wickets?|wkts?|fours?|4s|sixes?|6s|catches?|stump(?:ing)?s?)\b)?",
     re.I,
 )
@@ -37,8 +37,11 @@ _TEAM_MARKET = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?(?:\s+U19)?)\s+"
     r"(?:(?P<inn>[12])(?:st|nd)\s+inn(?:s|ings)?\s+)?"
     r"(?:(?P<overs>\d{1,2})\s*(?:over|ov)s?(?:\s+(?:runs?|total))?|(?:team\s+(?:total\s+)?|total\s+)(?P<stat>runs|fours|sixes)|innings\s+total|(?P<inn2>[12])(?:st|nd)\s+inn(?:s|ings)?\s+runs?)"
-    r"\s*[:–—-]?\s*(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|yes|not|no|o|u))"
+    r"\s*[:–—-]?\s*(?:(?P<side>over|under|overs|unders|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<exchange_line>\d+(?:\.\d+)?)\s+(?P<exchange_side>over|under|overs|unders|yes|not|no|o|u))"
     r"(?=$|[\s✅🔻@])", re.I,
+)
+_SESSION_IN_OVERS = re.compile(  # "Australia over 48.5 in 15 overs - 2nd Innings of the current test": a side's session, not a player "Australia"
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,45}?(?:\s+U19)?)\s+(?P<side>over|under|o|u|yes|not|no)\s+(?P<line>\d+(?:\.\d+)?)\s+in\s+(?P<overs>\d{1,2})\s*overs?(?=$|[\s✅🔻@,–—-])", re.I,
 )
 _TO_SCORE = re.compile(
     r"^(?:backed|laid)\s+(?P<team>[A-Za-z][A-Za-z .&'-]{0,45}?)\s+to\s+score\s+(?P<line>\d+(?:\.\d+)?)\s+"
@@ -56,6 +59,9 @@ _FOW = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+fall\s+of\s+(?:(?:1st|first)\s+)?(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+wickets?\s+(?:runs?\s*)?[:–—-]?\s*"
     r"(?:(?P<side>over|under|yes|not|no|o|u)\s+(?P<line>\d+(?:\.\d+)?)|(?P<xline>\d+(?:\.\d+)?)\s+(?P<xside>over|under|yes|not|no|o|u))(?=$|[\s✅🔻@])", re.I,
 )
+_FOW_WKT = re.compile(  # "Melbourne Stars 3 Wkt Runs 80 Not": score at the fall of the 3rd wicket
+    r"(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+(?P<n>\d{1,2})(?:st|nd|rd|th)?\s+(?:wkt|wickets?)\s+runs?\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>over|under|yes|not|no|o|u)\b", re.I,
+)
 _COMPACT_VS = re.compile(r"\b([A-Z]{2,12}(?:U19)?)(?:vs|v)([A-Z]{2,12}(?:U19)?)\b")
 _RUNLINE = re.compile(
     r"^(?:(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,35}?)\s+)?(?P<market>lambi|first innings total)\s+"
@@ -63,7 +69,7 @@ _RUNLINE = re.compile(
 )
 _FIRST_INN_SIDE = re.compile(r"^first\s+innings\s+(?:total|runs)\s+(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I)
 _TEAM_STAT_LINE = re.compile(
-    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:total\s+)?(?P<stat>fours?|forus|sixes?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:total\s+)?(?P<stat>fours?|forus|sixes?|dismissals?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
 # A sportsbook receipt can put the fixture and competition before an innings-market label.
 # Preserve that market's named team instead of letting the generic "total sixes" matcher eat it.
@@ -77,6 +83,9 @@ _IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][
 _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
 _STAKED_RUNLINE = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z .'-]{1,30})\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|overs?|unders?)\s*[!✅]*$", re.I,
+)
+_TEAM_LINE_FIRST = re.compile(  # "AUS women 340.5 UNDERS @ 1.87 Take it in sportsbook"
+    r"^(?P<team>[A-Za-z][A-Za-z .'-]{1,40}?)\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|overs?|unders?|over|under)\b", re.I,
 )
 _WINNER_PREFIX = re.compile(
     r"^(?P<act>backed|backing|laid|laying)(?:\s+(?:again|more))?\s+"
@@ -301,9 +310,9 @@ def _half(side_word: str, line: float) -> float:
 
 def _side(s: str) -> str | None:
     t = (s or "").lower()
-    if t in ("o", "over"):
+    if t in ("o", "over", "overs"):
         return "over"
-    if t in ("u", "under"):
+    if t in ("u", "under", "unders"):
         return "under"
     return None
 
@@ -348,11 +357,13 @@ def _extract_odds(raw: str) -> float | None:
         return words
     if re.search(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)evens?\b", raw, re.I):
         return 2.0
-    m = re.search(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)(\d+(?:\.\d+)?)(?!\w|[./]\d)", raw, re.I)
-    if not m:
-        return None
-    o = float(m.group(1))
-    return o if math.isfinite(o) and o >= 1.01 else None
+    for m in re.finditer(r"(?:@\s*|\bat\s+|\bodds\s*:?\s*)(\d+(?:\.\d+)?)(?!\w|[./]\d)", raw, re.I):
+        if re.match(r"\s*(?:units?|u|points?|stakes?)\b", raw[m.end():], re.I):
+            continue  # "Available at <blank>\n5 Units evenly for both": the 5 is a stake, not odds
+        o = float(m.group(1))
+        if math.isfinite(o) and o >= 1.01:
+            return o
+    return None
 
 
 def _extract_action(raw: str) -> str:
@@ -387,6 +398,9 @@ _LOW_STAKE = re.compile(
 
 
 def _extract_units(raw: str, *, stake_text: str | None = None) -> float:
+    split = re.search(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u|points?)\s+(?:evenly|equally|each)\s+(?:for|between)\s+(?:both|the two|the 2|two)\b", raw, re.I)
+    if split:  # "5 Units evenly for both" is 2.5 on each of the two picks
+        return round(float(split.group(1)) / 2, 4)
     patterns = [
         re.compile(r"\b(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.I),
         re.compile(r"\b(\d+(?:\.\d+)?)\s+stake[sa]?\b", re.I),
@@ -410,7 +424,8 @@ def _extract_units(raw: str, *, stake_text: str | None = None) -> float:
     amount = _AMOUNT.search(raw)
     if amount:  # 1 unit is 10,000, so 12,500 is 1.25 units
         value = float((amount["a"] or amount["b"] or amount["c"]).replace(",", "")) / _UNIT_AMOUNT
-        if 0 < value <= 1000:
+        year = amount["c"] and re.fullmatch(r"(?:19|20)\d{2}", amount["c"])  # "Bbl bet 2026" is the season, not 0.2026 units
+        if 0 < value <= 1000 and not year:
             return round(value, 4)
     if re.search(r"\bhalf\s+stakes?\b", raw, re.I):
         return 0.5
@@ -435,7 +450,7 @@ _RESULT_MARK = re.compile(r"[❌✅🏆]")
 
 def is_outcome_caption(text: str) -> bool:
     """An explicit outcome starts the original caption, never a new paid selection."""
-    return bool(re.match(r"^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|settled\s+(?:won|lost|void))\b", text.lstrip(), re.I))
+    return bool(re.match(r"^\W*(?:void(?:ed)?(?!\s+if\b)|straight\s+loss|loss(?!\s+remov)(?=[^\n]*\d)|(?:easily\s+)?done(?=\s*[✅❌])|settled\s+(?:won|lost|void))\b", text.lstrip(), re.I))
 
 
 _RESULT_LEAD = re.compile(
@@ -577,6 +592,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if is_auction_bid(text or "") or is_conditional_entry(text):
         return None
     text = re.sub(r"\bforus\b", "fours", text or "", flags=re.I)  # a channel's usual typo ("Total forus under 25.5")
+    text = re.sub(r"#pick\d+\b", "", text or "", flags=re.I)  # "SA W 10 Over Runs #Pick1 / 58 Yes": a multi-pick marker, not part of the market
     raw = re.sub(r"\s+", " ", (text or "").strip())
     raw = re.sub(r"^[^A-Za-z0-9]+", "", raw)  # leading marker emoji (✴️ 🌟 •) would defeat the anchored patterns
     raw = _FILLER.sub("", raw)  # "Same bet Total fours under 54.5": the bet is what follows
@@ -609,7 +625,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
 
     def on_lines(rx: re.Pattern[str]):
         """The anchored pattern on the line that carries the pick: a line of chatter above it ("Loss", "You Beauty") is not part of the side's name."""
-        return next((m for ln in lines if (m := rx.match(_FILLER.sub("", " ".join(ln.split()))))), None) or rx.match(raw)
+        return next((m for ln in lines if (m := rx.match(_FILLER.sub("", " ".join(ln.split()))))), None) or rx.match(raw) or next(
+            (m for ln in lines for seg in re.split("[\U0001F3CF\u274c\u2705]\ufe0f?", ln) if (m := rx.match(_FILLER.sub("", " ".join(seg.split()))))), None)  # "Chatter 🏏 Team Fall Of 5 Wickets Over 179.5 @ 1.90 🏏 #TAG": the pick sits between a bat, tick or cross
 
     selection = lines[1] if len(lines) > 1 and _PREMATCH.match(first) else first
     pick: dict[str, Any] | None = None
@@ -658,10 +675,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 "inn": 1 if market_inn in ("first", "1st") else 2 if market_inn in ("second", "2nd") else 0,
                 "side": image_stat["side"].lower(), "line": float(image_stat["line"]), **stake_bits, **fixture}
     team_stat = on_lines(_TEAM_STAT_LINE)
-    if not pick and team_stat and not (_VS.search(team_stat["team"]) or re.match(r"(?:total|match|team)\b", team_stat["team"], re.I)) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith("six") else 5):
-        # "West Indies a fours under 22.5": a line no single player reaches is a team line
-        stat = "sixes" if team_stat["stat"].lower().startswith("six") else "fours"
-        pick = {"kind": "fancy", "team": _clean(team_stat["team"]), "market": f"team_total_{stat}", "inn": 0, "side": team_stat["side"].lower(),
+    if not pick and team_stat and not (_VS.search(team_stat["team"]) or re.match(r"(?:total|match|team)\b", team_stat["team"], re.I)) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith(("six", "dismiss")) else 5):
+        # "West Indies a fours under 22.5" / "Adelaide dismissals over 5.5": a line no single player reaches is a team line
+        stat = team_stat["stat"].lower()
+        market = "team_dismissals" if stat.startswith("dismiss") else f"team_total_{'sixes' if stat.startswith('six') else 'fours'}"
+        pick = {"kind": "fancy", "team": _clean(team_stat["team"]), "market": market, "inn": 0, "side": team_stat["side"].lower(),
                 "line": float(team_stat["line"]), **stake_bits, **match_bits}
     runline = on_lines(_RUNLINE)
     if not pick and runline:
@@ -698,6 +716,10 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         side = (fow["side"] or fow["xside"]).lower()
         pick = {"kind": "fancy", "team": _clean(fow["team"]), "market": f"fow_{int(fow['n'])}", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
                 "line": _half(side, float(fow["line"] or fow["xline"])), **stake_bits, **match_bits}
+    if not pick and (fow_wkt := _FOW_WKT.search(raw)):
+        side = fow_wkt["side"].lower()
+        pick = {"kind": "fancy", "team": _clean(fow_wkt["team"]), "market": f"fow_{int(fow_wkt['n'])}", "inn": 0, "side": "over" if side in ("over", "o", "yes") else "under",
+                "line": _half(side, float(fow_wkt["line"])), **stake_bits, **match_bits}
     scored = on_lines(_TO_SCORE)
     if not pick and scored:
         side = scored["side"].lower()
@@ -742,6 +764,14 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": "", "market": "match_total_bowler_dots", "inn": 0,
                 "side": "over" if side in ("over", "yes") else "under",
                 "line": _half(side, float(dots["line"] or dots["xline"])), **stake_bits, **match_bits}
+    session_in_overs = on_lines(_SESSION_IN_OVERS)
+    if not pick and session_in_overs:
+        side = _side(session_in_overs["side"])
+        if side:
+            scope = re.search(r"\b(1st|first|2nd|second)\s+innings?\b", raw, re.I)
+            inn = 2 if scope and scope.group(1).lower().startswith(("2", "second")) else 1 if scope else 0
+            pick = {"kind": "fancy", "team": _clean(session_in_overs["team"]), "market": f"overs_{int(session_in_overs['overs'])}",
+                    "inn": inn, "side": side, "line": _half(side, float(session_in_overs["line"])), **stake_bits, **match_bits}
     prop = _PROP.search(raw)
     if not pick and prop:
         side = _side(prop.group(2))
@@ -765,6 +795,12 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 name = re.sub(r"\s+to\s+score$", "", name, flags=re.I)  # "Wolvaardt To Score Over 53.5": her runs; no side scores under 100 in a full innings
                 pick = {"kind": "prop", "side": side, "line": line, "player_name": name, "stat": stat, **stake_bits, **match_bits}
 
+    exchange_team = next((m for ln in lines if (m := _TEAM_LINE_FIRST.match(ln))), None)
+    if not pick and exchange_team and _names_side(exchange_team["team"]):
+        side = _side(exchange_team["side"])
+        if side:
+            pick = {"kind": "fancy", "side": side, "line": float(exchange_team["line"]), "team": _clean(exchange_team["team"]),
+                    "market": "team_total_runs", "inn": 0, **stake_bits, **match_bits}
     if not pick:
         fancy = re.compile(
             r"\b(?:total|team\s*runs?|innings|fancy|session)\b\s+(?:([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)\s+)?"

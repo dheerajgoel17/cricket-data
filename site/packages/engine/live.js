@@ -5,7 +5,7 @@ import { NO_IDENTITY } from "./identity.js";
 import { inningsRunsMarket } from "./markets.js";
 import { SAME_START_MS } from "./meeting.js";
 import { BOOK_WINDOW_MS as LINE_BOOK_WINDOW, TEST_KEEP_MS, bookTimeFits, keepMsFor, sameFmt, sameMatchWindow, sameMatchWindowFor } from "./lines.js";
-import { SAME_SIDE, WOMEN_TAG, norm, surnamesEq, isMultiDay } from "./util.js";
+import { SAME_SIDE, WOMEN_TAG, norm, surnamesEq, isMultiDay, sourceMatchKey, sameSourceMatchId } from "./util.js";
 
 export const LIVE_TTL_MS = 15_000;
 export const LIVE_SCORE_TTL_MS = 3_000;
@@ -66,17 +66,6 @@ export function gapShown(m, got) {
   if (!got?.live) return false;
   const status = buildMatch(m, got.live, got.card).status;
   return status === "live" || status === "final";
-}
-
-/**
- * Home shows only lives present on the source's live strip, priced or not: the rail leads with matches that are
- * updating in real time, and a delayed scorecard-only life stays findable in search and on its own match page.
- * A named session break (Stumps, Lunch, Tea, Drinks, Rain delay, Innings break) is a pause in a match that is still
- * on — the source drops it from the strip for the break — so the match stays on the rail. Our own "Score paused"
- * badge is not a break in play. Older cached bodies carry no flag and keep their previous behaviour (nothing is hidden).
- */
-export function homeRailLive(hit) {
-  return hit?.status === "live" && (hit.homeLive !== false || (!!hit.session && !hit.scorePaused));
 }
 
 /** Short badge the source puts on a card: Stumps, Lunch, Rain delay — not the Live pulse. */
@@ -421,7 +410,7 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     const f = (schedule || []).find((r) => r.url && r.start_utc && sameFmt(r.format, b.fmt)
       && Date.parse(r.start_utc) <= now && bookTimeFits(b.t, Date.parse(r.start_utc), r.format, b.fmt)
       && ((teamKey(r.team_a) === b.a && teamKey(r.team_b) === b.b) || (teamKey(r.team_a) === b.b && teamKey(r.team_b) === b.a)));
-    if (!f || out.some((m) => m.id === f.match_id)) continue;
+    if (!f || out.some((m) => sameSourceMatchId(m.id, f.match_id))) continue;
     if (now - b.t > keepMsFor(f.format || b.fmt)) continue;
     // "Completed" in our file is a guess when it has no result line (a Test that has dropped off the source's page is still being played): only the match page then calls it over
     const result = f.result || "";
@@ -441,24 +430,24 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
 }
 
 /**
- * Matches our own schedule file marks `Live` (or, for a Test / first-class game it carries after the source's lists dropped it, `Started`) that nothing else here lists: the
+ * Matches our own schedule file marks `Live` (or `Started`, after the source's lists dropped it) that nothing else here lists: the
  * source's home list and schedule page leave first-class games out, so a day of them had no row at all.
  * The schedule word alone is not evidence (it can be an hour old), so the feed keeps one only when its own match page says play is on.
  */
 export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
-  const ids = new Set((rows || []).map((m) => String(m.id)));
+  const ids = new Set((rows || []).flatMap((m) => [String(m.id || ""), sourceMatchKey(m.id)]).filter(Boolean));
   const out = [];
   for (const f of schedule || []) {
     const t = Date.parse(f.start_utc || "");
-    // a Test / first-class game our schedule carries as Started (no longer on the source's lists, no result) is asked too: its page alone says at stumps, in play or over
-    const asked = f.status === "Live" || (f.status === "Started" && (f.format === "Test" || f.format === "FC"));
+    // a match our schedule carries as Started (no longer on the source's lists, no result) is asked too: its page alone says at stumps, in play or over
+    const asked = f.status === "Live" || f.status === "Started";
     if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || isPastMaxLength(f, now)) continue; // our Live word is not moved on for every match: past its longest length a match is over
-    const there = ids.has(f.match_id) || (rows || []).some((m) => {
+    const there = ids.has(String(f.match_id)) || ids.has(sourceMatchKey(f.match_id)) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));
       return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));
     });
     if (there) continue;
-    ids.add(f.match_id);
+    ids.add(String(f.match_id)); ids.add(sourceMatchKey(f.match_id));
     out.push({ id: f.match_id, status: "live", fmt: f.format, start: new Date(t).toISOString(), summary: "", note: "", session: "",
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
@@ -1415,6 +1404,16 @@ export function teamTotalsPresent(match) {
 }
 
 /**
+ * Home shows a live match once the source has live evidence for it: a side's score on the card, a completed toss
+ * ("India opt to Bowl") before the first ball, or a named session break (Stumps, Lunch, Tea, Drinks, Rain delay,
+ * Innings break). A bare scoreless Live stays in /api/live, search and its fixture page. Our own `Score paused` badge
+ * is not a source session.
+ */
+export function liveOnHome(hit) {
+  return hit?.status === "live" && !hit.scorePaused && (!!hit.session || isTossComplete(hit.summary) || (hit.teams || []).some((t) => String(t?.display || "").trim() !== ""));
+}
+
+/**
  * Merge hourly board-score rows into a /api/live body for priced gaps Source A did not score.
  * Source A wins when it already has team totals; board rows only fill holes (never replace).
  */
@@ -1790,13 +1789,33 @@ function inningsRow(match, l, idn, books, sid) {
   return { p, state: over ? "final" : p.out ? "out" : "live" };
 }
 
-/** One priced line read off the match's card, by the player's id through the identity table (names only for a player it does not know): `{value, state, verdict}`; a player the named XI rules out is `{value: null, notInXI: true}`; null when he has no row (he may not have batted yet). `l`: {pid, player, book_name, team, stat, line, inn?}; with `inn` it is the Test innings's own number. */
+const ONE_INNINGS = new Set(["T20", "ODI", "Hundred", "T10", "O60"]);
+
+/**
+ * His card innings when a limited-overs side lists him in yet-to-bat (the whole XI is listed before the innings starts), else null. That is a zero so far from
+ * the first ball of the side's innings: there is no batter row until he faces one. A Test's two turns are not this simple (one turn's yet-to-bat beside an
+ * earlier turn's runs); those lines keep their per-innings rows.
+ */
+function yetToBatTurn(match, l, idn, books, sid) {
+  if (l.inn || !ONE_INNINGS.has(match?.fmt) || !["live", "final"].includes(match?.status)) return null;
+  const team = l.team || linePlayerTeam(match, l, idn);
+  const turn = (match?.card || []).find((i) => teamKey(i.team) === teamKey(team));
+  const names = (turn?.yetToBat || []).map((n) => (typeof n === "string" ? n : n?.name)).filter(Boolean);
+  if (!names.length) return null;
+  const known = sid ? (turn.xi || []).filter((p) => p.id === sid).map((p) => p.name) : [];
+  const asked = [...new Set([l.player, ...books, ...known].filter(Boolean))];
+  return asked.some((n) => names.some((x) => namesMatch(x, n))) ? turn : null;
+}
+
+/** One priced line read off the match's card, by the player's id through the identity table (names only for a player it does not know): `{value, state, verdict}`; a player the named XI rules out is `{value: null, notInXI: true}`; null when he has no row. `l`: {pid, player, book_name, team, stat, line, inn?}; with `inn` it is the Test innings's own number. */
 function readLine(match, l, idn) {
   const sid = idn.sourceOf(l.pid), books = [l.book_name, ...idn.bookNames(l.pid)].filter(Boolean);
   const actualTeam = l.inn ? linePlayerTeam(match, l, idn) : "";
   const got = l.inn ? inningsRow(match, actualTeam ? { ...l, team: actualTeam } : l, idn, books, sid) : null;
   const p = l.inn ? got?.p : livePlayer(match, l.player, l.stat, books, sid, idn.isLinked), value = liveStat(p, l.stat);
   if (value != null) { const state = l.inn ? got.state : liveState(match, p, l.stat); return { value, state, verdict: lineVerdict(value, l.line, state) }; }
+  const yet = yetToBatTurn(match, l, idn, books, sid);
+  if (yet) return inningsOver(match, l.team || yet.team) ? { value: null, state: "void", verdict: null } : { value: 0, state: "live", verdict: null };
   return notInXI(match, l.player, l.team, sid, books, idn.isLinked) ? { value: null, state: "live", verdict: null, notInXI: true } : null;
 }
 
@@ -1866,6 +1885,7 @@ export function lineStanding(match, l, idn = NO_IDENTITY, known = {}) {
   if (stored != null) return done(stored);
   const own = readLine(match, l, idn);
   if (own?.value != null) return { v: own.value, state: own.state, verdict: own.verdict };
+  if (own?.state === "void") return { v: null, state: "void", verdict: null };
   return settled != null ? done(settled) : null;
 }
 

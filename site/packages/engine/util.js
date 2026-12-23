@@ -4,6 +4,15 @@ export const FORMATS = ["T20", "ODI", "Test", "Hundred", "T10", "O60", "FC"];
 export const isMultiDay = (fmt) => { const name = typeof fmt === "number" ? FORMATS[fmt] : fmt; return name === "Test" || name === "FC"; };
 export const fmtIndex = (name) => FORMATS.findIndex((f) => f.toLowerCase() === String(name).toLowerCase());
 
+/** The live source's own short match key: the trailing token of its id or link (`aus-vs-nz-...-117Z` → `117Z`); a bare `117Z` stays. */
+export const sourceMatchKey = (x) => String(x || "").trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("-").pop() || "";
+
+/** Whether two ids (a short source key, our long schedule link slug, or a link) name the same match. Empty never matches. */
+export const sameSourceMatchId = (a, b) => {
+  const x = String(a || ""), y = String(b || "");
+  return !!x && !!y && (x === y || sourceMatchKey(x) === sourceMatchKey(y));
+};
+
 /** Site format names. T10/O60/O40/FC stay distinct from T20/ODI/Test. The pipeline calls a multi-day match MULTI. */
 export function canonFmt(f) {
   const s = String(f || "");
@@ -29,7 +38,7 @@ export const SURNAME_ALIAS = {
 export const surnamesEq = (a, b) => a === b || (SURNAME_ALIAS[a] || []).includes(b);
 
 /** A side the books and the schedule name differently ("Auckland Aces" / "Auckland"), reduced to one team key. Kept equal to `SAME_SIDE` in src/value_bets/archive.py. */
-export const SAME_SIDE = { aucklandaces: "auckland", canterburykings: "canterbury", wellingtonfirebirds: "wellington", otagovolts: "otago", northerndistricts: "northernbrave", boland: "rocks", bolandrocks: "rocks", flexbrandsknights: "knights", southwesterndistricts: "gardenroutebadgers", easterns: "easternstorm", centraldistricts: "centralstags", central: "centralstags", eagles: "mashonalandeagles", tuskers: "matabelelandtuskers", uae: "unitedarabemirates", uaeu19: "unitedarabemiratesu19", englandlions: "englanda", banglatigers: "unitedtigers", delhibulls: "uaebulls", royalchamps: "royaldesertchampions", keralam: "kerala", westernaustraliawarriors: "westernaustralia", southaustraliaredbacks: "southaustralia", tasmaniatigers: "tasmania", tasmaniantigers: "tasmania", newsouthwalesblues: "newsouthwales", queenslandbulls: "queensland", northwest: "northwestdragons", northwestcricket: "northwestdragons", peshawarwhites: "peshawarregionwhites", peshawarblues: "peshawarregionblues", sialkotblues: "sialkotregionblues", pdc: "puducherry", pondicherry: "puducherry", sascorpions: "southaustralia", southaustraliascorpions: "southaustralia", africa: "southafrica", limpopo: "limpopoimpalas" };
+export const SAME_SIDE = { aucklandaces: "auckland", canterburykings: "canterbury", wellingtonfirebirds: "wellington", otagovolts: "otago", northerndistricts: "northernbrave", boland: "rocks", bolandrocks: "rocks", flexbrandsknights: "knights", southwesterndistricts: "gardenroutebadgers", easterns: "easternstorm", centraldistricts: "centralstags", central: "centralstags", eagles: "mashonalandeagles", tuskers: "matabelelandtuskers", uae: "unitedarabemirates", uaeu19: "unitedarabemiratesu19", englandlions: "englanda", banglatigers: "unitedtigers", delhibulls: "uaebulls", royalchamps: "royaldesertchampions", keralam: "kerala", westernaustraliawarriors: "westernaustralia", southaustraliaredbacks: "southaustralia", tasmaniatigers: "tasmania", tasmaniantigers: "tasmania", newsouthwalesblues: "newsouthwales", queenslandbulls: "queensland", northwest: "northwestdragons", northwestcricket: "northwestdragons", peshawarwhites: "peshawarregionwhites", peshawarblues: "peshawarregionblues", sialkotblues: "sialkotregionblues", pdc: "puducherry", pondicherry: "puducherry", sascorpions: "southaustralia", southaustraliascorpions: "southaustralia", africa: "southafrica", limpopo: "limpopoimpalas", centraldistrictsstags: "centralstags", northerndistrictsknights: "northernbrave", centralhinds: "centralstags", aucklandhearts: "auckland", otagosparks: "otago", wellingtonblaze: "wellington", canterburymagicians: "canterbury" };
 
 /** The women's-side tags a team name can carry; the same fold as WOMEN in src/cricket_site/sides.py so a book's "(Wom)" names the same side as "Women". */
 export const WOMEN_TAG = /\(\s*(?:w|wom|women)\s*\)|\bwomen(?:['’]?s)?\b|\bladies\b|\bwom$|\sw$/gi;

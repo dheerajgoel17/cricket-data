@@ -1,7 +1,9 @@
 import inspect
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
+
+import pytest
 
 from cricket_data import crex_schedule as cs
 
@@ -90,7 +92,7 @@ def test_a_test_at_stumps_stays_live_and_home_rows_win_over_the_schedule_page():
     assert cs.merge_rows([again], [dropped])[0]["status"] == "Live"
 
 
-def test_a_match_that_has_dropped_off_the_page_is_kept_for_three_days_as_completed(tmp_path):
+def test_a_match_that_has_dropped_off_the_page_is_kept_for_three_days(tmp_path):
     import csv
 
     from cricket_data.cli import _merge_fixtures
@@ -107,7 +109,29 @@ def test_a_match_that_has_dropped_off_the_page_is_kept_for_three_days_as_complet
                      row("2026-10-27T08:00Z", "Withdrawn", "Fixture")])
     fresh = [row("2026-10-27T05:00Z", "Still", "Listed", "Live"), row("2026-10-28T08:30Z", "India Women", "Zimbabwe Women")]
     merged = _merge_fixtures(fresh, path, datetime(2026, 10, 27, 12, 0))
-    assert [(r["team_a"], r["status"]) for r in merged] == [("Still", "Live"), ("New Zealand", "Completed"), ("India Women", "Upcoming")]  # 5 days ago is gone
+    assert [(r["team_a"], r["status"]) for r in merged] == [("Still", "Live"), ("New Zealand", "Started"), ("India Women", "Upcoming")]  # 5 days ago is gone
+
+
+@pytest.mark.parametrize("fmt, hours, status", [("ODI", 5.8, "Started"), ("ODI", 11, "Completed"), ("T20", 5, "Started"), ("T20", 7, "Completed")])
+def test_a_limited_overs_match_dropped_mid_game_is_not_completed_until_its_longest_length(tmp_path, fmt, hours, status):
+    """22 Dec 2026: a one-day chase left both of the source's lists and read Completed 5 h 50 m after its start."""
+    import csv
+
+    from cricket_data.cli import _merge_fixtures
+    from cricket_data.fixtures import FIELDS
+
+    def row(start, a, b, status="Upcoming"):
+        return {**{k: "" for k in FIELDS}, "start_utc": start, "match_id": f"{a}-{b}", "team_a": a, "team_b": b, "status": status, "format": fmt}
+
+    now = datetime(2026, 12, 22, 23, 0)
+    path = tmp_path / "upcoming.csv"
+    for held in ("Live", "Started"):
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
+            w.writeheader()
+            w.writerows([row((now - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%MZ"), "South Africa Women", "India Women", held)])
+        merged = _merge_fixtures([row("2026-12-24T03:30Z", "X", "Y")], path, now)
+        assert merged[0]["status"] == status
 
 
 def test_priced_limited_overs_is_carried_seven_days_until_reconciled(tmp_path):

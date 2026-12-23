@@ -146,3 +146,6 @@ export function stableAccent(name) {
   const f = (n) => { const t = (n + hue / 30) % 12; return l - a * Math.max(-1, Math.min(t - 3, 9 - t, 1)); };
   return hex([f(0), f(8), f(4)].map((x) => Math.round(x * 255)));
 }
+
+/** The turf of a ground page (`HeroWash page`): a ground has no kit colour, so every one is the same grass. */
+export const GROUND_ACCENT = "#1f7a45";

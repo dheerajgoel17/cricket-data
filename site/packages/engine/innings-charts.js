@@ -2,6 +2,7 @@
 // Pure: every figure comes from the published columns. A missing tape is null — never a fake zero.
 
 import { teamKey } from "./lines.js";
+import { sameSourceMatchId } from "./util.js";
 
 const RESULT_WORD = { 0: "won", 1: "Tie", 2: "No Result", 3: "Draw" };
 
@@ -108,6 +109,8 @@ export function inningsChart(ov, fow = [], fowb = [], bpo = 6) {
 export function matchIndexForFixture(store, fx) {
   const M = store?.M;
   if (!M?.id || !fx) return -1;
+  // No row yet for a fixture still called Upcoming: the ±1 day window would otherwise let the same sides' previous game answer for it.
+  if (/^upcoming$/i.test(String(fx.status || ""))) return -1;
   const a = fx.a_ix, b = fx.b_ix;
   if (!(a >= 0) || !(b >= 0)) return -1;
   const day = String(fx.start || fx.date || "").slice(0, 10);
@@ -134,7 +137,7 @@ export function matchIndexForFixture(store, fx) {
   // The store dates a late local game one day on; an adjacent-day meeting of the same sides can tie. The fixture's own
   // source match_id decides only when exactly one tied record carries that id — never fall back to the earlier date.
   if (tied.length > 1 && fx.match_id) {
-    const named = tied.filter((m) => String(M.id?.[m] || "").endsWith(String(fx.match_id)));
+    const named = tied.filter((m) => sameSourceMatchId(M.id?.[m], fx.match_id));
     if (named.length === 1) return named[0];
   }
   return -1;

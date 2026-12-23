@@ -1,15 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isMultiDay } from "@cricket/engine/util.js";
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useId, useMemo, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ChartBarIcon, ChevronDownIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, InformationCircleIcon } from "@heroicons/react/24/outline";
 import { editionRows, editionSummary, editionsOf, boards as tournamentBoards, trendSeries, TREND_METRICS } from "@cricket/engine/tournament.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { useData } from "@/lib/data";
 import { track } from "@/lib/analytics";
 import { abbr } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { Badge } from "@/components/ui/badge";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -21,6 +22,7 @@ import { StatStrip } from "./page";
 import { PlayerName } from "./player-name";
 import { PlayerAvatar } from "./portrait";
 import { LeagueSkeleton } from "./skeletons";
+import { useKept } from "@/lib/use-kept";
 
 const SHOWN = 5;
 const SPACE = " ", DASH = `${SPACE}–${SPACE}`;
@@ -83,7 +85,7 @@ export function TournamentStats({ eventIdx, season, onSeason }: { eventIdx: numb
           <button type="button" onClick={() => rows.refetch()} className="h-control shrink-0 rounded-[var(--chip-radius)] bg-foreground px-snug text-callout font-label text-background active:opacity-70">Try again</button>
         </div>
       ) : !result ? <Loading done={read[0]} total={read[1]} />
-        : !result.groups.some((g: any) => g.boards.length) ? <EmptyState icon={<ChartBarIcon />} title="No player records yet" body="This season has no counted matches in the data yet." />
+        : !result.groups.some((g: any) => g.boards.length) ? <EmptyState title="No player records yet" body="This season has no counted matches in the data yet." />
         : <Lists ed={ed} result={result} />}
       {trend.length > 1 && <Trends points={trend} current={ed.key} onPick={onSeason} />}
     </div>
@@ -124,7 +126,7 @@ function Loading({ done, total }: { done: number; total: number }) {
 function Lists({ ed, result }: { ed: any; result: any }) {
   const id = useId();
   const groups = result.groups.filter((g: any) => g.boards.length);
-  const [tab, setTab] = useState("bat");
+  const [tab, setTab] = useKept(`stats-group:${ed?.name ?? ""}`, "bat");
   const group = groups.find((g: any) => g.id === tab) ?? groups[0];
   return (
     <>
@@ -140,7 +142,12 @@ function Lists({ ed, result }: { ed: any; result: any }) {
         </div>)}
       <AnimatedHeight>
         <div className="grid items-start gap-stack lg:grid-cols-2">
-          {group.boards.map((b: Board) => <BoardCard key={b.id} b={b} />)}
+          {group.boards.map((b: Board, i: number) => (
+            <Fragment key={b.id}>
+              <BoardCard b={b} />
+              {i === 0 ? <SponsorFeed chart slot="league_page" /> : null}
+            </Fragment>
+          ))}
         </div>
       </AnimatedHeight>
     </>
@@ -230,7 +237,7 @@ function BoardCard({ b }: { b: Board }) {
 /** One measure for every season of this competition (same format and gender), oldest on the left; tap a bar to look at that season. */
 function Trends({ points, current, onPick }: { points: any[]; current: string; onPick: (key: string) => void }) {
   const id = useId();
-  const [metric, setMetric] = useState(TREND_METRICS[0].id);
+  const [metric, setMetric] = useKept<string>("stats-trend", TREND_METRICS[0].id);
   const m = TREND_METRICS.find((x: any) => x.id === metric) ?? TREND_METRICS[0];
   const vals = points.map((p) => p[m.id] as number | null);
   const top = Math.max(1, ...vals.map((v) => v ?? 0));
