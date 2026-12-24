@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-24T15:30:56Z",
- "generated_at_ist": "2026-12-24 21:00 IST",
- "runtime_secs": 177.8,
+ "generated_at_utc": "2026-12-24T16:30:48Z",
+ "generated_at_ist": "2026-12-24 22:00 IST",
+ "runtime_secs": 161.5,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-24",
-  "commit": "e9041a33a8"
+  "commit": "ae3426d662"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 32,
-   "secs": 0.4,
+   "secs": 0.2,
    "listed": 16,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "smarkets": {
    "status": "ok",
    "rows": 374,
-   "secs": 1.9,
+   "secs": 1.8,
    "listed": 25,
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 120,
-   "secs": 10.4,
-   "listed": 3,
+   "secs": 8.6,
+   "listed": 2,
    "events": 1,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feedl": {
    "status": "ok",
    "rows": 816,
-   "secs": 11.3,
-   "listed": 95,
-   "events": 18,
+   "secs": 10.1,
+   "listed": 93,
+   "events": 19,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feedk": {
    "status": "ok",
-   "rows": 280,
-   "secs": 14.1,
+   "rows": 270,
+   "secs": 13.6,
    "listed": 15,
    "events": 5,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 80,
-   "secs": 27.5,
-   "listed": 43,
-   "events": 5,
+   "secs": 21.2,
+   "listed": 49,
+   "events": 4,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feede": {
    "status": "ok",
    "rows": 230,
-   "secs": 41.1,
+   "secs": 39.1,
    "listed": 16,
    "events": 15,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feedh": {
    "status": "ok",
-   "rows": 1821,
-   "secs": 60.8,
+   "rows": 1853,
+   "secs": 56.8,
    "listed": 27,
-   "events": 56,
+   "events": 57,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feedj": {
    "status": "ok",
    "rows": 613,
-   "secs": 71.9,
+   "secs": 66.2,
    "listed": 21,
    "events": 10,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 2233,
-   "secs": 122.3,
-   "listed": 71,
-   "events": 22,
+   "rows": 2225,
+   "secs": 112.3,
+   "listed": 70,
+   "events": 21,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-24T15:30:56Z"
+   "last_ok_utc": "2026-12-24T16:30:48Z"
   }
  },
- "snapshot": "odds_20261224T153056Z.jsonl.gz",
+ "snapshot": "odds_20261224T163048Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -198,17 +198,17 @@
  },
  "stats": {
   "events_in_window": 24,
-  "rows_in_window": 5910,
-  "selections_with_model": 2236,
-  "selections_with_market_fair": 2403,
-  "markets_in_window": 271,
+  "rows_in_window": 5926,
+  "selections_with_model": 2231,
+  "selections_with_market_fair": 2431,
+  "markets_in_window": 273,
   "value_bets": 4,
   "dropped_by_filter": {
-   "model_market_gap": 1705,
-   "odds_range": 191,
+   "model_market_gap": 1679,
+   "odds_range": 194,
    "loose_name_match": 5,
-   "model_alone_no_value": 1,
    "model_disagrees": 3,
+   "model_alone_no_value": 1,
    "policy_max_odds": 2,
    "top_wide_book": 1,
    "model_only_no_market": 3,
@@ -217,23 +217,15 @@
    "small_sample": 2
   },
   "suspect_edges": 0,
-  "innings_milestones_unmodelled": 598,
+  "innings_milestones_unmodelled": 590,
   "model_vs_market": {
    "top_batter_team": {
     "n_prices": 838,
-    "mean_model_p": 0.073,
+    "mean_model_p": 0.072,
     "mean_market_p": 0.057,
     "mean_logit_diff_model_minus_market": 0.722,
-    "mean_abs_logit_diff": 1.033,
-    "corr": 0.781
-   },
-   "top_bowler_match": {
-    "n_prices": 834,
-    "mean_model_p": 0.042,
-    "mean_market_p": 0.039,
-    "mean_logit_diff_model_minus_market": -0.292,
-    "mean_abs_logit_diff": 1.736,
-    "corr": 0.149
+    "mean_abs_logit_diff": 1.027,
+    "corr": 0.78
    },
    "batter_milestone": {
     "n_prices": 663,
@@ -243,27 +235,35 @@
     "mean_abs_logit_diff": 0.861,
     "corr": 0.992
    },
-   "top_batter_match": {
-    "n_prices": 993,
-    "mean_model_p": 0.021,
-    "mean_market_p": 0.03,
-    "mean_logit_diff_model_minus_market": -0.167,
-    "mean_abs_logit_diff": 0.875,
-    "corr": 0.676
-   },
    "top_bowler_team": {
     "n_prices": 562,
     "mean_model_p": 0.103,
     "mean_market_p": 0.096,
     "mean_logit_diff_model_minus_market": -0.011,
-    "mean_abs_logit_diff": 0.393,
-    "corr": 0.663
+    "mean_abs_logit_diff": 0.392,
+    "corr": 0.667
+   },
+   "top_bowler_match": {
+    "n_prices": 829,
+    "mean_model_p": 0.042,
+    "mean_market_p": 0.039,
+    "mean_logit_diff_model_minus_market": -0.295,
+    "mean_abs_logit_diff": 1.713,
+    "corr": 0.145
+   },
+   "top_batter_match": {
+    "n_prices": 989,
+    "mean_model_p": 0.021,
+    "mean_market_p": 0.031,
+    "mean_logit_diff_model_minus_market": -0.169,
+    "mean_abs_logit_diff": 0.867,
+    "corr": 0.677
    },
    "batter_runs": {
     "n_prices": 788,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": 0.0,
+    "mean_logit_diff_model_minus_market": -0.0,
     "mean_abs_logit_diff": 0.471,
     "corr": 0.15
    },
@@ -279,23 +279,13 @@
     "n_prices": 80,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": -0.0,
+    "mean_logit_diff_model_minus_market": 0.0,
     "mean_abs_logit_diff": 0.436,
     "corr": 0.431
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "male|alif pharma|karwan club|2026-12-24",
-   "start_ist": "2026-12-24 21:30 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "smarkets"
-   ]
-  },
   {
    "event": "male|Thailand|Uzbekistan|2026-12-25",
    "start_ist": "2026-12-25 08:00 IST",
@@ -339,6 +329,17 @@
    "sources": [
     "feedh_d",
     "feedi_d",
+    "smarkets"
+   ]
+  },
+  {
+   "event": "male|Walton|blue star|2026-12-25",
+   "start_ist": "2026-12-25 17:30 IST",
+   "format": "T20",
+   "format_source": "name",
+   "teams_matched": null,
+   "sources": [
+    "feedh_d",
     "smarkets"
    ]
   },
@@ -906,8 +907,8 @@
  "unmatched_teams": [
   "ALIF Pharma (male)",
   "Amucc (male)",
+  "Blue Star (male)",
   "Central Districts Stags (male)",
-  "Citizens Bank (male)",
   "GHK Properties (male)",
   "Karwan Cricket Club (male)",
   "Melbourne Pirates (male)"
@@ -920,7 +921,9 @@
   "Ajaz Patel",
   "Albert Esterhuysen",
   "Amogh Paranjpe",
+  "Anamul Haque Bijoy",
   "Angus Schaw",
+  "Ariful Islam",
   "Asif Khan",
   "Austin Anlezark",
   "Azam Khan",
@@ -929,7 +932,6 @@
   "Blair Tickner",
   "Brett Randell",
   "Bridget Patterson",
-  "Brown",
   "CD Green",
   "Callum McLachlan",
   "Carl Fryer",
@@ -948,6 +950,7 @@
   "Hamid Khan",
   "Harry Hoekstra",
   "Henry Shipley",
+  "Iftakhar Hossain Ifti",
   "Ihsan Khan",
   "Israr Ahmed",
   "Israrullah",
@@ -973,8 +976,10 @@
   "Liam Patterson White",
   "Liam Patterson-White",
   "Liam Raymond Dudding",
+  "Liton Das",
   "Lleyton Troskie",
   "Logan van Beek",
+  "Mahmudul Hasan Joy",
   "Matt Rowe",
   "Matthew Buchanan Rowe",
   "MatthewBuchanan Rowe",
@@ -986,6 +991,7 @@
   "Mc Kenzie,Angus",
   "Mc Kenzie,Jock",
   "Mc Sweeney,Nathan",
+  "Mehidy Hasan Miraz",
   "Michael Kruiskamp",
   "Mohammad Imran",
   "Mohammad Imran Jnr",
@@ -1005,8 +1011,10 @@
   "Oscar Mabin",
   "Paul James",
   "Peter Francis Younghusband",
+  "Rahman Sohan Habibur",
   "Raymond Toole",
   "Ryan Tsourgas",
+  "Sadikur Rahman",
   "Saffron Wilson",
   "Sagar Kalyan",
   "Salman Khan",
@@ -1170,6 +1178,41 @@
     "start": "2026-12-27T03:15:00Z"
    }
   ],
+  "Umair Riaz": [
+   {
+    "match": "Islamabad Leopards vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-25T06:30:00Z"
+   }
+  ],
+  "- Asfandyar": [
+   {
+    "match": "Islamabad Leopards vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-25T06:30:00Z"
+   }
+  ],
+  "Muhammad Bilal": [
+   {
+    "match": "Islamabad Leopards vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-25T06:30:00Z"
+   }
+  ],
+  "Muhammad Hammad Khan": [
+   {
+    "match": "Islamabad Leopards vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-25T06:30:00Z"
+   }
+  ],
+  "Naseerullah Khan": [
+   {
+    "match": "Islamabad Leopards vs Peshawar Panthers",
+    "competition": "national-t20-cup-silver",
+    "start": "2026-12-25T06:30:00Z"
+   }
+  ],
   "Azam Khan": [
    {
     "match": "Islamabad Leopards vs Peshawar Panthers",
@@ -1215,41 +1258,6 @@
     "start": "2026-12-27T03:20:00Z"
    }
   ],
-  "- Asfandyar": [
-   {
-    "match": "Islamabad Leopards vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
-    "start": "2026-12-25T06:30:00Z"
-   }
-  ],
-  "Muhammad Bilal": [
-   {
-    "match": "Islamabad Leopards vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
-    "start": "2026-12-25T06:30:00Z"
-   }
-  ],
-  "Muhammad Hammad Khan": [
-   {
-    "match": "Islamabad Leopards vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
-    "start": "2026-12-25T06:30:00Z"
-   }
-  ],
-  "Naseerullah Khan": [
-   {
-    "match": "Islamabad Leopards vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
-    "start": "2026-12-25T06:30:00Z"
-   }
-  ],
-  "Umair Riaz": [
-   {
-    "match": "Islamabad Leopards vs Peshawar Panthers",
-    "competition": "national-t20-cup-silver",
-    "start": "2026-12-25T06:30:00Z"
-   }
-  ],
   "Aidan O Connor": [
    {
     "match": "Sydney Thunder vs Melbourne Renegades",
@@ -1264,14 +1272,14 @@
     "start": "2026-12-27T08:15:00Z"
    }
   ],
-  "Mc Sweeney,Nathan": [
+  "O' Neill,Fergus": [
    {
     "match": "Sydney Sixers vs Brisbane Heat",
     "competition": "",
     "start": "2026-12-26T06:20:00Z"
    }
   ],
-  "O' Neill,Fergus": [
+  "Mc Sweeney,Nathan": [
    {
     "match": "Sydney Sixers vs Brisbane Heat",
     "competition": "",
@@ -1285,14 +1293,7 @@
     "start": "2026-12-26T15:30:00Z"
    }
   ],
-  "A Nortje": [
-   {
-    "match": "South Africa vs England",
-    "competition": "",
-    "start": "2026-12-26T07:30:00Z"
-   }
-  ],
-  "L Patterson-White": [
+  "Wiaan Mulder": [
    {
     "match": "South Africa vs England",
     "competition": "",
@@ -1306,7 +1307,14 @@
     "start": "2026-12-26T07:30:00Z"
    }
   ],
-  "Wiaan Mulder": [
+  "A Nortje": [
+   {
+    "match": "South Africa vs England",
+    "competition": "",
+    "start": "2026-12-26T07:30:00Z"
+   }
+  ],
+  "L Patterson-White": [
    {
     "match": "South Africa vs England",
     "competition": "",
@@ -1327,6 +1335,13 @@
     "start": "2026-12-25T23:00:00Z"
    }
   ],
+  "O' Connor,Thomas": [
+   {
+    "match": "Otago Volts vs Canterbury Kings",
+    "competition": "",
+    "start": "2026-12-27T03:20:00Z"
+   }
+  ],
   "Mc Kay,Kaleb": [
    {
     "match": "Otago Volts vs Canterbury Kings",
@@ -1341,7 +1356,7 @@
     "start": "2026-12-27T03:20:00Z"
    }
   ],
-  "O' Connor,Thomas": [
+  "Mc Conchie,Cole": [
    {
     "match": "Otago Volts vs Canterbury Kings",
     "competition": "",
@@ -1362,13 +1377,6 @@
     "start": "2026-12-27T03:20:00Z"
    }
   ],
-  "Mc Conchie,Cole": [
-   {
-    "match": "Otago Volts vs Canterbury Kings",
-    "competition": "",
-    "start": "2026-12-27T03:20:00Z"
-   }
-  ],
   "Mc Kenzie,Jock": [
    {
     "match": "Auckland Aces vs Northern Districts Knights",
@@ -1383,77 +1391,7 @@
     "start": "2026-12-27T03:15:00Z"
    }
   ],
-  "Ajaz Patel": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Josh Clarkson": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Logan van Beek": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Henry Shipley": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "James William Hartshorn": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Jacob Michael Gibson": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Raymond Toole": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Ben Sears": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "William Clark": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Liam Raymond Dudding": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Brett Randell": [
+  "Amogh Paranjpe": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
     "competition": "",
@@ -1467,14 +1405,70 @@
     "start": "2026-12-27T02:45:00Z"
    }
   ],
-  "Toby Aitken Findlay": [
+  "Yahya Zeb": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
     "competition": "",
     "start": "2026-12-27T02:45:00Z"
    }
   ],
-  "Amogh Paranjpe": [
+  "Jesse Tashkoff": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Henry Shipley": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Elliot Seddon": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Ben Sears": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Ryan Tsourgas": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Logan van Beek": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Adam Milne": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Liam Raymond Dudding": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "James William Hartshorn": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
     "competition": "",
@@ -1495,6 +1489,34 @@
     "start": "2026-12-27T02:45:00Z"
    }
   ],
+  "Raymond Toole": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "William Clark": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Josh Clarkson": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Brett Randell": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
   "Joey Field": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
@@ -1509,28 +1531,21 @@
     "start": "2026-12-27T02:45:00Z"
    }
   ],
-  "Adam Milne": [
+  "Ajaz Patel": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
     "competition": "",
     "start": "2026-12-27T02:45:00Z"
    }
   ],
-  "Elliot Seddon": [
+  "Jacob Michael Gibson": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
     "competition": "",
     "start": "2026-12-27T02:45:00Z"
    }
   ],
-  "Jesse Tashkoff": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "TobyAitken Findlay": [
+  "Toby Aitken Findlay": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
     "competition": "",
@@ -1551,6 +1566,62 @@
     "start": "2026-12-27T02:45:00Z"
    }
   ],
+  "TobyAitken Findlay": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Curtis Heaphy": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Callum McLachlan": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Dane Cleaver": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Sam Mycock": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Oscar Jackson": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Nick Greenwood": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
+  "Muhammad Abbas": [
+   {
+    "match": "Central Districts Stags vs Wellington Firebirds",
+    "competition": "",
+    "start": "2026-12-27T02:45:00Z"
+   }
+  ],
   "Sam James Cassidy": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
@@ -1565,34 +1636,6 @@
     "start": "2026-12-27T02:45:00Z"
    }
   ],
-  "Nick Greenwood": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Sam Mycock": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Callum McLachlan": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Muhammad Abbas": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
   "Tom Bruce": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
@@ -1601,41 +1644,6 @@
    }
   ],
   "Taylor Bettelheim": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Oscar Jackson": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Dane Cleaver": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Curtis Heaphy": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Yahya Zeb": [
-   {
-    "match": "Central Districts Stags vs Wellington Firebirds",
-    "competition": "",
-    "start": "2026-12-27T02:45:00Z"
-   }
-  ],
-  "Ryan Tsourgas": [
    {
     "match": "Central Districts Stags vs Wellington Firebirds",
     "competition": "",
@@ -1705,18 +1713,6 @@
     "start": "2026-12-27T08:00:00Z"
    }
   ],
-  "Divan de Villiers": [
-   {
-    "match": "Peyper Knights vs Titans",
-    "competition": "",
-    "start": "2026-12-27T08:00:00Z"
-   },
-   {
-    "match": "Knights vs Titans",
-    "competition": "First Class Series South Africa, Group Stage",
-    "start": "2026-12-27T08:00:00Z"
-   }
-  ],
   "Schalk Engelbrecht": [
    {
     "match": "Peyper Knights vs Titans",
@@ -1729,24 +1725,19 @@
     "start": "2026-12-27T08:00:00Z"
    }
   ],
-  "Carl Fryer": [
+  "Divan de Villiers": [
    {
-    "match": "North West Cricket vs Dolphins",
+    "match": "Peyper Knights vs Titans",
     "competition": "",
     "start": "2026-12-27T08:00:00Z"
    },
    {
-    "match": "North West vs Dolphins",
+    "match": "Knights vs Titans",
     "competition": "First Class Series South Africa, Group Stage",
-    "start": "2026-12-27T08:00:00Z"
-   },
-   {
-    "match": "North West Dragons vs Dolphins",
-    "competition": "South Africa. 1st Class Series",
     "start": "2026-12-27T08:00:00Z"
    }
   ],
-  "Paul James": [
+  "Carl Fryer": [
    {
     "match": "North West Cricket vs Dolphins",
     "competition": "",
@@ -1780,25 +1771,28 @@
     "start": "2026-12-27T08:00:00Z"
    }
   ],
+  "Paul James": [
+   {
+    "match": "North West Cricket vs Dolphins",
+    "competition": "",
+    "start": "2026-12-27T08:00:00Z"
+   },
+   {
+    "match": "North West vs Dolphins",
+    "competition": "First Class Series South Africa, Group Stage",
+    "start": "2026-12-27T08:00:00Z"
+   },
+   {
+    "match": "North West Dragons vs Dolphins",
+    "competition": "South Africa. 1st Class Series",
+    "start": "2026-12-27T08:00:00Z"
+   }
+  ],
   "Liam Patterson-White": [
    {
     "match": "South Africa vs England",
     "competition": "Test Series South Africa vs. England",
     "start": "2026-12-26T07:30:00Z"
-   }
-  ],
-  "Josh Jordan": [
-   {
-    "match": "Knights vs Titans",
-    "competition": "First Class Series South Africa, Group Stage",
-    "start": "2026-12-27T08:00:00Z"
-   }
-  ],
-  "Jorich Van Schalkwyk": [
-   {
-    "match": "Knights vs Titans",
-    "competition": "First Class Series South Africa, Group Stage",
-    "start": "2026-12-27T08:00:00Z"
    }
   ],
   "William September": [
@@ -1844,6 +1838,20 @@
     "start": "2026-12-27T08:00:00Z"
    }
   ],
+  "Josh Jordan": [
+   {
+    "match": "Knights vs Titans",
+    "competition": "First Class Series South Africa, Group Stage",
+    "start": "2026-12-27T08:00:00Z"
+   }
+  ],
+  "Jorich Van Schalkwyk": [
+   {
+    "match": "Knights vs Titans",
+    "competition": "First Class Series South Africa, Group Stage",
+    "start": "2026-12-27T08:00:00Z"
+   }
+  ],
   "Salman Khan": [
    {
     "match": "Peshawar Markhors vs Fata Cheetahs",
@@ -1878,6 +1886,62 @@
     "match": "Peshawar Markhors vs FATA Cheetahs",
     "competition": "Pakistan Cup. Silver",
     "start": "2026-12-25T06:30:00Z"
+   }
+  ],
+  "Sadikur Rahman": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
+   }
+  ],
+  "Mahmudul Hasan Joy": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
+   }
+  ],
+  "Anamul Haque Bijoy": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
+   }
+  ],
+  "Iftakhar Hossain Ifti": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
+   }
+  ],
+  "Mehidy Hasan Miraz": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
+   }
+  ],
+  "Liton Das": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
+   }
+  ],
+  "Ariful Islam": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
+   }
+  ],
+  "Rahman Sohan Habibur": [
+   {
+    "match": "Walton vs Blue Star",
+    "competition": "D3 Trophy T20",
+    "start": "2026-12-25T12:00:00Z"
    }
   ],
   "Asif Khan": [
@@ -1951,13 +2015,6 @@
     "match": "Otago Sparks (Women) vs Canterbury Magicians (Women)",
     "competition": "Super Smash. Women",
     "start": "2026-12-26T23:30:00Z"
-   }
-  ],
-  "Brown": [
-   {
-    "match": "Sydney Thunder vs Melbourne Renegades",
-    "competition": "Big Bash League",
-    "start": "2026-12-27T08:15:00Z"
    }
   ],
   "Sharma": [
@@ -2190,29 +2247,29 @@
   }
  },
  "log": [
-  "[21:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[21:01 IST] history: 25121 matches, last 2026-12-24, players 456958",
-  "[21:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 32, 'secs': 0.4, 'listed': 16}",
-  "[21:03 IST] source smarkets: {'status': 'ok', 'rows': 374, 'secs': 1.9, 'listed': 25}",
-  "[21:03 IST] source feedf: {'status': 'ok', 'rows': 120, 'secs': 10.4, 'listed': 3, 'events': 1}",
-  "[21:03 IST] source feedl: {'status': 'ok', 'rows': 816, 'secs': 11.3, 'listed': 95, 'events': 18}",
-  "[21:03 IST] source feedk: {'status': 'ok', 'rows': 280, 'secs': 14.1, 'listed': 15, 'events': 5}",
-  "[21:03 IST] source feedg: {'status': 'ok', 'rows': 80, 'secs': 27.5, 'listed': 43, 'events': 5}",
-  "[21:03 IST] source feede: {'status': 'ok', 'rows': 230, 'secs': 41.1, 'listed': 16, 'events': 15}",
-  "[21:03 IST] source feedh: {'status': 'ok', 'rows': 1821, 'secs': 60.8, 'listed': 27, 'events': 56}",
-  "[21:03 IST] source feedj: {'status': 'ok', 'rows': 613, 'secs': 71.9, 'listed': 21, 'events': 10}",
-  "[21:03 IST] source feedi: {'status': 'ok', 'rows': 2233, 'secs': 122.3, 'listed': 71, 'events': 22}",
-  "[21:03 IST] prop model: trained through 2026-12-20, 15 stat/format models",
-  "[21:03 IST] 1 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[21:03 IST] 1046 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[21:03 IST] 598 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[21:03 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
-  "[21:03 IST] name map: Central vs Wellington -> Central Stags vs Wellington (2026-12-27T02:45:00Z)",
-  "[21:03 IST] one name per match: 300 rows renamed",
-  "[21:03 IST] book lines: 506 player lines from 8 source(s)",
-  "[21:03 IST] 666 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[21:03 IST] weather: forecasts for 10 events, 0 failed",
-  "[21:03 IST] prop model: 722 prop selections modelled, 100 milestone ladder prices anchored to O/U",
-  "[21:03 IST] ledger upsert model: {'upserted': 4, 'skipped_settled': 0}"
+  "[22:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[22:01 IST] history: 25122 matches, last 2026-12-24, players 456980",
+  "[22:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 32, 'secs': 0.2, 'listed': 16}",
+  "[22:03 IST] source smarkets: {'status': 'ok', 'rows': 374, 'secs': 1.8, 'listed': 25}",
+  "[22:03 IST] source feedf: {'status': 'ok', 'rows': 120, 'secs': 8.6, 'listed': 2, 'events': 1}",
+  "[22:03 IST] source feedl: {'status': 'ok', 'rows': 816, 'secs': 10.1, 'listed': 93, 'events': 19}",
+  "[22:03 IST] source feedk: {'status': 'ok', 'rows': 270, 'secs': 13.6, 'listed': 15, 'events': 5}",
+  "[22:03 IST] source feedg: {'status': 'ok', 'rows': 80, 'secs': 21.2, 'listed': 49, 'events': 4}",
+  "[22:03 IST] source feede: {'status': 'ok', 'rows': 230, 'secs': 39.1, 'listed': 16, 'events': 15}",
+  "[22:03 IST] source feedh: {'status': 'ok', 'rows': 1853, 'secs': 56.8, 'listed': 27, 'events': 57}",
+  "[22:03 IST] source feedj: {'status': 'ok', 'rows': 613, 'secs': 66.2, 'listed': 21, 'events': 10}",
+  "[22:03 IST] source feedi: {'status': 'ok', 'rows': 2225, 'secs': 112.3, 'listed': 70, 'events': 21}",
+  "[22:03 IST] prop model: trained through 2026-12-20, 15 stat/format models",
+  "[22:03 IST] 1 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[22:03 IST] 1046 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[22:03 IST] 590 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[22:03 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
+  "[22:03 IST] name map: Central vs Wellington -> Central Stags vs Wellington (2026-12-27T02:45:00Z)",
+  "[22:03 IST] one name per match: 300 rows renamed",
+  "[22:03 IST] book lines: 505 player lines from 8 source(s)",
+  "[22:03 IST] 664 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[22:03 IST] weather: forecasts for 10 events, 0 failed",
+  "[22:03 IST] prop model: 722 prop selections modelled, 100 milestone ladder prices anchored to O/U",
+  "[22:03 IST] ledger upsert model: {'upserted': 4, 'skipped_settled': 0}"
  ]
 }
