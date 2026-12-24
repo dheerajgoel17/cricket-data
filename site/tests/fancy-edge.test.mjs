@@ -81,6 +81,23 @@ test("available over and under lines: over@4.5 with under@3.5 when that is how t
   assert.equal(r.under, 1.85);
   assert.equal(r.overBook, "fancy", "one face book when two quote the same over price");
   assert.ok(r.books.some((b) => b.source === "other"), "the twin stays in books for +N");
+  assert.equal(r.side, "over");
+  near(r.edge, ((20 + 10 * (1.85 / 3.75)) / 30) * 1.9 - 1); // the split pair's pooled no-vig chance, then the hit rate
+});
+
+test("a split headline scores from its two quotes and the chosen side's line", () => {
+  const store = synthetic(), { ms, ground } = fancyInputs(store, fixture()), fxInfo = { a: "Alpha", b: "Beta", fmt: "T20", startMs: Date.parse(START) };
+  const d = doc(
+    { match: "Alpha vs Beta", home: "Alpha", away: "Beta", start_utc: START, fmt: "T20", key: "match_runs", scope: "match", team: null, line: 310.5, over: 1.9, under: null, source: "fancy", kind: "bookmaker" },
+    { match: "Alpha vs Beta", home: "Alpha", away: "Beta", start_utc: START, fmt: "T20", key: "match_runs", scope: "match", team: null, line: 300.5, over: null, under: 1.85, source: "fancy", kind: "bookmaker" },
+  );
+  const r = marketRow({ store, doc: d, fxInfo, ms, scope: -1, teamName: null, key: "match_runs", ground });
+  assert.equal(r.side, "under");
+  assert.equal(r.line, 300.5); // the shown side's own line, not the over side's
+  assert.equal(r.overLine, 310.5);
+  assert.equal(r.underLine, 300.5);
+  assert.deepEqual([r.hits, r.played], [16, 20]);
+  near(r.edge, ((16 + 10 * (1.9 / 3.75)) / 30) * 1.85 - 1);
 });
 
 test("the other side wins when the history is over; a market the books do not list, or too few games, give no edge", () => {
