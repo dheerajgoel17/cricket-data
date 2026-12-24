@@ -593,3 +593,18 @@ test("no listed match is in play past its longest length, a frozen chase include
   assert.equal(by.ts?.status, "live", "a Test on its fourth day is still on");
   assert.equal(by.od4?.status, "live", "a one-day game three hours in is left alone");
 });
+
+test("the compact offer summary gives exactly the same live response as the full in-play snapshot", async () => {
+  const markets = [{ kind: "ou", market: "West Indies Runs in Over 7", line: 6.5, under: 1.9 }];
+  const offer = { home: "West Indies", away: "Bangladesh", kickoff: START, lines: markets };
+  const make = (loadInplay) => createFeed({
+    base: () => "https://src.test", booksUrl: "books", scheduleUrl: "schedule.csv",
+    getJson: async () => ({}), getText: async () => "", loadIdentity: async () => NO_IDENTITY,
+    loadInplay, getHtml: async (url) => (url.includes("/match/") ? livePage : schedule),
+    cardBudgetMs: Infinity, now: () => Date.parse(START) + 3600e3,
+  });
+  const full = await make(async () => ({ matches: [offer] })).snapshot();
+  const compact = await make(async () => ({ offers: [{ home: offer.home, away: offer.away, kickoff: offer.kickoff }] })).snapshot();
+  assert.deepEqual({ ...compact, asOf: null }, { ...full, asOf: null }); // the clock may tick between the two snapshots
+  assert.equal(compact.matches[0].inplayPriced, true);
+});

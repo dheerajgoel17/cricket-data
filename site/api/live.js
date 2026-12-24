@@ -13,7 +13,7 @@ import { createFeed } from "@cricket/engine/feed.js";
 import { identityIndex, NO_IDENTITY } from "@cricket/engine/identity.js";
 import { wireFeed } from "@cricket/engine/wrap-node.js";
 import { etagMatches, liveEtag } from "@cricket/engine/live-etag.js";
-import { snapshot as inplaySnapshot } from "./inplay.js";
+import { offersSnapshot as inplayOffersSnapshot } from "./inplay.js";
 
 // Where the pages live is configuration, not code: LIVE_SOURCE_BASE (no trailing slash) comes from the deployment's environment variables.
 const base = () => {
@@ -83,7 +83,7 @@ async function send(req, res, status, body) {
 }
 
 export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse), makeFeed = createFeed) {
-  const feed = makeFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: () => inplaySnapshot(Date.now(), "live"), ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
+  const feed = makeFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplayOffersSnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
   return async function handler(req, res) {
     res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
     if (req.method !== "GET") return res.status(405).json({ error: "GET only" });

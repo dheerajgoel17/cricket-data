@@ -4,7 +4,7 @@
 // A copy older than STALE_MS is not shown (an old price is worse than none), and without SUPABASE_URL / SUPABASE_ANON_KEY the list is empty. Nothing is stored here or in the pre-match files.
 // `?v=2` is the opt-in short view: held lines past UI_HOLD_MS are left out of the response only (the stored row and old clients' full body stay as they are).
 import { LIVE_TTL_MS } from "@cricket/engine/live.js";
-import { shortInplay } from "@cricket/engine/inplay-lines.js";
+import { inplayOffers, shortInplay } from "@cricket/engine/inplay-lines.js";
 import { wireFeed } from "@cricket/engine/wrap-node.js";
 
 // Supabase's gateway records the User-Agent, so the reader suffix splits the three reads of this
@@ -16,6 +16,7 @@ const FETCH_MS = 6000;
 export const STALE_MS = 180_000;
 
 let last = null, inflight = null;
+let lastOffers = null, inflightOffers = null;
 const empty = (extra = {}) => ({ asOf: new Date().toISOString(), source: "inplay", matches: [], ...extra });
 
 /** The row as the route serves it: its matches while fresh, an empty list when the copy is stale or missing. */
@@ -40,6 +41,29 @@ export async function snapshot(now = Date.now(), reader = "inplay-full") {
   return inflight;
 }
 export const lastBody = () => last?.body || null;
+
+async function readOffers(now) {
+  const base = String(process.env.SUPABASE_URL || "").replace(/\/+$/, ""), key = String(process.env.SUPABASE_ANON_KEY || "").trim();
+  if (!base || !key) return { offers: [] };
+  const r = await fetch(`${base}/rest/v1/inplay_lines?select=as_of,offers:body->offers&id=eq.1`, { headers: { apikey: key, Accept: "application/json", "User-Agent": readerUa("live-offers") }, signal: AbortSignal.timeout(FETCH_MS) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const row = (await r.json())[0], at = Date.parse(row?.as_of || "");
+  if (!Number.isFinite(at) || now - at > STALE_MS) return { offers: [] };
+  return Array.isArray(row?.offers) ? { offers: row.offers } : null;
+}
+
+/** `/api/live` needs only match identities with a qualifying line. Project just `body->offers`; a missing or failed summary falls back to the full row. */
+export async function offersSnapshot(now = Date.now()) {
+  if (lastOffers && now - lastOffers.t < LIVE_TTL_MS) return lastOffers.body;
+  inflightOffers ||= (async () => {
+    let body = null;
+    try { body = await readOffers(now); } catch { /* the full read below is the safe fallback */ }
+    if (!body) body = { offers: inplayOffers((await snapshot(now, "live-fallback")).matches) };
+    lastOffers = { t: now, body };
+    return body;
+  })().finally(() => { inflightOffers = null; });
+  return inflightOffers;
+}
 
 async function send(res, status, body) {
   return res.status(status).json(wireFeed("inplay", body));

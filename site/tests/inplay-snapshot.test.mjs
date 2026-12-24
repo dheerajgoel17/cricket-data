@@ -47,6 +47,17 @@ test("a match is on: four reads fifteen seconds apart, each one written", async 
   assert.equal(ROUNDS * GAP_MS, 60_000);
 });
 
+test("a round carries the compact offer summary beside the unchanged full snapshot", async () => {
+  const saved = [];
+  await run({ read: async () => [
+    { home: "A", away: "B", kickoff: "2026-11-09T07:00:00Z", lines: [{ kind: "player_runs", player: "P", line: 20.5 }] },
+    { home: "C", away: "D", kickoff: "2026-11-09T07:00:00Z", lines: [{ kind: "ou", market: "Match Winner", line: 1.5 }] },
+  ], save: async (b) => saved.push(b), sleep: async () => {}, rounds: 1 });
+  assert.deepEqual(saved[0].offers, [{ home: "A", away: "B", kickoff: "2026-11-09T07:00:00Z" }]);
+  assert.equal(saved[0].matches.length, 2); // full snapshot, held lines and firsts unchanged
+  assert.equal(saved[0].matches[0].lines[0].line, 20.5);
+});
+
 test("nothing in play: one empty body is written and the run ends, no waiting", async () => {
   const sleeps = [], saved = [];
   const out = await run({ read: async () => [], save: async (b) => saved.push(b), sleep: async (ms) => sleeps.push(ms) });
