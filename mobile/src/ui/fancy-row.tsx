@@ -82,7 +82,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
               {mark?.state !== "void" && !r.pick ? <Text style={styles.priceLine} numberOfLines={1}>
                 {value ? (
                   <>
-                    <Text style={{ color: under ? color.foreground : color.primary }}>{lean}</Text>
+                    <Text style={{ color: under ? color.miss : color.primary }}>{lean}</Text>
                     {" "}
                     <Text>{leanLine}</Text>
                   </>

@@ -197,8 +197,8 @@ def _strip_women(s: str) -> str:
 
 
 def _dls_margin(d: dict) -> bool:
-    """True when a scraped result was decided by a weather adjustment (its margin text names the method)."""
-    return bool(re.search(r"DLS|D/L|VJD|DUCKWORTH", (d.get("result_margin") or "").upper()))
+    """True when a scraped result was decided by a weather adjustment (its margin text or ``method`` field names it)."""
+    return bool(re.search(r"DLS|D/L|VJD|DUCKWORTH", f"{d.get('result_margin') or ''} {d.get('method') or ''}".upper()))
 
 
 def fold_name(s: str) -> str:

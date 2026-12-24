@@ -26,7 +26,8 @@
       "tg_channel": "-1004459104170",
       "x_handle": "TradeCric",
       "sources": ["telegram", "twitter"],
-      "boundary_rewrite": true
+      "boundary_rewrite": true,
+      "fancy_80": true
     },
     {
       "tipster_key": "valuebets_28",
@@ -80,6 +81,7 @@
   "_settings": {
     "sources": "where the tipster is read: telegram (tg_channel), twitter (x_handle), sheet (sheet)",
     "terse_runline": "'{team} over NNN' is a whole-number team run line at exchange rate 100 (lambi / Yes: half-point line, odds 2.0 unless a price is quoted)",
+    "fancy_80": "in a rain-hit match, a match-runs Yes / No stands on the 80% rule like any other line",
     "boundary_rewrite": "'total boundaries overs not N' means overs without a boundary (match_total_boundary_free_overs)",
     "private_transcript": "the original post and leg captions are never published; a reviewed row with no text still counts as a tip",
     "cricket_marker": "the channel posts several sports: a post needs the cricket marker, or must reply to one that has it",

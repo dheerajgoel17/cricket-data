@@ -8,6 +8,8 @@ import json
 import re
 import sqlite3
 import sys
+import urllib.error
+from collections.abc import Callable
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -462,7 +464,8 @@ def _side_key(name: str) -> str:
 
 
 def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = None, *,
-                    archive_root: Path | None = None, reconciled: set[str] | None = None) -> list[dict]:
+                    archive_root: Path | None = None, reconciled: set[str] | None = None,
+                    ask: Callable[[dict], dict | None] | None = None) -> list[dict]:
     """The schedule page only reaches ~1-2 days ahead. Rows we already hold that start after its horizon (e.g. tours announced weeks
     ahead) are kept until they pass; anything inside the horizon is replaced by the page, so cancelled or moved games drop out."""
     from .crex_schedule import max_play_hours
@@ -493,6 +496,10 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
     key = lambda r: (r["start_utc"][:10], frozenset((r["team_a"], r["team_b"])))  # noqa: E731
     keep = [r for r in old if key(r) not in seen]
     reconciled = reconciled or set()
+    # A list is not the word on a match: the page drops one at the toss, before it starts (24 Dec 2026: a T20 left 29 minutes early and vanished from the
+    # site). One missing around its start is asked of its own page, which says whether it is on, delayed, moved or over.
+    asked = _ask_the_source(held, fresh, now_dt, horizon, ask) if ask else {}
+    keep += asked.values()
     # Limited-overs stay 3 days as Completed (7 while still priced and not Base-landed). Test/FC keep their length.
     done = []
     for r in held:
@@ -506,6 +513,8 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
         if not (since < r["start_utc"] <= now) or key(r) in seen:
             continue
         result = (r.get("result") or "").strip()
+        if mid in asked:
+            continue  # its own page has spoken
         if r.get("status") == "Upcoming" and not result:
             continue  # a missing fixture that was never seen playing has no finish to carry
         # A limited-overs match the lists drop mid-game is not over: Started (no word on play) until its longest length has passed, so its match page is asked
@@ -516,6 +525,61 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
         else:
             done.append({**r, "status": "Completed"})
     return sorted(fresh + keep + done, key=lambda r: (r["start_utc"], r["match_id"]))
+
+
+def _ask_the_source(held: list[dict], fresh: list[dict], now_dt: datetime, horizon: str,
+                    ask: Callable[[dict], dict | None], cap: int = 30) -> dict[str, dict]:
+    """``match_id`` -> the row as its own match page has it, for each held ``Upcoming`` row the lists no longer carry that could be on now or in the
+    next day. ``ask`` gives ``{"status", "start_utc"}``, ``None`` when the source has no such page or has called the match off (the row is then left
+    out of the result and dropped by the ordinary rules), and raises when the page would not load: unsure, so the row is held as it was. A row whose
+    two sides are listed again within 36 hours of it was moved or re-linked, and is not asked."""
+    from .crex_schedule import max_play_hours
+
+    stamp = lambda t: t.strftime("%Y-%m-%dT%H:%MZ")  # noqa: E731
+    at = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))  # noqa: E731
+    ids = {r.get("match_id") for r in fresh}
+    last = min(stamp(now_dt + timedelta(hours=24)), horizon)
+    out: dict[str, dict | None] = {}
+    for r in held:
+        start, mid = r.get("start_utc") or "", r.get("match_id") or ""
+        if (mid in ids or not mid or not r.get("url") or r.get("status") != "Upcoming" or r.get("result")
+                or not stamp(now_dt - timedelta(hours=max_play_hours(r.get("format") or ""))) < start <= last
+                or any({f["team_a"], f["team_b"]} == {r["team_a"], r["team_b"]}
+                       and abs((at(f["start_utc"]) - at(start)).total_seconds()) < 36 * 3600 for f in fresh)):
+            continue
+        if len(out) >= cap:
+            break
+        try:
+            said = ask(r)
+        except Exception as exc:  # noqa: BLE001  one page that will not load must not cost the match or the schedule
+            print(f"match page not read for {mid} ({type(exc).__name__}: {exc}); held as it was", file=sys.stderr)
+            out[mid] = r
+            continue
+        if said:
+            out[mid] = {**r, **said}
+    return out
+
+
+def _match_page_word(r: dict, fetcher, now_dt: datetime) -> dict | None:
+    """What the source's match page says of a row: its start, and ``Upcoming`` / ``Live`` / ``Completed``. ``None``: no such match any more."""
+    from .crex_lookup import parse_match_page
+    from .hosts import host
+
+    try:
+        facts = parse_match_page(fetcher.get(f"{host('LIVE_SOURCE_BASE')}{r['url']}"), url=r["url"])
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return None
+        raise
+    if facts is None:
+        raise ValueError("no match facts on the page")
+    said = facts.status.rsplit("/", 1)[-1].lower()
+    if "cancel" in said or "postpone" in said:
+        return None
+    start = facts.start.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ") if facts.start and facts.start.tzinfo else r["start_utc"]
+    over = "finish" in said or "complete" in said or bool(facts.result)
+    live = "live" in said and start <= now_dt.strftime("%Y-%m-%dT%H:%MZ")  # nothing is in play before it starts
+    return {"start_utc": start, "status": "Completed" if over else "Live" if live else "Upcoming"}
 
 
 def cmd_fixtures(a: argparse.Namespace) -> int:
@@ -556,8 +620,10 @@ def cmd_fixtures(a: argparse.Namespace) -> int:
         archive_root = Path(a.data_dir).resolve().parent / "value_bets" / "archive"
         if not archive_root.is_dir():
             archive_root = None
+        pages = PoliteFetcher(min_interval=2.0)
         rows = _merge_fixtures(rows, out, checked, archive_root=archive_root,
-                               reconciled=_reconciled_schedule_ids(Path(a.data_dir)))
+                               reconciled=_reconciled_schedule_ids(Path(a.data_dir)),
+                               ask=lambda r: _match_page_word(r, pages, checked))
         from .crex_schedule import close_overdue
         rows = close_overdue(rows, checked)
         buf = io.StringIO(newline="")
