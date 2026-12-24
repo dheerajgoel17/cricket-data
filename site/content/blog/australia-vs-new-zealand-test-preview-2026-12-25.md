@@ -1,7 +1,7 @@
 ---
 slug: "australia-vs-new-zealand-test-preview-2026-12-25"
 title: "Australia vs New Zealand: Boxing Day Test preview"
-excerpt: "Australia, 1-0 down and hit by injuries, host New Zealand at the MCG with the series on the line."
+excerpt: "Australia trail 1-0 as the series reaches Melbourne, with injuries forcing changes and New Zealand chasing a second win."
 category: "Match preview"
 date: "2026-12-25"
 author: "The Fancy Desk"
@@ -10,72 +10,66 @@ coverText: ["Australia","New Zealand","Test"]
 coverAlt: "Australia v New Zealand Test match preview"
 featured: false
 tags: ["match preview","Australia","New Zealand","New Zealand tour of Australia 2026-27"]
-keyPoints: ["Sam Konstas added to Australia's squad as batting cover","New Zealand can seal the series with a win at the MCG","Australia have won 6 of the last 8 meetings in this format"]
+keyPoints: ["Australia have lost three of their past four Tests and trail the series 1-0.","Mitchell Starc is ruled out and Alex Carey has a finger injury.","Sam Konstas and Todd Murphy have been added to Australia's squad."]
 previewFixture: "2026-12-25-australia-v-new-zealand"
-previewInputs: "15wl6f"
-previewUpdated: "2026-12-24T20:20Z"
+previewInputs: "1kp698r"
+previewUpdated: "2026-12-24T21:20Z"
 ---
 
 ## Match overview
 
-Australia host New Zealand in the third Test of the four-match series at the Melbourne Cricket Ground, starting on Boxing Day. The hosts trail 1-0 after New Zealand won the second Test in Adelaide by 77 runs, following a drawn first Test in Perth.
+New Zealand, by contrast, have won two and drawn three of their last five, and arrive in Melbourne unbeaten in the series.
 
-Australia are seeking their first win of the series and have been forced into squad changes because of injuries.
-
-*From: ICC, The Footy Almanac.*
+*From: Sports! with Rodger Sherman, SEN, BBC.*
 
 ## Venue, pitch and conditions
 
-One preview expects the MCG wicket to be similar to the surfaces already used in the series, and says Australia will need to attack if they are to win.
+The figures for the Melbourne Cricket Ground show 23 matches, an average first-innings score of 328, a bat-first win percentage of 48 and 21 decided results.
 
-The figures for the ground show 23 matches, an average first-innings score of 328, and a bat-first win percentage of 48 across 21 decided matches.
+One preview notes that the Boxing Day Test has been held at the ground every year since 1980 and is one of the format's most attended matches.
 
-*From: The Footy Almanac.*
+*From: Sports! with Rodger Sherman.*
 
 ## Form and head-to-head
 
-Australia's last five Tests read W, L, L, D, L: one win, three losses and a draw, including a draw and a loss against New Zealand this month. New Zealand's last five read W, D, D, D, W, with two wins and no losses.
+Australia's last five Tests produced one win, three losses and a draw, with the sequence including a draw and a loss against New Zealand. New Zealand's last five produced two wins and three draws, including a win and a draw against Australia.
 
-In the last 8 meetings in this format, Australia have won 6, New Zealand 1, with 1 other result.
+In the last eight meetings in this format, Australia have won 6, New Zealand 1, with 1 other result.
 
-*From: ICC.*
+*From: Sports! with Rodger Sherman, BBC.*
 
 ## Expected XIs
 
-The ICC reports that Sam Konstas has been added to Australia's squad in place of the injured Matt Renshaw, who has a hamstring-related injury.
+Mitchell Starc has been ruled out with a hamstring injury, while Pat Cummins and Josh Hazlewood will be assessed.
 
-SEN reports that Todd Murphy has replaced the injured Matt Kuhnemann in the squad and could step into the XI for Mitch Swepson.
+Murphy could replace Mitch Swepson.
 
-SEN adds that New Zealand have added Mitch Santner to their squad, while Ajaz Patel will head home.
-
-*From: ICC, The Footy Almanac, SEN, The Guardian.*
+*From: The Guardian, SEN.*
 
 ## What the previews predict
 
-One preview's headline tips New Zealand to go two up, and its writer says the momentum is clearly with the visitors, who are playing as a cohesive unit while Australia look fragile.
+One preview headline tips New Zealand to go two up in Melbourne, while another says Australia's Boxing Day Test could decide the future of their Test setup.
 
-SEN's commentator believes the Boxing Day Test could decide a lot about the future of Australia's Test setup, describing it as possibly the lowest point for Pat Cummins' team. The Guardian argues Australia are in disarray and that an SOS should be sent to Nathan Lyon.
+The Guardian's Geoff Lemon argues Australia are in disarray and that Nathan Lyon should be recalled, while SEN's Bharat Sundaresan says this could be the lowest point of Pat Cummins' Test team.
 
-*From: SEN, The Footy Almanac, The Guardian.*
+*From: SEN, The Guardian, The Footy Almanac.*
 
 ## Key players
 
-One preview highlights Travis Head's century and Josh Inglis's 99 in Adelaide, and says Steve Smith is threatening a big score.
+The sources single out Nathan Smith, who took 5-45 in Adelaide, and Matthew Fisher, who took 4-48, as key performers for New Zealand. Rachin Ravindra took the final wicket.
 
-The Guardian cites Lyon's record against New Zealand of 63 wickets at 18.87.
+For Australia, Steve Smith made 61 in the second innings, while Alex Carey's finger injury and Mitchell Starc's hamstring are central concerns. Todd Murphy and Sam Konstas are the new squad additions.
 
-SMH singles out Nathan Smith's 5-45, Matthew Fisher's 4-48 and Michael Rae's 4-64 in Adelaide.
-
-*From: ICC, The Footy Almanac, SMH.com.au, SEN, The Guardian.*
+*From: The Guardian, SEN, BBC.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [Konstas called up for Boxing Day Test against New Zealand](https://www.icc-cricket.com/tournaments/world-test-championship/news/konstas-called-up-for-boxing-day-test-against-new-zealand) (ICC)
+- [Boxing Day Test Cricket: Australia vs. New Zealand Preview](https://www.sports.cool/p/australia-new-zealand-boxing-day-test-cricket) (Sports! with Rodger Sherman)
 - [Bharat: Why Boxing Day could alter the future of Australia's Test setup](https://www.sen.com.au/news/2026/12/24/cricket-2026-27-boxing-day-test-australia-versus-new-zealand-bharat-sundaresan-alter-the-future-of-australia-s-test-team) (SEN)
-- [Almanac Cricket: Australia v New Zealand – Third Test, Preview](https://www.footyalmanac.com.au/almanac-cricket-australia-v-new-zealand-third-test-preview/) (The Footy Almanac)
-- [Why New Zealand’s Adelaide win was a victory for Test cricket fundamentalism](https://www.smh.com.au/sport/cricket/why-new-zealand-s-adelaide-win-was-a-victory-for-test-cricket-fundamentalism-20261223-p61o8k.html) (SMH.com.au)
+- [Australia call up Sam Konstas with Lyon overlooked again in favour of Murphy for Boxing Day Test](https://www.theguardian.com/sport/2026/dec/22/australia-cricket-sam-konstas-boxing-day-test-squad-todd-murphy) (The Guardian)
 - [Australia adds Murphy, Konstas for Boxing Day Test](https://www.sen.com.au/news/2026/12/21/cricket-news-todd-murphy-called-up-to-australia-squad-boxing-day-test) (SEN)
 - [Australia are in disarray with trans-Tasman sibling power inverted. Time to send an SOS to Nathan Lyon | Geoff Lemon](https://www.theguardian.com/sport/2026/dec/21/australia-must-recall-nathan-lyon-as-injury-decimates-bowling-attack) (The Guardian)
+- [New Zealand beat Australia in thrilling second Test in Adelaide](https://www.bbc.com/sport/cricket/articles/cmpqqjwe7918o) (BBC)
 - [Almanac Cricket: Australia v New Zealand – Third Test: Melbourne: Preview – Kiwis to go two up](https://www.footyalmanac.com.au/almanac-cricket-australia-v-new-zealand-third-test-melbourne-preview/) (The Footy Almanac)

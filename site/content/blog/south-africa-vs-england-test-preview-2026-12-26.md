@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-vs-england-test-preview-2026-12-26"
-title: "South Africa vs England: Boxing Day Test at Centurion"
-excerpt: "England lead 1-0 and eye series win, but South Africa are expected to bounce back on a pace-friendly pitch."
+title: "South Africa vs England: Boxing Day Test preview"
+excerpt: "England lead the series after a 218-run win in Johannesburg, but South Africa are expected to respond strongly on a Centurion pitch likely to favour the seamers."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,43 +10,51 @@ coverText: ["South Africa","England","Test"]
 coverAlt: "South Africa v England Test match preview"
 featured: false
 tags: ["match preview","South Africa","England","England tour of South Africa 2026-27"]
-keyPoints: ["South Africa without Lungi Ngidi and Lhuan-dre Pretorius","Centurion pitch expected to favour seamers","England's Asa Tribe a doubt due to illness"]
+keyPoints: ["Lungi Ngidi is out of the series; Lhuan-dré Pretorius is also ruled out","Asa Tribe is in isolation and a doubt for England"]
 previewFixture: "2026-12-26-south-africa-v-england"
-previewInputs: "5ygtax"
-previewUpdated: "2026-12-24T20:20Z"
+previewInputs: "ge1iqn"
+previewUpdated: "2026-12-24T21:20Z"
 ---
 
 ## Match overview
 
-England take a 1-0 lead into the second Test against South Africa at SuperSport Park, Centurion, starting on Boxing Day. The tourists won the series opener in Johannesburg by 218 runs, their first Test under new head coach Stephen Fleming.
+South Africa, the top-ranked Test side, need a result to keep the series alive before the final game at Newlands.
 
-South Africa, the top-ranked Test side, are looking to level the series and avoid losing their No.1 ranking. They have been forced into changes with Lungi Ngidi ruled out of the series and Lhuan-dre Pretorius injured.
-
-*From: Sky Sports, The Independent, Radio Times, ICC.*
+Sky Sports reports that England are eyeing a series victory, while South Africa captain Temba Bavuma has spoken of his side having their backs against the wall and needing to level the series.
 
 ## Venue, pitch and conditions
 
-South Africa captain Temba Bavuma expects another 'green mamba' pitch at Centurion, saying it will be tough for batters but runs will come once they get in. He also noted that rain or drizzle on day one would not be a surprise.
+Sky Sports reports that South Africa are braced for another "green mamba" pitch at Centurion, with Bavuma saying the surface should offer something for the seamers and also for batters once they get in. Rain is forecast, and Bavuma said his side would not be surprised by rain or drizzle on day one.
 
-The venue has historically favoured seamers: only twice in the last 12 Tests there have touring sides scored more than 350, and South Africa have won 25 of their 31 Tests at the ground. England's only win there came in January 2000.
+The Independent notes that the wicket is likely to favour the pacemen, with temperatures dropping and rain forecast.
 
 *From: Sky Sports, The Independent.*
 
 ## Form and head-to-head
 
-South Africa have won four of their last five Tests, with the only defeat coming against England in the series opener. England have also won four of their last five, including the 218-run victory in Johannesburg.
+South Africa have won four and lost one of their last five Tests, with the defeat coming against England in the series opener. England have also won four and lost one of their last five, beating Pakistan three times before their win in Johannesburg.
 
-In the last eight meetings between the sides in this format, England have won six and South Africa two.
-
-*From: Sky Sports, The Independent.*
+In the last eight meetings in this format, England have six wins to South Africa's two.
 
 ## Expected XIs
 
-South Africa have delayed naming their XI. Lungi Ngidi is ruled out of the series.
+The Independent reports that England are waiting on Asa Tribe, who has been quarantined after feeling unwell. Jordan Cox trained with the gloves while Jamie Smith stood at first slip, and The Guardian reports that Root said England would wait until the toss to decide their XI.
 
-England are waiting on the fitness of Asa Tribe, who is quarantined with illness. If Tribe misses out, Jamie Smith could bat at number three, with Jordan Cox likely to keep wicket.
+*From: Sky Sports, The Independent, The Guardian.*
 
-*From: The Independent, Sky Sports.*
+## What the previews predict
+
+Sky Sports notes that England have not had a happy hunting ground at Centurion, with their only triumph there coming in January 2000.
+
+*From: Radio Times, Sky Sports, The Independent.*
+
+## Key players
+
+Sky Sports also notes that Sonny Baker took four wickets in the first Test.
+
+The Independent reports that Root defended Harry Brook after a quiet first Test, and that Root praised Asa Tribe's character on debut.
+
+*From: Sky Sports, The Independent.*
 
 ## Sources and credits
 
@@ -57,5 +65,6 @@ This preview is our own summary of what these outlets published; team form, head
 - [Tribe in isolation as illness hits England camp ahead of second Test](https://www.independent.co.uk/sport/cricket/england-south-africa-second-test-joe-root-asa-tribe-b3108154.html) (The Independent)
 - [South Africa warn of 'green mamba' pitch for second England Test as home side suffer Lungi Ngidi blow](https://www.skysports.com/cricket/news/13627207/south-africa-warn-of-green-mamba-pitch-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow) (Sky Sports)
 - [South Africa ponder big change for second Test against England after thrashing](https://www.independent.co.uk/sport/cricket/south-africa-england-team-news-temba-bavuma-pretorius-b3108117.html) (The Independent)
+- [Ollie Robinson nearly quit cricket after being frozen out from England but admits becoming top-ranked bowler is 'surreal'](https://www.skysports.com/cricket/news/13627075/ollie-robinson-nearly-quit-cricket-after-being-frozen-out-from-england-but-admits-becoming-top-ranked-bowler-is-surreal) (Sky Sports)
 - [South Africa v England cricket on UK TV 2026/27: Boxing Day Test schedule, channel &amp; live stream](https://www.radiotimes.com/tv/sport/cricket/south-africa-england-test-2026-tv/) (Radio Times)
-- [Proteas lose key pace option for remainder of England series](https://www.icc-cricket.com/tournaments/world-test-championship/news/proteas-lose-key-pace-option-for-remainder-of-england-series) (ICC)
+- [Asa Tribe in isolation after missing training as illness fears hit England before Test](https://www.theguardian.com/sport/2026/dec/24/asa-tribe-isolation-miss-training-illness-fears-england-south-africa-second-test-cricket) (The Guardian)
