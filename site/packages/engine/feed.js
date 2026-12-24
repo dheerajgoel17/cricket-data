@@ -3,7 +3,7 @@
 import { bookFixtures, buildMatch, isPastMaxLength, SHEET_AHEAD_MS, cardFetchList, cardPageUrl, closeOverdue, detailsPageUrl, gapShown, LIVE_TTL_MS, mergeSchedule, notBeforeStart, pageState, parseDetailsPage, parseFixtureCsv, parseMatchPage, parseMatchRecord, parseSchedule, parseCardPage, pricedLive, relinkByName, scheduledLive, settleLines, teamKey, unlistedRows } from "./live.js";
 
 import { pageListsMatches } from "./live.js";
-import { shownLive } from "./inplay-lines.js";
+import { inplayOffers } from "./inplay-lines.js";
 import { genderClash, sameSourceMatchId, sourceMatchKey } from "./util.js";
 import { cardFromRows, matchKey, overlayRecord, pageNames, pageRecord } from "./score-feed.js";
 
@@ -77,7 +77,8 @@ export function createFeed({ base, feedBase = () => "", getJson, getText, getHtm
       for (const m of available) { const g = (mineByKey.get(String(m.id)) || mineByKey.get(sourceMatchKey(m.id)))?.gender; if (g) m.gender = g; }
       const books = bookFixtures(booksDoc), listed = pricedLive(available, books);
       const sourceLive = available.filter((m) => m.status === "live");
-      const offers = (inplay?.matches || []).filter((o) => (o.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l)));
+      // The writer's compact `offers` is the same list as inplayOffers(matches); an older snapshot without it still uses the full matches.
+      const offers = Array.isArray(inplay?.offers) ? inplay.offers : inplayOffers(inplay?.matches);
       // the one row of `rows` an in-play offer is for: both sides and a start close by; null when none or more than one
       const offered = (offer, rows) => {
         const a = teamKey(offer.home), b = teamKey(offer.away), at = Date.parse(offer.kickoff);

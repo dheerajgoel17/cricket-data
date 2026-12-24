@@ -2,7 +2,7 @@
 // Manual runs can supply PRICE_FEED_URL for multiple rounds. SUPABASE_URL and SUPABASE_SERVICE_KEY are required for the write.
 // INPLAY_LOG=storage archives changes as compressed files; INPLAY_LOG=1 selects the SQL log.
 import { readFileSync } from "node:fs";
-import { holdLines, mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
+import { holdLines, inplayOffers, mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
 import { historyStorage } from "./inplay-storage.mjs";
 import { createLogger, dbHeaders, readScores } from "./inplay-log.mjs";
 import { createTrailer, trailStore } from "./inplay-trail.mjs";
@@ -108,7 +108,7 @@ export async function run({ read, save, trail = null, record = null, loadScores 
       const held = holdLines(last.matches, stamped.matches, last.asOf || at, Date.parse(at));
       // each market's line is chosen here and its moves kept, so the row and its graph agree; a failure only misses a point
       const kept = trail ? await trail(held, at, roundScores).catch((e) => { log(`::warning::line history failed: ${String(e.message || e).slice(0, 120)}`); return held; }) : held;
-      await save({ asOf: at, source: "inplay", matches: kept, firsts: stamped.firsts });
+      await save({ asOf: at, source: "inplay", matches: kept, firsts: stamped.firsts, offers: inplayOffers(kept) });
       last = { matches: kept, asOf: at };
       firsts = stamped.firsts;
       out.saved++;

@@ -101,6 +101,11 @@ export const shownLive = (l) => {
   return l.kind === "ou" ? Number.isFinite(l.line) : l.kind === "pick" && !!l.outcomes?.length;
 };
 
+/** The only part of an in-play snapshot `/api/live` needs: matches with a line it can price. Just the identity fields, so it can be fetched without `matches`. */
+export const inplayOffers = (matches) => (matches || [])
+  .filter((o) => (o.lines || []).some((l) => l.kind === "player_runs" || l.kind === "team_runs" || shownLive(l)))
+  .map(({ home, away, kickoff }) => ({ home, away, kickoff }));
+
 const escRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const OVER_NO = /(?:\b(\d+(?:st|nd|rd|th))\s+over\b|\bover\s+(\d+)\b)/i;
 const PLAYER_STAT = / · (?:Fours|Sixes|Wickets|Points)$/;
