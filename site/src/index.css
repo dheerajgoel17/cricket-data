@@ -216,8 +216,8 @@
   .tick-up, .tick-down, .skeleton-shimmer { animation: none; }
 }
 
-/* Reserve the same clearance in both dock states so scrolling never shifts the page. */
-.phone-tab-dock {
+/* The dock's measurements, shared by the sponsor pill that floats with it (sponsor-banner.css). */
+.phone-tab-dock, .phone-strip {
   --dock-bottom: max(10px, env(safe-area-inset-bottom));
   --dock-left: max(12px, env(safe-area-inset-left));
   --dock-right: max(12px, env(safe-area-inset-right));
@@ -225,6 +225,10 @@
   --dock-size: 49px;
   --dock-max-width: 320px;
   --dock-expanded-inset: max(0px, calc((100% - var(--dock-max-width)) / 2));
+}
+
+/* Reserve the same clearance in both dock states so scrolling never shifts the page. */
+.phone-tab-dock {
   padding: 0 var(--dock-right) var(--dock-bottom) var(--dock-left);
   pointer-events: none;
 }

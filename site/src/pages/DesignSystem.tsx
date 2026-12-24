@@ -661,7 +661,7 @@ export function DesignSystemPage() {
           <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[4]} look="orange" /></div>
           <div className="w-(--fixture-card)"><SponsorMatchCard slot="design_system" copy={SPONSOR_COPY[6]} look="dark" chart /></div>
           <div className="h-200 w-58"><SponsorTowerCard slot="design_system" copy={SPONSOR_COPY[7]} /></div>
-          {SPONSOR_COPY.map((c) => <SponsorStripBar key={c.id} slot="design_system" copy={c} />)}
+          {SPONSOR_COPY.map((c) => <div key={c.id} className="w-80 max-w-full"><SponsorStripBar slot="design_system" copy={c} /></div>)}
         </PreviewFrame>
         <PreviewFrame title="Note" description="How numbers are worked out — not warnings." source="components/app/note.tsx">
           <Note title="Reading tip" items={["Fair price is 1 ÷ historical hit rate.", "Void and DNP rules stay intact across formats."]} />

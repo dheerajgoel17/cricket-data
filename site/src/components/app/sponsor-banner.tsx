@@ -124,7 +124,7 @@ export function SponsorMatchCard({ slot, copy: fixed, look: given, chart }: { sl
   );
 }
 
-/** Animated, one slim row: edge to edge, no border. */
+/** Animated, one slim row: a pill the size of the floating phone dock. */
 export function SponsorStripBar({ slot, onClose, copy: fixed }: { slot: string; onClose?: () => void; copy?: SponsorCopy }) {
   const copy = useCopy(slot, fixed), note = usePlaceNote();
   return (
@@ -132,7 +132,7 @@ export function SponsorStripBar({ slot, onClose, copy: fixed }: { slot: string; 
       <TipRunIcon />
       <span className="flex min-w-0 flex-1 flex-col py-tight">
         <Frames copy={copy} say className="truncate text-callout leading-tight" />
-        <span className="sp-muted text-caption">TipRun · Sponsored · 18+ · Risk of loss{note && !fixed ? ` · ${note}` : ""}</span>
+        <span className="sp-muted text-caption">TipRun · Ad · 18+ · Risk of loss{note && !fixed ? ` · ${note}` : ""}</span>
       </span>
       <a {...link(slot, copy)} aria-label={note ? "Visit TipRun" : "Get started with TipRun"} className="sp-cta sp-shine shrink-0 px-snug py-tight text-footnote outline-none after:absolute after:inset-0 focus-visible:ring-2 focus-visible:ring-ring">{note && !fixed ? "Visit" : "Join"}</a>
       {onClose ? <button type="button" aria-label="Close ad" onClick={onClose} className="relative z-10 grid size-control shrink-0 place-items-center outline-none focus-visible:ring-2 focus-visible:ring-ring"><XMarkIcon className="size-4" aria-hidden /></button> : null}
@@ -221,7 +221,7 @@ export function SponsorBanner({ slot }: { slot: string }) {
 const CLOSED = "sponsor-strip-closed";
 const wasClosed = () => { try { return sessionStorage.getItem(CLOSED) === "1"; } catch { return false; } };
 
-/** Phones and tablets: the strip above the bottom bar. Closing it lasts for the visit. Its height goes to `--phone-ad-h`, which Shell adds to the foot of the page. */
+/** Phones and tablets: the pill above the floating bottom bar, or beside its button once it folds (must stay the element right before `IosTabBar`: the CSS reads its state). Closing it lasts for the visit. Its height goes to `--phone-ad-h`, which Shell adds to the foot of the page. */
 export function SponsorStrip({ always }: { always?: boolean }) {
   const { pathname } = useLocation();
   const [closed, setClosed] = useState(wasClosed);

@@ -2086,3 +2086,15 @@ test("every match market the white-label books quote has a live value, not only 
   assert.equal(liveMarket({ innings: m.innings, players: [{ id: "k1", stumpings: 2 }, { id: "k1", stumpings: 2 }, { id: "k2", stumpings: 1 }] },
     "match_keeper_dismissals"), 3);
 });
+
+test("scheduledLive: an Upcoming row the source's lists dropped is asked from the toss on, and only its page can put it in play", async () => {
+  const { scheduledLive, gapShown } = await import("@cricket/engine/live.js");
+  const row = { match_id: "130B", url: "/m/130B", team_a: "Melbourne Renegades", team_b: "Hobart Hurricanes", start_utc: "2026-12-24T08:15Z", format: "T20", status: "Upcoming" };
+  const at = (hhmm) => Date.parse(`2026-12-24T${hhmm}:00Z`);
+  assert.equal(scheduledLive([], [row], "", at("07:00")).length, 0);
+  assert.equal(scheduledLive([], [row], "", at("14:30")).length, 0);
+  const [m] = scheduledLive([], [row], "", at("07:46"));
+  assert.equal(m.status, "upcoming");
+  assert.equal(gapShown(m, { live: {}, card: null }), false); // a page that says nothing of play shows nothing
+  assert.equal(gapShown(m, { live: { summary: "Toss delayed due to rain", teams: [], innings: [], players: [] }, card: null }), true);
+});
