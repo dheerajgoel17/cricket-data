@@ -48,7 +48,7 @@ async function mergeLocalOnce(userId: string) {
   const localCombos = appStorage.get(COMBOS, NO_COMBOS) as FilterCombo[];
   if (localKeys.length) {
     const rows = localKeys.map((key) => ({ user_id: userId, key }));
-    await sb.from("saved_items").upsert(rows, { onConflict: "user_id,key" });
+    await sb.from("saved_items").upsert(rows, { onConflict: "user_id,key", ignoreDuplicates: true });
   }
   if (localCombos.length) {
     const rows = localCombos.map((c) => ({ user_id: userId, name: c.name, query: c.query }));
@@ -94,7 +94,7 @@ export function useSaved() {
     const r = toggleKey(list, key);
     setList(r.list);
     if (r.on) {
-      void sb.from("saved_items").upsert({ user_id: uid, key }, { onConflict: "user_id,key" }).then(({ error }) => {
+      void sb.from("saved_items").upsert({ user_id: uid, key }, { onConflict: "user_id,key", ignoreDuplicates: true }).then(({ error }) => {
         if (error) setList((cur) => cur.filter((k) => k !== key));
       });
     } else {

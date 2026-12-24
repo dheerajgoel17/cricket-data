@@ -9,6 +9,7 @@ import { StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { useAuth } from "@/lib/auth";
 import { addSaved, propKey } from "@/lib/saved";
+import { toast } from "@/ui/toast";
 import { SubLines } from "@/ui/book-table";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { SwipeSave } from "@/ui/swipe-save-row";
@@ -57,8 +58,11 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
     // saved by position, as the site does, so it is looked up in this app's own list first
     void qc.ensureQueryData(storeQuery).then(({ store }) => {
       const at = store.P.id.indexOf(r.pid);
-      return at < 0 ? false : addSaved(user.id, propKey(at, r.stat, r.line, fmtIndex(r.fmt)));
-    }).catch(() => false).then((ok) => Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error));
+      return at < 0 ? false : addSaved(qc, user.id, propKey(at, r.stat, r.line, fmtIndex(r.fmt)));
+    }).catch(() => false).then((ok) => {
+      toast(ok ? "Saved" : "Could not save. Try again.");
+      void Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
+    });
   };
   const scoreGap = !out && inPlay && (soFar == null || (soFar.v == null && soFar.state !== "void"));
   const fitTag = !out ? nbFitTag(r.expected, r.model_prob) : "";

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { pushRecent, removeCombo, saveCombo, toggleKey } from "@cricket/storage";
 
 type FilterCombo = { name: string; query: string; at: number };
@@ -36,12 +37,22 @@ export async function fetchKeys(userId: string): Promise<string[]> {
   return (data || []).map((r) => r.key as string);
 }
 
-/** Adds one key to the account watchlist (same table and upsert `toggle` uses); false when it could not be written. Lets a list row save a line without mounting `useSaved` (one fetch of the whole list) per row. */
-export async function addSaved(userId: string, key: string): Promise<boolean> {
+/** One copy of the account's list for every star, row and screen: they read it together and a save shows on all of them. */
+const savedKey = (userId: string | null) => ["saved-items", userId] as const;
+const setKeys = (client: QueryClient, userId: string, fn: (keys: string[]) => string[]) => client.setQueryData<string[]>(savedKey(userId), (cur) => fn(cur ?? NONE));
+/** A key already there is left alone: the table has no update rule, so an upsert that rewrites it is refused. */
+const KEEP = { onConflict: "user_id,key", ignoreDuplicates: true };
+
+/** Adds one key to the account watchlist (what `toggle` uses too); false when it could not be written. Lets a list row save a line without reading the list itself. */
+export async function addSaved(client: QueryClient, userId: string, key: string): Promise<boolean> {
   const sb = getSupabase();
   if (!sb) return false;
-  const { error } = await sb.from("saved_items").upsert({ user_id: userId, key }, { onConflict: "user_id,key" });
-  if (!error) tell(true);
+  const { error } = await sb.from("saved_items").upsert({ user_id: userId, key }, KEEP);
+  if (!error) {
+    setKeys(client, userId, (keys) => (keys.includes(key) ? keys : [...keys, key]));
+    void client.invalidateQueries({ queryKey: savedKey(userId) });
+    tell(true);
+  }
   return !error;
 }
 
@@ -52,7 +63,7 @@ async function mergeLocalOnce(userId: string) {
   if (!sb) return;
   const localKeys = storage.get(SAVED, NONE) as string[];
   const localCombos = storage.get(COMBOS, NO_COMBOS) as FilterCombo[];
-  if (localKeys.length) await sb.from("saved_items").upsert(localKeys.map((key) => ({ user_id: userId, key })), { onConflict: "user_id,key" });
+  if (localKeys.length) await sb.from("saved_items").upsert(localKeys.map((key) => ({ user_id: userId, key })), KEEP);
   if (localCombos.length) await sb.from("saved_combos").upsert(localCombos.map((c) => ({ user_id: userId, name: c.name, query: c.query })), { onConflict: "user_id,name" });
   storage.remove(SAVED);
   storage.remove(COMBOS);
@@ -62,51 +73,44 @@ async function mergeLocalOnce(userId: string) {
 /** Account watchlist. Logged out: empty; `toggle` opens sign-in and returns false. */
 export function useSaved() {
   const { user, requireSignIn } = useAuth();
-  const [list, setList] = useState<string[]>(NONE);
+  const client = useQueryClient();
   const uid = user?.id ?? null;
-  const gen = useRef(0);
-
-  useEffect(() => {
-    if (!uid) { setList(NONE); return; }
-    const n = ++gen.current;
-    (async () => {
-      try {
-        await mergeLocalOnce(uid);
-        const keys = await fetchKeys(uid);
-        if (gen.current === n) setList(keys);
-      } catch {
-        if (gen.current === n) setList(NONE);
-      }
-    })();
-  }, [uid]);
+  const { data: list = NONE } = useQuery({
+    queryKey: savedKey(uid),
+    enabled: !!uid,
+    staleTime: 60_000,
+    queryFn: async () => { await mergeLocalOnce(uid!); return fetchKeys(uid!); },
+  });
 
   const toggle = useCallback((key: string) => {
     if (!requireSignIn() || !uid) return false;
     const sb = getSupabase();
     if (!sb) return false;
-    const r = toggleKey(list, key);
-    setList(r.list);
+    const r = toggleKey(client.getQueryData<string[]>(savedKey(uid)) ?? NONE, key);
+    setKeys(client, uid, () => r.list);
+    const reread = () => void client.invalidateQueries({ queryKey: savedKey(uid) });
     if (r.on) {
-      void addSaved(uid, key).then((ok) => {
-        if (!ok) setList((cur) => cur.filter((k) => k !== key));
-      });
+      void addSaved(client, uid, key).then((ok) => { if (!ok) reread(); });
     } else {
       void sb.from("saved_items").delete().eq("user_id", uid).eq("key", key).then(({ error }) => {
-        if (error) setList((cur) => (cur.includes(key) ? cur : [...cur, key]));
-        else tell(false);
+        reread();
+        if (!error) tell(false);
       });
     }
     return r.on;
-  }, [list, requireSignIn, uid]);
+  }, [client, requireSignIn, uid]);
 
   /** Removes every saved line; the list comes back if the delete fails. */
   const clearAll = useCallback(() => {
     const sb = getSupabase();
     if (!uid || !sb) return;
     const was = list;
-    setList(NONE);
-    void sb.from("saved_items").delete().eq("user_id", uid).in("key", was).then(({ error }) => { if (error) setList(was); else tell(false); });
-  }, [list, uid]);
+    setKeys(client, uid, () => NONE);
+    void sb.from("saved_items").delete().eq("user_id", uid).in("key", was).then(({ error }) => {
+      void client.invalidateQueries({ queryKey: savedKey(uid) });
+      if (!error) tell(false);
+    });
+  }, [client, list, uid]);
 
   return { list, has: (k: string) => list.includes(k), toggle, clearAll };
 }
