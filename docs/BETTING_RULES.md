@@ -80,6 +80,7 @@ The tips grader (`src/value_bets/tips_settle.py`) follows the conventions above.
 | overs cut before the start, pick posted before the start | the 80% rule is judged against the format's full length (the length the line was priced for): 50 to 45 overs still stands, 20 to 12 voids. A market that names the new length (`overs_45`) is priced for it and stands |
 | overs cut before the start, pick posted after the start | graded on the new length (80% of the new schedule) |
 | match cut during play (DLS chase, innings cut short) | team, match and player lines need 80% of the scheduled overs in both innings, else void |
+| rain-hit chase on a scraped card | the card's margin drops "(DLS Method)", so the mark is kept in its own `method` field, and also read from the schedule's result line. Without it the chase looks half-read and the tips stay open |
 | line already passed when play stopped | settles anyway (a count only goes up): an over wins, an under loses. A batter who was out has a final score, so his line settles too |
 | abandoned / no result | void, unless the line was already decided as above |
 | first-N-overs session | stands once those N overs are bowled (or the innings ends sooner); void if play stops for good first |

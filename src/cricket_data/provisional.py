@@ -116,11 +116,14 @@ def write_provisional(store: Store, rec: MatchRecord) -> Path:
             return path
         if old.get("status") in (MatchStatus.CRICSHEET_MISSING.value, MatchStatus.CRICSHEET_WITHHELD.value):
             rec.status = old["status"]
+        rec.method = rec.method or old.get("method") or ""  # a later read without the result line keeps the mark
         # refresh-innings may have filled totals before players arrived; keep them when this write has none
         if old.get("innings") and not rec.innings:
             kept_innings = old["innings"]
     doc = {**rec.row(), "players": [{**p.row(), **({"source_player_id": p.source_player_id} if p.source_player_id else {})}
                                    for p in rec.players]}
+    if rec.method:
+        doc["method"] = rec.method
     if rec.innings:
         doc["innings"] = rec.innings
     elif kept_innings:

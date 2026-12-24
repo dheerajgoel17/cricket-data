@@ -310,6 +310,7 @@ def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female):
         return None
+    name = re.sub(r"(?<=\S)\s+BBL$", "", name)  # "HH BBL": the league written after the code
     name = _named_side(name)  # "Eng" is England: a national code is case-insensitive
     if code_women := re.fullmatch(r"([A-Za-z]{2,4})\s+(?:women|womens|women's)", name.strip(), re.I):
         name = code_women[1].upper() + " W"  # "AUS women" is the same side as the sheet's "AUS W"
@@ -643,9 +644,12 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     if stat.startswith("fow"):  # the side's score when its nth wicket fell; an innings that ends with fewer wickets counts its final total
         rows = [i for i in innings if i["team"] == side]
         rows = rows[inn - 1:inn] if inn else rows
-        if len(rows) != 1 or m.get("incomplete") or (m["fmt"] not in MULTI_DAY_FMTS and not qualifies(m)):
-            return None, m["fmt"] not in MULTI_DAY_FMTS and not qualifies(m)
+        short = m["fmt"] not in MULTI_DAY_FMTS and not qualifies(m)
+        if len(rows) != 1 or m.get("incomplete"):
+            return None, short
         fow, n = rows[0].get("fow"), int(stat[3:])
+        if short and rows[0]["wkts"] < n:  # a wicket that did fall is already determined, however short the match
+            return None, True
         if fow is None:
             return None, False
         return (fow[n - 1], False) if len(fow) >= n else (rows[0]['runs'], False)  # an innings that ends before the nth wicket counts its final total
@@ -1013,6 +1017,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         if team is None:
             return None
         i = {"team": team, "runs": row["runs"], "wkts": row["wickets"], "balls": row["balls"]}
+        if row.get("fow") and len(row["fow"]) == row["wickets"]:  # the card's own fall of wickets, when the tape cannot give it
+            i["fow"] = row["fow"]
         if tape and n < len(tape["innings"]):
             t = tape["innings"][n]
             slack = i["runs"] - t["runs"]  # a run or two the tape lacks (a penalty, a missed extra) still gives the right overs, but not a line it could change
@@ -1020,7 +1026,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                 mine = [b for b in deliveries if str(b.get("innings")) == str(n + 1)]  # boundaries off the bat, counted ball by ball
                 official = _official_overs(mine, i["runs"], score["bpo"])
                 i["ov"], i["slack"] = (official, 0) if official and len(official) == len(t["ov"]) else (t["ov"], slack)
-                i["fow"] = _fow_from_rows(mine)
+                i["fow"] = _fow_from_rows(mine) or i.get("fow")
                 i["bat"] = t["bat"]
                 i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
         if score["fmt"] not in MULTI_DAY_FMTS and m.get("players"):
@@ -1505,6 +1511,12 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
                 deliveries[ball["match_id"]].append(ball)
     for m in matches:
         m.setdefault("players", players[m["match_id"]])
+    # A scraped card's margin drops "(DLS Method)"; the schedule's result line keeps it. Without the mark a rain-hit chase looks like a
+    # half-read card (the "winner" has fewer runs) and its team and match lines never grade.
+    weather = {row.get("match_id") for row in _schedule(data_root) if _dls_margin({"result_margin": row.get("result")})}
+    for m in matches:
+        if m["match_id"].removeprefix("crex-") in weather:
+            m["method"] = "DLS"
     base = zipfile.ZipFile(base_zip) if base_zip else None
     scores = {}
     provisional_by_signature = defaultdict(list)

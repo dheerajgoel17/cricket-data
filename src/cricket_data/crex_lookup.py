@@ -184,6 +184,7 @@ class PageFacts:
     toss_winner: str = ""
     toss_decision: str = ""  # bat | field
     potm_id: str = ""  # Source A player id of the player of the match
+    method: str = ""  # "DLS" when the result line names it
 
     @property
     def start_date(self) -> date | None:
@@ -192,6 +193,9 @@ class PageFacts:
     @property
     def finished(self) -> bool:
         return self.status.lower() in ("finished", "eventcompleted", "completed", "result")
+
+
+WEATHER_METHOD = re.compile(r"\bDLS\b|\bD/L\b|\bVJD\b|DUCKWORTH", re.I)
 
 
 def _cricsheet_margin(text: str) -> str:
@@ -272,7 +276,8 @@ def parse_match_page(html: str, text: str = "", title: str = "", url: str = "") 
         url=ld.get("url") or url, start=start, team_a=comps[0], team_b=comps[1],
         venue=(ld.get("location") or {}).get("name", ""), status=str(ld.get("eventStatus", "")),
         title=title, winner=winner, margin=margin, result=result, max_overs=max_overs, scores=scores,
-        toss_winner=toss_winner, toss_decision=toss_decision, potm_id=_potm_id(html))
+        toss_winner=toss_winner, toss_decision=toss_decision, potm_id=_potm_id(html),
+        method="DLS" if WEATHER_METHOD.search(headline) else "")
 
 
 # ---- strict confirmation -------------------------------------------------------------------------
@@ -465,7 +470,7 @@ def record_from_facts(entry: MatchEntry, facts: PageFacts, match_date: str, matc
         gender="female" if entry.is_women else "male",
         event=event, venue=facts.venue, team_a=facts.team_a, team_b=facts.team_b,
         toss_winner=facts.toss_winner, toss_decision=facts.toss_decision,
-        winner=facts.winner, result=facts.result, result_margin=facts.margin,
+        winner=facts.winner, result=facts.result, result_margin=facts.margin, method=facts.method,
         player_of_match=potm, status=status, source="crex", players=players, innings=innings)
 
 
