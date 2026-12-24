@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-24"
-title: "India vs Sri Lanka, 2nd T20I: Cuttack preview"
-excerpt: "India aim to seal the series in Cuttack after a five-wicket win in Rajkot, while Sri Lanka look to level."
+title: "India vs Sri Lanka: second T20I at Cuttack"
+excerpt: "India lead the three-match T20I series after a five-wicket win in Rajkot and can seal it in Cuttack, where they play their 2,000th men's international."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,42 +10,57 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","Sri Lanka tour of India 2026"]
-keyPoints: ["India will play their 2000th men's international match.","Sri Lanka captain Kusal Mendis will look to level the series.","The third T20I will be played in Pune on Sunday."]
+keyPoints: ["India won the first T20I in Rajkot by five wickets","India are playing their 2,000th men's international match","Barabati Stadium hosts its first international in over a year","India have won 5 of the last 8 T20Is against Sri Lanka"]
 previewFixture: "2026-12-24-india-v-sri-lanka"
-previewInputs: "gjjsgn"
-previewUpdated: "2026-12-24T10:38Z"
+previewInputs: "1cb4fvv"
+previewUpdated: "2026-12-24T11:20Z"
 ---
 
 ## Match overview
 
-Sri Lanka, captained by Kusal Mendis, will be aiming to level the series and force a decider in Pune on Sunday. Shreyas Iyer leads India.
+Shreyas Iyer's side can clinch the series, while Kusal Mendis's Sri Lanka need a win to level it.
 
-*From: The Right News, Khel Now, Livemint, CricTracker.*
+The final T20I is scheduled for Pune on Sunday.
+
+*From: Livemint, The Right News, Khel Now, Al Jazeera.*
+
+## Venue, pitch and conditions
+
+The ground has hosted four T20Is, all involving India, who have won two and lost two, including one victory over Sri Lanka.
+
+Figures for the venue show 35 matches, an average first-innings score of 157 and a 51% win rate for teams batting first.
+
+*From: Livemint.*
 
 ## Form and head-to-head
 
-India have won three and lost two of their last five T20Is, including a win over Sri Lanka on December 22. Sri Lanka have won two and lost three of their last five, with a loss to India on December 22. In the last eight meetings in this format, India have won five, Sri Lanka one, and two were decided otherwise.
+India have won 3 of their last 5 T20Is, including the series opener against Sri Lanka on 22 December, following two wins and two defeats against New Zealand. Sri Lanka have won 2 of their last 5, with two losses and a win against Pakistan before the Rajkot defeat.
+
+In the last 8 meetings in this format, India have won 5 and Sri Lanka 1, with 2 other results.
+
+*From: Livemint, The Right News.*
 
 ## Expected XIs
 
-Al Jazeera reported that Prabhsimran Singh replaced Samson in the squad and that Shahbaz Ahmed earned a spot alongside Mohammed Siraj.
+Deccan Chronicle notes that India's side is led by Shreyas Iyer and includes Abhishek Sharma and Vaibhav Sooryavanshi, with Gautam Gambhir as head coach.
 
-*From: CricTracker, The Indian Express, Al Jazeera.*
+*From: Al Jazeera, Deccan Chronicle.*
 
 ## Key players
 
-CricTracker's preview singles out the Indian opener, who smashed 48 runs in 19 balls in the opening match, and all-rounder Axar Patel, who took 4/26 and was named Player of the Match in Rajkot.
+The ICC reports that Varun Chakravarthy took 1/20 in the Rajkot win and said he is aiming for the 2027 Cricket World Cup after a frustrating period of injuries.
 
-*From: CricTracker, ICC, Al Jazeera.*
+It also highlights Abhishek Sharma and 15-year-old Vaibhav Sooryavanshi in India's squad.
+
+*From: ICC, Al Jazeera.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
+- [IND vs SL, 2nd T20I: India-Sri Lanka players' food undergoes safety inspection at Bhubaneswar hotel; what's on the menu?](https://www.livemint.com/sports/cricket-news/ind-vs-sl-2nd-t20i-india-sri-lanka-players-food-undergoes-safety-inspection-at-bhubaneswar-hotel-whats-on-the-menu-11798104481383.html) (Livemint)
 - [In Men’s Cricket, Second T20 International Of Three Match Series Between India And Sri Lanka To Be Played In Cuttack This Evening](https://www.therightnews.in/2026/12/24/in-mens-cricket-second-t20-international-of-three-match-series-between-india-and-sri-lanka-to-be-played-in-cuttack-this-evening/) (The Right News)
 - [India set to play 2000th game today; Here’s their record in international cricket](https://khelnow.com/cricket/india-2000th-international-match-record-202612) (Khel Now)
-- [2000th &amp; counting! Men in Blue set for historic feat in IND vs SL 2nd T20I; How India fared in previous 1999 games?](https://www.livemint.com/sports/cricket-news/2000th-counting-men-in-blue-set-for-historic-feat-in-ind-vs-sl-2nd-t20i-how-india-fared-in-previous-1999-games-11798090240041.html) (Livemint)
-- [IND vs SL Dream11 Prediction, 2nd T20I, Fantasy Cricket Tips, Playing XI, Injury Updates, Pitch Report for Sri Lanka tour of India 2026](https://www.crictracker.com/fantasy-cricket-tips/dream11-ind-vs-sl-dream11-prediction-2nd-t20i-fantasy-cricket-tips-playing-xi-injury-updates-pitch-report-for-sri-lanka-tour-of-india-2026/) (CricTracker)
+- [Cricket Fever Grips Odisha As India, Sri Lanka Teams Arrive in Bhubaneswar](https://www.deccanchronicle.com/nation/cricket-fever-grips-odisha-as-india-sri-lanka-teams-arrive-in-bhubaneswar-2016866) (Deccan Chronicle)
 - [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
-- [India vs Sri Lanka 1st T20I Live Cricket Streaming: Where to Watch IND vs SL Today Match Live Telecast &amp; Stream?](https://indianexpress.com/article/sports/cricket/india-vs-sri-lanka-1st-t20i-live-streaming-where-to-watch-ind-vs-sl-today-match-live-telecast-11015876/) (The Indian Express)
 - [India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming](https://www.aljazeera.com/sports/2026/12/21/india-sri-lanka-cricket-t20-series-schedule-time-teams-livestreaming) (Al Jazeera)
