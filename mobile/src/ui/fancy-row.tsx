@@ -54,7 +54,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
   const price = under ? r.under : r.over;
   const value = r.edge != null && r.edge > 0;
   const mark = standing ?? r.standing;
-  const stamp = sideStamp(r.side, mark?.verdict ?? null);
+  const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
   const edgeColor = r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
   const padX = inset ? space.inset : space.gutter;
   const toss = r.kind === "toss";

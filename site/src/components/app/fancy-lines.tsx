@@ -68,7 +68,7 @@ export function FancyLineMeta({ r, standing }: { r: any; standing?: Standing | n
   const price = under ? r.under : r.over;
   const value = r.edge != null && r.edge > 0;
   const mark = standing ?? r.standing;
-  const stamp = sideStamp(r.side, mark?.verdict ?? null);
+  const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
   const innScope = typeof r.innScope === "string" ? r.innScope : "";
   return (
     <span className="flex min-w-0 items-center gap-x-tight text-callout font-sans font-emphasis leading-snug text-foreground">

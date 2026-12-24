@@ -1680,5 +1680,5 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 
 ### 2026-12-24 — Match Fancy: a side only with a positive edge
 - **Path:** `site/src/components/app/fancy-lines.tsx`, `mobile/src/ui/fancy-row.tsx`
-- **Change:** Match Fancy rows show the chosen O/U side and its line only when the edge is positive; at zero, negative or no edge the row reads `No edge` in muted type and the line/price stay quiet. One market still shows at most one side; different markets and lines can still have different positive sides.
+- **Change:** Match Fancy rows show the chosen O/U side and its line only when the edge is positive; at zero, negative or no edge the row reads `No edge` in muted type and the line/price stay quiet, with no Hit/Miss mark. One market still shows at most one side; different markets and lines can still have different positive sides.
 - **Callers:** site `FancyLines` / `OverviewRow` and the mobile `OverviewRow` twin. No token or component API change.

@@ -121,6 +121,15 @@ describe("OverviewRow wrapper", () => {
     expect(screen.queryByText("O")).toBeNull();
   });
 
+  it("marks Hit or Miss only on a row that shows its side", () => {
+    const settled = { state: "final", verdict: "cleared" } as any;
+    const shown = render(<MemoryRouter><FancyLines rows={[{ ...row, edge: 0.1, side: "over" }]} density="compact" standingOf={() => settled} onOpen={() => undefined} /></MemoryRouter>);
+    expect(screen.getAllByRole("img", { name: "Hit" }).length).toBeGreaterThan(0);
+    shown.unmount();
+    render(<MemoryRouter><FancyLines rows={[{ ...row, edge: -0.04, side: "over" }]} density="compact" standingOf={() => settled} onOpen={() => undefined} /></MemoryRouter>);
+    expect(screen.queryByRole("img", { name: "Hit" })).toBeNull();
+  });
+
   it("Home OverviewRow + fixture FancyLines: In play line, never per-row Live", () => {
     const live = { ...row, live: true, opened: 240.5 };
     // Home: interleaved OverviewRow; fixture Match Fancy: FancyLines.
