@@ -261,6 +261,7 @@
       "mobile/src/ui/sheet.tsx",
       "mobile/src/ui/prop-row.tsx",
       "mobile/src/ui/ground-page.tsx",
+      "mobile/src/ui/match-bell.tsx",
       "mobile/src/ui/win-prob.tsx",
       "mobile/src/ui/match-preview.tsx",
       "mobile/src/ui/line-move.tsx",
@@ -1305,6 +1306,18 @@
       "Masked"
     ],
     "dependencies": []
+  },
+  {
+    "path": "mobile/src/ui/match-bell.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "MatchBell"
+    ],
+    "dependencies": [
+      "mobile/src/ui/round-button.tsx",
+      "mobile/src/ui/toast.tsx"
+    ]
   },
   {
     "path": "mobile/src/ui/match-chip.tsx",

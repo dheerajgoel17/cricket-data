@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-24 — app: a bell on the match page
+
+- `MatchBell` (the existing `RoundButton`, beside Share) follows one match: told when it starts and how it ends. No new variant.
+
 ## 2026-12-24 — app: list rows that open nothing wrap their sub line to two
 
 - `ListRow` without `onPress` (settings switches) no longer cuts its description. No new variant.

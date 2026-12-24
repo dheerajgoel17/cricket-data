@@ -8,19 +8,20 @@ import { FORMATS } from "./util.js";
 
 /** The categories a person can switch, in the order the settings screen lists them. The id is also the Android notification channel. */
 export const PUSH_CATEGORIES = [
-  { id: "match_start", label: "Match start", hint: "A match with a saved line, player or team is under way" },
+  { id: "match_start", label: "Match start", hint: "A match you follow, or one with a saved line, player or team, is under way" },
   { id: "saved_lines", label: "Saved lines listed", hint: "A book lists a line you saved for a coming match" },
   { id: "line_moves", label: "Line moves", hint: "The listed line is no longer the one you saved" },
-  { id: "results", label: "Results", hint: "A saved line is settled" },
+  { id: "results", label: "Results", hint: "A saved line is settled, or a match you follow ends" },
 ];
 export const PUSH_IDS = PUSH_CATEGORIES.map((c) => c.id);
 export const PUSH_DEFAULTS = Object.freeze(Object.fromEntries(PUSH_IDS.map((id) => [id, true])));
-export const MAX_LINES = 200, MAX_PLAYERS = 100, MAX_TEAMS = 40;
+export const MAX_LINES = 200, MAX_PLAYERS = 100, MAX_TEAMS = 40, MAX_FIXTURES = 50;
 /** How far ahead a listed or moved line is announced, and how long after its start a match is still announced as under way. */
 export const AHEAD_MS = 48 * 3600e3, START_MS = 2 * 3600e3;
 /** Lines named in one message; the rest are counted. */
 const NAMED = 3;
 
+const FIXTURE = /^[A-Za-z0-9._~-]{1,120}$/; // the built fixtures.json ids (date and the two sides)
 const ID = /^[A-Za-z0-9_-]{1,40}$/, STAT = /^[a-z_]{1,30}$/;
 const int = (x, max) => Number.isInteger(x) && x >= 0 && x <= max;
 const list = (x, max) => (x === undefined ? [] : Array.isArray(x) && x.length <= max ? x : null);
@@ -35,14 +36,16 @@ export function cleanRegistration(body) {
   if (!prefs || PUSH_IDS.some((id) => typeof prefs[id] !== "boolean")) return null;
   if (quiet !== null && !(int(quiet?.from, 1439) && int(quiet?.to, 1439) && quiet.from !== quiet.to)) return null;
   const lines = list(watch?.lines, MAX_LINES), players = list(watch?.players, MAX_PLAYERS), teams = list(watch?.teams, MAX_TEAMS);
-  if (!lines || !players || !teams) return null;
+  const fixtures = list(watch?.fixtures, MAX_FIXTURES);
+  if (!lines || !players || !teams || !fixtures) return null;
+  if (fixtures.some((f) => typeof f !== "string" || !FIXTURE.test(f))) return null;
   if (lines.some((l) => !(ID.test(l?.pid) && STAT.test(l.stat) && typeof l.line === "number" && l.line >= 0 && l.line <= 1000 && FORMATS.includes(l.fmt) && int(l.idx, 1e6)))) return null;
   if (players.some((p) => !ID.test(p)) || teams.some((t) => typeof t !== "string" || !t.trim() || t.length > 60)) return null;
   return {
     token, secret, platform,
     prefs: Object.fromEntries(PUSH_IDS.map((id) => [id, prefs[id]])),
     quiet_from: quiet ? quiet.from : null, quiet_to: quiet ? quiet.to : null,
-    watch: { lines: lines.map(({ pid, stat, line, fmt, idx }) => ({ pid, stat, line, fmt, idx })), players, teams },
+    watch: { lines: lines.map(({ pid, stat, line, fmt, idx }) => ({ pid, stat, line, fmt, idx })), players, teams, ...(fixtures.length ? { fixtures } : {}) },
   };
 }
 
@@ -123,6 +126,17 @@ export function alertsFor({ watch, prefs }, { coming, doc, live = [], fixtures =
       }
     }
   }
+  // the matches followed one by one (the bell on the match page), found on the feed by the schedule's row
+  const chosen = new Set(watch?.fixtures || []);
+  const mine = chosen.size ? fixtures.filter((f) => chosen.has(f.id)) : [];
+  const isFollowed = (m) => mine.some((f) => liveForFixture({ matches: [m] }, f));
+  if (prefs?.results) {
+    for (const m of live) {
+      if (m.status !== "final" || !m.summary || !isFollowed(m)) continue;
+      const names = (m.teams || []).map((t) => t.name), id = matchId(names.join(" vs "), m.start);
+      out.push({ category: "results", key: `final|${id}`, group: id, path: fixturePathOf(m, fixtures), title: "Match finished", line: `${names.join(" v ")} · ${m.summary}` });
+    }
+  }
   if (prefs?.match_start) {
     const teams = new Set((watch?.teams || []).map(teamKey)), pids = new Set([...(watch?.players || []), ...lines.map((l) => l.pid)]);
     for (const m of live) {
@@ -130,7 +144,7 @@ export function alertsFor({ watch, prefs }, { coming, doc, live = [], fixtures =
       // under way on the feed's evidence (`liveOnHome`), never on the clock alone
       if (m.status !== "live" || !liveOnHome(m) || !(since >= 0 && since <= START_MS)) continue;
       const names = (m.teams || []).map((t) => t.name);
-      const followed = names.some((n) => teams.has(teamKey(n))) || (doc?.lines || []).some((l) => pids.has(l.pid) && lineBelongs(m, l));
+      const followed = isFollowed(m) || names.some((n) => teams.has(teamKey(n))) || (doc?.lines || []).some((l) => pids.has(l.pid) && lineBelongs(m, l));
       if (!followed) continue;
       const id = matchId(names.join(" vs "), m.start);
       out.push({ category: "match_start", key: `start|${id}`, group: id, path: fixturePathOf(m, fixtures), line: [names.join(" v "), m.fmt].filter(Boolean).join(" · ") });
@@ -153,7 +167,7 @@ export function messagesFor(items) {
   const rank = ["results", "match_start", "line_moves", "saved_lines"];
   return [...groups].map(([tag, g]) => ({
     category: g[0].category, tag, keys: g.map((i) => i.key),
-    title: g.length === 1 ? TITLES[g[0].category][0] : `${g.length} ${TITLES[g[0].category][1]}`,
+    title: g.every((i) => i.title) ? g[0].title : g.length === 1 ? TITLES[g[0].category][0] : `${g.length} ${TITLES[g[0].category][1]}`,
     body: [...g.slice(0, NAMED).map((i) => i.line), ...(g.length > NAMED ? [`and ${g.length - NAMED} more`] : [])].join("\n"),
     path: g.every((i) => i.path === g[0].path) ? g[0].path : "/saved",
   })).sort((a, b) => rank.indexOf(a.category) - rank.indexOf(b.category));
