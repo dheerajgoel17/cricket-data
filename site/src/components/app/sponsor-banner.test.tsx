@@ -71,7 +71,7 @@ test("the phone strip says its whole message to a screen reader and stays closed
   const first = strip();
   const ad = await screen.findByRole("complementary", { name: "Sponsored by TipRun" });
   expect(said(ad)).toBeDefined();
-  expect(ad).toHaveTextContent("Sponsored · 18+");
+  expect(ad).toHaveTextContent("TipRun · Ad · 18+ · Risk of loss");
   fireEvent.click(screen.getByRole("button", { name: "Close ad" }));
   expect(screen.queryByRole("complementary")).toBeNull();
   first.unmount();
@@ -245,4 +245,10 @@ it("has the blog's ads: the strip, beside a story, inside it and after it, and o
   has("components/app/blog-editorial.tsx", "<SponsorStrip always />", "<SponsorStorySide />", 'slot="blog_story"');
   has("pages/Blog.tsx", 'slot="blog_index"', 'slot="blog_reports"', 'slot="blog_mid"');
   has("pages/TipsterReport.tsx", 'slot="blog_mid"');
+});
+
+it("keeps the phone ad right before the dock, whose state its CSS reads", async () => {
+  const { readFileSync } = await import("node:fs");
+  expect(readFileSync("src/components/layout/Shell.tsx", "utf8")).toMatch(/<SponsorStrip \/>\s*<IosTabBar \/>/);
+  expect(readFileSync("src/components/app/sponsor-banner.css", "utf8")).toContain('.phone-strip:has(+ .phone-tab-dock[data-collapsed="true"])');
 });

@@ -18,7 +18,7 @@ export const TipRunLogo = () => (
   <svg role="img" aria-label="TipRun" viewBox="1102 955 4399 1023" fill="white" className="w-[120px] shrink-0">{LOGO.map((d) => <path key={d} d={d} />)}</svg>
 );
 
-/** Icon alone: 32 px, the kit's minimum. */
+/** Icon alone: 32 px, the kit's minimum (24 px in the phone pill, sponsor-banner.css). */
 export const TipRunIcon = () => (
   <svg aria-hidden viewBox="43 43 938 938" fill="white" className="size-8 shrink-0">{ICON.map((d) => <path key={d} d={d} />)}</svg>
 );
