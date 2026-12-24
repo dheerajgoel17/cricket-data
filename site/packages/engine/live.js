@@ -423,12 +423,16 @@ export function unlistedRows(listed, books, schedule, base = "", now = Date.now(
     const overdue = !result && isPastMaxLength(f, now);
     // "live" from a Completed row with no result is a guess: shown only once the match page has been read (right after a restart a finished game came back "live" with no score)
     const guessed = f.status === "Completed" && !result && !overdue;
-    out.push({ id: f.match_id, status: (f.status === "Completed" && result) || overdue ? "final" : "live", ...(overdue ? { overdue: true } : {}), ...(guessed ? { guessed: true } : {}), ...(f.gender ? { gender: f.gender } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
+    // our file's "Upcoming" says nothing about play: the match page decides (on, delayed or over), it is not presumed live
+    out.push({ id: f.match_id, status: (f.status === "Completed" && result) || overdue ? "final" : f.status === "Upcoming" && !isMultiDay(f.format) ? "upcoming" : "live", ...(overdue ? { overdue: true } : {}), ...(guessed ? { guessed: true } : {}), ...(f.gender ? { gender: f.gender } : {}), fmt: f.format, start: new Date(f.start_utc).toISOString(),
       summary, note: "", session: sessionLabel(summary) || (betweenDays ? "Stumps" : ""),
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
   return out;
 }
+
+/** How long before its start a match the source's lists no longer carry is asked of its page: the toss is about half an hour ahead. */
+const TOSS_LEAD_MS = 45 * 60e3;
 
 /**
  * Matches our own schedule file marks `Live` (or `Started`, after the source's lists dropped it) that nothing else here lists: the
@@ -441,15 +445,17 @@ export function scheduledLive(rows, schedule, base = "", now = Date.now()) {
   for (const f of schedule || []) {
     const t = Date.parse(f.start_utc || "");
     // a match our schedule carries as Started (no longer on the source's lists, no result) is asked too: its page alone says at stumps, in play or over
-    const asked = f.status === "Live" || f.status === "Started";
-    if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now || isPastMaxLength(f, now)) continue; // our Live word is not moved on for every match: past its longest length a match is over
+    // an `Upcoming` row the lists no longer carry around its start is asked too (the source drops a match at the toss); its page alone says it is in play
+    const unstarted = f.status === "Upcoming";
+    const asked = unstarted || f.status === "Live" || f.status === "Started";
+    if (!asked || !f.url || !f.match_id || !f.team_a || !f.team_b || !Number.isFinite(t) || t > now + (unstarted ? TOSS_LEAD_MS : 0) || isPastMaxLength(f, now)) continue; // our Live word is not moved on for every match: past its longest length a match is over
     const there = ids.has(String(f.match_id)) || ids.has(sourceMatchKey(f.match_id)) || (rows || []).some((m) => {
       const n = (m.teams || []).map((x) => teamKey(x.name));
       return n.includes(teamKey(f.team_a)) && n.includes(teamKey(f.team_b)) && !genderClash(f, m) && (!m.start || Math.abs(Date.parse(m.start) - t) < sameMatchWindowFor(f.format, m.fmt === "Test" && f.format === "FC" ? "FC" : m.fmt));
     });
     if (there) continue;
     ids.add(String(f.match_id)); ids.add(sourceMatchKey(f.match_id));
-    out.push({ id: f.match_id, status: "live", ...(f.gender ? { gender: f.gender } : {}), fmt: f.format, start: new Date(t).toISOString(), summary: "", note: "", session: "",
+    out.push({ id: f.match_id, status: unstarted ? "upcoming" : "live", ...(f.gender ? { gender: f.gender } : {}), fmt: f.format, start: new Date(t).toISOString(), summary: "", note: "", session: "",
       url: `${base}${f.url}`, teams: [{ name: f.team_a, abbr: f.team_a }, { name: f.team_b, abbr: f.team_b }], innings: [], players: [] });
   }
   return out;

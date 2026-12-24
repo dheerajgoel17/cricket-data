@@ -270,28 +270,54 @@ def test_a_live_row_past_its_longest_length_is_no_longer_live():
     assert cs.max_play_hours("Test") == 144 and cs.max_play_hours("Hundred") == 6 and cs.max_play_hours("O40") == 10
 
 
-@pytest.mark.parametrize("start, priced, expected", [
-    ("2026-12-24T08:15Z", True, "Upcoming"), ("2026-12-24T07:30Z", True, "Started"), ("2026-12-24T08:15Z", False, None),
-    ("2026-12-24T07:30Z", False, None), ("2026-12-24T12:00Z", True, None),
-])
-def test_a_priced_match_the_page_drops_at_the_toss_is_kept(tmp_path, start, priced, expected):
+def test_a_match_the_lists_drop_is_asked_of_its_own_page(tmp_path):
+    """24 Dec 2026: a T20 left the schedule page at the toss, 29 minutes before its start, and vanished from the site."""
     import csv
-    import json
 
     from cricket_data.cli import _merge_fixtures
     from cricket_data.fixtures import FIELDS
 
     def row(at, a, b):
-        return {**{k: "" for k in FIELDS}, "start_utc": at, "match_id": f"{a}-{b}", "team_a": a, "team_b": b, "status": "Upcoming", "format": "T20"}
+        return {**{k: "" for k in FIELDS}, "start_utc": at, "match_id": f"{a}-{b}", "team_a": a, "team_b": b, "status": "Upcoming", "format": "T20",
+                "url": f"/{a}-{b}"}
 
     path = tmp_path / "upcoming.csv"
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
         w.writeheader()
-        w.writerows([row(start, "Home", "Away")])
-    archive = tmp_path / "archive"
-    if priced:
-        (archive / "2026-12").mkdir(parents=True)
-        (archive / "2026-12" / "2026-12-24-home-away.json").write_text(json.dumps({"fixture": {"match_id": "Home-Away", "a": "Home", "b": "Away"}}), encoding="utf-8")
-    merged = _merge_fixtures([row("2026-12-25T03:30Z", "X", "Y")], path, datetime(2026, 12, 24, 7, 46), archive_root=archive)
-    assert [r["status"] for r in merged if r["team_a"] == "Home"] == ([expected] if expected else [])
+        w.writerows([row("2026-12-24T08:15Z", "Toss", "A"), row("2026-12-24T06:00Z", "Delayed", "B"), row("2026-12-24T07:00Z", "Gone", "C"),
+                     row("2026-12-24T07:10Z", "Unread", "D"), row("2026-12-24T07:20Z", "Moved", "E"), row("2026-12-28T07:00Z", "Far", "F")])
+    pages = {"Toss-A": {"status": "Upcoming", "start_utc": "2026-12-24T08:15Z"}, "Delayed-B": {"status": "Upcoming", "start_utc": "2026-12-24T09:30Z"},
+             "Gone-C": None}
+    asked = []
+
+    def ask(r):
+        asked.append(r["match_id"])
+        if r["match_id"] == "Unread-D":
+            raise OSError("down")
+        return pages[r["match_id"]]
+
+    fresh = [{**row("2026-12-25T07:00Z", "Moved", "E"), "match_id": "new"}, row("2026-12-30T03:30Z", "X", "Y")]
+    merged = _merge_fixtures(fresh, path, datetime(2026, 12, 24, 7, 46), ask=ask)
+    assert sorted(asked) == ["Delayed-B", "Gone-C", "Toss-A", "Unread-D"]
+    assert {r["team_a"]: r["start_utc"][11:16] for r in merged} == {"Toss": "08:15", "Delayed": "09:30", "Unread": "07:10", "Moved": "07:00", "X": "03:30"}
+
+
+@pytest.mark.parametrize("said, start, expected", [
+    ("Live", "2026-12-24T07:00+00:00", "Live"), ("Live", "2026-12-24T08:15+00:00", "Upcoming"), ("Upcoming", "2026-12-24T13:45+05:30", "Upcoming"),
+    ("Finished", "2026-12-24T03:00+00:00", "Completed"), ("EventCancelled", "2026-12-24T07:00+00:00", None),
+])
+def test_the_match_page_word(monkeypatch, said, start, expected):
+    import json
+
+    from cricket_data.cli import _match_page_word
+
+    monkeypatch.setenv("LIVE_SOURCE_BASE", "https://src.test")
+    ld = {"@type": "SportsEvent", "name": "A vs B", "startDate": start, "eventStatus": said, "competitor": [{"name": "A"}, {"name": "B"}]}
+
+    class Pages:
+        def get(self, url):
+            return f'<script type="application/ld+json" id="sports-event-schema">{json.dumps(ld)}</script>'
+
+    word = _match_page_word({"url": "/m", "start_utc": "2026-12-24T07:00Z"}, Pages(), datetime(2026, 12, 24, 7, 46))
+    assert (word and word["status"]) == expected
