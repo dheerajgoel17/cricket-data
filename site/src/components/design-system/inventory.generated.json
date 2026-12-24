@@ -1602,6 +1602,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/status-label.tsx",
+      "mobile/src/ui/toast.tsx",
       "mobile/src/ui/book-table.tsx",
       "mobile/src/ui/swipe-save-row.tsx",
       "mobile/src/ui/press.tsx",
