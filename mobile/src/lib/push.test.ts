@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { PUSH_IDS } from "@cricket/engine/push.js";
-import { appPathFromData, quietBody, toUtcMinute, watchFromKeys, DEFAULT_SETTINGS } from "@/lib/push-core";
+import { appPathFromData, onNewToken, quietBody, toUtcMinute, watchFromKeys, DEFAULT_SETTINGS } from "@/lib/push-core";
 import { enable, readRegistration, saveSettings, sync } from "@/lib/push";
 
 const mockNative: any = { // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -77,4 +77,18 @@ test("a refused permission leaves the switch off", async () => {
   const n = sent.length;
   await sync(watch);
   expect(sent).toHaveLength(n);
+});
+
+test("the token listener starts a sync only for a token it has not seen, so asking for the token cannot loop", () => {
+  const run = jest.fn();
+  let current = "a";
+  const listen = onNewToken(undefined, () => { run(); listen({ data: current }); }); // the sync asks for the token, which fires the listener again
+  listen({ data: "a" });
+  expect(run).toHaveBeenCalledTimes(1);
+  current = "b";
+  listen({ data: "b" });
+  expect(run).toHaveBeenCalledTimes(2);
+  const known = onNewToken("a", run);
+  known({ data: "a" });
+  expect(run).toHaveBeenCalledTimes(2);
 });

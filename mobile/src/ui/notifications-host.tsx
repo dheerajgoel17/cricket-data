@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { AppState, StyleSheet, View } from "react-native";
 import { useAuth } from "@/lib/auth";
 import { push } from "@/lib/nav";
-import { notifications, offered, markOffered, readSettings } from "@/lib/push";
-import { appPathFromData } from "@/lib/push-core";
+import { notifications, offered, markOffered, readRegistration, readSettings } from "@/lib/push";
+import { appPathFromData, onNewToken } from "@/lib/push-core";
 import { onSavedChange } from "@/lib/saved";
 import { usePush } from "@/lib/use-push";
 import { Button } from "@/ui/button";
@@ -44,7 +44,7 @@ export function NotificationsHost() {
     };
     open(n.getLastNotificationResponse()); // the tap that started the app
     const tap = n.addNotificationResponseReceivedListener(open);
-    const token = n.addPushTokenListener(() => { void run.current(); });
+    const token = n.addPushTokenListener(onNewToken(readRegistration()?.token, () => { void run.current(); }));
     return () => { tap.remove(); token.remove(); };
   }, []);
 

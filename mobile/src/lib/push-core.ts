@@ -41,6 +41,17 @@ export function watchFromKeys(keys: string[], who: { pid: (idx: number) => strin
   return { lines: w.lines.slice(-MAX_LINES), players: w.players.slice(-MAX_PLAYERS), teams: w.teams.slice(-MAX_TEAMS) };
 }
 
+/** For the push-token listener. Asking for the token fires that listener, and the sync it starts asks again: only a token not seen yet may start one, or they call each other without end. */
+export function onNewToken(known: string | undefined, fn: () => void): (token: { data: unknown }) => void {
+  let seen = known;
+  return (token) => {
+    const next = String(token.data);
+    if (next === seen) return;
+    seen = next;
+    fn();
+  };
+}
+
 const SCREENS = /^\/(saved|notifications|fixture\/[A-Za-z0-9%._~-]+(\/fancy)?|player\/\d+(\?[A-Za-z0-9_=&.%-]*)?)$/;
 
 /** The screen a tapped notification opens: only the app's own match, player and saved screens, whatever the message says. */
