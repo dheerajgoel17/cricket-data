@@ -52,7 +52,7 @@ export function Toss({ fx, doc }: { fx: any; doc: any }) {
     };
   }) : []), [ready, store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, win, market]) as any[];
   const impact = useMemo(() => (ready && venue.length ? (tossImpact as any)(store, { fmt: fmtIdx, gender, venue }) : null), [ready, store, fmtIdx, gender, venue]);
-  if (!ready) return <Working label="Loading…" shape="rows" />;
+  if (!ready) return <Working label="Loading…" />;
   const vsName = (i: number) => abbr(store.teamName(i, true));
   const ground = shortVenue(fx.venue);
   const none = !sides.some((s) => s.last?.length);
@@ -107,7 +107,7 @@ export function Toss({ fx, doc }: { fx: any; doc: any }) {
           <TossRow title={`v ${abbr(s.name === fx.a ? fx.b : fx.a)}`} sub="Head to head · last 5" marks={s.vs} vsName={vsName} />
         </MarkSection>
       ))}
-      {none ? <EmptyState title="No toss history yet" body={`No ${fx.fmt} matches with a recorded toss for these sides.`} /> : null}
+      {none ? <EmptyState art="chart" title="No toss history yet" body={`No ${fx.fmt} matches with a recorded toss for these sides.`} /> : null}
     </View>
   );
 }

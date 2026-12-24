@@ -1,3 +1,4 @@
+import { DockTarget } from "@/ui/frost";
 import { mark } from "@/lib/perf";
 import { HScroll } from "@/ui/h-scroll";
 import { lazyTab } from "@/ui/lazy-tab";
@@ -49,6 +50,7 @@ function Leagues() {
   const pick = picks.find((x) => x.key === selected);
 
   return (
+    <DockTarget>
     <View style={[styles.root, { paddingTop: inset.top }]}>
       <AppHeader title="Leagues" action={
         <Press onPress={() => push("/competitions")} accessibilityRole="button" hitSlop={hitSlopFor(120, 20)} style={styles.all}>
@@ -56,7 +58,7 @@ function Leagues() {
         </Press>
       } />
       <LiquidScroll onScroll={onDockScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingBottom: inset.bottom + 24 }} onRefresh={() => Promise.all([stats.refetch(), fx.refetch()])}>
-        {stats.isError && !matchesReady ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : !store || !matchesReady ? <Working label="Loading leagues…" fill shape="league" /> : !pick ? <View style={styles.emptyPad}><EmptyState title="No leagues to show yet" body="Live and upcoming competitions appear here once the schedule and data are in." /></View> : (
+        {stats.isError && !matchesReady ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : !store || !matchesReady ? <Working label="Loading leagues…" fill /> : !pick ? <View style={styles.emptyPad}><EmptyState title="No leagues to show yet" body="Live and upcoming competitions appear here once the schedule and data are in." /></View> : (
           <>
             <HScroll contentContainerStyle={styles.chips}>
               {picks.map((x) => {
@@ -86,6 +88,7 @@ function Leagues() {
         )}
       </LiquidScroll>
     </View>
+    </DockTarget>
   );
 }
 
@@ -98,11 +101,11 @@ const styles = StyleSheet.create({
   chip: { height: 40, flexDirection: "row", alignItems: "center", gap: space.tight, paddingLeft: 8, paddingRight: space.snug + 2, borderRadius: radius.chip, backgroundColor: color.card },
   chipOn: { backgroundColor: color.primary },
   chipText: { ...t.calloutLabel, color: color.foreground, maxWidth: 180 },
-  tag: { borderRadius: 999, paddingHorizontal: 6, height: 16, justifyContent: "center" },
+  tag: { borderRadius: radius.chip, paddingHorizontal: space.tight, height: 16, justifyContent: "center" },
   tagText: { ...cap, ...w.dataStrong, fontSize: fs.caption, color: color.background },
   body: { gap: rhythm.between, paddingHorizontal: rhythm.inline, paddingTop: rhythm.top },
   leagueHead: { flexDirection: "row", alignItems: "center", gap: space.snug },
   leagueName: { ...type.title, color: color.foreground, flex: 1 },
 });
 
-export default lazyTab(Leagues, "Leagues", "league");
+export default lazyTab(Leagues, "Leagues");

@@ -14,8 +14,9 @@ import { FormChips } from "@/ui/recent-form";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
 import { TeamBadge } from "@/ui/team-badge";
 import { InPlayBadge } from "@/ui/live-bits";
+import { LineMove } from "@/ui/line-move";
 import type { Standing } from "@/ui/tick";
-import { color, control, figure, font, space, type, tint, t, d, w, icon } from "@/ui/tokens";
+import { color, control, figure, font, radius, space, type, tint, t, d, w, icon } from "@/ui/tokens";
 
 /** "+N books": the books not already shown up front for a line, each with its over and under price. */
 export function BookList({ books, shown }: { books: { source: string; over: number | null; under: number | null }[]; shown: (string | undefined)[] }) {
@@ -29,7 +30,7 @@ export function BookList({ books, shown }: { books: { source: string; over: numb
         <TurnChevron open={open} />
       </Press>
       <Collapsible open={open}>
-        <View style={{ gap: 6, paddingTop: 4 }}>
+        <View style={{ gap: space.tight, paddingTop: space.hair }}>
           {rest.map((b) => (
             <View key={b.source} style={styles.bookRow}><BookBadge source={b.source} /><Text style={styles.bookPrice}>O {odds(b.over)}</Text><Text style={styles.bookPrice}>U {odds(b.under)}</Text></View>
           ))}
@@ -52,13 +53,15 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
   const lean = under ? "U" : "O";
   const leanLine = under && r.underLine != null ? r.underLine : r.overLine != null ? r.overLine : r.line;
   const price = under ? r.under : r.over;
+  const value = r.edge != null && r.edge > 0;
   const mark = standing ?? r.standing;
-  const stamp = sideStamp(r.side, mark?.verdict ?? null);
+  const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
   const edgeColor = r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
   const padX = inset ? space.inset : space.gutter;
   const toss = r.kind === "toss";
   const subText = sub ?? (toss ? tossSub(r) : undefined);
   const showInPlayBadge = !!r.live && (linePhase === "inplay" ? !!r.held : linePhase !== "pre");
+  const moved = !r.live && !toss ? r.moved : undefined;
   return (
     <View style={[separated && styles.row, active && styles.active]}>
       <Press onPress={onOpen} disabled={!onOpen || !!r.static} accessibilityRole="button" accessibilityLabel={`Open ${r.label}`} style={[styles.main, { paddingHorizontal: padX }]}>
@@ -77,13 +80,24 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
           ) : (mark?.state !== "void" && !r.pick) || r.live ? (
             <View style={styles.priceRow}>
               {mark?.state !== "void" && !r.pick ? <Text style={styles.priceLine} numberOfLines={1}>
-                <Text style={{ color: under ? color.miss : color.primary }}>{lean}</Text>
-                {" "}
-                <Text>{leanLine}</Text>
+                {value ? (
+                  <>
+                    <Text style={{ color: under ? color.foreground : color.primary }}>{lean}</Text>
+                    {" "}
+                    <Text>{leanLine}</Text>
+                  </>
+                ) : (
+                  <>
+                    <Text style={{ color: color["muted-foreground"] }}>No edge</Text>
+                    {" "}
+                    <Text style={{ color: color["muted-foreground"] }}>{leanLine}</Text>
+                  </>
+                )}
                 {typeof r.innScope === "string" && r.innScope ? <Text> {r.innScope}</Text> : null}
                 {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
               </Text> : null}
               {showInPlayBadge ? <InPlayBadge held={r.held} /> : null}
+              {moved ? <LineMove from={moved.from} line={moved.to} /> : null}
               {stamp ? <ResultStamp kind={stamp} /> : null}
             </View>
           ) : null}
@@ -91,7 +105,9 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
         {toss || r.outcome || mark?.state === "void" ? <View style={styles.edge} /> : (
           <View style={styles.edge}>
             <Text style={styles.edgeLabel} numberOfLines={1} maxFontSizeMultiplier={1}>Edge</Text>
-            <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
+            <View style={[styles.edgePill, value && styles.edgePillOn]}>
+              <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
+            </View>
           </View>
         )}
         {toss ? (
@@ -124,7 +140,10 @@ const styles = StyleSheet.create({
   priceRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.hair, rowGap: 2 },
   priceLine: { ...t.calloutLabel, color: color.foreground, flexShrink: 1 },
   odds: { ...w.data, fontVariant: ["tabular-nums"], color: color["muted-foreground"] },
-  edge: { width: 44, alignItems: "center", gap: space.hair, paddingHorizontal: space.tight },
+  // the edge reads as a figure in a pill, filled only when there is one to take
+  edgePill: { minWidth: 40, alignItems: "center", borderRadius: radius.sm, paddingHorizontal: space.tight, paddingVertical: 2 },
+  edgePillOn: { backgroundColor: tint.primary(0.14) },
+  edge: { width: 48, alignItems: "center", gap: space.hair, paddingHorizontal: space.tight },
   edgeLabel: { ...type.caption, textTransform: "uppercase", letterSpacing: 0.4, color: color["muted-foreground"] },
   edgeValue: { ...figure },
   statusSlot: { width: 72, minHeight: 36, alignItems: "center", justifyContent: "center" },

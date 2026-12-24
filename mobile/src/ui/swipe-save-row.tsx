@@ -34,6 +34,10 @@ function SaveAction({ translation }: { translation: SharedValue<number> }) {
   );
 }
 
+/** Sideways travel before the row takes the touch; a rightward drag never does (there is nothing on that side). */
+const CLAIM = 36;
+const NEVER = 10_000;
+
 /** Wraps a row. `onSave` runs once per swipe past the threshold; with `enabled` off the children render untouched. */
 export function SwipeSave({ enabled, onSave, children }: { enabled: boolean; onSave: () => void; children: ReactNode }) {
   const ref = useRef<SwipeableMethods>(null);
@@ -42,6 +46,9 @@ export function SwipeSave({ enabled, onSave, children }: { enabled: boolean; onS
     <ReanimatedSwipeable
       ref={ref}
       overshootRight={false}
+      // Only a deliberate leftward drag is a swipe. The default (10pt either way) took the touch from the page when a scrolling thumb drifted sideways.
+      dragOffsetFromRight={-CLAIM}
+      dragOffsetFromLeft={NEVER}
       rightThreshold={SAVE_THRESHOLD}
       animationOptions={spring.settle}
       childrenContainerStyle={styles.face}

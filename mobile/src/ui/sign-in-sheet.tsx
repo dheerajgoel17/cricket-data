@@ -9,6 +9,7 @@ import { getAuthProviderFlags } from "@/lib/supabase";
 import { BrandMark } from "@/ui/brand";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
+import { UpdateRow } from "@/ui/update";
 import { color, radius, space, type, fs, w, icon } from "@/ui/tokens";
 
 /** Sign-in sheet — same hierarchy as the site: brand, Google, one email form, mode link. */
@@ -110,6 +111,7 @@ export function SignInSheet() {
                 </Press>
               </View>
             )}
+            <UpdateRow />
           </View>
         </KeyboardAvoidingView>
       </View>
@@ -156,7 +158,7 @@ const styles = StyleSheet.create({
   fieldLabel: { ...type.footnote, color: color["muted-foreground"], marginTop: 2 },
   input: {
     height: 48,
-    borderRadius: 14,
+    borderRadius: radius.control,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: color.hairline,
     backgroundColor: color.background,

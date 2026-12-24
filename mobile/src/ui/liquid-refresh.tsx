@@ -76,6 +76,8 @@ const Liquid = forwardRef<ScrollRef, LiquidRefreshProps>(function Liquid({ onRef
   const [state, setState] = useState<RefreshState>("idle");
   const [label, setLabel] = useState(LABELS.pull);
   const busy = useRef(false);
+  // set from the start of a refresh until the list has sprung back: a second pull in that time would leave the drop stuck open
+  const holding = useSharedValue(0);
 
   // y: how far the list is down; neck: how far the drop's neck reaches (it snaps back up when the drop breaks)
   const y = useSharedValue(0), neck = useSharedValue(0), spin = useSharedValue(0), mark = useSharedValue(0);
@@ -90,6 +92,7 @@ const Liquid = forwardRef<ScrollRef, LiquidRefreshProps>(function Liquid({ onRef
   const refresh = async () => {
     if (busy.current) return;
     busy.current = true;
+    holding.value = 1;
     setState("refreshing"); setLabel(LABELS.refreshing);
     loading.value = 1; mark.value = 0;
     y.value = withSpring(holdAt, bounce.liquid);
@@ -101,7 +104,7 @@ const Liquid = forwardRef<ScrollRef, LiquidRefreshProps>(function Liquid({ onRef
     mark.value = withTiming(1, { duration: 320, easing: easeOutCubic });
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     // the label and the state go back to "pull" only once the list has sprung back, so "Updated just now" stays with the check
-    const rest = () => { setState("idle"); setLabel(LABELS.pull); busy.current = false; };
+    const rest = () => { setState("idle"); setLabel(LABELS.pull); busy.current = false; holding.value = 0; };
     setTimeout(() => {
       y.value = withSpring(0, bounce.liquid, (fin) => { if (fin) { mark.value = 0; runOnJS(rest)(); } });
     }, doneMs);
@@ -110,7 +113,7 @@ const Liquid = forwardRef<ScrollRef, LiquidRefreshProps>(function Liquid({ onRef
   const pan = Gesture.Pan()
     .activeOffsetY(6)
     .onUpdate((e) => {
-      if (loading.value || scrollY.value > 1) return; // only when the list is at the top, never while loading
+      if (holding.value || scrollY.value > 1) return; // only when the list is at the top, never while a refresh is showing
       const v = resist(e.translationY);
       y.value = v; neck.value = v;
       const over = v >= threshold ? 1 : 0;
@@ -118,7 +121,7 @@ const Liquid = forwardRef<ScrollRef, LiquidRefreshProps>(function Liquid({ onRef
       runOnJS(setPullLabel)(!!over);
     })
     .onEnd(() => {
-      if (loading.value) return;
+      if (holding.value) return;
       if (y.value >= threshold) runOnJS(refresh)();
       else { y.value = withSpring(0, bounce.liquid); neck.value = withTiming(0, { duration: 200 }); runOnJS(setState)("idle"); }
       armed.value = 0;

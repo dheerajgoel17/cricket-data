@@ -31,9 +31,27 @@ export function FormHeadline({ forms }: { forms: { name: string; idx: number; ga
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: space.snug, maxWidth: "70%" }}>
       {forms.filter((f) => f.games.length).map(({ name, idx, games }) => (
-        <View key={idx} style={{ flexDirection: "row", alignItems: "center", gap: 4 }}><TeamBadge name={name} size={20} /><FormChips compact results={games.map((g) => g.result)} /></View>
+        <View key={idx} style={{ flexDirection: "row", alignItems: "center", gap: space.hair }}><TeamBadge name={name} size={20} /><FormChips compact results={games.map((g) => g.result)} /></View>
       ))}
     </View>
+  );
+}
+
+/** One side's last games, newest first (result, opponent, date, scores). */
+export function FormGames({ games, store, inset }: { games: any[]; store: any; inset?: boolean }) {
+  return (
+    <>
+          {[...games].reverse().map((g) => (
+            <View key={g.m} style={[styles.game, inset && { paddingHorizontal: space.gutter }]}>
+              <View style={[styles.mark, { backgroundColor: CHIP[g.result] }]}><Text style={styles.chipText}>{g.result}</Text></View>
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Press scale={0.98} onPress={() => push(`/team/${g.opp}`)} accessibilityRole="link"><Text style={styles.vs} numberOfLines={1}>vs {store.teamName(g.opp)}</Text></Press>
+                <Text style={styles.muted} numberOfLines={1}>{shortDate(g.date)}{g.event != null && store.events[g.event] ? ` · ${store.events[g.event]}` : ""}</Text>
+              </View>
+              <View style={{ alignItems: "flex-end" }}><Text style={styles.own}>{g.own ?? "–"}</Text><Text style={styles.muted}>{g.theirs ?? "–"}</Text></View>
+            </View>
+          ))}
+    </>
   );
 }
 
@@ -48,16 +66,7 @@ export function RecentForm({ forms, store, fmt }: { forms: { name: string; idx: 
             <Text style={styles.teamName} numberOfLines={1}>{name}</Text>
             {games.length ? <FormChips results={games.map((g) => g.result)} /> : <EmptyState compact title={`No ${fmt} results`} />}
           </View>
-          {[...games].reverse().map((g) => (
-            <View key={g.m} style={styles.game}>
-              <View style={[styles.mark, { backgroundColor: CHIP[g.result] }]}><Text style={styles.chipText}>{g.result}</Text></View>
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Press scale={0.98} onPress={() => push(`/team/${g.opp}`)} accessibilityRole="link"><Text style={styles.vs} numberOfLines={1}>vs {store.teamName(g.opp)}</Text></Press>
-                <Text style={styles.muted} numberOfLines={1}>{shortDate(g.date)}{g.event != null && store.events[g.event] ? ` · ${store.events[g.event]}` : ""}</Text>
-              </View>
-              <View style={{ alignItems: "flex-end" }}><Text style={styles.own}>{g.own ?? "–"}</Text><Text style={styles.muted}>{g.theirs ?? "–"}</Text></View>
-            </View>
-          ))}
+          <FormGames games={games} store={store} />
         </View>
       ))}
     </View>

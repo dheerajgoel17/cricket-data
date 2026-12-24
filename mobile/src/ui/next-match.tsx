@@ -85,7 +85,7 @@ export function NextMatchCard({ next, line, side, book, statLabel, standing, out
           <StandingMark standing={standing} line={line} />
         </View>
       ) : null}
-      {!book ? <Text style={styles.statLabel}>No book is offering {statLabel} on this match; the rates are from his history.</Text> : null}
+      {!book ? <Text style={styles.statLabel}>No book is offering {statLabel} on this match; the rates are from past games.</Text> : null}
     </>
   );
   // the whole card is the link, not just its first row

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useChoice } from "@/lib/use-choice";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { HScroll } from "@/ui/h-scroll";
+import { centerOffset } from "@/ui/tab-strip-math";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
 import { Press } from "@/ui/press";
@@ -23,6 +25,11 @@ export function LineTabs<T extends string>({ items, value: valueProp, onChange: 
   const x = useSharedValue(0), w = useSharedValue(0);
   const placed = useRef(false);
   const at = boxes[value];
+  const scroller = useRef<ScrollViewInstance>(null);
+  const [view, setView] = useState(0), [content, setContent] = useState(0);
+  useEffect(() => {
+    if (at && view && content > view) scroller.current?.scrollTo({ x: centerOffset(at.x + space.gutter, at.w, view, content), animated: !calm });
+  }, [at?.x, at?.w, view, content, calm]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!at) return;
     if (!placed.current || calm) { x.value = at.x; w.value = at.w; placed.current = true; return; }
@@ -31,7 +38,9 @@ export function LineTabs<T extends string>({ items, value: valueProp, onChange: 
   }, [at?.x, at?.w, calm, x, w]); // eslint-disable-line react-hooks/exhaustive-deps
   const glide = useAnimatedStyle(() => ({ width: w.value, transform: [{ translateX: x.value }] }));
   return (
-    <View style={[styles.wrap, !flush && styles.hairline]}>
+    <View style={!flush && styles.hairline}>
+      {/* more tabs than fit (a match has seven) scroll sideways, and the chosen one is kept in view */}
+      <HScroll ref={scroller} contentContainerStyle={styles.wrap} onLayout={(e) => setView(e.nativeEvent.layout.width)} onContentSizeChange={(cw) => setContent(cw)}>
       <View accessibilityRole="tablist" accessibilityLabel={label} style={styles.row}>
         {items.map(([id, text, count]) => {
           const on = id === value;
@@ -55,14 +64,15 @@ export function LineTabs<T extends string>({ items, value: valueProp, onChange: 
         {at ? <Animated.View pointerEvents="none" style={[styles.glide, glide]} /> : null}
         {right ? <View style={styles.right}>{right}</View> : null}
       </View>
+      </HScroll>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { paddingHorizontal: space.gutter },
+  wrap: { flexGrow: 1, paddingHorizontal: space.gutter },
   hairline: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.hairline },
-  row: { flexDirection: "row", alignItems: "stretch", gap: space.stack },
+  row: { flexGrow: 1, flexDirection: "row", alignItems: "stretch", gap: space.stack },
   tab: { alignItems: "center", paddingTop: space.stack },
   label: { ...t.calloutLabel, color: color["muted-foreground"], paddingBottom: space.stack },
   labelOn: { color: color.primary },

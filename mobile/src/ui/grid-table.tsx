@@ -174,7 +174,7 @@ const styles = StyleSheet.create({
   name: { ...t.calloutLabel, color: color.foreground, flexShrink: 1 },
   hit: { ...num, fontSize: fs.body, textAlign: "center", color: color.primary },
   date: { ...d.caption, color: color["muted-foreground"] },
-  value: { minWidth: 32, height: 28, borderRadius: radius.sm, paddingHorizontal: 6, alignItems: "center", justifyContent: "center" },
+  value: { minWidth: 32, height: 28, borderRadius: radius.sm, paddingHorizontal: space.tight, alignItems: "center", justifyContent: "center" },
   valueText: { ...num, fontSize: fs.body },
   dash: { ...type.callout, color: color["muted-foreground"] },
   trend: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.snug + 2 },

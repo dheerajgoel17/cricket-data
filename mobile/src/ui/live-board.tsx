@@ -3,7 +3,6 @@ import { Fragment, memo, useEffect, useMemo, useRef, useState, type ReactNode } 
 import { StyleSheet, View } from "react-native";
 import Animated, { ReduceMotion, useReducedMotion, ZoomIn } from "react-native-reanimated";
 import { useQuery } from "@tanstack/react-query";
-import { Ionicons } from "@expo/vector-icons";
 import { ballKind, ballsToOvers, expectsNextBall, liveBoard, liveCard, namesMatch, ongoingOverBalls, oversToBalls, teamKey } from "@cricket/engine/live.js";
 import { resolveBookPlayer } from "@site/lib/book-player";
 import { abbr } from "@site/lib/format";
@@ -22,7 +21,7 @@ import { Press } from "@/ui/press";
 import { Segmented } from "@/ui/segmented";
 import { TeamBadge } from "@/ui/team-badge";
 import { Text } from "@/ui/text";
-import { cap, color, font, num, radius, space, tint, type, fs, t, d, w, icon } from "@/ui/tokens";
+import { cap, color, dStrong, font, num, radius, space, surface, tint, type, fs, t, d, w, icon } from "@/ui/tokens";
 
 type Side = [string, number];
 
@@ -75,7 +74,7 @@ function ballLook(kind: string): { bg: string; fg: string; ring?: string } {
     case "dot": case "retired": case "dead": return { bg: "transparent", fg: color["muted-foreground"], ring: color.hairline };
     case "four": return { bg: tint.primary(0.2), fg: color.primary };
     case "six": return { bg: color.primary, fg: color["primary-foreground"] };
-    case "wicket": return { bg: color.miss, fg: color["primary-foreground"] };
+    case "wicket": return { bg: color.destructive, fg: color.foreground };
     case "wide": case "noball": return { bg: tint.amber(0.2), fg: color.amber };
     case "bye": case "legbye": return { bg: color.muted, fg: color.foreground };
     case "penalty": return { bg: "transparent", fg: color.amber, ring: tint.amber(0.6) };
@@ -182,7 +181,7 @@ const extrasText = (e: any) => {
 };
 
 const BAT = { r: 34, b: 32, f: 26, s: 26, sr: 46 }, BOWL = { o: 38, m: 26, r: 32, w: 26, e: 46 };
-const Cell = ({ w, children, strong, hot }: { w: number; children: ReactNode; strong?: boolean; hot?: boolean }) => <Text style={[styles.cell, { width: w }, strong && styles.cellStrong, hot && { color: color.primary }]}>{children}</Text>;
+const Cell = ({ w, children, strong, big, hot }: { w: number; children: ReactNode; strong?: boolean; big?: boolean; hot?: boolean }) => <Text style={[styles.cell, { width: w }, strong && styles.cellStrong, big && styles.cellBig, hot && { color: color.primary }]}>{children}</Text>;
 
 /** The innings as a track (twin of the site's `WicketTrack`): a red marker where each wicket fell (position = balls / the innings length), the grey fill is how far it has got. */
 function WicketTrack({ fow, ballsSoFar, limitBalls }: { fow: any[]; ballsSoFar: number | null; limitBalls?: number | null }) {
@@ -253,7 +252,7 @@ const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: 
               const team = p.team || inn.team;
               const player = playerFor(p.name, team);
               return (
-                <View key={p.id || p.name} style={styles.tr}>
+                <View key={p.id || p.name} style={[styles.tr, !out && styles.trIn]}>
                   <View style={styles.who}>
                     <PlayerAvatar pid={player?.pid || ""} team={team} size={32} name={p.name} />
                     <View style={{ flex: 1, minWidth: 0 }}>
@@ -264,13 +263,13 @@ const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: 
                       <Text style={[styles.how, !out && { color: color.primary }]} numberOfLines={1}>{shortDismissal(p.dismissal) || (out ? "out" : "not out")}</Text>
                     </View>
                   </View>
-                  <Cell w={BAT.r} strong hot={runs >= 50}>{runs}</Cell><Cell w={BAT.b}>{p.balls ?? 0}</Cell><Cell w={BAT.f}>{p.fours ?? 0}</Cell><Cell w={BAT.s}>{p.sixes ?? 0}</Cell><Cell w={BAT.sr}>{p.sr != null ? Number(p.sr).toFixed(1) : "—"}</Cell>
+                  <Cell w={BAT.r} strong big hot={runs >= 50}>{runs}</Cell><Cell w={BAT.b}>{p.balls ?? 0}</Cell><Cell w={BAT.f}>{p.fours ?? 0}</Cell><Cell w={BAT.s}>{p.sixes ?? 0}</Cell><Cell w={BAT.sr}>{p.sr != null ? Number(p.sr).toFixed(1) : "—"}</Cell>
                 </View>
               );
             })}
             {inn.extras ? <View style={styles.tr}><Text style={[styles.muted, styles.firstCol]}>Extras{extras ? ` (${extras})` : ""}</Text><Cell w={BAT.r} strong>{inn.extras.total}</Cell><View style={{ width: BAT.b + BAT.f + BAT.s + BAT.sr }} /></View> : null}
             {inn.runs != null ? (
-              <View style={styles.tr}>
+              <View style={[styles.tr, styles.trTotal]}>
                 <Text style={[styles.name, styles.firstCol]}>Total<Text style={styles.muted}>  {inn.wkts != null ? `${inn.wkts} wkts` : ""}{inn.overs != null ? ` · ${fmtOv(inn.overs)} ov` : ""}</Text></Text>
                 <Cell w={BAT.r} strong>{inn.runs}</Cell><View style={{ width: BAT.b + BAT.f + BAT.s + BAT.sr }} />
               </View>
@@ -317,7 +316,7 @@ const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: 
                   <PlayerAvatar pid={player?.pid || ""} team={p.team} size={24} name={p.name} />
                   <Who name={p.name} idx={player?.idx} short />
                 </View>
-                <Cell w={BOWL.o}>{fmtOv(p.overs)}</Cell><Cell w={BOWL.m}>{p.maidens ?? 0}</Cell><Cell w={BOWL.r}>{p.conceded ?? 0}</Cell><Cell w={BOWL.w} strong hot={(p.wickets ?? 0) > 0}>{p.wickets ?? 0}</Cell><Cell w={BOWL.e}>{p.econ != null ? Number(p.econ).toFixed(2) : "—"}</Cell>
+                <Cell w={BOWL.o}>{fmtOv(p.overs)}</Cell><Cell w={BOWL.m}>{p.maidens ?? 0}</Cell><Cell w={BOWL.r}>{p.conceded ?? 0}</Cell><Cell w={BOWL.w} strong big hot={(p.wickets ?? 0) > 0}>{p.wickets ?? 0}</Cell><Cell w={BOWL.e}>{p.econ != null ? Number(p.econ).toFixed(2) : "—"}</Cell>
               </View>;
             })}
           </View>
@@ -346,6 +345,7 @@ export function ScorecardCard({ match, teams, header, info, markets, order, limi
   /** [left, right] team names of the band, for the strip. */ order?: [string, string]; limitBalls?: number | null;
 }) {
   const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false); // the card is built the first time it is opened, and kept so it can fold shut
   const full = cardInns(match).length > 0;
   const board = liveBoard(match);
   const strip = !!board && (!!board.batters.length || !!board.bowler || !!board.overs.length);
@@ -359,14 +359,9 @@ export function ScorecardCard({ match, teams, header, info, markets, order, limi
       {strip ? <LiveBoard match={match} teams={teams} order={order} flat /> : null}
       {marketsNode}
       {!paired && full ? (
-        <>
-          <Press scale={1} onPress={() => setOpen((o) => !o)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.fullRow}>
-            <Ionicons name="grid-outline" size={icon.md} color={color["muted-foreground"]} />
-            <Text style={styles.fullText}>{open ? "Hide scorecard" : "Full scorecard"}</Text>
-            <Ionicons name={open ? "chevron-up" : "chevron-down"} size={icon.sm} color={color["muted-foreground"]} />
-          </Press>
-          {open && scorecard}
-        </>
+        <Accordion flush title="Full scorecard" open={open} onToggle={(next) => { setOpen(next); if (next) setOpened(true); }}>
+          {opened ? scorecard : null}
+        </Accordion>
       ) : null}
     </View>
   );
@@ -392,17 +387,7 @@ const styles = StyleSheet.create({
   muted: { ...type.footnote, color: color["muted-foreground"] },
   strongMuted: { ...w.label, color: color.foreground },
   cardBox: {},
-  fullRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: space.tight,
-    minHeight: 44,
-    paddingHorizontal: space.gutter,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: color.hairline,
-  },
   fullBody: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
-  fullText: { ...t.calloutLabel, color: color.foreground, flex: 1 },
   strip: {
     flexDirection: "row",
     gap: space.snug,
@@ -418,24 +403,27 @@ const styles = StyleSheet.create({
   stripRight: { paddingLeft: space.inset, paddingRight: space.gutter },
   stripName: { ...type.callout, flexShrink: 1 },
   figures: { ...num, fontSize: fs.callout, color: color["muted-foreground"], ...w.data },
-  balls: { flexDirection: "row", flexWrap: "wrap", gap: 4 },
+  balls: { flexDirection: "row", flexWrap: "wrap", gap: space.hair },
   ball: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center" },
-  ballLong: { minWidth: 28, paddingHorizontal: 6, width: undefined },
+  ballLong: { minWidth: 28, paddingHorizontal: space.tight, width: undefined },
   ballText: { ...num, fontSize: 11, ...w.data },
-  batterName: { flexDirection: "row", alignItems: "center", gap: 4, flex: 1, minWidth: 0 },
+  batterName: { flexDirection: "row", alignItems: "center", gap: space.hair, flex: 1, minWidth: 0 },
   strikeDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: "transparent" },
   strikeOn: { backgroundColor: color.foreground },
   batFigs: { ...num, fontSize: fs.callout },
   batRuns: { ...w.dataStrong, color: color.foreground },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.snug },
   innTitle: { ...t.bodyStrong, color: color.foreground, flex: 1 },
-  innScore: { ...num, fontSize: fs.title, color: color.foreground },
+  innScore: { ...dStrong.title, color: color.foreground },
   bowlHead: { ...cap, color: color["muted-foreground"] },
   tableBleed: { paddingVertical: 0 },
-  th: { flexDirection: "row", alignItems: "center", paddingVertical: space.tight, paddingRight: space.gutter },
-  tr: { flexDirection: "row", alignItems: "center", gap: 0, minHeight: 44, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingVertical: space.hair, paddingRight: space.gutter },
+  th: { flexDirection: "row", alignItems: "center", paddingVertical: space.tight, paddingRight: space.snug },
+  tr: { flexDirection: "row", alignItems: "center", gap: 0, minHeight: 44, paddingVertical: space.hair, paddingRight: space.snug },
+  trIn: { backgroundColor: tint.primary(0.08) },
+  trTotal: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
   cell: { ...num, fontSize: fs.callout, color: color["muted-foreground"], textAlign: "right" },
   cellStrong: { ...w.dataStrong, color: color.foreground },
+  cellBig: { fontSize: fs.body },
   next: { width: 24, height: 24, alignItems: "center", justifyContent: "center" },
   nextRing: { position: "absolute", width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderColor: tint.white(0.5) },
   nextSlot: { width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderStyle: "dashed", borderColor: tint.white(0.6) },
@@ -446,16 +434,17 @@ const styles = StyleSheet.create({
   bandScore: { color: color.foreground },
   bandTotal: { ...num, fontSize: fs.title, ...w.dataStrong, color: color.foreground },
   bandSub: { ...type.footnote, color: tint.white(0.7), fontVariant: ["tabular-nums"] },
-  sectionHead: { ...t.bodyLabel, color: color.foreground, paddingTop: space.snug, paddingBottom: space.tight },
-  table: { marginHorizontal: -space.gutter, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  firstCol: { flex: 1, paddingLeft: space.gutter },
-  who: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: space.snug, paddingLeft: space.gutter },
+  sectionHead: { ...cap, color: color["muted-foreground"], paddingTop: space.stack, paddingBottom: space.tight },
+  // each list is one card with no rules between its rows: the columns already line up
+  table: { ...surface.card, marginHorizontal: -space.tight, overflow: "hidden", paddingVertical: space.hair },
+  firstCol: { flex: 1, paddingLeft: space.snug },
+  who: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: space.snug, paddingLeft: space.snug },
   nameRow: { flexDirection: "row", alignItems: "center", gap: space.tight },
   how: { ...type.footnote, color: color["muted-foreground"] },
   trSlim: { minHeight: 40 },
-  wkt: { width: 20, height: 20, borderRadius: 10, backgroundColor: color.miss, alignItems: "center", justifyContent: "center" },
+  wkt: { width: 20, height: 20, borderRadius: 10, backgroundColor: color.destructive, alignItems: "center", justifyContent: "center" },
   wktText: { ...num, fontSize: fs.caption, ...w.dataStrong, color: color["primary-foreground"] },
-  yetText: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, marginHorizontal: -space.gutter, paddingHorizontal: space.gutter, paddingVertical: space.snug },
+  yetText: { paddingVertical: space.hair },
   trackBox: { gap: 2, paddingBottom: space.snug },
   trackRow: { height: 12, justifyContent: "center" },
   track: { height: 4, borderRadius: 2, backgroundColor: color.secondary },

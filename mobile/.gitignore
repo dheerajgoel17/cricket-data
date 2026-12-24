@@ -38,6 +38,11 @@ yarn-error.*
 
 example
 
+# Firebase config and server key: kept by the owner, never committed
+google-services.json
+GoogleService-Info.plist
+*service-account*.json
+
 # generated native folders
 /ios
 /android

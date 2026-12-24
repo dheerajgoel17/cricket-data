@@ -188,5 +188,5 @@ const styles = StyleSheet.create({
   whenDay: { ...type.callout, color: color["muted-foreground"] },
   clock: { ...numLg, fontSize: fs.figure, letterSpacing: -0.44, lineHeight: 26, color: color.foreground },
   status: { ...type.callout, color: color.foreground },
-  ground: { flexDirection: "row", alignItems: "center", gap: 4, alignSelf: "flex-start", maxWidth: "100%" },
+  ground: { flexDirection: "row", alignItems: "center", gap: space.hair, alignSelf: "flex-start", maxWidth: "100%" },
 });

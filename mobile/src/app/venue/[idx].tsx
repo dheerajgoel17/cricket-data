@@ -13,7 +13,7 @@ export default function VenuePage() {
   const inset = useScreenInsets(false);
   const stats = useStore();
   const store: any = stats.data?.store;
-  if (!store) return <PageAtmosphere style={{ paddingTop: inset.top }}><PageHeader title="Ground" /><Working label="Loading…" shape="ground" /></PageAtmosphere>;
+  if (!store) return <PageAtmosphere style={{ paddingTop: inset.top }}><PageHeader title="Ground" /><Working label="Loading…" fill /></PageAtmosphere>;
   const i = Number(Array.isArray(idx) ? idx[0] : idx);
   return <GroundPage venue={i >= 0 && i < store.venues.length ? store.venues[i] : undefined} />;
 }

@@ -1,6 +1,6 @@
 // The Match Fancy edge as plain functions of the data (no DOM, no clock of its own): one definition for the site (Match Fancy tab, /fancy cards) and for the server step that picks
 // the pre-match edges worth announcing (site/scripts/fancy-alerts.mjs). Every number is the history of the two sides over a line the books list, through `sideEdge` (stats.js).
-import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb, sameFixture } from "./lines.js";
+import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb, overProb, sameFixture } from "./lines.js";
 import { liveRows, parseLiveOu, liveMarketSide } from "./inplay-lines.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamFowReport, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
 import { shrunkProb, sideEdge } from "./stats.js";
@@ -54,6 +54,18 @@ const pickSide = (eo, eu, so, su) => {
   return rate(su, "under") > rate(so, "over") ? "under" : "over";
 };
 
+/**
+ * The no-vig over chance of a split headline: over and under quoted on different lines (`fancyHeadline`), so there is no same-line pair to
+ * de-vig. Pair each book's own two prices when it quotes both, else the two headline prices; null when a side is missing (a one-sided offer
+ * has no prior). The lines are a gap apart, so this is the closest the quotes get to one two-way market, not a claim about the gap itself.
+ */
+function splitLineProb(lo, lu) {
+  if (!lo || !lu || lo.line === lu.line) return null;
+  const unders = new Map((lu.books || []).filter((b) => b.under > 1).map((b) => [b.source, b.under]));
+  const ps = (lo.books || []).filter((b) => b.over > 1).map((b) => (unders.has(b.source) ? overProb(b.over, unders.get(b.source)) : null)).filter((p) => p != null);
+  return ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : overProb(lo.over, lu.under);
+}
+
 /** A market scored over matches `ms` at `line`: `scope` -1 is the whole match, a team index that side's total (a session of overs, or one innings with `inn`). */
 export function scoreMarket(store, ms, scope, k, line, inn = 0) {
   const n = oversN(k), b = baseKey(k);
@@ -84,21 +96,25 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
   const run = (line) => scoreMarket(store, sample, scope, k, line, inn);
   const so = lo ? run(lo.line).summary : null, su = lu ? run(lu.line).summary : null, base = so ?? su;
   if (!base || (!base.n && !(scope >= 0 && /^overs_/.test(k)))) return null;
-  const po = lo ? lineProb(lo.books) : null, pu = lu && lineProb(lu.books) != null ? 1 - lineProb(lu.books) : null;
+  const olp = lo ? lineProb(lo.books) : null, ulp = lu ? lineProb(lu.books) : null;
+  const split = olp == null && ulp == null && lo && lu && lo.line !== lu.line ? splitLineProb(lo, lu) : null;
+  const po = olp ?? split, pu = ulp != null ? 1 - ulp : split != null ? 1 - split : null;
   const eo = lo && so ? sideEdge(so.over, so.over + so.under, po, lo.over) : null;
   const eu = lu && su ? sideEdge(su.under, su.over + su.under, pu, lu.under) : null;
   const side = pickSide(eo, eu, so, su);
   // one face book per side: first book that matches the best price (same line + same odds → any one; the rest sit in books for +N)
   const src = (l, sd) => (l && l[sd] != null ? l.books.find((x) => x[sd] === l[sd])?.source : undefined);
   const shownBooks = [...new Map([...(lo?.books ?? []), ...(lu?.books ?? [])].map((x) => [x.source, x])).values()];
-  const rep = run(b.line);
+  // the shown side's own line: a split headline has two, so the bars, the ground count and `line` follow the side chosen above
+  const shownLine = (side === "over" ? lo?.line : lu?.line) ?? b.line;
+  const rep = run(shownLine);
   // the same line scored on the matches at the ground alone: how the market has gone there (a ground can sit far from the sides' form)
-  const gs = groundSample && groundSample.length >= GROUND_MIN ? scoreMarket(store, groundSample, scope, k, b.line, inn).summary : null;
+  const gs = groundSample && groundSample.length >= GROUND_MIN ? scoreMarket(store, groundSample, scope, k, shownLine, inn).summary : null;
   const at = gs && gs.n >= GROUND_MIN ? { n: gs.n, over: gs.over, under: gs.under, side: gs.under > gs.over ? "under" : "over" } : null;
   const mine = side === "over" ? so : su, hits = mine?.n ? (side === "over" ? mine.over : mine.under) : 0, played = mine?.n ? mine.over + mine.under : 0;
-  return { key: k, inn, scope, team: teamName, batFirst, line: b.line, overLine: lo?.line ?? null, underLine: lu?.line ?? null, over: lo?.over ?? null, under: lu?.under ?? null, books: shownBooks,
+  return { key: k, inn, scope, team: teamName, batFirst, line: shownLine, overLine: lo?.line ?? null, underLine: lu?.line ?? null, over: lo?.over ?? null, under: lu?.under ?? null, books: shownBooks,
     overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), held: shownBooks.some((x) => x.live) && shownBooks.every((x) => !x.live || x.held), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: played ? shrunkProb(hits, played, side === "over" ? po : pu) : null,
-    at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > b.line ? "hit" : v < b.line ? "miss" : "push" })) };
+    at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > shownLine ? "hit" : v < shownLine ? "miss" : "push" })) };
 }
 
 /**

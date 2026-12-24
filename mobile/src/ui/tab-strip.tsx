@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { StyleSheet, View, type LayoutChangeEvent, type ScrollViewInstance, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
-import { Masked } from "@/ui/masked";
-import { LinearGradient } from "expo-linear-gradient";
 import { HScroll } from "@/ui/h-scroll";
 import { centerOffset } from "@/ui/tab-strip-math";
-import { color, radius, space, spring, tint } from "@/ui/tokens";
+import { color, radius, spring } from "@/ui/tokens";
 
 /**
  * The one scrolling tab strip under `CapsuleTabs` and `Chips`: a single accent pill that springs from the old tab to the new one (its position and width on the UI thread; the first
@@ -33,23 +31,20 @@ export function TabStrip({ active, pill = true, contentStyle, label, children }:
     setBoxes((b) => (b[id]?.x === bx && b[id]?.w === bw && b[id]?.y === by && b[id]?.h === bh ? b : { ...b, [id]: { x: bx, y: by, w: bw, h: bh } }));
   }, []);
   return (
-    <Masked style={styles.mask} maskElement={<View style={styles.maskRow}><LinearGradient colors={[tint.black(0), tint.black(1)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.maskEdge} /><View style={styles.maskMid} /><LinearGradient colors={[tint.black(1), tint.black(0)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.maskEdge} /></View>}>
+    <View style={styles.mask}>
       <HScroll ref={ref} contentContainerStyle={contentStyle} accessibilityRole="tablist" accessibilityLabel={label}
         onLayout={(e) => setSize((s) => ({ ...s, view: e.nativeEvent.layout.width }))} onContentSizeChange={(cw) => setSize((s) => ({ ...s, content: cw }))}>
         {pill && at ? <Animated.View pointerEvents="none" style={[styles.pill, { top: at.y, height: at.h }, glide]} /> : null}
         {children(onTab)}
       </HScroll>
-    </Masked>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   // top and height come from the chosen tab's box
-  // the strip is masked, so its ends dissolve whatever sits behind it (a page wash, a solid bar); the fade is as wide as the page gutter, so at rest (and at the far end) it only covers empty padding
+  // chips are cut cleanly by the screen edge (`h-scroll.tsx`): a fade here read as blur
   mask: { alignSelf: "stretch" },
-  maskRow: { flex: 1, flexDirection: "row" },
-  maskEdge: { width: space.gutter },
-  maskMid: { flex: 1, backgroundColor: tint.black(1) },
   pill: { position: "absolute", left: 0, borderRadius: radius.chip, backgroundColor: color.primary },
 });
 

@@ -6,10 +6,10 @@ const src = join(__dirname, "..");
 const files = (dir: string): string[] => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? files(p) : /\.tsx$/.test(n) && !/\.test\./.test(n) ? [p] : []; });
 
 describe("tokens derived from tokens.json", () => {
-  it("matches the site's compact scale (16 px rem)", () => {
+  it("matches the site's compact scale (16 px rem; the app's caption and callout are a point up)", () => {
     expect(space).toEqual({ hair: 4, tight: 6, snug: 10, stack: 16, group: 20, section: 32, inset: 14, gutter: 14 });
     expect(radius).toEqual({ sm: 8, control: 12, card: 16, chip: 999, sheet: 24 });
-    expect(fs).toMatchObject({ caption: 10, footnote: 12, callout: 13, body: 15, title: 18, metric: 20, figure: 24, display: 28, stat: 30 });
+    expect(fs).toMatchObject({ caption: 11, footnote: 12, callout: 14, body: 15, title: 18, metric: 20, figure: 24, display: 28, stat: 30 });
     expect(control).toBe(36);
     expect(HEADER_HEIGHT).toBe(56);
     expect(type.body.fontSize).toBe(15);
@@ -18,7 +18,7 @@ describe("tokens derived from tokens.json", () => {
   });
 
   it("exposes tint helpers from color tokens", () => {
-    expect(tint.primary(0.2)).toBe("rgba(39,218,142,0.2)");
+    expect(tint.primary(0.2)).toBe("rgba(74,222,155,0.2)");
     expect(tint.miss(0.45)).toBe("rgba(255,107,107,0.45)");
     expect(tint.amber(0.25)).toBe("rgba(245,165,36,0.25)");
     expect(tint.hex("#1B4F9C", 0.35)).toBe("rgba(27,79,156,0.35)");
@@ -49,7 +49,7 @@ describe("tokens derived from tokens.json", () => {
   it("keeps one surface recipe and one scrolling-row component", () => {
     const hits = (re: RegExp, allow?: RegExp) => files(src).filter((f) => !allow?.test(f)).flatMap((f) => readFileSync(f, "utf8").split("\n").flatMap((l, i) => (re.test(l) ? [`${f.replace(src, "")}:${i + 1}`] : [])));
     expect(hits(/\btonal\b/)).toEqual([]);
-    expect(hits(/backgroundColor: color\.card, borderRadius: radius\.card|borderRadius: radius\.card, backgroundColor: color\.card/, /skeletons\.tsx$/)).toEqual([]);
+    expect(hits(/backgroundColor: color\.card, borderRadius: radius\.card|borderRadius: radius\.card, backgroundColor: color\.card/)).toEqual([]);
     expect(hits(/<ScrollView[^>]*\bhorizontal\b/, /(ui\/h-scroll|ui\/grid-table|ui\/charts|ui\/tournament-stats)\.tsx$/)).toEqual([]);
   });
   it("derives the page rhythm from the space roles", () => {

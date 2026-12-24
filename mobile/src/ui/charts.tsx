@@ -146,12 +146,12 @@ export function OutcomeDonut({ slices, center, caption }: { slices: Slice[]; cen
   );
 }
 
-const COL = 26; // a column's width when the chart scrolls sideways (more than 20 games)
+const COL = 30; // a column's width when the chart scrolls sideways (more than 20 games)
 const GAP = 4, TIP_W = 112;
-const BAR_MAX = 18, LABEL = 16, GRID = [0.5, 1]; // the slimmest-looking bar, the room above the plot for the value over the tallest bar, and where the faint rails sit (share of the axis)
+const BAR_MAX = 34, LABEL = 16, GRID = [0.5, 1]; // the widest a bar gets, the room above the plot for the value over the tallest bar, and where the faint rails sit (share of the axis)
 
 /**
- * Bar chart of a player's last games against a line (the site's `ChartBars`): slim rounded columns with the value above each, faint rails, the line a solid amber rule with its number on a pill; no left y-axis ticks (web dropped them —
+ * Bar chart of a player's last games against a line (the site's `ChartBars`): rounded columns with the value above each, faint rails, the line a solid amber rule with its number on a pill; no left y-axis ticks (web dropped them —
  * they stole width and sat on the oldest bar). The line carries its own value; each bar its number; each column its
  * date and opponent. Bars grow from the floor on the UI thread; DNP is a hatched stub. Drag to scrub; >20 games scroll.
  */
@@ -240,7 +240,7 @@ export function ChartBars({ entries, line, side, height = 176, onSelect }: { ent
   );
 }
 
-/** One bar: a slim flat column (rounded top) that grows from the floor (staggered) with its value above it; dims while a finger is on another bar. */
+/** One bar: a flat column (rounded top) that grows from the floor (staggered) with its value above it; dims while a finger is on another bar. */
 function Bar({ i, pct, tone, value, active }: { i: number; pct: number; tone: "hit" | "miss" | "push"; value: number; active: SharedValue<number> }) {
   const g = useSharedValue(0);
   const calm = useReducedMotion();
@@ -284,13 +284,13 @@ const styles = StyleSheet.create({
   plotArea: { position: "absolute", left: 0, right: 0, top: LABEL, bottom: 0 },
   grid: { position: "absolute", left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: tint.white(0.08) },
   line: { position: "absolute", left: 0, right: 0, height: 0, zIndex: 2, justifyContent: "center" },
-  rule: { position: "absolute", left: 0, right: 0, height: 1.5, top: -0.75, backgroundColor: tint.hex(color.amber, 0.85) },
-  linePill: { position: "absolute", right: 0, top: -9, height: 18, minWidth: 28, paddingHorizontal: 6, borderRadius: 9, backgroundColor: color.amber, alignItems: "center", justifyContent: "center" },
+  rule: { position: "absolute", left: 0, right: 0, height: 1.5, top: -0.75, backgroundColor: tint.hex(color.foreground, 0.8) },
+  linePill: { position: "absolute", right: 0, top: -9, height: 18, minWidth: 28, paddingHorizontal: space.tight, borderRadius: 9, backgroundColor: color.foreground, alignItems: "center", justifyContent: "center" },
   linePillText: { fontSize: fs.caption, lineHeight: 13, ...w.dataStrong, color: color.background, fontVariant: ["tabular-nums"] },
   bars: { ...StyleSheet.absoluteFill, flexDirection: "row", alignItems: "flex-end", gap: GAP },
   center: { ...StyleSheet.absoluteFill, alignItems: "center", justifyContent: "center" },
   centerText: { fontSize: fs.body, lineHeight: 18, ...w.data, color: color.foreground, fontVariant: ["tabular-nums"], textAlign: "center" },
-  tip: { position: "absolute", top: -4, left: 0, width: TIP_W, alignItems: "center", backgroundColor: tint.hex(color.popover, 0.96), borderRadius: 10, paddingVertical: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: tint.white(0.18), zIndex: 5 },
+  tip: { position: "absolute", top: -4, left: 0, width: TIP_W, alignItems: "center", backgroundColor: tint.hex(color.popover, 0.96), borderRadius: 10, paddingVertical: space.hair, borderWidth: StyleSheet.hairlineWidth, borderColor: tint.white(0.18), zIndex: 5 },
   curV: { position: "absolute", top: 0, bottom: 0, left: -1, width: 2, zIndex: 3 },
   curH: { position: "absolute", left: 0, right: 0, top: -1, height: 2, zIndex: 3 },
   curHTag: { position: "absolute", right: 0, bottom: 3, backgroundColor: tint.hex(color.popover, 0.96), borderRadius: 6, paddingHorizontal: 5, paddingVertical: 1 },
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   barFill: { ...StyleSheet.absoluteFill, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: 1, borderBottomRightRadius: 1 },
   barLabel: { position: "absolute", bottom: "100%", left: -8, right: -8, paddingBottom: 2, alignItems: "center" },
   barText: { fontSize: fs.caption, lineHeight: 13, textAlign: "center", ...w.dataStrong, fontVariant: ["tabular-nums"] },
-  xRow: { flexDirection: "row", gap: 4, paddingTop: 6 },
+  xRow: { flexDirection: "row", gap: space.hair, paddingTop: space.tight },
   x: { alignItems: "center" },
   xText: { width: 40, textAlign: "center", fontSize: fs.caption, lineHeight: 13, ...w.label, color: color["muted-foreground"] },
 });

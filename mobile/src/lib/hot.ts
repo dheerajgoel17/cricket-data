@@ -13,7 +13,7 @@ const SHARDS_AT_ONCE = 8;
 /** The first scored row is shown at once; after that, rows already scored are shown at most this often while the rest are still coming. */
 const PUBLISH_MS = Platform.OS === "android" ? 1000 : 600;
 
-export type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; underAt?: { line: number; price: number }; underOnly?: boolean; live?: boolean; opened?: number };
+export type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; underAt?: { line: number; price: number }; underOnly?: boolean; live?: boolean; opened?: number; moved?: { from: number; to: number; at: string; n: number } };
 export interface Row {
   subLines?: { at: string; line: number; over?: number | null; under?: number | null; score?: string | null; outcome: string; state: string }[];
   comp: string; day: number; idx: number; pid: string; inn: number; name: string; bookName: string; settled?: number | null; stored?: number | null; voided?: boolean; team: string; opp: string; stat: string;

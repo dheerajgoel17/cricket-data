@@ -12,7 +12,7 @@ const TOKEN = "tok-abc-123456";
 const env = { GITHUB_DISPATCH_TOKEN: TOKEN, GITHUB_REPO: "own/repo" };
 const job = (file) => JOBS.find((j) => j.file === file);
 // the four data workflows the older tests are about; the high-frequency feeds have their own slot tests
-const DATA_JOBS = JOBS.filter((j) => !["inplay.yml", "tips-poll.yml", "balls-live.yml", "match-preview.yml", "alerts.yml"].includes(j.file));
+const DATA_JOBS = JOBS.filter((j) => !["inplay.yml", "tips-poll.yml", "balls-live.yml", "match-preview.yml", "alerts.yml", "push.yml"].includes(j.file));
 const FILES = DATA_JOBS.map((j) => j.file);
 
 beforeEach(() => { mock.method(console, "error", () => {}); mock.method(console, "log", () => {}); });
@@ -376,15 +376,16 @@ test("in-play: dispatched when nothing ran this minute, left alone while its las
   assert.equal(gh.posts().length, 2);
 });
 
-test("the default Worker schedules the nine product jobs, but never compares score feed speed", async () => {
+test("the default Worker schedules the ten product jobs, but never compares score feed speed", async () => {
   const gh = fakeGithub(), res = await createScheduler({ fetchImpl: gh.fetchImpl }).tick(env, T);
-  assert.deepEqual(res.counts, { dispatched: 9, skipped: 0, failed: 0 });
+  assert.deepEqual(res.counts, { dispatched: 10, skipped: 0, failed: 0 });
   assert.ok(!gh.calls.some((c) => c.file === "score-log.yml"));
   assert.ok(gh.posts().some((c) => c.file === "inplay.yml"));
   assert.ok(gh.posts().some((c) => c.file === "tips-poll.yml"));
   assert.ok(gh.posts().some((c) => c.file === "balls-live.yml"));
   assert.ok(gh.posts().some((c) => c.file === "match-preview.yml"));
   assert.ok(gh.posts().some((c) => c.file === "alerts.yml"));
+  assert.ok(gh.posts().some((c) => c.file === "push.yml"));
 });
 
 test("score logs are manual-only, and stale scheduler dispatches without inputs skip the runner", () => {

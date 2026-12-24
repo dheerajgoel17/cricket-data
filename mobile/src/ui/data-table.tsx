@@ -9,11 +9,12 @@ import { easeOutCubic } from "@/ui/curves";
 import { Ionicons } from "@expo/vector-icons";
 import { cap, color, font, space, type, t, surface, tint, fs, radius, d, dStrong, w, icon, duration, state } from "@/ui/tokens";
 
-/** Stats tables / game logs boxed in the page margin with a hairline on all four sides (mirrors web `TABLE_BLEED`). */
+/** Stats tables / game logs on a card in the page margin: no outline and no row rules, the columns already line up (as the scorecard). */
 export const TABLE_BLEED = {
-  borderWidth: StyleSheet.hairlineWidth,
-  borderColor: color.hairline,
+  ...surface.card,
   paddingHorizontal: space.snug,
+  paddingVertical: space.hair,
+  overflow: "hidden",
 } as const;
 
 /** A header cell. Sortable ones are a press target with a small arrow that fades in and turns (0° = high-to-low) on the UI thread; the others are plain text. */
@@ -39,7 +40,7 @@ function Head({ label, first, flex, dir, onPress }: { label: string; first: bool
 }
 
 /**
- * A table that fits the width it is given: a header row of small caps, hairlines between rows, the first column left and the numbers right (tabular figures). `flex` weighs the columns (the first one wide by default). `bleed` boxes it (`TABLE_BLEED`).
+ * A table that fits the width it is given: a header row of small caps, hairlines between rows, the first column left and the numbers right (tabular figures). `flex` weighs the columns (the first one wide by default). `bleed` puts it on a card without row rules (`TABLE_BLEED`).
  * `sortValues` (one value per row and column, same shape as `rows`) turns on sortable headers: tap cycles high-to-low, low-to-high, off (`table-sort.ts`); with none chosen the rows keep the order they come in, so in-play lines stay first. `highlight` is an index into `rows` and follows its row. `onRowPress` makes rows press targets.
  */
 export function DataTable({ columns, rows, flex, highlight, bleed, sortValues, onRowPress }: { columns: string[]; rows: ReactNode[][]; flex?: number[]; highlight?: number; bleed?: boolean; sortValues?: SortValue[][]; onRowPress?: (row: number) => void }) {
@@ -62,7 +63,7 @@ export function DataTable({ columns, rows, flex, highlight, bleed, sortValues, o
             {typeof cell === "string" || typeof cell === "number" ? <Text style={[styles.cell, i === 0 && styles.first]} numberOfLines={i === 0 ? 2 : 1}>{cell}</Text> : cell}
           </View>
         ));
-        const box = [styles.row, n > 0 && styles.sep, ri === highlight && styles.on];
+        const box = [styles.row, !bleed && n > 0 && styles.sep, ri === highlight && styles.on];
         return onRowPress
           ? <Press key={ri} scale={1} onPress={() => onRowPress(ri)} accessibilityRole="button" style={({ pressed }) => [box, pressed && state.pressed]}>{body}</Press>
           : <View key={ri} style={box}>{body}</View>;
@@ -128,7 +129,7 @@ const styles = StyleSheet.create({
   noteRow: { flexDirection: "row", gap: space.snug },
   noteDot: { width: 4, height: 4, borderRadius: 2, marginTop: 7, backgroundColor: tint.white(0.4) },
   noteText: { ...type.footnote, flex: 1, lineHeight: 17, color: color["muted-foreground"] },
-  metric: { width: "33.33%", gap: 4, paddingRight: space.tight },
+  metric: { width: "33.33%", gap: space.hair, paddingRight: space.tight },
   metricSub: { ...type.footnote, color: color["muted-foreground"] },
   metricKey: { ...type.footnote, color: color["muted-foreground"], ...cap },
   metricValue: { minHeight: 24, justifyContent: "center" },

@@ -3,13 +3,19 @@ import { StyleSheet, View, type LayoutChangeEvent, type StyleProp, type ViewStyl
 import { LinearGradient } from "expo-linear-gradient";
 import { entityAccent } from "@cricket/engine/entity-accents.js";
 import { color, tint } from "@/ui/tokens";
+import { pageTint, PageTintContext } from "@/ui/page-tint";
 
 /**
  * Elevated page canvas only. Scrollable entity pages bind tint with `EntityHeroWash` inside the scroll hero
  * (industry pattern) — do not pin a screen-level wash that fights scroll.
  */
-export function PageAtmosphere({ children, style }: { children?: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[styles.root, style]}>{children}</View>;
+export function PageAtmosphere({ children, style, accent }: { children?: ReactNode; style?: StyleProp<ViewStyle>; /** A side's colour: the whole page takes it (`page-tint.ts`). */ accent?: string | null }) {
+  const theme = useMemo(() => pageTint(accent), [accent]);
+  return (
+    <PageTintContext.Provider value={theme}>
+      <View style={[styles.root, theme && { backgroundColor: theme.canvas }, style]}>{children}</View>
+    </PageTintContext.Provider>
+  );
 }
 
 /**

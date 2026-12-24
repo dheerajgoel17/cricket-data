@@ -48,7 +48,7 @@ export function OddEven({ fx }: { fx: any }) {
   const sides = useMemo(() => (ready && columnsReady ? [[fx.a, fx.a_ix, fx.b_ix], [fx.b, fx.b_ix, fx.a_ix]].map(([name, ix, opp]: any) => ({
     name, blocks: ix >= 0 ? (parityBlocks as any)(store, { fmt: fmtIdx, gender, team: ix, opp, venue, overs, lastN: win }) : null,
   })) : []), [ready, columnsReady, store, fx.a, fx.b, fx.a_ix, fx.b_ix, fmtIdx, gender, venue, overs, win]) as { name: string; blocks: any }[];
-  if (!ready || !columnsReady) return <Working label="Loading…" shape="rows" />;
+  if (!ready || !columnsReady) return <Working label="Loading…" />;
   if (!cuts.length) return <EmptyState title="Not offered for this format" body="Odd / Even is read at 5-over steps in T20, T10 and ODI matches." />;
   const vsName = (i: number) => abbr(store.teamName(i, true));
   const ground = shortVenue(fx.venue);
@@ -65,7 +65,7 @@ export function OddEven({ fx }: { fx: any }) {
           <ChoiceRow>{WINDOWS.map((n) => <ChoiceChip key={n} label={`L${n}`} on={draftWin === n} onPress={() => setDraftWin(n)} />)}</ChoiceRow>
         </FilterSection>
       </FilterSheet>
-      {empty ? <EmptyState title="No history yet" body={`No ${fx.fmt} matches with an over-by-over score to read.`} /> : (
+      {empty ? <EmptyState art="chart" title="No history yet" body={`No ${fx.fmt} matches with an over-by-over score to read.`} /> : (
         <View>
           {sides.map((s) => {
             const b = s.blocks, theirs = abbr(s.name === fx.a ? fx.b : fx.a);

@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useRefresh } from "@/ui/refresh";
 import { Button } from "@/ui/button";
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
-import Animated from "react-native-reanimated";
+import Animated, { runOnJS, useAnimatedReaction, useSharedValue } from "react-native-reanimated";
 import { router, useIsFocused, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
@@ -14,7 +15,6 @@ import { propQuoteRows, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { modelSide, propStatLabel } from "@cricket/engine/props-view.js";
 import { DEFAULTS, SORT_LABEL, WIN_LABEL, activeFilters, clearFilter, enoughHistory, narrow, options, order, type Screener, type Sort, type Win } from "@site/lib/screener";
 import { FORMATS } from "@cricket/engine/util.js";
-import { collectGrid } from "@site/lib/grid";
 import { matchShareText } from "@cricket/engine/share-text.js";
 import { shortVenue } from "@site/lib/format";
 import { fixtureHasGround } from "@site/lib/ground";
@@ -32,6 +32,7 @@ import { useScreenNow } from "@/lib/use-screen-now";
 import { makeStabilizer } from "@/lib/stable-rows";
 import { useLater } from "@/lib/use-later";
 import { useStore } from "@/lib/use-store";
+import { useScoreMatch } from "@/lib/use-score-match";
 import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll } from "@/ui/blur-bar";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
 import { CapsuleTabs } from "@/ui/capsule";
@@ -45,7 +46,6 @@ import { OddEven } from "@/ui/odd-even";
 import { Toss } from "@/ui/toss";
 import { FixtureInningsCharts } from "@/ui/innings-charts";
 import { matchIndexForFixture } from "@cricket/engine/innings-charts.js";
-import { GridFilters, TrendList } from "@/ui/grid-table";
 import { useScreenInsets } from "@/ui/insets";
 import { MatchAccordions, ScorecardCard } from "@/ui/live-board";
 import { MatchFancy } from "@/ui/match-fancy";
@@ -56,11 +56,14 @@ import { TeamBadge } from "@/ui/team-badge";
 import { INNINGS_BALLS } from "@site/lib/scorecard-names";
 import { MatchHeader, MatchInfoRow } from "@/ui/match-header";
 import { MarketPanel } from "@/ui/market-panel";
-import { enter, Working } from "@/ui/motion";
-import { MatchHeaderSkeleton } from "@/ui/skeletons";
+import { Appear, enter, Working } from "@/ui/motion";
 import { PageHeader, RoundButton } from "@/ui/page-header";
 import { FilterSection, FilterSheet } from "@/ui/sheet";
 import { PropRow } from "@/ui/prop-row";
+import { GroundPage } from "@/ui/ground-page";
+import { FixtureWinProb } from "@/ui/win-prob";
+import { MatchPreview } from "@/ui/match-preview";
+import { LineMovesStrip } from "@/ui/line-move";
 import { abbr } from "@site/lib/format";
 import { LINE_PHASES, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
 import { partitionPropRows } from "@cricket/engine/inplay-lines.js";
@@ -75,22 +78,28 @@ export default function FixturePage() {
     if (fmParam && id) router.replace(fancyMarketPath(id, { fm: Array.isArray(fmParam) ? fmParam[0] : fmParam, sc: scParam, mw: mwParam, mv: mvParam }) as never);
   }, [fmParam, id, scParam, mwParam, mvParam]);
   const inset = useScreenInsets(false);
+  const refresh = useRefresh(inset.top + 56);
   const now = useScreenNow(60_000);
   // a match page under another one keeps its data but stops re-rendering on every live poll
   const focused = useIsFocused();
   const lines = useQuery({ ...linesQuery, subscribed: focused }), live = useQuery({ ...liveQuery, subscribed: focused });
   // the schedule's row and the live book file while the match is on or to come; a finished match the feed has let go is read from its permanent archive file
   const { fx: f, doc, archived, isLoading: fxLoading } = useFixtureBooks(id);
-  const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: liveMatchFor(live.data, doc, f), noProps: false } : null;
+  const stats = useStore();
+  const scoreMatch = useScoreMatch(f, f ? liveMatchFor(live.data, doc, f) : undefined, stats.data?.store, stats.matchesReady);
+  const item: RailItem | null = f ? { fixture: f, state: fixtureState(f, liveForFixture(live.data, f)?.status, now), live: scoreMatch, noProps: false } : null;
   useLiveHot(item?.live?.status === "live");
   const saved = useSavedInplay(f?.id ?? id);
   const final = item?.state === "final";
   const books = useMemo(() => (f ? fixtureBooks(doc, f) : { props: false, fancy: false }), [doc, f]);
-  const stats = useStore();
   const store: any = stats.data?.store;
   const rz = stats.data?.rz;
   const hasInnings = useMemo(() => !!f && !!store?.M && matchIndexForFixture(store, f) >= 0, [f, store]);
-  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["innings", "Innings"], ["toss", "Toss"], ["oddeven", "Odd / Even"], ["trends", "Custom line"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (final && savedRows(saved, [f.a, f.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : k === "innings" ? hasInnings : true)), [books, doc, f, final, saved, hasInnings]);
+  const known = useMemo(() => {
+    const teams: [string, number][] = f ? [[f.a, f.a_ix], [f.b, f.b_ix]] : [];
+    return teams.filter(([, i]) => i >= 0);
+  }, [f]);
+  const tabs = useMemo(() => ([["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["innings", "Innings"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"]] as [string, string][]).filter(([k]) => (k === "props" ? books.props || (!!f && (final && savedRows(saved, [f.a, f.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!f && f.status !== "Completed") : k === "preview" ? known.length > 0 : k === "innings" ? hasInnings : k === "ground" ? !!store && fixtureHasGround(store, f?.venue) : true)), [books, doc, f, final, saved, hasInnings, known.length, store]);
   const [tabAsked, setTab] = useState<string | undefined>(tabParam);
   useEffect(() => { setTab(tabParam); }, [id, tabParam]);
   const tab = tabs.some(([k]) => k === tabAsked) ? tabAsked! : tabs[0][0];
@@ -128,21 +137,15 @@ export default function FixturePage() {
   const shown = propPhase === "inplay" ? propParts.inplay : propParts.pre;
   const phaseItems = (hasInplayProps ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
 
-  const matchesReady = stats.matchesReady;
-  const [gStat, setGStat] = useState("sixes"), [gLine, setGLine] = useState(0.5), [games, setGames] = useState(10), [hit, setHit] = useState(0.6);
   const fmt = f && FORMATS.includes(f.fmt) ? f.fmt : "T20";
-  const known = useMemo(() => {
-    const teams: [string, number][] = f ? [[f.a, f.a_ix], [f.b, f.b_ix]] : [];
-    return teams.filter(([, i]) => i >= 0);
-  }, [f]);
-  const grids = useQuery({
-    queryKey: ["fx-grids", id, fmt, gStat, games], enabled: !!store && matchesReady && !!f && tab === "trends",
-    queryFn: async () => Promise.all(known.map(async ([name, i]) => ({ name, team: i, g: await collectGrid(store, i, fmt, gStat, games) }))),
-  });
-
   const target = useRef<ComponentRef<typeof View>>(null);
   const [barH, setBarH] = useState(0);
   const { onScroll, y } = useCollapseOnScroll();
+  // the section tabs stay reachable: once the strip has scrolled under the header, a copy of it is pinned there
+  const scroller = useRef<ComponentRef<typeof Animated.ScrollView>>(null);
+  const sectionsTop = useSharedValue(0);
+  const [pinned, setPinned] = useState(false);
+  useAnimatedReaction(() => sectionsTop.value > 0 && y.value >= sectionsTop.value - barH, (on, was) => { if (on !== was) runOnJS(setPinned)(on); }, [barH]);
   const share = () => {
     if (!f) return;
     const url = shareFixtureUrl(SITE_URL, f.id);
@@ -151,13 +154,20 @@ export default function FixturePage() {
   };
   // Header paints first; props / fancy / grid mount as an interruptible transition (same pattern as tab opens).
   const bodyReady = useLater(!!f && !fxLoading);
+  // a match lists a hundred rows and more: mounting them in one go froze the page, so they arrive a screen or two at a time
+  const [rowCap, setRowCap] = useState(16);
+  useEffect(() => {
+    if (!bodyReady || tab !== "props" || rowCap >= ordered.length) return;
+    const id = setTimeout(() => setRowCap((n) => n + 16), 150);
+    return () => clearTimeout(id);
+  }, [bodyReady, tab, rowCap, ordered.length]);
 
   return (
     <PageAtmosphere>
       <BlurTargetView ref={target} style={styles.root}>
-        <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: barH, paddingBottom: inset.bottom + space.section }}>
+        <Animated.ScrollView ref={scroller} refreshControl={refresh} onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: barH, paddingBottom: inset.bottom + space.section }}>
           {fxLoading ? (
-            <MatchHeaderSkeleton />
+            <Working label="Loading match…" fill />
           ) : !f || !item ? (
             <View style={styles.pad}>
               <EmptyState
@@ -188,17 +198,20 @@ export default function FixturePage() {
                   {bodyReady ? <MatchAccordions match={item.live} teams={known} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
                 </Animated.View>
               )}
-              {!bodyReady ? <Working label="Loading…" rows={4} /> : null}
+              {!bodyReady ? <Working label="Loading…" /> : null}
+              {bodyReady && f ? <LineMovesStrip doc={lines.data} fx={f} /> : null}
               {/* Underline section tabs (site PillGroup sub twin). */}
               {bodyReady ? (
-                <View style={styles.sections}><LineTabs label="Sections" items={tabs as [string, string][]} value={tab} onChange={setTab} /></View>
+                <View style={styles.sections} onLayout={(e) => { sectionsTop.value = e.nativeEvent.layout.y; }}><LineTabs label="Sections" items={tabs as [string, string][]} value={tab} onChange={setTab} /></View>
               ) : null}
+              <Appear key={tab}>
               {!bodyReady ? null : tab === "props" ? (
                 <>
                   {ordered.length ? (
                     <View style={filterBar.row}>
                       <View style={filterBar.chips}>
-                        <Segmented label="Line phase" items={phaseItems as [string, string][]} value={propPhase} onChange={(v) => setLinePhase(v as LinePhase)} height={32} />
+                        {/* one phase is not a choice: the switch appears once there are in-play lines */}
+                        {phaseItems.length > 1 ? <Segmented label="Line phase" items={phaseItems} value={propPhase} onChange={(v) => setLinePhase(v as LinePhase)} height={32} /> : null}
                       </View>
                       <FilterButton label={WIN_LABEL[filters.win]} count={active.length} onPress={() => {
                         setDraft({ win: filters.win, sort: filters.sort, team: filters.team });
@@ -224,13 +237,13 @@ export default function FixturePage() {
                     </HScroll>
                   ) : null}
                   {isLoading && !ordered.length ? (
-                    <Working label="Scoring this match's lines…" rows={4} caption />
+                    <Working label="Scoring this match's lines…" caption />
                   ) : error && !here.length ? (
                     <View style={styles.pad}><EmptyState title="Could not score lines" body="Go back and try again." /></View>
                   ) : shown.length ? (
                     <View>
-                      {shown.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} />)}
-                      {scoring ? <Working label="Scoring more lines…" caption /> : null}
+                      {shown.slice(0, rowCap).map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} />)}
+                      {scoring ? <Working label="Scoring more lines…" more caption /> : null}
                     </View>
                   ) : scoring ? (
                     <Working label="Scoring this match's lines…" caption />
@@ -245,16 +258,19 @@ export default function FixturePage() {
                 </>
               ) : tab === "innings" ? (
                 <View style={[styles.pad, { paddingTop: 0 }]}><FixtureInningsCharts key={f.id} fx={f} /></View>
+              ) : tab === "ground" ? (
+                <View style={{ gap: space.stack }}>
+                  {Date.parse(f.start || "") > now ? null : <FixtureWinProb store={store} fx={f} />}
+                  <GroundPage key={f.id} venue={f.venue} fixtureId={f.id} from={f} embedded />
+                </View>
               ) : tab === "toss" ? (
                 <Toss key={f.id} fx={f} doc={doc} />
               ) : tab === "oddeven" ? (
                 <OddEven key={f.id} fx={f} />
-              ) : (
-                <View style={[styles.pad, { paddingTop: 0 }]}>
-                  <GridFilters stat={gStat} line={gLine} games={games} hit={hit} onStat={setGStat} onLine={setGLine} onGames={setGames} onHit={setHit} />
-                  {grids.data ? <TrendList grids={grids.data} line={gLine} minHit={hit} stat={gStat} /> : !matchesReady || grids.isLoading ? <Working label="Reading the players' games…" shape="list" caption /> : <EmptyState compact title="No trends" body="Could not load player games for this match." />}
-                </View>
-              )}
+              ) : tab === "preview" ? (
+                <MatchPreview key={f.id} fx={f} teams={known} fmt={fmt} match={item.live} />
+              ) : null}
+              </Appear>
             </>
           )}
         </Animated.ScrollView>
@@ -267,11 +283,17 @@ export default function FixturePage() {
           setBarH((prev) => Math.max(prev, h));
         }}
       >
-        <ChromeScrim y={y} />
+        <ChromeScrim y={y} target={target} />
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={f ? `${f.a} v ${f.b}` : "Match"} subtitle={f ? seriesName(f) : undefined} right={f ? <RoundButton label="Share" onPress={share}><Ionicons name="share-outline" size={icon.md} color={color.foreground} /></RoundButton> : undefined} />
         </BlurBar>
       </View>
+      {pinned && bodyReady ? (
+        <View style={[styles.pinned, { top: barH }]}>
+          {/* a section picked here starts at its top, not wherever the last one was left */}
+          <LineTabs label="Sections" items={tabs as [string, string][]} value={tab} onChange={(next) => { scroller.current?.scrollTo({ y: sectionsTop.value - barH, animated: false }); setTab(next); }} />
+        </View>
+      ) : null}
       {tab === "props" ? (
         <FilterSheet visible={filtersOpen} onClose={() => setFiltersOpen(false)}
           onClear={() => setDraft({ win: DEFAULTS.win, sort: DEFAULTS.sort, team: DEFAULTS.team })}
@@ -309,6 +331,7 @@ const styles = StyleSheet.create({
   pad: { paddingHorizontal: space.gutter, paddingTop: space.snug },
   bleed: { marginHorizontal: -space.gutter },
   sections: { paddingTop: space.tight },
+  pinned: { position: "absolute", left: 0, right: 0, zIndex: 9, backgroundColor: color.background },
   titleRow: { flexDirection: "row", alignItems: "center", gap: space.tight, paddingTop: space.group, paddingBottom: space.snug },
   title: { ...type.heading, color: color.foreground },
   empty: { ...type.callout, color: color["muted-foreground"] },

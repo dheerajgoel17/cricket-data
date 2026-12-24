@@ -1,0 +1,48 @@
+name: Push notifications
+
+# Every ten minutes (started by the scheduler Worker; GitHub's cron is the fallback): tells the app's registered devices about their saved lines and matches
+# (site/scripts/push-send.mjs, docs/OPERATIONS.md "App notifications"). Off until the repository variable PUSH_ENABLED is 1. The log carries counts only.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Count what would be sent; send and record nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    if: ${{ vars.PUSH_ENABLED == '1' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            site/api
+            site/packages
+            site/scripts
+            value_bets/out
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Send
+        working-directory: site
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          DATA_WRAP_KEY: ${{ secrets.DATA_WRAP_KEY }}
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/push-send.mjs --dry-run; else node scripts/push-send.mjs; fi

@@ -31,7 +31,7 @@ export function StatusLabel({
 }
 
 const FG: Record<StatusTone, string> = {
-  live: color.miss,
+  live: color.destructive,
   inPlay: color.miss,
   miss: color.miss,
   session: color.amber,

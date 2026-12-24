@@ -24,8 +24,8 @@ export function fancyMarketPath(id: string, o: { fm: string; sc?: number | strin
 }
 
 /** The player link: the site's own parameters (`stat`, `line`, `fmt` as the format's number, `scope` for a Test side's innings, `start` for which priced match), plus `team` for the shirt. */
-export const playerPath = (r: { idx: number; stat: string; line: number; fmt: string; inn?: number; team?: string; start?: string }) =>
-  `/player/${r.idx}?stat=${r.stat}&line=${r.line}&fmt=${fmtIndex(r.fmt)}${r.start ? `&start=${encodeURIComponent(r.start)}` : ""}${r.inn ? `&scope=${r.inn}` : ""}${r.team ? `&team=${encodeURIComponent(r.team)}` : ""}`;
+export const playerPath = (r: { idx: number; /** The permanent id. A row scored by the site carries the site's index position, which this app's older player list may give to someone else. */ pid?: string; /** The side the row showed; over is the page's default. */ side?: string; stat: string; line: number; fmt: string; inn?: number; team?: string; start?: string }) =>
+  `/player/${r.idx}?stat=${r.stat}&line=${r.line}&fmt=${fmtIndex(r.fmt)}${r.start ? `&start=${encodeURIComponent(r.start)}` : ""}${r.inn ? `&scope=${r.inn}` : ""}${r.team ? `&team=${encodeURIComponent(r.team)}` : ""}${r.pid ? `&pid=${encodeURIComponent(r.pid)}` : ""}${r.side === "under" ? "&side=under" : ""}`;
 
 let lastPush = { t: 0, to: "" };
 /** Where a push goes, as one string, so two taps can be compared. */

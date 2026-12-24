@@ -4,6 +4,10 @@ import { createMMKV } from "react-native-mmkv";
 
 const mmkv = createMMKV({ id: "fancy-cash" });
 
+// The data files were kept here once (`body1:`, now files: `body-cache.ts`). MMKV maps its whole file into memory and never shrinks on its own: drop them and trim it.
+const old = mmkv.getAllKeys?.().filter((k) => k.startsWith("body1:")) ?? [];
+if (old.length || mmkv.byteSize > 16_000_000) { old.forEach((k) => mmkv.remove(k)); mmkv.trim(); }
+
 export const storage = createStorage({
   get: (k: string) => mmkv.getString(k) ?? null,
   set: (k: string, v: string) => void mmkv.set(k, v),

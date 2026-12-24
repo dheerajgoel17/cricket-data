@@ -32,17 +32,17 @@ describe("player page widgets", () => {
 
 describe("ground page widgets", () => {
   const page = src("ui/ground-page.tsx");
-  it("lists the p10–p90 bands and says when there is no sample", () => {
-    expect(page).toMatch(/\["1st inns p10–p90", pctileBand\(s\.firstPct\)\]/);
-    expect(page).toMatch(/\["2nd inns p10–p90", pctileBand\(s\.secondPct\)\]/);
-    expect(page).toMatch(/p10–p90`, pctileBand\(s\.powerplayPct\)\]/);
+  it("draws the usual range of each innings and says when there is no sample", () => {
+    expect(page).toMatch(/<RangeRow label="1st innings" low=\{s\.firstPct\.p10\} high=\{s\.firstPct\.p90\}/);
+    expect(page).toMatch(/<RangeRow label="2nd innings" low=\{s\.secondPct\.p10\} high=\{s\.secondPct\.p90\}/);
     expect(page).toMatch(/title="No ground stats yet"/);
     expect(page).toMatch(/s\.counted < GROUND_SMALL/);
   });
-  it("draws the phase heat for this match beside the chase win probability", () => {
-    expect(page).toMatch(/<GroundPhaseHeat store=\{store\} ms=\{ms\} fmt=\{fmtName\} fx=\{fx\} \/>/);
+  it("draws this match's runs by phase, with the chase win probability on the match's Ground tab", () => {
+    expect(page).toMatch(/groundPhaseHeat\(store, ms, fmtName, fx\)/);
+    expect(page).toMatch(/<PhaseBars /);
     expect(page).toMatch(/fx=\{from\}/);
-    expect(page).toMatch(/<FixtureWinProb store=\{store\} fx=\{from\} \/>/);
+    expect(src("app/fixture/[id]/index.tsx")).toMatch(/<FixtureWinProb store=\{store\} fx=\{f\} \/>/);
   });
 });
 

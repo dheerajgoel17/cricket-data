@@ -286,6 +286,21 @@ Each alert's `alert_id` is the schedule's fixture id plus market, team, innings 
 4. Check before it posts anything: `curl -H "x-state-key: <STATE_WRITE_TOKEN>" "https://match-state.<account>.workers.dev/"` runs one sync and **previews** the alerts: `alerts.messages` is the text that would be sent, nothing is sent or marked, and it works before the bot exists. `?alerts=post` posts now, `?alerts=off` skips them.
 Without `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` the scheduled run posts nothing and reads no alert file. To stop posting: delete those two secrets (`wrangler secret delete`). Telegram allows about 20 messages a minute to one chat; the cap above stays well under it.
 
+## App notifications
+The app registers with `POST /api/push` (`site/api/push.js`: validated, 20 requests a minute per address, 20,000 devices at most, never returns a stored value, cannot send; a row changes only with the device's own secret). `.github/workflows/push.yml` runs `site/scripts/push-send.mjs` every ten minutes (scheduler Worker, GitHub's cron as the fallback). What is said is `site/packages/engine/push.js`: listed and moved lines from `value_bets/out/book_lines.json` (matches in the next 48 h), results and match starts from the site's `/api/live`. Each fact is told once (`push_sent`), at most 3 messages a device a run and 40 facts a day. A token Firebase reports dead is deleted. Logs carry counts only. Cost: Firebase Cloud Messaging is free; nothing else is added.
+
+Limits worth knowing: a move on a Test / first-class line is not announced (a line per innings), results use the match total (an innings line only when it is the one saved), and a result or match start is missed if the live feed no longer lists the match when the run happens or quiet hours outlast it.
+
+**Set up (once):**
+1. Create a free Firebase project at console.firebase.google.com (Analytics off). Add an Android app with package `cash.fancy.app`, download `google-services.json` to `mobile/google-services.json` (ignored by git), or point the variable `GOOGLE_SERVICES_JSON` at it.
+2. Project settings → Cloud Messaging: the "Firebase Cloud Messaging API (V1)" is enabled. Project settings → Service accounts → Generate new private key. Store the whole JSON as the GitHub secret `FCM_SERVICE_ACCOUNT` (`gh secret set FCM_SERVICE_ACCOUNT < key.json`), then delete the file.
+3. Apply `supabase/migrations/20261224_push_notifications.sql` (back up first).
+4. The site needs `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` where `/api/push` runs (the Cloudflare Worker already has them if tips ingest works; Vercel: set both). Merge and let the Site workflow deploy. `cd scheduler && npx wrangler deploy` if the Site workflow did not.
+5. The workflow uses the variables `SUPABASE_URL`, `SITE_URL` and the secrets `SUPABASE_SERVICE_KEY`, `DATA_WRAP_KEY`. Set the repository variable `PUSH_ENABLED` to `1`. Actions → Push notifications → Run workflow with `dry_run` first.
+6. Build a new APK with a new `version` in `mobile/app.json` (a native module was added), with `google-services.json` in place. Turn notifications on in the app, save a line, and check the row exists.
+
+**To stop all sending:** set `PUSH_ENABLED` to anything else.
+
 ## Match preview articles
 `.github/workflows/match-preview.yml` (hourly at :20; started by the scheduler Worker, so a change to its cron means the same change in `scheduler/slots.js`, then `cd scheduler && npx wrangler deploy`) runs `site/scripts/match-preview.mjs`. Which matches count as major, the checks on the draft and the update rule are in docs/SITE.md "Match preview articles".
 
@@ -401,6 +416,7 @@ In a three-way market, a single price on another selection cannot close an entry
 | `balls-live.yml` | every five minutes |
 | `match-preview.yml` | minute 20 of every hour |
 | `alerts.yml` | minutes 15 and 45 of every hour |
+| `push.yml` | every ten minutes (skipped until `PUSH_ENABLED` is 1) |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
 
 **Live ball log.** `balls-live.yml` reads the newest commentary pages for priced matches in play and appends changed
@@ -458,7 +474,7 @@ Watch the bucket size and egress in Supabase. The workflow keeps the compressed 
 ## App updates (over the air)
 The Android app ships its JavaScript through `expo-updates` (the maintained successor of CodePush, which Microsoft retired in 2025). A change that is only JavaScript or bundled images / data reaches installed apps without a new APK; a native change needs a new build.
 * **Which is which:** `node scripts/ota-check.mjs [base]` prints `OTA-SAFE` or `NEEDS A NEW BUILD` for the current branch. Native = `mobile/package*.json`, `app.json` / `app.config.js`, fonts, app icon and splash, `android/`, `ios/`. Everything in `mobile/src`, the shared engine / tokens / storage and other assets is OTA-safe. The runtime version is the app `version` in `mobile/app.json`: an update is only offered to builds with the same version, so **every native change must bump `version`** (otherwise old builds would receive JavaScript that expects native code they do not have). `ota-check` tells you when.
-* **How the app finds updates:** once per launch, 12 s after start, `src/lib/ota.ts` checks the update server, downloads in the background and applies the new bundle on the next launch (never reloads under the user's finger). Debug builds, the browser and builds made without `EXPO_UPDATES_URL` never check.
+* **How the app finds updates:** 12 s after start, and on coming back to the app (not within 30 minutes of an answer, 1 minute of a failure), `src/lib/ota.ts` checks the update server and downloads in the background. The new bundle applies on the next launch, or when the user taps "Restart to update" in the account sheet (never a reload on its own). Debug builds, the browser and builds made without `EXPO_UPDATES_URL` never check. New APKs are announced by `config/app_release.json` (docs/MOBILE.md "Updates").
 * **Server:** a free EAS account (its free tier) or any static host that serves the Expo Updates protocol. The URL is the repository variable `EXPO_UPDATES_URL` (and in `mobile/.env.local` for a local build); it is never written in a tracked file (`mobile/app.config.js` reads it at build time).
 * **Publish:** Actions → "Mobile OTA update" (needs the secret `EXPO_TOKEN` and the variable `EXPO_UPDATES_URL`), or locally `cd mobile && npx eas-cli update --branch production --message "..."`. The workflow refuses a native change.
 * **First time, step by step (free EAS account):**

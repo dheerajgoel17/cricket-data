@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useRefresh } from "@/ui/refresh";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useLocalSearchParams, useIsFocused } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
@@ -28,6 +29,7 @@ export default function FancyMarketPage() {
   const id = one(params.id) || "";
   const start = { fm: one(params.fm), sc: one(params.sc), mw: one(params.mw), mv: one(params.mv), ml: one(params.ml) };
   const inset = useScreenInsets(false);
+  const refresh = useRefresh();
   const now = useScreenNow(60_000);
   const live = useQuery({ ...liveQuery, subscribed: useIsFocused() });
   const { fx: f, doc, isLoading } = useFixtureBooks(id);
@@ -42,7 +44,7 @@ export default function FancyMarketPage() {
     return (
       <PageAtmosphere style={{ paddingTop: inset.top }}>
         <PageHeader title="Fancy" />
-        {stats.isError ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : <Working label="Loading…" shape="market" />}
+        {stats.isError ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : <Working label="Loading…" fill />}
       </PageAtmosphere>
     );
   }
@@ -51,7 +53,7 @@ export default function FancyMarketPage() {
       <PageAtmosphere style={{ paddingTop: inset.top }}>
         <PageHeader title="Fancy" />
         <View style={styles.pad}>
-          <EmptyState title="Fixture gone" body="That match is no longer in the schedule." />
+          <EmptyState art="match" title="Fixture gone" body="That match is no longer in the schedule." />
         </View>
       </PageAtmosphere>
     );
@@ -60,7 +62,7 @@ export default function FancyMarketPage() {
   return (
     <PageAtmosphere style={{ paddingTop: inset.top }}>
       <PageHeader title={`${f.a} v ${f.b}`} subtitle="Match Fancy" />
-      <ScrollView contentContainerStyle={{ paddingBottom: inset.bottom + 24, paddingHorizontal: space.gutter, gap: space.stack }} showsVerticalScrollIndicator={false}>
+      <ScrollView refreshControl={refresh} contentContainerStyle={{ paddingBottom: inset.bottom + 24, paddingHorizontal: space.gutter, gap: space.stack }} showsVerticalScrollIndicator={false}>
         {item ? <MatchHeader item={item} /> : null}
         <MatchFancy key={f.id} fx={f} teams={known} fmt={fmt} doc={doc} mode="detail" start={start} />
       </ScrollView>

@@ -1,3 +1,5 @@
+import { useStore } from "@/lib/use-store";
+import { useRefresh } from "@/ui/refresh";
 import { LineTrail } from "@/ui/market-panel";
 import { useLinesLive } from "@/lib/use-lines-live";
 import { InPlayBadge } from "@/ui/live-bits";
@@ -26,10 +28,11 @@ import { useLater } from "@/lib/use-later";
 import { useQuery } from "@tanstack/react-query";
 import { profileParts } from "@/lib/profile";
 import { profilesQuery } from "@/lib/queries";
-import { StackBars } from "@/ui/stack-bars";
 import { Accordion } from "@/ui/accordion";
 import { BlurBar, BlurTargetView, ChromeScrim, useCollapseOnScroll, useHeaderSubFx, useHeaderTitleFx } from "@/ui/blur-bar";
 import { BookTable } from "@/ui/book-table";
+import { Unpriced } from "@/ui/unpriced";
+import { RateRows } from "@/ui/insight-cards";
 import { ChartBars, DismissalMix } from "@/ui/charts";
 import { HitRateCurve } from "@/ui/hit-rate-curve";
 import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
@@ -43,8 +46,7 @@ import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { InfoButton } from "@/ui/info-button";
 import { useScreenInsets } from "@/ui/insets";
 import { LineStepper } from "@/ui/line-stepper";
-import { enter } from "@/ui/motion";
-import { PlayerSkeleton } from "@/ui/skeletons";
+import { enter, Working } from "@/ui/motion";
 import { MatchupRates, NextFilters, NextMatchCard } from "@/ui/next-match";
 import { PlayerMatchupSplits } from "@/ui/matchup-splits";
 import { LineTabs } from "@/ui/line-tabs";
@@ -56,8 +58,8 @@ import { pushRecentPlayer } from "@/lib/saved";
 import { AnimatedToolbar } from "@/ui/animated-toolbar";
 import { PropStar, Star, useSaveToggle } from "@/ui/star";
 import { TeamBadge } from "@/ui/team-badge";
-import { EntityHeroWash, PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
-import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStrong, w, state, icon } from "@/ui/tokens";
+import { PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
+import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStrong, w, state, icon, metric, surface } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 import { WindowPills } from "@/ui/window-pills";
 import { PlayerPhaseHeat } from "@/ui/phase-heat";
@@ -77,9 +79,12 @@ const FILTER_GROUPS: { key: keyof Filters; label: string; options?: [string, str
  * O/U hit-rate meters + book lanes; next match; filters; Lines | Game log | Splits | When it hits. Opened from a prop row (`?stat=&line=&fmt=&scope=&start=`).
  */
 export default function PlayerPage() {
-  const params = useLocalSearchParams<{ idx: string; stat?: string; line?: string; fmt?: string; scope?: string; team?: string; start?: string }>();
-  const idx = Number(params.idx);
+  const params = useLocalSearchParams<{ idx: string; stat?: string; line?: string; fmt?: string; scope?: string; team?: string; start?: string; pid?: string; side?: string }>();
+  // the id wins over the position in the link (`playerPath`)
+  const ids = useStore().data?.store?.P?.id as string[] | undefined;
+  const idx = params.pid && ids ? ids.indexOf(params.pid) : Number(params.idx);
   const inset = useScreenInsets(false);
+  const refresh = useRefresh(inset.top + 56);
   const [stat, setStat] = useState(params.stat ?? "");
   const [fmt, setFmt] = useState<number | undefined>(params.fmt !== undefined && params.fmt !== "" ? Number(params.fmt) : undefined);
   const [scope, setScope] = useState<number | undefined>(params.scope ? Number(params.scope) : undefined);
@@ -94,7 +99,7 @@ export default function PlayerPage() {
   const target = useRef<ComponentRef<typeof View>>(null);
   const { collapsed, onScroll, y } = useCollapseOnScroll();
   const [barH, setBarH] = useState(0), [subH, setSubH] = useState(0);
-  const accent = useEntityAccent(s.side || params.team);
+  const accent = useEntityAccent(s.side || params.team); // only a side with a curated colour themes the page: an invented one looked wrong
   const sub = useAnimatedStyle(() => ({ height: subH ? subH * (1 - collapsed.value) : undefined, opacity: 1 - collapsed.value }));
   // the hero: the portrait rides slower than the page and fades as it goes, and swells when the page is pulled down past the top; the name follows more gently
   const portraitFx = useAnimatedStyle(() => ({ opacity: interpolate(y.value, [0, 240], [1, 0.15], "clamp"), transform: [{ translateY: y.value * 0.35 }, { scale: 1 + Math.max(-y.value, 0) / 520 }] }));
@@ -123,34 +128,33 @@ export default function PlayerPage() {
   const chromePad = Math.max(barH, 1);
 
   return (
-    <PageAtmosphere>
+    <PageAtmosphere accent={accent}>
       <BlurTargetView ref={target} style={styles.root}>
-        <Animated.ScrollView onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: chromePad, paddingBottom: inset.bottom + space.section }}>
+        <Animated.ScrollView refreshControl={refresh} onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: chromePad, paddingBottom: inset.bottom + space.section }}>
           {s.storeError ? <View style={styles.pad}><ErrorState title="Could not load history" onRetry={() => s.refetchStore()} /></View> : !s.loadingStore && !s.indexed ? <View style={styles.pad}><EmptyState title="Unknown player" body="This player is not in the stats data." /></View> : (
             <>
               {/* Hero wash scrolls with identity; negative margin pulls tint under clear sticky chrome at rest. */}
-              <EntityHeroWash
-                accent={accent}
+              <View
                 style={{ marginTop: -chromePad, paddingTop: chromePad }}
               >
                 <View style={[styles.hero, styles.pad]}>
+                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={isMultiDay(s.fmt)} width={88} fade /></Animated.View> : null}
                   <Animated.View style={[styles.heroLeft, nameFx]}>
                     <Text style={styles.name} numberOfLines={2}>{s.name}</Text>
                     <View style={styles.teamLine}>
-                      <View style={styles.logoCrop}><TeamBadge name={s.side} size={72} /></View>
+                      <TeamBadge name={s.side} size={20} />
                       <Text style={styles.sub} numberOfLines={1}>{s.side}</Text>
                     </View>
-                    {profile ? <Text style={styles.profile} numberOfLines={2}>{profile}</Text> : null}
+                    {profile ? <Text style={styles.profile} numberOfLines={1}>{profile}</Text> : null}
                   </Animated.View>
-                  {s.pid ? <Animated.View style={portraitFx}><PlayerPortrait pid={s.pid} team={s.side || params.team} test={isMultiDay(s.fmt)} width={112} fade /></Animated.View> : null}
                 </View>
-              </EntityHeroWash>
+              </View>
               {loading ? (
-                <View style={{ paddingTop: space.stack }} accessibilityRole="progressbar" accessibilityLabel="Reading his games…"><PlayerSkeleton /></View>
+                <Working label="Reading his games…" fill caption />
               ) : !res?.ok ? (
                 <View style={styles.pad}><ErrorState title="Could not load games" body={res?.error ? String(res.error) : undefined} onRetry={s.refetchPlan} /></View>
               ) : (
-                <Loaded key={`${s.stat}-${s.fmtVal}-${JSON.stringify(s.plan.filters)}-${s.plan.venue}-${s.book ? 1 : 0}`} s={s} filters={filters} onFilters={patch} onGame={game} sharePick={sharePick} />
+                <Loaded key={`${s.stat}-${s.fmtVal}-${JSON.stringify(s.plan.filters)}-${s.plan.venue}-${s.book ? 1 : 0}`} s={s} filters={filters} onFilters={patch} onGame={game} sharePick={sharePick} openOn={s.stat === params.stat && params.side === "under" ? "under" : undefined} onStat={(k: string) => { setStat(k); setLineQ(undefined); }} />
               )}
             </>
           )}
@@ -158,7 +162,7 @@ export default function PlayerPage() {
       </BlurTargetView>
 
       <View style={styles.bar} onLayout={(e) => setBarH(Math.round(e.nativeEvent.layout.height))}>
-        <ChromeScrim y={y} />
+        <ChromeScrim y={y} target={target} />
         {/* merge = clear at rest; scrim goes solid when hero has scrolled past */}
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={s.name || "Player"} subtitle={s.side || undefined} titleStyle={headerTitleFx} subtitleStyle={headerSubFx} buttons={2} right={s.indexed ? (
@@ -196,11 +200,11 @@ function HitCell({ p }: { p: number | null }) {
   return <Pill text={p == null ? "–" : pc(p)} tone={p == null ? "none" : p >= 0.6 ? "up" : p <= 0.4 ? "down" : "mid"} />;
 }
 
-function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<typeof usePlayerScreen>; filters: Filters; onFilters: (p: Record<string, string>) => void; onGame: (e: any, st: string, label: string, aux?: string) => void; sharePick: MutableRefObject<{ side: "over" | "under"; line: number | null }> }) {
+function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { openOn?: "under"; s: ReturnType<typeof usePlayerScreen>; filters: Filters; onStat: (stat: string) => void; onFilters: (p: Record<string, string>) => void; onGame: (e: any, st: string, label: string, aux?: string) => void; sharePick: MutableRefObject<{ side: "over" | "under"; line: number | null }> }) {
   const res = s.res.data, c = res.chart, entries: any[] = c ? c.entries : [];
   const { book, next, fmt, stat, idx, pid, name } = s;
   const [line, setLine] = useState<number>(c ? c.line : 0.5);
-  const [side, setSide] = useState<"over" | "under">(c ? c.side : "over");
+  const [side, setSide] = useState<"over" | "under">(openOn ?? (c ? c.side : "over"));
   useEffect(() => { sharePick.current = { side, line }; }, [sharePick, side, line]);
   const [win, setWin] = useState<number>(entries.length > 10 ? 10 : 0);
   const [tab, setTab] = useState("lines");
@@ -220,6 +224,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   const active = (res.filters || []).filter(([k]: [string]) => !["Player", "Stat", "Format", "Line", "Side", "Test innings"].includes(k));
   const sideLetter = side === "over" ? "O" : "U";
   const label = res.statLabel as string;
+  const priced = STAT_OPTIONS.filter(([k]) => k !== stat && s.pricedStats.includes(k)) as [string, string][];
   const tabItems: [string, string][] = [
     ["lines", "Lines"],
     ["logs", "Game log"],
@@ -265,7 +270,7 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   if (!entries.length || !cur) {
     return (
       <View style={[styles.pad, styles.profileBody]}>
-        {!book ? <Unpriced label={label} /> : null}
+        {!book ? <Unpriced label={label} priced={priced} onPick={onStat} /> : null}
         {next ? <NextMatchCard next={next} line={line} side={side} book={next.priced ? book : null} statLabel={label} fmt={fmt} standing={standing} out={out} /> : null}
         {next ? <MatchupRates next={next} entries={entries} line={line} side={side} /> : null}
         <EmptyState
@@ -279,23 +284,31 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
 
   return (
     <View style={styles.profileBody}>
-      {next ? (
-        <View style={styles.pad}>
-          <NextMatchCard next={next} line={line} side={side} book={next.priced ? book : null} statLabel={label} fmt={fmt} standing={standing} out={out} />
-        </View>
-      ) : null}
       <Animated.View entering={enter(0)} style={styles.pad}>
-        <View style={styles.metricGrid}>
-          <Metric compact k={`${cur.label} avg`}><View style={styles.countRow}>{arrow(cur.mean == null ? null : cur.mean > line)}{cur.mean == null ? <Text style={styles.metricNum}>–</Text> : <CountUp value={cur.mean} digits={2} style={styles.metricNum} />}</View></Metric>
-          <Metric compact k={book ? "Line" : "Research line"}>{`${sideLetter} ${line}`}</Metric>
-          <Metric compact k="Hit rate"><View style={styles.countRow}>{arrow(cur.p == null ? null : cur.p >= 0.5)}{cur.p == null ? <Text style={styles.metricNum}>–</Text> : <CountUp value={Math.round(cur.p * 100)} suffix="%" style={styles.metricNum} />}</View></Metric>
-          <Metric compact k="Fair price">{cur.p ? <CountUp value={1 / cur.p} digits={2} style={styles.metricNum} /> : "–"}</Metric>
-          <Metric compact text k="Prop">{book ? (quotedLive && inPlay ? <View style={{ gap: 2, alignItems: "flex-start" }}><Text style={styles.metricTextSm}>{label}</Text><InPlayBadge held={inPlay.books!.every((b: any) => !b.live || b.held)} /></View> : label) : <View style={{ gap: 2 }}><Text style={styles.metricTextSm}>{label}</Text><Text style={styles.notListed}>Not listed</Text></View>}</Metric>
+        <View style={styles.headline}>
+          <View style={styles.headlineTop}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.statCap}>{book ? "Line" : "Research line"}</Text>
+              <Text style={styles.headlineLine} numberOfLines={1}>{`${sideLetter} ${line} ${label}`}</Text>
+            </View>
+            {!book ? <Text style={styles.notListed}>Not listed</Text> : quotedLive && inPlay ? <InPlayBadge held={inPlay.books!.every((b: any) => !b.live || b.held)} /> : null}
+          </View>
+          <View style={styles.statRow}>
+            <View style={styles.statCell}>
+              <Text style={styles.statCap}>Hit rate</Text>
+              {cur.p == null ? <Text style={styles.statValue}>–</Text> : <CountUp value={Math.round(cur.p * 100)} suffix="%" style={[styles.statValue, { color: cur.p >= 0.5 ? color.primary : color.miss }]} />}
+            </View>
+            <View style={[styles.statCell, styles.statSep]}>
+              <Text style={styles.statCap} numberOfLines={1}>{cur.label} avg</Text>
+              {cur.mean == null ? <Text style={styles.statValue}>–</Text> : <CountUp value={cur.mean} digits={2} style={styles.statValue} />}
+            </View>
+            <View style={[styles.statCell, styles.statSep]}>
+              <Text style={styles.statCap}>Fair price</Text>
+              {cur.p ? <CountUp value={1 / cur.p} digits={2} style={styles.statValue} /> : <Text style={styles.statValue}>–</Text>}
+            </View>
+          </View>
         </View>
-        {dismissProfile?.n ? <DismissalMix profile={dismissProfile} caption={dismissCaption} /> : null}
       </Animated.View>
-
-      {!book ? <View style={styles.pad}><Unpriced label={label} /></View> : null}
 
       <View style={[styles.pad, { gap: space.snug }]}>
         <ChartBars entries={shown} line={line} side={side} height={188} onSelect={(e, st) => onGame(e, st, `${label} ${side} ${line}`, c.auxLabel)} />
@@ -375,6 +388,13 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
         </View>
       </View>
 
+      {!book ? <View style={styles.pad}><Unpriced label={label} priced={priced} onPick={onStat} /></View> : null}
+      {next ? (
+        <View style={styles.pad}>
+          <NextMatchCard next={next} line={line} side={side} book={next.priced ? book : null} statLabel={label} fmt={fmt} standing={standing} out={out} />
+        </View>
+      ) : null}
+      {dismissProfile?.n ? <View style={styles.pad}><DismissalMix profile={dismissProfile} caption={dismissCaption} /></View> : null}
       {s.store ? <PlayerPhaseHeat store={s.store} playerIdx={idx} fmt={fmt} /> : null}
       {s.store && s.idx >= 0 ? <PlayerMatchupSplits store={s.store} playerIdx={s.idx} fmt={fmt} /> : null}
 
@@ -459,11 +479,8 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
               const title = kind.replace("_", " ");
               return (
                 <Accordion key={kind} title={`Split by ${title}`} badge={rows.length} defaultOpen={kind === "opposition" || kind === "venue_type"}>
-                  <View style={{ paddingBottom: space.snug }}>
-                    <StackBars rows={rows.filter((x) => x.pOver != null).slice(0, 8).map((x) => ({ label: x.label, over: x.pOver }))} />
-                    <DataTable bleed columns={[title, "n", "Med", "Mean", "Over", "Fair"]} flex={[2.1, 0.7, 0.9, 1, 1.5, 1]}
-                      rows={rows.map((x) => [x.label, String(x.n), num(x.median), num(x.mean), <HitCell key="p" p={x.pOver} />, odds(x.fairOver)])}
-                      sortValues={rows.map((x) => [x.label, x.n, x.median, x.mean, x.pOver, x.fairOver])} />
+                  <View style={{ paddingBottom: space.stack }}>
+                    <RateRows rows={rows.map((x) => ({ label: String(x.label), pct: x.pOver == null ? null : x.pOver * 100, sub: `n ${x.n} · avg ${num(x.mean)} · med ${num(x.median)} · fair ${odds(x.fairOver)}` }))} />
                   </View>
                 </Accordion>
               );
@@ -476,25 +493,15 @@ function Loaded({ s, filters, onFilters, onGame, sharePick }: { s: ReturnType<ty
   );
 }
 
-/** Shown when this stat has no listed book line: the chart still uses history so a fair line is readable. */
-function Unpriced({ label }: { label: string }) {
-  return (
-    <View style={styles.unpriced} accessibilityRole="alert">
-      <Ionicons name="information-circle-outline" size={icon.sm} color={color["muted-foreground"]} style={{ marginTop: 1 }} />
-      <Text style={styles.unpricedText}><Text style={{ color: color.foreground, ...w.label }}>No book is offering odds for {label}</Text> on this match. Hit rates and fair prices are from his history, not a listed market.</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   root: { flex: 1 },
   bar: { position: "absolute", top: 0, left: 0, right: 0, zIndex: 10 },
   sub2: { overflow: "hidden" },
   subInner: { gap: space.snug, paddingHorizontal: space.gutter, paddingBottom: space.snug },
   pad: { paddingHorizontal: space.gutter },
-  hero: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between", gap: space.snug, paddingTop: space.snug },
-  heroLeft: { flex: 1, gap: space.tight, alignSelf: "flex-start" },
-  name: { ...type.display, fontSize: fs.display, lineHeight: 32, letterSpacing: -0.42, color: color.foreground },
+  hero: { flexDirection: "row", alignItems: "center", gap: space.stack, paddingTop: space.snug, paddingBottom: space.stack },
+  heroLeft: { flex: 1, gap: space.tight },
+  name: { ...type.display, color: color.foreground },
   profile: { ...d.callout, fontSize: fs.body, color: color.foreground },
   sub: { ...type.callout, color: color["muted-foreground"] },
   strong: { color: color.foreground, ...w.data, fontVariant: ["tabular-nums"] },
@@ -502,10 +509,14 @@ const styles = StyleSheet.create({
   teamLine: { alignItems: "flex-start", gap: 2 },
   logoCrop: { width: 58, height: 58, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   profileBody: { gap: rhythm.between, paddingTop: rhythm.between },
-  metricGrid: { flexDirection: "row", flexWrap: "wrap", rowGap: space.snug + 2 },
-  countRow: { flexDirection: "row", alignItems: "center" },
-  metricNum: { fontSize: fs.metric + 2, lineHeight: 24, letterSpacing: -0.44, ...w.data, color: color.foreground, fontVariant: ["tabular-nums"] },
-  metricTextSm: { ...w.data, fontSize: fs.metric + 2, lineHeight: 24, letterSpacing: -0.44, color: color.foreground },
+  headline: { ...surface.card, padding: space.inset, gap: space.stack },
+  headlineTop: { flexDirection: "row", alignItems: "flex-end", gap: space.snug },
+  headlineLine: { ...type.title, color: color.foreground },
+  statRow: { flexDirection: "row" },
+  statCell: { flex: 1, gap: space.hair },
+  statSep: { paddingLeft: space.snug, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: color.hairline },
+  statCap: { ...type.footnote, color: color["muted-foreground"] },
+  statValue: { ...metric, color: color.foreground },
   notListed: { ...t.captionLabel, color: color["muted-foreground"] },
   controls: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: space.snug },
   mainChip: { height: control, paddingHorizontal: space.snug + 2, borderRadius: radius.chip, backgroundColor: color.secondary, alignItems: "center", justifyContent: "center" },
@@ -519,8 +530,8 @@ const styles = StyleSheet.create({
   laneCap: { ...type.caption, color: color["muted-foreground"], textTransform: "uppercase", letterSpacing: 0.4 },
   laneRate: { ...dStrong.title, color: color.foreground },
   laneFoot: { ...type.footnote, color: color["muted-foreground"] },
-  meterTrack: { height: 6, borderRadius: 999, backgroundColor: color.hairline, overflow: "hidden" },
-  meterFill: { height: "100%", borderRadius: 999 },
+  meterTrack: { height: 6, borderRadius: radius.chip, backgroundColor: color.hairline, overflow: "hidden" },
+  meterFill: { height: "100%", borderRadius: radius.chip },
   meterOver: { backgroundColor: color.primary },
   meterUnder: { backgroundColor: color["text-soft"] },
   bookBand: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
@@ -536,6 +547,4 @@ const styles = StyleSheet.create({
   logOpp: { ...type.body, color: color.foreground },
   valuePill: { minWidth: 56, borderRadius: radius.sm, paddingHorizontal: space.snug, paddingVertical: space.tight, alignItems: "center" },
   valueText: { ...d.callout },
-  unpriced: { flexDirection: "row", gap: space.snug, backgroundColor: color.tile, borderRadius: radius.control, padding: space.snug },
-  unpricedText: { ...type.callout, flex: 1, color: color["muted-foreground"] },
 });

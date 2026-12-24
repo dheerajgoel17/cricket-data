@@ -9,7 +9,7 @@ import { easeOutCubic } from "@/ui/curves";
 import { Text } from "@/ui/text";
 import { cap, color, duration, tint } from "@/ui/tokens";
 
-const H = 120, TOP = 8, BOTTOM = 4;
+const H = 128, TOP = 16, BOTTOM = 4;
 
 export type PlotSeries = { id: string; color: string; points: { t: number; y: number }[] };
 /** A horizontal rail: bare number (line only) or `{ v, label }` for left/right captions. */
@@ -80,7 +80,7 @@ export function LinePlot({ series, rails, at, onAt, label }: { series: PlotSerie
               </Svg>
             </Animated.View>
             {marks.map((r, i) => r.label != null && r.label !== "" ? (
-              <View key={i} pointerEvents="none" style={[styles.railRow, { top: y(r.v) - 7 }]}>
+              <View key={i} pointerEvents="none" style={[styles.railRow, { top: y(r.v) - 15 }]}>
                 <Text style={styles.railCap}>{r.label}</Text>
                 <Text style={styles.railCap}>{r.label}</Text>
               </View>

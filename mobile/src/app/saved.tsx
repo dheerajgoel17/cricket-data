@@ -17,11 +17,12 @@ import { EmptyState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
-import { PageHeader } from "@/ui/page-header";
+import { PageHeader, RoundButton } from "@/ui/page-header";
+import { Ionicons } from "@expo/vector-icons";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { Text } from "@/ui/text";
 import { toast } from "@/ui/toast";
-import { color, d, space, t } from "@/ui/tokens";
+import { color, d, icon, space, t } from "@/ui/tokens";
 import { WalletStack } from "@/ui/wallet-stack";
 import { CARD_HEIGHT, PEEK } from "@/ui/wallet-layout";
 
@@ -44,7 +45,7 @@ export default function Saved() {
 
   const body = !user ? (
     <EmptyState title="Sign in to see your saved lines" body="Lines you star or swipe to save are kept on your account." action={<Button label="Sign in" onPress={openSignIn} />} />
-  ) : !store ? <Working label="Loading…" fill shape="comps" /> : !lines.length ? (
+  ) : !store ? <Working label="Loading…" fill /> : !lines.length ? (
     <EmptyState title="No saved lines yet" body="Swipe a prop row left, or tap its star, to keep the line here." />
   ) : (
     <WalletStack
@@ -77,7 +78,7 @@ export default function Saved() {
   );
   return (
     <PageAtmosphere style={{ paddingTop: inset.top }}>
-      <PageHeader title="Saved lines" />
+      <PageHeader title="Saved lines" right={<RoundButton label="Notification settings" onPress={() => push("/notifications")}><Ionicons name="notifications-outline" size={icon.md} color={color.foreground} /></RoundButton>} />
       <View style={styles.body}>{body}</View>
       {user && store && lines.length ? (
         <ExpandableFab bottom={inset.bottom + space.stack} label="List actions" actions={[

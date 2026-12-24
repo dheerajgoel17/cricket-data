@@ -4,7 +4,19 @@ import { StyleSheet, type TextStyle } from "react-native";
 import tokens from "@cricket/tokens/tokens.json";
 import { remPx } from "@cricket/tokens/rem.js";
 
-export const color = tokens.color;
+/**
+ * The app's own colour direction (owner's pick, 2026-12-24: near-black, one green), laid over the shared tokens; the website keeps the shared values.
+ * A missed line keeps the shared red (`miss`): grey was tried and read as "no data". Live and wickets use `destructive`.
+ */
+export const color = {
+  ...tokens.color,
+  background: "#09090b", sidebar: "#09090b", card: "#141417", muted: "#141417", "sidebar-accent": "#141417", "sidebar-border": "#141417",
+  popover: "#1f1f23", secondary: "#1f1f23", pill: "#1f1f23", border: "#27272a",
+  foreground: "#f4f4f5", "card-foreground": "#f4f4f5", "muted-foreground": "#8b8b94",
+  primary: "#4ade9b", hit: "#4ade9b", ring: "#4ade9b", action: "#4ade9b", "focus-ring": "#4ade9b", "sidebar-primary": "#4ade9b", "sidebar-ring": "#4ade9b",
+  "primary-foreground": "#09090b", "action-foreground": "#09090b",
+  "chrome-solid": "rgba(9, 9, 11, 0.97)",
+};
 
 /**
  * Same pairing as `site/src/index.css`: Satoshi for text and titles (≈ Crex Diatype),
@@ -26,10 +38,10 @@ export const font = {
 
 /** The site's `label-cap`: an 11 pt uppercase label in Barlow Condensed with +4% tracking. */
 export const cap = { fontFamily: font.dataLight, textTransform: "uppercase" as const, fontSize: 11, lineHeight: 13, letterSpacing: 0.44 };
-/** A small tabular number in Barlow Condensed Light. */
-export const num = { fontFamily: font.dataDefault, fontVariant: ["tabular-nums" as const], letterSpacing: -0.15 };
-/** A big figure (20 pt and up) in Condensed Light; tracking ~-2% of size. */
-export const numLg = { fontFamily: font.dataDefault, fontVariant: ["tabular-nums" as const], letterSpacing: -0.4 };
+/** A small tabular number in Barlow Condensed Medium (Light read as faint on the near-black). */
+export const num = { fontFamily: font.dataLight, fontVariant: ["tabular-nums" as const], letterSpacing: -0.15 };
+/** A big figure (20 pt and up) in Condensed Medium; tracking ~-2% of size. */
+export const numLg = { fontFamily: font.dataLight, fontVariant: ["tabular-nums" as const], letterSpacing: -0.4 };
 
 /**
  * Surfaces: the one set of boxes the app uses (web `Card` / flat bleed). `card` is the solid raised group (a fixture block, a stats group, a list box): the card colour, the card radius,
@@ -116,20 +128,23 @@ export const duration = Object.fromEntries(Object.entries(tokens.motion).filter(
 const sp = ({ duration, dampingRatio }: { duration: number; dampingRatio: number }) => ({ duration, dampingRatio });
 export const spring = { settle: sp(tokens.spring.settle), roll: sp(tokens.spring.roll), enter: sp(tokens.spring.enter) } as const;
 
+/** The least line height (× size) that keeps Satoshi's "g" and "j" whole: Text turns Android's font padding off, so the site's 1.1 cuts them. */
+const DESCENDERS = 1.25;
 const lh = (size: number, ratio: string) => Math.round(size * parseFloat(ratio));
 const ls = (size: number, em: string | undefined) => (em ? Math.round(size * parseFloat(em) * 1000) / 1000 : 0);
 
 const body = remPx(T["fs-body"]);
 const metricFs = remPx(T["fs-metric"]), figureFs = remPx(T["fs-figure"]), statFs = remPx(T["fs-stat"]);
 const title = remPx(T["fs-title"]);
-const callout = remPx(T["fs-callout"]);
+// A phone is read at arm's length: callout is a point over the site's 13, and nothing is set under 11 (the site's caption is 10).
+const callout = remPx(T["fs-callout"]) + 1;
 const footnote = remPx(T["fs-footnote"]);
-const caption = remPx(T["fs-caption"]);
+const caption = Math.max(11, remPx(T["fs-caption"]));
 const display = remPx(T["fs-display"]);
 
 export const type = {
   // Matches the site's cricket-stats Satoshi scale (dense lh, slight negative tracking).
-  display: { fontFamily: font.bold, fontSize: display, lineHeight: lh(display, T["fs-display-lh"]), letterSpacing: ls(display, T["fs-display-ls"]) },
+  display: { fontFamily: font.bold, fontSize: display, lineHeight: Math.max(lh(display, T["fs-display-lh"]), Math.ceil(display * DESCENDERS)), letterSpacing: ls(display, T["fs-display-ls"]) },
   title: { fontFamily: font.bold, fontSize: title, lineHeight: lh(title, T["fs-title-lh"]), letterSpacing: ls(title, T["fs-title-ls"]) },
   body: { fontFamily: font.regular, fontSize: body, lineHeight: lh(body, T["fs-body-lh"]), letterSpacing: ls(body, T["fs-body-ls"]) },
   callout: { fontFamily: font.regular, fontSize: callout, lineHeight: lh(callout, T["fs-callout-lh"]), letterSpacing: ls(callout, T["fs-callout-ls"]) },

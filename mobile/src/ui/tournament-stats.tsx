@@ -42,7 +42,7 @@ export function TournamentStats({ eventIdx, season, onSeason }: { eventIdx: numb
   });
   const result = useMemo(() => (ed && rows.data ? tournamentBoards(store, ed, rows.data) : null), [store, ed, rows.data]);
   if (stats.isError && !matchesReady) return <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} />;
-  if (!store || !matchesReady) return <Working label="Loading…" shape="league" />;
+  if (!store || !matchesReady) return <Working label="Loading…" />;
   if (!ed) return <EmptyState title="No matches" body="No matches in the data for this competition." />;
   return (
     <View style={styles.root}>
@@ -83,7 +83,7 @@ function Facts({ s }: { s: any }) {
 function Loading({ done, total }: { done: number; total: number }) {
   return (
     <View style={styles.loading} accessibilityRole="progressbar" accessibilityLabel="Reading player files">
-      <Working label={total ? `Reading player files ${done} / ${total}` : "Reading player files…"} shape="list" />
+      <Working label={total ? `Reading player files ${done} / ${total}` : "Reading player files…"} />
       <View style={styles.track}><View style={[styles.bar, { width: `${total ? (100 * done) / total : 0}%` }]} /></View>
     </View>
   );

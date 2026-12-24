@@ -104,10 +104,10 @@ Same tokens, same jobs; the idiom of the platform decides the feel. Values live 
 | Page sections | swipe | player page: horizontal swipe on the content moves between Lines / Game log / Splits (`workletSwipeTarget`) |
 | Number change | `AnimatedNumber` / `Tick` 450 ms flash | `Tick` roll + 450 ms wash, `CountUp` |
 | Press | `:active` scale | `Press` |
-| Entrance | `motion` fade-up | `Rise` / `enter` (first rows only), `Appear` over skeletons |
+| Entrance | `motion` fade-up | `Rise` / `enter` (first rows only), `Appear` over the loader |
 | Account | header account button | `AppHeader` (`ui/brand`) round button left of Search: signed out opens the sign-in sheet, signed in opens `AccountSheet` (`ui/account-sheet`: email, Saved lines, Sign out) |
 | Live | pulsing dot | `LiveDot` (`ui/live-pulse`; ring schedule in `ui/live-pulse-rings`): two staggered rings spread from the dot and fade, CSS animation on the UI thread, dot alone with reduced motion. Adapted from Solarin Johnson's "Online Pulse" (no licence file; used on the owner's decision, credit comment in the file). Used by `StatusLabel` (fixture card, match header) and the live strip |
-| Loading | skeleton pulse | `Skeleton` opacity pulse; small inline loaders `Spinner` (turning arc: `Button busy`) and `DotsLoader` (dots fading in turn: beside the `Working` caption) in `ui/loader` (maths in `ui/loader-math`), CSS animations on the UI thread, flat colours, still with reduced motion. Adapted from Ritesh's reacticx "Spinner Arc" and "Pulsing Loader" (MIT, credit comment in the file). There is no `ActivityIndicator` in the app and none may be added. A lazy tab's first frame shows its page-shaped skeleton (`lazyTab(Screen, title, shape)`), never a blank page |
+| Loading | skeleton pulse | The graph loader (`Working` → `BrandLoader`) for pages and lists; small inline `Spinner` (`Button busy`) and `DotsLoader` |
 | Reduce motion | `useReducedMotion` | `useReducedMotion` / `ReduceMotion.System` everywhere |
 
 **Decision rule**
@@ -227,10 +227,14 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Dense DataTable | `ui/data-table` (`bleed`, head = `type.footnote` + `cap`) | **Native twin** (flex rows, not HTML table) |
 | Phase heat | `ui/heat-grid` (`HeatGrid`) | Twin of web `HeatGrid` — 2-D token heat via `rateStep` / `tint` |
 | Game log list | `Bleed` + press rows | Twin of web list |
-| Skeletons | `ui/skeletons` + Reanimated | Twin |
+| Page loading | `ui/brand-loader` | Native-exclusive: the graph loader, no skeletons |
 | Segmented control | `Segmented` (JS twin; the thumb is system glass on iOS 26; draggable, spring thumb, idea from Enzo Manuel Mangano's Custom Segmented Control, credit in file) | **Native-exclusive** |
 | Toast | `ToastHost` (`mobile/src/ui/toast.tsx`) + `showToast` (`mobile/src/lib/toast-store.ts`): one transient message above the dock, on the card surface, polite live region | **Native-exclusive** (the site has no twin) |
 | Glass surface | `Glass` / `GlassFill` / `useGlass` (`mobile/src/ui/glass.tsx`): iOS 26 system glass, solid `control-fill` + `control-ring` elsewhere | **Native-exclusive** (the site has no twin) |
+| Frosted chrome | `Frost` / `FrostTarget` / `DockTarget` (`mobile/src/ui/frost.tsx`, `expo-blur`): behind the dock, the live pill and scrolled headers only, never behind rows of data. Solid on Android below 12 and in builds without the module | **Native-exclusive** |
+| Brand loader | `BrandLoader` (`mobile/src/ui/brand-loader.tsx`): four green bars rising in turn, every page, list and pending score | Native-exclusive |
+| Unpriced notice | `Unpriced` (`mobile/src/ui/unpriced.tsx`): no book has this stat; offers the stats that are priced | **Native-exclusive** |
+| Page tint | `PageAtmosphere accent` + `ui/page-tint.ts` (maths imported from `site/src/lib/page-tint.ts`): player and team pages with a curated side colour; no gradient on top | Twin of the site |
 | Line wheel | `LineStepper` `onSet` → `PickerSheet` + `Wheel` (`ui/sheet.tsx`, `ui/wheel.tsx`, `lib/line-options.ts`) | Tap the line to pick any line on a snapping wheel (tick on every row); the sheet is the Filters sheet's head, padding and one full-width action. **Native-exclusive** |
 | Bottom sheet | `Sheet`, `SheetHead`, `FilterSheet`, `PickerSheet` (`ui/sheet.tsx`) | One panel: `card` surface, continuous corners, hairline ring, visible grabber (drag down to close), centred title with round close (`SheetHead`, also the full-screen screener sheet's head). Mechanics adapted from Enzo Manuel Mangano's scrollable and stacked bottom sheets (credited in the file). A sheet opened inside another stacks: the lower one steps back 5% and leaves a 35 pt strip, the upper has no extra scrim. **Native-exclusive** |
 | Live strip | `LiveStrip` (`mobile/src/ui/live-strip.tsx`, model `lib/live-strip.ts`) over `MiniPlayer` (`mobile/src/ui/mini-player.tsx`, maths `mini-player-math.ts`) | Pill above the dock with the first live match and both scores (`+N` for the rest); a tap morphs it into a compact panel listing every match in play (rows open the fixture), a drag down or a tap outside folds it back. One shared progress value, after Enzo Manuel Mangano's Expandable Mini Player. Glass on iOS 26, card surface elsewhere; absent when nothing is in play. **Native-exclusive** |
@@ -238,10 +242,10 @@ Phone bleed: `-mx-gutter border-y border-hairline`. From `lg`: `lg:mx-0`. Consta
 | Back history menu | `BackHistoryHost` (`mobile/src/ui/back-history-menu.tsx`, registry `mobile/src/lib/back-history.ts`) on `RoundButton` `onLongPress`, drawn with `TabPopover` | Hold the round back button on a drill-in page (player, match, team, league, ground): a small panel under it lists the pages behind this one (titles the pages give `PageHeader`; a tab starts the list afresh; at most 8); picking one goes back that many pages in one move. A tap is the ordinary back. Nothing behind it, nothing opens. **Native-exclusive** |
 | Tab bar | Floating `TabBar` (`mobile/src/components/tab-bar.tsx`); its surface is system Liquid Glass on iOS 26 (`ui/glass.tsx`), solid tint elsewhere; a sliding lens (clear glass on iOS 26, primary tint elsewhere) marks the active tab; folding into the icon scales strip and icon with the crossfade (`ui/tab-morph`, idea from Ritesh's Expandable Bottom Tabs) | **Native-exclusive** (web preview uses the same floating bar, solid) |
 | Long lists | FlashList | **Native-exclusive** |
-| Sticky chrome | `BlurBar merge` + `useChromeScrim` (clear → solid elevated; no glass on content chrome) | **Native-exclusive** — universal, not player-only |
+| Sticky chrome | `BlurBar merge` + `useChromeScrim` / `ChromeScrim` (clear at rest; frosted over the content on Android 12+ and iOS, solid page colour elsewhere; fades out below instead of a hairline) | **Native-exclusive** |
 | Page header | `PageHeader` | Native chrome (unfilled; sits on `PageAtmosphere`) |
 | Page header title motion | `useHeaderTitleFx` / `useHeaderSubFx` (`header-title-motion.ts`) | Bar title rises, scales 0.9 → 1 and fades in as the hero name scrolls away (y 40–120); subtitle trails (after arunabhverma/expo-header-animation) |
-| Sticky bar surface | `ChromeScrim` (`ui/blur-bar`; progress in `header-title-motion.ts` `chromeProgress`) | **Native-exclusive**: the bar behind player / team / fixture headers is clear at rest and fully opaque (`color.background`, no blur) after 36 pt of scroll, a bottom hairline fading in on the same progress. Opaque before the title appears (y 40), so content never shows behind the title or the format strip. Height `HEADER_HEIGHT` (`PageHeader`, `AppHeader`, team). Idea after Ritesh's "Animated Header ScrollView" (rnui.dev; source unreadable, licence unknown: code is ours) |
+| Sticky bar surface | `ChromeScrim` (`ui/blur-bar`; progress in `header-title-motion.ts` `chromeProgress`) | **Native-exclusive**: clear at rest, filled after 36 pt of scroll with `Frost` (or the solid page colour), with a short fade below |
 | Page atmosphere | `ui/page-atmosphere` | Elevated canvas on stack pages + `EntityHeroWash` in scroll hero (web `HeroWash` twin) |
 | Accordion | `ui/accordion` (motion maths in `ui/accordion-motion`) | Twin of filters/splits. App motion adapted from William Candillon's Accordion (MIT): springs open (`spring.settle`), eases shut, chevron turns on the UI thread. Player page also collapses "Matchup history" (flush, closed) |
 | Bottom sheet | `ui/sheet` (`Sheet`, `SheetBackdrop`, `Grabber`, `FilterSheet`, `FilterSection`) | **Native-exclusive**: the one sheet shell (filters), drag-down to close via `sheet-rule.ts`; never a hand-built `Modal` |
@@ -303,11 +307,11 @@ A new status = a new tone (or surface) here, with the web + app twins, the `/des
 | Fixture scoreboard shell | `-mx-gutter bg-card border-b` | `scoreShell` + flush accordion / live strip — **twin** |
 | Dense DataTable | `DataTable` (DOM) | Native `DataTable` flex rows — **twin** |
 | Game log | bleed list | bleed list — **twin** |
-| Skeletons | CSS shapes | Reanimated shapes — twin |
+| Loading | CSS skeleton shapes | graph loader | Different by choice |
 | Segmented control | PillGroup / Tabs | **Native-exclusive** JS `Segmented` |
 | Tab bar | IosTabBar / sidebar | Floating `TabBar` |
 | Lists (long) | DOM scroll | **Native-exclusive** FlashList |
-| Sticky chrome | CSS / limited | **Native-exclusive** `BlurBar merge` + `useChromeScrim` |
+| Sticky chrome | `BlurBar merge` + `useChromeScrim` / `ChromeScrim` (clear at rest; frosted over the content on Android 12+ and iOS, solid page colour elsewhere; fades out below instead of a hairline) | **Native-exclusive** |
 | Sheets | Radix Sheet | Native form sheet / RN modal |
 | Entity hero / header | `EntityHero` / `PageTitle` | `PageHeader` on `PageAtmosphere` |
 | Page atmosphere | `HeroWash` | `PageAtmosphere` + `EntityHeroWash` — twin |
@@ -375,7 +379,7 @@ Full `App.tsx` route checklist:
 
 | Screen | App DS pieces |
 | --- | --- |
-| Home | FlashList / snap cards, EmptyState, skeletons, native tabs |
+| Home | FlashList / snap cards, EmptyState, graph loader, native tabs |
 | Props / Fancy tabs | FlashList, EmptyState, prop / fancy row chrome |
 | Leagues | EmptyState, league selector, tournament boards; schedule-only tournament shows its fixtures |
 | Search | EmptyState |
