@@ -1,3 +1,4 @@
+import { DockTarget } from "@/ui/frost";
 import { memo, Profiler, useEffect, useMemo, useState } from "react";
 import { mark, onRender } from "@/lib/perf";
 import Animated from "react-native-reanimated";
@@ -10,14 +11,15 @@ import { useLater } from "@/lib/use-later";
 import { useScreenNow } from "@/lib/use-screen-now";
 import { useRail } from "@/lib/use-rail";
 import { AppHeader } from "@/ui/brand";
+import { LineTape } from "@/ui/line-tape";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { FixtureCard } from "@/ui/fixture-card";
 import { FluidItem, useFluidScroll } from "@/ui/fluid-rail";
 import { LiquidScroll } from "@/ui/liquid-refresh";
-import { HotHome, HotHomeSkeleton } from "@/ui/hot-home";
+import { HotHome, HotHomeLoading } from "@/ui/hot-home";
 import { useScreenInsets } from "@/ui/insets";
 import { keptTab } from "@/ui/lazy-tab";
-import { Appear, CardSkeleton, Rise, SkeletonGroup } from "@/ui/motion";
+import { Appear, Rise, Working } from "@/ui/motion";
 import { PhaseBar } from "@/ui/phase-bar";
 import { color, FIXTURE_CARD_SHARE, space } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
@@ -66,6 +68,9 @@ function Fixtures() {
   return (
     <View style={[styles.root, { paddingTop: inset.top }]}>
       <AppHeader />
+      <LineTape />
+      {/* the dock blurs only what is inside: the ever-moving tape stays outside, or the blur is redone on every frame */}
+      <DockTarget>
       <PhaseBar value={phase} counts={counts} onChange={setAsked} />
       <View style={styles.propsScroll}>
       <LiquidScroll
@@ -79,9 +84,9 @@ function Fixtures() {
         <View style={{ height: bandH }}>
           <Profiler id="rail" onRender={onRender}>
           {!ready ? (
-            error ? <View style={styles.emptyPad}><ErrorState title="Could not load fixtures" onRetry={pull} /></View> : <RailSkeleton width={cardW} />
+            error ? <View style={styles.emptyPad}><ErrorState title="Could not load fixtures" onRetry={pull} /></View> : <Working label="Loading fixtures…" />
           ) : shown.length === 0 ? (
-            <View style={styles.emptyPad}><EmptyState title={EMPTY_PHASE[phase].title} body={EMPTY_PHASE[phase].body} /></View>
+            <View style={styles.emptyPad}><EmptyState art="match" title={EMPTY_PHASE[phase].title} body={EMPTY_PHASE[phase].body} /></View>
           ) : (
             <Animated.FlatList<RailItem>
               key={phase}
@@ -124,9 +129,10 @@ function Fixtures() {
           )}
           </Profiler>
         </View>
-        {ready && propsReady ? <Profiler id="hothome" onRender={onRender}><Appear><HotHome phase={phase} /></Appear></Profiler> : error ? null : <HotHomeSkeleton />}
+        {ready && propsReady ? <Profiler id="hothome" onRender={onRender}><Appear><HotHome phase={phase} /></Appear></Profiler> : error ? null : <HotHomeLoading />}
       </LiquidScroll>
       </View>
+      </DockTarget>
     </View>
   );
 }
@@ -140,19 +146,10 @@ const RailCard = memo(function RailCard({ item, holo }: { item: RailItem; holo: 
 
 export default keptTab(Fixtures);
 
-function RailSkeleton({ width }: { width: number }) {
-  return (
-    <SkeletonGroup style={styles.skeletonRow}>
-      <CardSkeleton width={width} />
-      <CardSkeleton width={width} />
-    </SkeletonGroup>
-  );
-}
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: color.background },
   cell: { flexGrow: 1 },
   propsScroll: { flex: 1 },
   emptyPad: { paddingVertical: space.stack, paddingHorizontal: space.gutter },
-  skeletonRow: { overflow: "hidden", flexDirection: "row", gap: space.snug, paddingTop: space.stack, paddingHorizontal: space.gutter },
 });

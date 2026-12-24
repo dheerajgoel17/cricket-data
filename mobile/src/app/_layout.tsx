@@ -1,5 +1,4 @@
 import { Profiler, useEffect, useState } from "react";
-import { checkForUpdate } from "@/lib/ota";
 import { Platform, View } from "react-native";
 import { DarkTheme, Stack, ThemeProvider, type ErrorBoundaryProps } from "expo-router";
 import { useFonts } from "expo-font";
@@ -17,9 +16,11 @@ import { fixturesQuery, hotRowsQuery, linesQuery, liveQuery, photosQuery, watchA
 import { logError } from "@/lib/error-log";
 import { AnimatedSplash } from "@/ui/animated-splash";
 import { BackHistoryHost } from "@/ui/back-history-menu";
+import { NotificationsHost } from "@/ui/notifications-host";
 import { ErrorState } from "@/ui/empty-state";
 import { SignInSheet } from "@/ui/sign-in-sheet";
 import { ToastProvider } from "@/ui/toast";
+import { UpdateHost } from "@/ui/update";
 import { WebFrame } from "@/ui/web-frame";
 import { LiveHotPoller } from "@/lib/live-polling";
 import { color, font, space } from "@/ui/tokens";
@@ -70,8 +71,7 @@ export default function RootLayout() {
     for (const q of [fixturesQuery, linesQuery, hotRowsQuery, photosQuery]) void client.prefetchQuery(q as never);
     const liveAt = Platform.OS === "android" ? 4_000 : 1200;
     const t = setTimeout(() => { void client.prefetchQuery(liveQuery as never); }, liveAt);
-    const ota = setTimeout(() => { void checkForUpdate(); }, 12_000); // well after the first screen and the first data; never competes with startup
-    return () => { clearTimeout(t); clearTimeout(ota); };
+    return () => clearTimeout(t);
   }, [ready]);
   // the system splash is plain black and is taken down by `AnimatedSplash` as it draws; the app is mounted behind it as soon as its fonts are in, so its data loads while the mark is on screen
   // (one parent for both, so the splash is never remounted, which would restart its drawing)
@@ -94,6 +94,7 @@ export default function RootLayout() {
               <Stack.Screen name="team/[idx]" />
               <Stack.Screen name="competitions" />
               <Stack.Screen name="saved" />
+              <Stack.Screen name="notifications" />
               <Stack.Screen name="league/[id]" />
               <Stack.Screen name="venue/[idx]" />
               <Stack.Screen name="info/[topic]" options={{ presentation: "formSheet", sheetAllowedDetents: [0.5, 0.85], sheetInitialDetentIndex: 0, sheetGrabberVisible: true, sheetCornerRadius: 24 }} />
@@ -101,6 +102,8 @@ export default function RootLayout() {
             </Profiler>
             <BackHistoryHost />
             <SignInSheet />
+            <NotificationsHost />
+            <UpdateHost />
             </ToastProvider>
           </ThemeProvider>
         </AuthProvider>

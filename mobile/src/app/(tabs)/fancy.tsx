@@ -1,3 +1,4 @@
+import { DockTarget } from "@/ui/frost";
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -15,6 +16,7 @@ import { useFancyCards, type FancyCard as Card } from "@/lib/fancy";
 import { fancyMarketPath, fixturePath, push } from "@/lib/nav";
 import { useScreenNow } from "@/lib/use-screen-now";
 import { AppHeader } from "@/ui/brand";
+import { LineTape } from "@/ui/line-tape";
 import { DateStrip } from "@/ui/date-strip";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { OverviewRow } from "@/ui/fancy-row";
@@ -62,6 +64,9 @@ function Fancy() {
   return (
     <View style={[styles.root, { paddingTop: inset.top }]}>
       <AppHeader title="Fancy" />
+      <LineTape />
+      {/* the dock blurs only what is inside: the ever-moving tape stays outside, or the blur is redone on every frame */}
+      <DockTarget>
       <FlashList
         onScroll={onDockScroll}
         scrollEventThrottle={16}
@@ -73,15 +78,16 @@ function Fancy() {
         contentContainerStyle={{ paddingHorizontal: space.gutter, paddingBottom: inset.bottom + 24 }}
         ListEmptyComponent={
           !ready
-            ? (error ? <View style={styles.emptyPad}><ErrorState title="Could not score fancy lines" body="Something went wrong scoring the fancy lines." onRetry={refetch} /></View> : <Working label="Scoring the fancy lines…" shape="fancy" caption />)
+            ? (error ? <View style={styles.emptyPad}><ErrorState title="Could not score fancy lines" body="Something went wrong scoring the fancy lines." onRetry={refetch} /></View> : <Working label="Scoring the fancy lines…" caption />)
             : !scored.length
-              ? <View style={styles.emptyPad}><EmptyState title="No fancy lines yet" body="They open a day or two before a match, once there are past matches to score them on." /></View>
-              : <View style={styles.emptyPad}><EmptyState title={day === "0" ? "No fancy lines today" : "No fancy lines for this day"} body={otherDay ? "Lines are priced on other days — pick another chip above." : "Lines usually land a day or two before the toss."} /></View>
+              ? <View style={styles.emptyPad}><EmptyState art="chart" title="No fancy lines yet" body="They open a day or two before a match, once there are past matches to score them on." /></View>
+              : <View style={styles.emptyPad}><EmptyState art="chart" title={day === "0" ? "No fancy lines today" : "No fancy lines for this day"} body={otherDay ? "Lines are priced on other days — pick another chip above." : "Lines usually land a day or two before the toss."} /></View>
         }
         showsVerticalScrollIndicator={false}
         drawDistance={Platform.OS === "android" ? 280 : 480}
         removeClippedSubviews={Platform.OS === "android"}
       />
+      </DockTarget>
     </View>
   );
 }
@@ -171,4 +177,4 @@ const styles = StyleSheet.create({
   link: { ...t.footnoteLabel, color: color.primary },
 });
 
-export default lazyTab(Fancy, "Fancy", "fancy");
+export default lazyTab(Fancy, "Fancy");

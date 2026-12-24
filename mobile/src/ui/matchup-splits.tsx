@@ -3,10 +3,9 @@ import { StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE } from "@cricket/engine/matchups.js";
 import { heatGridRows, rateStep, type HeatRow } from "@site/lib/heat";
-import { Bleed } from "@/ui/bleed";
 import { Text } from "@/ui/text";
 import { EmptyState } from "@/ui/empty-state";
-import { color, radius, space, tint, cap, t, d } from "@/ui/tokens";
+import { color, radius, space, surface, tint, cap, t, d } from "@/ui/tokens";
 
 const COVERAGE = "Style / hand from player profiles — not ball-tracking.";
 
@@ -33,15 +32,15 @@ function HeatTable({ title, cols, rows, caption }: {
   if (!rows.length) return null;
   return (
     <View style={styles.wrap} accessibilityLabel={title}>
-      <Bleed>
+      <View style={styles.table}>
         <View style={styles.head}>
           <Text style={[styles.headLab, styles.labCol]} />
           {cols.map((c) => (
             <Text key={c} style={[styles.headLab, styles.cellCol]}>{c}</Text>
           ))}
         </View>
-        {rows.map((r, i) => (
-          <View key={r.label} style={[styles.row, i === 0 && styles.rowFirst]}>
+        {rows.map((r) => (
+          <View key={r.label} style={styles.row}>
             <Text style={[styles.label, styles.labCol]} numberOfLines={1}>{r.label}</Text>
             {r.cells.map((cell, j) => {
               const [bg, fg] = cellTone(cell.p);
@@ -55,7 +54,7 @@ function HeatTable({ title, cols, rows, caption }: {
             })}
           </View>
         ))}
-      </Bleed>
+      </View>
       {caption ? <Text style={styles.caption}>{caption}</Text> : null}
     </View>
   );
@@ -145,14 +144,14 @@ const styles = StyleSheet.create({
   sub: { ...t.footnote, color: color["muted-foreground"], paddingHorizontal: space.gutter },
   block: { gap: space.snug },
   wrap: { gap: space.snug },
-  head: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.gutter, paddingVertical: space.tight, gap: space.tight },
+  table: { ...surface.card, marginHorizontal: space.gutter, paddingVertical: space.hair },
+  head: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.snug, paddingVertical: space.tight, gap: space.tight },
   headLab: { ...cap, color: color["muted-foreground"] },
-  row: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.gutter, paddingVertical: space.tight, gap: space.tight, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  rowFirst: { borderTopWidth: StyleSheet.hairlineWidth },
+  row: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.snug, paddingVertical: 2, gap: space.tight },
   labCol: { flex: 1.4, minWidth: 0 },
   cellCol: { flex: 1, minWidth: 0, alignItems: "center" },
   label: { ...t.calloutLabel, color: color.foreground },
-  cell: { minHeight: 40, minWidth: 48, paddingHorizontal: space.tight, borderRadius: radius.sm, alignItems: "center", justifyContent: "center" },
+  cell: { minHeight: 32, alignSelf: "stretch", paddingHorizontal: space.tight, borderRadius: radius.sm, alignItems: "center", justifyContent: "center" },
   cellText: { ...d.caption },
   caption: { ...t.footnote, color: color["muted-foreground"], paddingHorizontal: space.gutter },
 });

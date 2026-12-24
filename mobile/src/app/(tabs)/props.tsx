@@ -1,3 +1,4 @@
+import { DockTarget } from "@/ui/frost";
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -13,6 +14,7 @@ import {
 import { MAX_ROWS } from "@/lib/hot";
 import { useHotView } from "@/lib/use-hot";
 import { AppHeader } from "@/ui/brand";
+import { LineTape } from "@/ui/line-tape";
 import { STATS } from "@cricket/engine/rules.js";
 import { DateStrip } from "@/ui/date-strip";
 import { Chips } from "@/ui/chips";
@@ -100,6 +102,9 @@ function PlayerProps() {
   return (
     <View style={[styles.root, { paddingTop: inset.top }]}>
       <AppHeader title="Player props" info={<InfoButton topic="player-props" />} action={<RoundButton label="Saved lines" onPress={() => push("/saved")}><Ionicons name="star-outline" size={icon.md} color={color.foreground} /></RoundButton>} />
+      <LineTape />
+      {/* the dock blurs only what is inside: the ever-moving tape stays outside, or the blur is redone on every frame */}
+      <DockTarget>
       <FlashList
         onScroll={onDockScroll}
         scrollEventThrottle={16}
@@ -109,7 +114,7 @@ function PlayerProps() {
         renderItem={({ item, index }: { item: any; index: number }) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} linePhase={showPhase ? linePhase : undefined} />}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          isLoading || (scoring && !ordered.length) ? <Working label="Scoring the day's lines…" rows={5} caption />
+          isLoading || (scoring && !ordered.length) ? <Working label="Scoring the day's lines…" caption />
             : error ? <View style={styles.emptyPad}><ErrorState title="Could not score the lines" body="Something went wrong scoring today's lines." onRetry={() => void refetch()} /></View>
             : (
               <View style={styles.emptyPad}>
@@ -120,7 +125,7 @@ function PlayerProps() {
               </View>
             )
         }
-        ListFooterComponent={scoring && shown.length ? <Working label="Scoring more lines…" rows={2} caption /> : null}
+        ListFooterComponent={scoring && shown.length ? <Working label="Scoring more lines…" more caption /> : null}
         contentContainerStyle={{ paddingBottom: inset.bottom + 24 }}
         showsVerticalScrollIndicator={false}
         drawDistance={Platform.OS === "android" ? 280 : 480}
@@ -128,6 +133,7 @@ function PlayerProps() {
         maintainVisibleContentPosition={{ disabled: true }}
         renderScrollComponent={Scroller}
       />
+      </DockTarget>
     </View>
   );
 }
@@ -149,4 +155,4 @@ const styles = StyleSheet.create({
   emptyPad: { paddingVertical: space.stack, paddingHorizontal: space.gutter },
 });
 
-export default lazyTab(PlayerProps, "Player props", "rows");
+export default lazyTab(PlayerProps, "Player props");

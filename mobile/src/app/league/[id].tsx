@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useRefresh } from "@/ui/refresh";
 import { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Text } from "@/ui/text";
@@ -14,7 +15,7 @@ import { DataTable } from "@/ui/data-table";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
 import { ListRow } from "@/ui/list";
-import { Working } from "@/ui/motion";
+import { Appear, Working } from "@/ui/motion";
 import { PageHeader } from "@/ui/page-header";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
 import { LineTabs } from "@/ui/line-tabs";
@@ -31,13 +32,14 @@ export default function League() {
   const raw = id ?? "";
   const e = Number(raw);
   const inset = useScreenInsets(false);
+  const refresh = useRefresh();
   const stats = useStore();
   const store: any = stats.data?.store;
   const matchesReady = stats.matchesReady;
   const [tab, setTab] = useState("stats");
   const [season, setSeason] = useState("");
   const known = !!store && Number.isInteger(e) && e >= 0 && e < store.events.length;
-  // the table work mounts after the first frame (header + skeleton paint first), as a transition so touches stay live
+  // the table work mounts after the first frame (header + loader paint first), as a transition so touches stay live
   const bodyReady = useLater(known && matchesReady);
   const data = useMemo(() => (known && matchesReady && bodyReady ? leagueData(store, e) : null), [store, e, known, matchesReady, bodyReady]);
   const fx = useQuery(fixturesQuery);
@@ -48,18 +50,18 @@ export default function League() {
   const upFirst = upFixtures[0] ? new Date(String(upFixtures[0].start).length > 10 ? upFixtures[0].start : `${upFixtures[0].start}T12:00:00Z`) : null;
   const begun = !!upFirst && upFirst.getTime() <= Date.now();
   const name = known ? store.events[e] : upcoming?.name ?? "Competition";
-  const subtitle = data ? `${data.ms.length} matches · ${data.seasons[data.seasons.length - 1]}–${data.seasons[0]}`
+  const subtitle = data ? `${data.ms.length} matches · ${[...new Set([data.seasons[data.seasons.length - 1], data.seasons[0]])].join("–")}`
     : upcoming ? `${upFixtures.length} ${upFixtures.length === 1 ? "fixture" : "fixtures"}${upFirst ? ` · ${begun ? "started" : "starts"} ${dayLabel(upFirst)}` : ""}` : undefined;
 
   return (
     <PageAtmosphere style={{ paddingTop: inset.top }}>
       <PageHeader title={name} subtitle={subtitle} />
       {!store ? (
-        stats.isError ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : <Working label="Loading…" fill shape="league" />
+        stats.isError ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : <Working label="Loading…" fill />
       ) : known ? (
         stats.isError && !matchesReady ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} />
-          : !matchesReady || !bodyReady ? <Working label="Loading matches…" fill shape="league" /> : !data ? <EmptyState title="Unknown competition" body="This competition is not in the stats data." /> : (
-          <ScrollView contentContainerStyle={[styles.body, { paddingBottom: inset.bottom + 24 }]} showsVerticalScrollIndicator={false}>
+          : !matchesReady || !bodyReady ? <Working label="Loading matches…" fill /> : !data ? <EmptyState title="Unknown competition" body="This competition is not in the stats data." /> : (
+          <ScrollView refreshControl={refresh} contentContainerStyle={[styles.body, { paddingBottom: inset.bottom + 24 }]} showsVerticalScrollIndicator={false}>
             <View style={styles.hero}>
               <LeagueBadge name={name} size={56} />
               <View style={{ flex: 1, gap: 2 }}>
@@ -67,6 +69,7 @@ export default function League() {
               </View>
             </View>
             <View style={styles.bleedRow}><LineTabs items={[["stats", "Stats"], ["markets", "Markets"], ["teams", "Teams"], ["results", "Results"]]} value={tab} onChange={setTab} label="Sections" /></View>
+            <Appear key={tab} style={{ gap: rhythm.between }}>
             {tab === "stats" ? <TournamentStats eventIdx={e} season={season} onSeason={setSeason} /> : null}
             {tab === "markets" ? (
               <View style={{ gap: space.snug }}>
@@ -86,16 +89,17 @@ export default function League() {
                 ))}
               </View>
             ) : null}
+            </Appear>
           </ScrollView>
         )
       ) : fx.isError && !fx.data ? (
         <ErrorState title="Could not load the schedule" onRetry={() => void fx.refetch()} />
       ) : !fx.data ? (
-        <Working label="Loading schedule…" fill shape="league" />
+        <Working label="Loading schedule…" fill />
       ) : !upcoming ? (
         <EmptyState title="Unknown competition" body="This competition is not in the stats data or the schedule." />
       ) : (
-        <ScrollView contentContainerStyle={[styles.body, { paddingBottom: inset.bottom + 24 }]} showsVerticalScrollIndicator={false}>
+        <ScrollView refreshControl={refresh} contentContainerStyle={[styles.body, { paddingBottom: inset.bottom + 24 }]} showsVerticalScrollIndicator={false}>
           <View style={styles.hero}>
             <LeagueBadge name={name} size={56} />
             <View style={{ flex: 1, gap: 2 }}>

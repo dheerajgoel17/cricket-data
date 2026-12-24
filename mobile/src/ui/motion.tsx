@@ -1,13 +1,9 @@
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import { StyleSheet, View, useWindowDimensions, type StyleProp, type ViewStyle } from "react-native";
 import { useState } from "react";
 import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition, ReduceMotion, useReducedMotion } from "react-native-reanimated";
 import { color, duration, space, spring } from "@/ui/tokens";
 import { ShimmerText } from "@/ui/shimmer-text";
-import { DotsLoader } from "@/ui/loader";
-import { renderSkeleton, type SkeletonShape } from "@/ui/skeletons";
-
-export { CardSkeleton, RowsSkeleton, Skeleton, SkeletonGroup } from "@/ui/skeletons";
-export type { SkeletonShape } from "@/ui/skeletons";
+import { BrandLoader } from "@/ui/brand-loader";
 
 // Entrances are springs (Reanimated layout animations, run on the UI thread): a card settles into place instead of sliding in on a fixed curve. No overshoot (damping ratio 1 is
 // critical damping; 0.9 lets it breathe a hair) because nothing was flicked; each a little after the one before, capped at the sixth. Built once per index.
@@ -44,31 +40,32 @@ export function Rise({ i = 0, on = true, style, children }: { i?: number; on?: b
   return <Animated.View entering={enter(i)} style={style}>{children}</Animated.View>;
 }
 
-/** Content that fades in where a placeholder stood (a quick opacity change, nothing moves): the list arriving after its skeleton. */
+/** Content that fades in where the loader stood (a quick opacity change, nothing moves): the list arriving after it. */
 export function Appear({ style, children }: { style?: StyleProp<ViewStyle>; children?: React.ReactNode }) {
   return <Animated.View entering={APPEAR} style={style}>{children}</Animated.View>;
 }
 const APPEAR = FadeIn.duration(180).reduceMotion(ReduceMotion.System);
 
 /**
- * What a section shows while it loads: a page-shaped skeleton (never a spinner).
- * `shape` picks the layout (prop rows by default); `label` is for screen readers.
- * `fill` takes the height left on a still-loading page. `caption` also shows the label above the skeleton as a `ShimmerText` (for the long waits that say what is happening: scoring lines, reading player files).
+ * What a page or section shows while it loads: the graph loader (`BrandLoader`), dead centre of the space it stands for and sized to it.
+ * `fill` is a whole page (large, centred in the screen); `more` is a row under content already shown (small, no height of its own); otherwise it is a section.
+ * `label` is for screen readers; `caption` also writes it under the loader (for the long waits that say what is happening: scoring lines, reading player files).
  */
-export function Working({ label, fill, rows = 3, shape = "rows", caption }: { label: string; fill?: boolean; rows?: number; shape?: SkeletonShape; caption?: boolean }) {
-  const n = fill && shape === "rows" ? Math.max(rows, 5) : rows;
+export function Working({ label, fill, more, caption }: { label: string; fill?: boolean; more?: boolean; caption?: boolean }) {
+  const { height } = useWindowDimensions();
   return (
-    <View style={[styles.working, fill && styles.workingFill]} accessibilityRole="progressbar" accessibilityLabel={label} testID={`working-${shape}`}>
-      {caption ? <View style={styles.caption}><ShimmerText>{label}</ShimmerText><DotsLoader dot={4} /></View> : null}
-      {renderSkeleton(shape, n)}
+    <View style={[styles.working, more ? styles.workingMore : fill ? [styles.workingFill, { minHeight: Math.round(height * 0.55) }] : styles.workingSection]} accessibilityRole="progressbar" accessibilityLabel={label} testID="working">
+      <BrandLoader size={more ? 24 : fill ? 56 : 40} />
+      {caption ? <ShimmerText>{label}</ShimmerText> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  working: { alignSelf: "stretch", paddingVertical: space.stack },
-  caption: { paddingHorizontal: space.gutter, paddingBottom: space.snug, flexDirection: "row", alignItems: "center", gap: space.tight },
-  workingFill: { flex: 1, minHeight: 280 },
+  working: { alignSelf: "stretch", alignItems: "center", justifyContent: "center", gap: space.stack, paddingHorizontal: space.gutter },
+  workingFill: { flex: 1 },
+  workingSection: { minHeight: 240 },
+  workingMore: { paddingVertical: space.group },
 });
 
 // built on first use (the layout presets are not in the test double of Reanimated)

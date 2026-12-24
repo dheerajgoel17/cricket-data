@@ -3,6 +3,7 @@ import { Pressable, type PressableStateCallbackType, type StyleProp, type ViewSt
 import Animated, { useReducedMotion } from "react-native-reanimated";
 import { PRESS, RIPPLE } from "@/ui/platform";
 
+const ROW_DELAY = 90;
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 // Press feedback is a two-state change, so it is a CSS transition (Reanimated 4): the scale is eased on the UI thread with no shared value, no worklet and no per-frame JavaScript.
@@ -31,6 +32,8 @@ export function Press({ scale = PRESS.scale, style, onPressIn, onPressOut, child
   return (
     <Box
       pressRetentionOffset={16}
+      // a row waits a moment before it lights up, so a swipe that starts on it is read as a scroll, not a press
+      unstable_pressDelay={scale === 1 ? ROW_DELAY : 0}
       android_ripple={scale === 1 ? RIPPLE : undefined}
       {...rest}
       onPressIn={(e) => { setPressed(true); onPressIn?.(e); }}

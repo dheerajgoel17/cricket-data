@@ -14,7 +14,7 @@ import { lineSeries, oddsViews, type Series, type Tone } from "@/lib/market";
 import { heldAt } from "@cricket/engine/smooth-line.js";
 import { fmtOdds, offeredNow, sessionShown, withNow } from "@cricket/engine/market-series.js";
 import { LinePlot } from "@/ui/line-plot";
-import { cap, color, d, dStrong, figure, fs, metric, radius, space, tint } from "@/ui/tokens";
+import { cap, color, d, dStrong, figure, fs, metric, radius, space, surface, tint } from "@/ui/tokens";
 
 const TONE: Record<Tone, string> = { back: color.primary, lay: color.miss, low: color.primary, high: color.amber };
 const clock = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
@@ -29,6 +29,8 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
   const mean = all.reduce((s, p) => s + p.y, 0) / all.length;
   const fmt = (v: number) => v.toFixed(decimals);
   const shown = (s: Series) => (at == null ? s.points.at(-1)!.y : heldAt(s.points, at));
+  // how far it has travelled from the first figure to the one being read
+  const since = (s: Series) => { const from = s.points[0].y, by = shown(s) - from; return Math.abs(by) < 10 ** -decimals / 2 ? `opened ${fmt(from)}` : `${by > 0 ? "▲" : "▼"} ${fmt(Math.abs(by))} from ${fmt(from)}`; };
   const summary = series.map((s) => `${s.label} ${fmt(s.points[0].y)} to ${fmt(s.points.at(-1)!.y)}`).join(", ");
   const rails = lo === hi
     ? [{ v: lo, label: fmt(lo) }]
@@ -40,14 +42,20 @@ function MoveChart({ series, decimals = 2, title, label, controls }: { series: S
         <Text style={styles.cap} numberOfLines={1}>{title}</Text>
         <Text style={styles.time}>{at == null ? `Now · ${clock(t1)}` : clock(at)}</Text>
       </View>
-      {series.length === 1 ? <Text style={[styles.big, { color: TONE[series[0].tone] }]}>{fmt(shown(series[0]))}</Text> : null}
+      {series.length === 1 ? (
+        <View style={styles.bigRow}>
+          <Text style={[styles.big, { color: TONE[series[0].tone] }]}>{fmt(shown(series[0]))}</Text>
+          <Text style={styles.since}>{since(series[0])}</Text>
+        </View>
+      ) : null}
       <View style={styles.plot}><LinePlot series={plot} rails={rails} at={at} onAt={setAt} label={`${label}: ${summary}`} /></View>
       {series.length > 1 ? (
         <View style={styles.stats}>
-          {series.map((s, i) => (
-            <View key={s.id} style={[styles.stat, i > 0 && styles.statRule]}>
+          {series.map((s) => (
+            <View key={s.id} style={styles.stat}>
               <Text style={styles.cap} numberOfLines={1}>{s.label}</Text>
               <Text style={[styles.metric, { color: TONE[s.tone] }]}>{fmt(shown(s))}</Text>
+              <Text style={styles.since}>{since(s)}</Text>
             </View>
           ))}
         </View>
@@ -209,6 +217,7 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; sco
   return (
     <View style={styles.panel} accessibilityLabel="Match odds and line movement">
       <OddsStrip markets={now} />
+      {graphs || hasCard ? <View style={styles.folds}>
       {graphs ? (
         <Accordion
           flush
@@ -236,6 +245,7 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; sco
           {scorecard}
         </Accordion>
       ) : null}
+      </View> : null}
     </View>
   );
 }
@@ -243,11 +253,12 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; sco
 const TILE_MIN = Platform.select({ ios: 52, android: 48, default: 48 })!;
 
 const styles = StyleSheet.create({
-  panel: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  panel: { gap: space.snug, paddingVertical: space.snug },
+  folds: { ...surface.card, marginHorizontal: space.gutter, overflow: "hidden" },
   graphRule: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
-  board: { flexDirection: "row", alignItems: "stretch", gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.tight },
-  market: { width: 118, gap: space.tight },
-  marketWide: { width: 132 },
+  board: { flexGrow: 1, flexDirection: "row", alignItems: "stretch", gap: space.snug, paddingHorizontal: space.gutter, paddingVertical: space.tight },
+  market: { flexGrow: 1, minWidth: 118, gap: space.tight },
+  marketWide: { minWidth: 132 },
   marketLabel: { ...cap, color: color["muted-foreground"], textAlign: "center" },
   pair: { flexDirection: "row", gap: space.hair },
   price: {
@@ -277,10 +288,11 @@ const styles = StyleSheet.create({
   head: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", gap: space.snug, paddingHorizontal: space.gutter },
   cap: { ...cap, color: color["muted-foreground"] },
   time: { ...cap, color: color["muted-foreground"] },
-  big: { ...dStrong, fontSize: fs.display, paddingHorizontal: space.gutter },
+  bigRow: { flexDirection: "row", alignItems: "baseline", gap: space.snug, paddingHorizontal: space.gutter },
+  big: { ...dStrong.title, fontSize: fs.display, lineHeight: fs.display + 4 },
+  since: { ...cap, color: color["muted-foreground"] },
   plot: { marginTop: space.snug },
-  stats: { flexDirection: "row", borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingVertical: space.snug },
-  stat: { flex: 1, gap: 2, paddingHorizontal: space.gutter },
-  statRule: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: color.hairline },
+  stats: { flexDirection: "row", gap: space.snug, padding: space.gutter },
+  stat: { flex: 1, gap: space.hair, padding: space.snug, borderRadius: radius.control, backgroundColor: tint.white(0.05) },
   metric: { ...metric, ...d },
 });

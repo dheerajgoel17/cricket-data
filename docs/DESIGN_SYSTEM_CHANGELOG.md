@@ -3,6 +3,71 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-24 — app: list rows that open nothing wrap their sub line to two
+
+- `ListRow` without `onPress` (settings switches) no longer cuts its description. No new variant.
+
+## 2026-12-24 — app: swipe to save no longer takes a scrolling touch
+
+- A row claims the touch only after 36 pt of leftward drag, never for a rightward one.
+
+## 2026-12-24 — app: match page tabs stay put; solid header on Android
+
+- The match page's section tabs pin under the header once scrolled past; picking one starts that section at its top.
+- Android draws no blur at all now (header solid like the tab bar). A full-width row lights up after 90 ms, so a swipe starting on it does not flash it. No new component or variant.
+
+## 2026-12-24 — app: Tips units curve ends on the record figure
+
+- When the record is longer than the curve's tips, the curve starts where the record stood before them, and the line under the figure says how much they added or lost. App only.
+
+## 2026-12-24 — app: red is back for missed lines
+
+- `miss` is the shared red again (bars, mini-charts, pills, negative edges); grey stays for did-not-play.
+
+## 2026-12-24 — app: update prompts and "Check for updates"
+- **Path:** `mobile/src/ui/update.tsx`, `ui/account-sheet.tsx`, `ui/sign-in-sheet.tsx`, `app/_layout.tsx`.
+- An optional new build is offered in the shared `Sheet`; a build below the published minimum is covered by an `EmptyState` with a download button; a downloaded over-the-air update says so in a toast.
+- Both account sheets end with a `ListRow` showing the version and "Check for updates". No new component or variant; app only.
+
+## 2026-12-24 — app: notification settings
+
+- New screen `app/notifications.tsx` and the once-only offer sheet `ui/notifications-host.tsx`, both from existing pieces (`Section`, `ListRow`, `Sheet`, `PickerSheet`, `Wheel`, `EmptyState`, `Button`) and the platform `Switch` in a row's right slot.
+- Entry points: a Notifications button in the account sheet and a bell on Saved lines. App only; no new component or variant.
+
+## 2026-12-24 — app: solid tab bar and live pill on Android
+
+- The dock and the live pill are solid on Android (scroll frames met the 16 ms target only without the blur under them); iOS keeps the blur. No new component or variant.
+
+## 2026-12-24 — app: tables on cards
+
+- The shared boxed table (`TABLE_BLEED`: player, league, umpire, ground, toss, tips) is a card with no outline or row rules.
+- Matchup and phase-runs heat tables are inset cards with shorter cells; the fancy line ladder drops its row rules.
+- App only; no new component or variant.
+
+## 2026-12-24 — app: match page scorecard, movement and Match Fancy
+
+- Scorecard lists are cards with no row rules; not-out batters tinted; runs and wickets one size up; section heads as caps.
+- Movement charts say how far the figure has moved; axis numbers sit above their rails; 'lines moved' chips are neutral with an amber arrow.
+- Fancy rows: the edge sits in a pill, filled only when positive.
+- App only; no new component or variant.
+
+## 2026-12-24 — app: colour direction A
+- **Path:** `mobile/src/ui/tokens.ts`, `app/_layout.tsx`.
+- Fonts unchanged (Satoshi, Barlow Condensed); near-black surfaces, one green, grey misses; red kept for live and wickets; the chart's line is white.
+- The app now differs from the website, which keeps the shared tokens.
+
+## 2026-12-24 — app: the graph loader replaces skeletons
+- **Path:** `mobile/src/ui/brand-loader.tsx`, `motion.tsx` (`Working`), `lazy-tab.tsx`; `skeletons.tsx` and `skeleton-routes.ts` removed.
+- One loader (moving chart bars) for every page, list and pending score. The website keeps its own skeletons.
+
+## 2026-12-24 — app design pass: frost, loaders, states, page tint
+* Frosted dock, live pill and scrolled headers (`expo-blur`), solid fallbacks; edges fade into the page colour. The web stays opaque.
+* `BrandLoader` for spoken waits; skeletons shimmer once per group; team overview uses the card-shaped skeleton.
+* Empty and error states: art and a staggered entrance; `Unpriced` offers the priced stats.
+* Player and team pages take a curated side colour across the whole page (no hero gradient).
+* Player page: chart and prices first; next match, how out and the no-odds notice follow. Splits are one bar per group.
+* Player header: compact identity row, then one card (line as the headline; hit rate, average, fair price). Phase runs is one green by depth; sheets take the page colour; the full scorecard folds with the accordion.
+
 ## Format
 
 ```
@@ -14,6 +79,11 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 ```
 
 ---
+
+### 2026-12-24 — App: web parity pass (line moves, Preview and Ground tabs, team and ground pages, empty states)
+- **Path:** `mobile/src/ui/{line-move,line-tape,match-preview,insight-cards,match-markets,team-overview,empty-state,ground-page,refresh}.tsx`, `site/packages/engine/lines.js` (`moveLabel`, `distinctMoves` moved from the web component).
+- **Change:** the app gains the moved-line mark and tape, the match Preview and Ground tabs, the card-based team and ground pages (`InsightCard`, `SplitBar`, `RangeRow`, `FactRows`, `PhaseBars`, `RateRows`, `RankRows`, `LineBars`), the ghost-art `EmptyState` (`art` prop), native pull-to-refresh on subpages (`useRefresh`) and a short fade when a section's content changes. The match page drops the Custom line tab, as the site has.
+- **Callers:** app Home, Props, Fancy, Tips-adjacent empty states, fixture, team, ground, venue, league, umpire, competitions, player.
 
 ### 2026-12-24 — Phone sponsor strip becomes a pill of the dock
 

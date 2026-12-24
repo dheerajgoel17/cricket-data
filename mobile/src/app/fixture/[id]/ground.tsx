@@ -11,6 +11,6 @@ export default function FixtureGroundPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const inset = useScreenInsets(false);
   const { fx, isLoading } = useFixtureBooks(Array.isArray(id) ? id[0] : id || "");
-  if (isLoading) return <PageAtmosphere style={{ paddingTop: inset.top }}><PageHeader title="Ground" /><Working label="Loading…" shape="ground" /></PageAtmosphere>;
+  if (isLoading) return <PageAtmosphere style={{ paddingTop: inset.top }}><PageHeader title="Ground" /><Working label="Loading…" fill /></PageAtmosphere>;
   return <GroundPage venue={fx?.venue} fixtureId={fx?.id} from={fx} />;
 }

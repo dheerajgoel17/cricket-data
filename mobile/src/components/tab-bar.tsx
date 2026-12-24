@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useTabDock } from "@/components/tab-dock-scroll";
 import { quickActions, requestQuick } from "@/lib/quick-actions";
 import { TABS } from "@/lib/tabs";
+import { FROST_SUPPORTED, Frost, useDockTarget } from "@/ui/frost";
 import { GlassFill, useGlass } from "@/ui/glass";
 import { LiveStrip } from "@/ui/live-strip";
 import { Press } from "@/ui/press";
@@ -25,7 +26,8 @@ type Props = Parameters<NonNullable<ComponentProps<typeof Tabs>["tabBar"]>>[0];
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 const LENS_H = TAB_BAR_HEIGHT - 8;
-const DOCK_FILL = tint.hex(color.card, 0.94);
+// opaque: with no blur behind it, rows showing faintly through read as a smudge
+const DOCK_FILL = color.card;
 
 export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
   const route = state.routes[state.index];
@@ -50,6 +52,9 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
   });
   // Same morph for the iOS 26 glass pill: the glass view takes the shape (radius is fixed, only the box changes), the opacity of the tabs on top is separate so no glass parent fades.
   const glass = useGlass();
+  // Android 12+ (and iOS before 26): the same pill, frosted over the focused screen
+  const under = useDockTarget();
+  const frost = !glass && FROST_SUPPORTED && !!under;
   const glassBox = useAnimatedStyle(() => {
     const shape = reduceMotion ? Number(compact) : progress.get();
     return { left: expandedLeft * (1 - shape), width: expandedWidth + (TAB_BAR_HEIGHT - expandedWidth) * shape };
@@ -120,6 +125,10 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
           <Animated.View style={[styles.glassBox, glassBox]}>
             <GlassFill radius={TAB_BAR_HEIGHT / 2} />
           </Animated.View>
+        ) : frost ? (
+          <Animated.View style={[styles.glassBox, styles.frostBox, glassBox]}>
+            <Frost target={under} wash={0.9} />
+          </Animated.View>
         ) : (
           <Svg width="100%" height={TAB_BAR_HEIGHT}>
             <AnimatedRect animatedProps={surfaceProps} height={TAB_BAR_HEIGHT} rx={TAB_BAR_HEIGHT / 2} fill={DOCK_FILL} />
@@ -175,6 +184,7 @@ export function TabBar({ state, emitter, navigateToTab, insets }: Props) {
 const styles = StyleSheet.create({
   dock: { position: "absolute", zIndex: 10, alignItems: "center" },
   glassBox: { position: "absolute", top: 0, height: TAB_BAR_HEIGHT },
+  frostBox: { borderRadius: TAB_BAR_HEIGHT / 2, overflow: "hidden", borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
   bar: { flexDirection: "row", justifyContent: "center", maxWidth: "100%", transformOrigin: "left center" },
   lens: { position: "absolute", top: 4, left: 0, height: LENS_H, paddingHorizontal: 4 },
   lensFill: { flex: 1, borderRadius: LENS_H / 2, overflow: "hidden" },

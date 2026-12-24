@@ -1,6 +1,8 @@
-import { color, duration } from "@/ui/tokens";
+import { color, duration, space, tint } from "@/ui/tokens";
 import { chromeProgress, titleMotion } from "@/ui/header-title-motion";
-import type { ComponentRef, ReactNode, RefObject } from "react";
+import type { ReactNode } from "react";
+import { usePageTint } from "@/ui/page-tint";
+import { FROST_SUPPORTED, Frost, FrostTarget, type FrostRef } from "@/ui/frost";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Animated, {
   useAnimatedScrollHandler,
@@ -10,9 +12,9 @@ import Animated, {
   type SharedValue,
 } from "react-native-reanimated";
 
-/** Kept so the screens that wrap their scrolling content in it need no change: a plain view. */
-export const BlurTargetView = View;
-export type BlurTarget = RefObject<ComponentRef<typeof View> | null>;
+/** What a header blurs once content is under it: wrap the scrolling content in it (`ui/frost.tsx`). */
+export const BlurTargetView = FrostTarget;
+export type BlurTarget = FrostRef;
 
 const SOLID = color.background; // fully opaque: `chrome-solid` is 97% and let the content show through
 
@@ -40,18 +42,22 @@ export function BlurBar({
 }
 
 /**
- * The sticky bar's surface behind `BlurBar merge`: place it first inside the absolutely positioned bar. Opaque once `y` passes `CHROME_RANGE` (UI thread, one progress value),
- * with a hairline along the bottom fading in on the same progress. No blur on any platform.
+ * The sticky bar's surface behind `BlurBar merge`: place it first inside the absolutely positioned bar. Filled (frosted over `target`, else opaque) once `y` passes `CHROME_RANGE` (UI thread, one progress value),
+ * with a hairline along the bottom fading in on the same progress.
  */
-export function ChromeScrim({ y }: { y: SharedValue<number> }) {
+export function ChromeScrim({ y, target }: { y: SharedValue<number>; /** The content under the bar: the fill is then frosted glass over it instead of solid. */ target?: BlurTarget }) {
   const fill = useAnimatedStyle(() => ({ opacity: chromeProgress(y.value) }));
+  const page = usePageTint();
   return (
     <>
-      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: SOLID }, fill]} />
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, frosted(target) ? null : { backgroundColor: page?.canvas ?? SOLID }, fill]}>
+        {frosted(target) ? <Frost target={target} wash={0.78} tone={page?.canvas} /> : null}
+      </Animated.View>
       <Animated.View pointerEvents="none" style={[styles.line, fill]} />
     </>
   );
 }
+const frosted = (target?: BlurTarget) => FROST_SUPPORTED && !!target;
 const styles = StyleSheet.create({ line: { position: "absolute", left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: color.hairline } });
 
 /** A header title that rises, scales up and fades in as the hero name below scrolls away, so the name is never doubled at the top of a page (player, team). Numbers: `header-title-motion.ts`. */

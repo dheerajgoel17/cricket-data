@@ -8,7 +8,7 @@ import { useHotHome } from "@/lib/use-hot-home";
 import { EmptyState } from "@/ui/empty-state";
 import { OverviewRow } from "@/ui/fancy-row";
 import { MatchChips } from "@/ui/match-chip";
-import { SkeletonGroup, Working } from "@/ui/motion";
+import { Working } from "@/ui/motion";
 import { PropRow } from "@/ui/prop-row";
 import { color, space, type, rhythm } from "@/ui/tokens";
 
@@ -27,7 +27,7 @@ export function HotHome({ phase }: { phase: HomePhase }) {
     <View style={styles.wrap}>
       <View style={styles.pad}><Text style={styles.headTitle}>Props</Text></View>
       {loading && !block ? (
-        <Working label="Scoring today's lines…" rows={4} caption />
+        <Working label="Scoring today's lines…" caption />
       ) : error && !block ? (
         <View style={styles.pad}><EmptyState title="Could not score today's lines" body="Pull to retry." /></View>
       ) : block ? (
@@ -38,7 +38,7 @@ export function HotHome({ phase }: { phase: HomePhase }) {
               ? <PropRow key={item.key} r={item.r} i={i} soFar={soFarOf(item.r)} out={outOf(item.r)} />
               : <OverviewRow key={item.key} separated={i > 0} r={item.r} onOpen={() => push(openFancy(item))} />)}
           </View>
-          {scoring ? <Working label="Scoring more lines…" caption /> : null}
+          {scoring ? <Working label="Scoring more lines…" more caption /> : null}
         </View>
       ) : scoring ? (
         <Working label="Scoring today's lines…" caption />
@@ -49,13 +49,13 @@ export function HotHome({ phase }: { phase: HomePhase }) {
   );
 }
 
-/** The Props section before the schedule is in: title + rows. */
-export function HotHomeSkeleton() {
+/** The Props section before the schedule is in: title + loader. */
+export function HotHomeLoading() {
   return (
-    <SkeletonGroup style={styles.wrap}>
+    <View style={styles.wrap}>
       <View style={styles.pad}><Text style={styles.headTitle}>Props</Text></View>
-      <Working label="Loading today's lines…" rows={4} />
-    </SkeletonGroup>
+      <Working label="Loading today's lines…" />
+    </View>
   );
 }
 

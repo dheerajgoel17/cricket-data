@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useQueryClient } from "@tanstack/react-query";
+import { storeQuery } from "@/lib/data";
 import { isHeld } from "@cricket/engine/hot-rows.js";
 import { StatusLabel } from "@/ui/status-label";
 import { memo } from "react";
@@ -24,6 +26,7 @@ import { PlayerAvatar } from "@/ui/player-avatar";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
 import { TeamBadge } from "@/ui/team-badge";
 import { InPlayBadge } from "@/ui/live-bits";
+import { LineMove } from "@/ui/line-move";
 import type { Standing } from "@/ui/tick";
 import type { LinePhase } from "@site/lib/line-phase";
 import { color, control, figure, font, space, type, t, d, w } from "@/ui/tokens";
@@ -39,17 +42,23 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
   const held = isHeld(r.quotes);
   const showInPlayBadge = inPlay && (linePhase === "inplay" ? held : linePhase !== "pre");
   const under = r.side === "under";
+  const moved = out || inPlay ? undefined : r.quotes.find((q: Quote) => q.moved && q.line === r.line)?.moved;
   const sideLetter = propSideLabel(r.stat, under);
   const price = under ? r.under : r.over;
   const quote = binary ? [r.over > 1 && "Yes " + odds(r.over), r.under > 1 && "No " + odds(r.under)].filter(Boolean).join(" · ") : "";
-  const open = r.idx >= 0 ? () => binary ? push("/player/" + r.idx) : openPlayer(r) : undefined;
+  const open = r.idx >= 0 ? () => binary ? push(`/player/${r.idx}?pid=${encodeURIComponent(r.pid)}`) : openPlayer(r) : undefined;
   const scope = (scopeTag as any)(r.fmt, r.inn) as string;
   const edgeColor = out || r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
   const stamp = !out ? sideStamp(r.side, soFar?.verdict ?? null) : null;
   const { user, openSignIn } = useAuth();
+  const qc = useQueryClient();
   const save = () => {
     if (!user) { openSignIn(); return; }
-    void addSaved(user.id, propKey(r.idx, r.stat, r.line, fmtIndex(r.fmt))).then((ok) => Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error));
+    // saved by position, as the site does, so it is looked up in this app's own list first
+    void qc.ensureQueryData(storeQuery).then(({ store }) => {
+      const at = store.P.id.indexOf(r.pid);
+      return at < 0 ? false : addSaved(user.id, propKey(at, r.stat, r.line, fmtIndex(r.fmt)));
+    }).catch(() => false).then((ok) => Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error));
   };
   const scoreGap = !out && inPlay && (soFar == null || (soFar.v == null && soFar.state !== "void"));
   const fitTag = !out ? nbFitTag(r.expected, r.model_prob) : "";
@@ -60,7 +69,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
         scale={1}
         onPress={open}
         accessibilityRole={open ? "link" : undefined}
-        accessibilityLabel={`${r.name}, ${binary ? label + " " + quote : sideLetter + " " + r.line + " " + label}${!binary && price > 1 ? `, ${odds(price)}` : ""}${fitTag ? `, ${fitTag}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
+        accessibilityLabel={`${r.name}, ${binary ? label + " " + quote : sideLetter + " " + r.line + " " + label}${!binary && price > 1 ? `, ${odds(price)}` : ""}${moved ? `, line moved from ${moved.from}` : ""}${fitTag ? `, ${fitTag}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
         style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       >
         <PlayerAvatar pid={r.pid} team={r.team} test={isMultiDay(r.fmt)} size={control} name={r.name} />
@@ -68,18 +77,20 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
           <View style={styles.titleRow}>
             <Text style={styles.name} numberOfLines={1}>{r.name}</Text>
             {r.team ? <TeamBadge name={r.team} size={18} /> : null}
-            {showInPlayBadge ? <InPlayBadge held={held} /> : null}
           </View>
           {!out ? (
             <View style={styles.priceRow}>
               <Text style={styles.priceLine} numberOfLines={1}>
                 {binary ? <>{label}{scope ? " · " + scope : ""}<Text style={styles.odds}> {quote}</Text></> : <>
-                  <Text style={{ color: under ? color.miss : color.primary }}>{sideLetter}</Text>
+                  <Text style={{ color: under ? color.foreground : color.primary }}>{sideLetter}</Text>
                   {" "}{r.line}{" "}{label}{scope ? " · " + scope : ""}
                   {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
                 </>}
               </Text>
+              {moved ? <LineMove from={moved.from} line={r.line} /> : null}
               {stamp ? <ResultStamp kind={stamp} /> : null}
+              {/* on the line's row, which wraps: beside the name it cut the name short */}
+              {showInPlayBadge ? <InPlayBadge held={held} /> : null}
             </View>
           ) : (
             <Text style={styles.outLine}>{r.line} <Text style={styles.outStat}>{label}</Text></Text>

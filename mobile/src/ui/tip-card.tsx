@@ -202,11 +202,13 @@ export function TipsterPills({ rows, value, onChange }: { rows: TipsterAgg[]; va
 }
 
 /** The units curve with a zero rail on the one line chart (`LinePlot`), twin of the site's `PnlCurve`; needs two settled tips. `at` is the settled tip read (0 = before the first). */
-export function PnlCurve({ series, at, onAt }: { series: number[]; at: number | null; onAt: (i: number | null) => void }) {
-  const end = series[series.length - 1] ?? 0;
-  const plot = useMemo(() => [{ id: "units", color: end >= 0 ? color.primary : color.miss, points: [0, ...series].map((y, t) => ({ t, y })) }], [series, end]);
+export function PnlCurve({ series, from = 0, at, onAt }: { series: number[]; /** The units already made before the first tip drawn. */ from?: number; at: number | null; onAt: (i: number | null) => void }) {
+  const moved = series[series.length - 1] ?? 0;
+  const plot = useMemo(() => [{ id: "units", color: moved >= 0 ? color.primary : color.miss, points: [0, ...series].map((y, t) => ({ t, y: from + y })) }], [series, from, moved]);
   if (series.length < 2) return null;
-  return <LinePlot series={plot} rails={[{ v: 0, label: "0" }]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
+  // zero is drawn only when the curve reaches it; otherwise it would flatten the line against a far rail
+  const zero = plot[0]!.points.some((p) => p.y <= 0) && plot[0]!.points.some((p) => p.y >= 0);
+  return <LinePlot series={plot} rails={zero ? [{ v: 0, label: "0" }] : [{ v: from, label: units(from) }]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, ${units(moved)}`} />;
 }
 
 /** The head of the Tips tab (twin of the site's `TipsHero`): month sub chips, whose record it is, units as the one big figure, the curve, then Settled / W–L / Hit rate. */
@@ -214,16 +216,20 @@ export function TipsHero({ name, sum, series, periods, period, onPeriod }: { nam
   const cells: [string, string][] = [["Settled", String(sum.settled)], ["W–L", `${sum.won}–${sum.lost}`], ["Hit rate", sum.hit != null ? `${Math.round(sum.hit * 100)}%` : "–"]];
   const [at, setAt] = useState<number | null>(null);
   const read = at != null && at <= series.length ? at : null;
-  const figure = read == null ? sum.pnl : read === 0 ? 0 : series[read - 1];
+  // the figure is the whole record but the curve is only its latest tips (the feed sends 100): the curve starts where the record stood before them, so it ends on the figure
+  const moved = series[series.length - 1] ?? 0;
+  const partial = series.length > 1 && sum.settled > series.length;
+  const from = partial ? sum.pnl - moved : 0;
+  const figure = read == null ? sum.pnl : read === 0 ? from : from + series[read - 1]!;
   return (
     <View style={styles.hero} accessibilityLabel={`${name} record`}>
       {periods && periods.length > 0 && onPeriod ? <View style={styles.heroChips}><Chips sub flush items={periods} value={period || "all"} onChange={onPeriod} /></View> : null}
       <View style={styles.heroHead}>
         <Text style={styles.cap} numberOfLines={1}>{name} · units</Text>
         <Text style={[styles.heroUnits, { color: pnlColor(figure) }]} accessibilityRole="header">{units(figure)}</Text>
-        <Text style={styles.when}>{read != null ? `After ${read} of ${series.length} settled` : `Flat stakes${series.length > 1 ? ` · last ${series.length} settled` : ""}`}</Text>
+        <Text style={styles.when}>{read != null ? `After ${read} of ${series.length} settled` : partial ? `Flat stakes · ${units(moved)} over the last ${series.length} settled` : "Flat stakes"}</Text>
       </View>
-      {series.length > 1 ? <View style={styles.heroCurve}><PnlCurve series={series} at={read} onAt={setAt} /></View> : null}
+      {series.length > 1 ? <View style={styles.heroCurve}><PnlCurve series={series} from={from} at={read} onAt={setAt} /></View> : null}
       <View style={styles.cells}>
         {cells.map(([k, v], i) => (
           <View key={k} style={[styles.cell, i > 0 && styles.cellDivider]}>

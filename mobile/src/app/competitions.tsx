@@ -13,7 +13,7 @@ import { competitions } from "@/lib/league";
 import { useScreenInsets } from "@/ui/insets";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { ListRow } from "@/ui/list";
-import { Working } from "@/ui/motion";
+import { Appear, Working } from "@/ui/motion";
 import { PageHeader } from "@/ui/page-header";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
 import { LeagueBadge } from "@/ui/team-badge";
@@ -34,15 +34,15 @@ export default function Competitions() {
     <PageAtmosphere style={{ paddingTop: inset.top }}>
       <PageHeader title="Competitions" />
       <SearchField style={styles.field} value={text} onChangeText={setText} placeholder="Search competitions" />
-      {stats.isError && !matchesReady ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : !store || !matchesReady ? <Working label="Loading…" fill shape="comps" /> : (
-        <FlashList
+      {stats.isError && !matchesReady ? <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} /> : !store || !matchesReady ? <Working label="Loading…" fill /> : (
+        <Appear style={{ flex: 1 }}><FlashList
           data={rows}
           keyExtractor={([e]) => String(e)}
           keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
           contentContainerStyle={[styles.list, { paddingBottom: inset.bottom + 24 }]}
           renderItem={({ item: [e, c], index }) => <ListRow flat first={index === 0} left={<LeagueBadge name={store.events[e]} size={40} />} title={store.events[e]} sub={`${c} matches`} onPress={() => push(`/league/${e}`)} />}
           ListEmptyComponent={<EmptyState compact title="No matches" body={t ? `No competition matches “${text.trim()}”.` : "No competitions with enough matches yet."} />}
-        />
+        /></Appear>
       )}
       <TabFade withTabBar={false} />
     </PageAtmosphere>

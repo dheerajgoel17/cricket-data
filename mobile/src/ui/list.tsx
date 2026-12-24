@@ -25,7 +25,8 @@ export function ListRow({ left, title, sub, right, onPress, first, chevron = tru
       {left}
       <View style={styles.text}>
         <Text style={styles.rowTitle} numberOfLines={1}>{title}</Text>
-        {sub ? <Text style={styles.sub} numberOfLines={1}>{sub}</Text> : null}
+        {/* a row that only explains something (a setting) shows all of it; a row that opens something stays one line */}
+        {sub ? <Text style={styles.sub} numberOfLines={onPress ? 1 : 2}>{sub}</Text> : null}
       </View>
       {right}
       {onPress && chevron ? <ChevronRight color={color["muted-foreground"]} /> : null}

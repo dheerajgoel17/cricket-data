@@ -14,6 +14,7 @@ import Animated, { interpolate, runOnJS, useAnimatedStyle, useReducedMotion, use
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import type { LiveStripMatch } from "@/lib/live-strip";
+import { FROST_SUPPORTED, Frost, useDockTarget } from "@/ui/frost";
 import { GlassFill, useGlass } from "@/ui/glass";
 import { dragProgress, HEAD_H, lerp, panelHeight, panelWidth, PILL_H, ROW_H, staysOpen, visibleRows } from "@/ui/mini-player-math";
 import { LiveDot } from "@/ui/live-pulse";
@@ -28,6 +29,8 @@ export function MiniPlayer({ matches, bottom, onOpen }: { matches: LiveStripMatc
   const { width: screen } = useWindowDimensions();
   const calm = useReducedMotion();
   const glass = useGlass();
+  const under = useDockTarget();
+  const frost = !glass && FROST_SUPPORTED && !!under;
   const p = useSharedValue(0);
   const pillW = useSharedValue(0);
   const [open, setOpen] = useState(false);
@@ -66,8 +69,8 @@ export function MiniPlayer({ matches, bottom, onOpen }: { matches: LiveStripMatc
       {open ? <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel="Close live matches" onPress={() => go(0)} /> : null}
       <View pointerEvents="box-none" style={[styles.wrap, { bottom: bottom + TAB_BAR_HEIGHT + space.snug }]}>
         <GestureDetector gesture={pan}>
-          <Animated.View style={[styles.box, glass ? null : styles.solid, box]}>
-            {glass ? <GlassFill radius={radius.card} /> : null}
+          <Animated.View style={[styles.box, glass ? null : frost ? styles.ring : styles.solid, box]}>
+            {glass ? <GlassFill radius={radius.card} /> : <Frost target={under} wash={0.9} />}
             <Animated.View pointerEvents={open ? "none" : "auto"} style={[styles.pillLayer, pillStyle]}>
               <Press accessibilityRole="button" accessibilityLabel={`Live: ${label}. Show live matches`} onPress={tap}
                 onLayout={(e) => { pillW.set(e.nativeEvent.layout.width); }} style={styles.pill}>
@@ -108,6 +111,7 @@ const styles = StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFill, zIndex: 8 },
   wrap: { position: "absolute", left: 0, right: 0, alignItems: "center", zIndex: 9 },
   box: { overflow: "hidden" },
+  ring: { borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
   solid: { backgroundColor: color.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"] },
   pillLayer: { position: "absolute", left: 0, top: 0 },
   pill: { height: PILL_H, flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter },

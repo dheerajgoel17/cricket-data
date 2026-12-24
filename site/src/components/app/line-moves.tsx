@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { fixtureMoves } from "@cricket/engine/lines.js";
+import { distinctMoves as distinct, fixtureMoves, moveLabel as label } from "@cricket/engine/lines.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { cn } from "@/lib/utils";
 import { ScrollRow } from "./scroll-row";
@@ -7,18 +7,8 @@ import { ScrollRow } from "./scroll-row";
 type Move = { t: "line" | "fancy"; player?: string; stat?: string; key?: string; team?: string; open: number; line: number; source?: string; n?: number };
 
 const MAX = 6;
-const words = (k: string) => k.replace(/_bf$/, "").replace(/^(team|match)_/, "").replace(/_/g, " ");
-export const moveLabel = (m: Move) => (m.t === "line" ? `${m.player ?? ""} ${((STATS as any)[m.stat || ""]?.label || m.stat || "").toLowerCase()}` : `${m.team ? `${m.team} ` : ""}${words(m.key || "")}`).trim();
-
-/** One market, however many sources moved it: the latest move of each, so a line two books moved shows once. */
-export function distinctMoves(moves: Move[]): Move[] {
-  const seen = new Set<string>(), out: Move[] = [];
-  for (const m of moves) {
-    const k = `${m.t}|${m.player ?? m.key}|${m.stat ?? ""}|${m.team ?? ""}`;
-    if (!seen.has(k)) { seen.add(k); out.push(m); }
-  }
-  return out;
-}
+export const moveLabel = (m: Move) => label(m, (k: string) => (STATS as any)[k]?.label || k) as string;
+export const distinctMoves = (moves: Move[]) => distinct(moves) as Move[];
 
 /** "Lines moved" strip for a match that has not started: one amber chip per market a book moved ("H Kerr fours ↑ 16.5 → 17.5"), newest first. Nothing when no line moved. */
 export function LineMovesStrip({ doc, fx, className }: { doc: any; fx: any; className?: string }) {

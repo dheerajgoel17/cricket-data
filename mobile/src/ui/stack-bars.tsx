@@ -87,7 +87,7 @@ export function StackBars({ rows, initial = "group" }: { rows: StackBarRow[]; in
 const styles = StyleSheet.create({
   wrap: { paddingVertical: space.snug, gap: space.snug },
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  legend: { flexDirection: "row", alignItems: "center", gap: 6 },
+  legend: { flexDirection: "row", alignItems: "center", gap: space.tight },
   dot: { width: 8, height: 8, borderRadius: 4 },
   plot: { width: "100%" },
   bar: { position: "absolute", borderRadius: radius.sm / 2 },

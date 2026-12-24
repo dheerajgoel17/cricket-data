@@ -11,7 +11,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSprin
 import { bodyHeight, bodyOpacity, chevronDeg } from "@/ui/accordion-motion";
 import * as Haptics from "expo-haptics";
 import { ChevronRight } from "@/ui/icons";
-import { color, space, type, duration, spring, state } from "@/ui/tokens";
+import { color, space, t, type, duration, spring, state } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
 
 /**
@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
   headFlush: { paddingHorizontal: space.gutter },
   pressed: { ...state.pressed },
   titleRow: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.tight },
-  title: { ...type.body, color: color.foreground },
+  title: { ...t.bodyLabel, color: color.foreground },
   badge: { backgroundColor: color.secondary, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 },
   badgeText: { ...type.caption, color: color["muted-foreground"] },
   value: { ...type.callout, color: color["muted-foreground"], maxWidth: "50%" },

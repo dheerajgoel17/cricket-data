@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   muted: { ...type.footnote, color: color["muted-foreground"] },
   figure: { alignItems: "flex-end" },
   headline: { ...d.callout, color: color.foreground },
-  marks: { flexDirection: "row", alignItems: "center", gap: 4 },
+  marks: { flexDirection: "row", alignItems: "center", gap: space.hair },
   mark: { width: 28, height: 28, borderRadius: radius.sm, alignItems: "center", justifyContent: "center" },
   picked: { borderWidth: 2, borderColor: color.foreground },
   letter: { ...w.strong },

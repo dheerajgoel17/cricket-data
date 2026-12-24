@@ -51,7 +51,9 @@ function reuse(path: string, mark: string, text: string): any { // eslint-disabl
  */
 export const API_TIMEOUT_MS = 8_000;
 export const FILE_TIMEOUT_MS = 45_000;
-export const timeoutFor = (path: string): number => (path.startsWith("/api/") ? API_TIMEOUT_MS : FILE_TIMEOUT_MS);
+/** `/api/match-news` runs a press search when nothing is cached, which can outlast an ordinary answer. */
+export const NEWS_TIMEOUT_MS = 25_000;
+export const timeoutFor = (path: string): number => (path.startsWith("/api/match-news") ? NEWS_TIMEOUT_MS : path.startsWith("/api/") ? API_TIMEOUT_MS : FILE_TIMEOUT_MS);
 
 /** `fetch` that gives up after `ms`, headers and body together: `read` gets the response and returns what is needed from it before the timer stops. */
 export async function fetchWithin<T>(url: string, init: RequestInit, ms: number, read: (r: Response) => Promise<T>): Promise<T> {

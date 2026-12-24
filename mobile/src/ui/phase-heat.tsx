@@ -4,12 +4,11 @@ import { StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { FORMATS } from "@cricket/engine/util.js";
 import { squadPlayers } from "@cricket/engine/squad.js";
-import { groundPhaseHeat, phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
+import { phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
 import { heatGridRows } from "@site/lib/heat";
 import { HeatGrid } from "@/ui/heat-grid";
 import { Text } from "@/ui/text";
 import { cap, color, rhythm, space, t } from "@/ui/tokens";
-import { useMatchColumns } from "@/lib/use-match-columns";
 
 function emptyCaption(rows: { values: (number | null)[] }[]) {
   return rows.every((r) => r.values.every((v) => v == null))
@@ -22,18 +21,6 @@ function Head({ title, aside }: { title: string; aside?: string }) {
     <View style={styles.head}>
       <Text style={styles.title} accessibilityRole="header">{title}</Text>
       {aside ? <Text style={styles.aside}>{aside}</Text> : null}
-    </View>
-  );
-}
-
-export function GroundPhaseHeat({ store, ms, fmt, fx }: { store: any; ms: number[]; fmt: string; fx?: any }) {
-  const ready = useMatchColumns(store, ["ov"]);
-  const model = useMemo(() => (ready ? groundPhaseHeat(store, ms, fmt, fx) : null), [store, ms, fmt, fx, ready]);
-  if (!ready || !model) return null;
-  return (
-    <View style={styles.block}>
-      <Head title="Phase runs" aside="PP · middle · death" />
-      <HeatGrid title="Phase runs" cols={model.cols} rows={heatGridRows(model.rows)} caption={emptyCaption(model.rows)} />
     </View>
   );
 }

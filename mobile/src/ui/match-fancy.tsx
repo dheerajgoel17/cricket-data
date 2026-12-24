@@ -66,7 +66,7 @@ type MatchFancyProps = { fx: any; teams: [string, number][]; fmt: string; doc: a
 export function MatchFancy(props: MatchFancyProps) {
   const stats = useStore();
   const ready = useMatchColumns(stats.data?.store, ["ov", "fow"]);
-  if (!stats.matchesReady || !ready) return <Working label="Loading…" shape="rows" />;
+  if (!stats.matchesReady || !ready) return <Working label="Loading…" />;
   return <MatchFancyBody {...props} />;
 }
 
@@ -264,14 +264,14 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   };
 
   if (stats.isError && !matchesReady) return <ErrorState title="Could not load history" onRetry={() => void stats.refetch()} />;
-  if (!store || !matchesReady) return <Working label="Loading…" shape="rows" />;
+  if (!store || !matchesReady) return <Working label="Loading…" />;
 
   return (
     <View style={mode === "detail" ? styles.root : undefined}>
       {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
         <View style={[filterBar.row, styles.bleed]}>
           <View style={filterBar.chips}>
-            <Segmented label="Line phase" items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} height={32} />
+            {phaseItems.length > 1 ? <Segmented label="Line phase" items={phaseItems} value={linePhase} onChange={(v) => setLinePhaseAsked(v as LinePhase)} height={32} /> : null}
           </View>
           <FilterButton label={`L${win}`} count={activeN} onPress={() => setFiltersOpen(true)} />
         </View>
@@ -314,10 +314,10 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
         ) : null}
       </FilterSheet>
 
-      {!ms.length ? <EmptyState title="Not enough history" body={`No ${fmt} matches to base these markets on yet.`} /> : (
+      {!ms.length ? <EmptyState art="chart" title="Not enough history" body={`No ${fmt} matches to base these markets on yet.`} /> : (
     <>
       {mode === "list" && listRows.length === 0 && shownLive.length === 0 ? (
-        <EmptyState title="No bookmaker lines" body="No priced fancy markets for this scope yet." />
+        <EmptyState art="chart" title="No bookmaker lines" body="No priced fancy markets for this scope yet." />
       ) : null}
       {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
         !phaseLive.length && !phaseList.length ? (
@@ -459,7 +459,7 @@ function TopBatters({ ms, scope, teamName }: { ms: number[]; scope: number; team
   const ready = !!(store && stats.matchesReady && store.M);
   const t = useMemo(() => (!ready ? { n: 0, rows: [] } : (scope < 0 ? (topBatters as any)(store, ms, { scope: "match" }) : (topBatters as any)(store, ms, { team: scope, scope: "team" })) as { n: number; rows: any[] }), [ready, store, ms, scope]);
   const max = Math.max(...t.rows.map((r) => r.pSole), 0.0001);
-  if (!ready) return <Working label="Loading…" shape="rows" />;
+  if (!ready) return <Working label="Loading…" />;
   return (
     <View style={styles.top} accessibilityLabel="Top batter">
       <View style={styles.topHead}>
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
   /** Same recipe as web TABLE_HEAD: label-cap + footnote. */
   th: { ...type.footnote, ...cap, color: color["muted-foreground"] },
   col: { width: 112, textAlign: "right" },
-  ladderRow: { flexDirection: "row", alignItems: "center", minHeight: 46, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline },
+  ladderRow: { flexDirection: "row", alignItems: "center", minHeight: 46 },
   ladderOn: { backgroundColor: tint.row },
   lineCell: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.tight },
   ladderLine: { ...num, fontSize: fs.title, color: color.foreground },

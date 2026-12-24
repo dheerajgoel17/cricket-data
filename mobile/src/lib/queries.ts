@@ -1,3 +1,4 @@
+import { withMoves } from "@cricket/engine/lines.js";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { AppState } from "react-native";
 import { focusManager, queryOptions } from "@tanstack/react-query";
@@ -31,9 +32,10 @@ export const fixturesQuery = queryOptions({
   initialData: () => peekJson("/data/fixtures.json", KEPT_MS), initialDataUpdatedAt: 0,
 });
 export const linesQuery = queryOptions({
-  queryKey: ["lines"], queryFn: (): Promise<any> => getJson("/data/lines.json"), staleTime: 10 * 60_000, gcTime: FEED_GC_MS,
+  // `withMoves` stamps the pre-match lines a book moved, as the site's `loadLines` does
+  queryKey: ["lines"], queryFn: async (): Promise<any> => withMoves(await getJson("/data/lines.json")), staleTime: 10 * 60_000, gcTime: FEED_GC_MS,
   // Peek on Android too — without it the rail/props stay blank until network; matches.json is still never peeked.
-  initialData: () => peekJson("/data/lines.json", KEPT_MS), initialDataUpdatedAt: 0,
+  initialData: () => { const doc = peekJson("/data/lines.json", KEPT_MS); return doc && withMoves(doc); }, initialDataUpdatedAt: 0,
 });
 
 /** Team logos and player photos by name (crests on the cards); the flag is the fallback, so a failed load only costs the logo. */
@@ -152,6 +154,22 @@ export function watchAppState(): () => void {
 }
 
 /** One match's logged source prices ({ match[], session[], lambi[] }); null when the route is down or the match has none. Polled while the match is on and the graph is `open`. */
+/** Where a live match's odds stood when first logged (the tape's live entries), as the site's `oddsOpenQuery`. */
+export const oddsOpenQuery = (a: string, b: string, start: string, id = "") =>
+  queryOptions({
+    queryKey: ["market-open", a, b, start, id],
+    queryFn: async (): Promise<any | null> => { try { return await getJson(`/api/market?${new URLSearchParams({ a, b, start, ...(id ? { id } : {}), brief: "1" })}`); } catch { return null; } },
+    enabled: !!a && !!b && !!start, staleTime: Infinity, gcTime: FEED_GC_MS, retry: false,
+  });
+
+/** Press on a fixture's Preview tab, from the site's `/api/match-news`. */
+export const matchNewsQuery = (a: string, b: string, series: string) =>
+  queryOptions({
+    queryKey: ["fx-match-news", a, b, series],
+    queryFn: (): Promise<any> => getJson(`/api/match-news?${new URLSearchParams({ a, b, ...(series ? { series } : {}) })}`),
+    enabled: !!(a || b), staleTime: 10 * 60_000, retry: 1,
+  });
+
 export const marketQuery = (a: string, b: string, start: string, live: boolean, id = "", open = true) =>
   queryOptions({
     queryKey: ["market", a, b, start, id],

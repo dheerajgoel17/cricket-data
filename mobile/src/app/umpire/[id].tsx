@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useRefresh } from "@/ui/refresh";
 import { useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
@@ -10,7 +11,7 @@ import { ChoiceChip, ChoiceRow } from "@/ui/chips";
 import { DataTable, Metric } from "@/ui/data-table";
 import { EmptyState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
-import { Working } from "@/ui/motion";
+import { Appear, Working } from "@/ui/motion";
 import { PageHeader } from "@/ui/page-header";
 import { PageAtmosphere } from "@/ui/page-atmosphere";
 import { Text } from "@/ui/text";
@@ -21,6 +22,7 @@ export default function UmpirePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const idx = Number(Array.isArray(id) ? id[0] : id);
   const inset = useScreenInsets(false);
+  const refresh = useRefresh();
   const stats = useStore();
   const store: any = stats.data?.store;
   const U = store?.index?.umpires;
@@ -50,7 +52,7 @@ export default function UmpirePage() {
     return (
       <PageAtmosphere style={{ paddingTop: inset.top }}>
         <PageHeader title="Umpire" />
-        <Working label="Loading…" shape="list" />
+        <Working label="Loading…" fill />
       </PageAtmosphere>
     );
   }
@@ -77,7 +79,7 @@ export default function UmpirePage() {
   return (
     <PageAtmosphere style={{ paddingTop: inset.top, flex: 1 }}>
       <PageHeader title={name} />
-      <ScrollView contentContainerStyle={{ paddingHorizontal: space.gutter, paddingBottom: inset.bottom + space.stack, gap: rhythm.between }}>
+      <ScrollView refreshControl={refresh} contentContainerStyle={{ paddingHorizontal: space.gutter, paddingBottom: inset.bottom + space.stack, gap: rhythm.between }}>
         {fmtOpts.length > 1 ? (
           <ChoiceRow>
             {fmtOpts.map((i) => (
@@ -88,18 +90,18 @@ export default function UmpirePage() {
           <Text style={{ ...type.callout, color: color["muted-foreground"] }}>{FORMATS[fmtOpts[0]]}</Text>
         ) : null}
         {!rows ? (
-          <Working label="Loading stands…" shape="list" />
+          <Working label="Loading stands…" />
         ) : !summary || (summary.matches === 0 && summary.reviews_n === 0) ? (
           <EmptyState title="No Base officials for this filter" body="Provisional matches stay empty — never a fake 0%." />
         ) : (
-          <View style={{ gap: rhythm.between }}>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-              <Metric k="Matches" sub="on-field">{num(summary.matches)}</Metric>
-              <Metric k="LBW share" sub={summary.wickets ? `${summary.lbw}/${summary.wickets}` : undefined}>
+          <Appear key={String(fmt)} style={{ gap: rhythm.between }}>
+            <View style={{ flexDirection: "row", flexWrap: "wrap", rowGap: space.stack }}>
+              <Metric cols={2} k="Matches" sub="on-field">{num(summary.matches)}</Metric>
+              <Metric cols={2} k="LBW share" sub={summary.wickets ? `${summary.lbw}/${summary.wickets}` : undefined}>
                 {summary.lbwShare == null ? "–" : pc(summary.lbwShare)}
               </Metric>
-              <Metric k="Wides/100">{summary.widesPer100 == null ? "–" : num(summary.widesPer100)}</Metric>
-              <Metric k="NB/1000">{summary.noballsPer1000 == null ? "–" : num(summary.noballsPer1000)}</Metric>
+              <Metric cols={2} k="Wides/100">{summary.widesPer100 == null ? "–" : num(summary.widesPer100)}</Metric>
+              <Metric cols={2} k="NB/1000">{summary.noballsPer1000 == null ? "–" : num(summary.noballsPer1000)}</Metric>
             </View>
             {summary.reviews_n === 0 ? (
               <EmptyState title="No DRS sample in this format" body="Reviews only appear in T20, ODI and Test Base files." />
@@ -114,7 +116,7 @@ export default function UmpirePage() {
                 />
               </View>
             )}
-          </View>
+          </Appear>
         )}
       </ScrollView>
     </PageAtmosphere>

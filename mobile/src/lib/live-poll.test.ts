@@ -66,6 +66,10 @@ describe("requests give up", () => {
     expect(timeoutFor("/api/live")).toBeLessThanOrEqual(10_000);
     expect(timeoutFor("/data/matches.json")).toBeGreaterThan(timeoutFor("/api/live"));
   });
+  test("the press search gets longer than a score poll, less than a data file", () => {
+    expect(timeoutFor("/api/match-news?a=India&b=Sri+Lanka")).toBeGreaterThan(timeoutFor("/api/live"));
+    expect(timeoutFor("/api/match-news?a=India&b=Sri+Lanka")).toBeLessThan(timeoutFor("/data/matches.json"));
+  });
 });
 
 describe("the in-play merge key", () => {

@@ -63,12 +63,12 @@ export default function Search() {
   return (
     <PageAtmosphere style={{ paddingTop: inset.top }}>
       <View style={styles.bar}>
-        <SearchField style={styles.fieldFlex} value={text} onChangeText={setText} autoFocus placeholder="Search players, teams, matches, leagues, grounds" label="Search" />
+        <SearchField style={styles.fieldFlex} value={text} onChangeText={setText} autoFocus placeholder="Search players, teams, matches" label="Search" />
         <Press accessibilityRole="button" accessibilityLabel="Cancel search" onPress={goBack} hitSlop={hitSlopFor(52, 20)}><Text style={styles.cancel}>Cancel</Text></Press>
       </View>
       <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={[styles.body, { paddingBottom: inset.bottom + 24 }]}>
         {query.trim().length >= 2 && !rz ? (
-          <Working label="Loading search…" shape="list" rows={4} />
+          <Working label="Loading search…" fill />
         ) : !found ? (
           <>
             <Section title="Go to">
@@ -81,7 +81,7 @@ export default function Search() {
             ) : null}
           </>
         ) : none ? (
-          <EmptyState title="No matches" body={`No player, team, match, league or ground matches “${query.trim()}”.`} />
+          <EmptyState art="search" title="No matches" body={`No player, team, match, league or ground matches “${query.trim()}”.`} />
         ) : (
           <>
             {found.matches.length ? (

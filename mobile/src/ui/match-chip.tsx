@@ -92,12 +92,12 @@ function MatchChip({ f, on, onPress, tag, calm }: { f: Fx; on: boolean; onPress:
 
 const styles = StyleSheet.create({
   row: { gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.snug },
-  chip: { minHeight: control + 8, paddingHorizontal: space.snug, paddingVertical: 6, borderRadius: radius.chip, flexDirection: "row", alignItems: "center", gap: space.tight },
+  chip: { minHeight: control + 8, paddingHorizontal: space.snug, paddingVertical: space.tight, borderRadius: radius.chip, flexDirection: "row", alignItems: "center", gap: space.tight },
   group: { flexDirection: "row", alignItems: "center", width: CREST * 2 - 6 },
   ring: {
     width: CREST + 4,
     height: CREST + 4,
-    borderRadius: 999,
+    borderRadius: radius.chip,
     borderWidth: 2,
     borderColor: color.background,
     alignItems: "center",

@@ -20,7 +20,15 @@ export function parsePropKey(key: string) {
   return kind === "prop" && idx !== undefined && stat && line !== undefined && fmt !== undefined ? { idx: Number(idx), stat, line: Number(line), fmt: Number(fmt) } : null;
 }
 
-async function fetchKeys(userId: string): Promise<string[]> {
+const changed = new Set<(added: boolean) => void>();
+/** Told after the account's saved list was written (`added`: a save, not a removal). Notifications watch the list this way. */
+export function onSavedChange(fn: (added: boolean) => void): () => void {
+  changed.add(fn);
+  return () => void changed.delete(fn);
+}
+const tell = (added: boolean) => changed.forEach((f) => f(added));
+
+export async function fetchKeys(userId: string): Promise<string[]> {
   const sb = getSupabase();
   if (!sb) return [];
   const { data, error } = await sb.from("saved_items").select("key").eq("user_id", userId);
@@ -33,6 +41,7 @@ export async function addSaved(userId: string, key: string): Promise<boolean> {
   const sb = getSupabase();
   if (!sb) return false;
   const { error } = await sb.from("saved_items").upsert({ user_id: userId, key }, { onConflict: "user_id,key" });
+  if (!error) tell(true);
   return !error;
 }
 
@@ -84,6 +93,7 @@ export function useSaved() {
     } else {
       void sb.from("saved_items").delete().eq("user_id", uid).eq("key", key).then(({ error }) => {
         if (error) setList((cur) => (cur.includes(key) ? cur : [...cur, key]));
+        else tell(false);
       });
     }
     return r.on;
@@ -95,7 +105,7 @@ export function useSaved() {
     if (!uid || !sb) return;
     const was = list;
     setList(NONE);
-    void sb.from("saved_items").delete().eq("user_id", uid).in("key", was).then(({ error }) => { if (error) setList(was); });
+    void sb.from("saved_items").delete().eq("user_id", uid).in("key", was).then(({ error }) => { if (error) setList(was); else tell(false); });
   }, [list, uid]);
 
   return { list, has: (k: string) => list.includes(k), toggle, clearAll };

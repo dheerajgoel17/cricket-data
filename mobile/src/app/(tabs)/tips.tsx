@@ -1,3 +1,4 @@
+import { DockTarget } from "@/ui/frost";
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
 import { useCallback, useMemo, useRef, useState } from "react";
@@ -83,6 +84,7 @@ function Tips() {
   );
 
   return (
+    <DockTarget>
     <View style={[styles.root, { paddingTop: inset.top }]}>
       <AppHeader title="Tips" />
       <FlashList
@@ -99,7 +101,7 @@ function Tips() {
         contentContainerStyle={{ paddingBottom: inset.bottom + 24 }}
         ListEmptyComponent={
           <View style={styles.feed}>
-            {loading ? <Working label="Loading tips…" rows={5} /> : null}
+            {loading ? <Working label="Loading tips…" /> : null}
             {failed ? <ErrorState title="Could not load tips" onRetry={() => void feed.refetch()} /> : null}
             {!loading && !failed ? (
               <EmptyState title={filtered ? "No tips match these filters" : "No tips yet"}
@@ -112,6 +114,7 @@ function Tips() {
         removeClippedSubviews={Platform.OS === "android"}
       />
     </View>
+    </DockTarget>
   );
 }
 
@@ -139,4 +142,4 @@ const styles = StyleSheet.create({
   dayLabel: { ...cap, color: color["muted-foreground"], paddingHorizontal: space.gutter, paddingTop: space.stack, paddingBottom: space.snug },
 });
 
-export default lazyTab(Tips, undefined, "card");
+export default lazyTab(Tips, undefined);

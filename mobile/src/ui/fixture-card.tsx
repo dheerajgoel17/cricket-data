@@ -11,7 +11,7 @@ import { city, dayLabel, localTime, seriesName } from "@/lib/format";
 import { openFixture } from "@/lib/nav";
 import type { RailItem } from "@/lib/rail";
 import { ChevronRight } from "@/ui/icons";
-import { Skeleton } from "@/ui/motion";
+import { BrandLoader } from "@/ui/brand-loader";
 import { StatusLabel } from "@/ui/status-label";
 import { TeamBadge } from "@/ui/team-badge";
 import { Tick } from "@/ui/tick";
@@ -19,7 +19,7 @@ import { color, font, radius, space, type, fs, surface, t, d, w, state } from "@
 
 /** One team's live total, right-aligned on the same row as the name. Empty means they have not batted. */
 export function LiveScore({ s, dim, pending, live }: { s: any | null; dim?: boolean; pending?: boolean; live?: boolean }) {
-  if (pending && !s?.display) return <Skeleton style={styles.pendingScore} />; // the scores are still on their way: not "Yet to bat"
+  if (pending && !s?.display) return <BrandLoader size={16} />; // the scores are still on their way: not "Yet to bat"
   if (!s?.display) return <Text style={styles.yet}>Yet to bat</Text>;
   const total = scoreLabel(s);
   const overs = s.overs != null ? `${Number.isInteger(s.overs) ? Number(s.overs).toFixed(1) : s.overs} ov` : "";
@@ -95,7 +95,6 @@ const styles = StyleSheet.create({
   score: { flexDirection: "row", alignItems: "baseline", gap: space.tight },
   total: { ...w.dataStrong, fontSize: fs.title, color: color.foreground, letterSpacing: -0.36, fontVariant: ["tabular-nums"] },
   overs: { ...d.footnote, color: color["muted-foreground"] },
-  pendingScore: { width: 64, height: 16, borderRadius: 8 },
   yet: { ...type.callout, color: color["muted-foreground"] },
   when: { alignItems: "flex-end" },
   whenDay: { ...type.footnote, color: color["muted-foreground"] },

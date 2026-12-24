@@ -5,9 +5,10 @@ import { push } from "@/lib/nav";
 import { Button } from "@/ui/button";
 import { Sheet, SheetHead } from "@/ui/sheet";
 import { Text } from "@/ui/text";
+import { UpdateRow } from "@/ui/update";
 import { color, icon, space, type } from "@/ui/tokens";
 
-/** The signed-in account menu behind the header's account button: who is signed in, Saved lines, Sign out. (Signed out, the button opens the sign-in sheet instead.) */
+/** The signed-in account menu behind the header's account button: who is signed in, Saved lines, Notifications, Sign out. (Signed out, the button opens the sign-in sheet instead.) */
 export function AccountSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { user, signOut } = useAuth();
   return (
@@ -19,7 +20,9 @@ export function AccountSheet({ visible, onClose }: { visible: boolean; onClose: 
           <Text style={styles.email} numberOfLines={1}>{user?.email ?? "Signed in"}</Text>
         </View>
         <Button variant="secondary" label="Saved lines" icon={<Ionicons name="star-outline" size={icon.md} color={color.foreground} />} onPress={() => { onClose(); push("/saved"); }} />
+        <Button variant="secondary" label="Notifications" icon={<Ionicons name="notifications-outline" size={icon.md} color={color.foreground} />} onPress={() => { onClose(); push("/notifications"); }} />
         <Button variant="secondary" label="Sign out" icon={<Ionicons name="log-out-outline" size={icon.md} color={color.destructive} />} onPress={() => { onClose(); void signOut(); }} />
+        <UpdateRow />
       </View>
     </Sheet>
   );

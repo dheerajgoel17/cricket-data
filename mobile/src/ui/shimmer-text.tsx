@@ -55,7 +55,7 @@ function Band({ p, w, bw, lead, tone, style, children }: { p: SharedValue<number
 }
 
 const styles = StyleSheet.create({
-  box: { alignSelf: "flex-start", maxWidth: "100%" },
+  box: { maxWidth: "100%" },
   base: { color: color["muted-foreground"] },
   window: { position: "absolute", left: 0, top: 0, bottom: 0, overflow: "hidden" },
   copy: { position: "absolute", left: 0, top: 0, bottom: 0 },

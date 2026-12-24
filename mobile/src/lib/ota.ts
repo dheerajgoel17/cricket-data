@@ -1,16 +1,22 @@
 import * as Updates from "expo-updates";
 
 /**
- * Over-the-air updates, quietly: once per launch, after the first screen is up, ask the update server whether a newer JavaScript bundle exists for this build's runtime, download it in the
- * background, and let it take over on the next launch (never reload under the user's finger). Does nothing in development, on the web, or in a build made without an update URL.
+ * Over-the-air updates: ask the update server whether a newer JavaScript bundle exists for this build's runtime and download it in the background. It takes over on the next launch,
+ * or at once when the person asks (`restartIntoUpdate`); never a reload under their finger. "off" in development, on the web and in a build made without an update URL.
  * A change that touched native code has another runtime version and is never offered to this build (it needs a new APK).
  */
-export async function checkForUpdate() {
-  if (__DEV__ || !Updates.isEnabled) return;
+export type OtaResult = "off" | "ready" | "latest" | "failed";
+
+export async function fetchOta(): Promise<OtaResult> {
+  if (__DEV__ || !Updates.isEnabled) return "off";
   try {
     const r = await Updates.checkForUpdateAsync();
-    if (r.isAvailable) await Updates.fetchUpdateAsync();
+    if (!r.isAvailable && !r.isRollBackToEmbedded) return "latest";
+    const f = await Updates.fetchUpdateAsync();
+    return f.isNew || f.isRollBackToEmbedded ? "ready" : "latest";
   } catch {
-    // offline or the server is down: the app keeps the bundle it has
+    return "failed"; // offline or the server is down: the app keeps the bundle it has
   }
 }
+
+export const restartIntoUpdate = () => Updates.reloadAsync();

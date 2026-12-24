@@ -5,7 +5,7 @@ import { color, duration, space } from "@/ui/tokens";
 import { arcDash, dotDelays } from "@/ui/loader-math";
 
 /**
- * The app's small loaders, for the few spots a page-shaped skeleton does not fit (a busy button, a "loading more" row). Pages still use `Working` / the skeletons.
+ * The app's small loaders, for the few spots the graph loader (`BrandLoader`) does not fit (a busy button, a "loading more" row). Pages still use `Working` / the skeletons.
  * Adapted from Ritesh's reacticx (https://github.com/rit3zh/reacticx, MIT, found on rnui.dev): `Spinner` is his "Spinner Arc" (a faint ring with one arc turning on it) and `DotsLoader`
  * is his "Pulsing Loader" (a row of dots fading in turn, each one step behind the last). The ideas, the defaults' shape and the SVG ring are his; his versions start the loop during
  * render, and the dots run a JavaScript timer per dot with an SVG gradient. Ours are Reanimated CSS animations (rotate / opacity on the UI thread, nothing per frame in JavaScript),

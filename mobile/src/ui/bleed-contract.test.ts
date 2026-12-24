@@ -6,7 +6,7 @@ const src = (rel: string) => readFileSync(join(root, rel), "utf8");
 
 describe("stats table bleed contract (app)", () => {
   it("team / league / ground / fancy use bleed or Bleed", () => {
-    expect(src("app/team/[idx].tsx")).toMatch(/DataTable bleed/);
+    expect(src("ui/match-markets.tsx")).toMatch(/bleed/);
     expect(src("app/league/[id].tsx")).toMatch(/DataTable bleed/);
     expect(src("ui/ground-page.tsx")).toMatch(/bleed/);
     expect(src("ui/match-fancy.tsx")).toMatch(/<Bleed/);

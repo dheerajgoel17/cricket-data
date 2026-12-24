@@ -348,6 +348,22 @@ export function fixtureMoves(doc, fixture, now = Date.now()) {
   return (doc?.moves || []).filter((m) => m && m.open != null && m.line != null && Date.parse(m.start_utc) > now && sameFixture(m, fixture, doc)).sort((a, b) => (b.at || "").localeCompare(a.at || ""));
 }
 
+/** "H Kerr fours" / "NZ total sixes": the market a move is on, in words (`statLabel` names a player stat). */
+export function moveLabel(m, statLabel = (k) => k) {
+  const words = (k) => k.replace(/_bf$/, "").replace(/^(team|match)_/, "").replace(/_/g, " ");
+  return (m.t === "line" ? `${m.player ?? ""} ${String(statLabel(m.stat || "") || "").toLowerCase()}` : `${m.team ? `${m.team} ` : ""}${words(m.key || "")}`).trim();
+}
+
+/** One market, however many sources moved it: the first (latest) move of each, so a line two books moved shows once. */
+export function distinctMoves(moves) {
+  const seen = new Set(), out = [];
+  for (const m of moves) {
+    const k = `${m.t}|${m.player ?? m.key}|${m.stat ?? ""}|${m.team ?? ""}`;
+    if (!seen.has(k)) { seen.add(k); out.push(m); }
+  }
+  return out;
+}
+
 /** A price counts as moved on the tape once its implied chance changed by 3 points (1.67 to 1.76); less is a book's own noise. */
 const PRICE_STEP = 0.03;
 /**

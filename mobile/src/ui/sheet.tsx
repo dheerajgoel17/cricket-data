@@ -7,6 +7,7 @@ import { Modal, Pressable, StyleSheet, useWindowDimensions, View, type StyleProp
 import { Gesture, GestureDetector, GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { usePageTint } from "@/ui/page-tint";
 import { shouldCloseSheet } from "@/ui/sheet-rule";
 import { color, icon, radius, space, spring, t, tint } from "@/ui/tokens";
 
@@ -37,6 +38,7 @@ export function Grabber({ style }: { style?: StyleProp<ViewStyle> }) {
  */
 export function Sheet({ visible, onClose, label = "Close", style, children }: { visible: boolean; onClose: () => void; label?: string; style?: StyleProp<ViewStyle>; children: ReactNode }) {
   const insets = useSafeAreaInsets();
+  const page = usePageTint();
   const { height: screen } = useWindowDimensions();
   const parent = useContext(SheetUnder);
   const [mounted, setMounted] = useState(visible);
@@ -87,7 +89,7 @@ export function Sheet({ visible, onClose, label = "Close", style, children }: { 
       <GestureHandlerRootView style={StyleSheet.absoluteFill}>
         <Animated.View style={[StyleSheet.absoluteFill, scrim]}><SheetBackdrop onClose={onClose} label={label} clear={!!parent} /></Animated.View>
         <Animated.View
-          style={[styles.panel, { paddingBottom: Math.max(insets.bottom, space.stack) }, style, lift]}
+          style={[styles.panel, { paddingBottom: Math.max(insets.bottom, space.stack) }, page && { backgroundColor: page.card }, style, lift]}
           onLayout={(e) => { own.set(e.nativeEvent.layout.height); setSize(Math.round(e.nativeEvent.layout.height)); }}
           accessibilityViewIsModal>
           <Grabber />
@@ -150,7 +152,7 @@ const styles = StyleSheet.create({
   filterFoot: { flexDirection: "row", gap: space.snug, marginTop: space.snug },
   backdrop: { ...StyleSheet.absoluteFill, backgroundColor: color.scrim },
   backdropClear: { backgroundColor: "transparent" },
-  grabber: { alignSelf: "center", width: 75, height: 4, borderRadius: 2, backgroundColor: tint.white(0.3), marginVertical: space.snug },
+  grabber: { alignSelf: "center", width: 36, height: 4, borderRadius: 2, backgroundColor: tint.white(0.3), marginVertical: space.snug },
   panel: { position: "absolute", left: 0, right: 0, bottom: 0, backgroundColor: color.card, borderCurve: "continuous", borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet, borderTopWidth: StyleSheet.hairlineWidth, borderColor: color["control-ring"], paddingHorizontal: space.gutter, paddingTop: space.snug, gap: space.snug },
   dragZone: { position: "absolute", top: 0, left: 0, right: 0, height: 32 },
   fill: { gap: space.snug },
