@@ -15,6 +15,12 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 
 ---
 
+### 2026-12-24 — Phone sponsor strip becomes a pill of the dock
+
+- **Path:** `site/src/components/app/sponsor-banner.css`, `sponsor-banner.tsx` (`SponsorStrip`, `SponsorStripBar`), `site/src/index.css` (the dock's variables now also reach `.phone-strip`).
+- **Change:** the edge-to-edge strip did not fit a floating bar. It is now a pill with the dock's width, corners, surface and shadow, above the open dock; when the dock folds to its button on scroll, the pill drops into the room beside it. No new variant.
+- **Callers:** Shell (every page with the strip), blog, catalogue. Re-check at 320, 375 and 768, open and folded.
+
 ### 2026-12-23 — Blog article top, report list and scroll cues
 - **Path:** `site/src/components/app/{blog-editorial.tsx,skeletons.tsx}`, `site/src/pages/{Blog.tsx,DesignSystem.tsx}`, `site/src/index.css`.
 - **Change:** the article drops the author card (the byline already names the author), puts the standfirst above a narrower 16:9 cover, and its skeleton matches. New `BlogReportList` (title and date rows) replaces the thumbnail teasers for finished reports. The blog nav and prose tables fade at the right edge while there is more to scroll.
