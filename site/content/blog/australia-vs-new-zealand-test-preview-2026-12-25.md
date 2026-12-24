@@ -1,7 +1,7 @@
 ---
 slug: "australia-vs-new-zealand-test-preview-2026-12-25"
 title: "Australia vs New Zealand: Boxing Day Test preview"
-excerpt: "New Zealand lead 1-0 and can seal the series at the MCG, where Australia are expected to recall Cummins and Hazlewood amid injury concerns."
+excerpt: "Australia trail 1-0 and must win at the MCG to keep the series alive; New Zealand can seal it with a match to spare."
 category: "Match preview"
 date: "2026-12-25"
 author: "The Fancy Desk"
@@ -10,55 +10,63 @@ coverText: ["Australia","New Zealand","Test"]
 coverAlt: "Australia v New Zealand Test match preview"
 featured: false
 tags: ["match preview","Australia","New Zealand","New Zealand tour of Australia 2026-27"]
-keyPoints: ["Australia have won 6 of the last 8 meetings in this format","Sam Konstas replaces the injured Matt Renshaw in Australia's squad","Mitchell Santner returns to New Zealand's squad after a broken hand"]
+keyPoints: ["Australia have won 1 of their last 5 Tests; New Zealand are unbeaten in 5","Sam Konstas replaces the injured Matt Renshaw in Australia's squad","New Zealand's Mitchell Santner returns from a broken hand"]
 previewFixture: "2026-12-25-australia-v-new-zealand"
-previewInputs: "1hq7ysv"
-previewUpdated: "2026-12-24T14:20Z"
+previewInputs: "yfoys1"
+previewUpdated: "2026-12-24T15:20Z"
 ---
 
 ## Match overview
 
-Australia and New Zealand meet in the third Test of the four-match series at the Melbourne Cricket Ground, starting on Boxing Day.
+Australia host New Zealand in the third Test at the Melbourne Cricket Ground, with the visitors leading the four-match series 1-0 after a 77-run win in Adelaide.
 
-Australia are searching for their first win of the series, having drawn the first Test in Perth before losing in Adelaide. The hosts have been hit by injuries, with Matt Renshaw ruled out and Sam Konstas added to the squad as batting cover.
+The first Test in Perth was drawn. Australia have won 1 of their last 5 Tests, losing 3, while New Zealand have won 2 of their last 5 without defeat. In the last 8 meetings in this format, Australia have won 6 and New Zealand 1, with 1 other result.
 
 *From: ICC, cricket.com.au.*
 
 ## Venue, pitch and conditions
 
-Figures for the venue show 23 matches, an average first-innings score of 328, and a bat-first win percentage of 48 across 21 decided matches.
+Australia had won four in a row at the venue before losing to England by four wickets last summer.
 
-*From: cricket.com.au.*
+The Footy Almanac's preview expects a wicket similar to those already used in the series and says Australia will need to attack to win.
+
+*From: cricket.com.au, The Footy Almanac.*
 
 ## Form and head-to-head
 
-Australia's last five results in this format read W, L, L, D, L, with one win and three losses from five matches. New Zealand's last five read W, D, D, D, W, with two wins and no losses.
+Australia's recent run is poor: a win and two losses against South Africa, then a draw and a loss against New Zealand. New Zealand, by contrast, beat England, drew twice with India, drew with Australia in Perth and won in Adelaide.
 
-In the last 8 meetings in this format, Australia have won 6, New Zealand 1, with 1 other result.
+The Footy Almanac's preview says the momentum is clearly with the visitors, describing New Zealand as a cohesive unit while Australia look fragile with bat and ball.
 
-*From: ICC.*
+*From: The Footy Almanac.*
 
 ## Expected XIs
 
-It reports that Mitch Starc and Matthew Renshaw are ruled out with hamstring injuries, that one of Sam Konstas or Jake Weatherald will replace Renshaw at the top of the order, and that Alex Carey's broken finger will be closely monitored.
+Mitch Starc and Matthew Renshaw are ruled out with hamstring injuries, and either Sam Konstas or Jake Weatherald is expected to replace Renshaw at the top of the order.
 
-The Footy Almanac's preview expects Jamieson to return and suggests Cummins and Hazlewood are set to come back.
+The same preview says Alex Carey showed no obvious discomfort with his broken finger in the nets on Thursday, and that Pat Cummins and Josh Hazlewood are firming for returns. Todd Murphy's inclusion is reported to put pressure on Mitch Swepson.
+
+Mitchell Santner is very likely to return after recovering from a broken hand, while Matt Henry's back will be monitored.
+
+The Footy Almanac's preview suspects Kyle Jamieson will return and that Josh Hazlewood will come in for Michael Neser.
 
 *From: cricket.com.au, SEN, The Footy Almanac.*
 
 ## What the previews predict
 
-The Footy Almanac's preview says the momentum is clearly with New Zealand and that the tourists need nothing to change, while suggesting a more dominant Australian bowling outing if Cummins and Hazlewood both return.
+The Footy Almanac's preview says the pressure is squarely on Australia, and that if Cummins and Hazlewood both return it suspects a more dominant outing with the ball. It adds that New Zealand need change nothing and can be as boring as they like while results keep coming.
 
-The Guardian's Geoff Lemon argues Australia are in disarray and that an SOS should be sent to Nathan Lyon.
+SEN's Bharat Sundaresan says this Test could decide a lot about the future of Australia's Test setup, calling it possibly the lowest point of Pat Cummins' Test team in terms of results.
+
+The Guardian's Geoff Lemon argues Australia are in disarray and that an SOS to Nathan Lyon is overdue given the injury list.
 
 *From: The Footy Almanac, SEN, The Guardian.*
 
 ## Key players
 
-The Footy Almanac's preview points to Travis Head's return to form with a century, Josh Inglis falling short for 99, and Tom Latham's 80 in the first innings, while wondering whether Rachin Ravindra can convert a start into a big score.
+The Footy Almanac's preview highlights Travis Head's century in Adelaide, Josh Inglis falling short on 99, and Tom Latham's 80 in the first innings.
 
-The Guardian's Geoff Lemon highlights Nathan Lyon's record against New Zealand of 63 wickets at 18.87, and SMH's report on Adelaide names Matthew Fisher (4-48), Michael Rae (2-52) and Rachin Ravindra (3-28) among New Zealand's wicket-takers.
+The Guardian's Geoff Lemon points to Nathan Lyon's record against New Zealand of 63 wickets at 18.87, and SMH's report credits Matthew Fisher (4-48), Michael Rae and Rachin Ravindra (3-28) for New Zealand's Adelaide win.
 
 *From: cricket.com.au, The Footy Almanac, The Guardian, SMH.com.au.*
 
