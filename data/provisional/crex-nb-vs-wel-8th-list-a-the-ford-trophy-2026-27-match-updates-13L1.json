@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-24",
   "date": "2026-11-04",
   "event": "The Ford Trophy",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "MR8",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7KL",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "BGU",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "51",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "14H",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -111,6 +116,7 @@
       "runs": "84",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "CTG",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "71",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "D7I",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "7IS",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "26",
       "runs_conceded": "31",
       "sixes": "1",
+      "source_player_id": "1T8",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "4"
@@ -187,6 +196,7 @@
       "runs": "5",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "8B",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "3"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "5F3",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "FOK",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -244,6 +256,7 @@
       "runs": "32",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "4VM",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "0",
       "runs_conceded": "58",
       "sixes": "0",
+      "source_player_id": "MAH",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "91",
       "sixes": "0",
+      "source_player_id": "MYK",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "4"
@@ -301,6 +316,7 @@
       "runs": "4",
       "runs_conceded": "72",
       "sixes": "0",
+      "source_player_id": "AZ3",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "1"
@@ -320,6 +336,7 @@
       "runs": "30",
       "runs_conceded": "50",
       "sixes": "1",
+      "source_player_id": "DF3",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -339,6 +356,7 @@
       "runs": "3",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "4VI",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -358,6 +376,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3QQ",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -377,6 +396,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4VH",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -396,6 +416,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4WX",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -415,6 +436,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M26",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
@@ -434,6 +456,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M5O",
       "stumpings": "0",
       "team": "Northern Brave",
       "wickets": "0"
