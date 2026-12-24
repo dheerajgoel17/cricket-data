@@ -94,6 +94,7 @@ class MatchRecord:
     player_of_match: str = ""
     status: str = "canonical"  # canonical | provisional
     source: str = ""
+    method: str = ""  # "DLS" when the source's result line names a weather method (the margin drops it); JSON only, not a CSV column
     players: list[PlayerPerf] = field(default_factory=list)
     innings: list[dict] = field(default_factory=list)  # scraped matches: [{"team", "runs", "wickets", "balls"}] as the source states them; optional fow/fowb from batter rows; not a CSV column
 
