@@ -52,8 +52,9 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
   const lean = under ? "U" : "O";
   const leanLine = under && r.underLine != null ? r.underLine : r.overLine != null ? r.overLine : r.line;
   const price = under ? r.under : r.over;
+  const value = r.edge != null && r.edge > 0;
   const mark = standing ?? r.standing;
-  const stamp = sideStamp(r.side, mark?.verdict ?? null);
+  const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
   const edgeColor = r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
   const padX = inset ? space.inset : space.gutter;
   const toss = r.kind === "toss";
@@ -77,9 +78,19 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
           ) : (mark?.state !== "void" && !r.pick) || r.live ? (
             <View style={styles.priceRow}>
               {mark?.state !== "void" && !r.pick ? <Text style={styles.priceLine} numberOfLines={1}>
-                <Text style={{ color: under ? color.miss : color.primary }}>{lean}</Text>
-                {" "}
-                <Text>{leanLine}</Text>
+                {value ? (
+                  <>
+                    <Text style={{ color: under ? color.miss : color.primary }}>{lean}</Text>
+                    {" "}
+                    <Text>{leanLine}</Text>
+                  </>
+                ) : (
+                  <>
+                    <Text style={{ color: color["muted-foreground"] }}>No edge</Text>
+                    {" "}
+                    <Text style={{ color: color["muted-foreground"] }}>{leanLine}</Text>
+                  </>
+                )}
                 {typeof r.innScope === "string" && r.innScope ? <Text> {r.innScope}</Text> : null}
                 {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
               </Text> : null}

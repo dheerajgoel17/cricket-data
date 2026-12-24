@@ -66,13 +66,23 @@ export function FancyLineMeta({ r, standing }: { r: any; standing?: Standing | n
   const under = r.side === "under";
   const leanLine = under && r.underLine != null ? r.underLine : r.overLine != null ? r.overLine : r.line;
   const price = under ? r.under : r.over;
+  const value = r.edge != null && r.edge > 0;
   const mark = standing ?? r.standing;
-  const stamp = sideStamp(r.side, mark?.verdict ?? null);
+  const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
   const innScope = typeof r.innScope === "string" ? r.innScope : "";
   return (
     <span className="flex min-w-0 items-center gap-x-tight text-callout font-sans font-emphasis leading-snug text-foreground">
-      <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{under ? "U" : "O"}</span>
-      <span className="shrink-0 tabular-nums">{leanLine}</span>
+      {value ? (
+        <>
+          <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{under ? "U" : "O"}</span>
+          <span className="shrink-0 tabular-nums">{leanLine}</span>
+        </>
+      ) : (
+        <>
+          <span className="shrink-0 text-caption font-label uppercase tracking-wide text-muted-foreground">No edge</span>
+          <span className="shrink-0 tabular-nums text-muted-foreground">{leanLine}</span>
+        </>
+      )}
       {innScope ? <span className="min-w-0 truncate">{innScope}</span> : null}
       {price > 1 ? <span className="shrink-0 font-condensed tabular-nums text-muted-foreground">{odds(price)}</span> : null}
       {stamp ? <ResultStamp kind={stamp} /> : null}
