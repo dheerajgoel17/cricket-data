@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-24 08:14 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-24 09:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Brisbane Heat|Sydney Sixers|2026-12-26",
+   "match": "Sydney Sixers vs Brisbane Heat",
+   "start_utc": "2026-12-26T07:05:00Z",
+   "start_ist": "2026-12-26 12:35 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "UT Khawaja (Brisbane Heat) to Score a Fifty in the Match",
+   "team_scope": "",
+   "selection": "UT Khawaja 50+ no",
+   "player_matched_as": "UT Khawaja",
+   "player_id": "331ea488",
+   "player_team": "Brisbane Heat",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.31,
+   "best_source": "feedl",
+   "effective_odds_after_commission": 1.31,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0808,
+   "implied_prob": 0.7634,
+   "fair_odds": 1.205,
+   "fair_prob": 0.8296,
+   "model_prob": 0.8741,
+   "market_prob": 0.7932,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0868,
+   "edge_pct": 8.68,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 87% vs market 79% for 50+ runs; form 23.8 runs/inn recency-weighted T20 (n_eff 11.8; last 5: 3, 5, 17, 66, 2), bats in 96% of games played; at Sydney Cricket Ground, Sydney: 3 inns avg 14.0; vs Sydney Sixers: 7 inns avg 11.0; context adj: opposition strength -1%; weather: rain chance up to 50%, high humidity 84%",
+   "notes": "3 market source(s) for fair price; model 0.874 vs market 0.793; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 50% rain chance, 1.6 mm forecast during the match - shortened match or void props possible",
+   "model_detail": {
+    "n_eff": 11.8,
+    "expected": 23.33,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.957,
+    "venue_matched": "sydney cricket ground",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": true,
+   "weather": {
+    "rain_prob_max_pct": 50,
+    "rain_mm_in_window": 1.6,
+    "humidity_pct": 84,
+    "cloud_pct": 66,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "60fd16037517ee57",
+   "alert_key": "male|Brisbane Heat|Sydney Sixers|2026-12-26|batter_milestone||UT Khawaja 50+ no|49.5|under",
+   "alerted_at_ist": "2026-12-24 09:05 IST",
+   "realert": true,
+   "previous_edge": 0.051
+  }
+ ]
 }
