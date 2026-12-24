@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-24T16:35:22Z",
+ "generated_at_utc": "2026-12-24T17:35:38Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -602,6 +602,29 @@
    "chance": 0.6,
    "edge": 0.2,
    "edge_pct": 20,
+   "bat_first": true
+  },
+  {
+   "alert_id": "2026-12-26-south-africa-women-v-india-women|overs_10_bf|South Africa Women|0|over",
+   "fixture_id": "2026-12-26-south-africa-women-v-india-women",
+   "match": "South Africa Women vs India Women",
+   "format": "T20",
+   "series": "India Women tour of South Africa 2026",
+   "start_utc": "2026-12-26T16:00:00Z",
+   "start_ist": "2026-12-26 21:30 IST",
+   "key": "overs_10_bf",
+   "team": "South Africa Women",
+   "inn": 0,
+   "side": "over",
+   "line": 75.5,
+   "best_odds": 2,
+   "best_source": "ReddyBook Fancy",
+   "hits": 12,
+   "played": 19,
+   "window": 20,
+   "chance": 0.5862,
+   "edge": 0.1724,
+   "edge_pct": 17.2,
    "bat_first": true
   },
   {
