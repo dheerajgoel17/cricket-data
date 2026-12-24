@@ -22,7 +22,7 @@ from cricket_data.store import Store
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
 from cricket_site.guard import max_len_s
-from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, parse_match
+from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, OVERS_QUAL, parse_match
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
 from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
 
@@ -686,7 +686,10 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         # An Indian-fancy team total is void when DLS reduces the match, even if it
         # reaches the 80% threshold (owner ruling, Sydney Thunder over 172.5).
         # settle_one still settles a line already passed before the reduction.
-        return None, True
+        # An innings that ran its full overs, or was all out, was not reduced and stands (owner ruling, Hobart over 187.5).
+        sched = (m.get("judge_overs") or m.get("overs") or INN_LEN.get(m["fmt"], 0)) * m["bpo"]
+        if not (sched and all(i["wkts"] >= 10 or i["balls"] >= sched for i in rows)):
+            return None, True
     elif not qualifies(m):
         return None, True
     field = {"runs": "runs", "fours": "f4", "sixes": "f6", "dismissals": "wkts"}[stat]
@@ -727,7 +730,23 @@ def _highest_over(innings: list[dict], bpo: int, line: float | None = None) -> i
     return None if line is not None and slack and best <= line < best + slack else best
 
 
-def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bool]:
+_WHOLE_MATCH = ("runs", "boundaries", "fours", "sixes", "boundary_free_overs")
+
+
+def _stands_whole(tip: dict, m: dict, stat: str) -> bool:
+    """A rain-hit (DLS) match total stands when 80% of the two innings' scheduled balls, counted together, were bowled (owner ruling,
+    Renegades v Hurricanes). A match-runs Yes / No (fancy) keeps the usual rules unless the tipster's ``fancy_80`` setting says otherwise."""
+    overs = m.get("judge_overs") or m.get("overs") or INN_LEN.get(m["fmt"], 0)
+    if (not m.get("dls") or stat not in _WHOLE_MATCH or m["fmt"] in MULTI_DAY_FMTS or len(m.get("innings") or []) != 2
+            or m.get("res") not in (0, 1) or not overs):
+        return False
+    if (stat == "runs" and re.search(r"\b(?:yes|no|not|lambi)\b", tip.get("text") or "", re.I)
+            and not tipster_settings.setting(tip.get("tipster_key") or "", "fancy_80")):
+        return False
+    return sum(i["balls"] for i in m["innings"]) >= round(OVERS_QUAL * 2 * overs * m["bpo"])
+
+
+def _match_total(m: dict, stat: str, line: float | None = None, *, stands: bool = False) -> tuple[Any, bool]:
     innings = m.get("innings") or []
     if not innings or m.get("incomplete"):
         return None, False
@@ -742,6 +761,8 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
     if stat == "first_innings_runs":
         return (None, True) if m.get("dls") else (innings[0]["runs"], False)
     if stat == "boundary_free_overs":
+        if stands:
+            return m.get("boundary_free_overs"), False
         expected = INN_LEN.get(m["fmt"])
         if not expected or m["fmt"] in MULTI_DAY_FMTS or m.get("res") not in (0, 1) or len(innings) != 2:
             return None, False
@@ -759,7 +780,7 @@ def _match_total(m: dict, stat: str, line: float | None = None) -> tuple[Any, bo
             ):
                 return None, False
         return m.get("boundary_free_overs"), False
-    if not qualifies(m):
+    if not stands and not qualifies(m):
         return None, True
     if stat == "first_innings_top_score":
         return max((b["r"] for b in innings[0].get("bat", {}).values()), default=None), False
@@ -1264,7 +1285,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 value, voided = (None, True) if not qualifies(score) else (max(conceded), False)
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": tip["market"]}
         elif score and total_market:
-            value, voided = _match_total(score, total_market, tip["line"])
+            value, voided = _match_total(score, total_market, tip["line"], stands=_stands_whole(tip, score, total_market))
             if voided and _determined(tip, part := _so_far(score, total_market)):
                 value, voided = part, False  # the line was passed before play stopped: the result was already determined
             resolved = {"kind": "fancy", "team": "", "inn": 0, "player_id": None, "player_name": "", "stat": "",

@@ -6,7 +6,7 @@ from cricket_data.models import MatchRecord
 from cricket_data.provisional import write_provisional
 from cricket_data.store import Store
 from cricket_site.build import _dls_margin
-from value_bets.tips_settle import _fancy_value, _match_total, _team_match
+from value_bets.tips_settle import _fancy_value, _match_total, _stands_whole, _team_match
 
 
 def _page(headline):
@@ -43,3 +43,17 @@ def test_a_short_marked_chase_voids_totals_but_keeps_a_fallen_wicket():
 def test_a_league_name_after_a_code_is_ignored():
     sides = ("Melbourne Renegades", "Hobart Hurricanes")
     assert _team_match("HH BBL", sides, False, prefix=True) == "Hobart Hurricanes"
+
+
+def test_rain_hit_rules_full_innings_and_whole_match_80_percent():
+    # 153 in a full 20, then 134/4 in 14.3: 207 of 240 balls (86%)
+    cut = card((120, 153, 8), (87, 134, 4), overs=0, dls=1, winner="Gulf Giants")
+    first, second = (i["team"] for i in cut["innings"])
+    assert _fancy_value(cut, first, "runs", 0, 0, False) == (153, False)
+    assert _fancy_value(cut, second, "runs", 0, 0, False) == (None, True)
+    tip = {"tipster_key": "edgegod", "text": "Total Match Runs o332.5"}
+    assert _match_total(cut, "runs", 332.5, stands=_stands_whole(tip, cut, "runs")) == (287, False)
+    assert not _stands_whole({**tip, "text": "Match runs 332 Yes"}, cut, "runs")
+    assert _stands_whole({"tipster_key": "tc_edge", "text": "332 Yes"}, cut, "runs")
+    short = card((120, 153, 8), (60, 90, 4), overs=0, dls=1, winner="Gulf Giants")  # 75%
+    assert not _stands_whole(tip, short, "runs")
