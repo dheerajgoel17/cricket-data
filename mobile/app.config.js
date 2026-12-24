@@ -3,6 +3,7 @@
 // (a dependency, a plugin, a font, app.json) needs a new build AND a new `version` in app.json, which is the runtime an update must match. See docs/OPERATIONS.md "App updates".
 // Push notifications (Firebase): `google-services.json` is not in the repository. Where the file is (mobile/google-services.json, or the path in GOOGLE_SERVICES_JSON) the Android build
 // takes it; without it the app builds and runs, and the notification screen says they are not available. See docs/OPERATIONS.md "App notifications".
+/* global __dirname */
 const fs = require("fs");
 const path = require("path");
 

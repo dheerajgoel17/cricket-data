@@ -1,3 +1,4 @@
+/* global Buffer */
 // Dev only, for the browser preview (`npm run web`): a browser cannot send the app's own user agent or read the gate cookie, so Metro answers
 // `/__site/*` itself, doing the gate call and the cookie on the server side and passing the unwrap key back in `X-Cd-K`. Native builds never use this.
 const UA = "FancyCash/preview (web)";
