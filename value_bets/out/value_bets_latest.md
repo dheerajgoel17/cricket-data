@@ -1,18 +1,18 @@
-# Cricket value bets - 2026-12-24 07:00 IST
+# Cricket value bets - 2026-12-24 08:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 38 prices
 - **smarkets**: ok, 481 prices
-- **feedk**: ok, 340 prices, 7 events
-- **feedl**: ok, 1224 prices, 38 events
+- **feedk**: ok, 400 prices, 7 events
+- **feedl**: ok, 1232 prices, 38 events
 - **feedg**: ok, 88 prices, 5 events
 - **feedf**: ok, 346 prices, 5 events
-- **feedh**: ok, 3892 prices, 85 events
+- **feedh**: ok, 3892 prices, 84 events
 - **feede**: ok, 1166 prices, 32 events
 - **feedj**: ok, 842 prices, 14 events
-- **feedi**: ok, 2504 prices, 29 events
+- **feedi**: ok, 2511 prices, 29 events
 
 Matches starting in next 168h: **47**, markets priced: **611**, value bets: **7** (new alerts: 0). Min edge 5%.
 
@@ -37,4 +37,4 @@ Matches starting in next 168h: **47**, markets priced: **611**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Amucc (male), Central Districts Stags (male), Citizens Bank (male), Karwan Cricket Club (male), Melbourne Pirates (male), Victorian Royals (male), Walton (male)
 
-Runtime 332.6s. Snapshot: `odds_20261224T013051Z.jsonl.gz`
+Runtime 276.1s. Snapshot: `odds_20261224T023048Z.jsonl.gz`
