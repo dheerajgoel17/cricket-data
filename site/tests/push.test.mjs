@@ -95,6 +95,16 @@ test("what is said comes from the data: listed, moved, settled and under way", (
   assert.equal(got.length, 4);
 });
 
+test("a followed match is told when it starts and when it ends, with nothing saved", () => {
+  const final = { ...live[0], summary: "Alpha won by 4 runs" };
+  const on = { ...fixtures[0], id: "2026-12-24-alpha-v-epsilon", b: "Epsilon", start: live[1].start };
+  const got = alertsFor({ watch: { fixtures: [fixtures[0].id, on.id] }, prefs: PUSH_DEFAULTS }, { coming: comingLines(doc, NOW), doc, live: [final, live[1]], fixtures: [...fixtures, on], now: NOW });
+  assert.deepEqual(got.map((i) => [i.category, i.line]), [["results", "Alpha v Delta · Alpha won by 4 runs"], ["match_start", "Alpha v Epsilon · T20"]]);
+  assert.equal(messagesFor(got)[0].title, "Match finished");
+  assert.deepEqual(cleanRegistration(body({ watch: { fixtures: [on.id] } })).watch.fixtures, [on.id]);
+  assert.equal(cleanRegistration(body({ watch: { fixtures: ["../x y"] } })), null);
+});
+
 test("a switched-off category says nothing; all off says nothing", () => {
   for (const id of PUSH_IDS) assert.ok(!items({ lines: [line, { ...line, pid: "p2" }], teams: ["Alpha"] }, { ...PUSH_DEFAULTS, [id]: false }).some((i) => i.category === id), id);
   assert.deepEqual(items({ lines: [line], teams: ["Alpha"] }, Object.fromEntries(PUSH_IDS.map((id) => [id, false]))), []);

@@ -59,6 +59,8 @@ Android only, over Firebase Cloud Messaging (`expo-notifications` for the token,
 ## Chrome
 Dark only — elevated canvas `#0C0C0E` (never true black). Stack/detail roots wrap `PageAtmosphere` so `PageHeader` shares one canvas with the body (tournament, fancy detail, competitions, ground, search, fixture, player, team). Player / team bind curated side accents (`engine/entity-accents.js`) with `EntityHeroWash` inside the scroll hero — never a fixed screen wash. Sticky chrome (`BlurBar merge` + `useChromeScrim`) is clear at rest, then solid elevated once content scrolls under it (player + fixture); no permanent slab at rest, no second bar gradient. Tabs keep transparent `AppHeader` + hairline on `color.background`. The shared floating tab bar (`src/components/tab-bar.tsx`) collapses to the current tab’s icon on downward scroll. Tap the icon or scroll up to expand it. Lists reserve fixed clearance for the dock and safe area. `Segmented` is the shared JS control on iOS, Android and web. Home phase chips sit in the page flow above the tab bar (`ui/phase-bar.tsx`).
 
+The bell on a match page follows that one match (no sign-in needed): a message when it starts (Match start) and one with the result (Results). The ids are kept on the phone and sent with the registration as `watch.fixtures`; one over a week old is dropped.
+
 **Parity (2026-12-24):** moved-line marks and the tape (`ui/line-move.tsx`, `ui/line-tape.tsx`), match **Preview** (`ui/match-preview.tsx`; press links open in the in-app browser), team page Overview / Results / Squad / Markets, archived final scorecards (`lib/use-score-match.ts`). Ads and the blog are left out on purpose.
 
 ## Run it

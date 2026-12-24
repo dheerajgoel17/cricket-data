@@ -3,14 +3,14 @@
 import { Platform } from "react-native";
 import * as Crypto from "expo-crypto";
 import { requireOptionalNativeModule } from "expo";
-import { PUSH_CATEGORIES } from "@cricket/engine/push.js";
+import { MAX_FIXTURES, PUSH_CATEGORIES } from "@cricket/engine/push.js";
 import { SITE_URL, USER_AGENT } from "@/lib/config";
 import { DEFAULT_SETTINGS, NO_WATCH, quietBody, type PushSettings, type Watch } from "@/lib/push-core";
 import { storage } from "@/lib/storage";
 
 type Lib = typeof import("expo-notifications");
 
-const SETTINGS = "push-settings-v1", REG = "push-reg-v1", SECRET = "push-secret-v1", WATCH = "push-watch-v1", OFFERED = "push-offered-v1";
+const FOLLOW = "push-follow-v1", SETTINGS = "push-settings-v1", REG = "push-reg-v1", SECRET = "push-secret-v1", WATCH = "push-watch-v1", OFFERED = "push-offered-v1";
 /** The server forgets a device it has not heard from in months, so an unchanged registration is sent again weekly. */
 const REFRESH_MS = 7 * 864e5;
 
@@ -30,6 +30,18 @@ export const subscribeSettings = (fn: () => void) => storage.subscribe(SETTINGS,
 export const readRegistration = () => storage.get(REG, null) as Registration | null;
 export const subscribeRegistration = (fn: () => void) => storage.subscribe(REG, fn);
 export function saveSettings(next: Partial<PushSettings>) { storage.set(SETTINGS, { ...readSettings(), ...next }); }
+
+/** Matches followed one by one (the bell on a match page), kept on the phone; one that started over a week ago is dropped. */
+export type Followed = { id: string; start: string };
+const NONE: Followed[] = [];
+export const readFollowed = () => storage.get(FOLLOW, NONE) as Followed[];
+export const subscribeFollowed = (fn: () => void) => storage.subscribe(FOLLOW, fn);
+const followedIds = (now = Date.now()) => readFollowed().filter((f) => !(now - Date.parse(f.start) > 8 * 864e5)).map((f) => f.id);
+export function setFollowed(match: Followed, on: boolean) {
+  const keep = new Set(followedIds());
+  const rest = readFollowed().filter((f) => f.id !== match.id && keep.has(f.id));
+  storage.set(FOLLOW, on ? [...rest, match].slice(-MAX_FIXTURES) : rest);
+}
 
 export const offered = () => storage.get(OFFERED, false) as boolean;
 export const markOffered = () => storage.set(OFFERED, true);
@@ -86,6 +98,7 @@ async function syncOnce(watch: () => Promise<Watch>) {
   let saved: Watch;
   // a switch turned off must reach the server even when the saved list cannot be read just now
   try { saved = await watch(); storage.set(WATCH, saved); } catch { saved = storage.get(WATCH, NO_WATCH) as Watch; }
+  saved = { ...saved, fixtures: followedIds() };
   const body = () => ({ action: "register", token, secret: secret(), platform: "android", prefs: s.prefs, quiet: quietBody(s.quiet), watch: saved });
   if (old && old.sent === JSON.stringify(body()) && Date.now() - old.at < REFRESH_MS) return;
   let status = await post(body());

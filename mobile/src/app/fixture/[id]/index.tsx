@@ -61,6 +61,7 @@ import { PageHeader, RoundButton } from "@/ui/page-header";
 import { FilterSection, FilterSheet } from "@/ui/sheet";
 import { PropRow } from "@/ui/prop-row";
 import { GroundPage } from "@/ui/ground-page";
+import { canFollow, MatchBell } from "@/ui/match-bell";
 import { FixtureWinProb } from "@/ui/win-prob";
 import { MatchPreview } from "@/ui/match-preview";
 import { LineMovesStrip } from "@/ui/line-move";
@@ -146,6 +147,8 @@ export default function FixturePage() {
   const sectionsTop = useSharedValue(0);
   const [pinned, setPinned] = useState(false);
   useAnimatedReaction(() => sectionsTop.value > 0 && y.value >= sectionsTop.value - barH, (on, was) => { if (on !== was) runOnJS(setPinned)(on); }, [barH]);
+  // no bell once a match is over: there is nothing left to be told
+  const bell = !!f && !final && canFollow();
   const share = () => {
     if (!f) return;
     const url = shareFixtureUrl(SITE_URL, f.id);
@@ -285,7 +288,7 @@ export default function FixturePage() {
       >
         <ChromeScrim y={y} target={target} />
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
-          <PageHeader title={f ? `${f.a} v ${f.b}` : "Match"} subtitle={f ? seriesName(f) : undefined} right={f ? <RoundButton label="Share" onPress={share}><Ionicons name="share-outline" size={icon.md} color={color.foreground} /></RoundButton> : undefined} />
+          <PageHeader title={f ? `${f.a} v ${f.b}` : "Match"} subtitle={f ? seriesName(f) : undefined} buttons={bell ? 2 : 1} right={f ? <>{bell ? <MatchBell match={{ id: f.id, start: f.start }} /> : null}<RoundButton label="Share" onPress={share}><Ionicons name="share-outline" size={icon.md} color={color.foreground} /></RoundButton></> : undefined} />
         </BlurBar>
       </View>
       {pinned && bodyReady ? (
