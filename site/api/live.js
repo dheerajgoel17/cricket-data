@@ -83,7 +83,7 @@ async function send(req, res, status, body) {
 }
 
 export function liveHandler(readIdentity = () => readFile(join(process.cwd(), IDENTITY_FILE), "utf8").then(JSON.parse), makeFeed = createFeed) {
-  const feed = makeFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: inplaySnapshot, ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
+  const feed = makeFeed({ base, feedBase, getJson, getText, getHtml, loadIdentity: identityLoader(readIdentity), loadInplay: () => inplaySnapshot(Date.now(), "live"), ttlMs: LIVE_SCORE_TTL_MS, readBudget: Number(process.env.LIVE_READ_BUDGET) || undefined });
   return async function handler(req, res) {
     res.setHeader("Cache-Control", `public, s-maxage=${LIVE_SCORE_TTL_MS / 1000}`);
     if (req.method !== "GET") return res.status(405).json({ error: "GET only" });

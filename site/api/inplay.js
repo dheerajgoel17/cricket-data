@@ -7,7 +7,10 @@ import { LIVE_TTL_MS } from "@cricket/engine/live.js";
 import { shortInplay } from "@cricket/engine/inplay-lines.js";
 import { wireFeed } from "@cricket/engine/wrap-node.js";
 
-const UA = "cricket-props-hub-inplay/0.1 (server)";
+// Supabase's gateway records the User-Agent, so the reader suffix splits the three reads of this
+// one row without adding a log event per request. The reader is the call that actually fetched.
+const UA = "cricket-props-hub-inplay/0.1 (server";
+export const readerUa = (reader = "inplay-full") => `${UA}; ${reader})`;
 const FETCH_MS = 6000;
 /** The writer saves once a run, and a run longer than a minute costs the next minute's slot, so saves land up to about two minutes apart. Past three minutes it is a dead writer, not a live price. */
 export const STALE_MS = 180_000;
@@ -22,18 +25,18 @@ export function fromRow(row, now = Date.now()) {
   return { asOf: new Date(at).toISOString(), source: "inplay", matches: row.body.matches };
 }
 
-async function readRow(now) {
+async function readRow(now, reader) {
   const base = String(process.env.SUPABASE_URL || "").replace(/\/+$/, ""), key = String(process.env.SUPABASE_ANON_KEY || "").trim();
   if (!base || !key) return empty();
-  const r = await fetch(`${base}/rest/v1/inplay_lines?select=as_of,body&id=eq.1`, { headers: { apikey: key, Accept: "application/json", "User-Agent": UA }, signal: AbortSignal.timeout(FETCH_MS) });
+  const r = await fetch(`${base}/rest/v1/inplay_lines?select=as_of,body&id=eq.1`, { headers: { apikey: key, Accept: "application/json", "User-Agent": readerUa(reader) }, signal: AbortSignal.timeout(FETCH_MS) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return fromRow((await r.json())[0], now);
 }
 
 /** One read at a time and a body no older than the cache window: a burst of viewers is one request to Supabase. */
-export async function snapshot(now = Date.now()) {
+export async function snapshot(now = Date.now(), reader = "inplay-full") {
   if (last && now - last.t < LIVE_TTL_MS) return last.body;
-  inflight ||= readRow(now).then((body) => { last = { t: now, body }; return body; }).finally(() => { inflight = null; });
+  inflight ||= readRow(now, reader).then((body) => { last = { t: now, body }; return body; }).finally(() => { inflight = null; });
   return inflight;
 }
 export const lastBody = () => last?.body || null;
@@ -48,7 +51,7 @@ export default async function handler(req, res) {
   const q = req.query || (req.url ? Object.fromEntries(new URL(req.url, "http://localhost").searchParams) : {});
   const short = q.v === "2"; // opt-in: old clients keep the full view they already read
   try {
-    const body = await snapshot();
+    const body = await snapshot(Date.now(), short ? "inplay-short" : "inplay-full");
     return await send(res, 200, short ? shortInplay(body) : body);
   } catch (e) {
     if (lastBody()) return send(res, 200, short ? shortInplay({ ...lastBody(), stale: true }) : { ...lastBody(), stale: true });

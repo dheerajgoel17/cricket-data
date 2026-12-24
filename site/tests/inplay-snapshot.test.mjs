@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { GAP_MS, ROUNDS, describeKey, loadExtra, loadFirsts, readFeed, readRound, run, saveBody } from "../scripts/inplay-snapshot.mjs";
+import { GAP_MS, PREV_UA, ROUNDS, describeKey, loadExtra, loadFirsts, readFeed, readRound, run, saveBody } from "../scripts/inplay-snapshot.mjs";
 
 const q = (group_name, label, handicap, odds_dec) => ({ group_name, label, line: handicap, side: label, handicap, odds_dec });
 const DOC = { matches: [
@@ -121,6 +121,16 @@ test("the last run's first lines are read back from the row, and nothing readabl
   assert.deepEqual(await loadFirsts({ base: "https://db.invalid", key: "svc", fetchImpl: async () => new Response("[]") }), {});
   assert.deepEqual(await loadFirsts({ base: "https://db.invalid", key: "svc", fetchImpl: async () => new Response(null, { status: 500 }) }), {});
   assert.deepEqual(await loadFirsts({ base: "https://db.invalid", key: "svc", fetchImpl: async () => { throw new Error("down"); } }), {});
+});
+
+test("the previous-body read identifies itself to the gateway", async () => {
+  let headers;
+  await loadFirsts({
+    base: "https://db.invalid", key: "svc",
+    fetchImpl: async (_url, init) => { headers = init.headers; return new Response("[]"); },
+  });
+  assert.equal(headers["User-Agent"], PREV_UA);
+  assert.equal(PREV_UA, "cricket-props-hub-inplay/0.1 (server; snapshot-prev)");
 });
 
 test("line history and archive share the successful score read, but a new round gets a fresh one", async () => {
