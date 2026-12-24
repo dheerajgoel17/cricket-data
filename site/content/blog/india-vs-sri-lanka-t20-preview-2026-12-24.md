@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-24"
-title: "India vs Sri Lanka 2nd T20I at Cuttack: preview"
-excerpt: "India lead the series 1-0 and meet Sri Lanka again at Barabati Stadium, where one preview expects the hosts to be tested."
+title: "India vs Sri Lanka 2nd T20I: Cuttack preview"
+excerpt: "India lead the three-match T20I series 1-0 and meet Sri Lanka at Barabati Stadium, Cuttack, where one preview expects the hosts to be tested."
 category: "Match preview"
 date: "2026-12-24"
 author: "The Fancy Desk"
@@ -10,63 +10,57 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["India won the first T20I by five wickets in Rajkot","India have 3 wins in their last 5 T20Is; Sri Lanka have 2","Barabati Stadium has hosted 35 T20Is, with an average first-innings score of 157","One preview expects Sri Lanka to win the toss and the match"]
+keyPoints: ["India won the first T20I by five wickets in Rajkot","Barabati Stadium has hosted 35 T20Is, with an average first-innings score of 157","One preview expects Sri Lanka to win the toss and the match","Axar Patel took four wickets in the series opener"]
 previewFixture: "2026-12-24-india-v-sri-lanka"
-previewInputs: "1bzuntt"
-previewUpdated: "2026-12-23T23:20Z"
+previewInputs: "ini655"
+previewUpdated: "2026-12-24T01:20Z"
 ---
 
 ## Match overview
 
-India lead 1-0 after a five-wicket win in the opener in Rajkot, and a win in Cuttack would give them an unassailable 2-0 lead, according to News18.
-
-The teams arrived in Bhubaneswar on Wednesday, where Deccan Chronicle reports fans gathered at the airport and the sides are staying at Hotel Mayfair until December 25. The same report says the fixture is expected to draw a packed house.
-
-*From: News18, Deccan Chronicle.*
+The venue has hosted 35 T20Is, with an average first-innings total of 157 and a 51% win rate for teams batting first.
 
 ## Venue, pitch and conditions
 
-News18 reports that India have played four T20Is at Barabati Stadium, with 2 wins and 2 defeats, and that their only previous T20I against Sri Lanka there was a 93-run win on December 20, 2017. It adds that India's highest total at the ground is 180/3, against Sri Lanka in 2017.
-
-Cricket World's preview gives the ground's average first-innings total in T20Is as 149 and the average second-innings total as 102. The figures supplied for the venue list 35 matches, an average first-innings score of 157 and a bat-first win percentage of 51.
+Cricket World's preview lists an average first-innings total of 149 and an average second-innings total of 102 at the venue in T20Is. No source reports a pitch report or weather conditions for this match.
 
 *From: News18, Cricket World.*
 
 ## Form and head-to-head
 
-India have won 3 of their last 5 T20Is, including the December 22 win over Sri Lanka, while Sri Lanka have won 2 of their last 5. In the last 8 meetings in this format, India have 5 wins to Sri Lanka's 1, with 2 other results.
+India have won three of their last five T20Is, including the series opener against Sri Lanka on December 22. Sri Lanka have won two of their last five, with the Rajkot defeat following a win and two losses against Pakistan and a win over Bangladesh.
 
-Cricket World's preview notes that Sri Lanka batted first in the opener and made 168 for 8, with Kamindu Mendis scoring 58 and Lahiru Udara 45. It says India chased the target in the 17th over, with Abhishek Sharma making 48 off 19 balls and Ishan Kishan 41.
-
-*From: Cricket World.*
+In the last eight meetings in this format, India have won five and Sri Lanka one, with two matches not decided.
 
 ## Expected XIs
 
-Deccan Chronicle reports that India are led by Shreyas Iyer and that Sri Lanka are captained by Kusal Mendis.
+Deccan Chronicle reports that the Indian team is led by Shreyas Iyer and includes Abhishek Sharma and Vaibhav Sooryavanshi, with Gautam Gambhir as head coach, while Sri Lanka are led by Kusal Mendis. No source names an expected or probable playing XI for this match.
 
-Cricket World's preview lists the same two squads and names Kusal Mendis as Sri Lanka's captain. No source reports a confirmed playing XI for the second T20I.
-
-*From: Deccan Chronicle, Cricket World, Al Jazeera.*
+*From: Deccan Chronicle, Cricket World.*
 
 ## Toss view
 
-Cricket World's preview expects Sri Lanka to win the toss. No other source gives a view on what the captain winning the toss may do.
+Cricket World's preview expects Sri Lanka to win the toss. No other source offers a view on what the captain winning the toss may do.
 
 *From: Cricket World.*
 
 ## What the previews predict
 
-Cricket World's preview expects Sri Lanka to win the match, and also names Pathum Nissanka as its player of the match. It expects India to score 160+ batting first and Sri Lanka 170+.
+Cricket World's preview expects Sri Lanka to win the match, with Pathum Nissanka named as its player of the match. The same preview expects India to score 160+ and Sri Lanka 170+ when batting first.
 
-News18 frames the match as a chance for India to take an unassailable 2-0 lead, while the figures show India with 5 wins to Sri Lanka's 1 in the last 8 meetings.
+News18 frames the match as a chance for India to take an unassailable 2-0 lead, while no other source makes a match prediction.
 
 *From: News18, Cricket World.*
 
 ## Key players
 
-Cricket World's preview names Abhishek Sharma as India's top run scorer in the series with 48 runs and Axar Patel as their top wicket taker with 4 scalps; for Sri Lanka it names Kamindu Mendis with 58 runs and Tharindu Ratnayake with 2 scalps. It also singles out Varun Chakravarthy for conceding only 20 runs in 4 overs in the opener.
+News18 highlights Ishan Kishan and Abhishek Sharma, who it says have amassed more than 1,200 T20I runs in 2026, and notes Axar Patel's four wickets in the first T20I.
 
-*From: News18, Cricket World, ICC.*
+Cricket World's preview names Abhishek Sharma as India's top run scorer in the series with 48 runs and Axar Patel as their top wicket taker with 4 scalps, while Kamindu Mendis is Sri Lanka's top run scorer with 58 runs and Tharindu Ratnayake their top wicket taker with 2 scalps. It also names Pathum Nissanka and Shreyas Iyer as its top batter picks, Tharindu Ratnayake and Axar Patel as its top bowler picks, and Dasun Shanaka and Naman Dhir for most sixes.
+
+Hindustan Times reports Abhishek Sharma praising Vaibhav Sooryavanshi after their 57-run opening stand in Rajkot, and ICC reports Varun Chakravarthy saying he is aiming for the 2027 Cricket World Cup after an economical 1/20 spell in the first T20I.
+
+*From: News18, Cricket World, Hindustan Times, ICC.*
 
 ## Sources and credits
 
@@ -75,5 +69,5 @@ This preview is our own summary of what these outlets published; team form, head
 - [What Is India's T20I Record At Cuttack's Barabati Stadium Ahead Of 2nd T20I Against Sri Lanka?](https://www.news18.com/cricket/indias-t20i-record-at-barabati-stadium-in-cuttack-2-wins-2-defeats-10480884.html) (News18)
 - [Cricket Fever Grips Odisha As India, Sri Lanka Teams Arrive in Bhubaneswar](https://www.deccanchronicle.com/nation/cricket-fever-grips-odisha-as-india-sri-lanka-teams-arrive-in-bhubaneswar-2016866) (Deccan Chronicle)
 - [Sri Lanka Tour of India 2026: India vs Sri Lanka – 2nd T20I Match Predictions and Preview, December 24th](https://www.cricketworld.com/sri-lanka-tour-of-india-2026-india-vs-sri-lanka-2nd-t20i-match-predictions-and-preview-december-24th/114956.htm) (Cricket World)
+- [Abhishek Sharma reflects on batting alongside Vaibhav Sooryavanshi in explosive Sri Lanka chase: ‘Always a pleasure’ | Cricket](https://www.hindustantimes.com/cricket/abhishek-sharma-reflects-on-batting-alongside-vaibhav-sooryavanshi-in-explosive-sri-lanka-chase-always-a-pleasure-101797992147074.html) (Hindustan Times)
 - [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
-- [India vs Sri Lanka T20 cricket series: Schedule, time, teams, livestreaming](https://www.aljazeera.com/sports/2026/12/21/india-sri-lanka-cricket-t20-series-schedule-time-teams-livestreaming) (Al Jazeera)
