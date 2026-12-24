@@ -114,6 +114,13 @@ describe("OverviewRow wrapper", () => {
     expect(screen.getByText("Edge")).toBeInTheDocument();
   });
 
+  it("shows no lean side when the edge is not positive", () => {
+    render(<MemoryRouter><FancyLines rows={[{ ...row, edge: -0.04, side: "under" }]} density="compact" onOpen={() => undefined} /></MemoryRouter>);
+    expect(screen.getAllByText("No edge").length).toBeGreaterThan(0);
+    expect(screen.queryByText("U")).toBeNull();
+    expect(screen.queryByText("O")).toBeNull();
+  });
+
   it("Home OverviewRow + fixture FancyLines: In play line, never per-row Live", () => {
     const live = { ...row, live: true, opened: 240.5 };
     // Home: interleaved OverviewRow; fixture Match Fancy: FancyLines.
@@ -184,4 +191,3 @@ describe("live markets share the one table", () => {
     expect(screen.queryAllByText("–")).toHaveLength(0);
   });
 });
-
