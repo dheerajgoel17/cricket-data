@@ -18,5 +18,10 @@
   "edge": 0.0562,
   "start_utc": "2026-12-26T07:05:00Z",
   "alerted_at": "2026-12-23T20:34:08.918475+00:00"
+ },
+ "male|India|Sri Lanka|2026-12-27|bowler_wickets||Eshan Malinga over 1.5|1.5|over": {
+  "edge": 0.0839,
+  "start_utc": "2026-12-27T13:30:00Z",
+  "alerted_at": "2026-12-24T18:34:25.925623+00:00"
  }
 }
