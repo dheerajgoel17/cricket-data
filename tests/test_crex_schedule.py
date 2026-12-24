@@ -268,3 +268,30 @@ def test_a_live_row_past_its_longest_length_is_no_longer_live():
     got = {r["match_id"]: r["status"] for r in cs.close_overdue(rows, now)}
     assert got == {"stuck": "Completed", "t20": "Completed", "on": "Live", "test": "Live", "fc": "Started", "won": "Live", "up": "Upcoming"}
     assert cs.max_play_hours("Test") == 144 and cs.max_play_hours("Hundred") == 6 and cs.max_play_hours("O40") == 10
+
+
+@pytest.mark.parametrize("start, priced, expected", [
+    ("2026-12-24T08:15Z", True, "Upcoming"), ("2026-12-24T07:30Z", True, "Started"), ("2026-12-24T08:15Z", False, None),
+    ("2026-12-24T07:30Z", False, None), ("2026-12-24T12:00Z", True, None),
+])
+def test_a_priced_match_the_page_drops_at_the_toss_is_kept(tmp_path, start, priced, expected):
+    import csv
+    import json
+
+    from cricket_data.cli import _merge_fixtures
+    from cricket_data.fixtures import FIELDS
+
+    def row(at, a, b):
+        return {**{k: "" for k in FIELDS}, "start_utc": at, "match_id": f"{a}-{b}", "team_a": a, "team_b": b, "status": "Upcoming", "format": "T20"}
+
+    path = tmp_path / "upcoming.csv"
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows([row(start, "Home", "Away")])
+    archive = tmp_path / "archive"
+    if priced:
+        (archive / "2026-12").mkdir(parents=True)
+        (archive / "2026-12" / "2026-12-24-home-away.json").write_text(json.dumps({"fixture": {"match_id": "Home-Away", "a": "Home", "b": "Away"}}), encoding="utf-8")
+    merged = _merge_fixtures([row("2026-12-25T03:30Z", "X", "Y")], path, datetime(2026, 12, 24, 7, 46), archive_root=archive)
+    assert [r["status"] for r in merged if r["team_a"] == "Home"] == ([expected] if expected else [])

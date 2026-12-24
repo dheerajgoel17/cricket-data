@@ -493,6 +493,12 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
     key = lambda r: (r["start_utc"][:10], frozenset((r["team_a"], r["team_b"])))  # noqa: E731
     keep = [r for r in old if key(r) not in seen]
     reconciled = reconciled or set()
+    # The page drops a match at the toss, before it starts (24 Dec 2026: a priced T20 left 29 minutes early and vanished from the site). A priced match
+    # missing that close to its start is kept, unless the page lists the same two sides again (moved).
+    pairs = {key(r)[1] for r in fresh}
+    soon = (now_dt + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%MZ")
+    keep += [r for r in held if now < r["start_utc"] <= min(soon, horizon) and r.get("status") == "Upcoming"
+             and key(r)[1] not in pairs and _archive_covers(archive_root, r)]
     # Limited-overs stay 3 days as Completed (7 while still priced and not Base-landed). Test/FC keep their length.
     done = []
     for r in held:
@@ -506,11 +512,13 @@ def _merge_fixtures(fresh: list[dict], path: Path, now_dt: datetime | None = Non
         if not (since < r["start_utc"] <= now) or key(r) in seen:
             continue
         result = (r.get("result") or "").strip()
-        if r.get("status") == "Upcoming" and not result:
+        recent = r["start_utc"] > (now_dt - timedelta(hours=max_play_hours(r.get("format") or ""))).strftime("%Y-%m-%dT%H:%MZ")
+        # dropped at the toss and priced: Started, so its match page is asked (see above)
+        tossed = recent and key(r)[1] not in pairs and _archive_covers(archive_root, r)
+        if r.get("status") == "Upcoming" and not result and not tossed:
             continue  # a missing fixture that was never seen playing has no finish to carry
         # A limited-overs match the lists drop mid-game is not over: Started (no word on play) until its longest length has passed, so its match page is asked
-        playing = (r.get("status") in ("Live", "Started")
-                   and r["start_utc"] > (now_dt - timedelta(hours=max_play_hours(r.get("format") or ""))).strftime("%Y-%m-%dT%H:%MZ"))
+        playing = tossed or (r.get("status") in ("Live", "Started") and recent)
         if not result and (r.get("format") in ("Test", "FC") or playing):
             done.append({**r, "status": "Started"})
         else:
