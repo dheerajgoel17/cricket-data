@@ -1,7 +1,17 @@
 {
- "generated_at_utc": "2026-12-24T17:47:44Z",
+ "generated_at_utc": "2026-12-24T17:53:06Z",
  "tip_late_hours": 6.0,
- "open_after_end": [],
+ "open_after_end": [
+  {
+   "match": "Melbourne Renegades v Hobart Hurricanes",
+   "start_utc": "2026-12-24T08:15Z",
+   "format": "T20",
+   "ended_utc": "2026-12-24T11:52:31Z",
+   "hours_after_end": 6.0,
+   "kind": "fancy",
+   "market": "match_total_boundary_free_overs"
+  }
+ ],
  "ended": {
   "1525668": "2026-12-18T13:03:03Z",
   "1525669": "2026-12-18T13:03:03Z",
