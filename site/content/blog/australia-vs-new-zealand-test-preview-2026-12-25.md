@@ -1,7 +1,7 @@
 ---
 slug: "australia-vs-new-zealand-test-preview-2026-12-25"
 title: "Australia vs New Zealand: Boxing Day Test preview"
-excerpt: "New Zealand lead the series 1-0 after a 77-run win in Adelaide, with Australia's injury-hit squad reshuffled for the Boxing Day Test at the MCG."
+excerpt: "Australia trail 1-0 as the series reaches Melbourne, with New Zealand one win from sealing it and Australia's squad reshaped by injuries."
 category: "Match preview"
 date: "2026-12-25"
 author: "The Fancy Desk"
@@ -10,51 +10,60 @@ coverText: ["Australia","New Zealand","Test"]
 coverAlt: "Australia v New Zealand Test match preview"
 featured: false
 tags: ["match preview","Australia","New Zealand","New Zealand tour of Australia 2026-27"]
-keyPoints: ["Australia have lost three of their past four Tests","Mitchell Starc is ruled out for Boxing Day; Cummins and Hazlewood face fitness checks","Todd Murphy called up as Australia's spin options thin out"]
+keyPoints: ["Australia have called up Sam Konstas and Todd Murphy amid injuries","Mitchell Starc and Matt Renshaw are ruled out; Alex Carey is being monitored","New Zealand have recalled Mitchell Santner to their squad"]
 previewFixture: "2026-12-25-australia-v-new-zealand"
-previewInputs: "1n8o1iy"
-previewUpdated: "2026-12-24T23:03Z"
+previewInputs: "ir2zem"
+previewUpdated: "2026-12-24T23:20Z"
 ---
 
 ## Match overview
 
-Australia's build-up is dominated by availability questions. Reports say Mitchell Starc is ruled out by a hamstring injury, while a decision on Pat Cummins and Josh Hazlewood is expected on Christmas Eve. Todd Murphy has been added to the squad as spin cover.
-
-*From: Co.*
+Australia are chasing a first win of the series, and the sources frame the match as a pivotal one for a side hit by injuries. New Zealand, by contrast, are one result away from sealing the series with a match to spare.
 
 ## Venue, pitch and conditions
 
-The figures record 23 matches at the Melbourne Cricket Ground, with an average first-innings score of 328 and a bat-first win percentage of 48 across 21 decided matches.
+The Guardian's report says Page expects the pitch to turn late in the match but that Australia are unlikely to field two spinners.
 
-*From: Co.*
+The venue figures show 23 matches, an average first-innings score of 328, and a 48 per cent win rate for the side batting first across 21 decided matches.
+
+*From: cricket.com.au, The Guardian.*
 
 ## Form and head-to-head
 
-Australia's last five Tests read one win, three losses and a draw, including a draw and a loss against New Zealand in December. New Zealand's last five show two wins and three draws, with no defeats.
+Australia's last five Tests read W, L, L, D, L, with one win and three losses in five played. New Zealand's last five read W, D, D, D, W, with two wins and no losses in five played.
 
-Across the last 8 meetings in this format, Australia have 6 wins to New Zealand's 1, with 1 other result.
-
-*From: Co.*
+In the last 8 meetings in this format, Australia have 6 wins to New Zealand's 1, with 1 other result.
 
 ## Expected XIs
 
-One report says Todd Murphy joins Mitchell Swepson as Australia's spin options for Melbourne, with Matthew Kuhnemann ruled out by a hamstring injury and Corey Rocchiccioli having broken a finger in Perth.
+It reports that Mitchell Starc and Matt Renshaw are ruled out with hamstring injuries, that Alex Carey's broken finger is being monitored, and that Sam Konstas or Jake Weatherald will replace Renshaw at the top of the order.
 
-The same report says Mitchell Starc is ruled out for Boxing Day, and that Cummins said he should be good to go while Hazlewood was feeling good after a session.
+It says Santner is very likely to return, Matt Henry's back is being monitored, and Jamieson is a good chance to come back for rotation.
 
-*From: Co.*
+The Guardian reports that Todd Murphy is in line to replace Mitch Swepson, and that Murphy has never played a home Test. The Footy Almanac expects Cummins to replace Starc and Hazlewood to return, most likely for Michael Neser.
+
+*From: cricket.com.au, The Guardian, SEN, The Footy Almanac.*
+
+## What the previews predict
+
+The Footy Almanac says the momentum is with New Zealand and that Australia look fragile, but suggests a more dominant bowling outing if Cummins and Hazlewood both return. SEN's Bharat Sundaresan says the match could decide a lot about the future of Australia's Test setup.
+
+*From: The Footy Almanac, SEN, The Guardian, cricket.com.au.*
 
 ## Key players
 
-Glenn Phillips is credited with a run-out, and Tom Latham and Devon Conway are noted for innings of 82 and 86.
+The Footy Almanac points to Travis Head's century and Josh Inglis's 99 in Adelaide, and to Tom Latham's 80 in the first innings.
 
-For Australia, Travis Head's 151 and Josh Inglis's 99 are highlighted, along with Steve Smith's 5-45 and 61. One report notes Nathan Lyon has again been overlooked, with Michael Clarke saying on his podcast that selectors appear to be setting a path for new spin bowlers.
-
-*From: Co.*
+*From: cricket.com.au, The Footy Almanac, The Guardian, SEN.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [New Zealand pull off last-gasp win over Australia](https://www.bbc.co.uk/sport/cricket/articles/cmpqqjwe7918o?at_medium=RSS&at_campaign=rss) (Co)
-- [Lyon overlooked again as Australia call up Murphy](https://www.bbc.co.uk/sport/cricket/articles/c6lyylrkzxmgo?at_medium=RSS&at_campaign=rss) (Co)
+- [Bharat: Why Boxing Day could alter the future of Australia's Test setup](https://www.sen.com.au/news/2026/12/24/cricket-2026-27-boxing-day-test-australia-versus-new-zealand-bharat-sundaresan-alter-the-future-of-australia-s-test-team) (SEN)
+- [Australia v New Zealand, third Test: match preview](https://www.cricket.com.au/news/4627469/australia-v-new-zealand-third-test-match-preview-guide-ayntkg-melbourne-boxing-day-mcg-broadcast-details-how-to-watch-team-news-session-start-times-2026) (cricket.com.au)
+- [Australia’s spin cycle puts Murphy in frame for home Test debut: ‘It has been set and forget’](https://www.theguardian.com/sport/2026/dec/23/australia-cricket-team-boxing-day-test-todd-murphy-spin-bowling) (The Guardian)
+- [Almanac Cricket: Australia v New Zealand – Third Test, Preview](https://www.footyalmanac.com.au/almanac-cricket-australia-v-new-zealand-third-test-preview/) (The Footy Almanac)
+- [Australia call up Sam Konstas with Lyon overlooked again in favour of Murphy for Boxing Day Test](https://www.theguardian.com/sport/2026/dec/22/australia-cricket-sam-konstas-boxing-day-test-squad-todd-murphy) (The Guardian)
+- [Australia adds Murphy, Konstas for Boxing Day Test](https://www.sen.com.au/news/2026/12/21/cricket-news-todd-murphy-called-up-to-australia-squad-boxing-day-test) (SEN)
+- [Australia are in disarray with trans-Tasman sibling power inverted. Time to send an SOS to Nathan Lyon | Geoff Lemon](https://www.theguardian.com/sport/2026/dec/21/australia-must-recall-nathan-lyon-as-injury-decimates-bowling-attack) (The Guardian)

@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-vs-england-test-preview-2026-12-26"
 title: "South Africa vs England: Boxing Day Test preview"
-excerpt: "England lead the series after a first-Test win in Johannesburg, with Jamie Smith set to return to training before the Boxing Day Test at Centurion."
+excerpt: "England lead 1-0 and eye the series at Centurion, where South Africa expect a seam-friendly pitch and must reshuffle after injuries."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,41 +10,67 @@ coverText: ["South Africa","England","Test"]
 coverAlt: "South Africa v England Test match preview"
 featured: false
 tags: ["match preview","South Africa","England","England tour of South Africa 2026-27"]
-keyPoints: ["England won the first Test in Johannesburg with a day to spare","Jamie Smith is set to return to training after illness","South Africa have won four of their last five Tests","Centurion is likely to assist the seamers"]
+keyPoints: ["Lungi Ngidi is out of the series; Lhuan-dré Pretorius is also ruled out","Ollie Robinson and Joe Root top the ICC Test bowling and batting rankings"]
 previewFixture: "2026-12-26-south-africa-v-england"
-previewInputs: "1c9f4v1"
-previewUpdated: "2026-12-24T23:03Z"
+previewInputs: "bervno"
+previewUpdated: "2026-12-24T23:20Z"
 ---
 
 ## Match overview
 
-England and South Africa meet in the Boxing Day Test at SuperSport Park, Centurion, with England having won the first Test in Johannesburg with a day to spare. South Africa, described by one source as the world champions, will be looking to respond in the second Test of the series.
+England take a 1-0 lead into the Boxing Day Test at SuperSport Park, having won the Johannesburg opener by 218 runs in their first match under new red-ball coach Stephen Fleming. South Africa, the top-ranked Test side, need a response to keep the three-match series alive.
 
-Asa Tribe, an emergency debutant, made 56 in his first Test innings.
+Sky Sports reports that England are one victory away from inflicting a first series defeat on South Africa in 10 series, while the hosts are braced for a seam-friendly Centurion surface and have been forced into changes after injuries.
 
-*From: Co.*
+*From: Sky Sports, ICC.*
+
+## Venue, pitch and conditions
+
+South Africa captain Temba Bavuma expects another Centurion "green mamba", telling reporters the surface should offer something for the seamers and runs for batters once they get in. He also said rain or drizzle on day one would not surprise him.
+
+England's only win at the venue came in January 2000.
+
+*From: Sky Sports, The Independent.*
 
 ## Form and head-to-head
 
-South Africa have won four of their last five Tests, with their only defeat in that run coming against England on 17 December. England have also won four of their last five, having lost to New Zealand on 25 June before beating Pakistan three times and then South Africa.
+South Africa have won four of their last five Tests, beating Australia twice and Bangladesh twice before losing to England on 17 December. England have also won four of their last five, with their only defeat in that run coming against New Zealand on 25 June.
 
-In the last 8 meetings in this format, England have won 6 and South Africa 2.
+In the last eight meetings in this format, England hold a 6-2 advantage over South Africa.
+
+*From: Sky Sports.*
 
 ## Expected XIs
 
-It describes that scenario as feeling unlikely given how harsh it would be on Cox.
+South Africa have delayed naming their XI while they decide who replaces the injured Lhuan-dré Pretorius.
 
-*From: Co, Cricinfo.*
+For England, Ollie Pope has been retained in the squad as batting cover, and Asa Tribe is reported as a doubt because of illness.
+
+*From: Sky Sports, The Independent, ICC.*
+
+## What the previews predict
+
+One preview expects South Africa to bounce back at SuperSport Park, pointing to their strong record there and their experience of overturning a series deficit. It also notes that England have won just once at Centurion in six Tests since 1995.
+
+Sky Sports, by contrast, frames England as a serious side under Joe Root and Stephen Fleming and one win away from the series, while another preview says South Africa are expected to respond at a ground where they have lost only three times.
+
+*From: Sky Sports, The Telegraph, Radio Times.*
 
 ## Key players
 
-It also singles out Asa Tribe's composed 56 on debut and Jordan Cox's sharp work behind the stumps.
+One preview also highlights Rabada's record at the ground and Robinson's form as bowlers to watch.
 
-*From: Co.*
+*From: Sky Sports, The Telegraph.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [With Smith set to return, what are England's options?](https://www.bbc.co.uk/sport/cricket/articles/c6wyy9n9ppveo?at_medium=RSS&at_campaign=rss) (Co)
-- [Pope drafted into England Test squad as batting and wicketkeeping cover for South Africa tour](https://www.cricinfo.com/ci/content/story/1568119.html?ex_cid=OTC-RSS) (Cricinfo)
+- [Ollie Pope retained in England Test squad for remainder of South Africa series](https://www.skysports.com/cricket/news/13626971/ollie-pope-retained-in-england-test-squad-for-remainder-of-south-africa-series) (Sky Sports)
+- [England enter Boxing Day Test match against South Africa eyeing series victory after 'year of complete convulsion'](https://www.skysports.com/cricket/news/13626927/england-enter-boxing-day-test-match-against-south-africa-eyeing-series-victory-after-year-of-complete-convulsion) (Sky Sports)
+- [South Africa warn of 'green mamba' pitch for second England Test as home side suffer Lungi Ngidi blow](https://www.skysports.com/cricket/news/13627207/south-africa-warn-of-green-mamba-pitch-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow) (Sky Sports)
+- [South Africa ponder big change for second Test against England after thrashing](https://www.independent.co.uk/sport/cricket/south-africa-england-team-news-temba-bavuma-pretorius-b3108117.html) (The Independent)
+- [Ollie Robinson nearly quit cricket after being frozen out from England but admits becoming top-ranked bowler is 'surreal'](https://www.skysports.com/cricket/news/13627075/ollie-robinson-nearly-quit-cricket-after-being-frozen-out-from-england-but-admits-becoming-top-ranked-bowler-is-surreal) (Sky Sports)
+- [Cricket betting tips: South Africa vs England – second Test](https://www.telegraph.co.uk/betting/cricket/betting-tips-south-africa-vs-england-second-test-2026/) (The Telegraph)
+- [South Africa v England cricket on UK TV 2026/27: Boxing Day Test schedule, channel &amp; live stream](https://www.radiotimes.com/tv/sport/cricket/south-africa-england-test-2026-tv/) (Radio Times)
+- [Proteas lose key pace option for remainder of England series](https://www.icc-cricket.com/tournaments/world-test-championship/news/proteas-lose-key-pace-option-for-remainder-of-england-series) (ICC)
