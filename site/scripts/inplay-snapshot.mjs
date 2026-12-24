@@ -10,6 +10,8 @@ import { createTrailer, trailStore } from "./inplay-trail.mjs";
 const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
 // Supabase refuses a secret key from anything that looks like a browser ("Forbidden use of secret API key in browser"), so its calls carry a plain server agent (DB_UA), not the feed read's Mozilla one.
 export const ROUNDS = 4, GAP_MS = 15_000;
+/** Its own gateway User-Agent so the one previous-body read per run is attributable to the writer. */
+export const PREV_UA = "cricket-props-hub-inplay/0.1 (server; snapshot-prev)";
 
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -70,7 +72,7 @@ export async function saveBody({ base, key, body, fetchImpl = fetch }) {
 export async function loadPrev({ base, key, fetchImpl = fetch }) {
   const none = { asOf: null, matches: [], firsts: {} };
   try {
-    const r = await fetchImpl(`${base}/rest/v1/inplay_lines?select=body&id=eq.1`, { headers: dbHeaders(key), signal: AbortSignal.timeout(10_000) });
+    const r = await fetchImpl(`${base}/rest/v1/inplay_lines?select=body&id=eq.1`, { headers: { ...dbHeaders(key), "User-Agent": PREV_UA }, signal: AbortSignal.timeout(10_000) });
     if (!r.ok) return none;
     const b = (await r.json())?.[0]?.body, f = b?.firsts;
     return { asOf: b?.asOf || null, matches: Array.isArray(b?.matches) ? b.matches : [], firsts: f && typeof f === "object" && !Array.isArray(f) ? f : {} };
