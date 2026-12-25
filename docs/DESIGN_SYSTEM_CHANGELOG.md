@@ -3,6 +3,11 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-25 — app: match alerts sheet, toast lower where there is no dock
+
+- `MatchBell` opens the shared `PickerSheet` with `ListRow` switches to pick a match's events. The switch moves from the notifications screen into `ui/toggle.tsx` (`Toggle`); no new variant.
+- `ToastProvider` clears the dock and the live pill only on screens that draw them.
+
 ## 2026-12-24 — app: a bell on the match page
 
 - `MatchBell` (the existing `RoundButton`, beside Share) follows one match: told when it starts and how it ends. No new variant.

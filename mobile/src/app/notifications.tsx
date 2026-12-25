@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { AppState, Linking, ScrollView, StyleSheet, Switch } from "react-native";
+import { AppState, Linking, ScrollView, StyleSheet } from "react-native";
 import { PUSH_CATEGORIES } from "@cricket/engine/push.js";
 import { useAuth } from "@/lib/auth";
 import { notifications, permission, type Permission } from "@/lib/push";
@@ -14,15 +14,12 @@ import { PageHeader } from "@/ui/page-header";
 import { PickerSheet } from "@/ui/sheet";
 import { Text } from "@/ui/text";
 import { toast } from "@/ui/toast";
+import { Toggle } from "@/ui/toggle";
 import { color, space, type } from "@/ui/tokens";
 import { Wheel } from "@/ui/wheel";
 
 const TIMES = Array.from({ length: 48 }, (_, i) => clock(i * 30));
 const OFFLINE = "Saved on this phone. It will reach the server when you are online.";
-
-function Toggle({ label, value, disabled, onChange }: { label: string; value: boolean; disabled?: boolean; onChange: (v: boolean) => void }) {
-  return <Switch accessibilityLabel={label} value={value} disabled={disabled} onValueChange={onChange} trackColor={{ false: color.secondary, true: color.primary }} thumbColor={color.foreground} />;
-}
 
 /** Notification settings: the master switch, one switch per category and quiet hours. What the phone's own settings block is said plainly, with the way there. */
 export default function NotificationSettings() {

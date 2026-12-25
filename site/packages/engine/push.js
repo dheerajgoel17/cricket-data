@@ -3,6 +3,7 @@
 // category list from here too. Every number in a message is one the book file or the live feed's settled lines carry. Stats wording only, no "bet" or "tip" language.
 import { bookName, sameFmt, teamKey } from "./lines.js";
 import { lineBelongs, lineVerdict, liveForFixture, liveOnHome } from "./live.js";
+import { EVENT_CHANNEL, EVENT_IDS, matchFacts } from "./match-events.js";
 import { STATS } from "./rules.js";
 import { FORMATS } from "./util.js";
 
@@ -41,11 +42,17 @@ export function cleanRegistration(body) {
   if (fixtures.some((f) => typeof f !== "string" || !FIXTURE.test(f))) return null;
   if (lines.some((l) => !(ID.test(l?.pid) && STAT.test(l.stat) && typeof l.line === "number" && l.line >= 0 && l.line <= 1000 && FORMATS.includes(l.fmt) && int(l.idx, 1e6)))) return null;
   if (players.some((p) => !ID.test(p)) || teams.some((t) => typeof t !== "string" || !t.trim() || t.length > 60)) return null;
+  // what each followed match is to be told about (`at`: when that was last chosen); a match without an entry gets its start and result, as before the choice existed
+  const events = {};
+  for (const [f, v] of Object.entries(watch?.events || {}).slice(0, MAX_FIXTURES)) {
+    if (!fixtures.includes(f) || !int(v?.at, 1e14) || !Array.isArray(v.kinds)) return null;
+    events[f] = { at: v.at, kinds: EVENT_IDS.filter((k) => v.kinds.includes(k)) };
+  }
   return {
     token, secret, platform,
     prefs: Object.fromEntries(PUSH_IDS.map((id) => [id, prefs[id]])),
     quiet_from: quiet ? quiet.from : null, quiet_to: quiet ? quiet.to : null,
-    watch: { lines: lines.map(({ pid, stat, line, fmt, idx }) => ({ pid, stat, line, fmt, idx })), players, teams, ...(fixtures.length ? { fixtures } : {}) },
+    watch: { lines: lines.map(({ pid, stat, line, fmt, idx }) => ({ pid, stat, line, fmt, idx })), players, teams, ...(fixtures.length ? { fixtures } : {}), ...(Object.keys(events).length ? { events } : {}) },
   };
 }
 
@@ -83,12 +90,36 @@ function fixturePathOf(m, fixtures) {
   return f?.id ? `/fixture/${encodeURIComponent(f.id)}` : "/saved";
 }
 
+/** The followed matches that carry their own choice of events and are on the feed: `[{fixture, choice, match, id}]`. */
+function chosenEvents({ watch }, live, fixtures) {
+  const events = watch?.events || {};
+  return (fixtures || []).filter((f) => events[f.id]).flatMap((f) => live.filter((m) => liveForFixture({ matches: [m] }, f)).slice(0, 1)
+    .map((match) => ({ fixture: f, choice: events[f.id], match, id: matchId((match.teams || []).map((t) => t.name).join(" vs "), match.start) })));
+}
+
+/**
+ * For choices made after a match had started: one mark per match and event. The first run that claims a mark keeps quiet about what is already true
+ * (three wickets down, an old fifty), so only what happens from then on is told.
+ */
+export function lateMarks(device, { live = [], fixtures = [] }) {
+  return chosenEvents(device, live, fixtures).filter((c) => c.choice.at >= Date.parse(c.match.start))
+    .flatMap((c) => c.choice.kinds.map((kind) => ({ key: `mark|${c.id}|${kind}`, group: c.id, kind })));
+}
+
 /**
  * What there is to tell one device, as items `{category, key, group, line, path}`. `key` names the fact, so it is told once; items sharing a `group` go in one message.
  * `coming` is `comingLines(doc, now)`, `live` the matches of /api/live, `fixtures` the built fixtures.json. Only categories the device has on are looked at.
  */
 export function alertsFor({ watch, prefs }, { coming, doc, live = [], fixtures = [], now }) {
   const out = [], lines = watch?.lines || [];
+  const picked = chosenEvents({ watch }, live, fixtures);
+  for (const c of picked) {
+    for (const x of matchFacts(c.match, c.id)) {
+      if (c.choice.kinds.includes(x.kind)) out.push({ category: EVENT_CHANNEL.id, kind: x.kind, key: x.key, group: c.id, path: fixturePathOf(c.match, [c.fixture]), title: x.title, line: x.line, match: (c.match.teams || []).map((t) => t.name).join(" v ") });
+    }
+  }
+  // a match with its own choice is told about only through it, not again as a saved player's or team's
+  const own = new Set(picked.map((c) => c.id));
   if (prefs?.saved_lines || prefs?.line_moves) {
     for (const s of lines) {
       for (const [m, all] of coming.get(`${s.pid}|${s.stat}`) || []) {
@@ -127,13 +158,14 @@ export function alertsFor({ watch, prefs }, { coming, doc, live = [], fixtures =
     }
   }
   // the matches followed one by one (the bell on the match page), found on the feed by the schedule's row
-  const chosen = new Set(watch?.fixtures || []);
+  const chosen = new Set((watch?.fixtures || []).filter((f) => !watch?.events?.[f]));
   const mine = chosen.size ? fixtures.filter((f) => chosen.has(f.id)) : [];
   const isFollowed = (m) => mine.some((f) => liveForFixture({ matches: [m] }, f));
   if (prefs?.results) {
     for (const m of live) {
       if (m.status !== "final" || !m.summary || !isFollowed(m)) continue;
       const names = (m.teams || []).map((t) => t.name), id = matchId(names.join(" vs "), m.start);
+      if (own.has(id)) continue;
       out.push({ category: "results", key: `final|${id}`, group: id, path: fixturePathOf(m, fixtures), title: "Match finished", line: `${names.join(" v ")} · ${m.summary}` });
     }
   }
@@ -147,6 +179,7 @@ export function alertsFor({ watch, prefs }, { coming, doc, live = [], fixtures =
       const followed = isFollowed(m) || names.some((n) => teams.has(teamKey(n))) || (doc?.lines || []).some((l) => pids.has(l.pid) && lineBelongs(m, l));
       if (!followed) continue;
       const id = matchId(names.join(" vs "), m.start);
+      if (own.has(id)) continue;
       out.push({ category: "match_start", key: `start|${id}`, group: id, path: fixturePathOf(m, fixtures), line: [names.join(" v "), m.fmt].filter(Boolean).join(" · ") });
     }
   }
@@ -158,17 +191,27 @@ const TITLES = {
   saved_lines: ["Saved line listed", "saved lines listed"],
   line_moves: ["Line moved", "lines moved"],
   results: ["Saved line result", "saved line results"],
+  [EVENT_CHANNEL.id]: ["Match update", "match updates"],
 };
+
+function wording(g) {
+  const more = g.length > NAMED ? [`and ${g.length - NAMED} more`] : [];
+  // several events of one match go under its name, each line what happened (the latest ones named)
+  if (g[0].category === EVENT_CHANNEL.id && g.length > 1) return { title: g[0].match, body: [...g.slice(-NAMED).map((i) => i.title), ...more].join("\n") };
+  return {
+    title: g.every((i) => i.title) ? g[0].title : g.length === 1 ? TITLES[g[0].category][0] : `${g.length} ${TITLES[g[0].category][1]}`,
+    body: [...g.slice(0, NAMED).map((i) => i.line), ...more].join("\n"),
+  };
+}
 
 /** Items as messages `{category, tag, title, body, path, keys}`, one per category and match, results first. */
 export function messagesFor(items) {
   const groups = new Map();
   for (const i of items) (groups.get(`${i.category}|${i.group}`) || groups.set(`${i.category}|${i.group}`, []).get(`${i.category}|${i.group}`)).push(i);
-  const rank = ["results", "match_start", "line_moves", "saved_lines"];
+  const rank = [EVENT_CHANNEL.id, "results", "match_start", "line_moves", "saved_lines"];
   return [...groups].map(([tag, g]) => ({
     category: g[0].category, tag, keys: g.map((i) => i.key),
-    title: g.every((i) => i.title) ? g[0].title : g.length === 1 ? TITLES[g[0].category][0] : `${g.length} ${TITLES[g[0].category][1]}`,
-    body: [...g.slice(0, NAMED).map((i) => i.line), ...(g.length > NAMED ? [`and ${g.length - NAMED} more`] : [])].join("\n"),
+    ...wording(g),
     path: g.every((i) => i.path === g[0].path) ? g[0].path : "/saved",
   })).sort((a, b) => rank.indexOf(a.category) - rank.indexOf(b.category));
 }

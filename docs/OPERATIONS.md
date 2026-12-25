@@ -287,7 +287,7 @@ Each alert's `alert_id` is the schedule's fixture id plus market, team, innings 
 Without `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` the scheduled run posts nothing and reads no alert file. To stop posting: delete those two secrets (`wrangler secret delete`). Telegram allows about 20 messages a minute to one chat; the cap above stays well under it.
 
 ## App notifications
-The app registers with `POST /api/push` (`site/api/push.js`: validated, 20 requests a minute per address, 20,000 devices at most, never returns a stored value, cannot send; a row changes only with the device's own secret). `.github/workflows/push.yml` runs `site/scripts/push-send.mjs` every ten minutes (scheduler Worker, GitHub's cron as the fallback). What is said is `site/packages/engine/push.js`: listed and moved lines from `value_bets/out/book_lines.json` (matches in the next 48 h), results and match starts from the site's `/api/live`. Each fact is told once (`push_sent`), at most 3 messages a device a run and 40 facts a day. A token Firebase reports dead is deleted. Logs carry counts only. Cost: Firebase Cloud Messaging is free; nothing else is added.
+The app registers with `POST /api/push` (`site/api/push.js`: validated, 20 requests a minute per address, 20,000 devices at most, never returns a stored value, cannot send; a row changes only with the device's own secret). `.github/workflows/push.yml` runs `site/scripts/push-send.mjs` every minute (scheduler Worker; GitHub's cron, at best every five minutes, as the fallback). What is said is `site/packages/engine/push.js`: listed and moved lines from `value_bets/out/book_lines.json` (matches in the next 48 h), results and match starts from the site's `/api/live`. Each fact is told once (`push_sent`), at most 3 messages a device a run and 40 facts a day (300 for a phone that picked events on a match). A followed match's events (`engine/match-events.js`) are facts read off `/api/live`, so a wicket arrives within about two minutes of the feed showing it at worst; a choice made after the start is marked first, so nothing already past is sent. A token Firebase reports dead is deleted. Logs carry counts only. Cost: Firebase Cloud Messaging is free; nothing else is added.
 
 Limits worth knowing: a move on a Test / first-class line is not announced (a line per innings), results use the match total (an innings line only when it is the one saved), and a result or match start is missed if the live feed no longer lists the match when the run happens or quiet hours outlast it.
 
@@ -416,7 +416,7 @@ In a three-way market, a single price on another selection cannot close an entry
 | `balls-live.yml` | every five minutes |
 | `match-preview.yml` | minute 20 of every hour |
 | `alerts.yml` | minutes 15 and 45 of every hour |
-| `push.yml` | every ten minutes (skipped until `PUSH_ENABLED` is 1) |
+| `push.yml` | every minute (skipped until `PUSH_ENABLED` is 1) |
 | `inplay.yml` | every minute (a run takes about a minute, so the next one starts when it finishes) |
 
 **Live ball log.** `balls-live.yml` reads the newest commentary pages for priced matches in play and appends changed

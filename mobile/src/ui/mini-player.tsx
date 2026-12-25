@@ -7,12 +7,13 @@
  * tab bar and holds a music player; ours grows to a compact panel of live matches (rows open the fixture), keeps clear of the docked tab bar and the safe area, adds a tap-away
  * layer, `spring.settle` from the tokens, the app's `GlassFill` / card surface and reduced motion. Maths lives in `mini-player-math.ts`.
  */
-import { useCallback, useState } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { interpolate, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from "react-native-reanimated";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { setAboveDock } from "@/ui/insets";
 import type { LiveStripMatch } from "@/lib/live-strip";
 import { FROST_SUPPORTED, Frost, useDockTarget } from "@/ui/frost";
 import { GlassFill, useGlass } from "@/ui/glass";
@@ -60,6 +61,13 @@ export function MiniPlayer({ matches, bottom, onOpen }: { matches: LiveStripMatc
   }));
   const pillStyle = useAnimatedStyle(() => ({ opacity: interpolate(p.get(), [0, 0.35], [1, 0], "clamp") }));
   const panelStyle = useAnimatedStyle(() => ({ opacity: interpolate(p.get(), [0.5, 1], [0, 1], "clamp") }));
+
+  const shown = matches.length > 0;
+  useEffect(() => {
+    if (!shown) return;
+    setAboveDock(PILL_H + space.snug);
+    return () => setAboveDock(0);
+  }, [shown]);
 
   const first = matches[0];
   if (!first) return null;
