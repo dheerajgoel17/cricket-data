@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-25 — web and app: the brand mark is rising stumps
+
+- `BrandMark` (web, app, canvas cards), the app splash, favicons, app icons and `og.png`: the F with a ball is replaced by three rising stumps with a bail flying off the tallest, on the dark tile. `CARD_V` 19. No new variant.
+
 ## 2026-12-25 — app: match alerts sheet, toast lower where there is no dock
 
 - `MatchBell` opens the shared `PickerSheet` with `ListRow` switches to pick a match's events. The switch moves from the notifications screen into `ui/toggle.tsx` (`Toggle`); no new variant.

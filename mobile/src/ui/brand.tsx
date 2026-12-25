@@ -11,21 +11,24 @@ import { Text } from "@/ui/text";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Ionicons } from "@expo/vector-icons";
-import Svg, { Circle, Defs, G, LinearGradient, Rect, Stop } from "react-native-svg";
+import Svg, { Rect } from "react-native-svg";
 import { color, duration, HEADER_HEIGHT, space, type, fs, icon } from "@/ui/tokens";
 
-/** The Fancy.cash mark: a rounded dark tile with a green F whose top arm ends in a ball (same drawing as the site's `BrandMark`). */
+/** The mark's pieces in its 64-unit tile (same drawing as the site's `BrandMark`): three rising stumps, then the bail flying off the tallest. The splash animates the same ones. */
+export const STUMPS = [
+  { x: 12, y: 36, width: 9, height: 19, rx: 4.5, fill: "#1d8a62" },
+  { x: 26, y: 29, width: 9, height: 26, rx: 4.5, fill: "#2fd692" },
+  { x: 40, y: 22, width: 9, height: 33, rx: 4.5, fill: "#9af7cd" },
+] as const;
+export const BAIL = { x: 35, y: 11, width: 17, height: 5, rx: 2.5, fill: "#9af7cd" } as const;
+
+/** The Fancy.cash mark: the stumps and bail on a rounded dark tile. */
 export function BrandMark({ size = 36 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 64 64">
-      <Defs>
-        <LinearGradient id="f" x1="0" y1="0" x2="1" y2="1"><Stop offset="0" stopColor="#3cf0a6" /><Stop offset="1" stopColor="#1fb877" /></LinearGradient>
-      </Defs>
       <Rect width={64} height={64} rx={15} fill={color["primary-foreground"]} />
-      <G fill="url(#f)">
-        <Rect x={17} y={14} width={10} height={37} rx={5} /><Rect x={17} y={14} width={25} height={10} rx={5} />
-        <Rect x={17} y={29.5} width={18} height={10} rx={5} /><Circle cx={48.5} cy={19} r={6} />
-      </G>
+      {STUMPS.map((p) => <Rect key={p.x} {...p} />)}
+      <Rect {...BAIL} transform="rotate(-18 43.5 13.5)" />
     </Svg>
   );
 }

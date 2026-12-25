@@ -1,11 +1,9 @@
-// The Fancy.cash brand on a canvas, exactly as the site header draws it (`BrandMark` + `Brand` in src/components/layout/Header.tsx): a dark rounded tile (the dark theme's) with the green-gradient F whose top arm ends in a ball, then "Fancy.cash" in Satoshi bold, one colour. Shared by the link card and the poster so the brand is drawn once.
+// The Fancy.cash brand on a canvas, exactly as the site header draws it (`BrandMark` + `Brand` in src/components/layout/Header.tsx): a dark rounded tile (the dark theme's) with three rising stumps and a flying bail, then "Fancy.cash" in Satoshi bold, one colour. Shared by the link card and the poster so the brand is drawn once.
 export function drawBrandMark(g, x, y, size) {
   g.save(); g.translate(x, y); g.scale(size / 64, size / 64);
   g.fillStyle = "#1a1a1c"; g.beginPath(); g.roundRect(0, 0, 64, 64, 15); g.fill(); // the dark tile the header shows on the dark theme
-  const fill = g.createLinearGradient(0, 0, 64, 64); fill.addColorStop(0, "#3cf0a6"); fill.addColorStop(1, "#1fb877");
-  g.fillStyle = fill;
-  for (const [bx, by, w, h] of [[17, 14, 10, 37], [17, 14, 25, 10], [17, 29.5, 18, 10]]) { g.beginPath(); g.roundRect(bx, by, w, h, 5); g.fill(); }
-  g.beginPath(); g.arc(48.5, 19, 6, 0, Math.PI * 2); g.fill();
+  for (const [bx, by, w, h, c] of [[12, 36, 9, 19, "#1d8a62"], [26, 29, 9, 26, "#2fd692"], [40, 22, 9, 33, "#9af7cd"]]) { g.fillStyle = c; g.beginPath(); g.roundRect(bx, by, w, h, 4.5); g.fill(); }
+  g.translate(43.5, 13.5); g.rotate(-Math.PI / 10); g.fillStyle = "#9af7cd"; g.beginPath(); g.roundRect(-8.5, -2.5, 17, 5, 2.5); g.fill(); // the flying bail
   g.restore();
 }
 

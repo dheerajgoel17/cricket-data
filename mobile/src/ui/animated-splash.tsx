@@ -4,6 +4,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay
 import { scheduleOnRN } from "react-native-worklets";
 import * as SplashScreen from "expo-splash-screen";
 import { Text } from "@/ui/text";
+import { BAIL, STUMPS } from "@/ui/brand";
 import { color, fs, duration } from "@/ui/tokens";
 import { easeOutCubic, easeOutExpo, bounce } from "@/ui/curves";
 
@@ -11,29 +12,27 @@ import { easeOutCubic, easeOutExpo, bounce } from "@/ui/curves";
 const SIZE = 112, U = SIZE / 64;
 /** The shortest the splash stays up, so the drawing is seen through, and how long it takes to dissolve into the app. */
 const MIN_MS = 1100, FADE_MS = 300;
-const GREEN = color.primary;
-
 const out = easeOutCubic;
 
 /**
- * The splash after the system's: the same black, then the F is drawn in (the stem down, the two arms across, the ball springing in at the end of the top arm), the wordmark rises under it, and
+ * The splash after the system's: the same black, then the three stumps rise in turn and the bail springs off the tallest, the wordmark rises under it, and
  * the whole thing dissolves into the app once its fonts are in. Only transforms and opacity, all on the UI thread, so it is as light on a low-end phone as on a new one. The system splash
  * is plain black (no image: a launcher icon is masked differently by every phone), so this is the first thing drawn. With the phone's reduce-motion on, the mark is simply there and fades out.
  */
 export function AnimatedSplash({ ready, onDone }: { ready: boolean; onDone: () => void }) {
   const calm = useReducedMotion();
   const t0 = useRef(Date.now());
-  const stem = useSharedValue(calm ? 1 : 0), top = useSharedValue(calm ? 1 : 0), mid = useSharedValue(calm ? 1 : 0), ball = useSharedValue(calm ? 1 : 0);
+  const low = useSharedValue(calm ? 1 : 0), mid = useSharedValue(calm ? 1 : 0), tall = useSharedValue(calm ? 1 : 0), bail = useSharedValue(calm ? 1 : 0);
   const word = useSharedValue(calm ? 1 : 0), shell = useSharedValue(1);
 
   useEffect(() => {
     if (calm) return;
-    stem.value = withTiming(1, { duration: duration.moderate, easing: out });
-    top.value = withDelay(150, withTiming(1, { duration: duration.moderate, easing: out }));
-    mid.value = withDelay(270, withTiming(1, { duration: duration.base, easing: out }));
-    ball.value = withDelay(430, withSpring(1, bounce.splash));
+    low.value = withTiming(1, { duration: duration.moderate, easing: out });
+    mid.value = withDelay(150, withTiming(1, { duration: duration.moderate, easing: out }));
+    tall.value = withDelay(270, withTiming(1, { duration: duration.moderate, easing: out }));
+    bail.value = withDelay(430, withSpring(1, bounce.splash));
     word.value = withDelay(620, withTiming(1, { duration: duration.moderate, easing: out })); // in the system font, so it never waits for the app's fonts
-  }, [calm, stem, top, mid, ball, word]);
+  }, [calm, low, mid, tall, bail, word]);
 
   // Everything above runs on the UI thread from the first frame, so it plays through even while the JS thread is busy mounting the app (the app mounts the moment its fonts are in). Only the
   // dissolve waits on JS: for the app to be ready and for the splash to have been up for MIN_MS, counted from its first frame.
@@ -44,22 +43,20 @@ export function AnimatedSplash({ ready, onDone }: { ready: boolean; onDone: () =
     return () => clearTimeout(id);
   }, [ready, shell, onDone]);
 
-  const stemS = useAnimatedStyle(() => ({ transform: [{ scaleY: stem.value }] }));
-  const topS = useAnimatedStyle(() => ({ transform: [{ scaleX: top.value }] }));
-  const midS = useAnimatedStyle(() => ({ transform: [{ scaleX: mid.value }] }));
-  const ballS = useAnimatedStyle(() => ({ transform: [{ scale: ball.value }] }));
+  const lowS = useAnimatedStyle(() => ({ transform: [{ scaleY: low.value }] }));
+  const midS = useAnimatedStyle(() => ({ transform: [{ scaleY: mid.value }] }));
+  const tallS = useAnimatedStyle(() => ({ transform: [{ scaleY: tall.value }] }));
+  const bailS = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - bail.value) * 8 * U }, { rotate: `${-18 * bail.value}deg` }, { scale: bail.value }] }));
   const wordS = useAnimatedStyle(() => ({ opacity: word.value, transform: [{ translateY: (1 - word.value) * 10 }] }));
   const shellS = useAnimatedStyle(() => ({ opacity: shell.value, transform: [{ scale: 1 + (1 - shell.value) * 0.05 }] }));
 
-  const piece = (x: number, y: number, w: number, h: number, r: number) => ({ position: "absolute" as const, left: x * U, top: y * U, width: w * U, height: h * U, borderRadius: r * U, backgroundColor: GREEN });
+  const piece = (p: { x: number; y: number; width: number; height: number; rx: number; fill: string }) => ({ position: "absolute" as const, left: p.x * U, top: p.y * U, width: p.width * U, height: p.height * U, borderRadius: p.rx * U, backgroundColor: p.fill });
   return (
     <Animated.View style={[styles.fill, shellS]} pointerEvents="none" onLayout={() => void SplashScreen.hideAsync()}>
       <View style={styles.center}>
         <View style={{ width: SIZE, height: SIZE }}>
-          <Animated.View style={[piece(17, 14, 10, 37, 5), stemS, { transformOrigin: "top" } as object]} />
-          <Animated.View style={[piece(17, 14, 25, 10, 5), topS, { transformOrigin: "left" } as object]} />
-          <Animated.View style={[piece(17, 29.5, 18, 10, 5), midS, { transformOrigin: "left" } as object]} />
-          <Animated.View style={[piece(42.5, 13, 12, 12, 6), ballS]} />
+          {[lowS, midS, tallS].map((grow, i) => <Animated.View key={STUMPS[i]!.x} style={[piece(STUMPS[i]!), grow, { transformOrigin: "bottom" } as object]} />)}
+          <Animated.View style={[piece(BAIL), bailS]} />
         </View>
         <Animated.View style={wordS}><Text style={styles.word}>Fancy.cash</Text></Animated.View>
       </View>
