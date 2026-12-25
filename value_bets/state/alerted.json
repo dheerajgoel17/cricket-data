@@ -23,5 +23,15 @@
   "edge": 0.0839,
   "start_utc": "2026-12-27T13:30:00Z",
   "alerted_at": "2026-12-24T18:34:25.925623+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-26|batter_runs||Lachlan Shaw under 16.5|16.5|under": {
+  "edge": 0.0683,
+  "start_utc": "2026-12-26T07:05:00Z",
+  "alerted_at": "2026-12-25T02:33:49.649218+00:00"
+ },
+ "male|Brisbane Heat|Sydney Sixers|2026-12-26|batter_runs||Josh Philippe under 24.5|24.5|under": {
+  "edge": 0.0508,
+  "start_utc": "2026-12-26T07:05:00Z",
+  "alerted_at": "2026-12-25T02:33:49.649218+00:00"
  }
 }
