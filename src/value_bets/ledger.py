@@ -412,7 +412,7 @@ def _archive_index(root: Path) -> list[dict]:
             continue
         results = {(r["pid"], r["stat"], r.get("inn", 0)): r["value"]
                    for r in d.get("results") or [] if r.get("pid") and r.get("stat") and r.get("value") is not None}
-        lines = d.get("lines") or []
+        lines = archive.scoped_lines(d.get("lines") or [])
         out.append({
             "k": frozenset((archive.team_key(a), archive.team_key(b))),
             "start": st,

@@ -265,6 +265,17 @@ def _merge(kind: str, old: list[dict], new: list[dict], refresh: bool) -> list[d
     return sorted(items.values(), key=ORDER[kind])
 
 
+def scoped_lines(lines: list[dict]) -> list[dict]:
+    """A file's lines without the first-innings copies of a book's whole-match line: before "Match Runs" kept its scope it was also filed as innings 1, and the archive only grows,
+    so the copy is skipped on read. A copy is one with the same player, stat and number as a ``whole`` line, priced by no book that line lacks. Mirrored in ``lines.js``."""
+    whole: dict[tuple, set] = {}
+    for x in lines:
+        if x.get("whole"):
+            whole.setdefault((x.get("pid"), x.get("stat"), x.get("line")), set()).update(b.get("source") for b in x.get("books") or [])
+    return [x for x in lines if not (x.get("inn") == 1 and (books := whole.get((x.get("pid"), x.get("stat"), x.get("line"))))
+                                     and {b.get("source") for b in x.get("books") or []} <= books)]
+
+
 def _read(path: Path) -> dict | None:
     """The file, or None if there is none. An unreadable one raises: it is left as it is, never overwritten."""
     if not path.exists():
@@ -395,7 +406,7 @@ def _prev_from_archive(book: dict, root: Path, extra: list[dict] | None = None) 
                   "start_utc": g["start_utc"] if g.get("scheduled") else d.get("start_utc") or g["start_utc"]}
         prev["events"].extend(d.get("events") or [])
         prev["fancy"].extend(d.get("fancy") or [])
-        prev["lines"].extend([{**shared, **ln} for ln in d.get("lines") or []])
+        prev["lines"].extend([{**shared, **ln} for ln in scoped_lines(d.get("lines") or [])])
     return prev
 
 

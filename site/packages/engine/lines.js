@@ -415,6 +415,13 @@ export function fancyHeadline(lines) {
   return { over: two ?? all.find((l) => l.over != null) ?? null, under: two ?? all.find((l) => l.under != null) ?? null };
 }
 
+/** An archive file's lines without the first-innings copies of a book's whole-match line (`scoped_lines` in src/value_bets/archive.py, same rule). */
+export function scopedLines(lines = []) {
+  const key = (x) => `${x.pid}|${x.stat}|${x.line}`, whole = new Map();
+  for (const x of lines.filter((l) => l.whole)) whole.set(key(x), new Set([...(whole.get(key(x)) || []), ...(x.books || []).map((b) => b.source)]));
+  return lines.filter((x) => !(x.inn === 1 && whole.has(key(x)) && (x.books || []).every((b) => whole.get(key(x)).has(b.source))));
+}
+
 /** A fixture id as the schedule makes it (start date + team slugs): the only thing the archive is asked for, so a link cannot name another path. */
 export const isFixtureId = (id) => /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$/.test(String(id));
 
@@ -446,5 +453,5 @@ export function withArchive(doc, entry) {
   const archived = (l) => (done.has(rkey(l)) ? { ...l, ...shared, result: done.get(rkey(l)) } : { ...l, ...shared });
   // a match the price file still holds keeps its own lines, with the stored results put on them
   const settled = (l) => (done.has(rkey(l)) && sameFixture(l, fx, doc) ? { ...l, result: done.get(rkey(l)) } : l);
-  return { ...doc, lines: have.props ? (done.size ? doc.lines.map(settled) : doc.lines) : [...(doc?.lines || []), ...(entry.lines || []).map(archived)], fancy: have.fancy ? doc?.fancy : [...(doc?.fancy || []), ...(entry.fancy || [])] };
+  return { ...doc, lines: have.props ? (done.size ? doc.lines.map(settled) : doc.lines) : [...(doc?.lines || []), ...scopedLines(entry.lines).map(archived)], fancy: have.fancy ? doc?.fancy : [...(doc?.fancy || []), ...(entry.fancy || [])] };
 }
