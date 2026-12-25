@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Crumbs } from "@/components/app/page";
-import { BrandMark } from "@/components/layout/Header";
+import { Logo } from "@/components/app/logo";
 import { BLOG_POSTS } from "@/lib/blog";
 import { blogIndexHref, blogStoryHref, productHref } from "@/lib/blog-host";
 import { REPORT_LIVE } from "@cricket/engine/tip-report.js";
@@ -16,7 +16,7 @@ export function BlogLayout({ children }: { children: ReactNode }) {
     <a href="#blog-main" className="sr-only z-[70] focus:not-sr-only focus:fixed focus:left-gutter focus:top-snug focus:rounded-lg focus:bg-card focus:p-snug">Skip to content</a>
     <header className="journal-header" style={{ paddingTop: "env(safe-area-inset-top)" }}>
       <div className="journal-masthead"><div className="mx-auto flex h-header max-w-7xl items-center justify-between gap-inset px-gutter">
-        <Link to={blogIndexHref()} className="journal-brand flex items-center gap-snug" aria-label="Fancy.cash blog"><BrandMark className="size-9" /><span className="text-title font-emphasis tracking-tight">fancy.cash</span></Link>
+        <Link to={blogIndexHref()} className="journal-brand flex items-center gap-snug" aria-label="Fancy.cash blog"><Logo /></Link>
         <Button asChild size="sm" variant="secondary" className="journal-product-link"><a href={productHref("/")}>Open fancy.cash ↗</a></Button>
       </div></div>
       <div className="journal-nav-bar"><div className="mx-auto flex max-w-7xl items-center px-gutter">
@@ -36,7 +36,7 @@ export function BlogLayout({ children }: { children: ReactNode }) {
     <footer className="journal-footer">
       <div className="mx-auto grid max-w-7xl gap-stack px-gutter py-section md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="flex flex-col gap-snug">
-          <span className="flex items-center gap-snug"><BrandMark className="size-8" /><span className="text-title font-emphasis">fancy.cash</span></span>
+          <span><span className="sr-only">fancy.cash</span><Logo className="h-8" /></span>
           <p className="max-w-md text-callout text-muted-foreground">Cricket reports, published calls and match context. Market data only, never betting advice. Please play responsibly.</p>
         </div>
         <nav aria-label="Blog" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Blog</h2>

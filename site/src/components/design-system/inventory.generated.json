@@ -542,7 +542,6 @@
       "AnimatedSplash"
     ],
     "dependencies": [
-      "mobile/src/ui/text.tsx",
       "mobile/src/ui/brand.tsx"
     ]
   },
@@ -645,9 +644,7 @@
     "route": false,
     "exports": [
       "AppHeader",
-      "BAIL",
-      "BrandMark",
-      "STUMPS"
+      "Logo"
     ],
     "dependencies": [
       "mobile/src/ui/round-button.tsx",
@@ -2200,7 +2197,7 @@
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/table.tsx",
       "site/src/components/app/page.tsx",
-      "site/src/components/layout/Header.tsx"
+      "site/src/components/app/logo.tsx"
     ]
   },
   {
@@ -2770,6 +2767,15 @@
     ]
   },
   {
+    "path": "site/src/components/app/logo.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "Logo"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/components/app/mark-rows.tsx",
     "platform": "web",
     "route": false,
@@ -3190,7 +3196,7 @@
       "site/src/components/ui/dialog.tsx",
       "site/src/components/ui/input.tsx",
       "site/src/components/ui/label.tsx",
-      "site/src/components/layout/Header.tsx"
+      "site/src/components/app/logo.tsx"
     ]
   },
   {
@@ -3218,6 +3224,7 @@
       "TapeSkeleton"
     ],
     "dependencies": [
+      "site/src/components/app/logo.tsx",
       "site/src/components/ui/skeleton.tsx"
     ]
   },
@@ -3436,10 +3443,10 @@
     "route": false,
     "exports": [
       "Brand",
-      "BrandMark",
       "Header"
     ],
     "dependencies": [
+      "site/src/components/app/logo.tsx",
       "site/src/components/ui/sidebar.tsx",
       "site/src/components/layout/GlobalSearch.tsx"
     ]
@@ -3973,6 +3980,7 @@
       "DesignSystemPage"
     ],
     "dependencies": [
+      "site/src/components/app/logo.tsx",
       "site/src/components/app/paused-fold.tsx",
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/badges.tsx",

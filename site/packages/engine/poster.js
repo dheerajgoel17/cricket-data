@@ -13,7 +13,8 @@ async function asImage(loadImage, buf) { if (!buf) return null; try { return awa
 
 /** PNG buffer of the poster for a prop field set (`cardFields` + `propForm`). Image arguments are bytes or null. */
 export async function renderPoster(f, { photo = null, jersey = null, teamLogo = null, oppLogo = null, bookMarks = {}, fonts = {} } = {}) {
-  const { createCanvas, GlobalFonts, loadImage } = await import("@napi-rs/canvas");
+  const { createCanvas, GlobalFonts, loadImage, Path2D } = await import("@napi-rs/canvas");
+  globalThis.Path2D ??= Path2D; // the logo's lettering (brand-draw.js)
   mk = createCanvas;
   if (fonts.bold) GlobalFonts.registerFromPath(fonts.bold, "CardBold");
   if (fonts.regular) GlobalFonts.registerFromPath(fonts.regular, "CardRegular");
@@ -104,7 +105,7 @@ export async function renderPoster(f, { photo = null, jersey = null, teamLogo = 
   }
 
   // the site's own brand, as its header draws it
-  drawBrand(g, M, H - 100, 52, bold);
+  drawBrand(g, M, H - 100, 52);
   return c.toBuffer("image/png");
 }
 

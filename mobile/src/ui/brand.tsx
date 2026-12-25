@@ -11,30 +11,36 @@ import { Text } from "@/ui/text";
 import { router } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Ionicons } from "@expo/vector-icons";
-import Svg, { Rect } from "react-native-svg";
+import Svg, { Circle, G, Path, Rect } from "react-native-svg";
+import { BAIL, logoLayout, MARK_SIZE, MARK_TILE, MARK_TILE_RX, STUMPS, WORD, WORD_STROKE } from "@cricket/engine/logo.js";
 import { color, duration, HEADER_HEIGHT, space, type, fs, icon } from "@/ui/tokens";
 
-/** The mark's pieces in its 64-unit tile (same drawing as the site's `BrandMark`): three rising stumps, then the bail flying off the tallest. The splash animates the same ones. */
-export const STUMPS = [
-  { x: 12, y: 36, width: 9, height: 19, rx: 4.5, fill: "#1d8a62" },
-  { x: 26, y: 29, width: 9, height: 26, rx: 4.5, fill: "#2fd692" },
-  { x: 40, y: 22, width: 9, height: 33, rx: 4.5, fill: "#9af7cd" },
-] as const;
-export const BAIL = { x: 35, y: 11, width: 17, height: 5, rx: 2.5, fill: "#9af7cd" } as const;
+export type LogoVariant = "full" | "mark" | "wordmark" | "stacked";
 
-/** The Fancy.cash mark: the stumps and bail on a rounded dark tile. */
-export function BrandMark({ size = 36 }: { size?: number }) {
+/** The Fancy.cash logo (engine/logo.js holds the drawing; twin of the site's `Logo`). `full` mark and name, `mark` icon only, `wordmark` name only, `stacked` name under the mark. Sized by height. */
+export function Logo({ variant = "full", height = 36 }: { variant?: LogoVariant; height?: number }) {
+  const layout = logoLayout(variant);
   return (
-    <Svg width={size} height={size} viewBox="0 0 64 64">
-      <Rect width={64} height={64} rx={15} fill={color["primary-foreground"]} />
-      {STUMPS.map((p) => <Rect key={p.x} {...p} />)}
-      <Rect {...BAIL} transform="rotate(-18 43.5 13.5)" />
+    <Svg width={(layout.width / layout.height) * height} height={height} viewBox={`0 0 ${layout.width} ${layout.height}`}>
+      {layout.mark ? (
+        <G transform={`translate(${layout.mark.x} ${layout.mark.y})`}>
+          <Rect width={MARK_SIZE} height={MARK_SIZE} rx={MARK_TILE_RX} fill={MARK_TILE} />
+          {STUMPS.map((p) => <Rect key={p.x} {...p} />)}
+          <Rect x={BAIL.x} y={BAIL.y} width={BAIL.width} height={BAIL.height} rx={BAIL.rx} fill={BAIL.fill} transform={`rotate(${BAIL.angle} ${BAIL.cx} ${BAIL.cy})`} />
+        </G>
+      ) : null}
+      {layout.word ? (
+        <G transform={`translate(${layout.word.x} ${layout.word.y}) scale(${layout.word.scale})`} fill="none" strokeWidth={WORD_STROKE} strokeLinecap="round" strokeLinejoin="round">
+          {WORD.letters.map((g) => <Path key={g.x} d={g.d} transform={`translate(${g.x} 0)`} stroke={g.accent ? color.primary : color.foreground} />)}
+          <Circle cx={WORD.dot.cx} cy={WORD.dot.cy} r={WORD.dot.r} fill={color.primary} />
+        </G>
+      ) : null}
     </Svg>
   );
 }
 
 /**
- * Top bar. The Fixtures tab carries the brand (the mark and the wordmark); every other tab puts its own heading here instead (`title`, with `info` beside it and `action` before the search
+ * Top bar. The Fixtures tab carries the full logo; every other tab puts its own heading here instead (`title`, with `info` beside it and `action` before the search
  * button), so its page starts straight on its content. A hairline underneath.
  */
 export function AppHeader({ title, info, action }: { title?: string; info?: ReactNode; action?: ReactNode }) {
@@ -51,10 +57,7 @@ export function AppHeader({ title, info, action }: { title?: string; info?: Reac
         {title ? (
           <View style={styles.titleRow}><Text style={styles.heading} numberOfLines={1}>{title}</Text>{info}</View>
         ) : (
-          <>
-            <BrandMark />
-            <Text style={styles.word}>Fancy.cash</Text>
-          </>
+          <View style={styles.brand} accessible accessibilityLabel="Fancy.cash"><Logo /></View>
         )}
         {action}
       </Animated.View>
@@ -79,5 +82,5 @@ const styles = StyleSheet.create({
   lead: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.snug },
   titleRow: { flex: 1, flexDirection: "row", alignItems: "center", gap: space.snug },
   heading: { ...type.display, fontSize: fs.display, lineHeight: 34, color: color.foreground, flexShrink: 1 },
-  word: { ...type.title, color: color.foreground, flex: 1 },
+  brand: { flex: 1, alignItems: "flex-start" },
 });

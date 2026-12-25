@@ -1,25 +1,32 @@
-// The Fancy.cash brand on a canvas, exactly as the site header draws it (`BrandMark` + `Brand` in src/components/layout/Header.tsx): a dark rounded tile (the dark theme's) with three rising stumps and a flying bail, then "Fancy.cash" in Satoshi bold, one colour. Shared by the link card and the poster so the brand is drawn once.
+// The Fancy.cash logo on a canvas, the same drawing as the site's `Logo` (engine/logo.js), in the dark-ground inks. Shared by the link card and the poster.
+// The lettering is stroked paths: outside a browser set `globalThis.Path2D` from the canvas library first (api/og.js).
+import { BAIL, logoLayout, MARK_SIZE, MARK_TILE, MARK_TILE_RX, STUMPS, WORD, WORD_COLORS, WORD_STROKE } from "./logo.js";
+
 export function drawBrandMark(g, x, y, size) {
-  g.save(); g.translate(x, y); g.scale(size / 64, size / 64);
-  g.fillStyle = "#1a1a1c"; g.beginPath(); g.roundRect(0, 0, 64, 64, 15); g.fill(); // the dark tile the header shows on the dark theme
-  for (const [bx, by, w, h, c] of [[12, 36, 9, 19, "#1d8a62"], [26, 29, 9, 26, "#2fd692"], [40, 22, 9, 33, "#9af7cd"]]) { g.fillStyle = c; g.beginPath(); g.roundRect(bx, by, w, h, 4.5); g.fill(); }
-  g.translate(43.5, 13.5); g.rotate(-Math.PI / 10); g.fillStyle = "#9af7cd"; g.beginPath(); g.roundRect(-8.5, -2.5, 17, 5, 2.5); g.fill(); // the flying bail
+  g.save(); g.translate(x, y); g.scale(size / MARK_SIZE, size / MARK_SIZE);
+  g.fillStyle = MARK_TILE; g.beginPath(); g.roundRect(0, 0, MARK_SIZE, MARK_SIZE, MARK_TILE_RX); g.fill();
+  for (const r of STUMPS) { g.fillStyle = r.fill; g.beginPath(); g.roundRect(r.x, r.y, r.width, r.height, r.rx); g.fill(); }
+  g.translate(BAIL.cx, BAIL.cy); g.rotate((BAIL.angle * Math.PI) / 180); g.fillStyle = BAIL.fill; g.beginPath(); g.roundRect(-BAIL.width / 2, -BAIL.height / 2, BAIL.width, BAIL.height, BAIL.rx); g.fill();
   g.restore();
 }
 
-/** Mark + wordmark with the mark's top-left at (x, y). Returns the group's width. */
-export function drawBrand(g, x, y, size, font) {
+/** The full logo with the mark's top-left at (x, y) and the mark `size` tall. Returns the group's width. */
+export function drawBrand(g, x, y, size) {
+  const { word } = logoLayout("full"), k = size / MARK_SIZE, inks = WORD_COLORS.dark;
   drawBrandMark(g, x, y, size);
-  const fs = Math.round(size * 0.62);
-  g.font = `${fs}px ${font}`; g.fillStyle = "#ffffff"; g.textAlign = "left"; g.textBaseline = "alphabetic";
-  g.fillText("Fancy.cash", x + size + size * 0.28, y + size / 2 + fs * 0.34);
-  return size + size * 0.28 + g.measureText("Fancy.cash").width;
+  g.save(); g.translate(x + word.x * k, y + word.y * k); g.scale(word.scale * k, word.scale * k);
+  g.lineWidth = WORD_STROKE; g.lineCap = "round"; g.lineJoin = "round";
+  for (const l of WORD.letters) {
+    g.save(); g.translate(l.x, 0); g.strokeStyle = l.accent ? inks.accent : inks.ink; g.stroke(new globalThis.Path2D(l.d)); g.restore();
+  }
+  g.fillStyle = inks.dot; g.beginPath(); g.arc(WORD.dot.cx, WORD.dot.cy, WORD.dot.r, 0, Math.PI * 2); g.fill();
+  g.restore();
+  return brandWidth(size);
 }
 
-/** Width of the group `drawBrand` would draw, so it can be right-aligned. */
-export function brandWidth(g, size, font) {
-  g.font = `${Math.round(size * 0.62)}px ${font}`;
-  return size + size * 0.28 + g.measureText("Fancy.cash").width;
+/** Width of the group `drawBrand` draws, so it can be right-aligned. */
+export function brandWidth(size) {
+  return (logoLayout("full").width * size) / MARK_SIZE;
 }
 
 /** The visible part of a logo: source logos carry transparent padding, so a crest drawn "full size" is cropped to its non-transparent pixels first. Returns {sx, sy, sw, sh} in image pixels (the whole image when it cannot be read). */

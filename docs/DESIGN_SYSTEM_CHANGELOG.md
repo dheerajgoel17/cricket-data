@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-25 — web and app: one `Logo` with four variants and a drawn wordmark
+
+- `Logo` (web `components/app/logo.tsx`, app `ui/brand.tsx`) replaces `BrandMark` and the typed "Fancy.cash": `full`, `mark`, `wordmark`, `stacked`. The name is our own round-ended lettering with ".cash" in the accent, so no font is involved. One drawing in `engine/logo.js`, also used by the share cards (`CARD_V` 20), the pre-rendered start page, header, blog, footer, sign-in and app splash.
+
 ## 2026-12-25 — web and app: the brand mark is rising stumps
 
 - `BrandMark` (web, app, canvas cards), the app splash, favicons, app icons and `og.png`: the F with a ball is replaced by three rising stumps with a bail flying off the tallest, on the dark tile. `CARD_V` 19. No new variant.

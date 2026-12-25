@@ -40,7 +40,8 @@ let mk = null;
 
 /** PNG buffer of the poster for `fancyPosterFields`. `aLogo` / `bLogo` are image bytes or null (the side's letters then). */
 export async function renderFancyPoster(f, { aLogo = null, bLogo = null, fonts = {} } = {}) {
-  const { createCanvas, GlobalFonts, loadImage } = await import("@napi-rs/canvas");
+  const { createCanvas, GlobalFonts, loadImage, Path2D } = await import("@napi-rs/canvas");
+  globalThis.Path2D ??= Path2D; // the logo's lettering (brand-draw.js)
   mk = createCanvas;
   if (fonts.bold) GlobalFonts.registerFromPath(fonts.bold, "CardBold");
   if (fonts.regular) GlobalFonts.registerFromPath(fonts.regular, "CardRegular");
@@ -115,7 +116,7 @@ export async function renderFancyPoster(f, { aLogo = null, bLogo = null, fonts =
     g.fillStyle = "#ffffff"; g.fillRect(x0 - 20, ly - 1, x1 - x0 + 20, 2);
     text(String(f.line), M, ly + 10, 30, "#ffffff", num);
   }
-  drawBrand(g, M, H - 100, 52, bold);
+  drawBrand(g, M, H - 100, 52);
   return c.toBuffer("image/png");
 }
 
@@ -124,7 +125,8 @@ export async function renderFancyPoster(f, { aLogo = null, bLogo = null, fonts =
  * beside the two crests on brand green with the better side's hit count as a sticker. `bookMarks` maps a logo stem to image bytes.
  */
 export async function renderFancyCard(f, { aLogo = null, bLogo = null, bookMarks = {}, fonts = {} } = {}) {
-  const { createCanvas, GlobalFonts, loadImage } = await import("@napi-rs/canvas");
+  const { createCanvas, GlobalFonts, loadImage, Path2D } = await import("@napi-rs/canvas");
+  globalThis.Path2D ??= Path2D; // the logo's lettering (brand-draw.js)
   mk = createCanvas;
   if (fonts.bold) GlobalFonts.registerFromPath(fonts.bold, "CardBold");
   if (fonts.regular) GlobalFonts.registerFromPath(fonts.regular, "CardRegular");
@@ -141,7 +143,7 @@ export async function renderFancyCard(f, { aLogo = null, bLogo = null, bookMarks
   const [ai, bi] = await Promise.all([aLogo, bLogo].map((b) => asImage(loadImage, b)));
   const marks = Object.fromEntries(await Promise.all(Object.entries(bookMarks || {}).map(async ([k, v]) => [k, await asImage(loadImage, v)])));
   const L = 64, W2 = 500;
-  drawBrand(g, L, 48, 56, bold);
+  drawBrand(g, L, 48, 56);
   text(f.label, L, 176, 54, "#ffffff", bold, "left", W2);
   text([f.team || "Whole match", f.batFirst ? "If bats first" : "", f.fmt].filter(Boolean).join("  ·  "), L, 210, 22, MUTED, reg, "left", W2);
 

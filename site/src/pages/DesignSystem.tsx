@@ -1,4 +1,5 @@
 import { DesignDocsShell, DesignHome } from "@/components/design-system/chrome";
+import { Logo, type LogoVariant } from "@/components/app/logo";
 import { PausedFold } from "@/components/app/paused-fold";
 import { InPlayBadge, LineMove } from "@/components/app/live-spot";
 import { DocsArticle, slugify, type TocItem } from "@/components/design-system/docs-article";
@@ -111,6 +112,7 @@ const INNINGS_DEMO: InnChart = {
   approxMarks: false,
 };
 
+const LOGO_VARIANTS: readonly LogoVariant[] = ["full", "mark", "wordmark", "stacked"];
 const GROUPS: readonly { title: string; sections: readonly (readonly [string, string])[] }[] = [
   { title: "Foundations", sections: [["type", "Typography"], ["color", "Colour"], ["space", "Space & size"], ["motion", "Motion"]] },
   { title: "Components", sections: [["components", "Overview"], ["buttons", "Buttons"], ["chips", "Chips & tabs"], ["feedback", "Empty & notes"], ["data", "Data & metrics"], ["rows", "Prop & fancy rows"], ["forms", "Forms"], ["icons", "Icons"]] },
@@ -458,6 +460,16 @@ export function DesignSystemPage() {
         <div className="grid grid-cols-2 gap-snug sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {colors.map(([name, value]) => <Swatch key={name} name={name} value={String(value)} />)}
         </div>
+        <PreviewFrame title="Logo" description="Four variants of one drawing. full: headers. mark: icons and tight spots. wordmark: where the icon is already there. stacked: splash and square layouts. Size by height." source="components/app/logo.tsx · engine/logo.js · mobile ui/brand.tsx">
+          <div className="grid w-full gap-group sm:grid-cols-2">
+            {LOGO_VARIANTS.map((v) => (
+              <div key={v} className="grid justify-items-center gap-snug">
+                <Logo variant={v} className={v === "stacked" ? "h-24" : v === "wordmark" ? "h-7" : "h-10"} />
+                <code className="text-footnote text-muted-foreground">{v}</code>
+              </div>
+            ))}
+          </div>
+        </PreviewFrame>
         <PreviewFrame title="InsightCard" description="Team and ground pages: one question a card. SplitBar for two shares of a whole, RateRows for separate rates, RangeRow for a usual range with its average.">
           <div className="grid w-full gap-stack sm:grid-cols-3">
             <InsightCard title="Who wins here" aside="Example"><SplitBar a={{ label: "Batting first", pct: 46 }} b={{ label: "Chasing", pct: 54 }} /></InsightCard>
