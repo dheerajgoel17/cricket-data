@@ -542,7 +542,8 @@
       "AnimatedSplash"
     ],
     "dependencies": [
-      "mobile/src/ui/text.tsx"
+      "mobile/src/ui/text.tsx",
+      "mobile/src/ui/brand.tsx"
     ]
   },
   {
@@ -644,7 +645,9 @@
     "route": false,
     "exports": [
       "AppHeader",
-      "BrandMark"
+      "BAIL",
+      "BrandMark",
+      "STUMPS"
     ],
     "dependencies": [
       "mobile/src/ui/round-button.tsx",
