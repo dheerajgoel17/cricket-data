@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T18:51:52Z",
+ "generated_at_utc": "2026-12-25T19:02:55Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 31.0,
+   "hours_after_end": 31.2,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -141,7 +141,6 @@
   "chg-vs-hp-38th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142C": "2026-12-19T09:17:56Z",
   "chg-vs-pun-56th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142Y": "2026-12-21T09:24:17Z",
   "dc-vs-gg-qualifier-2-international-league-t20-2026-match-updates-14SN": "2026-12-18T18:15:30Z",
-  "dc-vs-mie-eliminator-1-international-league-t20-2026-match-updates-14SM": "2026-12-17T18:59:50Z",
   "del-vs-raj-39th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142D": "2026-12-19T09:17:56Z",
   "dmi-vs-fac-8th-t20-national-t20-cup-silver-2026-match-updates-15NO": "2026-12-19T12:19:50Z",
   "dmi-vs-hyh-24th-t20-national-t20-cup-silver-2026-match-updates-15O4": "2026-12-23T10:20:19Z",
@@ -210,7 +209,6 @@
   "mlr-vs-sys-9th-t20-big-bash-league-2026-27-match-updates-1309": "2026-12-22T12:06:21Z",
   "mnp-vs-nagl-11th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XS": "2026-12-21T09:24:17Z",
   "mp-vs-tn-42nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142K": "2026-12-19T09:17:56Z",
-  "mut-vs-ros-24th-t20-oman-d20-league-2026-match-updates-1595": "2026-12-17T18:59:50Z",
   "mut-vs-ysg-30th-t20-oman-d20-league-2026-match-updates-159B": "2026-12-20T18:53:10Z",
   "nagl-vs-sikm-9th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XQ": "2026-12-19T09:17:56Z",
   "nam-vs-nep-23rd-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156L": "2026-12-18T09:19:22Z",
