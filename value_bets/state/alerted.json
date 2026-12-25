@@ -33,5 +33,20 @@
   "edge": 0.0508,
   "start_utc": "2026-12-26T07:05:00Z",
   "alerted_at": "2026-12-25T02:33:49.649218+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_milestone||David Warner 50+ no|49.5|under": {
+  "edge": 0.1131,
+  "start_utc": "2026-12-27T08:15:00Z",
+  "alerted_at": "2026-12-25T06:04:19.226195+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_milestone||Jake Fraser-McGurk 50+ no|49.5|under": {
+  "edge": 0.0842,
+  "start_utc": "2026-12-27T08:15:00Z",
+  "alerted_at": "2026-12-25T06:04:19.226195+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_milestone||Cameron Bancroft 50+ no|49.5|under": {
+  "edge": 0.0655,
+  "start_utc": "2026-12-27T08:15:00Z",
+  "alerted_at": "2026-12-25T06:04:19.226195+00:00"
  }
 }
