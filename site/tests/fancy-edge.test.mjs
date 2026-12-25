@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, batFirstSamples, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, batFirstSamples, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket, byPick, fancyVerdict, foldFancy, onePick } from "@cricket/engine/fancy-edge.js";
 import { loadFixture } from "./helpers.mjs";
 import { Store } from "@cricket/engine/store.js";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -318,4 +318,28 @@ test("a link to an over session keeps its market after the in-play line closes",
   assert.equal(askedSessionChip("overs_10:1")[0], "overs_10:1");
   assert.equal(askedSessionChip("first_innings_runs"), null);
   assert.equal(askedSessionChip(""), null);
+});
+
+test("fancyVerdict: a short or missing sample is our data being thin, never 'no edge'", () => {
+  assert.equal(fancyVerdict({ edge: 0.1, played: 10 }), "value");
+  assert.equal(fancyVerdict({ edge: 0.1, alt: true, played: 10 }), "alt");
+  assert.equal(fancyVerdict({ edge: 0, played: 10 }), "none");
+  assert.equal(fancyVerdict({ edge: null, played: 9 }), "thin");
+  assert.equal(fancyVerdict({ edge: null }), "thin");
+  assert.equal(fancyVerdict({ edge: null, played: 10 }), "unrated");
+});
+
+test("onePick: the plain and bats-first lines of a market show one side; other sides, innings and lanes are their own markets", () => {
+  const row = (key, edge, more = {}) => ({ key, scope: 0, inn: 0, live: false, edge, ...more });
+  const rows = onePick([row("team_total_sixes", 0.133), row("team_total_sixes_bf", 0.2), row("team_total_sixes", 0.05, { scope: 1 }),
+    row("team_total_sixes", 0.04, { inn: 1 }), row("team_total_sixes", 0.03, { live: true }), row("overs_6", -0.04), row("overs_6_bf", 0.01)]);
+  assert.deepEqual(rows.map((r) => !!r.alt), [true, false, false, false, false, false, false]);
+  assert.deepEqual([...rows].sort(byPick).map((r) => r.edge), [0.2, 0.05, 0.04, 0.03, 0.01, 0.133, -0.04]);
+});
+
+test("foldFancy: only pre-match rows with no side fold, and never the whole list", () => {
+  const pick = { edge: 0.1 }, none = { edge: -0.1 }, thin = { edge: null, played: 3 };
+  const kept = [{ edge: -0.1, live: true }, { kind: "toss" }, { edge: null, standing: { state: "void" } }];
+  assert.deepEqual(foldFancy([pick, none, thin, ...kept]), { shown: [pick, ...kept], folded: [none, thin] });
+  assert.deepEqual(foldFancy([none, thin]), { shown: [none, thin], folded: [] });
 });

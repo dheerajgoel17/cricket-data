@@ -3,7 +3,9 @@ import { StatusLabel } from "@/components/app/status-label";
 import { useRef, useState, type ReactNode } from "react";
 import { ChartBarIcon } from "@heroicons/react/24/outline";
 import { bookName } from "@cricket/engine/lines.js";
+import { fancyVerdict, foldFancy, VERDICT_LABEL } from "@cricket/engine/fancy-edge.js";
 import { edgeTag } from "@cricket/engine/props-view.js";
+import { Button } from "@/components/ui/button";
 import { BookBadge } from "./book-badge";
 import { TeamBadge } from "./badges";
 import { InPlayBadge, LineMove } from "./live-spot";
@@ -66,7 +68,8 @@ export function FancyLineMeta({ r, standing }: { r: any; standing?: Standing | n
   const under = r.side === "under";
   const leanLine = under && r.underLine != null ? r.underLine : r.overLine != null ? r.overLine : r.line;
   const price = under ? r.under : r.over;
-  const value = r.edge != null && r.edge > 0;
+  const verdict = fancyVerdict(r);
+  const value = verdict === "value";
   const mark = standing ?? r.standing;
   const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
   const innScope = typeof r.innScope === "string" ? r.innScope : "";
@@ -79,7 +82,7 @@ export function FancyLineMeta({ r, standing }: { r: any; standing?: Standing | n
         </>
       ) : (
         <>
-          <span className="shrink-0 text-caption font-label uppercase tracking-wide text-muted-foreground">No edge</span>
+          <span className="shrink-0 text-caption font-label uppercase tracking-wide text-muted-foreground">{VERDICT_LABEL[verdict as keyof typeof VERDICT_LABEL]}</span>
           <span className="shrink-0 tabular-nums text-muted-foreground">{leanLine}</span>
         </>
       )}
@@ -164,7 +167,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset, line
           </span>
         ) : toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
       </span>
-      {voided || toss || r.outcome ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
+      {voided || toss || r.outcome ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} out={r.alt} />}
       {toss ? (
         r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : r.outcome ? (
@@ -242,7 +245,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow, linePhase 
           {rows.map((r) => {
             const mark = standingOf?.(r) ?? r.standing;
             const voided = mark?.state === "void";
-            const edgeTone = r.edge == null ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
+            const edgeTone = r.edge == null || r.alt ? "text-muted-foreground" : r.edge > 0 ? "text-primary" : "text-miss";
             const badge = fancyInPlayBadge(r, linePhase);
             return (
               <tr key={rowKey(r)} className={cn("border-b border-hairline last:border-b-0", !r.static && "cursor-pointer hover:bg-surface-hover")} onClick={r.static ? undefined : () => onOpen(r)}>
@@ -280,7 +283,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow, linePhase 
                 <td className={TD_MID}>{r.bare ? null : <FancyHitRate r={r} />}</td>
                 <td className={TD_MID}>{r.bare ? null : <FancyGround r={r} />}</td>
                 <td className={cn(TD_END, "text-right font-condensed text-title font-emphasis tabular-nums", edgeTone)}>
-                  {isToss(r) || r.bare ? null : r.edge == null ? "–" : (
+                  {isToss(r) || r.bare ? null : r.edge == null || r.alt ? "–" : (
                     <>
                       <span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span>
                       <span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span>
@@ -317,19 +320,29 @@ export function FancyLines({
   /** When set to `inplay`, hide In play line (Suspended still shows). */
   linePhase?: LinePhase;
 }) {
+  const [all, setAll] = useState(false);
   if (!rows.length) return null;
+  const { shown, folded } = foldFancy(rows);
+  const listed = all ? [...shown, ...folded] : shown;
   const showCompact = density === "auto" || density === "compact";
   const showDense = density === "auto" || density === "dense";
   return (
     <>
       {showCompact ? (
         <div className={density === "auto" ? "lg:hidden" : undefined}>
-          <CompactFancyList rows={rows} onOpen={onOpen} standingOf={standingOf} activeOf={activeOf} subOf={subOf} afterRow={afterRow} bleed={bleed} inset={inset} linePhase={linePhase} />
+          <CompactFancyList rows={listed} onOpen={onOpen} standingOf={standingOf} activeOf={activeOf} subOf={subOf} afterRow={afterRow} bleed={bleed} inset={inset} linePhase={linePhase} />
         </div>
       ) : null}
       {showDense ? (
         <div className={cn(density === "auto" ? "hidden lg:block" : undefined, !bleed && density !== "auto" && "overflow-x-auto")}>
-          <DenseFancyTable rows={rows} onOpen={onOpen} standingOf={standingOf} subOf={subOf} afterRow={afterRow} linePhase={linePhase} />
+          <DenseFancyTable rows={listed} onOpen={onOpen} standingOf={standingOf} subOf={subOf} afterRow={afterRow} linePhase={linePhase} />
+        </div>
+      ) : null}
+      {folded.length ? (
+        <div className="flex justify-center py-snug">
+          <Button variant="secondary" className="rounded-full" aria-expanded={all} onClick={() => setAll(!all)}>
+            {all ? "Show fewer" : `${folded.length} more line${folded.length > 1 ? "s" : ""}`}
+          </Button>
         </div>
       ) : null}
     </>

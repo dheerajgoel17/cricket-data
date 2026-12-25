@@ -7,6 +7,7 @@ import { FilterSection, FilterSheet } from "@/ui/sheet";
 import { useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
+import { TurnChevron } from "@/ui/collapsible";
 import { RoundButton } from "@/ui/round-button";
 import { Text } from "@/ui/text";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
@@ -15,7 +16,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fancyByLine, fancyFor, fancyHeadline } from "@cricket/engine/lines.js";
-import { askedSessionChip, BAT_FIRST_TAG, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, batFirstSamples, buildOverview, fancyFm, fancySample, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { askedSessionChip, BAT_FIRST_TAG, byPick, fancyVerdict, foldFancy, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, batFirstSamples, buildOverview, fancyFm, fancySample, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
 import { displayStanding, fancyStanding } from "@cricket/engine/live.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { fancyShareText } from "@cricket/engine/share-text.js";
@@ -153,7 +154,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
         const raw = fancyStanding(liveMatch, { ...r, line: settleLine }) as Standing | null;
         return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
       })
-      .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
+      .sort(byPick);
   }, [doc, ms, fxInfo, team, scope, hist, store, liveMatch, venueIdx, fx.venue, batFirstOf]); // eslint-disable-line react-hooks/exhaustive-deps
   const listRows = overview; // phase tabs split live vs pre; toss has its own tab (ui/toss.tsx)
 
@@ -179,6 +180,9 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   const phaseLive = linePhase === "inplay" ? shownLive : [];
   const phaseList = linePhase === "inplay" ? fancyParts.inplay : fancyParts.pre;
+  const [allLines, setAllLines] = useState(false);
+  const { shown, folded } = foldFancy(phaseList);
+  const listed = allLines ? [...shown, ...folded] : shown;
 
   const book = useMemo(() => (fancyByLine(bookedNow) as { line: number; over: number | null; under: number | null; books: { over: number | null; under: number | null; source: string }[] }[]), [bookedNow]);
   const base = useMemo(() => (!hist || !key || key === "top_batter" ? null : run(key)), [hist, store, scoredMs, key, scope, inn]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -255,8 +259,9 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
 
   const shareLine = () => {
     if (!rep) return;
-    const pO = rep.summary.pOver, pU = rep.summary.pUnder;
-    const lean = pO != null && pU != null && pO !== pU ? (pO > pU ? "over" : "under") : null;
+    // the message names a side only where the list does: this market's pre-match pick, at the line on screen
+    const row = listRows.find((r: any) => !r.live && r.key === key && (r.inn || 0) === inn);
+    const lean = row && fancyVerdict(row) === "value" && (row.side === "over" ? row.overLine : row.underLine) === line ? (row.side as "over" | "under") : null;
     const vms = venueIdx.length ? (batFirstNow ? batFirstOf(scope).ground ?? [] : hereMatches(10)) : [];
     const url = shareFixtureUrl(SITE_URL, fx.id);
     const text = (fancyShareText as any)({ a: fx.a, b: fx.b, label: [innTag(inn, isMultiDay(fx.fmt), key), batFirstNow ? BAT_FIRST_TAG : "", team ? `${team[0]} ` : "", marketLabel(key)].filter(Boolean).join(" ").replace(/\s+/g, " "), line, side: lean, price: lean ? (bookHere as any)?.[lean] : null, values: rep.values, ground: venueName, groundValues: vms.length ? run(key, line, vms).values : [], url });
@@ -333,11 +338,17 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
               </View>
             );
           })}
-          {phaseList.map((r: any, i: number) => (
+          {listed.map((r: any, i: number) => (
             <Reflow key={r.id || fancyFm(r.key, r.inn || 0)}>
               <OverviewRow separated={i > 0 || phaseLive.length > 0} r={r} linePhase={linePhase} onOpen={() => openMarket(fancyFm(r.key, r.inn || 0))} extra={r.live && r.key === "team_total_runs" ? <TeamSpot r={r} fx={fx} teams={teams} /> : undefined} />
             </Reflow>
           ))}
+          {folded.length ? (
+            <Press onPress={() => setAllLines((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: allLines }} style={styles.fold}>
+              <Text style={styles.foldText}>{allLines ? "Show fewer" : `${folded.length} more line${folded.length > 1 ? "s" : ""}`}</Text>
+              <TurnChevron open={allLines} />
+            </Press>
+          ) : null}
         </View>
         )
       ) : null}
@@ -483,6 +494,8 @@ function TopBatters({ ms, scope, teamName }: { ms: number[]; scope: number; team
 }
 
 const styles = StyleSheet.create({
+  fold: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.hair, minHeight: control },
+  foldText: { ...t.footnoteLabel, color: color["muted-foreground"] },
   root: { gap: rhythm.between },
   graph: { paddingHorizontal: space.gutter, paddingBottom: space.snug },
   h3: { ...t.bodyLabel, color: color.foreground },

@@ -1347,6 +1347,7 @@
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/sheet.tsx",
       "mobile/src/ui/press.tsx",
+      "mobile/src/ui/collapsible.tsx",
       "mobile/src/ui/round-button.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/book-badge.tsx",
@@ -2304,6 +2305,7 @@
     ],
     "dependencies": [
       "site/src/components/app/status-label.tsx",
+      "site/src/components/ui/button.tsx",
       "site/src/components/app/book-badge.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/live-spot.tsx",
