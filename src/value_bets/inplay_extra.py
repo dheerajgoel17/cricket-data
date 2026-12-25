@@ -12,8 +12,11 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import json
+import os
 import re
 import sys
+import threading
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -23,7 +26,7 @@ from cricket_site import sides
 from . import config
 from .adapters import feede, feedf, feedg, feedi, feedk, feedl
 from .adapters.base import Pace
-from .util import http_json, iso, parse_ts
+from .util import http_json, iso, now_utc, parse_ts
 
 MAX_EVENTS = 14     # started matches read per book, the ones live on our fixture list first
 MAX_LINES = 120     # lines kept per match
@@ -320,21 +323,60 @@ def i_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None) -> 
     return feedi.live_matches(now, wanted)
 
 
+def _readers(schedule) -> tuple:
+    return (("feedk", k_matches), ("feede", e_matches), ("feedi", i_matches),
+            ("feedf", lambda t, _wanted: feedf.live_matches(t, schedule or [])),
+            ("feedg", feedg.live_matches),
+            ("feedl", lambda t, wanted: feedl.live_matches(t, wanted, schedule or [])))
+
+
+def _read_source(key, fn, now: dt.datetime, wanted) -> list[dict]:
+    try:
+        return fn(now, wanted)
+    except Exception as e:  # not configured, or down: this source gives nothing, the others carry on
+        code = getattr(e, "code", None)  # an HTTP refusal's status tells a block from a broken reader
+        print(f"inplay {key} skipped: {type(e).__name__}" + (f" {code}" if isinstance(code, int) else ""), file=sys.stderr)
+        return []
+
+
 def all_matches(now: dt.datetime, wanted: list[tuple[str, str]] | None = None, *, schedule=None) -> tuple[list[dict], dict[str, int]]:
     """Every started match these books list, and how many each source gave (a source that is not configured or fails gives 0)."""
-    def read(item):
-        key, fn = item
-        try:
-            return key, fn(now, wanted)
-        except Exception as e:  # not configured, or down: this source gives nothing, the others carry on
-            code = getattr(e, "code", None)  # an HTTP refusal's status tells a block from a broken reader
-            print(f"inplay {key} skipped: {type(e).__name__}" + (f" {code}" if isinstance(code, int) else ""), file=sys.stderr)
-            return key, []
-
-    readers = (("feedk", k_matches), ("feede", e_matches), ("feedi", i_matches),
-               ("feedf", lambda t, _wanted: feedf.live_matches(t, schedule or [])),
-               ("feedg", feedg.live_matches),
-               ("feedl", lambda t, wanted: feedl.live_matches(t, wanted, schedule or [])))
+    readers = _readers(schedule)
     with ThreadPoolExecutor(max_workers=len(readers)) as pool:
-        results = list(pool.map(read, readers))
+        results = list(pool.map(lambda item: (item[0], _read_source(*item, now, wanted)), readers))
     return [match for _, got in results for match in got], {key: len(got) for key, got in results}
+
+
+def write_matches(path: str, matches: list[dict]) -> None:
+    """The snapshot file, replaced whole: its reader never sees half of one."""
+    with open(f"{path}.tmp", "w", encoding="utf-8") as f:
+        json.dump({"matches": matches}, f)
+    os.replace(f"{path}.tmp", path)
+
+
+def watch(out: str, seconds: float, wanted: list[tuple[str, str]] | None = None, *, schedule=None, every: float = 15.0, max_age: float = 90.0, readers=None) -> None:
+    """Read every source again each ``every`` seconds, each on its own clock so a slow one never holds the others back, and keep ``out`` at the latest of each for ``seconds``.
+    Nothing is written until every source has answered once (a missing one would look like its lines were taken down). A result older than ``max_age`` is left out: a stuck
+    source's prices must not keep showing as offered."""
+    readers = readers or _readers(schedule)
+    latest: dict[str, tuple[float, list[dict]]] = {}
+    deadline = time.monotonic() + seconds
+
+    def loop(key, fn):
+        while True:
+            began = time.monotonic()
+            got = _read_source(key, fn, now_utc(), wanted)
+            latest[key] = (time.monotonic(), got)
+            wait = max(0.0, began + every - time.monotonic())
+            if time.monotonic() + wait >= deadline:
+                return
+            time.sleep(wait)
+
+    for key, fn in readers:
+        threading.Thread(target=loop, args=(key, fn), daemon=True).start()
+    step = min(2.0, every / 3)
+    while time.monotonic() < deadline:
+        time.sleep(step)
+        if len(latest) == len(readers):
+            fresh = time.monotonic() - max_age
+            write_matches(out, [m for key, _ in readers for at, got in [latest[key]] if at >= fresh for m in got])

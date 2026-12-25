@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { heldState } from "@cricket/engine/inplay-lines.js";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { MIN_SAMPLE, conditionalReport as conditional, inplayScopes, liveInnings, sideIndex } from "@cricket/engine/inplay.js";
@@ -23,9 +24,12 @@ export function LiveBadge({ className }: { className?: string }) {
 }
 
 /** Line and odds are in-play ("In play line"): sits beside the name (player or market), never on the line. */
-export function InPlayBadge({ className, held }: { className?: string; held?: boolean }) {
-  // `held`: no book offers the line right now; it stays, and is graded, with the amber break mark
-  return held ? <StatusLabel tone="session" surface="soft" className={className}>Suspended</StatusLabel> : <StatusLabel tone="inPlay" surface="soft" className={className} />;
+export function InPlayBadge({ className, held, heldAt }: { className?: string; held?: boolean; heldAt?: string | null }) {
+  // `held`: no book offers the line right now; it stays, and is graded. For the grace time it says only how old the price is, then takes the amber break mark
+  const state = held ? heldState(heldAt || "") : null;
+  if (!state) return <StatusLabel tone="inPlay" surface="soft" className={className} />;
+  if (!state.paused) return <span className={cn("shrink-0 whitespace-nowrap text-caption text-muted-foreground", className)}>{state.age} ago</span>;
+  return <StatusLabel tone="session" surface="soft" className={className}>Suspended</StatusLabel>;
 }
 
 /**

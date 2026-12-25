@@ -81,7 +81,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
             </View>
           ) : (mark?.state !== "void" && !r.pick) || r.live ? (
             <View style={styles.priceRow}>
-              {mark?.state !== "void" && !r.pick ? <Text style={styles.priceLine} numberOfLines={1}>
+              {mark?.state !== "void" && !r.pick ? <Text style={[styles.priceLine, r.live && r.held && !stamp && styles.stale]} numberOfLines={1}>
                 {value ? (
                   <>
                     <Text style={{ color: under ? color.miss : color.primary }}>{lean}</Text>
@@ -98,7 +98,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
                 {typeof r.innScope === "string" && r.innScope ? <Text> {r.innScope}</Text> : null}
                 {price > 1 ? <Text style={styles.odds}> {odds(price)}</Text> : null}
               </Text> : null}
-              {showInPlayBadge ? <InPlayBadge held={r.held} /> : null}
+              {showInPlayBadge ? <InPlayBadge held={r.held} heldAt={r.heldAt} /> : null}
               {moved ? <LineMove from={moved.from} line={moved.to} /> : null}
               {stamp ? <ResultStamp kind={stamp} /> : null}
             </View>
@@ -139,6 +139,7 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.tight, rowGap: 2 },
   label: { ...t.bodyStrong, color: color.foreground, maxWidth: "100%", flexShrink: 1 },
   sub: { ...type.footnote, color: color["muted-foreground"] },
+  stale: { opacity: 0.6 },
   priceRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.hair, rowGap: 2 },
   priceLine: { ...t.calloutLabel, color: color.foreground, flexShrink: 1 },
   odds: { ...w.data, fontVariant: ["tabular-nums"], color: color["muted-foreground"] },

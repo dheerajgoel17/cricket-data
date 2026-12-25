@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isMultiDay } from "@cricket/engine/util.js";
 import { fancyStanding, lineStanding, liveBoard, liveForFixture, namesMatch, teamKey } from "@cricket/engine/live.js";
-import { filterLiveForTables, liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
+import { filterLiveForTables, liveMarketDone, liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
 import { resolveBookPlayer } from "@site/lib/book-player";
 
 const links = new WeakMap<object, { day: string; names: Map<string, any> }>();
@@ -51,7 +51,8 @@ export function mergeLiveLines(lines: any, inplay: any, live: any, fixtures: any
     const st = fancyStanding(m, f);
     return st ? { state: st.state } : null;
   };
-  return filterLiveForTables(merged, propState as any, fancyState as any);
+  const marketDone = (e: any, x: any) => liveMarketDone(liveForFixture(live, { a: e.home, b: e.away, start: e.start_utc, fmt: e.fmt }), x.market, [e.home, e.away]);
+  return filterLiveForTables(merged, propState as any, fancyState as any, Date.now(), marketDone);
 }
 
 /** The day's name links for a resolver: a book's spelling of a batter, with the two sides, to the player it is (or null). Started again each day. */

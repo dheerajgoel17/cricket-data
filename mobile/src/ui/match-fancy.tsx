@@ -4,7 +4,8 @@ import { Button } from "@/ui/button";
 import { Reflow } from "@/ui/motion";
 import { HScroll } from "@/ui/h-scroll";
 import { FilterSection, FilterSheet } from "@/ui/sheet";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { PausedFold } from "@/ui/paused-fold";
 import { Modal, Pressable, ScrollView, Share, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { TurnChevron } from "@/ui/collapsible";
@@ -22,7 +23,7 @@ import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, overs
 import { fancyShareText } from "@cricket/engine/share-text.js";
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { abbr, odds, pc } from "@site/lib/format";
-import { LINE_PHASES, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
+import { LINE_PHASES, opensInplay, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
 import { shareFixtureUrl } from "@site/lib/share";
 import { SITE_URL } from "@/lib/config";
 import { fxInfoOf } from "@/lib/fancy";
@@ -39,7 +40,7 @@ import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { BookList, OverviewRow } from "@/ui/fancy-row";
 import { LiveMarketRow } from "@/ui/live-market-row";
 import { TeamSpot } from "@/ui/live-spot";
-import { isDualLiveFancy, liveMarketTitle, liveRows, marketId, partitionFancyRows, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
+import { isDualLiveFancy, liveMarketTitle, liveRows, marketId, partitionFancyRows, sessionId, splitPaused, totalId } from "@cricket/engine/inplay-lines.js";
 import { LineTrail } from "@/ui/market-panel";
 import { LineStepper } from "@/ui/line-stepper";
 import { Working } from "@/ui/motion";
@@ -81,7 +82,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [graph, setGraph] = useState(""); // the in-play market with no page whose line history is open
   const [draftWin, setDraftWin] = useState(win), [draftHere, setDraftHere] = useState(here);
-  const [linePhaseAsked, setLinePhaseAsked] = useState<LinePhase>("inplay");
+  const [linePhaseAsked, setLinePhaseAsked] = useState<LinePhase | null>(null);
   const fxInfo = useMemo(() => fxInfoOf(fx), [fx]);
   const fmtIdx = FORMATS.indexOf(fmt);
   const gender = fx.gender === "female" ? 1 : 0;
@@ -176,10 +177,15 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   );
   const fancyParts = useMemo(() => partitionFancyRows(listRows), [listRows]);
   const hasInplay = shownLive.length > 0 || fancyParts.inplay.length > 0;
-  const linePhase = pickLinePhase(hasInplay, linePhaseAsked);
+  const liveSplit = splitPaused(shownLive.map((x: any) => ({ ...x, held: !!x.m.held, heldAt: x.m.heldAt })), (x: any) => x.r?.standing?.state);
+  const listSplit = splitPaused(fancyParts.inplay, (r: any) => r.standing?.state);
+  const seenOpen = useRef(new Set<string>());
+  const linePhase = pickLinePhase(hasInplay, linePhaseAsked, opensInplay(seenOpen.current, String(fx.id), liveSplit.open.length + listSplit.open.length, fancyParts.pre.length));
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
-  const phaseLive = linePhase === "inplay" ? shownLive : [];
-  const phaseList = linePhase === "inplay" ? fancyParts.inplay : fancyParts.pre;
+  const phaseLive: any[] = linePhase === "inplay" ? liveSplit.open : [];
+  const phaseList = linePhase === "inplay" ? listSplit.open : fancyParts.pre;
+  const pausedLive: any[] = linePhase === "inplay" ? liveSplit.paused : [];
+  const pausedList: any[] = linePhase === "inplay" ? listSplit.paused : [];
   const [allLines, setAllLines] = useState(false);
   const { shown, folded } = foldFancy(phaseList);
   const listed = allLines ? [...shown, ...folded] : shown;
@@ -325,7 +331,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
         <EmptyState art="chart" title="No bookmaker lines" body="No priced fancy markets for this scope yet." />
       ) : null}
       {mode === "list" && (listRows.length > 0 || shownLive.length > 0) ? (
-        !phaseLive.length && !phaseList.length ? (
+        !phaseLive.length && !phaseList.length && !pausedLive.length && !pausedList.length ? (
           <EmptyState title={linePhase === "inplay" ? "No in-play lines" : "No pre-match lines"} body={linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : "Switch to In-play for live quotes."} />
         ) : (
         <View style={styles.bleed}>
@@ -343,6 +349,22 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
               <OverviewRow separated={i > 0 || phaseLive.length > 0} r={r} linePhase={linePhase} onOpen={() => openMarket(fancyFm(r.key, r.inn || 0))} extra={r.live && r.key === "team_total_runs" ? <TeamSpot r={r} fx={fx} teams={teams} /> : undefined} />
             </Reflow>
           ))}
+          <PausedFold count={pausedLive.length + pausedList.length}>
+            {pausedLive.map(({ m, r }, i) => {
+              const id: string = marketId(m, [fx.a, fx.b]);
+              return (
+                <View key={`live-${id}`}>
+                  <LiveMarketRow m={m} scored={r} sides={[fx.a, fx.b]} teams={teams} test={isMultiDay(fx.fmt)} linePhase={linePhase} onOpen={openRow} onGraph={m.kind === "ou" ? () => setGraph((g) => (g === id ? "" : id)) : undefined} separated={i > 0} />
+                  {graph === id ? <LineTrail {...trailAt} pick={{ id }} title={liveMarketTitle(m.market, [fx.a, fx.b])} style={styles.graph} /> : null}
+                </View>
+              );
+            })}
+            {pausedList.map((r: any, i: number) => (
+              <Reflow key={r.id || fancyFm(r.key, r.inn || 0)}>
+                <OverviewRow separated={i > 0 || pausedLive.length > 0} r={r} linePhase={linePhase} onOpen={() => openMarket(fancyFm(r.key, r.inn || 0))} extra={r.live && r.key === "team_total_runs" ? <TeamSpot r={r} fx={fx} teams={teams} /> : undefined} />
+              </Reflow>
+            ))}
+          </PausedFold>
           {folded.length ? (
             <Press onPress={() => setAllLines((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: allLines }} style={styles.fold}>
               <Text style={styles.foldText}>{allLines ? "Show fewer" : `${folded.length} more line${folded.length > 1 ? "s" : ""}`}</Text>

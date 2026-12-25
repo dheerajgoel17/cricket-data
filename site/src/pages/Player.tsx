@@ -491,7 +491,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               <Metric k={book ? "Line" : "Research line"} v={`${side === "over" ? "O" : "U"} ${line}`} />
               <Metric k="Hit rate" v={<Arrow up={cur.p == null ? null : cur.p >= 0.5}>{cur.p == null ? "–" : `${Math.round(cur.p * 100)}%`}</Arrow>} />
               <Metric k="Fair price" v={cur.p ? odds(1 / cur.p) : "–"} />
-              <Metric text className="col-span-2" k="Prop" v={book ? (quotedLive && inPlay ? <span className="grid justify-items-start gap-hair"><span>{res.statLabel}</span><InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} /></span> : res.statLabel) : <span className="grid gap-hair"><span>{res.statLabel}</span><span className="text-callout font-label text-muted-foreground">Not listed</span></span>} />
+              <Metric text className="col-span-2" k="Prop" v={book ? (quotedLive && inPlay ? <span className="grid justify-items-start gap-hair"><span>{res.statLabel}</span><InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} heldAt={inPlay.books.map((b: any) => b.heldAt || "").sort().at(-1)} /></span> : res.statLabel) : <span className="grid gap-hair"><span>{res.statLabel}</span><span className="text-callout font-label text-muted-foreground">Not listed</span></span>} />
             </div>
             <div className="hidden shrink-0 rounded-2xl border border-hairline bg-card px-snug py-snug sm:block">
               {mixSlices.length >= 3

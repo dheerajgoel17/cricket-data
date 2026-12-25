@@ -210,7 +210,7 @@ Fixture **Props** and **Match Fancy** (web + app) split lines into two phases wi
 
 | Tab | Rows | Badges / grade |
 |-----|------|----------------|
-| **In-play** | Live quotes after `filterLiveForTables` | No **In play line** label (the tab is enough). **Suspended** still while held &lt; 10 m |
+| **In-play** | Live quotes after `filterLiveForTables`; paused rows folded below | No **In play line** label (the tab is enough). A held row shows its price's age, then **Suspended** |
 | **Pre-match** | Frozen pre-match lines | Hit/Miss / Cleared as today; LineMove if any |
 
 **Grading**
@@ -226,10 +226,10 @@ Fixture **Props** and **Match Fancy** (web + app) split lines into two phases wi
 | State | On In-play tab? | Mark | Settlement |
 |-------|-----------------|------|------------|
 | Dual + open + quoting | Yes | (tab only) | None |
-| Dual + held &lt; 10 m | Yes | Suspended | None |
+| Dual + held &lt; 10 m | Yes (folded after 2 m) | Age, then Suspended | None |
 | Dual + held ≥ 10 m or out/final | No | — | Pre-match tab settles |
 | Solo + open + quoting | Yes | (tab only) | Cleared vs opened once passed (optional early); Missed only when final |
-| Solo + held &lt; 10 m | Yes | Suspended | — |
+| Solo + held &lt; 10 m | Yes (folded after 2 m) | Age, then Suspended | — |
 | Solo + held ≥ 10 m still open | No | — | — |
 | Solo + out/final | Yes until keep-window / handoff | — | Cleared/Missed/Hit/Miss **vs opened** |
 
@@ -243,7 +243,13 @@ While a match is on, live innings-runs prices sit on the In-play tab (dual or so
 * A side's innings-total is a Match Fancy row: dual when pre-match `team_total_runs` exists (In-play price-only); solo when there was no pre-match offer (grades vs opened).
 * **A batter's milestone** at a rung with no pre-match line becomes a props row (49.5 / 99.5); a rung that was priced stays pre-match only. Milestones never go to Match Fancy.
 * **Every in-play market is listed; only what can be judged is scored.** Over / under runs over a stretch of overs (runs in the first N overs, overs 0-10, "6 over runs", powerplay: `keepLiveOu`), named single-over runs and runs at the fall of a numbered wicket are live rows with Edge + L10 from the overs tape (`parseLiveOu` / `scoreLiveOuRow`, same numbers as scored fancy), titled by the session (`6 overs`; a side the book spells differently is matched by team key); tapping one opens that session's market page, including a session only priced after the start. History uses the difference between completed-over checkpoints or the score at the named wicket, and the live detail uses a complete over or a confirmed wicket score for a verdict. Other match markets (partnership, wickets lost, top batter, odd / even ...) is a live row under the book's name with its price and no Edge (`shownLive`); a market naming one side sits on that side's chip (`liveMarketSide`), and a pick lists its outcomes. A name that counts something else (boundaries, a wicket's stand, one over, overs 11-20) is never scored as a first-N-overs total. Scored rows lead. Left out: match winner style markets (not props or fancy) and single-ball markets (over before a snapshot a minute old reaches the page). A batter the books list but we cannot link is still a live row of his own (`<name> innings runs`). The rule is in `liveMerge`, so the site and the app agree. A match nobody priced before the start still shows its in-play player lines on its own page (its archive file is loaded and the live lines sit beside it).
-- **A scraped in-play line stays while the match is on (short Suspended on the table).** When books suspend or pull a market (rain, a wicket, a finished over) the snapshot job carries its last quotes forward marked `held` (`holdLines`, up to 20 h for archive/trail). Tables show Suspended only while held &lt; 10 m (`UI_HOLD_MS`); after that, or when dual live is out/final, `filterLiveForTables` drops the live row from the In-play tab. This is not a permanent record: nothing is added to the pre-match files or the archive.
+- **A scraped in-play line stays while the match is on.** When books stop offering a market the snapshot job carries its last quotes forward marked `held` (`holdLines`, up to 20 h for archive/trail). A held line is not yet a suspension, since one missed read is enough to hold it:
+  * For 2 minutes (`HELD_GRACE_MS`) the row stays where it is, its price dimmed, with the age of the price ("1m ago").
+  * After that it says **Suspended** and folds under the open rows behind "Show N paused lines" (`splitPaused`, `PausedFold`, web and app). A row with a result (out / final / void) is never folded.
+  * At 10 minutes (`UI_HOLD_MS`), or when a dual live row is out/final, `filterLiveForTables` drops it. This covers the unscored live markets (`doc.live`) too.
+  * A held over, stretch of overs or wicket market the scoreboard has passed is dropped at once (`liveMarketDone`): it is finished, not paused.
+
+  The fixture opens on In-play only while a line is offered, or when there is nothing pre-match (`opensInplay`); once it has, a pause does not flip the tab. None of this is a permanent record: nothing is added to the pre-match files or the archive.
 - Individual Balls faced, Boundaries, Fours, Sixes, Wickets and Points use the regular Props rows, with player identity and history from the fixture's format. Boundaries add fours and sixes. A market shows one live line at a time (above). **Innings scope** is cross-checked before a quote is shown: explicit 1st / 2nd / Innings N on the book label wins (`inn` 1 or 2 → **1st INN** / **2nd INN**); unscoped multi-day player fours etc. stay CMM rather than inventing 1st innings; only unscoped “Innings Runs” uses the live card’s current dig. Unlinked players and quoted Caught markets use the same rows with the data available. Saved player quotes and their grades also appear in Props. Partnership and team boundaries belong in Match Fancy.
 * Under a live innings-total row and a live batter row there is one line of history from the same spot (`live-spot.tsx`, engine `inplay.js` / `player-inplay.js`): how many past innings that were at the same score after the same balls went over and under the row's line ("Same spot: 6 over · 3 under"; the score, the band, the number of innings and the median finish are in its title). Counts of those innings, never a model; `small sample` under 8 innings (6 for a batter). Test scope badges use the same short tags on props and fancy (`scopeTag` / `innTag`: **CMM** complete match, **1st INN** / **2nd INN**); both put them on the meta line beside the line and odds (`O 6.5 Runs · CMM 1.85` / `O 250.5 1st INN 1.90`) — never in the row title. Match Fancy market chips and detail titles still name the innings so 1st vs 2nd stay distinct. Colour neutral; only the stat label carries the accent.
   * Team: past innings of the format and gender (every side, 3 years, same level) with the same runs after the same balls within 10% (at least 4 runs), bowled-out-before innings left out; a Test is included (innings number to 4; an innings the clock stopped is not a final total, `inningsComplete`); The Hundred is left out.

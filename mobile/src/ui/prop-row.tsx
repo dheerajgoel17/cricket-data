@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useQueryClient } from "@tanstack/react-query";
 import { storeQuery } from "@/lib/data";
-import { isHeld } from "@cricket/engine/hot-rows.js";
 import { StatusLabel } from "@/ui/status-label";
 import { memo } from "react";
 import type * as React from "react";
@@ -27,6 +26,7 @@ import { PlayerAvatar } from "@/ui/player-avatar";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
 import { TeamBadge } from "@/ui/team-badge";
 import { InPlayBadge } from "@/ui/live-bits";
+import { rowHeldAt } from "@cricket/engine/inplay-lines.js";
 import { LineMove } from "@/ui/line-move";
 import type { Standing } from "@/ui/tick";
 import type { LinePhase } from "@site/lib/line-phase";
@@ -40,7 +40,8 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
   const label = rowStatLabel(r.stat, propStatLabel(r.stat));
   const binary = r.stat === "caught";
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
-  const held = isHeld(r.quotes);
+  const heldAt = rowHeldAt(r);
+  const held = heldAt != null;
   const showInPlayBadge = inPlay && (linePhase === "inplay" ? held : linePhase !== "pre");
   const under = r.side === "under";
   const moved = out || inPlay ? undefined : r.quotes.find((q: Quote) => q.moved && q.line === r.line)?.moved;
@@ -84,7 +85,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
           </View>
           {!out ? (
             <View style={styles.priceRow}>
-              <Text style={styles.priceLine} numberOfLines={1}>
+              <Text style={[styles.priceLine, held && !stamp && styles.stale]} numberOfLines={1}>
                 {binary ? <>{label}{scope ? " · " + scope : ""}<Text style={styles.odds}> {quote}</Text></> : <>
                   <Text style={{ color: under ? color.foreground : color.primary }}>{sideLetter}</Text>
                   {" "}{r.line}{" "}{label}{scope ? " · " + scope : ""}
@@ -94,7 +95,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
               {moved ? <LineMove from={moved.from} line={r.line} /> : null}
               {stamp ? <ResultStamp kind={stamp} /> : null}
               {/* on the line's row, which wraps: beside the name it cut the name short */}
-              {showInPlayBadge ? <InPlayBadge held={held} /> : null}
+              {showInPlayBadge ? <InPlayBadge held={held} heldAt={heldAt} /> : null}
             </View>
           ) : (
             <Text style={styles.outLine}>{r.line} <Text style={styles.outStat}>{label}</Text></Text>
@@ -159,6 +160,7 @@ const styles = StyleSheet.create({
   name: { ...t.bodyStrong, color: color.foreground, flexShrink: 1 },
   statusSlot: { width: 72, minHeight: 36, alignItems: "center", justifyContent: "center" },
   statusMark: { ...t.captionLabel, color: color["muted-foreground"], textAlign: "center", textTransform: "uppercase", letterSpacing: 0.4 },
+  stale: { opacity: 0.6 },
   priceRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.hair, rowGap: 2 },
   priceLine: { ...t.calloutLabel, color: color.foreground, flexShrink: 1 },
   odds: { ...w.data, fontVariant: ["tabular-nums"], color: color["muted-foreground"] },

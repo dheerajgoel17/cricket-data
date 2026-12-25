@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { StyleSheet, View } from "react-native";
+import { heldState } from "@cricket/engine/inplay-lines.js";
 import { Text } from "@/ui/text";
 import { trackOf } from "@/lib/live-track";
 import { StatusLabel } from "@/ui/status-label";
@@ -14,9 +15,12 @@ export function LiveBadge() {
 }
 
 /** Line and odds are in-play ("In play line"). */
-export function InPlayBadge({ held }: { held?: boolean }) {
-  // `held`: no book offers the line right now; it stays, and is graded, with the amber break mark
-  return held ? <StatusLabel tone="session" surface="soft">Suspended</StatusLabel> : <StatusLabel tone="inPlay" surface="soft" />;
+export function InPlayBadge({ held, heldAt }: { held?: boolean; heldAt?: string | null }) {
+  // `held`: no book offers the line right now; it stays, and is graded. For the grace time it says only how old the price is, then takes the amber break mark
+  const state = held ? heldState(heldAt || "") : null;
+  if (!state) return <StatusLabel tone="inPlay" surface="soft" />;
+  if (!state.paused) return <Text style={styles.was}>{state.age} ago</Text>;
+  return <StatusLabel tone="session" surface="soft">Suspended</StatusLabel>;
 }
 
 /** Where the line stood before the match; nothing when it has not moved. Scan rows use `Opened at`. */

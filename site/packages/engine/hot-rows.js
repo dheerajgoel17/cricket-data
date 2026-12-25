@@ -135,7 +135,7 @@ export function propQuoteRows(markets, fixture, store, resolve = null) {
     if (m.at && String(m.at) < r.seenAt) r.seenAt = String(m.at);
     r.over = Math.max(r.over, over || 0);
     r.under = Math.max(r.under, under || 0);
-    r.quotes.push({ source: m.book, name: bookName(m.book), line, over: over ?? null, under: under ?? null, best: false, live: true, held: m.held });
+    r.quotes.push({ source: m.book, name: bookName(m.book), line, over: over ?? null, under: under ?? null, best: false, live: true, held: m.held, ...(m.heldAt ? { heldAt: m.heldAt } : {}) });
     if (m.verdict != null && Number.isFinite(m.result)) r.stored = m.result;
     if (m.void) r.voided = true;
     if (m.subLines?.length > 1) r.subLines = m.subLines;

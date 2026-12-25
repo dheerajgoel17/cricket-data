@@ -615,10 +615,74 @@ export function keepLiveRow({ dual, state, held, heldAt, now = Date.now() }) {
 }
 
 /**
- * Tables' view of a merged lines doc: drop live prop/fancy rows that fail `keepLiveRow`. Pre-match rows unchanged.
- * `propState(line)` / `fancyState(row)` return `{ state }` from standing (or null).
+ * Has the over, stretch of overs or wicket a live market names already gone by on the scoreboard (`match`, the live feed's)? Only then is a market no book offers
+ * finished rather than paused. False whenever the name, its side or that side's innings cannot be told.
  */
-export function filterLiveForTables(doc, propState = null, fancyState = null, now = Date.now()) {
+export function liveMarketDone(match, market, sides = []) {
+  const name = String(market || "");
+  const parsed = parseLiveOu(name, sides), over = ODD_EVEN.test(name) ? OVER_NO.exec(name) : null;
+  if (!match || (!parsed && !over)) return false;
+  const team = parsed?.team || liveMarketSide(name, sides);
+  if (!team) return false;
+  const inns = match.innings || [], own = inns.filter((i) => sameTeam(i.team, team) && i.runs != null).sort((a, b) => a.n - b.n);
+  const inn = parsed?.inn || (/\b2nd\s+inn/i.test(name) ? 2 : /\b1st\s+inn/i.test(name) ? 1 : 0);
+  const row = inn ? own[inn - 1] : own.at(-1);
+  if (!row) return false;
+  if ((row.wkts || 0) >= 10 || inns.some((i) => i.n > row.n && i.runs != null)) return true;
+  const fall = /^fall_runs_(\d+)$/.exec(parsed?.key || "");
+  if (fall) return (row.wkts || 0) >= Number(fall[1]);
+  const n = parsed?.n || Number(over[1]?.replace(/\D/g, "") || over[2]);
+  return row.overs != null && row.overs >= n;
+}
+
+/** A line no book offers is shown with its last price and that price's age for this long before it is called Suspended: one missed read is not a suspension. */
+export const HELD_GRACE_MS = 2 * 60e3;
+
+/** When a row no book offers was last offered ("" when the row carries no time); null while a book offers it. */
+export function rowHeldAt(row) {
+  const live = (row?.quotes || []).filter((q) => q.live);
+  const held = row?.held != null ? !!row.held : live.length > 0 && live.every((q) => q.held);
+  return held ? row.heldAt || live.map((q) => q.heldAt || "").sort().at(-1) || "" : null;
+}
+
+/** What a row no book offers is: null (offered), `{ paused: false, age }` in the grace time ("40s", "1m"), else `{ paused: true }` (also when the time is unknown). */
+export function heldState(heldAt, now = Date.now()) {
+  if (heldAt == null) return null;
+  const ms = now - Date.parse(heldAt);
+  if (!Number.isFinite(ms) || ms >= HELD_GRACE_MS) return { paused: true, age: "" };
+  const secs = Math.max(0, Math.round(ms / 1000));
+  return { paused: false, age: secs < 60 ? `${secs}s` : `${Math.floor(secs / 60)}m` };
+}
+
+/** A row paused past the grace time with no result yet. `state` is its standing's (`out` / `final` / `void` rows show their result, so they are not paused). */
+export function isPausedRow(row, state = null, now = Date.now()) {
+  if (state === "out" || state === "final" || state === "void") return false;
+  return !!heldState(rowHeldAt(row), now)?.paused;
+}
+
+/**
+ * `rows` as `{ open, paused }`, the order kept in each: tables list the open ones and fold the paused ones below.
+ * @param {any[] | null | undefined} rows
+ * @param {((row: any) => string | null | undefined) | null} [stateOf]
+ * @param {number} [now]
+ */
+export function splitPaused(rows, stateOf = null, now = Date.now()) {
+  const open = [], paused = [];
+  for (const r of rows || []) (isPausedRow(r, stateOf?.(r), now) ? paused : open).push(r);
+  return { open, paused };
+}
+
+/**
+ * Tables' view of a merged lines doc: drop live prop/fancy rows that fail `keepLiveRow`, and unscored live markets (`doc.live`) no book has offered for `UI_HOLD_MS`
+ * or whose over has gone by (`marketDone(entry, market)`). Pre-match rows unchanged.
+ * `propState(line)` / `fancyState(row)` return `{ state }` from standing (or null).
+ * @param {any} doc
+ * @param {((line: any) => { state: string } | null) | null} [propState]
+ * @param {((row: any) => { state: string } | null) | null} [fancyState]
+ * @param {number} [now]
+ * @param {((entry: any, market: any) => boolean) | null} [marketDone]
+ */
+export function filterLiveForTables(doc, propState = null, fancyState = null, now = Date.now(), marketDone = null) {
   if (!doc) return doc;
   const lines = (doc.lines || []).filter((l) => {
     if (!propIsLive(l)) return true;
@@ -630,7 +694,11 @@ export function filterLiveForTables(doc, propState = null, fancyState = null, no
     const st = fancyState?.(f);
     return keepLiveRow({ dual: isDualLiveFancy(doc.fancy, f), state: st?.state ?? null, held: !!f.held, heldAt: f.heldAt || null, now });
   });
-  return lines === doc.lines && fancy === doc.fancy ? doc : { ...doc, lines, fancy };
+  if (!doc.live) return lines === doc.lines && fancy === doc.fancy ? doc : { ...doc, lines, fancy };
+  const live = doc.live
+    .map((e) => ({ ...e, markets: e.markets.filter((m) => !m.held || (!agedHeldLine(m, now) && !marketDone?.(e, m))) }))
+    .filter((e) => e.markets.length);
+  return { ...doc, lines, fancy, live };
 }
 
 /** Split scored prop rows into pre-match vs in-play (after filterLiveForTables). */

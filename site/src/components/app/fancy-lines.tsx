@@ -25,7 +25,7 @@ function fancyInPlayBadge(r: any, linePhase?: LinePhase) {
   if (!r.live) return null;
   if (linePhase === "inplay" && !r.held) return null;
   if (linePhase === "pre") return null;
-  return <InPlayBadge held={r.held} />;
+  return <InPlayBadge held={r.held} heldAt={r.heldAt} />;
 }
 
 const rowKey = (r: any) => r.id || `${r.scope}:${r.key}:${r.inn || 0}${r.live ? ":live" : ""}`;
@@ -74,7 +74,7 @@ export function FancyLineMeta({ r, standing }: { r: any; standing?: Standing | n
   const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
   const innScope = typeof r.innScope === "string" ? r.innScope : "";
   return (
-    <span className="flex min-w-0 items-center gap-x-tight text-callout font-sans font-emphasis leading-snug text-foreground">
+    <span className={cn("flex min-w-0 items-center gap-x-tight text-callout font-sans font-emphasis leading-snug text-foreground", r.live && r.held && !stamp && "opacity-60")}>
       {value ? (
         <>
           <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{under ? "U" : "O"}</span>
@@ -276,7 +276,7 @@ function DenseFancyTable({ rows, onOpen, standingOf, subOf, afterRow, linePhase 
                     <MiniBars last={r.last || []} line={r.line} max={r.max} />
                   )}
                 </td>
-                <td className={cn(TD_MID, "font-condensed text-title font-emphasis tabular-nums")}>
+                <td className={cn(TD_MID, "font-condensed text-title font-emphasis tabular-nums", r.live && r.held && "opacity-60")}>
                   {r.pick ? null : r.over != null && r.over > 1 ? <Tick quiet value={r.over}>{odds(r.over)}</Tick> : "–"}
                   {r.under != null && r.under > 1 ? <span className="ml-snug text-callout font-label text-muted-foreground">U {odds(r.under)}</span> : null}
                 </td>
