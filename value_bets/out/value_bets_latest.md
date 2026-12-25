@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-25 11:30 IST
+# Cricket value bets - 2026-12-25 12:01 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 32 prices
+- **moviodds_bet365**: ok, 30 prices
 - **smarkets**: ok, 359 prices
-- **feedl**: ok, 887 prices, 19 events
+- **feedl**: ok, 887 prices, 18 events
 - **feedk**: ok, 330 prices, 6 events
 - **feedg**: ok, 96 prices, 6 events
-- **feedf**: ok, 428 prices, 7 events
 - **feede**: ok, 270 prices, 16 events
+- **feedf**: ok, 428 prices, 7 events
 - **feedh**: ok, 1952 prices, 40 events
 - **feedj**: ok, 711 prices, 12 events
-- **feedi**: ok, 2283 prices, 22 events
+- **feedi**: ok, 2250 prices, 22 events
 
-Matches starting in next 168h: **27**, markets priced: **328**, value bets: **10** (new alerts: 3). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **330**, value bets: **10** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -43,4 +43,4 @@ Matches starting in next 168h: **27**, markets priced: **328**, value bets: **10
 
 Unmatched team names (add to mappings/teams.csv): Amucc (male), Blue Star (male), Blue Stars (male), Central Districts Stags (male), GHK Properties (male), Melbourne Pirates (male)
 
-Runtime 213.2s. Snapshot: `odds_20261225T060047Z.jsonl.gz`
+Runtime 216.9s. Snapshot: `odds_20261225T063100Z.jsonl.gz`
