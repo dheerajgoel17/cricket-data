@@ -1,7 +1,7 @@
 ---
 slug: "perth-scorchers-vs-melbourne-stars-t20-preview-2026-12-26"
-title: "Perth Scorchers vs Melbourne Stars: BBL 2026-27 Match 13"
-excerpt: "Perth Scorchers, unbeaten and 8-0 against Melbourne Stars in recent meetings, host the Stars at Optus Stadium on Boxing Day."
+title: "Perth Scorchers vs Melbourne Stars: BBL preview"
+excerpt: "Perth Scorchers, unbeaten in five, host a Melbourne Stars side that has won two of five at Optus Stadium on Boxing Day."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,38 +10,42 @@ coverText: ["Perth Scorchers","Melbourne Stars","T20"]
 coverAlt: "Perth Scorchers v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Perth Scorchers","Melbourne Stars","Big Bash League 2026-27"]
-keyPoints: ["Scorchers have won their last 5 matches and all 8 recent meetings with the Stars","Stars welcome Finn Allen, who faces his former club at his old home ground","Perth Stadium is expected to offer pace and bounce for the seamers","Lance Morris and Jhye Richardson are singled out as key bowlers"]
+keyPoints: ["Scorchers have won all five recent matches; Stars have two wins from five.","Scorchers lead the last eight head-to-head meetings 8-0.","Finn Allen and Austin Anlezark join the Stars squad; Todd Murphy and Paul Walter are out.","Scorchers are unchanged, with Morris, Beardman and Richardson set to bowl again."]
 previewFixture: "2026-12-26-perth-scorchers-v-melbourne-stars"
-previewInputs: "1frfvlj"
-previewUpdated: "2026-12-25T17:50Z"
+previewInputs: "1rf1ctc"
+previewUpdated: "2026-12-25T18:20Z"
 ---
 
 ## Match overview
 
-The Scorchers are unbeaten this season, while the Stars have one win and one loss from their two games.
+Perth Scorchers meet Melbourne Stars in the Big Bash League at Optus Stadium on 26 December, with the first ball at 6:15pm local. cricket.com.au reports that Ashton Turner's Scorchers are unchanged for the Boxing Day encounter, while the Stars have added Finn Allen and Austin Anlezark to their squad.
+
+*From: cricket.com.au.*
 
 ## Form and head-to-head
 
-Perth Scorchers have won their last 5 matches, including a win over the Stars on 17 January 2026. Melbourne Stars have won 2 and lost 3 of their last 5.
+Perth Scorchers have won all five of their last five matches, including a win over Melbourne Stars on 17 January 2026. Melbourne Stars have won two and lost three of their last five, with defeats to Perth Scorchers, Hobart Hurricanes and Brisbane Heat.
 
-In the last 8 meetings in this format, the Scorchers have won all 8 and the Stars none.
+In the last eight meetings in this format, Perth Scorchers have won all eight and Melbourne Stars none.
+
+*From: cricket.com.au.*
 
 ## Expected XIs
 
-The Stars have Finn Allen and Austin Anlezark in, with Todd Murphy out on national duties and Paul Walter out as an international replacement player.
+cricket.com.au reports that Perth Scorchers are unchanged, with Ashton Turner captaining a squad that includes Ashton Agar, Cooper Connolly, Zak Crawley, Aaron Hardie, Mitch Marsh, Lance Morris, Jhye Richardson and Will Malajczuk.
 
-*From: CricTracker, cricket.com.au.*
+Melbourne Stars' squad, captained by Peter Siddle, includes Finn Allen, Hilton Cartwright, Glenn Maxwell, Craig Overton, Jamie Overton and Tom Rogers. cricket.com.au says Finn Allen and Austin Anlezark come in, while Todd Murphy is away on national duties and Paul Walter is out as an international replacement player.
 
-## What the previews predict
+*From: cricket.com.au.*
 
-CricTracker's preview frames the Scorchers as looking to extend their unbeaten run, while the Stars seek a return to winning ways.
+## Key players
 
-*From: CricTracker, Tapmad.*
+cricket.com.au also singles out Finn Allen, who is set to face his former side at his former home ground.
+
+*From: cricket.com.au.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [BBL 2026-27: Match 13, SCO vs STA Match Prediction – Who will win today’s BBL match between Perth Scorchers vs Melbourne Stars?](https://www.crictracker.com/cricket-match-predictions/bbl-2026-27-match-13-sco-vs-sta-match-prediction-who-will-win-todays-bbl-match-between-perth-scorchers-vs-melbourne-stars-8109/) (CricTracker)
-- [Perth Scorchers vs Melbourne Stars Preview, Squads and Streaming Guide](https://www.tapmad.com/blog/perth-scorchers-vs-melbourne-stars-bbl-match-13-preview/9545-2-0) (Tapmad)
 - [Perth Scorchers v Melbourne Stars: match preview](https://www.cricket.com.au/news/4627877/perth-scorchers-v-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
