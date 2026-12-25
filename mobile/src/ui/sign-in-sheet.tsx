@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/lib/auth";
 import { getAuthProviderFlags } from "@/lib/supabase";
-import { BrandMark } from "@/ui/brand";
+import { Logo } from "@/ui/brand";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { UpdateRow } from "@/ui/update";
@@ -57,7 +57,7 @@ export function SignInSheet() {
             </Press>
 
             <View style={styles.hero}>
-              <BrandMark size={48} />
+              <Logo variant="mark" height={48} />
               <Text style={styles.title}>{mode === "in" ? "Sign in to save" : "Create a free account"}</Text>
               <Text style={styles.sub}>Watchlist, players and filters sync to your account.</Text>
             </View>

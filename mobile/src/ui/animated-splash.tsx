@@ -3,13 +3,13 @@ import { StyleSheet, View } from "react-native";
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import * as SplashScreen from "expo-splash-screen";
-import { Text } from "@/ui/text";
-import { BAIL, STUMPS } from "@/ui/brand";
-import { color, fs, duration } from "@/ui/tokens";
+import { Logo } from "@/ui/brand";
+import { BAIL, MARK_SIZE, STUMPS } from "@cricket/engine/logo.js";
+import { color, duration } from "@/ui/tokens";
 import { easeOutCubic, easeOutExpo, bounce } from "@/ui/curves";
 
-/** The mark's drawing units (the site's `BrandMark`: a 64-unit tile) and the size it is drawn at. */
-const SIZE = 112, U = SIZE / 64;
+/** The size the mark is drawn at, and one of its drawing units. */
+const SIZE = 112, U = SIZE / MARK_SIZE;
 /** The shortest the splash stays up, so the drawing is seen through, and how long it takes to dissolve into the app. */
 const MIN_MS = 1100, FADE_MS = 300;
 const out = easeOutCubic;
@@ -31,7 +31,7 @@ export function AnimatedSplash({ ready, onDone }: { ready: boolean; onDone: () =
     mid.value = withDelay(150, withTiming(1, { duration: duration.moderate, easing: out }));
     tall.value = withDelay(270, withTiming(1, { duration: duration.moderate, easing: out }));
     bail.value = withDelay(430, withSpring(1, bounce.splash));
-    word.value = withDelay(620, withTiming(1, { duration: duration.moderate, easing: out })); // in the system font, so it never waits for the app's fonts
+    word.value = withDelay(620, withTiming(1, { duration: duration.moderate, easing: out }));
   }, [calm, low, mid, tall, bail, word]);
 
   // Everything above runs on the UI thread from the first frame, so it plays through even while the JS thread is busy mounting the app (the app mounts the moment its fonts are in). Only the
@@ -58,7 +58,7 @@ export function AnimatedSplash({ ready, onDone }: { ready: boolean; onDone: () =
           {[lowS, midS, tallS].map((grow, i) => <Animated.View key={STUMPS[i]!.x} style={[piece(STUMPS[i]!), grow, { transformOrigin: "bottom" } as object]} />)}
           <Animated.View style={[piece(BAIL), bailS]} />
         </View>
-        <Animated.View style={wordS}><Text style={styles.word}>Fancy.cash</Text></Animated.View>
+        <Animated.View style={wordS}><Logo variant="wordmark" height={36} /></Animated.View>
       </View>
     </Animated.View>
   );
@@ -67,5 +67,4 @@ export function AnimatedSplash({ ready, onDone }: { ready: boolean; onDone: () =
 const styles = StyleSheet.create({
   fill: { ...StyleSheet.absoluteFill, backgroundColor: color.background, zIndex: 100 },
   center: { flex: 1, alignItems: "center", justifyContent: "center", gap: 14 },
-  word: { fontSize: fs.display, fontWeight: "700", letterSpacing: -0.5, color: color.foreground },
 });

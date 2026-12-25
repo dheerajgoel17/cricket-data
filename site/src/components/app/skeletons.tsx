@@ -1,3 +1,4 @@
+import { Logo } from "@/components/app/logo";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -7,7 +8,7 @@ import { routeShape } from "@/lib/skeleton-routes";
 
 export function BlogPageSkeleton({ article = false }: { article?: boolean }) {
   return <div className="journal journal-page-loading" role="status" aria-label="Loading Blog">
-    <div className="journal-masthead"><div className="mx-auto flex h-header max-w-7xl items-center px-gutter text-title font-emphasis">fancy.cash</div></div>
+    <div className="journal-masthead"><div className="mx-auto flex h-header max-w-7xl items-center px-gutter"><span className="sr-only">fancy.cash</span><Logo /></div></div>
     <div className="journal-nav-bar"><div className="mx-auto flex h-13 max-w-7xl items-center gap-inset px-gutter" aria-hidden><Skeleton className="h-3 w-12" /><Skeleton className="h-3 w-16" /><Skeleton className="h-3 w-20" /></div></div>
     <main className="mx-auto flex w-full max-w-7xl flex-col gap-section px-gutter py-section" aria-hidden>
       {article ? <div className="journal-loading-article flex w-full flex-col gap-stack">

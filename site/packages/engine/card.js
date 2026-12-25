@@ -211,7 +211,8 @@ async function asImage(loadImage, buf) {
  * `photo` / `jersey` / `teamLogo` / `oppLogo` / `bookLogo` / `brandLogo` are image bytes or null.
  */
 export async function renderCard(f, { photo = null, jersey = null, teamLogo = null, oppLogo = null, bookLogo = null, bookMarks = {}, brandLogo = null, fonts = {} } = {}) {
-  const { createCanvas, GlobalFonts, loadImage } = await import("@napi-rs/canvas");
+  const { createCanvas, GlobalFonts, loadImage, Path2D } = await import("@napi-rs/canvas");
+  globalThis.Path2D ??= Path2D; // the logo's lettering (brand-draw.js)
   mk = createCanvas;
   if (fonts.bold) GlobalFonts.registerFromPath(fonts.bold, "CardBold");
   if (fonts.regular) GlobalFonts.registerFromPath(fonts.regular, "CardRegular");
@@ -238,7 +239,7 @@ export async function renderCard(f, { photo = null, jersey = null, teamLogo = nu
   if (f.kind === "prop") drawProp(g, f, { img, kit, teamImg, oppImg, bookImg, marks, text, bold, reg, num });
   else if (f.kind === "fixture" || f.kind === "venue" || f.kind === "fancyLink") drawPlain(g, f, { text, bold, reg });
   else drawPlayer(g, f, { img, kit, text, bold, reg });
-  if (f.kind !== "prop") drawBrand(g, text, bold); // the prop card carries its own brand, top-left
+  if (f.kind !== "prop") drawBrand(g); // the prop card carries its own brand, top-left
   return jpegUnder(c);
 }
 
@@ -296,7 +297,7 @@ function drawProp(g, f, { img, kit, bookImg, text, bold, reg, num }) {
   const L = 64, W = 500;
   g.fillStyle = GREEN; g.fillRect(620, 0, 580, 630);
   drawKitPortrait(g, f, img, kit, text, bold, { x: 620, w: 580, bottom: 630, glow: false, ink: BG });
-  drawBrandGroup(g, L, 48, 56, bold);
+  drawBrandGroup(g, L, 48, 56);
   text(f.name, L, 176, 54, "#ffffff", bold, "left", W);
   const meta = [f.team, f.fmt, f.opp ? `v ${f.opp}` : ""].filter(Boolean).join("  ·  ");
   if (meta) text(meta, L, 210, 22, MUTED, reg, "left", W);
@@ -456,7 +457,7 @@ function drawLast5(g, f, last, text, bold, reg, num, x, y, chartW = 200, chartH 
 }
 
 /** The site's own brand (`engine/brand-draw.js`), top-right inside the ~64 px inset X's 2:1 crop leaves. */
-function drawBrand(g, text, bold) {
+function drawBrand(g) {
   const size = 48, right = 1136;
-  drawBrandGroup(g, right - brandWidth(g, size, bold), 36, size, bold);
+  drawBrandGroup(g, right - brandWidth(size), 36, size);
 }

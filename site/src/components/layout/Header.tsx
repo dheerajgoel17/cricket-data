@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BRAND } from "@/lib/brand";
+import { Logo } from "@/components/app/logo";
 import { ChevronLeftIcon, MagnifyingGlassIcon, UserCircleIcon } from "@heroicons/react/24/outline";
 import { useAuth } from "@/lib/auth";
 import { SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
@@ -10,25 +11,11 @@ import { isTopLevel, sectionTitle } from "./nav";
 import { usePageWashColor, useHeaderSlot, useScrolled } from "@/lib/header-slot";
 import { cn } from "@/lib/utils";
 
-/** The Fancy.cash mark: a rounded dark tile with three rising stumps (a small bar chart) and a bail flying off the tallest. Inline SVG, so it is crisp at any size and needs no file. */
-export function BrandMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <rect width="64" height="64" rx="15" fill="var(--primary-foreground)" />
-      <rect x="12" y="36" width="9" height="19" rx="4.5" fill="#1d8a62" />
-      <rect x="26" y="29" width="9" height="26" rx="4.5" fill="#2fd692" />
-      <rect x="40" y="22" width="9" height="33" rx="4.5" fill="#9af7cd" />
-      <rect x="35" y="11" width="17" height="5" rx="2.5" fill="#9af7cd" transform="rotate(-18 43.5 13.5)" />
-    </svg>
-  );
-}
-
-/** Wordmark: the mark and "Fancy.cash" in a heavy weight, the dot in the accent colour. */
+/** The header's home link: the full logo. */
 export function Brand() {
   return (
-    <Link to="/" aria-label={`${BRAND} home`} className="group flex shrink-0 items-center gap-snug rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <BrandMark className="size-9 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-6 group-active:scale-[0.97]" />
-      <span className="text-title font-emphasis leading-none tracking-tight text-foreground">Fancy.cash</span>
+    <Link to="/" aria-label={`${BRAND} home`} className="group flex shrink-0 items-center rounded-lg text-foreground outline-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]">
+      <Logo />
     </Link>
   );
 }
