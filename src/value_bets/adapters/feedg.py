@@ -269,18 +269,18 @@ def parse_event(catalogue: list[dict], odds: dict[str, dict[str, str]], ev: dict
             if len(hit) == 1:
                 key, team, rules, extra = TEAM_FIRST_KEY[mm["what"]], hit[0], "fancy_side", {"bat_first": True}
         elif (mm := PLAYER_SCOPED_RUNS.match(name)) and not NOT_A_PLAYER.search(mm["p"]):
-            player, inn = mm["p"].strip(), INN_OF[mm["inn"]] or None
+            player, inn, whole = mm["p"].strip(), INN_OF[mm["inn"]] or None, mm["inn"] == "Match"
             for side, v in (("over", ov), ("under", un)):
                 if v:
                     rows.append(row(**common, market_type="batter_runs", market_raw=name, group_key=f"{gk}:{v[0]}", selection=f"{player} {side} {v[0]}", player=player,
-                                    line=v[0], side=side, back=v[1], inn=inn))
+                                    line=v[0], side=side, back=v[1], inn=inn, whole=whole))
             continue
         elif (mm := PLAYER_SCOPED_BOUNDS.match(name)) and not NOT_A_PLAYER.search(mm["p"]):
-            player, inn = mm["p"].strip(), INN_OF[mm["inn"]] or None
+            player, inn, whole = mm["p"].strip(), INN_OF[mm["inn"]] or None, mm["inn"] == "Match"
             for side, v in (("over", ov), ("under", un)):
                 if v:
                     rows.append(row(**common, market_type="batter_boundaries", market_raw=name, group_key=f"{gk}:{v[0]}", selection=f"{player} {side} {v[0]}",
-                                    player=player, line=v[0], side=side, back=v[1], inn=inn))
+                                    player=player, line=v[0], side=side, back=v[1], inn=inn, whole=whole))
             continue
         elif (mm := PLAYER_RUNS.match(name)) and not NOT_A_PLAYER.search(mm["p"]):
             player = mm["p"].strip()

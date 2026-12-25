@@ -271,8 +271,8 @@ export function tipMarketText(text, tipsterKey) {
   if (tipsterSetting(tipsterKey, "boundary_rewrite"))
     return raw.replace(/\b(total\s+)boundaries\s+overs?(\s+(?:not|no)\s+\d+(?:\.\d+)?\b)/gi, "$1no-boundary overs$2");
   if (!tipsterSetting(tipsterKey, "terse_runline")) return raw;
-  return raw.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+over[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
-    (all, team, line, stake) => bossSide(team) ? team + " lambi " + line + " Yes" + (stake || "") : all);
+  return raw.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+(over|under)[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
+    (all, team, side, line, stake) => bossSide(team) ? team + " lambi " + line + (side.toLowerCase() === "over" ? " Yes" : " No") + (stake || "") : all);
 }
 
 export function parseTipText(text) {

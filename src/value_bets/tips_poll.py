@@ -214,8 +214,12 @@ def _payload(
     decision = rule_text.strip() or text
     if tips_parse.is_conditional_entry(decision) or tips_parse.is_personal_slip(decision) or (announced_pick is None and tips_parse.is_slip(text)):
         return None  # a resulted slip is a record; a bet slip is read bet by bet (`announced_bundle`), never as one junk pick
-    pick = announced_pick or tips_parse.parse_tip_text(
-        tips_parse.tip_market_text(decision, str(tipster.get("tipster_key") or tipster.get("key") or "")))
+    market_text = tips_parse.tip_market_text(decision, str(tipster.get("tipster_key") or tipster.get("key") or ""))
+    pick = announced_pick or tips_parse.parse_tip_text(market_text)
+    if announced_pick and market_text != decision:  # a reader's play reads the post as written: the tipster's own wording rule still sets its line and price
+        ruled = tips_parse.parse_tip_text(market_text) or {}
+        if all(ruled.get(k) == announced_pick.get(k) for k in ("kind", "market", "side")):
+            pick = {**announced_pick, "line": ruled["line"], "odds": ruled["odds"]}
     if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(decision) and not tips_parse.is_profit_shift(decision):
         from . import tips_ai
 

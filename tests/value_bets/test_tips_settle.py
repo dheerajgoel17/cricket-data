@@ -1104,3 +1104,28 @@ def test_match_top_score_uses_the_best_batting_score_across_both_innings():
     assert _match_total(score, "first_innings_top_score", 99.5) == (64, False)
     score["innings"][1].pop("bat")
     assert _match_total(score, "match_top_score", 99.5) == (64, False)
+
+
+def test_a_bet_card_heading_in_the_fixture_still_voids_a_player_in_neither_side():
+    from value_bets.tips_parse import clean_sides, match_sides
+
+    assert clean_sides("PREMATCH IND", "SL Nissanka", "Nissanka") == ("IND", "SL")
+    assert clean_sides("India", "Sri Lanka", "Pathum Nissanka") == ("India", "Sri Lanka")
+    assert match_sides("PREMATCH IND vs SL Nissanka 26 Yes PPP")["match_a"] == "IND"
+    match = {**MATCH, "date": "2026-12-24", "team_a": "India", "team_b": "Sri Lanka", "gender": "male",
+             "players": [{"player": f"Player {i}", "player_id": f"p{i}", "team": "India" if i < 11 else "Sri Lanka", "points": "5"} for i in range(22)]}
+    tip = {"kind": "prop", "posted_at": "2026-12-24T12:29:14+00:00", "side": "over", "line": 25.5, "odds": 2.0, "units": 1.0,
+           "player_name": "Nissanka", "stat": "points", "inn": 0,
+           "match_a": "PREMATCH IND", "match_b": "SL Nissanka", "match_key": "PREMATCH IND vs SL Nissanka"}
+    got = settle_one(tip, [], [match], scorecard=lambda _: None)
+    assert (got["status"], got["pnl_u"], got["match_key"]) == ("void", 0.0, "India vs Sri Lanka")
+
+
+def test_a_whole_match_book_line_lets_a_test_tip_at_that_number_win():
+    from value_bets.tips_settle import _summed_innings
+
+    arc = {"lines": [{"pid": "p1", "stat": "runs", "line": 47.5, "whole": True}]}
+    tip = {"inn": 0, "stat": "runs", "line": 47.5}
+    assert _summed_innings(tip, "Test", 60)  # no book line says which total: stays open
+    assert not _summed_innings(tip, "Test", 60, arc, "p1")
+    assert _summed_innings({**tip, "line": 21.5}, "Test", 60, arc, "p1")
