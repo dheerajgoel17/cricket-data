@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T08:48:16Z",
+ "generated_at_utc": "2026-12-25T09:35:21Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -741,6 +741,29 @@
    "edge": 0.2,
    "edge_pct": 20,
    "bat_first": true
+  },
+  {
+   "alert_id": "2026-12-26-south-africa-women-v-india-women|match_extras||0|under",
+   "fixture_id": "2026-12-26-south-africa-women-v-india-women",
+   "match": "South Africa Women vs India Women",
+   "format": "T20",
+   "series": "India Women tour of South Africa 2026",
+   "start_utc": "2026-12-26T16:00:00Z",
+   "start_ist": "2026-12-26 21:30 IST",
+   "key": "match_extras",
+   "team": null,
+   "inn": 0,
+   "side": "under",
+   "line": 16.5,
+   "best_odds": 1.87,
+   "best_source": "bc.game",
+   "hits": 26,
+   "played": 39,
+   "window": 20,
+   "chance": 0.6298,
+   "edge": 0.1778,
+   "edge_pct": 17.8,
+   "bat_first": false
   },
   {
    "alert_id": "2026-12-27-otago-v-canterbury|overs_1_bf|Canterbury|0|over",
