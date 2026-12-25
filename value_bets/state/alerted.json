@@ -53,5 +53,10 @@
   "edge": 0.0715,
   "start_utc": "2026-12-26T12:00:00Z",
   "alerted_at": "2026-12-25T18:34:28.886131+00:00"
+ },
+ "male|Blue Star|Fortune|2026-12-26|batter_milestone||Najmul Hossain Shanto 50+ no|49.5|under": {
+  "edge": 0.0577,
+  "start_utc": "2026-12-26T12:00:00Z",
+  "alerted_at": "2026-12-25T19:33:37.028170+00:00"
  }
 }
