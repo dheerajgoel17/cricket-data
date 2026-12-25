@@ -1,7 +1,7 @@
 ---
 slug: "sydney-sixers-vs-brisbane-heat-t20-preview-2026-12-26"
 title: "Sydney Sixers vs Brisbane Heat: BBL Boxing Day preview"
-excerpt: "Sixers host the Heat at the SCG on Boxing Day, with Brisbane chasing a third straight win and Sydney keen to end a two-match losing run."
+excerpt: "Sydney Sixers host Brisbane Heat at the SCG on Boxing Day, with the Sixers chasing a fifth straight win over the Heat and the visitors on a two-match run."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,49 +10,58 @@ coverText: ["Sydney Sixers","Brisbane Heat","T20"]
 coverAlt: "Sydney Sixers v Brisbane Heat T20 match preview"
 featured: false
 tags: ["match preview","Sydney Sixers","Brisbane Heat","Big Bash League 2026-27"]
-keyPoints: ["Heat have won their last two matches; Sixers have lost their last two","Tom Curran is expected to make his Heat debut against his former side"]
+keyPoints: ["Heat are without Usman Khawaja (personal reasons) and Callum Vidler (managed); Tom Curran and Lachlan Hearne come in.","Cricket World's prediction expects Brisbane Heat to win the toss but Sydney Sixers to win the match."]
 previewFixture: "2026-12-26-sydney-sixers-v-brisbane-heat"
-previewInputs: "1wv0dh1"
-previewUpdated: "2026-12-25T16:20Z"
+previewInputs: "490vvh"
+previewUpdated: "2026-12-25T17:20Z"
 ---
 
 ## Match overview
 
-The Sixers opened their campaign with a 56-run win over Brisbane at the Gabba but have since lost to Sydney Thunder and Melbourne Renegades, while the Heat have won their last two against Hobart Hurricanes and Melbourne Stars.
+The Sixers have home advantage but arrive after consecutive defeats to Sydney Thunder and Melbourne Renegades, having opened their campaign with a 56-run win over Brisbane at the Gabba.
 
-The Sixers are without Steve Smith, who is on national Test duty, and Corey Rocchiccioli, who has a finger injury. Brisbane bring in Tom Curran and Lachlan Hearne, with Usman Khawaja out for personal reasons and Callum Vidler being managed.
-
-*From: Tapmad, cricket.com.au.*
+*From: Tapmad, Cricket World, cricket.com.au.*
 
 ## Venue, pitch and conditions
 
-The SCG has hosted 104 matches, with an average first-innings score of 157 and 52 per cent of decided games won by the side batting first, according to the venue figures.
+Cricket World's ground figures for the SCG in the Big Bash League give an average 1st innings total of 160 and an average 2nd innings total of 145. The figures JSON records 104 matches at the venue, an average first innings of 157 and a bat-first win percentage of 52.
 
-One preview notes that the ground recently staged a high-scoring game between the Sixers and Renegades, and says the surface should offer scoring opportunities while conditions may vary on match day.
-
-*From: Tapmad.*
+*From: Tapmad, Cricket World.*
 
 ## Form and head-to-head
 
-The Sixers have 2 wins and 3 losses from their last 5 matches, while the Heat have 3 wins and 2 losses from their last 5. Across the last 8 meetings in this format, the Sixers have 5 wins to the Heat's 3.
+Sydney Sixers have 2 wins and 3 losses in their last 5 matches, while Brisbane Heat have 3 wins and 2 losses in their last 5. In the last 8 meetings in this format, the Sixers have won 5 and the Heat 3.
 
-## Expected XIs
+Josh Philippe is the Sixers' top run scorer in BBL 2026-27 with 176 runs and Ben Dwarshuis their top wicket taker with 8; for the Heat, Hugh Weibgen has 88 runs and Callum Vidler 6 wickets.
 
-Cricket.com.au reports the Sixers are unchanged from the squad that nearly beat the Thunder in rain-affected conditions, with Jack Edwards captaining.
+*From: Tapmad, Cricket World.*
 
-*From: Tapmad, cricket.com.au.*
+## Toss view
+
+Cricket World's prediction expects Brisbane Heat to win the toss. No source reports what the captain winning the toss may choose to do.
+
+*From: Cricket World.*
+
+## What the previews predict
+
+Cricket World's prediction expects Sydney Sixers to win, with Ben Dwarshuis named as player of the match and the Sixers' first-innings score put at 160+ against Brisbane Heat's 145+.
+
+*From: Tapmad, Cricket World.*
 
 ## Key players
 
-Cricket.com.au highlights Ben Dwarshuis, who took four wickets against the Renegades and has 59 BBL wickets at the SCG, behind Sean Abbott's 90 at the venue. It also singles out Tim Robinson, who made 50 off 33 balls against the Sixers earlier in the season but has managed 26 runs in his next two innings.
+Cricket.com.au highlights Ben Dwarshuis, who took four wickets against the Melbourne Renegades and has 59 BBL wickets at the SCG, behind only Sean Abbott's 90 at the venue. Tapmad names Tim Seifert and Josh Philippe as key batting options and captain Jack Edwards as a source of firepower.
 
-One preview names Tim Seifert and Josh Philippe as key batting options for Sydney, with captain Jack Edwards adding firepower, and says Tom Curran strengthens Brisbane's pace attack alongside Nathan McSweeney and Hugh Weibgen.
+For the Heat, cricket.com.au singles out Tim Robinson, who made 50 off 33 balls against the Sixers earlier in the season but has managed 26 runs in his next two innings.
 
-*From: Tapmad, cricket.com.au.*
+Cricket World's prediction names Nathan McSweeney and Josh Philippe as top batter picks, Tom Balkin and Ben Dwarshuis as top bowler picks, and Bevon Jacobs and Jordan Silk for most sixes.
+
+*From: Tapmad, Cricket World, cricket.com.au.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
 - [Sydney Sixers vs Brisbane Heat Match Preview, Squads, and Streaming Guide](https://www.tapmad.com/blog/sydney-sixers-vs-brisbane-heat-bbl-match-12-preview/9544-2-0) (Tapmad)
+- [BBL16 Match Predictions: Sydney Sixers vs Brisbane Heat &amp; Perth Scorchers vs Melbourne Stars – December 26](https://www.cricketworld.com/big-bash-league-2026-27-match-predictions-sydney-sixers-vs-brisbane-heat-match-12-and-perth-scorchers-vs-melbourne-stars-match-13-december-26/114970.htm) (Cricket World)
 - [Sydney Sixers v Brisbane Heat: match preview](https://www.cricket.com.au/news/4627870/sydney-sixers-v-brisbane-heat-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
