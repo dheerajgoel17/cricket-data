@@ -7,6 +7,7 @@ import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { odds } from "@site/lib/format";
 import { bookName } from "@cricket/engine/lines.js";
+import { fancyVerdict, VERDICT_LABEL } from "@cricket/engine/fancy-edge.js";
 import { BookBadge } from "@/ui/book-badge";
 import { Collapsible, TurnChevron } from "@/ui/collapsible";
 import { MiniBars } from "@/ui/mini-bars";
@@ -53,10 +54,11 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
   const lean = under ? "U" : "O";
   const leanLine = under && r.underLine != null ? r.underLine : r.overLine != null ? r.overLine : r.line;
   const price = under ? r.under : r.over;
-  const value = r.edge != null && r.edge > 0;
+  const verdict = fancyVerdict(r);
+  const value = verdict === "value";
   const mark = standing ?? r.standing;
   const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
-  const edgeColor = r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
+  const edgeColor = r.edge == null || r.alt ? color["muted-foreground"] : value ? color.primary : color.miss;
   const padX = inset ? space.inset : space.gutter;
   const toss = r.kind === "toss";
   const subText = sub ?? (toss ? tossSub(r) : undefined);
@@ -88,7 +90,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
                   </>
                 ) : (
                   <>
-                    <Text style={{ color: color["muted-foreground"] }}>No edge</Text>
+                    <Text style={{ color: color["muted-foreground"] }}>{VERDICT_LABEL[verdict as keyof typeof VERDICT_LABEL]}</Text>
                     {" "}
                     <Text style={{ color: color["muted-foreground"] }}>{leanLine}</Text>
                   </>
@@ -106,7 +108,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
           <View style={styles.edge}>
             <Text style={styles.edgeLabel} numberOfLines={1} maxFontSizeMultiplier={1}>Edge</Text>
             <View style={[styles.edgePill, value && styles.edgePillOn]}>
-              <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
+              <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null || r.alt ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
             </View>
           </View>
         )}

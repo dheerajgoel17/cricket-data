@@ -68,7 +68,7 @@ export function HotHome({ phase, onPhase }: { phase?: HomePhase; onPhase?: (p: H
     const m = new Map<string, { r: any; f: any }[]>();
     for (const { f, rows } of cards) {
       if (phase && phaseOf(stateOf(f)) !== phase) continue;
-      m.set(f.id, rows.map((r: any) => ({ r, f })));
+      m.set(f.id, rows.filter((r: any) => !r.alt).map((r: any) => ({ r, f })));
     }
     return m;
   }, [cards, live.data, phase]);

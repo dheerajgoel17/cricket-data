@@ -23,7 +23,7 @@ import { LineStepper } from "./line-stepper";
 import { BookTable } from "./book-table";
 import { LadderRow, type LadderPriced } from "./line-ladder";
 import { DetailSplit, StickyPanel, TABLE_HEAD } from "./page";
-import { askedSessionChip, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, teamFancyKeys, BAT_FIRST_TAG, batFirstBooked, batFirstSamples, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
+import { askedSessionChip, byPick, fancyVerdict, FANCY_INNS, MATCH_KEYS as MATCH_KEY_LIST, TEAM_KEYS as TEAM_KEY_LIST, teamFancyKeys, BAT_FIRST_TAG, batFirstBooked, batFirstSamples, buildOverview as buildOverviewRows, collectOverview as collectOverviewRows, fancyFm, fancySample as sampleMs, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm as parseFmRaw, peerFancyFm as peerFm, scoreLiveRow, scoreMarket as score } from "@cricket/engine/fancy-edge.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { FORMATS, isMultiDay } from "@cricket/engine/util.js";
 import { useLiveMatch } from "@/hooks/useLive";
@@ -206,7 +206,7 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
         const raw = fancyStanding(liveMatch, { ...r, line: settleLine }) as Standing | null;
         return { ...r, venue: fx.venue, standing: displayStanding(raw, !!r.live, { dual }) };
       })
-      .sort((x: any, y: any) => (y.edge ?? -9) - (x.edge ?? -9));
+      .sort(byPick);
   }, [doc.data, ms, fxInfo, team, scope, store, liveMatch, venueIdx, fx.venue, teamKeys, batFirstOf]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const listRows = overview; // phase tabs split live vs pre; toss has its own tab (pages/Toss.tsx)
@@ -266,8 +266,9 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
   const shareLine = () => {
     if (!rep) return;
     track("share", { kind: "fancy" });
-    const pO = rep.summary.pOver, pU = rep.summary.pUnder;
-    const lean = pO != null && pU != null && pO !== pU ? (pO > pU ? "over" : "under") : null;
+    // the message names a side only where the list does: this market's pre-match pick, at the line on screen
+    const row = listRows.find((r: any) => !r.live && r.key === key && (r.inn || 0) === inn);
+    const lean = row && fancyVerdict(row) === "value" && (row.side === "over" ? row.overLine : row.underLine) === line ? (row.side as "over" | "under") : null;
     const vms = venueIdx.length ? (batFirstNow ? batFirstOf(scope).ground ?? [] : hereMatches(10)) : [];
     const url = shareFancyUrl(location.origin, fx.id, fm, scope);
     const text = fancyShareText({ a: fx.a, b: fx.b, label: [innTag(inn, isMultiDay(fx.fmt), key), batFirstNow ? BAT_FIRST_TAG : "", team ? `${team[0]} ` : "", marketLabel(key)].filter(Boolean).join(" ").replace(/\s+/g, " "), line, side: lean, price: lean ? (bookHere as any)?.[lean] : null, values: rep.values, ground: venueName, groundValues: vms.length ? run(key, line, vms).values : [], url });

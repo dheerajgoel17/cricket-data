@@ -1761,3 +1761,9 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/components/app/fancy-lines.tsx`, `mobile/src/ui/fancy-row.tsx`
 - **Change:** Match Fancy rows show the chosen O/U side and its line only when the edge is positive; at zero, negative or no edge the row reads `No edge` in muted type and the line/price stay quiet, with no Hit/Miss mark. One market still shows at most one side; different markets and lines can still have different positive sides.
 - **Callers:** site `FancyLines` / `OverviewRow` and the mobile `OverviewRow` twin. No token or component API change.
+
+### 2026-12-25 — Match Fancy rows: honest labels, one pick per market, folded rows
+
+- **Components:** `site/src/components/app/fancy-lines.tsx` (`FancyLines`, `FancyLineMeta`), `mobile/src/ui/fancy-row.tsx`, `mobile/src/ui/match-fancy.tsx`.
+- **Changed:** a row with no side reads No edge / Limited data / Not rated / Other line; a plain line and its "If bats first" twin show one side; pre-match rows with no side fold behind "N more lines"; cards preview picks only. No new variant or token.
+- **Callers:** Match Fancy tab, `/fancy` cards, Home rows (skip the other line), share message and poster.

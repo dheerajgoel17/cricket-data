@@ -20,6 +20,7 @@ import { LineTape } from "@/ui/line-tape";
 import { DateStrip } from "@/ui/date-strip";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { OverviewRow } from "@/ui/fancy-row";
+import { foldFancy } from "@cricket/engine/fancy-edge.js";
 import { LiveScore } from "@/ui/fixture-card";
 import { useScreenInsets } from "@/ui/insets";
 import { ChevronRight } from "@/ui/icons";
@@ -98,6 +99,7 @@ function MatchCardView({ f, ms, rows, match }: Card) {
   const now = useScreenNow(stumps ? 1000 : 30_000);
   const model = cardModel({ fixture: f, live: match }, now);
   const place = city(f.venue);
+  const top = foldFancy(rows).shown.slice(0, SHOWN_ROWS); // picks only, unless the match has none
   const to = (fm?: string, sc?: number) => (fm ? fancyMarketPath(f.id, { fm, sc: sc != null && sc >= 0 ? sc : null }) : `${fixturePath(f.id)}?tab=fancy`);
   return (
     <View style={styles.card}>
@@ -132,7 +134,7 @@ function MatchCardView({ f, ms, rows, match }: Card) {
         </View>
       </Press>
       <View style={styles.rows}>
-        {rows.slice(0, SHOWN_ROWS).map((r: any) => (
+        {top.map((r: any) => (
           <OverviewRow key={r.id} r={r} inset onOpen={() => push(to(fancyFm(r.key, r.inn || 0), r.scope))} />
         ))}
       </View>
@@ -141,7 +143,7 @@ function MatchCardView({ f, ms, rows, match }: Card) {
           <Text style={styles.statusText} numberOfLines={2}>{model.status}</Text>
           <Text style={styles.series} numberOfLines={1}>{seriesName(f)}{ms.length ? ` · last ${ms.length}` : ""}</Text>
         </View>
-        <View style={styles.linkRow}><Text style={styles.link}>{rows.length > SHOWN_ROWS ? `All ${rows.length} markets` : "Fancy"}</Text><ChevronRight color={color.primary} size={icon.sm} /></View>
+        <View style={styles.linkRow}><Text style={styles.link}>{rows.length > top.length ? `All ${rows.length} markets` : "Fancy"}</Text><ChevronRight color={color.primary} size={icon.sm} /></View>
       </Press>
     </View>
   );

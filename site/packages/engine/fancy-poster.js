@@ -1,7 +1,7 @@
 // The shareable Match Fancy poster (1080x1350, 4:5), the fancy twin of poster.js: one market of one fixture, from the engine's own `marketRow` (the numbers the Match Fancy tab shows).
 // Rows: sides + crests / market and scope / Over and Under tiles (line, best price, book) / stat row (hit rate of the better side, at the ground, fair price) / last ten results against the line / brand.
 import { drawBrand, visibleBounds } from "./brand-draw.js";
-import { MATCH_KEYS, TEAM_KEYS, batFirstSamples, fancyInputs, fancySample, marketRow, parseFm } from "./fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, batFirstSamples, fancyInputs, fancySample, fancyVerdict, marketRow, onePick, parseFm } from "./fancy-edge.js";
 import { bookName } from "./lines.js";
 import { bookLogoStem } from "./books.js";
 import { FORMATS } from "./util.js";
@@ -27,9 +27,12 @@ export function fancyPosterFields(store, doc, fixtures, { id, fm, sc = -1, lastN
   const r = ms.length ? marketRow({ store, doc, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, scope, teamName, key, ground, inn, batFirstOf }) : null;
   if (!r) return null;
   const mine = r.side === "over" ? r.over : r.under;
+  // the tile is outlined only where the tab would show the side: a positive edge that the market's "If bats first" twin does not beat
+  const twin = ms.length ? marketRow({ store, doc, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, scope, teamName, key: key.endsWith("_bf") ? key.slice(0, -3) : `${key}_bf`, ground, inn, batFirstOf }) : null;
+  const picked = fancyVerdict(onePick(twin ? [r, twin] : [r])[0]) === "value";
   return { kind: "fancy", id, key, inn, scope, label: labelOf(key, scope), team: teamName, a: f.a, b: f.b, fmt: f.fmt, series: f.series || "", female: f.gender === "female", batFirst: r.batFirst,
     line: r.line, overLine: r.overLine, underLine: r.underLine, over: r.over, under: r.under, overBook: r.overBook ? bookName(r.overBook) : "", underBook: r.underBook ? bookName(r.underBook) : "", overStem: r.overBook ? bookLogoStem(r.overBook) : "", underStem: r.underBook ? bookLogoStem(r.underBook) : "",
-    side: r.side, edge: r.edge, hits: r.hits, played: r.played, chance: r.chance, fair: r.chance > 0 && mine ? 1 / r.chance : null, at: r.at, last: r.last };
+    side: r.side, picked, edge: r.edge, hits: r.hits, played: r.played, chance: r.chance, fair: r.chance > 0 && mine ? 1 / r.chance : null, at: r.at, last: r.last };
 }
 
 async function asImage(loadImage, buf) { if (!buf) return null; try { return await loadImage(buf); } catch { return null; } }
@@ -71,7 +74,7 @@ export async function renderFancyPoster(f, { aLogo = null, bLogo = null, fonts =
   // over / under tiles: each side's own line, best price and book; the better side outlined
   const tw = (W - 2 * M - 24) / 2;
   [["OVER", f.overLine, f.over, f.overBook, "over"], ["UNDER", f.underLine, f.under, f.underBook, "under"]].forEach(([name, line, price, book, side], i) => {
-    const x = M + i * (tw + 24), y = 526, h = 250, on = f.side === side;
+    const x = M + i * (tw + 24), y = 526, h = 250, on = f.picked && f.side === side;
     g.fillStyle = PANEL; g.beginPath(); g.roundRect(x, y, tw, h, 26); g.fill();
     g.strokeStyle = on ? GREEN : HAIR; g.lineWidth = on ? 3 : 2; g.stroke();
     text(name, x + 32, y + 56, 28, on ? GREEN : MUTED, num);
@@ -145,7 +148,7 @@ export async function renderFancyCard(f, { aLogo = null, bLogo = null, bookMarks
   // each side's own line, best price and book (logo when there is one); the better side outlined
   const tw = 242;
   [["OVER", f.overLine, f.over, f.overBook, f.overStem, "over"], ["UNDER", f.underLine, f.under, f.underBook, f.underStem, "under"]].forEach(([name, line, price, book, stem, side], i) => {
-    const x = L + i * (tw + 16), y = 244, h = 168, on = f.side === side;
+    const x = L + i * (tw + 16), y = 244, h = 168, on = f.picked && f.side === side;
     g.fillStyle = "#1c1c1e"; g.beginPath(); g.roundRect(x, y, tw, h, 20); g.fill();
     if (on) { g.strokeStyle = GREEN; g.lineWidth = 3; g.beginPath(); g.roundRect(x, y, tw, h, 20); g.stroke(); }
     text(name, x + 22, y + 36, 20, on ? GREEN : MUTED, num);
