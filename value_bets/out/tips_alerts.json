@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T09:05:50Z",
+ "generated_at_utc": "2026-12-25T09:18:29Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 21.2,
+   "hours_after_end": 21.4,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -96,7 +96,6 @@
   "1566850": "2026-12-22T00:27:59Z",
   "acm-vs-cib-3rd-t20-d3-t20-trophy-2026-27-match-updates-15MS": "2026-12-24T15:53:01Z",
   "acm-vs-ser-1st-t20-d3-t20-trophy-2026-27-match-updates-15MQ": "2026-12-23T17:24:02Z",
-  "act-w-vs-nsw-w-10th-one-day-womens-national-cricket-league-2026-27-match-updates-14I3": "2026-12-17T09:09:09Z",
   "adkr-vs-gg-final-international-league-t20-2026-match-updates-14SO": "2026-12-20T18:53:10Z",
   "ads-vs-mls-5th-t20-big-bash-league-2026-27-match-updates-1305": "2026-12-18T11:46:08Z",
   "ads-vs-syt-10th-t20-big-bash-league-2026-27-match-updates-130A": "2026-12-23T11:52:39Z",
@@ -134,7 +133,6 @@
   "brd-vs-utk-61st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1433": "2026-12-21T09:24:17Z",
   "brh-vs-hbh-4th-t20-big-bash-league-2026-27-match-updates-1304": "2026-12-17T11:49:55Z",
   "brh-vs-mls-8th-t20-big-bash-league-2026-27-match-updates-1308": "2026-12-21T11:38:36Z",
-  "can-vs-jsy-22nd-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156K": "2026-12-17T09:09:09Z",
   "can-vs-ugn-28th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156Q": "2026-12-21T09:24:17Z",
   "cg-vs-del-54th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142S": "2026-12-21T09:24:17Z",
   "cg-vs-goa-40th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142I": "2026-12-19T09:17:56Z",
@@ -184,7 +182,6 @@
   "isl-vs-lae-26th-t20-national-t20-cup-silver-2026-match-updates-15O6": "2026-12-24T10:01:49Z",
   "isl-vs-sib-14th-t20-national-t20-cup-silver-2026-match-updates-15NU": "2026-12-21T10:17:46Z",
   "ita-vs-jsy-26th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156O": "2026-12-20T08:53:29Z",
-  "ita-vs-kuw-21st-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156J": "2026-12-17T09:09:09Z",
   "jhkd-vs-mum-41st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142J": "2026-12-19T09:17:56Z",
   "jhkd-vs-ser-63rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1435": "2026-12-21T09:24:17Z",
   "jk-vs-saur-73rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143F": "2026-12-24T13:46:37Z",
@@ -204,7 +201,6 @@
   "mat-vs-ysg-27th-t20-oman-d20-league-2026-match-updates-1598": "2026-12-19T18:47:23Z",
   "mat-vs-ysg-final-oman-d20-league-2026-match-updates-159D": "2026-12-23T19:20:13Z",
   "mf-vs-mut-26th-t20-oman-d20-league-2026-match-updates-1597": "2026-12-19T14:19:47Z",
-  "mf-vs-ysg-22nd-t20-oman-d20-league-2026-match-updates-1593": "2026-12-17T09:09:09Z",
   "mgly-vs-mnp-13th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XU": "2026-12-24T13:46:37Z",
   "mgly-vs-sikm-12th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XT": "2026-12-21T09:24:17Z",
   "miz-vs-mnp-8th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XP": "2026-12-19T09:17:56Z",
