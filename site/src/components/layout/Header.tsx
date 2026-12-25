@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BRAND } from "@/lib/brand";
 import { ChevronLeftIcon, MagnifyingGlassIcon, UserCircleIcon } from "@heroicons/react/24/outline";
@@ -10,14 +10,15 @@ import { isTopLevel, sectionTitle } from "./nav";
 import { usePageWashColor, useHeaderSlot, useScrolled } from "@/lib/header-slot";
 import { cn } from "@/lib/utils";
 
-/** The Fancy.cash mark: a rounded dark tile with a green F whose top arm ends in a ball. Inline SVG, so it is crisp at any size and needs no file. */
+/** The Fancy.cash mark: a rounded dark tile with three rising stumps (a small bar chart) and a bail flying off the tallest. Inline SVG, so it is crisp at any size and needs no file. */
 export function BrandMark({ className }: { className?: string }) {
-  const id = useId();
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <defs><linearGradient id={id} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3cf0a6" /><stop offset="1" stopColor="#1fb877" /></linearGradient></defs>
       <rect width="64" height="64" rx="15" fill="var(--primary-foreground)" />
-      <g fill={`url(#${id})`}><rect x="17" y="14" width="10" height="37" rx="5" /><rect x="17" y="14" width="25" height="10" rx="5" /><rect x="17" y="29.5" width="18" height="10" rx="5" /><circle cx="48.5" cy="19" r="6" /></g>
+      <rect x="12" y="36" width="9" height="19" rx="4.5" fill="#1d8a62" />
+      <rect x="26" y="29" width="9" height="26" rx="4.5" fill="#2fd692" />
+      <rect x="40" y="22" width="9" height="33" rx="4.5" fill="#9af7cd" />
+      <rect x="35" y="11" width="17" height="5" rx="2.5" fill="#9af7cd" transform="rotate(-18 43.5 13.5)" />
     </svg>
   );
 }
