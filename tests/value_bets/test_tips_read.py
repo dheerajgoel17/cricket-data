@@ -682,3 +682,12 @@ def test_validator_holds_an_ambiguous_stake_play_instead_of_guessing(monkeypatch
     out = tips_read.vet(rows, post, "t", "tg:c:1", rebuild=_REBUILT, untracked=_TEXT_ONLY)
     assert out == []
     assert any(h["why"].startswith("validator:") and "ambiguous stake: 0.4 or 0.3 units" in h["why"] for h in tips_read._STATE["held"])
+
+
+def test_a_play_that_returns_the_converted_exchange_line_is_read_as_the_post_wrote_it():
+    text = "MIE 10 Over Runs\n\n78 Not\n\nValid only if MI E Bats First"
+    play = {"market": "session_runs", "subject": "MIE", "side_word": "under", "line_text": "77.5", "number": "10", "action": "back"}
+    pick = tips_read.play_pick(play, text)
+    assert (pick["market"], pick["side"], pick["line"], pick["odds"]) == ("overs_10_bf", "under", 77.5, 2.0)
+    assert tips_read.play_pick({**play, "side_word": "over"}, text) is None  # the other side of the post's word
+    assert tips_read.play_pick({**play, "line_text": "66.5"}, text) is None  # a number the post does not hold
