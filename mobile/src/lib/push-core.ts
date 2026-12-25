@@ -21,7 +21,7 @@ export function quietBody(q: PushSettings["quiet"], offset?: number) {
 
 export const clock = (minute: number) => `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
 
-export type Watch = { lines: { pid: string; stat: string; line: number; fmt: string; idx: number }[]; players: string[]; teams: string[]; fixtures?: string[] };
+export type Watch = { lines: { pid: string; stat: string; line: number; fmt: string; idx: number }[]; players: string[]; teams: string[]; fixtures?: string[]; events?: Record<string, { at: number; kinds: string[] }> };
 export const NO_WATCH: Watch = { lines: [], players: [], teams: [] };
 
 /** The saved keys (`prop:idx:stat:line:fmt`, `player:idx`, `team:idx`) as the ids and names the server matches. A key the stats data does not know is left out. */

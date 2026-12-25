@@ -3,6 +3,7 @@
 import { Platform } from "react-native";
 import * as Crypto from "expo-crypto";
 import { requireOptionalNativeModule } from "expo";
+import { EVENT_CHANNEL } from "@cricket/engine/match-events.js";
 import { MAX_FIXTURES, PUSH_CATEGORIES } from "@cricket/engine/push.js";
 import { SITE_URL, USER_AGENT } from "@/lib/config";
 import { DEFAULT_SETTINGS, NO_WATCH, quietBody, type PushSettings, type Watch } from "@/lib/push-core";
@@ -32,7 +33,8 @@ export const subscribeRegistration = (fn: () => void) => storage.subscribe(REG, 
 export function saveSettings(next: Partial<PushSettings>) { storage.set(SETTINGS, { ...readSettings(), ...next }); }
 
 /** Matches followed one by one (the bell on a match page), kept on the phone; one that started over a week ago is dropped. */
-export type Followed = { id: string; start: string };
+/** `kinds`: what the bell picked for it, `at`: when. A match followed before the choice existed has neither. */
+export type Followed = { id: string; start: string; kinds?: string[]; at?: number };
 const NONE: Followed[] = [];
 export const readFollowed = () => storage.get(FOLLOW, NONE) as Followed[];
 export const subscribeFollowed = (fn: () => void) => storage.subscribe(FOLLOW, fn);
@@ -42,6 +44,8 @@ export function setFollowed(match: Followed, on: boolean) {
   const rest = readFollowed().filter((f) => f.id !== match.id && keep.has(f.id));
   storage.set(FOLLOW, on ? [...rest, match].slice(-MAX_FIXTURES) : rest);
 }
+
+const followedEvents = (ids: string[]) => Object.fromEntries(readFollowed().filter((f) => f.kinds && ids.includes(f.id)).map((f) => [f.id, { at: f.at ?? 0, kinds: f.kinds! }]));
 
 export const offered = () => storage.get(OFFERED, false) as boolean;
 export const markOffered = () => storage.set(OFFERED, true);
@@ -57,6 +61,8 @@ export async function permission(): Promise<Permission | null> {
 /** One Android channel per category, so each can also be silenced in the phone's settings. Android shows its permission prompt only once a channel exists. */
 export async function ensureChannels(n: Lib) {
   for (const c of PUSH_CATEGORIES) await n.setNotificationChannelAsync(c.id, { name: c.label, description: c.hint, importance: n.AndroidImportance.DEFAULT });
+  // a wicket is news now or not at all: it pops up, the rest wait in the tray
+  await n.setNotificationChannelAsync(EVENT_CHANNEL.id, { name: EVENT_CHANNEL.label, description: EVENT_CHANNEL.hint, importance: n.AndroidImportance.HIGH });
 }
 
 function secret(): string {
@@ -98,7 +104,8 @@ async function syncOnce(watch: () => Promise<Watch>) {
   let saved: Watch;
   // a switch turned off must reach the server even when the saved list cannot be read just now
   try { saved = await watch(); storage.set(WATCH, saved); } catch { saved = storage.get(WATCH, NO_WATCH) as Watch; }
-  saved = { ...saved, fixtures: followedIds() };
+  const fixtures = followedIds();
+  saved = { ...saved, fixtures, events: followedEvents(fixtures) };
   const body = () => ({ action: "register", token, secret: secret(), platform: "android", prefs: s.prefs, quiet: quietBody(s.quiet), watch: saved });
   if (old && old.sent === JSON.stringify(body()) && Date.now() - old.at < REFRESH_MS) return;
   let status = await post(body());

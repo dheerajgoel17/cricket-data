@@ -1,10 +1,10 @@
 name: Push notifications
 
-# Every ten minutes (started by the scheduler Worker; GitHub's cron is the fallback): tells the app's registered devices about their saved lines and matches
+# Every minute, so a wicket is told while it is news (started by the scheduler Worker; GitHub's cron, which runs at best every five minutes, is the fallback): tells the app's registered devices about their saved lines and matches
 # (site/scripts/push-send.mjs, docs/OPERATIONS.md "App notifications"). Off until the repository variable PUSH_ENABLED is 1. The log carries counts only.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "* * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
