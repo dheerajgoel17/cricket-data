@@ -1,7 +1,7 @@
 ---
 slug: "australia-vs-new-zealand-test-preview-2026-12-25"
 title: "Australia vs New Zealand: Boxing Day Test preview"
-excerpt: "Australia must win the Boxing Day Test to keep the series alive after New Zealand's 77-run win in Adelaide gave them a 1-0 lead."
+excerpt: "Australia recall Cummins and Hazlewood for a must-win Boxing Day Test as New Zealand lead the series 1-0 in Melbourne."
 category: "Match preview"
 date: "2026-12-25"
 author: "The Fancy Desk"
@@ -10,64 +10,68 @@ coverText: ["Australia","New Zealand","Test"]
 coverAlt: "Australia v New Zealand Test match preview"
 featured: false
 tags: ["match preview","Australia","New Zealand","New Zealand tour of Australia 2026-27"]
-keyPoints: ["Australia make four changes: Cummins and Hazlewood return, Murphy replaces Swepson, Weatherald in for Renshaw","Tom Latham plays his 100th Test for New Zealand","MCG pitch expected to be good for batting, with some assistance for spin"]
+keyPoints: ["Australia have made four changes, including a home debut for spinner Todd Murphy.","New Zealand lead the four-Test series 1-0 after winning in Adelaide.","Australia have won 6 of the last 8 meetings in this format.","Tom Latham will play his 100th Test for New Zealand at the MCG."]
 previewFixture: "2026-12-25-australia-v-new-zealand"
-previewInputs: "efo918"
-previewUpdated: "2026-12-25T02:20Z"
+previewInputs: "100k5g1"
+previewUpdated: "2026-12-25T03:12Z"
 ---
 
 ## Match overview
 
-Australia must win to keep their hopes of a series victory alive, while New Zealand could seal the series with a game to spare.
+Australia host New Zealand in the third Test of the series at the Melbourne Cricket Ground, starting on Boxing Day. New Zealand lead the four-Test series 1-0 after winning the Adelaide Test, following a draw in Perth.
 
-The first Test in Perth was drawn. Australia have made four changes to their XI, with captain Pat Cummins and Josh Hazlewood returning from injury, Todd Murphy replacing Mitchell Swepson, and Jake Weatherald coming in for the injured Matt Renshaw.
+Australia have named Pat Cummins and Josh Hazlewood in their XI after both missed Adelaide through injury, with Cummins returning to the captaincy from Steve Smith.
+
+*From: Google, Nine.com.au, The Age.*
 
 ## Venue, pitch and conditions
 
-Cummins said the MCG pitch looks different from last year's, with thinner grass, and he expects it to be a good Test pitch with some runs in it, though attritional at times. He hopes for pace and bounce.
+Cummins told reporters the MCG pitch looks different from last year's, with thinner grass, and he expects it to be attritional at times with some pace, bounce and runs available. The sources note the ground has hosted 23 matches, with an average first-innings score of 328 and a 48% win rate for teams batting first.
 
-*From: The Age, cricket.com.au.*
+*From: The Age, SMH.com.au.*
 
 ## Form and head-to-head
 
-Australia's recent form is poor: they have won only one of their last five Tests, with three losses and a draw. New Zealand are unbeaten in their last five, with two wins and three draws.
+Australia's recent Test record shows one win, three losses and a draw in their last five matches, including a draw and a loss against New Zealand in this series. New Zealand are unbeaten in their last five, with two wins and three draws.
 
-In the last eight meetings between the sides in this format, Australia have won six, New Zealand one, with one drawn.
+In the last eight meetings in this format, Australia have won 6 and New Zealand 1, with one other result.
+
+*From: Google, Nine.com.au.*
 
 ## Expected XIs
 
-Cummins and Hazlewood return from shoulder and back issues, Murphy replaces Swepson, and Weatherald comes in for the injured Renshaw. Mitchell Starc is out with a hamstring injury, ending a run of 34 consecutive Tests, and Michael Neser is omitted. Alex Carey will keep wicket despite a broken finger.
+Weatherald replaces the injured Matt Renshaw, Murphy comes in for Mitchell Swepson, and Mitchell Starc and Michael Neser miss out.
 
-New Zealand captain Tom Latham said he would hold off naming his team until the toss.
+New Zealand captain Tom Latham said he would hold off naming his team until the toss. The sources report Kyle Jamieson is confirmed to return, with Mitchell Santner and Matt Henry also in contention.
 
-*From: Times Argus, Nine.com.au, The Age, cricket.com.au.*
+*From: Google, Nine.com.au, The Age.*
 
 ## Toss view
 
-New Zealand captain Tom Latham said he would wait until the toss to name his side, so his decision at the toss is not yet known. No source offers a view on what the captain winning the toss may do.
+One source reports Latham said he would delay naming his New Zealand side until the toss, but no source offers a view on what the captain winning the toss may do.
 
-*From: Times Argus.*
+*From: Google.*
 
 ## What the previews predict
 
-One preview expects Australia to be more dominant with the ball if Cummins and Hazlewood return, and says Australia need to be on the attack to win the series, while New Zealand need only continue as they are.
+The sources do not offer a clear prediction of the winner.
 
-*From: Times Argus, The Footy Almanac.*
+*From: The Age, Sports! with Rodger Sherman.*
 
 ## Key players
 
-Cummins described Mitchell Starc's absence as a huge loss, calling him Australia's best bowler for a while, but said having himself and Hazlewood fresh is a big plus.
+The sources single out Todd Murphy, who will play his first Test in Australia and at his home ground, and Jake Weatherald, who returns to open after topping the Sheffield Shield run scorers. Cummins described Mitchell Starc's absence as a huge loss.
 
-The same preview notes Travis Head's century in Adelaide and Josh Inglis's 99.
+Tom Latham will play his 100th Test at the MCG, and the sources note Alex Carey will keep wicket with a splint on his broken finger.
 
-*From: Times Argus, Nine.com.au, cricket.com.au, The Footy Almanac.*
+*From: Google, Nine.com.au, The Age.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [Fast bowlers Cummins, Hazlewood back for Australia in 3rd cricket test against New Zealand](https://www.timesargus.com/sports/pro_national_sports/fast-bowlers-cummins-hazlewood-back-for-australia-in-3rd-cricket-test-against-new-zealand/article_32724ad1-f416-5aee-8d3d-05fcb0bc463a.html) (Times Argus)
+- [Fast bowlers Cummins, Hazlewood back for Australia in 3rd cricket test against New Zealand - pmg-ky2.com](https://www.pmg-ky2.com/ap/ap_sports/fast-bowlers-cummins-hazlewood-back-for-australia-in-3rd-cricket-test-against-new-zealand/article_57c3c3ae-f675-57cd-9bad-6a99642772f4.html) (Google)
 - [Todd Murphy to make home Test debut as Australia confirms four changes for Boxing Day](https://www.nine.com.au/sport/cricket/boxing-day-test-australia-team-changes-pat-cummins-josh-hazlewood-jake-weatherald-todd-murphy-20261225-p61orh.html) (Nine.com.au)
 - [Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes](https://www.theage.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html) (The Age)
-- [Australia v New Zealand, third Test: match preview](https://www.cricket.com.au/news/4627469/australia-v-new-zealand-third-test-match-preview-guide-ayntkg-melbourne-boxing-day-mcg-broadcast-details-how-to-watch-team-news-session-start-times-2026) (cricket.com.au)
-- [Almanac Cricket: Australia v New Zealand – Third Test, Preview](https://www.footyalmanac.com.au/almanac-cricket-australia-v-new-zealand-third-test-preview/) (The Footy Almanac)
+- [Home-town expertise helps Todd Murphy earn Boxing Day recall as Australia confirm four changes](https://www.smh.com.au/sport/cricket/murphy-one-of-four-changes-to-australian-team-for-boxing-day-20261225-p61or8.html) (SMH.com.au)
+- [Boxing Day Test Cricket: Australia vs. New Zealand Preview](https://www.sports.cool/p/australia-new-zealand-boxing-day-test-cricket) (Sports! with Rodger Sherman)
