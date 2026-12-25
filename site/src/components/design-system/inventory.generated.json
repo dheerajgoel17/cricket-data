@@ -2222,6 +2222,15 @@
     ]
   },
   {
+    "path": "site/src/components/app/brand-loader.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "BrandLoader"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/components/app/broadcaster-badge.tsx",
     "platform": "web",
     "route": false,
@@ -3225,6 +3234,7 @@
     ],
     "dependencies": [
       "site/src/components/app/logo.tsx",
+      "site/src/components/app/brand-loader.tsx",
       "site/src/components/ui/skeleton.tsx"
     ]
   },
@@ -3980,6 +3990,7 @@
       "DesignSystemPage"
     ],
     "dependencies": [
+      "site/src/components/app/brand-loader.tsx",
       "site/src/components/app/logo.tsx",
       "site/src/components/app/paused-fold.tsx",
       "site/src/components/app/live-spot.tsx",

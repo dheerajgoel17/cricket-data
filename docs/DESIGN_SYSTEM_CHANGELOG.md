@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-25 — web: the graph loader on desktop Home
+
+- `BrandLoader` (web twin of the app's) shows on desktop while Home is prepared: in place of the pre-rendered phone layout, which drew without the sidebar and then jumped, and in place of the props rows skeleton. Phones are unchanged.
+
 ## 2026-12-25 — web and app: one `Logo` with four variants and a drawn wordmark
 
 - `Logo` (web `components/app/logo.tsx`, app `ui/brand.tsx`) replaces `BrandMark` and the typed "Fancy.cash": `full`, `mark`, `wordmark`, `stacked`. The name is our own round-ended lettering with ".cash" in the accent, so no font is involved. One drawing in `engine/logo.js`, also used by the share cards (`CARD_V` 20), the pre-rendered start page, header, blog, footer, sign-in and app splash.

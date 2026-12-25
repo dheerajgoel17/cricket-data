@@ -1,4 +1,5 @@
 import { Logo } from "@/components/app/logo";
+import { BrandLoader } from "@/components/app/brand-loader";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -193,11 +194,15 @@ export function RailSkeleton() {
 
 export function HomePropsSkeleton() {
   return (
-    <div data-skeleton="home-props" aria-hidden className="flex min-w-0 flex-col gap-stack">
-      <div className="flex gap-tight overflow-hidden">
-        {[0, 1, 2].map((i) => <Skeleton key={i} className="h-control w-32 shrink-0 rounded-full" />)}
+    <div data-skeleton="home-props" aria-hidden className="min-w-0">
+      {/* desktop has the product's loader, as the start page before it does; phones keep the page's shape */}
+      <div className="hidden justify-center py-section lg:flex"><BrandLoader /></div>
+      <div className="flex flex-col gap-stack lg:hidden">
+        <div className="flex gap-tight overflow-hidden">
+          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-control w-32 shrink-0 rounded-full" />)}
+        </div>
+        <RowsSkeleton rows={3} />
       </div>
-      <RowsSkeleton rows={3} />
     </div>
   );
 }

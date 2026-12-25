@@ -1,4 +1,5 @@
 import { DesignDocsShell, DesignHome } from "@/components/design-system/chrome";
+import { BrandLoader } from "@/components/app/brand-loader";
 import { Logo, type LogoVariant } from "@/components/app/logo";
 import { PausedFold } from "@/components/app/paused-fold";
 import { InPlayBadge, LineMove } from "@/components/app/live-spot";
@@ -667,6 +668,9 @@ export function DesignSystemPage() {
             <EmptyState title="Nothing saved yet" body="Tap the star on a prop, player or team." action={<Button variant="secondary" className="h-control rounded-full">Browse props</Button>} />
             <EmptyState compact title="No matches" body="Try another format or gender filter." />
           </div>
+        </PreviewFrame>
+        <PreviewFrame title="BrandLoader" description="The product's own loader. Home on desktop while it is being prepared: the start page, then the props list." source="components/app/brand-loader.tsx · mobile ui/brand-loader.tsx">
+          <BrandLoader />
         </PreviewFrame>
         <PreviewFrame title="Loading skeleton" description="Page-shaped placeholders — never a bare spinner on product lists." canvasClassName="items-stretch">
           <div className="w-full px-gutter"><DateStripSkeleton /><RowsSkeleton rows={3} /></div>
