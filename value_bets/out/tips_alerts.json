@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T09:24:13Z",
+ "generated_at_utc": "2026-12-25T09:35:24Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 21.5,
+   "hours_after_end": 21.7,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -239,6 +239,7 @@
   "tas-w-vs-vic-w-11th-one-day-womens-national-cricket-league-2026-27-match-updates-14I4": "2026-12-19T05:18:16Z",
   "tas-w-vs-vic-w-12th-one-day-womens-national-cricket-league-2026-27-match-updates-14I5": "2026-12-21T05:25:16Z",
   "thai-vs-uzb-3rd-t20i-uzbekistan-tour-of-thailand-2026-match-updates-15QB": "2026-12-25T05:47:42Z",
+  "thai-vs-uzb-4th-t20i-uzbekistan-tour-of-thailand-2026-match-updates-15QC": "2026-12-25T09:29:51Z",
   "uae-vs-ugn-24th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156M": "2026-12-18T07:18:39Z",
   "utk-vs-vid-44th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142M": "2026-12-19T09:17:56Z"
  }
