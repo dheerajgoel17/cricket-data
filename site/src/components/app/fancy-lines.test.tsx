@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import { FancyLines, OverviewRow } from "./fancy-lines";
@@ -198,5 +198,23 @@ describe("live markets share the one table", () => {
     expect(screen.getByText("Odd 1.83 · Even 1.83")).toBeInTheDocument();
     expect(screen.getAllByRole("row")).toHaveLength(3); // header + the two rows
     expect(screen.queryAllByText("–")).toHaveLength(0);
+  });
+});
+
+describe("FancyLines: what a row claims", () => {
+  const rows = [
+    { ...row, id: "pick", label: "Sixes", edge: 0.2 },
+    { ...row, id: "alt", label: "If bats first · Sixes", edge: 0.1, alt: true },
+    { ...row, id: "thin", label: "Fours", edge: null, played: 4 },
+  ];
+  it("folds rows with no side, and names why each has none once opened", () => {
+    render(<MemoryRouter><FancyLines rows={rows} density="compact" onOpen={() => {}} /></MemoryRouter>);
+    expect(screen.getByText("Sixes")).toBeInTheDocument();
+    expect(screen.queryByText("Fours")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "2 more lines" }));
+    expect(screen.getByText("Other line")).toBeInTheDocument();
+    expect(screen.getByText("Limited data")).toBeInTheDocument();
+    expect(screen.queryByText("No edge")).toBeNull();
+    expect(screen.getByRole("button", { name: "Show fewer" })).toBeInTheDocument();
   });
 });

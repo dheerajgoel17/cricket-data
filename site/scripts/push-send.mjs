@@ -1,4 +1,4 @@
-// Sends the app's push notifications (Firebase Cloud Messaging, HTTP v1). Run by .github/workflows/push.yml every ten minutes; docs/OPERATIONS.md "App notifications".
+// Sends the app's push notifications (Firebase Cloud Messaging, HTTP v1). Run by .github/workflows/push.yml every minute; docs/OPERATIONS.md "App notifications".
 // What to say is engine/push.js, from the book file in this checkout and the site's /api/live and fixtures.json; the devices and what each has been told are in Supabase.
 //   SUPABASE_URL, SUPABASE_SERVICE_KEY, SITE_URL, FCM_SERVICE_ACCOUNT (the service account's JSON), DATA_WRAP_KEY (if the site wraps its data)
 //   node scripts/push-send.mjs [--lines ../value_bets/out/book_lines.json] [--dry-run]
@@ -6,13 +6,15 @@
 import { createSign } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { unwrapJson } from "../api/load-data.js";
-import { alertsFor, comingLines, isQuiet, messagesFor } from "../packages/engine/push.js";
+import { alertsFor, comingLines, isQuiet, lateMarks, messagesFor } from "../packages/engine/push.js";
 
 export const MAX_PER_RUN = 3, MAX_PER_DAY = 40;
+/** The day cap for a phone that picked events on a match: two T20s of wickets alone pass the ordinary one. */
+export const MAX_PER_DAY_EVENTS = 300;
 /** A device that has not opened the app for this long is forgotten (the app registers again each week it is used). */
 export const STALE_DAYS = 120;
 const KEEP_SENT_DAYS = 30, PAGE = 1000, UA = "cricket-props-hub-push/0.1 (server)";
-const TTL_S = { match_start: 3600, line_moves: 6 * 3600, saved_lines: 6 * 3600, results: 24 * 3600 };
+const TTL_S = { match_start: 3600, line_moves: 6 * 3600, saved_lines: 6 * 3600, results: 24 * 3600, match_events: 15 * 60 };
 const b64 = (x) => Buffer.from(typeof x === "string" ? x : JSON.stringify(x)).toString("base64url");
 
 /** An OAuth access token for FCM from the service account's key (a signed JWT exchanged at the account's token address). */
@@ -59,7 +61,7 @@ export function database({ base, key, fetchImpl = fetch }) {
       }
     },
     /** How many facts the device has been told in the last day. */
-    async told(id, now) { return (await (await call(`push_sent?select=key&device=eq.${id}&sent_at=gte.${before(1, now)}&limit=${MAX_PER_DAY}`)).json()).length; },
+    async told(id, now, cap = MAX_PER_DAY) { return (await (await call(`push_sent?select=key&device=eq.${id}&key=not.like.mark*&sent_at=gte.${before(1, now)}&limit=${cap}`)).json()).length; },
     /** Marks the keys as told and returns the ones that were new, in one statement, so two runs cannot both send one. */
     async claim(id, keys) {
       const r = await call("push_sent?on_conflict=device,key&select=key", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=representation" }, body: JSON.stringify(keys.map((k) => ({ device: id, key: k }))) });
@@ -79,10 +81,20 @@ export async function run({ db, send, doc, live, fixtures, now = Date.now(), dry
     stats.devices++;
     // quiet hours hold everything back unclaimed: what is still true when they end is told then
     if (isQuiet(d.quiet_from, d.quiet_to, now)) { stats.quiet++; continue; }
-    const items = alertsFor(d, { coming, doc, live, fixtures, now });
+    let items = alertsFor(d, { coming, doc, live, fixtures, now });
+    const marks = dryRun ? [] : lateMarks(d, { live, fixtures });
+    if (marks.length) {
+      // a mark claimed for the first time: what is already true of that match and event is claimed too, and not sent
+      const first = await db.claim(d.id, marks.map((m) => m.key));
+      const was = marks.filter((m) => first.has(m.key));
+      const old = items.filter((i) => was.some((m) => m.group === i.group && m.kind === i.kind));
+      if (old.length) await db.claim(d.id, old.map((i) => i.key));
+      items = items.filter((i) => !old.includes(i));
+    }
     if (!items.length) continue;
     if (dryRun) { stats.messages += Math.min(MAX_PER_RUN, messagesFor(items).length); continue; }
-    let room = MAX_PER_DAY - (await db.told(d.id, now)), posted = 0;
+    const cap = d.watch?.events ? MAX_PER_DAY_EVENTS : MAX_PER_DAY;
+    let room = cap - (await db.told(d.id, now, cap)), posted = 0;
     // one group (category and match) at a time, so nothing is claimed that this run will not send
     for (const group of messagesFor(items)) {
       if (posted >= MAX_PER_RUN || room <= 0) break;

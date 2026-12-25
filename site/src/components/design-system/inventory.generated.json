@@ -322,6 +322,7 @@
       "mobile/src/ui/sheet.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/toast.tsx",
+      "mobile/src/ui/toggle.tsx",
       "mobile/src/ui/wheel.tsx"
     ]
   },
@@ -1317,8 +1318,11 @@
       "MatchBell"
     ],
     "dependencies": [
+      "mobile/src/ui/list.tsx",
       "mobile/src/ui/round-button.tsx",
-      "mobile/src/ui/toast.tsx"
+      "mobile/src/ui/sheet.tsx",
+      "mobile/src/ui/toast.tsx",
+      "mobile/src/ui/toggle.tsx"
     ]
   },
   {
@@ -1350,6 +1354,7 @@
       "mobile/src/ui/sheet.tsx",
       "mobile/src/ui/paused-fold.tsx",
       "mobile/src/ui/press.tsx",
+      "mobile/src/ui/collapsible.tsx",
       "mobile/src/ui/round-button.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/book-badge.tsx",
@@ -1970,6 +1975,15 @@
     ]
   },
   {
+    "path": "mobile/src/ui/toggle.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "Toggle"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "mobile/src/ui/toss.tsx",
     "platform": "native",
     "route": false,
@@ -2318,6 +2332,7 @@
     ],
     "dependencies": [
       "site/src/components/app/status-label.tsx",
+      "site/src/components/ui/button.tsx",
       "site/src/components/app/book-badge.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/live-spot.tsx",
@@ -3956,7 +3971,6 @@
     ],
     "dependencies": [
       "site/src/components/app/paused-fold.tsx",
-      "site/src/components/app/live-spot.tsx",
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/broadcaster-badge.tsx",

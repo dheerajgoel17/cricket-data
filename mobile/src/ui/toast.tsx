@@ -6,10 +6,11 @@
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { usePathname } from "expo-router";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { dropToast, dueToasts, nextExpiry, pushToast, type ToastInput, type ToastItem } from "@/lib/toast-queue";
-import { useScreenInsets } from "@/ui/insets";
+import { DOCK_PATHS, useAboveDock, useScreenInsets } from "@/ui/insets";
 import { Text } from "@/ui/text";
 import { color, duration, radius, space, spring, t } from "@/ui/tokens";
 import { easeOutCubic } from "@/ui/curves";
@@ -27,7 +28,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [list, setList] = useState<ToastItem[]>([]);
   const [leaving, setLeaving] = useState<number[]>([]);
   const seq = useRef(0);
-  const { bottom } = useScreenInsets();
+  // just over whatever is at the foot of the screen: the dock (and the live pill on it) where there is one, else only the system's own inset
+  const docked = DOCK_PATHS.has(usePathname());
+  const above = useAboveDock();
+  const bottom = useScreenInsets(docked).bottom + (docked ? above : 0);
 
   const add = useCallback((input: ToastInput) => {
     seq.current += 1;

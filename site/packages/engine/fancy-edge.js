@@ -3,7 +3,7 @@
 import { fancyByLine, fancyFor, fancyHeadline, fixtureBooks, lineProb, overProb, sameFixture } from "./lines.js";
 import { liveRows, parseLiveOu, liveMarketSide } from "./inplay-lines.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsRunsReport, isBf, marketReport, oversLabel, oversN, selectMatches, teamFowReport, teamOversReport, teamTotalReport, venueIndices } from "./markets.js";
-import { shrunkProb, sideEdge } from "./stats.js";
+import { MIN_EDGE_GAMES, shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS, isMultiDay } from "./util.js";
 import { teamKey } from "./live.js";
 
@@ -53,6 +53,45 @@ const pickSide = (eo, eu, so, su) => {
   const rate = (s, sd) => (s && s.over + s.under ? s[sd] / (s.over + s.under) : 0);
   return rate(su, "under") > rate(so, "over") ? "under" : "over";
 };
+
+/**
+ * What a row may claim: "value" (a side with a positive edge), "alt" (positive, but another line of the same market leads: `onePick`), "none" (scored, no
+ * positive edge), "thin" (under `MIN_EDGE_GAMES` played matches held, so no edge was worked out: our data, not the side's history) or "unrated"
+ * (enough matches, but no market price to set them against).
+ */
+export function fancyVerdict(r) {
+  if (r.edge != null) return r.edge > 0 ? (r.alt ? "alt" : "value") : "none";
+  return r.played >= MIN_EDGE_GAMES ? "unrated" : "thin";
+}
+/** The words a row shows in place of a side, by verdict. */
+export const VERDICT_LABEL = { alt: "Other line", none: "No edge", thin: "Limited data", unrated: "Not rated" };
+
+/**
+ * One side per market: a plain line and its "If bats first" twin are separate bets whose sides can point opposite ways, so only the better positive
+ * edge of the pair leads and the other is marked `alt`. A market is one side (or the match), one innings, pre-match or in play. Returns new rows.
+ */
+export function onePick(rows) {
+  const market = (r) => `${r.scope}|${r.inn || 0}|${r.live ? 1 : 0}|${String(r.key).replace(/_bf$/, "")}`;
+  const lead = new Map();
+  for (const r of rows) if (r.key && !r.pick && r.edge > 0 && !(lead.get(market(r))?.edge >= r.edge)) lead.set(market(r), r);
+  return rows.map((r) => {
+    const alt = !!r.key && !r.pick && r.edge > 0 && lead.get(market(r)) !== r;
+    return alt === !!r.alt ? r : { ...r, alt };
+  });
+}
+
+/** Row order: picks by edge, then the rest by edge (an `alt` ranks as no edge), unscored last. */
+export const byPick = (x, y) => (y.alt ? 0 : y.edge ?? -9) - (x.alt ? 0 : x.edge ?? -9);
+
+/**
+ * A list split into the rows shown and the ones folded behind "N more lines": pre-match scored rows with no side to show. In-play, toss, result and void rows
+ * are never folded (in-play rows must stay above pre-match ones), and a list with nothing else to show is left whole.
+ */
+export function foldFancy(rows) {
+  const folds = (r) => !r.live && !r.pick && !r.bare && !r.outcome && r.kind !== "toss" && r.standing?.state !== "void" && fancyVerdict(r) !== "value";
+  const shown = rows.filter((r) => !folds(r));
+  return shown.length ? { shown, folded: rows.filter(folds) } : { shown: rows, folded: [] };
+}
 
 /**
  * The no-vig over chance of a split headline: over and under quoted on different lines (`fancyHeadline`), so there is no same-line pair to
@@ -183,7 +222,7 @@ export const scoreLiveRow = (args) => scoreLiveOuRow(args) ?? scoreLiveParityRow
 export function overviewRows({ store, doc, fxInfo, ms, scope, teamName, keys, ground, inn = 0, live = null, batFirstOf }) {
   if (!ms.length || !doc) return [];
   const rows = keys.filter((k) => k !== "top_batter").flatMap((k) => marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, ground, inn, live, batFirstOf }) ?? []);
-  return rows.sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9));
+  return onePick(rows).sort(byPick);
 }
 
 /** Whole-match markets plus each side's team totals, including a Test's own 1st/2nd innings lines, best edge first. `teams` is [[name, team index]] of the two sides. */
@@ -194,7 +233,7 @@ export function fancyOverview({ store, doc, fxInfo, ms, teams, ground, batFirstO
     ...overviewRows({ store, doc, fxInfo, ms, scope: -1, teamName: null, keys: MATCH_KEYS.map(([k]) => k), ground, live }),
     ...teams.filter(([, i]) => i >= 0).flatMap(([name, i]) => FANCY_INNS.flatMap((inn) => overviewRows({ store, doc, fxInfo, ms, scope: i, teamName: name, keys: teamFancyKeys(doc, fxInfo).map(([k]) => k), ground, inn, live, batFirstOf }))),
   ]);
-  return rows.sort((x, y) => (y.edge ?? -9) - (x.edge ?? -9));
+  return rows.sort(byPick);
 }
 
 /** The id a Match Fancy link carries for a market: "key", or "key:1" / "key:2" for a team's own 1st / 2nd innings. `parseFm` reads it back. */
@@ -363,7 +402,7 @@ export function fancyEdgeAlerts({ store, doc, fixtures, now = Date.now() }) {
     if (!(start > now) || !(f.a_ix >= 0) || !(f.b_ix >= 0) || f.noProps || !fixtureBooks(doc, f).fancy) continue;
     const fxInfo = { a: f.a, b: f.b, fmt: f.fmt, startMs: start }, id = f.id || `${f.start}|${f.a}|${f.b}`;
     const rows = fancyOverview({ store, doc, fxInfo, ...fancyInputs(store, f) })
-      .filter((r) => r.edge != null && r.edge >= ALERT.MIN_EDGE && r.edge <= ALERT.MAX_EDGE && r.played >= ALERT.MIN_GAMES);
+      .filter((r) => !r.alt && r.edge != null && r.edge >= ALERT.MIN_EDGE && r.edge <= ALERT.MAX_EDGE && r.played >= ALERT.MIN_GAMES);
     for (const r of rows.slice(0, ALERT.PER_MATCH)) {
       const over = r.side === "over";
       out.push({ alert_id: [id, r.key, r.team || "", r.inn, r.side].join("|"), fixture_id: f.id || null, match: `${f.a} vs ${f.b}`, format: f.fmt, series: f.series || "", start_utc: new Date(start).toISOString().replace(/\.\d+Z$/, "Z"), start_ist: istLabel(start),

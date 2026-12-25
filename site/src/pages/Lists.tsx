@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/app/empty-state";
 import { HotProps } from "@/components/app/hot-props";
 import { LiveScore, MatchChip, NO_SCORE, startsIn } from "@/components/app/fixture-card";
+import { foldFancy } from "@cricket/engine/fancy-edge.js";
 import { FancyLines, fancyFm } from "@/components/app/match-fancy";
 import { SponsorBanner, SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
 import { DateStrip } from "@/components/app/date-strip";
@@ -139,6 +140,7 @@ export function FancyPage() {
 function FancyCard({ f, ms, rows, i }: { f: any; ms: number[]; rows: any[]; i: number }) {
   const nav = useNavigate();
   const { match } = useLiveMatch(f);
+  const top = foldFancy(rows).shown.slice(0, SHOWN_ROWS); // picks only, unless the match has none
   const blurb = liveBlurb(match);
   const sessionSummary = blurb || match?.session || "";
   const stumps = sessionLabel(sessionSummary) === "Stumps";
@@ -191,7 +193,7 @@ function FancyCard({ f, ms, rows, i }: { f: any; ms: number[]; rows: any[]; i: n
         {rows.length ? (
           <div className="border-t border-hairline [&_button]:px-inset">
             <FancyLines
-              rows={rows.slice(0, SHOWN_ROWS)}
+              rows={top}
               density="compact"
               bleed={false}
               inset={false}
@@ -209,7 +211,7 @@ function FancyCard({ f, ms, rows, i }: { f: any; ms: number[]; rows: any[]; i: n
             <span className="truncate text-footnote font-label">{status}</span>
             <span className="truncate text-caption text-muted-foreground">{seriesName(f)}{ms.length ? ` · last ${ms.length}` : ""}</span>
           </div>
-          <span className="inline-flex shrink-0 items-center text-footnote font-label text-primary">{rows.length > SHOWN_ROWS ? `All ${rows.length} markets` : "Fancy"}<ChevronRightIcon className="size-4" aria-hidden /></span>
+          <span className="inline-flex shrink-0 items-center text-footnote font-label text-primary">{rows.length > top.length ? `All ${rows.length} markets` : "Fancy"}<ChevronRightIcon className="size-4" aria-hidden /></span>
         </Link>
       </div>
     </motion.div>
