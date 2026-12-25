@@ -608,6 +608,8 @@ def _evaluate() -> int:
                 ok = (got == sorted(tuple(x) for x in case["plays"])) if case.get("parser_misses") else ok and got == sorted(tuple(x) for x in case["plays"])  # a post the parser misses: the models' plays are the test
                 if got != sorted(tuple(x) for x in case["plays"]):
                     print(f"     plays: want {case['plays']} got {got}")
+                    for m in (a, b):  # each reader's own words: a disagreement in spelling looks the same as no play at all
+                        print(f"       reader plays: {json.dumps((m or {}).get('plays'), ensure_ascii=False)}")
             wrong += not ok
             print(f"{'OK  ' if ok else 'FAIL'} {case['id']:<4} want={case['want']:<12} rules={rules:<12} models={[m and (m['intent'] + (':' + m['closes'] if m['closes'] else '')) for m in (a, b)]} entries={[e['id'] for e in _STATE['entries'].get(scenario['name'], [])]} -> {state} ({why}){' ' + '; '.join(_STATE.get('errors_by', {}).values()) if state == 'unverified' else ''}")
             _STATE["history"].setdefault(scenario["name"], []).append(case["text"])
