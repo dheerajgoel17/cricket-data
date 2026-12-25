@@ -182,6 +182,8 @@ def play_pick(play: dict, text: str) -> dict | None:
         stat = str(play.get("stat") or "").strip().lower()
         if _PERFORMANCE_WORDS.search(quote if quote and quote in text else text):
             stat = "points"  # "Holder player performance 30 yes" is the performance-points line (a run 1, a wicket 20, a catch 10, a stumping 25), never his runs
+        if base.get("match_a") and base.get("match_b"):
+            pick["match_a"], pick["match_b"] = tips_parse.clean_sides(base["match_a"], base["match_b"], subject)
         return {**pick, "kind": "prop", "player_name": subject, "stat": stat} if stat in PLAY_STATS else None
     if market == "fall_of_wicket":
         return {**pick, "kind": "fancy", "team": subject, "market": f"fow_{number}"} if number.isdigit() and 1 <= int(number) <= 10 and _in_text(number, text) else None

@@ -35,3 +35,8 @@ def test_word_lists_are_the_sites():
 
     assert js_words("BOSS_SIDE_WORDS") == tips_parse._BOSS_SIDE_WORDS
     assert js_words("BOSS_MARKET_WORDS") == tips_parse._BOSS_MARKET_WORDS
+
+
+def test_an_under_posted_without_a_price_is_a_no_at_even_money():
+    pick = tips_parse.parse_tip_text(tips_parse.tip_market_text("India under 215 backed with 5 points", "the_boss"))
+    assert (pick["team"], pick["side"], pick["line"], pick["odds"], pick["units"]) == ("India", "under", 214.5, 2.0, 5)

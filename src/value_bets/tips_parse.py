@@ -485,6 +485,16 @@ def valid_only_if_bats_first(text: str) -> bool:
     return bool(re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", text or "", re.I))
 
 
+def clean_sides(a: str, b: str, player: str = "") -> tuple[str, str]:
+    """A bet card read from a picture runs its heading into the fixture ("PREMATCH IND vs SL Nissanka"): drop the heading word, and the pick's own player from the second side."""
+    a = re.sub(r"^pre[ -]?match\s+", "", a or "", flags=re.I)
+    last = (player or "").split()[-1:]
+    if last and b:
+        names = "|".join(re.escape(n) for n in (player.strip(), last[0]))
+        b = re.sub(rf"(?<=\S)\s+(?:{names})$", "", b, flags=re.I)
+    return a, b or ""
+
+
 def match_sides(text: str) -> dict[str, str]:
     """The fixture a post names ("Australia vs England", "NZ🆚IND", "AUSvENG") as match_a / match_b; empty when it names none. The same reading ``parse_tip_text`` uses."""
     raw = re.sub(r"\s+", " ", (text or "").strip())
@@ -498,6 +508,8 @@ def match_sides(text: str) -> dict[str, str]:
         bits = {"match_a": a, "match_b": b}
     if compact := _COMPACT_VS.search(text or ""):
         bits = {"match_a": compact[1], "match_b": compact[2]}
+    if bits:
+        bits["match_a"] = clean_sides(bits["match_a"], "")[0]
     return bits
 
 
@@ -525,8 +537,8 @@ _BOUNDARY_FREE = re.compile(
 _TRADECRIC_BOUNDARY_FREE = re.compile(r"\btotal\s+boundaries\s+overs?\s+(not|no)\s+\d+(?:\.\d+)?\b", re.I)
 
 
-# A tipster with the terse_runline setting (config/tipsters.json) posts whole-number team run lines as "{team} over N [backed with …]".
-# Verified for those tipsters only: rewrite to lambi / Yes so exchange rate 100 (odds 2.0)
+# A tipster with the terse_runline setting (config/tipsters.json) posts whole-number team run lines as "{team} over|under N [backed with …]" (Yes / No).
+# Verified for those tipsters only: rewrite to lambi / Yes or No so exchange rate 100 (odds 2.0)
 # and the half-point line apply. Decimal totals and other tipsters stay untouched.
 # Only when the words name a side: a market ("Total runs over 160", "First innings over 165") or a player ("Kohli over 100")
 # is left as posted. The word lists are the same in site/packages/engine/tips-parse.js (tests/value_bets/test_tips_boss_runline.py).
@@ -571,7 +583,7 @@ def _boss_side(words: str) -> bool:
 
 
 _BOSS_TERSE_RUNLINE = re.compile(
-    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+over[ \t]+(?P<line>[1-9]\d{2})"
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+(?P<side>over|under)[ \t]+(?P<line>[1-9]\d{2})"
     r"(?P<stake>[ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?"
     r"(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)", re.I | re.M,
 )
@@ -582,7 +594,7 @@ def tip_market_text(text: str, tipster_key: str) -> str:
     if tipster_settings.setting(tipster_key, "boundary_rewrite"):
         return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
     if tipster_settings.setting(tipster_key, "terse_runline"):
-        return _BOSS_TERSE_RUNLINE.sub(lambda m: f"{m['team']} lambi {m['line']} Yes{m['stake'] or ''}" if _boss_side(m["team"]) else m[0], text)
+        return _BOSS_TERSE_RUNLINE.sub(lambda m: f"{m['team']} lambi {m['line']} {'Yes' if m['side'].lower() == 'over' else 'No'}{m['stake'] or ''}" if _boss_side(m["team"]) else m[0], text)
     return text
 
 

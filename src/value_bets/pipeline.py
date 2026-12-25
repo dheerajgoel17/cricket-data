@@ -78,7 +78,7 @@ def scope_multiday_rows(rows):
     published as an innings line and never priced against the match-total history. Runs after the format is known. Returns how many rows it tagged."""
     n = 0
     for r in rows:
-        if r.get("fmt") != "MULTI" or r.get("source") in MATCH_TOTAL_SOURCES or r.get("inn"):
+        if r.get("fmt") != "MULTI" or r.get("source") in MATCH_TOTAL_SOURCES or r.get("inn") or r.get("whole"):
             continue
         mt = r.get("market_type")
         if mt in INNINGS_SCOPED_MKTS:

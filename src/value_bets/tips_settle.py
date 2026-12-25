@@ -30,6 +30,7 @@ from . import archive, ledger, tips_auction, tips_glossary, tipster_settings
 from .tips_parse import (
     announced_bundle,
     classify_tip_intent,
+    clean_sides,
     is_personal_slip,
     is_slip,
     loss_removal,
@@ -617,9 +618,12 @@ def _one_letter_off(a: str, b: str) -> bool:
     return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
 
 
-def _summed_innings(tip: dict, fmt: str, value: Any) -> bool:
+def _summed_innings(tip: dict, fmt: str, value: Any, arc: dict | None = None, pid: str = "") -> bool:
     """A multi-day match stores a player's two innings added together. With no innings named, a total below the line settles (neither innings can be higher);
-    one at or over it says nothing about either."""
+    one at or over it says nothing about either. A book's own whole-match line on this player at the tip's number says the tip is on that total."""
+    if any(x.get("whole") and x.get("pid") == pid and x.get("stat") == (tip.get("stat") or "runs") and x.get("line") == tip.get("line")
+           for x in (arc or {}).get("lines") or []):
+        return False
     return (fmt in ("Test", "FC", "MDM") and not int(tip.get("inn") or 0) and (tip.get("stat") or "") != "points"
             and value is not None and value >= float(tip.get("line") or 0))
 
@@ -1188,6 +1192,10 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
     if not is_structured_tip(tip):
         return None
     pid, player = tip.get("player_id"), tip.get("player_name") or ""
+    if tip.get("kind") == "prop" and tip.get("match_a") and tip.get("match_b"):
+        a, b = clean_sides(tip["match_a"], tip["match_b"], player)
+        if (a, b) != (tip["match_a"], tip["match_b"]):
+            tip = {**tip, "match_a": a, "match_b": b, "match_key": f"{a} vs {b}"}
     team, stat, inn, overs, bat_first = _pick(tip) if tip["kind"] == "fancy" or not pid else ("", "", 0, 0, False)
     if tip.get("kind") == "prop" and not player and not pid:
         parsed = parse_tip_text(tip.get("text") or "") or {}
@@ -1347,7 +1355,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     if not _prop_stands(tip, match, p, stat, value, scorecard, arc):
                         value, voided = None, True
                     resolved.update(player_id=p.get("player_id") or None, player_name=p["player"], stat=stat)
-            if _summed_innings(tip, str(match.get("match_type") or ""), value):
+            if _summed_innings(tip, str(match.get("match_type") or ""), value, arc, resolved.get("player_id") or ""):
                 value = None
             hits = candidates
         elif not candidates:
@@ -1370,7 +1378,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     archives.append((item, player_id, result))
             if len(archives) == 1:
                 arc, player_id, value = archives[0]
-                value = None if _summed_innings(tip, arc.get("fmt") or "", value) else value
+                value = None if _summed_innings(tip, arc.get("fmt") or "", value, arc, player_id) else value
                 a, b = archive._sides(arc)
                 resolved.update(match_key=arc["match"], match_a=a, match_b=b, player_id=player_id)
     if value is None and not voided:
