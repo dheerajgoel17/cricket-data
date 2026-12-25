@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-vs-england-test-preview-2026-12-26"
 title: "South Africa vs England: Boxing Day Test at Centurion"
-excerpt: "England lead 1-0 after a 218-run win in Johannesburg, but South Africa have a strong record at SuperSport Park and expect a seam-friendly pitch."
+excerpt: "England lead 1-0 and can seal the series at SuperSport Park, where South Africa have a dominant record and a green pitch awaits."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,51 +10,47 @@ coverText: ["South Africa","England","Test"]
 coverAlt: "South Africa v England Test match preview"
 featured: false
 tags: ["match preview","South Africa","England","England tour of South Africa 2026-27"]
-keyPoints: ["South Africa's Lungi Ngidi and Lhuan-dre Pretorius are ruled out","England's Asa Tribe is a doubt after missing training through illness"]
+keyPoints: ["Bavuma expects a seam-friendly 'green mamba' with rain around","South Africa lose Pretorius and Ngidi; England's Tribe out after eye surgery"]
 previewFixture: "2026-12-26-south-africa-v-england"
-previewInputs: "a6z5k5"
-previewUpdated: "2026-12-25T17:50Z"
+previewInputs: "1903f8x"
+previewUpdated: "2026-12-25T19:20Z"
 ---
 
 ## Match overview
 
-England take a 1-0 lead into the second Test of the three-match series at SuperSport Park, Centurion, starting on Boxing Day. Joe Root's side won the opener at Johannesburg by 218 runs, with Root making 148 not out and Ollie Robinson taking five wickets in the match.
+South Africa, the top-ranked Test side, need a result to keep the three-match series alive before the final game at Cape Town.
 
-South Africa, the top-ranked Test side, need a result to keep the series alive before the final game at Cape Town. Captain Temba Bavuma has spoken of his team's backs being against the wall and of the need to start better than they did in Johannesburg.
-
-*From: Sky Sports, The Independent.*
+Sky Sports reports that South Africa will lose top spot in the rankings if they lose at Centurion and Australia beat New Zealand in Melbourne.
 
 ## Venue, pitch and conditions
 
-Sky Sports reports that Bavuma expects another "green mamba" at Centurion, with something for the seamers and runs available for batters who get in. Bavuma also said rain or drizzle on day one would not surprise him.
+South Africa captain Temba Bavuma told reporters he expects another 'green mamba' at Centurion, saying there should be help for the seamers and runs for batters who get in, with rain or drizzle possible on day one.
 
-England's only win at the venue came in January 2000.
+The figures show 21 matches at the venue, an average first-innings score of 307 and a 50 per cent win rate for teams batting first. Sky Sports adds that England's only win at SuperSport Park came in January 2000.
 
 *From: Sky Sports, The Independent.*
 
 ## Form and head-to-head
 
-South Africa have won four of their last five Tests, beating Australia twice and Bangladesh twice before losing to England at Johannesburg. England have also won four of their last five, recovering from a defeat to New Zealand in June with wins over Pakistan and South Africa.
+South Africa have won four of their last five Tests, with the defeat to England in Johannesburg their only loss in that run. England have also won four of five, their lone defeat coming against New Zealand in June.
 
-In the last eight meetings between the sides in this format, England have won six and South Africa two.
-
-*From: Sky Sports.*
+In the last eight meetings in this format, England hold a 6-2 advantage over South Africa.
 
 ## Expected XIs
 
-For England, Sky Sports reports that Asa Tribe is a doubt after missing training through illness, and that Jamie Smith could return, possibly at No 3 with Jordan Cox keeping wicket. The Guardian notes that Cox trained with the gloves while Smith fielded at slip.
+Sky Sports reports that England's Asa Tribe is out of the rest of the tour after eye surgery, and that Jamie Smith could return at No 3 with Jordan Cox keeping wicket. Ollie Pope has been retained in the squad as batting cover.
 
-*From: Sky Sports, The Independent, The Guardian.*
+*From: Sky Sports, The Independent, 巴士的報.*
 
 ## What the previews predict
 
-Dale Steyn told Sky Sports he still expects South Africa to win the series 2-1, citing their history of recovering from poor starts.
+Dale Steyn told Sky Sports he still expects South Africa to win the series 2-1, arguing they have a habit of recovering from poor starts. Sky Sports' coverage notes England will be looking to seal the series at Centurion.
 
 *From: Sky Sports.*
 
 ## Key players
 
-Sky Sports highlights Jofra Archer's adjusted role as first-change bowler and Sonny Baker's four wickets at Johannesburg, while Steyn praised Baker and called Root one of his favourite players to watch.
+Steyn praised Root and England quick Sonny Baker, while Sky Sports notes Marques Ackerman's century at the Wanderers.
 
 *From: Sky Sports.*
 
@@ -67,5 +63,6 @@ This preview is our own summary of what these outlets published; team form, head
 - [South Africa warn of 'green mamba' pitch for second England Test as home side suffer Lungi Ngidi blow](https://www.skysports.com/cricket/news/13627207/south-africa-warn-of-green-mamba-pitch-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow) (Sky Sports)
 - [South Africa ponder big change for second Test against England after thrashing](https://www.independent.co.uk/sport/cricket/south-africa-england-team-news-temba-bavuma-pretorius-b3108117.html) (The Independent)
 - [Ollie Robinson nearly quit cricket after being frozen out from England but admits becoming top-ranked bowler is 'surreal'](https://www.skysports.com/cricket/news/13627075/ollie-robinson-nearly-quit-cricket-after-being-frozen-out-from-england-but-admits-becoming-top-ranked-bowler-is-surreal) (Sky Sports)
-- [Asa Tribe in isolation after missing training as illness fears hit England before Test](https://www.theguardian.com/sport/2026/dec/24/asa-tribe-isolation-miss-training-illness-fears-england-south-africa-second-test-cricket) (The Guardian)
+- [Ollie Pope retained in England Test squad for remainder of South Africa series](https://www.skysports.com/cricket/news/13626971/ollie-pope-retained-in-england-test-squad-for-remainder-of-south-africa-series) (Sky Sports)
+- [Tribe to miss rest of England’s cricket tour of South Africa after eye surgery](https://www.bastillepost.com/global/article/6486540-tribe-to-miss-rest-of-englands-cricket-tour-of-south-africa-after-eye-surgery) (巴士的報)
 - [South Africa vs England cricket: Asa Tribe a doubt for second Test at Centurion from Boxing Day due to illness](https://www.skysports.com/cricket/news/13627272/south-africa-vs-england-cricket-asa-tribe-a-doubt-for-second-test-at-centurion-from-boxing-day-due-to-illness) (Sky Sports)
