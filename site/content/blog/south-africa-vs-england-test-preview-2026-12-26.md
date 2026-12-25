@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-vs-england-test-preview-2026-12-26"
 title: "South Africa vs England: Boxing Day Test at Centurion"
-excerpt: "England lead the three-Test series 1-0 after a 218-run win in Johannesburg; South Africa seek a response at a venue where they have won 25 of 31 Tests."
+excerpt: "England lead 1-0 after a 218-run win in Johannesburg, but South Africa are expected to hit back on a green Centurion pitch."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,41 +10,39 @@ coverText: ["South Africa","England","Test"]
 coverAlt: "South Africa v England Test match preview"
 featured: false
 tags: ["match preview","South Africa","England","England tour of South Africa 2026-27"]
-keyPoints: ["Lungi Ngidi is out of the series; Lhuan-dré Pretorius also injured","Dale Steyn expects South Africa to win the series 2-1"]
+keyPoints: ["Lungi Ngidi is out of the series with a viral infection","Joe Root and Ollie Robinson top the ICC rankings"]
 previewFixture: "2026-12-26-south-africa-v-england"
-previewInputs: "1q39ig"
-previewUpdated: "2026-12-25T07:20Z"
+previewInputs: "z8uhyu"
+previewUpdated: "2026-12-25T08:20Z"
 ---
 
 ## Match overview
 
-The hosts have injury problems: Lungi Ngidi has been ruled out of the rest of the series after a viral infection, and Lhuan-dré Pretorius is out with a fractured right thumb. England have retained Ollie Pope in the squad as batting cover.
+South Africa, the top-ranked Test side, need a response to keep the three-match series alive.
 
 ## Venue, pitch and conditions
 
-South Africa captain Temba Bavuma expects another "green mamba" at Centurion, telling reporters the pitch should offer something for the seamers and runs for batters once they get in. He said rain or drizzle on day one would not surprise him, and Sky Sports and The Independent both report that rain is forecast as temperatures drop.
-
-The figures show 21 Tests at the venue, an average first-innings score of 307 and a 50 per cent win rate for teams batting first.
+South Africa captain Temba Bavuma expects another "green mamba" at Centurion, telling reporters the pitch should offer something for the seamers and reward batters once they get in, with rain or drizzle possible on day one.
 
 *From: Sky Sports, The Independent.*
 
 ## Form and head-to-head
 
-South Africa have won four of their last five Tests, with the only defeat coming against England in Johannesburg. England have also won four of their last five, losing to New Zealand in June before beating Pakistan three times and then South Africa.
+South Africa have won four of their last five Tests, the exception being the defeat to England in Johannesburg; England have also won four of their last five, having lost to New Zealand in June.
 
-In the last eight meetings in this format, England have won six and South Africa two.
+In the last eight meetings in this format, England have six wins to South Africa's two.
 
 ## Expected XIs
 
-Sky Sports says Ngidi is out of the series.
+Ngidi has been ruled out of the series.
 
-For England, The Guardian reports that Asa Tribe missed training on Christmas Eve and was placed in isolation, with Jordan Cox training with the gloves while Jamie Smith stood at first slip. Joe Root said England would wait until the toss before deciding their side.
+England have retained Ollie Pope in the squad for the remaining Tests, according to Sky Sports, after he was drafted in as cover for the ill Jamie Smith in Johannesburg.
 
-*From: Sky Sports, The Independent, The Guardian.*
+*From: Sky Sports, The Independent.*
 
 ## What the previews predict
 
-Dale Steyn told Sky Sports he still expects South Africa to win the series 2-1, saying they have a history of starting poorly and coming back.
+Former South Africa fast bowler Dale Steyn told Sky Sports he still expects the Proteas to win the series 2-1, arguing they have a history of recovering from poor starts.
 
 *From: Sky Sports, Radio Times.*
 
@@ -52,9 +50,9 @@ Dale Steyn told Sky Sports he still expects South Africa to win the series 2-1, 
 
 ## Key players
 
-Steyn also praised England quick Sonny Baker for his four wickets in the match.
+Sky Sports and the BBC report that Ollie Robinson is now the top-ranked Test bowler after taking 33 wickets in five Tests since his recall, and that Joe Root has returned to number one in the batting rankings after his 148 not out. Steyn also praised England quick Sonny Baker for his four wickets in Johannesburg.
 
-*From: Sky Sports, The Independent.*
+*From: Sky Sports, BBC.*
 
 ## Sources and credits
 
@@ -66,4 +64,4 @@ This preview is our own summary of what these outlets published; team form, head
 - [South Africa ponder big change for second Test against England after thrashing](https://www.independent.co.uk/sport/cricket/south-africa-england-team-news-temba-bavuma-pretorius-b3108117.html) (The Independent)
 - [Ollie Robinson nearly quit cricket after being frozen out from England but admits becoming top-ranked bowler is 'surreal'](https://www.skysports.com/cricket/news/13627075/ollie-robinson-nearly-quit-cricket-after-being-frozen-out-from-england-but-admits-becoming-top-ranked-bowler-is-surreal) (Sky Sports)
 - [South Africa v England cricket on UK TV 2026/27: Boxing Day Test schedule, channel &amp; live stream](https://www.radiotimes.com/tv/sport/cricket/south-africa-england-test-2026-tv/) (Radio Times)
-- [Asa Tribe in isolation after missing training as illness fears hit England before Test](https://www.theguardian.com/sport/2026/dec/24/asa-tribe-isolation-miss-training-illness-fears-england-south-africa-second-test-cricket) (The Guardian)
+- [South Africa v England: Ollie Robinson and Joe Root top ICC rankings](https://www.bbc.com/sport/cricket/articles/ck3rrl0jv0e3o) (BBC)
