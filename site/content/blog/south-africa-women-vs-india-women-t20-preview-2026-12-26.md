@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-women-vs-india-women-t20-preview-2026-12-26"
-title: "South Africa Women vs India Women, 1st T20I preview"
-excerpt: "Both sides arrive on five-match winning runs as the T20I leg opens at Willowmoore Park, Benoni, with the hosts holding the recent head-to-head edge."
+title: "South Africa Women vs India Women: 1st T20I preview"
+excerpt: "Both sides arrive on five-match winning runs as the T20I leg opens at Willowmoore Park, with the sources split on who takes the first game."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,45 +10,63 @@ coverText: ["South Africa Women","India Women","T20I"]
 coverAlt: "South Africa Women v India Women T20I match preview"
 featured: false
 tags: ["match preview","South Africa Women","India Women","India Women tour of South Africa 2026"]
-keyPoints: ["South Africa Women and India Women have each won their last 5 matches","South Africa Women lead the last 8 meetings in this format 5-2, with 1 other","Willowmoore Park has hosted 39 matches, averaging 153 for the first innings"]
+keyPoints: ["South Africa Women have won their last 5 T20Is; India Women have also won their last 5","South Africa Women lead the last 8 meetings in this format 5-2, with 1 undecided","Willowmoore Park has hosted 39 matches, with an average first innings of 153","CricTracker expects the toss winner to bat first at Benoni"]
 previewFixture: "2026-12-26-south-africa-women-v-india-women"
-previewInputs: "29ef9x"
-previewUpdated: "2026-12-25T21:20Z"
+previewInputs: "16omd6u"
+previewUpdated: "2026-12-25T23:20Z"
 ---
 
 ## Match overview
 
-The T20I leg of India Women's tour of South Africa begins at Willowmoore Park, Benoni, with the three-match series opening on Saturday. CricTracker notes that the Tests and ODIs are done and that India Women, led by Smriti Mandhana, want an early lead before the Champions Trophy at home, while the hosts are chasing a response after less convincing earlier legs.
+The T20I leg of India Women's tour of South Africa opens at Willowmoore Park, Benoni, with the three-match series following the Tests and ODIs. CricTracker notes that South Africa Women were not convincing in the earlier legs and will want to make a statement, while India Women, led by Smriti Mandhana, are keen to carry over their 50-over form and take an early lead.
 
-*From: CricTracker.*
+Cricket World frames India Women as the side expected to do well and start as favourites for the series, while still crediting South Africa Women with the firepower to spring a surprise in the short format.
+
+*From: CricTracker, Cricket World.*
 
 ## Venue, pitch and conditions
 
-CricTracker's preview describes the Willowmoore Park surface as one that supports scoring early, then becomes hard to score on in the second innings; it says only once has a team chased successfully in the last seven WT20Is at the ground. The figures record 39 matches at the venue, an average first-innings score of 153 and a 50 per cent bat-first win rate across 36 decided games.
+CricTracker's preview describes the Benoni surface as one that rewards early scoring and can become hard to bat on second, noting that only once has a chasing side crossed the line in the last seven WT20Is at the ground.
 
-*From: CricTracker.*
+Cricket World lists an average first innings total of 158 and an average second innings total of 137 in women's T20Is at Willowmoore Park.
+
+*From: CricTracker, Cricket World.*
 
 ## Form and head-to-head
 
-South Africa Women have won all 5 of their last 5 matches, a run of victories over Zimbabwe in September. India Women are also on 5 wins from 5, beating Bangladesh and Sri Lanka before three wins over Zimbabwe. In the last 8 meetings in this format, South Africa Women have 5 wins to India Women's 2, with 1 other result.
+Both teams show identical recent T20I records: South Africa Women have won their last 5, all against Zimbabwe, and India Women have won their last 5, including wins over Bangladesh, Sri Lanka and Zimbabwe.
+
+In the last 8 meetings between the sides in this format, South Africa Women hold 5 wins to India Women's 2, with 1 other result.
+
+*From: CricTracker, Cricket World.*
 
 ## Expected XIs
 
-These are the source's listed line-ups rather than confirmed teams.
+Cricket World's squad lists also include Tazmin Brits, Yasmeen Khan and Nonkululeko Mlaba for South Africa Women, and Anushka Sharma and Amanjot Kaur for India Women.
 
-*From: CricTracker.*
+*From: CricTracker, Cricket World.*
+
+## Toss view
+
+Cricket World's prediction panel expects South Africa Women to win the toss.
+
+*From: CricTracker, Cricket World.*
 
 ## What the previews predict
 
-CricTracker frames India Women as the side looking to carry over their 50-over form and take an early series lead, while noting the hosts will be keen to hit back; it does not name a winner outright. Cricket World's headline advertises match predictions for the fixture, but no reasoning is available in the text provided.
+The sources disagree on the result: CricTracker's preview suggests Smriti Mandhana could be the difference for India Women, whereas Cricket World's prediction panel expects South Africa Women to win, with Marizanne Kapp named as its player of the match.
+
+Cricket World also projects South Africa Women at 165+ and India Women at 160+ when batting first.
 
 *From: CricTracker, Cricket World.*
 
 ## Key players
 
-CricTracker singles out Smriti Mandhana, saying her form since becoming full-time captain could be the difference if she clicks on Saturday. It also picks Marizanne Kapp as the likely bowling threat for South Africa Women, pointing to conditions that suit her and her ability to strike early in the powerplay.
+CricTracker singles out Smriti Mandhana for her form since taking the captaincy, and Marizanne Kapp as the likely strike bowler for South Africa Women given the conditions.
 
-*From: CricTracker.*
+Cricket World names Tazmin Brits and Marizanne Kapp as players to watch for South Africa Women, and Shafali Verma and Sree Charani for India Women, with Harmanpreet Kaur and Annerie Dercksen flagged for sixes.
+
+*From: CricTracker, Cricket World.*
 
 ## Sources and credits
 
