@@ -163,6 +163,14 @@ def play_pick(play: dict, text: str) -> dict | None:
     spoken = word
     if word in ("under", "over") and not _in_text(word, text) and _in_text(word + "s", text):
         spoken = word + "s"  # the post says UNDERS/OVERS, the model normalises the side word to under/over
+    converted = float(numbers[0].group(0)) if len(numbers) == 1 else 0.0
+    if converted % 1 == 0.5 and not _in_text(numbers[0].group(0), text):
+        # "78 Not" returned already converted (77.5, the parser hint's form): read it back as the post writes it, when the post's own word is on the same side
+        written = re.search(rf"(?<![\d.]){int(converted + 0.5)}\s*[|:]?\s+(yes|not|no)\b", text, re.I)
+        if written and word in OVER_WORDS | UNDER_WORDS and (written[1].lower() in OVER_WORDS) == (word in OVER_WORDS):
+            word = spoken = written[1].lower()
+            line_text = str(int(converted + 0.5))
+            numbers = list(re.finditer(r"\d+", line_text))
     if word not in OVER_WORDS | UNDER_WORDS or not _in_text(spoken, text) or not numbers:
         return None
     if len(numbers) == 1:
