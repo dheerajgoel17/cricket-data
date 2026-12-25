@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useRefresh } from "@/ui/refresh";
+import { PausedFold } from "@/ui/paused-fold";
 import { Button } from "@/ui/button";
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from "react";
 import { Share, StyleSheet, View } from "react-native";
@@ -66,8 +67,8 @@ import { FixtureWinProb } from "@/ui/win-prob";
 import { MatchPreview } from "@/ui/match-preview";
 import { LineMovesStrip } from "@/ui/line-move";
 import { abbr } from "@site/lib/format";
-import { LINE_PHASES, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
-import { partitionPropRows } from "@cricket/engine/inplay-lines.js";
+import { LINE_PHASES, opensInplay, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
+import { partitionPropRows, splitPaused } from "@cricket/engine/inplay-lines.js";
 import { color, font, radius, space, type, rhythm, t, icon } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 
@@ -133,9 +134,12 @@ export default function FixturePage() {
   }, [here, stat, filters, matchOf, outOf, item?.live, scope, stabilize]);
   const propParts = useMemo(() => partitionPropRows(ordered), [ordered]);
   const hasInplayProps = propParts.inplay.length > 0;
-  const [linePhase, setLinePhase] = useState<LinePhase>("inplay");
-  const propPhase = pickLinePhase(hasInplayProps, linePhase);
-  const shown = propPhase === "inplay" ? propParts.inplay : propParts.pre;
+  const [linePhase, setLinePhase] = useState<LinePhase | null>(null);
+  const inplaySplit = splitPaused(propParts.inplay, (r: any) => (r.voided ? "void" : soFarOf(r)?.state));
+  const seenOpen = useRef(new Set<string>());
+  const propPhase = pickLinePhase(hasInplayProps, linePhase, opensInplay(seenOpen.current, String(f?.id), inplaySplit.open.length, propParts.pre.length));
+  const shown = propPhase === "inplay" ? inplaySplit.open : propParts.pre;
+  const paused: any[] = propPhase === "inplay" ? inplaySplit.paused : [];
   const phaseItems = (hasInplayProps ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
 
   const fmt = f && FORMATS.includes(f.fmt) ? f.fmt : "T20";
@@ -243,9 +247,10 @@ export default function FixturePage() {
                     <Working label="Scoring this match's lines…" caption />
                   ) : error && !here.length ? (
                     <View style={styles.pad}><EmptyState title="Could not score lines" body="Go back and try again." /></View>
-                  ) : shown.length ? (
+                  ) : shown.length || paused.length ? (
                     <View>
                       {shown.slice(0, rowCap).map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} />)}
+                      <PausedFold count={paused.length}>{paused.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} />)}</PausedFold>
                       {scoring ? <Working label="Scoring more lines…" more caption /> : null}
                     </View>
                   ) : scoring ? (

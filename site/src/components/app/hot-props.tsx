@@ -2,7 +2,7 @@
 import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { StatusLabel } from "@/components/app/status-label";
 import { FilterButton } from "@/components/app/chip";
-import { Fragment, useCallback, useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useMemo, useState, type MouseEvent, type ReactNode, useRef } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ChevronDownIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -10,8 +10,8 @@ import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
 import { LIVE_TTL_MS, displayStanding, liveForFixture, lineNotIn, linePlayerTeam, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
 import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
-import { isDualLiveProp, partitionPropRows, propOpened, savedPropMarkets } from "@cricket/engine/inplay-lines.js";
-import { LINE_PHASES, pickLinePhase, type LinePhase } from "@/lib/line-phase";
+import { isDualLiveProp, partitionPropRows, propOpened, rowHeldAt, savedPropMarkets, splitPaused } from "@cricket/engine/inplay-lines.js";
+import { LINE_PHASES, pickLinePhase, type LinePhase, opensInplay } from "@/lib/line-phase";
 import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
@@ -52,6 +52,7 @@ import { PropStar } from "./star";
 import { resolveBookPlayer } from "@/lib/book-player";
 import { PlayerName } from "./player-name";
 import { BatterSpot, InPlayBadge, LineMove } from "./live-spot";
+import { PausedFold } from "./paused-fold";
 import { PlayerAvatar } from "./portrait";
 import { DEFAULTS, activeFilters, clearFilter, enoughHistory, narrow, options, order, parseScreener, screenerParams, type Screener } from "@/lib/screener";
 import { T_ENTER } from "@/lib/motion";
@@ -293,9 +294,9 @@ const rowKey = (r: Row) => [r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.i
 /** Shared: avatar · name · flag · In play / Suspended. On the In-play phase tab, only Suspended (the tab covers “in play”). */
 export function PropLineIdentity({ r, out, linkClass, onNameClick, linePhase }: { r: Row; out: boolean; linkClass?: string; onNameClick?: (e: MouseEvent) => void; linePhase?: LinePhase }) {
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
-  const held = isHeld(r.quotes);
+  const heldAt = rowHeldAt(r);
   const moved = out ? undefined : r.quotes.find((q: Quote) => q.moved && q.line === r.line)?.moved;
-  const badge = inPlay && (linePhase === "inplay" ? held : true) ? <InPlayBadge held={held} /> : null;
+  const badge = inPlay && (linePhase === "inplay" ? heldAt != null : true) ? <InPlayBadge held={heldAt != null} heldAt={heldAt} /> : null;
   return (
     <span className="flex min-w-0 items-center gap-tight text-body font-emphasis leading-snug">
       {r.idx >= 0 ? <Link to={propHref(r)} className={cn("truncate", linkClass)} onClick={onNameClick}><PlayerName idx={r.idx} fallback={r.name} /></Link> : <span className="truncate">{r.name}</span>}
@@ -340,7 +341,7 @@ export function PropLineMeta({ r, soFar, out, density }: { r: Row; soFar: SoFar 
   const price = under ? r.under : r.over;
   return (
     <>
-      <span className="flex min-w-0 items-center gap-x-tight text-callout font-sans font-label leading-snug text-foreground">
+      <span className={cn("flex min-w-0 items-center gap-x-tight text-callout font-sans font-label leading-snug text-foreground", rowHeldAt(r) != null && !stamp && "opacity-60")}>
         {!binary && <span className={cn("shrink-0", under ? "text-miss" : "text-primary")}>{propSideLabel(r.stat, under)}</span>}
         {!binary && <span className="shrink-0 tabular-nums">{r.line}</span>}
         <span className="min-w-0 truncate">{label}{scope ? ` · ${scope}` : ""}</span>
@@ -460,7 +461,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
                   </span>
                 </td>
                 {bars ? <td className={TD_MID}><PropBarsSlot r={r} soFar={soFar} out={out} /></td> : null}
-                <td className={cn(TD_MID, "min-[1400px]:whitespace-nowrap font-condensed text-title font-label tabular-nums")}>{out ? "–" : <>{r.over > 1 && <Tick quiet value={r.over}>{r.stat === "caught" ? "Yes " : ""}{odds(r.over)}</Tick>}{r.under > 1 && <span className={cn("text-callout font-label text-muted-foreground", r.over > 1 && "ml-snug")}>{propSideLabel(r.stat, true)} {odds(r.under)}</span>}</>}</td>
+                <td className={cn(TD_MID, "min-[1400px]:whitespace-nowrap font-condensed text-title font-label tabular-nums", rowHeldAt(r) != null && "opacity-60")}>{out ? "–" : <>{r.over > 1 && <Tick quiet value={r.over}>{r.stat === "caught" ? "Yes " : ""}{odds(r.over)}</Tick>}{r.under > 1 && <span className={cn("text-callout font-label text-muted-foreground", r.over > 1 && "ml-snug")}>{propSideLabel(r.stat, true)} {odds(r.under)}</span>}</>}</td>
                 <td className={TD_MID}><RateCell p={r.season.p} n={r.season.played} /></td>
                 <td className={TD_MID}><RateCell p={r.h2h.p} n={r.h2h.played} /></td>
                 <td className={TD_MID} title={r.venue}><span className="grid min-w-0 gap-hair"><RateCell p={r.ven.p} n={r.ven.played} />{ground ? <span className="truncate text-caption text-muted-foreground">{ground}</span> : null}</span></td>
@@ -629,13 +630,19 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
   const parts = useMemo(() => partitionPropRows(ordered), [ordered]);
   const showPhase = onFixture || pick !== "all";
   const hasInplay = parts.inplay.length > 0;
-  const linePhase = pickLinePhase(hasInplay && showPhase, showPhase ? params.get("phase") : "pre");
+  // paused lines fold under the open ones, and In-play is opened on only while a line is offered
+  const inplaySplit = splitPaused(parts.inplay, (r: any) => soFarOf(r)?.state);
+  const seenOpen = useRef(new Set<string>());
+  const autoInplay = opensInplay(seenOpen.current, `${day}|${pick}|${start ?? ""}`, inplaySplit.open.length, parts.pre.length);
+  const linePhase = pickLinePhase(hasInplay && showPhase, showPhase ? params.get("phase") : "pre", autoInplay);
   const setLinePhase = (p: LinePhase) => {
     const next = new URLSearchParams(params);
     next.set("phase", p);
     setParams(next, { replace: true });
   };
-  const rows = showPhase ? (linePhase === "inplay" ? parts.inplay : parts.pre) : (hasInplay ? parts.inplay : parts.pre);
+  const showInplay = showPhase ? linePhase === "inplay" : hasInplay && autoInplay;
+  const rows = showInplay ? parts.inplay : parts.pre;
+  const { open: openRows, paused: pausedRows } = showInplay ? inplaySplit : { open: rows, paused: [] };
   // what the filter view may offer: the values the day's rows really have
   const dayRows = useMemo(() => allRows.filter((r) => (teams ? onThis(r) : r.day === Number(day))), [allRows, teams, day, start]); // eslint-disable-line react-hooks/exhaustive-deps
   const choices = useMemo(() => ({
@@ -693,16 +700,31 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
             />
           </div>
         ) : (
-          <PropLines
-            rows={rows}
-            win={win}
-            onWin={(w) => update({ win: w })}
-            bars={bars}
-            linePhase={showPhase ? linePhase : undefined}
-            ads={feedAds ? feedSpots(rows.length, 5, 12) : undefined}
-            soFarOf={soFarOf}
-            outOf={(r) => lineNotIn(matchOf(r), asLine(r), identity)}
-          />
+          <>
+            {openRows.length ? (
+              <PropLines
+                rows={openRows}
+                win={win}
+                onWin={(w) => update({ win: w })}
+                bars={bars}
+                linePhase={showPhase ? linePhase : undefined}
+                ads={feedAds ? feedSpots(openRows.length, 5, 12) : undefined}
+                soFarOf={soFarOf}
+                outOf={(r) => lineNotIn(matchOf(r), asLine(r), identity)}
+              />
+            ) : null}
+            <PausedFold count={pausedRows.length}>
+              <PropLines
+                rows={pausedRows}
+                win={win}
+                onWin={(w) => update({ win: w })}
+                bars={bars}
+                linePhase={showPhase ? linePhase : undefined}
+                soFarOf={soFarOf}
+                outOf={(r) => lineNotIn(matchOf(r), asLine(r), identity)}
+              />
+            </PausedFold>
+          </>
         )}
         </motion.div>
       </AnimatedHeight>

@@ -1,7 +1,7 @@
 // The minute workflow saves the books' started matches from INPLAY_EXTRA_FILE (scripts/inplay_extra.py) to the single Supabase inplay_lines row.
 // Manual runs can supply PRICE_FEED_URL for multiple rounds. SUPABASE_URL and SUPABASE_SERVICE_KEY are required for the write.
 // INPLAY_LOG=storage archives changes as compressed files; INPLAY_LOG=1 selects the SQL log.
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { holdLines, inplayOffers, mergeMatches, parseInplayFeed, stampFirst } from "../packages/engine/inplay-lines.js";
 import { historyStorage } from "./inplay-storage.mjs";
 import { createLogger, dbHeaders, readScores } from "./inplay-log.mjs";
@@ -44,6 +44,21 @@ export async function readFeed(url, fetchImpl = fetch) {
   if (!r.ok) throw new Error(`feed HTTP ${r.status}`);
   const doc = await r.json();
   return parseInplayFeed(Array.isArray(doc) ? doc[0] : doc);
+}
+
+/** Rounds a run makes of the other books' file when their reader keeps it fresh for `watchSecs` (INPLAY_WATCH_SECS); one when it does not. */
+export const roundsFor = (watchSecs) => (Number(watchSecs) > 0 ? Math.floor(Number(watchSecs) / (GAP_MS / 1000)) + 1 : 1);
+
+/** A file its reader stopped writing is a dead reader, not a live price. */
+export const EXTRA_STALE_MS = 60_000;
+
+/** The other books' matches as they stand for a later round: the file read again, or nothing when its writer has gone quiet. */
+export function rereadExtra(path, now = Date.now(), stat = statSync, load = loadExtra) {
+  try {
+    return now - stat(path).mtimeMs > EXTRA_STALE_MS ? null : load(path);
+  } catch {
+    return null;
+  }
 }
 
 /** What kind of key this is, never the key itself: a wrong secret is the usual reason a save is refused (same idea as assets_sync.describe_key). */
@@ -139,7 +154,15 @@ async function main() {
   const siteUrl = String(process.env.SITE_URL || "");
   const scores = siteUrl ? () => readScores({ siteUrl, wrapKey: String(process.env.DATA_WRAP_KEY || "").trim() }) : null;
   const prev = await loadPrev({ base, key });
-  const out = await run({ read: () => readRound(url, extra || []), rounds: url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), trail: createTrailer(trailStore({ base, key })), record, loadScores: scores, firsts: prev.firsts, prev });
+  const watch = extraFile ? Number(process.env.INPLAY_WATCH_SECS) || 0 : 0;
+  // a watched file is read afresh each round; a round whose file cannot be read is a failed round, so no line is marked held for it
+  const read = () => {
+    if (!watch) return readRound(url, extra || []);
+    const now = rereadExtra(extraFile);
+    if (now === null) return Promise.reject(new Error("the live books' file is missing or stale"));
+    return readRound(url, now);
+  };
+  const out = await run({ read, rounds: watch ? roundsFor(watch) : url ? ROUNDS : 1, save: (body) => saveBody({ base, key, body }), trail: createTrailer(trailStore({ base, key })), record, loadScores: scores, firsts: prev.firsts, prev });
   console.log(JSON.stringify(out));
 }
 

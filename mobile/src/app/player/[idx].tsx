@@ -291,7 +291,7 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
               <Text style={styles.statCap}>{book ? "Line" : "Research line"}</Text>
               <Text style={styles.headlineLine} numberOfLines={1}>{`${sideLetter} ${line} ${label}`}</Text>
             </View>
-            {!book ? <Text style={styles.notListed}>Not listed</Text> : quotedLive && inPlay ? <InPlayBadge held={inPlay.books!.every((b: any) => !b.live || b.held)} /> : null}
+            {!book ? <Text style={styles.notListed}>Not listed</Text> : quotedLive && inPlay ? <InPlayBadge held={inPlay.books!.every((b: any) => !b.live || b.held)} heldAt={inPlay.books!.map((b: any) => b.heldAt || "").sort().at(-1)} /> : null}
           </View>
           <View style={styles.statRow}>
             <View style={styles.statCell}>

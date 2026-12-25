@@ -50,7 +50,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,12 +76,28 @@ jobs:
       - name: Install
         run: pip install -e . "curl_cffi>=0.17" "websocket-client>=1.8"
       - name: The other books' live lines
+        if: vars.INPLAY_WATCH_SECS == ''
         # a warning, not a failure: this runs every minute and the price feed's lines are still published
         run: python scripts/inplay_extra.py data/fixtures/upcoming.csv > "$RUNNER_TEMP/inplay-extra.json" || echo "::warning title=In-play books failed::their lines are missing from this snapshot"
       - name: Snapshot
+        if: vars.INPLAY_WATCH_SECS == ''
         env:
           INPLAY_EXTRA_FILE: ${{ runner.temp }}/inplay-extra.json
         run: node site/scripts/inplay-snapshot.mjs
+
+      # With the repository variable INPLAY_WATCH_SECS set, one run reads the books every 15 s for that long and saves each time (docs/OPERATIONS.md "Cadence")
+      - name: Books and snapshot, several reads a run
+        if: vars.INPLAY_WATCH_SECS != ''
+        env:
+          INPLAY_EXTRA_FILE: ${{ runner.temp }}/inplay-extra.json
+          INPLAY_WATCH_SECS: ${{ vars.INPLAY_WATCH_SECS }}
+        run: |
+          python scripts/inplay_extra.py data/fixtures/upcoming.csv --watch "$((INPLAY_WATCH_SECS + 90))" --out "$INPLAY_EXTRA_FILE" &
+          reader=$!
+          for _ in $(seq 90); do [ -f "$INPLAY_EXTRA_FILE" ] && break; sleep 1; done
+          node site/scripts/inplay-snapshot.mjs || code=$?
+          kill "$reader" 2>/dev/null || true
+          exit "${code:-0}"
 
       - name: Run manifest
         if: always() && github.event_name != 'pull_request'

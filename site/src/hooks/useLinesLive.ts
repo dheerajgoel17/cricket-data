@@ -4,7 +4,7 @@ import { resolveBookPlayer, type ResolvedPlayer } from "@/lib/book-player";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fancyStanding, lineStanding, liveBoard, liveForFixture, namesMatch, teamKey } from "@cricket/engine/live.js";
-import { filterLiveForTables, liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
+import { filterLiveForTables, liveMarketDone, liveMerge, sameTeam } from "@cricket/engine/inplay-lines.js";
 import { useLiveDoc } from "@/hooks/useLive";
 import { useData } from "@/lib/data";
 import { inplayQuery, linesQuery } from "@/lib/queries";
@@ -69,7 +69,8 @@ export function useLinesLive() {
       const st = fancyStanding(m, f);
       return st ? { state: st.state } : null;
     };
-    return filterLiveForTables(merged, propState as any, fancyState as any);
+    const marketDone = (e: any, x: any) => liveMarketDone(liveForFixture(live.data, { a: e.home, b: e.away, start: e.start_utc, fmt: e.fmt }), x.market, [e.home, e.away]);
+    return filterLiveForTables(merged, propState as any, fancyState as any, Date.now(), marketDone);
   }, [on, inplay.data, lines.data, store, rz, fixtures.data, live.data, identity]);
   return { ...lines, data };
 }

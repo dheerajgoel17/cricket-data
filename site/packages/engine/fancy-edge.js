@@ -113,7 +113,7 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
   const at = gs && gs.n >= GROUND_MIN ? { n: gs.n, over: gs.over, under: gs.under, side: gs.under > gs.over ? "under" : "over" } : null;
   const mine = side === "over" ? so : su, hits = mine?.n ? (side === "over" ? mine.over : mine.under) : 0, played = mine?.n ? mine.over + mine.under : 0;
   return { key: k, inn, scope, team: teamName, batFirst, line: shownLine, overLine: lo?.line ?? null, underLine: lu?.line ?? null, over: lo?.over ?? null, under: lu?.under ?? null, books: shownBooks,
-    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), held: shownBooks.some((x) => x.live) && shownBooks.every((x) => !x.live || x.held), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: played ? shrunkProb(hits, played, side === "over" ? po : pu) : null,
+    overBook: src(lo, "over"), underBook: src(lu, "under"), live: shownBooks.some((x) => x.live), held: shownBooks.some((x) => x.live) && shownBooks.every((x) => !x.live || x.held), ...(shownBooks.some((x) => x.heldAt) ? { heldAt: shownBooks.map((x) => x.heldAt || "").sort().at(-1) } : {}), opened: shownBooks.find((x) => x.opened != null)?.opened ?? null, moved: shownBooks.find((x) => x.moved)?.moved ?? null, side, edge: side === "over" ? eo : eu, hits, played, chance: played ? shrunkProb(hits, played, side === "over" ? po : pu) : null,
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > shownLine ? "hit" : v < shownLine ? "miss" : "push" })) };
 }
 
@@ -150,7 +150,7 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
   const r = {
     key: k, inn, scope, team: teamName, batFirst: false, line: at_, overLine: line, underLine: under,
     over: m.over > 1 ? m.over : null, under: m.under > 1 ? m.under : null, books, overBook: m.book, underBook: m.book,
-    live: true, held: !!m.held, opened: null, side, edge: side === "over" ? eo : eu, hits, played,
+    live: true, held: !!m.held, ...(m.heldAt ? { heldAt: m.heldAt } : {}), opened: null, side, edge: side === "over" ? eo : eu, hits, played,
     chance: shrunkProb(hits, played, side === "over" ? po : pu),
     at, last: (rep.values || []).slice(-10).map((v) => ({ v, s: v > at_ ? "hit" : v < at_ ? "miss" : "push" })),
   };
@@ -171,7 +171,7 @@ export function scoreLiveParityRow({ store, m, sides, teams, fmt, gender, lastN 
   const odd = values.filter((v) => v % 2 === 1).length;
   const price = (label) => (m.outcomes || []).find((o) => String(o.label).toLowerCase() === label)?.price ?? "–";
   return {
-    parity: true, pick: true, team: entry[0], live: true, held: !!m.held, line: 0, side: "over", edge: null, at: null, hits: odd, played: values.length,
+    parity: true, pick: true, team: entry[0], live: true, held: !!m.held, ...(m.heldAt ? { heldAt: m.heldAt } : {}), line: 0, side: "over", edge: null, at: null, hits: odd, played: values.length,
     last: values.slice(-10).map((v) => ({ v, s: v % 2 === 1 ? "hit" : "miss" })), sub: `Odd ${odd} of ${values.length} · ${price("odd")} / ${price("even")}`, // short enough for a phone: odd price, then even
   };
 }

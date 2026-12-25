@@ -3,6 +3,11 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-25 — web and app: paused in-play lines fold away
+
+- `PausedFold` (new, web and app): "Show N paused lines" under the open rows, the existing secondary button. No new variant.
+- `InPlayBadge` shows the age of a price for 2 minutes before **Suspended**; a held price is dimmed.
+
 ## 2026-12-24 — app: a bell on the match page
 
 - `MatchBell` (the existing `RoundButton`, beside Share) follows one match: told when it starts and how it ends. No new variant.

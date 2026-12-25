@@ -1,5 +1,6 @@
 import { DesignDocsShell, DesignHome } from "@/components/design-system/chrome";
-import { LineMove } from "@/components/app/live-spot";
+import { PausedFold } from "@/components/app/paused-fold";
+import { InPlayBadge, LineMove } from "@/components/app/live-spot";
 import { DocsArticle, slugify, type TocItem } from "@/components/design-system/docs-article";
 import { DocPanel, PreviewFrame } from "@/components/design-system/example-stage";
 import { Link, useLocation } from "react-router-dom";
@@ -596,6 +597,12 @@ export function DesignSystemPage() {
         <PreviewFrame title="PillGroup — sub" description="Grey track, raised thumb: section and phase switches. Fixture Props / Match Fancy use this for Pre-match | In-play (`linePhase`); on the In-play tab the In play line badge is hidden (Suspended still shows)." canvasClassName="items-end bg-background">
           <div className="w-full border-b border-hairline">
             <PillGroup sub layoutId="ds-sub" label="Line phase" value={sub} onChange={setSub} items={[["inplay", "In-play"], ["pre", "Pre-match"]]} />
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="PausedFold" description="In-play rows no book has offered for 2 minutes, folded under the open ones (Props, Match Fancy; web and app). Before that the row keeps its dimmed price and its age." source="components/app/paused-fold.tsx" canvasClassName="items-stretch">
+          <div className="flex w-full flex-col gap-snug">
+            <div className="flex items-center justify-center gap-snug"><InPlayBadge held heldAt={new Date().toISOString()} /><InPlayBadge held /></div>
+            <PausedFold count={3}><p className="text-center text-footnote text-muted-foreground">The paused rows show here.</p></PausedFold>
           </div>
         </PreviewFrame>
         <PreviewFrame title="StatusLabel — marks" description="The one status recipe: tone = meaning, surface = how it is drawn. Every LIVE / In play line / session / VOID / Not in XI / Hit / Miss mark is this component." source="components/app/status-label.tsx" canvasClassName="items-stretch">

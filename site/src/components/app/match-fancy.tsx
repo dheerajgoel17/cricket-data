@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { PausedFold } from "./paused-fold";
 import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { FilterButton } from "@/components/app/chip";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -32,7 +33,7 @@ import { useMatchColumns } from "@/hooks/useMatchColumns";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { HeaderActions, useHeaderFlush } from "@/lib/header-slot";
 import { abbr, fixtureStart, num, odds, pc, shortVenue } from "@/lib/format";
-import { LINE_PHASES, pickLinePhase, type LinePhase } from "@/lib/line-phase";
+import { LINE_PHASES, pickLinePhase, type LinePhase, opensInplay } from "@/lib/line-phase";
 import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
 import { FancyFilters } from "./fancy-filters";
@@ -41,7 +42,7 @@ import { AnimatedNumber } from "./animated-number";
 import { PlayerBadge, TeamBadge } from "./badges";
 import { TeamSpot } from "./live-spot";
 import { liveFancyRow } from "./live-markets";
-import { isDualLiveFancy, liveRows, partitionFancyRows, sessionId, totalId } from "@cricket/engine/inplay-lines.js";
+import { isDualLiveFancy, liveRows, partitionFancyRows, sessionId, splitPaused, totalId } from "@cricket/engine/inplay-lines.js";
 import { LineTrail } from "./market-panel";
 import { ValueBars } from "./mini-bars";
 import { FancyLines } from "./fancy-lines";
@@ -244,9 +245,12 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
   const tableRows = useMemo(() => shownLive.map(({ m, r }) => liveFancyRow(m, r, [fx.a, fx.b], teams, isMultiDay(fx.fmt))).concat(listRows), [shownLive, listRows, teams, fx.a, fx.b, fx.fmt]);
   const parts = useMemo(() => partitionFancyRows(tableRows), [tableRows]);
   const hasInplay = parts.inplay.length > 0;
-  const linePhase = pickLinePhase(hasInplay, q.phase);
+  const inplaySplit = splitPaused(parts.inplay, (r: any) => r.standing?.state);
+  const seenOpen = useRef(new Set<string>());
+  const linePhase = pickLinePhase(hasInplay, q.phase, opensInplay(seenOpen.current, String(fx.id), inplaySplit.open.length, parts.pre.length));
   const setLinePhase = (p: LinePhase) => setQ({ phase: p });
   const phaseRows = linePhase === "inplay" ? parts.inplay : parts.pre;
+  const { open: openRows, paused: pausedRows } = linePhase === "inplay" ? inplaySplit : { open: phaseRows, paused: [] };
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   /** Keep the meter on `at` when that line is still priced after a scope/market switch; else fall back to the bookie main. */
   const lineOn = (fmId: string, sc: number, at: number) => {
@@ -361,18 +365,34 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
                   body={linePhase === "inplay" ? "Switch to Pre-match for frozen lines, or wait for live prices." : "Switch to In-play for live quotes."}
                 />
               ) : (
-                <FancyLines
-                  rows={phaseRows}
-                  density="auto"
-                  linePhase={linePhase}
-                  onOpen={(r) => (r.trail && !r.key ? setGraph((g) => (g === r.id ? "" : r.id)) : open(r))}
-                  standingOf={(r) => r.standing}
-                  subOf={(r) => r.sub}
-                  afterRow={(r) => <>
-                    <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />
-                    {graph === r.id ? <LineTrail {...trailAt} pick={{ id: r.trail }} title={r.label} className="px-gutter pb-snug" /> : null}
-                  </>}
-                />
+                <>
+                  <FancyLines
+                    rows={openRows}
+                    density="auto"
+                    linePhase={linePhase}
+                    onOpen={(r) => (r.trail && !r.key ? setGraph((g) => (g === r.id ? "" : r.id)) : open(r))}
+                    standingOf={(r) => r.standing}
+                    subOf={(r) => r.sub}
+                    afterRow={(r) => <>
+                      <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />
+                      {graph === r.id ? <LineTrail {...trailAt} pick={{ id: r.trail }} title={r.label} className="px-gutter pb-snug" /> : null}
+                    </>}
+                  />
+                  <PausedFold count={pausedRows.length}>
+                    <FancyLines
+                      rows={pausedRows}
+                      density="auto"
+                      linePhase={linePhase}
+                      onOpen={(r) => (r.trail && !r.key ? setGraph((g) => (g === r.id ? "" : r.id)) : open(r))}
+                      standingOf={(r) => r.standing}
+                      subOf={(r) => r.sub}
+                      afterRow={(r) => <>
+                        <TeamSpot r={r} fx={fx} teams={teams} className="px-gutter pb-snug lg:px-0 lg:pb-0" />
+                        {graph === r.id ? <LineTrail {...trailAt} pick={{ id: r.trail }} title={r.label} className="px-gutter pb-snug" /> : null}
+                      </>}
+                    />
+                  </PausedFold>
+                </>
               )}
             </section>)}
 

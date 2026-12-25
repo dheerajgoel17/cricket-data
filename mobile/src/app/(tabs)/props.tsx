@@ -2,7 +2,8 @@ import { DockTarget } from "@/ui/frost";
 import { mark } from "@/lib/perf";
 import { lazyTab } from "@/ui/lazy-tab";
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { PausedFold } from "@/ui/paused-fold";
 import { subscribeQuick, takeQuick, type QuickIntent } from "@/lib/quick-actions";
 import { Platform, StyleSheet, View } from "react-native";
 import { FlashList } from "@shopify/flash-list";
@@ -31,8 +32,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { RoundButton } from "@/ui/round-button";
 import { push } from "@/lib/nav";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
-import { LINE_PHASES, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
-import { partitionPropRows } from "@cricket/engine/inplay-lines.js";
+import { LINE_PHASES, opensInplay, pickLinePhase, type LinePhase } from "@site/lib/line-phase";
+import { partitionPropRows, splitPaused } from "@cricket/engine/inplay-lines.js";
 
 /** Player props: the day's lines, narrowed by the day strip, match chips and prop-type chips (no filter sheet: a player or fixture page carries the detail). */
 function PlayerProps() {
@@ -78,7 +79,7 @@ function PlayerProps() {
     return [["all", "All props"], ...have.map((k) => [k, (STATS as any)[k].label])] as [string, string][];
   }, [dayRows]);
   const pick = matchChips.some((c) => c.id === sc.match) ? sc.match : "all";
-  const [linePhaseAsked, setLinePhaseAsked] = useState<LinePhase>("inplay");
+  const [linePhaseAsked, setLinePhaseAsked] = useState<LinePhase | null>(null);
   const scored = useMemo(() => dayRows
     .filter((r) => r.day === Number(sc.day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)
       && (sc.stat === "all" || r.stat === sc.stat) && enoughHistory(r, sc.win)), [dayRows, sc.day, sc.stat, sc.win, pick]);
@@ -86,8 +87,14 @@ function PlayerProps() {
   const parts = useMemo(() => partitionPropRows(ordered), [ordered]);
   const showPhase = pick !== "all";
   const hasInplay = parts.inplay.length > 0;
-  const linePhase = pickLinePhase(hasInplay && showPhase, showPhase ? linePhaseAsked : "pre");
-  const shown = showPhase ? (linePhase === "inplay" ? parts.inplay : parts.pre) : (hasInplay ? parts.inplay : parts.pre);
+  const inplaySplit = splitPaused(parts.inplay, (r: any) => soFarOf(r)?.state);
+  const seenOpen = useRef(new Set<string>());
+  const autoInplay = opensInplay(seenOpen.current, `${sc.day}|${pick}`, inplaySplit.open.length, parts.pre.length);
+  const linePhase = pickLinePhase(hasInplay && showPhase, showPhase ? linePhaseAsked : "pre", autoInplay);
+  const showInplay = showPhase ? linePhase === "inplay" : hasInplay && autoInplay;
+  const shown = showInplay ? inplaySplit.open : parts.pre;
+  const paused: any[] = showInplay ? inplaySplit.paused : [];
+  const row = (item: any, index: number) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} linePhase={showPhase ? linePhase : undefined} />;
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   const Scroller = useLiquidList(refetch);
   // Filters scroll with the list (ListHeader) — pinning the full chip stack outside FlashList eats the phone viewport.
@@ -111,10 +118,11 @@ function PlayerProps() {
         data={isLoading ? [] : (shown as any[])}
         extraData={soFarOf}
         keyExtractor={(r: any) => `${r.idx}${r.stat}${r.start}${r.inn}`}
-        renderItem={({ item, index }: { item: any; index: number }) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} linePhase={showPhase ? linePhase : undefined} />}
+        renderItem={({ item, index }: { item: any; index: number }) => row(item, index)}
         ListHeaderComponent={header}
         ListEmptyComponent={
-          isLoading || (scoring && !ordered.length) ? <Working label="Scoring the day's lines…" caption />
+          paused.length ? null
+          : isLoading || (scoring && !ordered.length) ? <Working label="Scoring the day's lines…" caption />
             : error ? <View style={styles.emptyPad}><ErrorState title="Could not score the lines" body="Something went wrong scoring today's lines." onRetry={() => void refetch()} /></View>
             : (
               <View style={styles.emptyPad}>
@@ -125,7 +133,10 @@ function PlayerProps() {
               </View>
             )
         }
-        ListFooterComponent={scoring && shown.length ? <Working label="Scoring more lines…" more caption /> : null}
+        ListFooterComponent={<>
+          {scoring && shown.length ? <Working label="Scoring more lines…" more caption /> : null}
+          <PausedFold count={paused.length}>{paused.map((item: any, i: number) => <Fragment key={`${item.idx}${item.stat}${item.start}${item.inn}`}>{row(item, i)}</Fragment>)}</PausedFold>
+        </>}
         contentContainerStyle={{ paddingBottom: inset.bottom + 24 }}
         showsVerticalScrollIndicator={false}
         drawDistance={Platform.OS === "android" ? 280 : 480}

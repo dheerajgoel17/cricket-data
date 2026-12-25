@@ -83,6 +83,7 @@
     "dependencies": [
       "mobile/src/ui/frost.tsx",
       "mobile/src/ui/lazy-tab.tsx",
+      "mobile/src/ui/paused-fold.tsx",
       "mobile/src/ui/brand.tsx",
       "mobile/src/ui/line-tape.tsx",
       "mobile/src/ui/date-strip.tsx",
@@ -235,6 +236,7 @@
     ],
     "dependencies": [
       "mobile/src/ui/refresh.tsx",
+      "mobile/src/ui/paused-fold.tsx",
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
@@ -1346,6 +1348,7 @@
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/h-scroll.tsx",
       "mobile/src/ui/sheet.tsx",
+      "mobile/src/ui/paused-fold.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/round-button.tsx",
       "mobile/src/ui/text.tsx",
@@ -1544,6 +1547,17 @@
       "mobile/src/ui/round-button.tsx",
       "mobile/src/ui/text.tsx",
       "mobile/src/ui/icons.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/paused-fold.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "PausedFold"
+    ],
+    "dependencies": [
+      "mobile/src/ui/button.tsx"
     ]
   },
   {
@@ -2585,6 +2599,7 @@
       "site/src/components/app/star.tsx",
       "site/src/components/app/player-name.tsx",
       "site/src/components/app/live-spot.tsx",
+      "site/src/components/app/paused-fold.tsx",
       "site/src/components/app/portrait.tsx"
     ]
   },
@@ -2775,6 +2790,7 @@
       "TEAM"
     ],
     "dependencies": [
+      "site/src/components/app/paused-fold.tsx",
       "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/ui/button.tsx",
@@ -2967,6 +2983,17 @@
       "site/src/components/ui/table.tsx",
       "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/empty-state.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/paused-fold.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "PausedFold"
+    ],
+    "dependencies": [
+      "site/src/components/ui/button.tsx"
     ]
   },
   {
@@ -3928,6 +3955,8 @@
       "DesignSystemPage"
     ],
     "dependencies": [
+      "site/src/components/app/paused-fold.tsx",
+      "site/src/components/app/live-spot.tsx",
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/broadcaster-badge.tsx",

@@ -35,6 +35,7 @@ function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = 
     innScope: face?.innScope || "",
     live: true,
     held: !!m.held,
+    heldAt: m.heldAt,
     line: m.line,
     overLine: m.line,
     underLine: m.underLine ?? m.line,
@@ -48,7 +49,7 @@ function ouRow(m: any, sides: string[] = [], teams?: [string, number][], test = 
 
 function pickRow(m: any, sides: string[] = []) {
   const team = liveMarketSide(m.market, sides);
-  return { label: titled(liveMarketTitle(m.market, sides, team), team), bare: true, team, live: true, held: !!m.held, pick: true, line: 0, over: null, under: null, side: "over", edge: null, last: [] };
+  return { label: titled(liveMarketTitle(m.market, sides, team), team), bare: true, team, live: true, held: !!m.held, heldAt: m.heldAt, pick: true, line: 0, over: null, under: null, side: "over", edge: null, last: [] };
 }
 
 /**
