@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-25T11:39:36Z",
+ "generated_at_utc": "2026-12-25T11:51:02Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 23.8,
+   "hours_after_end": 24.0,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -131,7 +131,6 @@
   "brd-vs-mp-76th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143I": "2026-12-24T13:46:37Z",
   "brd-vs-rlys-43rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142L": "2026-12-19T09:17:56Z",
   "brd-vs-utk-61st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1433": "2026-12-21T09:24:17Z",
-  "brh-vs-hbh-4th-t20-big-bash-league-2026-27-match-updates-1304": "2026-12-17T11:49:55Z",
   "brh-vs-mls-8th-t20-big-bash-league-2026-27-match-updates-1308": "2026-12-21T11:38:36Z",
   "can-vs-ugn-28th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156Q": "2026-12-21T09:24:17Z",
   "cg-vs-del-54th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142S": "2026-12-21T09:24:17Z",
