@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-vs-england-test-preview-2026-12-26"
 title: "South Africa vs England: Boxing Day Test at Centurion"
-excerpt: "England lead the series after a first-Test win in Johannesburg, with Jamie Smith set to return to training before the Boxing Day Test at Centurion."
+excerpt: "England lead 1-0 after a 218-run win in Johannesburg; South Africa seek to level the series at SuperSport Park on Boxing Day."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,53 +10,68 @@ coverText: ["South Africa","England","Test"]
 coverAlt: "South Africa v England Test match preview"
 featured: false
 tags: ["match preview","South Africa","England","England tour of South Africa 2026-27"]
-keyPoints: ["England won the first Test in Johannesburg with a day to spare","Jamie Smith is set to return to training on Wednesday after illness","South Africa have won four of their last five Tests","Centurion Park is likely to assist the seamers"]
+keyPoints: ["Lungi Ngidi ruled out of the rest of the series; Lhuan-dré Pretorius fractured his thumb","Asa Tribe a doubt for England through illness; Jamie Smith could return"]
 previewFixture: "2026-12-26-south-africa-v-england"
-previewInputs: "1c9f4v1"
-previewUpdated: "2026-12-25T03:20Z"
+previewInputs: "1xbvly3"
+previewUpdated: "2026-12-25T04:20Z"
 ---
 
 ## Match overview
 
-England take a 1-0 lead into the second Test against South Africa at SuperSport Park, Centurion, after winning the series opener in Johannesburg with a day to spare. South Africa, described by one preview as the world champions, will be looking to respond on Boxing Day.
+England take a 1-0 lead into the second Test against South Africa at SuperSport Park, Centurion, starting on Boxing Day.
 
-England's squad for the final two Tests is 15 strong, with Ollie Pope, Jack Leach and Olly Stone among the Lions group flying home. Jamie Smith is set to return to training on Wednesday after missing the first Test through illness.
+South Africa, the top-ranked Test side, need a result to keep the three-match series alive. Sky Sports reports that they will be knocked off top spot if they lose at Centurion and Australia beat New Zealand in Melbourne.
 
-*From: Co, Cricinfo.*
+*From: Sky Sports, Radio Times, ICC.*
 
 ## Venue, pitch and conditions
 
-It also notes that illness swept through the England squad before the Test at Centurion Park on their previous tour, which the tourists lost by 107 runs.
+Bavuma expects something for the seamers and for batters once they get in, and says rain or drizzle on day one would not surprise him.
 
-At the venue, 21 matches have been played, with an average first-innings score of 307 and a 50% win rate for teams batting first; 20 of those matches were decided.
+England's only win at the ground came in January 2000.
 
-*From: Co.*
+Figures for the venue show 21 matches, an average first-innings score of 307 and a 50 per cent win rate for the side batting first.
+
+*From: Sky Sports, BBC.*
 
 ## Form and head-to-head
 
-South Africa have won four of their last five Tests, beating Australia twice and Bangladesh twice before losing to England on 17 December. England have also won four of their last five, with wins over Pakistan three times and South Africa, and a loss to New Zealand in June.
+South Africa have won four of their last five Tests, beating Australia twice and Bangladesh twice before losing to England on 17 December. England have also won four of five, with a loss to New Zealand in June followed by three wins over Pakistan and the Johannesburg victory.
 
-In the last 8 meetings in this format, England have 6 wins to South Africa's 2.
+In the last 8 meetings in this format, England hold a 6-2 advantage over South Africa.
+
+*From: Sky Sports.*
 
 ## Expected XIs
 
-One preview says England's four pacemen from Johannesburg are likely to recover in time given the extra rest, which could leave the attack unchanged.
+Jamie Smith, who was ill for the opener, could return, with Jordan Cox keeping wicket; one report suggests Smith could bat at number three, where he averages 43.23 in first-class cricket.
 
-It adds that Ollie Pope was added to the squad as cover, and that Jacob Bethell is missing the tour with a knee problem.
+*From: Sky Sports, ICC, The Independent, BBC.*
 
-*From: Co, Cricinfo.*
+## What the previews predict
+
+Sky Sports notes that South Africa have won 11 of their past 12 Tests at Centurion, while the BBC points out that England have not lost a series in South Africa for 27 years.
+
+*From: Sky Sports, Radio Times, BBC.*
 
 ## Key players
 
-One preview highlights Jamie Smith's batting average of 39.71 and notes that only Les Ames and Matt Prior average more among England wicketkeepers with more than 10 matches. It also praises Jordan Cox's sharp work behind the stumps in Johannesburg and Asa Tribe's composed debut 56.
+Joe Root is back at No 1 in the batting rankings after an unbeaten 148.
 
-The same preview reports England captain Joe Root saying Smith is slowly getting better, and quotes pace bowler Sonny Baker on Tribe's debut.
+The BBC reports that England captain Root defended Harry Brook after a quiet first Test.
 
-*From: Co.*
+*From: Sky Sports, The Independent.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [With Smith set to return, what are England's options?](https://www.bbc.co.uk/sport/cricket/articles/c6wyy9n9ppveo?at_medium=RSS&at_campaign=rss) (Co)
-- [Pope drafted into England Test squad as batting and wicketkeeping cover for South Africa tour](https://www.cricinfo.com/ci/content/story/1568119.html?ex_cid=OTC-RSS) (Cricinfo)
+- [Ollie Pope retained in England Test squad for remainder of South Africa series](https://www.skysports.com/cricket/news/13626971/ollie-pope-retained-in-england-test-squad-for-remainder-of-south-africa-series) (Sky Sports)
+- [South Africa warn of 'green mamba' pitch for second England Test as home side suffer Lungi Ngidi blow](https://www.skysports.com/cricket/news/13627207/south-africa-warn-of-green-mamba-pitch-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow) (Sky Sports)
+- [Ollie Robinson nearly quit cricket after being frozen out from England but admits becoming top-ranked bowler is 'surreal'](https://www.skysports.com/cricket/news/13627075/ollie-robinson-nearly-quit-cricket-after-being-frozen-out-from-england-but-admits-becoming-top-ranked-bowler-is-surreal) (Sky Sports)
+- [South Africa v England cricket on UK TV 2026/27: Boxing Day Test schedule, channel &amp; live stream](https://www.radiotimes.com/tv/sport/cricket/south-africa-england-test-2026-tv/) (Radio Times)
+- [Proteas lose key pace option for remainder of England series](https://www.icc-cricket.com/tournaments/world-test-championship/news/proteas-lose-key-pace-option-for-remainder-of-england-series) (ICC)
+- [England cricket tour of South Africa: Venues, dates and squads with three Test matches and three one-day internationals live on Sky Sports](https://www.skysports.com/cricket/news/13619744/england-cricket-tour-of-south-africa-venues-dates-and-squads-with-three-test-matches-and-three-one-day-internationals-live-on-sky-sports) (Sky Sports)
+- [Asa Tribe in isolation after missing training as illness hits England camp ahead of second Test](https://www.independent.co.uk/sport/cricket/england-south-africa-second-test-joe-root-asa-tribe-b3108154.html) (The Independent)
+- [South Africa vs England cricket: Asa Tribe a doubt for second Test at Centurion from Boxing Day due to illness](https://www.skysports.com/cricket/news/13627272/south-africa-vs-england-cricket-asa-tribe-a-doubt-for-second-test-at-centurion-from-boxing-day-due-to-illness) (Sky Sports)
+- [South Africa v England: Asa Tribe misses training and doubtful for second Test](https://www.bbc.com/sport/cricket/articles/ck0eenxq137jo) (BBC)
