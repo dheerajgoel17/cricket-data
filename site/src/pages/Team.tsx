@@ -26,7 +26,7 @@ import { HeroWash } from "@/components/app/hero-wash";
 import { InsightCard, RankRows, RateRows } from "@/components/app/insight-cards";
 import { MatchMarkets } from "@/components/app/match-markets";
 import { ValueBars } from "@/components/app/mini-bars";
-import { Crumbs, Section } from "@/components/app/page";
+import { Crumbs, GroupCard, Section } from "@/components/app/page";
 import { PillGroup } from "@/components/app/pill-group";
 import { PillTabs } from "@/components/app/pill-tabs";
 import { PlayerName } from "@/components/app/player-name";
@@ -158,5 +158,5 @@ function Results({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
   const { store } = useData();
   const games = useMemo(() => teamForm(store, teamIdx, FORMATS.indexOf(fmt), RESULTS) as any[], [store, teamIdx, fmt]);
   if (!games.length) return <EmptyState title={`No ${fmt} results yet`} body="Choose another format." />;
-  return <Section title={`Last ${games.length} ${fmt} results`}><FormGames games={games} store={store} className="-mx-gutter overflow-hidden lg:mx-0 lg:rounded-2xl lg:bg-card lg:px-inset" /></Section>;
+  return <Section title={`Last ${games.length} ${fmt} results`}><GroupCard><FormGames games={games} store={store} team={teamIdx} className="[&>li:first-child]:border-t-0" /></GroupCard></Section>;
 }

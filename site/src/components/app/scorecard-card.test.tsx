@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
-import { LiveBoard, ScorecardAccordion, ScorecardBody } from "./live-board";
+import { LiveBoard, ScorecardBody } from "./live-board";
 
 Element.prototype.scrollTo = () => {}; // jsdom has none; segmented PillGroup scrolls the active tab into view
 
@@ -20,17 +20,17 @@ const inn = { n: 1, team: "Pakistan", runs: 281, wkts: 5, overs: 67.2, extras: {
 const match = { card: [inn], teams: [], players: [] };
 
 describe("Fixture scorecard", () => {
-  it("opens and closes the innings card inline without repeating totals while collapsed", () => {
-    render(<MemoryRouter><ScorecardAccordion match={match} /></MemoryRouter>);
-    const toggle = screen.getByRole("button", { name: "Full scorecard" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
+  it("shows partnerships and the match facts, and the facts alone before there is a card", () => {
+    const partnerships = [{ a: { name: "Azan Awais", runs: 18, balls: 18 }, b: { name: "Saud Shakeel", runs: 4, balls: 17 }, runs: 27, balls: 35 }];
+    const info: [string, string][] = [["Toss", "Sri Lanka won the toss and chose to field"]];
+    const { rerender } = render(<MemoryRouter><ScorecardBody match={{ ...match, card: [{ ...inn, partnerships }] }} info={info} /></MemoryRouter>);
+    expect(screen.getByText("Partnerships")).toBeInTheDocument();
+    expect(screen.getByText("27")).toBeInTheDocument();
+    expect(screen.getByText("18 (18)")).toBeInTheDocument();
+    expect(screen.getByText("Sri Lanka won the toss and chose to field")).toBeInTheDocument();
+    rerender(<MemoryRouter><ScorecardBody match={{}} info={info} /></MemoryRouter>);
     expect(screen.queryByRole("table")).toBeNull();
-    expect(screen.queryByText(/281/)).toBeNull();
-    fireEvent.click(toggle);
-    expect(screen.getByRole("button", { name: "Hide scorecard" })).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getAllByRole("table")).toHaveLength(2); // batting and bowling, the same aligned DataTable
-    fireEvent.click(toggle);
-    expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.getByText("Toss")).toBeInTheDocument();
   });
 
   it("keeps batting and bowling on the full innings page", () => {
@@ -52,8 +52,8 @@ describe("Fixture scorecard", () => {
       { name: "Ghori", team: "Pakistan", runs: 7, balls: 10 },
       { name: "Asitha Fernando", team: "Sri Lanka", wickets: 2, conceded: 64, ballsBowled: 92, current: true },
     ] };
-    render(<MemoryRouter><LiveBoard match={live} /><ScorecardAccordion match={live} inPlay /></MemoryRouter>);
-    expect(screen.getByText("S Shakeel")).toBeInTheDocument();
+    render(<MemoryRouter><LiveBoard match={live} /><ScorecardBody match={live} /></MemoryRouter>);
+    expect(screen.getAllByText("S Shakeel").length).toBeGreaterThan(0);
     const faces = [...screen.getByRole("region", { name: "Live scoreboard" }).querySelectorAll('[data-slot="avatar"]')];
     expect(faces).toHaveLength(3);
     for (const face of faces) {
@@ -62,8 +62,6 @@ describe("Fixture scorecard", () => {
     }
     expect(screen.getByText("15.2-64-2")).toBeInTheDocument();
     expect(screen.getByLabelText(/This over/)).toBeInTheDocument();
-    expect(screen.queryByText("CRR")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Full scorecard" }));
     expect(screen.queryByText("CRR")).toBeNull();
     expect(screen.queryByText(/P.?ship/i)).toBeNull();
     expect(screen.getAllByRole("table")).toHaveLength(2);

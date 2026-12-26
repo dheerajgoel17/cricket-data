@@ -2098,3 +2098,8 @@ test("scheduledLive: an Upcoming row the source's lists dropped is asked from th
   assert.equal(gapShown(m, { live: {}, card: null }), false); // a page that says nothing of play shows nothing
   assert.equal(gapShown(m, { live: { summary: "Toss delayed due to rain", teams: [], innings: [], players: [] }, card: null }), true);
 });
+
+test("parseIvForm keeps draws, ties and no results: a side's five stays five", () => {
+  assert.deepEqual(parseIvForm("W1L2D1L1-W1D3W1"), [["L", "D", "L", "L", "W"], ["W", "D", "D", "D", "W"]]);
+  assert.deepEqual(parseIvForm("T1N1W1"), [["W", "NR", "T"]]);
+});

@@ -2,14 +2,12 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
-import { TableCellsIcon } from "@heroicons/react/24/outline";
 import { ballKind, ballsToOvers, expectsNextBall, liveBoard, liveCard, namesMatch, teamKey, ongoingOverBalls, oversToBalls } from "@cricket/engine/live.js";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { BatIcon } from "@/components/app/cricket-icons";
 import { PillGroup } from "@/components/app/pill-group";
 import { PlayerFace, TeamBadge } from "@/components/app/badges";
 import { PlayerAvatar, PlayerPortrait } from "@/components/app/portrait";
-import { DataTable } from "@/components/app/page";
+import { DataTable, FactRows, GroupCard, Section } from "@/components/app/page";
 import { abbr } from "@/lib/format";
 import { shortDismissal, shortName } from "@/lib/scorecard-names";
 import { teamColor, teamColors } from "@/lib/team-colors";
@@ -226,22 +224,44 @@ function WicketTrack({ fow, ballsSoFar, limitBalls }: { fow: any[]; ballsSoFar: 
   );
 }
 
-/** A section heading on the card (the same `h3` the player game log uses). */
-const CardHead = ({ children }: { children: ReactNode }) => <h3 className="pb-tight pt-snug text-body font-label">{children}</h3>;
-
-/** Tables on the card run edge to edge: the first and last cell take the page gutter. */
+/** Table cells take the card's own side padding; the name column gets the spare width. */
 const EDGE_CELLS = "[&_td:first-child]:w-full [&_td:first-child]:max-w-0 [&_td]:px-tight [&_td]:py-hair [&_th]:px-tight [&_td:first-child]:pl-gutter [&_td:last-child]:pr-gutter [&_th:first-child]:pl-gutter [&_th:last-child]:pr-gutter";
 
+/** One stand: each batter's share at the ends, the total (extras included) between them, and a bar split by the two shares. */
+function Stand({ p, team, teams, colour }: { p: any; team: string; teams?: Side[]; colour: string }) {
+  const both = Math.max(1, p.a.runs + p.b.runs);
+  const end = (x: any, right?: boolean) => (
+    <span className={cn("min-w-0", right && "text-right")}>
+      <Who name={x.name} team={team} sides={teams} short plain className="block truncate text-callout" />
+      <span className="block text-footnote tabular-nums text-muted-foreground">{x.runs} ({x.balls})</span>
+    </span>
+  );
+  return (
+    <li className="flex flex-col gap-tight px-gutter py-snug">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-snug">
+        {end(p.a)}
+        <span className="text-center"><b className="font-condensed text-title font-emphasis tabular-nums">{p.runs}</b><span className="ml-hair text-footnote tabular-nums text-muted-foreground">({p.balls})</span></span>
+        {end(p.b, true)}
+      </div>
+      <div className="flex h-1 gap-hair overflow-hidden rounded-full bg-muted" aria-hidden>
+        <span style={{ width: `${(p.a.runs / both) * 100}%`, backgroundColor: colour }} />
+        <span className="bg-muted-foreground/50" style={{ width: `${(p.b.runs / both) * 100}%` }} />
+      </div>
+    </li>
+  );
+}
+
 /**
- * Full scorecard, phone first and edge to edge, built from the shared pieces: an innings tab row (several innings, `PillGroup`) → a team-colour band
+ * Full scorecard, phone first, built from the page's own pieces (`Section` headings over `Panel` cards): an innings tab row (several innings, `PillGroup`) → a team-colour band
  * (crest · team · score · overs · run rate) → Batting and Bowling as `DataTable`s with aligned columns (batting: avatar · name and dismissal · R · B · 4s · 6s · SR, extras
- * and total as rows; the not-out batter carries the bat mark, 50+ turns primary; bowling: O · M · R · W · Econ) → Fall of wickets (a track of the innings with a red marker per wicket, then slim rows: wicket · batter · score · over · stand) → Yet to bat.
+ * and total as rows; the not-out batter carries the bat mark, 50+ turns primary; bowling: O · M · R · W · Econ) → Fall of wickets (a track of the innings with a red marker per wicket, then slim rows: wicket · batter · score · over · stand) → Partnerships → Yet to bat → Match info (toss, ground, series; shown even before the first ball).
  * No partnership / last-wkt / CRR strip here — that stays on the live strip above. So-far only, never settlement.
  */
-export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?: Side[]; /** The innings length in balls (T20 120, ODI 300 …): the fall-of-wickets track runs to it. Unknown: it runs to the overs so far. */ limitBalls?: number | null }) {
+export function ScorecardBody({ match, teams, limitBalls, info = [] }: { match: any; teams?: Side[]; /** Match facts (toss, ground, series …) for the card at the end. */ info?: [string, ReactNode][]; /** The innings length in balls (T20 120, ODI 300 …): the fall-of-wickets track runs to it. Unknown: it runs to the overs so far. */ limitBalls?: number | null }) {
   const [pick, setPick] = useKept<string | undefined>(`scorecard:${match?.a ?? ""}`, undefined);
   const card = cardInns(match);
-  if (!card.length) return null;
+  const facts = info.length ? <Section title="Match info"><GroupCard><FactRows rows={info} /></GroupCard></Section> : null;
+  if (!card.length) return facts;
   const at = pick && card.some((i: any) => innId(i) === pick) ? card.findIndex((i: any) => innId(i) === pick) : card.length - 1;
   const inn = card[at];
   const balls = inn.overs != null ? oversToBalls(inn.overs) : null;
@@ -260,14 +280,14 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
   const extras = extrasText(inn.extras);
   const bowlTeam = teams?.find(([n]) => teamKey(n) !== teamKey(inn.team))?.[0]; // the side bowling in this innings
   return (
-    <div className="flex flex-col pb-snug">
+    <div className="flex flex-col gap-stack">
       {multi ? (
-        <div className="pb-snug">
-          <PillGroup segmented layoutId="scorecard-side" label="Innings" value={innId(inn)} onChange={setPick} items={tabs} className="w-full" itemClassName="min-w-0 flex-1 justify-center" />
-        </div>
+        <PillGroup segmented layoutId="scorecard-side" label="Innings" value={innId(inn)} onChange={setPick} items={tabs} className="w-full" itemClassName="min-w-0 flex-1 justify-center" />
       ) : null}
 
-      <div className="-mx-gutter flex items-center justify-between gap-snug px-gutter py-snug text-white" style={{ backgroundColor: `color-mix(in srgb, ${colour} 55%, #101014)` }}>
+      <Section title="Batting">
+      <GroupCard>
+      <div className="flex items-center justify-between gap-snug px-gutter py-snug text-white" style={{ backgroundColor: `color-mix(in srgb, ${colour} 55%, #101014)` }}>
         <span className="flex min-w-0 items-center gap-snug">
           <TeamBadge name={inn.team || ""} size="sm" className="size-7" />
           <span className="min-w-0 truncate text-body font-emphasis">{inn.team || `Innings ${inn.n}`}</span>
@@ -279,9 +299,7 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
       </div>
 
       {!!inn.batters?.length && (
-        <>
-          <CardHead>Batting</CardHead>
-          <div aria-label="Batting" className={cn("-mx-gutter border-t border-hairline", EDGE_CELLS, "[&_td]:align-top")}>
+          <div className={cn(EDGE_CELLS, "[&_td]:align-top")}>
             <DataTable
               columns={["Batter", "R", "B", "4s", "6s", "SR"]}
               rows={[
@@ -312,14 +330,33 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
               ]}
             />
           </div>
-        </>
+      )}
+      </GroupCard>
+      </Section>
+
+      {!!inn.bowlers?.length && (
+        <Section title="Bowling">
+          <GroupCard className={EDGE_CELLS}>
+            <DataTable
+              columns={["Bowler", "O", "M", "R", "W", "Econ"]}
+              rows={inn.bowlers.map((p: any) => [
+                <span key="n" className="flex items-center gap-snug"><RowKit name={p.name} team={p.team || bowlTeam} sides={teams} /><Who name={p.name} team={p.team} sides={teams} short plain className="text-callout" /></span>,
+                fmtOv(p.overs),
+                p.maidens ?? (match?.archivedSummary ? "—" : 0),
+                p.conceded ?? 0,
+                <b key="w" className={cn("font-emphasis", (p.wickets ?? 0) > 0 ? "text-primary" : "text-foreground")}>{p.wickets ?? 0}</b>,
+                p.econ != null ? Number(p.econ).toFixed(2) : "—",
+              ])}
+            />
+          </GroupCard>
+        </Section>
       )}
 
       {!!inn.fow?.length && (
-        <>
-          <CardHead>Fall of wickets</CardHead>
-          <WicketTrack fow={inn.fow} ballsSoFar={balls} limitBalls={limitBalls} />
-          <div aria-label="Fall of wickets" className={cn("-mx-gutter border-t border-hairline", EDGE_CELLS)}>
+        <Section title="Fall of wickets">
+          <GroupCard>
+          <div className="px-gutter pt-snug"><WicketTrack fow={inn.fow} ballsSoFar={balls} limitBalls={limitBalls} /></div>
+          <div className={cn("border-t border-hairline", EDGE_CELLS)}>
             <DataTable
               columns={["Batter out", "Score", "Over", "Stand"]}
               rows={inn.fow.map((w: any, i: number) => [
@@ -333,38 +370,33 @@ export function ScorecardBody({ match, teams, limitBalls }: { match: any; teams?
               ])}
             />
           </div>
-        </>
+          </GroupCard>
+        </Section>
+      )}
+
+      {!!inn.partnerships?.length && (
+        <Section title="Partnerships">
+          <GroupCard>
+            <ul className="divide-y divide-hairline">
+              {inn.partnerships.map((p: any) => <Stand key={`${p.a.name}-${p.b.name}`} p={p} team={inn.team} teams={teams} colour={colour} />)}
+            </ul>
+          </GroupCard>
+        </Section>
       )}
 
       {!!yet.length && (
-        <>
-          <CardHead>Yet to bat</CardHead>
-          <p className="-mx-gutter border-t border-hairline px-gutter py-snug text-callout text-muted-foreground">
-            {yet.map((n: string, i: number) => (
-              <Fragment key={n}>{i > 0 && " · "}<Who name={n} team={inn.team} sides={teams} short plain className="font-copy" /></Fragment>
-            ))}
-          </p>
-        </>
+        <Section title="Yet to bat">
+          <GroupCard>
+            <p className="px-gutter py-snug text-callout text-muted-foreground">
+              {yet.map((n: string, i: number) => (
+                <Fragment key={n}>{i > 0 && " · "}<Who name={n} team={inn.team} sides={teams} short plain className="font-copy" /></Fragment>
+              ))}
+            </p>
+          </GroupCard>
+        </Section>
       )}
 
-      {!!inn.bowlers?.length && (
-        <>
-          <CardHead>Bowling</CardHead>
-          <div className={cn("-mx-gutter border-t border-hairline", EDGE_CELLS)}>
-            <DataTable
-              columns={["Bowler", "O", "M", "R", "W", "Econ"]}
-              rows={inn.bowlers.map((p: any) => [
-                <span key="n" className="flex items-center gap-snug"><RowKit name={p.name} team={p.team || bowlTeam} sides={teams} /><Who name={p.name} team={p.team} sides={teams} short plain className="text-callout" /></span>,
-                fmtOv(p.overs),
-                p.maidens ?? (match?.archivedSummary ? "—" : 0),
-                p.conceded ?? 0,
-                <b key="w" className={cn("font-emphasis", (p.wickets ?? 0) > 0 ? "text-primary" : "text-foreground")}>{p.wickets ?? 0}</b>,
-                p.econ != null ? Number(p.econ).toFixed(2) : "—",
-              ])}
-            />
-          </div>
-        </>
-      )}
+      {facts}
     </div>
   );
 }
@@ -421,25 +453,5 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
       <div className={cn("grid min-w-0 content-start gap-tight border-r border-hairline py-snug pl-gutter pr-inset lg:gap-snug lg:pb-0 lg:pt-inset", batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bat : bowl}</div>
       <div className={cn("grid min-w-0 content-start gap-tight py-snug pl-inset pr-gutter lg:gap-snug lg:pb-0 lg:pt-inset", !batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bowl : bat}</div>
     </section>
-  );
-}
-
-export function ScorecardAccordion({ match, teams, limitBalls }: { match: any; teams?: Side[]; inPlay?: boolean; limitBalls?: number | null }) {
-  const [section, setSection] = useState("");
-  return (
-    <Accordion type="single" collapsible value={section} onValueChange={setSection} className="min-w-0">
-      <AccordionItem value="scorecard" className="border-0">
-        <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
-          <span className="flex min-w-0 items-center gap-snug">
-            <TableCellsIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-            {section ? "Hide scorecard" : "Full scorecard"}
-          </span>
-        </AccordionTrigger>
-        {/* Gutter on the shell; the band, lists and tables pull out to the card edges with -mx-gutter. */}
-        <AccordionContent className="flex flex-col gap-0 border-t border-hairline px-gutter py-0">
-          <ScorecardBody match={match} teams={teams} limitBalls={limitBalls} />
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
   );
 }

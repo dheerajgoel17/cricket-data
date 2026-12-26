@@ -2724,11 +2724,9 @@
     "exports": [
       "Ball",
       "LiveBoard",
-      "ScorecardAccordion",
       "ScorecardBody"
     ],
     "dependencies": [
-      "site/src/components/ui/accordion.tsx",
       "site/src/components/app/cricket-icons.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
@@ -2802,13 +2800,17 @@
       "LineTrail",
       "MarketPanel",
       "MoveChart",
+      "MovementPanel",
       "OddsGraph",
       "OddsStrip"
     ],
     "dependencies": [
       "site/src/components/ui/badge.tsx",
       "site/src/components/app/line-plot.tsx",
-      "site/src/components/app/pill-group.tsx"
+      "site/src/components/app/pill-group.tsx",
+      "site/src/components/app/page.tsx",
+      "site/src/components/app/empty-state.tsx",
+      "site/src/components/app/skeletons.tsx"
     ]
   },
   {
@@ -2882,6 +2884,7 @@
       "site/src/components/ui/item.tsx",
       "site/src/components/app/badges.tsx",
       "site/src/components/app/recent-form.tsx",
+      "site/src/components/app/match-weather.tsx",
       "site/src/components/app/broadcaster-badge.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/pill-group.tsx",
@@ -2916,6 +2919,17 @@
     ],
     "dependencies": [
       "site/src/components/app/status-label.tsx"
+    ]
+  },
+  {
+    "path": "site/src/components/app/match-weather.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "MatchWeather"
+    ],
+    "dependencies": [
+      "site/src/components/app/page.tsx"
     ]
   },
   {
@@ -2997,6 +3011,8 @@
       "DetailSplit",
       "DirectoryList",
       "EmptyNote",
+      "FactRows",
+      "GroupCard",
       "Muted",
       "OddsText",
       "PageTitle",
@@ -3112,6 +3128,7 @@
       "RecentForm"
     ],
     "dependencies": [
+      "site/src/components/app/page.tsx",
       "site/src/components/app/badges.tsx"
     ]
   },

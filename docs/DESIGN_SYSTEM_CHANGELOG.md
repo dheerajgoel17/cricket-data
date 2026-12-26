@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-26 — web: match page sections as grouped cards
+
+- `GroupCard` and `FactRows` (`components/app/page.tsx`): the `DirectoryList` card shape, shared. Preview and Scorecard are `Section` + `GroupCard`.
+- `MatchWeather` (new) replaces the single temperature line. `ScorecardAccordion` and the two expanders under the scoreboard are removed: **Scorecard** and **Odds graph** are section tabs.
+- `FormGames` rows open the match page, or their details in place.
+
 ## 2026-12-25 — web: the graph loader on desktop Home
 
 - `BrandLoader` (web twin of the app's) shows on desktop while Home is prepared: in place of the pre-rendered phone layout, which drew without the sidebar and then jumped, and in place of the props rows skeleton. Phones are unchanged.

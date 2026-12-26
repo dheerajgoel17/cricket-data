@@ -5,7 +5,7 @@
  */
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowTopRightOnSquareIcon, CloudIcon, SunIcon, TvIcon } from "@heroicons/react/24/outline";
+import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 import { FORMATS } from "@cricket/engine/util.js";
 import { teamKey } from "@cricket/engine/live.js";
 import { matchSquads, squadProfileIndex } from "@cricket/engine/preview.js";
@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/badge";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { TeamBadge, PlayerFace } from "./badges";
 import { FormChips, FormGames } from "./recent-form";
-import { formatTemp, formatWind } from "@cricket/engine/units.js";
+import { MatchWeather } from "./match-weather";
 import { useLogoColor } from "@/lib/useLogoColor";
 import { teamLogos } from "@/lib/assets";
 import { colorDistance } from "@cricket/engine/logo-color.js";
@@ -29,7 +29,7 @@ import { broadcastersFor } from "@cricket/engine/broadcasters.js";
 import { useCountry } from "@/lib/useCountry";
 import { useBroadcasterLogos } from "@/lib/useBroadcasterLogos";
 import { BroadcasterBadge } from "./broadcaster-badge";
-import { Section } from "./page";
+import { GroupCard, Section } from "./page";
 import { PillGroup } from "./pill-group";
 import { RowsSkeleton } from "./skeletons";
 import { EmptyState } from "./empty-state";
@@ -102,17 +102,17 @@ function SquadList({ live, store, identity, gender, names }: { live?: any; store
   const named = !confirmed && fromSource?.kind === "named" ? fromSource.players : null;
   const rows = confirmed || named || [];
   if (!rows.length) {
-    return <Muted className="text-callout">XI not announced yet — and no named match squad from the live source.</Muted>;
+    return <GroupCard className="px-gutter py-snug"><Muted className="text-callout">XI not announced yet — and no named match squad from the live source.</Muted></GroupCard>;
   }
   return (
     <>
-      <ol className="-mx-gutter lg:mx-0">
+      <ol className="overflow-hidden rounded-2xl bg-card">
         {rows.map((p: any, i: number) => {
           const idx = squadProfileIndex(store, p, identity, gender, names);
           return (
             <li key={`${p.id || p.name}-${i}`} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
               {idx != null ? (
-              <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-card lg:px-0">
+              <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-accent">
                 <Link to={`/player/${idx}`} aria-label={`${p.name} player page`}>
                 <ItemMedia><PlayerFace idx={idx} size="md" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair">
@@ -122,7 +122,7 @@ function SquadList({ live, store, identity, gender, names }: { live?: any; store
                 </Link>
               </Item>
               ) : (
-              <Item size="sm" className="rounded-none border-0 px-gutter py-snug lg:px-0">
+              <Item size="sm" className="rounded-none border-0 px-gutter py-snug">
                 <ItemMedia><PlayerFace idx={idx} size="md" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair">
                   <ItemTitle className="max-w-full"><span className="truncate">{p.name || "–"}</span></ItemTitle>
@@ -214,35 +214,24 @@ export function MatchPreview({
     const extra = logoRows.map((r) => ({ id: r.id, name: r.name, aliases: [], regions: r.regions || [], url: r.site_url || "" }));
     return broadcastersFor(match?.broadcast, country, extra).map((b: any) => ({ ...b, logo: logo.get(b.id), url: b.url || logoRows.find((r) => r.id === b.id)?.site_url || "" })).filter((b: any) => /^https:\/\//.test(b.url));
   }, [match?.broadcast, country, logoRows]);
-  const w = match?.weather;
-  const temp = w?.temp ? formatTemp(w.temp, country) : "";
-  const WeatherIcon = /rain|shower|storm|drizzle/i.test(w?.summary || "") ? CloudIcon : /cloud|overcast|fog|mist/i.test(w?.summary || "") ? CloudIcon : SunIcon;
-  const weatherTip = [w?.summary, w?.wind ? `${formatWind(w.wind, country)} wind` : "", w?.rain ? `${w.rain} rain` : ""].filter(Boolean).join(" · ");
-
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
-      {(!!channels.length || !!temp) && (
-        <div className="-mx-gutter flex min-w-0 items-center gap-snug border-y border-hairline px-gutter py-snug lg:mx-0 lg:px-0" aria-label={channels.length ? "Where to watch" : "Weather"}>
-          {!!channels.length && (
-            <>
-              <TvIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-gutter">{channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}</span>
-            </>
-          )}
-          {temp && (
-            <span className="inline-flex shrink-0 items-center gap-hair text-callout tabular-nums text-muted-foreground" title={weatherTip} aria-label={`Weather ${temp}${weatherTip ? `, ${weatherTip}` : ""}`}>
-              <WeatherIcon className="size-4" aria-hidden />{temp}
-            </span>
-          )}
-        </div>
+      <MatchWeather venue={fx.venue} start={fx.start} sheet={match?.weather} />
+
+      {!!channels.length && (
+        <Section title="Where to watch">
+          <GroupCard className="flex flex-wrap items-center gap-x-gutter gap-y-snug px-gutter py-snug">
+            {channels.map((c) => <BroadcasterBadge key={c.id} b={c} />)}
+          </GroupCard>
+        </Section>
       )}
 
       {forms.some((f) => f.results.length || f.games.length) && (
         <Section title="Team form">
-          <Accordion type="multiple" className="-mx-gutter border-y border-hairline lg:mx-0">
+          <Accordion type="multiple" className="overflow-hidden rounded-2xl bg-card">
             {forms.map(({ name, idx, results, games }) => (
               <AccordionItem key={idx} value={String(idx)} className="border-hairline">
-                <AccordionTrigger disabled={!games.length} className="min-h-row gap-snug rounded-none px-gutter py-snug hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:px-0 [&>svg]:motion-reduce:transition-none">
+                <AccordionTrigger disabled={!games.length} className="min-h-row gap-snug rounded-none px-gutter py-snug hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
                   <span className="flex min-w-0 flex-1 items-center gap-snug">
                     <TeamBadge name={name} size="sm" />
                     <span className="min-w-0 flex-1 truncate text-callout font-label">{name}</span>
@@ -250,7 +239,7 @@ export function MatchPreview({
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pb-0">
-                  <FormGames games={games} store={store} />
+                  <FormGames games={games} store={store} team={idx} />
                 </AccordionContent>
               </AccordionItem>
             ))}
@@ -260,7 +249,7 @@ export function MatchPreview({
 
       {known.length === 2 && !!sheetH2h.length && (
         <Section title="Head to head">
-          <SheetH2h rows={sheetH2h} aName={known[0][0]} bName={known[1][0]} />
+          <GroupCard className="px-gutter py-snug"><SheetH2h rows={sheetH2h} aName={known[0][0]} bName={known[1][0]} /></GroupCard>
         </Section>
       )}
 
@@ -275,7 +264,7 @@ export function MatchPreview({
 
       {rule && (
         <Section title="Playing conditions">
-          <Item asChild size="sm" className="px-0">
+          <Item asChild size="sm" className="rounded-2xl border-0 bg-card px-gutter py-snug">
             <a href={rule.source} target="_blank" rel="noopener noreferrer">
               <ItemContent>
                 <ItemTitle>{rule.title}</ItemTitle>
@@ -298,10 +287,10 @@ export function MatchPreview({
             {kindTabs.length > 1 && (
               <PillGroup chips layoutId="fx-preview-press" label="Press kind" value={kindTabs.some(([k]) => k === pressKind) ? pressKind : "all"} onChange={setPressKind} items={kindTabs} />
             )}
-            <ul className="-mx-gutter lg:mx-0">
+            <ul className="overflow-hidden rounded-2xl bg-card">
               {pressItems.map((it: any) => (
-                <li key={it.url} className="relative after:absolute after:bottom-0 after:left-gutter after:right-0 after:h-px after:bg-hairline last:after:hidden lg:after:left-0">
-                  <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-card lg:px-0">
+                <li key={it.url} className="relative after:absolute after:bottom-0 after:left-gutter after:right-0 after:h-px after:bg-hairline last:after:hidden">
+                  <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-accent">
                     <a href={it.url} target="_blank" rel="noopener noreferrer" onClick={() => track("preview_news_click", { kind: it.kind || "", softTag: it.softTag || "" })}>
                       <ItemContent className="min-w-0 gap-hair">
                         <ItemTitle className="line-clamp-2 max-w-full">{it.title}</ItemTitle>

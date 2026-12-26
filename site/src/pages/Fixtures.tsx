@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpOnSquareIcon, ChevronLeftIcon } from "@heroicons/react/24/outline";
@@ -44,7 +44,8 @@ import { TeamBadge, usePreloadTeams } from "@/components/app/badges";
 import { NO_SCORE } from "@/components/app/fixture-card";
 import { CompactMatchStrip, LineScore, MatchInfoRow, MatchScoreboard } from "@/components/app/match-scoreboard";
 import { LiveBoard, ScorecardBody, hasCard } from "@/components/app/live-board";
-import { MarketPanel } from "@/components/app/market-panel";
+import { MarketPanel, MovementPanel } from "@/components/app/market-panel";
+import { tossLine } from "@/lib/toss-line";
 import { FixtureInningsCharts } from "@/components/app/innings-charts";
 import { FixtureWinProb } from "@/components/app/win-prob";
 import { INNINGS_BALLS } from "@/lib/scorecard-names";
@@ -60,7 +61,7 @@ const STAT_OPTIONS: [string, string][] = Object.entries(STATS).map(([k, v]: any)
 const HITS: [number, string][] = [[0.5, "50%+"], [0.6, "60%+"], [0.7, "70%+"], [0.8, "80%+"]];
 const fmtOf = (f: any) => (FORMATS.includes(f?.fmt) ? f.fmt : "T20");
 
-const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["preview", "Preview"], ["innings", "Innings"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"]];
+const TABS: [string, string][] = [["props", "Props"], ["fancy", "Match Fancy"], ["scorecard", "Scorecard"], ["odds", "Odds graph"], ["preview", "Preview"], ["innings", "Innings"], ["ground", "Ground"], ["toss", "Toss"], ["oddeven", "Odd / Even"]];
 
 /** One match header for scheduled, live and completed fixtures. */
 function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: boolean; onPin?: (pin: PinScore | null) => void }) {
@@ -129,15 +130,28 @@ function MatchHeader({ f, match, live, onPin }: { f: any; match: any; live: bool
           pending={on && !match}
         />
         <LineScore sides={[{ name: f.a, ix: f.a_ix, score: scores[0], batting: !!batNow && batNow === teamKey(f.a), bowling: !!batNow && batNow !== teamKey(f.a) }, { name: f.b, ix: f.b_ix, score: scores[1], batting: !!batNow && batNow === teamKey(f.b), bowling: !!batNow && batNow !== teamKey(f.b) }]} />
-        <div className="overflow-hidden bg-card">
-          <MarketPanel
-            fx={f}
-            match={match}
-            scorecard={hasCard(match) ? <ScorecardBody match={match} teams={knownSides} limitBalls={INNINGS_BALLS[f.fmt || ""]} /> : null}
-          />
-        </div>
+        <MarketPanel fx={f} match={match} />
       </div>
     </section>
+  );
+}
+
+/** The Scorecard tab and route: the card, then the match facts we hold (toss from the live source, else from the match's past-data row; ground, series). */
+function Scorecard({ fx, match, teams }: { fx: any; match: any; teams: [string, number][] }) {
+  const { store } = useData();
+  const past = useMemo(() => matchIndexForFixture(store, fx), [store, fx]);
+  const toss = match?.toss || (past >= 0 ? tossLine(store, past) : "");
+  const info: [string, ReactNode][] = [
+    ...(toss ? [["Toss", toss] as [string, ReactNode]] : []),
+    ...(fx.venue ? [["Ground", fx.venue] as [string, ReactNode]] : []),
+    ...(fx.series ? [["Series", fx.series] as [string, ReactNode]] : []),
+    ...(fx.start?.length > 10 ? [["Start", `${dayLabel(dayKey(fx))}, ${localTime(fixtureStart(fx))}`] as [string, ReactNode]] : []),
+  ];
+  return (
+    <div className="flex flex-col gap-stack">
+      {!hasCard(match) && <EmptyState art="match" title="No scorecard yet" body="There is no card for this match from our source yet. It shows here once play has started." />}
+      <ScorecardBody match={match} teams={teams} limitBalls={INNINGS_BALLS[fx.fmt || ""]} info={info} />
+    </div>
   );
 }
 
@@ -162,7 +176,7 @@ export function FixturePage() {
   const known = teams.filter(([, i]) => i >= 0);
   const hasGround = fixtureHasGround(store, fx?.venue);
   const hasInnings = useMemo(() => !!fx && matchIndexForFixture(store, fx) >= 0, [store, fx]);
-  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "ground" ? hasGround : k === "preview" ? known.length > 0 : k === "innings" ? hasInnings : true));
+  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "ground" ? hasGround : k === "scorecard" ? !!fx && (hasCard(match) || fixtureState(fx, match?.status) !== "upcoming") : k === "odds" ? !!match && (!!match.markets || match.status !== "upcoming") : k === "preview" ? known.length > 0 : k === "innings" ? hasInnings : true));
   // old links: ?tab=markets → fancy; ?tab=form → preview (form lives on Preview now)
   const wanted = q.tab === "markets" ? "fancy" : q.tab === "form" ? "preview" : q.tab;
   const tab = tabs.some(([k]) => k === wanted) ? wanted : tabs[0][0];
@@ -203,7 +217,7 @@ export function FixturePage() {
           <ChevronLeftIcon className="size-5" />
         </button>
         <PageTitle sub={[fixtureScoreTitle(fx, match), match?.session || liveBlurb(match)].filter(Boolean).join(" · ") || undefined}>Scorecard</PageTitle>
-        {hasCard(match) ? <ScorecardBody match={match} teams={known} limitBalls={INNINGS_BALLS[fx.fmt || ""]} /> : <EmptyState art="match" title="No scorecard yet" body="There is no card for this match from our source yet. It shows here once play has started." />}
+        <Scorecard fx={fx} match={match} teams={known} />
       </div>
     );
   }
@@ -229,6 +243,8 @@ export function FixturePage() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-tight">
           {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} archive={archived ? doc : undefined} saved={final ? saved : null} archivedScore={match?.archivedSummary ? match : undefined} />}
+          {tab === "scorecard" && <Scorecard fx={fx} match={match} teams={known} />}
+          {tab === "odds" && <MovementPanel fx={fx} match={match} />}
           {tab === "preview" && <MatchPreview fx={fx} teams={known} fmt={fmt} match={match} />}
           {tab === "innings" && <FixtureInningsCharts fx={fx} />}
           {tab === "ground" && (

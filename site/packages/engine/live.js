@@ -884,6 +884,7 @@ export function parseMatchRecord(sv) {
     start: "",
     summary: result || interruption || comment || (done ? statusText : ""),
     note: "",
+    toss: [comment, statusText].find(isTossComplete) || "",
     session: done ? "" : sessionLabel(interruption),
     url: "",
     teams: [
@@ -935,7 +936,7 @@ export function parsePackedSide(pack, names = {}) {
 }
 
 /**
- * Source form string `tf` (e.g. `W1L4-W1L3W1`): runs of W/L + count per side, newest first in the string.
+ * Source form string `tf` (e.g. `W1L2D1L1-W1D3W1`): runs of result letter (W, L, D draw, T tie, N no result) + count per side, newest first in the string.
  * Returns oldest→newest (e.g. `["L","L","L","L","W"]`) so FormChips can underline the latest on the right.
  */
 export function parseIvForm(tf) {
@@ -943,8 +944,8 @@ export function parseIvForm(tf) {
   if (!raw) return [];
   return raw.split("-").map((side) => {
     const runs = [];
-    for (const m of String(side).matchAll(/([WL])(\d+)/gi)) {
-      const letter = m[1].toUpperCase(), n = Math.min(10, Number(m[2]) || 0);
+    for (const m of String(side).matchAll(/(NR|[WLDTN])(\d+)/gi)) {
+      const letter = m[1].toUpperCase().replace(/^N$/, "NR"), n = Math.min(10, Number(m[2]) || 0);
       for (let i = 0; i < n; i++) runs.push(letter);
     }
     return runs.reverse();
@@ -1016,6 +1017,9 @@ export function parseDetailsPage(html) {
     summary: ivDoc.wU.wC || "",
     wind: ivDoc.wU.wS || "",
     rain: ivDoc.wU.rP || "",
+    humidity: ivDoc.wU.hum || "",
+    low: ivDoc.wU.mnT || "",
+    high: ivDoc.wU.mxT || "",
   } : null;
   return {
     xi: packSides(ivDoc.tp, "confirmed"),
@@ -1175,6 +1179,16 @@ export function parseCardPage(html) {
   return parseCardRows(stateAt(state, "/v3/getSC4"), idMaps(state));
 }
 
+/** `p` rows of a scorecard innings: `idA.runs.balls.idB.runs.balls.total.balls` (the total also counts extras). A row naming an unknown batter is left out. */
+function partnershipsOf(rows, names) {
+  return (Array.isArray(rows) ? rows : []).map((raw) => {
+    const f = String(raw || "").split(".");
+    if (f.length < 8 || !names[f[0]] || !names[f[3]]) return null;
+    const bat = (i) => ({ name: names[f[i]], runs: nInt(f[i + 1]), balls: nInt(f[i + 2]) });
+    return { a: bat(0), b: bat(3), runs: nInt(f[6]), balls: nInt(f[7]) };
+  }).filter(Boolean);
+}
+
 /** Scorecard rows (one per innings) with the key -> name maps they need. */
 export function parseCardRows(rows, { names, teams }) {
   if (!Array.isArray(rows) || !rows.length) return null;
@@ -1200,7 +1214,7 @@ export function parseCardRows(rows, { names, teams }) {
     const extras = extrasOf(String(row.e || "").split("."));
     return {
       n: i + 1, team: batTeam, batters, bowlers: (row.a || []).map((raw) => cardBowler(raw, names, bowlTeam)),
-      yetToBat, xi, fow, extras, runs: tot ? +tot[1] : null, wkts: tot ? +tot[2] : null, overs: balls != null ? ballsToOvers(balls) : null,
+      yetToBat, xi, fow, extras, partnerships: partnershipsOf(row.p, names), runs: tot ? +tot[1] : null, wkts: tot ? +tot[2] : null, overs: balls != null ? ballsToOvers(balls) : null,
     };
   });
   const shown = card.filter((i) => i.batters.length || i.bowlers.length || i.runs != null || i.yetToBat.length); // before the first ball a card is the batting XI, all yet to bat
@@ -1364,6 +1378,9 @@ export function buildMatch(row, live, card, prior = null, details = null) {
     overs,
     markets: placeFav(live?.markets, live?.teams, lined, same),
   };
+  // the source's toss line gives way to session and result lines, so it is kept once seen
+  const toss = live?.toss || prior?.toss || [row.summary, live?.summary].find(isTossComplete) || "";
+  if (toss) built.toss = toss;
   // Card XI first (also drives Not in XI via playingXI); details `tp` fills a side the card lacks; `tb` is the named squad until then.
   built.squads = mergeMatchSquads(matchSquads(built), details);
   // Match-sheet extras from getIV4 (same payload the source's Match Updates page uses for form / H2H / broadcast).

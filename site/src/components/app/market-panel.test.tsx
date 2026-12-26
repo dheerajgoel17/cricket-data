@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MarketPanel, MoveChart, OddsGraph, OddsStrip } from "./market-panel";
+import { MarketPanel, MovementPanel, MoveChart, OddsGraph, OddsStrip } from "./market-panel";
 
 Element.prototype.scrollTo = () => {}; // jsdom has none; the chip row scrolls its active chip into view
 
@@ -70,9 +71,14 @@ describe("market panel", () => {
   });
 });
 
+function Tabbed() {
+  const [open, setOpen] = useState(false);
+  const fx = { a: "Indonesia", b: "Cambodia", start: "2026-12-11T06:35:00.000Z", fmt: "T20" };
+  const m = { id: "B", status: "live", start: fx.start, fmt: "T20", teams: [{ name: "Indonesia", abbr: "INA" }, { name: "Cambodia", abbr: "CAM" }], markets: { fav: { name: "Indonesia" }, match: { back: 1.48, lay: 1.5 } } };
+  return (<><MarketPanel fx={fx} match={m} /><button onClick={() => setOpen(!open)}>graph tab</button>{open ? <MovementPanel fx={fx} match={m} /> : null}</>);
+}
+
 describe("a closed movement graph makes no requests", () => {
-  const start = "2026-12-11T06:35:00.000Z";
-  const match = { id: "B", status: "live", start, fmt: "T20", teams: [{ name: "Indonesia", abbr: "INA" }, { name: "Cambodia", abbr: "CAM" }], markets: { fav: { name: "Indonesia" }, match: { back: 1.48, lay: 1.5 } } };
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
   it("reads once while closed, polls while open, and stops when closed again", async () => {
@@ -80,14 +86,14 @@ describe("a closed movement graph makes no requests", () => {
     vi.stubGlobal("fetch", vi.fn(async (url: string) => { asked.push(String(url)); return new Response(JSON.stringify({ match: [{ t: 1, back: 1.48, lay: 1.5, fav: "Indonesia" }], session: [], lambi: [] })); }));
     vi.useFakeTimers();
     const pass = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
-    render(<QueryClientProvider client={new QueryClient()}><MarketPanel fx={{ a: "Indonesia", b: "Cambodia", start, fmt: "T20" }} match={match} /></QueryClientProvider>);
+    render(<QueryClientProvider client={new QueryClient()}><Tabbed /></QueryClientProvider>);
     await pass(120_000);
     expect(asked).toHaveLength(1);
     expect(asked[0]).toContain("id=B");
-    fireEvent.click(screen.getByRole("button", { name: /Price & runs movement/ }));
+    fireEvent.click(screen.getByRole("button", { name: "graph tab" }));
     await pass(46_000);
     expect(asked.length).toBeGreaterThanOrEqual(4);
-    fireEvent.click(screen.getByRole("button", { name: /Hide price & runs movement/ }));
+    fireEvent.click(screen.getByRole("button", { name: "graph tab" }));
     const closedAt = asked.length;
     await pass(120_000);
     expect(asked).toHaveLength(closedAt);

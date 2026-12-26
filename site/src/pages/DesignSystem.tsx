@@ -278,33 +278,21 @@ const COMPONENT_CARDS: readonly { id: string; title: string; detail: string; pre
   { id: "icons", title: "Icons", detail: "Heroicons in product jobs", preview: <StarIcon className="size-5" aria-hidden /> },
 ];
 
-/** Catalogue stage: OddsStrip open; graphs behind Price & runs movement accordion (fixture MarketPanel twin). */
+/** Catalogue stage: the OddsStrip under the scoreboard and the Odds graph tab's charts (MarketPanel / MovementPanel twins). */
 function MarketPanelStage() {
-  const [section, setSection] = useState("movement");
   const [testSection, setTestSection] = useState("");
   return (
     <div className="w-full min-w-0 overflow-hidden rounded-lg border border-hairline bg-card">
       <OddsStrip markets={{ fav: { abbr: "NAM" }, match: { back: 1.48, lay: 1.5 }, session: { a: "52", b: "53" }, session_overs: "6", lambi: { a: "341", b: "343" }, lambi_overs: "50" }} />
-      <Accordion type="single" collapsible value={section} onValueChange={setSection} className="min-w-0 border-t border-hairline">
-        <AccordionItem value="movement" className="border-0">
-          <AccordionTrigger className="min-h-control gap-snug rounded-none bg-background/60 px-gutter py-tight text-callout hover:bg-surface-hover hover:no-underline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&>svg]:motion-reduce:transition-none">
-            <span className="flex min-w-0 items-center gap-snug">
-              <ChartBarIcon className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-              {section ? "Hide price & runs movement" : "Price & runs movement"}
-              <Badge variant="secondary">Beta</Badge>
-            </span>
-          </AccordionTrigger>
-          <AccordionContent className="flex flex-col gap-0 border-t border-hairline py-0">
-            <OddsGraph teams={[{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }]} fallback={["Italy", "Namibia"]} points={[{ t: 0, back: 1.52, lay: 1.54, fav: "NAM" }, { t: 6e5, back: 1.5, lay: 1.52, fav: "NAM" }, { t: 12e5, back: 1.46, lay: 1.48, fav: "NAM" }, { t: 18e5, back: 1.48, lay: 1.5, fav: "NAM" }]} />
-            <div className="border-t border-hairline">
-              <MoveChart label="Session movement" title="Session 6 ov" decimals={0} series={[
-                { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
-                { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
-              ]} />
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      </Accordion>
+      <div className="border-t border-hairline pt-snug">
+        <OddsGraph teams={[{ name: "Italy", abbr: "ITA" }, { name: "Namibia", abbr: "NAM" }]} fallback={["Italy", "Namibia"]} points={[{ t: 0, back: 1.52, lay: 1.54, fav: "NAM" }, { t: 6e5, back: 1.5, lay: 1.52, fav: "NAM" }, { t: 12e5, back: 1.46, lay: 1.48, fav: "NAM" }, { t: 18e5, back: 1.48, lay: 1.5, fav: "NAM" }]} />
+        <div className="border-t border-hairline">
+          <MoveChart label="Session movement" title="Session 6 ov" decimals={0} series={[
+            { id: "low", label: "Lay", tone: "low", points: [{ t: 0, y: 50 }, { t: 6e5, y: 52 }, { t: 12e5, y: 51 }] },
+            { id: "high", label: "Back", tone: "high", points: [{ t: 0, y: 51 }, { t: 6e5, y: 53 }, { t: 12e5, y: 52 }] },
+          ]} />
+        </div>
+      </div>
       <div className="border-t border-hairline">
         <p className="label-cap px-gutter pt-snug text-caption text-muted-foreground">Test · 3-way</p>
         <OddsStrip markets={{
@@ -878,13 +866,13 @@ export function DesignSystemPage() {
         </PreviewFrame>
         <PreviewFrame
           title="MarketPanel"
-          description="Fixture page, below the scoreboard: OddsStrip always on; Price & runs movement (Beta badge) then Full scorecard stacked (one open at a time). Graphs are edge-to-edge MoveChart / LinePlot with high/mean/low rail captions. A price holds until the next change; nothing is smoothed or invented."
+          description="Fixture page: OddsStrip below the scoreboard; the Odds graph section tab (MovementPanel, Beta badge) holds the charts, and Scorecard is its own tab. Graphs are edge-to-edge MoveChart / LinePlot with high/mean/low rail captions. A price holds until the next change; nothing is smoothed or invented."
           source="components/app/market-panel.tsx"
           canvasClassName="items-stretch bg-background"
         >
           <MarketPanelStage />
         </PreviewFrame>
-        <PreviewFrame title="MatchPreview" description="Fixture prep as bleed rows under label-cap section heads: form (FormChips + FormGames), H2H bar, squad Items with faces, press Items with thumbnails. Form tab removed. Soft tags are press only, never settlement." source="components/app/match-preview.tsx" canvasClassName="items-stretch bg-background">
+        <PreviewFrame title="MatchPreview" description="Fixture prep as inset grouped cards (GroupCard) under label-cap section heads: weather (MatchWeather), form (FormChips + FormGames), H2H bar, squad Items with faces, press Items with thumbnails. Form tab removed. Soft tags are press only, never settlement." source="components/app/match-preview.tsx" canvasClassName="items-stretch bg-background">
           <div className="flex w-full max-w-lg flex-col gap-section px-gutter py-snug">
             <div className="flex items-center gap-snug text-footnote text-muted-foreground"><BroadcasterBadge b={{ id: "sky-sports", name: "Sky Sports", url: "https://www.skysports.com/cricket" }} /><span className="ml-auto">24° · Clear</span></div>
             <div className="flex flex-col gap-snug">

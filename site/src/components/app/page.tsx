@@ -205,6 +205,26 @@ export function Section({ title, count, aside, children, label, className }: { t
 }
 
 
+/** The inset grouped card (`DirectoryList`'s shape) a tab section's content sits in. */
+export function GroupCard({ children, className, label }: { children: ReactNode; className?: string; label?: string }) {
+  return <div aria-label={label} className={cn("min-w-0 overflow-hidden rounded-2xl bg-card", className)}>{children}</div>;
+}
+
+/** Label / value rows (match info, a past game's details): quiet label left, value right. */
+export function FactRows({ rows, className }: { rows: [string, ReactNode][]; className?: string }) {
+  return (
+    <dl className={cn("divide-y divide-hairline", className)}>
+      {rows.map(([k, v]) => (
+        <div key={k} className="flex items-baseline justify-between gap-gutter px-gutter py-snug text-callout">
+          <dt className="shrink-0 text-muted-foreground">{k}</dt>
+          <dd className="min-w-0 text-right tabular-nums">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+
 /** Directory rows (teams, venues, players): inset grouped card (iOS Settings style) with separators inset to the text (they start after the crest / face), crest / face, name, one quiet line, count and chevron. One list shape for every "pick one" page. */
 export function DirectoryList({ rows, label }: { rows: { key: string | number; to: string; media?: ReactNode; title: string; sub?: ReactNode; end?: ReactNode }[]; label: string }) {
   const ads = useFeedAds() ? feedSpots(rows.length, 6, 15) : [];
