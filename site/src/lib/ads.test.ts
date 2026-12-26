@@ -3,8 +3,10 @@ import { adsAllowed } from "./ads";
 import { slotForPath, AD_SLOTS } from "./ad-slots";
 
 describe("adsAllowed / slotForPath", () => {
-  it("has an empty catalogue until slots are remapped", () => {
-    expect(AD_SLOTS).toEqual([]);
+  it("mounts only on written blog stories", () => {
+    expect(AD_SLOTS.map((s) => s.id)).toEqual(["blog_article_end"]);
+    expect(slotForPath("/blog/a-v-b-preview")).toBe("blog_article_end");
+    for (const p of ["/blog", "/blog/tipster-report-week", "/blog/tipster-report-month-2026-11"]) expect(adsAllowed(p)).toBe(false);
   });
 
   it("mounts nothing on former ad paths", () => {

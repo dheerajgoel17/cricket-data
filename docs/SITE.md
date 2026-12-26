@@ -344,6 +344,8 @@ Phone layout (tab bar, one column, fixture cards at 80% of screen width) is unch
 ## Ads (manual creatives + AdSense)
 **Status (2026-11-21):** product mounts and the slot catalogue are **cleared**. Wrong inventory placements (`fancy_detail_top`, `player_detail_top`, `props_list_top`, `stats_top`) were removed from the app and from prod (`ad_placements` / `ad_slots`; migration `20261121_clear_ad_slots.sql`). Remap where ads should sit, then re-add catalogue rows in `site/src/lib/ad-slots.ts` + an `ad_slots` seed, mount `AdSlot` / `StatsAd`, and update this section.
 
+**Remounted (2026-12-26):** one slot, `blog_article_end` (below written blog stories on `/blog/<slug>`; not tipster reports, not the `blog.` host). Seed: `supabase/migrations/20261226_ad_slot_blog.sql`. AdSense units fill only once the AdSense account is approved.
+
 **When remounted — priority on every mount:** (1) enabled manual creative from the dashboard for that slot → (2) Google AdSense if the path is allowlisted and a slot id is set → (3) **render nothing** (no reserved hole). Manual always overrides AdSense. AdSense stays invisible until `data-ad-status="filled"`; empty outcomes are remembered in `sessionStorage` (~10 min, `lib/ad-fill.ts`).
 
 **Admin:** `/admin/ads` (`AdminAdsPage`, `noindex`) — sign-in + `ad_admins` membership. Upload creatives to Storage bucket `ad-creatives`, CRUD `ad_placements`, add/remove admins by email (Auth passwords stay in Supabase Auth; `api/ads-admin.js` + service role). Bootstrap the first admin in SQL (OPERATIONS). New placements need a non-empty catalogue.

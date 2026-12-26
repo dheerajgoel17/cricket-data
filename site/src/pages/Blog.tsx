@@ -1,3 +1,4 @@
+import { AdSlot } from "@/components/app/ad-slot";
 import { SponsorStory } from "@/components/app/sponsor-banner";
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -144,6 +145,7 @@ function StoryPageInner({ slug }: { slug?: string }) {
   </div>
   {rest ? <><div className="py-section empty:hidden"><SponsorStory slot="blog_mid" look="orange" /></div>
     <div className="journal-prose"><div dangerouslySetInnerHTML={{ __html: rest }} /></div></> : null}
+    <AdSlot slotId="blog_article_end" />
   </BlogArticleFrame>;
 }
 
