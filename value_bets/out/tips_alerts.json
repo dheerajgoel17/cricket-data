@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-26T09:44:45Z",
+ "generated_at_utc": "2026-12-26T10:00:28Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 45.9,
+   "hours_after_end": 46.1,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -220,7 +220,6 @@
   "pep-vs-sib-22nd-t20-national-t20-cup-silver-2026-match-updates-15O2": "2026-12-23T10:20:19Z",
   "phi-vs-sin-3rd-t20i-thailand-invitational-t20i-series-2026-match-updates-15OD": "2026-12-19T06:21:00Z",
   "phi-vs-sin-6th-t20i-thailand-invitational-t20i-series-2026-match-updates-15OG": "2026-12-20T10:01:02Z",
-  "phi-vs-thai-2nd-t20i-thailand-invitational-t20i-series-2026-match-updates-15OC": "2026-12-18T09:49:26Z",
   "phi-vs-thai-5th-t20i-thailand-invitational-t20i-series-2026-match-updates-15OF": "2026-12-20T05:52:18Z",
   "phi-vs-thai-final-thailand-invitational-t20i-series-2026-match-updates-15OI": "2026-12-21T09:51:14Z",
   "phi-vs-thai-only-philippines-tour-of-thailand-2026-match-updates-15OV": "2026-12-22T06:20:46Z",
