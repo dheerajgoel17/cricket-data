@@ -333,6 +333,8 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
         return _read_rows(tipster, ext_id=ext_id, text=text, image=image, rule_text=decision, **kwargs)
     rows = _read_rows(tipster, ext_id=ext_id, text=text, image=image, rule_text=decision, **kwargs)
     rows = _board_odds(rows, text, photo_url)
+    if rows and tips_parse.reads_verified_wording(decision, str(tipster.get("tipster_key") or tipster.get("key") or "")):
+        return rows  # a verified wording the readers do not know: they could only hold it or keep it as text
     fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
 
     def rebuild(picks: list[dict]) -> list[dict]:  # the models' plays as rows, each with its own words
