@@ -213,6 +213,23 @@ describe("mixHomeRows", () => {
     const mix = mixHomeRows([...fancy, r("p1", "player", 0.55)], 6);
     expect(kinds(mix)).toEqual({ p: 1, f: 4 }); // hi = ⌈2·6/3⌉, not five or six fancy
   });
+
+  // a fixture's block as the home builds it: the match is on, so `live` is true on every row and only the line says which is in-play
+  const player = (id: string, p: number, inPlay = false) => ({ id, kind: "player", live: true, p, edge: null, r: { quotes: inPlay ? [{ live: false }, { live: true }] : [{}] } });
+  const fancy = (id: string, p: number, inPlay = false) => ({ id, kind: "fancy", live: true, p, edge: null, r: { live: inPlay, standing: { state: "live" } } }); // a pre-match row followed live is not an in-play line
+
+  it("puts every in-play line before every pre-match row, player and fancy alike, the order kept inside each group", () => {
+    const rows = [player("a-in", 0.9, true), player("b", 0.85), fancy("c", 0.8), player("d-in", 0.7, true), player("e", 0.65), fancy("f-in", 0.6, true), fancy("g", 0.5)];
+    expect(mixHomeRows(rows, 10).map((x) => x.id)).toEqual(["a-in", "d-in", "f-in", "b", "c", "e", "g"]);
+  });
+  it("does so when only one kind is listed", () => {
+    expect(mixHomeRows([player("a", 0.9), player("b-in", 0.5, true)], 10).map((x) => x.id)).toEqual(["b-in", "a"]);
+    expect(mixHomeRows([fancy("c", 0.9), fancy("d-in", 0.5, true)], 10).map((x) => x.id)).toEqual(["d-in", "c"]);
+  });
+  it("reorders the chosen rows only: an in-play line below the cut on hit rate stays out", () => {
+    const rows = [player("a", 0.9), player("b", 0.8), player("c-in", 0.7, true), player("d-in", 0.2, true)];
+    expect(mixHomeRows(rows, 3).map((x) => x.id)).toEqual(["c-in", "a", "b"]);
+  });
 });
 
 describe("a trailing W on a side", () => {

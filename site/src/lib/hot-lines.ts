@@ -2,6 +2,7 @@
 // Which book lines the Hot props score, and in what order the player files they need are fetched. Pure, so it is tested without the page.
 
 import { keepMsFor, sameFixture } from "@cricket/engine/lines.js";
+import { inPlayFirst } from "@cricket/engine/inplay-lines.js";
 
 import { matchChipId, norm } from "@cricket/engine/hot-rows.js";
 export { matchChipId, norm };
@@ -89,13 +90,24 @@ export const hotOrder = (x: HotKey, y: HotKey): number => Number(y.live) - Numbe
 /** Mixed player + fancy rows on Home (web + app). Fixture / `/props` / Match Fancy keep the full list. */
 export const HOME_TOP = 10;
 
+/** Is a Home row's own line in-play (the "In play line" or "Suspended" badge)? Not `HotKey.live`: that is the match's, which every row of one fixture shares. */
+const lineInPlay = ({ kind, r }: { kind: string; r?: any }): boolean => (kind === "player" ? !!r?.quotes?.some((q: any) => q.live) : !!r?.live);
+
 /**
- * Home Props mix: rank all rows by `hotOrder` first (live → hit rate → edge). When both kinds exist, only then
+ * Home Props mix (web + app), in table order: the rows `pickHomeRows` chooses, those whose line is in-play before every pre-match one
+ * (the row-table rule, `inPlayFirst`), its order kept inside each group. Which rows are chosen does not depend on the line being in-play.
+ */
+export function mixHomeRows<T extends HotKey & { kind: string; r?: any }>(rows: T[], n: number): T[] {
+  return inPlayFirst(pickHomeRows(rows, n).map((row) => ({ live: lineInPlay(row), row }))).map((x: { row: T }) => x.row);
+}
+
+/**
+ * Which rows the mix shows: rank all rows by `hotOrder` first (live → hit rate → edge). When both kinds exist, only then
  * rebalance so each sits in about [⌊n/3⌋, ⌈2n/3⌉] — leave a natural 4+2 alone, fix a 6+0 or 5+1 by swapping the
  * weakest of the heavy kind for the best excluded of the light one. If the light kind cannot fill its floor, trim
  * the heavy kind to the ceiling (short card beats a flood). One kind alone still fills `n`.
  */
-export function mixHomeRows<T extends HotKey & { kind: string }>(rows: T[], n: number): T[] {
+function pickHomeRows<T extends HotKey & { kind: string }>(rows: T[], n: number): T[] {
   if (n <= 0 || !rows.length) return [];
   const byKind = (k: string) => rows.filter((r) => r.kind === k).sort(hotOrder);
   const players = byKind("player"), fancy = byKind("fancy");
