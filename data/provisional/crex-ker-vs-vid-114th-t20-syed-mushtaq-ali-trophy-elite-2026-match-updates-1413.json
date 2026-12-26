@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5UR.88.53.8.3.116.173.2.E7.7XL/52.33-152.43/",
+          "OSO.6.4.0.1.5.7.2.5TN.72/21.00-116.67/",
+          "FGK.19.12.0.2.27.42.2.5TN.7XI/34.60-160.19/",
+          "230.17.10.1.1.50.79.2.62V.5TL/32.75-145.56/",
+          "D1A.22.17.1.1.77.119.1.E7/23.00-135.29/",
+          "5UT.2.5.0.0.83.122.2.EG2.7XL/25.00-185.19/",
+          "650.5.5.0.0.91.130.2.EG2.2WK/9.00-138.46/",
+          "K0T.12.11.1.0/22.33-176.32",
+          "62Y.5.3.1.0.120.179.2.E7.2WK/-/",
+          "5UZ/-",
+          "62M/0.00-0.00"
+        ],
+        "bowl": [
+          "5TN.32.24.0.2",
+          "62V.40.24.0.1",
+          "7XI.33.24.0.0",
+          "E7.40.24.0.3",
+          "EG2.21.18.0.2",
+          "7XL.12.6.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "230": "Ravikumar Samarth",
+          "2WK": "Vishnu Vinod",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62M": "Saurabh Dubey",
+          "62V": "NP Basil",
+          "62Y": "Harsh Dubey",
+          "650": "Shubham Dubey",
+          "72": "Sanju Samson",
+          "7XI": "Vaisakh Chandran",
+          "7XL": "Abdul Basith",
+          "D1A": "Yash Kadam",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "FGK": "Danish Malewar",
+          "K0T": "Varun Bisht",
+          "OSO": "Vedant Jajoo"
+        },
+        "partnerships": [
+          "5UR.1.1.OSO.6.4.7.5",
+          "5UR.15.10.FGK.19.12.35.22",
+          "5UR.19.13.230.17.10.37.23",
+          "5UR.17.10.D1A.22.17.40.27",
+          "5UR.1.1.5UT.2.5.3.6",
+          "5UR.3.3.650.5.5.8.8",
+          "5UR.32.15.K0T.11.10.43.25",
+          "K0T.1.1.62Y.5.3.6.4"
+        ]
+      },
       "runs": 179,
       "team": "Vidarbha",
       "wickets": 8
     },
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "5TL.15.12.1.1.25.29.2.62Y.5UR/70.75-180.25/",
+          "5TG.7.6.0.1.9.11.2.62M.62Y/44.00-169.23/",
+          "2WK.0.3.0.0.13.12.2.5UT.62M/15.83-137.68/",
+          "72.11.9.1.1.37.40.5.D1A/30.80-197.44/",
+          "5TH.48.37.2.2.108.134.3.62M/98.50-152.71/",
+          "7XL.1.6.0.0.51.51.2.D1A.5UT/103.00-214.58/",
+          "EG2.13.14.2.0.70.74.2.5UT.5UZ/8.00-114.29/",
+          "5TN.20.11.1.2.87.103.8.62Y.OSO/7.00-116.67/",
+          "7XI.1.2.0.0.90.105.1.62Y/0.00-0.00/",
+          "62V.11.10.0.1.110.134.2.5UZ.OSO/-/",
+          "E7.0.0.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "5UT.29.24.0.2",
+          "62M.29.24.0.2",
+          "62Y.35.24.0.3",
+          "5UZ.20.20.0.1",
+          "D1A.19.18.0.2"
+        ],
+        "extras": "1.1.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WK": "Vishnu Vinod",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62M": "Saurabh Dubey",
+          "62V": "NP Basil",
+          "62Y": "Harsh Dubey",
+          "72": "Sanju Samson",
+          "7XI": "Vaisakh Chandran",
+          "7XL": "Abdul Basith",
+          "D1A": "Yash Kadam",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "OSO": "Vedant Jajoo"
+        },
+        "partnerships": [
+          "5TL.3.3.5TG.7.6.11.9",
+          "5TL.0.1.2WK.0.3.1.4",
+          "5TL.12.8.72.5.4.17.12",
+          "72.6.5.5TH.5.7.11.12",
+          "5TH.8.8.7XL.1.6.11.14",
+          "5TH.10.5.EG2.13.14.23.19",
+          "5TH.9.6.5TN.20.11.29.17",
+          "5TH.1.1.7XI.1.2.2.3",
+          "5TH.15.10.62V.11.8.29.18",
+          "62V.0.2.E7.0.0.0.2"
+        ]
+      },
       "runs": 134,
       "team": "Kerala",
       "wickets": 10

@@ -6,24 +6,216 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "3EV.31.26.2.1.69.75.1.K1C/15.39-117.05/",
+          "PU.23.22.2.1.32.32.3.K1C/21.02-108.94/",
+          "T8.17.17.2.0.59.66.2.K1C.FE3/20.67-107.34/",
+          "T7.0.2.0.0.65.73.2.9Q4.37X/30.62-133.66/",
+          "1H0.19.20.0.1.103.111.2.142.37X/21.49-133.42/",
+          "389.0.1.0.0.70.75.1.K1C/17.10-109.09/",
+          "37Q.10.9.1.0.91.100.3.37F/22.33-106.13/",
+          "PP.19.10.4.0.112.129.2.9Q4.FE3/18.93-111.70/",
+          "9QM.8.7.0.0/17.00-141.67",
+          "B3S.0.3.0.0.117.132.1.37F/5.83-92.11/",
+          "TN.1.1.0.0.118.133.4.B3U.37X/7.45-110.81/"
+        ],
+        "bowl": [
+          "FE3.9.12.0.0",
+          "37H.17.12.0.0",
+          "9Q4.27.24.0.2",
+          "142.37.24.0.1",
+          "K1C.19.24.0.4",
+          "B3U.15.12.0.0",
+          "37F.7.10.0.2"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "142": "Sarah Glenn",
+          "1H0": "Chloe Lesleigh Tryon",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "37Q": "Courtney Webb",
+          "37X": "Georgia Redmayne",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "9Q4": "Lucy Hamilton",
+          "9QM": "Annie Wikman",
+          "B3S": "Milly Illingworth",
+          "B3U": "Sianna Ginger",
+          "FE3": "Lily Bassingthwaighte",
+          "K1C": "Ayaka Stafford",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "3EV.6.10.PU.23.22.32.32",
+          "3EV.17.10.T8.17.17.34.27",
+          "3EV.7.4.T7.0.2.7.6",
+          "3EV.1.2.1H0.1.2.2.4",
+          "1H0.0.0.389.0.1.0.1",
+          "1H0.14.12.37Q.10.9.25.21",
+          "1H0.4.6.PP.7.6.11.12",
+          "PP.12.4.9QM.6.5.18.9",
+          "9QM.2.2.B3S.0.3.3.5",
+          "9QM.0.0.TN.1.1.1.1"
+        ]
+      },
       "runs": 133,
       "team": "Melbourne Renegades Women",
       "wickets": 10
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "37H.44.46.5.1.92.100.2.1H0.PP/22.18-126.65/",
+          "37F.29.25.4.1.43.55.2.1H0.T7/25.41-132.55/",
+          "37X.22.19.2.0.88.100.1.T7/26.16-108.02/",
+          "6B2.10.12.1.0.114.126.1.T8/22.38-132.88/",
+          "375.4.9.0.0.108.113.4.3EV.1H0/14.92-139.84/",
+          "9Q4.13.7.1.0.119.132.2.PU.T8/10.14-109.23/",
+          "B3U.1.1.0.0.120.133.4.B3S.389/12.20-101.67/",
+          "FG9.1.1.0.0/10.40-98.11",
+          "FE3/3.00-75.00",
+          "142/5.11-102.22",
+          "K1C/0.00-0.00"
+        ],
+        "bowl": [
+          "TN.25.18.0.0",
+          "T8.28.24.0.1",
+          "T7.18.24.0.1",
+          "PU.28.24.0.1",
+          "B3S.12.6.0.0",
+          "1H0.17.24.0.2"
+        ],
+        "extras": "1.4.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "142": "Sarah Glenn",
+          "1H0": "Chloe Lesleigh Tryon",
+          "375": "Annie O'Neil",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "37X": "Georgia Redmayne",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "6B2": "Orla Prendergast",
+          "9Q4": "Lucy Hamilton",
+          "B3S": "Milly Illingworth",
+          "B3U": "Sianna Ginger",
+          "FE3": "Lily Bassingthwaighte",
+          "FG9": "Lucinda Bourke",
+          "K1C": "Ayaka Stafford",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "37H.22.18.37F.29.25.55.43",
+          "37H.22.26.37X.22.19.45.45",
+          "37H.0.2.6B2.0.2.0.4",
+          "6B2.5.7.375.4.9.13.16",
+          "6B2.5.3.9Q4.8.3.13.6",
+          "9Q4.5.4.B3U.1.1.6.5",
+          "B3U.0.0.FG9.1.1.1.1"
+        ]
+      },
       "runs": 133,
       "team": "Brisbane Heat Women",
       "wickets": 7
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "37F.3.2.0.0/25.41-132.55",
+          "37H.4.2.1.0.3.5.1.T8/22.18-126.65/",
+          "6B2.0.1.0.0.4.5.1.T8/22.38-132.88/",
+          "37X.1.1.0.0.5.6.12/26.16-108.02/",
+          "B3U.0.0.0.0/12.20-101.67",
+          "9Q4/10.14-109.23",
+          "375/14.92-139.84",
+          "FG9/10.40-98.11",
+          "FE3/3.00-75.00",
+          "142/5.11-102.22",
+          "K1C/0.00-0.00"
+        ],
+        "bowl": [
+          "T8.8.6.0.2"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "142": "Sarah Glenn",
+          "375": "Annie O'Neil",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "37X": "Georgia Redmayne",
+          "6B2": "Orla Prendergast",
+          "9Q4": "Lucy Hamilton",
+          "B3U": "Sianna Ginger",
+          "FE3": "Lily Bassingthwaighte",
+          "FG9": "Lucinda Bourke",
+          "K1C": "Ayaka Stafford",
+          "T8": "Sophie Molineux"
+        },
+        "partnerships": [
+          "37F.1.1.37H.4.2.5.3",
+          "37F.0.0.6B2.0.1.0.1",
+          "37F.2.1.B3U.0.0.3.1"
+        ]
+      },
       "runs": 8,
       "team": "Brisbane Heat Women",
       "wickets": 3
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "1H0.0.1.0.0.1.0.1.9Q4/21.49-133.42/",
+          "T7.1.2.0.0/30.62-133.66",
+          "PU.1.3.0.0/21.02-108.94",
+          "3EV/15.39-117.05",
+          "37Q/22.33-106.13",
+          "T8/20.67-107.34",
+          "9QM/17.00-141.67",
+          "389/17.10-109.09",
+          "PP/18.93-111.70",
+          "B3S/5.83-92.11",
+          "TN/7.45-110.81"
+        ],
+        "bowl": [
+          "9Q4.2.6.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1H0": "Chloe Lesleigh Tryon",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "9Q4": "Lucy Hamilton",
+          "9QM": "Annie Wikman",
+          "B3S": "Milly Illingworth",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "1H0.0.1.T7.0.0.0.1",
+          "T7.1.2.PU.1.3.2.5"
+        ]
+      },
       "runs": 2,
       "team": "Melbourne Renegades Women",
       "wickets": 1

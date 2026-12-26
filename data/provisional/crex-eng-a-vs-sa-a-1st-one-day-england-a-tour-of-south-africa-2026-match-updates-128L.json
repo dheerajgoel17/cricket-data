@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "CMI.47.58.3.3.137.104.2.C20.6TQ/-/",
+          "5M7.6.11.0.0.24.26.2.6R7.KC4/-/",
+          "1G6.13.20.0.1.69.50.1.1HY/-/",
+          "1G5.18.25.2.0.109.79.2.1IF.I2/-/",
+          "8NA.42.50.3.2.205.170.1.1IF/-/",
+          "128.62.70.3.3.275.246.2.4HB.I2/-/",
+          "2OT.65.56.2.4/-",
+          "1FF.14.12.1.1/-",
+          "73R/-",
+          "KKC/-",
+          "1FS/-"
+        ],
+        "bowl": [
+          "1I9.46.48.0.0",
+          "6R7.49.60.0.1",
+          "1IF.46.54.1.2",
+          "1HY.47.60.0.1",
+          "C20.53.42.0.1",
+          "4HB.39.36.0.1"
+        ],
+        "extras": "0.2.11.2.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "1G6": "David Bedingham",
+          "1HY": "Mason Crane",
+          "1I9": "Ollie Robinson",
+          "1IF": "Brydon Carse",
+          "2": "Ganapathi Vignesh",
+          "2OT": "Donovan Ferreira",
+          "4HB": "Calvin Harrison",
+          "5M7": "Rubin Hermann",
+          "6R7": "Sam Cook",
+          "6TQ": "James Rew",
+          "73R": "Codi Ethan Yusuf",
+          "8NA": "Connor Esterhuizen",
+          "C20": "Ekansh Singh",
+          "CMI": "Modiri Litheko",
+          "I2": "Ollie Pope",
+          "KC4": "Ben Mayes",
+          "KKC": "Buyanda Majola"
+        },
+        "partnerships": [
+          "CMI.18.13.5M7.6.11.26.24",
+          "CMI.11.25.1G6.13.20.24.45",
+          "CMI.11.15.1G5.18.25.29.40",
+          "CMI.7.5.8NA.18.23.25.28",
+          "8NA.24.27.128.39.42.66.69",
+          "128.23.28.2OT.46.42.76.70",
+          "2OT.21.14.1FF.14.12.38.26"
+        ]
+      },
       "runs": 282,
       "team": "South Africa A",
       "wickets": 6
     },
     {
       "balls": 294,
+      "card": {
+        "bat": [
+          "19M.4.6.1.0.6.9.1.1FS/-/",
+          "KC4.71.73.7.1.172.138.2.1FF.2OT/-/",
+          "I2.19.25.2.0.55.52.2.1FS.8NA/-/",
+          "6TQ.8.14.1.0.85.73.2.1FF.2OT/-/",
+          "CDM.11.22.1.0.119.94.1.128/-/",
+          "C20.9.19.1.0.148.113.3.1FF/-/",
+          "4HB.72.60.4.4.244.235.2.1FS.1G6/-/",
+          "1IF.34.31.2.1.262.246.2.73R.2OT/-/",
+          "1HY.14.26.0.0.290.279.2.1FS.14U/-/",
+          "1I9.27.18.4.0/-",
+          "6R7.1.1.0.0/-"
+        ],
+        "bowl": [
+          "1FS.56.60.0.4",
+          "73R.71.60.0.1",
+          "KKC.38.36.0.0",
+          "128.41.60.0.1",
+          "1FF.36.60.0.3",
+          "2OT.37.18.0.0"
+        ],
+        "extras": "0.4.8.1.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "14U": "Tiaan Van Vuuren",
+          "19M": "Jack Haynes",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G6": "David Bedingham",
+          "1HY": "Mason Crane",
+          "1I9": "Ollie Robinson",
+          "1IF": "Brydon Carse",
+          "2": "Ganapathi Vignesh",
+          "2OT": "Donovan Ferreira",
+          "4HB": "Calvin Harrison",
+          "6R7": "Sam Cook",
+          "6TQ": "James Rew",
+          "73R": "Codi Ethan Yusuf",
+          "8NA": "Connor Esterhuizen",
+          "C20": "Ekansh Singh",
+          "CDM": "Charlie Allison",
+          "I2": "Ollie Pope",
+          "KC4": "Ben Mayes",
+          "KKC": "Buyanda Majola"
+        },
+        "partnerships": [
+          "19M.4.6.KC4.0.0.9.6",
+          "KC4.22.24.I2.19.25.43.49",
+          "KC4.13.16.6TQ.8.14.21.30",
+          "KC4.8.12.CDM.11.22.21.34",
+          "KC4.10.10.C20.9.19.19.29",
+          "KC4.18.11.4HB.7.13.25.24",
+          "4HB.65.47.1IF.30.26.97.73",
+          "1IF.4.5.1HY.6.13.11.18",
+          "1HY.8.13.1I9.24.15.33.28",
+          "1I9.3.3.6R7.1.1.4.4"
+        ]
+      },
       "runs": 283,
       "team": "England A",
       "wickets": 9

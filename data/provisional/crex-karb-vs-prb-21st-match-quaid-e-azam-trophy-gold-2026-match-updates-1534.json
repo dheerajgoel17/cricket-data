@@ -6,18 +6,184 @@
   "innings": [
     {
       "balls": 195,
+      "card": {
+        "bat": [
+          "FQM.26.33.3.1.61.46.1.10Z/-/",
+          "4QQ.10.13.2.0.40.27.5.10Z/-/",
+          "725.0.2.0.0.42.27.5.10Z/-/",
+          "7N1.42.63.5.0.189.118.5.10Z/-/",
+          "9T4.2.10.0.0.73.48.1.10Z/-/",
+          "4QP.8.16.1.0.100.64.8.10Z.184/-/",
+          "CN9.12.21.2.0.132.81.5.6HY/-/",
+          "N51.17.19.1.1.172.116.8.9N0.184/-/",
+          "60G.5.14.1.0.192.123.1.10Z/-/",
+          "1XF.1.4.0.0.195.123.2.9N0.NA/-/",
+          "36F.0.0.0.0/-"
+        ],
+        "bowl": [
+          "77G.11.18.1.0",
+          "QLV.14.12.0.0",
+          "6HY.31.66.1.1",
+          "10Z.45.66.1.7",
+          "9N0.22.33.1.2"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "1XF": "Mohammad Asghar",
+          "36F": "Abrar Ahmed",
+          "4QP": "Saud Shakeel",
+          "4QQ": "Mohammad Taha",
+          "60G": "Muhammad Umar",
+          "6HY": "Sajid Khan",
+          "725": "Omair Yousuf",
+          "77G": "Niaz Khan",
+          "7N1": "Ghazi Ghori",
+          "9N0": "Mohammad Irfan Fazal",
+          "9T4": "Saad Baig",
+          "CN9": "Rameez Aziz",
+          "FQM": "Abdullah Fazal",
+          "N51": "Mohammad Raza",
+          "NA": "Mohammad Rizwan",
+          "QLV": "Muhammad Adnan"
+        },
+        "partnerships": [
+          "FQM.17.27.4QQ.10.13.27.40",
+          "FQM.0.0.725.0.2.0.2",
+          "FQM.9.6.7N1.10.13.19.19",
+          "7N1.0.2.9T4.2.10.2.12",
+          "7N1.8.11.4QP.8.16.16.27",
+          "7N1.5.11.CN9.12.21.17.32",
+          "7N1.18.21.N51.17.19.35.40",
+          "7N1.1.5.60G.1.12.2.17",
+          "60G.4.2.1XF.1.1.5.3",
+          "1XF.0.3.36F.0.0.0.3"
+        ]
+      },
       "runs": 123,
       "team": "Karachi Region Blues",
       "wickets": 10
     },
     {
       "balls": 552,
+      "card": {
+        "bat": [
+          "N0.1.4.0.0.9.5.8.1XF.7N1/-/",
+          "70A.4.5.1.0.6.5.2.36F.725/-/",
+          "3LU.44.44.6.1.91.73.2.36F.1XF/-/",
+          "10Z.29.54.2.0.117.92.2.36F.7N1/-/",
+          "NA.120.209.12.3.490.285.1.1XF/-/",
+          "D23.50.148.4.0.440.244.3.1XF/-/",
+          "184.44.42.7.1.528.308.2.1XF.725/-/",
+          "77G.12.20.2.0.515.305.1.1XF/-/",
+          "6HY.21.27.1.2.552.328.5.1XF/-/",
+          "9N0.0.0.0.0.540.315.4.7N1/-/",
+          "QLV.0.0.0.0/-"
+        ],
+        "bowl": [
+          "36F.156.240.6.3",
+          "1XF.97.174.4.6",
+          "60G.43.84.4.0",
+          "CN9.30.54.4.0"
+        ],
+        "extras": "0.2.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "1XF": "Mohammad Asghar",
+          "36F": "Abrar Ahmed",
+          "3LU": "Nabi Gul",
+          "60G": "Muhammad Umar",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "725": "Omair Yousuf",
+          "77G": "Niaz Khan",
+          "7N1": "Ghazi Ghori",
+          "9N0": "Mohammad Irfan Fazal",
+          "CN9": "Rameez Aziz",
+          "D23": "Najab Khan",
+          "N0": "Sahibzada Farhan",
+          "NA": "Mohammad Rizwan",
+          "QLV": "Muhammad Adnan"
+        },
+        "partnerships": [
+          "N0.1.1.70A.4.5.5.6",
+          "N0.0.3.3LU.0.0.0.3",
+          "3LU.44.44.10Z.23.39.68.83",
+          "10Z.6.15.NA.13.11.19.26",
+          "NA.100.175.D23.50.148.152.323",
+          "NA.7.23.184.34.27.41.50",
+          "184.8.5.77G.12.20.20.25",
+          "184.2.10.6HY.1.3.3.13",
+          "6HY.7.12.9N0.0.0.7.12",
+          "6HY.13.12.QLV.0.0.13.12"
+        ]
+      },
       "runs": 328,
       "team": "Peshawar Region Blue",
       "wickets": 10
     },
     {
       "balls": 320,
+      "card": {
+        "bat": [
+          "FQM.5.12.1.0.29.12.1.77G/-/",
+          "4QQ.42.71.6.0.152.69.5.6HY/-/",
+          "725.6.34.0.0.78.34.5.77G/-/",
+          "7N1.5.16.0.0.112.49.5.9N0/-/",
+          "9T4.3.14.0.0.138.67.2.9N0.3LU/-/",
+          "4QP.33.90.3.0/-",
+          "CN9.33.51.7.0.245.117.2.9N0.3LU/-/",
+          "N51.12.8.3.0.262.134.5.10Z/-/",
+          "60G.3.10.0.0.278.145.5.77G/-/",
+          "1XF.6.9.1.0.292.151.2.77G.QOA/-/",
+          "36F.15.9.3.0.320.176.1.6HY/-/"
+        ],
+        "bowl": [
+          "77G.37.84.4.4",
+          "6HY.66.128.4.2",
+          "QLV.2.6.0.0",
+          "9N0.54.78.0.3",
+          "10Z.8.24.0.1"
+        ],
+        "extras": "8.1.0.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Z": "Iftikhar Ahmed",
+          "1XF": "Mohammad Asghar",
+          "36F": "Abrar Ahmed",
+          "3LU": "Nabi Gul",
+          "4QP": "Saud Shakeel",
+          "4QQ": "Mohammad Taha",
+          "60G": "Muhammad Umar",
+          "6HY": "Sajid Khan",
+          "725": "Omair Yousuf",
+          "77G": "Niaz Khan",
+          "7N1": "Ghazi Ghori",
+          "9N0": "Mohammad Irfan Fazal",
+          "9T4": "Saad Baig",
+          "CN9": "Rameez Aziz",
+          "FQM": "Abdullah Fazal",
+          "N51": "Mohammad Raza",
+          "QLV": "Muhammad Adnan",
+          "QOA": "Mawia Bin Asad"
+        },
+        "partnerships": [
+          "FQM.5.12.4QQ.5.19.12.31",
+          "4QQ.15.15.725.6.34.22.49",
+          "4QQ.9.19.7N1.5.16.15.35",
+          "4QQ.11.12.9T4.3.14.18.26",
+          "4QQ.2.6.4QP.0.8.2.14",
+          "4QP.14.43.CN9.33.51.48.94",
+          "4QP.5.9.N51.12.8.17.17",
+          "4QP.4.6.60G.3.10.11.16",
+          "4QP.0.5.1XF.6.9.6.14",
+          "4QP.10.19.36F.15.9.25.28"
+        ]
+      },
       "runs": 176,
       "team": "Karachi Region Blues",
       "wickets": 10

@@ -6,12 +6,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "879.12.19.2.0.38.28.1.KVS/-/",
+          "NAA.16.18.3.0.35.28.2.QDD.QS9/-/",
+          "766.5.13.0.0.75.53.3.KVS/-/",
+          "5HR.48.79.3.0.169.109.1.73A/-/",
+          "76M.20.40.0.0.168.109.1.QS9/-/",
+          "9PP.53.63.3.1.299.212.2.QDD.75F/-/",
+          "9PY.31.43.1.1.252.167.2.753.M4P/-/",
+          "M33.0.2.0.0.255.168.2.73A.DA6/-/",
+          "76W.1.5.0.0.268.180.2.73A.76C/-/",
+          "76F.17.17.1.0/-",
+          "QHZ.0.1.0.0/-"
+        ],
+        "bowl": [
+          "73A.47.54.0.3",
+          "QDD.32.42.0.2",
+          "KVS.32.60.1.2",
+          "1FU.33.60.0.0",
+          "753.46.60.0.1",
+          "QS9.21.24.0.1"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1FU": "Tshepo Ntuli",
+          "5HR": "Kabelo Sekhukhune",
+          "73A": "Orapeleng Motlhoaring",
+          "753": "Kyle Jacobs",
+          "75F": "Nonelela Yikha",
+          "766": "Christopher Britz",
+          "76C": "Gerhardus Jacobus Maree",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PP": "Dewan Marais",
+          "9PY": "Leander Lubbe",
+          "DA6": "Steve Stolk",
+          "KVS": "Ruan Van Rooyen",
+          "M33": "Aryan Gopalan",
+          "M4P": "Blake Simpson",
+          "NAA": "Brayden Hicks",
+          "QDD": "Jordan Neil",
+          "QHZ": "Thabiso Lekhoana",
+          "QS9": "Naziel Adams"
+        },
+        "partnerships": []
+      },
       "runs": 213,
       "team": "Eastern Storm",
       "wickets": 9
     },
     {
       "balls": 273,
+      "card": {
+        "bat": [
+          "76C.7.10.1.0.26.10.5.76W/-/",
+          "DA6.1.12.0.0.19.8.2.76F.5HR/-/",
+          "75F.77.115.4.2.251.192.1.9PY/-/",
+          "753.108.127.7.3/-",
+          "M4P.14.12.2.0/-",
+          "CEQ/-",
+          "QDD/-",
+          "1FU/-",
+          "73A/-",
+          "QS9/-",
+          "KVS/-"
+        ],
+        "bowl": [
+          "76W.34.60.0.1",
+          "76F.47.48.0.1",
+          "QHZ.37.24.0.0",
+          "M33.31.60.0.0",
+          "76M.49.60.0.0",
+          "9PY.15.21.0.1"
+        ],
+        "extras": "0.3.3.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1FU": "Tshepo Ntuli",
+          "5HR": "Kabelo Sekhukhune",
+          "73A": "Orapeleng Motlhoaring",
+          "753": "Kyle Jacobs",
+          "75F": "Nonelela Yikha",
+          "76C": "Gerhardus Jacobus Maree",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "9PY": "Leander Lubbe",
+          "CEQ": "Sello Seing",
+          "DA6": "Steve Stolk",
+          "KVS": "Ruan Van Rooyen",
+          "M33": "Aryan Gopalan",
+          "M4P": "Blake Simpson",
+          "QDD": "Jordan Neil",
+          "QHZ": "Thabiso Lekhoana",
+          "QS9": "Naziel Adams"
+        },
+        "partnerships": []
+      },
       "runs": 216,
       "team": "Northern Cape Heat",
       "wickets": 3

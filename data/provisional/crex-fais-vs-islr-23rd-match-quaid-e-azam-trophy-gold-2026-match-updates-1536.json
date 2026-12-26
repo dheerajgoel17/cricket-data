@@ -6,24 +6,240 @@
   "innings": [
     {
       "balls": 310,
+      "card": {
+        "bat": [
+          "HJZ.23.64.3.0.127.71.2.7MU.CPQ/-/",
+          "33P.9.19.2.0.36.14.2.CPQ.7MO/-/",
+          "B1J.4.3.1.0.45.22.1.CPQ/-/",
+          "B1H.18.19.4.0.224.120.2.1CW.7MX/-/",
+          "796.28.49.3.0.174.91.1.9KS/-/",
+          "B06.13.43.3.0.214.116.1.1CW/-/",
+          "CWU.36.42.2.3.255.146.5.CPQ/-/",
+          "QQH.13.24.1.1.269.151.3.CPQ/-/",
+          "18O.18.25.0.1.310.174.2.1CW.3YP/-/",
+          "QSD.4.16.0.0.290.157.2.CPQ.7MO/-/",
+          "13N.2.6.0.0/-"
+        ],
+        "bowl": [
+          "9KS.36.60.4.1",
+          "CPQ.49.84.1.5",
+          "1CW.48.94.6.3",
+          "7MU.31.60.2.1",
+          "CUJ.6.12.0.0"
+        ],
+        "extras": "1.3.2.0.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "18O": "Mohammad Wasim Jnr",
+          "1CW": "Ahmed Safi Abdullah",
+          "2": "Ganapathi Vignesh",
+          "33P": "Ali Imran",
+          "3YP": "Awais Zafar",
+          "796": "Sarmad Bhatti",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B06": "Rizwan Ali",
+          "B1H": "Sudais Ulfat",
+          "B1J": "Raja Hamza Waheed",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CWU": "Azan Tariq",
+          "HJZ": "Naseerullah Khan",
+          "QQH": "Asfand Yar",
+          "QSD": "Umer Hameed"
+        },
+        "partnerships": [
+          "HJZ.4.17.33P.9.19.14.36",
+          "HJZ.4.6.B1J.4.3.8.9",
+          "HJZ.15.41.796.16.26.49.67",
+          "796.12.22.B06.8.25.20.47",
+          "B06.5.18.CWU.19.21.25.39",
+          "B1H.18.19.CWU.4.6.4.25",
+          "CWU.13.15.QQH.12.16.26.31",
+          "QQH.1.8.18O.3.6.5.14",
+          "18O.2.5.QSD.4.16.6.21",
+          "18O.13.14.13N.2.6.17.20"
+        ]
+      },
       "runs": 174,
       "team": "Islamabad Region",
       "wickets": 10
     },
     {
       "balls": 273,
+      "card": {
+        "bat": [
+          "B1U.19.54.1.0.127.68.2.QQH.B06/-/",
+          "QHW.1.7.0.0.20.10.5.18O/-/",
+          "FPN.7.9.1.0.31.19.5.18O/-/",
+          "CUJ.25.32.4.0.94.57.2.QQH.13N/-/",
+          "7MX.1.5.0.0.100.58.2.CWU.QQH/-/",
+          "3YP.39.70.3.2.235.119.1.QQH/-/",
+          "7MO.0.4.0.0.131.68.1.QQH/-/",
+          "1CW.13.35.1.0.196.99.2.18O.B06/-/",
+          "7MU.4.3.1.0.200.104.2.QQH.CWU/-/",
+          "CPQ.43.44.4.2.273.163.2.QSD.D0I/-/",
+          "9KS.2.10.0.0/-"
+        ],
+        "bowl": [
+          "13N.24.60.2.0",
+          "18O.58.72.2.3",
+          "CWU.10.42.2.1",
+          "QQH.60.96.1.5",
+          "QSD.4.3.0.1"
+        ],
+        "extras": "3.4.2.0.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "18O": "Mohammad Wasim Jnr",
+          "1CW": "Ahmed Safi Abdullah",
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B06": "Rizwan Ali",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CWU": "Azan Tariq",
+          "D0I": "Hammad Khan",
+          "FPN": "Shahid Khan",
+          "QHW": "Malik Abdul Rafay",
+          "QQH": "Asfand Yar",
+          "QSD": "Umer Hameed"
+        },
+        "partnerships": [
+          "B1U.4.13.QHW.1.7.10.20",
+          "B1U.1.2.FPN.7.9.9.11",
+          "B1U.11.31.CUJ.25.32.38.63",
+          "B1U.0.1.7MX.1.5.1.6",
+          "B1U.3.7.3YP.7.20.10.27",
+          "3YP.0.0.7MO.0.4.0.4",
+          "3YP.18.30.1CW.13.35.31.65",
+          "3YP.1.1.7MU.4.3.5.4",
+          "3YP.13.19.CPQ.2.16.15.35",
+          "CPQ.41.28.9KS.2.10.44.38"
+        ]
+      },
       "runs": 163,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "HJZ.38.39.7.0.92.67.5.1CW/-/",
+          "33P.0.1.0.0.2.1.1.9KS/-/",
+          "B06.2.15.0.0.24.8.1.CPQ/-/",
+          "B1H.4.4.1.0.34.24.1.CPQ/-/",
+          "796.2.10.0.0.53.37.2.9KS.CUJ/-/",
+          "CWU.15.16.2.0.77.57.2.9KS.7MX/-/",
+          "QQH.0.6.0.0.89.57.1.9KS/-/",
+          "18O.6.2.0.1.97.67.2.9KS.7MX/-/",
+          "B1J.0.5.0.0.100.69.2.9KS.7MO/-/",
+          "QSD.2.7.0.0/-",
+          "13N.3.5.0.0.110.73.2.9KS.FPN/-/"
+        ],
+        "bowl": [
+          "9KS.47.56.2.7",
+          "CPQ.19.36.1.2",
+          "1CW.7.18.1.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "18O": "Mohammad Wasim Jnr",
+          "1CW": "Ahmed Safi Abdullah",
+          "2": "Ganapathi Vignesh",
+          "33P": "Ali Imran",
+          "796": "Sarmad Bhatti",
+          "7MO": "Ali Shan",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B06": "Rizwan Ali",
+          "B1H": "Sudais Ulfat",
+          "B1J": "Raja Hamza Waheed",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CWU": "Azan Tariq",
+          "FPN": "Shahid Khan",
+          "HJZ": "Naseerullah Khan",
+          "QQH": "Asfand Yar",
+          "QSD": "Umer Hameed"
+        },
+        "partnerships": [
+          "HJZ.1.1.33P.0.1.1.2",
+          "HJZ.5.7.B06.2.15.7.22",
+          "HJZ.12.6.B1H.4.4.16.10",
+          "HJZ.11.9.796.2.10.13.19",
+          "HJZ.5.8.CWU.15.16.20.24",
+          "HJZ.0.6.QQH.0.6.0.12",
+          "HJZ.4.2.18O.6.1.10.3",
+          "18O.0.1.B1J.0.4.0.5",
+          "B1J.0.1.QSD.1.2.2.3",
+          "QSD.1.5.13N.3.5.4.10"
+        ]
+      },
       "runs": 73,
       "team": "Islamabad Region",
       "wickets": 10
     },
     {
       "balls": 133,
+      "card": {
+        "bat": [
+          "B1U.19.23.3.0.42.28.5.18O/-/",
+          "QHW.0.3.0.0.4.1.5.18O/-/",
+          "FPN.29.64.3.0/-",
+          "CUJ.0.1.0.0.47.29.2.13N.796/-/",
+          "3YP.35.42.2.2/-",
+          "7MO/-",
+          "7MX/-",
+          "1CW/-",
+          "7MU/-",
+          "9KS/-",
+          "CPQ/-"
+        ],
+        "bowl": [
+          "18O.33.60.2.2",
+          "13N.19.30.1.1",
+          "QQH.9.12.0.0",
+          "CWU.12.24.1.0",
+          "QSD.10.7.0.0"
+        ],
+        "extras": "4.1.0.0.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "18O": "Mohammad Wasim Jnr",
+          "1CW": "Ahmed Safi Abdullah",
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "796": "Sarmad Bhatti",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CWU": "Azan Tariq",
+          "FPN": "Shahid Khan",
+          "QHW": "Malik Abdul Rafay",
+          "QQH": "Asfand Yar",
+          "QSD": "Umer Hameed"
+        },
+        "partnerships": [
+          "B1U.1.1.QHW.0.3.1.4",
+          "B1U.18.22.FPN.8.16.27.38",
+          "FPN.1.4.CUJ.0.1.1.5",
+          "FPN.20.44.3YP.35.42.59.86"
+        ]
+      },
       "runs": 88,
       "team": "Faisalabad Region",
       "wickets": 3

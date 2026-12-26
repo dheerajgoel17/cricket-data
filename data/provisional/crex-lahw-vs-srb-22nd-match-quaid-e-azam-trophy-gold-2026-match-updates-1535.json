@@ -6,24 +6,251 @@
   "innings": [
     {
       "balls": 393,
+      "card": {
+        "bat": [
+          "7GY.80.152.9.0.319.157.2.CYO.FP1/-/",
+          "QSE.3.31.0.0.62.17.2.CYO.FPU/-/",
+          "CU6.12.13.1.1.82.38.2.CVU.4QM/-/",
+          "4VD.0.6.0.0.94.42.2.CVU.9LY/-/",
+          "722.14.43.2.0.155.64.2.CVU.9M1/-/",
+          "3FS.0.1.0.0.156.64.1.CVU/-/",
+          "1CV.33.47.3.2.259.120.1.CYO/-/",
+          "HIM.7.15.0.0.283.130.1.CYO/-/",
+          "778.43.35.3.3.382.200.2.9LY.4QM/-/",
+          "D02.17.46.3.0/-",
+          "D1F.5.4.1.0.393.214.2.9LY.FPT/-/",
+          "CU5/-"
+        ],
+        "bowl": [
+          "HQ.6.18.0.0",
+          "784.8.30.3.0",
+          "CYO.99.168.5.4",
+          "CVU.91.162.2.4",
+          "9LY.10.15.0.2"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "3FS": "Noman Ali",
+          "4QM": "Abdullah Shafique",
+          "4VD": "Mohammad Akhlaq",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "784": "Athar Mahmood",
+          "7GY": "Ali Zaryab Asif",
+          "9LY": "Mohammad Tayyab Arif",
+          "9M1": "Azan Awais",
+          "CU5": "Kamran Afzal",
+          "CU6": "Mohammad Faiq",
+          "CVU": "Shahzaib Bhatti",
+          "CYO": "Hamza Nazar",
+          "D02": "Mohammad Rameez Jr",
+          "D1F": "Ubaid Shah",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "HIM": "Zain Bin Farooq",
+          "HQ": "Hasan Ali",
+          "QSE": "Ali Zoraiz Asif"
+        },
+        "partnerships": [
+          "7GY.14.31.QSE.3.31.17.62",
+          "7GY.9.7.CU6.12.13.21.20",
+          "7GY.4.6.4VD.0.6.4.12",
+          "7GY.8.18.722.14.43.22.61",
+          "7GY.0.0.3FS.0.1.0.1",
+          "7GY.23.56.1CV.33.47.56.103",
+          "7GY.3.9.HIM.7.15.10.24",
+          "7GY.19.25.778.8.11.27.36",
+          "778.35.24.D02.8.39.43.63",
+          "D02.9.7.D1F.5.4.14.11"
+        ]
+      },
       "runs": 214,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 291,
+      "card": {
+        "bat": [
+          "9M1.6.6.0.0.11.9.5.3FS/-/",
+          "17Y.25.47.2.0.86.49.2.D1F.HIM/-/",
+          "9LY.3.8.0.0.37.22.2.778.HIM/-/",
+          "4QM.28.51.4.0.144.73.2.3FS.1CV/-/",
+          "FPT.6.21.0.0.121.65.5.CU6/-/",
+          "FPU.16.28.2.0.182.88.2.D1F.1CV/-/",
+          "CYO.22.47.2.0.244.133.2.D1F.722/-/",
+          "FP1.5.14.0.0.205.100.5.D1F/-/",
+          "HQ.16.9.2.1.220.120.1.D1F/-/",
+          "CVU.30.42.0.3.291.170.2.778.7GY/-/",
+          "784.10.18.1.1/-"
+        ],
+        "bowl": [
+          "778.32.63.1.2",
+          "3FS.78.144.2.2",
+          "D1F.38.66.2.5",
+          "CU6.2.6.0.1",
+          "D02.18.12.0.0"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "17Y": "Mohammad Huraira",
+          "1CV": "Hussain Talat",
+          "3FS": "Noman Ali",
+          "4QM": "Abdullah Shafique",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "784": "Athar Mahmood",
+          "7GY": "Ali Zaryab Asif",
+          "9LY": "Mohammad Tayyab Arif",
+          "9M1": "Azan Awais",
+          "CU6": "Mohammad Faiq",
+          "CVU": "Shahzaib Bhatti",
+          "CYO": "Hamza Nazar",
+          "D02": "Mohammad Rameez Jr",
+          "D1F": "Ubaid Shah",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "HIM": "Zain Bin Farooq",
+          "HQ": "Hasan Ali"
+        },
+        "partnerships": [
+          "9M1.6.6.17Y.3.5.9.11",
+          "17Y.10.18.9LY.3.8.13.26",
+          "17Y.12.24.4QM.15.25.27.49",
+          "4QM.10.14.FPT.6.21.16.35",
+          "4QM.3.12.FPU.5.11.8.23",
+          "FPU.11.17.CYO.3.21.15.38",
+          "CYO.7.9.FP1.5.14.12.23",
+          "CYO.4.6.HQ.16.9.20.15",
+          "CYO.8.11.CVU.4.13.13.24",
+          "CVU.26.29.784.10.18.37.47"
+        ]
+      },
       "runs": 170,
       "team": "Sialkot Region Blue",
       "wickets": 10
     },
     {
       "balls": 283,
+      "card": {
+        "bat": [
+          "7GY.25.37.2.1.66.66.2.CVU.4QM/-/",
+          "CU6.44.38.4.2.91.80.2.CYO.FPT/-/",
+          "QSE.3.5.0.0.74.74.2.CVU.FP1/-/",
+          "4VD.1.3.0.0.79.75.5.CYO/-/",
+          "1CV.39.88.3.1.250.176.1.CYO/-/",
+          "722.9.10.2.0.117.98.2.CYO.FPT/-/",
+          "HIM.5.6.1.0.123.103.5.CVU/-/",
+          "778.49.73.4.1.279.188.5.CVU/-/",
+          "3FS.4.6.1.0.258.181.2.CVU.FPT/-/",
+          "D02.2.15.0.0/-",
+          "D1F.1.2.0.0.283.189.5.CYO/-/",
+          "CU5/-"
+        ],
+        "bowl": [
+          "HQ.41.36.1.0",
+          "CYO.77.127.3.5",
+          "CVU.49.90.1.5",
+          "784.8.18.1.0",
+          "9LY.8.12.0.0"
+        ],
+        "extras": "4.2.1.0.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "3FS": "Noman Ali",
+          "4QM": "Abdullah Shafique",
+          "4VD": "Mohammad Akhlaq",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "784": "Athar Mahmood",
+          "7GY": "Ali Zaryab Asif",
+          "9LY": "Mohammad Tayyab Arif",
+          "CU5": "Kamran Afzal",
+          "CU6": "Mohammad Faiq",
+          "CVU": "Shahzaib Bhatti",
+          "CYO": "Hamza Nazar",
+          "D02": "Mohammad Rameez Jr",
+          "D1F": "Ubaid Shah",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "HIM": "Zain Bin Farooq",
+          "HQ": "Hasan Ali",
+          "QSE": "Ali Zoraiz Asif"
+        },
+        "partnerships": [
+          "7GY.25.37.CU6.36.29.66.66",
+          "CU6.4.3.QSE.3.5.8.8",
+          "CU6.0.2.4VD.1.3.1.5",
+          "CU6.4.4.1CV.1.8.5.12",
+          "1CV.9.16.722.9.10.18.26",
+          "1CV.0.0.HIM.5.6.5.6",
+          "1CV.29.64.778.43.63.73.127",
+          "778.1.2.3FS.4.6.5.8",
+          "778.5.8.D02.2.13.7.21",
+          "D02.0.2.D1F.1.2.1.4"
+        ]
+      },
       "runs": 189,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 337,
+      "card": {
+        "bat": [
+          "9M1.21.34.1.1.73.48.5.CU6/-/",
+          "9LY.30.48.2.2.92.57.5.3FS/-/",
+          "FPT.72.130.9.0/-",
+          "17Y.104.129.7.5/-",
+          "4QM/-",
+          "FP1/-",
+          "784/-",
+          "CYO/-",
+          "HQ/-",
+          "FPU/-",
+          "CVU/-"
+        ],
+        "bowl": [
+          "778.36.48.0.0",
+          "3FS.50.120.6.1",
+          "CU6.61.66.0.1",
+          "D02.61.90.0.0",
+          "D1F.19.12.0.0",
+          "4VD.4.1.0.0"
+        ],
+        "extras": "4.0.0.4.0",
+        "names": {
+          "17Y": "Mohammad Huraira",
+          "3FS": "Noman Ali",
+          "4QM": "Abdullah Shafique",
+          "4VD": "Mohammad Akhlaq",
+          "5": "Murali Vijay",
+          "778": "Aamir Jamal",
+          "784": "Athar Mahmood",
+          "9LY": "Mohammad Tayyab Arif",
+          "9M1": "Azan Awais",
+          "CU6": "Mohammad Faiq",
+          "CVU": "Shahzaib Bhatti",
+          "CYO": "Hamza Nazar",
+          "D02": "Mohammad Rameez Jr",
+          "D1F": "Ubaid Shah",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "HQ": "Hasan Ali"
+        },
+        "partnerships": [
+          "9M1.21.34.9LY.27.39.48.73",
+          "9LY.3.9.FPT.5.11.9.20",
+          "FPT.67.119.17Y.104.129.178.248"
+        ]
+      },
       "runs": 235,
       "team": "Sialkot Region Blue",
       "wickets": 2
