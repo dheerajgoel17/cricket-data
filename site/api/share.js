@@ -49,14 +49,15 @@ export function handleShare(req, res, data, requestOrigin) {
   const text = cardText(fields);
   const host = req.headers["x-forwarded-host"] || req.headers.host || "";
   const origin = requestOrigin || (host ? `https://${String(host).split(",")[0]}` : "");
-  if (!parsed || !text || !origin) { res.statusCode = 302; res.setHeader("Location", "/"); return res.end(); }
-  const page = `${origin}${parsed.page}`;
-  if (isPerson(req.headers)) {
+  // a person goes to the page even with no card words: a past match is in the app's history, which this function does not load
+  if (parsed && isPerson(req.headers)) {
     res.statusCode = 302;
     res.setHeader("Location", parsed.page);
     res.setHeader("Cache-Control", "no-store");
     return res.end();
   }
+  if (!parsed || !text || !origin) { res.statusCode = 302; res.setHeader("Location", "/"); return res.end(); }
+  const page = `${origin}${parsed.page}`;
   const share = `${origin}/share/${String(req.query.path || "").replace(/^\/+/, "")}`;
   const image = `${origin}${cardPath(parsed.card)}`;
   const title = `${text.title} | Fancy.cash`;

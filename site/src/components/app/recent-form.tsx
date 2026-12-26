@@ -1,13 +1,12 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo, useState } from "react";
-import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import { useMemo } from "react";
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
 import { teamForm } from "@cricket/engine/form.js";
 import { FORMATS } from "@cricket/engine/util.js";
+import { historyLink } from "@/lib/ground";
 import { useData } from "@/lib/data";
 import { useFixtures } from "@/hooks/useEngine";
-import { tossLine } from "@/lib/toss-line";
-import { FactRows } from "./page";
 import { shortDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { TeamBadge } from "./badges";
@@ -61,12 +60,11 @@ export function formFixture(fixtures: any[] | undefined, g: any, team: number, f
 const rowCls = "flex w-full items-center gap-snug px-gutter py-snug text-left outline-none transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:bg-accent";
 
 /**
- * Last games newest-first (result chip · vs · date · scores). A row opens that game's match page; a game the schedule no longer carries opens its own details
- * in place (innings, toss, ground). Never the opponent's team page. Used by Preview and the team page.
+ * Last games newest-first (result chip · vs · date · scores). A row opens that game's match page, built from the history when the schedule no longer carries it.
+ * Never the opponent's team page. Used by Preview and the team page.
  */
 export function FormGames({ games, store, team, className }: { games: any[]; store: any; /** The team whose games these are. */ team: number; className?: string }) {
   const fixtures = useFixtures().data;
-  const [open, setOpen] = useState<number | null>(null);
   return (
     <ul className={className}>
       {[...games].reverse().map((g) => {
@@ -83,35 +81,12 @@ export function FormGames({ games, store, team, className }: { games: any[]; sto
         );
         return (
           <li key={g.m} className="border-t border-hairline">
-            {fx ? (
-              <Link to={`/fixture/${fx.id}`} className={rowCls}>{body}<ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden /></Link>
-            ) : (
-              <>
-                <button type="button" aria-expanded={open === g.m} onClick={() => setOpen(open === g.m ? null : g.m)} className={rowCls}>
-                  {body}<ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open === g.m && "rotate-180")} aria-hidden />
-                </button>
-                {open === g.m ? <GameDetail store={store} m={g.m} /> : null}
-              </>
-            )}
+            <Link to={`/fixture/${fx ? fx.id : historyLink(store, g.m)}`} className={rowCls}>{body}<ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden /></Link>
           </li>
         );
       })}
     </ul>
   );
-}
-
-/** What the data holds for one past game: each innings in order, the toss and the ground. */
-function GameDetail({ store, m }: { store: any; m: number }) {
-  const M = store.M;
-  const inns: any[] = M.inn?.[m] || [];
-  const toss = tossLine(store, m);
-  const ground = M.v?.[m] >= 0 ? store.venueName(M.v[m]) : "";
-  const rows: [string, string][] = [
-    ...inns.map((i, k): [string, string] => [`${store.teamName(i[0])}${inns.some((o, j) => j !== k && o[0] === i[0]) ? ` · ${inns.slice(0, k + 1).filter((o) => o[0] === i[0]).length === 1 ? "1st" : "2nd"}` : ""}`, `${i[1]}/${i[2]}`]),
-    ...(toss ? [["Toss", toss] as [string, string]] : []),
-    ...(ground ? [["Ground", ground] as [string, string]] : []),
-  ];
-  return <FactRows rows={rows} className="bg-surface-raised" />;
 }
 
 /** Last results in this format (never mixed). Body only — the fixture accordion wraps the heading. */

@@ -109,6 +109,8 @@ export function inningsChart(ov, fow = [], fowb = [], bpo = 6) {
 export function matchIndexForFixture(store, fx) {
   const M = store?.M;
   if (!M?.id || !fx) return -1;
+  // a fixture built from the history names its own row
+  if (Number.isInteger(fx.storeMatch) && fx.storeMatch >= 0 && fx.storeMatch < store.n) return fx.storeMatch;
   // No row yet for a fixture still called Upcoming: the ±1 day window would otherwise let the same sides' previous game answer for it.
   if (/^upcoming$/i.test(String(fx.status || ""))) return -1;
   const a = fx.a_ix, b = fx.b_ix;

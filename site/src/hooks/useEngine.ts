@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { bookFixtures, fixtureInBooks, liveForFixture, teamTotalsPresent } from "@cricket/engine/live.js";
 import { archiveFixture, preMatchBooks, keepMsFor, sameFixtureId, teamKey, withArchive } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { useData } from "@/lib/data";
+import { historyFixture } from "@/lib/ground";
 import { loadArchive, loadSavedInplay } from "@/lib/feeds";
 import { linesQuery } from "@/lib/queries";
 import { useLinesLive } from "@/hooks/useLinesLive";
@@ -26,9 +27,10 @@ export function useFixtures() {
 /**
  * A fixture page's fixture and the bookmaker lines it reads. The schedule's fixture and the live book file when they have it; for a match the schedule no longer lists, or
  * whose lines the book file has let go, the permanent archive file for that fixture id (props are never deleted, so the link keeps working). `archived` says the archive was used.
+ * A match neither has (nobody priced it) is read from the stats history, which every ground page card links into.
  */
 export function useFixtureBooks(id: string) {
-  const { store } = useData();
+  const { store, loadHistory, matchesReady } = useData();
   const fixtures = useFixtures();
   const lines = useLinesLive();
   const listed = (fixtures.data || []).find((f) => f.id === id) ?? (fixtures.data || []).find((f) => sameFixtureId(f.id, id));
@@ -42,15 +44,18 @@ export function useFixtureBooks(id: string) {
   // a match nobody priced before the start has no archive file; its saved in-play file still names it
   const kept = useQuery({ queryKey: ["saved-inplay", fid], enabled: need && !listed && archive.isFetched && !entry, queryFn: () => loadSavedInplay(fid), staleTime: 10 * 60e3 });
   const only = !listed && !entry && kept.data ? { id: kept.data.id, fixture: { start: kept.data.start, fmt: kept.data.fmt, gender: kept.data.gender, a: kept.data.a, b: kept.data.b, venue: "", series: kept.data.league } } : null;
+  const unheld = need && !listed && !fixtures.isLoading && !lines.isLoading && archive.isFetched && !entry && kept.isFetched && !kept.data;
+  useEffect(() => { if (unheld) void loadHistory().catch(() => {}); }, [unheld, loadHistory]);
   return useMemo(() => {
+    const past = unheld && matchesReady ? historyFixture(store, fid) : null;
     const teamIx = (name: string, g: string) => {
       const ts: any[] = store.teams || [], gi = g === "female" ? 1 : 0, mine = (t: any) => (t.g ?? 0) === gi;
       const i = ts.findIndex((t) => mine(t) && t.n === name);
       return i >= 0 ? i : ts.findIndex((t) => mine(t) && teamKey(t.n) === teamKey(name));
     };
-    return { fx: listed ?? (entry || only ? archiveFixture(entry ?? only, teamIx) : null), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry,
-      isLoading: fixtures.isLoading || (need && archive.isLoading) || kept.isLoading };
-  }, [listed, entry, only?.id, lines.data, fixtures.isLoading, need, archive.isLoading, kept.isLoading, store]); // eslint-disable-line react-hooks/exhaustive-deps
+    return { fx: listed ?? (entry || only ? archiveFixture(entry ?? only, teamIx) : past), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry,
+      isLoading: fixtures.isLoading || (need && archive.isLoading) || kept.isLoading || (unheld && !matchesReady) };
+  }, [listed, entry, only?.id, lines.data, fixtures.isLoading, need, archive.isLoading, kept.isLoading, store, unheld, matchesReady, fid]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 const startedSince = (f: any, ms: number, now: number) => (f.start.length > 10 ? f.start : `${f.start}T23:59Z`) >= new Date(now - ms).toISOString();

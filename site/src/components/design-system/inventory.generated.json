@@ -3128,7 +3128,6 @@
       "RecentForm"
     ],
     "dependencies": [
-      "site/src/components/app/page.tsx",
       "site/src/components/app/badges.tsx"
     ]
   },

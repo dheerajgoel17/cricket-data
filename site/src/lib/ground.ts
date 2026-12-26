@@ -4,6 +4,7 @@
  * and the ground KPI strip (1st/2nd inns, powerplay, chase/defend, boundaries, extras).
  * The site's `fixture-ground.tsx` and the app's `ground-page.tsx` both import this, so a fix lands in one place.
  */
+import { teamKey } from "@cricket/engine/lines.js";
 import { ballsToOvers } from "@cricket/engine/live.js";
 import { currentVenue, oversScore, sameVenue, venueIndices, venueStem } from "@cricket/engine/markets.js";
 import { FORMATS, pctiles, round } from "@cricket/engine/util.js";
@@ -197,34 +198,91 @@ function resultOf(store: any, m: number): string {
   return `${store.teamName(w)} won`;
 }
 
+/** The id a past match is linked by. */
+const historyId = (store: any, m: number) => `${String(store.M.d[m]).slice(0, 10)}-${slug(store.teamName(store.M.a[m]))}-v-${slug(store.teamName(store.M.b[m]))}`;
+
+/** One past match from the stats store, shaped like a schedule fixture. `storeMatch` names its row, so a double-header's scorecard is never taken from the other game. */
+function historyRow(store: any, m: number, id: string) {
+  const aIx = store.M.a[m], bIx = store.M.b[m];
+  const a = store.teamName(aIx), b = store.teamName(bIx);
+  const date = store.M.d[m];
+  const e = store.M.e[m];
+  return {
+    id,
+    storeMatch: m,
+    start: date,
+    a, b, a_ix: aIx, b_ix: bIx,
+    fmt: FORMATS[store.M.f[m]] || "T20",
+    gender: store.M.g[m] ? "female" : "male",
+    venue: store.venueName(store.M.v[m]),
+    series: e != null && e >= 0 ? store.events[e] : "",
+    status: "Completed",
+    result: resultOf(store, m),
+    noProps: true,
+    source: "history",
+    cardScores: [sideScore(store.M.inn[m], aIx), sideScore(store.M.inn[m], bIx)],
+    _key: pairKey(date, a, b),
+  };
+}
+
+/** Every past match's id. The second meeting of the same sides on one day gets `-2`, so each game keeps its own page. */
+const historyIds = new WeakMap<object, { n: number; byM: string[]; byId: Map<string, number> }>();
+function historyIndex(store: any) {
+  let hit = historyIds.get(store.M);
+  if (!hit || hit.n !== store.n) {
+    const byM: string[] = [], byId = new Map<string, number>();
+    for (let m = 0; m < store.n; m++) {
+      const base = historyId(store, m);
+      let id = base;
+      for (let k = 2; byId.has(id); k++) id = `${base}-${k}`;
+      byM.push(id); byId.set(id, m);
+    }
+    historyIds.set(store.M, hit = { n: store.n, byM, byId });
+  }
+  return hit;
+}
+
+/** The id that opens history row `m`'s match page. */
+export const historyLink = (store: any, m: number): string => historyIndex(store).byM[m];
+
+const WOMEN_TAG = /\b(women|w)\b/gi;
+const sideKey = (name: string) => teamKey(String(name).replace(/-/g, " ").replace(WOMEN_TAG, " "));
+
+/** The history row a schedule's own id means: the schedule writes "-women" where the history has "-w", may name the sides the other way round, and the history can date a late match a day on. */
+function looseRow(store: any, id: string): number | null {
+  const hit = /^(\d{4}-\d{2}-\d{2})-(.+)-v-(.+)$/.exec(id);
+  if (!hit) return null;
+  const [, day, x, y] = hit;
+  const female = /(^|-)(women|w)(-|$)/.test(x) || /(^|-)(women|w)(-|$)/.test(y);
+  const want = [sideKey(x), sideKey(y)].sort().join("|");
+  const next = new Date(Date.parse(`${day}T00:00:00Z`) + 864e5);
+  if (Number.isNaN(next.getTime())) return null;
+  for (const date of [day, next.toISOString().slice(0, 10)]) {
+    const found: number[] = [];
+    for (let m = 0; m < store.n; m++) {
+      if (String(store.M.d[m]).slice(0, 10) !== date || !!store.M.g[m] !== female) continue;
+      if ([sideKey(store.teamName(store.M.a[m], true)), sideKey(store.teamName(store.M.b[m], true))].sort().join("|") === want) found.push(m);
+    }
+    if (found.length) return found.length === 1 ? found[0] : null; // two candidates: never guess
+  }
+  return null;
+}
+
+/** The past match a fixture link names, for a match the schedule and the archive no longer (or never) held; null when the history has none. */
+export function historyFixture(store: any, id: string) {
+  if (!store?.M?.d || !/^\d{4}-\d{2}-\d{2}-/.test(id)) return null;
+  const m = historyIndex(store).byId.get(id) ?? looseRow(store, id);
+  return m == null ? null : historyRow(store, m, id);
+}
+
 /** Past matches at this ground from the stats store, shaped like schedule fixtures for a fixture card. */
 export function historyAtVenue(store: any, venue: string): any[] {
   const ixs = venueIndices(store, venue);
   if (!ixs.length) return [];
   const want = new Set(ixs);
+  const { byM } = historyIndex(store);
   const out: any[] = [];
-  for (let m = 0; m < store.n; m++) {
-    if (!want.has(store.M.v[m])) continue;
-    const aIx = store.M.a[m], bIx = store.M.b[m];
-    const a = store.teamName(aIx), b = store.teamName(bIx);
-    const date = store.M.d[m];
-    const e = store.M.e[m];
-    out.push({
-      id: `${date.slice(0, 10)}-${slug(a)}-v-${slug(b)}`,
-      start: date,
-      a, b, a_ix: aIx, b_ix: bIx,
-      fmt: FORMATS[store.M.f[m]] || "T20",
-      gender: store.M.g[m] ? "female" : "male",
-      venue: store.venueName(store.M.v[m]),
-      series: e != null && e >= 0 ? store.events[e] : "",
-      status: "Completed",
-      result: resultOf(store, m),
-      noProps: true,
-      source: "history",
-      cardScores: [sideScore(store.M.inn[m], aIx), sideScore(store.M.inn[m], bIx)],
-      _key: pairKey(date, a, b),
-    });
-  }
+  for (let m = 0; m < store.n; m++) if (want.has(store.M.v[m])) out.push(historyRow(store, m, byM[m]));
   return out.sort((x, y) => (x.start < y.start ? 1 : x.start > y.start ? -1 : 0));
 }
 
