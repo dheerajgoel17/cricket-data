@@ -53,6 +53,9 @@ def generate(out: Path) -> dict:
         (data / "provisional").mkdir(parents=True)
         _seed_matchup_profiles(data)
         build.build(z, data, out / "data", None, workers=1)
+    for shard in (out / "data" / "sc").glob("*.json"):  # 256 scorecard shards, almost all empty here: commit only the ones with a match
+        if shard.read_text(encoding="utf-8") == "{}":
+            shard.unlink()
     exp["ids"] = {"brook": synth.pid(synth.BROOK), "duckett": synth.pid(synth.DUCKETT), "kohli": synth.pid(synth.KOHLI)}
     (out / "expectations.json").write_text(json.dumps(exp, indent=1) + "\n", encoding="utf-8")
     return exp

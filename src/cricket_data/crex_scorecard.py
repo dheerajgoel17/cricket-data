@@ -73,6 +73,7 @@ class Bowler:
     runs: int = 0
     balls: int = 0
     wickets: int = 0
+    maidens: int = 0
 
 
 @dataclass
@@ -84,6 +85,7 @@ class Innings:
     runs: int | None = None
     wickets: int | None = None
     balls: int | None = None
+    raw: dict = field(default_factory=dict)  # the page's own rows: b batting, a bowling, e extras, p partnerships
 
 
 @dataclass
@@ -119,14 +121,15 @@ def _batter(row: str) -> Batter:
     return b
 
 
-def batting_order(inn: Innings, names: dict[str, str]) -> list[list[str]]:
-    """``[player key, how out]`` of everyone who batted, in the order the card lists them."""
-    out = []
-    for b in inn.batters:
-        if b.batted:
-            how = dismissal_text(KIND_OF_CODE.get(b.code, ""), names.get(b.bowler, ""), [names.get(x, "") for x in b.fielders]) if b.code else "not out"
-            out.append([b.pid, how])
-    return out
+def card_rows(inn: Innings, names: dict[str, str]) -> dict:
+    """The innings' scorecard rows as the page gave them, with the names its keys stand for: enough to draw the full card
+    later (``cricket_site.sheet.from_rows``) without reading the page again. {} when the innings lists nobody."""
+    raw = inn.raw
+    if not raw.get("b"):
+        return {}
+    keys = {x for row in [*raw["b"], *raw.get("a", [])] for x in str(row).split("/")[0].split(".")}
+    return {"bat": raw["b"], "bowl": raw.get("a", []), "extras": raw.get("e", ""), "partnerships": raw.get("p", []),
+            "names": {k: names[k] for k in sorted(keys) if k in names}}
 
 
 def fix_fall(w: dict, total_runs: int | None, total_balls: int | None) -> dict:
@@ -175,7 +178,7 @@ def innings_falls(inn: Innings) -> tuple[list[int], list[int]]:
 def _bowler(row: str) -> Bowler:
     f = row.split("/")[0].split(".")
     return Bowler(pid=f[0], runs=_i(f[1]) if len(f) > 1 else 0, balls=_i(f[2]) if len(f) > 2 else 0,
-                  wickets=_i(f[4]) if len(f) > 4 else 0)
+                  wickets=_i(f[4]) if len(f) > 4 else 0, maidens=_i(f[3]) if len(f) > 3 else 0)
 
 
 _SUMMARY = re.compile(r"^\s*(\d+)/(\d+)\((\d+)")
@@ -225,7 +228,8 @@ def parse_scorecard(html: str) -> Scorecard | None:
     for i in rows:
         runs, wickets, balls = _summary(i.get("d", ""))
         innings.append(Innings(batting_team=i.get("c", ""), batters=[_batter(r) for r in i.get("b", [])],
-                               bowlers=[_bowler(r) for r in i.get("a", [])], runs=runs, wickets=wickets, balls=balls))
+                               bowlers=[_bowler(r) for r in i.get("a", [])], runs=runs, wickets=wickets, balls=balls,
+                               raw={k: i[k] for k in ("b", "a", "e", "p") if i.get(k)}))
     return Scorecard(teams=teams, names=names, innings=innings, series_name=series)
 
 

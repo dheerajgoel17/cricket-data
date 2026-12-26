@@ -27,6 +27,9 @@ def balls_doc(rows: list[dict], info: dict) -> dict:
                   "runs": {"batter": bat, "extras": extra, "total": total}}
             if r["extra_type"] in EXTRA_KEY:
                 dl["extras"] = {EXTRA_KEY[r["extra_type"]]: extra}
+            score = str(g("score") or "").split("/")[0]
+            if score.isdigit():  # the source's running score: right even where a ball's own runs are short
+                dl["score"] = int(score)
             if r["wicket"] == "1":
                 dl["wickets"] = [{"player_out": g("dismissed_name") or r["dismissed"] or striker,
                                   "kind": r["dismissal"] or "caught"}]

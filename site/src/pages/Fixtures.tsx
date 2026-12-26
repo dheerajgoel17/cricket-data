@@ -167,7 +167,7 @@ export function FixturePage() {
   const { fixtures: pricedFx, priced, ready } = usePricedFixtures();
   const { fx, doc, archived, isLoading } = useFixtureBooks(id);
   const live = !!fx && priced && pricedFx.some((p) => p.id === fx.id);
-  const { match } = useLiveMatch(fx);
+  const { match } = useLiveMatch(fx, { full: true });
   const books = fixtureBooks(doc, fx);
   const saved = useSavedInplay(fx?.id);
   const final = !!fx && fixtureState(fx, match?.status) === "final";

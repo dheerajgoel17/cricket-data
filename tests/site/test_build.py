@@ -1016,7 +1016,7 @@ def test_completed_fixture_uses_only_its_own_exact_source_card(tmp_path):
 
 
 def test_a_saved_scraped_card_says_how_each_batter_got_out_in_batting_order(tmp_path):
-    """From the card's own batting list when the scrape kept it, else from the stored deliveries; "not out" only when every wicket is accounted for."""
+    """From the scorecard rows when the scrape kept them, else from the stored deliveries; "not out" only when every wicket is accounted for."""
     from cricket_data.store import Store
 
     (tmp_path / "provisional").mkdir()
@@ -1036,15 +1036,19 @@ def test_a_saved_scraped_card_says_how_each_batter_got_out_in_batting_order(tmp_
     assert [(n, d) for n, d, _ in card()] == [("C Three", None), ("A One", None), ("B Two", None)]  # nothing known: nothing claimed
 
     def ball(seq, striker, non, dismissed="", kind=""):
-        return {"match_id": "crex-g1", "date": "2026-12-11", "innings": "1", "seq": str(seq), "striker": striker, "non_striker": non,
-                "wicket": "1" if dismissed else "0", "dismissed": dismissed, "dismissal": kind, "bowler_name": "Z Bowl"}
+        return {"match_id": "crex-g1", "date": "2026-12-11", "innings": "1", "seq": str(seq), "over": "0", "striker": striker, "non_striker": non,
+                "striker_name": names[striker], "non_striker_name": names[non], "team_name": "Alpha", "bowler": "z", "bowler_name": "Z Bowl",
+                "bat_runs": "0", "extra_runs": "0", "total": "0", "extra_type": "", "wicket": "1" if dismissed else "0",
+                "dismissed": dismissed, "dismissed_name": names.get(dismissed, ""), "dismissal": kind}
 
     Store(tmp_path).upsert_balls("crex-g1", "2026-12-11", [ball(1, "p1", "p2"), ball(2, "p2", "p1", "p2", "caught"), ball(3, "p3", "p1", "p4", "run out")])
     assert card() == [("A One", "not out", False), ("B Two", "c b Z Bowl", True), ("C Three", "not out", False), ("D Four", "run out", True)]
     innings[0]["wickets"] = 3  # a wicket the deliveries do not show: the others may not be "not out"
     assert [d for _, d, _ in card()] == [None, "c b Z Bowl", None, "run out"]
 
-    innings[0]["batting"] = [["p2", "c F Field b Z Bowl"], ["p1", "not out"], ["p3", "lbw b Z Bowl"]]
+    keys = {"p1": "A One", "p2": "B Two", "p3": "C Three", "f": "F Field", "z": "Z Bowl"}
+    innings[0]["card"] = {"bat": ["p2.4.6.0.0.10.7.2.z.f", "p1.30.20.0.0", "p3.7.5.0.0.40.90.5.z"], "names": keys}
+    innings[1]["card"] = {"bat": [], "names": {}}
     assert card() == [("B Two", "c F Field b Z Bowl", True), ("A One", "not out", False), ("C Three", "lbw b Z Bowl", True)]
 
 
@@ -1284,7 +1288,7 @@ def test_a_finished_row_with_no_source_doc_gets_its_card_from_base_by_identity(t
     B._attach_completed_cards([other], tmp_path, {}, z)
     assert other["status"] == "Completed" and other["archivedFinal"]["summary"] == "Alpha won by 120 runs"
     # The venue rule still refuses a row that names a different ground.
-    entry = (B.parse_match("10", doc), doc["info"], B._base_how_out(doc))
+    entry = (B.parse_match("10", doc), doc["info"], B.sheet.from_doc(doc))
     assert B._completed_base_card({"status": "Completed", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",
                                    "team_a": "Alpha", "team_b": "Beta", "venue": "Other Ground", "result": ""}, entry) is None
     assert B._completed_base_card({"status": "Completed", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",

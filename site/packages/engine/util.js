@@ -123,3 +123,10 @@ export function pctiles(a, d = 1) {
 export function todayISO(now = new Date()) {
   return now.toISOString().slice(0, 10);
 }
+
+/** Which `sc/NNN.json` holds a match (FNV-1a, the same sum as `sheet.bucket`). */
+export function sheetBucket(id, shards) {
+  let h = 0x811c9dc5;
+  for (const byte of new TextEncoder().encode(String(id))) h = Math.imul(h ^ byte, 0x01000193) >>> 0;
+  return h % shards;
+}

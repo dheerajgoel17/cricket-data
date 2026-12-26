@@ -1,7 +1,7 @@
 // Loads the generated data files and joins player rows to their match. Works in the browser and in node tests:
 // pass `fetchJson(relativePath)`; the default uses fetch().
 import { teamInningNo } from "./filters.js";
-import { norm } from "./util.js";
+import { norm, sheetBucket } from "./util.js";
 import { unwrap } from "./wrap.js";
 
 /** Optional matches.json columns: each is its own file under data/, so only the views that read it fetch it. */
@@ -219,6 +219,20 @@ export class Store {
       p.catch(() => { if (this.evs.get(e) === p) this.evs.delete(e); }); // a failed read is not kept: the next ask tries again
     }
     return this.evs.get(e);
+  }
+
+  /** The full scorecard of match `m` (`sc/NNN.json`), or null when the build has none for it (an older build, or a match with totals only). */
+  async matchSheet(m) {
+    const shards = this.index.sc, id = this.M.id?.[m];
+    if (!shards || !id) return null;
+    const n = sheetBucket(id, shards);
+    this.sheets ||= new Map();
+    if (!this.sheets.has(n)) {
+      const p = this.get(`sc/${String(n).padStart(3, "0")}.json`);
+      this.sheets.set(n, p);
+      p.catch(() => { if (this.sheets.get(n) === p) this.sheets.delete(n); }); // a failed read is not kept: the next ask tries again
+    }
+    return (await this.sheets.get(n))?.[id] || null;
   }
 
   async progShard(n) {

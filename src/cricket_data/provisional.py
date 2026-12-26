@@ -327,13 +327,8 @@ def innings_gaps(store: Store) -> list[tuple[Path, dict]]:
     return out
 
 
-HOW_OUT_DAYS = 60  # how far back a saved card without its dismissals is read again
-_CARD_TYPES = {"T20", "ODI", "ODM", "T10"}  # the formats whose finished match gets a saved card on the site
-
-
-def how_out_gaps(store: Store, today: date | None = None) -> list[tuple[Path, dict]]:
-    """Recent saved matches with innings totals but no batting order / dismissals (``innings[].batting``), newest first."""
-    floor = ((today or date.today()) - timedelta(days=HOW_OUT_DAYS)).isoformat()
+def card_gaps(store: Store) -> list[tuple[Path, dict]]:
+    """Saved matches that have innings totals but not the scorecard rows (``innings[].card``), newest first."""
     out = []
     for p in _dir(store).glob("crex-*.json"):
         try:
@@ -341,16 +336,16 @@ def how_out_gaps(store: Store, today: date | None = None) -> list[tuple[Path, di
         except ValueError:
             continue
         inns = d.get("innings")
-        if inns and d.get("players") and (d.get("date") or "") >= floor and d.get("match_type") in _CARD_TYPES and not any("batting" in i for i in inns):
+        if inns and d.get("players") and d.get("date") and not all("card" in i for i in inns):
             out.append((p, d))
     out.sort(key=lambda x: x[1]["date"], reverse=True)
     return out
 
 
-def refresh_innings(store: Store, browser, base: str, *, limit: int = 20, max_seconds: float = 600.0, clock=None, today: date | None = None) -> dict:
+def refresh_innings(store: Store, browser, base: str, *, limit: int = 20, max_seconds: float = 600.0, clock=None) -> dict:
     """Store the stated innings summary (runs / wickets / balls) of saved scraped matches that lack it, a few per run, by fetching just the scorecard page.
 
-    Matches that have totals but no dismissals (`how_out_gaps`) follow, on the same limit: only `innings[].batting` is added, and only when the page states the saved totals.
+    Matches that have totals but no scorecard rows (`card_gaps`) follow, on the same limit: only `innings[].card` is added, and only when the page states the saved totals.
     Only the `innings` key is added; nothing else in a saved match changes. A scorecard is accepted only when its teams are the match's own and no side's batters
     out-score its stated total. Files that still lack players are left to a full re-scrape (not retired here). A file that already has players but a bad
     scorecard page is counted in `data/state/innings_refresh.json` and left alone after `REFRESH_TRIES` tries."""
@@ -372,14 +367,14 @@ def refresh_innings(store: Store, browser, base: str, *, limit: int = 20, max_se
             continue
         if ledger.get(mid, 0) < REFRESH_TRIES:
             todo.append((p, d))
-    todo += [(p, d) for p, d in how_out_gaps(store, today) if ledger.get(f"batting:{d['match_id']}", 0) < REFRESH_TRIES]
+    todo += [(p, d) for p, d in card_gaps(store) if ledger.get(f"card:{d['match_id']}", 0) < REFRESH_TRIES]
     for p, d in todo:
         if res["saved"] + res["failed"] >= limit or clock() - started > max_seconds:
             res["left"] += 1
             continue
         mid = d["match_id"]
         saved = d.get("innings")
-        key = f"batting:{mid}" if saved else mid
+        key = f"card:{mid}" if saved else mid
         try:
             page = browser.render(f"{base.rstrip('/')}/{mid.removeprefix('crex-')}/match-scorecard", marker="getSC4")
             sc = parse_scorecard(page.html) if page.status < 400 else None
@@ -390,12 +385,13 @@ def refresh_innings(store: Store, browser, base: str, *, limit: int = 20, max_se
         batters: dict[str, int] = {}
         for pl in d.get("players", []):
             batters[pl.get("team", "")] = batters.get(pl.get("team", ""), 0) + int(pl.get("runs") or 0)
-        usable = bool(innings) and not any(i["team"] not in sides or i["runs"] < batters.get(i["team"], 0) for i in innings)
-        if usable and saved:
-            read = {(i["team"], i["runs"], i["wickets"]): i.get("batting") for i in innings}
-            found = [read.get((i.get("team"), i.get("runs"), i.get("wickets"))) for i in saved]
-            usable = all(found)
-            innings = [{**i, "batting": b} for i, b in zip(saved, found, strict=True)]
+        if saved:  # the same card as the saved totals, innings for innings (a side that batted twice has its runs summed in the player rows)
+            said = lambda rows: [(i.get("team"), i.get("runs"), i.get("wickets")) for i in rows]  # noqa: E731
+            usable = said(saved) == said(innings) and all(i.get("card") for i in innings)
+            if usable:
+                innings = [{**old, "card": new["card"]} for old, new in zip(saved, innings, strict=True)]
+        else:
+            usable = bool(innings) and not any(i["team"] not in sides or i["runs"] < batters.get(i["team"], 0) for i in innings)
         if not usable:
             ledger[key] = ledger.get(key, 0) + 1
             res["failed"] += 1
