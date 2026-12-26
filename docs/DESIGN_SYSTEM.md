@@ -317,7 +317,7 @@ A new status = a new tone (or surface) here, with the web + app twins, the `/des
 | Page atmosphere | `HeroWash` | `PageAtmosphere` + `EntityHeroWash` — twin |
 | Forms | `LiveForm` / Field | Accordion + ChoiceChip / sheets |
 | Metric / StatTile | `Metric` / `StatTile` | `Metric` in `data-table` |
-| Contact | removed (`/contact` → `/`; mailto `tech@fancy.cash` on legal) | removed |
+| Contact | `/contact` (legal layout; linked by `LegalNav`, not in the menus) | removed |
 | Legal / Tools / Odds / Glossary | web-only | **Web-only on purpose** (no twins yet) |
 | Ask LLM UI | removed (`/ask` → `/`) | — |
 | ResultView | `/pair`, team markets | — (web-only) |
@@ -348,12 +348,12 @@ Full `App.tsx` route checklist:
 | `/pair` | Aligned | ResultView host (not Ask); EmptyState idle; GOVERNED |
 | `/tools`, `/odds`, `/glossary`, `/about`, `/players` | Secondary | Simple hub; tokens + EmptyState + PillGroup |
 | `/trends` | Secondary | Tools-adjacent GridFilterBar |
-| `/privacy-policy`, `/terms-of-use`, `/docs` | Secondary | Legal; GOVERNED |
+| `/privacy-policy`, `/terms-of-use`, `/docs`, `/contact` | Secondary | Legal; GOVERNED |
 | `/admin/ads` | Secondary | Admin; GOVERNED |
 | `/auth/callback` | Infra | Auth only |
 | `/design-system` | Catalogue | Living DS page; noindex |
 | `*` | Aligned | EmptyState 404 |
-| `/ask`, `/saved`, `/contact` | Redirect | → `/` — removed from chrome |
+| `/ask`, `/saved` | Redirect | → `/` — removed from chrome |
 
 | Surface | Phone | `md` | `lg+` | Stats tables |
 | --- | --- | --- | --- | --- |

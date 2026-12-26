@@ -17,7 +17,7 @@ import matchNews from "../api/match-news.js";
 import broadcasterLogos from "../api/broadcaster-logos.js";
 import middleware, { CRAWLER, crawlerSharePath } from "../middleware.js";
 import { media } from "./cards.js";
-import { namesOf, shellFor, withHead } from "./page-head.js";
+import { namesOf, shellFor, withBody, withHead } from "./page-head.js";
 export { Cards } from "./cards.js";
 export { MarketStore } from "./market-store.js";
 
@@ -247,7 +247,7 @@ async function page(request, env, url) {
   const head = shellFor(url.pathname, entity ? await loadNames(env) : null);
   headers.delete("content-length");
   if (head.status === 404) headers.set("Cache-Control", "no-store");
-  const body = request.method === "HEAD" ? null : withHead(await shell.text(), head);
+  const body = request.method === "HEAD" ? null : withBody(withHead(await shell.text(), head), url.pathname, head);
   return new Response(body, { status: head.status, headers });
 }
 

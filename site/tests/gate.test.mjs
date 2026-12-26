@@ -23,3 +23,12 @@ test("the data gate answers a request from our own page, not a script that only 
   assert.equal(fromOurPage(hdr({ "user-agent": OLD_SAFARI })), true); // Safari before 16.4 sends none, and is let through
   assert.equal(fromOurPage(hdr({})), true); // no UA at all is refused elsewhere (the bot list), not here
 });
+
+test("Google's renderer passes the data gate although its User-Agent is Chrome's and it says nothing of where it came from", () => {
+  for (const ua of [
+    "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+    "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0;)",
+    "Mediapartners-Google",
+    "AdsBot-Google (+http://www.google.com/adsbot.html)",
+  ]) assert.equal(fromOurPage(hdr({ "user-agent": ua })), true, ua);
+});

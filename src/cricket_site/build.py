@@ -1113,6 +1113,8 @@ def _slug(s: str) -> str:
 
 # AI training crawlers and SEO scrapers asked to stay out (honest ones obey). Not here, so they follow the `*` rules (pages yes, /api/ and /data/ no): search engines,
 # link-preview bots, and the AI assistants / AI search that fetch a page for a person's question (ChatGPT-User, OAI-SearchBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User).
+# Google's renderer is the exception: every page draws its numbers from /data/ after /api/gate, so with those blocked it sees only the load error (search and the AdSense review).
+# Its group allows both and no other /api/ route; the data files are served noindex. A crawler that matches its own group ignores `*`.
 AI_CRAWLERS = ("GPTBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Google-Extended", "Bytespider", "Amazonbot", "Applebot-Extended", "Meta-ExternalAgent", "FacebookBot", "cohere-ai", "Diffbot", "ImagesiftBot", "omgili", "Timpibot",
                "SemrushBot", "AhrefsBot", "MJ12bot", "DotBot", "DataForSeoBot", "PetalBot")
 
@@ -1195,6 +1197,7 @@ def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixt
         "User-agent: Facebot\nAllow: /\n\n"
         "User-agent: WhatsApp\nAllow: /\n\n"
         + "".join(f"User-agent: {bot}\nDisallow: /\n\n" for bot in AI_CRAWLERS)
+        + "User-agent: Googlebot\nUser-agent: Google-InspectionTool\nAllow: /\nAllow: /api/gate\nDisallow: /api/\n\n"
         + f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /data/\nSitemap: {base}/sitemap.xml\n",
         encoding="utf-8",
     )

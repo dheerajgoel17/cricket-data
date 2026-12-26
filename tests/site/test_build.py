@@ -606,11 +606,13 @@ def test_the_sitemap_lists_the_fixtures_with_a_date_and_robots_keeps_crawlers_of
     assert "Disallow: /api/" in robots and "Disallow: /data/" in robots
     assert robots.index("User-agent: Twitterbot") < robots.index("Disallow: /api/")
     assert "User-agent: Twitterbot\nAllow: /" in robots
+    # Google renders the app: it may read the data files and the gate, and no other /api/ route
+    assert "User-agent: Googlebot\nUser-agent: Google-InspectionTool\nAllow: /\nAllow: /api/gate\nDisallow: /api/\n\n" in robots
     for bot in ("GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Bytespider", "SemrushBot"):  # training crawlers and SEO scrapers
         assert f"User-agent: {bot}\nDisallow: /\n" in robots
     for bot in ("ChatGPT-User", "OAI-SearchBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User"):  # assistants and AI search follow the `*` rules: pages yes, /api/ and /data/ no
         assert f"User-agent: {bot}" not in robots
-    assert "User-agent: Googlebot" not in robots and "User-agent: Bingbot" not in robots  # search engines stay allowed
+    assert "User-agent: Bingbot" not in robots and "User-agent: Googlebot\nDisallow: /\n" not in robots  # search engines stay allowed
 
 
 def test_a_priced_test_day_is_not_a_second_fixture_beside_the_schedules_test(tmp_path):

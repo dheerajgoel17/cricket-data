@@ -4,6 +4,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ReportBody, useReportNews } from "./TipsterReport";
 import type { Report } from "@/lib/tip-report-feed";
+
+// a place may toss to a Google unit (`Shared`): these tests are about the sponsor, so none is allowed here
+vi.mock("@/lib/ads", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/ads")>()), adsAllowed: () => false }));
 vi.mock("@/components/app/sponsor-banner", async (orig) => ({ ...(await orig<object>()), SponsorStory: () => null }));
 
 const posted_at = "2026-12-15T10:00:00Z";

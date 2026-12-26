@@ -47,6 +47,12 @@ test("fallback protects site data and keeps shared player links usable", async (
     assert.equal(data.status, 200);
     assert.equal(data.headers.get("cache-control"), "private, max-age=31536000, immutable");
     assert.equal((await fetch("/data/index.json", { ...browser, cookie: cookie + "a" })).status, 403);
+    // Google's renderer reads the data without the cookie, and it stays out of search results
+    const google = { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html) Chrome/130.0.0.0" };
+    const read = await fetch("/data/index.json", google);
+    assert.equal(read.status, 200);
+    assert.match(read.headers.get("x-robots-tag"), /noindex/);
+    assert.equal((await fetch("/api/gate", google)).headers.get("x-robots-tag"), "noindex");
     assert.equal((await fetch("/api/unknown")).status, 404);
     assert.equal((await fetch("/card/v9/pid/1/runs/20.5.jpg")).status, 404);
     const card = await fetch(`/card/v${CARD_V}/player/1/runs/20.5.jpg`);

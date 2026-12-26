@@ -7,7 +7,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { markdownToHtml, parseBlogDocument } from "../packages/engine/blog.js";
-import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, clipDesc, fullTitle, pageMeta, shareMetas } from "../src/lib/seo.js";
+import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, UNLISTED, clipDesc, fullTitle, pageMeta, shareMetas } from "../src/lib/seo.js";
+import { bodyHtml, wrapBody } from "../src/lib/seo-body.js";
 import { bookFixtures, fixtureInBooks } from "@cricket/engine/live.js";
 import { isFixtureId, keepMsFor } from "@cricket/engine/lines.js";
 import { cardPath } from "@cricket/engine/card-path.js";
@@ -57,16 +58,9 @@ export function relatedPosts(post, posts, n = 4) {
   return posts.filter((p) => p.slug !== post.slug).sort((a, b) => shared(b) - shared(a)).slice(0, n);
 }
 
-const NAV = [["/", "Fixtures and hot props"], ["/blog", "Fancy.cash Blog"], ["/players", "Players"], ["/teams", "Teams and venues"], ["/leagues", "Leagues"], ["/competitions", "Competitions"], ["/glossary", "Stats explained"], ["/about", "Rules and data"]];
-
-/** A short text body for crawlers; the app replaces it as soon as it starts. */
-export function bodyHtml(h1, text) {
-  return `<main style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"><h1>${esc(h1)}</h1><p>${esc(text)}</p><nav aria-label="Main"><ul>${NAV.map(([h, l]) => `<li><a href="${h}">${esc(l)}</a></li>`).join("")}</ul></nav></main>`;
-}
-
 export function render(template, page) {
   if (!template.includes("<!--seo-head-->") || !template.includes("<!--seo-body-->")) throw new Error("index.html lost its seo markers");
-  return template.replace("<!--seo-head-->", headTags(page)).replace("<!--seo-body-->", () => page.body || bodyHtml(page.h1 || page.title, page.description));
+  return template.replace("<!--seo-head-->", headTags(page)).replace("<!--seo-body-->", () => wrapBody(page.body || bodyHtml(page.h1 || page.title, page.description)));
 }
 
 /** A first paint older than this is dropped in the browser (the app's own loading cards show instead), so a page built hours ago never shows old matches as live. */
@@ -110,6 +104,11 @@ export function pages({ site, index, fixtures, sitemap }) {
   for (const [seg, r] of Object.entries(ROUTES)) {
     if (!seg) continue;
     out.push([seg, { title: r.title, description: r.description, url: abs(`/${seg}`), image, noindex: !!r.noindex, jsonld: site ? [crumbs(site, [[BRAND, "/"], [r.title, `/${seg}`]])] : [] }]);
+  }
+  // the legal and contact pages: their own title and text, but still out of the sitemap, the crawler nav and search (as `pageMeta` says in the app)
+  for (const seg of ["privacy-policy", "terms-of-use", "contact"]) {
+    const r = UNLISTED[seg];
+    out.push([seg, { title: r.title, description: r.description, url: abs(`/${seg}`), image, noindex: true }]);
   }
   const posts = journalPosts();
   const blogIndex = out.find(([path]) => path === "blog");
