@@ -8,7 +8,7 @@
   "players": [],
   "result": "no result",
   "result_margin": "",
-  "source": "crex",
+  "source": "multi(crex,crex)",
   "status": "provisional",
   "team_a": "Peshawar Panthers",
   "team_b": "Lahore Eagles",
