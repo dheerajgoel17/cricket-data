@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-26 — web: ticker and search are named by what they show
+
+- `LineTape` entries and `SearchField` drop their rewording `aria-label`, so the accessible name starts with the visible text (WCAG 2.5.3). The ticker adds match and direction as screen-reader text. No visual change, no new variant.
+
 ## 2026-12-26 — web: match page sections as grouped cards
 
 - `GroupCard` and `FactRows` (`components/app/page.tsx`): the `DirectoryList` card shape, shared. Preview and Scorecard are `Section` + `GroupCard`.
