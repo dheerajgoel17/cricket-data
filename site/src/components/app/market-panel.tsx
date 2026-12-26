@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ChartBarIcon, ChevronDownIcon, TableCellsIcon } from "@heroicons/react/24/outline";
 import { marketQuery, trailQuery } from "@/lib/queries";
 import { trailPoints } from "@cricket/engine/inplay-trail.js";
 import { cn } from "@/lib/utils";
@@ -11,6 +10,9 @@ import { heldAt } from "@cricket/engine/smooth-line.js";
 import { Badge } from "@/components/ui/badge";
 import { LinePlot } from "./line-plot";
 import { PillGroup } from "./pill-group";
+import { GroupCard, Section } from "./page";
+import { EmptyState } from "./empty-state";
+import { RowsSkeleton } from "./skeletons";
 
 type Pt = { t: number; y: number };
 export type MoveSeries = { id: string; label: string; tone: "back" | "lay" | "low" | "high"; points: Pt[] };
@@ -200,21 +202,32 @@ export function LineTrail({ a, b, start, live, pick, title = "In-play line", cla
   return <div className={className}><MoveChart series={[{ id: "line", label: "Line", tone: "back", points: held }]} decimals={1} title={title} label={`${title} movement`} /></div>;
 }
 
-const expandBtn = "flex min-h-control min-w-0 flex-1 items-center justify-between gap-tight bg-background/60 px-gutter py-tight text-left text-callout outline-none hover:bg-surface-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring";
-
-/**
- * Below the scoreboard: OddsStrip always on; Price & runs movement and Full scorecard stacked (one open at a time).
- * Prices are the live source's own; nothing when there are no prices and no scorecard.
- */
-export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; /** Expanded Full scorecard body (site ScorecardBody). */ scorecard?: ReactNode }) {
+/** The names and start the stored market history is asked for. */
+function marketAsk(fx: any, match: any) {
   const sides = (match?.teams || []).map((t: any) => t.name).filter(Boolean);
   const [a, b] = sides.length === 2 ? sides : [fx?.a || "", fx?.b || ""];
-  const start = match?.start || fx?.start || "";
-  const live = match?.status === "live";
-  const [open, setOpen] = useState<"" | "movement" | "scorecard">("");
-  const q = useQuery(marketQuery(a, b, start, live, match?.id || "", open === "movement"));
+  return { a, b, start: match?.start || fx?.start || "", live: match?.status === "live" };
+}
+
+/** Under the scoreboard: what is on offer now, as the live source writes it. Nothing when it has no prices. The stored history is read once, not polled. */
+export function MarketPanel({ fx, match }: { fx: any; match: any }) {
+  const { a, b, start, live } = marketAsk(fx, match);
+  const q = useQuery(marketQuery(a, b, start, live, match?.id || "", false));
   const offered = useRef<any>(null);
   offered.current = offeredNow(offered.current, match?.markets);
+  const now = sessionShown(match?.markets || null, q.data?.session, undefined, undefined, offered.current); // the stored groups, not the held line: that would never let a suspended one age
+  if (!now) return null;
+  return (
+    <section aria-label="Match odds" className="flex flex-col border-t border-hairline bg-card">
+      <OddsStrip markets={now} />
+    </section>
+  );
+}
+
+/** The fixture's Odds graph tab: match odds, then one session / run line, each in its own card. Polled only while the tab is open. */
+export function MovementPanel({ fx, match }: { fx: any; match: any }) {
+  const { a, b, start, live } = marketAsk(fx, match);
+  const q = useQuery(marketQuery(a, b, start, live, match?.id || "", true));
   const data = useMemo(() => withNow(q.data, match, q.dataUpdatedAt), [q.data, q.dataUpdatedAt, match]);
   const lines = useMemo(() => {
     const named = (list: any[], id: string, name: string) => (list || []).map((g: any) => ({ id: `${id}${g.inn}-${g.overs}`, name: `${name} ${g.overs} ov${g.inn > 1 ? ` · inn ${g.inn}` : ""}`, g }));
@@ -223,58 +236,25 @@ export function MarketPanel({ fx, match, scorecard }: { fx: any; match: any; /**
   const [pick, setPick] = useState("");
   const chosen = lines.find((l) => l.id === pick) || lines[0];
   const hasOdds = (data?.match || []).length > 0;
-  const now = sessionShown(match?.markets || null, q.data?.session, undefined, undefined, offered.current); // the stored groups, not `data`: that holds a line up to now, which would never let a suspended one age
-  const graphs = hasOdds || !!chosen;
-  const hasCard = !!scorecard;
-  if (!graphs && !now && !hasCard) return null;
-  const toggle = (id: "movement" | "scorecard") => {
-    if (id === "movement" && open !== id && (live || !q.data)) void q.refetch();
-    setOpen(open === id ? "" : id);
-  };
+  if (!hasOdds && !chosen) {
+    if (q.isLoading) return <RowsSkeleton />;
+    return <EmptyState compact title="No price history yet" body="The graph starts once the live source has quoted this match." />;
+  }
   return (
-    <section aria-label="Match odds and line movement" className="flex flex-col border-t border-hairline bg-card">
-      <OddsStrip markets={now} />
-      {graphs || hasCard ? (
-        <div className="flex min-w-0 flex-col border-t border-hairline">
-          {graphs ? (
-            <>
-              <button type="button" aria-expanded={open === "movement"} onClick={() => toggle("movement")} className={cn(expandBtn, "w-full")}>
-                <span className="flex min-w-0 items-center gap-tight">
-                  <ChartBarIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <span className="truncate">{open === "movement" ? "Hide price & runs movement" : "Price & runs movement"}</span>
-                  <Badge variant="secondary">Beta</Badge>
-                </span>
-                <ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open === "movement" && "rotate-180")} aria-hidden />
-              </button>
-              {open === "movement" ? (
-                <div className="flex flex-col gap-0 border-t border-hairline">
-                  {hasOdds ? <OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} match3={now?.match3} /> : null}
-                  {chosen ? (
-                    <div className={cn(hasOdds && "border-t border-hairline")}>
-                      <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
-                        controls={lines.length > 1 ? <PillGroup chips label="Line" items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" /> : undefined} />
-                    </div>
-                  ) : null}
-                </div>
-              ) : null}
-            </>
-          ) : null}
-          {hasCard ? (
-            <>
-              <button type="button" aria-expanded={open === "scorecard"} onClick={() => toggle("scorecard")} className={cn(expandBtn, "w-full", graphs && "border-t border-hairline")}>
-                <span className="flex min-w-0 items-center gap-tight">
-                  <TableCellsIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                  <span className="truncate">{open === "scorecard" ? "Hide scorecard" : match?.archivedSummary ? "Archived scorecard" : "Full scorecard"}</span>
-                </span>
-                <ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open === "scorecard" && "rotate-180")} aria-hidden />
-              </button>
-              {open === "scorecard" && scorecard ? (
-                <div className="border-t border-hairline px-gutter">{scorecard}</div>
-              ) : null}
-            </>
-          ) : null}
-        </div>
+    <div className="flex flex-col gap-stack" aria-label="Price and runs movement">
+      {hasOdds ? (
+        <Section title="Match odds" aside={<Badge variant="secondary">Beta</Badge>}>
+          <GroupCard className="pt-snug"><OddsGraph points={data.match} teams={match?.teams || []} fallback={[a, b]} fmt={fx?.fmt || match?.fmt} match3={match?.markets?.match3} /></GroupCard>
+        </Section>
       ) : null}
-    </section>
+      {chosen ? (
+        <Section title="Session and run lines">
+          <GroupCard className="pt-snug">
+            <MoveChart series={group(chosen.g, ["low", "high"])} decimals={0} title={chosen.name} label={`${chosen.name} movement`}
+              controls={lines.length > 1 ? <PillGroup chips label="Line" items={lines.map((l) => [l.id, l.name] as [string, string])} value={chosen.id} onChange={setPick} layoutId="market-lines" /> : undefined} />
+          </GroupCard>
+        </Section>
+      ) : null}
+    </div>
   );
 }

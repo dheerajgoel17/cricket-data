@@ -1,9 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
+import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
 import { teamForm } from "@cricket/engine/form.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { useData } from "@/lib/data";
+import { useFixtures } from "@/hooks/useEngine";
+import { tossLine } from "@/lib/toss-line";
+import { FactRows } from "./page";
 import { shortDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { TeamBadge } from "./badges";
@@ -45,21 +49,69 @@ export function FormHeadline({ teams, fmt }: { teams: [string, number][]; fmt: s
   );
 }
 
-/** Last games newest-first (result chip · vs · date · scores). Used by Preview (and leftover RecentForm). */
-export function FormGames({ games, store, className }: { games: any[]; store: any; className?: string }) {
+/** The match page of a past game, when the schedule still carries it: same sides, same format, starting within a day of the game's date. */
+export function formFixture(fixtures: any[] | undefined, g: any, team: number, fmt?: number): any {
+  const day = Date.parse(`${g.date}T00:00:00Z`);
+  return (fixtures || []).find((f) =>
+    ((f.a_ix === team && f.b_ix === g.opp) || (f.b_ix === team && f.a_ix === g.opp)) &&
+    (fmt == null || !f.fmt || FORMATS.indexOf(f.fmt) === fmt) &&
+    Math.abs(Date.parse(`${String(f.start || f.date).slice(0, 10)}T00:00:00Z`) - day) <= 36e5 * 36);
+}
+
+const rowCls = "flex w-full items-center gap-snug px-gutter py-snug text-left outline-none transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:bg-accent";
+
+/**
+ * Last games newest-first (result chip · vs · date · scores). A row opens that game's match page; a game the schedule no longer carries opens its own details
+ * in place (innings, toss, ground). Never the opponent's team page. Used by Preview and the team page.
+ */
+export function FormGames({ games, store, team, className }: { games: any[]; store: any; /** The team whose games these are. */ team: number; className?: string }) {
+  const fixtures = useFixtures().data;
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <ul className={className}>
-      {[...games].reverse().map((g) => (
-        <li key={g.m} className="flex items-center gap-snug border-t border-hairline px-gutter py-snug lg:px-0">
-          <span className={cn("grid size-7 shrink-0 place-items-center rounded-md text-footnote font-emphasis", CHIP[g.result])}>{g.result}</span>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-callout font-label">vs <Link to={`/team/${g.opp}`} className="hover:underline">{store.teamName(g.opp)}</Link></div>
-            <div className="truncate text-footnote text-muted-foreground">{shortDate(g.date)}{g.event != null && store.events[g.event] ? ` · ${store.events[g.event]}` : ""}</div>
-          </div>
-          <div className="shrink-0 text-right text-footnote tabular-nums text-muted-foreground"><div className="font-label text-foreground">{g.own ?? "–"}</div><div>{g.theirs ?? "–"}</div></div>
-        </li>))}
+      {[...games].reverse().map((g) => {
+        const fx = formFixture(fixtures, g, team, store.M?.f?.[g.m]);
+        const body = (
+          <>
+            <span className={cn("grid size-7 shrink-0 place-items-center rounded-md text-footnote font-emphasis", CHIP[g.result])} aria-label={WORD[g.result]}>{g.result}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-callout font-label">vs {store.teamName(g.opp)}</span>
+              <span className="block truncate text-footnote text-muted-foreground">{shortDate(g.date)}{g.event != null && store.events[g.event] ? ` · ${store.events[g.event]}` : ""}</span>
+            </span>
+            <span className="shrink-0 text-right text-footnote tabular-nums text-muted-foreground"><span className="block font-label text-foreground">{g.own ?? "–"}</span><span className="block">{g.theirs ?? "–"}</span></span>
+          </>
+        );
+        return (
+          <li key={g.m} className="border-t border-hairline">
+            {fx ? (
+              <Link to={`/fixture/${fx.id}`} className={rowCls}>{body}<ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden /></Link>
+            ) : (
+              <>
+                <button type="button" aria-expanded={open === g.m} onClick={() => setOpen(open === g.m ? null : g.m)} className={rowCls}>
+                  {body}<ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open === g.m && "rotate-180")} aria-hidden />
+                </button>
+                {open === g.m ? <GameDetail store={store} m={g.m} /> : null}
+              </>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
+}
+
+/** What the data holds for one past game: each innings in order, the toss and the ground. */
+function GameDetail({ store, m }: { store: any; m: number }) {
+  const M = store.M;
+  const inns: any[] = M.inn?.[m] || [];
+  const toss = tossLine(store, m);
+  const ground = M.v?.[m] >= 0 ? store.venueName(M.v[m]) : "";
+  const rows: [string, string][] = [
+    ...inns.map((i, k): [string, string] => [`${store.teamName(i[0])}${inns.some((o, j) => j !== k && o[0] === i[0]) ? ` · ${inns.slice(0, k + 1).filter((o) => o[0] === i[0]).length === 1 ? "1st" : "2nd"}` : ""}`, `${i[1]}/${i[2]}`]),
+    ...(toss ? [["Toss", toss] as [string, string]] : []),
+    ...(ground ? [["Ground", ground] as [string, string]] : []),
+  ];
+  return <FactRows rows={rows} className="bg-surface-raised" />;
 }
 
 /** Last results in this format (never mixed). Body only — the fixture accordion wraps the heading. */
@@ -76,7 +128,7 @@ export function RecentForm({ teams, fmt }: { teams: [string, number][]; fmt: str
             <span className="min-w-0 flex-1 truncate text-callout font-label">{name}</span>
             {games.length ? <FormChips results={games.map((g) => g.result)} /> : <span className="text-callout text-muted-foreground">No {fmt} results</span>}
           </div>
-          {!!games.length && <FormGames games={games} store={store} />}
+          {!!games.length && <FormGames games={games} store={store} team={idx} />}
         </div>
       ))}
     </div>

@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-26 — web: match page sections as grouped cards
+
+- `GroupCard` and `FactRows` (`components/app/page.tsx`): the `DirectoryList` card shape, shared. Preview and Scorecard are `Section` + `GroupCard`.
+- `MatchWeather` (new) replaces the single temperature line. `ScorecardAccordion` and the two expanders under the scoreboard are removed: **Scorecard** and **Odds graph** are section tabs.
+- `FormGames` rows open the match page, or their details in place.
+
 ## 2026-12-26 — app: full type size on 360 dp Android
 
 - `lib/fit.ts`: type now shrinks only below 360 dp (was 390), so a common Android phone no longer draws 8% small in half points; scaled sizes are whole points. `Badge` and tip-card initials use the semibold family instead of a forced weight. No new variant.
