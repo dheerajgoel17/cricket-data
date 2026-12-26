@@ -26,3 +26,10 @@ Merging the history of two records still takes a line in the hand-checked file.
 
 - A link with no scorecard behind it still rests on names. It is not proven.
 - The source's list carries no gender, team or birth date, so those cannot break a tie from the list alone.
+
+## Review pass against the source's player pages (same day)
+
+2,261 pages were read by script for 1,758 open cases; one page had no usable data.
+A second record was accepted when it carried the source id on its scorecards and the page's gender and team list confirmed the other record.
+An unlinked record was accepted when it was the only candidate whose page listed its team.
+About 600 lines were added to the hand-checked file. The page's team list is often incomplete, so a missing team proves nothing: those cases stay open, about 600 unlinked and about 390 possible duplicates.
