@@ -5,6 +5,63 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5EG.0.1.0.0.1.0.1.OAY/-/",
+          "1KS.20.19.3.0.43.38.3.OAY/-/",
+          "13U.1.4.0.0.8.3.2.J6U.1K4/-/",
+          "F8.21.31.3.0.81.94.2.1K4.176/-/",
+          "D5O.69.48.5.3.113.130.2.J6U.1K4/-/",
+          "15S.3.5.0.0.95.103.4.J6U/-/",
+          "OI9.8.7.0.1.116.131.2.4YC.1KD/-/",
+          "D5N.4.3.0.0/-",
+          "HB.1.2.0.0/-",
+          "D5Q/-",
+          "2XP/-"
+        ],
+        "bowl": [
+          "OAY.22.24.0.2",
+          "J6U.13.24.1.2",
+          "4YC.40.24.0.1",
+          "1K4.35.24.0.1",
+          "176.8.12.0.0",
+          "11S.9.6.0.0",
+          "G57.3.6.0.0"
+        ],
+        "extras": "0.6.3.0.0",
+        "names": {
+          "11S": "Aminul Islam",
+          "13U": "Saif Hassan",
+          "15S": "Shamim Hossain",
+          "176": "Hasan Murad",
+          "1K4": "Sumon Khan",
+          "1KD": "Irfan Sukkur",
+          "1KS": "Zakir Hasan",
+          "2": "Ganapathi Vignesh",
+          "2XP": "Khaled Ahmed",
+          "4YC": "Shafiqul Islam",
+          "5EG": "Anisul Islam Emon",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5O": "Mahfuzur Rahman Rabby",
+          "D5Q": "Rohanat Doullah Borson",
+          "F8": "Mushfiqur Rahim",
+          "G57": "Azizul Hakim",
+          "HB": "Mohammad Mithun",
+          "J6U": "Tofael Ahmed",
+          "OAY": "Leon Islam",
+          "OI9": "Tafsir Arafat Tasib"
+        },
+        "partnerships": [
+          "5EG.0.1.1KS.0.0.0.1",
+          "1KS.2.3.13U.1.4.3.7",
+          "1KS.18.16.F8.12.19.35.35",
+          "F8.9.12.D5O.45.26.56.38",
+          "D5O.5.9.15S.3.5.9.14",
+          "D5O.19.13.OI9.8.5.27.18",
+          "OI9.0.2.D5N.0.0.1.2",
+          "D5N.4.2.HB.1.2.5.4"
+        ]
+      },
       "fow": [
         1,
         8,
@@ -29,6 +86,64 @@
     },
     {
       "balls": 82,
+      "card": {
+        "bat": [
+          "7KV.7.5.1.0.12.10.2.D5N.D5O/-/",
+          "13I.2.8.0.0.13.10.5.2XP/-/",
+          "G57.1.7.0.0.27.15.4.D5N/-/",
+          "11S.0.2.0.0.15.10.2.2XP.F8/-/",
+          "1KD.15.18.1.0.63.41.2.D5O.13U/-/",
+          "1KM.4.9.1.0.40.20.2.D5Q.HB/-/",
+          "J6U.0.2.0.0.42.20.5.D5Q/-/",
+          "176.20.17.2.1.75.54.2.OI9.D5N/-/",
+          "1K4.1.4.0.0.69.48.2.D5Q.HB/-/",
+          "4YC.3.5.0.0/-",
+          "OAY.6.5.0.0.82.61.2.2XP.HB/-/"
+        ],
+        "bowl": [
+          "D5Q.11.18.0.3",
+          "D5N.15.24.1.1",
+          "2XP.7.16.0.3",
+          "OI9.14.12.0.1",
+          "13U.5.6.0.0",
+          "D5O.8.6.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "11S": "Aminul Islam",
+          "13I": "Mohammad Naim",
+          "13U": "Saif Hassan",
+          "176": "Hasan Murad",
+          "1K4": "Sumon Khan",
+          "1KD": "Irfan Sukkur",
+          "1KM": "Jaker Ali",
+          "2": "Ganapathi Vignesh",
+          "2XP": "Khaled Ahmed",
+          "4YC": "Shafiqul Islam",
+          "7KV": "Jishan Alam",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5O": "Mahfuzur Rahman Rabby",
+          "D5Q": "Rohanat Doullah Borson",
+          "F8": "Mushfiqur Rahim",
+          "G57": "Azizul Hakim",
+          "HB": "Mohammad Mithun",
+          "J6U": "Tofael Ahmed",
+          "OAY": "Leon Islam",
+          "OI9": "Tafsir Arafat Tasib"
+        },
+        "partnerships": [
+          "7KV.7.5.13I.2.7.10.12",
+          "13I.0.1.G57.0.0.0.1",
+          "G57.0.0.11S.0.2.0.2",
+          "G57.1.7.1KD.4.5.5.12",
+          "1KD.1.4.1KM.4.9.5.13",
+          "1KD.0.0.J6U.0.2.0.2",
+          "1KD.10.9.176.10.12.21.21",
+          "176.6.2.1K4.1.4.7.6",
+          "176.4.3.4YC.2.3.6.6",
+          "4YC.1.2.OAY.6.5.7.7"
+        ]
+      },
       "fow": [
         12,
         13,

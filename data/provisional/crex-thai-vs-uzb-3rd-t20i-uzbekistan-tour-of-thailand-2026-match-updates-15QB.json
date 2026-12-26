@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "R04.26.24.3.1.58.64.1.P9F/-/",
+          "R01.0.3.0.0.5.2.1.QVR/-/",
+          "CK0.0.1.0.0.6.2.1.QVR/10.72-72.14/",
+          "DPZ.58.58.8.1/24.33-112.56",
+          "DPX.11.9.2.0.77.86.2.P8T.QVD/27.30-115.04/",
+          "CK5.0.1.0.0.78.86.2.P8T.R02/8.98-88.44/",
+          "CK1.11.10.0.1.97.104.2.QVG.QVR/14.76-105.04/",
+          "R00.7.10.1.0.109.115.2.QVG.QVR/-/",
+          "CJS.4.4.0.0/10.46-65.36",
+          "CJZ/2.67-32.99",
+          "DQ2/1.57-29.73"
+        ],
+        "bowl": [
+          "QVR.23.24.0.2",
+          "P8T.33.24.0.2",
+          "P8V.16.24.0.0",
+          "QVG.20.24.0.2",
+          "P8U.12.6.0.0",
+          "P9F.29.18.0.1"
+        ],
+        "extras": "0.5.16.0.0",
+        "names": {
+          "8": "Shadab Jakati",
+          "CJS": "Nopphon Senamontree",
+          "CJZ": "Sarawut Maliwan",
+          "CK0": "Phiriyapong Suanchuai",
+          "CK1": "Chaloemwong Chatphaisan",
+          "CK5": "Yodsak Saranonnakkun",
+          "DPX": "Austin Lazarus",
+          "DPZ": "Jandre Coetzee",
+          "DQ2": "Wiraphan Ngowhuad",
+          "P8T": "Luqman Hussain",
+          "P8U": "Nikhil",
+          "P8V": "Asadbek Musaev",
+          "P9F": "Oybek Qudratov",
+          "QVD": "Prakash Ujjwal",
+          "QVG": "Muhammad Adil",
+          "QVR": "Asad Ullah",
+          "R00": "Photsawat Chanhom",
+          "R01": "Aekkachai Khamphut",
+          "R02": "Jamshid Mamarasulov",
+          "R04": "Jirapol Jirapatananukul"
+        },
+        "partnerships": [
+          "PAT.1.2.R01.0.3.2.5",
+          "PAT.0.0.CK0.0.1.0.1",
+          "PAT.25.22.DPZ.31.30.62.52",
+          "DPZ.5.10.DPX.11.9.22.19",
+          "DPZ.0.0.CK5.0.1.0.1",
+          "DPZ.4.9.CK1.11.10.18.19",
+          "DPZ.3.2.R00.7.10.11.12",
+          "DPZ.15.7.CJS.4.4.23.11"
+        ]
+      },
       "fow": [
         5,
         6,
@@ -30,6 +86,64 @@
     },
     {
       "balls": 101,
+      "card": {
+        "bat": [
+          "P8S.25.46.1.1.98.61.5.CJS/14.14-96.12/",
+          "QV4.17.12.4.0.16.23.5.CJS/32.50-78.31/",
+          "QVQ.0.4.0.0.32.24.2.DQ2.DPX/6.00-58.06/",
+          "R02.5.18.0.0.67.38.4.CJS.R00/-/",
+          "QVD.5.6.0.0.80.47.8.R00.R01/10.00-76.92/",
+          "QVR.2.4.0.0.85.50.2.CJS.CK1/9.00-225.00/",
+          "P8T.0.2.0.0.87.50.1.CJS/7.71-73.97/",
+          "P8U.0.1.0.0.88.50.2.CJS.DPX/17.33-107.22/",
+          "P8V.2.5.0.0.96.55.5.DPX/6.75-67.50/",
+          "QVG.0.0.0.0/1.00-50.00",
+          "P9F.0.3.0.0.101.61.8.CJS.R01/1.00-33.33/"
+        ],
+        "bowl": [
+          "DQ2.13.12.1.1",
+          "R04.7.12.0.0",
+          "CJS.12.23.1.6",
+          "CJZ.11.24.0.0",
+          "R00.15.24.0.1",
+          "DPX.3.6.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "8": "Shadab Jakati",
+          "CJS": "Nopphon Senamontree",
+          "CJZ": "Sarawut Maliwan",
+          "CK1": "Chaloemwong Chatphaisan",
+          "DPX": "Austin Lazarus",
+          "DQ2": "Wiraphan Ngowhuad",
+          "P8S": "Shermukhammad Shermatov",
+          "P8T": "Luqman Hussain",
+          "P8U": "Nikhil",
+          "P8V": "Asadbek Musaev",
+          "P9F": "Oybek Qudratov",
+          "QV4": "Ali Mumtaz",
+          "QVD": "Prakash Ujjwal",
+          "QVG": "Muhammad Adil",
+          "QVQ": "Sayed Mansoor",
+          "QVR": "Asad Ullah",
+          "R00": "Photsawat Chanhom",
+          "R01": "Aekkachai Khamphut",
+          "R02": "Jamshid Mamarasulov",
+          "R04": "Jirapol Jirapatananukul"
+        },
+        "partnerships": [
+          "P8S.6.4.QV4.17.12.23.16",
+          "P8S.1.12.QVQ.0.4.1.16",
+          "P8S.4.17.R02.5.18.14.35",
+          "P8S.4.7.QVD.5.6.9.13",
+          "P8S.1.1.QVR.2.4.3.5",
+          "P8S.0.0.P8T.0.2.0.2",
+          "P8S.0.0.P8U.0.1.0.1",
+          "P8S.3.3.P8V.2.5.5.8",
+          "P8S.6.2.QVG.0.0.6.2",
+          "QVG.0.0.P9F.0.3.0.3"
+        ]
+      },
       "fow": [
         16,
         32,

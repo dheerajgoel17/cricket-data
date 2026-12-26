@@ -6,6 +6,57 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DFM.0.3.0.0.3.0.2.1EB.86X/-/",
+          "9MV.5.8.1.0.18.13.2.1EB.9OO/-/",
+          "9PE.6.10.1.0.23.19.2.9A4.9OO/-/",
+          "CWM.50.36.2.3.104.109.2.9A4.BH8/-/",
+          "CT1.34.28.2.2.72.80.2.QMF.86X/-/",
+          "QLT.5.9.0.0.89.97.2.1EB.BH8/-/",
+          "791.4.8.0.0.99.103.2.1EB.773/-/",
+          "IZ.17.11.2.1.117.128.2.9A4.6HY/-/",
+          "3CF.2.4.0.0/-",
+          "BFE.0.1.0.0.118.128.2.9A4.6HY/-/",
+          "FTY.3.2.0.0/-"
+        ],
+        "bowl": [
+          "1EB.16.24.0.4",
+          "MB1.19.24.0.0",
+          "9A4.37.24.0.4",
+          "6HY.22.24.0.0",
+          "QMF.25.18.0.1",
+          "773.10.6.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "2": "Ganapathi Vignesh",
+          "3CF": "Sameen Gul",
+          "6HY": "Sajid Khan",
+          "773": "Muhammad Amir Barki",
+          "791": "Rehan Afridi",
+          "86X": "Abbas Ali",
+          "9A4": "Ihsanullah",
+          "9MV": "Mohammad Farooq",
+          "9OO": "Waqar Ahmed",
+          "9PE": "Usman Khan JNR",
+          "BFE": "Siraj Uddin",
+          "BH8": "Abuzar Tariq",
+          "CT1": "Kashif Noor",
+          "CWM": "Salman Khan JNR",
+          "DFM": "Mohammad Naeem",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "MB1": "Mohammad Sayyam",
+          "QLT": "Fawad Arshad",
+          "QMF": "Haris Khan"
+        },
+        "partnerships": [
+          "DFM.0.3.9MV.0.0.0.3",
+          "9MV.0.3.9PE.4.3.5.6"
+        ]
+      },
       "fow": [
         3,
         18,
@@ -34,6 +85,51 @@
     },
     {
       "balls": 83,
+      "card": {
+        "bat": [
+          "773.75.42.4.7.77.129.2.3CF.791/-/",
+          "70A.18.12.4.0.35.60.1.BFE/-/",
+          "9OO.29.24.3.0.80.131.2.FTY.9MV/-/",
+          "BH8.2.2.0.0/-",
+          "QMF.4.3.1.0/-",
+          "86X/-",
+          "938/-",
+          "9A4/-",
+          "1EB/-",
+          "MB1/-",
+          "6HY/-"
+        ],
+        "bowl": [
+          "IZ.7.6.0.0",
+          "FTY.44.23.0.1",
+          "3CF.33.24.0.1",
+          "BFE.21.18.0.1",
+          "QLT.24.12.0.0"
+        ],
+        "extras": "4.2.1.0.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "2": "Ganapathi Vignesh",
+          "3CF": "Sameen Gul",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "773": "Muhammad Amir Barki",
+          "791": "Rehan Afridi",
+          "86X": "Abbas Ali",
+          "938": "Sajjad Ibrahim",
+          "9A4": "Ihsanullah",
+          "9MV": "Mohammad Farooq",
+          "9OO": "Waqar Ahmed",
+          "BFE": "Siraj Uddin",
+          "BH8": "Abuzar Tariq",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "MB1": "Mohammad Sayyam",
+          "QLT": "Fawad Arshad",
+          "QMF": "Haris Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         35,
         129,

@@ -6,6 +6,49 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CWW.25.17.2.2.28.40.1.N8H/-/",
+          "N5F.5.8.1.0.21.24.1.AO4/-/",
+          "CZR.28.18.2.2.62.77.2.AZ8.720/-/",
+          "QRY.10.12.0.1.46.58.5.CZ1/-/",
+          "QOW.22.22.2.0.90.118.5.AZ8/-/",
+          "QYH.25.12.0.3.87.117.1.AZ8/-/",
+          "CWY.8.9.1.0.107.147.2.1MB.AO4/-/",
+          "CZS.0.2.0.0.110.148.2.720.CZ1/-/",
+          "QM3/-",
+          "5XR/-"
+        ],
+        "bowl": [
+          "720.35.24.0.1",
+          "AO4.17.12.0.1",
+          "N8H.25.18.0.1",
+          "AZ8.27.24.0.3",
+          "1MB.23.24.0.1",
+          "CZ1.32.18.0.1"
+        ],
+        "extras": "1.0.2.1.0",
+        "names": {
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "5XR": "Shahnawaz Dahani",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "AZ8": "Sufyan Moqim",
+          "CWW": "Umar Khalid",
+          "CWY": "Ghulam Raza",
+          "CZ1": "Aqib Liaqat",
+          "CZR": "Aqeel Danish",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "N5F": "Malhar Rasool",
+          "N8H": "Jawad Imtiaz",
+          "QM3": "Muhammad Ibrahim",
+          "QOW": "Najaf Ali",
+          "QRY": "Mohammad Saboor",
+          "QYH": "Muhammad Saud"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         28,
@@ -22,6 +65,53 @@
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "G1Q.54.35.6.2.55.75.2.CWW.QOW/-/",
+          "FU1.2.3.0.0.15.23.2.5XR.QRY/-/",
+          "AO4.11.13.2.0.42.64.4.CZT/-/",
+          "N72.20.24.1.1.89.103.2.1D5.CZR/-/",
+          "CZ2.7.10.0.0.76.98.2.1D5.QYH/-/",
+          "A7P.44.26.8.0/-",
+          "CZ1.5.7.0.0.106.131.2.CZS.5XR/-/",
+          "AZ8.7.4.1.0/-",
+          "N8H/-",
+          "1MB/-",
+          "720/-"
+        ],
+        "bowl": [
+          "5XR.41.24.0.1",
+          "CZS.51.23.0.1",
+          "CZT.21.24.0.0",
+          "CWW.30.24.0.1",
+          "1D5.15.24.0.2"
+        ],
+        "extras": "0.3.5.3.0",
+        "names": {
+          "1D5": "Zahid Mahmood",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "5XR": "Shahnawaz Dahani",
+          "720": "Zaman Khan",
+          "A7P": "Aman Arshad",
+          "AO4": "Hasan Raza",
+          "AZ8": "Sufyan Moqim",
+          "CWW": "Umar Khalid",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "CZR": "Aqeel Danish",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "CZT": "Ali Asghar",
+          "FU1": "Hammad Islam",
+          "G1Q": "Hasnain Nadeem",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "QOW": "Najaf Ali",
+          "QRY": "Mohammad Saboor",
+          "QYH": "Muhammad Saud"
+        },
+        "partnerships": []
+      },
       "fow": [
         15,
         42,

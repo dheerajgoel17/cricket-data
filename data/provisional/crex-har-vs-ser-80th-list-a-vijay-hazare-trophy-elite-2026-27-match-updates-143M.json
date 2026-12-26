@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QX5.36.49.5.0.79.75.1.31/-/",
+          "8C7.136.120.9.8.255.299.2.7JM.KBV/-/",
+          "5O0.60.59.7.2.177.175.2.KBV.8C5/-/",
+          "5NU.63.32.5.5.264.317.8.31.M8D/-/",
+          "64A.21.9.1.2.270.329.2.7JM.31/-/",
+          "CS7.1.3.0.0.272.329.2.8C5.7JM/-/",
+          "64J.4.5.0.0.288.348.4.8C5/-/",
+          "FR1.6.5.1.0.279.337.8.7JM.M8D/-/",
+          "A0G.16.11.0.1/-",
+          "7BX.11.7.2.0/-",
+          "4OW/-"
+        ],
+        "bowl": [
+          "8C5.60.60.1.1",
+          "QVA.22.23.0.0",
+          "BK.43.31.0.0",
+          "M8E.73.36.0.0",
+          "31.72.54.0.2",
+          "KBV.38.60.0.1",
+          "FGH.19.12.0.0",
+          "7JM.34.24.0.3"
+        ],
+        "extras": "2.4.7.0.0",
+        "names": {
+          "31": "Yuzvendra Chahal",
+          "4OW": "Amarjeet Singh",
+          "5NU": "Rajat Paliwal",
+          "5O0": "Vikas Hathwala",
+          "64A": "Mohit Ahlawat",
+          "64J": "Arjun Sharma",
+          "7BX": "Sachidanand Pandey",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "8C7": "Shubham Rohilla",
+          "A0G": "Gaurav Sharma",
+          "BK": "Rahul Tewatia",
+          "CS7": "Vineet Dhankhar",
+          "FGH": "Lakshya Suman Dalal",
+          "FR1": "Amit Shukla",
+          "KBV": "Kanishk Chouhan",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "QVA": "Ganesh Suthar",
+          "QX5": "Mudda Abhishek Reddy"
+        },
+        "partnerships": [
+          "QX5.36.49.8C7.31.30.75.79",
+          "8C7.38.39.5O0.60.59.100.98",
+          "8C7.67.51.5NU.55.27.124.78",
+          "5NU.8.5.64A.10.4.18.9",
+          "64A.11.5.CS7.1.1.12.6",
+          "CS7.0.2.64J.0.0.0.2",
+          "64J.1.2.FR1.6.5.7.7",
+          "64J.3.3.A0G.8.6.11.9",
+          "A0G.8.5.7BX.11.7.19.12"
+        ]
+      },
       "fow": [
         79,
         177,
@@ -22,6 +81,63 @@
     },
     {
       "balls": 245,
+      "card": {
+        "bat": [
+          "FGH.152.111.14.8.217.258.2.FR1.7BX/-/",
+          "5PJ.25.17.5.0.36.42.2.4OW.5NU/-/",
+          "M8D.1.4.0.0.45.46.1.4OW/-/",
+          "7JM.1.6.0.0.52.47.2.7BX.5NU/7.00-73.68/",
+          "M8E.9.17.1.0.82.70.2.A0G.4OW/-/",
+          "G2B.0.2.0.0.84.70.2.A0G.7BX/-/",
+          "KBV.17.17.0.2.112.97.2.64J.8C7/-/",
+          "BK.73.60.7.3.245.287.2.64J.CS7/-/",
+          "8C5.6.11.0.0.239.279.2.4OW.64J/-/",
+          "31.0.1.0.0/-",
+          "QVA.0.0.0.0.245.287.13/-/"
+        ],
+        "bowl": [
+          "7BX.47.48.2.1",
+          "A0G.59.36.0.2",
+          "4OW.51.48.0.3",
+          "64J.52.47.0.2",
+          "FR1.62.60.0.1",
+          "CS7.16.6.0.0"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "31": "Yuzvendra Chahal",
+          "4OW": "Amarjeet Singh",
+          "5NU": "Rajat Paliwal",
+          "5PJ": "Himanshu Rana",
+          "64J": "Arjun Sharma",
+          "7BX": "Sachidanand Pandey",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "8C7": "Shubham Rohilla",
+          "A0G": "Gaurav Sharma",
+          "BK": "Rahul Tewatia",
+          "CS7": "Vineet Dhankhar",
+          "FGH": "Lakshya Suman Dalal",
+          "FR1": "Amit Shukla",
+          "G2B": "Parth Vats",
+          "KBV": "Kanishk Chouhan",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "QVA": "Ganesh Suthar"
+        },
+        "partnerships": [
+          "M8D.15.20.5PJ.25.17.42.37",
+          "FGH.3.5.M8D.1.4.4.9",
+          "FGH.0.1.7JM.1.6.1.7",
+          "FGH.18.14.M8E.5.16.23.30",
+          "FGH.0.0.G2B.0.2.0.2",
+          "FGH.10.11.KBV.17.17.27.28",
+          "FGH.110.61.BK.50.43.161.104",
+          "BK.15.11.8C5.6.11.21.22",
+          "BK.8.5.31.0.1.8.6"
+        ]
+      },
       "fow": [
         36,
         45,

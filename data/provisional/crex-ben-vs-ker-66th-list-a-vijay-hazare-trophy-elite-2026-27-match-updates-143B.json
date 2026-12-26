@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "87L.182.141.18.6.287.391.2.ACU.CT9/-/",
+          "5KI.0.2.0.0.12.10.2.8F3.HC5/-/",
+          "64P.42.41.8.0.83.103.2.ACU.A1Q/-/",
+          "DBY.42.26.8.0.132.159.4.ACU/-/",
+          "7DC.23.23.2.1.173.202.1.9U/-/",
+          "64V.9.13.0.0.201.225.2.62O.CT9/-/",
+          "7DD.75.43.2.8.281.389.2.62O.5TH/-/",
+          "64S.0.2.0.0.285.390.1.ACU/-/",
+          "DTU.30.10.1.4/-",
+          "5KZ.4.4.0.0/-",
+          "DSO/-"
+        ],
+        "bowl": [
+          "EY3.70.48.0.0",
+          "8F3.83.36.0.1",
+          "ACU.69.60.0.3",
+          "9U.62.54.0.1",
+          "D1E.61.48.0.0",
+          "62O.78.54.0.2"
+        ],
+        "extras": "0.1.11.5.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5KI": "Abhimanyu Easwaran",
+          "5KZ": "Mukesh Kumar",
+          "5TH": "Salman Nizar",
+          "62O": "Sijomon Joseph",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "64V": "Sumanta Gupta",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "87L": "Abishek Porel",
+          "8F3": "Eden Apple Tom",
+          "9U": "Jalaj Saxena",
+          "A1Q": "Krishna Prasad",
+          "ACU": "Akhil Scaria",
+          "CT9": "Varun Nayanar",
+          "D1E": "Abhijith Praveen",
+          "DBY": "Subham Chatterjee",
+          "DSO": "Soumyadip Mandal",
+          "DTU": "Sayed Irfan Aftab",
+          "EY3": "Nikhil M",
+          "HC5": "Abhishek P Nair"
+        },
+        "partnerships": [
+          "87L.10.10.5KI.0.2.10.12",
+          "87L.44.32.64P.42.41.93.73",
+          "87L.14.23.DBY.42.26.56.49",
+          "87L.20.18.7DC.23.23.43.41",
+          "87L.14.15.64V.9.13.23.28",
+          "87L.79.40.7DD.75.43.164.83",
+          "87L.1.2.64S.0.2.1.4",
+          "87L.0.1.DTU.1.1.1.2",
+          "DTU.29.9.5KZ.4.4.33.13"
+        ]
+      },
       "fow": [
         12,
         83,
@@ -32,6 +91,65 @@
     },
     {
       "balls": 211,
+      "card": {
+        "bat": [
+          "5TL.39.36.3.2.83.102.2.DTU.DSO/-/",
+          "9U.37.26.6.1.47.65.1.DTU/-/",
+          "HC5.8.6.0.1.59.79.2.DTU.64P/-/",
+          "A1Q.31.29.4.0.106.132.2.7DD.87L/-/",
+          "5TH.15.19.1.0.128.153.1.7DD/-/",
+          "D1E.15.14.1.1.131.154.5.7DD/-/",
+          "ACU.6.10.0.0.148.190.1.64S/-/",
+          "HF0.68.35.1.8.211.276.2.DSO.7DC/-/",
+          "EY3.35.23.4.2.190.255.2.64S.5KZ/-/",
+          "62O.8.7.1.0.199.265.2.64S.87L/-/",
+          "8F3.0.7.0.0/-"
+        ],
+        "bowl": [
+          "5KZ.63.48.0.0",
+          "DSO.72.43.0.1",
+          "DTU.45.42.0.3",
+          "64S.52.48.1.3",
+          "7DD.21.24.0.3",
+          "64V.13.6.0.0"
+        ],
+        "extras": "4.6.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5KZ": "Mukesh Kumar",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "62O": "Sijomon Joseph",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "64V": "Sumanta Gupta",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "87L": "Abishek Porel",
+          "8F3": "Eden Apple Tom",
+          "9U": "Jalaj Saxena",
+          "A1Q": "Krishna Prasad",
+          "ACU": "Akhil Scaria",
+          "D1E": "Abhijith Praveen",
+          "DSO": "Soumyadip Mandal",
+          "DTU": "Sayed Irfan Aftab",
+          "EY3": "Nikhil M",
+          "HC5": "Abhishek P Nair",
+          "HF0": "Krishna Devan"
+        },
+        "partnerships": [
+          "5TL.23.21.9U.37.26.65.47",
+          "5TL.4.6.HC5.8.6.14.12",
+          "5TL.12.9.A1Q.11.15.23.24",
+          "A1Q.20.14.5TH.9.10.30.24",
+          "5TH.6.9.D1E.15.13.21.22",
+          "D1E.0.1.ACU.1.2.1.3",
+          "ACU.5.8.HF0.27.9.36.17",
+          "HF0.28.19.EY3.35.23.65.42",
+          "HF0.2.2.62O.8.7.10.9",
+          "HF0.11.5.8F3.0.7.11.12"
+        ]
+      },
       "fow": [
         47,
         59,

@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "152.0.3.0.0.3.0.2.9H.1YM/20.76-133.24/",
+          "JX.38.25.2.1.62.74.2.B8R.5FQ/24.41-137.34/",
+          "1D7.28.25.2.1.46.60.2.KW.5FQ/28.64-138.70/",
+          "85R.36.28.3.1.101.131.2.5F9.1YM/25.90-148.00/",
+          "B8S.13.7.0.2.71.89.2.5FQ.B8R/17.92-156.93/",
+          "1YG.12.12.0.0.94.129.2.9H.7KM/30.02-124.41/",
+          "221.4.7.0.0.112.147.3.5F9/16.17-125.57/",
+          "1YH.22.10.2.2/15.81-141.88",
+          "AO.3.4.0.0/12.48-123.13",
+          "9F/11.07-113.35",
+          "9ZD/5.00-125.00",
+          "I60/0.00-0.00"
+        ],
+        "bowl": [
+          "9H.32.24.1.2",
+          "5F9.26.24.1.2",
+          "KW.37.24.0.1",
+          "GD.15.12.0.0",
+          "B8R.34.24.0.1",
+          "LC.6.6.0.0",
+          "5FQ.15.6.0.1"
+        ],
+        "extras": "1.3.8.1.0",
+        "names": {
+          "152": "Oliver Davies",
+          "1D7": "Josh Philippe",
+          "1YG": "Jordan Silk",
+          "1YH": "Ben Dwarshuis",
+          "1YM": "Jimmy Peirson",
+          "2": "Ganapathi Vignesh",
+          "221": "Jack Edwards",
+          "5F9": "Spencer Johnson",
+          "5FQ": "Nathan McSweeney",
+          "7KM": "Tim Robinson",
+          "85R": "Lachlan Shaw",
+          "9F": "Sean Anthony Abbott",
+          "9H": "Gurinder Sandhu",
+          "9ZD": "Jafer Chohan",
+          "AO": "Chris Jordan",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "GD": "Marnus Labuschagne",
+          "I60": "Jake Scott",
+          "JX": "Tim Seifert",
+          "KW": "Tom Curran",
+          "LC": "Jack Wildermuth"
+        },
+        "partnerships": [
+          "152.0.3.JX.0.0.0.3",
+          "JX.31.18.1D7.28.25.60.43",
+          "JX.7.7.85R.7.9.14.16",
+          "85R.2.2.B8S.13.7.15.9",
+          "85R.26.11.1YG.12.12.40.23",
+          "85R.1.6.221.1.1.2.7",
+          "221.3.6.1YH.9.5.16.11",
+          "1YH.13.5.AO.3.4.22.9"
+        ]
+      },
       "fow": [
         3,
         46,
@@ -29,6 +89,61 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CDO.0.1.0.0.1.0.2.B8S.85R/22.08-123.26/",
+          "LC.31.27.3.0.62.72.2.1YH.B8S/13.84-134.03/",
+          "7KM.1.2.0.0.4.2.1.B8S/25.33-146.15/",
+          "5FQ.43.37.4.0.76.81.5.221/29.60-117.62/",
+          "CZY.25.23.1.1/34.50-135.29",
+          "GD.11.10.2.0.91.103.2.AO.221/22.97-120.88/",
+          "1ZX.19.14.2.1.110.134.2.221.1D7/24.28-141.72/",
+          "KW.4.6.0.0/20.04-145.22",
+          "9H/11.50-103.21",
+          "B8R/5.00-55.56",
+          "5F9/8.83-129.27"
+        ],
+        "bowl": [
+          "B8S.25.24.0.2",
+          "9F.17.12.0.0",
+          "221.30.24.0.2",
+          "1YH.28.18.0.1",
+          "9ZD.15.18.0.0",
+          "AO.24.24.0.1"
+        ],
+        "extras": "0.3.5.0.0",
+        "names": {
+          "1D7": "Josh Philippe",
+          "1YH": "Ben Dwarshuis",
+          "1ZX": "Max Bryant",
+          "2": "Ganapathi Vignesh",
+          "221": "Jack Edwards",
+          "5F9": "Spencer Johnson",
+          "5FQ": "Nathan McSweeney",
+          "7KM": "Tim Robinson",
+          "85R": "Lachlan Shaw",
+          "9F": "Sean Anthony Abbott",
+          "9H": "Gurinder Sandhu",
+          "9ZD": "Jafer Chohan",
+          "AO": "Chris Jordan",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "CDO": "Hugh Weibgen",
+          "CZY": "Bevon-John Jacobs",
+          "GD": "Marnus Labuschagne",
+          "KW": "Tom Curran",
+          "LC": "Jack Wildermuth"
+        },
+        "partnerships": [
+          "CDO.0.1.LC.0.0.0.1",
+          "LC.1.1.7KM.1.2.2.3",
+          "LC.30.26.5FQ.39.32.70.58",
+          "5FQ.4.5.CZY.5.9.9.14",
+          "CZY.8.5.GD.11.10.22.15",
+          "CZY.9.5.1ZX.19.14.31.19",
+          "CZY.3.4.KW.4.6.8.10"
+        ]
+      },
       "fow": [
         1,
         4,

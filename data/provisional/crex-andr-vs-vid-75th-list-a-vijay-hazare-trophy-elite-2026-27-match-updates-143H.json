@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "606.1.6.0.0.7.1.1.5UT/-/",
+          "8XQ.34.45.5.0.92.62.2.E3.5UR/-/",
+          "7XM.34.48.4.0.105.77.1.E3/-/",
+          "AU.11.18.0.0.143.94.2.5UZ.5UP/-/",
+          "7OV.76.92.2.3.275.251.1.E3/-/",
+          "5N8.91.72.10.1.291.275.2.5UT.E3/-/",
+          "E76.17.12.1.0.295.283.2.5UZ.CR3/-/",
+          "901.5.4.1.0.299.284.3.5UZ/-/",
+          "7RQ.1.2.0.0/-",
+          "DX.3.1.0.0/-",
+          "C4E/-"
+        ],
+        "bowl": [
+          "5UZ.66.60.0.3",
+          "5UT.67.60.0.2",
+          "62Y.34.60.0.0",
+          "E3.75.60.0.3",
+          "G0V.36.60.0.0"
+        ],
+        "extras": "4.5.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5N8": "Ashwin Hebbar",
+          "5UP": "Yash Rathod",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "606": "CR Gnaneshwar",
+          "62Y": "Harsh Dubey",
+          "7OV": "Nitish Kumar Reddy",
+          "7RQ": "Tripurana Vijay",
+          "7XM": "Shaik Rasheed",
+          "8XQ": "M Hemanth Reddy",
+          "901": "Kalidindi Raju",
+          "AU": "Ricky Bhui",
+          "C4E": "Satyanarayana Raju",
+          "CR3": "Mandar Mahale",
+          "DX": "Saurabh Kumar",
+          "E3": "Darshan Nalkande",
+          "E76": "SDNV Prasad",
+          "G0V": "Parth Rekhade"
+        },
+        "partnerships": [
+          "606.1.6.8XQ.0.1.1.7",
+          "8XQ.34.44.7XM.23.41.61.85",
+          "7XM.11.7.AU.4.6.15.13",
+          "AU.7.12.7OV.9.26.17.38",
+          "7OV.67.66.5N8.83.66.157.132",
+          "5N8.8.6.E76.16.10.24.16",
+          "E76.1.2.901.5.2.8.4",
+          "901.0.2.7RQ.1.2.1.4",
+          "7RQ.0.0.DX.3.1.3.1"
+        ]
+      },
       "fow": [
         7,
         92,
@@ -32,6 +88,64 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5UR.30.32.3.2.61.60.2.C4E.901/-/",
+          "FGK.17.12.4.0.25.29.1.7OV/-/",
+          "E8.10.9.2.0.41.47.2.7OV.7RQ/-/",
+          "5UP.2.5.0.0.55.58.2.901.E76/-/",
+          "230.64.75.3.0.210.187.1.C4E/-/",
+          "QX4.61.80.3.1.218.190.2.C4E.901/-/",
+          "62Y.10.14.1.0.236.206.2.DX.7XM/-/",
+          "E3.40.37.1.1.300.286.4.AU/-/",
+          "5UT.44.33.2.3.292.278.2.901.8XQ/-/",
+          "G0V.3.3.0.0/-",
+          "5UZ/-"
+        ],
+        "bowl": [
+          "7OV.72.60.1.2",
+          "C4E.63.60.0.3",
+          "901.51.54.0.2",
+          "DX.40.60.0.1",
+          "8XQ.14.18.0.0",
+          "7RQ.44.48.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "230": "Ravikumar Samarth",
+          "5UP": "Yash Rathod",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62Y": "Harsh Dubey",
+          "7OV": "Nitish Kumar Reddy",
+          "7RQ": "Tripurana Vijay",
+          "7XM": "Shaik Rasheed",
+          "8XQ": "M Hemanth Reddy",
+          "901": "Kalidindi Raju",
+          "AU": "Ricky Bhui",
+          "C4E": "Satyanarayana Raju",
+          "DX": "Saurabh Kumar",
+          "E3": "Darshan Nalkande",
+          "E76": "SDNV Prasad",
+          "E8": "Dhruv Shorey",
+          "FGK": "Danish Malewar",
+          "G0V": "Parth Rekhade",
+          "QX4": "Vaibhav Chouksey"
+        },
+        "partnerships": [
+          "5UR.12.13.FGK.17.12.29.25",
+          "5UR.8.7.E8.10.9.18.16",
+          "5UR.9.9.5UP.2.5.11.14",
+          "5UR.1.3.230.1.3.2.6",
+          "230.63.72.QX4.60.77.127.149",
+          "QX4.1.3.62Y.2.5.3.8",
+          "62Y.8.9.E3.8.9.16.18",
+          "E3.27.23.5UT.44.33.72.56",
+          "E3.5.5.G0V.3.3.8.8"
+        ]
+      },
       "fow": [
         25,
         41,

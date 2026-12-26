@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DF2.5.10.1.0.18.14.2.2YJ.2WH/-/",
+          "9M2.2.3.0.0.9.4.2.7KR.7KS/-/",
+          "31R.35.38.3.0.76.82.2.KLV.14K/-/",
+          "1CP.25.19.2.1.63.64.8.KLV.15Z/-/",
+          "7KX.30.22.1.2.97.115.2.1K6.14D/-/",
+          "D5J.22.15.0.2.117.138.2.7KS.H2/-/",
+          "G59.2.6.0.0.105.119.2.2YJ.13J/-/",
+          "Y1.8.5.0.1/-",
+          "1JU.0.2.0.0.119.139.2.7KS.15Z/-/",
+          "KY.1.1.0.0.120.140.4.13J.15Z/-/",
+          "D5R/-"
+        ],
+        "bowl": [
+          "2YJ.27.24.1.2",
+          "7KR.21.24.0.1",
+          "1K6.20.24.0.1",
+          "7KS.25.18.0.2",
+          "KLV.22.18.0.2",
+          "14D.24.12.0.0"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13J": "Najmul Hossain Shanto",
+          "14D": "Towhid Hridoy",
+          "14K": "Tanzid Hasan",
+          "15Z": "Akbar Ali",
+          "1CP": "Mehidy Hasan Miraz",
+          "1JU": "Nasum Ahmed",
+          "1K6": "Tanvir Islam",
+          "2WH": "Shykat Ali",
+          "2YJ": "Ebadot Hossain",
+          "31R": "Litton Das",
+          "7KR": "Musfik Hasan",
+          "7KS": "Abdulla Al Mamun",
+          "7KX": "S M Meherob Hasan",
+          "9M2": "Ariful Islam",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5R": "Iqbal Hossain Emmon",
+          "DF2": "Habibur Rahman Sohan",
+          "G59": "Samiun Basir Ratul",
+          "H2": "Sabbir Rahman",
+          "KLV": "Shadhin Islam",
+          "KY": "Taskin Ahmed",
+          "Y1": "Ziaur Rahman"
+        },
+        "partnerships": [
+          "DF2.0.6.9M2.2.3.4.9",
+          "DF2.5.4.31R.5.5.10.9",
+          "31R.23.26.1CP.25.19.50.45",
+          "31R.7.7.7KX.10.7.18.14",
+          "7KX.20.15.D5J.10.6.33.21",
+          "D5J.1.2.G59.2.6.4.8",
+          "D5J.11.7.Y1.8.5.19.12",
+          "Y1.0.0.1JU.0.2.1.2",
+          "Y1.0.0.KY.1.1.1.1"
+        ]
+      },
       "fow": [
         9,
         18,
@@ -23,6 +83,63 @@
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "14K.10.9.1.1.15.19.2.KY.31R/-/",
+          "13J.63.58.6.0.109.139.1.1JU/-/",
+          "14D.4.2.1.0.17.23.2.KY.9M2/-/",
+          "2WH.13.7.1.1.37.52.2.1JU.Y1/-/",
+          "15Z.29.24.1.2.80.107.2.7KX.9M2/-/",
+          "H2.12.10.0.1/-",
+          "7KS.1.4.0.0/-",
+          "2YJ/-",
+          "7KR/-",
+          "KLV/-",
+          "1K6/-"
+        ],
+        "bowl": [
+          "KY.33.24.0.2",
+          "D5R.27.18.0.0",
+          "1CP.19.12.0.0",
+          "1JU.10.18.0.2",
+          "D5J.15.12.0.0",
+          "G59.16.18.0.0",
+          "7KX.16.12.0.1"
+        ],
+        "extras": "0.5.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13J": "Najmul Hossain Shanto",
+          "14D": "Towhid Hridoy",
+          "14K": "Tanzid Hasan",
+          "15Z": "Akbar Ali",
+          "1CP": "Mehidy Hasan Miraz",
+          "1JU": "Nasum Ahmed",
+          "1K6": "Tanvir Islam",
+          "2WH": "Shykat Ali",
+          "2YJ": "Ebadot Hossain",
+          "31R": "Litton Das",
+          "7KR": "Musfik Hasan",
+          "7KS": "Abdulla Al Mamun",
+          "7KX": "S M Meherob Hasan",
+          "9M2": "Ariful Islam",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5R": "Iqbal Hossain Emmon",
+          "G59": "Samiun Basir Ratul",
+          "H2": "Sabbir Rahman",
+          "KLV": "Shadhin Islam",
+          "KY": "Taskin Ahmed",
+          "Y1": "Ziaur Rahman"
+        },
+        "partnerships": [
+          "14K.10.9.13J.8.6.19.15",
+          "13J.0.0.14D.4.2.4.2",
+          "13J.12.13.2WH.13.7.29.20",
+          "13J.23.19.15Z.29.24.55.43",
+          "13J.20.20.H2.11.9.32.29",
+          "H2.1.1.7KS.1.4.2.5"
+        ]
+      },
       "fow": [
         15,
         17,

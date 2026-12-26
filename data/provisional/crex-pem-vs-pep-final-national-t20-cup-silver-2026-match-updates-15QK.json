@@ -5,6 +5,60 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "773.19.16.1.2.23.22.2.77G.7MY/-/",
+          "70A.11.13.0.1.42.50.2.18X.77G/-/",
+          "9OO.41.27.6.1.63.84.1.18X/-/",
+          "BH8.17.14.1.1.75.99.2.77G.9LV/-/",
+          "QMF.29.12.3.2.86.122.4.9LV/-/",
+          "86X.32.23.1.3/-",
+          "938.22.16.2.1.120.181.2.18X.184/-/",
+          "6HY/-",
+          "1EB/-",
+          "9A4/-",
+          "MB1/-"
+        ],
+        "bowl": [
+          "10Z.27.18.0.0",
+          "6JP.30.24.0.0",
+          "77G.34.24.0.2",
+          "18X.30.24.0.3",
+          "7MY.9.6.0.0",
+          "CZW.44.24.0.0"
+        ],
+        "extras": "4.3.2.1.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "18X": "Abbas Afridi",
+          "1EB": "Mohammad Ilyas",
+          "2": "Ganapathi Vignesh",
+          "6HY": "Sajid Khan",
+          "6JP": "Mohammad Imran Jnr",
+          "70A": "Israrullah",
+          "773": "Muhammad Amir Barki",
+          "77G": "Niaz Khan",
+          "7MY": "Maaz Sadaqat",
+          "86X": "Abbas Ali",
+          "938": "Sajjad Ibrahim",
+          "9A4": "Ihsanullah",
+          "9LV": "Ahmed Hussain",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "CZW": "Usman Tariq",
+          "MB1": "Mohammad Sayyam",
+          "QMF": "Haris Khan"
+        },
+        "partnerships": [
+          "773.19.16.70A.2.7.22.23",
+          "70A.9.6.9OO.19.13.28.19",
+          "9OO.22.14.BH8.9.7.34.21",
+          "BH8.8.7.QMF.7.5.15.12",
+          "QMF.22.7.86X.1.4.23.11",
+          "86X.31.19.938.22.16.59.35"
+        ]
+      },
       "fow": [
         23,
         42,
@@ -19,6 +73,65 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7MY.14.14.2.0.21.33.2.MB1.BH8/-/",
+          "NA.60.41.8.0.91.132.2.773.QMF/-/",
+          "184.49.32.5.2.80.118.2.773.86X/-/",
+          "10Z.4.5.0.0.97.132.2.MB1.1EB/-/",
+          "18X.0.1.0.0.92.132.2.773.6HY/-/",
+          "3LU.0.3.0.0.95.132.2.773.86X/-/",
+          "D23.6.8.0.0.113.149.2.1EB.86X/-/",
+          "9LV.8.8.0.0.111.148.2.1EB.9OO/-/",
+          "77G.1.3.0.0/-",
+          "6JP.1.3.0.0.116.150.2.773.QMF/-/",
+          "CZW.1.2.0.0/-"
+        ],
+        "bowl": [
+          "1EB.28.24.0.2",
+          "6HY.33.18.0.0",
+          "MB1.20.18.0.2",
+          "9A4.29.12.0.0",
+          "QMF.27.24.0.0",
+          "773.13.24.1.5"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "18X": "Abbas Afridi",
+          "1EB": "Mohammad Ilyas",
+          "2": "Ganapathi Vignesh",
+          "3LU": "Nabi Gul",
+          "6HY": "Sajid Khan",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "77G": "Niaz Khan",
+          "7MY": "Maaz Sadaqat",
+          "86X": "Abbas Ali",
+          "9A4": "Ihsanullah",
+          "9LV": "Ahmed Hussain",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "CZW": "Usman Tariq",
+          "D23": "Najab Khan",
+          "MB1": "Mohammad Sayyam",
+          "NA": "Mohammad Rizwan",
+          "QMF": "Haris Khan"
+        },
+        "partnerships": [
+          "7MY.14.14.NA.19.7.33.21",
+          "NA.34.27.184.49.32.85.59",
+          "NA.7.7.10Z.4.4.14.11",
+          "10Z.0.0.18X.0.1.0.1",
+          "10Z.0.0.3LU.0.3.0.3",
+          "10Z.0.1.D23.0.1.0.2",
+          "D23.6.6.9LV.8.8.16.14",
+          "D23.0.1.77G.1.1.1.2",
+          "77G.0.0.6JP.1.3.1.3",
+          "77G.0.2.CZW.1.2.1.4"
+        ]
+      },
       "fow": [
         21,
         80,
