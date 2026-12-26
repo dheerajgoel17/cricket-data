@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-27"
-title: "India vs Sri Lanka: Final T20I in Pune"
-excerpt: "India, already 2-0 up, face Sri Lanka in the final T20I in Pune on Sunday, aiming to complete a series sweep."
+title: "India vs Sri Lanka: 3rd T20I preview, Pune"
+excerpt: "India, already 2-0 up, meet Sri Lanka in the final T20I in Pune, with Ajit Agarkar urging three changes to the XI."
 category: "Match preview"
 date: "2026-12-27"
 author: "The Fancy Desk"
@@ -10,29 +10,48 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["India lead the series 2-0 after wins in Rajkot and Cuttack","Sri Lanka have lost four of their last five T20Is","Pune has hosted 80 T20Is, with teams batting first winning 56%"]
+keyPoints: ["India lead the three-match series 2-0 after wins in Rajkot and Cuttack.","Ajit Agarkar wants Mohammed Siraj, Gurnoor Brar and Shahbaz Ahmed given a chance.","India have won 3 of their last 5 T20Is; Sri Lanka have won 1 of their last 5.","The Maharashtra Cricket Association Stadium has hosted 80 matches."]
 previewFixture: "2026-12-27-india-v-sri-lanka"
-previewInputs: "pdwjfj"
-previewUpdated: "2026-12-26T03:07Z"
+previewInputs: "198s7xt"
+previewUpdated: "2026-12-26T03:20Z"
 ---
 
 ## Match overview
 
-India and Sri Lanka meet in the third and final T20I of their series at the Maharashtra Cricket Association Stadium in Pune on Sunday. India have already clinched the series with a 2-0 lead after winning the first T20I in Rajkot by five wickets and the second in Cuttack by 30 runs. Sri Lanka will look to salvage a consolation win.
+India and Sri Lanka meet in the third and final T20I of the series in Pune on December 27. India have already sealed the series, having won the first two matches, so the result will not change the outcome.
+
+*From: Outlook India, Yahoo Sports.*
 
 ## Form and head-to-head
 
-India have won three of their last five T20Is, including both matches against Sri Lanka in this series. Sri Lanka have won just one of their last five, losing the last two to India.
+India have won 3 and lost 2 of their last 5 T20Is, including wins over Sri Lanka on December 22 and December 24. Sri Lanka have won 1 and lost 4 of their last 5, with both recent defeats coming against India.
+
+In the last 8 meetings in this format, India have won 6, Sri Lanka 0, with 2 other results.
+
+*From: Outlook India, Yahoo Sports.*
+
+## Expected XIs
+
+Agarkar's view, as reported by Outlook India and Yahoo Sports, is that India should bring in Mohammed Siraj, Gurnoor Brar and Shahbaz Ahmed, with Shahbaz replacing Axar Patel.
+
+*From: Outlook India, Yahoo Sports, The Indian Express.*
+
+## What the previews predict
+
+The sources do not offer a match prediction for the third T20I; they focus on India's series lead and the expected changes to the XI.
+
+*From: Outlook India, Yahoo Sports.*
 
 ## Key players
 
-Arab News reports that Ishan Kishan scored 82 off 54 balls in the second T20I, helping India recover from 36-3. Varun Chakravarthy, speaking after the first T20I, told ICC that he is aiming for a place in India's 2027 ODI World Cup squad and feels his body is in good shape after a frustrating 12 months.
+He also suggested Shahbaz Ahmed as a replacement for Axar Patel.
 
-*From: Arab News, ICC.*
+*From: Outlook India, Yahoo Sports.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
-- [India celebrates 2,000th cricket international with T20 series-clinching win over Sri Lanka](https://www.arabnews.com/cricket/india-celebrates-2000th-cricket-international-with-t20-series-clinching-win-over-sri-lanka-3017699) (Arab News)
-- [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
+- [Drop Axar Patel, Bring In Siraj? Ajit Agarkar Suggests Three Big Changes 3rd T20I Vs Sri Lanka](https://www.outlookindia.com/sports/cricket/ajit-agarkar-india-playing-xi-three-suggestions-mohammed-siraj-gurnoor-brar-shahbaz-ahmed-ind-vs-sl-t20i) (Outlook India)
+- [Ajit Agarkar recommends major changes in India XI for 3rd T20I in Pune, gives vedict on Mohammed Siraj and Gurnoor Brar](https://sports.yahoo.com/cricket/articles/ajit-agarkar-recommends-major-changes-141517824.html) (Yahoo Sports)
+- [India vs Sri Lanka 2nd T20I Playing 11 Today Match: Can IND seal another home series win?](https://indianexpress.com/article/sports/cricket/india-vs-sri-lanka-2nd-t20i-playing-11-predicted-cuttack-11019042/) (The Indian Express)
