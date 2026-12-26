@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8TX.5.9.1.0.16.17.2.1GO.6X4/10.63-84.87/",
+          "AVL.42.32.5.1.69.85.1.PP/21.12-111.59/",
+          "RQ.35.36.4.0.96.104.1.PP/17.83-87.63/",
+          "R8.5.10.0.0.81.91.2.PP.UN/17.94-113.69/",
+          "101.26.19.3.0/33.00-134.22",
+          "SN.2.4.0.0.105.114.3.VL/22.02-100.71/",
+          "6KQ.0.2.0.0.107.114.1.VL/4.75-73.08/",
+          "8TV.12.7.2.0.117.132.2.1GO.6X4/11.86-105.24/",
+          "DEB.1.1.0.0/16.00-128.00",
+          "8UT/8.55-72.87",
+          "S5/4.81-55.80"
+        ],
+        "bowl": [
+          "VL.15.18.0.2",
+          "UN.19.12.0.0",
+          "1GO.21.24.0.2",
+          "PP.22.24.0.3",
+          "SC.19.12.0.0",
+          "PD.7.6.0.0",
+          "B4T.31.24.0.0"
+        ],
+        "extras": "1.0.6.0.0",
+        "names": {
+          "101": "Fatima Sana",
+          "1GO": "Aaliyah Alleyne",
+          "6KQ": "Najiha Alvi",
+          "6X4": "Jannillea Glasgow",
+          "8TV": "Tuba Hassan",
+          "8TX": "Sadaf Shamas",
+          "8UT": "Umm-e-Hani",
+          "AVL": "Shawaal Zulfiqar",
+          "B4T": "Jahzara Claxton",
+          "DEB": "Tasmia Rubab",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "R8": "Ayesha Zafar",
+          "RQ": "Sidra Amin",
+          "S5": "Nashra Sandhu",
+          "SC": "Afy Fletcher",
+          "SN": "Muneeba Ali",
+          "UN": "Karishma Ramharack",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "8TX.5.9.AVL.10.7.17.16",
+          "AVL.32.25.RQ.31.28.68.53",
+          "RQ.1.2.R8.5.10.6.12",
+          "RQ.3.6.101.10.9.13.15",
+          "101.8.5.SN.2.4.10.9",
+          "101.0.0.6KQ.0.2.0.2",
+          "101.6.3.8TV.12.7.18.10",
+          "101.2.2.DEB.1.1.3.3"
+        ]
+      },
       "runs": 135,
       "team": "Pakistan Women",
       "wickets": 7
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "IXP.16.14.3.0.25.33.1.8UT/26.50-168.25/",
+          "B4T.64.50.9.1.99.133.8.S5.6KQ/13.62-85.10/",
+          "B4W.0.3.0.0.28.33.3.8UT/17.00-112.09/",
+          "QM.40.28.4.1.90.125.8.S5.6KQ/16.41-88.77/",
+          "PD.8.7.0.0/34.63-98.47",
+          "VL.1.2.0.0/17.95-100.29",
+          "PP/26.03-104.94",
+          "6X4/20.15-101.55",
+          "1GO/11.72-90.14",
+          "SC/8.00-85.50",
+          "UN/5.17-52.54"
+        ],
+        "bowl": [
+          "101.26.24.0.0",
+          "R8.12.6.0.0",
+          "DEB.22.18.0.0",
+          "8UT.14.18.1.2",
+          "S5.30.24.0.2",
+          "8TV.29.13.0.0"
+        ],
+        "extras": "0.3.3.1.0",
+        "names": {
+          "101": "Fatima Sana",
+          "1GO": "Aaliyah Alleyne",
+          "6KQ": "Najiha Alvi",
+          "6X4": "Jannillea Glasgow",
+          "8": "Shadab Jakati",
+          "8TV": "Tuba Hassan",
+          "8UT": "Umm-e-Hani",
+          "B4T": "Jahzara Claxton",
+          "B4W": "Realeanna Grimmond",
+          "DEB": "Tasmia Rubab",
+          "IXP": "Eboni Brathwaite",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "QM": "Shemaine Campbelle",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "SC": "Afy Fletcher",
+          "UN": "Karishma Ramharack",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "IXP.16.14.B4T.16.11.33.25",
+          "B4T.0.0.B4W.0.3.0.3",
+          "B4T.47.35.QM.40.28.92.63",
+          "B4T.1.4.PD.6.5.8.9",
+          "PD.2.2.VL.1.2.3.4"
+        ]
+      },
       "runs": 136,
       "team": "West Indies Women",
       "wickets": 4

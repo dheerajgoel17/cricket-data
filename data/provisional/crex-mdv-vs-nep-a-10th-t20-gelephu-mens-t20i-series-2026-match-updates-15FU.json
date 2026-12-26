@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D13.57.26.4.5.55.111.2.QU4.CMO/24.50-106.52/",
+          "FUC.73.45.4.6.89.177.2.CMO.CMJ/14.50-107.41/",
+          "D0Z.59.29.2.6.116.258.2.CMQ.CMO/1.00-50.00/",
+          "730.65.18.6.6/16.45-126.57",
+          "FUG.7.2.0.1/30.00-169.81",
+          "FVB/17.00-100.00",
+          "I1O/-",
+          "D11/0.00-0.00",
+          "72S/7.75-110.71",
+          "72V/3.00-75.00",
+          "FV5/11.00-275.00"
+        ],
+        "bowl": [
+          "CMT.55.18.0.0",
+          "ET0.30.12.0.0",
+          "CMQ.30.12.0.1",
+          "CMJ.62.24.0.0",
+          "CMO.48.24.0.1",
+          "QU4.24.24.0.1",
+          "QU2.13.6.0.0"
+        ],
+        "extras": "3.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "72S": "Pratis GC",
+          "72V": "Santosh Yadav",
+          "730": "Bibek Kumar Yadav",
+          "CMJ": "Umar Adam",
+          "CMO": "Ibrahim Rizan",
+          "CMQ": "Wedage Malinda",
+          "CMT": "Leem Shafeeg",
+          "D0Z": "Deepak Dumre",
+          "D11": "Dipesh Kandel",
+          "D13": "Deepak Bohara",
+          "ET0": "Abdulla Ibrahim Mabsar",
+          "FUC": "Arjun Gharti",
+          "FUG": "Rupesh Singh",
+          "FV5": "Yuvraj Khatri",
+          "FVB": "Abhisekh Tiwari",
+          "I1O": "Ashok Dhami",
+          "QU2": "Nifraz Nazme",
+          "QU4": "Prageeth Gunathilake"
+        },
+        "partnerships": [
+          "D13.57.26.FUC.54.29.111.55",
+          "FUC.19.16.D0Z.44.18.66.34",
+          "D0Z.17.10.730.28.11.45.21",
+          "D0Z.-2.1.730.30.5.28.6",
+          "730.7.2.FUG.7.2.15.4"
+        ]
+      },
       "runs": 265,
       "team": "Nepal A",
       "wickets": 3
     },
     {
       "balls": 106,
+      "card": {
+        "bat": [
+          "CKX.11.7.1.1.10.16.3.FUG/12.14-114.86/",
+          "QU5.7.9.1.0.20.25.2.FUG.D0Z/2.67-53.33/",
+          "QUB.0.4.0.0.18.21.2.72S.72V/8.67-74.29/",
+          "CPU.27.26.0.3.65.70.8.D11.D0Z/14.82-114.79/",
+          "CMO.17.20.2.1.67.70.1.72V/6.57-70.41/",
+          "CMJ.15.9.0.2.83.87.3.72V/17.14-135.82/",
+          "QU2.0.1.0.0.68.70.3.72V/39.00-216.67/",
+          "CMT.2.9.0.0.86.87.8.I1O.D0Z/8.13-87.84/",
+          "QU4.0.1.0.0.84.87.5.72V/6.50-92.86/",
+          "ET0.7.8.0.1/8.00-50.00",
+          "CMQ.0.12.0.0.106.101.2.72V.D0Z/5.00-75.76/"
+        ],
+        "bowl": [
+          "72S.15.18.0.1",
+          "FUG.19.18.0.2",
+          "I1O.16.24.1.1",
+          "FV5.19.12.0.0",
+          "D11.12.12.0.1",
+          "72V.10.22.1.5"
+        ],
+        "extras": "6.4.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "72S": "Pratis GC",
+          "72V": "Santosh Yadav",
+          "CKX": "Ismail Ali",
+          "CMJ": "Umar Adam",
+          "CMO": "Ibrahim Rizan",
+          "CMQ": "Wedage Malinda",
+          "CMT": "Leem Shafeeg",
+          "CPU": "Shaof Hassan",
+          "D0Z": "Deepak Dumre",
+          "D11": "Dipesh Kandel",
+          "ET0": "Abdulla Ibrahim Mabsar",
+          "FUG": "Rupesh Singh",
+          "FV5": "Yuvraj Khatri",
+          "I1O": "Ashok Dhami",
+          "QU2": "Nifraz Nazme",
+          "QU4": "Prageeth Gunathilake",
+          "QU5": "Oshen Theekshana",
+          "QUB": "Sampath Dinesh"
+        },
+        "partnerships": [
+          "CKX.11.7.QU5.2.3.16.10",
+          "QU5.1.4.QUB.0.4.5.8",
+          "QU5.4.2.CPU.0.0.4.2",
+          "CPU.27.26.CMO.17.19.45.45",
+          "CMO.0.1.CMJ.0.1.0.2",
+          "CMJ.0.0.QU2.0.1.0.1",
+          "CMJ.15.8.CMT.2.7.17.15",
+          "CMT.0.0.QU4.0.1.0.1",
+          "CMT.0.2.ET0.0.0.0.2",
+          "ET0.7.8.CMQ.0.12.14.20"
+        ]
+      },
       "runs": 101,
       "team": "Maldives",
       "wickets": 10

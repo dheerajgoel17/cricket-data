@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "GIY.22.43.2.0.97.58.2.FA8.PYP/-/",
+          "6EB.21.31.3.0.60.39.3.PYP/-/",
+          "TG.67.85.8.0.209.160.4.D6U/-/",
+          "8O4.41.42.2.1.196.153.1.GBD/-/",
+          "143.35.32.2.1.245.206.1.FA8/-/",
+          "A7B.10.10.1.0.242.205.2.FA8.D6T/-/",
+          "6V0.44.27.5.1/-",
+          "6CX.4.3.1.0.249.211.5.AOP/-/",
+          "6D6.0.1.0.0.250.211.1.AOP/-/",
+          "DRC.4.9.0.0.274.240.1.AUB/-/",
+          "6EP.1.5.0.0.288.260.2.D6T.D6U/0.00-0.00/"
+        ],
+        "bowl": [
+          "D6T.32.42.0.1",
+          "AUB.41.42.0.1",
+          "AOP.40.54.0.2",
+          "PYP.25.42.0.1",
+          "FA8.67.60.0.3",
+          "GBD.49.48.0.1"
+        ],
+        "extras": "4.2.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "6CX": "Hannah L Baker",
+          "6D6": "Grace Potts",
+          "6EB": "Grace Scrivens",
+          "6EP": "Lauren Filer",
+          "6V0": "Emma Jones",
+          "8O4": "Kira Meghan Chathli",
+          "A7B": "Charis Pavely",
+          "AOP": "Shreyanka Patil",
+          "AUB": "Shabnam Shakil",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "DRC": "Tilly Corteen-Coleman",
+          "FA8": "Amisha Bahukhandi",
+          "GBD": "Niki Prasad",
+          "GIY": "Grace Thompson",
+          "PYP": "Akshita Bhagat",
+          "TG": "Katie Louise George"
+        },
+        "partnerships": [
+          "GIY.17.29.6EB.21.31.39.60",
+          "GIY.5.14.TG.13.23.19.37",
+          "TG.52.57.8O4.41.42.95.99",
+          "TG.2.5.143.5.8.7.13",
+          "143.30.23.A7B.10.10.45.33",
+          "143.0.1.6V0.1.2.1.3",
+          "6V0.1.1.6CX.4.3.5.4",
+          "6V0.0.0.6D6.0.1.0.1",
+          "6V0.23.15.DRC.4.9.29.24",
+          "6V0.19.9.6EP.1.5.20.14"
+        ]
+      },
       "fow": [
         60,
         97,
@@ -24,6 +81,67 @@
     },
     {
       "balls": 252,
+      "card": {
+        "bat": [
+          "EOL.0.1.0.0.1.0.2.6EP.A7B/-/",
+          "D6U.14.14.2.0.18.16.2.6EP.8O4/0.00-0.00/",
+          "KAG.1.7.0.0.22.16.2.6D6.8O4/-/",
+          "FNP.77.80.11.0.195.178.2.6CX.TG/28.00-65.12/",
+          "GBF.10.13.2.0.41.32.2.143.6V0/-/",
+          "GBD.0.3.0.0.47.33.1.6D6/-/",
+          "AOP.29.23.3.0.86.78.1.6CX/-/",
+          "PYP.45.57.7.0.213.186.2.6EP.143/-/",
+          "D6T.26.36.3.0.249.216.3.A7B/0.00-0.00/",
+          "AUB.9.15.1.0/-",
+          "FA8.0.3.0.0.252.216.1.A7B/-/"
+        ],
+        "bowl": [
+          "6EP.31.54.0.3",
+          "6D6.36.42.1.2",
+          "143.47.48.0.1",
+          "DRC.52.48.0.0",
+          "6CX.35.42.0.2",
+          "6EB.13.12.0.0",
+          "A7B.1.6.0.2"
+        ],
+        "extras": "1.0.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "6CX": "Hannah L Baker",
+          "6D6": "Grace Potts",
+          "6EB": "Grace Scrivens",
+          "6EP": "Lauren Filer",
+          "6V0": "Emma Jones",
+          "8O4": "Kira Meghan Chathli",
+          "A7B": "Charis Pavely",
+          "AOP": "Shreyanka Patil",
+          "AUB": "Shabnam Shakil",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "DRC": "Tilly Corteen-Coleman",
+          "EOL": "Tanisha Singh",
+          "FA8": "Amisha Bahukhandi",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GBF": "Gunalan Kamalini",
+          "KAG": "Anushka Sharma",
+          "PYP": "Akshita Bhagat",
+          "TG": "Katie Louise George"
+        },
+        "partnerships": [
+          "EOL.0.1.D6U.0.0.0.1",
+          "D6U.14.14.KAG.1.3.16.17",
+          "KAG.0.4.FNP.0.0.0.4",
+          "FNP.4.6.GBF.10.13.16.19",
+          "FNP.1.3.GBD.0.3.1.6",
+          "FNP.16.16.AOP.29.23.45.39",
+          "FNP.56.55.PYP.43.54.100.109",
+          "PYP.2.3.D6T.6.15.8.18",
+          "D6T.20.21.AUB.9.15.30.36",
+          "AUB.0.0.FA8.0.3.0.3"
+        ]
+      },
       "fow": [
         1,
         18,

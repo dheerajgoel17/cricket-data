@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "FYJ.16.13.3.0.20.26.1.1MV/-/",
+          "HIG.13.9.2.0.24.31.2.1MV.IBZ/-/",
+          "5I.11.5.1.1.27.41.2.1V.8L/-/",
+          "1LE.6.9.0.0.43.56.1.98/-/",
+          "7R8.29.27.0.1.85.94.2.21W.45/-/",
+          "2Q1.5.7.0.0.54.66.2.21W.QTI/-/",
+          "LJ.7.6.1.0.71.87.2.QTI.21W/-/",
+          "1PZ.1.5.0.0.76.88.2.1V.5YA/-/",
+          "LG.2.6.0.0.89.97.2.21W.P1V/-/",
+          "79Z.2.2.0.0.90.97.4.5YA/-/",
+          "I3.0.1.0.0/-"
+        ],
+        "bowl": [
+          "45.11.6.0.0",
+          "1MV.14.12.0.2",
+          "1V.24.24.1.2",
+          "98.16.18.0.1",
+          "21W.21.18.0.3",
+          "QTI.11.12.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "1LE": "Chamara Kapugedera",
+          "1MV": "Dhammika Prasad",
+          "1PZ": "Collins Obuya",
+          "1V": "Bipul Sharma",
+          "2": "Ganapathi Vignesh",
+          "21W": "Kristopher Ramsaran",
+          "2Q1": "Mark Deyal",
+          "45": "Abhimanyu Mithun",
+          "5I": "Shakib Al Hasan",
+          "5YA": "Yasir Kaleem",
+          "79Z": "Dominic Wesonga",
+          "7R8": "Zahid Ali",
+          "8L": "Brendan Taylor",
+          "98": "Imran Tahir",
+          "FYJ": "Mayank Choudhary",
+          "HIG": "Leo Fransisco",
+          "I3": "Malinda Pushpakumara",
+          "IBZ": "Mohit Kalyan",
+          "LG": "Kesrick Williams",
+          "LJ": "Rayad Emrit",
+          "P1V": "Farmanullah Ghari",
+          "QTI": "David Mumbo"
+        },
+        "partnerships": [
+          "FYJ.16.13.HIG.9.7.26.20",
+          "HIG.4.2.5I.1.2.5.4",
+          "5I.10.3.1LE.0.0.10.3",
+          "1LE.6.9.7R8.7.7.15.16",
+          "7R8.4.4.2Q1.5.7.10.11",
+          "7R8.14.11.LJ.7.6.21.17",
+          "7R8.0.0.1PZ.1.5.1.5",
+          "7R8.4.5.LG.1.4.6.9",
+          "LG.1.2.79Z.2.2.3.4",
+          "79Z.0.0.I3.0.1.0.1"
+        ]
+      },
       "runs": 97,
       "team": "London Giants",
       "wickets": 10
     },
     {
       "balls": 72,
+      "card": {
+        "bat": [
+          "8L.55.37.5.3/-",
+          "YH.2.5.0.0.9.7.1.I3/-/",
+          "QTK.30.24.1.3.54.78.2.7R8.79Z/-/",
+          "IBZ.4.7.0.0/-",
+          "5YA/-",
+          "21W/-",
+          "1V/-",
+          "1MV/-",
+          "45/-",
+          "QTI/-",
+          "98/-"
+        ],
+        "bowl": [
+          "LG.15.12.0.0",
+          "I3.31.18.0.1",
+          "5I.19.12.0.0",
+          "2Q1.12.6.0.0",
+          "LJ.8.12.0.0",
+          "7R8.13.12.0.1"
+        ],
+        "extras": "0.2.6.1.0",
+        "names": {
+          "1MV": "Dhammika Prasad",
+          "1V": "Bipul Sharma",
+          "2": "Ganapathi Vignesh",
+          "21W": "Kristopher Ramsaran",
+          "2Q1": "Mark Deyal",
+          "45": "Abhimanyu Mithun",
+          "5I": "Shakib Al Hasan",
+          "5YA": "Yasir Kaleem",
+          "79Z": "Dominic Wesonga",
+          "7R8": "Zahid Ali",
+          "8L": "Brendan Taylor",
+          "98": "Imran Tahir",
+          "I3": "Malinda Pushpakumara",
+          "IBZ": "Mohit Kalyan",
+          "LG": "Kesrick Williams",
+          "LJ": "Rayad Emrit",
+          "QTI": "David Mumbo",
+          "QTK": "Sukhpal Phogat",
+          "YH": "Angelo Perera"
+        },
+        "partnerships": [
+          "8L.2.5.YH.2.5.7.10",
+          "8L.36.21.QTK.30.24.71.45",
+          "8L.13.9.IBZ.4.7.22.16"
+        ]
+      },
       "runs": 100,
       "team": "Delhi Royals",
       "wickets": 2

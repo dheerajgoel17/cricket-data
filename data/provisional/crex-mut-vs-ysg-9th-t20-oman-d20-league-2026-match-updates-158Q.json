@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7TZ.7.9.1.0.17.18.2.7UE.F17/-/",
+          "F0H.17.15.3.0.28.25.2.7UE.Q1B/-/",
+          "Q1A.66.37.0.8.105.171.2.QRS.F17/-/",
+          "A2X.63.37.6.4.91.144.1.QRS/-/",
+          "LB8.0.1.0.0.92.144.2.QRS.7UK/-/",
+          "CJK.26.12.4.0.120.195.4.F0S.QRS/-/",
+          "C2N.13.9.1.0/-",
+          "A2D/-",
+          "7UP/-",
+          "Q18/-",
+          "A2Z/-"
+        ],
+        "bowl": [
+          "7UE.17.24.0.2",
+          "DG3.29.24.0.0",
+          "Q1B.48.24.0.0",
+          "QRS.43.24.0.3",
+          "7V0.31.12.0.0",
+          "7UK.24.12.0.0"
+        ],
+        "extras": "0.4.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TZ": "Zohaib Amanat",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7UP": "Shakeel Ahmed",
+          "7V0": "Samay Shrivastava",
+          "A2D": "Faisal Shah",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "DG3": "KT Afreidh",
+          "F0H": "Anshuman Alevur",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "LB8": "Usman Afridi",
+          "Q18": "Shravan Kurup",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "Q1B": "Eisa Mohammad",
+          "QRS": "Saurav Kumar Dagar"
+        },
+        "partnerships": [
+          "7TZ.7.9.F0H.11.8.18.17",
+          "F0H.6.7.Q1A.1.4.7.11",
+          "Q1A.56.26.A2X.63.37.119.63",
+          "Q1A.0.0.LB8.0.1.0.1",
+          "Q1A.9.7.CJK.14.6.27.13",
+          "CJK.12.6.C2N.12.9.24.15"
+        ]
+      },
       "runs": 196,
       "team": "Yalla Shabab Giants",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XH.40.21.5.2.23.41.2.LB8.CJK/-/",
+          "MJY.3.6.0.0.33.56.2.LB8.7UP/-/",
+          "F0S.20.13.2.1.54.84.2.Q1A.A2D/-/",
+          "QRS.20.22.0.1.66.91.2.Q1A.A2X/-/",
+          "7U3.24.22.2.0.106.135.2.A2Z.LB8/-/",
+          "F17.13.14.2.0.95.120.2.LB8.A2D/-/",
+          "7UK.18.17.2.0/-",
+          "7V0.0.2.0.0.108.135.2.A2Z.C2N/-/",
+          "DG3.2.3.0.0/-",
+          "Q1B/-",
+          "7UE/-"
+        ],
+        "bowl": [
+          "A2D.25.24.0.0",
+          "7UP.33.24.0.0",
+          "LB8.39.24.0.3",
+          "A2Z.21.24.0.2",
+          "Q1A.26.24.0.2"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7UP": "Shakeel Ahmed",
+          "7V0": "Samay Shrivastava",
+          "A2D": "Faisal Shah",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "DG3": "KT Afreidh",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "LB8": "Usman Afridi",
+          "MJY": "Aryadevsinh Vaghela",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "Q1B": "Eisa Mohammad",
+          "QRS": "Saurav Kumar Dagar",
+          "XH": "Jatinder Singh"
+        },
+        "partnerships": [
+          "XH.40.21.MJY.1.2.41.23",
+          "MJY.2.4.F0S.13.6.15.10",
+          "F0S.7.7.QRS.16.14.28.21",
+          "QRS.4.8.7U3.3.4.7.12",
+          "7U3.16.15.F17.13.14.29.29",
+          "7U3.5.3.7UK.10.8.15.11",
+          "7UK.0.0.7V0.0.2.0.2",
+          "7UK.8.9.DG3.2.3.10.12"
+        ]
+      },
       "runs": 145,
       "team": "Muscat Thunders",
       "wickets": 7

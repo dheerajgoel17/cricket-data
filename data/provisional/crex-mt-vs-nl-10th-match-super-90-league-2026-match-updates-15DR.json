@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "ML.109.52.6.11/-",
+          "ERU.0.2.0.0.4.1.4.7PK/-/",
+          "5YR.0.2.0.0.7.2.1.86/-/",
+          "10O.0.1.0.0.8.2.2.86.4VJ/-/",
+          "N8.9.15.1.0.36.42.2.CP.NQ/-/",
+          "5VT.29.17.1.2.80.138.2.94.DLN/-/",
+          "M8.1.1.0.0/-",
+          "QTG/-",
+          "GYT/-",
+          "1NM/-",
+          "IN/-"
+        ],
+        "bowl": [
+          "94.20.18.0.1",
+          "86.33.24.0.2",
+          "NQ.3.6.0.0",
+          "CP.41.18.0.1",
+          "1C0.26.18.0.0",
+          "1VA.25.6.0.0"
+        ],
+        "extras": "4.8.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10O": "Jermaine Blackwood",
+          "1C0": "Samit Patel",
+          "1NM": "Saeed Ajmal",
+          "1VA": "Jonathan Wells",
+          "4VJ": "Katene Clarke",
+          "5VT": "Chirag J Gandhi",
+          "5YR": "Romaine Morris",
+          "7PK": "Tillakaratne Sampath",
+          "86": "Anureet Singh",
+          "94": "Nathan Coulter-Nile",
+          "CP": "Asela Gunaratne",
+          "DLN": "Naman Sharma",
+          "ERU": "Faiz Ahmed",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "M8": "Robbie Frylinck",
+          "ML": "Chadwick Walton",
+          "N8": "Ryan Burl",
+          "NQ": "Shehan Jayasuriya",
+          "QTG": "Yash Gohil"
+        },
+        "partnerships": [
+          "ML.1.2.ERU.0.2.1.4",
+          "ML.0.1.5YR.0.2.1.3",
+          "ML.0.0.10O.0.1.0.1",
+          "ML.19.13.N8.9.15.40.28",
+          "ML.68.27.5VT.29.17.96.44",
+          "ML.21.9.M8.1.1.22.10"
+        ]
+      },
       "runs": 160,
       "team": "Meru Thunders",
       "wickets": 5
     },
     {
       "balls": 87,
+      "card": {
+        "bat": [
+          "4VJ.37.25.3.2.63.122.1.IN/-/",
+          "1VA.19.12.4.0.22.47.2.M8.5YR/-/",
+          "NQ.42.18.4.3.49.105.2.10O.5VT/-/",
+          "1C0.23.14.4.0.74.141.1.IN/-/",
+          "7PK.21.13.4.0/-",
+          "DLN.8.6.1.0/-",
+          "7A/-",
+          "CP/-",
+          "94/-",
+          "QUT/-",
+          "86/-"
+        ],
+        "bowl": [
+          "IN.29.18.0.2",
+          "M8.39.21.0.1",
+          "GYT.44.18.0.0",
+          "1NM.7.3.0.0",
+          "ERU.3.3.0.0",
+          "10O.16.12.0.1",
+          "N8.21.12.0.0"
+        ],
+        "extras": "1.4.8.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10O": "Jermaine Blackwood",
+          "1C0": "Samit Patel",
+          "1NM": "Saeed Ajmal",
+          "1VA": "Jonathan Wells",
+          "4VJ": "Katene Clarke",
+          "5VT": "Chirag J Gandhi",
+          "5YR": "Romaine Morris",
+          "7A": "Richard Levi",
+          "7PK": "Tillakaratne Sampath",
+          "86": "Anureet Singh",
+          "94": "Nathan Coulter-Nile",
+          "CP": "Asela Gunaratne",
+          "DLN": "Naman Sharma",
+          "ERU": "Faiz Ahmed",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "M8": "Robbie Frylinck",
+          "N8": "Ryan Burl",
+          "NQ": "Shehan Jayasuriya",
+          "QUT": "Ravindu Shah"
+        },
+        "partnerships": [
+          "4VJ.20.10.1VA.19.12.47.22",
+          "4VJ.13.9.NQ.42.18.58.27",
+          "4VJ.4.6.1C0.13.8.17.14",
+          "1C0.10.6.7PK.9.5.19.11",
+          "7PK.12.8.DLN.8.6.23.14"
+        ]
+      },
       "runs": 164,
       "team": "Nairobi Lions",
       "wickets": 4

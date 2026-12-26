@@ -6,6 +6,53 @@
   "innings": [
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "8MA.45.79.7.0.162.75.2.MHX.14C/-/",
+          "4VI.5.30.1.0.61.14.1.4WG/-/",
+          "4VH.0.5.0.0.67.15.2.5F1.14C/-/",
+          "3QQ.27.61.5.0.193.84.2.MHX.5GN/-/",
+          "4WX.25.36.4.1.233.121.2.4X6.ARH/-/",
+          "4VM.39.43.7.0.283.148.1.5F1/-/",
+          "149.0.5.0.0.239.122.2.FEF.ARH/-/",
+          "14F.2.21.0.0.279.148.2.4WG.5GN/-/",
+          "8VM.3.9.0.0.293.157.2.4WG.4WD/-/",
+          "5FK.0.2.0.0.296.158.5.5F1/-/",
+          "DI9/-"
+        ],
+        "bowl": [
+          "4WG.14.72.6.3",
+          "5F1.36.68.3.3",
+          "4X6.47.60.2.1",
+          "FEF.31.60.1.1",
+          "MHX.26.36.0.2"
+        ],
+        "extras": "0.4.1.0.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "3QQ": "Nick Kelly",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WD": "Cole McConchie",
+          "4WG": "Fraser Sheat",
+          "4WX": "Robert O'Donnell",
+          "4X6": "Travis Muller",
+          "5F1": "Angus McKenzie",
+          "5FK": "Zak Gibson",
+          "5GN": "Mitchell Hay",
+          "8MA": "Michael Sclanders",
+          "8VM": "Tim Pringle",
+          "ARH": "Matthew Boyle",
+          "DI9": "Joshua Brown",
+          "FEF": "Lachie Harper",
+          "MHX": "Callum Cameron"
+        },
+        "partnerships": []
+      },
       "fow": [
         61,
         67,
@@ -36,6 +83,51 @@
     },
     {
       "balls": 423,
+      "card": {
+        "bat": [
+          "14C.4.3.1.0.3.4.1.149/-/",
+          "G1U.17.22.3.0.47.42.2.5FK.3QQ/-/",
+          "4WD.47.86.9.0.171.144.2.149.14F/-/",
+          "ARH.83.83.13.1.222.193.2.4VM.3QQ/-/",
+          "4WA.70.127.11.0.423.285.2.5FK.4VI/-/",
+          "5GN.2.13.0.0.0.0.2.8VM.4WX/-/",
+          "5F1.5.42.0.0.317.220.2.149.5FK/-/",
+          "FEF.10.23.1.1.364.242.1.4VM/-/",
+          "4WG.4.5.1.0.379.253.2.8VM.MX/-/",
+          "4X6.17.19.2.0.415.279.2.8VM.4WX/-/"
+        ],
+        "bowl": [
+          "149.54.113.2.3",
+          "MX.40.43.0.0",
+          "5FK.42.57.1.2",
+          "4VM.65.90.1.2",
+          "8VM.68.120.1.3"
+        ],
+        "extras": "1.15.1.4.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "3QQ": "Nick Kelly",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "4WG": "Fraser Sheat",
+          "4WX": "Robert O'Donnell",
+          "4X6": "Travis Muller",
+          "5F1": "Angus McKenzie",
+          "5FK": "Zak Gibson",
+          "5GN": "Mitchell Hay",
+          "8VM": "Tim Pringle",
+          "ARH": "Matthew Boyle",
+          "FEF": "Lachie Harper",
+          "G1U": "Scott Janett",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": []
+      },
       "fow": [
         0,
         3,
@@ -54,6 +146,50 @@
     },
     {
       "balls": 319,
+      "card": {
+        "bat": [
+          "8MA.13.35.2.0.48.20.2.5F1.5GN/-/",
+          "4VI.8.16.1.0.50.22.2.4WG.ARH/-/",
+          "4VH.1.6.0.0.75.41.2.4WG.4WA/-/",
+          "3QQ.40.35.8.0.106.80.2.FEF.ARH/-/",
+          "4WX.12.11.3.0.98.76.1.4X6/-/",
+          "4VM.49.82.8.1.267.173.2.4WG.ARH/-/",
+          "149.11.11.2.0.130.103.5.FEF/-/",
+          "14F.37.90.0.0.319.205.2.FEF.MHX/-/",
+          "MX.22.25.3.1.298.198.2.FEF.5F1/-/",
+          "8VM.4.8.1.0.317.205.1.4X6/-/"
+        ],
+        "bowl": [
+          "4WG.48.84.5.3",
+          "5F1.61.90.3.1",
+          "MHX.23.36.0.0",
+          "4X6.29.60.2.2",
+          "FEF.41.49.0.4"
+        ],
+        "extras": "0.3.4.1.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "3QQ": "Nick Kelly",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WA": "Leo Carter",
+          "4WG": "Fraser Sheat",
+          "4WX": "Robert O'Donnell",
+          "4X6": "Travis Muller",
+          "5F1": "Angus McKenzie",
+          "5GN": "Mitchell Hay",
+          "8MA": "Michael Sclanders",
+          "8VM": "Tim Pringle",
+          "ARH": "Matthew Boyle",
+          "FEF": "Lachie Harper",
+          "MHX": "Callum Cameron",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": []
+      },
       "fow": [
         48,
         50,
@@ -84,6 +220,47 @@
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "14C.7.15.1.0.21.14.8.8VM.14F/-/",
+          "G1U.20.41.3.0.101.74.2.5FK.14F/-/",
+          "4WD.10.21.0.0.52.32.2.5FK.4VH/-/",
+          "ARH.32.28.5.1/-",
+          "4WA.4.1.1.0/-",
+          "5GN/-",
+          "5F1/-",
+          "FEF/-",
+          "4WG/-",
+          "4X6/-",
+          "MHX/-"
+        ],
+        "bowl": [
+          "149.17.24.0.0",
+          "8VM.39.49.0.1",
+          "5FK.20.30.0.2"
+        ],
+        "extras": "5.1.0.3.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "4VH": "Joe Carter",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "4WG": "Fraser Sheat",
+          "4X6": "Travis Muller",
+          "5F1": "Angus McKenzie",
+          "5FK": "Zak Gibson",
+          "5GN": "Mitchell Hay",
+          "8VM": "Tim Pringle",
+          "ARH": "Matthew Boyle",
+          "FEF": "Lachie Harper",
+          "G1U": "Scott Janett",
+          "MHX": "Callum Cameron"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         52,

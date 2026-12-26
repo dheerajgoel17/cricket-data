@@ -6,6 +6,56 @@
   "innings": [
     {
       "balls": 964,
+      "card": {
+        "bat": [
+          "B1U.198.417.21.1.856.434.5.778/-/",
+          "QHW.21.53.3.0.104.38.1.3FS/-/",
+          "FPN.15.66.1.0.228.87.4.HIM.D1F/-/",
+          "CMY.110.177.11.4.571.261.1.CU6/-/",
+          "3YP.39.63.6.0.680.336.1.CU6/-/",
+          "7MX.0.5.0.0.689.341.2.CU5.HIM/-/",
+          "7MO.0.2.0.0.702.351.2.CU5.HIM/-/",
+          "1CW.78.139.9.3.964.511.1.CU5/-/",
+          "7MU.2.4.0.0.866.436.5.778/-/",
+          "9KS.1.9.0.0.876.441.5.D1F/-/",
+          "QQJ.21.36.4.0/-"
+        ],
+        "bowl": [
+          "778.35.90.3.2",
+          "3FS.93.270.11.1",
+          "3CD.47.84.0.0",
+          "D1F.79.156.9.1",
+          "CU5.128.184.3.3",
+          "CU6.75.144.5.2",
+          "QUS.12.6.0.0",
+          "PYL.23.30.0.0"
+        ],
+        "extras": "18.1.0.7.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "2": "Ganapathi Vignesh",
+          "3CD": "Salman Ali Agha",
+          "3FS": "Noman Ali",
+          "3YP": "Awais Zafar",
+          "778": "Aamir Jamal",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B1U": "Faham ul Haq",
+          "CMY": "Abdul Samad",
+          "CU5": "Kamran Afzal",
+          "CU6": "Mohammad Faiq",
+          "D1F": "Ubaid Shah",
+          "FPN": "Shahid Khan",
+          "HIM": "Zain Bin Farooq",
+          "PYL": "Aliyan Salman",
+          "QHW": "Malik Abdul Rafay",
+          "QQJ": "Safiullah Khan",
+          "QUS": "Usman Sohail"
+        },
+        "partnerships": []
+      },
       "fow": [
         104,
         228,
@@ -36,6 +86,53 @@
     },
     {
       "balls": 508,
+      "card": {
+        "bat": [
+          "PYL.0.6.0.0.6.0.3.9KS/-/",
+          "7GY.9.28.1.0.60.26.1.1CW/-/",
+          "CU6.17.27.3.0.61.26.5.9KS/-/",
+          "1CV.4.11.0.0.84.42.2.1CW.7MO/-/",
+          "QUS.0.6.0.0.73.32.5.9KS/-/",
+          "HIM.30.36.5.1.156.95.2.QQJ.7MO/-/",
+          "3CD.11.17.2.0.113.57.2.9KS.7MO/-/",
+          "778.144.178.20.2.469.286.2.7MU.1CW/-/",
+          "CU5.77.182.9.0.501.311.1.1CW/-/",
+          "3FS.10.19.1.0.508.313.2.9KS.B1U/-/",
+          "D1F.0.3.0.0/-"
+        ],
+        "bowl": [
+          "9KS.60.112.2.5",
+          "QQJ.51.60.2.1",
+          "1CW.114.168.2.3",
+          "7MU.51.120.3.1",
+          "3YP.27.42.0.0",
+          "7MX.5.6.0.0"
+        ],
+        "extras": "4.1.1.5.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "1CW": "Ahmed Safi Abdullah",
+          "2": "Ganapathi Vignesh",
+          "3CD": "Salman Ali Agha",
+          "3FS": "Noman Ali",
+          "3YP": "Awais Zafar",
+          "778": "Aamir Jamal",
+          "7GY": "Ali Zaryab Asif",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B1U": "Faham ul Haq",
+          "CU5": "Kamran Afzal",
+          "CU6": "Mohammad Faiq",
+          "D1F": "Ubaid Shah",
+          "HIM": "Zain Bin Farooq",
+          "PYL": "Aliyan Salman",
+          "QQJ": "Safiullah Khan",
+          "QUS": "Usman Sohail"
+        },
+        "partnerships": []
+      },
       "fow": [
         6,
         60,
@@ -66,6 +163,50 @@
     },
     {
       "balls": 186,
+      "card": {
+        "bat": [
+          "B1U.1.8.0.0.8.1.1.778/-/",
+          "QHW.4.14.0.0.37.17.5.D1F/-/",
+          "FPN.50.95.4.2/-",
+          "CMY.30.61.2.1.163.91.2.778.HIM/-/",
+          "3YP.6.5.1.0.168.97.2.778.CU5/-/",
+          "7MX.1.7.0.0/-",
+          "1CW/-",
+          "7MU/-",
+          "7MO/-",
+          "9KS/-",
+          "QQJ/-"
+        ],
+        "bowl": [
+          "3FS.5.12.0.0",
+          "778.20.36.2.3",
+          "D1F.7.36.2.1",
+          "CU5.36.54.1.0",
+          "CU6.29.48.0.0"
+        ],
+        "extras": "9.1.1.4.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "3YP": "Awais Zafar",
+          "778": "Aamir Jamal",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B1U": "Faham ul Haq",
+          "CMY": "Abdul Samad",
+          "CU5": "Kamran Afzal",
+          "CU6": "Mohammad Faiq",
+          "D1F": "Ubaid Shah",
+          "FPN": "Shahid Khan",
+          "HIM": "Zain Bin Farooq",
+          "QHW": "Malik Abdul Rafay",
+          "QQJ": "Safiullah Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         8,
         37,

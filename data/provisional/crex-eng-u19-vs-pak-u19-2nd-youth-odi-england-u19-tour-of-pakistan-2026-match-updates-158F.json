@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 270,
+      "card": {
+        "bat": [
+          "KBJ.17.39.1.0.80.44.5.NDB/25.87-84.90/",
+          "PZU.6.7.1.0.20.11.1.QLR/26.00-59.09/",
+          "PZV.19.31.2.0.73.42.2.MAR.MXN/6.00-66.67/",
+          "KC0.14.34.0.0.143.85.2.QLR.MAR/15.21-83.29/",
+          "LLR.17.25.2.0.130.72.2.QLR.PYM/20.44-90.64/",
+          "C2V.54.59.6.1.236.178.2.MAR.MB1/25.50-75.00/",
+          "LCA.43.48.3.1.247.188.2.NDB.MB1/33.25-117.70/",
+          "L9U.16.16.0.1.263.203.4.MAZ.NDB/13.80-57.98/",
+          "QUL.8.14.1.0/0.00-0.00",
+          "PJM.1.1.0.0/1.00-14.29",
+          "QUM/0.00-0.00"
+        ],
+        "bowl": [
+          "MB1.43.54.0.0",
+          "QLR.23.54.3.3",
+          "MAR.43.54.0.2",
+          "NDB.37.54.0.2",
+          "MB0.16.18.0.0",
+          "PYM.33.30.0.0",
+          "9LW.14.6.0.0"
+        ],
+        "extras": "0.1.10.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LW": "Farhan Yousaf",
+          "C2V": "Farhan Ahmed",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "L9U": "Luke Hands",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PJM": "Tom Edwards",
+          "PYM": "Hasnain Abbas Dar",
+          "PZU": "Leo Selvey-Clinton",
+          "PZV": "Bertie Michael",
+          "QLR": "Hammad Aziz",
+          "QUL": "Marley Simpson",
+          "QUM": "Jeet Varaich"
+        },
+        "partnerships": [
+          "KBJ.4.14.PZU.6.7.11.21",
+          "KBJ.12.22.PZV.19.31.31.53",
+          "KBJ.1.3.KC0.1.4.2.7",
+          "KC0.9.25.LLR.17.25.28.50",
+          "KC0.4.5.C2V.7.8.13.13",
+          "C2V.47.51.LCA.40.44.93.95",
+          "LCA.3.4.L9U.5.7.10.11",
+          "L9U.11.9.QUL.2.8.15.17",
+          "QUL.6.6.PJM.1.1.7.7"
+        ]
+      },
       "runs": 210,
       "team": "England U19",
       "wickets": 8
     },
     {
       "balls": 223,
+      "card": {
+        "bat": [
+          "9PE.28.36.4.0.83.90.2.KC0.LCA/61.00-92.67/",
+          "PYN.20.16.3.0.29.27.1.PJM/31.00-99.36/",
+          "MXN.6.6.1.0.37.35.2.PJM.L9U/46.75-125.93/",
+          "9LW.101.86.8.3/45.77-90.56",
+          "PYM.16.39.2.0.148.138.5.LLR/31.67-78.51/",
+          "MB0.19.31.2.0.211.201.1.PJM/35.33-77.37/",
+          "MAZ.9.9.1.0/45.11-107.41",
+          "QLR/0.00-0.00",
+          "MB1/5.13-58.57",
+          "NDB/11.00-91.67",
+          "MAR/8.50-33.33"
+        ],
+        "bowl": [
+          "PJM.44.43.1.3",
+          "QUM.21.18.0.0",
+          "QUL.26.24.0.0",
+          "C2V.39.48.1.0",
+          "KC0.27.42.0.1",
+          "L9U.14.12.0.0",
+          "LLR.42.36.0.1"
+        ],
+        "extras": "0.0.14.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "C2V": "Farhan Ahmed",
+          "KC0": "Ralphie Albert",
+          "L9U": "Luke Hands",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PJM": "Tom Edwards",
+          "PYM": "Hasnain Abbas Dar",
+          "PYN": "Hayam Khan",
+          "QLR": "Hammad Aziz",
+          "QUL": "Marley Simpson",
+          "QUM": "Jeet Varaich"
+        },
+        "partnerships": [
+          "9PE.3.13.PYN.0.1.27.14",
+          "9PE.2.2.MXN.6.6.8.8",
+          "9PE.23.21.9LW.25.25.55.46",
+          "9LW.31.26.PYM.16.39.48.65",
+          "9LW.42.32.MB0.19.31.63.63",
+          "9LW.3.3.MAZ.9.9.12.12"
+        ]
+      },
       "runs": 213,
       "team": "Pakistan U19",
       "wickets": 5

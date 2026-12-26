@@ -6,12 +6,130 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "BQ.22.14.4.0.25.43.2.6CN.1Q2/-/",
+          "6L.5.6.0.0.19.39.2.QUO.7FS/-/",
+          "PTU.28.25.2.1.79.112.2.6CN.C0R/-/",
+          "1F0.37.22.5.1.62.102.2.6CN.C0R/-/",
+          "11P.2.5.0.0.70.107.2.QUO.7FS/-/",
+          "8.1.3.0.0.73.108.2.1YY.6R6/-/",
+          "8PH.3.5.0.0.81.113.2.6CN.6R6/-/",
+          "2O.5.3.1.0.84.118.1.6CN/-/",
+          "LGN.3.6.0.0.90.123.4.6R6.1Q2/-/",
+          "A2.1.1.0.0/-",
+          "QU9/-"
+        ],
+        "bowl": [
+          "2XG.18.12.0.0",
+          "QUN.8.6.0.0",
+          "QVN.13.6.0.0",
+          "QUO.24.24.0.2",
+          "6CN.16.18.0.5",
+          "1YY.23.18.0.1",
+          "6R6.14.6.0.0"
+        ],
+        "extras": "0.7.9.0.0",
+        "names": {
+          "11P": "Minod Bhanuka",
+          "1F0": "Sarel Erwee",
+          "1Q2": "Morris Ouma",
+          "1YY": "Hiren Varaiya",
+          "2": "Ganapathi Vignesh",
+          "2O": "Abu Nechim",
+          "2XG": "Derval Green",
+          "6CN": "Nicholson Gordon",
+          "6L": "Tillakaratne Dilshan",
+          "6R6": "Kadeem Alleyne",
+          "7FS": "Hafeez Ur Rehman",
+          "8": "Shadab Jakati",
+          "8PH": "Khizer Ahmed",
+          "A2": "Ankit Rajpoot",
+          "BQ": "Cameron Delport",
+          "C0R": "Gurpal Sidhu",
+          "LGN": "Himanshu PT",
+          "PTU": "Tavleen Singh",
+          "QU9": "Anthony Ndungu",
+          "QUN": "Ajay Singh",
+          "QUO": "Abdullah Amin",
+          "QVN": "Sourav Saini"
+        },
+        "partnerships": [
+          "BQ.22.13.6L.5.6.39.19",
+          "BQ.0.1.PTU.4.5.4.6",
+          "PTU.20.15.1F0.37.22.59.37",
+          "PTU.3.3.11P.2.5.5.8",
+          "PTU.0.0.8.1.3.1.3",
+          "PTU.1.2.8PH.3.4.4.6",
+          "8PH.0.1.2O.1.1.1.2",
+          "2O.4.2.LGN.0.1.5.3",
+          "LGN.3.5.A2.1.1.5.6"
+        ]
+      },
       "runs": 123,
       "team": "Punjab Titans",
       "wickets": 9
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "6R6.15.9.3.0.18.20.2.2O.1F0/-/",
+          "QUO.2.3.0.0.9.16.2.A2.6L/-/",
+          "QUN.14.19.0.1.40.38.2.QU9.M4P/-/",
+          "2XG.15.18.1.0.55.56.8.8.11P/-/",
+          "QVN.12.12.2.0.70.75.5.8/-/",
+          "C0R.16.11.2.1.74.77.4.QU9.2O/-/",
+          "7FS.1.2.0.0.73.76.1.2O/-/",
+          "1PY.16.7.1.2.81.95.1.8/-/",
+          "6CN.1.3.0.0.84.96.2.8.PTU/-/",
+          "1Q2.5.6.0.0/-",
+          "1YY.1.1.0.0/-"
+        ],
+        "bowl": [
+          "2O.29.18.0.2",
+          "A2.9.18.0.1",
+          "QU9.19.18.0.1",
+          "8.20.24.0.4",
+          "PTU.24.12.0.0"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "11P": "Minod Bhanuka",
+          "1F0": "Sarel Erwee",
+          "1PY": "Alex Obanda",
+          "1Q2": "Morris Ouma",
+          "1YY": "Hiren Varaiya",
+          "2": "Ganapathi Vignesh",
+          "2O": "Abu Nechim",
+          "2XG": "Derval Green",
+          "6CN": "Nicholson Gordon",
+          "6L": "Tillakaratne Dilshan",
+          "6R6": "Kadeem Alleyne",
+          "7FS": "Hafeez Ur Rehman",
+          "8": "Shadab Jakati",
+          "A2": "Ankit Rajpoot",
+          "C0R": "Gurpal Sidhu",
+          "M4P": "Blake Simpson",
+          "PTU": "Tavleen Singh",
+          "QU9": "Anthony Ndungu",
+          "QUN": "Ajay Singh",
+          "QUO": "Abdullah Amin",
+          "QVN": "Sourav Saini"
+        },
+        "partnerships": [
+          "6R6.14.6.QUO.2.3.16.9",
+          "6R6.1.3.QUN.3.6.4.9",
+          "QUN.11.13.2XG.6.10.18.23",
+          "2XG.9.8.QVN.9.7.18.15",
+          "QVN.3.5.C0R.16.10.19.15",
+          "C0R.0.1.7FS.1.2.1.3",
+          "C0R.0.0.1PY.0.1.1.1",
+          "1PY.16.6.6CN.1.1.18.7",
+          "6CN.0.2.1Q2.1.1.1.3",
+          "1Q2.4.5.1YY.1.1.5.6"
+        ]
+      },
       "runs": 101,
       "team": "Eldoret Tigers",
       "wickets": 9
