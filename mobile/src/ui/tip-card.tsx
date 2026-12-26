@@ -126,7 +126,7 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
   const strip = tip.status === "unparseable" ? null
     : closing && pnl != null ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: "Closed the position", glyph: "" }
     : decided ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, glyph: pnl > 0 ? "checkmark" : "close" }
-    : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: "Open", glyph: "" }
+    : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: `Open${note ? ` · ${note}` : ""}`, glyph: "" }
     : { bg: color.secondary, fg: color["muted-foreground"], label: STATUS[tip.status] || tip.status, glyph: "" };
   const stands = tipPayoffs(tip) as [string, number][];
   const steps = tipSteps(tip, when(tip.posted_at)) as { name: string; detail: string }[];
