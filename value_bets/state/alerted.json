@@ -63,5 +63,10 @@
   "edge": 0.0669,
   "start_utc": "2026-12-27T02:45:00Z",
   "alerted_at": "2026-12-26T17:36:09.231785+00:00"
+ },
+ "male|Gujarat|Mumbai|2026-12-27|batter_milestone||Yashasvi Jaiswal 50+ no|49.5|under": {
+  "edge": 0.0519,
+  "start_utc": "2026-12-27T03:00:00Z",
+  "alerted_at": "2026-12-26T21:36:21.035217+00:00"
  }
 }
