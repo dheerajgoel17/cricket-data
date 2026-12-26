@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 101,
+      "card": {
+        "bat": [
+          "Q1P.4.4.1.0.11.7.2.7UP.Q18/-/",
+          "MJX.1.5.0.0.7.6.5.7UP/-/",
+          "A2E.0.1.0.0.8.6.2.7UP.C2N/-/",
+          "A2U.6.10.1.0.25.18.2.A2Z.C2N/-/",
+          "QXI.5.7.1.0.28.23.1.A2Z/-/",
+          "7WT.30.33.2.2.83.78.1.LB8/-/",
+          "CJ6.6.7.1.0.39.32.2.A2Z.LB8/-/",
+          "CJ8.1.6.0.0.54.43.2.A2Z.7TZ/-/",
+          "AQJ.13.9.1.1.80.77.1.LB8/-/",
+          "7VO.11.12.2.0/-",
+          "Q16.2.7.0.0.101.92.2.LB8.Q18/-/"
+        ],
+        "bowl": [
+          "A2D.12.18.0.0",
+          "7UP.21.24.0.3",
+          "A2Z.21.24.0.4",
+          "LB8.21.23.0.3",
+          "Q1A.3.6.0.0",
+          "Q18.8.6.0.0"
+        ],
+        "extras": "0.6.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TZ": "Zohaib Amanat",
+          "7UP": "Shakeel Ahmed",
+          "7VO": "Shahbaz Shah",
+          "7WT": "Shehbaz Nasar",
+          "A2D": "Faisal Shah",
+          "A2E": "Mainuddin Monir",
+          "A2U": "Lakshmi Narayana Satish",
+          "A2Z": "GL Yashas",
+          "AQJ": "Ali Imran Zaidi",
+          "C2N": "Aashish Mahesh",
+          "CJ6": "Ghouse Hussaini Syed",
+          "CJ8": "Sohail Ahmad",
+          "LB8": "Usman Afridi",
+          "MJX": "Rana Muhammad Naeem",
+          "Q16": "Usman Ali",
+          "Q18": "Shravan Kurup",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "Q1P": "Jabir Khan",
+          "QXI": "Nizamuddin Fahim"
+        },
+        "partnerships": [
+          "Q1P.4.2.MJX.1.5.6.7",
+          "Q1P.0.0.A2E.0.1.0.1",
+          "Q1P.0.2.A2U.1.1.1.3",
+          "A2U.5.9.QXI.5.5.11.14",
+          "QXI.0.2.7WT.1.1.5.3",
+          "7WT.2.4.CJ6.6.7.9.11",
+          "7WT.7.9.CJ8.1.6.11.15",
+          "7WT.20.17.AQJ.13.9.34.26",
+          "7WT.0.2.7VO.1.1.1.3",
+          "7VO.10.11.Q16.2.7.14.18"
+        ]
+      },
       "fow": [
         7,
         8,
@@ -36,6 +94,59 @@
     },
     {
       "balls": 77,
+      "card": {
+        "bat": [
+          "7TZ.12.10.0.1.29.34.2.AQJ.CJ6/-/",
+          "Q18.21.18.5.0.27.33.2.AQJ.Q16/-/",
+          "CJK.36.24.2.3.67.87.2.A2E.7VO/-/",
+          "Q1A.15.17.1.0/-",
+          "LB8.1.3.0.0.71.89.2.A2E.7WT/-/",
+          "D1B.3.5.0.0/-",
+          "C2N/-",
+          "A2D/-",
+          "A2X/-",
+          "7UP/-",
+          "A2Z/-"
+        ],
+        "bowl": [
+          "Q16.28.12.0.0",
+          "7VO.26.24.0.0",
+          "MJX.12.6.0.0",
+          "AQJ.21.24.0.2",
+          "A2E.3.6.0.2",
+          "Q1P.3.5.0.0"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TZ": "Zohaib Amanat",
+          "7UP": "Shakeel Ahmed",
+          "7VO": "Shahbaz Shah",
+          "7WT": "Shehbaz Nasar",
+          "A2D": "Faisal Shah",
+          "A2E": "Mainuddin Monir",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "AQJ": "Ali Imran Zaidi",
+          "C2N": "Aashish Mahesh",
+          "CJ6": "Ghouse Hussaini Syed",
+          "CJK": "Sanju Sanjeev",
+          "D1B": "Ameer Zeeshan",
+          "LB8": "Usman Afridi",
+          "MJX": "Rana Muhammad Naeem",
+          "Q16": "Usman Ali",
+          "Q18": "Shravan Kurup",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "Q1P": "Jabir Khan"
+        },
+        "partnerships": [
+          "7TZ.12.9.Q18.21.18.33.27",
+          "7TZ.0.1.CJK.1.1.1.2",
+          "CJK.35.23.Q1A.13.15.53.38",
+          "Q1A.1.1.LB8.1.3.2.4",
+          "Q1A.1.1.D1B.3.5.4.6"
+        ]
+      },
       "fow": [
         27,
         29,

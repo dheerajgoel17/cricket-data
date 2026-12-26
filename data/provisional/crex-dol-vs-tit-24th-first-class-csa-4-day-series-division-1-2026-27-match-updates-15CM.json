@@ -6,6 +6,52 @@
   "innings": [
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "M35.15.26.3.0.56.47.5.HC/-/",
+          "1FP.34.63.4.1.113.61.1.COV/-/",
+          "769.0.3.0.0.59.47.2.HC.1F2/-/",
+          "3JG.31.81.2.0.246.112.5.COV/-/",
+          "5H5.17.25.3.0.152.80.2.HC.CFU/-/",
+          "2OO.5.21.1.0.190.96.5.HC/-/",
+          "HVQ.23.45.4.0.282.133.2.COV.DCO/-/",
+          "9PM.1.14.0.0.268.124.1.COV/-/",
+          "76I.0.2.0.0.270.124.2.COV.5I3/-/",
+          "LVE.10.8.1.1.288.143.5.HC/-/",
+          "5HP.0.0.0.0/-"
+        ],
+        "bowl": [
+          "1FT.24.42.0.0",
+          "KKC.30.42.1.0",
+          "HC.50.120.2.5",
+          "COV.29.66.4.5",
+          "5I3.3.18.0.0"
+        ],
+        "extras": "6.1.0.0.0",
+        "names": {
+          "1F2": "Grant Roelofsen",
+          "1FP": "Keegan Petersen",
+          "1FT": "Keith Dudgeon",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "3JG": "Leus du Plooy",
+          "5H5": "Rivaldo Moonsamy",
+          "5HP": "Tsepo Ndwandwa",
+          "5I3": "Andile Simelane",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "9PM": "Schalk Engelbrecht",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "HC": "Keshav Maharaj",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KKC": "Buyanda Majola",
+          "LVE": "Janco Smit",
+          "M35": "Josh Jordaan"
+        },
+        "partnerships": []
+      },
       "fow": [
         56,
         59,
@@ -24,6 +70,54 @@
     },
     {
       "balls": 424,
+      "card": {
+        "bat": [
+          "NQV.31.56.3.1.96.51.5.5HP/-/",
+          "1F2.46.71.6.1.152.96.2.76I.2OO/-/",
+          "14L.59.105.9.0.316.171.2.LVE.5H5/-/",
+          "CFU.11.34.2.0.212.119.5.LVE/-/",
+          "AM.3.16.0.0.241.132.2.LVE.5H5/-/",
+          "DCO.0.6.0.0.259.137.1.9PM/-/",
+          "5I3.36.70.3.1.424.245.2.769.9PM/-/",
+          "HC.5.12.1.0.337.187.1.LVE/-/",
+          "COV.12.9.3.0.353.201.4.HVQ/-/",
+          "1FT.22.46.3.1.419.241.2.LVE.M35/-/",
+          "KKC.0.1.0.0/-"
+        ],
+        "bowl": [
+          "2OO.38.60.3.0",
+          "LVE.56.120.7.5",
+          "5HP.49.84.2.1",
+          "9PM.48.96.1.1",
+          "76I.32.48.1.1",
+          "769.8.16.0.1"
+        ],
+        "extras": "12.2.4.2.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F2": "Grant Roelofsen",
+          "1FT": "Keith Dudgeon",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "5H5": "Rivaldo Moonsamy",
+          "5HP": "Tsepo Ndwandwa",
+          "5I3": "Andile Simelane",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "9PM": "Schalk Engelbrecht",
+          "AM": "Hardus Viljoen",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "HC": "Keshav Maharaj",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KKC": "Buyanda Majola",
+          "LVE": "Janco Smit",
+          "M35": "Josh Jordaan",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "fow": [
         96,
         137,
@@ -42,6 +136,51 @@
     },
     {
       "balls": 494,
+      "card": {
+        "bat": [
+          "1FP.0.3.0.0.3.0.2.HC.14L/-/",
+          "M35.25.71.1.1.123.49.1.COV/-/",
+          "769.31.72.2.0.160.76.2.14L.5I3/-/",
+          "3JG.80.109.8.1.399.217.2.KKC.DCO/-/",
+          "5H5.4.9.1.0.172.82.1.14L/-/",
+          "2OO.7.21.1.0.202.97.5.HC/-/",
+          "HVQ.93.153.12.1.475.271.1.HC/-/",
+          "9PM.3.17.0.0.425.221.2.KKC.14L/-/",
+          "76I.19.30.4.0/-",
+          "LVE.1.4.0.0.482.272.1.14L/-/",
+          "5HP.1.5.0.0.494.274.2.14L.1FT/-/"
+        ],
+        "bowl": [
+          "HC.121.204.5.3",
+          "1FT.33.60.2.0",
+          "14L.47.98.1.4",
+          "KKC.27.48.0.2",
+          "COV.36.84.2.1"
+        ],
+        "extras": "8.2.0.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1FP": "Keegan Petersen",
+          "1FT": "Keith Dudgeon",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "3JG": "Leus du Plooy",
+          "5H5": "Rivaldo Moonsamy",
+          "5HP": "Tsepo Ndwandwa",
+          "5I3": "Andile Simelane",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "9PM": "Schalk Engelbrecht",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "HC": "Keshav Maharaj",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KKC": "Buyanda Majola",
+          "LVE": "Janco Smit",
+          "M35": "Josh Jordaan"
+        },
+        "partnerships": []
+      },
       "fow": [
         3,
         123,
@@ -72,6 +211,53 @@
     },
     {
       "balls": 275,
+      "card": {
+        "bat": [
+          "NQV.4.7.1.0.13.8.1.LVE/-/",
+          "1F2.49.43.5.3.78.84.5.5HP/-/",
+          "14L.0.1.0.0.14.8.2.LVE.1FP/-/",
+          "CFU.52.120.4.0.250.148.1.LVE/-/",
+          "AM.1.4.0.0.91.87.5.9PM/-/",
+          "DCO.7.26.1.0.142.103.5.9PM/-/",
+          "5I3.20.47.2.1.238.147.2.LVE.5H5/-/",
+          "COV.15.10.2.1.268.168.2.769.76I/-/",
+          "HC.10.15.1.0/-",
+          "1FT.0.2.0.0.270.168.2.769.76I/-/",
+          "KKC.0.0.0.0/-"
+        ],
+        "bowl": [
+          "LVE.37.72.1.4",
+          "2OO.30.24.0.0",
+          "5HP.41.84.0.1",
+          "9PM.41.77.1.2",
+          "76I.5.12.0.0",
+          "769.5.6.0.2"
+        ],
+        "extras": "12.2.1.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F2": "Grant Roelofsen",
+          "1FP": "Keegan Petersen",
+          "1FT": "Keith Dudgeon",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "5H5": "Rivaldo Moonsamy",
+          "5HP": "Tsepo Ndwandwa",
+          "5I3": "Andile Simelane",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "9PM": "Schalk Engelbrecht",
+          "AM": "Hardus Viljoen",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "HC": "Keshav Maharaj",
+          "KKC": "Buyanda Majola",
+          "LVE": "Janco Smit",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "fow": [
         13,
         14,

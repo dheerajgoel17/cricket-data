@@ -6,6 +6,52 @@
   "innings": [
     {
       "balls": 265,
+      "card": {
+        "bat": [
+          "73Y.41.81.6.1.152.72.2.QXJ.1F8/-/",
+          "5HA.4.14.1.0.30.11.2.BN.QXJ/-/",
+          "76A.24.42.5.0.113.61.2.BN.5HV/-/",
+          "8IL.19.49.3.0.217.105.2.750.1F8/-/",
+          "O4I.0.6.0.0.162.73.5.750/-/",
+          "75N.3.12.0.0.187.81.1.QXJ/-/",
+          "733.9.7.2.0.207.102.2.750.5XV/-/",
+          "DGA.7.22.1.0.243.113.2.BN.5XV/-/",
+          "O4J.1.21.0.0.265.122.2.BN.5XV/-/",
+          "1ER.8.4.2.0.253.121.2.BN.5XV/-/",
+          "QVM.1.9.0.0/-"
+        ],
+        "bowl": [
+          "BN.28.73.4.5",
+          "1FA.5.14.1.0",
+          "1F8.14.46.3.0",
+          "750.30.60.1.3",
+          "5HV.26.24.0.0",
+          "QXJ.17.48.4.2"
+        ],
+        "extras": "0.2.1.2.0",
+        "names": {
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "2": "Ganapathi Vignesh",
+          "5HA": "Edward Moore",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "750": "Gideon Peters",
+          "75N": "Joshua van Heerden",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "BN": "Beuran Hendricks",
+          "DGA": "Raeeq Daniels",
+          "O4I": "Bongi Mfunelwa",
+          "O4J": "Waco Bassick",
+          "QVM": "Ihsan Khan",
+          "QXJ": "Daniel Ristow"
+        },
+        "partnerships": []
+      },
       "fow": [
         30,
         72,
@@ -24,6 +70,53 @@
     },
     {
       "balls": 400,
+      "card": {
+        "bat": [
+          "CMI.4.9.1.0.15.4.2.1ER.QVM/-/",
+          "A7Q.32.129.2.0.239.104.2.733.8IL/-/",
+          "5HV.46.76.8.0.157.73.2.DGA.O4I/-/",
+          "1DQ.9.41.1.0.251.109.2.DGA.73Y/-/",
+          "CRD.2.13.0.0.277.123.5.1ER/-/",
+          "1F8.5.9.1.0.267.114.2.1ER.DGA/-/",
+          "5XV.34.64.5.1.383.158.1.733/-/",
+          "QXJ.0.10.0.0.297.128.2.O4J.H3H/-/",
+          "BN.7.21.0.0.335.140.2.O4J.DGA/-/",
+          "750.5.29.1.0.400.170.1.1ER/-/",
+          "1FA.8.7.2.0/-"
+        ],
+        "bowl": [
+          "1ER.43.136.11.4",
+          "DGA.64.102.3.2",
+          "QVM.8.18.0.0",
+          "733.18.66.7.2",
+          "O4J.34.78.4.2"
+        ],
+        "extras": "1.2.7.8.0",
+        "names": {
+          "1DQ": "Matthew Breetzke",
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "2": "Ganapathi Vignesh",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "750": "Gideon Peters",
+          "8IL": "Daniel Smith",
+          "A7Q": "Muhammad Manack",
+          "BN": "Beuran Hendricks",
+          "CMI": "Modiri Litheko",
+          "CRD": "JP King",
+          "DGA": "Raeeq Daniels",
+          "H3H": "Jody Terence Lawrence",
+          "O4I": "Bongi Mfunelwa",
+          "O4J": "Waco Bassick",
+          "QVM": "Ihsan Khan",
+          "QXJ": "Daniel Ristow"
+        },
+        "partnerships": []
+      },
       "fow": [
         15,
         104,
@@ -42,6 +135,53 @@
     },
     {
       "balls": 464,
+      "card": {
+        "bat": [
+          "73Y.49.121.5.0.244.143.1.750/-/",
+          "5HA.62.105.7.2.195.125.1.QXJ/-/",
+          "76A.8.15.2.0.222.137.1.QXJ/-/",
+          "8IL.48.107.5.0.448.280.2.CRD.BN/-/",
+          "O4I.3.27.0.0.286.154.5.5HV/-/",
+          "75N.14.20.3.0.324.176.2.BN.5XV/-/",
+          "733.63.51.9.1.433.277.2.CRD.CMI/-/",
+          "DGA.10.23.1.0.464.288.2.BN.5XV/-/",
+          "O4J.0.3.0.0.456.283.2.BN.1F8/-/",
+          "1ER.0.3.0.0.462.288.5.CRD/-/",
+          "QVM.0.0.0.0/-"
+        ],
+        "bowl": [
+          "BN.50.122.6.3",
+          "750.74.108.0.1",
+          "QXJ.58.78.1.2",
+          "5HV.49.48.0.1",
+          "1F8.22.78.5.0",
+          "CRD.23.30.0.3"
+        ],
+        "extras": "2.10.8.11.0",
+        "names": {
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "2": "Ganapathi Vignesh",
+          "5HA": "Edward Moore",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "750": "Gideon Peters",
+          "75N": "Joshua van Heerden",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "BN": "Beuran Hendricks",
+          "CMI": "Modiri Litheko",
+          "CRD": "JP King",
+          "DGA": "Raeeq Daniels",
+          "O4I": "Bongi Mfunelwa",
+          "O4J": "Waco Bassick",
+          "QVM": "Ihsan Khan",
+          "QXJ": "Daniel Ristow"
+        },
+        "partnerships": []
+      },
       "fow": [
         176,
         195,
@@ -60,6 +200,48 @@
     },
     {
       "balls": 129,
+      "card": {
+        "bat": [
+          "CMI.0.3.0.0.3.0.5.733/-/",
+          "A7Q.4.5.1.0.19.19.2.1ER.8IL/-/",
+          "5HV.17.18.3.0.36.26.5.1ER/-/",
+          "1DQ.27.29.3.0.80.58.2.O4J.DGA/-/",
+          "CRD.0.1.0.0.39.27.5.733/-/",
+          "1F8.0.4.0.0.45.28.2.1ER.O4I/-/",
+          "5XV.0.3.0.0.48.28.5.1ER/-/",
+          "QXJ.10.26.1.0.109.68.1.733/-/",
+          "BN.10.32.1.0.129.72.2.O4J.8IL/-/",
+          "750.0.8.0.0.120.71.2.O4J.8IL/-/",
+          "1FA.0.4.0.0/-"
+        ],
+        "bowl": [
+          "733.28.66.1.3",
+          "1ER.32.36.0.4",
+          "O4J.12.27.1.3"
+        ],
+        "extras": "0.0.0.4.0",
+        "names": {
+          "1DQ": "Matthew Breetzke",
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "2": "Ganapathi Vignesh",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "733": "Kyle Simmonds",
+          "750": "Gideon Peters",
+          "8IL": "Daniel Smith",
+          "A7Q": "Muhammad Manack",
+          "BN": "Beuran Hendricks",
+          "CMI": "Modiri Litheko",
+          "CRD": "JP King",
+          "DGA": "Raeeq Daniels",
+          "O4I": "Bongi Mfunelwa",
+          "O4J": "Waco Bassick",
+          "QXJ": "Daniel Ristow"
+        },
+        "partnerships": []
+      },
       "fow": [
         3,
         19,

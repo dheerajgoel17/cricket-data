@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "5IK.37.59.4.0.105.79.2.8U6.8U4/-/",
+          "5IA.61.72.1.4.174.142.5.EJ/-/",
+          "GUF.27.26.2.1.150.127.2.EJ.FSP/-/",
+          "64T.34.47.4.0.250.189.2.BG.FSP/-/",
+          "4P7.1.6.0.0.182.144.2.EJ.FSP/-/",
+          "7PH.12.15.2.0.206.160.5.63B/-/",
+          "8DS.2.3.0.0.211.163.11/-/",
+          "CZZ.8.23.0.0.253.190.1.5PK/-/",
+          "60B.6.6.0.1.262.198.2.BG.EJ/-/",
+          "60D.12.13.1.0.279.209.2.EJ.4O1/-/",
+          "A1H.0.9.0.0/-",
+          "QXH/-"
+        ],
+        "bowl": [
+          "BG.37.60.1.2",
+          "4O1.32.36.0.0",
+          "EJ.49.51.0.4",
+          "5PK.27.48.0.1",
+          "8U6.36.42.0.1",
+          "63B.23.42.0.1"
+        ],
+        "extras": "0.5.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4O1": "Tushar Deshpande",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5PK": "Shams Mulani",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "63B": "Tanush Kotian",
+          "64T": "Vivrant Sharma",
+          "7PH": "Kanhaiya Wadhawan",
+          "8DS": "Sahil Lotra",
+          "8U4": "Suved Parkar",
+          "8U6": "Musheer Ahmed Khan",
+          "A1H": "Sunil Kumar",
+          "BG": "Shardul Thakur",
+          "CZZ": "Vanshaj Sharma",
+          "EJ": "Shivam Dube",
+          "FSP": "Akash Anand",
+          "GUF": "Yawer Hassan Khan",
+          "QXH": "Vishal Kumar"
+        },
+        "partnerships": [
+          "5IK.37.59.5IA.41.46.79.105",
+          "5IA.16.19.GUF.27.26.48.45",
+          "5IA.4.7.64T.11.17.15.24",
+          "64T.1.2.4P7.1.6.2.8",
+          "64T.4.9.7PH.12.15.16.24",
+          "64T.18.19.CZZ.8.22.29.41",
+          "CZZ.0.1.60B.0.2.1.3",
+          "60B.6.4.60D.2.5.8.9",
+          "60D.10.8.A1H.0.9.11.17"
+        ]
+      },
       "fow": [
         105,
         150,
@@ -24,6 +83,56 @@
     },
     {
       "balls": 170,
+      "card": {
+        "bat": [
+          "15K.13.14.3.0.20.17.2.A1H.7PH/-/",
+          "7JC.112.73.10.6/-",
+          "FSP.24.28.5.0.62.79.2.60D.5IK/-/",
+          "8U6.23.22.2.0.108.135.2.60B.7PH/-/",
+          "8U4.28.33.3.0/-",
+          "EJ/-",
+          "B2/-",
+          "BG/-",
+          "63B/-",
+          "5PK/-",
+          "4O1/-"
+        ],
+        "bowl": [
+          "60B.35.42.0.1",
+          "A1H.31.30.0.1",
+          "60D.55.36.0.1",
+          "CZZ.51.36.0.0",
+          "QXH.34.26.0.0"
+        ],
+        "extras": "0.5.6.0.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "2": "Ganapathi Vignesh",
+          "4O1": "Tushar Deshpande",
+          "5IK": "Qamran Iqbal",
+          "5PK": "Shams Mulani",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "63B": "Tanush Kotian",
+          "7JC": "Angkrish Raghuvanshi",
+          "7PH": "Kanhaiya Wadhawan",
+          "8U4": "Suved Parkar",
+          "8U6": "Musheer Ahmed Khan",
+          "A1H": "Sunil Kumar",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "CZZ": "Vanshaj Sharma",
+          "EJ": "Shivam Dube",
+          "FSP": "Akash Anand",
+          "QXH": "Vishal Kumar"
+        },
+        "partnerships": [
+          "15K.13.14.7JC.3.6.17.20",
+          "7JC.31.14.FSP.24.28.62.42",
+          "7JC.30.24.8U6.23.22.56.46",
+          "7JC.48.29.8U4.28.33.76.62"
+        ]
+      },
       "fow": [
         20,
         62,

@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PU.28.30.4.0.58.34.1.8UT/38.06-79.53/",
+          "B4W.5.23.0.0.40.20.2.101.8TV/21.83-63.90/",
+          "PD.4.17.0.0.93.54.2.S5.101/43.17-69.17/",
+          "B4U.0.4.0.0.63.36.3.1H4/-/",
+          "QM.97.109.7.0.237.241.3.S5/20.57-59.63/",
+          "VL.110.91.4.2.273.268.2.S5.8TV/18.55-84.45/",
+          "PP.15.12.0.0.281.270.4.RQ/29.48-79.18/",
+          "6X4.7.7.0.0/17.44-75.20",
+          "SC.19.7.0.0/10.21-53.85",
+          "1GO/15.59-66.63",
+          "B4R/7.60-33.93"
+        ],
+        "bowl": [
+          "101.61.48.1.1",
+          "8UT.62.60.0.1",
+          "S5.35.57.0.3",
+          "1H4.62.48.1.1",
+          "8TV.30.30.0.0",
+          "R8.43.57.0.0"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "101": "Fatima Sana",
+          "1GO": "Aaliyah Alleyne",
+          "1H4": "Syeda Aroob Shah",
+          "2": "Ganapathi Vignesh",
+          "6X4": "Jannillea Glasgow",
+          "8TV": "Tuba Hassan",
+          "8UT": "Umm-e-Hani",
+          "B4R": "Ashmini Munisar",
+          "B4U": "Naijanni Cumberbatch",
+          "B4W": "Realeanna Grimmond",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "QM": "Shemaine Campbelle",
+          "R8": "Ayesha Zafar",
+          "RQ": "Sidra Amin",
+          "S5": "Nashra Sandhu",
+          "SC": "Afy Fletcher",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "PU.14.17.B4W.5.23.20.40",
+          "PU.14.13.PD.0.5.14.18",
+          "PD.1.1.B4U.0.4.2.5",
+          "PD.3.11.QM.15.19.18.30",
+          "QM.45.52.VL.64.57.116.109"
+        ]
+      },
       "fow": [
         40,
         58,
@@ -30,6 +82,67 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "8TX.13.18.2.0.31.31.2.B4R.PP/31.80-71.88/",
+          "8TW.49.57.3.0.135.115.5.PP/42.20-98.14/",
+          "RQ.26.37.3.0.96.77.5.SC/34.81-66.17/",
+          "R8.28.28.5.0.147.120.1.PU/21.08-66.05/",
+          "SN.7.20.0.0.170.133.2.PU.6X4/25.05-62.89/",
+          "6KQ.59.61.3.0.282.233.2.PD.6PE/34.09-79.79/",
+          "101.7.7.1.0.179.142.2.SC.1GO/20.71-83.66/",
+          "8TV.16.23.0.1.225.182.2.SC.6X4/16.33-84.48/",
+          "1H4.3.8.0.0.239.191.4.SC/15.00-77.92/",
+          "8UT.32.31.1.1/3.46-43.27",
+          "S5.8.10.0.0/4.74-30.05"
+        ],
+        "bowl": [
+          "6X4.18.18.0.0",
+          "B4R.37.60.1.1",
+          "PU.43.60.0.2",
+          "SC.51.60.0.3",
+          "PP.22.24.0.1",
+          "1GO.16.12.0.0",
+          "PD.47.48.0.1",
+          "B4U.22.18.0.0"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "101": "Fatima Sana",
+          "1GO": "Aaliyah Alleyne",
+          "1H4": "Syeda Aroob Shah",
+          "2": "Ganapathi Vignesh",
+          "6KQ": "Najiha Alvi",
+          "6PE": "Mandy Mangru",
+          "6X4": "Jannillea Glasgow",
+          "8TV": "Tuba Hassan",
+          "8TW": "Gull Feroza",
+          "8TX": "Sadaf Shamas",
+          "8UT": "Umm-e-Hani",
+          "B4R": "Ashmini Munisar",
+          "B4U": "Naijanni Cumberbatch",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "R8": "Ayesha Zafar",
+          "RQ": "Sidra Amin",
+          "S5": "Nashra Sandhu",
+          "SC": "Afy Fletcher",
+          "SN": "Muneeba Ali"
+        },
+        "partnerships": [
+          "8TX.13.18.8TW.15.13.31.31",
+          "8TW.20.28.RQ.26.37.46.65",
+          "8TW.14.16.R8.24.23.38.39",
+          "R8.4.5.SN.1.7.5.12",
+          "SN.6.13.6KQ.7.10.13.23",
+          "6KQ.2.2.101.7.7.9.9",
+          "6KQ.20.23.8TV.15.23.40.46",
+          "6KQ.6.6.1H4.3.8.9.14",
+          "6KQ.24.20.8UT.20.25.42.45",
+          "8UT.12.6.S5.8.10.23.16"
+        ]
+      },
       "fow": [
         31,
         96,

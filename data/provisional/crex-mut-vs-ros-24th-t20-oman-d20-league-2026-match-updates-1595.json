@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XH.113.56.16.3/-",
+          "MJY.52.36.4.3.59.93.2.Q1O.LB5/-/",
+          "F0S.20.22.2.0.90.133.1.7UJ/-/",
+          "7U3.5.6.0.0.115.183.2.F0O.LB5/-/",
+          "8JO.1.1.0.0/-",
+          "DG3/-",
+          "7UE/-",
+          "7V0/-",
+          "XQ/-",
+          "F17/-",
+          "7UK/-"
+        ],
+        "bowl": [
+          "OBV.39.24.0.0",
+          "7U5.19.12.0.0",
+          "7UJ.36.24.0.1",
+          "F0O.42.18.0.1",
+          "Q1O.27.24.0.1",
+          "8YI.9.6.0.0",
+          "7TP.22.12.0.0"
+        ],
+        "extras": "1.2.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7TP": "Karan Sonavale",
+          "7U3": "Hashir Dafedar",
+          "7U5": "Mujibur Imran Ali",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UJ": "Hassnain Ali Shah",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "8JO": "Usama Aqeel Ahmed",
+          "8YI": "Nagullulri Madhav",
+          "DG3": "KT Afreidh",
+          "F0O": "Sagar Parmar",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "LB5": "Junaid Ahmad",
+          "MJY": "Aryadevsinh Vaghela",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XH": "Jatinder Singh",
+          "XQ": "Sandeep Goud"
+        },
+        "partnerships": [
+          "XH.38.23.MJY.52.36.93.59",
+          "XH.19.10.F0S.20.22.40.32",
+          "XH.43.19.7U3.5.6.50.25",
+          "XH.13.4.8JO.1.1.14.5"
+        ]
+      },
       "fow": [
         59,
         133,
@@ -17,6 +70,65 @@
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "F0I.21.16.2.1.25.30.2.F0S.7U3/-/",
+          "A33.0.2.0.0.6.1.5.DG3/-/",
+          "7TP.15.16.2.0.44.60.5.7UK/-/",
+          "Q1O.12.7.0.1.34.47.1.7UK/-/",
+          "7QO.20.15.1.1.68.87.2.7UK.F17/-/",
+          "7U5.20.22.1.0.81.96.5.F0S/-/",
+          "8YI.20.11.2.1.95.114.2.F17.DG3/-/",
+          "7UJ.0.1.0.0.82.97.2.F0S.XH/-/",
+          "LB5.0.5.0.0.88.98.2.7V0.XQ/-/",
+          "OBV.24.20.2.2.115.137.1.DG3/-/",
+          "F0O.0.1.0.0/-"
+        ],
+        "bowl": [
+          "DG3.24.19.0.2",
+          "7UE.27.18.0.0",
+          "F0S.32.24.0.3",
+          "7UK.23.24.0.3",
+          "7V0.15.24.0.1",
+          "F17.14.6.0.1"
+        ],
+        "extras": "2.0.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7U3": "Hashir Dafedar",
+          "7U5": "Mujibur Imran Ali",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UJ": "Hassnain Ali Shah",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "8YI": "Nagullulri Madhav",
+          "A33": "Hasnain Ul Wahab",
+          "DG3": "KT Afreidh",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "LB5": "Junaid Ahmad",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XH": "Jatinder Singh",
+          "XQ": "Sandeep Goud"
+        },
+        "partnerships": [
+          "F0I.1.4.A33.0.2.1.6",
+          "F0I.20.12.7TP.6.8.29.20",
+          "7TP.5.2.Q1O.12.7.17.9",
+          "7TP.4.6.7QO.8.4.13.10",
+          "7QO.12.11.7U5.15.13.27.24",
+          "7U5.5.9.8YI.4.4.9.13",
+          "8YI.0.0.7UJ.0.1.1.1",
+          "8YI.4.8.LB5.0.5.1.13",
+          "8YI.16.3.OBV.1.1.16.4",
+          "OBV.23.19.F0O.0.1.23.20"
+        ]
+      },
       "fow": [
         6,
         25,

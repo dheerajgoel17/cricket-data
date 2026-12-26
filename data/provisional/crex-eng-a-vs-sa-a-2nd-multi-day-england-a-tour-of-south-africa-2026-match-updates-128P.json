@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 676,
+      "card": {
+        "bat": [
+          "46M.22.58.2.0.127.85.4.5HW/-/",
+          "6TQ.130.151.19.1.286.197.2.128.1EP/-/",
+          "19M.138.186.20.0.552.380.1.14U/-/",
+          "KC4.17.41.1.0.361.248.5.73R/-/",
+          "6JL.49.61.6.1.467.337.5.128/-/",
+          "JVN.14.39.3.0.526.373.2.14U.128/-/",
+          "OW.40.86.7.0.667.443.2.14U.1G7/-/",
+          "1A4.4.4.1.0.568.401.2.73R.1G7/-/",
+          "1IO.3.11.0.0.590.409.5.1EP/-/",
+          "6CJ.16.32.1.1/-",
+          "IJ.3.8.0.0.676.446.2.DCQ.128/-/"
+        ],
+        "bowl": [
+          "73R.77.114.1.2",
+          "14U.75.102.2.3",
+          "1EP.89.102.1.1",
+          "DCQ.57.100.2.1",
+          "128.95.198.7.2",
+          "5ZT.44.60.0.0"
+        ],
+        "extras": "4.5.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "128": "Senuran Muthusamy",
+          "14U": "Tiaan Van Vuuren",
+          "19M": "Jack Haynes",
+          "1A4": "George Hill",
+          "1EP": "Dayyaan Galiem",
+          "1G7": "Kyle Verreynne",
+          "1IO": "Matthew Fisher",
+          "46M": "Ricardo Vasconcelos",
+          "5HW": "Lesego Senokwane",
+          "5ZT": "Tristan Stubbs",
+          "6CJ": "Matthew Potts",
+          "6JL": "James Coles",
+          "6TQ": "James Rew",
+          "73R": "Codi Ethan Yusuf",
+          "DCQ": "Nqobani Mokoena",
+          "IJ": "Jack Leach",
+          "JVN": "Thomas Rew",
+          "KC4": "Ben Mayes",
+          "OW": "Olly Stone"
+        },
+        "partnerships": [
+          "46M.22.58.6TQ.63.69.85.127",
+          "6TQ.67.82.19M.43.78.112.160",
+          "19M.33.34.KC4.17.41.51.75",
+          "19M.36.45.6JL.49.61.89.106",
+          "19M.21.20.JVN.14.39.36.59",
+          "19M.5.9.OW.1.17.7.26",
+          "OW.17.12.1A4.4.4.21.16",
+          "OW.5.11.1IO.3.11.8.22",
+          "OW.17.46.6CJ.16.31.34.77",
+          "6CJ.0.1.IJ.3.8.3.9"
+        ]
+      },
       "fow": [
         127,
         286,
@@ -24,6 +82,64 @@
     },
     {
       "balls": 584,
+      "card": {
+        "bat": [
+          "8II.41.69.5.1.128.77.2.6CJ.46M/-/",
+          "5HW.0.3.0.0.10.6.2.OW.KC4/-/",
+          "1G6.62.119.10.0.262.142.2.1IO.KC4/-/",
+          "YO.42.81.6.0.278.154.2.6JL.1IO/-/",
+          "1G7.23.30.3.0.331.192.2.6CJ.46M/-/",
+          "5ZT.56.134.8.0.562.307.2.OW.IJ/-/",
+          "128.25.38.5.0.410.236.2.6CJ.KC4/-/",
+          "1EP.4.5.1.0.421.240.1.6CJ/-/",
+          "14U.13.39.0.0.495.263.2.1A4.KC4/-/",
+          "73R.32.53.5.1/-",
+          "DCQ.7.13.1.0.584.319.5.OW/-/"
+        ],
+        "bowl": [
+          "1IO.68.90.1.1",
+          "OW.56.128.6.3",
+          "1A4.42.78.3.1",
+          "6CJ.53.144.6.4",
+          "IJ.60.114.5.0",
+          "6JL.28.30.0.1"
+        ],
+        "extras": "4.8.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "128": "Senuran Muthusamy",
+          "14U": "Tiaan Van Vuuren",
+          "1A4": "George Hill",
+          "1EP": "Dayyaan Galiem",
+          "1G6": "David Bedingham",
+          "1G7": "Kyle Verreynne",
+          "1IO": "Matthew Fisher",
+          "46M": "Ricardo Vasconcelos",
+          "5HW": "Lesego Senokwane",
+          "5ZT": "Tristan Stubbs",
+          "6CJ": "Matthew Potts",
+          "6JL": "James Coles",
+          "73R": "Codi Ethan Yusuf",
+          "8II": "Jordan Hermann",
+          "DCQ": "Nqobani Mokoena",
+          "IJ": "Jack Leach",
+          "KC4": "Ben Mayes",
+          "OW": "Olly Stone",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "8II.6.7.5HW.0.3.6.10",
+          "8II.35.62.1G6.34.56.71.118",
+          "1G6.28.63.YO.33.71.65.134",
+          "YO.9.10.1G7.2.6.12.16",
+          "1G7.21.24.5ZT.15.29.38.53",
+          "5ZT.16.41.128.25.38.44.79",
+          "5ZT.0.6.1EP.4.5.4.11",
+          "5ZT.9.35.14U.13.39.23.74",
+          "5ZT.16.23.73R.27.44.44.67",
+          "73R.5.9.DCQ.7.13.12.22"
+        ]
+      },
       "fow": [
         10,
         128,
@@ -42,6 +158,60 @@
     },
     {
       "balls": 270,
+      "card": {
+        "bat": [
+          "46M.50.87.7.0.190.116.5.14U/-/",
+          "6TQ.14.22.1.0.44.24.1.14U/-/",
+          "19M.1.5.0.0.49.25.2.DCQ.1G7/-/",
+          "KC4.22.46.3.0.137.80.2.DCQ.8II/-/",
+          "6JL.9.7.2.0.148.92.2.DCQ.5HW/-/",
+          "JVN.55.65.3.3/-",
+          "1A4.1.10.0.0.212.122.2.14U.128/-/",
+          "1IO.21.29.3.0/-",
+          "IJ/-",
+          "OW/-",
+          "6CJ/-"
+        ],
+        "bowl": [
+          "73R.30.48.2.0",
+          "14U.43.72.0.3",
+          "DCQ.49.78.2.3",
+          "1EP.31.42.1.0",
+          "128.24.30.1.0"
+        ],
+        "extras": "7.5.3.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "128": "Senuran Muthusamy",
+          "14U": "Tiaan Van Vuuren",
+          "19M": "Jack Haynes",
+          "1A4": "George Hill",
+          "1EP": "Dayyaan Galiem",
+          "1G7": "Kyle Verreynne",
+          "1IO": "Matthew Fisher",
+          "46M": "Ricardo Vasconcelos",
+          "5HW": "Lesego Senokwane",
+          "6CJ": "Matthew Potts",
+          "6JL": "James Coles",
+          "6TQ": "James Rew",
+          "73R": "Codi Ethan Yusuf",
+          "8II": "Jordan Hermann",
+          "DCQ": "Nqobani Mokoena",
+          "IJ": "Jack Leach",
+          "JVN": "Thomas Rew",
+          "KC4": "Ben Mayes",
+          "OW": "Olly Stone"
+        },
+        "partnerships": [
+          "46M.9.22.6TQ.14.22.24.44",
+          "46M.0.0.19M.1.5.1.5",
+          "46M.29.42.KC4.22.46.55.88",
+          "46M.1.4.6JL.9.7.12.11",
+          "46M.11.19.JVN.13.23.24.42",
+          "JVN.3.12.1A4.1.10.6.22",
+          "JVN.39.30.1IO.21.29.67.59"
+        ]
+      },
       "fow": [
         44,
         49,
@@ -56,6 +226,54 @@
     },
     {
       "balls": 402,
+      "card": {
+        "bat": [
+          "8II.104.193.15.2/-",
+          "5HW.26.77.3.0.167.60.1.IJ/-/",
+          "1G6.23.132.1.0/-",
+          "YO/-",
+          "1G7/-",
+          "5ZT/-",
+          "128/-",
+          "1EP/-",
+          "14U/-",
+          "73R/-",
+          "DCQ/-"
+        ],
+        "bowl": [
+          "OW.32.60.2.0",
+          "6CJ.24.72.3.0",
+          "1IO.14.42.2.0",
+          "IJ.41.120.5.1",
+          "1A4.17.42.0.0",
+          "6JL.25.66.4.0"
+        ],
+        "extras": "2.2.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "128": "Senuran Muthusamy",
+          "14U": "Tiaan Van Vuuren",
+          "1A4": "George Hill",
+          "1EP": "Dayyaan Galiem",
+          "1G6": "David Bedingham",
+          "1G7": "Kyle Verreynne",
+          "1IO": "Matthew Fisher",
+          "5HW": "Lesego Senokwane",
+          "5ZT": "Tristan Stubbs",
+          "6CJ": "Matthew Potts",
+          "6JL": "James Coles",
+          "73R": "Codi Ethan Yusuf",
+          "8II": "Jordan Hermann",
+          "DCQ": "Nqobani Mokoena",
+          "IJ": "Jack Leach",
+          "OW": "Olly Stone",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "8II.31.90.5HW.26.77.60.167",
+          "8II.73.103.1G6.23.132.97.235"
+        ]
+      },
       "fow": [
         60
       ],

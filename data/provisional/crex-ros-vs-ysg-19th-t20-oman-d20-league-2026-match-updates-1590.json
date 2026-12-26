@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7TZ.34.26.3.2.49.64.2.F0O.PZS/-/",
+          "D1B.23.19.4.0.36.54.2.Q1O.7QO/-/",
+          "Q1A.1.2.0.0.45.62.2.Q1O.PZS/-/",
+          "A2X.34.32.3.0/-",
+          "LB8.2.4.0.0.56.69.2.XR.PZS/-/",
+          "A2D.9.14.0.0.80.89.8.7TP.7QO/-/",
+          "QXG.17.21.0.0.114.126.2.OBV.PZS/-/",
+          "C2N.2.2.0.0/-",
+          "GW3/-",
+          "CJK/-",
+          "QXF/-"
+        ],
+        "bowl": [
+          "OBV.25.24.0.1",
+          "XR.31.24.0.1",
+          "F0O.23.24.0.1",
+          "Q1O.25.24.0.2",
+          "PZS.13.12.0.0",
+          "7TP.4.6.0.1",
+          "7U5.4.6.0.0"
+        ],
+        "extras": "0.7.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7TZ": "Zohaib Amanat",
+          "7U5": "Mujibur Imran Ali",
+          "A2D": "Faisal Shah",
+          "A2X": "Saishiv Narayan",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "D1B": "Ameer Zeeshan",
+          "F0O": "Sagar Parmar",
+          "GW3": "Farman Ullah",
+          "LB8": "Usman Afridi",
+          "OBV": "Nadeem Muhammad",
+          "PZS": "Arjun Meena",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "Q1O": "Sabin Raj",
+          "QXF": "Adharsh Thankachan",
+          "QXG": "Samrudh Sowmya Shankar",
+          "XR": "Jay Odedra"
+        },
+        "partnerships": [
+          "7TZ.26.17.D1B.23.19.54.36",
+          "7TZ.7.7.Q1A.1.2.8.9",
+          "7TZ.1.2.A2X.1.2.2.4",
+          "A2X.2.3.LB8.2.4.5.7",
+          "A2X.11.10.A2D.9.14.20.24",
+          "A2X.18.13.QXG.17.21.37.34",
+          "A2X.2.4.C2N.2.2.6.6"
+        ]
+      },
       "fow": [
         36,
         45,
@@ -28,6 +84,63 @@
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "F0I.14.10.0.2.12.20.2.GW3.C2N/-/",
+          "A33.47.46.4.2.82.111.2.Q1A.C2N/-/",
+          "7U5.0.4.0.0.22.23.2.GW3.LB8/-/",
+          "Q1O.27.9.3.2.43.53.8.LB8.C2N/-/",
+          "LB5.17.24.1.0.102.125.2.A2D.D1B/-/",
+          "7TP.10.11.1.0/-",
+          "PZS.0.1.0.0.104.126.2.GW3.C2N/-/",
+          "OBV.6.5.0.1/-",
+          "XR/-",
+          "7QO/-",
+          "F0O/-"
+        ],
+        "bowl": [
+          "A2D.21.24.0.1",
+          "GW3.26.18.0.3",
+          "CJK.30.12.0.0",
+          "LB8.14.18.0.1",
+          "QXF.10.12.0.0",
+          "A2X.15.12.0.0",
+          "Q1A.17.12.0.1"
+        ],
+        "extras": "0.0.10.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7U5": "Mujibur Imran Ali",
+          "A2D": "Faisal Shah",
+          "A2X": "Saishiv Narayan",
+          "A33": "Hasnain Ul Wahab",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "D1B": "Ameer Zeeshan",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "GW3": "Farman Ullah",
+          "LB5": "Junaid Ahmad",
+          "LB8": "Usman Afridi",
+          "OBV": "Nadeem Muhammad",
+          "PZS": "Arjun Meena",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "Q1O": "Sabin Raj",
+          "QXF": "Adharsh Thankachan",
+          "XR": "Jay Odedra"
+        },
+        "partnerships": [
+          "F0I.14.10.A33.5.2.20.12",
+          "A33.2.6.7U5.0.4.3.10",
+          "A33.3.12.Q1O.27.9.30.21",
+          "A33.37.26.LB5.12.14.58.40",
+          "LB5.5.10.7TP.9.10.14.20",
+          "7TP.1.1.PZS.0.1.1.2",
+          "7TP.0.0.OBV.6.5.7.5"
+        ]
+      },
       "fow": [
         12,
         22,

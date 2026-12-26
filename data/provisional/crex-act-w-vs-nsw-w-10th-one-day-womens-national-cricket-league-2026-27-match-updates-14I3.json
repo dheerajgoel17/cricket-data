@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "3EH.130.136.11.0.276.273.2.B89.9QM/56.50-94.17/",
+          "386.106.101.14.0.207.201.2.B89.GK7/24.00-94.12/",
+          "6F5.7.11.0.0.223.212.2.B8A.B89/55.00-57.89/",
+          "144.10.8.2.0.238.230.2.B8A.9QM/-/",
+          "786.36.34.3.0.297.300.2.B89.B8A/24.50-59.04/",
+          "FGF.3.7.0.0/-",
+          "36H.9.3.2.0/15.00-150.00",
+          "Y4/7.50-60.00",
+          "FGE/33.00-80.49",
+          "B8B/-",
+          "36L/3.00-60.00"
+        ],
+        "bowl": [
+          "B89.67.60.0.3",
+          "W8.44.60.0.0",
+          "GK7.24.18.0.0",
+          "DBU.45.48.0.0",
+          "NNN.38.42.0.0",
+          "384.18.12.0.0",
+          "B8A.71.60.1.2"
+        ],
+        "extras": "1.1.6.0.0",
+        "names": {
+          "144": "Erin Burns",
+          "2": "Ganapathi Vignesh",
+          "36H": "Sarah Coyte",
+          "36L": "Samantha Bates",
+          "384": "Carly Leeson",
+          "386": "Katie Mack",
+          "3EH": "Tahlia Wilson",
+          "6F5": "Georgia Adams",
+          "786": "Claire Moore",
+          "9QM": "Annie Wikman",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "B8B": "Frankie Nicklin",
+          "DBU": "Grace Dignam",
+          "FGE": "Caoimhe Bray",
+          "FGF": "Eva Ragg",
+          "GK7": "Amy Hunter",
+          "NNN": "Stella Wilde",
+          "W8": "Anesu Mushangwe",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "386.106.101.3EH.90.106.201.207",
+          "3EH.2.5.6F5.7.11.12.16",
+          "3EH.4.3.6F5.1.2.3.5",
+          "3EH.5.5.144.10.8.14.13",
+          "3EH.30.18.786.13.20.43.38",
+          "786.23.14.FGF.3.7.27.21",
+          "FGF.0.0.36H.9.3.9.3"
+        ]
+      },
       "fow": [
         207,
         223,
@@ -26,6 +82,57 @@
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "4WS.26.33.5.0.55.41.1.36L/-/",
+          "384.13.21.2.0.53.41.2.B8B.Y4/-/",
+          "AF5.45.59.5.0.191.176.3.36L.36L/-/",
+          "9QM.47.38.8.0.130.121.2.6F5.FGE/-/",
+          "CQ6.16.16.3.0.159.147.2.B8B.6F5/-/",
+          "B8A.31.30.2.1.208.187.1.36H/-/",
+          "DBU.4.13.0.0.211.189.1.144/-/",
+          "B89.10.21.0.0.257.216.4/-/",
+          "NNN.2.6.0.0.223.196.5.FGE/-/",
+          "W8.16.23.0.0/-",
+          "GK7.1.2.0.0.262.220.4.36H/-/"
+        ],
+        "bowl": [
+          "Y4.31.30.0.0",
+          "FGE.27.24.0.1",
+          "B8B.39.54.0.2",
+          "36L.41.58.0.2",
+          "36H.34.48.0.1",
+          "144.27.24.0.1",
+          "6F5.19.24.0.1"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "144": "Erin Burns",
+          "2": "Ganapathi Vignesh",
+          "36H": "Sarah Coyte",
+          "36L": "Samantha Bates",
+          "384": "Carly Leeson",
+          "4WS": "Olivia Porter",
+          "6F5": "Georgia Adams",
+          "9QM": "Annie Wikman",
+          "AF5": "Paris Bowdler",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "B8B": "Frankie Nicklin",
+          "CQ6": "Grace Lyons",
+          "DBU": "Grace Dignam",
+          "FGE": "Caoimhe Bray",
+          "GK7": "Amy Hunter",
+          "NNN": "Stella Wilde",
+          "W8": "Anesu Mushangwe",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "4WS.26.32.384.13.21.41.53",
+          "4WS.0.1.AF5.0.1.0.2",
+          "AF5.9.12.9QM.10.9.19.21"
+        ]
+      },
       "fow": [
         53,
         55,

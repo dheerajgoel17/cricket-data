@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MJU.0.1.0.0.1.0.2.7UL.XN/-/",
+          "F0G.30.24.4.1.50.62.4.7TV.XV/-/",
+          "GTU.17.17.2.1.33.42.2.MK0.LCP/-/",
+          "ON6.33.25.3.1.86.102.2.XN.LB7/-/",
+          "8JQ.28.32.1.1.113.141.2.MK0.7TV/-/",
+          "XM.50.22.1.6/-",
+          "B7B.0.1.0.0/-",
+          "7WO/-",
+          "7VL/-",
+          "GTT/-",
+          "CPG/-"
+        ],
+        "bowl": [
+          "7UL.53.24.0.1",
+          "XN.14.24.1.1",
+          "F3G.25.12.0.0",
+          "MK0.20.18.0.2",
+          "XV.28.24.0.0",
+          "A2V.15.12.0.0",
+          "7WQ.9.6.0.0"
+        ],
+        "extras": "0.0.4.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TV": "Vinayak Shukla",
+          "7UL": "Hemal Tandel",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "7WQ": "Ubaid Ullah",
+          "8JQ": "Abdul Rauf Atta Ullah",
+          "A2V": "Aryan Bisht",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "F0G": "Savindu Parera",
+          "F3G": "Syed Amir Shah",
+          "GTT": "Pasindu Madhawa",
+          "GTU": "Asif Khan",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MJU": "Sadeep K Hewadewage",
+          "MK0": "Hamd Ullah Khalil",
+          "ON6": "Shivansh Kapoor",
+          "XM": "Mehran Khan",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "MJU.0.1.F0G.0.0.0.1",
+          "F0G.24.15.GTU.17.17.42.32",
+          "F0G.6.9.ON6.12.9.20.18",
+          "ON6.21.16.8JQ.18.20.40.36",
+          "8JQ.10.13.XM.27.16.39.29",
+          "XM.23.6.B7B.0.1.23.7"
+        ]
+      },
       "fow": [
         1,
         33,
@@ -26,6 +83,63 @@
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "LCP.29.11.5.1.13.36.2.7VL.CPG/-/",
+          "XN.11.8.0.1.25.53.2.XM.F0G/-/",
+          "7UZ.13.6.3.0.24.53.2.B7B.CPG/-/",
+          "LB7.4.10.0.0.44.69.4.CPG/-/",
+          "XV.19.18.3.0.57.79.2.F0G.7VL/-/",
+          "7TV.33.26.2.1.97.128.2.7VL.CPG/-/",
+          "A2V.9.14.0.0.84.105.5.GTT/-/",
+          "F3G.19.9.1.2.105.140.2.7WO.GTT/-/",
+          "7WQ.10.10.0.1/-",
+          "7UL.15.7.1.1/-",
+          "MK0/-"
+        ],
+        "bowl": [
+          "7WO.43.18.0.1",
+          "CPG.28.11.0.0",
+          "7VL.21.24.0.2",
+          "B7B.26.24.0.1",
+          "XM.31.24.0.1",
+          "F0G.3.6.0.1",
+          "GTT.12.12.0.1"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TV": "Vinayak Shukla",
+          "7UL": "Hemal Tandel",
+          "7UZ": "Hammad Mirza",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "7WQ": "Ubaid Ullah",
+          "A2V": "Aryan Bisht",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "F0G": "Savindu Parera",
+          "F3G": "Syed Amir Shah",
+          "GTT": "Pasindu Madhawa",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MK0": "Hamd Ullah Khalil",
+          "XM": "Mehran Khan",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.29.11.XN.7.2.36.13",
+          "XN.4.5.7UZ.13.6.17.11",
+          "XN.0.1.LB7.0.0.0.1",
+          "LB7.4.10.XV.12.9.16.19",
+          "XV.7.9.7TV.3.4.10.13",
+          "7TV.17.13.A2V.9.14.26.27",
+          "7TV.13.9.F3G.8.4.23.13",
+          "F3G.11.5.7WQ.1.3.12.8",
+          "7WQ.9.7.7UL.15.7.25.14"
+        ]
+      },
       "fow": [
         13,
         24,

@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9MV.9.7.2.0.14.23.2.CZJ.2Z5/-/",
+          "DFM.1.3.0.0.8.7.2.G2S.7MZ/-/",
+          "9PE.74.38.12.2.80.134.2.CZF.FP4/-/",
+          "CT1.36.28.6.0.66.107.2.ZP.CZI/-/",
+          "13R.4.5.0.0.82.135.2.CZF.7MZ/-/",
+          "8FV.12.11.0.1.106.164.3.2Z5/-/",
+          "QLT.8.5.2.0.88.144.2.CZL.2Z5/-/",
+          "791.13.12.1.0.115.187.2.CZF.CZL/-/",
+          "IZ.19.8.3.1/-",
+          "CT0.10.3.0.1/-",
+          "FTY/-"
+        ],
+        "bowl": [
+          "CZJ.36.18.0.1",
+          "G2S.49.18.0.1",
+          "ZP.41.24.0.1",
+          "CZL.21.18.0.1",
+          "2Z5.27.24.0.1",
+          "CZF.23.18.0.3"
+        ],
+        "extras": "0.2.11.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "2": "Ganapathi Vignesh",
+          "2Z5": "Saad Khan",
+          "791": "Rehan Afridi",
+          "7MZ": "Rizwan Mehmood",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9PE": "Usman Khan JNR",
+          "CT0": "Shahid Aziz",
+          "CT1": "Kashif Noor",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZI": "Akbar Khan",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "DFM": "Mohammad Naeem",
+          "FP4": "Ubaidullah",
+          "FTY": "Afaq Afridi",
+          "G2S": "Shehryar Baloch",
+          "IZ": "Shaheen Afridi",
+          "QLT": "Fawad Arshad",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": [
+          "9MV.5.5.DFM.1.3.7.8",
+          "9MV.4.2.9PE.6.4.16.6",
+          "9PE.45.24.CT1.36.28.84.52",
+          "9PE.23.10.13R.4.4.27.14",
+          "13R.0.1.8FV.1.1.1.2",
+          "8FV.1.1.QLT.8.5.9.6",
+          "8FV.10.9.791.8.9.20.18",
+          "791.5.3.IZ.18.6.23.9",
+          "IZ.1.2.CT0.10.3.12.5"
+        ]
+      },
       "fow": [
         8,
         14,
@@ -22,6 +80,59 @@
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "1DN.5.6.1.0.9.9.2.FTY.791/-/",
+          "FP4.4.3.1.0.6.5.1.IZ/-/",
+          "2Z5.129.56.12.9/-",
+          "7EH.16.12.1.1.37.68.8.DFM.791/-/",
+          "7MZ.5.6.0.0.50.85.2.DFM.13R/-/",
+          "CZF.31.30.1.1.109.179.2.13R.9PE/-/",
+          "CZI.2.3.0.0/-",
+          "CZL/-",
+          "CZJ/-",
+          "G2S/-",
+          "ZP/-"
+        ],
+        "bowl": [
+          "IZ.50.24.0.1",
+          "FTY.33.18.0.1",
+          "CT0.42.20.0.0",
+          "13R.40.24.0.1",
+          "DFM.19.24.0.2",
+          "9PE.13.6.0.0"
+        ],
+        "extras": "3.1.5.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "1DN": "Sharjeel Khan",
+          "2": "Ganapathi Vignesh",
+          "2Z5": "Saad Khan",
+          "791": "Rehan Afridi",
+          "7EH": "Mohammad Suleman",
+          "7MZ": "Rizwan Mehmood",
+          "9PE": "Usman Khan JNR",
+          "CT0": "Shahid Aziz",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZI": "Akbar Khan",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "DFM": "Mohammad Naeem",
+          "FP4": "Ubaidullah",
+          "FTY": "Afaq Afridi",
+          "G2S": "Shehryar Baloch",
+          "IZ": "Shaheen Afridi",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": [
+          "1DN.1.3.FP4.4.3.5.6",
+          "1DN.4.3.2Z5.0.0.4.3",
+          "2Z5.40.16.7EH.16.12.59.28",
+          "2Z5.11.7.7MZ.5.6.17.13",
+          "2Z5.58.29.CZF.31.30.94.59",
+          "2Z5.20.4.CZI.2.3.22.7"
+        ]
+      },
       "fow": [
         6,
         9,
