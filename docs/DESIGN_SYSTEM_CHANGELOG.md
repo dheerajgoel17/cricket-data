@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-26 — web and app: tip card as a timeline
+
+- `TipCard` (`components/app/tip-card.tsx`, `mobile/src/ui/tip-card.tsx`): the Type / Stake / Odds / Result line (and the app's perforated tear) is replaced by result tiles for an open tip and a history timeline; web cards fill their grid row. Figures come from `tipPayoffs` / `tipSteps` (`engine/tip-label.js`). No new token; catalogue sample added.
+
 ## 2026-12-26 — web: ticker and search are named by what they show
 
 - `LineTape` entries and `SearchField` drop their rewording `aria-label`, so the accessible name starts with the visible text (WCAG 2.5.3). The ticker adds match and direction as screen-reader text. No visual change, no new variant.
