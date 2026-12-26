@@ -406,6 +406,8 @@ In a three-way market, a single price on another selection cannot close an entry
 
 **Test day totals** ("Total 1st Day Runs / 295 Runs Not", market `day_<n>_runs`) are graded from `data/days/`, so only once the match's ball-by-ball is stored. The line passed is settled; short of it, a day of fewer than 72 overs is void unless the match was won that day. Day sessions are not read from posts.
 
+**Loss removed.** A tipster's "Loss removed <opponent> <price>" reply (verified while the match was live) is shown on the original tip, and grades it as: the tip's side loses = push (0u); it wins = the profit less the hedge that covers the whole loss (lay: liability × (price − 1); back: stake ÷ (price − 1)). Two different prices on one tip stay unsettled.
+
 ## Scheduler Worker (the data workflows' clock)
 **Why.** GitHub's cron is best-effort. Measured on 2 Nov 2026 with `gh run list --event schedule`: the "every 30 minutes" scraper ran 1 to 6 hours apart, and the hourly value-bets and site workflows and the two-hourly ball-by-ball workflow were just as late or skipped. A Cloudflare Cron Trigger fires on the minute, so `scheduler/` (Worker `dispatch-scheduler`: `worker.js`, `slots.js`, `wrangler.jsonc`) starts those workflows itself.
 

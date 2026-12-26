@@ -101,6 +101,8 @@ export function tipType(t) {
 
 /** "exited at 1.37" / "greened up at 1.43": how an earlier pick was closed, shown with its result so the close is never hidden. */
 export function tipExitNote(t) {
+  const removed = Number(t?.loss_removed_odds);
+  if (Number.isFinite(removed) && removed >= 1.01) return `loss removed: ${t.loss_removed_team} at ${removed.toFixed(2)}`;
   const o = Number(t?.exit_odds);
   return Number.isFinite(o) && o >= 1.01 ? `${t.exit_how === "green" ? "greened up" : "exited"} at ${o.toFixed(2)}${t.exit_price_estimated ? " (estimated)" : ""}` : "";
 }

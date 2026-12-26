@@ -1449,7 +1449,8 @@ def loss_removal_live_proof(tip: dict, opponent: str, posted_at: str, body: dict
 
 
 def loss_removal_grade(tip: dict, grade: dict, replies: list[dict], matches: list[dict]) -> dict | None:
-    """Grade only the realized protected branch; the other branch has no documented P&L."""
+    """A loss removal leaves two outcomes: the entry's side losing is a push, and its side winning keeps the
+    profit less the hedge that covers the whole loss (opponent laid for a lay, backed for a back)."""
     if (tip.get("market"), tip.get("source"), tip.get("kind")) != ("match_winner", "telegram", "fancy"):
         return None
     if (tip.get("action"), tip.get("side"), tip.get("line")) not in (("lay", "under", 0.5), ("back", "over", 0.5)):
@@ -1483,10 +1484,29 @@ def loss_removal_grade(tip: dict, grade: dict, replies: list[dict], matches: lis
             quotes.add(parsed)
     if not quotes:
         return None
-    # A quote is not a stake receipt. Do not invent returns for the other outcome
-    # or for competing adjustments to the same position.
-    protected = grade["status"] == "lost" and len(quotes) == 1
-    return {**grade, "status": "push" if protected else "unsettled", "pnl_u": 0.0 if protected else None}
+    # Competing adjustments to one position have no single hedge to price.
+    pnl = None
+    if len(quotes) == 1:
+        if grade["status"] == "lost":
+            pnl = 0.0
+        else:
+            pnl = _loss_removed_win(tip, next(iter(quotes))[1])
+    status = "unsettled" if pnl is None else "push" if pnl == 0 else "won"
+    return {**grade, "status": status, "pnl_u": pnl}
+
+
+def _loss_removed_win(tip: dict, quote: float) -> float | None:
+    """Units kept when the hedge at `quote` was sized to take the loss to zero; None where that leaves no profit."""
+    try:
+        odds, lay = float(tip.get("odds")), tip.get("action") == "lay"
+        size = float((lay and tip.get("liability_u")) or tip.get("units") or 1)
+    except (TypeError, ValueError):
+        return None
+    if odds < 1.01 or quote < 1.01 or size <= 0:
+        return None
+    # Lay: the hedge stake is the liability. Back: it is the stake / (quote - 1).
+    value = size / (odds - 1) - size * (quote - 1) if lay else size * (odds - 1) - size / (quote - 1)
+    return round(value, 4) if value > 0 else None
 
 
 def _loss_removals(base: str, key: str, open_tips: list[dict]) -> tuple[dict, dict]:

@@ -52,6 +52,7 @@ test("a lay reads as what it bets on, and an exit names the pick it closed", () 
   assert.equal(tipType({ ...lay, exit_of: "x:1" }), "Exit");
   assert.equal(tipExitNote({ exit_odds: 1.37, exit_how: "exit" }), "exited at 1.37");
   assert.equal(tipExitNote({ exit_odds: 1.43, exit_how: "green" }), "greened up at 1.43");
+  assert.equal(tipExitNote({ loss_removed_team: "Sixers", loss_removed_odds: 1.34 }), "loss removed: Sixers at 1.34");
   assert.equal(tipExitNote({}), "");
 });
 
