@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-26T10:53:43Z",
+ "generated_at_utc": "2026-12-26T11:04:06Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 47.0,
+   "hours_after_end": 47.2,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -120,7 +120,6 @@
   "ben-vs-odsa-36th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142H": "2026-12-19T08:51:57Z",
   "ben-vs-pdc-51st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142W": "2026-12-21T09:24:17Z",
   "bhr-vs-bhu-final-bhutan-t20i-tri-series-2026-match-updates-15H1": "2026-12-19T11:33:01Z",
-  "bhr-vs-mdv-6th-t20i-bhutan-t20i-tri-series-2026-match-updates-15GZ": "2026-12-18T10:59:16Z",
   "bhu-vs-mdv-eliminator-1-bhutan-t20i-tri-series-2026-match-updates-15H0": "2026-12-19T08:19:11Z",
   "bihr-vs-mp-59th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1431": "2026-12-21T09:24:17Z",
   "bihr-vs-utk-74th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143G": "2026-12-24T13:46:37Z",
