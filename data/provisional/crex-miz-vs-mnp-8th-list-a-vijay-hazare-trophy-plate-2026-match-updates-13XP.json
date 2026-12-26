@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5UY.11.12.2.0.18.13.1.66N/-/",
+          "615.4.10.1.0.22.17.2.7E7.9ZO/-/",
+          "AUQ.0.3.0.0.27.17.2.66N.7E7/-/",
+          "5UO.33.64.1.1.153.75.2.M83.7E7/-/",
+          "61P.49.96.4.1.216.131.2.7E7.QPT/-/",
+          "AN3.94.68.5.7/-",
+          "5UL.11.15.2.0.238.149.2.M83.639/-/",
+          "614.10.16.0.0.271.191.2.G29.9ZO/-/",
+          "7OH.0.3.0.0.274.191.1.G29/-/",
+          "MUT.1.13.0.0/-",
+          "5VI/-"
+        ],
+        "bowl": [
+          "66N.33.60.4.2",
+          "7E7.42.60.1.2",
+          "QPT.43.60.0.0",
+          "G29.60.60.1.2",
+          "M83.44.60.0.2"
+        ],
+        "extras": "0.3.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5UL": "Rex Rajkumar Singh",
+          "5UO": "Langlonyamba Keishangbam",
+          "5UY": "Karnajit Yumnam",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "615": "Al Bashid Muhammed",
+          "61P": "Kangabam Priyojit Singh",
+          "639": "Chinmay Sutar",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7OH": "Sultan Karim",
+          "9ZO": "Jehu Anderson",
+          "AN3": "Pheiroijam Jotin Singh",
+          "AUQ": "Ronald Longjam",
+          "G29": "Khiangte Vanrotlinga",
+          "M83": "Johan Lalbiakkima",
+          "MUT": "Yumnam Chingkhei Nganba",
+          "QPT": "Lalthianawma Omoma"
+        },
+        "partnerships": [
+          "5UY.11.12.615.0.6.13.18",
+          "615.4.4.AUQ.0.0.4.4",
+          "AUQ.0.3.5UO.0.2.0.5",
+          "5UO.33.62.61P.22.64.58.126",
+          "61P.27.32.AN3.25.31.56.63",
+          "AN3.7.7.5UL.11.15.18.22",
+          "AN3.29.17.614.10.16.42.33",
+          "AN3.0.0.7OH.0.3.0.3",
+          "AN3.33.13.MUT.1.13.34.26"
+        ]
+      },
       "fow": [
         18,
         22,
@@ -22,6 +77,59 @@
     },
     {
       "balls": 265,
+      "card": {
+        "bat": [
+          "5RD.21.22.5.0.36.33.11/-/",
+          "5R2.81.87.10.0.202.177.1.MUT/-/",
+          "M83.5.6.1.0.45.43.2.AN3.7OH/-/",
+          "639.23.24.4.0.84.81.2.MUT.5UO/-/",
+          "9ZO.14.35.0.0.154.136.2.5UL.615/-/",
+          "G29.43.50.5.0/-",
+          "7E8.31.41.5.0/-",
+          "668/-",
+          "66N/-",
+          "7E7/-",
+          "QPT/-"
+        ],
+        "bowl": [
+          "5VI.42.42.0.0",
+          "5UL.40.36.0.1",
+          "AN3.30.36.0.1",
+          "614.36.54.0.0",
+          "MUT.37.48.0.2",
+          "7OH.39.49.0.0"
+        ],
+        "extras": "0.4.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5R2": "Manender Narender Singh",
+          "5RD": "Lalhruaizela",
+          "5UL": "Rex Rajkumar Singh",
+          "5UO": "Langlonyamba Keishangbam",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "615": "Al Bashid Muhammed",
+          "639": "Chinmay Sutar",
+          "668": "Vikash Kumar",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7E8": "Joseph Lalthankhuma",
+          "7OH": "Sultan Karim",
+          "9ZO": "Jehu Anderson",
+          "AN3": "Pheiroijam Jotin Singh",
+          "G29": "Khiangte Vanrotlinga",
+          "M83": "Johan Lalbiakkima",
+          "MUT": "Yumnam Chingkhei Nganba",
+          "QPT": "Lalthianawma Omoma"
+        },
+        "partnerships": [
+          "5R2.13.17.M83.0.1.43.18",
+          "5R2.15.15.639.23.24.38.39",
+          "5R2.40.35.9ZO.14.35.55.70",
+          "5R2.13.20.G29.26.28.41.48",
+          "G29.17.22.7E8.31.41.51.63"
+        ]
+      },
       "fow": [
         36,
         45,

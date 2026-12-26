@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "OM6.51.46.9.0.77.83.2.QDQ.GJS/26.75-109.18/",
+          "M6C.13.13.2.0.41.39.2.QVV.QDO/29.67-153.45/",
+          "EQF.17.19.2.1.79.83.5.CTL/42.60-142.00/",
+          "GBG.45.25.7.1/47.29-143.29",
+          "QQK.2.7.0.0.91.87.2.QVW.GCS/48.75-161.16/",
+          "QL1.11.10.1.0/80.00-163.27",
+          "P20/113.00-166.18",
+          "LC4/20.00-160.00",
+          "P22/0.00-0.00",
+          "P23/0.00-0.00",
+          "KA3/0.00-0.00"
+        ],
+        "bowl": [
+          "QVV.14.24.0.1",
+          "QVX.31.18.0.0",
+          "CTL.22.18.0.1",
+          "GCS.45.24.0.0",
+          "QDQ.15.24.1.1",
+          "QVW.13.12.0.1"
+        ],
+        "extras": "1.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CTL": "Nishita Akter Nishi",
+          "EQF": "Nidhi Mahto",
+          "GBG": "Bhavika Ahire",
+          "GCS": "Farjana Easmin",
+          "GJS": "Sadia Islam",
+          "KA3": "Anaadi Tagde",
+          "LC4": "Purva Siwach",
+          "M6C": "Deeya Yadav",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QL1": "Uma Kashvi",
+          "QQK": "Achsah Parmar",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba",
+          "QVX": "Otoshi Mojumder"
+        },
+        "partnerships": [
+          "OM6.26.28.M6C.13.13.39.41",
+          "OM6.25.18.EQF.17.18.44.36",
+          "EQF.0.1.GBG.0.1.0.2",
+          "GBG.2.5.QQK.2.7.4.12",
+          "GBG.43.19.QL1.11.10.54.29"
+        ]
+      },
       "fow": [
         41,
         77,
@@ -24,6 +77,66 @@
     },
     {
       "balls": 105,
+      "card": {
+        "bat": [
+          "QDK.1.2.0.0.5.3.2.KA3.P23/17.00-93.41/",
+          "QDN.15.18.2.0.30.28.2.QL1.M6C/4.33-37.14/",
+          "QVW.13.13.2.0.37.35.2.P23.QL1/9.67-72.50/",
+          "GJS.19.20.1.1.64.58.2.EQF.KA3/18.29-115.84/",
+          "CTL.18.21.1.0.85.74.4.QL1.GBG/13.43-78.33/",
+          "GCU.1.3.0.0.72.65.2.P22.P23/27.20-111.48/",
+          "GCS.5.7.1.0.83.73.2.QL1.EQF/14.17-76.58/",
+          "QDO.0.3.0.0.89.76.2.P22.EQF/14.14-76.15/",
+          "QDQ.2.5.0.0.96.80.8.P23.GBG/4.67-66.67/",
+          "QVV.6.9.0.0/0.00-0.00",
+          "QVX.1.4.0.0.105.86.2.P23.KA3/0.00-0.00/"
+        ],
+        "bowl": [
+          "KA3.9.12.0.1",
+          "QL1.18.18.0.2",
+          "LC4.6.6.0.0",
+          "QQK.10.12.0.0",
+          "P23.14.21.0.3",
+          "P22.16.18.0.2",
+          "EQF.10.18.0.1"
+        ],
+        "extras": "3.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CTL": "Nishita Akter Nishi",
+          "EQF": "Nidhi Mahto",
+          "GBG": "Bhavika Ahire",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "GJS": "Sadia Islam",
+          "KA3": "Anaadi Tagde",
+          "LC4": "Purva Siwach",
+          "M6C": "Deeya Yadav",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "QDK": "Achena Jannat",
+          "QDN": "Bibi Ayesha",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QL1": "Uma Kashvi",
+          "QQK": "Achsah Parmar",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba",
+          "QVX": "Otoshi Mojumder"
+        },
+        "partnerships": [
+          "QDK.1.2.QDN.1.3.3.5",
+          "QDN.14.15.QVW.11.10.25.25",
+          "QVW.2.3.GJS.5.4.7.7",
+          "GJS.14.16.CTL.8.11.23.27",
+          "CTL.6.5.GCU.1.3.7.8",
+          "CTL.3.4.GCS.5.7.8.11",
+          "CTL.1.1.QDO.0.1.1.2",
+          "QDO.0.2.QDQ.1.2.2.4",
+          "QDQ.1.3.QVV.3.4.4.7",
+          "QVV.3.5.QVX.1.4.6.9"
+        ]
+      },
       "fow": [
         5,
         30,

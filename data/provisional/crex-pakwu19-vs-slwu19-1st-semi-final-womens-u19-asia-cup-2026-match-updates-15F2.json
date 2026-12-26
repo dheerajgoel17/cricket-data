@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DPT.11.13.2.0.35.26.1.O0N/19.75-91.44/",
+          "GAL.8.10.1.0.20.18.2.O0N.GB7/20.56-92.50/",
+          "GAM.5.7.1.0.27.24.2.GB6.O03/16.42-95.71/",
+          "PEK.28.45.2.0.117.81.8.O0N.O02/19.60-84.85/",
+          "GGS.18.28.0.0.95.65.2.GBB.O0E/4.33-63.41/",
+          "GAK.2.1.0.0.97.69.4.O02.GB4/7.38-78.69/",
+          "GAN.3.6.0.0.106.74.8.GBA.O02/21.11-130.14/",
+          "PEJ.0.1.0.0.107.74.5.GBA/4.50-60.00/",
+          "GAP.5.8.0.0/22.00-61.11",
+          "GAO.1.1.0.0/19.00-65.52",
+          "PFO/2.67-57.14"
+        ],
+        "bowl": [
+          "GBA.14.24.0.2",
+          "O03.11.6.0.0",
+          "O0N.12.24.0.3",
+          "GB6.13.24.0.1",
+          "GB7.21.24.0.0",
+          "GBB.12.18.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "DPT": "Komal Khan",
+          "GAK": "Fizza Fiaz",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GB4": "Sanjana Kavindi",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GGS": "Memoona Khalid",
+          "O02": "Nethagi Isuranjali",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0N": "Chamodhi Herath",
+          "PEJ": "Alzoha Hammad",
+          "PEK": "Aqsa Habib",
+          "PFO": "Maham Nazakat"
+        },
+        "partnerships": [
+          "DPT.10.10.GAL.8.10.18.20",
+          "DPT.0.0.GAM.5.7.6.7",
+          "DPT.1.3.PEK.1.5.2.8",
+          "PEK.20.32.GGS.18.28.39.60",
+          "PEK.2.1.GAK.2.1.4.2",
+          "PEK.2.3.GAN.2.4.5.7",
+          "PEK.0.0.PEJ.0.1.0.1",
+          "PEK.3.4.GAP.4.6.7.10",
+          "GAP.1.2.GAO.1.1.2.3"
+        ]
+      },
       "fow": [
         20,
         27,
@@ -32,6 +90,56 @@
     },
     {
       "balls": 81,
+      "card": {
+        "bat": [
+          "GB4.11.10.2.0.18.18.1.GAP/27.68-115.78/",
+          "GB5.4.5.1.0.11.10.2.GAO.PEJ/20.06-91.45/",
+          "O02.8.6.1.0.23.24.3.GAO/6.14-68.25/",
+          "GBB.0.1.0.0.20.19.1.GAO/20.77-89.70/",
+          "O03.21.23.1.1/11.18-73.21",
+          "O0E.39.36.5.1/22.50-93.10",
+          "GBA/7.00-43.75",
+          "DQ4/8.00-78.69",
+          "GB6/8.67-43.33",
+          "O0N/3.67-78.57",
+          "GB7/7.46-80.83"
+        ],
+        "bowl": [
+          "GAP.25.24.0.1",
+          "GAO.22.24.0.3",
+          "GAN.7.12.0.0",
+          "GGS.18.15.0.0",
+          "PFO.13.6.0.0"
+        ],
+        "extras": "2.0.2.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "DQ4": "Shashini Gimhani",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GGS": "Memoona Khalid",
+          "O02": "Nethagi Isuranjali",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0N": "Chamodhi Herath",
+          "PEJ": "Alzoha Hammad",
+          "PFO": "Maham Nazakat"
+        },
+        "partnerships": [
+          "GB4.6.6.GB5.4.5.10.11",
+          "GB4.5.4.O02.3.3.8.7",
+          "O02.1.1.GBB.0.1.1.2",
+          "O02.4.2.O03.1.1.5.3",
+          "O03.20.22.O0E.39.36.63.58"
+        ]
+      },
       "fow": [
         11,
         18,

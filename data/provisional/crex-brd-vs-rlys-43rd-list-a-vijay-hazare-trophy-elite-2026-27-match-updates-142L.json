@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "60N.47.70.5.1.131.102.3.CB8/-/",
+          "173.20.34.3.0.87.55.4.JYX/-/",
+          "AXP.73.75.9.0.240.211.1.CB8/-/",
+          "5KQ.39.42.3.2.207.177.5.MP2/-/",
+          "CY.16.15.0.1.229.205.5.MP2/-/",
+          "CW.46.36.5.0/-",
+          "5U1.9.13.0.0.269.236.2.MP2.QGO/-/",
+          "139.25.15.4.0/-",
+          "MJE/-",
+          "EO/-",
+          "D0P/-"
+        ],
+        "bowl": [
+          "MP2.54.60.1.3",
+          "ALL.56.54.0.0",
+          "C8Q.29.36.0.0",
+          "5V6.37.48.0.0",
+          "CB8.59.48.0.2",
+          "633.49.54.0.0"
+        ],
+        "extras": "1.8.9.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "4": "Kuthethur Vasudevadas",
+          "5KQ": "Vishnu Solanki",
+          "5U1": "Bhanu Pania",
+          "5V6": "Shivam Chaudhary",
+          "60N": "Shivalik Sharma",
+          "633": "Mohit Raut",
+          "ALL": "Rahul Sharma",
+          "AXP": "Priyanshu Moliya",
+          "C8Q": "Jamshed Alam",
+          "CB8": "Zubair Ali",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "JYX": "Harshal Jadhav",
+          "MJE": "Aryan Nitesh Chavda",
+          "MP2": "Varun Chaman Lal",
+          "QGO": "Eshaan Goyal"
+        },
+        "partnerships": [
+          "60N.31.53.173.20.34.55.87",
+          "60N.16.17.AXP.26.27.47.44",
+          "AXP.34.34.5KQ.39.42.75.76",
+          "AXP.10.7.CY.16.15.28.22",
+          "AXP.3.7.CW.3.4.6.11",
+          "CW.16.16.5U1.9.13.25.29",
+          "CW.27.16.139.25.15.57.31"
+        ]
+      },
       "fow": [
         87,
         131,
@@ -28,6 +83,64 @@
     },
     {
       "balls": 291,
+      "card": {
+        "bat": [
+          "D00.6.11.1.0.22.23.2.139.CY/-/",
+          "QOP.24.28.4.0.46.40.2.139.CY/-/",
+          "7BT.33.47.2.0.134.98.3.MJE/-/",
+          "QGO.19.36.1.0.107.76.1.AXP/-/",
+          "JYX.0.1.0.0.108.76.2.AXP.CY/-/",
+          "5V6.76.81.7.2.288.247.2.D0P.CW/-/",
+          "CB8.54.54.2.3.223.172.2.CW.D0P/-/",
+          "633.8.14.1.0.247.186.2.CW.60N/-/",
+          "MP2.13.7.2.0.260.206.8.MJE.CY/-/",
+          "ALL.6.12.1.0/-",
+          "C8Q.0.0.0.0.291.247.4.CY/-/"
+        ],
+        "bowl": [
+          "EO.31.33.0.0",
+          "139.54.54.1.2",
+          "CW.33.60.0.2",
+          "D0P.31.36.0.1",
+          "AXP.34.48.0.2",
+          "MJE.59.60.0.2"
+        ],
+        "extras": "0.5.3.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "4": "Kuthethur Vasudevadas",
+          "5V6": "Shivam Chaudhary",
+          "60N": "Shivalik Sharma",
+          "633": "Mohit Raut",
+          "7BT": "Suraj Ajya Ahuja",
+          "ALL": "Rahul Sharma",
+          "AXP": "Priyanshu Moliya",
+          "C8Q": "Jamshed Alam",
+          "CB8": "Zubair Ali",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D00": "Sahab Yuvraj Singh",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "JYX": "Harshal Jadhav",
+          "MJE": "Aryan Nitesh Chavda",
+          "MP2": "Varun Chaman Lal",
+          "QGO": "Eshaan Goyal",
+          "QOP": "Jayant Lakhan"
+        },
+        "partnerships": [
+          "D00.6.11.QOP.11.11.23.22",
+          "QOP.13.17.7BT.3.7.17.24",
+          "7BT.17.25.QGO.19.36.36.61",
+          "7BT.0.0.JYX.0.1.0.1",
+          "7BT.13.15.5V6.9.11.22.26",
+          "5V6.19.35.CB8.54.54.74.89",
+          "5V6.6.10.633.8.14.14.24",
+          "5V6.7.6.MP2.13.7.20.13",
+          "5V6.35.19.ALL.6.9.41.28",
+          "ALL.0.3.C8Q.0.0.0.3"
+        ]
+      },
       "fow": [
         22,
         46,

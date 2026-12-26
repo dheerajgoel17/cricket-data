@@ -6,6 +6,53 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AO4.3.7.0.0.10.9.2.QMD.QM9/-/",
+          "G1Q.0.2.0.0.8.8.2.QMD.AZ9/-/",
+          "QQT.5.10.1.0.26.28.2.QMD.QXV/-/",
+          "CYR.13.8.3.0.33.30.2.QME.NCI/-/",
+          "CZ2.11.21.0.0.67.53.2.QXW.NCI/-/",
+          "QPF.8.8.0.1.46.45.5.QXW/-/",
+          "CZ1.3.9.0.0.64.53.4.QXW/-/",
+          "AZ8.0.2.0.0.66.53.5.QY1/-/",
+          "CYW.22.23.1.1/-",
+          "720.28.28.1.1.117.105.2.QME.QMD/-/",
+          "1MB.3.2.0.0/-"
+        ],
+        "bowl": [
+          "FPV.25.24.0.0",
+          "QMD.20.24.0.3",
+          "QME.28.24.0.2",
+          "QXW.16.24.0.2",
+          "QY1.15.24.0.1"
+        ],
+        "extras": "1.3.8.0.0",
+        "names": {
+          "1MB": "Salman Irshad",
+          "3": "Joginder Sharma",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "AZ8": "Sufyan Moqim",
+          "AZ9": "Mirza Tahir Baig",
+          "CYR": "Usman Maroof",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FPV": "Salman Aslam",
+          "G1Q": "Hasnain Nadeem",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QPF": "Saad Mumtaz",
+          "QQT": "Muhammad Hassaan Ali",
+          "QXV": "Taha Tariq",
+          "QXW": "Ameer Hassan",
+          "QY1": "Mohammad Saleem"
+        },
+        "partnerships": []
+      },
       "fow": [
         8,
         10,
@@ -34,6 +81,51 @@
     },
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "AZ9.1.4.0.0.9.7.2.720.AO4/-/",
+          "NCI.50.43.3.4/-",
+          "QM9.30.23.1.2.59.75.2.AZ8.CYR/-/",
+          "CYM.3.6.0.0.68.80.2.CYW.720/-/",
+          "QY1.12.9.1.0.83.103.3.CYW/-/",
+          "34Y.3.5.0.0/-",
+          "QMD/-",
+          "QXW/-",
+          "QME/-",
+          "FPV/-",
+          "QXV/-"
+        ],
+        "bowl": [
+          "CYW.28.18.0.2",
+          "720.4.12.1.1",
+          "1MB.34.17.0.0",
+          "AZ8.32.18.0.1",
+          "CZ1.15.24.0.0"
+        ],
+        "extras": "0.0.13.1.0",
+        "names": {
+          "1MB": "Salman Irshad",
+          "3": "Joginder Sharma",
+          "34Y": "Muhammad Tayyab",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "AZ8": "Sufyan Moqim",
+          "AZ9": "Mirza Tahir Baig",
+          "CYM": "Aashar Mehmood",
+          "CYR": "Usman Maroof",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "FPV": "Salman Aslam",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QXV": "Taha Tariq",
+          "QXW": "Ameer Hassan",
+          "QY1": "Mohammad Saleem"
+        },
+        "partnerships": []
+      },
       "fow": [
         9,
         59,

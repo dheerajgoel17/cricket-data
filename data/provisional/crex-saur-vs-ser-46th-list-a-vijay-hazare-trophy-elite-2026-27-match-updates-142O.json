@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QX5.28.24.4.1.47.44.2.C5R.C6A/-/",
+          "8C7.113.119.11.1.268.272.2.5MX.5MM/-/",
+          "FG0.36.56.2.1.158.140.2.C5R.C68/-/",
+          "5NU.9.16.0.0.188.161.1.5MM/-/",
+          "64A.29.30.2.1.232.205.2.5MX.5MG/-/",
+          "CS7.87.40.7.6/-",
+          "64J.14.10.1.0.289.308.2.5MX.70/-/",
+          "7BY.5.5.1.0.300.334.4.70/-/",
+          "5OG/-",
+          "5OB/-",
+          "7BX/-"
+        ],
+        "bowl": [
+          "5MX.76.60.0.3",
+          "70.68.48.0.0",
+          "5MM.45.60.0.1",
+          "C5R.76.60.0.2",
+          "K7H.40.48.0.0",
+          "C68.24.24.0.0"
+        ],
+        "extras": "1.4.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MX": "Chetan Sakariya",
+          "5NU": "Rajat Paliwal",
+          "5OB": "Mohit Kumar",
+          "5OG": "Pulkit Narang",
+          "64A": "Mohit Ahlawat",
+          "64J": "Arjun Sharma",
+          "70": "Chirag Jani",
+          "7BX": "Sachidanand Pandey",
+          "7BY": "Poonam Subhash Poonia",
+          "8C7": "Shubham Rohilla",
+          "C5R": "Ankur Panwar",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir",
+          "CS7": "Vineet Dhankhar",
+          "FG0": "Suraj Vashisht",
+          "K7H": "Parshwaraj Rana",
+          "QX5": "Mudda Abhishek Reddy"
+        },
+        "partnerships": [
+          "QX5.28.24.8C7.12.23.44.47",
+          "8C7.57.55.FG0.36.56.96.111",
+          "8C7.12.14.5NU.9.16.21.30",
+          "8C7.14.14.64A.29.30.44.44",
+          "8C7.18.13.CS7.49.23.67.36",
+          "CS7.22.11.64J.14.10.36.21",
+          "CS7.16.6.7BY.5.5.26.11"
+        ]
+      },
       "fow": [
         47,
         158,
@@ -30,6 +85,62 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5MW.13.19.2.0.34.35.2.5OB.5NU/-/",
+          "5MR.20.16.3.0.41.37.3.7BX.7BX/-/",
+          "5MG.55.50.9.0.120.111.2.64J.7BX/-/",
+          "C68.107.110.10.2.270.284.2.5OB.5OG/-/",
+          "70.68.59.9.1.233.235.1.7BX/-/",
+          "C6A.20.20.2.0.279.297.2.5OB.8C7/-/",
+          "C5X.24.15.3.0/-",
+          "K7H.20.11.0.2.300.333.4.64J.QX5/-/",
+          "5MM/-",
+          "5MX/-",
+          "C5R/-"
+        ],
+        "bowl": [
+          "7BX.50.60.1.2",
+          "7BY.59.30.0.0",
+          "5OB.74.48.0.3",
+          "64J.35.60.0.1",
+          "5OG.62.60.0.0",
+          "CS7.50.42.0.0"
+        ],
+        "extras": "1.2.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5NU": "Rajat Paliwal",
+          "5OB": "Mohit Kumar",
+          "5OG": "Pulkit Narang",
+          "64J": "Arjun Sharma",
+          "70": "Chirag Jani",
+          "7BX": "Sachidanand Pandey",
+          "7BY": "Poonam Subhash Poonia",
+          "8C7": "Shubham Rohilla",
+          "C5R": "Ankur Panwar",
+          "C5X": "Hetvik Kotak",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir",
+          "CS7": "Vineet Dhankhar",
+          "K7H": "Parshwaraj Rana",
+          "QX5": "Mudda Abhishek Reddy"
+        },
+        "partnerships": [
+          "5MW.13.19.5MR.20.15.35.34",
+          "5MR.0.1.5MG.2.6.2.7",
+          "5MG.53.44.C68.21.35.74.79",
+          "C68.52.51.70.63.57.124.108",
+          "C68.32.21.C6A.16.16.49.37",
+          "C6A.4.4.C5X.9.5.13.9",
+          "C5X.15.10.K7H.20.11.36.21"
+        ]
+      },
       "fow": [
         34,
         41,

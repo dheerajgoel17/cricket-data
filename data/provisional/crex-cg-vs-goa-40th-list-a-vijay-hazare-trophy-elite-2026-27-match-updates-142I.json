@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5SZ.19.28.3.0.74.40.2.GYO.GZ5/-/",
+          "7RP.4.8.0.0.13.8.2.AXS.A0J/-/",
+          "7AV.7.16.0.0.44.21.2.GYO.AXS/-/",
+          "LZZ.85.99.5.3.226.191.2.5PP.AXS/-/",
+          "5T2.101.101.5.3.284.249.2.AXS.5PP/-/",
+          "5SS.5.8.0.0.238.200.2.GYO.A0J/-/",
+          "5SM.8.13.0.0.258.215.4.GZN.GZN/-/",
+          "MXH.23.19.0.1/-",
+          "A0M.6.8.1.0/-",
+          "1DE/-",
+          "5T6/-",
+          "24S/-"
+        ],
+        "bowl": [
+          "FG1.40.54.0.0",
+          "GYO.40.54.0.3",
+          "AXS.41.60.0.2",
+          "7JH.35.36.0.0",
+          "G2M.66.60.0.0",
+          "5PP.40.36.0.1"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "24S": "Vasuki Koushik",
+          "5PP": "Shivam Bhambri",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5SZ": "Snehal Suhas Kauthankar",
+          "5T2": "Darshan Misal",
+          "5T6": "Amulya Pandrekar",
+          "7AV": "Samar Dubhashi",
+          "7JH": "Raj Angad Bawa",
+          "7RP": "Manthan Khutkar",
+          "8": "Shadab Jakati",
+          "A0J": "Akshit Rana",
+          "A0M": "Ruthvik Naik",
+          "AXS": "Hartejassvi Kapoor",
+          "FG1": "Nishunk Birla",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "GZ5": "Sanyam Saini",
+          "GZN": "Nipun Sharda",
+          "LZZ": "Abhinav Tejrana",
+          "MXH": "Yash Kasvankar"
+        },
+        "partnerships": [
+          "5SZ.3.5.7RP.4.8.8.13",
+          "5SZ.6.15.7AV.7.16.13.31",
+          "5SZ.10.8.LZZ.8.22.19.30",
+          "LZZ.77.77.5T2.73.75.151.152",
+          "5T2.3.4.5SS.5.8.9.12",
+          "5T2.5.9.MXH.15.11.49.20",
+          "MXH.8.8.A0M.6.8.15.16"
+        ]
+      },
       "fow": [
         13,
         44,
@@ -21,6 +79,67 @@
     },
     {
       "balls": 235,
+      "card": {
+        "bat": [
+          "9S.7.8.1.0.10.7.2.A0M.5SS/-/",
+          "H04.1.7.0.0.20.12.2.A0M.QX8/-/",
+          "5PP.2.4.0.0.17.10.1.24S/-/",
+          "GZ5.65.89.5.1.211.151.2.LZZ.QX8/-/",
+          "A0J.11.29.2.0.64.35.2.24S.7AV/-/",
+          "CRC.22.17.1.2.89.63.2.5SM.5SS/-/",
+          "7JH.32.43.4.0.179.120.2.MXH.5SS/-/",
+          "G2M.13.17.0.1.219.155.1.5T6/-/",
+          "FG1.5.12.0.0/-",
+          "AXS.0.3.0.0.222.155.2.5T6.7AV/-/",
+          "GYO.6.6.1.0.235.164.8.5T2.7AV/-/"
+        ],
+        "bowl": [
+          "24S.22.42.0.2",
+          "A0M.24.36.1.2",
+          "MXH.33.60.0.1",
+          "5SM.22.18.0.1",
+          "LZZ.37.48.0.1",
+          "5T6.26.30.0.2",
+          "5T2.0.1.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "24S": "Vasuki Koushik",
+          "5PP": "Shivam Bhambri",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "5T6": "Amulya Pandrekar",
+          "7AV": "Samar Dubhashi",
+          "7JH": "Raj Angad Bawa",
+          "8": "Shadab Jakati",
+          "9S": "Manan Vohra",
+          "A0J": "Akshit Rana",
+          "A0M": "Ruthvik Naik",
+          "AXS": "Hartejassvi Kapoor",
+          "CRC": "Arjun Azad",
+          "FG1": "Nishunk Birla",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "GZ5": "Sanyam Saini",
+          "H04": "Devang Kaushik",
+          "LZZ": "Abhinav Tejrana",
+          "MXH": "Yash Kasvankar",
+          "QX8": "Aryan Narvekar"
+        },
+        "partnerships": [
+          "9S.7.8.H04.0.2.7.10",
+          "H04.1.3.5PP.2.4.3.7",
+          "H04.0.2.GZ5.2.1.2.3",
+          "GZ5.12.15.A0J.11.29.23.44",
+          "GZ5.6.8.CRC.22.17.28.25",
+          "GZ5.25.47.7JH.32.43.57.90",
+          "GZ5.20.18.G2M.11.14.31.32",
+          "G2M.2.3.FG1.2.5.4.8",
+          "FG1.0.0.AXS.0.3.0.3",
+          "FG1.3.7.GYO.6.6.9.13"
+        ]
+      },
       "fow": [
         10,
         17,

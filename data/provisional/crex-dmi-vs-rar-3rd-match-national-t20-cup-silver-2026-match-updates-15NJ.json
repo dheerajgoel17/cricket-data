@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "87M.71.51.4.3/-",
+          "MXN.0.2.0.0.3.1.2.N6A.QM5/-/",
+          "17L.3.10.0.0.17.11.3.N6A/-/",
+          "777.25.9.1.3.36.52.5.QQQ/-/",
+          "LU.7.9.1.0.50.65.2.CZ9.N6A/-/",
+          "9MG.10.15.1.0.80.93.2.CZ3.QQQ/-/",
+          "GE.24.23.1.0.119.145.2.QP1.CZ3/-/",
+          "CQD.0.1.0.0/-",
+          "7H1/-",
+          "7HA/-",
+          "9MW/-"
+        ],
+        "bowl": [
+          "N6A.29.24.0.2",
+          "QP1.34.24.0.1",
+          "QQQ.40.24.0.1",
+          "CZ9.14.24.0.1",
+          "CZ3.27.24.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "17L": "Haider Ali",
+          "2": "Ganapathi Vignesh",
+          "777": "Mubasir Khan",
+          "7H1": "Kashif Ali",
+          "7HA": "Mehran Mumtaz",
+          "87M": "Yasir Khan",
+          "9MG": "Saad Masood",
+          "9MW": "Mohammad Nabeel",
+          "CQD": "Jahandad Khan",
+          "CZ3": "Nasir Khan",
+          "CZ9": "Fahad Hussain",
+          "GE": "Shadab Khan",
+          "LU": "Mohammad Nawaz",
+          "MXN": "Abdul Qadir",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QQQ": "Sajjad Ahmed"
+        },
+        "partnerships": [
+          "87M.0.1.MXN.0.2.1.3",
+          "87M.7.4.17L.3.10.10.14",
+          "87M.16.10.777.25.9.41.19",
+          "87M.6.5.LU.7.9.13.14",
+          "87M.15.14.9MG.10.15.28.29",
+          "87M.26.16.GE.24.23.52.39",
+          "87M.1.1.CQD.0.1.0.2"
+        ]
+      },
       "fow": [
         3,
         17,
@@ -28,6 +80,65 @@
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "CZ3.0.5.0.0.5.10.2.CQD.MXN/-/",
+          "QXZ.8.15.2.0.33.30.2.7HA.LU/-/",
+          "FQ8.12.10.3.0.27.30.2.LU.MXN/-/",
+          "CZ7.14.18.0.1.68.61.2.7HA.9MG/-/",
+          "N5H.11.12.1.1.51.45.4.MXN/-/",
+          "CZ9.3.6.0.0.63.59.4.7HA.MXN/-/",
+          "77E.7.14.0.0.93.73.2.7HA.LU/-/",
+          "QM5.10.21.1.0.110.84.2.777.7H1/-/",
+          "QP1.0.4.0.0.99.79.1.9MW/-/",
+          "N6A.4.5.0.0/-",
+          "QQQ.0.3.0.0.113.84.2.777.9MG/-/"
+        ],
+        "bowl": [
+          "CQD.14.12.0.1",
+          "7H1.8.12.1.0",
+          "LU.13.18.0.1",
+          "7HA.13.24.1.3",
+          "9MG.16.24.0.0",
+          "777.5.11.0.2",
+          "9MW.9.12.0.1"
+        ],
+        "extras": "4.2.9.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "777": "Mubasir Khan",
+          "77E": "Mohammad Shahid",
+          "7H1": "Kashif Ali",
+          "7HA": "Mehran Mumtaz",
+          "9MG": "Saad Masood",
+          "9MW": "Mohammad Nabeel",
+          "CQD": "Jahandad Khan",
+          "CZ3": "Nasir Khan",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "FQ8": "Dawood Khan",
+          "LU": "Mohammad Nawaz",
+          "MXN": "Abdul Qadir",
+          "N5H": "Muhammad Khan",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QQQ": "Sajjad Ahmed",
+          "QXZ": "Azizullah"
+        },
+        "partnerships": [
+          "CZ3.0.5.QXZ.0.0.10.5",
+          "QXZ.8.12.FQ8.12.10.20.22",
+          "QXZ.0.3.CZ7.0.3.0.6",
+          "CZ7.3.6.N5H.11.12.15.18",
+          "CZ7.11.6.CZ9.3.6.14.12",
+          "CZ7.0.3.77E.2.2.2.5",
+          "77E.5.12.QM5.5.13.12.25",
+          "QM5.4.2.QP1.0.4.6.6",
+          "QM5.1.6.N6A.4.5.5.11",
+          "N6A.0.0.QQQ.0.3.0.3"
+        ]
+      },
       "fow": [
         5,
         27,

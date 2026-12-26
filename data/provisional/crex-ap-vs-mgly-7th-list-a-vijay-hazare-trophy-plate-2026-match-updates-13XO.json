@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "5OP.1.2.0.0.6.2.4.QLK/-/",
+          "LHG.6.11.1.0.29.10.1.9ZZ/-/",
+          "CRP.2.15.0.0.27.9.2.9ZZ.CSM/-/",
+          "DCY.21.26.3.0.84.40.2.IXD.QLK/-/",
+          "MAE.52.67.8.0.144.95.1.M88/-/",
+          "5P3.4.8.0.0.100.53.2.7CP.IXD/-/",
+          "5OJ.9.18.0.0.156.110.2.M88.24C/-/",
+          "CRJ.37.62.4.0.251.172.2.9ZY.CSM/-/",
+          "GIJ.51.57.5.1/-",
+          "GJW.15.7.0.2.269.199.1.7CP/-/",
+          "LFY.1.3.0.0.276.206.1.5TS/-/"
+        ],
+        "bowl": [
+          "9ZZ.33.36.1.2",
+          "5TS.34.54.0.1",
+          "IXD.26.60.2.1",
+          "7CP.27.24.0.2",
+          "M88.37.60.1.2",
+          "CSM.16.18.0.0",
+          "9ZY.29.24.0.1"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5OJ": "Kamsha Yangfo",
+          "5OP": "Neelam Obi",
+          "5P3": "Techi Neri",
+          "5TS": "Akash Kumar Choudhary",
+          "7CP": "Riboklang Hynniewta",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "CRJ": "Nabam Josh",
+          "CRP": "Licha Jhon",
+          "CSM": "Amiangshu Sen",
+          "DCY": "Salil Malhotra",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "IXD": "Manish Sharma",
+          "LFY": "Darge Bagra",
+          "LHG": "Takam Jacob",
+          "M88": "Agreas Sangma",
+          "MAE": "Amarjeet Sharma",
+          "QLK": "Josiah Momin"
+        },
+        "partnerships": [
+          "5OP.1.2.LHG.1.4.2.6",
+          "LHG.5.6.CRP.2.15.7.21",
+          "LHG.0.1.DCY.1.1.1.2",
+          "DCY.20.25.MAE.10.30.30.55",
+          "MAE.9.8.5P3.4.8.13.16",
+          "MAE.33.29.5OJ.7.15.42.44",
+          "5OJ.2.3.CRJ.9.9.15.12",
+          "CRJ.28.53.GIJ.33.42.62.95",
+          "GIJ.20.14.GJW.15.7.27.21",
+          "GIJ.6.4.LFY.1.3.7.7"
+        ]
+      },
       "fow": [
         6,
         27,
@@ -36,6 +96,61 @@
     },
     {
       "balls": 236,
+      "card": {
+        "bat": [
+          "9ZY.106.118.15.2.216.187.2.GJW.LHG/-/",
+          "GEH.7.8.1.0.16.17.2.LFY.5OJ/-/",
+          "G6N.10.11.1.0.50.41.5.GJW/-/",
+          "QLK.5.9.1.0.62.51.5.GJW/-/",
+          "24C.66.86.6.1/-",
+          "9ZZ.1.5.0.0/-",
+          "CSM/-",
+          "5TS/-",
+          "IXD/-",
+          "M88/-",
+          "7CP/-"
+        ],
+        "bowl": [
+          "LFY.32.42.0.1",
+          "CRJ.21.12.0.0",
+          "5P3.29.54.0.0",
+          "GJW.35.44.1.3",
+          "MAE.46.42.0.0",
+          "GIJ.23.30.0.0",
+          "DCY.19.12.0.0"
+        ],
+        "extras": "0.5.9.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5OJ": "Kamsha Yangfo",
+          "5P3": "Techi Neri",
+          "5TS": "Akash Kumar Choudhary",
+          "7CP": "Riboklang Hynniewta",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "CRJ": "Nabam Josh",
+          "CSM": "Amiangshu Sen",
+          "DCY": "Salil Malhotra",
+          "G6N": "Ibitlang Thabah",
+          "GEH": "Nishanta Chakraborty",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "IXD": "Manish Sharma",
+          "LFY": "Darge Bagra",
+          "LHG": "Takam Jacob",
+          "M88": "Agreas Sangma",
+          "MAE": "Amarjeet Sharma",
+          "QLK": "Josiah Momin"
+        },
+        "partnerships": [
+          "9ZY.10.8.GEH.7.8.17.16",
+          "9ZY.14.23.G6N.10.11.24.34",
+          "9ZY.1.3.QLK.5.9.10.12",
+          "9ZY.81.84.24C.45.71.136.155",
+          "24C.21.15.9ZZ.1.5.23.20"
+        ]
+      },
       "fow": [
         16,
         50,

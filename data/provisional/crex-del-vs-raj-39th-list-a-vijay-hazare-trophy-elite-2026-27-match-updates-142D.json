@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7AR.18.19.3.0.49.50.2.3U.CB6/101.00-120.24/",
+          "7JE.67.58.9.2.107.122.2.7OY.3U/-/",
+          "5P9.47.57.5.0.167.167.2.CWJ.7OY/35.50-151.06/",
+          "CL.112.82.10.6.256.292.2.3U.B82/-/",
+          "EL.33.38.1.1.249.274.1.7OY/-/",
+          "EOT.37.22.2.3.290.353.2.3U.646/-/",
+          "DHW.9.7.1.0.278.327.2.3U.C8Y/-/",
+          "5JT.25.12.2.1.300.376.2.7OY.B82/-/",
+          "DL.7.4.1.0.298.375.2.7OY.AML/-/",
+          "EOS.1.1.0.0/-",
+          "ENI/-",
+          "8CS/-"
+        ],
+        "bowl": [
+          "3U.89.60.0.4",
+          "CH.85.60.0.0",
+          "7OY.58.60.0.4",
+          "CWJ.77.60.0.1",
+          "646.64.60.0.0"
+        ],
+        "extras": "0.3.17.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3U": "Deepak Chahar",
+          "5JT": "Harsh Tyagi",
+          "5P9": "Ayush Badoni",
+          "646": "Arafat Khan",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "7OY": "Manav Suthar",
+          "8CS": "Dev Lakra",
+          "AML": "Karan Lamba",
+          "B82": "Mukul Choudhary",
+          "C8Y": "Sachin Yadav",
+          "CB6": "Raj Sharma",
+          "CH": "Khaleel Ahmed",
+          "CL": "Rishabh Pant",
+          "CWJ": "Kukna Ajay Singh",
+          "DHW": "Sumit Mathur",
+          "DL": "Navdeep Saini",
+          "EL": "Himmat Singh",
+          "ENI": "Money Grewal",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya"
+        },
+        "partnerships": [
+          "7AR.18.19.7JE.26.30.50.49",
+          "7JE.41.28.5P9.29.30.72.58",
+          "5P9.18.27.CL.27.33.45.60",
+          "CL.71.44.EL.33.38.107.82",
+          "CL.14.5.EOT.2.2.18.7",
+          "EOT.24.15.DHW.9.7.35.22",
+          "EOT.11.5.5JT.14.7.26.12",
+          "5JT.11.4.DL.7.4.22.8",
+          "5JT.0.1.EOS.1.1.1.2"
+        ]
+      },
       "fow": [
         49,
         107,
@@ -23,6 +82,67 @@
     },
     {
       "balls": 287,
+      "card": {
+        "bat": [
+          "C8Y.55.70.6.2.124.110.2.EOS.DL/-/",
+          "7OW.13.15.2.0.29.40.2.5P9.7AR/-/",
+          "CB6.56.53.3.3.159.153.2.5JT.EOS/-/",
+          "FSM.20.15.0.2.150.150.1.5JT/-/",
+          "AML.55.50.4.2.257.282.2.5JT.7AR/-/",
+          "B82.65.50.5.3.248.266.2.DL.5P9/-/",
+          "CWJ.10.9.1.0.264.286.2.DL.EMS/-/",
+          "3U.2.4.0.0.266.286.2.5JT.7AR/-/",
+          "7OY.18.15.2.1.286.310.2.5P9.EMS/-/",
+          "646.6.5.0.0/-",
+          "CH.0.1.0.0.287.310.2.5P9.EMS/-/"
+        ],
+        "bowl": [
+          "DL.64.54.0.2",
+          "ENI.55.36.0.0",
+          "5P9.27.47.1.3",
+          "EOS.53.60.1.1",
+          "7AR.22.24.1.0",
+          "5JT.75.54.0.4",
+          "DHW.5.6.0.0",
+          "8CS.7.6.0.0"
+        ],
+        "extras": "1.1.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3U": "Deepak Chahar",
+          "5JT": "Harsh Tyagi",
+          "5P9": "Ayush Badoni",
+          "646": "Arafat Khan",
+          "7AR": "Priyansh Arya",
+          "7OW": "Abhijeet Tomar",
+          "7OY": "Manav Suthar",
+          "8CS": "Dev Lakra",
+          "AML": "Karan Lamba",
+          "B82": "Mukul Choudhary",
+          "C8Y": "Sachin Yadav",
+          "CB6": "Raj Sharma",
+          "CH": "Khaleel Ahmed",
+          "CWJ": "Kukna Ajay Singh",
+          "DHW": "Sumit Mathur",
+          "DL": "Navdeep Saini",
+          "EMS": "Anmol Sharma",
+          "ENI": "Money Grewal",
+          "EOS": "Digvesh Singh Rathi",
+          "FSM": "Kartik Sharma"
+        },
+        "partnerships": [
+          "C8Y.25.14.7OW.13.15.40.29",
+          "C8Y.30.56.CB6.35.39.70.95",
+          "CB6.20.11.FSM.20.15.40.26",
+          "CB6.1.3.AML.2.6.3.9",
+          "AML.46.39.B82.65.50.113.89",
+          "AML.7.5.CWJ.8.4.16.9",
+          "CWJ.2.5.3U.2.2.4.7",
+          "3U.0.2.7OY.0.0.0.2",
+          "7OY.18.15.646.6.5.24.20",
+          "646.0.0.CH.0.1.0.1"
+        ]
+      },
       "fow": [
         29,
         124,

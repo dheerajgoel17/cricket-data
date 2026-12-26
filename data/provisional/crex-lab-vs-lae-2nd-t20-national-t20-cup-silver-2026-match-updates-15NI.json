@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "3H1.65.48.7.2.86.130.2.1D5.CZT/-/",
+          "327.62.44.8.1.96.148.2.CZS.QOW/-/",
+          "3CD.47.17.4.4/-",
+          "9LW.15.9.2.1.111.180.2.5XR.QXT/-/",
+          "9LT.0.1.0.0.112.180.2.5XR.1D5/-/",
+          "FTU.10.3.1.1/-",
+          "MAZ/-",
+          "5ZZ/-",
+          "LDA/-",
+          "QLR/-",
+          "13S/-"
+        ],
+        "bowl": [
+          "5XR.38.24.0.2",
+          "DFL.60.24.0.0",
+          "CZS.42.24.0.1",
+          "CZT.26.18.0.0",
+          "1D5.32.24.0.1",
+          "CZR.9.6.0.0"
+        ],
+        "extras": "0.3.6.2.0",
+        "names": {
+          "13S": "Usman Qadir",
+          "1D5": "Zahid Mahmood",
+          "2": "Ganapathi Vignesh",
+          "327": "Imran Butt",
+          "3CD": "Salman Ali Agha",
+          "3H1": "Umar Siddique",
+          "5XR": "Shahnawaz Dahani",
+          "5ZZ": "Ahmed Daniyal",
+          "9LT": "Ali Razzaq",
+          "9LW": "Farhan Yousaf",
+          "CZR": "Aqeel Danish",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "CZT": "Ali Asghar",
+          "DFL": "Asif Ali Chandio",
+          "FTU": "Mohammad Saleem",
+          "LDA": "Mohammad Salman",
+          "MAZ": "Hamza Zahoor",
+          "QLR": "Hammad Aziz",
+          "QOW": "Najaf Ali",
+          "QXT": "Mohammad Huzaifa"
+        },
+        "partnerships": [
+          "3H1.65.48.327.56.39.130.87",
+          "327.6.5.3CD.12.5.18.10",
+          "3CD.16.6.9LW.15.9.32.15",
+          "3CD.0.0.9LT.0.1.0.1",
+          "3CD.19.6.FTU.10.3.30.9"
+        ]
+      },
       "fow": [
         130,
         148,
@@ -24,6 +77,63 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CZR.4.4.1.0.4.4.2.LDA.MAZ/-/",
+          "N5F.27.11.5.1.29.53.2.5ZZ.MAZ/-/",
+          "CZT.4.3.1.0.13.30.2.LDA.5ZZ/-/",
+          "QOW.38.35.3.2.70.92.1.5ZZ/-/",
+          "QXT.12.20.0.0.83.115.1.QLR/-/",
+          "CWY.26.17.2.2.105.142.2.QLR.9LW/-/",
+          "CZS.19.17.4.0.110.146.2.5ZZ.327/-/",
+          "1D5.7.7.1.0/-",
+          "CWW.9.6.0.1/-",
+          "5XR/-",
+          "DFL/-"
+        ],
+        "bowl": [
+          "LDA.38.24.0.2",
+          "QLR.23.24.0.2",
+          "3CD.13.6.0.0",
+          "5ZZ.24.24.0.3",
+          "13S.23.24.0.0",
+          "9LT.34.18.0.0"
+        ],
+        "extras": "4.1.9.0.0",
+        "names": {
+          "13S": "Usman Qadir",
+          "1D5": "Zahid Mahmood",
+          "2": "Ganapathi Vignesh",
+          "327": "Imran Butt",
+          "3CD": "Salman Ali Agha",
+          "5XR": "Shahnawaz Dahani",
+          "5ZZ": "Ahmed Daniyal",
+          "9LT": "Ali Razzaq",
+          "9LW": "Farhan Yousaf",
+          "CWW": "Umar Khalid",
+          "CWY": "Ghulam Raza",
+          "CZR": "Aqeel Danish",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "CZT": "Ali Asghar",
+          "DFL": "Asif Ali Chandio",
+          "LDA": "Mohammad Salman",
+          "MAZ": "Hamza Zahoor",
+          "N5F": "Malhar Rasool",
+          "QLR": "Hammad Aziz",
+          "QOW": "Najaf Ali",
+          "QXT": "Mohammad Huzaifa"
+        },
+        "partnerships": [
+          "CZR.4.4.N5F.0.0.4.4",
+          "N5F.16.6.CZT.4.3.26.9",
+          "N5F.11.5.QOW.11.11.23.16",
+          "QOW.27.24.QXT.11.17.39.41",
+          "QXT.1.3.CWY.18.10.23.13",
+          "CWY.8.7.CZS.19.15.27.22",
+          "CZS.0.2.1D5.2.3.4.5",
+          "1D5.5.4.CWW.9.6.14.10"
+        ]
+      },
       "fow": [
         4,
         13,

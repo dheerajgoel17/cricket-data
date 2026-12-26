@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "FLX.59.69.7.2.110.85.2.62Y.5UP/-/",
+          "LUV.1.4.0.0.13.5.4.CR3/-/",
+          "5MQ.27.44.2.0.122.98.2.62Y.5UT/-/",
+          "5P8.80.84.7.0.288.232.2.5UZ.62Y/-/",
+          "BUK.14.33.1.0.176.130.2.230.5UT/-/",
+          "C4.26.32.1.0.247.189.2.5UT.5UZ/-/",
+          "5NL.3.6.0.0.255.194.2.62Y.5UT/-/",
+          "5TR.9.12.1.0.277.218.2.E3.QX4/-/",
+          "5MS.3.5.0.0.289.232.5.E3/-/",
+          "BWM.2.2.0.0/-",
+          "BWE.11.6.2.0.297.245.2.5UZ.5UR/-/"
+        ],
+        "bowl": [
+          "5UT.35.42.0.1",
+          "5UZ.42.45.0.2",
+          "D1A.41.60.0.0",
+          "62Y.39.60.1.3",
+          "E3.61.54.0.2",
+          "230.25.36.0.1"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "230": "Ravikumar Samarth",
+          "3": "Joginder Sharma",
+          "5MQ": "Kunal Chandela",
+          "5MS": "Mayank Mishra",
+          "5NL": "Vijay Sharma",
+          "5P8": "Vaibhav Kandpal",
+          "5TR": "Abhay Negi",
+          "5UP": "Yash Rathod",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62Y": "Harsh Dubey",
+          "BUK": "Harsh Rana",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "CR3": "Mandar Mahale",
+          "D1A": "Yash Kadam",
+          "E3": "Darshan Nalkande",
+          "FLX": "Tejasvi Jaiswal",
+          "LUV": "Lakshya Raichandani",
+          "QX4": "Vaibhav Chouksey"
+        },
+        "partnerships": [
+          "FLX.4.9.LUV.1.4.5.13",
+          "FLX.55.60.5MQ.22.37.80.97",
+          "5MQ.5.7.5P8.7.5.13.12",
+          "5P8.13.22.BUK.14.33.32.55",
+          "5P8.32.39.C4.26.32.59.71",
+          "5P8.2.2.5NL.3.6.5.8",
+          "5P8.15.10.5TR.9.12.24.22",
+          "5P8.11.7.5MS.3.4.14.11",
+          "5MS.0.1.BWM.0.0.0.1",
+          "BWM.2.2.BWE.11.6.13.8"
+        ]
+      },
       "fow": [
         13,
         110,
@@ -36,6 +96,60 @@
     },
     {
       "balls": 242,
+      "card": {
+        "bat": [
+          "5UR.16.30.3.0.55.48.2.BWM.LUV/-/",
+          "FGK.77.72.8.3.138.137.2.5MS.F8Q/-/",
+          "E8.85.88.7.1/-",
+          "5UP.31.30.1.1.207.205.2.C4.LUV/-/",
+          "D1A.15.13.0.1.225.225.3.BWM/-/",
+          "230.9.10.1.0/-",
+          "62Y/-",
+          "QX4/-",
+          "5UZ/-",
+          "E3/-",
+          "5UT/-"
+        ],
+        "bowl": [
+          "5TR.39.42.0.0",
+          "BWE.39.30.0.0",
+          "BWM.39.36.0.2",
+          "5MS.58.56.0.1",
+          "C4.40.42.0.1",
+          "BUK.9.6.0.0",
+          "LUV.22.30.0.0"
+        ],
+        "extras": "0.1.12.1.0",
+        "names": {
+          "230": "Ravikumar Samarth",
+          "3": "Joginder Sharma",
+          "5MS": "Mayank Mishra",
+          "5TR": "Abhay Negi",
+          "5UP": "Yash Rathod",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62Y": "Harsh Dubey",
+          "BUK": "Harsh Rana",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "D1A": "Yash Kadam",
+          "E3": "Darshan Nalkande",
+          "E8": "Dhruv Shorey",
+          "F8Q": "Aditya Rawat",
+          "FGK": "Danish Malewar",
+          "LUV": "Lakshya Raichandani",
+          "QX4": "Vaibhav Chouksey"
+        },
+        "partnerships": [
+          "5UR.16.30.FGK.24.26.48.56",
+          "FGK.53.46.E8.31.37.89.83",
+          "E8.37.39.5UP.31.30.68.69",
+          "E8.4.5.D1A.15.13.20.18",
+          "E8.13.7.230.9.10.22.17"
+        ]
+      },
       "fow": [
         55,
         138,

@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "QYJ.8.3.2.0.3.8.2.IZ.DFM/-/",
+          "CZ3.12.12.2.0.19.28.2.CT0.791/-/",
+          "QXZ.18.17.1.1.51.63.1.13R/-/",
+          "FQ8.51.44.5.1.92.101.2.QLT.QLT/-/",
+          "CZ7.3.6.0.0.60.68.2.QLT.QLT/-/",
+          "77E.2.5.0.0.71.78.8.QLT.791/-/",
+          "CZ9.3.6.0.0.97.101.2.IZ.791/-/",
+          "QM5.0.3.0.0.95.101.3.QLT/-/",
+          "N6A.5.5.1.0.103.113.2.FTY.CT0/-/",
+          "QP1.9.9.0.0/-",
+          "QQQ.2.7.0.0.116.119.1.FTY/-/"
+        ],
+        "bowl": [
+          "IZ.38.24.0.2",
+          "FTY.17.20.0.2",
+          "CT0.19.18.0.1",
+          "13R.18.24.0.1",
+          "QLT.17.24.1.4",
+          "DFM.9.6.0.0"
+        ],
+        "extras": "1.0.4.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "77E": "Mohammad Shahid",
+          "791": "Rehan Afridi",
+          "8": "Shadab Jakati",
+          "CT0": "Shahid Aziz",
+          "CZ3": "Nasir Khan",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "DFM": "Mohammad Naeem",
+          "FQ8": "Dawood Khan",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "N6A": "Farhan Ullah",
+          "QLT": "Fawad Arshad",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QQQ": "Sajjad Ahmed",
+          "QXZ": "Azizullah",
+          "QYJ": "Ishratul Ibad"
+        },
+        "partnerships": [
+          "QYJ.8.3.CZ3.0.0.8.3",
+          "CZ3.12.12.QXZ.7.4.20.16",
+          "QXZ.11.13.FQ8.21.19.35.32",
+          "FQ8.2.3.CZ7.3.6.5.9",
+          "FQ8.8.6.77E.2.5.10.11",
+          "FQ8.20.16.CZ9.3.5.23.21",
+          "CZ9.0.0.QM5.0.3.0.3",
+          "CZ9.0.1.N6A.0.1.0.2",
+          "N6A.5.4.QP1.5.3.12.7",
+          "QP1.4.6.QQQ.2.7.6.13"
+        ]
+      },
       "fow": [
         3,
         19,
@@ -36,6 +93,60 @@
     },
     {
       "balls": 81,
+      "card": {
+        "bat": [
+          "DFM.22.11.2.2.15.28.2.CZ9.CZ3/-/",
+          "9MV.4.4.1.0.12.28.2.QP1.QYJ/-/",
+          "9PE.59.30.7.1/-",
+          "CT1.4.7.1.0.24.33.2.QYJ.QM5/-/",
+          "8FV.15.16.1.1.53.73.8.QQQ.QM5/-/",
+          "QLT.14.13.0.1/-",
+          "791/-",
+          "IZ/-",
+          "13R/-",
+          "CT0/-",
+          "FTY/-"
+        ],
+        "bowl": [
+          "N6A.13.6.0.0",
+          "QP1.15.6.0.1",
+          "CZ9.24.15.0.1",
+          "QYJ.29.24.0.1",
+          "QQQ.12.12.0.1",
+          "77E.19.12.0.0",
+          "CZ3.9.6.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "77E": "Mohammad Shahid",
+          "791": "Rehan Afridi",
+          "8": "Shadab Jakati",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9PE": "Usman Khan JNR",
+          "CT0": "Shahid Aziz",
+          "CT1": "Kashif Noor",
+          "CZ3": "Nasir Khan",
+          "CZ9": "Fahad Hussain",
+          "DFM": "Mohammad Naeem",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "N6A": "Farhan Ullah",
+          "QLT": "Fawad Arshad",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QQQ": "Sajjad Ahmed",
+          "QYJ": "Ishratul Ibad"
+        },
+        "partnerships": [
+          "DFM.22.8.9MV.4.4.28.12",
+          "DFM.0.3.9PE.0.0.0.3",
+          "9PE.1.2.CT1.4.7.5.9",
+          "9PE.24.13.8FV.15.16.40.29",
+          "9PE.34.15.QLT.14.13.48.28"
+        ]
+      },
       "fow": [
         12,
         15,
