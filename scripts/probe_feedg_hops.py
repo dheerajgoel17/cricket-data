@@ -71,7 +71,8 @@ def hop_from(url_var: str, key_var: str) -> tuple[str, str] | None:
 
 def main() -> None:
     api = os.environ["FEEDG_API"].strip().rstrip("/")
-    hops = {"first": hop_from("FEEDG_RELAY", "FEEDG_RELAY_KEY"), "second": hop_from("FEEDG_RELAY_ALT", "FEEDG_RELAY_ALT_KEY"), "direct": None}
+    hops = {"first": hop_from("FEEDG_RELAY", "FEEDG_RELAY_KEY"), "second": hop_from("FEEDG_RELAY_ALT", "FEEDG_RELAY_ALT_KEY"),
+            "third": hop_from("FEEDH_RELAY", "FEEDH_RELAY_KEY"), "direct": None}
     for label, hop in hops.items():
         if label != "direct" and not hop:
             print(f"{label}: not set")
@@ -80,6 +81,12 @@ def main() -> None:
             print(f"{label}: {colo(hop)}")
         listing = read(label, "event_list", hop, f"{api}/api/guest/event_list")
         events = [e for e in (((listing or {}).get("data") or {}).get("events") or []) if e.get("event_type_id") == feedg.CRICKET and e.get("fancy_active")]
+        if listing:
+            cricket = [e for e in (listing.get("data") or {}).get("events") or [] if e.get("event_type_id") == feedg.CRICKET]
+            print(f"{label} list: events={len((listing.get('data') or {}).get('events') or [])} cricket={len(cricket)} "
+                  f"cricket_only_gzipped={len(gzip.compress(json.dumps({'data': {'events': cricket}}).encode()))} top_keys={sorted(listing.get('data') or {})}")
+        if label == "first":  # does the book take a sport filter of its own?
+            read(label, "event_list?event_type_id", hop, f"{api}/api/guest/event_list?event_type_id={feedg.CRICKET}")
         events.sort(key=lambda e: str(e.get("in_play")).lower() not in ("1", "true"))
         for n, stub in enumerate(events[:EVENTS], 1):
             cat = (read(label, f"event {n}", hop, f"{api}/api/guest/event/{stub['event_id']}", b"") or {}).get("data") or {}
