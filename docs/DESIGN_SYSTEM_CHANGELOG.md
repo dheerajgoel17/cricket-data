@@ -1815,3 +1815,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Changed:** `/contact` is a page again, in the legal layout and outside the menus; `LegalNav` also sits under the home page and on About, and the blog footer links the same pages. A Google unit holds its place as a blank strip while it loads, then shows or hands over to TipRun. No new variant or token.
 - **Callers:** `Shell` (home), `AboutPage`, the legal pages, `BlogLayout`, every `AdSlot` place.
 
+### 2026-12-26 — Home Props mix: in-play lines lead the table
+
+- **Path:** `site/src/lib/hot-lines.ts` (`mixHomeRows`).
+- **Changed:** within a fixture's mixed rows, a player or fancy row whose line is in-play now comes before every pre-match row (rule 9a, `inPlayFirst`). The mix had ordered by the match being on, which every row of one fixture shares. Which ten rows are chosen is unchanged. No component or token change.
+- **Callers:** HotHome (phone list and desktop table), app Home.
