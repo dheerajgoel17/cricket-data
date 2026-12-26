@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-26T07:17:40Z",
+ "generated_at_utc": "2026-12-26T07:28:56Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 43.4,
+   "hours_after_end": 43.6,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -123,7 +123,6 @@
   "ben-vs-pdc-51st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142W": "2026-12-21T09:24:17Z",
   "bhr-vs-bhu-final-bhutan-t20i-tri-series-2026-match-updates-15H1": "2026-12-19T11:33:01Z",
   "bhr-vs-mdv-6th-t20i-bhutan-t20i-tri-series-2026-match-updates-15GZ": "2026-12-18T10:59:16Z",
-  "bhu-vs-mdv-5th-t20i-bhutan-t20i-tri-series-2026-match-updates-15GY": "2026-12-18T07:18:39Z",
   "bhu-vs-mdv-eliminator-1-bhutan-t20i-tri-series-2026-match-updates-15H0": "2026-12-19T08:19:11Z",
   "bihr-vs-mp-59th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1431": "2026-12-21T09:24:17Z",
   "bihr-vs-utk-74th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143G": "2026-12-24T13:46:37Z",
@@ -237,7 +236,6 @@
   "tas-w-vs-vic-w-12th-one-day-womens-national-cricket-league-2026-27-match-updates-14I5": "2026-12-21T05:25:16Z",
   "thai-vs-uzb-3rd-t20i-uzbekistan-tour-of-thailand-2026-match-updates-15QB": "2026-12-25T05:47:42Z",
   "thai-vs-uzb-4th-t20i-uzbekistan-tour-of-thailand-2026-match-updates-15QC": "2026-12-25T09:29:51Z",
-  "uae-vs-ugn-24th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156M": "2026-12-18T07:18:39Z",
   "utk-vs-vid-44th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142M": "2026-12-19T09:17:56Z"
  }
 }
