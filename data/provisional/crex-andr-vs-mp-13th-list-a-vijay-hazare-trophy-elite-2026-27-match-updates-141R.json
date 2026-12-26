@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "62Z.0.8.0.0.11.5.2.C4E.8ZN/-/",
+          "OKL.65.103.5.1.222.170.4.5N8/-/",
+          "AUO.0.2.0.0.15.6.2.8YW.5N8/-/",
+          "63C.14.23.1.0.54.33.1.8YW/-/",
+          "JJW.76.84.8.1.220.170.2.C4E.606/-/",
+          "DRL.42.42.4.0.293.249.2.C4E.5NK/-/",
+          "5SB.15.18.1.0.270.219.2.C4E.M55/-/",
+          "5SH.26.15.1.2/-",
+          "5S6.1.2.0.0.295.250.2.901.7XM/-/",
+          "AZ.0.3.0.0/-",
+          "5LR/-"
+        ],
+        "bowl": [
+          "8YW.46.60.1.2",
+          "C4E.52.60.0.4",
+          "901.53.60.0.1",
+          "E6T.52.60.0.0",
+          "DX.44.60.0.0"
+        ],
+        "extras": "2.10.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LR": "Ravi Kiran",
+          "5N8": "Ashwin Hebbar",
+          "5NK": "Dhruva Kumar Reddy",
+          "5S6": "Kumar Kartikeya",
+          "5SB": "Saransh Jain",
+          "5SH": "Arshad Khan",
+          "606": "CR Gnaneshwar",
+          "62Z": "Yash Dubey",
+          "63C": "Shubham Shyamsunder Sharma",
+          "7XM": "Shaik Rasheed",
+          "8YW": "Kavuri Saiteja",
+          "8ZN": "Panduranga Raju",
+          "901": "Kalidindi Raju",
+          "AUO": "Harsh Gawli",
+          "AZ": "Avesh Khan",
+          "C4E": "Satyanarayana Raju",
+          "DRL": "Shivang Kumar",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "JJW": "Atharva Mahajan",
+          "M55": "Duplicate Kalidindi Raju",
+          "OKL": "Saksham Purohit"
+        },
+        "partnerships": [
+          "62Z.0.8.OKL.5.3.5.11",
+          "OKL.0.2.AUO.0.2.1.4",
+          "OKL.4.16.63C.14.23.27.39",
+          "OKL.56.82.JJW.76.84.137.166",
+          "OKL.0.0.DRL.0.2.0.2",
+          "DRL.32.30.5SB.15.18.49.48",
+          "DRL.10.10.5SH.18.13.30.23",
+          "5SH.0.0.5S6.1.2.1.2",
+          "5SH.8.2.AZ.0.3.9.5"
+        ]
+      },
       "runs": 259,
       "team": "Madhya Pradesh",
       "wickets": 8
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "606.13.22.2.0.37.25.1.5SH/-/",
+          "8XQ.26.28.3.0.66.56.2.5SH.AUO/-/",
+          "7XM.74.74.11.0.190.165.4.62Z/-/",
+          "AU.39.57.4.1.166.147.2.5SB.JJW/-/",
+          "5N8.44.54.2.1.279.235.2.5SH.OKL/-/",
+          "8ZN.1.12.0.0.219.181.1.5S6/-/",
+          "901.49.42.3.2/-",
+          "DX.11.8.1.0/-",
+          "C4E/-",
+          "8YW/-",
+          "E6T/-"
+        ],
+        "bowl": [
+          "5LR.50.60.0.0",
+          "AZ.46.48.0.0",
+          "5SH.52.60.0.3",
+          "5S6.52.51.0.1",
+          "5SB.39.60.0.1",
+          "DRL.20.18.0.0"
+        ],
+        "extras": "4.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LR": "Ravi Kiran",
+          "5N8": "Ashwin Hebbar",
+          "5S6": "Kumar Kartikeya",
+          "5SB": "Saransh Jain",
+          "5SH": "Arshad Khan",
+          "606": "CR Gnaneshwar",
+          "62Z": "Yash Dubey",
+          "7XM": "Shaik Rasheed",
+          "8XQ": "M Hemanth Reddy",
+          "8YW": "Kavuri Saiteja",
+          "8ZN": "Panduranga Raju",
+          "901": "Kalidindi Raju",
+          "AU": "Ricky Bhui",
+          "AUO": "Harsh Gawli",
+          "AZ": "Avesh Khan",
+          "C4E": "Satyanarayana Raju",
+          "DRL": "Shivang Kumar",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "JJW": "Atharva Mahajan",
+          "OKL": "Saksham Purohit"
+        },
+        "partnerships": [
+          "606.13.22.8XQ.11.15.25.37",
+          "8XQ.15.13.7XM.16.16.31.29",
+          "7XM.48.43.AU.39.57.91.100",
+          "7XM.10.15.5N8.8.9.18.24",
+          "5N8.15.17.8ZN.1.12.16.29",
+          "5N8.21.28.901.32.32.54.60",
+          "901.17.10.DX.11.8.28.18"
+        ]
+      },
       "runs": 263,
       "team": "Andhra",
       "wickets": 6

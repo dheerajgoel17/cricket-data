@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GAL.49.51.5.0.103.108.4.QE3/18.88-91.98/",
+          "DPT.16.11.3.0.18.25.2.QE3.QEX/19.95-90.02/",
+          "Q4Q.4.13.0.0.42.41.5.QWC/-/",
+          "GAM.21.18.3.0.78.86.2.QEG.PYR/16.17-94.48/",
+          "GAN.7.6.1.0.90.96.2.QEG.PYR/22.88-130.71/",
+          "PEK.19.12.3.0.111.122.2.QE3.QWU/19.67-80.82/",
+          "PEJ.3.4.0.0.120.131.4.QED/6.00-54.55/",
+          "GGS.3.5.0.0.118.129.5.QE6/4.60-63.89/",
+          "GAP.1.1.0.0/21.00-60.00",
+          "GAO/19.00-65.52",
+          "PFO/2.67-57.14"
+        ],
+        "bowl": [
+          "QE3.27.24.0.2",
+          "QWU.12.6.0.0",
+          "QEF.12.12.0.0",
+          "QE6.15.18.0.1",
+          "QWC.22.18.0.1",
+          "QEG.22.18.0.2",
+          "PYR.18.24.0.0"
+        ],
+        "extras": "1.2.4.1.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "DPT": "Komal Khan",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GGS": "Memoona Khalid",
+          "PEJ": "Alzoha Hammad",
+          "PEK": "Aqsa Habib",
+          "PFO": "Maham Nazakat",
+          "PYR": "Sofia Velic",
+          "Q4Q": "Malaika Suhani",
+          "QE3": "Anace Elna Yaung",
+          "QE6": "Kadek Ayu Risnia Emitarianti",
+          "QED": "Ni Putu Elyn Novita Dewi",
+          "QEF": "Ni Komang Sukmayanthi",
+          "QEG": "Intan Berlian",
+          "QEX": "Ni Kadek Dwi Aprilia Putri",
+          "QWC": "Isabella Sirs",
+          "QWU": "Constance Lee Worle"
+        },
+        "partnerships": [
+          "GAL.8.8.DPT.16.11.25.19",
+          "GAL.11.11.Q4Q.4.13.16.24",
+          "GAL.21.18.GAM.21.18.45.36",
+          "GAL.3.6.GAN.7.6.10.12",
+          "GAL.6.8.PEK.6.5.12.13",
+          "PEK.13.7.PEJ.0.1.14.8",
+          "PEJ.2.2.GGS.3.5.7.7",
+          "PEJ.1.1.GAP.1.1.2.2"
+        ]
+      },
       "fow": [
         18,
         42,
@@ -32,6 +90,63 @@
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "QEF.0.3.0.0.3.0.4.GAN/3.00-50.00/",
+          "QE3.15.18.2.0.31.20.2.PFO.GAO/14.00-52.83/",
+          "QEE.4.10.0.0.30.20.1.GAN/13.00-44.83/",
+          "QED.0.2.0.0.42.26.1.GAN/4.00-44.44/",
+          "PYR.17.24.1.0.93.66.1.GAO/40.00-95.24/",
+          "QWU.18.29.1.0.85.61.2.GAN.DPT/2.50-55.56/",
+          "QWC.8.16.0.0.116.77.2.GGS.GAN/2.00-40.00/",
+          "QE6.1.2.0.0.96.69.2.GAO.PEK/-/",
+          "QEG.0.4.0.0.102.71.1.GAP/1.00-15.38/",
+          "QDW.4.8.0.0/-",
+          "QEY.0.0.0.0.116.77.13/0.00-0.00/"
+        ],
+        "bowl": [
+          "GAP.11.24.0.1",
+          "GAO.17.24.0.2",
+          "GAN.14.24.0.3",
+          "PFO.13.18.0.1",
+          "PEJ.12.12.0.0",
+          "GGS.8.14.0.1"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "DPT": "Komal Khan",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GGS": "Memoona Khalid",
+          "PEJ": "Alzoha Hammad",
+          "PEK": "Aqsa Habib",
+          "PFO": "Maham Nazakat",
+          "PYR": "Sofia Velic",
+          "QDW": "Gusti Maia Arsita",
+          "QE3": "Anace Elna Yaung",
+          "QE6": "Kadek Ayu Risnia Emitarianti",
+          "QED": "Ni Putu Elyn Novita Dewi",
+          "QEE": "Hilva Noor",
+          "QEF": "Ni Komang Sukmayanthi",
+          "QEG": "Intan Berlian",
+          "QEY": "Riska Indah Agustina",
+          "QWC": "Isabella Sirs",
+          "QWU": "Constance Lee Worle"
+        },
+        "partnerships": [
+          "QED.0.3.QE3.0.0.0.3",
+          "QE3.14.13.QEE.5.13.20.26",
+          "QE3.0.1.QEF.0.0.0.1",
+          "QED.0.-1.PYR.5.9.6.8",
+          "PYR.12.14.QWU.18.29.35.43",
+          "PYR.0.1.QWC.4.7.5.8",
+          "QWC.1.1.QE6.1.2.3.3",
+          "QWC.1.2.QEG.0.4.2.6",
+          "QWC.2.6.QE5.4.8.6.14"
+        ]
+      },
       "fow": [
         3,
         30,

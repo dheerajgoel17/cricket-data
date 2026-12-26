@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "63P.63.67.6.2.131.110.2.U.5V0/-/",
+          "HPU.30.56.3.0.118.97.1.U/-/",
+          "A13.45.51.5.1.226.189.2.5UH.64L/-/",
+          "1Y.42.55.2.2.234.193.2.U.A0Y/-/",
+          "5I8.10.8.0.1.238.201.2.EGE.A0Y/-/",
+          "5PE.47.30.4.1/-",
+          "M31.15.12.2.0.260.227.1.64L/-/",
+          "63N.46.22.0.5/-",
+          "63O/-",
+          "GE5/-",
+          "5JA/-"
+        ],
+        "bowl": [
+          "EGE.70.54.0.1",
+          "64L.51.54.2.1",
+          "5UH.49.60.0.1",
+          "274.62.42.0.0",
+          "D5.15.12.0.0",
+          "D2X.17.18.0.0",
+          "U.40.60.0.3"
+        ],
+        "extras": "0.9.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1Y": "Mandeep Singh",
+          "274": "Aman Khan",
+          "5I8": "Manisankar Murasingh",
+          "5JA": "Abhijit Sarkar",
+          "5PE": "Lakshay Thareja",
+          "5UH": "Sagar Paresh Udeshi",
+          "5V0": "Mohit Kale",
+          "63N": "Bikramjit Debnath",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "64L": "Gaurav Yadav",
+          "A0Y": "Parameeswaran Sivaraman",
+          "A13": "Sridam Paul",
+          "D2X": "Akash Pugazhendi",
+          "D5": "Shashank Singh",
+          "EGE": "Adil Ayub Tunda",
+          "GE5": "Ajay Sarkar",
+          "HPU": "Tanmay Ghosh",
+          "M31": "Sentu Sarkar",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "63P.59.62.HPU.30.56.97.118",
+          "63P.4.5.A13.8.8.13.13",
+          "A13.37.43.1Y.41.52.79.95",
+          "1Y.1.3.5I8.3.5.4.8",
+          "5I8.7.3.5PE.1.1.8.4",
+          "5PE.9.10.M31.15.12.26.22",
+          "5PE.37.19.63N.46.22.86.41"
+        ]
+      },
       "fow": [
         118,
         131,
@@ -28,6 +85,59 @@
     },
     {
       "balls": 259,
+      "card": {
+        "bat": [
+          "6P6.0.12.0.0.20.2.2.5I8.63P/-/",
+          "5V0.116.111.15.2.250.292.1.63O/-/",
+          "ATL.23.24.4.0.74.70.5.GE5/-/",
+          "A0Y.3.8.0.0.93.79.1.63O/-/",
+          "U.35.43.3.1.160.137.2.63N.63O/-/",
+          "274.133.59.12.11/-",
+          "D5.2.3.0.0/-",
+          "D2X/-",
+          "5UH/-",
+          "64L/-",
+          "EGE/-"
+        ],
+        "bowl": [
+          "5JA.47.48.2.0",
+          "5I8.84.54.0.1",
+          "GE5.65.54.0.1",
+          "63O.67.55.0.2",
+          "63N.44.42.0.1",
+          "5PE.10.6.0.0"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "274": "Aman Khan",
+          "5I8": "Manisankar Murasingh",
+          "5JA": "Abhijit Sarkar",
+          "5PE": "Lakshay Thareja",
+          "5UH": "Sagar Paresh Udeshi",
+          "5V0": "Mohit Kale",
+          "63N": "Bikramjit Debnath",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "64L": "Gaurav Yadav",
+          "6P6": "Neyan Shyam Kangayan",
+          "A0Y": "Parameeswaran Sivaraman",
+          "ATL": "Prasad Pawar",
+          "D2X": "Akash Pugazhendi",
+          "D5": "Shashank Singh",
+          "EGE": "Adil Ayub Tunda",
+          "GE5": "Ajay Sarkar",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "6P6.0.12.5V0.1.8.2.20",
+          "5V0.44.31.ATL.23.24.68.55",
+          "5V0.6.11.A0Y.3.8.9.19",
+          "5V0.22.24.U.35.43.58.67",
+          "5V0.43.37.274.110.53.155.90",
+          "274.23.6.D5.2.3.26.9"
+        ]
+      },
       "fow": [
         20,
         74,

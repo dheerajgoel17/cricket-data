@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "EQX.0.1.0.0.1.0.1.Q8/54.19-84.73/",
+          "P5.40.40.7.0.85.75.2.DMK.5XJ/47.33-90.36/",
+          "13Z.31.36.6.0.71.69.1.SA/27.13-92.24/",
+          "PN.110.103.9.2.290.286.2.1GY.6CD/37.94-77.41/",
+          "1GP.48.45.6.0.152.149.2.Q6.100/34.15-90.32/",
+          "PM.32.48.3.0.245.227.1.DMK/37.36-71.57/",
+          "141.3.8.0.0.268.251.2.Q8.5XJ/28.26-102.27/",
+          "F9K.1.2.0.0.272.254.1.1GY/-/",
+          "DIK.5.4.1.0.278.270.4.Q8.5XJ/5.00-83.33/",
+          "GCY.4.3.1.0.282.275.2.Q8.6CD/3.67-64.71/",
+          "GCW.1.1.0.0/8.80-70.97"
+        ],
+        "bowl": [
+          "Q8.46.60.2.3",
+          "DMK.42.54.0.2",
+          "SA.47.42.0.1",
+          "13W.48.36.0.0",
+          "1GY.47.38.0.2",
+          "Q6.34.36.0.1",
+          "5XJ.20.24.0.0"
+        ],
+        "extras": "0.2.8.1.0",
+        "names": {
+          "100": "Sinalo Jafta",
+          "13W": "Nonkululeko Mlaba",
+          "13Z": "Shafali Verma",
+          "141": "Richa Ghosh",
+          "1GP": "Jemimah Rodrigues",
+          "1GY": "Nadine de Klerk",
+          "4": "Kuthethur Vasudevadas",
+          "5XJ": "Anneke Bosch",
+          "6CD": "Annerie Dercksen",
+          "DIK": "Sayali Satghare",
+          "DMK": "Caitlin Wyngaard",
+          "EQX": "Pratika Rawal",
+          "F9K": "Prema Rawat",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "P5": "Smriti Mandhana",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "SA": "Ayabonga Khaka"
+        },
+        "partnerships": [
+          "EQX.0.1.P5.0.0.0.1",
+          "P5.36.34.13Z.31.36.69.70",
+          "P5.4.6.PN.1.8.6.14",
+          "PN.25.22.1GP.48.45.74.67",
+          "PN.45.45.PM.32.48.78.93",
+          "PN.18.15.141.3.8.24.23",
+          "PN.2.2.F9K.1.2.3.4",
+          "PN.10.3.DIK.5.4.16.7",
+          "PN.1.1.GCY.4.3.5.4",
+          "PN.8.7.GCW.1.1.11.8"
+        ]
+      },
       "fow": [
         1,
         71,
@@ -36,6 +96,65 @@
     },
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "PK.8.6.2.0.6.8.1.DIK/51.31-76.04/",
+          "V6.15.28.2.0.69.57.5.GCY/34.02-81.07/",
+          "5XJ.42.45.5.2.92.76.5.GCY/20.83-76.80/",
+          "Q6.55.62.4.1.227.179.2.13Z.GCW/28.04-69.69/",
+          "Q8.7.8.0.1.100.83.2.GCW.Y5/35.11-78.00/",
+          "100.9.17.1.0.126.102.2.DIK.PN/15.59-71.63/",
+          "6CD.0.3.0.0.130.103.2.F9K.Y5/35.76-91.59/",
+          "1GY.4.4.0.0.138.112.1.DIK/24.60-89.06/",
+          "DMK.44.68.7.0.261.201.2.GCY.GCW/-/",
+          "SA.10.21.1.0/5.29-43.39",
+          "13W.4.7.1.0.269.206.4.DIK.141/4.20-57.80/"
+        ],
+        "bowl": [
+          "DIK.52.60.0.3",
+          "GCW.44.54.0.1",
+          "GCY.27.54.2.3",
+          "PM.37.30.0.0",
+          "F9K.30.53.0.1",
+          "13Z.14.18.0.1"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "100": "Sinalo Jafta",
+          "13W": "Nonkululeko Mlaba",
+          "13Z": "Shafali Verma",
+          "141": "Richa Ghosh",
+          "1GY": "Nadine de Klerk",
+          "4": "Kuthethur Vasudevadas",
+          "5XJ": "Anneke Bosch",
+          "6CD": "Annerie Dercksen",
+          "DIK": "Sayali Satghare",
+          "DMK": "Caitlin Wyngaard",
+          "F9K": "Prema Rawat",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "PK": "Laura Wolvaardt",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "SA": "Ayabonga Khaka",
+          "V6": "Tazmin Brits",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "PK.8.6.V6.0.0.8.6",
+          "V6.15.28.5XJ.30.34.49.62",
+          "5XJ.12.11.Q6.7.13.19.24",
+          "Q6.0.0.Q8.7.8.7.8",
+          "Q6.9.9.100.9.17.19.26",
+          "Q6.1.1.6CD.0.3.1.4",
+          "Q6.5.4.1GY.4.4.9.8",
+          "Q6.33.35.DMK.32.54.67.89",
+          "DMK.12.14.SA.9.20.22.34",
+          "SA.1.1.13W.4.7.5.8"
+        ]
+      },
       "fow": [
         6,
         69,

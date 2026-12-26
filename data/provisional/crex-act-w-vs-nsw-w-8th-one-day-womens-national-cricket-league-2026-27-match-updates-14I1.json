@@ -6,12 +6,109 @@
   "innings": [
     {
       "balls": 283,
+      "card": {
+        "bat": [
+          "4WS.30.32.6.0.55.46.5.B8B/-/",
+          "384.0.2.0.0.6.3.4.FGE/-/",
+          "AF5.23.46.2.0.106.76.4.B8B/-/",
+          "9QM.56.74.7.0.211.150.2.6F5.3EH/-/",
+          "CQ6.0.6.0.0.118.77.4.786/-/",
+          "B8A.26.46.4.0.197.138.1.Y4/-/",
+          "DBU.12.26.1.0.244.163.2.36L.FGF/-/",
+          "B89.14.27.2.0.261.173.2.36H.144/-/",
+          "376.0.6.0.0.266.173.2.6F5.Y4/-/",
+          "W8.0.6.0.0.283.183.1.36H/-/"
+        ],
+        "bowl": [
+          "Y4.30.42.0.1",
+          "FGE.11.18.0.0",
+          "B8B.39.42.1.1",
+          "36L.28.60.1.1",
+          "36H.16.43.2.2",
+          "144.18.30.0.0",
+          "6F5.36.48.1.2"
+        ],
+        "extras": "0.5.5.2.0",
+        "names": {
+          "144": "Erin Burns",
+          "36H": "Sarah Coyte",
+          "36L": "Samantha Bates",
+          "376": "Holly Ferling",
+          "384": "Carly Leeson",
+          "3EH": "Tahlia Wilson",
+          "4WS": "Olivia Porter",
+          "6F5": "Georgia Adams",
+          "786": "Claire Moore",
+          "9QM": "Annie Wikman",
+          "AF5": "Paris Bowdler",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "B8B": "Frankie Nicklin",
+          "CQ6": "Grace Lyons",
+          "DBU": "Grace Dignam",
+          "FGE": "Caoimhe Bray",
+          "FGF": "Eva Ragg",
+          "W8": "Anesu Mushangwe",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": []
+      },
       "runs": 183,
       "team": "ACT Meteors Women",
       "wickets": 10
     },
     {
       "balls": 177,
+      "card": {
+        "bat": [
+          "3EH.73.89.9.0/56.50-94.17",
+          "386.87.82.13.0.166.177.8.4WS.CQ6/24.00-94.12/",
+          "786.2.7.0.0/24.50-59.04",
+          "144/-",
+          "FGF/-",
+          "Y4/7.50-60.00",
+          "FGE/33.00-80.49",
+          "36H/15.00-150.00",
+          "36L/3.00-60.00",
+          "B8B/-",
+          "6F5/55.00-57.89"
+        ],
+        "bowl": [
+          "B89.19.24.0.0",
+          "W8.41.48.0.0",
+          "GK7.10.6.0.0",
+          "DBU.35.42.0.0",
+          "376.28.12.0.0",
+          "B8A.15.12.0.0",
+          "384.16.18.0.0",
+          "4WS.17.15.0.1"
+        ],
+        "extras": "4.1.18.1.0",
+        "names": {
+          "144": "Erin Burns",
+          "36H": "Sarah Coyte",
+          "36L": "Samantha Bates",
+          "376": "Holly Ferling",
+          "384": "Carly Leeson",
+          "386": "Katie Mack",
+          "3EH": "Tahlia Wilson",
+          "4WS": "Olivia Porter",
+          "6F5": "Georgia Adams",
+          "786": "Claire Moore",
+          "8": "Shadab Jakati",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "B8B": "Frankie Nicklin",
+          "CQ6": "Grace Lyons",
+          "DBU": "Grace Dignam",
+          "FGE": "Caoimhe Bray",
+          "FGF": "Eva Ragg",
+          "GK7": "Amy Hunter",
+          "W8": "Anesu Mushangwe",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": []
+      },
       "runs": 186,
       "team": "NSW Women",
       "wickets": 1

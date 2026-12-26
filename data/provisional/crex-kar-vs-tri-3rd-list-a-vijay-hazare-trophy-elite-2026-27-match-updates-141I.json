@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "63P.16.23.2.0.73.49.2.C33.27I/-/",
+          "HPU.100.133.10.1.271.251.1.946/-/",
+          "A13.2.5.0.0.82.57.2.949.27I/-/",
+          "1Y.75.89.5.2.225.192.5.BJ/-/",
+          "5I8.16.13.3.0.253.223.2.C33.27I/-/",
+          "M31.15.9.0.2.280.261.2.EF.946/-/",
+          "63N.20.16.3.0.300.292.2.C33.949/-/",
+          "5JA.15.8.0.2.293.283.2.EF.949/-/",
+          "GE5.2.3.0.0.297.289.2.C33.7K/-/",
+          "B70.0.1.0.0/-",
+          "63O/-"
+        ],
+        "bowl": [
+          "EF.67.60.0.2",
+          "946.56.54.1.1",
+          "C33.64.54.0.4",
+          "949.32.60.0.1",
+          "BJ.47.60.0.1",
+          "246.14.12.0.0"
+        ],
+        "extras": "1.11.19.0.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "246": "Nikin Jose",
+          "27I": "Krishnan Shrijith",
+          "5I8": "Manisankar Murasingh",
+          "5JA": "Abhijit Sarkar",
+          "63N": "Bikramjit Debnath",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "7K": "Karun Nair",
+          "946": "Abhilash Shetty",
+          "949": "Shreesha Achar",
+          "A13": "Sridam Paul",
+          "B70": "Viki Saha",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "EF": "Prasidh Krishna",
+          "GE5": "Ajay Sarkar",
+          "HPU": "Tanmay Ghosh",
+          "M31": "Sentu Sarkar"
+        },
+        "partnerships": [
+          "63P.16.23.HPU.21.50.49.73",
+          "HPU.5.4.A13.2.5.8.9",
+          "HPU.50.54.1Y.75.89.135.143",
+          "HPU.15.15.5I8.16.13.31.28",
+          "HPU.9.10.M31.15.8.28.18",
+          "M31.0.1.63N.10.8.10.9",
+          "63N.7.5.5JA.15.8.22.13",
+          "63N.1.1.GE5.2.3.5.4",
+          "63N.2.2.B70.0.1.3.3"
+        ]
+      },
       "runs": 292,
       "team": "Tripura",
       "wickets": 9
     },
     {
       "balls": 260,
+      "card": {
+        "bat": [
+          "246.121.120.13.2/-",
+          "4C.21.18.3.1.36.42.1.5JA/-/",
+          "7K.0.2.0.0.44.46.1.5JA/-/",
+          "96S.63.73.7.0.173.153.1.63N/-/",
+          "96H.84.43.9.5.252.282.2.GE5.A13/-/",
+          "C33.2.4.0.0/-",
+          "27I/-",
+          "EF/-",
+          "946/-",
+          "BJ/-",
+          "949/-"
+        ],
+        "bowl": [
+          "5I8.43.48.0.0",
+          "5JA.53.54.1.2",
+          "63N.43.54.0.1",
+          "63O.36.36.0.0",
+          "GE5.65.44.0.1",
+          "B70.52.24.0.0"
+        ],
+        "extras": "1.1.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "246": "Nikin Jose",
+          "27I": "Krishnan Shrijith",
+          "4C": "Mayank Agarwal",
+          "5I8": "Manisankar Murasingh",
+          "5JA": "Abhijit Sarkar",
+          "63N": "Bikramjit Debnath",
+          "63O": "Chiranjit Paul",
+          "7K": "Karun Nair",
+          "946": "Abhilash Shetty",
+          "949": "Shreesha Achar",
+          "96H": "Smaran Ravichandran",
+          "96S": "Aneesh K V",
+          "A13": "Sridam Paul",
+          "B70": "Viki Saha",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "EF": "Prasidh Krishna",
+          "GE5": "Ajay Sarkar"
+        },
+        "partnerships": [
+          "246.21.18.4C.21.18.42.36",
+          "246.4.6.7K.0.2.4.8",
+          "246.44.56.96S.63.73.107.129",
+          "246.45.36.96H.84.43.129.79",
+          "246.7.4.C33.2.4.12.8"
+        ]
+      },
       "runs": 294,
       "team": "Karnataka",
       "wickets": 4

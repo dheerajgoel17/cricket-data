@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "87L.83.79.12.1.151.149.2.946.246/-/",
+          "5KI.14.24.2.0.47.46.2.C33.27I/-/",
+          "64P.51.58.2.2.165.160.2.946.96H/-/",
+          "1D8.65.55.1.4.286.329.2.C33.BJ/-/",
+          "64V.54.33.7.1.218.231.1.949/-/",
+          "7DC.38.33.3.1.277.307.2.EF.7K/-/",
+          "7DD.12.8.2.0.294.340.2.EF.7K/-/",
+          "5KW.22.11.2.2/-",
+          "2K.0.0.0.0/-",
+          "DSM/-",
+          "5KZ/-"
+        ],
+        "bowl": [
+          "EF.42.60.0.2",
+          "946.82.54.1.2",
+          "C33.83.48.0.2",
+          "949.42.42.0.1",
+          "BJ.53.36.0.0",
+          "246.48.60.0.0"
+        ],
+        "extras": "0.5.10.1.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "246": "Nikin Jose",
+          "27I": "Krishnan Shrijith",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KZ": "Mukesh Kumar",
+          "64P": "Sudip Kumar Gharami",
+          "64V": "Sumanta Gupta",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "7K": "Karun Nair",
+          "87L": "Abishek Porel",
+          "946": "Abhilash Shetty",
+          "949": "Shreesha Achar",
+          "96H": "Smaran Ravichandran",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "DSM": "Aamir Gani",
+          "EF": "Prasidh Krishna"
+        },
+        "partnerships": [
+          "87L.30.24.5KI.14.24.46.48",
+          "87L.53.55.64P.43.49.103.104",
+          "64P.8.9.1D8.3.5.11.14",
+          "1D8.17.20.64V.54.33.71.53",
+          "1D8.33.26.7DC.38.33.76.59",
+          "1D8.12.4.7DD.10.5.22.9",
+          "7DD.2.3.5KW.8.5.11.8",
+          "5KW.14.6.2K.0.0.15.6"
+        ]
+      },
       "fow": [
         47,
         151,
@@ -30,6 +87,61 @@
     },
     {
       "balls": 294,
+      "card": {
+        "bat": [
+          "246.36.43.6.0.85.63.1.5KW/-/",
+          "4C.14.18.3.0.35.39.1.5KZ/-/",
+          "7K.10.22.1.0.77.60.1.5KW/-/",
+          "27I.24.24.2.1.134.108.3.DSM/-/",
+          "96S.89.71.7.4.216.232.2.5KW.87L/-/",
+          "96H.115.76.8.5.281.337.2.5KZ.64S/-/",
+          "BJ.39.31.4.0/-",
+          "C33.1.2.0.0.283.338.2.2K.5KW/-/",
+          "949.2.6.0.0.292.343.2.5KZ.5KW/-/",
+          "EF.5.2.1.0/-",
+          "946/-"
+        ],
+        "bowl": [
+          "2K.58.60.1.1",
+          "5KW.73.54.0.3",
+          "5KZ.67.60.0.3",
+          "1D8.69.60.0.0",
+          "DSM.78.60.0.1"
+        ],
+        "extras": "0.3.9.1.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "246": "Nikin Jose",
+          "27I": "Krishnan Shrijith",
+          "2K": "Mohammed Shami",
+          "4C": "Mayank Agarwal",
+          "5KW": "Akash Deep",
+          "5KZ": "Mukesh Kumar",
+          "64S": "Pradipta Pramanik",
+          "7K": "Karun Nair",
+          "87L": "Abishek Porel",
+          "946": "Abhilash Shetty",
+          "949": "Shreesha Achar",
+          "96H": "Smaran Ravichandran",
+          "96S": "Aneesh K V",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "DSM": "Aamir Gani",
+          "EF": "Prasidh Krishna"
+        },
+        "partnerships": [
+          "246.24.17.4C.14.18.39.35",
+          "246.11.20.7K.10.22.21.42",
+          "246.1.6.27I.2.2.3.8",
+          "27I.22.22.96S.19.27.45.49",
+          "96S.70.44.96H.52.39.124.83",
+          "96H.63.37.BJ.37.28.105.65",
+          "BJ.0.0.C33.1.2.1.2",
+          "BJ.2.3.949.2.6.5.9",
+          "BJ.0.0.EF.5.2.5.2"
+        ]
+      },
       "fow": [
         35,
         77,
