@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-27 01:13 IST
+# Cricket value bets - 2026-12-27 02:01 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 414 prices
+- **smarkets**: ok, 418 prices
 - **feedl**: ok, 815 prices, 29 events
 - **feedk**: ok, 156 prices, 7 events
 - **feedg**: ok, 40 prices, 5 events
 - **feedf**: ok, 504 prices, 10 events
-- **feedh**: ok, 3025 prices, 54 events
+- **feedh**: ok, 3025 prices, 57 events
 - **feede**: ok, 1140 prices, 29 events
-- **feedj**: ok, 797 prices, 17 events
-- **feedi**: ok, 2827 prices, 40 events
+- **feedj**: ok, 765 prices, 16 events
+- **feedi**: ok, 2899 prices, 42 events
 
-Matches starting in next 168h: **37**, markets priced: **487**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **39**, markets priced: **489**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,6 @@ Matches starting in next 168h: **37**, markets priced: **487**, value bets: **7*
 - **Sydney Thunder vs Melbourne Renegades / G9181 batter_sixes / David Warner under 0.5** - why: Model 54% vs market 40% for under 0.5 sixes; form 1.0 sixes/inn recency-weighted T20 (n_eff 55.3; last 5: 0, 2, 2, 0, 0), bats in 99% of games played; vs Melbourne Renegades: 2 inns avg 1.5; context adj: venue environment -7%. Notes: 2 market source(s) for fair price; model 0.544 vs market 0.400; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Sri Lanka / G3555 bowler_wickets / Eshan Malinga over 1.5** - why: Model 32% vs market 23% for over 1.5 wkts; form 1.3 wkts/spell recency-weighted T20 (n_eff 44.9; last 5: 1, 1, 2, 1, 2), bowls in 96% of games, 3.4 overs/spell; vs India: 2 spells avg 1.0; context adj: opposition strength -1%. Notes: 1 market source(s) for fair price; model 0.317 vs market 0.234; assumes bet void if player doesn't bat/bowl - check book rules
 
-Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Central Districts Stags (male), Kelvin Cc (male), Melbourne Pirates (male), Z Sports (male)
+Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Central Districts Stags (male), GHK Properties (male), Karwan Cricket Club (male), Kelvin Cc (male), Melbourne Pirates (male), Z Sports (male)
 
-Runtime 266.8s. Snapshot: `odds_20261226T194338Z.jsonl.gz`
+Runtime 214.0s. Snapshot: `odds_20261226T203104Z.jsonl.gz`
