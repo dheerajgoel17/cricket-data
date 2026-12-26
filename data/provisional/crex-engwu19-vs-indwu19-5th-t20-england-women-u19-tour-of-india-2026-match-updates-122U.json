@@ -6,6 +6,67 @@
   "innings": [
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "JQP.20.14.4.0.27.38.2.P23.LC4/7.43-91.23/",
+          "PCY.13.8.3.0.12.17.2.QQL.P20/3.75-115.38/",
+          "O0F.0.3.0.0.18.23.2.KA3.OM6/16.00-116.67/",
+          "HXY.4.4.0.0.30.41.8.P23.BSB/22.00-121.26/",
+          "KBO.1.2.0.0.31.41.2.QL1.GBH/6.67-76.92/",
+          "JYG.29.29.3.0.90.104.2.QL1.KA3/8.40-68.85/",
+          "PGB.4.5.0.0.38.47.4.P20/10.50-95.45/",
+          "NZY.34.36.4.0.104.116.2.P20.OM6/19.50-169.57/",
+          "GJN.3.6.0.0.107.117.2.P20.QL1/2.50-62.50/",
+          "I19.1.2.0.0.111.119.1.QL1/1.00-50.00/",
+          "NZX.2.3.0.0/3.00-64.29"
+        ],
+        "bowl": [
+          "KA3.22.18.0.1",
+          "QQL.24.12.0.1",
+          "P23.14.18.0.2",
+          "QL1.9.15.0.3",
+          "P20.25.18.0.2",
+          "P22.13.18.0.0",
+          "LC4.7.12.0.0"
+        ],
+        "extras": "0.5.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "BSB": "Shreyash Chavan",
+          "GBH": "Ishawari Awasare",
+          "GJN": "Phoebe Brett",
+          "HXY": "Genevieve Jeer",
+          "I19": "Lucy Kate Randle-Bissell",
+          "JQP": "Bryony Gillgrass",
+          "JYG": "Amelia Oliver",
+          "KA3": "Anaadi Tagde",
+          "KBO": "Flora Davies",
+          "LC4": "Purva Siwach",
+          "NZX": "Vinali Weerappuli",
+          "NZY": "Clara Thaker",
+          "O0F": "Shristi Patil",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "PCY": "Amelie Bishop",
+          "PGB": "Skye Thomas",
+          "QL1": "Uma Kashvi",
+          "QQL": "Palak Singh"
+        },
+        "partnerships": [
+          "JQP.3.4.PCY.13.8.17.12",
+          "JQP.5.3.O0F.0.3.6.6",
+          "JQP.12.7.HXY.2.2.15.9",
+          "HXY.2.2.KBO.1.1.3.3",
+          "KBO.0.1.JYG.0.0.0.1",
+          "JYG.1.2.PGB.5.5.6.7",
+          "JYG.28.27.NZY.25.26.57.53",
+          "NZY.9.10.GJN.3.4.12.14",
+          "GJN.0.2.I19.1.1.1.3",
+          "I19.0.1.NZX.2.3.2.4"
+        ]
+      },
       "fow": [
         12,
         18,
@@ -36,6 +97,58 @@
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "GBH.13.18.1.0.33.39.2.JQP.PCY/8.00-90.32/",
+          "OM6.34.28.3.1.59.59.4.JYG/27.40-107.87/",
+          "BSB.39.35.5.0.91.109.1.NZY/1.00-20.00/",
+          "LBX.22.15.4.0/31.00-182.35",
+          "P20.6.3.1.0/50.00-161.29",
+          "QL1/45.00-160.71",
+          "KA3/0.00-0.00",
+          "P23/0.00-0.00",
+          "QQL/0.00-0.00",
+          "LC4/40.00-173.91",
+          "P22/0.00-0.00"
+        ],
+        "bowl": [
+          "GJN.30.21.0.0",
+          "NZY.21.18.0.1",
+          "I19.12.12.0.0",
+          "JQP.17.18.0.1",
+          "NZX.28.18.0.0",
+          "HXY.15.12.0.0"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "BSB": "Shreyash Chavan",
+          "GBH": "Ishawari Awasare",
+          "GJN": "Phoebe Brett",
+          "HXY": "Genevieve Jeer",
+          "I19": "Lucy Kate Randle-Bissell",
+          "JQP": "Bryony Gillgrass",
+          "JYG": "Amelia Oliver",
+          "KA3": "Anaadi Tagde",
+          "LBX": "Samaira Raghav",
+          "LC4": "Purva Siwach",
+          "NZX": "Vinali Weerappuli",
+          "NZY": "Clara Thaker",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "PCY": "Amelie Bishop",
+          "QL1": "Uma Kashvi",
+          "QQL": "Palak Singh"
+        },
+        "partnerships": [
+          "GBH.13.18.OM6.20.16.39.34",
+          "OM6.14.12.BSB.5.13.20.25",
+          "BSB.34.22.LBX.14.11.50.33",
+          "LBX.8.4.P20.6.3.14.7"
+        ]
+      },
       "fow": [
         33,
         59,

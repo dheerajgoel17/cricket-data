@@ -6,12 +6,115 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "FYJ.12.7.2.0.10.17.2.M8.5YR/-/",
+          "HIG.9.7.2.0.17.38.2.GYT.N8/-/",
+          "5I.49.25.5.3.54.101.5.M8/-/",
+          "1LE.43.26.5.2.77.140.2.IN.M8/-/",
+          "2Q1.1.3.0.0.61.109.5.M8/-/",
+          "7R8.16.7.1.1.73.133.2.IN.5YR/-/",
+          "LJ.10.8.0.1.90.154.4.N8.5YR/-/",
+          "1PZ.2.3.0.0.83.149.8.N8.5YR/-/",
+          "LG.3.4.0.0/-",
+          "I3/-",
+          "79Z/-"
+        ],
+        "bowl": [
+          "IN.22.18.0.2",
+          "M8.36.18.0.3",
+          "GYT.33.18.0.1",
+          "1NM.31.18.0.0",
+          "N8.30.18.0.1"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "1LE": "Chamara Kapugedera",
+          "1NM": "Saeed Ajmal",
+          "1PZ": "Collins Obuya",
+          "2": "Ganapathi Vignesh",
+          "2Q1": "Mark Deyal",
+          "5I": "Shakib Al Hasan",
+          "5YR": "Romaine Morris",
+          "79Z": "Dominic Wesonga",
+          "7R8": "Zahid Ali",
+          "FYJ": "Mayank Choudhary",
+          "GYT": "Saurin Thakar",
+          "HIG": "Leo Fransisco",
+          "I3": "Malinda Pushpakumara",
+          "IN": "Miguel Cummins",
+          "LG": "Kesrick Williams",
+          "LJ": "Rayad Emrit",
+          "M8": "Robbie Frylinck",
+          "N8": "Ryan Burl"
+        },
+        "partnerships": [
+          "FYJ.12.7.HIG.4.3.17.10",
+          "HIG.5.4.5I.11.3.21.7",
+          "5I.38.22.1LE.23.15.63.37",
+          "1LE.7.4.2Q1.1.3.8.7",
+          "1LE.7.5.7R8.16.7.24.12",
+          "1LE.6.2.LJ.1.2.7.4",
+          "LJ.7.3.1PZ.2.3.9.6",
+          "LJ.2.3.LG.3.4.5.7"
+        ]
+      },
       "runs": 154,
       "team": "London Giants",
       "wickets": 8
     },
     {
       "balls": 87,
+      "card": {
+        "bat": [
+          "ML.53.29.5.4.53.88.2.7R8.5I/-/",
+          "5YR.25.20.2.2.46.76.1.LJ/-/",
+          "N8.38.18.4.2/-",
+          "10O.8.6.1.0.62.98.2.7R8.2Q1/-/",
+          "5VT.26.14.1.2/-",
+          "ERU/-",
+          "QTG/-",
+          "M8/-",
+          "GYT/-",
+          "1NM/-",
+          "IN/-"
+        ],
+        "bowl": [
+          "5I.23.12.0.0",
+          "LG.32.18.0.0",
+          "I3.20.12.0.0",
+          "2Q1.17.9.0.0",
+          "LJ.26.18.0.1",
+          "7R8.35.18.0.2"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "10O": "Jermaine Blackwood",
+          "1NM": "Saeed Ajmal",
+          "2": "Ganapathi Vignesh",
+          "2Q1": "Mark Deyal",
+          "5I": "Shakib Al Hasan",
+          "5VT": "Chirag J Gandhi",
+          "5YR": "Romaine Morris",
+          "7R8": "Zahid Ali",
+          "ERU": "Faiz Ahmed",
+          "GYT": "Saurin Thakar",
+          "I3": "Malinda Pushpakumara",
+          "IN": "Miguel Cummins",
+          "LG": "Kesrick Williams",
+          "LJ": "Rayad Emrit",
+          "M8": "Robbie Frylinck",
+          "ML": "Chadwick Walton",
+          "N8": "Ryan Burl",
+          "QTG": "Yash Gohil"
+        },
+        "partnerships": [
+          "ML.48.26.5YR.25.20.76.46",
+          "ML.5.3.N8.7.4.12.7",
+          "N8.2.3.10O.8.6.10.9",
+          "N8.29.11.5VT.26.14.57.25"
+        ]
+      },
       "runs": 155,
       "team": "Meru Thunders",
       "wickets": 3

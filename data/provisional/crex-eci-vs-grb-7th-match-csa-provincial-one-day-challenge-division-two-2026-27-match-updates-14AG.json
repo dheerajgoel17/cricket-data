@@ -8,7 +8,7 @@
   "players": [],
   "result": "win",
   "result_margin": "127 runs",
-  "source": "multi(crex,crex)",
+  "source": "crex",
   "status": "cricsheet_missing",
   "team_a": "Garden Route Badgers",
   "team_b": "Eastern Cape Iinyathi",

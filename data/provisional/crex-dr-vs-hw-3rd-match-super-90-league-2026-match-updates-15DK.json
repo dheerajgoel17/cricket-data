@@ -6,12 +6,117 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "9V.76.37.6.6/-",
+          "1TD.106.45.9.7.80.187.1.98/-/",
+          "10R.6.4.1.0.86.194.1.45/-/",
+          "1IY.16.4.1.2/-",
+          "60V/-",
+          "64/-",
+          "2V/-",
+          "1F/-",
+          "6I1/-",
+          "48/-",
+          "LT/-"
+        ],
+        "bowl": [
+          "1V.36.18.0.0",
+          "1MV.15.6.0.0",
+          "98.40.24.0.1",
+          "QTI.34.12.0.0",
+          "45.30.12.0.1",
+          "21W.52.18.0.0"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10R": "Bhanuka Rajapaksa",
+          "1F": "Pawan Negi",
+          "1IY": "Peter Trego",
+          "1MV": "Dhammika Prasad",
+          "1TD": "Phil Mustard",
+          "1V": "Bipul Sharma",
+          "21W": "Kristopher Ramsaran",
+          "2V": "Pawan Suyal",
+          "45": "Abhimanyu Mithun",
+          "48": "Asad Pathan",
+          "60V": "Shakeeb Ahmed",
+          "64": "Wayne Parnell",
+          "6I1": "Brad Evans",
+          "98": "Imran Tahir",
+          "9V": "Rishi Dhawan",
+          "LT": "Amila Aponso",
+          "QTI": "David Mumbo"
+        },
+        "partnerships": [
+          "9V.88.37.1TD.106.44.187.81",
+          "9V.1.1.10R.6.4.7.5",
+          "9V.0.0.1IY.16.4.16.4"
+        ]
+      },
       "runs": 210,
       "team": "Haryana Warriors",
       "wickets": 2
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "8L.5.5.1.0.8.7.2.64.10R/-/",
+          "5M2.23.16.2.1.37.69.2.2V.48/-/",
+          "YH.100.50.15.2.90.165.2.64.1F/-/",
+          "IBZ.16.11.0.2.57.104.2.LT.1IY/-/",
+          "5YA.4.2.1.0.59.108.1.LT/-/",
+          "21W.9.8.0.0/-",
+          "1V/-",
+          "45/-",
+          "98/-",
+          "1MV/-",
+          "P1V/-",
+          "QTI/-"
+        ],
+        "bowl": [
+          "6I1.33.18.0.0",
+          "64.17.12.0.2",
+          "1F.21.12.0.0",
+          "2V.19.12.0.1",
+          "LT.41.24.0.2",
+          "60V.26.12.0.0"
+        ],
+        "extras": "0.1.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10R": "Bhanuka Rajapaksa",
+          "1F": "Pawan Negi",
+          "1IY": "Peter Trego",
+          "1MV": "Dhammika Prasad",
+          "1V": "Bipul Sharma",
+          "21W": "Kristopher Ramsaran",
+          "2V": "Pawan Suyal",
+          "45": "Abhimanyu Mithun",
+          "48": "Asad Pathan",
+          "5M2": "Priyank Panchal",
+          "5YA": "Yasir Kaleem",
+          "60V": "Shakeeb Ahmed",
+          "64": "Wayne Parnell",
+          "6I1": "Brad Evans",
+          "8L": "Brendan Taylor",
+          "98": "Imran Tahir",
+          "IBZ": "Mohit Kalyan",
+          "LT": "Amila Aponso",
+          "P1V": "Farmanullah Ghari",
+          "QTI": "David Mumbo",
+          "YH": "Angelo Perera"
+        },
+        "partnerships": [
+          "8L.5.5.5M2.2.3.7.8",
+          "5M2.21.13.YH.32.15.62.28",
+          "YH.21.12.IBZ.16.11.35.23",
+          "YH.0.0.5YA.4.2.4.2",
+          "YH.47.23.21W.9.8.57.31"
+        ]
+      },
       "runs": 165,
       "team": "Delhi Royals",
       "wickets": 5

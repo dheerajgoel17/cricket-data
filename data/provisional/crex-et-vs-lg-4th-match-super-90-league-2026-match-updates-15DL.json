@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "6R6.8.6.1.0.12.13.1.LG/-/",
+          "QUN.0.1.0.0.2.1.5.5I/-/",
+          "874.0.1.0.0.3.1.1.5I/-/",
+          "QUP.4.8.1.0.16.14.2.H9.1LE/-/",
+          "2XG.38.32.2.2.77.79.1.2Q1/-/",
+          "QUO.0.4.0.0.22.15.2.5I.2Q1/-/",
+          "7FS.21.18.1.2.58.55.4.H9/-/",
+          "6CN.21.13.0.2/-",
+          "QTH.2.4.0.0.86.91.1.2Q1/-/",
+          "69G.5.3.1.0/-",
+          "1YY/-"
+        ],
+        "bowl": [
+          "5I.12.12.0.3",
+          "LG.11.12.0.1",
+          "H9.10.18.0.1",
+          "2Q1.35.24.0.2",
+          "LJ.11.12.0.0",
+          "1PZ.22.12.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1LE": "Chamara Kapugedera",
+          "1PZ": "Collins Obuya",
+          "1YY": "Hiren Varaiya",
+          "2Q1": "Mark Deyal",
+          "2XG": "Derval Green",
+          "5I": "Shakib Al Hasan",
+          "69G": "Shohidul Islam",
+          "6CN": "Nicholson Gordon",
+          "6R6": "Kadeem Alleyne",
+          "7FS": "Hafeez Ur Rehman",
+          "874": "Munim Shahriar",
+          "H9": "Mosaddek Hossain",
+          "LG": "Kesrick Williams",
+          "LJ": "Rayad Emrit",
+          "QTH": "Nahason Karanja",
+          "QUN": "Ajay Singh",
+          "QUO": "Abdullah Amin",
+          "QUP": "Nithin Arvind"
+        },
+        "partnerships": [
+          "6R6.1.1.QUN.0.1.1.2",
+          "6R6.0.0.874.0.1.0.1",
+          "6R6.7.5.QUP.4.4.12.9",
+          "QUP.0.4.2XG.0.0.1.4",
+          "2XG.1.2.QUO.0.4.1.6",
+          "2XG.18.18.7FS.21.18.40.36",
+          "2XG.19.12.6CN.5.7.24.19",
+          "6CN.10.5.QTH.2.4.12.9",
+          "6CN.6.1.69G.5.3.11.4"
+        ]
+      },
       "runs": 102,
       "team": "Eldoret Tigers",
       "wickets": 8
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "7RC.37.28.4.2.53.60.8.QUO.874/-/",
+          "1KL.2.9.0.0.17.13.2.QUO.QUP/-/",
+          "2Q1.3.8.0.0.37.49.1.QUO/-/",
+          "P2.11.17.1.0.73.73.3.2XG/-/",
+          "H9.6.11.0.0.72.73.8.1YY.874/-/",
+          "5I.2.6.0.0.85.83.1.7FS/-/",
+          "1PZ.7.3.0.1.81.83.1.6CN/-/",
+          "7R8.0.1.0.0.82.83.1.6CN/-/",
+          "LG.2.4.0.0/-",
+          "1LE.2.3.0.0/-",
+          "LJ/-"
+        ],
+        "bowl": [
+          "7FS.14.12.0.1",
+          "2XG.10.18.0.1",
+          "QUO.14.24.1.3",
+          "6CN.21.12.0.2",
+          "QUN.12.6.0.0",
+          "69G.10.6.0.0",
+          "1YY.4.12.1.1"
+        ],
+        "extras": "0.2.13.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1KL": "Rony Talukdar",
+          "1LE": "Chamara Kapugedera",
+          "1PZ": "Collins Obuya",
+          "1YY": "Hiren Varaiya",
+          "2Q1": "Mark Deyal",
+          "2XG": "Derval Green",
+          "5I": "Shakib Al Hasan",
+          "69G": "Shohidul Islam",
+          "6CN": "Nicholson Gordon",
+          "7FS": "Hafeez Ur Rehman",
+          "7R8": "Zahid Ali",
+          "7RC": "Mayank Kumar",
+          "874": "Munim Shahriar",
+          "H9": "Mosaddek Hossain",
+          "LG": "Kesrick Williams",
+          "LJ": "Rayad Emrit",
+          "P2": "Anamul Haque",
+          "QUN": "Ajay Singh",
+          "QUO": "Abdullah Amin",
+          "QUP": "Nithin Arvind"
+        },
+        "partnerships": [
+          "7RC.11.8.1KL.2.9.13.17",
+          "7RC.20.12.2Q1.3.8.36.20",
+          "7RC.6.8.P2.5.8.11.16",
+          "P2.6.8.H9.6.11.13.19",
+          "P2.0.1.5I.0.0.0.1",
+          "5I.2.5.1PZ.7.3.10.8",
+          "5I.0.0.7R8.0.1.0.1",
+          "5I.0.1.LG.0.2.0.3",
+          "LG.2.2.1LE.2.3.4.5"
+        ]
+      },
       "runs": 87,
       "team": "London Giants",
       "wickets": 8

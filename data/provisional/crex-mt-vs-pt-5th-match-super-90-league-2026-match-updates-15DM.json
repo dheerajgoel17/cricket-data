@@ -6,12 +6,129 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "BQ.0.2.0.0.3.2.2.IN.5VT/-/",
+          "6L.63.38.5.5.80.114.2.M8.10O/-/",
+          "11P.3.5.0.0.13.16.3.IN/-/",
+          "1F0.0.2.0.0.15.16.2.IN.M8/-/",
+          "PTU.1.7.0.0.24.19.1.GYT/-/",
+          "M4P.7.11.0.1.48.50.1.GYT/-/",
+          "8.12.10.2.0.71.92.2.1NM.N8/-/",
+          "KL.12.7.1.1.83.119.2.M8.ML/-/",
+          "2O.6.4.1.0/-",
+          "A2.3.4.0.0.90.128.8.N8.QTG/-/",
+          "QTE/-"
+        ],
+        "bowl": [
+          "IN.27.18.0.3",
+          "M8.18.12.0.2",
+          "GYT.25.24.0.2",
+          "8H.14.6.0.0",
+          "1NM.22.18.0.1",
+          "N8.11.12.0.1"
+        ],
+        "extras": "1.10.10.0.0",
+        "names": {
+          "10O": "Jermaine Blackwood",
+          "11P": "Minod Bhanuka",
+          "1F0": "Sarel Erwee",
+          "1NM": "Saeed Ajmal",
+          "2": "Ganapathi Vignesh",
+          "2O": "Abu Nechim",
+          "5VT": "Chirag J Gandhi",
+          "6L": "Tillakaratne Dilshan",
+          "8": "Shadab Jakati",
+          "8H": "Jeevan Mendis",
+          "A2": "Ankit Rajpoot",
+          "BQ": "Cameron Delport",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "KL": "Isuru Udana",
+          "M4P": "Blake Simpson",
+          "M8": "Robbie Frylinck",
+          "ML": "Chadwick Walton",
+          "N8": "Ryan Burl",
+          "PTU": "Tavleen Singh",
+          "QTE": "Neel Doshi",
+          "QTG": "Yash Gohil"
+        },
+        "partnerships": [
+          "BQ.0.2.6L.1.1.2.3",
+          "6L.11.5.11P.3.5.14.10",
+          "6L.0.0.1F0.0.2.0.2",
+          "6L.1.2.PTU.1.7.3.9",
+          "6L.16.13.M4P.7.11.31.24",
+          "6L.29.13.8.12.10.42.23",
+          "6L.5.4.KL.8.5.22.9",
+          "KL.4.2.2O.1.1.5.3",
+          "2O.5.3.A2.3.4.9.7"
+        ]
+      },
       "runs": 128,
       "team": "Punjab Titans",
       "wickets": 9
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "ML.3.8.0.0.20.12.2.2O.1F0/-/",
+          "7JU.7.9.0.0.14.9.2.A2.M4P/-/",
+          "10O.15.18.1.1.42.46.2.8.11P/-/",
+          "5VT.47.24.2.3.83.123.2.KL.8/-/",
+          "N8.50.25.6.3.88.126.4.PTU.11P/-/",
+          "8H.2.4.0.0/-",
+          "M8.0.1.0.0.89.126.2.2O.11P/-/",
+          "QTG.1.1.0.0/-",
+          "GYT/-",
+          "1NM/-",
+          "IN/-"
+        ],
+        "bowl": [
+          "A2.8.12.0.1",
+          "2O.27.24.0.2",
+          "QTE.11.6.0.0",
+          "PTU.13.6.0.0",
+          "8.27.18.0.1",
+          "KL.24.18.0.1",
+          "6L.17.6.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "10O": "Jermaine Blackwood",
+          "11P": "Minod Bhanuka",
+          "1F0": "Sarel Erwee",
+          "1NM": "Saeed Ajmal",
+          "2": "Ganapathi Vignesh",
+          "2O": "Abu Nechim",
+          "5VT": "Chirag J Gandhi",
+          "6L": "Tillakaratne Dilshan",
+          "7JU": "Akalanka Ganegama",
+          "8": "Shadab Jakati",
+          "8H": "Jeevan Mendis",
+          "A2": "Ankit Rajpoot",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "KL": "Isuru Udana",
+          "M4P": "Blake Simpson",
+          "M8": "Robbie Frylinck",
+          "ML": "Chadwick Walton",
+          "N8": "Ryan Burl",
+          "PTU": "Tavleen Singh",
+          "QTE": "Neel Doshi",
+          "QTG": "Yash Gohil"
+        },
+        "partnerships": [
+          "ML.2.5.7JU.7.9.9.14",
+          "ML.1.3.10O.1.3.3.6",
+          "10O.14.15.5VT.20.7.34.22",
+          "5VT.27.17.N8.49.24.77.41",
+          "N8.1.1.8H.2.4.3.5",
+          "8H.0.0.M8.0.1.0.1",
+          "8H.0.0.QTG.1.1.1.1"
+        ]
+      },
       "runs": 127,
       "team": "Meru Thunders",
       "wickets": 6

@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "T1.30.23.4.0.49.54.1.VO/-/",
+          "7LO.12.16.2.0.32.40.2.VO.7L4/-/",
+          "1HN.4.9.0.0.47.54.1.D8T/-/",
+          "B2O.26.26.1.1.115.124.5.7L5/-/",
+          "13X.6.7.1.0.59.63.2.7L5.B22/-/",
+          "7L6.6.6.1.0.66.70.2.B22.7L2/-/",
+          "GEJ.0.1.0.0.68.71.5.7L5/-/",
+          "7M6.30.28.4.0.117.125.2.7L5.D8T/-/",
+          "7M1.2.2.0.0/-",
+          "6WZ.5.3.0.0/-",
+          "7LV/-"
+        ],
+        "bowl": [
+          "7L7.32.24.0.0",
+          "7L5.20.24.0.4",
+          "B22.27.24.0.1",
+          "VO.24.24.0.2",
+          "D8T.21.24.0.1"
+        ],
+        "extras": "0.8.2.1.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "1HN": "Maddy Green",
+          "2": "Ganapathi Vignesh",
+          "6WZ": "Molly Penfold",
+          "7L2": "Bella James",
+          "7L4": "Olivia Gain",
+          "7L5": "Eden Carson",
+          "7L6": "Polly Inglis",
+          "7L7": "Emma Black",
+          "7LO": "Kate Anderson",
+          "7LV": "Amie Hucker",
+          "7M1": "Kayley Knight",
+          "7M6": "Nensi Patel",
+          "B22": "Marama Downes",
+          "B2O": "Flora Devonshire",
+          "D8T": "PJ Watkins",
+          "GEJ": "Anika Todd",
+          "T1": "Jess Watkin",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "T1.24.16.7LO.12.16.40.32",
+          "T1.6.6.1HN.4.9.14.15",
+          "T1.0.1.B2O.0.1.0.2",
+          "B2O.1.3.13X.6.7.9.10",
+          "B2O.1.1.7L6.6.6.7.7",
+          "B2O.1.1.GEJ.0.1.1.2",
+          "B2O.23.20.7M6.30.27.53.47",
+          "7M6.0.1.7M1.1.1.1.2",
+          "7M1.1.1.6WZ.5.3.7.4"
+        ]
+      },
       "runs": 132,
       "team": "Maunga",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7L2.5.8.1.0.8.5.2.13X.7M6/-/",
+          "B5K.7.6.1.0.33.29.2.13X.6WZ/-/",
+          "7N4.0.6.0.0.15.7.2.6WZ.7L6/-/",
+          "5Z4.58.50.6.0.120.127.1.6WZ/-/",
+          "7L4.25.24.2.1.73.74.1.13X/-/",
+          "87E.9.7.1.0.88.92.2.7M1.T1/-/",
+          "D8T.15.19.1.0/-",
+          "VO/-",
+          "7L5/-",
+          "B22/-",
+          "7L7/-"
+        ],
+        "bowl": [
+          "7LV.22.18.0.0",
+          "13X.21.24.1.3",
+          "6WZ.25.24.0.2",
+          "7M6.11.12.0.0",
+          "7M1.26.24.0.1",
+          "T1.20.18.0.0"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "2": "Ganapathi Vignesh",
+          "5Z4": "Brooke Halliday",
+          "6WZ": "Molly Penfold",
+          "7L2": "Bella James",
+          "7L4": "Olivia Gain",
+          "7L5": "Eden Carson",
+          "7L6": "Polly Inglis",
+          "7L7": "Emma Black",
+          "7LV": "Amie Hucker",
+          "7M1": "Kayley Knight",
+          "7M6": "Nensi Patel",
+          "7N4": "Tash Wakelin",
+          "87E": "Anna Browning",
+          "B22": "Marama Downes",
+          "B5K": "Emma McLeod",
+          "D8T": "PJ Watkins",
+          "T1": "Jess Watkin",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "7L2.5.8.B5K.0.0.5.8",
+          "B5K.1.1.7N4.0.6.2.7",
+          "B5K.6.5.5Z4.15.13.22.18",
+          "5Z4.16.16.7L4.25.24.45.40",
+          "5Z4.9.8.87E.9.7.18.15",
+          "5Z4.18.13.D8T.15.19.35.32"
+        ]
+      },
       "runs": 127,
       "team": "Ngahere",
       "wickets": 6

@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 240,
+      "card": {
+        "bat": [
+          "9PE.37.39.4.0.78.80.2.QUL.LCA/62.50-92.59/",
+          "PYN.17.17.2.0.29.30.2.KC0.KBJ/34.50-99.28/",
+          "MXN.20.22.2.1.75.79.1.QUL/50.57-128.73/",
+          "9LW.1.2.0.0.79.80.1.C2V/49.50-90.69/",
+          "PYM.59.69.5.1/21.83-75.72",
+          "MB0.81.92.10.0/21.83-71.98",
+          "MAZ/45.11-107.41",
+          "MB1/5.13-58.57",
+          "NDB/11.00-91.67",
+          "MAR/8.50-33.33",
+          "QLR/-"
+        ],
+        "bowl": [
+          "QUM.50.36.0.0",
+          "Q2T.32.36.0.0",
+          "KC0.50.54.0.1",
+          "C2V.50.54.0.1",
+          "QUL.37.42.0.2",
+          "LLR.15.18.0.0"
+        ],
+        "extras": "4.1.18.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "C2V": "Farhan Ahmed",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PYM": "Hasnain Abbas Dar",
+          "PYN": "Hayam Khan",
+          "Q2T": "Subhaan Ali",
+          "QLR": "Hammad Aziz",
+          "QUL": "Marley Simpson",
+          "QUM": "Jeet Varaich"
+        },
+        "partnerships": [
+          "9PE.12.13.PYN.17.17.30.30",
+          "9PE.25.24.MXN.20.22.49.46",
+          "9PE.0.2.9LW.1.1.1.3",
+          "9LW.0.1.PYM.0.0.0.1",
+          "PYM.58.69.MB0.81.92.159.161"
+        ]
+      },
       "runs": 239,
       "team": "Pakistan U19",
       "wickets": 4
     },
     {
       "balls": 24,
+      "card": {
+        "bat": [
+          "KBJ.1.4.0.0.10.6.1.QLR/27.64-85.43/",
+          "PZU.2.11.0.0/25.00-64.94",
+          "PZV.6.9.1.0/-",
+          "KC0/15.21-83.29",
+          "KC5/23.27-84.35",
+          "LLR/20.44-90.64",
+          "C2V/25.50-75.00",
+          "Q2T/5.33-55.17",
+          "QUL/-",
+          "QUM/-",
+          "LCA/33.25-117.70"
+        ],
+        "bowl": [
+          "MB1.3.12.1.0",
+          "QLR.11.12.0.1"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "C2V": "Farhan Ahmed",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "MB1": "Mohammad Sayyam",
+          "PZU": "Leo Selvey-Clinton",
+          "PZV": "Bertie Michael",
+          "Q2T": "Subhaan Ali",
+          "QLR": "Hammad Aziz",
+          "QUL": "Marley Simpson",
+          "QUM": "Jeet Varaich"
+        },
+        "partnerships": [
+          "KBJ.1.4.PZU.1.6.6.10",
+          "PZU.1.5.PZV.6.9.10.14"
+        ]
+      },
       "runs": 16,
       "team": "England U19",
       "wickets": 1

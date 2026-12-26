@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "CMI.76.81.7.3.167.192.2.1BN.CDM/-/",
+          "5M7.29.28.4.1.47.46.2.1BN.KC4/-/",
+          "8NA.109.92.12.4.250.249.2.1HY.6TQ/-/",
+          "1G5.17.38.0.0.230.233.1.4HB/-/",
+          "5XY.43.35.4.1.297.318.2.1BN.4HB/-/",
+          "128.14.13.0.1.274.279.2.J8P.I2/-/",
+          "2OT.3.4.0.0.283.290.1.1BN/-/",
+          "5I3.10.7.2.0.299.319.2.1BN.19M/-/",
+          "1FF.1.1.0.0/-",
+          "751.0.1.0.0/-",
+          "KK6/-"
+        ],
+        "bowl": [
+          "J8P.58.60.0.1",
+          "1A4.41.42.0.0",
+          "1BN.62.54.0.5",
+          "6JL.43.48.0.0",
+          "1HY.56.42.0.1",
+          "4HB.53.54.0.1"
+        ],
+        "extras": "0.6.11.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "19M": "Jack Haynes",
+          "1A4": "George Hill",
+          "1BN": "Adam Finch",
+          "1FF": "Prenelan Subrayen",
+          "1G5": "Jason Smith",
+          "1HY": "Mason Crane",
+          "2": "Ganapathi Vignesh",
+          "2OT": "Donovan Ferreira",
+          "4HB": "Calvin Harrison",
+          "5I3": "Andile Simelane",
+          "5M7": "Rubin Hermann",
+          "5XY": "Mitchell Van Buuren",
+          "6JL": "James Coles",
+          "6TQ": "James Rew",
+          "751": "Nqaba Peter",
+          "8NA": "Connor Esterhuizen",
+          "CDM": "Charlie Allison",
+          "CMI": "Modiri Litheko",
+          "I2": "Ollie Pope",
+          "J8P": "Naavya Sharma",
+          "KC4": "Ben Mayes",
+          "KK6": "Jacob Basson"
+        },
+        "partnerships": [
+          "CMI.7.19.5M7.29.28.46.47",
+          "CMI.69.62.8NA.76.58.146.120",
+          "8NA.23.25.1G5.17.38.41.63",
+          "8NA.10.9.5XY.6.11.16.20",
+          "5XY.15.11.128.14.13.30.24",
+          "5XY.7.5.2OT.3.4.11.9",
+          "5XY.15.8.5I3.10.6.28.14",
+          "5I3.0.1.1FF.1.1.1.2",
+          "1FF.0.0.751.0.1.0.1"
+        ]
+      },
       "runs": 319,
       "team": "South Africa A",
       "wickets": 8
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "19M.58.53.6.2.110.121.2.5I3.5M7/-/",
+          "KC4.175.158.14.5.298.318.2.1FF.751/-/",
+          "I2.53.59.3.0.250.266.1.1FF/-/",
+          "6TQ.0.2.0.0.252.266.1.1FF/-/",
+          "CDM.28.28.1.1/-",
+          "6JL.1.1.0.0/-",
+          "1A4/-",
+          "4HB/-",
+          "1HY/-",
+          "1BN/-",
+          "J8P/-"
+        ],
+        "bowl": [
+          "KK6.62.42.0.0",
+          "128.61.60.0.0",
+          "1FF.51.60.0.3",
+          "5I3.62.60.0.1",
+          "751.65.60.0.0",
+          "2OT.18.18.0.0"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "19M": "Jack Haynes",
+          "1A4": "George Hill",
+          "1BN": "Adam Finch",
+          "1FF": "Prenelan Subrayen",
+          "1HY": "Mason Crane",
+          "2": "Ganapathi Vignesh",
+          "2OT": "Donovan Ferreira",
+          "4HB": "Calvin Harrison",
+          "5I3": "Andile Simelane",
+          "5M7": "Rubin Hermann",
+          "6JL": "James Coles",
+          "6TQ": "James Rew",
+          "751": "Nqaba Peter",
+          "CDM": "Charlie Allison",
+          "I2": "Ollie Pope",
+          "J8P": "Naavya Sharma",
+          "KC4": "Ben Mayes",
+          "KK6": "Jacob Basson"
+        },
+        "partnerships": [
+          "19M.58.53.KC4.61.57.121.110",
+          "KC4.90.82.I2.53.59.145.141",
+          "KC4.0.0.6TQ.0.2.0.2",
+          "KC4.24.19.CDM.27.27.52.46",
+          "CDM.1.1.6JL.1.1.2.2"
+        ]
+      },
       "runs": 320,
       "team": "England A",
       "wickets": 4

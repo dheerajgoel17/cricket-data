@@ -6,12 +6,119 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "9V.13.12.2.0.28.27.1.CP/-/",
+          "1TD.4.9.0.0.19.18.1.86/-/",
+          "10R.7.8.1.0.37.28.5.CP/-/",
+          "1IY.1.4.0.0.32.28.1.NQ/-/",
+          "48.0.3.0.0.35.28.2.NQ.1VA/-/",
+          "1F.21.22.1.1.77.77.2.7PK.CP/-/",
+          "6I1.10.9.0.1.59.61.1.1C0/-/",
+          "64.36.16.0.5/-",
+          "LT.11.7.1.1/-",
+          "DJL/-",
+          "2V/-"
+        ],
+        "bowl": [
+          "94.9.12.0.0",
+          "86.13.12.0.1",
+          "CP.14.12.0.2",
+          "NQ.27.24.1.2",
+          "1C0.15.12.0.1",
+          "7PK.30.18.0.1"
+        ],
+        "extras": "4.0.5.0.0",
+        "names": {
+          "10R": "Bhanuka Rajapaksa",
+          "1C0": "Samit Patel",
+          "1F": "Pawan Negi",
+          "1IY": "Peter Trego",
+          "1TD": "Phil Mustard",
+          "1VA": "Jonathan Wells",
+          "2": "Ganapathi Vignesh",
+          "2V": "Pawan Suyal",
+          "48": "Asad Pathan",
+          "64": "Wayne Parnell",
+          "6I1": "Brad Evans",
+          "7PK": "Tillakaratne Sampath",
+          "86": "Anureet Singh",
+          "94": "Nathan Coulter-Nile",
+          "9V": "Rishi Dhawan",
+          "CP": "Asela Gunaratne",
+          "DJL": "Mohammed Kalim Khan",
+          "LT": "Amila Aponso",
+          "NQ": "Shehan Jayasuriya"
+        },
+        "partnerships": [
+          "9V.12.10.1TD.4.9.18.19",
+          "9V.1.2.10R.7.7.9.9",
+          "10R.0.0.1IY.1.4.1.4",
+          "10R.0.0.48.0.3.0.3",
+          "10R.0.1.1F.0.1.0.2",
+          "1F.19.13.6I1.10.9.33.22",
+          "1F.2.8.64.12.10.16.18",
+          "64.24.6.LT.11.7.35.13"
+        ]
+      },
       "runs": 112,
       "team": "Haryana Warriors",
       "wickets": 7
     },
     {
       "balls": 77,
+      "card": {
+        "bat": [
+          "4VJ.20.11.3.1.23.37.4.2V.1TD/-/",
+          "7A.5.9.1.0.20.37.5.LT/-/",
+          "1VA.14.14.1.1.46.60.1.6I1/-/",
+          "NQ.28.19.1.2.67.101.2.DJL.1F/-/",
+          "1C0.28.19.2.2/-",
+          "DLN.6.5.1.0/-",
+          "CP/-",
+          "QUT/-",
+          "7PK/-",
+          "94/-",
+          "86/-"
+        ],
+        "bowl": [
+          "1F.23.17.0.0",
+          "64.18.12.0.0",
+          "LT.16.12.0.1",
+          "6I1.27.18.0.1",
+          "2V.12.6.0.0",
+          "DJL.10.12.0.1"
+        ],
+        "extras": "8.1.5.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1F": "Pawan Negi",
+          "1TD": "Phil Mustard",
+          "1VA": "Jonathan Wells",
+          "2": "Ganapathi Vignesh",
+          "2V": "Pawan Suyal",
+          "4VJ": "Katene Clarke",
+          "64": "Wayne Parnell",
+          "6I1": "Brad Evans",
+          "7A": "Richard Levi",
+          "7PK": "Tillakaratne Sampath",
+          "86": "Anureet Singh",
+          "94": "Nathan Coulter-Nile",
+          "CP": "Asela Gunaratne",
+          "DJL": "Mohammed Kalim Khan",
+          "DLN": "Naman Sharma",
+          "LT": "Amila Aponso",
+          "NQ": "Shehan Jayasuriya",
+          "QUT": "Ravindu Shah"
+        },
+        "partnerships": [
+          "4VJ.20.11.7A.5.9.37.20",
+          "4VJ.0.0.1VA.0.3.0.3",
+          "1VA.14.11.NQ.9.12.23.23",
+          "NQ.19.7.1C0.20.14.41.21",
+          "1C0.8.5.DLN.6.5.14.10"
+        ]
+      },
       "runs": 115,
       "team": "Nairobi Lions",
       "wickets": 4

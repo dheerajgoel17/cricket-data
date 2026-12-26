@@ -6,12 +6,110 @@
   "innings": [
     {
       "balls": 245,
+      "card": {
+        "bat": [
+          "QR2.17.8.4.0.10.19.2.C18.1TB/-/",
+          "3G1.99.115.8.0.226.194.1.C18/-/",
+          "HWN.19.28.2.0.71.75.1.10J/-/",
+          "6I2.0.9.0.0.82.77.2.10J.1TB/-/",
+          "MR.6.3.0.1.86.84.2.HX7.HXE/-/",
+          "C0Q.26.23.1.2.128.121.2.10J.858/-/",
+          "CTC.0.3.0.0.131.121.2.10J.HX7/-/",
+          "84W.32.46.2.0.245.212.2.8TN.1TB/-/",
+          "KK.0.1.0.0.227.195.1.C18/-/",
+          "QR1.2.7.0.0.238.204.2.C18.10J/-/"
+        ],
+        "bowl": [
+          "8TN.49.47.3.1",
+          "C18.35.42.3.4",
+          "FB8.23.18.0.0",
+          "10J.40.60.1.4",
+          "HX7.35.48.0.1",
+          "17X.27.24.0.0",
+          "HD.3.6.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "10J": "Ainsley Ndlovu",
+          "17X": "Milton Shumba",
+          "1TB": "Luke Jongwe",
+          "2": "Ganapathi Vignesh",
+          "3G1": "Ben Curran",
+          "6I2": "Takudzwanashe Kaitano",
+          "84W": "Victor Chirwa",
+          "858": "Clive Madande",
+          "8TN": "Ernest Masuku",
+          "C0Q": "Tashinga Musekiwa",
+          "C18": "Tinotenda Maposa",
+          "CTC": "Nyasha Mayavo",
+          "FB8": "Tawanda Maposa",
+          "HD": "Brian Chari",
+          "HWN": "Villan Changa",
+          "HX7": "Nkosana Mpofu",
+          "HXE": "Hamid Ali",
+          "KK": "Tendai Chisoro",
+          "MR": "Tarisai Musakanda",
+          "QR1": "Sheldon Mugari",
+          "QR2": "Ahsan Ali Aqil"
+        },
+        "partnerships": []
+      },
       "runs": 212,
       "team": "Mid West Rhinos",
       "wickets": 10
     },
     {
       "balls": 284,
+      "card": {
+        "bat": [
+          "HX7.13.20.1.0.31.17.2.KK.8UD/-/",
+          "HD.74.127.4.1.258.170.1.8UD/-/",
+          "HXE.2.16.0.0.0.0.2.KK.6I2/-/",
+          "HX8.17.29.2.0.115.65.2.QR2.CTC/-/",
+          "17X.25.40.2.0.201.121.2.KK.KK/-/",
+          "858.31.34.0.1.274.186.8.C0Q.CTC/-/",
+          "1TB.2.3.0.0.265.178.2.8UD.8UD/-/",
+          "FB8.9.8.1.0.282.210.2.8UD.KK/-/",
+          "C18.22.7.0.3/-",
+          "10J.0.0.0.0/-",
+          "8TN/-"
+        ],
+        "bowl": [
+          "QR1.27.32.0.0",
+          "KK.25.60.2.3",
+          "8UD.46.42.0.3",
+          "QR2.37.60.0.1",
+          "84W.28.60.0.0",
+          "6I2.11.6.0.0",
+          "C0Q.19.12.0.1",
+          "3G1.13.12.0.0"
+        ],
+        "extras": "5.2.11.0.0",
+        "names": {
+          "10J": "Ainsley Ndlovu",
+          "17X": "Milton Shumba",
+          "1TB": "Luke Jongwe",
+          "2": "Ganapathi Vignesh",
+          "3G1": "Ben Curran",
+          "6I2": "Takudzwanashe Kaitano",
+          "84W": "Victor Chirwa",
+          "858": "Clive Madande",
+          "8TN": "Ernest Masuku",
+          "8UD": "Nkosilatu Nunu",
+          "C0Q": "Tashinga Musekiwa",
+          "C18": "Tinotenda Maposa",
+          "CTC": "Nyasha Mayavo",
+          "FB8": "Tawanda Maposa",
+          "HD": "Brian Chari",
+          "HX7": "Nkosana Mpofu",
+          "HX8": "Taffy Mupariwa",
+          "HXE": "Hamid Ali",
+          "KK": "Tendai Chisoro",
+          "QR1": "Sheldon Mugari",
+          "QR2": "Ahsan Ali Aqil"
+        },
+        "partnerships": []
+      },
       "runs": 213,
       "team": "Matabeleland Tuskers",
       "wickets": 8
