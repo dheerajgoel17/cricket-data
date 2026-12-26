@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XH.56.40.9.1.82.110.5.8YI/-/",
+          "MJY.9.11.0.1.19.25.5.OBV/-/",
+          "F0S.55.44.4.3/-",
+          "8JO.30.20.2.2.111.158.1.7UJ/-/",
+          "XQ.9.5.0.1/-",
+          "DG3/-",
+          "7UE/-",
+          "7U3/-",
+          "7V0/-",
+          "F17/-",
+          "7UK/-"
+        ],
+        "bowl": [
+          "OBV.17.24.0.1",
+          "7UJ.24.24.0.1",
+          "F0O.29.24.0.0",
+          "LB5.13.6.0.0",
+          "8YI.39.18.0.1",
+          "Q1O.38.18.0.0",
+          "7TP.9.6.0.0"
+        ],
+        "extras": "1.4.10.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TP": "Karan Sonavale",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UJ": "Hassnain Ali Shah",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "8JO": "Usama Aqeel Ahmed",
+          "8YI": "Nagullulri Madhav",
+          "DG3": "KT Afreidh",
+          "F0O": "Sagar Parmar",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "LB5": "Junaid Ahmad",
+          "MJY": "Aryadevsinh Vaghela",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XH": "Jatinder Singh",
+          "XQ": "Sandeep Goud"
+        },
+        "partnerships": [
+          "XH.15.8.MJY.9.11.25.19",
+          "XH.41.32.F0S.41.31.85.63",
+          "F0S.7.9.8JO.30.20.48.29",
+          "F0S.7.4.XQ.9.5.16.9"
+        ]
+      },
       "runs": 174,
       "team": "Muscat Thunders",
       "wickets": 3
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "F0I.29.25.0.3.52.58.2.F0S.DG3/-/",
+          "A33.10.9.2.0.14.19.2.DG3.7UK/-/",
+          "Q1O.1.3.0.0.21.24.1.7UK/-/",
+          "7TP.13.7.3.0.35.44.2.7UK.F0S/-/",
+          "LB5.6.11.0.0.56.63.2.7V0.7UE/-/",
+          "8YI.8.6.1.0.65.77.2.F0S.7U3/-/",
+          "7QO.48.25.4.3.103.139.2.7UE.8JO/-/",
+          "OBV.11.8.2.0.75.90.2.F0S.7V0/-/",
+          "J80.4.6.0.0.91.124.8.7V0.MJY/-/",
+          "7UJ.1.3.0.0.96.130.2.7V0.MJY/-/",
+          "F0O.0.0.0.0/-"
+        ],
+        "bowl": [
+          "DG3.22.18.0.1",
+          "7UE.26.19.1.1",
+          "7UK.36.18.0.2",
+          "F0S.28.24.0.3",
+          "7V0.25.24.0.3"
+        ],
+        "extras": "1.1.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UJ": "Hassnain Ali Shah",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "8JO": "Usama Aqeel Ahmed",
+          "8YI": "Nagullulri Madhav",
+          "A33": "Hasnain Ul Wahab",
+          "DG3": "KT Afreidh",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "F0S": "Jeet Shah",
+          "J80": "Adarsh Manure",
+          "LB5": "Junaid Ahmad",
+          "MJY": "Aryadevsinh Vaghela",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj"
+        },
+        "partnerships": [
+          "F0I.8.5.A33.10.9.19.14",
+          "F0I.4.4.Q1O.1.3.5.7",
+          "F0I.7.7.7TP.13.7.20.14",
+          "F0I.10.9.LB5.4.8.14.17",
+          "LB5.2.3.8YI.1.1.5.4",
+          "8YI.7.5.7QO.7.4.14.9",
+          "7QO.1.2.OBV.11.8.13.10",
+          "7QO.29.10.J80.4.6.34.16",
+          "7QO.2.2.7UJ.1.3.6.5",
+          "7QO.9.7.F0O.0.0.9.7"
+        ]
+      },
       "runs": 139,
       "team": "Royal Oman Stallions",
       "wickets": 10

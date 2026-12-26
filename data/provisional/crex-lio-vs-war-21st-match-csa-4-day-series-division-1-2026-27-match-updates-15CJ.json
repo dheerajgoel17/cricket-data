@@ -6,6 +6,55 @@
   "innings": [
     {
       "balls": 634,
+      "card": {
+        "bat": [
+          "1F4.19.31.4.0.55.35.1.1F8/-/",
+          "NA7.39.62.8.0.127.74.3.5HV.5HV/-/",
+          "HWG.47.103.7.0.254.130.1.750/-/",
+          "5XY.13.41.1.0.220.117.5.J5/-/",
+          "9PT.2.10.0.0.238.120.1.BN/-/",
+          "1FY.79.151.10.1.538.268.2.1F8.5XV/-/",
+          "2OM.32.83.3.0.422.218.2.750.5XV/-/",
+          "HV1.54.102.5.0.622.307.2.5HJ.CRD/-/",
+          "M5L.16.51.2.0.634.312.2.5HJ.CRD/-/",
+          "KQ3.0.4.0.0.630.312.1.750/-/",
+          "DCP.0.0.0.0/-"
+        ],
+        "bowl": [
+          "BN.53.132.3.1",
+          "J5.44.102.3.1",
+          "1F8.30.60.2.2",
+          "1F5.31.66.3.0",
+          "750.71.114.2.3",
+          "5HV.28.72.0.1",
+          "5HJ.50.88.1.2"
+        ],
+        "extras": "3.2.2.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1F4": "Dominic Hendricks",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FY": "Wandile Makwetu",
+          "2OM": "Delano Potgieter",
+          "5HJ": "Thomas Kaber",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "5XY": "Mitchell Van Buuren",
+          "750": "Gideon Peters",
+          "9PT": "Richard Seletswane",
+          "BN": "Beuran Hendricks",
+          "CRD": "JP King",
+          "DCP": "Sipho Potsane",
+          "HV1": "Jason Rowles",
+          "HWG": "Armaan Manack",
+          "J5": "Duanne Olivier",
+          "KQ3": "Dayalan Boyce",
+          "M5L": "Wilco de Bruin",
+          "NA7": "Tiaan Brits"
+        },
+        "partnerships": []
+      },
       "fow": [
         55,
         127,
@@ -24,6 +73,54 @@
     },
     {
       "balls": 726,
+      "card": {
+        "bat": [
+          "CMI.55.109.7.0.213.111.2.KQ3.1FY/-/",
+          "A7Q.21.59.3.0.125.51.2.KQ3.1FY/-/",
+          "5HV.29.42.5.0.197.101.2.DCP.1FY/-/",
+          "CRD.137.216.14.5.631.380.2.KQ3.1FY/-/",
+          "5XV.12.13.2.0.233.126.4.5XY/-/",
+          "1F8.154.234.17.1/-",
+          "1F5.0.2.0.0.633.380.1.KQ3/-/",
+          "5HJ.28.51.4.0/-",
+          "750/-",
+          "J5/-",
+          "BN/-"
+        ],
+        "bowl": [
+          "M5L.76.150.4.0",
+          "KQ3.123.180.4.4",
+          "2OM.61.120.1.0",
+          "DCP.86.168.3.1",
+          "HV1.44.54.0.0",
+          "5XY.37.42.0.0",
+          "1F4.9.12.0.0"
+        ],
+        "extras": "5.10.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1F4": "Dominic Hendricks",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FY": "Wandile Makwetu",
+          "2OM": "Delano Potgieter",
+          "5HJ": "Thomas Kaber",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "5XY": "Mitchell Van Buuren",
+          "750": "Gideon Peters",
+          "A7Q": "Muhammad Manack",
+          "BN": "Beuran Hendricks",
+          "CMI": "Modiri Litheko",
+          "CRD": "JP King",
+          "DCP": "Sipho Potsane",
+          "HV1": "Jason Rowles",
+          "J5": "Duanne Olivier",
+          "KQ3": "Dayalan Boyce",
+          "M5L": "Wilco de Bruin"
+        },
+        "partnerships": []
+      },
       "fow": [
         125,
         197,

@@ -6,12 +6,130 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "LCP.5.9.1.0.12.11.2.B7B.XT/-/",
+          "71T.6.5.1.0.14.11.2.CPG.MJU/-/",
+          "7UZ.2.4.0.0.22.13.3.B7B/-/",
+          "7TV.12.10.1.1.30.27.1.CPG/-/",
+          "XV.24.27.2.0.80.71.2.XM.7WO/-/",
+          "LB7.4.9.0.0.49.40.4.MJU.8JQ/-/",
+          "A2V.39.30.4.1.116.154.3.7WO/-/",
+          "F3G.20.8.1.2.92.95.2.XM.CPG/-/",
+          "B77.37.16.4.2.118.157.4.XT.7WO/-/",
+          "BGZ.0.2.0.0.119.157.4.8JQ/-/",
+          "7UL.0.0.0.0/-"
+        ],
+        "bowl": [
+          "CPG.24.24.1.2",
+          "B7B.11.18.0.2",
+          "7WO.27.23.0.1",
+          "XT.34.18.0.0",
+          "XM.38.24.0.2",
+          "GTT.20.12.0.0"
+        ],
+        "extras": "2.1.4.1.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "71T": "Pruthvikumar Machhi",
+          "7TV": "Vinayak Shukla",
+          "7UL": "Hemal Tandel",
+          "7UZ": "Hammad Mirza",
+          "7WO": "Imran Mohammed",
+          "8JQ": "Abdul Rauf Atta Ullah",
+          "A2V": "Aryan Bisht",
+          "B77": "Jan Shafiq",
+          "B7B": "Nadeem Khan",
+          "BGZ": "Abid Ullah",
+          "CPG": "Shahzad Rahim",
+          "F3G": "Syed Amir Shah",
+          "GTT": "Pasindu Madhawa",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MJU": "Sadeep K Hewadewage",
+          "XM": "Mehran Khan",
+          "XT": "Sufyan Mehmood",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.5.9.71T.6.3.11.12",
+          "71T.0.2.7UZ.0.0.0.2",
+          "7UZ.2.4.7TV.0.4.2.8",
+          "7TV.12.6.XV.2.2.14.8",
+          "XV.8.10.LB7.4.9.13.19",
+          "XV.14.15.A2V.16.16.31.31",
+          "A2V.4.4.F3G.20.8.24.12",
+          "A2V.19.10.B77.37.15.59.25",
+          "B77.1.1.BGZ.0.1.3.2",
+          "BGZ.0.1.7UL.0.0.0.1"
+        ]
+      },
       "runs": 157,
       "team": "Majees Titans",
       "wickets": 10
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "XM.10.5.1.1.5.11.2.BGZ.XV/-/",
+          "MJU.60.39.8.1.63.92.4.7UZ.XV/-/",
+          "F0G.18.23.1.1.68.93.2.A2V.7UZ/-/",
+          "ON6.12.16.1.0.99.130.2.A2V.LCP/-/",
+          "8JQ.21.13.3.1.94.128.2.B77.71T/-/",
+          "4GL.1.1.0.0.96.129.4.B77/-/",
+          "B7B.21.10.1.2/-",
+          "GTT.0.2.0.0.101.130.2.A2V.7TV/-/",
+          "XT.8.7.1.0.114.156.2.7UL.7TV/-/",
+          "CPG.0.1.0.0.116.157.4.XV/-/",
+          "7WO.0.0.0.0/-"
+        ],
+        "bowl": [
+          "BGZ.13.12.0.1",
+          "7UL.39.18.0.1",
+          "F3G.23.18.0.0",
+          "XV.36.24.0.0",
+          "B77.25.21.0.1",
+          "A2V.20.24.0.3"
+        ],
+        "extras": "1.1.5.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "4GL": "Amanullah Rafiqi",
+          "71T": "Pruthvikumar Machhi",
+          "7TV": "Vinayak Shukla",
+          "7UL": "Hemal Tandel",
+          "7UZ": "Hammad Mirza",
+          "7WO": "Imran Mohammed",
+          "8JQ": "Abdul Rauf Atta Ullah",
+          "A2V": "Aryan Bisht",
+          "B77": "Jan Shafiq",
+          "B7B": "Nadeem Khan",
+          "BGZ": "Abid Ullah",
+          "CPG": "Shahzad Rahim",
+          "F0G": "Savindu Parera",
+          "F3G": "Syed Amir Shah",
+          "GTT": "Pasindu Madhawa",
+          "LCP": "Abhinav Sharma",
+          "MJU": "Sadeep K Hewadewage",
+          "ON6": "Shivansh Kapoor",
+          "XM": "Mehran Khan",
+          "XT": "Sufyan Mehmood",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "XM.10.5.MJU.0.0.11.5",
+          "MJU.60.39.F0G.18.19.81.58",
+          "F0G.0.4.ON6.1.1.1.5",
+          "ON6.11.13.8JQ.21.13.35.26",
+          "ON6.0.1.4GL.1.1.1.2",
+          "ON6.0.1.B7B.1.2.1.3",
+          "B7B.0.0.GTT.0.2.0.2",
+          "B7B.18.6.XT.8.7.26.13",
+          "B7B.1.1.CPG.0.1.1.2",
+          "B7B.1.1.7WO.0.0.1.1"
+        ]
+      },
       "runs": 158,
       "team": "IAS Invincibles",
       "wickets": 9

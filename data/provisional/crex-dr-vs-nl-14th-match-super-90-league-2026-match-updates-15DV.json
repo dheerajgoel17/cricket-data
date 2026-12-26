@@ -6,12 +6,111 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "8L.11.10.1.0.27.48.2.NQ.CP/-/",
+          "QTK.88.47.6.7.84.150.4.4VJ/-/",
+          "5YA.7.5.1.0.39.62.2.NQ.1C0/-/",
+          "YH.38.23.5.1.85.150.2.94.CP/-/",
+          "IBZ.11.4.1.1/-",
+          "1V.1.1.0.0/-",
+          "21W/-",
+          "45/-",
+          "98/-",
+          "P1V/-",
+          "QTI/-"
+        ],
+        "bowl": [
+          "94.38.24.0.1",
+          "86.41.18.0.0",
+          "NQ.28.18.0.2",
+          "1C0.29.18.0.0",
+          "CP.23.12.0.0"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1V": "Bipul Sharma",
+          "2": "Ganapathi Vignesh",
+          "21W": "Kristopher Ramsaran",
+          "45": "Abhimanyu Mithun",
+          "4VJ": "Katene Clarke",
+          "5YA": "Yasir Kaleem",
+          "86": "Anureet Singh",
+          "8L": "Brendan Taylor",
+          "94": "Nathan Coulter-Nile",
+          "98": "Imran Tahir",
+          "CP": "Asela Gunaratne",
+          "IBZ": "Mohit Kalyan",
+          "NQ": "Shehan Jayasuriya",
+          "P1V": "Farmanullah Ghari",
+          "QTI": "David Mumbo",
+          "QTK": "Sukhpal Phogat",
+          "YH": "Angelo Perera"
+        },
+        "partnerships": [
+          "8L.11.10.QTK.35.17.48.27",
+          "QTK.6.7.5YA.7.5.14.12",
+          "QTK.47.23.YH.38.22.88.45",
+          "YH.0.1.IBZ.0.0.0.1",
+          "IBZ.11.4.1V.1.1.12.5"
+        ]
+      },
       "runs": 162,
       "team": "Delhi Royals",
       "wickets": 4
     },
     {
       "balls": 64,
+      "card": {
+        "bat": [
+          "4VJ.4.4.1.0.4.4.2.1V.QTK/-/",
+          "1VA.53.28.6.2/-",
+          "NQ.102.32.6.11/-",
+          "1C0/-",
+          "7PK/-",
+          "DLN/-",
+          "7A/-",
+          "CP/-",
+          "94/-",
+          "QUT/-",
+          "86/-"
+        ],
+        "bowl": [
+          "1V.51.12.0.1",
+          "98.37.18.0.0",
+          "45.15.6.0.0",
+          "P1V.18.12.0.0",
+          "QTI.19.10.0.0",
+          "21W.23.6.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1V": "Bipul Sharma",
+          "1VA": "Jonathan Wells",
+          "2": "Ganapathi Vignesh",
+          "21W": "Kristopher Ramsaran",
+          "45": "Abhimanyu Mithun",
+          "4VJ": "Katene Clarke",
+          "7A": "Richard Levi",
+          "7PK": "Tillakaratne Sampath",
+          "86": "Anureet Singh",
+          "94": "Nathan Coulter-Nile",
+          "98": "Imran Tahir",
+          "CP": "Asela Gunaratne",
+          "DLN": "Naman Sharma",
+          "NQ": "Shehan Jayasuriya",
+          "P1V": "Farmanullah Ghari",
+          "QTI": "David Mumbo",
+          "QTK": "Sukhpal Phogat",
+          "QUT": "Ravindu Shah"
+        },
+        "partnerships": [
+          "4VJ.4.4.1VA.0.0.4.4",
+          "1VA.53.28.NQ.102.32.159.60"
+        ]
+      },
       "runs": 163,
       "team": "Nairobi Lions",
       "wickets": 1

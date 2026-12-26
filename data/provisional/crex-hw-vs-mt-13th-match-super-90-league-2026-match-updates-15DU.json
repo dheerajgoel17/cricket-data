@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "10O.31.10.3.3.12.41.1.1F/-/",
+          "ERU.41.29.5.0.61.104.2.DJL.6I1/-/",
+          "5VT.46.35.1.3.86.152.2.6I1.48/-/",
+          "N8.29.13.2.2/-",
+          "8H.14.4.2.1/-",
+          "7JU/-",
+          "M8/-",
+          "QTG/-",
+          "GYT/-",
+          "1NM/-",
+          "IN/-"
+        ],
+        "bowl": [
+          "2V.21.6.0.0",
+          "1F.22.6.0.1",
+          "1XK.28.18.0.0",
+          "6I1.41.24.0.1",
+          "DJL.25.18.0.1",
+          "23X.28.18.0.0"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10O": "Jermaine Blackwood",
+          "1F": "Pawan Negi",
+          "1NM": "Saeed Ajmal",
+          "1XK": "Vikum Sanjaya",
+          "23X": "Dilshan Munaweera",
+          "2V": "Pawan Suyal",
+          "48": "Asad Pathan",
+          "5VT": "Chirag J Gandhi",
+          "6I1": "Brad Evans",
+          "7JU": "Akalanka Ganegama",
+          "8H": "Jeevan Mendis",
+          "DJL": "Mohammed Kalim Khan",
+          "ERU": "Faiz Ahmed",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "M8": "Robbie Frylinck",
+          "N8": "Ryan Burl",
+          "QTG": "Yash Gohil"
+        },
+        "partnerships": [
+          "10O.31.10.ERU.8.2.41.12",
+          "ERU.33.27.5VT.28.23.63.50",
+          "5VT.18.12.N8.29.13.48.25",
+          "N8.0.0.8H.14.4.14.4"
+        ]
+      },
       "runs": 166,
       "team": "Meru Thunders",
       "wickets": 3
     },
     {
       "balls": 74,
+      "card": {
+        "bat": [
+          "48.55.30.6.3.46.96.2.GYT.5YR/-/",
+          "1TD.50.26.3.4/-",
+          "1IY.6.4.1.0.52.108.1.ERU/-/",
+          "6I1.28.10.1.3.68.151.1.10O/-/",
+          "64.14.5.2.1/-",
+          "10R/-",
+          "1F/-",
+          "23X/-",
+          "2V/-",
+          "DJL/-",
+          "1XK/-"
+        ],
+        "bowl": [
+          "IN.0.1.0.0",
+          "ERU.57.23.0.1",
+          "GYT.39.18.0.1",
+          "10O.36.18.0.1",
+          "7JU.18.8.0.0",
+          "M8.15.6.0.0"
+        ],
+        "extras": "1.1.11.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10O": "Jermaine Blackwood",
+          "10R": "Bhanuka Rajapaksa",
+          "1F": "Pawan Negi",
+          "1IY": "Peter Trego",
+          "1TD": "Phil Mustard",
+          "1XK": "Vikum Sanjaya",
+          "23X": "Dilshan Munaweera",
+          "2V": "Pawan Suyal",
+          "48": "Asad Pathan",
+          "5YR": "Romaine Morris",
+          "64": "Wayne Parnell",
+          "6I1": "Brad Evans",
+          "7JU": "Akalanka Ganegama",
+          "DJL": "Mohammed Kalim Khan",
+          "ERU": "Faiz Ahmed",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "M8": "Robbie Frylinck"
+        },
+        "partnerships": [
+          "48.55.29.1TD.35.18.98.47",
+          "1TD.-1.1.1IY.6.4.12.5",
+          "1TD.15.6.6I1.28.10.43.16",
+          "1TD.1.1.64.14.5.16.6"
+        ]
+      },
       "runs": 167,
       "team": "Haryana Warriors",
       "wickets": 3

@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 270,
+      "card": {
+        "bat": [
+          "9PE.7.17.0.0.37.45.1.Q2T/59.17-92.21/",
+          "QRI.82.66.11.2.125.156.2.LLR.PH1/-/",
+          "MXN.24.12.5.0.66.89.1.KC0/42.22-125.41/",
+          "9LW.46.47.3.2.163.182.2.M5F.LCA/53.54-93.67/",
+          "PYM.1.3.0.0.130.159.2.PJM.LLR/29.43-73.31/",
+          "MB0.16.40.1.0.209.222.1.Q2T/33.00-75.74/",
+          "MAZ.46.39.3.3.247.247.2.M5F.KC5/46.11-107.24/",
+          "MB1.1.10.0.0.224.228.2.C2V.LLR/5.13-58.57/",
+          "NDB.18.25.2.0.270.270.4.LLR.LCA/11.00-91.67/",
+          "MAR.9.11.1.0/8.50-33.33",
+          "QLR/0.00-0.00"
+        ],
+        "bowl": [
+          "PJM.39.54.0.1",
+          "M5F.43.48.2.2",
+          "Q2T.48.48.0.2",
+          "C2V.55.54.0.1",
+          "KC0.38.36.0.1",
+          "LLR.39.30.0.1"
+        ],
+        "extras": "1.7.12.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "C2V": "Farhan Ahmed",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PH1": "Luke Symington",
+          "PJM": "Tom Edwards",
+          "PYM": "Hasnain Abbas Dar",
+          "Q2T": "Subhaan Ali",
+          "QLR": "Hammad Aziz",
+          "QRI": "Hammad Asif"
+        },
+        "partnerships": [
+          "9PE.7.17.QRI.29.20.45.37",
+          "QRI.18.17.MXN.24.12.44.29",
+          "QRI.35.29.9LW.27.30.67.59",
+          "9LW.2.2.PYM.1.3.3.5",
+          "9LW.17.15.MB0.5.18.23.33",
+          "MB0.11.22.MAZ.29.24.40.46",
+          "MAZ.4.5.MB1.1.10.6.15",
+          "MAZ.13.10.NDB.6.13.19.23",
+          "NDB.12.12.MAR.9.11.23.23"
+        ]
+      },
       "runs": 270,
       "team": "Pakistan U19",
       "wickets": 9
     },
     {
       "balls": 175,
+      "card": {
+        "bat": [
+          "KBJ.0.1.0.0.1.0.2.MB1.9LW/25.31-81.65/",
+          "PD7.19.21.2.1.41.35.2.MB1.MXN/10.00-67.80/",
+          "KC0.13.13.2.0.26.24.2.MB1.MAR/15.15-79.53/",
+          "C2V.7.21.1.0.63.44.2.MB1.9PE/28.09-77.44/",
+          "PH1.0.5.0.0.54.43.2.MB1.QLR/7.00-38.89/",
+          "KC5.1.3.0.0.67.48.2.NDB.QRJ/23.27-84.35/",
+          "LLR.57.48.7.2.156.146.2.MAR.PYM/20.10-88.16/",
+          "LCA.44.51.2.3.170.150.2.NDB.MXN/35.20-109.32/",
+          "M5F.2.9.0.0/3.00-37.50",
+          "Q2T.0.1.0.0.171.150.1.NDB/5.33-55.17/",
+          "PJM.1.2.0.0.175.151.2.MAR.9LW/2.00-25.00/"
+        ],
+        "bowl": [
+          "MB1.47.42.0.5",
+          "QLR.17.42.1.0",
+          "NDB.27.36.0.3",
+          "MAR.36.31.0.2",
+          "PYM.22.24.0.0"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "C2V": "Farhan Ahmed",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MAR": "Niqab Shafiq",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PD7": "Harry Wallace",
+          "PH1": "Luke Symington",
+          "PJM": "Tom Edwards",
+          "PYM": "Hasnain Abbas Dar",
+          "Q2T": "Subhaan Ali",
+          "QLR": "Hammad Aziz",
+          "QRJ": "Ibtisam Azhar"
+        },
+        "partnerships": [
+          "KBJ.0.1.PD7.0.0.0.1",
+          "PD7.10.12.KC0.13.13.24.25",
+          "PD7.9.9.C2V.1.6.11.15",
+          "C2V.6.8.PH1.0.5.8.13",
+          "C2V.0.7.KC5.1.2.1.9",
+          "KC5.0.1.LLR.4.3.4.4",
+          "LLR.53.45.LCA.42.44.98.89",
+          "LCA.2.7.M5F.2.7.4.14",
+          "M5F.0.0.Q2T.0.1.0.1",
+          "M5F.0.2.PJM.1.2.1.4"
+        ]
+      },
       "runs": 151,
       "team": "England U19",
       "wickets": 10

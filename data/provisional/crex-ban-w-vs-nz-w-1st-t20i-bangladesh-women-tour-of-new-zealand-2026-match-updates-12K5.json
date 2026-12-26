@@ -6,12 +6,116 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QD.50.39.6.0.76.98.2.TA.QR/30.35-117.64/",
+          "7KA.33.23.5.0.41.61.2.ANN.TA/17.55-104.61/",
+          "7Y8.62.37.4.4/24.80-127.18",
+          "1HN.28.22.3.0/19.75-106.74",
+          "5Z4/16.29-98.99",
+          "B2O/6.50-65.00",
+          "13X/13.00-109.86",
+          "7L6/6.50-136.84",
+          "VO/8.57-88.24",
+          "7M6/3.00-50.00",
+          "7Z0/5.00-41.67"
+        ],
+        "bowl": [
+          "7EU.33.24.0.0",
+          "DP1.38.18.0.0",
+          "ANN.49.24.0.1",
+          "9PL.24.24.0.0",
+          "TA.25.24.0.1",
+          "GCR.7.6.0.0"
+        ],
+        "extras": "1.0.2.1.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "1HN": "Maddy Green",
+          "2": "Ganapathi Vignesh",
+          "5Z4": "Brooke Halliday",
+          "7EU": "Sanjida Akter Meghla",
+          "7KA": "Georgia Plimmer",
+          "7L6": "Polly Inglis",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "7Z0": "Bree Illing",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "B2O": "Flora Devonshire",
+          "DP1": "Habiba Islam Pinky",
+          "GCR": "Afia Ashima",
+          "QD": "Melie Kerr",
+          "QR": "Nigar Sultana",
+          "TA": "Nahida Akter",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "QD.26.19.7KA.33.23.61.42",
+          "QD.24.20.7Y8.13.15.37.35",
+          "7Y8.49.22.1HN.28.22.79.44"
+        ]
+      },
       "runs": 177,
       "team": "New Zealand Women",
       "wickets": 2
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "ANO.7.11.1.0.21.20.2.13X.1HN/17.64-111.50/",
+          "GCL.4.2.1.0.3.5.2.7Z0.7L6/15.36-107.56/",
+          "BX0.30.30.4.1.75.81.2.7Z0.VO/14.15-85.58/",
+          "QR.32.20.6.0.52.71.3.QD/27.26-93.91/",
+          "1H8.1.6.0.0.62.73.8.QD.7L6/19.05-94.94/",
+          "GCR.3.11.0.0.86.84.2.7Z0.1HN/-/",
+          "9PL.0.2.0.0.77.81.3.7Z0/7.71-71.37/",
+          "TA.9.16.0.0/6.85-69.26",
+          "ANN.15.16.2.0/6.00-200.00",
+          "DP1/0.00-0.00",
+          "7EU/2.00-28.57"
+        ],
+        "bowl": [
+          "7Z0.15.24.1.4",
+          "13X.23.24.0.1",
+          "VO.29.24.0.0",
+          "7M6.21.18.0.0",
+          "QD.15.24.1.2"
+        ],
+        "extras": "4.0.2.0.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "1H8": "Sobhana Mostary",
+          "1HN": "Maddy Green",
+          "2": "Ganapathi Vignesh",
+          "7EU": "Sanjida Akter Meghla",
+          "7L6": "Polly Inglis",
+          "7M6": "Nensi Patel",
+          "7Z0": "Bree Illing",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "ANO": "Dilara Akter",
+          "BX0": "Shathi Rani",
+          "DP1": "Habiba Islam Pinky",
+          "GCL": "Juairiya Ferdous",
+          "GCR": "Afia Ashima",
+          "QD": "Melie Kerr",
+          "QR": "Nigar Sultana",
+          "TA": "Nahida Akter",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "ANO.1.1.GCL.4.2.5.3",
+          "ANO.6.10.BX0.8.8.15.18",
+          "BX0.15.11.QR.32.20.51.31",
+          "BX0.1.4.1H8.1.6.2.10",
+          "BX0.6.7.GCR.1.6.8.13",
+          "GCR.0.0.9PL.0.2.0.2",
+          "GCR.2.5.TA.1.4.3.9",
+          "TA.8.12.ANN.15.15.23.27"
+        ]
+      },
       "runs": 107,
       "team": "Bangladesh Women",
       "wickets": 7

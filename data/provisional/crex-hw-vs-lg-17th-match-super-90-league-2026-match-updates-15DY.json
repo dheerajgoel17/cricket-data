@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "QWA.15.12.3.0.20.28.1.LT/-/",
+          "HIG.12.10.2.0.24.29.2.LT.10R/-/",
+          "5I.53.38.3.4/-",
+          "2Q1.21.12.2.1.45.64.2.DJL.10R/-/",
+          "FYJ.2.5.0.0.60.87.1.LT/-/",
+          "QWB.15.7.0.2.81.122.2.1XK.1IY/-/",
+          "7R8.21.6.2.2/-",
+          "79Z/-",
+          "LJ/-",
+          "QW8/-",
+          "ARZ/-"
+        ],
+        "bowl": [
+          "23X.29.12.0.0",
+          "6I1.23.18.0.0",
+          "1XK.29.18.0.1",
+          "LT.11.12.1.3",
+          "60V.26.18.0.0",
+          "DJL.26.12.0.1"
+        ],
+        "extras": "1.1.5.0.0",
+        "names": {
+          "10R": "Bhanuka Rajapaksa",
+          "1IY": "Peter Trego",
+          "1XK": "Vikum Sanjaya",
+          "2": "Ganapathi Vignesh",
+          "23X": "Dilshan Munaweera",
+          "2Q1": "Mark Deyal",
+          "5I": "Shakib Al Hasan",
+          "60V": "Shakeeb Ahmed",
+          "64": "Wayne Parnell",
+          "6I1": "Brad Evans",
+          "79Z": "Dominic Wesonga",
+          "7R8": "Zahid Ali",
+          "ARZ": "Jagath Poorna Silva",
+          "DJL": "Mohammed Kalim Khan",
+          "FYJ": "Mayank Choudhary",
+          "HIG": "Leo Fransisco",
+          "LJ": "Rayad Emrit",
+          "LT": "Amila Aponso",
+          "QW8": "Yuvraj Bhatti",
+          "QWA": "Usman SN",
+          "QWB": "Navodya SN"
+        },
+        "partnerships": [
+          "QWA.15.12.HIG.12.8.28.20",
+          "HIG.0.2.5I.0.2.1.4",
+          "5I.13.9.2Q1.21.12.35.21",
+          "5I.20.10.FYJ.2.5.23.15",
+          "5I.18.14.QWB.15.7.35.21",
+          "5I.2.3.7R8.21.6.24.9"
+        ]
+      },
       "runs": 146,
       "team": "London Giants",
       "wickets": 5
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "10R.0.1.0.0.1.0.2.2Q1.79Z/-/",
+          "1TD.5.9.1.0.14.9.5.2Q1/-/",
+          "48.17.13.2.0.34.25.2.ARZ.ARZ.FYJ/-/",
+          "1IY.0.1.0.0.15.9.5.2Q1/-/",
+          "6I1.0.1.0.0.16.9.4.LJ/-/",
+          "23X.10.13.1.0.41.37.2.7R8.1PZ/-/",
+          "64.75.38.4.8/-",
+          "60V.6.8.0.0.63.68.2.2Q1.QWA/-/",
+          "1XK.2.3.0.0.81.97.3.7R8/-/",
+          "LT.0.2.0.0.83.97.2.7R8.HIG/-/",
+          "DJL.0.1.0.0/-"
+        ],
+        "bowl": [
+          "2Q1.19.24.0.4",
+          "LJ.24.18.0.0",
+          "ARZ.11.12.0.1",
+          "7R8.23.18.0.3",
+          "QWB.19.12.0.0",
+          "79Z.25.6.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "10R": "Bhanuka Rajapaksa",
+          "1IY": "Peter Trego",
+          "1PZ": "Collins Obuya",
+          "1TD": "Phil Mustard",
+          "1XK": "Vikum Sanjaya",
+          "2": "Ganapathi Vignesh",
+          "23X": "Dilshan Munaweera",
+          "2Q1": "Mark Deyal",
+          "48": "Asad Pathan",
+          "60V": "Shakeeb Ahmed",
+          "64": "Wayne Parnell",
+          "6I1": "Brad Evans",
+          "79Z": "Dominic Wesonga",
+          "7R8": "Zahid Ali",
+          "ARZ": "Jagath Poorna Silva",
+          "DJL": "Mohammed Kalim Khan",
+          "FYJ": "Mayank Choudhary",
+          "HIG": "Leo Fransisco",
+          "LJ": "Rayad Emrit",
+          "LT": "Amila Aponso",
+          "QWA": "Usman SN",
+          "QWB": "Navodya SN"
+        },
+        "partnerships": [
+          "10R.0.1.1TD.0.0.0.1",
+          "1TD.5.9.48.4.4.9.13",
+          "48.0.0.1IY.0.1.0.1",
+          "48.0.0.6I1.0.1.0.1",
+          "48.13.9.23X.3.9.16.18",
+          "23X.7.4.64.5.3.12.7",
+          "64.23.14.60V.6.8.31.22",
+          "64.25.15.1XK.2.3.29.18",
+          "64.0.0.LT.0.2.0.2",
+          "64.22.6.DJL.0.1.25.7"
+        ]
+      },
       "runs": 122,
       "team": "Haryana Warriors",
       "wickets": 9

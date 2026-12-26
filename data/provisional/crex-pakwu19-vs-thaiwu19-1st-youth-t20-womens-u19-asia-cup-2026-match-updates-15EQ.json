@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GAL.24.27.1.0.59.64.2.QWJ.E6K/17.67-95.32/",
+          "DPT.17.15.3.0.29.32.1.QWG/20.88-89.42/",
+          "Q4P.3.8.0.0.43.40.5.QWN/6.00-35.29/",
+          "GAM.25.21.1.0.88.93.2.QWI.QWH/16.38-91.93/",
+          "PEK.47.29.6.1/15.50-70.06",
+          "GAK.2.4.0.0.94.96.2.QWG.QWH/8.45-85.32/",
+          "GAN.10.6.0.1.101.107.2.QWI.QWL/26.00-138.05/",
+          "GGS.2.4.0.0.106.110.4.QWI.QWP/5.25-65.63/",
+          "GAO.3.6.0.0/14.00-73.68",
+          "GAP/21.00-61.76",
+          "PFO/2.00-40.00"
+        ],
+        "bowl": [
+          "QWL.21.12.0.0",
+          "E6K.36.24.0.0",
+          "QWG.19.24.0.2",
+          "QWN.21.18.0.1",
+          "QWH.10.6.0.0",
+          "QWJ.12.12.0.1",
+          "QWI.20.24.0.2"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "DPT": "Komal Khan",
+          "E6K": "Koranit Suwanchonrathi",
+          "GAK": "Fizza Fiaz",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GGS": "Memoona Khalid",
+          "PEK": "Aqsa Habib",
+          "PFO": "Maham Nazakat",
+          "Q4P": "Pakeeza Shabbir",
+          "QWG": "Kesinee Keawjumpol",
+          "QWH": "Phonphimon Khongdee",
+          "QWI": "Mali Laoyeeepa",
+          "QWJ": "Patcharaporn Sorntha",
+          "QWL": "Pattamawadee Suriya",
+          "QWN": "Kewarin Saechao",
+          "QWP": "Kunanya Inwin"
+        },
+        "partnerships": [
+          "GAL.12.14.DPT.17.15.32.29",
+          "GAL.4.6.Q4P.3.8.9.14",
+          "GAL.8.7.GAM.15.9.24.16",
+          "GAM.10.12.PEK.18.17.29.29",
+          "PEK.1.2.GAK.2.4.3.6",
+          "PEK.1.1.GAN.10.6.11.7",
+          "PEK.1.1.GGS.2.4.3.5",
+          "PEK.26.8.GAO.3.6.29.14"
+        ]
+      },
       "runs": 139,
       "team": "Pakistan U19-Women",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QWP.0.9.0.0.12.4.2.GAN.GAM/-/",
+          "MR1.1.13.0.0.36.11.4.PEK.GAM/-/",
+          "PWG.11.26.1.0.56.20.2.GGS.GAL/-/",
+          "E6K.14.29.0.0.108.44.2.GAP.PEK/-/",
+          "QWM.6.22.0.0.90.32.8.GAO.GAM/-/",
+          "QWG.5.10.0.0.109.44.1.GAO/-/",
+          "QWJ.1.2.0.0.113.47.2.GAO.GAN/-/",
+          "QWL.2.2.0.0.115.49.4.GAP/-/",
+          "QWI.3.4.0.0/-",
+          "QWN.2.3.0.0/-",
+          "QWH/-"
+        ],
+        "bowl": [
+          "GAP.11.24.0.1",
+          "GAN.10.24.1.1",
+          "PFO.4.12.0.0",
+          "GGS.9.18.0.1",
+          "PEK.3.12.1.0",
+          "Q4P.2.12.0.0",
+          "GAO.12.18.0.3"
+        ],
+        "extras": "1.1.6.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "E6K": "Koranit Suwanchonrathi",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GGS": "Memoona Khalid",
+          "MR1": "Thanrada Seesawan",
+          "PEK": "Aqsa Habib",
+          "PFO": "Maham Nazakat",
+          "PWG": "Naomi Hamilton",
+          "Q4P": "Pakeeza Shabbir",
+          "QWG": "Kesinee Keawjumpol",
+          "QWH": "Phonphimon Khongdee",
+          "QWI": "Mali Laoyeeepa",
+          "QWJ": "Patcharaporn Sorntha",
+          "QWL": "Pattamawadee Suriya",
+          "QWM": "Kanlaya Khongpanapraison",
+          "QWN": "Kewarin Saechao",
+          "QWP": "Kunanya Inwin"
+        },
+        "partnerships": [
+          "QWP.0.9.MR1.0.3.4.12",
+          "MR1.1.10.PWG.5.14.7.24",
+          "PWG.6.12.E6K.2.8.9.20",
+          "E6K.5.12.QWM.6.22.12.34",
+          "E6K.7.9.QWG.5.9.12.18",
+          "QWG.0.1.QWJ.0.0.0.1",
+          "QWJ.1.2.QWL.2.2.3.4",
+          "QWL.0.0.QWI.1.2.2.2",
+          "QWI.2.2.QWN.2.3.4.5"
+        ]
+      },
       "runs": 53,
       "team": "Thailand U19-Women",
       "wickets": 8
