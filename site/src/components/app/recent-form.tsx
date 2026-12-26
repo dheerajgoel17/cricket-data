@@ -4,7 +4,7 @@ import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { Link } from "react-router-dom";
 import { teamForm } from "@cricket/engine/form.js";
 import { FORMATS } from "@cricket/engine/util.js";
-import { historyLink } from "@/lib/ground";
+import { formFixture, historyLink } from "@/lib/ground";
 import { useData } from "@/lib/data";
 import { useFixtures } from "@/hooks/useEngine";
 import { shortDate } from "@/lib/format";
@@ -46,15 +46,6 @@ export function FormHeadline({ teams, fmt }: { teams: [string, number][]; fmt: s
       </span>
     </span>
   );
-}
-
-/** The match page of a past game, when the schedule still carries it: same sides, same format, starting within a day of the game's date. */
-export function formFixture(fixtures: any[] | undefined, g: any, team: number, fmt?: number): any {
-  const day = Date.parse(`${g.date}T00:00:00Z`);
-  return (fixtures || []).find((f) =>
-    ((f.a_ix === team && f.b_ix === g.opp) || (f.b_ix === team && f.a_ix === g.opp)) &&
-    (fmt == null || !f.fmt || FORMATS.indexOf(f.fmt) === fmt) &&
-    Math.abs(Date.parse(`${String(f.start || f.date).slice(0, 10)}T00:00:00Z`) - day) <= 36e5 * 36);
 }
 
 const rowCls = "flex w-full items-center gap-snug px-gutter py-snug text-left outline-none transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:bg-accent";

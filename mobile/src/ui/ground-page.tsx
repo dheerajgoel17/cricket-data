@@ -232,10 +232,10 @@ function GroundMatches({ list, preferUpcoming }: { list: any[]; preferUpcoming?:
             const historical = f.source === "history";
             const match = historical ? null : liveMatchFor(scores.data, lines.data, f);
             const live = match?.start && sameFixture({ match: `${f.a} vs ${f.b}`, start_utc: match.start, fmt: match.fmt }, f) ? match : null;
-            const item: RailItem = { fixture: f, state: fixtureState(f, live?.status, now), live, noProps: !historical && !!f.noProps };
+            const item: RailItem = { fixture: f, state: fixtureState(f, live?.status, now), live, noProps: !!f.noProps };
             return <View key={f.id || f._key || `${f.a}-${f.b}-${f.start}`} style={styles.match}>
               <Text style={styles.note}>{matchDateLabel(f.start)}</Text>
-              <FixtureCard item={item} now={now} link={!historical} />
+              <FixtureCard item={item} now={now} />
             </View>;
           })}
           {active.length > shown ? <Press accessibilityRole="button" onPress={() => setShown((n) => n + PAGE)} style={styles.more}>

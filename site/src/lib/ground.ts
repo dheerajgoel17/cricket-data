@@ -242,6 +242,15 @@ function historyIndex(store: any) {
   return hit;
 }
 
+/** The match page of a past game, when the schedule still carries it: same sides, same format, starting within a day of the game's date. */
+export function formFixture(fixtures: any[] | undefined, g: any, team: number, fmt?: number): any {
+  const day = Date.parse(`${g.date}T00:00:00Z`);
+  return (fixtures || []).find((f) =>
+    ((f.a_ix === team && f.b_ix === g.opp) || (f.b_ix === team && f.a_ix === g.opp)) &&
+    (fmt == null || !f.fmt || FORMATS.indexOf(f.fmt) === fmt) &&
+    Math.abs(Date.parse(`${String(f.start || f.date).slice(0, 10)}T00:00:00Z`) - day) <= 36e5 * 36);
+}
+
 /** The id that opens history row `m`'s match page. */
 export const historyLink = (store: any, m: number): string => historyIndex(store).byM[m];
 
