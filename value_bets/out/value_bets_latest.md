@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-27 01:00 IST
+# Cricket value bets - 2026-12-27 01:13 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -37,4 +37,4 @@ Matches starting in next 168h: **37**, markets priced: **487**, value bets: **7*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Central Districts Stags (male), Kelvin Cc (male), Melbourne Pirates (male), Z Sports (male)
 
-Runtime 323.3s. Snapshot: `odds_20261226T193053Z.jsonl.gz`
+Runtime 266.8s. Snapshot: `odds_20261226T194338Z.jsonl.gz`
