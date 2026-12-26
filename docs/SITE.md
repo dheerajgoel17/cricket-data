@@ -397,7 +397,7 @@ Below the scoreboard (`MarketPanel`, `components/app/market-panel.tsx`): what th
 
 
 ### Match page sections (Preview, Scorecard)
-Every block is a `Section` heading over a `GroupCard` (`components/app/page.tsx`), the shape of the directory lists. **Preview:** weather (`MatchWeather`: the live source's match sheet for temperature, sky, high / low, rain chance, humidity and wind; the free forecast fills gaps and gives the hours from the start of play, in ground time), where to watch, team form, head to head, squad, press. A past game in form opens its match page when the schedule still carries it, else its innings, toss and ground in place; never a team page. **Scorecard:** batting, bowling, fall of wickets, partnerships (`p` rows of the source's card), yet to bat, match info. The toss line is the live source's, kept once seen (`toss` on the live match), else the past-data row's.
+Every block is a `Section` heading over a `GroupCard` (`components/app/page.tsx`), the shape of the directory lists. **Preview:** weather (`MatchWeather`: the live source's match sheet for temperature, sky, high / low, rain chance, humidity and wind; the free forecast fills gaps and gives the hours from the start of play, in ground time; hidden once the match is final, as the conditions are today's), where to watch, team form, head to head, squad, press. A past game in form opens its match page when the schedule still carries it, else its innings, toss and ground in place; never a team page. **Scorecard:** batting, bowling, fall of wickets, partnerships (`p` rows of the source's card), yet to bat, match info. The toss line is the live source's, kept once seen (`toss` on the live match), else the past-data row's.
 
 ## Fancy.cash Blog
 

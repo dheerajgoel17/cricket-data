@@ -12,6 +12,7 @@ import { matchSquads, squadProfileIndex } from "@cricket/engine/preview.js";
 import { lineupRuleNotice } from "@cricket/engine/competition-rules.js";
 import { teamForm } from "@cricket/engine/form.js";
 import { useData } from "@/lib/data";
+import { fixtureState } from "@/hooks/useEngine";
 import { shortDate } from "@/lib/format";
 import { Link } from "react-router-dom";
 import { track } from "@/lib/analytics";
@@ -216,7 +217,8 @@ export function MatchPreview({
   }, [match?.broadcast, country, logoRows]);
   return (
     <div className="flex min-w-0 flex-col gap-section" aria-label="Match preview">
-      <MatchWeather venue={fx.venue} start={fx.start} sheet={match?.weather} />
+      {/* The conditions are today's, so they say nothing about a match that has finished. */}
+      {fixtureState(fx, match?.status) !== "final" && <MatchWeather venue={fx.venue} start={fx.start} sheet={match?.weather} />}
 
       {!!channels.length && (
         <Section title="Where to watch">
