@@ -608,7 +608,7 @@ def _to_score_runline(m: re.Match[str]) -> str:
 
 
 # A tipster with the more_on_winner setting adds to a match bet with "More On {side} @ price": a second winner bet at that price.
-_MORE_ON = re.compile(r"^(?:add(?:ed)?[ \t]+)?more[ \t]+on[ \t]+(?P<team>[A-Za-z][A-Za-z .&'-]{0,40}?)[ \t]*(?P<price>(?:@|\bat\b)[ \t]*\d+(?:\.\d+)?)", re.I | re.M)
+_MORE_ON = re.compile(r"^(?:add(?:ed)?[ \t]+)?more[ \t]+on[ \t]+(?P<team>[A-Za-z][A-Za-z .&'-]{0,40}?)[ \t]*(?P<price>@[ \t]*\d+(?:\.\d+)?)", re.I | re.M)
 
 
 def _more_on(m: re.Match[str]) -> str:
