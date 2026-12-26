@@ -17,12 +17,26 @@ const KEEP_SENT_DAYS = 30, PAGE = 1000, UA = "cricket-props-hub-push/0.1 (server
 const TTL_S = { match_start: 3600, line_moves: 6 * 3600, saved_lines: 6 * 3600, results: 24 * 3600, match_events: 15 * 60 };
 const b64 = (x) => Buffer.from(typeof x === "string" ? x : JSON.stringify(x)).toString("base64url");
 
+/** fetch for calls that are safe to repeat (reads, deletes, the sign-in): one dropped connection must not fail the run.
+ * Never for a claim or a send, where a repeat could lose or double a message. */
+export async function retrying(url, init = {}, { fetchImpl = fetch, tries = 3, wait = 1000, timeout = 20_000 } = {}) {
+  for (let i = 1; ; i++) {
+    try {
+      const r = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(timeout) });
+      if (r.status < 500 || i >= tries) return r;
+    } catch (e) {
+      if (i >= tries) throw e;
+    }
+    await new Promise((done) => setTimeout(done, wait * i));
+  }
+}
+
 /** An OAuth access token for FCM from the service account's key (a signed JWT exchanged at the account's token address). */
 export async function accessToken(account, { fetchImpl = fetch, now = Date.now() } = {}) {
   const iat = Math.floor(now / 1000), uri = account.token_uri || "https://oauth2.googleapis.com/token";
   const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({ iss: account.client_email, scope: "https://www.googleapis.com/auth/firebase.messaging", aud: uri, iat, exp: iat + 3600 })}`;
   const assertion = `${unsigned}.${createSign("RSA-SHA256").update(unsigned).sign(account.private_key, "base64url")}`;
-  const r = await fetchImpl(uri, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }).toString() });
+  const r = await retrying(uri, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion }).toString() }, { fetchImpl });
   if (!r.ok) throw new Error(`FCM sign-in failed: HTTP ${r.status}`);
   return (await r.json()).access_token;
 }
@@ -43,9 +57,10 @@ export async function sendOne({ project, bearer, fetchImpl = fetch }, token, m) 
   return "retry";
 }
 
-export function database({ base, key, fetchImpl = fetch }) {
+export function database({ base, key, fetchImpl = fetch, wait }) {
   const call = async (path, init = {}) => {
-    const r = await fetchImpl(`${base}/rest/v1/${path}`, { ...init, headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", "User-Agent": UA, ...init.headers }, signal: AbortSignal.timeout(20_000) });
+    const url = `${base}/rest/v1/${path}`, req = { ...init, headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", "User-Agent": UA, ...init.headers } };
+    const r = init.method === "POST" ? await fetchImpl(url, { ...req, signal: AbortSignal.timeout(20_000) }) : await retrying(url, req, { fetchImpl, wait });
     if (!r.ok) throw new Error(`database HTTP ${r.status}`);
     return r;
   };
@@ -113,7 +128,7 @@ export async function run({ db, send, doc, live, fixtures, now = Date.now(), dry
 }
 
 async function siteJson(site, path, secret) {
-  const r = await fetch(`${site}${path}`, { headers: { "User-Agent": UA, Accept: "application/json", ...(secret ? { "x-cd-k": secret } : {}) }, signal: AbortSignal.timeout(30_000) });
+  const r = await retrying(`${site}${path}`, { headers: { "User-Agent": UA, Accept: "application/json", ...(secret ? { "x-cd-k": secret } : {}) } }, { timeout: 30_000 });
   if (!r.ok) throw new Error(`site ${path} HTTP ${r.status}`);
   return unwrapJson(await r.json(), secret);
 }
@@ -137,4 +152,4 @@ async function main() {
   console.log(`push${dryRun ? " (dry run)" : ""}: ${JSON.stringify(stats)}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) main().then(() => process.exit(0), (e) => { console.error(`push failed: ${e.message}`); process.exit(1); });
+if (import.meta.url === `file://${process.argv[1]}`) main().then(() => process.exit(0), (e) => { console.error(`push failed: ${e.message}${e.cause?.code ? ` (${e.cause.code})` : ""}`); process.exit(1); });
