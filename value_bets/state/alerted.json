@@ -19,16 +19,6 @@
   "start_utc": "2026-12-27T08:15:00Z",
   "alerted_at": "2026-12-25T06:04:19.226195+00:00"
  },
- "male|Blue Star|Fortune|2026-12-26|batter_runs||Towhid Hridoy under 24.5|24.5|under": {
-  "edge": 0.0715,
-  "start_utc": "2026-12-26T12:00:00Z",
-  "alerted_at": "2026-12-25T18:34:28.886131+00:00"
- },
- "male|Blue Star|Fortune|2026-12-26|batter_milestone||Najmul Hossain Shanto 50+ no|49.5|under": {
-  "edge": 0.0577,
-  "start_utc": "2026-12-26T12:00:00Z",
-  "alerted_at": "2026-12-25T19:33:37.028170+00:00"
- },
  "male|Central Stags|Wellington Firebirds|2026-12-27|batter_runs||Josh Clarkson under 18.5|18.5|under": {
   "edge": 0.0692,
   "start_utc": "2026-12-27T02:45:00Z",
@@ -58,5 +48,10 @@
   "edge": 0.1024,
   "start_utc": "2026-12-27T08:15:00Z",
   "alerted_at": "2026-12-26T08:33:49.737194+00:00"
+ },
+ "female|Central Districts|Wellington|2026-12-26|batter_runs||Emma McLeod under 14.5|14.5|under": {
+  "edge": 0.0582,
+  "start_utc": "2026-12-26T23:00:00Z",
+  "alerted_at": "2026-12-26T12:34:08.435616+00:00"
  }
 }

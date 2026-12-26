@@ -1,4 +1,61 @@
 {
- "generated_at_ist": "2026-12-26 17:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-26 18:00 IST",
+ "alerts": [
+  {
+   "event_key": "female|Central Districts|Wellington|2026-12-26",
+   "match": "Central Hinds W vs Wellington Blaze W",
+   "start_utc": "2026-12-26T23:00:00Z",
+   "start_ist": "2026-12-27 04:30 IST",
+   "format": "T20",
+   "gender": "female",
+   "market_type": "batter_runs",
+   "market": "1st innings - McLeod, Emma total",
+   "team_scope": "",
+   "selection": "Emma McLeod under 14.5",
+   "player_matched_as": "EMA McLeod",
+   "player_id": "1f1ee021",
+   "player_team": "Central Districts",
+   "stat": "runs",
+   "inn": 0,
+   "line": 14.5,
+   "side": "under",
+   "best_odds": 1.9,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.9,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": null,
+   "implied_prob": 0.5263,
+   "fair_odds": 1.796,
+   "fair_prob": 0.5569,
+   "model_prob": 0.6265,
+   "market_prob": 0.5,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0582,
+   "edge_pct": 5.82,
+   "kelly_quarter_stake_pct": 1.62,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 63% vs market 50% for under 14.5 runs; form 15.5 runs/inn recency-weighted T20 (n_eff 9.4; last 5: 0, 7, 39, 7, 53), bats in 90% of games played; venue unknown/unmatched (venue terms neutral); vs Wellington: 3 inns avg 15.0; context adj: opposition strength -2%",
+   "notes": "3 market source(s) for fair price; model 0.627 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 9.4,
+    "expected": 15.37,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.898,
+    "venue_matched": null,
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": null,
+   "weather": null,
+   "alert_id": "780496d134c89774",
+   "alert_key": "female|Central Districts|Wellington|2026-12-26|batter_runs||Emma McLeod under 14.5|14.5|under",
+   "alerted_at_ist": "2026-12-26 18:04 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
