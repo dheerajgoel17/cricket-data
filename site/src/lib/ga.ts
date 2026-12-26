@@ -1,4 +1,4 @@
-/** Google Analytics 4. Loads on its own — no cookie banner. Ads cookies stay off.
+/** Google Analytics 4. Loads on its own, with no cookie banner. Where the law asks for consent before an analytics cookie, it runs without cookies. Ads cookies stay off.
  *  Measurement id comes from VITE_GA_MEASUREMENT_ID (GitHub secret, inlined at build). */
 
 declare global {
@@ -14,6 +14,12 @@ export function resolveGaId(raw?: string) {
 }
 
 export const GA_ID = resolveGaId(import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined);
+
+/** The EEA (the 27 EU states, Iceland, Liechtenstein, Norway), the UK and Switzerland: no analytics cookie there. Google places the visitor, and a regional consent default wins over the general one. */
+export const NO_COOKIE_REGIONS = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
+  "IS", "LI", "NO", "GB", "CH",
+];
 
 const BOT = /bot|crawl|spider|slurp|headless|preview|facebookexternal|linkedinbot|slackbot|discordbot|whatsapp|telegram|python-requests|curl\/|wget\/|playwright|puppeteer|lighthouse|pagespeed|webdriver/i;
 
@@ -80,7 +86,9 @@ export function initGa(id = GA_ID) {
   started = true;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() { window.dataLayer.push(arguments); };
-  window.gtag("consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  const ads = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+  window.gtag("consent", "default", { ...ads, analytics_storage: "denied", region: NO_COOKIE_REGIONS });
+  window.gtag("consent", "default", { ...ads, analytics_storage: "granted" });
   window.gtag("js", new Date());
   window.gtag("config", id, { send_page_view: false });
   if (looksAutomated()) return;

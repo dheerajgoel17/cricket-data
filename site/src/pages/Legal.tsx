@@ -6,13 +6,13 @@ import { Crumbs, Muted, PageTitle } from "@/components/app/page";
 
 const UPDATED = "23 December 2026";
 
-function LegalDoc({ title, sub, path, crumbs, dated = true, children }: { title: string; sub: string; path: string; crumbs: string; dated?: boolean; children: ReactNode }) {
+function LegalDoc({ title, sub, path, crumbs, dated = true, updated = UPDATED, children }: { title: string; sub: string; path: string; crumbs: string; dated?: boolean; updated?: string; children: ReactNode }) {
   setTitle(title);
   return (
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], [crumbs]]} />
       <PageTitle sub={sub}>{title}</PageTitle>
-      {dated && <p className="text-footnote text-muted-foreground">Last updated {UPDATED}.</p>}
+      {dated && <p className="text-footnote text-muted-foreground">Last updated {updated}.</p>}
       <div className="flex flex-col gap-stack text-callout text-muted-foreground [&_h2]:text-body [&_h2]:font-label [&_h2]:text-foreground [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-tight">{children}</div>
       <LegalNav current={path} />
       <Muted>Fancy.cash is a free cricket stats and data site. It takes no wagers. Some pages carry paid sponsor banners, marked “Sponsored”.</Muted>
@@ -22,7 +22,7 @@ function LegalDoc({ title, sub, path, crumbs, dated = true, children }: { title:
 
 export function PrivacyPage() {
   return (
-    <LegalDoc title="Privacy policy" sub="What an account stores, what stays on your device, and what anonymous counts we keep." path="/privacy-policy" crumbs="Privacy">
+    <LegalDoc title="Privacy policy" sub="What an account stores, what stays on your device, and what anonymous counts we keep." path="/privacy-policy" crumbs="Privacy" updated="26 December 2026">
       <h2>Who we are</h2>
       <p>Fancy.cash is a free cricket stats and data website: hit rates, form, grounds and listed market prices shown as context next to that history. You can browse without signing in. A free optional account (email and password, or Google) is used only so Saved items can sync. This page describes what is stored so the site can run, and the anonymous counts used to see which pages are used.</p>
 
@@ -44,14 +44,15 @@ export function PrivacyPage() {
       <ul>
         <li>A short-lived <b>gate cookie</b> is used only so the data files can load. It is not a tracking cookie and is not used to identify you.</li>
         <li>The desktop sidebar remembers open or collapsed in a <b>sidebar cookie</b> on this device.</li>
+        <li><b>Google Analytics cookies</b> (names starting <b>_ga</b>) count visits and tell a returning browser from a new one. They can last up to two years. They are not set for visitors in the European Economic Area, the United Kingdom or Switzerland.</li>
       </ul>
 
       <h2>Analytics</h2>
       <p>We count page views and a few named button taps (for example opening extra books, sharing a player). Analytics are separate from your Saved account.</p>
       <ul>
         <li><b>Host analytics</b> (when enabled on the host) counts visits without cookies and without personal data.</li>
-        <li><b>Google Analytics 4</b> loads only when a measurement id is configured at build. The tag records the path, referrer, device class, language, and an anonymous country/region from the edge request headers. Headless and crawler browsers are flagged as bots. You can block the tag with a browser privacy tool.</li>
-        <li><b>Google AdSense</b> shows ads on some pages. Google and its partners may use cookies or similar identifiers to serve and measure ads, including ads based on your earlier visits to this and other sites. Where the law requires it (for example in the EEA and the UK) ads load only after you choose in the consent message. You can manage ad personalisation at Google's ad settings page or opt out with a browser privacy tool.</li>
+        <li><b>Google Analytics 4</b> loads only when a measurement id is configured at build. The tag records the path, referrer, device class, language, and an anonymous country/region from the edge request headers. For visitors in the European Economic Area, the United Kingdom and Switzerland it runs without cookies: page views still go to Google, with no cookie to link one visit to the next. Headless and crawler browsers are flagged as bots. You can block the tag with a browser privacy tool.</li>
+        <li><b>Google AdSense</b> shows ads on some pages. Google and its partners may use cookies or similar identifiers to serve and measure ads, including ads based on your earlier visits to this and other sites. You can manage ad personalisation at Google's ad settings page or opt out with a browser privacy tool.</li>
         <li><b>Direct ads</b> (for example a creative hosted by us for a partner) may appear on some pages, marked as sponsored. Those use a click-through link the partner supplies, which can carry our referral code; they are not AdSense. We use the country and region from the edge request to decide whether to show one, and count how often it is seen and tapped.</li>
       </ul>
 
