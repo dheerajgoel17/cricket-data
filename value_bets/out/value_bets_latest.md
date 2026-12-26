@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-26 13:00 IST
+# Cricket value bets - 2026-12-26 13:19 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -6,15 +6,15 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **moviodds_bet365**: ok, 23 prices
 - **smarkets**: ok, 320 prices
 - **feedl**: ok, 550 prices, 15 events
-- **feedg**: ok, 24 prices, 3 events
+- **feedg**: ok, 32 prices, 4 events
 - **feedk**: ok, 293 prices, 9 events
-- **feede**: ok, 206 prices, 14 events
+- **feede**: ok, 208 prices, 14 events
 - **feedh**: ok, 1528 prices, 38 events
 - **feedf**: ok, 386 prices, 11 events
-- **feedj**: ok, 614 prices, 12 events
-- **feedi**: ok, 1560 prices, 24 events
+- **feedj**: ok, 650 prices, 12 events
+- **feedi**: ok, 1574 prices, 23 events
 
-Matches starting in next 168h: **23**, markets priced: **270**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **23**, markets priced: **274**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -39,4 +39,4 @@ Matches starting in next 168h: **23**, markets priced: **270**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Central Districts Stags (male), GHK Properties (male), Karwan Cricket Club (male), Kelvin Cc (male), Z Sports (male)
 
-Runtime 210.5s. Snapshot: `odds_20261226T073050Z.jsonl.gz`
+Runtime 160.9s. Snapshot: `odds_20261226T074945Z.jsonl.gz`
