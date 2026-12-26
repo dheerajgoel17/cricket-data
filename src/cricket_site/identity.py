@@ -8,8 +8,10 @@ the live lookups read ids from it; a name stays the fallback.
 
 A source id is taken from, in this order (an id is never given to two players):
 1. ``data/mappings/player_identity.csv``: a link somebody checked by hand. It overrides every automatic link.
-2. The photo map: the conservative name match in ``crex_assets`` (surname and first initial agree, an ambiguous name is skipped).
-3. The books: the pipeline already resolved a book line to our id, so for a *priced* player an exact full-name match (his history name or a name the books use
+2. The scorecards: a scraped match carries the source's player id on each row, so a player of ours whose rows all carry one id is that source player, whatever the names
+   suggest (``card_links``). Several of our records on one id (a new record per franchise, say) are one person: the Base record holds the link, the rest share the face.
+3. The photo map: the conservative name match in ``crex_assets`` (surname and first initial agree, an ambiguous name is skipped).
+4. The books: the pipeline already resolved a book line to our id, so for a *priced* player an exact full-name match (his history name or a name the books use
    against the source's full names) is evidence enough, provided exactly one source player has that name and nobody else claims him. It also replaces a photo-map
    link to a different source player (the initials-and-surname match can pick a namesake), but never takes a source player another player holds. When several source
    players share that exact name, a photo link that is already one of them stays; a namesake that is not is dropped and reviewed (so "Rydham Sharma" does not stick
@@ -112,11 +114,74 @@ def _same_person(base_name: str, source_name: str, sid: str) -> bool:
     return bool(base_name) and match_players([{"idx": 0, "name": base_name, "n": 1, "last": ""}], [(source_name, sid)]) == {0: sid}
 
 
-def build(photo_p: dict[str, str], sitemap: list[tuple[str, str]], names: dict[str, str], books: dict[str, dict], overrides: dict[str, str]) -> tuple[dict, list[dict], dict[str, str], dict[str, str]]:
+def scorecard_ids(data_dir: Path | None) -> dict[str, dict]:
+    """{our id: {"ids": {source ids his scraped rows carry}, "name": the fullest name on them, "n": rows}} from the scraped matches Base does not have yet."""
+    if not data_dir:
+        return {}
+    from cricket_data.registry import pending_provisional
+    from cricket_data.store import Store
+
+    out: dict[str, dict] = {}
+    for d in pending_provisional(Store(data_dir)):
+        for p in d.get("players", []):
+            pid, sid = p.get("player_id") or "", p.get("source_player_id") or ""
+            if not pid or not sid:
+                continue
+            e = out.setdefault(pid, {"ids": set(), "name": "", "n": 0})
+            e["ids"].add(sid)
+            e["n"] += 1
+            if len(p.get("player") or "") > len(e["name"]):
+                e["name"] = p["player"]
+    return out
+
+
+def _initials_fit(ours: str, source_name: str) -> int:
+    """How many of our initials the source name spells in order: 'ABB' fits "arien bonchang sangma" twice over "agreas sangma"."""
+    first = ours.split()[0] if ours.split() else ""
+    given = fold(source_name).split()[:-1]
+    return sum(1 for a, t in zip(first.lower(), given, strict=False) if a == t[0]) if first.isupper() and len(first) <= 4 else 0
+
+
+def card_links(cards: dict[str, dict], photo_p: dict[str, str], full: dict[str, str], names: dict[str, str], sizes: dict[str, int],
+               owner: dict[str, str], hand: set[str]) -> tuple[dict[str, str], dict[str, str]]:
+    """-> (links, second ids) the scorecards prove. A record whose rows carry two ids is left alone (namesakes merged into it, or a source duplicate), as is one whose name
+    does not fit the source's, and a long history that the name match gives to someone else on the strength of fewer than half its matches (a namesake's card landed on it)
+    or whose initials fit the name match's player better."""
+    on: dict[str, list[str]] = defaultdict(list)
+    for pid, e in cards.items():
+        sid = next(iter(e["ids"])) if len(e["ids"]) == 1 else ""
+        mine = names.get(pid) or e["name"]
+        if pid not in hand and sid in full and (fold(mine) == fold(full[sid]) or _same_person(mine, full[sid], sid)):
+            on[sid].append(pid)
+    link: dict[str, str] = {}
+    also: dict[str, str] = {}
+    for sid, ps in sorted(on.items()):
+        if sid in owner:
+            also.update({p: sid for p in ps})
+            continue
+        # a Base record the name match already put on this id is the same person, even with no scraped row of its own
+        ps += [p for p, v in photo_p.items() if v == "c:" + sid and p in names and p not in ps and p not in cards and p not in hand]
+        base = [p for p in ps if p in names]
+        holders = base or ps
+        if len(holders) != 1:
+            continue
+        pid = holders[0]
+        other = photo_p.get(pid, "")
+        if other.startswith("c:") and other != "c:" + sid:
+            mine = names.get(pid, "")
+            if cards[pid]["n"] * 2 < sizes.get(pid, 0) or _initials_fit(mine, full.get(other[2:], "")) > _initials_fit(mine, full[sid]):
+                continue
+        link[pid] = sid
+        also.update({p: sid for p in ps if p != pid})
+    return link, also
+
+
+def build(photo_p: dict[str, str], sitemap: list[tuple[str, str]], names: dict[str, str], books: dict[str, dict], overrides: dict[str, str],
+          cards: dict[str, dict] | None = None, sizes: dict[str, int] | None = None) -> tuple[dict, list[dict], dict[str, str], dict[str, str]]:
     """-> (the table, the review list, {our id: source id} for the links the photo map did not already have or had differently, {our id: source id} for second ids that only share a face).
 
     photo_p: the photo map ({our id: "c:<source id>" | "w:<file>"}); sitemap: [(source id, full name)]; names: our name per id; books: ``collect_books``;
-    overrides: ``load_overrides``. With no sitemap (an offline build) overrides are taken on trust and the other routes find nothing.
+    overrides: ``load_overrides``; cards: ``scorecard_ids``; sizes: {our id: canonical matches played}. With no sitemap (an offline build) overrides are taken on trust and the other routes find nothing.
     """
     known = {sid for sid, _ in sitemap}
     by_name: dict[str, set[str]] = defaultdict(set)
@@ -143,9 +208,14 @@ def build(photo_p: dict[str, str], sitemap: list[tuple[str, str]], names: dict[s
             continue
         link[pid], owner[sid] = sid, pid
     hand = set(link) | set(also)
+    seen, second = card_links(cards or {}, photo_p, full, names, sizes or {}, owner, hand)
+    for pid, sid in seen.items():
+        link[pid], owner[sid] = sid, pid
+    also.update(second)
+    fixed = hand | set(seen) | set(second)  # neither the photo map nor a book name moves these
     late: dict[str, str] = {}
     for pid, v in sorted(photo_p.items()):
-        if not v.startswith("c:") or pid in hand:
+        if not v.startswith("c:") or pid in fixed:
             continue
         if known and pid not in names:
             late[pid] = v[2:]  # a minted id (no Base name) waits: Base players and the books' exact names get their pick of the source players first
@@ -156,7 +226,7 @@ def build(photo_p: dict[str, str], sitemap: list[tuple[str, str]], names: dict[s
     hits_of: dict[str, set[str]] = {}
     claims: dict[str, list[str]] = defaultdict(list)
     for pid in sorted(books):
-        if pid in hand:
+        if pid in fixed:
             continue
         hits = by_name.get(fold(books[pid]["hist"]), set())  # the name our own data uses first: when it picks one source player the books' other spellings do not overrule it
         if len(hits) != 1:                                   # (a book listing "Avishka Fernando" under AM Fernando's id must not hide "Asitha Fernando")

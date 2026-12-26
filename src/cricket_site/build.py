@@ -1018,12 +1018,13 @@ def add_checked_source_profiles(cx: dict, data_dir: Path) -> None:
                 known.add(sid)
 
 
-def link_identity(cx: dict, names: dict[str, str], vb_dir: Path | None, data_dir: Path, stock: set[str] | None = None) -> tuple[dict, list[dict], dict]:
+def link_identity(cx: dict, names: dict[str, str], vb_dir: Path | None, data_dir: Path, stock: set[str] | None = None, sizes: dict[str, int] | None = None) -> tuple[dict, list[dict], dict]:
     """Build the player-identity table (``identity.py``) and hand its links to everything that matched players by name before:
     the photo map (a linked player gets his source photo), the source-id index (who holds which id) and the scraped-name linker."""
     sitemap = [(cid, nm) for cid, nm, _ in cx["index"]["players"]]
     books = identity.collect_books(vb_dir)
-    table, review, added, also = identity.build(cx["p"], sitemap, names, books, identity.load_overrides(data_dir))
+    table, review, added, also = identity.build(cx["p"], sitemap, names, books, identity.load_overrides(data_dir),
+                                              identity.scorecard_ids(data_dir), sizes)
     owner = {sid: pid for pid, sid in table["s"].items()}
     # a second id of one person (a minted id beside the Base id) shares the face but never the identity link
     cx["p"] = {**{p: v for p, v in cx["p"].items() if v.startswith("w:")}, **{p: "c:" + s for p, s in table["s"].items()}, **{p: "c:" + s for p, s in also.items()}}
@@ -1751,7 +1752,7 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
     cx = crex_cached(crex_cache, canonical, names, load_cricinfo(people_path), scraped, remembered, stock) if photos else {"p": {}, "t": {}, "l": {}, "w": {}, "names": {}, "index": {"players": [], "teams": []}}
     if cx["index"]["players"]:
         add_checked_source_profiles(cx, data_dir)
-    ident, review, cover = link_identity(cx, names, vb_dir, data_dir, stock)
+    ident, review, cover = link_identity(cx, names, vb_dir, data_dir, stock, Counter(p for m in canonical for p in m.get("xi", [])))
     pdoc = profiles.build_json(profiles.load(data_dir), ident["s"])  # role / batting hand / bowling style per player, from data/profiles (fetched by cricket_site.profiles)
     apply_matchups(canonical, pdoc)  # batter vs pace/spin + bowler vs LHB/RHB from profile style/hand
     prov, pstat = load_provisional(data_dir, canonical, cx["names"])
