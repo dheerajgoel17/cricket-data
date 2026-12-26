@@ -81,3 +81,15 @@ test("Vercel relay: a redirect is passed back under its own header, never as Loc
   assert.equal(res.headers["x-relay-location"], "https://new.hub.example/x");
   assert.equal(res.headers.location, undefined);
 });
+
+test("Vercel relay: a named sport trims the event list to it, and leaves every other reply as it came", async () => {
+  const list = '{"data":{"events":[{"event_type_id":4,"event_id":1},{"event_type_id":1,"event_id":2},{"event_type_id":"4","event_id":3}],"token":"t"}}';
+  const ask = (fetchImpl, sport) => call({ headers: { "x-relay-key": "k-123", ...(sport ? { "x-relay-sport": sport } : {}) }, query: { u: "https://api.book.example/list" } }, fetchImpl);
+  const trimmed = JSON.parse((await ask(answer(200, list), "4")).body.toString());
+  assert.deepEqual(trimmed.data.events.map((e) => e.event_id), [1, 3]);
+  assert.equal(trimmed.data.token, "t");
+  assert.equal((await ask(answer(200, list))).body.toString(), list);
+  assert.equal((await ask(answer(403, list), "4")).body.toString(), list);
+  assert.equal((await ask(answer(200, '{"data":{"odds":[]}}'), "4")).body.toString(), '{"data":{"odds":[]}}');
+  assert.equal((await ask(answer(200, "not json", "text/html"), "4")).body.toString(), "not json");
+});

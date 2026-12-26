@@ -29,6 +29,18 @@ function upstreamHeaders(url, req, post) {
   return buildUpstream(url, headerGet(req), post, post ? (req.headers?.["content-type"] || "") : "");
 }
 
+// The book's event list is every sport's, thousands of events, and each byte of a reply counts against the host's transfer allowance: a caller that names a sport gets that one's only.
+export function onlySport(body, sport) {
+  try {
+    const j = JSON.parse(body.toString());
+    if (!Array.isArray(j?.data?.events)) return body;
+    j.data.events = j.data.events.filter((e) => String(e?.event_type_id) === sport);
+    return Buffer.from(JSON.stringify(j));
+  } catch {
+    return body;
+  }
+}
+
 export default async function handler(req, res, fetchImpl = fetch) {
   const key = process.env.RELAY_KEY || "";
   if (!key || !same(req.headers["x-relay-key"] || "", key)) {
@@ -68,7 +80,9 @@ export default async function handler(req, res, fetchImpl = fetch) {
     // A redirect's target goes back under its own name: a `Location` header would make the caller follow it straight to the book.
     const to = r.headers.get("location");
     if (to) res.setHeader("x-relay-location", to.slice(0, 1000));
-    res.end(Buffer.from(await r.arrayBuffer()));
+    const reply = Buffer.from(await r.arrayBuffer());
+    const sport = String(req.headers["x-relay-sport"] || "");
+    res.end(sport && r.status === 200 ? onlySport(reply, sport) : reply);
   } catch (e) {
     res.statusCode = 502;
     res.end(`upstream error: ${String(e).slice(0, 100)}`);

@@ -354,11 +354,13 @@ def write_matches(path: str, matches: list[dict]) -> None:
     os.replace(f"{path}.tmp", path)
 
 
-def watch(out: str, seconds: float, wanted: list[tuple[str, str]] | None = None, *, schedule=None, every: float = 15.0, max_age: float = 90.0, readers=None) -> None:
+def watch(out: str, seconds: float, wanted: list[tuple[str, str]] | None = None, *, schedule=None, every: float = 15.0, max_age: float = 90.0, readers=None, slow: dict | None = None) -> None:
     """Read every source again each ``every`` seconds, each on its own clock so a slow one never holds the others back, and keep ``out`` at the latest of each for ``seconds``.
     Nothing is written until every source has answered once (a missing one would look like its lines were taken down). A result older than ``max_age`` is left out: a stuck
-    source's prices must not keep showing as offered."""
+    source's prices must not keep showing as offered. A source named in ``slow`` (by default Feed G) is read only that often, and its answer is kept that much longer."""
     readers = readers or _readers(schedule)
+    slow = {"feedg": config.get("FEEDG_LIVE_SECS")} if slow is None else slow
+    gaps = {key: max(every, slow.get(key, every)) for key, _ in readers}
     latest: dict[str, tuple[float, list[dict]]] = {}
     deadline = time.monotonic() + seconds
 
@@ -367,7 +369,7 @@ def watch(out: str, seconds: float, wanted: list[tuple[str, str]] | None = None,
             began = time.monotonic()
             got = _read_source(key, fn, now_utc(), wanted)
             latest[key] = (time.monotonic(), got)
-            wait = max(0.0, began + every - time.monotonic())
+            wait = max(0.0, began + gaps[key] - time.monotonic())
             if time.monotonic() + wait >= deadline:
                 return
             time.sleep(wait)
@@ -378,5 +380,5 @@ def watch(out: str, seconds: float, wanted: list[tuple[str, str]] | None = None,
     while time.monotonic() < deadline:
         time.sleep(step)
         if len(latest) == len(readers):
-            fresh = time.monotonic() - max_age
-            write_matches(out, [m for key, _ in readers for at, got in [latest[key]] if at >= fresh for m in got])
+            now = time.monotonic()
+            write_matches(out, [m for key, _ in readers for at, got in [latest[key]] if now - at <= max_age + gaps[key] - every for m in got])

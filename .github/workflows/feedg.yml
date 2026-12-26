@@ -4,6 +4,11 @@ name: Feed G probe
 # A pull request never runs this (the repository is public). Prints the status and whether the hop refused the host, never a reply body.
 on:
   workflow_dispatch:
+    inputs:
+      hops_only:
+        description: Only measure the reply sizes (spends little of the hop's allowance)
+        type: boolean
+        default: false
 
 concurrency:
   group: feedg-probe
@@ -29,7 +34,10 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[value-bets]"
+      - name: Reply sizes through the hop
+        run: python scripts/probe_feedg_hops.py
       - name: Relay health (colo)
+        if: ${{ !inputs.hops_only }}
         run: |
           python - <<'PY'
           import os, urllib.error, urllib.request
@@ -49,6 +57,7 @@ jobs:
                   raise
           PY
       - name: Try event_list strategies
+        if: ${{ !inputs.hops_only }}
         run: |
           python - <<'PY'
           import json, os, urllib.error, urllib.parse, urllib.request
