@@ -801,6 +801,14 @@ def test_loss_removal_grades_only_the_protected_outcome_and_accepts_late_ingest(
     assert loss_removal_grade(entry, lost, [reply], [match]) == {**lost, "status": "push", "pnl_u": 0.0}
     assert loss_removal_grade({**entry, **lost}, lost, [reply, reply], [match]) == {**lost, "status": "push", "pnl_u": 0.0}
     assert loss_removal_grade(entry, won, [reply], [match]) == {**won, "status": "unsettled", "pnl_u": None}
+    # Lay 5 liability at 1.9 wins 5 / 0.9 = 5.5556; the hedge lays 5 at 1.34, costing 5 * 0.34 = 1.7.
+    priced = {**entry, "odds": 1.9, "units": 5, "liability_u": 5}
+    short = {**reply, "odds": 1.34, "text": "Loss removed Wellington 1.34"}
+    assert loss_removal_grade(priced, won, [short], [match]) == {**won, "status": "won", "pnl_u": 3.8556}
+    # Back 5 at 2.5 wins 7.5; backing the opponent at 2.0 with 5 / 1.0 = 5 covers the stake.
+    backed = {**entry, "action": "back", "side": "over", "odds": 2.5, "units": 5}
+    even = {**reply, "odds": 2.0, "text": "Loss removed Wellington 2.0"}
+    assert loss_removal_grade(backed, won, [even], [match]) == {**won, "status": "won", "pnl_u": 2.5}
     assert loss_removal_grade(entry, {**lost, "status": "void"}, [reply], [match]) is None
     assert loss_removal_grade(entry, lost, [{**reply, "posted_at": lost["settled_at"]}], [match]) is None
     assert loss_removal_grade(entry, lost, [{**reply, "id": "tg:other:4"}], [match]) is None

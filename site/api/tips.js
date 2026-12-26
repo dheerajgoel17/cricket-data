@@ -177,7 +177,12 @@ export async function loadTips(query = {}, client = db()) {
   const updates = ur.ok ? await ur.json() : [];
   const settledById = new Map([...settledTips, ...rawTips.filter((t) => t.status === "unsettled")].map((tip) => [tip.id, tip]));
   const closedBy = new Map();
+  // A verified loss removal is shown on its entry, so a follower never sees only the open position.
+  const removedBy = new Map();
+  const shownById = new Map(rawTips.map((tip) => [tip.id, tip]));
   for (const u of Array.isArray(updates) ? updates : []) {
+    if (u.market === "loss_removal_evidence" && u.odds >= 1.01 && u.team && !removedBy.has(u.parent_id) &&
+        shownById.get(u.parent_id)?.tipster_key === u.tipster_key) removedBy.set(u.parent_id, { loss_removed_team: u.team, loss_removed_odds: u.odds });
     if (["loss_removal_evidence", "loss_removal_review"].includes(u.market) || ["prop", "fancy", "parlay"].includes(u.kind)) continue;
     const parent = settledById.get(u.parent_id);
     if (parent?.status === "unsettled" && parent.tipster_key === u.tipster_key && parent.result_value == null && parent.pnl_u == null &&
@@ -191,7 +196,7 @@ export async function loadTips(query = {}, client = db()) {
     closedBy.set(parent.id, { exit_odds: u.odds, exit_how: /green/i.test(u.text || "") ? "green" : "exit",
       ...(estimated ? { exit_price_estimated: true } : {}) });
   }
-  const tips = dedupeTips(rawTips).slice(0, limit).map((row) => ({ ...withFace(row), ...closedBy.get(row.id) }));
+  const tips = dedupeTips(rawTips).slice(0, limit).map((row) => ({ ...withFace(row), ...closedBy.get(row.id), ...removedBy.get(row.id) }));
 
   const tipsterRows = faces.ok ? await faces.json() : [];
   const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));

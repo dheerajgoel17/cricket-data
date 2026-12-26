@@ -42,6 +42,8 @@ export type TipRow = {
   exit_odds?: number | null;
   exit_price_estimated?: boolean;
   exit_how?: "exit" | "green";
+  loss_removed_team?: string;
+  loss_removed_odds?: number;
 };
 
 const STATUS: Record<string, string> = {
@@ -124,7 +126,7 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
   const strip = tip.status === "unparseable" ? null
     : closing && pnl != null ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: "Closed the position", glyph: "" }
     : decided ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, glyph: pnl > 0 ? "checkmark" : "close" }
-    : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: "Open", glyph: "" }
+    : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: `Open${note ? ` · ${note}` : ""}`, glyph: "" }
     : { bg: color.secondary, fg: color["muted-foreground"], label: STATUS[tip.status] || tip.status, glyph: "" };
   const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled ? tipResult(tip) : "–"]];
   const spoken = [name, title || tip.text, title ? lines.map(([k, v]) => `${k} ${v}`).join(", ") : "", strip?.label, pnl != null && (settled || closing) ? units(pnl) : ""].filter(Boolean).join(", ");

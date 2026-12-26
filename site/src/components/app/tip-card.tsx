@@ -43,6 +43,8 @@ export type TipRow = {
   exit_odds?: number | null;
   exit_price_estimated?: boolean;
   exit_how?: "exit" | "green";
+  loss_removed_team?: string;
+  loss_removed_odds?: number;
 };
 
 export type TipsterAgg = {
@@ -146,7 +148,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
   const strip = tip.status === "unparseable" ? null
     : closing && pnl != null ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: "Closed the position", stamp: "" }
     : decided ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, stamp: pnl > 0 ? "Hit" : "Miss" }
-    : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: "Open", stamp: "" }
+    : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: `Open${note ? ` · ${note}` : ""}`, stamp: "" }
     : { tone: "bg-secondary text-muted-foreground", label: STATUS[tip.status] || tip.status, stamp: "" };
   const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled ? tipResult(tip) : "–"]];
   const body = (

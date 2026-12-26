@@ -297,3 +297,22 @@ test("the report feed asks for created_at and keeps the corrected sheet row over
     global.fetch = original;
   }
 });
+
+test("a verified loss removal is carried on its open entry; an unreviewed one is not", async () => {
+  const original = global.fetch;
+  const pick = { id: "tg:c:1", tipster_key: "t", kind: "fancy", market: "match_winner", team: "Otago", action: "lay", side: "under",
+    line: 0.5, odds: 1.9, status: "open", posted_at: "2026-12-09T08:00:00Z", text: "Laying Otago 1.9" };
+  const removal = { id: "tg:c:2", parent_id: "tg:c:1", tipster_key: "t", market: "loss_removal_evidence", team: "Wellington",
+    odds: 1.34, status: "unsettled", posted_at: "2026-12-09T09:00:00Z", text: "Loss removed Wellington 1.34" };
+  try {
+    for (const [market, want] of [["loss_removal_evidence", ["Wellington", 1.34]], ["loss_removal_review", [undefined, undefined]]]) {
+      global.fetch = async (url) => ({ ok: true, json: async () =>
+        url.includes("/tipsters?") || url.includes("limit=2000") ? [] : url.includes("parent_id=not.is.null") ? [{ ...removal, market }] : [pick] });
+      const out = await loadTips({}, { base: "https://example.invalid", key: "k" });
+      assert.deepEqual(out.tips.map((t) => t.id), ["tg:c:1"]);
+      assert.deepEqual([out.tips[0].loss_removed_team, out.tips[0].loss_removed_odds], want);
+    }
+  } finally {
+    global.fetch = original;
+  }
+});
