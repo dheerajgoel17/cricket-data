@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XM.12.11.2.0.21.23.2.DG3.QRS/-/",
+          "MJU.7.4.0.1.6.9.2.7UE.F17/-/",
+          "F0G.4.6.1.0.18.21.2.7UE.7U3/-/",
+          "ON6.42.40.3.1.110.110.2.QRS.MJY/-/",
+          "8JQ.15.25.1.0.68.56.2.7V0.7UK/-/",
+          "GTU.28.25.2.1/-",
+          "7VL.18.9.0.3/-",
+          "B7B/-",
+          "CPG/-",
+          "GTT/-",
+          "7WO/-"
+        ],
+        "bowl": [
+          "7UE.19.18.0.2",
+          "DG3.39.24.0.1",
+          "QRS.26.18.0.1",
+          "7UK.18.24.0.0",
+          "7V0.19.24.0.1",
+          "Q1B.13.12.0.0"
+        ],
+        "extras": "1.0.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "8JQ": "Abdul Rauf Atta Ullah",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "DG3": "KT Afreidh",
+          "F0G": "Savindu Parera",
+          "F17": "Saumya Sampat",
+          "GTT": "Pasindu Madhawa",
+          "GTU": "Asif Khan",
+          "MJU": "Sadeep K Hewadewage",
+          "MJY": "Aryadevsinh Vaghela",
+          "ON6": "Shivansh Kapoor",
+          "Q1B": "Eisa Mohammad",
+          "QRS": "Saurav Kumar Dagar",
+          "XM": "Mehran Khan"
+        },
+        "partnerships": [
+          "XM.2.2.MJU.7.4.9.6",
+          "XM.8.6.F0G.4.6.12.12",
+          "XM.2.3.ON6.0.0.2.3",
+          "ON6.17.22.8JQ.15.25.33.47",
+          "ON6.25.18.GTU.27.24.54.42",
+          "GTU.1.1.7VL.18.9.25.10"
+        ]
+      },
       "fow": [
         6,
         18,
@@ -26,6 +81,60 @@
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "XH.72.51.8.2.100.117.2.XM.GTT/-/",
+          "MJY.20.13.3.1.36.59.2.7VL.MJU/-/",
+          "F0S.0.3.0.0.40.60.8.B7B.8JQ/-/",
+          "QRS.4.8.0.0.52.68.1.B7B/-/",
+          "7U3.13.18.1.0.86.106.2.XM.8JQ/-/",
+          "F17.10.9.1.0/-",
+          "7UK.14.11.1.0/-",
+          "DG3/-",
+          "Q1B/-",
+          "7UE/-",
+          "7V0/-"
+        ],
+        "bowl": [
+          "7WO.13.12.0.0",
+          "CPG.28.18.0.0",
+          "B7B.20.24.0.2",
+          "7VL.19.12.0.1",
+          "GTT.29.24.0.0",
+          "XM.27.23.0.2"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "8JQ": "Abdul Rauf Atta Ullah",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "DG3": "KT Afreidh",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "GTT": "Pasindu Madhawa",
+          "MJU": "Sadeep K Hewadewage",
+          "MJY": "Aryadevsinh Vaghela",
+          "Q1B": "Eisa Mohammad",
+          "QRS": "Saurav Kumar Dagar",
+          "XH": "Jatinder Singh",
+          "XM": "Mehran Khan"
+        },
+        "partnerships": [
+          "XH.36.23.MJY.20.13.59.36",
+          "XH.1.1.F0S.0.3.1.4",
+          "XH.4.4.QRS.4.8.8.12",
+          "XH.25.16.7U3.13.18.38.34",
+          "XH.6.7.F17.5.7.11.14",
+          "F17.5.2.7UK.14.11.19.13"
+        ]
+      },
       "fow": [
         36,
         40,

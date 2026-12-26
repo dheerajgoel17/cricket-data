@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "B2L.0.1.0.0.1.1.2.7M6.7L6/-/",
+          "7KA.5.9.0.0.20.16.2.13X.7LV/-/",
+          "7Y8.17.18.1.1.32.36.5.7M6/-/",
+          "7LZ.24.12.3.1.43.51.2.7M1.7M6/-/",
+          "7K6.6.15.0.0.69.59.5.T1/-/",
+          "84C.0.6.0.0.51.53.1.B2O/-/",
+          "7LH.12.25.0.0.101.81.1.7LV/-/",
+          "7K8.7.7.0.0.84.74.2.6WZ.7L6/-/",
+          "7LJ.1.5.0.0.92.76.1.7M1/-/",
+          "B7T.2.7.0.0.109.84.1.7M6/-/",
+          "7Z0.2.5.0.0/-"
+        ],
+        "bowl": [
+          "7M6.12.19.0.3",
+          "13X.15.18.0.1",
+          "7LV.22.18.0.1",
+          "6WZ.19.12.0.1",
+          "7M1.4.18.1.2",
+          "B2O.6.12.0.1",
+          "T1.5.12.0.1"
+        ],
+        "extras": "0.1.6.1.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "3": "Joginder Sharma",
+          "6WZ": "Molly Penfold",
+          "7K6": "Rebecca Burns",
+          "7K8": "Xara Jetly",
+          "7KA": "Georgia Plimmer",
+          "7L6": "Polly Inglis",
+          "7LH": "Kate Gaging",
+          "7LJ": "Ashtuti Kumar",
+          "7LV": "Amie Hucker",
+          "7LZ": "Bella Armstrong",
+          "7M1": "Kayley Knight",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "7Z0": "Bree Illing",
+          "84C": "Josie Penfold",
+          "B2L": "Prue Catton",
+          "B2O": "Flora Devonshire",
+          "B7T": "Louisa Marie Kotkamp",
+          "T1": "Jess Watkin"
+        },
+        "partnerships": [
+          "B2L.0.0.7KA.0.1.0.1",
+          "B2L.5.9.7Y8.11.10.16.19",
+          "7Y8.6.8.7LZ.13.4.20.12",
+          "7LZ.11.8.7K6.2.3.15.11",
+          "7K6.1.2.84C.0.6.2.8",
+          "7K6.3.10.7LH.3.8.6.18",
+          "7LH.7.9.7K8.7.7.15.16",
+          "7LH.1.3.7LJ.1.5.2.8",
+          "7LH.1.5.B7T.1.4.5.9",
+          "B7T.1.3.7Z0.2.5.3.8"
+        ]
+      },
       "runs": 84,
       "team": "Moana",
       "wickets": 10
     },
     {
       "balls": 78,
+      "card": {
+        "bat": [
+          "T1.10.10.2.0.18.21.2.B7T.7Y8/-/",
+          "7LO.1.3.0.0.8.7.1.7Z0/-/",
+          "B2O.7.8.1.0.19.21.2.7Z0.7LH/-/",
+          "1HN.28.17.3.1/-",
+          "13X.24.17.5.0.38.46.2.7LZ.7K8/-/",
+          "7L6.8.17.0.0.66.73.8.7LJ.7LH/-/",
+          "B23.0.1.0.0.70.76.3.7LZ/-/",
+          "7M6.6.7.1.0/-",
+          "7M1/-",
+          "6WZ/-",
+          "7LV/-"
+        ],
+        "bowl": [
+          "7K8.22.18.0.0",
+          "7Z0.25.24.0.2",
+          "B7T.9.6.0.1",
+          "84C.9.6.0.0",
+          "7LZ.14.18.0.2",
+          "7LJ.9.6.0.1"
+        ],
+        "extras": "0.0.2.2.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "1HN": "Maddy Green",
+          "3": "Joginder Sharma",
+          "6WZ": "Molly Penfold",
+          "7K8": "Xara Jetly",
+          "7L6": "Polly Inglis",
+          "7LH": "Kate Gaging",
+          "7LJ": "Ashtuti Kumar",
+          "7LO": "Kate Anderson",
+          "7LV": "Amie Hucker",
+          "7LZ": "Bella Armstrong",
+          "7M1": "Kayley Knight",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "7Z0": "Bree Illing",
+          "84C": "Josie Penfold",
+          "B23": "Eve Wolland",
+          "B2O": "Flora Devonshire",
+          "B7T": "Louisa Marie Kotkamp",
+          "T1": "Jess Watkin"
+        },
+        "partnerships": [
+          "T1.5.5.7LO.1.3.7.8",
+          "T1.5.5.B2O.7.7.14.12",
+          "B2O.0.1.13X.0.0.0.1",
+          "13X.24.17.1HN.1.2.25.19",
+          "1HN.18.11.7L6.8.17.27.28",
+          "1HN.3.3.B23.0.1.3.4",
+          "1HN.6.1.7M6.6.7.12.8"
+        ]
+      },
       "runs": 88,
       "team": "Maunga",
       "wickets": 6

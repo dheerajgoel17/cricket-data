@@ -6,12 +6,129 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D6U.67.31.7.5.51.100.1.DRC/-/",
+          "EOL.19.16.1.1.39.77.8.143.6F7/-/",
+          "KAG.21.12.2.1.68.124.2.6EP.6DE/-/",
+          "GBD.24.18.2.1.92.167.1.DRC/-/",
+          "BEK.8.8.1.0.80.139.2.A7B.8O4/-/",
+          "AOT.34.19.6.0/-",
+          "M8S.9.6.2.0.101.178.2.143.GIY/-/",
+          "F9K.1.2.0.0.103.179.2.6DE.A7B/-/",
+          "AOP.13.5.1.1.113.207.1.6EP/-/",
+          "D67.3.3.0.0/-",
+          "D6T/-"
+        ],
+        "bowl": [
+          "6EP.31.24.0.2",
+          "8SN.48.18.0.0",
+          "6DE.51.18.0.1",
+          "DRC.38.24.0.2",
+          "143.26.24.0.2",
+          "A7B.18.12.0.1"
+        ],
+        "extras": "4.1.13.0.0",
+        "names": {
+          "143": "Mady Villiers",
+          "6DE": "Grace Ballinger",
+          "6EP": "Lauren Filer",
+          "6F7": "Eleanor Threlkeld",
+          "8O4": "Kira Meghan Chathli",
+          "8SN": "Ryana MacDonald-Gay",
+          "A7B": "Charis Pavely",
+          "AOP": "Shreyanka Patil",
+          "AOT": "Amanjot Kaur",
+          "BEK": "Minnu Mani",
+          "D67": "Kashvee Gautam",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "DRC": "Tilly Corteen-Coleman",
+          "EOL": "Tanisha Singh",
+          "F9K": "Prema Rawat",
+          "GBD": "Niki Prasad",
+          "GIY": "Grace Thompson",
+          "KAG": "Anushka Sharma",
+          "M8S": "Shipra Giri"
+        },
+        "partnerships": [
+          "D6U.47.23.EOL.19.16.77.39",
+          "D6U.20.8.KAG.3.4.23.12",
+          "KAG.18.8.GBD.6.9.24.17",
+          "GBD.6.4.BEK.8.8.15.12",
+          "GBD.12.5.AOT.11.7.28.12",
+          "AOT.2.3.M8S.9.6.11.9",
+          "AOT.0.0.F9K.1.2.1.2",
+          "AOT.14.5.AOP.13.5.28.10",
+          "AOT.7.4.D67.3.3.10.7"
+        ]
+      },
       "runs": 217,
       "team": "India A Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8O4.0.1.0.0.1.0.5.D67/-/",
+          "GIY.40.32.6.0.86.91.2.AOP.AOT/-/",
+          "6EB.7.7.1.0.9.10.1.D6T/-/",
+          "143.3.5.0.0.16.17.1.D67/-/",
+          "A7B.12.8.3.0.30.40.4.F9K/-/",
+          "6ER.5.7.1.0.39.48.1.F9K/-/",
+          "6F7.1.4.0.0.47.51.2.AOP.M8S/-/",
+          "8SN.31.36.3.0/-",
+          "DRC.0.4.0.0.90.91.5.AOP/-/",
+          "6DE.12.13.2.0.113.116.4.D6U/-/",
+          "6EP.4.4.1.0/-"
+        ],
+        "bowl": [
+          "D67.23.18.0.2",
+          "D6T.24.18.0.1",
+          "AOP.12.18.0.3",
+          "F9K.14.18.0.1",
+          "AOT.22.18.0.0",
+          "BEK.18.18.0.0",
+          "GBD.8.12.0.0"
+        ],
+        "extras": "1.1.5.1.0",
+        "names": {
+          "143": "Mady Villiers",
+          "4": "Kuthethur Vasudevadas",
+          "6DE": "Grace Ballinger",
+          "6EB": "Grace Scrivens",
+          "6EP": "Lauren Filer",
+          "6ER": "Niamh Holland",
+          "6F7": "Eleanor Threlkeld",
+          "8O4": "Kira Meghan Chathli",
+          "8SN": "Ryana MacDonald-Gay",
+          "A7B": "Charis Pavely",
+          "AOP": "Shreyanka Patil",
+          "AOT": "Amanjot Kaur",
+          "BEK": "Minnu Mani",
+          "D67": "Kashvee Gautam",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "DRC": "Tilly Corteen-Coleman",
+          "F9K": "Prema Rawat",
+          "GBD": "Niki Prasad",
+          "GIY": "Grace Thompson",
+          "M8S": "Shipra Giri"
+        },
+        "partnerships": [
+          "8O4.0.1.GIY.0.0.0.1",
+          "GIY.2.2.6EB.7.7.9.9",
+          "GIY.4.2.143.3.5.7.7",
+          "GIY.10.6.A7B.12.8.23.14",
+          "GIY.2.2.6ER.5.7.8.9",
+          "GIY.2.4.6F7.1.4.3.8",
+          "GIY.20.16.8SN.18.23.40.39",
+          "8SN.0.0.DRC.0.4.0.4",
+          "8SN.11.10.6DE.12.13.25.23",
+          "8SN.2.3.6EP.4.4.7.7"
+        ]
+      },
       "runs": 123,
       "team": "England A Women",
       "wickets": 9

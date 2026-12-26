@@ -6,6 +6,54 @@
   "innings": [
     {
       "balls": 759,
+      "card": {
+        "bat": [
+          "5M6.136.276.13.1.538.294.2.COV.M32/-/",
+          "73I.45.67.6.0.108.75.2.COV.735/-/",
+          "882.151.268.14.1.695.395.2.CFU.735/-/",
+          "DM1.65.110.6.1.746.455.2.HV4.HVE/-/",
+          "768.40.32.3.3/-",
+          "2PF.10.9.2.0.759.472.2.HV4.DCO/-/",
+          "73P/-",
+          "1EY/-",
+          "DP4/-",
+          "1G9/-",
+          "737/-"
+        ],
+        "bowl": [
+          "1FT.94.174.2.0",
+          "M7U.81.138.2.0",
+          "COV.115.168.0.2",
+          "CFU.67.114.4.1",
+          "HVE.64.102.1.0",
+          "HV4.34.63.0.2"
+        ],
+        "extras": "4.13.5.3.0",
+        "names": {
+          "1EY": "Glenton Stuurman",
+          "1FT": "Keith Dudgeon",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "735": "Joshua Richards",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "768": "Ethan Cunningham",
+          "882": "Gavin Kaplan",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "DM1": "Lehan Botha",
+          "DP4": "Jevano Baron",
+          "HV4": "Bandile Mbatha",
+          "HVE": "Sean Murray Gilson",
+          "M32": "Gomolemo Phiri",
+          "M7U": "Zeden Mahomed"
+        },
+        "partnerships": []
+      },
       "fow": [
         108,
         294,
@@ -26,6 +74,52 @@
     },
     {
       "balls": 304,
+      "card": {
+        "bat": [
+          "735.21.37.3.0.79.46.2.DP4.73P/-/",
+          "NQV.20.36.4.0.66.42.2.1EY.73P/-/",
+          "15C.0.8.0.0.86.46.2.1EY.73P/-/",
+          "DCO.58.82.7.2.212.137.1.737/-/",
+          "HVE.0.2.0.0.88.46.2.1EY.5M6/-/",
+          "CFU.1.3.0.0.101.52.4.DP4/-/",
+          "M32.0.7.0.0.116.55.3.1G9/-/",
+          "1FT.0.1.0.0.117.56.2.1G9.73P/-/",
+          "COV.106.97.16.2.297.246.2.1EY.73P/-/",
+          "HV4.23.35.2.0.304.248.5.5M6/-/",
+          "M7U.1.4.0.0/-"
+        ],
+        "bowl": [
+          "1EY.60.96.5.4",
+          "768.40.54.2.0",
+          "DP4.55.66.2.1",
+          "1G9.44.42.0.2",
+          "737.19.24.0.1",
+          "5M6.25.22.0.1"
+        ],
+        "extras": "0.5.5.8.0",
+        "names": {
+          "15C": "Jack Lees",
+          "1EY": "Glenton Stuurman",
+          "1FT": "Keith Dudgeon",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "5M6": "Neil Brand",
+          "735": "Joshua Richards",
+          "737": "Yves Kamanzi",
+          "73P": "Jhedli van Briesies",
+          "768": "Ethan Cunningham",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "DP4": "Jevano Baron",
+          "HV4": "Bandile Mbatha",
+          "HVE": "Sean Murray Gilson",
+          "M32": "Gomolemo Phiri",
+          "M7U": "Zeden Mahomed",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "fow": [
         66,
         79,
@@ -56,6 +150,54 @@
     },
     {
       "balls": 391,
+      "card": {
+        "bat": [
+          "735.14.32.2.0.62.38.2.DP4.73P/-/",
+          "NQV.55.119.8.0.241.119.2.1G9.73P/-/",
+          "15C.9.14.2.0.86.52.2.DP4.73P/-/",
+          "DCO.3.3.0.0.91.59.1.2PF/-/",
+          "HVE.9.19.1.0.138.79.2.768.1G9/-/",
+          "CFU.26.68.5.0.264.129.5.DM1/-/",
+          "M32.18.45.4.0.326.164.2.1G9.73P/-/",
+          "1FT.9.12.2.0.291.151.2.1G9.73P/-/",
+          "COV.6.5.0.1.302.157.2.1G9.DP4/-/",
+          "HV4.43.49.8.0.391.201.2.5M6.73P/-/",
+          "M7U.0.28.0.0/-"
+        ],
+        "bowl": [
+          "1EY.28.54.1.0",
+          "768.40.84.2.1",
+          "DP4.33.78.3.2",
+          "2PF.26.48.1.1",
+          "DM1.16.36.1.1",
+          "1G9.46.60.2.4",
+          "5M6.11.31.2.1"
+        ],
+        "extras": "1.0.5.3.0",
+        "names": {
+          "15C": "Jack Lees",
+          "1EY": "Glenton Stuurman",
+          "1FT": "Keith Dudgeon",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "735": "Joshua Richards",
+          "73P": "Jhedli van Briesies",
+          "768": "Ethan Cunningham",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "DM1": "Lehan Botha",
+          "DP4": "Jevano Baron",
+          "HV4": "Bandile Mbatha",
+          "HVE": "Sean Murray Gilson",
+          "M32": "Gomolemo Phiri",
+          "M7U": "Zeden Mahomed",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "fow": [
         62,
         86,

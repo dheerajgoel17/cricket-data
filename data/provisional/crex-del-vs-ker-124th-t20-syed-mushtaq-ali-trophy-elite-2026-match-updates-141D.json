@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "72.0.1.0.0.1.0.2.5P9.EL/30.32-141.50/",
+          "5TL.73.45.3.5.101.151.2.DCZ.EMQ/25.06-140.47/",
+          "2WK.14.6.2.1.11.17.2.8OH.7JE/30.58-141.91/",
+          "5TH.2.5.0.0.17.20.2.5P9.7JE/42.83-139.92/",
+          "7XL.17.19.0.1.58.74.2.B2H.8OH/25.52-138.57/",
+          "HF0.49.33.0.5.116.170.2.ENJ.DCZ/-/",
+          "5TN.2.6.0.0.113.170.1.DCZ/10.42-128.07/",
+          "ACU.0.1.0.0.114.170.2.DCZ.EMQ/14.00-81.15/",
+          "EG2.1.3.0.0/10.50-100.00",
+          "7XI.1.1.0.0/1.00-50.00",
+          "E7/1.00-28.57"
+        ],
+        "bowl": [
+          "5P9.7.12.0.2",
+          "8OH.43.16.0.1",
+          "B2H.22.24.0.1",
+          "EOS.26.24.0.0",
+          "DCZ.30.24.0.3",
+          "ENJ.41.20.0.1"
+        ],
+        "extras": "0.4.10.0.0",
+        "names": {
+          "2WK": "Vishnu Vinod",
+          "5": "Murali Vijay",
+          "5P9": "Ayush Badoni",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "72": "Sanju Samson",
+          "7JE": "Yash Dhull",
+          "7XI": "Vaisakh Chandran",
+          "7XL": "Abdul Basith",
+          "8OH": "Harshit Rana",
+          "ACU": "Akhil Scaria",
+          "B2H": "Suyash Sharma",
+          "DCZ": "Prince Yadav",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "EL": "Himmat Singh",
+          "EMQ": "Ayush Doseja",
+          "ENJ": "Keshav Dabas",
+          "EOS": "Digvesh Singh Rathi",
+          "HF0": "Krishna Devan"
+        },
+        "partnerships": [
+          "72.0.1.5TL.0.0.0.1",
+          "5TL.2.4.2WK.14.6.17.10",
+          "5TL.1.1.5TH.2.5.3.6",
+          "5TL.36.22.7XL.17.19.54.41",
+          "5TL.34.18.HF0.37.25.77.43",
+          "HF0.12.6.5TN.2.6.19.12",
+          "HF0.0.0.ACU.0.1.0.1",
+          "HF0.0.2.EG2.0.0.0.2",
+          "EG2.1.3.7XI.1.1.3.4"
+        ]
+      },
       "runs": 173,
       "team": "Kerala",
       "wickets": 8
     },
     {
       "balls": 88,
+      "card": {
+        "bat": [
+          "7JE.69.32.7.4.71.141.2.7XI.7XL/46.78-167.73/",
+          "7AR.6.3.0.1.5.7.3.5TN/53.22-191.60/",
+          "EMQ.1.5.0.0.14.19.2.5TN.2WK/-/",
+          "5P9.69.37.7.4/24.67-142.31",
+          "EOT.19.9.1.2.82.161.5.5TN/37.89-202.98/",
+          "EL.7.2.0.1/29.17-153.51",
+          "ENJ/13.00-185.71",
+          "8OH/24.00-141.18",
+          "DCZ/1.00-50.00",
+          "EOS/3.33-62.50",
+          "B2H/3.33-66.67"
+        ],
+        "bowl": [
+          "5TN.34.24.0.3",
+          "7XI.30.12.0.1",
+          "E7.44.18.0.0",
+          "EG2.40.22.0.0",
+          "ACU.26.12.0.0"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "2WK": "Vishnu Vinod",
+          "5": "Murali Vijay",
+          "5P9": "Ayush Badoni",
+          "5TN": "MD Nidheesh",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "7XI": "Vaisakh Chandran",
+          "7XL": "Abdul Basith",
+          "8OH": "Harshit Rana",
+          "ACU": "Akhil Scaria",
+          "B2H": "Suyash Sharma",
+          "DCZ": "Prince Yadav",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "EL": "Himmat Singh",
+          "EMQ": "Ayush Doseja",
+          "ENJ": "Keshav Dabas",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya"
+        },
+        "partnerships": [
+          "7JE.1.2.7AR.6.3.7.5",
+          "7JE.11.4.EMQ.1.5.12.9",
+          "7JE.57.26.5P9.62.31.122.57",
+          "5P9.1.2.EOT.19.9.20.11",
+          "5P9.6.4.EL.7.2.14.6"
+        ]
+      },
       "runs": 175,
       "team": "Delhi",
       "wickets": 4

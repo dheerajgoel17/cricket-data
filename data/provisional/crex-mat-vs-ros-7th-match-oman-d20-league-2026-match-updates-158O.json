@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A33.6.9.1.0.14.12.2.7UL.LB7/-/",
+          "F0I.31.30.3.1.60.63.2.F3G.B77/-/",
+          "7QO.11.9.2.0.27.28.2.B77.F3G/-/",
+          "7U5.54.40.8.1/-",
+          "8YI.1.5.0.0.70.71.5.F3G/-/",
+          "LB5.6.8.1.0.80.84.2.XN.F3G/-/",
+          "OBV.5.6.1.0.88.90.2.A2V.XV/-/",
+          "Q1O.6.6.0.0.107.121.2.7UL.A2V/-/",
+          "7UJ.8.9.0.0/-",
+          "XR/-",
+          "F0O/-"
+        ],
+        "bowl": [
+          "7UL.33.24.0.2",
+          "BGZ.30.18.0.0",
+          "B77.18.18.0.1",
+          "XN.23.24.0.1",
+          "A2V.22.24.0.1",
+          "F3G.13.12.0.2"
+        ],
+        "extras": "10.2.9.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7QO": "Sami Khan",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7UL": "Hemal Tandel",
+          "8YI": "Nagullulri Madhav",
+          "A2V": "Aryan Bisht",
+          "A33": "Hasnain Ul Wahab",
+          "B77": "Jan Shafiq",
+          "BGZ": "Abid Ullah",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "F3G": "Syed Amir Shah",
+          "LB5": "Junaid Ahmad",
+          "LB7": "Adnan Khan",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XN": "Aamir Kaleem",
+          "XR": "Jay Odedra",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "A33.6.9.F0I.6.5.12.14",
+          "F0I.5.4.7QO.11.9.16.13",
+          "F0I.20.21.7U5.4.13.35.34",
+          "7U5.7.5.8YI.1.5.8.10",
+          "7U5.4.2.LB5.6.8.13.10",
+          "7U5.0.2.OBV.5.6.6.8",
+          "7U5.23.13.Q1O.6.6.31.19",
+          "7U5.16.5.7UJ.8.9.30.14"
+        ]
+      },
       "fow": [
         14,
         27,
@@ -30,6 +86,58 @@
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "71T.35.30.3.2.59.78.4.7UJ/-/",
+          "XN.7.9.1.0.27.30.2.7UJ.F0O/-/",
+          "7UZ.34.22.5.1.62.78.5.8YI/-/",
+          "7TV.3.5.0.0.73.87.2.8YI.Q1O/-/",
+          "XV.43.32.2.2/-",
+          "LB7.21.17.3.0.113.145.2.OBV.Q1O/-/",
+          "A2V.5.3.1.0/-",
+          "BGZ/-",
+          "7UL/-",
+          "B77/-",
+          "F3G/-"
+        ],
+        "bowl": [
+          "XR.18.18.1.0",
+          "7UJ.35.22.0.1",
+          "F0O.26.18.0.0",
+          "OBV.27.24.0.1",
+          "8YI.30.24.0.2",
+          "Q1O.16.12.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "71T": "Pruthvikumar Machhi",
+          "7TV": "Vinayak Shukla",
+          "7UJ": "Hassnain Ali Shah",
+          "7UL": "Hemal Tandel",
+          "7UZ": "Hammad Mirza",
+          "8YI": "Nagullulri Madhav",
+          "A2V": "Aryan Bisht",
+          "B77": "Jan Shafiq",
+          "BGZ": "Abid Ullah",
+          "F0O": "Sagar Parmar",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XN": "Aamir Kaleem",
+          "XR": "Jay Odedra",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "71T.22.18.XN.7.9.30.27",
+          "71T.13.12.7UZ.34.20.48.32",
+          "7UZ.0.2.7TV.0.1.0.3",
+          "7TV.3.4.XV.4.7.9.11",
+          "XV.37.23.LB7.21.17.58.40",
+          "XV.2.2.A2V.5.3.7.5"
+        ]
+      },
       "fow": [
         27,
         59,

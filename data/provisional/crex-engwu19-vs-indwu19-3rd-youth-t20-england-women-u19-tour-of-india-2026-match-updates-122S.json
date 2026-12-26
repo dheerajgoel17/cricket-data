@@ -6,12 +6,129 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "M6C.16.12.4.0.15.26.1.GJN/58.00-173.13/",
+          "OM6.0.1.0.0.7.11.2.NZY.PGB/23.25-101.09/",
+          "EQF.52.34.9.0.73.116.2.JQP.O0F/34.50-132.69/",
+          "GBG.39.26.7.0.72.116.2.GJN.HY4/34.33-130.38/",
+          "LC4.35.20.4.1/5.00-166.67",
+          "LBX.31.17.4.1.105.173.2.PCY.O0F/-/",
+          "P20.22.11.4.0/28.00-140.00",
+          "KA3/0.00-0.00",
+          "QQK/66.50-175.00",
+          "P23/0.00-0.00",
+          "P22/0.00-0.00"
+        ],
+        "bowl": [
+          "PCY.15.12.0.1",
+          "NZY.36.18.0.1",
+          "GJN.38.24.0.2",
+          "HXY.20.12.0.0",
+          "JQ9.34.18.0.0",
+          "JQP.30.18.0.1",
+          "HY4.34.18.0.0"
+        ],
+        "extras": "0.0.11.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "EQF": "Nidhi Mahto",
+          "GBG": "Bhavika Ahire",
+          "GJN": "Phoebe Brett",
+          "HXY": "Genevieve Jeer",
+          "HY4": "Holly Garton",
+          "JQ9": "Maria Andrews",
+          "JQP": "Bryony Gillgrass",
+          "KA3": "Anaadi Tagde",
+          "LBX": "Samaira Raghav",
+          "LC4": "Purva Siwach",
+          "M6C": "Deeya Yadav",
+          "NZY": "Clara Thaker",
+          "O0F": "Shristi Patil",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "PCY": "Amelie Bishop",
+          "PGB": "Skye Thomas",
+          "QQK": "Achsah Parmar"
+        },
+        "partnerships": [
+          "M6C.4.6.OM6.0.1.11.7",
+          "M6C.12.6.EQF.2.2.15.8",
+          "EQF.50.31.GBG.39.26.90.57",
+          "EQF.0.1.LC4.0.0.0.1",
+          "LC4.24.15.LBX.31.17.57.32",
+          "LC4.11.5.P20.22.11.34.16"
+        ]
+      },
       "runs": 207,
       "team": "India U19-Women",
       "wickets": 5
     },
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "JQP.13.10.3.0.17.21.1.KA3/6.60-103.13/",
+          "JYG.0.0.0.0.1.0.4.P23/10.00-68.18/",
+          "O0F.27.19.3.0.39.50.2.EQF.OM6/13.60-117.24/",
+          "KBO.0.3.0.0.21.22.2.LC4.P22/10.00-86.96/",
+          "HXY.39.28.5.1.88.121.2.EQF.P23/21.40-124.42/",
+          "PGB.10.10.1.0.59.77.1.QQK/15.50-106.90/",
+          "PCY.2.4.0.0.65.84.1.EQF/0.00-0.00/",
+          "NZY.26.15.3.2.90.122.8.EQF.GBG/24.00-171.43/",
+          "GJN.2.3.0.0.96.129.1.OM6/3.00-60.00/",
+          "HY4.6.9.1.0.102.131.1.EQF/8.00-133.33/",
+          "JQ9.1.1.0.0/7.00-116.67"
+        ],
+        "bowl": [
+          "KA3.11.12.0.1",
+          "LC4.19.12.0.1",
+          "P23.28.12.0.0",
+          "QQK.22.18.0.1",
+          "EQF.18.24.0.5",
+          "P20.10.6.0.0",
+          "P22.12.12.0.0",
+          "OM6.7.6.0.1"
+        ],
+        "extras": "4.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "EQF": "Nidhi Mahto",
+          "GBG": "Bhavika Ahire",
+          "GJN": "Phoebe Brett",
+          "HXY": "Genevieve Jeer",
+          "HY4": "Holly Garton",
+          "JQ9": "Maria Andrews",
+          "JQP": "Bryony Gillgrass",
+          "JYG": "Amelia Oliver",
+          "KA3": "Anaadi Tagde",
+          "KBO": "Flora Davies",
+          "LC4": "Purva Siwach",
+          "NZY": "Clara Thaker",
+          "O0F": "Shristi Patil",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "PCY": "Amelie Bishop",
+          "PGB": "Skye Thomas",
+          "QQK": "Achsah Parmar"
+        },
+        "partnerships": [
+          "JQP.0.1.JYG.0.0.0.1",
+          "JQP.13.9.O0F.8.7.21.16",
+          "O0F.1.1.KBO.0.3.1.4",
+          "O0F.18.11.HXY.10.7.28.18",
+          "HXY.13.10.PGB.10.10.27.20",
+          "HXY.5.2.PCY.2.4.7.6",
+          "HXY.11.9.NZY.26.14.37.23",
+          "NZY.0.1.GJN.1.1.1.2",
+          "GJN.1.2.HY4.5.4.7.6",
+          "HY4.1.5.JQ9.1.1.2.6"
+        ]
+      },
       "runs": 131,
       "team": "England U19-Women",
       "wickets": 10
