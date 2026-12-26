@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5SY.32.62.4.0.107.90.1.IXD/-/",
+          "LZT.12.12.2.0.38.30.4.9ZZ/-/",
+          "5SK.89.92.11.0.231.195.2.5TS.24C/-/",
+          "ERI.62.81.4.1.265.237.2.9ZY.FFJ/-/",
+          "5PZ.63.35.4.4.294.293.2.CSM.9ZZ/-/",
+          "25P.12.8.0.1.284.272.2.5TS.G6N/-/",
+          "5RL.18.8.3.0.298.304.4.9ZZ/-/",
+          "5T3.0.1.0.0/-",
+          "8D2.1.1.0.0/-",
+          "5SX/-",
+          "MJ3/-"
+        ],
+        "bowl": [
+          "9ZZ.42.36.0.0",
+          "5TS.64.60.0.2",
+          "M88.38.60.0.0",
+          "D2.36.36.0.0",
+          "IXD.40.60.0.1",
+          "9ZY.46.30.0.1",
+          "CSM.36.18.0.1"
+        ],
+        "extras": "3.0.13.0.0",
+        "names": {
+          "24C": "Srinivas Sharath",
+          "25P": "Kranthi Kumar",
+          "5PZ": "Gurinder Singh",
+          "5RL": "Satyajeet Bachhav",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "5TS": "Akash Kumar Choudhary",
+          "8": "Shadab Jakati",
+          "8D2": "Ankur Malik",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "CSM": "Amiangshu Sen",
+          "D2": "Akshay Karnewar",
+          "ERI": "Parth Palawat",
+          "FFJ": "Roshan Warbah",
+          "G6N": "Ibitlang Thabah",
+          "IXD": "Manish Sharma",
+          "LZT": "Amit Rajera",
+          "M88": "Agreas Sangma",
+          "MJ3": "Abishek Kumar"
+        },
+        "partnerships": [
+          "5SY.11.26.LZT.12.12.30.38",
+          "5SY.21.36.5SK.34.33.60.69",
+          "5SK.55.59.ERI.48.65.105.124",
+          "ERI.14.16.5PZ.27.18.42.34",
+          "5PZ.23.11.25P.12.8.35.19",
+          "5PZ.13.6.5RL.7.4.21.10",
+          "5RL.11.4.5T3.0.0.11.4",
+          "5T3.0.1.8D2.1.1.1.2"
+        ]
+      },
       "fow": [
         38,
         107,
@@ -30,6 +89,67 @@
     },
     {
       "balls": 287,
+      "card": {
+        "bat": [
+          "9ZY.32.47.2.0.84.75.2.25P.ERI/-/",
+          "9ZZ.27.26.3.1.63.55.1.5RL/-/",
+          "5L6.58.74.5.0.227.187.2.8D2.5SX/-/",
+          "QLK.19.31.2.0.133.102.2.5SX.25P/-/",
+          "24C.3.7.0.0.142.107.2.5PZ.25P/-/",
+          "CSM.34.41.3.0.220.177.1.5PZ/-/",
+          "IXD.11.12.1.0.251.210.2.8D2.5RL/-/",
+          "FFJ.25.23.2.1/-",
+          "5TS.15.6.2.1.257.229.5.5PZ/-/",
+          "D2.3.5.0.0.265.237.2.5RL.5SY/-/",
+          "M88.8.15.1.0.287.254.8.8D2.5SK/-/"
+        ],
+        "bowl": [
+          "5T3.24.30.1.0",
+          "MJ3.23.30.1.0",
+          "5RL.24.54.1.2",
+          "25P.22.24.0.1",
+          "5SX.47.48.0.1",
+          "5PZ.46.42.0.3",
+          "8D2.49.59.0.3"
+        ],
+        "extras": "8.11.0.0.0",
+        "names": {
+          "24C": "Srinivas Sharath",
+          "25P": "Kranthi Kumar",
+          "5L6": "Jiwanjot Singh",
+          "5PZ": "Gurinder Singh",
+          "5RL": "Satyajeet Bachhav",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "5TS": "Akash Kumar Choudhary",
+          "8": "Shadab Jakati",
+          "8D2": "Ankur Malik",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "CSM": "Amiangshu Sen",
+          "D2": "Akshay Karnewar",
+          "ERI": "Parth Palawat",
+          "FFJ": "Roshan Warbah",
+          "IXD": "Manish Sharma",
+          "M88": "Agreas Sangma",
+          "MJ3": "Abishek Kumar",
+          "QLK": "Josiah Momin"
+        },
+        "partnerships": [
+          "9ZY.20.37.9ZZ.27.26.55.63",
+          "9ZY.12.10.5L6.7.11.20.21",
+          "5L6.8.18.QLK.19.31.27.49",
+          "5L6.2.2.24C.3.7.5.9",
+          "5L6.31.34.CSM.34.41.70.75",
+          "5L6.10.9.IXD.1.1.10.10",
+          "IXD.10.11.FFJ.13.13.23.24",
+          "FFJ.0.0.5TS.15.6.19.6",
+          "FFJ.5.3.D2.3.5.8.8",
+          "FFJ.7.7.M88.8.15.17.22"
+        ]
+      },
       "fow": [
         63,
         84,

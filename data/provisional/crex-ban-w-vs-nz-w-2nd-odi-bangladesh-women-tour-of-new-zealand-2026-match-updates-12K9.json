@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "ANO.12.16.1.1.27.17.2.13X.7M6/8.67-72.22/",
+          "TO.30.58.3.0.113.89.2.QD.7M6/18.69-58.98/",
+          "678.22.14.5.0.51.46.4.S2/27.26-58.38/",
+          "QR.14.28.1.0.117.89.2.7M6.7KA/29.12-55.69/",
+          "1H8.24.39.2.0.202.141.4.7M6/26.81-69.84/",
+          "B4L.16.37.2.0.182.119.1.QD/19.00-69.92/",
+          "GCR.9.13.1.0.210.143.2.S2.7L6/48.00-117.07/",
+          "9PL.3.9.0.0.226.152.5.13X/9.05-66.43/",
+          "TA.21.37.1.0/8.50-42.63",
+          "ANN.18.24.2.0.273.189.4.QD/13.00-50.00/",
+          "DP1.4.1.1.0/0.50-20.00"
+        ],
+        "bowl": [
+          "13X.44.54.0.2",
+          "S2.39.54.0.1",
+          "VO.41.54.1.0",
+          "7M6.29.54.0.1",
+          "QD.40.60.0.2"
+        ],
+        "extras": "0.1.20.0.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "1H8": "Sobhana Mostary",
+          "2": "Ganapathi Vignesh",
+          "678": "Sharmin Akhter",
+          "7KA": "Georgia Plimmer",
+          "7L6": "Polly Inglis",
+          "7M6": "Nensi Patel",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "ANO": "Dilara Akter",
+          "B4L": "Shorna Akter",
+          "DP1": "Habiba Islam Pinky",
+          "GCR": "Afia Ashima",
+          "QD": "Melie Kerr",
+          "QR": "Nigar Sultana",
+          "S2": "Hannah Rowe",
+          "TA": "Nahida Akter",
+          "TO": "Murshida Khatun",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "ANO.12.16.TO.2.11.17.27",
+          "TO.2.10.678.22.14.29.24",
+          "TO.26.37.QR.14.25.43.62",
+          "QR.0.3.1H8.0.1.0.4",
+          "1H8.13.28.B4L.16.37.30.65",
+          "1H8.11.10.GCR.8.10.22.20",
+          "GCR.1.3.9PL.1.5.2.8",
+          "9PL.2.4.TA.6.12.9.16",
+          "TA.14.23.ANN.19.24.37.47",
+          "TA.1.2.DP1.4.1.5.3"
+        ]
+      },
       "fow": [
         27,
         51,
@@ -23,6 +79,57 @@
     },
     {
       "balls": 203,
+      "card": {
+        "bat": [
+          "7KA.0.2.0.0.2.1.2.DP1.GCR/24.82-71.36/",
+          "7L2.4.7.1.0.15.14.1.DP1/20.33-76.25/",
+          "QD.66.79.7.0.147.135.2.TA.QR/43.22-83.09/",
+          "1HN.94.81.9.2/33.26-78.45",
+          "5Z4.30.34.3.0/34.00-78.68",
+          "7Y8/13.40-80.72",
+          "13X/11.47-107.94",
+          "7L6/48.00-154.84",
+          "S2/12.57-68.48",
+          "VO/4.18-64.79",
+          "7M6/12.00-171.43"
+        ],
+        "bowl": [
+          "DP1.55.47.0.2",
+          "ANN.36.48.0.0",
+          "9PL.38.48.0.0",
+          "TA.42.42.0.1",
+          "B4L.13.12.0.0",
+          "GCR.11.6.0.0"
+        ],
+        "extras": "2.0.1.0.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "1HN": "Maddy Green",
+          "2": "Ganapathi Vignesh",
+          "5Z4": "Brooke Halliday",
+          "7KA": "Georgia Plimmer",
+          "7L2": "Bella James",
+          "7L6": "Polly Inglis",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "B4L": "Shorna Akter",
+          "DP1": "Habiba Islam Pinky",
+          "GCR": "Afia Ashima",
+          "QD": "Melie Kerr",
+          "QR": "Nigar Sultana",
+          "S2": "Hannah Rowe",
+          "TA": "Nahida Akter",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "7KA.0.2.7L2.0.0.1.2",
+          "7L2.4.7.QD.9.6.13.13",
+          "QD.57.73.1HN.64.59.121.132",
+          "1HN.30.22.5Z4.30.34.62.56"
+        ]
+      },
       "fow": [
         2,
         15,

@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QX5.78.95.9.1.183.155.1.MJ1/-/",
+          "8C7.15.23.2.0.74.61.4.DG/-/",
+          "5O0.39.48.6.0.155.126.2.5OQ.4P5/-/",
+          "64A.57.40.4.3.225.218.2.16Y.16Y/-/",
+          "5NU.31.29.0.1.255.256.2.CSC.177/-/",
+          "CS7.45.33.2.2.277.292.2.16Y.5OQ/-/",
+          "64J.24.18.1.1/-",
+          "5OB.1.4.0.0.284.295.2.62Q.DG/-/",
+          "7BY.13.9.1.1.298.317.2.16Y.MK3/-/",
+          "5OG.1.1.0.0/-",
+          "7BX/-"
+        ],
+        "bowl": [
+          "16Y.55.60.0.3",
+          "62Q.60.54.1.1",
+          "CSC.75.54.0.1",
+          "MK3.19.30.0.0",
+          "DG.50.60.1.0",
+          "5OQ.29.24.0.1",
+          "MJ1.25.18.0.1"
+        ],
+        "extras": "0.6.9.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "4P5": "Virat Singh",
+          "5NU": "Rajat Paliwal",
+          "5O0": "Vikas Hathwala",
+          "5OB": "Mohit Kumar",
+          "5OG": "Pulkit Narang",
+          "5OQ": "Utkarsh Singh",
+          "62Q": "Shubham Kumar Singh",
+          "64A": "Mohit Ahlawat",
+          "64J": "Arjun Sharma",
+          "7BX": "Sachidanand Pandey",
+          "7BY": "Poonam Subhash Poonia",
+          "8C7": "Shubham Rohilla",
+          "CS7": "Vineet Dhankhar",
+          "CSC": "Harsh Raj",
+          "DG": "Anukul Roy",
+          "MJ1": "Shubh Sharma",
+          "MK3": "Md Kounain Quraishi",
+          "QX5": "Mudda Abhishek Reddy"
+        },
+        "partnerships": [
+          "QX5.42.51.8C7.15.23.61.74",
+          "QX5.26.33.5O0.39.48.65.81",
+          "QX5.10.11.64A.17.17.29.28",
+          "64A.40.23.5NU.22.19.63.42",
+          "5NU.9.10.CS7.29.20.38.30",
+          "CS7.16.13.64J.13.9.36.22",
+          "64J.2.3.5OB.1.4.3.7",
+          "64J.8.5.7BY.13.9.22.14",
+          "64J.1.1.5OG.1.1.2.2"
+        ]
+      },
       "fow": [
         74,
         155,
@@ -32,6 +90,58 @@
     },
     {
       "balls": 282,
+      "card": {
+        "bat": [
+          "GE3.26.21.4.1.36.33.1.5OB/-/",
+          "5OQ.174.134.20.4/-",
+          "FFF.84.88.10.1.215.231.4.5O0/-/",
+          "177.24.27.1.1.262.303.8.CS7.64A/-/",
+          "MK3.10.12.1.0/-",
+          "4P5/-",
+          "DG/-",
+          "MJ1/-",
+          "16Y/-",
+          "CSC/-",
+          "62Q/-"
+        ],
+        "bowl": [
+          "7BX.56.48.0.0",
+          "5OB.54.36.0.1",
+          "7BY.38.48.1.0",
+          "5OG.62.60.0.0",
+          "64J.77.60.0.0",
+          "CS7.31.30.0.1"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "4P5": "Virat Singh",
+          "5O0": "Vikas Hathwala",
+          "5OB": "Mohit Kumar",
+          "5OG": "Pulkit Narang",
+          "5OQ": "Utkarsh Singh",
+          "62Q": "Shubham Kumar Singh",
+          "64A": "Mohit Ahlawat",
+          "64J": "Arjun Sharma",
+          "7BX": "Sachidanand Pandey",
+          "7BY": "Poonam Subhash Poonia",
+          "8": "Shadab Jakati",
+          "CS7": "Vineet Dhankhar",
+          "CSC": "Harsh Raj",
+          "DG": "Anukul Roy",
+          "FFF": "Sharandeep Singh",
+          "GE3": "Shikhar Mohan",
+          "MJ1": "Shubh Sharma",
+          "MK3": "Md Kounain Quraishi"
+        },
+        "partnerships": [
+          "GE3.26.21.5OQ.7.15.33.36",
+          "5OQ.112.91.FFF.84.88.198.179",
+          "5OQ.48.20.177.24.27.72.47",
+          "5OQ.7.8.MK3.10.12.17.20"
+        ]
+      },
       "fow": [
         36,
         215,

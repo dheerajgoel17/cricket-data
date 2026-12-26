@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "60N.179.150.16.8.270.324.2.BWM.5MH/-/",
+          "173.44.43.6.0.93.86.2.LUV.5NL/-/",
+          "AXP.108.92.11.3.297.365.2.F8Q.5P8/-/",
+          "CY.0.1.0.0.273.325.4.5MQ/-/",
+          "CW.13.13.1.0.294.359.2.BWM.24B/-/",
+          "5U1.1.1.0.0/-",
+          "5KQ.0.1.0.0.298.365.2.F8Q.24B/-/",
+          "OJR.1.1.0.0/-",
+          "MJE/-",
+          "D0P/-",
+          "A0F/-"
+        ],
+        "bowl": [
+          "5TR.65.60.0.0",
+          "BWM.79.54.0.2",
+          "5MH.55.30.0.0",
+          "F8Q.53.42.0.2",
+          "LUV.35.48.0.1",
+          "5MS.34.30.0.0",
+          "C4.41.36.0.0"
+        ],
+        "extras": "0.5.14.2.0",
+        "names": {
+          "173": "Shashwat Rawat",
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "5KQ": "Vishnu Solanki",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5MS": "Mayank Mishra",
+          "5NL": "Vijay Sharma",
+          "5P8": "Vaibhav Kandpal",
+          "5TR": "Abhay Negi",
+          "5U1": "Bhanu Pania",
+          "60N": "Shivalik Sharma",
+          "A0F": "Safvan Patel",
+          "AXP": "Priyanshu Moliya",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "F8Q": "Aditya Rawat",
+          "LUV": "Lakshya Raichandani",
+          "MJE": "Aryan Nitesh Chavda",
+          "OJR": "Parikshit Patidar"
+        },
+        "partnerships": [
+          "60N.34.50.173.44.43.86.93",
+          "60N.145.100.AXP.84.79.238.179",
+          "AXP.1.2.CY.0.1.1.3",
+          "AXP.17.8.CW.13.13.34.21",
+          "AXP.6.3.5U1.0.0.6.3",
+          "5U1.0.0.5KQ.0.1.0.1",
+          "5U1.1.1.OJR.1.1.2.2"
+        ]
+      },
       "fow": [
         93,
         324,
@@ -28,6 +87,63 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "LUV.135.148.14.1.290.262.2.A0F.MJE/-/",
+          "24B.1.8.0.0.13.3.1.D0P/-/",
+          "5MQ.37.29.7.0.65.47.3.MJE/-/",
+          "5P8.5.4.1.0.71.54.1.OJR/-/",
+          "5NL.2.6.0.0.81.62.2.OJR.D0P/-/",
+          "C4.50.69.4.0.218.177.2.CW.60N/-/",
+          "5MH.24.27.0.1.292.263.1.A0F/-/",
+          "5TR.2.2.0.0/-",
+          "5MS.2.6.0.0.299.266.2.D0P.173/-/",
+          "F8Q.0.1.0.0/-",
+          "BWM/-"
+        ],
+        "bowl": [
+          "D0P.27.48.0.2",
+          "A0F.35.36.0.2",
+          "CW.59.60.0.1",
+          "MJE.51.60.0.1",
+          "OJR.50.60.0.2",
+          "AXP.38.36.0.0"
+        ],
+        "extras": "1.5.2.0.0",
+        "names": {
+          "173": "Shashwat Rawat",
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5MS": "Mayank Mishra",
+          "5NL": "Vijay Sharma",
+          "5P8": "Vaibhav Kandpal",
+          "5TR": "Abhay Negi",
+          "60N": "Shivalik Sharma",
+          "A0F": "Safvan Patel",
+          "AXP": "Priyanshu Moliya",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "CW": "Krunal Pandya",
+          "D0P": "Raj Limbani",
+          "F8Q": "Aditya Rawat",
+          "LUV": "Lakshya Raichandani",
+          "MJE": "Aryan Nitesh Chavda",
+          "OJR": "Parikshit Patidar"
+        },
+        "partnerships": [
+          "LUV.2.5.24B.1.8.3.13",
+          "LUV.7.23.5MQ.37.29.44.52",
+          "LUV.2.2.5P8.5.4.7.6",
+          "LUV.6.4.5NL.2.6.8.10",
+          "LUV.64.68.C4.50.69.115.137",
+          "LUV.54.46.5MH.24.26.85.72",
+          "5MH.0.1.5TR.1.1.1.2",
+          "5TR.1.1.5MS.2.6.3.7",
+          "5TR.0.0.F8Q.0.1.0.1"
+        ]
+      },
       "fow": [
         13,
         65,

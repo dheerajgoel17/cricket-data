@@ -6,6 +6,60 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "BZ0.2.8.0.0.14.4.2.5W8.A1X/-/",
+          "E3N.89.85.8.3.176.162.1.DZW/-/",
+          "CI.107.114.8.1.266.286.2.DZW.A1Z/-/",
+          "7J5.58.41.6.2.236.242.2.BB.E0T/-/",
+          "5JX.52.33.3.3.294.345.2.DZW.BB/-/",
+          "5KC.41.18.6.0/-",
+          "BXT.5.2.1.0/-",
+          "5JR/-",
+          "ER/-",
+          "EA/-",
+          "BZJ/-"
+        ],
+        "bowl": [
+          "5W8.86.60.0.1",
+          "DZW.58.60.0.3",
+          "E0T.51.36.0.0",
+          "BB.56.60.0.1",
+          "5MV.74.60.0.0",
+          "E1V.33.24.0.0"
+        ],
+        "extras": "1.0.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5JR": "Anmol Malhotra",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5MV": "Dharmendra Jadeja",
+          "5W8": "Sourabh Majumdar",
+          "7J5": "Uday Saharan",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "BB": "Jayant Yadav",
+          "BXT": "Sukhdeep Bajwa",
+          "BZ0": "Vishwanath Pratap Singh",
+          "BZJ": "Gursimran Singh",
+          "CI": "Anmolpreet Singh",
+          "DZW": "Dev Aditya Singh",
+          "E0T": "Bharat Gondwani",
+          "E1V": "Vikalp Tiwari",
+          "E3N": "Arjun Rajput",
+          "EA": "Mayank Markande",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": [
+          "BZ0.2.8.E3N.2.6.4.14",
+          "E3N.87.79.CI.70.83.158.162",
+          "CI.20.19.7J5.58.41.80.60",
+          "CI.17.12.5JX.25.19.44.31",
+          "5JX.27.14.5KC.32.14.59.28",
+          "5KC.9.4.BXT.5.2.14.6"
+        ]
+      },
       "fow": [
         14,
         176,
@@ -26,6 +80,68 @@
     },
     {
       "balls": 258,
+      "card": {
+        "bat": [
+          "A1X.23.18.4.1.22.25.2.BZJ.ER/-/",
+          "BB.20.20.4.0.57.60.2.BZJ.5KC/-/",
+          "E1V.15.17.3.0.52.56.2.BXT.E3N/-/",
+          "5L8.29.41.2.0.159.148.2.EA.BYQ/-/",
+          "AXT.4.7.1.0.65.65.2.BXT.5JR/-/",
+          "E0X.5.8.1.0.82.77.4.BZ0/-/",
+          "5LM.39.41.5.1.148.133.2.EA.7JB/-/",
+          "DZW.67.64.6.4.258.228.2.ER.5KC/-/",
+          "E0T.11.16.0.1.181.162.1.EA/-/",
+          "5MV.0.1.0.0.182.162.5.EA/-/",
+          "5W8.8.25.1.0/-"
+        ],
+        "bowl": [
+          "E3N.26.36.0.0",
+          "BZJ.37.42.0.2",
+          "BXT.34.36.0.2",
+          "5KC.19.18.0.0",
+          "5JX.12.12.0.0",
+          "EA.40.60.0.4",
+          "ER.57.54.0.1"
+        ],
+        "extras": "0.3.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5JR": "Anmol Malhotra",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5MV": "Dharmendra Jadeja",
+          "5W8": "Sourabh Majumdar",
+          "7JB": "Harnoor Singh",
+          "A1X": "Aayush Pandey",
+          "AXT": "Mayank Verma",
+          "BB": "Jayant Yadav",
+          "BXT": "Sukhdeep Bajwa",
+          "BYQ": "Yuvi Goel",
+          "BZ0": "Vishwanath Pratap Singh",
+          "BZJ": "Gursimran Singh",
+          "DZW": "Dev Aditya Singh",
+          "E0T": "Bharat Gondwani",
+          "E0X": "Rahul Pradhan",
+          "E1V": "Vikalp Tiwari",
+          "E3N": "Arjun Rajput",
+          "EA": "Mayank Markande",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": [
+          "A1X.23.18.BB.1.4.25.22",
+          "BB.15.13.E1V.15.17.31.30",
+          "BB.4.3.5L8.0.2.4.5",
+          "5L8.1.1.AXT.4.6.5.7",
+          "5L8.7.9.E0X.5.8.12.17",
+          "5L8.16.25.5LM.39.41.56.66",
+          "5L8.5.4.DZW.10.7.15.11",
+          "DZW.3.6.E0T.11.16.14.22",
+          "DZW.0.0.5MV.0.1.0.1",
+          "DZW.54.51.5W8.8.25.66.76"
+        ]
+      },
       "fow": [
         22,
         52,

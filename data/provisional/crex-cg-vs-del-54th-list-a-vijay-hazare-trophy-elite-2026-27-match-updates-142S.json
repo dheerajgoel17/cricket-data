@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7AR.81.77.6.4.140.144.2.G2M.AXS/101.00-120.24/",
+          "7JE.129.103.11.6.202.240.1.AXS/-/",
+          "EMQ.48.48.2.0.264.336.2.QYO.G2M/-/",
+          "5P9.53.29.7.1.250.313.4.GYO/35.50-151.06/",
+          "EOT.10.6.0.1.261.329.2.QYO.9S/-/",
+          "EL.16.8.0.2.273.351.1.QYO/-/",
+          "5JT.28.14.2.2.294.394.2.QYO.GZ5/-/",
+          "DHW.32.14.3.2.298.408.2.GYO.7JH/-/",
+          "DL.0.0.0.0/-",
+          "EOS.6.2.0.1.300.415.4.H04/-/",
+          "ENI/-"
+        ],
+        "bowl": [
+          "GYO.87.54.0.1",
+          "AXS.63.48.0.1",
+          "FG1.78.54.0.0",
+          "7JH.52.36.0.0",
+          "G2M.59.60.1.1",
+          "QYO.73.48.0.4"
+        ],
+        "extras": "1.2.8.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5JT": "Harsh Tyagi",
+          "5P9": "Ayush Badoni",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "7JH": "Raj Angad Bawa",
+          "9S": "Manan Vohra",
+          "AXS": "Hartejassvi Kapoor",
+          "DHW": "Sumit Mathur",
+          "DL": "Navdeep Saini",
+          "EL": "Himmat Singh",
+          "EMQ": "Ayush Doseja",
+          "ENI": "Money Grewal",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya",
+          "FG1": "Nishunk Birla",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "GZ5": "Sanyam Saini",
+          "H04": "Devang Kaushik",
+          "QYO": "Somit"
+        },
+        "partnerships": [
+          "7AR.81.77.7JE.58.63.144.140",
+          "7JE.71.40.EMQ.24.23.96.63",
+          "EMQ.18.19.5P9.53.29.73.48",
+          "EMQ.6.5.EOT.10.6.16.11",
+          "EMQ.0.1.EL.7.2.7.3",
+          "EL.9.6.5JT.6.3.15.9",
+          "5JT.22.11.DHW.18.10.43.21",
+          "DHW.14.4.DL.0.0.14.4",
+          "DL.0.0.EOS.7.2.7.2"
+        ]
+      },
       "fow": [
         140,
         202,
@@ -34,6 +92,66 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "9S.32.30.6.0.60.62.2.5JT.EL/-/",
+          "GZS.32.41.3.1.86.72.2.5P9.EMQ/-/",
+          "H04.8.20.1.0.92.78.1.EOS/-/",
+          "7EI.45.41.3.2.169.154.2.7AR.EOT/-/",
+          "GZ5.30.32.2.1.158.149.1.7AR/-/",
+          "7JH.111.64.6.8/-",
+          "G2M.1.2.0.0.174.156.2.7AR.DHW/-/",
+          "FG1.61.72.3.2/-",
+          "5PP/-",
+          "GYO/-",
+          "AXS/-",
+          "QYO/-"
+        ],
+        "bowl": [
+          "DL.32.30.0.0",
+          "ENI.47.36.0.0",
+          "5JT.64.48.0.1",
+          "EOS.50.60.0.1",
+          "5P9.73.60.0.1",
+          "DHW.27.30.0.0",
+          "7AR.35.36.0.3"
+        ],
+        "extras": "0.1.6.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5JT": "Harsh Tyagi",
+          "5P9": "Ayush Badoni",
+          "5PP": "Shivam Bhambri",
+          "7AR": "Priyansh Arya",
+          "7EI": "Arjit Pannu",
+          "7JH": "Raj Angad Bawa",
+          "9S": "Manan Vohra",
+          "AXS": "Hartejassvi Kapoor",
+          "DHW": "Sumit Mathur",
+          "DL": "Navdeep Saini",
+          "EL": "Himmat Singh",
+          "EMQ": "Ayush Doseja",
+          "ENI": "Money Grewal",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya",
+          "FG1": "Nishunk Birla",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "GZ5": "Sanyam Saini",
+          "GZS": "Gurneet Singh",
+          "H04": "Devang Kaushik",
+          "QYO": "Somit"
+        },
+        "partnerships": [
+          "9S.32.30.GZS.26.31.62.61",
+          "GZS.6.10.H04.4.16.10.26",
+          "H04.4.4.7EI.2.2.6.6",
+          "7EI.41.34.GZ5.30.32.71.66",
+          "7EI.2.5.7JH.3.6.5.11",
+          "7JH.1.3.G2M.1.2.2.5",
+          "7JH.107.55.FG1.61.72.173.127"
+        ]
+      },
       "fow": [
         60,
         86,

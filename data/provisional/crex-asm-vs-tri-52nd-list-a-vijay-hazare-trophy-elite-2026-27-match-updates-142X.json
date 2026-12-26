@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PJJ.25.42.4.0.72.49.2.GE5.1Y/-/",
+          "5KL.27.45.4.0.95.61.4.HPU/-/",
+          "5V1.24.30.2.0.138.106.2.5W9.5JA/-/",
+          "9ZS.50.54.5.1.222.180.2.5JA.63P/-/",
+          "KTW.40.47.3.2.207.173.2.5JA.5I8/-/",
+          "5LE.17.16.1.1.246.211.2.5JA.M31/-/",
+          "7CW.48.39.3.2.299.286.4.63N/-/",
+          "7CX.10.6.2.0.260.230.2.5I8.HPU/-/",
+          "KC8.7.9.0.0.275.244.2.63N.5I8/-/",
+          "5L1.17.12.1.1/-",
+          "5LA.1.1.0.0/-"
+        ],
+        "bowl": [
+          "5I8.47.60.1.1",
+          "5JA.51.60.0.3",
+          "GE5.72.60.0.1",
+          "5W9.44.60.0.1",
+          "1Y.45.42.0.0",
+          "63N.17.18.0.1"
+        ],
+        "extras": "6.5.9.1.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5JA": "Abhijit Sarkar",
+          "5KL": "Rishav Das",
+          "5L1": "Amlanjyoti Paresh Das",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5V1": "Denish Das",
+          "5W9": "Parvez Sultan",
+          "63N": "Bikramjit Debnath",
+          "63P": "Bikramkumar Das",
+          "7CW": "Jitumoni Kalita",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZS": "Sumit Ghadigaonkar",
+          "GE5": "Ajay Sarkar",
+          "HPU": "Tanmay Ghosh",
+          "KC8": "Ayushman Malakar",
+          "KTW": "Rituraj Biswas",
+          "M31": "Sentu Sarkar",
+          "PJJ": "Nibir Deka"
+        },
+        "partnerships": [
+          "PJJ.25.42.5KL.17.31.49.73",
+          "5KL.10.14.5V1.2.9.12.23",
+          "5V1.22.21.9ZS.22.22.45.43",
+          "9ZS.22.22.KTW.40.47.67.69",
+          "9ZS.6.10.5LE.1.5.7.15",
+          "5LE.16.11.7CW.14.13.31.24",
+          "7CW.8.8.7CX.10.6.19.14",
+          "7CW.4.6.KC8.7.9.14.15",
+          "7CW.22.12.5L1.17.12.42.24",
+          "5L1.0.0.5LA.1.1.1.1"
+        ]
+      },
       "fow": [
         72,
         95,
@@ -34,6 +93,64 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "63P.76.75.10.2.124.112.3.7CW/-/",
+          "HPU.47.60.4.0.152.132.2.KTW.5LE/-/",
+          "A13.0.1.0.0.125.112.2.7CW.9ZS/-/",
+          "1Y.50.64.3.1.256.227.2.7CX.5LA/-/",
+          "M31.9.10.1.0.171.148.1.5V1/-/",
+          "5IU.57.68.3.1/-",
+          "5I8.26.17.1.2.289.266.2.7CX.5L1/-/",
+          "63N.0.1.0.0.290.266.2.7CX.5LE/-/",
+          "5JA.10.4.0.1/-",
+          "5W9/-",
+          "GE5/-"
+        ],
+        "bowl": [
+          "5LA.49.60.2.0",
+          "KC8.31.42.0.0",
+          "5L1.36.30.0.0",
+          "7CW.50.54.0.2",
+          "7CX.51.42.0.3",
+          "KTW.33.30.0.1",
+          "5V1.29.42.0.1"
+        ],
+        "extras": "4.1.4.0.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5IU": "Rajat Dey",
+          "5JA": "Abhijit Sarkar",
+          "5L1": "Amlanjyoti Paresh Das",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5V1": "Denish Das",
+          "5W9": "Parvez Sultan",
+          "63N": "Bikramjit Debnath",
+          "63P": "Bikramkumar Das",
+          "7CW": "Jitumoni Kalita",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZS": "Sumit Ghadigaonkar",
+          "A13": "Sridam Paul",
+          "GE5": "Ajay Sarkar",
+          "HPU": "Tanmay Ghosh",
+          "KC8": "Ayushman Malakar",
+          "KTW": "Rituraj Biswas",
+          "M31": "Sentu Sarkar"
+        },
+        "partnerships": [
+          "63P.76.75.HPU.36.49.112.124",
+          "HPU.0.0.A13.0.1.0.1",
+          "HPU.11.11.1Y.9.16.20.27",
+          "1Y.6.9.M31.9.10.16.19",
+          "1Y.35.39.5IU.38.46.79.85",
+          "5IU.11.16.5I8.26.17.39.33",
+          "5IU.0.0.63N.0.1.0.1",
+          "5IU.8.6.5JA.10.4.18.10"
+        ]
+      },
       "fow": [
         124,
         125,

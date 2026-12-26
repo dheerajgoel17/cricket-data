@@ -6,6 +6,50 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G1Q.54.32.7.3.55.86.5.6JP/-/",
+          "FU1.30.25.6.0.58.91.1.6JP/-/",
+          "QQT.23.24.3.1.98.124.3.CUK.CUK/-/",
+          "CYR.0.1.0.0.59.91.2.6JP.184/-/",
+          "CZ2.7.5.1.0.68.100.2.6JP.N0/-/",
+          "A7P.18.19.2.1.119.164.1.18X/-/",
+          "CZ1.16.7.2.1.112.156.2.6JP.184/-/",
+          "CYW.7.4.0.1.116.163.2.18X.3LU/-/",
+          "720.0.1.0.0.117.163.1.18X/-/"
+        ],
+        "bowl": [
+          "10Z.26.24.0.0",
+          "6JP.38.24.0.5",
+          "199.35.24.0.0",
+          "9LV.12.6.0.0",
+          "18X.22.24.0.3",
+          "CUK.30.18.0.1"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "18X": "Abbas Afridi",
+          "199": "Mohammad Amir Khan",
+          "2": "Ganapathi Vignesh",
+          "3LU": "Nabi Gul",
+          "6JP": "Mohammad Imran Jnr",
+          "720": "Zaman Khan",
+          "9LV": "Ahmed Hussain",
+          "A7P": "Aman Arshad",
+          "CUK": "Azam Khan JNR",
+          "CYR": "Usman Maroof",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FU1": "Hammad Islam",
+          "G1Q": "Hasnain Nadeem",
+          "N0": "Sahibzada Farhan",
+          "QQT": "Muhammad Hassaan Ali"
+        },
+        "partnerships": []
+      },
       "fow": [
         55,
         58,
@@ -23,6 +67,50 @@
     },
     {
       "balls": 63,
+      "card": {
+        "bat": [
+          "N0.124.47.5.16.62.164.2.AZ8.A7P/-/",
+          "NA.29.17.4.1/-",
+          "184.1.1.0.0/-",
+          "18X/-",
+          "9LV/-",
+          "199/-",
+          "CUK/-",
+          "10Z/-",
+          "7MY/-",
+          "6JP/-",
+          "3LU/-"
+        ],
+        "bowl": [
+          "CYW.34.18.0.0",
+          "720.42.12.0.0",
+          "1MB.25.12.0.0",
+          "AZ8.37.15.0.1",
+          "CZ1.27.6.0.0"
+        ],
+        "extras": "1.0.9.2.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "18X": "Abbas Afridi",
+          "199": "Mohammad Amir Khan",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "3LU": "Nabi Gul",
+          "6JP": "Mohammad Imran Jnr",
+          "720": "Zaman Khan",
+          "7MY": "Maaz Sadaqat",
+          "9LV": "Ahmed Hussain",
+          "A7P": "Aman Arshad",
+          "AZ8": "Sufyan Moqim",
+          "CUK": "Azam Khan JNR",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "N0": "Sahibzada Farhan",
+          "NA": "Mohammad Rizwan"
+        },
+        "partnerships": []
+      },
       "fow": [
         164
       ],

@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7RP.70.77.2.3.165.162.2.CK.AML/-/",
+          "5SZ.159.155.16.1/-",
+          "LZZ.51.50.6.0.256.254.2.CL4.C8Y/-/",
+          "5T2.0.2.0.0.258.254.2.CL4.CB6/-/",
+          "1DE.29.17.4.1/-",
+          "7AV/-",
+          "5SM/-",
+          "MXH/-",
+          "5T6/-",
+          "24S/-",
+          "A0M/-"
+        ],
+        "bowl": [
+          "CH.70.48.1.0",
+          "CL4.43.30.0.2",
+          "7OY.54.60.0.0",
+          "C8E.6.6.0.0",
+          "MXE.54.60.0.0",
+          "C8Y.58.60.0.0",
+          "CK.36.36.0.1"
+        ],
+        "extras": "1.8.11.1.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "24S": "Vasuki Koushik",
+          "5SM": "Deepraj Gaonkar",
+          "5SZ": "Snehal Suhas Kauthankar",
+          "5T2": "Darshan Misal",
+          "5T6": "Amulya Pandrekar",
+          "7AV": "Samar Dubhashi",
+          "7OY": "Manav Suthar",
+          "7RP": "Manthan Khutkar",
+          "A0M": "Ruthvik Naik",
+          "AML": "Karan Lamba",
+          "C8E": "Ajayraj Singh",
+          "C8Y": "Sachin Yadav",
+          "CB6": "Raj Sharma",
+          "CH": "Khaleel Ahmed",
+          "CK": "Mahipal Lomror",
+          "CL4": "Sharwan Godara",
+          "LZZ": "Abhinav Tejrana",
+          "MXE": "Mohit Changra",
+          "MXH": "Yash Kasvankar"
+        },
+        "partnerships": [
+          "7RP.70.77.5SZ.79.89.162.166",
+          "5SZ.40.41.LZZ.51.50.92.91",
+          "5SZ.0.0.5T2.0.2.0.2",
+          "5SZ.40.25.1DE.29.17.76.42"
+        ]
+      },
       "fow": [
         165,
         256,
@@ -22,6 +75,66 @@
     },
     {
       "balls": 225,
+      "card": {
+        "bat": [
+          "C8E.18.29.4.0.47.32.4.5SM/-/",
+          "C8Y.0.5.0.0.11.0.1.A0M/-/",
+          "FSM.48.43.5.2.109.94.1.5SM/-/",
+          "AML.0.3.0.0.51.32.1.24S/-/",
+          "CB6.95.92.8.4.216.202.2.5T2.A0M/-/",
+          "CK.18.21.0.2.147.122.2.LZZ.A0M/-/",
+          "B82.15.16.0.2.195.176.2.5SM.QX8/-/",
+          "7OY.1.7.0.0.210.195.1.5SM/-/",
+          "MXE.0.0.0.0.211.196.4.QX8/-/",
+          "CH.8.7.0.1.225.211.8.5T2.7AV/-/",
+          "CL4.1.2.0.0/-"
+        ],
+        "bowl": [
+          "24S.17.36.3.1",
+          "A0M.27.30.1.1",
+          "5T6.44.30.0.0",
+          "5SM.46.48.0.3",
+          "MXH.20.18.0.0",
+          "LZZ.17.24.2.1",
+          "5T2.36.39.0.2"
+        ],
+        "extras": "4.0.3.0.0",
+        "names": {
+          "24S": "Vasuki Koushik",
+          "5SM": "Deepraj Gaonkar",
+          "5T2": "Darshan Misal",
+          "5T6": "Amulya Pandrekar",
+          "7AV": "Samar Dubhashi",
+          "7OY": "Manav Suthar",
+          "8": "Shadab Jakati",
+          "A0M": "Ruthvik Naik",
+          "AML": "Karan Lamba",
+          "B82": "Mukul Choudhary",
+          "C8E": "Ajayraj Singh",
+          "C8Y": "Sachin Yadav",
+          "CB6": "Raj Sharma",
+          "CH": "Khaleel Ahmed",
+          "CK": "Mahipal Lomror",
+          "CL4": "Sharwan Godara",
+          "FSM": "Kartik Sharma",
+          "LZZ": "Abhinav Tejrana",
+          "MXE": "Mohit Changra",
+          "MXH": "Yash Kasvankar",
+          "QX8": "Aryan Narvekar"
+        },
+        "partnerships": [
+          "C8E.0.6.C8Y.0.5.0.11",
+          "C8E.18.23.FSM.14.13.32.36",
+          "FSM.0.1.AML.0.3.0.4",
+          "FSM.34.29.CB6.23.29.62.58",
+          "CB6.10.17.CK.18.21.28.38",
+          "CB6.39.32.B82.15.16.54.48",
+          "CB6.16.8.7OY.1.7.19.15",
+          "CB6.1.1.MXE.0.0.1.1",
+          "CB6.6.5.CL4.0.0.6.5",
+          "CH.8.7.CL4.1.2.9.9"
+        ]
+      },
       "fow": [
         11,
         47,

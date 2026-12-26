@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "5MW.147.128.10.4.275.306.5.JWY/-/",
+          "5MR.15.20.3.0.43.45.2.JY4.2Y/-/",
+          "5MG.26.23.3.1.87.93.5.8U6/-/",
+          "C68.91.82.10.1.238.258.2.JWY.FSP/-/",
+          "K7H.11.13.1.0.258.279.2.JY4.15K/-/",
+          "70.7.6.1.0.266.293.2.JY4.A23/-/",
+          "C6A.5.6.0.0.284.312.2.JY4.FSP/-/",
+          "C5X.0.1.0.0.276.307.1.JWY/-/",
+          "5MM.5.8.0.0.288.315.3.JY4/-/",
+          "5MX.2.2.0.0/-",
+          "C5R.0.1.0.0.290.316.5.JWY/-/"
+        ],
+        "bowl": [
+          "JWY.71.56.0.4",
+          "JY4.51.54.1.5",
+          "8U6.38.48.0.1",
+          "A23.54.36.0.0",
+          "63B.44.42.0.0",
+          "5PK.57.54.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "2": "Ganapathi Vignesh",
+          "2Y": "Suryakumar Yadav",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5PK": "Shams Mulani",
+          "63B": "Tanush Kotian",
+          "70": "Chirag Jani",
+          "8U6": "Musheer Ahmed Khan",
+          "A23": "Suryansh Shedge",
+          "C5R": "Ankur Panwar",
+          "C5X": "Hetvik Kotak",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir",
+          "FSP": "Akash Anand",
+          "JWY": "Onkar Tarmale",
+          "JY4": "Irfan Umair",
+          "K7H": "Parshwaraj Rana"
+        },
+        "partnerships": [
+          "5MW.29.23.5MR.15.20.45.43",
+          "5MW.21.21.5MG.26.23.48.44",
+          "5MW.72.69.C68.91.82.165.151",
+          "5MW.10.7.K7H.11.13.21.20",
+          "5MW.7.2.70.7.6.14.8",
+          "5MW.8.6.C6A.4.3.13.9",
+          "C6A.0.0.C5X.0.1.1.1",
+          "C6A.1.3.5MM.3.5.5.8",
+          "5MM.2.3.5MX.1.1.3.4",
+          "5MX.1.1.C5R.0.1.1.2"
+        ]
+      },
       "fow": [
         43,
         87,
@@ -24,6 +83,58 @@
     },
     {
       "balls": 223,
+      "card": {
+        "bat": [
+          "15K.166.111.18.8/-",
+          "7JC.3.8.0.0.19.13.2.C5R.5MR/-/",
+          "FSP.2.11.0.0.40.30.2.5MX.5MR/-/",
+          "8U6.139.93.11.10/-",
+          "B2/-",
+          "2Y/-",
+          "5PK/-",
+          "63B/-",
+          "A23/5.00-55.56",
+          "JY4/-",
+          "JWY/-"
+        ],
+        "bowl": [
+          "5MX.50.54.0.1",
+          "C5R.81.60.0.1",
+          "70.25.18.0.0",
+          "5MG.45.36.0.0",
+          "5MM.74.30.0.0",
+          "K7H.36.24.0.0",
+          "5MW.4.1.0.0"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "2": "Ganapathi Vignesh",
+          "2Y": "Suryakumar Yadav",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5PK": "Shams Mulani",
+          "63B": "Tanush Kotian",
+          "70": "Chirag Jani",
+          "7JC": "Angkrish Raghuvanshi",
+          "8U6": "Musheer Ahmed Khan",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "C5R": "Ankur Panwar",
+          "FSP": "Akash Anand",
+          "JWY": "Onkar Tarmale",
+          "JY4": "Irfan Umair",
+          "K7H": "Parshwaraj Rana"
+        },
+        "partnerships": [
+          "15K.9.11.7JC.3.8.13.19",
+          "15K.14.10.FSP.2.11.17.21",
+          "15K.143.90.8U6.139.93.287.183"
+        ]
+      },
       "fow": [
         19,
         40
