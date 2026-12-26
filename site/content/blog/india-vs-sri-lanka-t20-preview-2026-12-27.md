@@ -30,23 +30,17 @@ In the last 8 T20I meetings between the teams, India have won 6, Sri Lanka 0, wi
 
 ## Expected XIs
 
-Cricbuzz expects Sri Lanka to be unchanged from the second T20I.
-
 Khel Now suggests Shahbaz Ahmed could replace Naman Dhir, Prabhsimran Singh could replace Ishan Kishan, and Mohammed Siraj could replace Arshdeep Singh.
 
-Cricbuzz reports that India vice-captain Tilak Varma said Ishan Kishan is available for selection and that no decision has been made on the XI.
-
-*From: Cricbuzz, Hindustan Times, Khel Now.*
+*From: Hindustan Times, Khel Now.*
 
 ## Key players
-
-Cricbuzz's preview focuses on Shreyas Iyer's troubles against the short ball, noting that five of his last 10 dismissals have been to short balls. Cricbuzz quotes Tilak Varma as saying Iyer is not a big concern and Sunil Gavaskar as saying great players deserve a few lean innings.
 
 Rediff.com also notes that Arshdeep Singh exploited the conditions in Cuttack, taking two for 26.
 
 ICC reports that Varun Chakravarthy returned an economical spell of 1/20 in the first T20I and is aiming for a place in India's 2027 ODI World Cup squad.
 
-*From: Cricbuzz, Rediff.com, ICC.*
+*From: Rediff.com, ICC.*
 
 ## Our lines to watch
 
@@ -73,4 +67,3 @@ This preview is our own summary of what these outlets published; team form, head
 - [Ajit Agarkar wants Mohammed Siraj back in India's XI for 3rd T20I vs Sri Lanka: ‘Has been in and out for a long time’ | Cricket](https://www.hindustantimes.com/cricket/ajit-agarkar-wants-mohammed-siraj-back-in-indias-xi-for-3rd-t20i-vs-sri-lanka-has-been-in-and-out-for-a-long-time-101798275118222.html) (Hindustan Times)
 - [India eye Sri Lanka sweep as Shreyas Iyer looks to silence form concerns](https://www.rediff.com/cricket/report/ind-vs-sl-3rd-t20i-preview-india-eye-sri-lanka-sweep-as-shreyas-iyer-aims-to-silence-doubters/20261226.htm) (Rediff.com)
 - [3 changes India could make for 3rd IND vs SL T20I](https://khelnow.com/cricket/changes-india-make-3rd-ind-vs-sl-t20i-202612) (Khel Now)
-- [Shreyas Iyer's short-ball troubles in focus as India eye series sweep](https://www.cricbuzz.com/cricket-news/141434/shreyas-iyers-short-ball-troubles-in-focus-as-india-eye-series-sweep) (Cricbuzz)
