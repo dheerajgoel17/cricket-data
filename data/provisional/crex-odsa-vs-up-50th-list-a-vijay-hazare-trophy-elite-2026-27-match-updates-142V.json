@@ -6,6 +6,67 @@
   "innings": [
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "MAD.4.5.1.0.5.4.2.C8F.16J/-/",
+          "AVQ.91.75.14.1.141.163.4.7OG/-/",
+          "A1M.10.18.2.0.37.32.5.C8F/-/",
+          "5IV.20.23.3.0.96.109.2.75.5M3/-/",
+          "64E.116.96.11.4.281.335.2.C8F.C9L/-/",
+          "5J8.54.52.4.1.287.339.2.15B.154/-/",
+          "LPZ.0.1.0.0.251.300.8.CCQ.16J/-/",
+          "5JE.5.8.0.0.268.319.8.75.16J/-/",
+          "63T.8.13.0.0.295.344.4.CCQ/-/",
+          "Q3P.0.1.0.0.288.340.1.15B/-/",
+          "LR8.1.3.0.0/-"
+        ],
+        "bowl": [
+          "C8F.72.60.0.3",
+          "C7F.66.48.0.0",
+          "15B.64.55.0.2",
+          "75.42.60.1.2",
+          "CCQ.62.60.0.1",
+          "8DI.22.12.0.0"
+        ],
+        "extras": "8.8.19.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "154": "Priyam Garg",
+          "15B": "Kartik Tyagi",
+          "16J": "Dhruv Jurel",
+          "5IV": "Subhranshu Senapati",
+          "5J8": "Rajesh Dhuper",
+          "5JE": "Rajesh Mohanty",
+          "5M3": "Aryan Juyal",
+          "63T": "Debabrata Pradhan",
+          "64E": "Kartik Biswal",
+          "75": "Kuldeep Yadav",
+          "7OG": "Zeeshan Ansari",
+          "8DI": "Karan Sharma",
+          "A1M": "Om T Munde",
+          "AVQ": "Swastik Samal",
+          "C7F": "Karan Chaudhary",
+          "C8F": "Vaibhav Chaudhary",
+          "C9L": "Aditya Sharma",
+          "CCQ": "Vipraj Nigam",
+          "LPZ": "Soumya Lenka",
+          "LR8": "Badal Biswal",
+          "MAD": "Aditya Rout",
+          "Q3P": "Pradeep Pradhan"
+        },
+        "partnerships": [
+          "MAD.4.5.AVQ.0.0.4.5",
+          "AVQ.14.14.A1M.10.18.28.32",
+          "AVQ.48.36.5IV.20.23.77.59",
+          "AVQ.29.25.64E.16.20.54.45",
+          "64E.78.60.LPZ.0.1.137.61",
+          "64E.13.9.5JE.5.8.19.17",
+          "64E.9.7.63T.5.6.16.13",
+          "5J8.54.52.63T.0.3.4.55",
+          "63T.0.0.Q3P.0.1.1.1",
+          "63T.3.4.LR8.1.3.4.7"
+        ]
+      },
       "fow": [
         5,
         37,
@@ -36,6 +97,62 @@
     },
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "5M3.34.32.6.0.59.58.1.5JE/-/",
+          "154.24.29.3.0.66.62.2.63T.LR5/-/",
+          "16J.156.105.11.10/-",
+          "8DI.4.8.1.0.82.73.2.Q3P.A1M/-/",
+          "DR.47.51.1.3.173.176.3.A1M/-/",
+          "135.33.32.3.1.224.233.2.63T.LR8/-/",
+          "CCQ.35.23.4.1.270.313.1.Q3P/24.00-75.00/",
+          "75.13.12.1.0/-",
+          "C7F/-",
+          "C8F/-",
+          "15B/-"
+        ],
+        "bowl": [
+          "Q3P.87.58.0.2",
+          "5JE.62.60.1.1",
+          "63T.46.48.0.2",
+          "LR8.67.48.0.0",
+          "64E.20.24.0.0",
+          "A1M.50.36.0.1",
+          "AVQ.18.18.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "135": "Sameer Rizvi",
+          "154": "Priyam Garg",
+          "15B": "Kartik Tyagi",
+          "16J": "Dhruv Jurel",
+          "5JE": "Rajesh Mohanty",
+          "5M3": "Aryan Juyal",
+          "63T": "Debabrata Pradhan",
+          "64E": "Kartik Biswal",
+          "75": "Kuldeep Yadav",
+          "8DI": "Karan Sharma",
+          "A1M": "Om T Munde",
+          "AVQ": "Swastik Samal",
+          "C7F": "Karan Chaudhary",
+          "C8F": "Vaibhav Chaudhary",
+          "CCQ": "Vipraj Nigam",
+          "DR": "Rinku Singh",
+          "LR5": "Bikram Samal",
+          "LR8": "Badal Biswal",
+          "Q3P": "Pradeep Pradhan"
+        },
+        "partnerships": [
+          "5M3.34.32.154.23.27.58.59",
+          "154.1.2.16J.3.5.4.7",
+          "16J.7.8.8DI.4.8.11.16",
+          "16J.56.40.DR.47.51.103.91",
+          "16J.24.19.135.33.32.57.51",
+          "16J.44.23.CCQ.35.23.80.46",
+          "16J.22.10.75.13.12.37.22"
+        ]
+      },
       "fow": [
         59,
         66,

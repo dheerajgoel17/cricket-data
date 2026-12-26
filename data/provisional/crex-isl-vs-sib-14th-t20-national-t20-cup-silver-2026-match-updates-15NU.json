@@ -6,6 +6,50 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9MH.44.38.6.2.55.63.2.QME.34Y/-/",
+          "33P.10.10.2.0.24.29.2.QMD.QXV/-/",
+          "B1J.20.16.3.0.72.82.2.QME.QM9/-/",
+          "4NA.4.4.0.0.59.67.2.QME.QXV/-/",
+          "18U.42.34.3.1.117.137.2.QY1.34Y/-/",
+          "QQH/-",
+          "QUX/-",
+          "13O/-",
+          "CWV/-"
+        ],
+        "bowl": [
+          "FPV.25.18.0.0",
+          "QMD.27.24.0.1",
+          "NCI.13.18.0.0",
+          "QME.28.18.0.3",
+          "QXW.24.18.0.0",
+          "QY1.31.24.0.1"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "13O": "Musa Khan",
+          "18U": "Rohail Nazir",
+          "2": "Ganapathi Vignesh",
+          "33P": "Ali Imran",
+          "34Y": "Muhammad Tayyab",
+          "4NA": "Hasan Nawaz",
+          "9MH": "Shamyl Hussain",
+          "B1J": "Raja Hamza Waheed",
+          "CWV": "Umair Afridi",
+          "FPV": "Salman Aslam",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QQH": "Asfand Yar",
+          "QUX": "Mohammad Sufiyan",
+          "QXV": "Taha Tariq",
+          "QXW": "Ameer Hassan",
+          "QY1": "Mohammad Saleem"
+        },
+        "partnerships": []
+      },
       "fow": [
         24,
         55,
@@ -26,6 +70,55 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AZ9.66.39.7.3.76.101.5.CWU/-/",
+          "NCI.12.12.2.0.33.45.2.QQH.18O/-/",
+          "QM9.23.28.0.1.80.103.2.QUX.33P/-/",
+          "CYM.1.2.0.0.86.109.8.4NA.18U/-/",
+          "QY1.21.20.1.1.112.142.2.4NA.18O/-/",
+          "34Y.22.16.1.1/-",
+          "QXV.3.3.0.0/-",
+          "QMD/-",
+          "QXW/-",
+          "QME/-",
+          "FPV/-"
+        ],
+        "bowl": [
+          "CWV.13.18.0.0",
+          "CWU.22.12.0.1",
+          "18O.22.18.0.0",
+          "13O.28.12.0.0",
+          "QQH.12.12.0.1",
+          "4NA.27.24.0.2",
+          "QUX.25.24.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "13O": "Musa Khan",
+          "18O": "Mohammad Wasim Jnr",
+          "18U": "Rohail Nazir",
+          "2": "Ganapathi Vignesh",
+          "33P": "Ali Imran",
+          "34Y": "Muhammad Tayyab",
+          "4NA": "Hasan Nawaz",
+          "AZ9": "Mirza Tahir Baig",
+          "CWU": "Azan Tariq",
+          "CWV": "Umair Afridi",
+          "CYM": "Aashar Mehmood",
+          "FPV": "Salman Aslam",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QQH": "Asfand Yar",
+          "QUX": "Mohammad Sufiyan",
+          "QXV": "Taha Tariq",
+          "QXW": "Ameer Hassan",
+          "QY1": "Mohammad Saleem"
+        },
+        "partnerships": []
+      },
       "fow": [
         33,
         76,

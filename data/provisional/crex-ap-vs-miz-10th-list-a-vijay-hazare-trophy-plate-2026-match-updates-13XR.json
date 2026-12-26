@@ -6,6 +6,67 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5R2.65.68.8.0.122.112.2.5P3.GJW/-/",
+          "9ZO.3.14.0.0.35.32.5.GJW/-/",
+          "639.59.71.4.1.182.166.2.DCY.5OJ/-/",
+          "M83.4.15.0.0.143.122.2.MAE.65F/-/",
+          "668.30.38.1.0.247.217.2.MAE.5P3/-/",
+          "7E8.39.49.2.2.266.231.1.DCY/-/",
+          "G29.10.16.1.0.276.242.2.MAE.GJW/-/",
+          "7F3.0.1.0.0.267.232.1.DCY/-/",
+          "66N.32.12.3.3.283.265.5.GJW/-/",
+          "7E7.10.8.1.0.300.280.1.GJW/-/",
+          "QPT.5.9.0.0/-"
+        ],
+        "bowl": [
+          "LFY.27.30.0.0",
+          "GJW.31.42.0.3",
+          "GIJ.20.12.0.0",
+          "5P3.59.60.0.1",
+          "DCY.39.60.1.3",
+          "MAE.34.60.1.3",
+          "65F.35.30.0.0",
+          "CRJ.23.6.0.0"
+        ],
+        "extras": "8.4.10.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5OJ": "Kamsha Yangfo",
+          "5P3": "Techi Neri",
+          "5R2": "Manender Narender Singh",
+          "639": "Chinmay Sutar",
+          "65F": "Myendung Singpho",
+          "668": "Vikash Kumar",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "9ZO": "Jehu Anderson",
+          "CRJ": "Nabam Josh",
+          "DCY": "Salil Malhotra",
+          "G29": "Khiangte Vanrotlinga",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "LFY": "Darge Bagra",
+          "M83": "Johan Lalbiakkima",
+          "MAE": "Amarjeet Sharma",
+          "QPT": "Lalthianawma Omoma"
+        },
+        "partnerships": [
+          "5R2.27.21.9ZO.3.14.32.35",
+          "5R2.38.47.639.33.40.80.87",
+          "639.5.6.M83.4.15.10.21",
+          "639.21.25.668.16.15.44.40",
+          "668.14.23.7E8.35.42.51.65",
+          "7E8.4.7.G29.9.12.14.19",
+          "G29.0.0.7F3.0.1.1.1",
+          "G29.1.4.66N.9.5.10.9",
+          "66N.23.7.7E7.0.0.23.7",
+          "7E7.10.8.QPT.5.9.15.17"
+        ]
+      },
       "fow": [
         35,
         122,
@@ -24,6 +85,66 @@
     },
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "5OP.26.36.4.0.85.69.1.M83/-/",
+          "65F.37.68.6.0.115.85.4.M83/-/",
+          "DCY.89.92.6.0.291.276.4.M2B/-/",
+          "MAE.11.23.1.0.164.119.8.QPT.9ZO/-/",
+          "LHG.40.41.2.2.237.194.2.QPT.M83/-/",
+          "GJW.27.11.0.4.256.233.2.639.7F3/-/",
+          "5P3.2.3.0.0.259.235.4.QPT/-/",
+          "5OJ.16.15.2.0.285.270.1.M83/-/",
+          "GIJ.9.4.0.1/-",
+          "CRJ.0.2.0.0.293.276.1.639/-/",
+          "LFY.0.1.0.0/-"
+        ],
+        "bowl": [
+          "66N.40.36.0.0",
+          "7E7.32.30.1.0",
+          "G29.29.24.0.0",
+          "QPT.48.60.0.2",
+          "M83.57.55.1.2",
+          "7F3.24.30.0.0",
+          "639.38.60.0.2"
+        ],
+        "extras": "5.9.10.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5OJ": "Kamsha Yangfo",
+          "5OP": "Neelam Obi",
+          "5P3": "Techi Neri",
+          "639": "Chinmay Sutar",
+          "65F": "Myendung Singpho",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7F3": "B Lalnunfela",
+          "9ZO": "Jehu Anderson",
+          "CRJ": "Nabam Josh",
+          "DCY": "Salil Malhotra",
+          "G29": "Khiangte Vanrotlinga",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "LFY": "Darge Bagra",
+          "LHG": "Takam Jacob",
+          "M2B": "Sahil Reza",
+          "M83": "Johan Lalbiakkima",
+          "MAE": "Amarjeet Sharma",
+          "QPT": "Lalthianawma Omoma"
+        },
+        "partnerships": [
+          "5OP.26.36.65F.34.49.69.85",
+          "65F.3.19.DCY.10.12.16.31",
+          "DCY.22.26.MAE.11.23.34.49",
+          "DCY.33.32.LHG.40.41.75.73",
+          "DCY.11.8.GJW.27.11.39.19",
+          "DCY.0.0.5P3.2.3.2.3",
+          "DCY.10.11.5OJ.16.15.35.26",
+          "DCY.3.3.GIJ.3.3.6.6",
+          "GIJ.0.0.CRJ.0.2.0.2",
+          "GIJ.6.1.LFY.0.1.6.2"
+        ]
+      },
       "fow": [
         85,
         115,

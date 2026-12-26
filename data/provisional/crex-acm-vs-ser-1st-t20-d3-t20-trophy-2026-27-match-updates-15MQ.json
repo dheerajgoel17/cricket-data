@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G54.63.27.4.6.45.84.2.D5N.5EG/-/",
+          "D1K.5.4.1.0.12.22.2.D5Q.F8/-/",
+          "165.5.3.1.0.23.53.2.D5N.HB/-/",
+          "1K0.1.3.0.0.26.54.2.D5Q.HB/-/",
+          "FJ.9.10.1.0.49.86.2.OI9.D5N/-/",
+          "H9.21.20.2.0.88.118.2.OI9.F8/-/",
+          "LMR.29.30.0.3.100.141.2.2XP.F8/-/",
+          "172.3.9.0.0.114.151.2.OI9.15S/-/",
+          "7KP.8.13.0.0/-",
+          "LXJ.1.1.0.0/-",
+          "1KW/-"
+        ],
+        "bowl": [
+          "2XP.43.24.0.1",
+          "D5Q.16.24.0.2",
+          "D5N.24.24.0.2",
+          "OI9.28.24.0.3",
+          "D5O.19.18.0.0",
+          "13U.18.6.0.0"
+        ],
+        "extras": "4.2.3.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "15S": "Shamim Hossain",
+          "165": "Parvez Hossain Emon",
+          "172": "Rakibul Hasan",
+          "1K0": "Mahidul Islam Ankon",
+          "1KW": "Mukidul Islam",
+          "2": "Ganapathi Vignesh",
+          "2XP": "Khaled Ahmed",
+          "5EG": "Anisul Islam Emon",
+          "7KP": "Ripon Mondol",
+          "D1K": "Shahadat Hossain Dipu",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5O": "Mahfuzur Rahman Rabby",
+          "D5Q": "Rohanat Doullah Borson",
+          "F8": "Mushfiqur Rahim",
+          "FJ": "Mohammad Mahmudullah",
+          "G54": "Zawad Abrar",
+          "H9": "Mosaddek Hossain",
+          "HB": "Mohammad Mithun",
+          "LMR": "Abdul Gaffar Saqlain",
+          "LXJ": "Md Rubel",
+          "OI9": "Tafsir Arafat Tasib"
+        },
+        "partnerships": [
+          "G54.16.8.D1K.5.4.22.12",
+          "G54.25.8.165.5.3.31.11",
+          "G54.0.0.1K0.1.3.1.3",
+          "G54.22.11.FJ.8.8.30.19",
+          "FJ.1.2.H9.1.2.2.4",
+          "H9.20.18.LMR.11.21.32.39",
+          "LMR.18.9.172.0.3.23.12",
+          "172.3.6.7KP.6.8.10.14",
+          "7KP.2.5.LXJ.1.1.3.6"
+        ]
+      },
       "fow": [
         12,
         23,
@@ -22,6 +81,59 @@
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "5EG.15.18.2.0.30.29.2.7KP.LXJ/-/",
+          "1KS.47.33.3.3.75.90.2.172.H9/-/",
+          "13U.14.19.1.0.68.80.2.1KW.G54/-/",
+          "F8.42.23.3.3/-",
+          "HB.2.4.0.0.83.99.2.1KW.1K0/-/",
+          "15S.27.17.4.0/-",
+          "D5O/-",
+          "D5Q/-",
+          "D5N/-",
+          "2XP/-",
+          "OI9/-"
+        ],
+        "bowl": [
+          "7KP.40.24.0.1",
+          "LXJ.34.24.0.0",
+          "1KW.31.24.0.2",
+          "LMR.23.12.0.0",
+          "172.19.24.0.1",
+          "H9.6.6.0.0"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "15S": "Shamim Hossain",
+          "172": "Rakibul Hasan",
+          "1K0": "Mahidul Islam Ankon",
+          "1KS": "Zakir Hasan",
+          "1KW": "Mukidul Islam",
+          "2": "Ganapathi Vignesh",
+          "2XP": "Khaled Ahmed",
+          "5EG": "Anisul Islam Emon",
+          "7KP": "Ripon Mondol",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5O": "Mahfuzur Rahman Rabby",
+          "D5Q": "Rohanat Doullah Borson",
+          "F8": "Mushfiqur Rahim",
+          "G54": "Zawad Abrar",
+          "H9": "Mosaddek Hossain",
+          "HB": "Mohammad Mithun",
+          "LMR": "Abdul Gaffar Saqlain",
+          "LXJ": "Md Rubel",
+          "OI9": "Tafsir Arafat Tasib"
+        },
+        "partnerships": [
+          "5EG.15.18.1KS.11.12.29.30",
+          "1KS.35.19.13U.14.19.51.38",
+          "1KS.1.2.F8.9.5.10.7",
+          "F8.7.4.HB.2.4.9.8",
+          "F8.26.14.15S.27.17.56.31"
+        ]
+      },
       "fow": [
         30,
         68,

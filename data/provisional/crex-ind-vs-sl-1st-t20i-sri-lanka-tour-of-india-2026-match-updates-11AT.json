@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "65I.1.5.0.0.9.9.2.A9.1D8/30.26-129.19/",
+          "4XE.45.34.6.0.84.124.2.A9.AXL/19.00-135.71/",
+          "F5.0.2.0.0.11.9.2.A9.15Q/26.58-130.85/",
+          "LN.58.26.7.4.54.94.1.AXL/21.45-129.27/",
+          "K2.9.11.1.0.72.111.2.A9.EK/20.54-129.44/",
+          "7NM.27.17.0.3.105.149.2.EK.A9/22.63-103.43/",
+          "7Y2.10.14.0.0.114.159.2.DCZ.AXL/43.00-122.86/",
+          "4XH.15.11.2.0.120.168.4.15Q/19.25-124.19/",
+          "4XS.0.0.0.0/5.32-68.35",
+          "BUC/9.50-90.48",
+          "5GC/6.00-38.71"
+        ],
+        "bowl": [
+          "E5.30.24.0.0",
+          "A9.26.24.0.4",
+          "EK.20.24.0.1",
+          "DCZ.44.24.0.1",
+          "EJ.17.6.0.0",
+          "AXL.15.6.0.1",
+          "1DH.13.12.0.0"
+        ],
+        "extras": "2.1.0.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "1D8": "Shahbaz Ahmed",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "4XE": "Lahiru Udara",
+          "4XH": "Tharindu Ratnayake",
+          "4XS": "Maheesh Theekshana",
+          "5GC": "Nuwan Thushara",
+          "65I": "Pathum Nissanka",
+          "7NM": "Janith Liyanage",
+          "7Y2": "Chamindu Wickramasinghe",
+          "A9": "Axar Patel",
+          "AXL": "Naman Dhir",
+          "BUC": "Eshan Malinga",
+          "DCZ": "Prince Yadav",
+          "E5": "Arshdeep Singh",
+          "EJ": "Shivam Dube",
+          "EK": "Varun Chakaravarthy",
+          "F5": "Kusal Mendis",
+          "K2": "Dasun Shanaka",
+          "LN": "Kamindu Mendis"
+        },
+        "partnerships": [
+          "65I.1.5.4XE.7.4.9.9",
+          "4XE.0.0.F5.0.2.0.2",
+          "4XE.27.17.LN.58.26.85.43",
+          "4XE.8.7.K2.9.11.17.18",
+          "4XE.3.6.7NM.9.6.13.12",
+          "7NM.18.11.7Y2.7.10.25.21",
+          "7Y2.3.4.4XH.7.5.10.9",
+          "4XH.8.6.4XS.0.0.9.6"
+        ]
+      },
       "fow": [
         9,
         11,
@@ -22,6 +80,58 @@
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "DBT.23.9.2.2.17.57.2.4XH.LN/29.50-185.53/",
+          "1DH.48.19.4.4.51.117.2.4XH.BUC/32.87-196.36/",
+          "CM.41.22.5.2.48.115.2.BUC.4XS/31.02-149.22/",
+          "B1.2.3.0.0.58.121.2.K2.LN/31.38-142.08/",
+          "15Q.21.22.1.0.88.149.2.4XS.5GC/43.11-145.76/",
+          "AXL.28.19.2.1/35.20-214.63",
+          "EJ.2.5.0.0/28.05-149.87",
+          "A9/16.25-128.73",
+          "E5/6.00-101.69",
+          "EK/1.60-36.36",
+          "DCZ/39.00-139.29"
+        ],
+        "bowl": [
+          "5GC.31.24.0.0",
+          "4XS.50.24.0.1",
+          "4XH.36.24.0.2",
+          "BUC.36.18.0.1",
+          "K2.5.6.0.1",
+          "LN.11.3.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "4XH": "Tharindu Ratnayake",
+          "4XS": "Maheesh Theekshana",
+          "5GC": "Nuwan Thushara",
+          "A9": "Axar Patel",
+          "AXL": "Naman Dhir",
+          "B1": "Shreyas Iyer",
+          "BUC": "Eshan Malinga",
+          "CM": "Ishan Kishan",
+          "DBT": "Vaibhav Sooryavanshi",
+          "DCZ": "Prince Yadav",
+          "E5": "Arshdeep Singh",
+          "EJ": "Shivam Dube",
+          "EK": "Varun Chakaravarthy",
+          "K2": "Dasun Shanaka",
+          "LN": "Kamindu Mendis"
+        },
+        "partnerships": [
+          "DBT.23.9.1DH.33.8.57.17",
+          "1DH.14.9.CM.41.22.58.31",
+          "1DH.1.2.B1.1.1.2.3",
+          "B1.1.2.15Q.3.5.4.7",
+          "15Q.18.17.AXL.10.13.28.30",
+          "AXL.18.6.EJ.2.5.20.11"
+        ]
+      },
       "fow": [
         17,
         115,

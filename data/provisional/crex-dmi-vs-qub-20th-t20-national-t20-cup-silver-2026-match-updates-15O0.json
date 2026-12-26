@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CY3.3.4.0.0.9.4.1.N6A/-/",
+          "32I.35.25.2.3.45.65.2.CZ9.FQ8/-/",
+          "17Q.45.39.5.1.93.109.4.QQQ.N5H/-/",
+          "7MW.7.9.1.0.62.76.1.QYJ/-/",
+          "QP5.18.21.1.0.104.118.2.QQQ.QYJ/-/",
+          "CY2.2.4.0.0.101.116.1.CZ3/-/",
+          "71X.15.10.0.1.120.146.4.CZ9.QYJ/-/",
+          "QY4.1.2.0.0.107.120.5.QQQ/-/",
+          "771.9.6.0.1/-",
+          "FWS/-",
+          "QSA/-"
+        ],
+        "bowl": [
+          "CZA.17.18.0.0",
+          "N6A.49.24.0.1",
+          "QQQ.29.24.0.2",
+          "CZ9.19.24.0.1",
+          "QYJ.9.12.0.1",
+          "CZ3.21.18.0.1"
+        ],
+        "extras": "1.1.9.0.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "32I": "Bismillah Khan",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "7MW": "Haseebullah Khan",
+          "CY2": "Nadeem Ahmed",
+          "CY3": "Salahuddin",
+          "CZ3": "Nasir Khan",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "FQ8": "Dawood Khan",
+          "FWS": "Khalil Ahmed",
+          "N5H": "Muhammad Khan",
+          "N6A": "Farhan Ullah",
+          "QP5": "Abdul Ghafar",
+          "QQQ": "Sajjad Ahmed",
+          "QSA": "Mohammad Ghaus",
+          "QY4": "Syed Zainullah",
+          "QYJ": "Ishratul Ibad"
+        },
+        "partnerships": [
+          "CY3.3.4.32I.0.5.4.9",
+          "32I.35.20.17Q.24.16.61.36",
+          "17Q.3.8.7MW.7.9.11.17",
+          "17Q.18.15.QP5.13.16.33.31",
+          "QP5.5.4.CY2.2.4.7.8",
+          "QP5.0.1.71X.2.2.2.3",
+          "71X.1.1.QY4.1.2.2.3",
+          "71X.12.7.771.9.6.26.13"
+        ]
+      },
       "fow": [
         9,
         45,
@@ -32,6 +87,60 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QYJ.0.4.0.0.4.1.1.771/-/",
+          "CZ3.1.6.0.0.17.14.2.771.7MW/-/",
+          "FQ8.82.62.12.1.120.146.4.QSA/-/",
+          "CZ7.4.4.1.0.32.33.1.QY4/-/",
+          "N5H.8.11.0.0.48.44.4.7MW.QY4/-/",
+          "CZ9.32.23.1.3.87.100.1.771/-/",
+          "QXY.0.2.0.0.89.100.2.771.71X/-/",
+          "QM5.9.9.1.0.117.141.4.QSA.771/-/",
+          "CZA.1.1.0.0/-",
+          "QQQ/-",
+          "N6A/-"
+        ],
+        "bowl": [
+          "771.32.24.0.4",
+          "FWS.27.24.0.0",
+          "QSA.27.24.0.0",
+          "QY4.14.18.0.1",
+          "17Q.20.12.0.0",
+          "71X.24.18.0.0"
+        ],
+        "extras": "0.2.5.2.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "7MW": "Haseebullah Khan",
+          "CZ3": "Nasir Khan",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "FQ8": "Dawood Khan",
+          "FWS": "Khalil Ahmed",
+          "N5H": "Muhammad Khan",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QQQ": "Sajjad Ahmed",
+          "QSA": "Mohammad Ghaus",
+          "QXY": "Atal Khan",
+          "QY4": "Syed Zainullah",
+          "QYJ": "Ishratul Ibad"
+        },
+        "partnerships": [
+          "QYJ.0.4.CZ3.0.0.1.4",
+          "CZ3.1.6.FQ8.10.8.13.14",
+          "FQ8.15.11.CZ7.4.4.19.15",
+          "FQ8.3.5.N5H.8.11.11.16",
+          "FQ8.19.17.CZ9.32.23.56.40",
+          "FQ8.0.0.QXY.0.2.0.2",
+          "FQ8.31.19.QM5.9.9.41.28",
+          "FQ8.4.2.CZA.1.1.5.3"
+        ]
+      },
       "fow": [
         4,
         17,
@@ -58,12 +167,84 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "FQ8.12.6.2.0/-",
+          "CZ9.0.0.0.0/-",
+          "QXY/-",
+          "QM5/-",
+          "QYJ/-",
+          "CZ7/-",
+          "N5H/-",
+          "CZ3/-",
+          "CZA/-",
+          "QQQ/-",
+          "N6A/-"
+        ],
+        "bowl": [
+          "QSA.13.6.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "CZ3": "Nasir Khan",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "FQ8": "Dawood Khan",
+          "N5H": "Muhammad Khan",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QQQ": "Sajjad Ahmed",
+          "QSA": "Mohammad Ghaus",
+          "QXY": "Atal Khan",
+          "QYJ": "Ishratul Ibad"
+        },
+        "partnerships": [
+          "FQ8.12.6.CZ9.0.0.13.6"
+        ]
+      },
       "runs": 13,
       "team": "DMJ Ibexes",
       "wickets": 0
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "7MW.1.2.0.0/-",
+          "CY3.11.4.1.1/-",
+          "17Q/-",
+          "QY4/-",
+          "32I/-",
+          "71X/-",
+          "CY2/-",
+          "771/-",
+          "FWS/-",
+          "QP5/-",
+          "QSA/-"
+        ],
+        "bowl": [
+          "CZA.19.6.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "32I": "Bismillah Khan",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "7MW": "Haseebullah Khan",
+          "CY2": "Nadeem Ahmed",
+          "CY3": "Salahuddin",
+          "CZA": "Saleem Mal",
+          "FWS": "Khalil Ahmed",
+          "QP5": "Abdul Ghafar",
+          "QSA": "Mohammad Ghaus",
+          "QY4": "Syed Zainullah"
+        },
+        "partnerships": [
+          "7MW.1.2.CY3.11.4.19.6"
+        ]
+      },
       "runs": 19,
       "team": "Quetta Bears",
       "wickets": 0

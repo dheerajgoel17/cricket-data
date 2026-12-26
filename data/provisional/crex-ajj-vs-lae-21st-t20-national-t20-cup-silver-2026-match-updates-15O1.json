@@ -6,6 +6,68 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "G1Q.28.14.3.2.24.36.2.QLR.3H1/-/",
+          "FU1.1.3.0.0.5.3.1.3CD/-/",
+          "AO4.56.42.7.3.77.116.1.FQB/-/",
+          "N72.6.3.0.1.31.49.4.QLR/-/",
+          "CZ2.24.22.3.0.86.121.1.FQB/-/",
+          "A7P.0.5.0.0.90.122.8.FQB.MAZ/-/",
+          "CZ1.14.9.3.0.98.135.8.FQB.MAZ/-/",
+          "CYW.0.2.0.0.100.136.2.FQB.9LW/-/",
+          "720.10.13.0.1/-",
+          "AZ8.5.4.0.0.116.150.4.QLR/-/",
+          "1MB.0.2.0.0.118.150.1.QLR/-/",
+          "QQT/-",
+          "CYR/-"
+        ],
+        "bowl": [
+          "LDA.39.24.0.0",
+          "3CD.21.18.0.1",
+          "QLR.31.22.0.2",
+          "13S.26.24.0.0",
+          "5ZZ.9.6.0.0",
+          "FQB.21.24.0.5"
+        ],
+        "extras": "0.3.2.1.0",
+        "names": {
+          "13S": "Usman Qadir",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "3CD": "Salman Ali Agha",
+          "3H1": "Umar Siddique",
+          "5ZZ": "Ahmed Daniyal",
+          "720": "Zaman Khan",
+          "9LW": "Farhan Yousaf",
+          "A7P": "Aman Arshad",
+          "AO4": "Hasan Raza",
+          "AZ8": "Sufyan Moqim",
+          "CYR": "Usman Maroof",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FQB": "Mohammad Rizwan JNR",
+          "FU1": "Hammad Islam",
+          "G1Q": "Hasnain Nadeem",
+          "LDA": "Mohammad Salman",
+          "MAZ": "Hamza Zahoor",
+          "N72": "Umar Hayat",
+          "QLR": "Hammad Aziz",
+          "QQT": "Muhammad Hassaan Ali"
+        },
+        "partnerships": [
+          "AO4.2.2.FU1.1.3.3.5",
+          "G1Q.28.14.AO4.6.6.33.20",
+          "AO4.7.4.N72.6.3.13.7",
+          "AO4.43.31.CZ2.22.16.67.47",
+          "CZ2.2.6.A7P.0.3.5.9",
+          "A7P.0.2.CZ1.1.2.1.4",
+          "CZ1.13.7.CYW.0.1.13.8",
+          "720.10.13.AZ8.5.4.15.17",
+          "AZ8.0.2.1MB.0.0.0.2"
+        ]
+      },
       "fow": [
         5,
         24,
@@ -24,6 +86,61 @@
     },
     {
       "balls": 88,
+      "card": {
+        "bat": [
+          "3H1.6.6.1.0.9.8.2.CYW.CZ2/-/",
+          "327.19.13.2.1.31.45.2.AZ8.N72/-/",
+          "MAZ.30.18.2.3.40.57.2.1MB.AZ8/-/",
+          "3CD.48.26.2.4/-",
+          "9LW.39.23.5.1.86.146.2.1MB.N72/-/",
+          "9LT.5.2.1.0/-",
+          "FQB/-",
+          "5ZZ/-",
+          "QLR/-",
+          "LDA/-",
+          "13S/-",
+          "FTU/-"
+        ],
+        "bowl": [
+          "AO4.3.6.0.0",
+          "CYW.46.24.0.1",
+          "720.26.12.0.0",
+          "AZ8.34.18.0.1",
+          "1MB.16.16.0.2",
+          "CZ1.24.12.0.0"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "13S": "Usman Qadir",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "327": "Imran Butt",
+          "3CD": "Salman Ali Agha",
+          "3H1": "Umar Siddique",
+          "5ZZ": "Ahmed Daniyal",
+          "720": "Zaman Khan",
+          "9LT": "Ali Razzaq",
+          "9LW": "Farhan Yousaf",
+          "AO4": "Hasan Raza",
+          "AZ8": "Sufyan Moqim",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FQB": "Mohammad Rizwan JNR",
+          "FTU": "Mohammad Saleem",
+          "LDA": "Mohammad Salman",
+          "MAZ": "Hamza Zahoor",
+          "N72": "Umar Hayat",
+          "QLR": "Hammad Aziz"
+        },
+        "partnerships": [
+          "3H1.4.2.327.1.3.8.5",
+          "327.18.10.MAZ.19.12.37.22",
+          "MAZ.11.6.3CD.1.3.12.9",
+          "3CD.49.23.9LW.39.23.89.46",
+          "3CD.0.0.9LT.5.2.5.2"
+        ]
+      },
       "fow": [
         9,
         31,

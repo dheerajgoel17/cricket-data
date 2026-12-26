@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FQG.3.7.0.0.21.23.2.N6A.QYJ/-/",
+          "FP4.5.7.1.0.9.6.2.N6A.QXZ/-/",
+          "7EH.54.41.2.3/-",
+          "2Z5.25.15.2.2.46.59.5.CZ9/-/",
+          "CZF.11.15.0.0.67.75.2.CZ9.QYJ/-/",
+          "7MZ.76.35.11.2/-",
+          "CZI/-",
+          "CZL/-",
+          "ZP/-",
+          "CZJ/-",
+          "QZ2/-"
+        ],
+        "bowl": [
+          "QYJ.14.12.0.0",
+          "N6A.37.24.0.2",
+          "CZA.31.24.0.0",
+          "CZ9.23.24.0.2",
+          "77E.47.24.0.0",
+          "QQQ.24.12.0.0"
+        ],
+        "extras": "0.5.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2Z5": "Saad Khan",
+          "77E": "Mohammad Shahid",
+          "7EH": "Mohammad Suleman",
+          "7MZ": "Rizwan Mehmood",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZI": "Akbar Khan",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "FP4": "Ubaidullah",
+          "FQG": "Mohammad Saddam",
+          "N6A": "Farhan Ullah",
+          "QQQ": "Sajjad Ahmed",
+          "QXZ": "Azizullah",
+          "QYJ": "Ishratul Ibad",
+          "QZ2": "Mohammad Sikandar",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": [
+          "FQG.0.2.FP4.5.7.6.9",
+          "FQG.3.5.7EH.13.7.17.12",
+          "7EH.8.10.2Z5.25.15.36.25",
+          "7EH.6.6.CZF.11.15.16.21",
+          "7EH.27.18.7MZ.76.35.106.53"
+        ]
+      },
       "fow": [
         9,
         21,
@@ -24,6 +76,58 @@
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "QYJ.3.6.0.0.30.25.2.CZF.FP4/-/",
+          "QXZ.41.39.4.2.63.73.2.CZL.7EH/-/",
+          "FQ8.71.42.8.3/-",
+          "N5H.26.12.2.2.89.133.2.CZF.7MZ/-/",
+          "QYL.1.2.0.0.91.134.1.CZJ/-/",
+          "77E.32.16.4.1/-",
+          "CZ9/-",
+          "N6A/-",
+          "QQQ/-",
+          "CZA/-",
+          "QM5/-"
+        ],
+        "bowl": [
+          "CZJ.27.24.0.1",
+          "CZF.37.24.0.2",
+          "2Z5.34.24.0.0",
+          "ZP.39.21.0.0",
+          "CZL.44.24.0.1"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2Z5": "Saad Khan",
+          "77E": "Mohammad Shahid",
+          "7EH": "Mohammad Suleman",
+          "7MZ": "Rizwan Mehmood",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "FP4": "Ubaidullah",
+          "FQ8": "Dawood Khan",
+          "N5H": "Muhammad Khan",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QQQ": "Sajjad Ahmed",
+          "QXZ": "Azizullah",
+          "QYJ": "Ishratul Ibad",
+          "QYL": "Pervaiz Ahmed",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": [
+          "QYJ.3.6.QXZ.19.24.25.30",
+          "QXZ.22.15.FQ8.25.18.48.33",
+          "FQ8.32.14.N5H.26.12.60.26",
+          "FQ8.0.0.QYL.1.2.1.2",
+          "FQ8.14.10.77E.32.16.48.26"
+        ]
+      },
       "fow": [
         30,
         63,

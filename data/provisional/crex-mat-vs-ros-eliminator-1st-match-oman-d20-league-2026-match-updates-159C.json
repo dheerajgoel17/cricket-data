@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LCP.73.46.5.4.102.158.2.7UJ.A33/-/",
+          "XN.17.14.2.1.25.37.2.OBV.A33/-/",
+          "7UZ.28.18.2.1.55.89.2.Q1O.CPY/-/",
+          "XV.0.1.0.0.56.89.5.Q1O/-/",
+          "7TV.20.13.2.1.83.128.3.Q1O/-/",
+          "LB7.24.20.0.2/-",
+          "F3G.13.10.1.1/-",
+          "A2V/-",
+          "MK0/-",
+          "B77/-",
+          "7WQ/-"
+        ],
+        "bowl": [
+          "F0O.27.24.0.0",
+          "OBV.25.12.0.1",
+          "7UJ.41.24.0.1",
+          "8YI.37.18.0.0",
+          "CPY.37.18.0.0",
+          "Q1O.25.24.0.3"
+        ],
+        "extras": "0.4.15.2.0",
+        "names": {
+          "7TV": "Vinayak Shukla",
+          "7UJ": "Hassnain Ali Shah",
+          "7UZ": "Hammad Mirza",
+          "7WQ": "Ubaid Ullah",
+          "8YI": "Nagullulri Madhav",
+          "A2V": "Aryan Bisht",
+          "A33": "Hasnain Ul Wahab",
+          "B77": "Jan Shafiq",
+          "CPY": "Abdul Khaliq Khan",
+          "F0O": "Sagar Parmar",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MK0": "Hamd Ullah Khalil",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.20.11.XN.17.14.37.25",
+          "LCP.19.12.7UZ.28.18.52.30",
+          "LCP.0.0.XV.0.1.0.1",
+          "LCP.16.14.7TV.20.13.39.27",
+          "LCP.18.9.LB7.7.10.30.19",
+          "LB7.17.10.F3G.13.10.38.20"
+        ]
+      },
       "fow": [
         25,
         55,
@@ -19,6 +71,63 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "F0I.8.5.2.0.6.10.5.B77/-/",
+          "7U5.6.6.1.0.13.18.1.B77/-/",
+          "A33.27.12.1.3.37.78.3.F3G/-/",
+          "Q1O.29.13.3.2.33.72.3.XV/-/",
+          "7QO.14.19.1.0.68.110.2.XN.7TV/-/",
+          "LB5.22.12.2.1.61.108.2.7WQ.XN/-/",
+          "OBV.1.6.0.0.76.112.4.7UZ/-/",
+          "F0O.0.2.0.0.70.110.1.XN/-/",
+          "8YI.26.17.0.2/-",
+          "7UJ.47.22.4.4.109.177.2.B77.F3G/-/",
+          "CPY.8.8.1.0.120.196.4.7UZ.7TV/-/"
+        ],
+        "bowl": [
+          "B77.35.24.0.3",
+          "MK0.48.24.0.0",
+          "XN.35.18.0.2",
+          "XV.26.18.0.1",
+          "F3G.16.12.0.1",
+          "7WQ.34.24.0.1"
+        ],
+        "extras": "0.2.4.2.0",
+        "names": {
+          "7QO": "Sami Khan",
+          "7TV": "Vinayak Shukla",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7UZ": "Hammad Mirza",
+          "7WQ": "Ubaid Ullah",
+          "8YI": "Nagullulri Madhav",
+          "A33": "Hasnain Ul Wahab",
+          "B77": "Jan Shafiq",
+          "CPY": "Abdul Khaliq Khan",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "F3G": "Syed Amir Shah",
+          "LB5": "Junaid Ahmad",
+          "MK0": "Hamd Ullah Khalil",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "F0I.8.5.7U5.1.1.10.6",
+          "7U5.5.5.A33.2.2.8.7",
+          "A33.24.8.Q1O.29.13.54.21",
+          "A33.1.2.7QO.5.2.6.4",
+          "7QO.8.12.LB5.22.12.30.24",
+          "7QO.1.5.OBV.1.2.2.7",
+          "OBV.0.0.F0O.0.2.0.2",
+          "OBV.0.4.8YI.2.2.2.6",
+          "8YI.15.10.7UJ.47.22.65.32",
+          "8YI.9.5.CPY.8.8.19.13"
+        ]
+      },
       "fow": [
         6,
         13,
@@ -37,6 +146,43 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "A33.11.6.1.0.6.13.2.B77.A2V/-/",
+          "7UJ.1.1.0.0/-",
+          "CPY/-",
+          "LB5/-",
+          "7QO/-",
+          "8YI/-",
+          "7U5/-",
+          "OBV/-",
+          "Q1O/-",
+          "F0O/-",
+          "F0I/-"
+        ],
+        "bowl": [
+          "B77.13.6.0.1"
+        ],
+        "extras": "0.0.0.1.0",
+        "names": {
+          "7QO": "Sami Khan",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "8YI": "Nagullulri Madhav",
+          "A2V": "Aryan Bisht",
+          "A33": "Hasnain Ul Wahab",
+          "B77": "Jan Shafiq",
+          "CPY": "Abdul Khaliq Khan",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "LB5": "Junaid Ahmad",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj"
+        },
+        "partnerships": [
+          "A33.11.6.7UJ.1.1.13.7"
+        ]
+      },
       "fow": [
         13
       ],
@@ -49,6 +195,42 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "LCP.12.4.1.1/-",
+          "7UZ.7.2.0.1/-",
+          "XN/-",
+          "LB7/-",
+          "A2V/-",
+          "MK0/-",
+          "B77/-",
+          "F3G/-",
+          "7WQ/-",
+          "7TV/-",
+          "XV/-"
+        ],
+        "bowl": [
+          "7UJ.19.6.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "7TV": "Vinayak Shukla",
+          "7UJ": "Hassnain Ali Shah",
+          "7UZ": "Hammad Mirza",
+          "7WQ": "Ubaid Ullah",
+          "A2V": "Aryan Bisht",
+          "B77": "Jan Shafiq",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MK0": "Hamd Ullah Khalil",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.12.4.7UZ.7.2.19.6"
+        ]
+      },
       "runs": 19,
       "team": "Majees Titans",
       "wickets": 0
