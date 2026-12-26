@@ -10,6 +10,7 @@ import { articleSlug, articleText, checkDraft, creditedSources, inputsHash, isWe
 import { matchPicks, picksKey, picksSection } from "../packages/engine/match-picks.js";
 import { createStore } from "../packages/engine/store.js";
 import { unwrap } from "../packages/engine/wrap.js";
+import { VIDEO_MARK, VIDEOS_PER_MATCH, videoSource } from "./preview-video.mjs";
 
 const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
 const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
@@ -71,13 +72,15 @@ async function pageText(url, fetchImpl = fetch) {
  * The press for one fixture: the news search's items for the sides (with extra words for pitch, XI and prediction), fresh only, the redirect resolved and the page read where it can be.
  * A source whose page cannot be read stays as a headline (the writer is told so). `keep` (what the stored story credits) is read
  * again and goes first. At most MAX_SOURCES, then readable ones, previews and team news before other stories.
+ * With `video` (preview-video.mjs) up to VIDEOS_PER_MATCH transcripts take places at the end, only beside at least two press sources.
  */
-export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetch, now = Date.now(), keep = [] } = {}) {
+export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetch, now = Date.now(), keep = [], video = null } = {}) {
   const got = await news({ a: fx.a, b: fx.b, series: fx.series, terms: "pitch report playing XI prediction preview" });
   const start = Date.parse(fx.start);
   const fresh = (got.items || []).filter((i) => { const t = Date.parse(i.published || ""); return !Number.isFinite(t) || (t >= start - FRESH_MS && t <= now + 36e5); });
   const out = [];
-  for (const k of keep) {
+  const isVideo = (s) => String(s.outlet || "").endsWith(VIDEO_MARK);
+  for (const k of keep.filter((k) => !isVideo(k))) {
     const text = await pageText(k.url, fetchImpl);
     if (text) out.push({ ...k, published: "", text, kept: true });
   }
@@ -91,7 +94,26 @@ export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetc
     if (!out.some((s) => s.url === src.url) && relevantSource(fx, src, { both: true })) out.push(src);
   }
   const rank = (s) => (s.kept ? -2 : 0) + (s.text ? 0 : 1) + (PREVIEWISH.test(s.headline) ? 0 : 0.5);
-  return out.sort((a, b) => rank(a) - rank(b)).slice(0, MAX_SOURCES);
+  const press = out.sort((a, b) => rank(a) - rank(b));
+  const videos = video && press.length >= 2 ? await gatherVideos(fx, { video, now, keep: keep.filter(isVideo) }) : [];
+  return [...press.slice(0, MAX_SOURCES - videos.length), ...videos];
+}
+
+/** Transcripts: the credited videos first, then this hour's search. A video without a transcript is left out. */
+async function gatherVideos(fx, { video, now, keep }) {
+  const out = [];
+  const add = async (s) => {
+    if (out.length >= VIDEOS_PER_MATCH || out.some((o) => o.url === s.url)) return;
+    const text = await video.transcript(s.url);
+    if (text) out.push({ ...s, text });
+  };
+  for (const k of keep) await add({ ...k, published: "", kept: true });
+  if (out.length < VIDEOS_PER_MATCH) {
+    const start = Date.parse(fx.start);
+    const hits = await video.search(fx, { from: start - FRESH_MS, to: now + 36e5, relevant: (v) => relevantSource(fx, v, { both: true }) });
+    for (const { views, ...hit } of hits.slice(0, VIDEOS_PER_MATCH + 1)) await add(hit);
+  }
+  return out;
 }
 
 // ---- the model --------------------------------------------------------------------------------------------------------------------------------------
@@ -154,11 +176,12 @@ export async function run({ dataDir, site, out, now = Date.now(), max = 6, only 
   await mkdir(out, { recursive: true });
   const lines = picks.length ? await read("lines.json").catch(() => null) : null;
   const report = [];
+  const video = deps.video !== undefined ? deps.video : videoSource(); // one call budget for the whole run
   for (const fx of picks) {
     const slug = articleSlug(fx);
     try {
       const stored = await storedStory(out, slug);
-      const sources = await (deps.gather || gatherSources)(fx, { now, keep: creditedSources(stored) });
+      const sources = await (deps.gather || gatherSources)(fx, { now, keep: creditedSources(stored), video });
       if (sources.length < 2) { report.push({ slug, status: "skipped", why: `only ${sources.length} source(s)` }); continue; }
       // our own lines are best effort: without them the story is still written
       const ours = lines ? await matchPicks(store, fx, lines, now).catch((e) => { console.error(`${slug}: lines not scored: ${e?.message || e}`); return null; }) : null;

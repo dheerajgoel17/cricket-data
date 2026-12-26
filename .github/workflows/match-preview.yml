@@ -19,6 +19,7 @@ on:
   pull_request:
     paths:
       - "site/scripts/match-preview.mjs"
+      - "site/scripts/preview-video.mjs"
       - "site/packages/engine/match-article.js"
       - ".github/workflows/match-preview.yml"
 
@@ -41,6 +42,8 @@ env:
   SEARCH_API_URL: ${{ vars.SEARCH_API_URL }}
   DEPLOY_API_KEY: ${{ secrets.DEPLOY_API_KEY }}
   PREVIEW_DEPLOY_MODEL: ${{ vars.PREVIEW_DEPLOY_MODEL }}
+  PREVIEW_VIDEO_KEY: ${{ secrets.PREVIEW_VIDEO_KEY }}
+  PREVIEW_VIDEO_CONFIG: ${{ vars.PREVIEW_VIDEO_CONFIG }}
 
 jobs:
   preview:
