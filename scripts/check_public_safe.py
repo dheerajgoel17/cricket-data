@@ -7,6 +7,7 @@ environment variables, never in the tree. Hosts are compared by hash so this fil
 Run locally or in CI:  python scripts/check_public_safe.py
 """
 import hashlib
+import json
 import re
 import subprocess
 import sys
@@ -20,23 +21,8 @@ PATTERNS = {
     "absolute home path": re.compile(r"(/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+|C:\\Users\\[A-Za-z0-9._-]+)"),
     "cloud account id / worker url": re.compile(r"[a-z0-9-]+\.workers\.dev|\.supabase\.co|\.vercel\.app"),
 }
-# sha256 of host names (and their parent domains) that must not appear in tracked text; see docs/OPERATIONS.md
-FORBIDDEN_HOSTS = {
-    "522fe8b004d19d5a4ed52172c434010938213fc09ae4aca500d0a9b4c30cde41",
-    "f11c292849cb9b924836a8a0b63f219b3144772842c8fde50a9883f51166c612",
-    "162f8defa26f5e6ec3594ec0f1a6d2ec659a99241c0bf9d7af6ff2b3e76a3afd",
-    "865d47736470e773d6d7bc94de8804703f14fad8d07b458a8d1db39e78452e20",
-    "fed23330d378b48ccba25e5eeb59075d052d32876a70b635f2de9f6f6734d190",
-    "ef265727aa52351da831b51e3f32c7e9fc09d8ffc1998ed2bd22087cb9424d9c",
-    "5b77a303470a04668a5c40d117ba1ea219314fc9e2efc88157e2bce177f5e604",
-    "84ad41b192ab8e6db412bac14b82e6f4e825fff40dde7d0fdedfd1299861648f",
-    "5fef146411fcc4f2f90e4dbf3b51951faf6e914892235efd9c5c5b692c9edf08",
-    "60f1544f9ea311cff8cae2a4b69815ddfd69e49026ceb25cec15896ec189fe3e",
-    "dde7649caa155851c403b25297be277c4a56a2014dd1d28054e6a9bb81caf481",
-    "5c948026ec7613caf31056f44192f4477d9b752b8db0f876c7cd7a877f1c43d3",
-    "c82ee20a97579d1d0b16476cbb500cbe3f3a7a71c51b566cf68feccc14082356",
-    "0b583ca765c132f62cc1462057c9aaa28efa159821ac8b27b0a5fed7d98d30fd",
-}
+# sha256 of host names (and their parent domains) that must not appear in tracked text; see docs/OPERATIONS.md. One list, also read by site/scripts/forbidden-hosts.mjs
+FORBIDDEN_HOSTS = set(json.loads(Path(__file__).with_name("forbidden_hosts.json").read_text(encoding="utf-8")))
 HOST = re.compile(r"(?<![A-Za-z0-9@_-])((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,})")
 
 
