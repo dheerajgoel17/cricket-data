@@ -148,7 +148,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
   const strip = tip.status === "unparseable" ? null
     : closing && pnl != null ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: "Closed the position", stamp: "" }
     : decided ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, stamp: pnl > 0 ? "Hit" : "Miss" }
-    : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: `Open${note ? ` · ${note}` : ""}`, stamp: "" }
+    : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: "Open", stamp: "" }
     : { tone: "bg-secondary text-muted-foreground", label: STATUS[tip.status] || tip.status, stamp: "" };
   const stands = tipPayoffs(tip) as [string, number][];
   const body = (
