@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-vs-england-test-preview-2026-12-26"
 title: "South Africa vs England: Boxing Day Test at Centurion"
-excerpt: "England lead 1-0 after a 218-run win in Johannesburg; South Africa seek a response at a ground where they have won 25 of 31 Tests."
+excerpt: "England lead 1-0 after a 218-run win in Johannesburg; South Africa seek a response on a green Centurion pitch."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,57 +10,55 @@ coverText: ["South Africa","England","Test"]
 coverAlt: "South Africa v England Test match preview"
 featured: false
 tags: ["match preview","South Africa","England","England tour of South Africa 2026-27"]
-keyPoints: ["Lungi Ngidi and Lhuan-dre Pretorius are out for South Africa","Jamie Smith returns for England with Asa Tribe ruled out"]
+keyPoints: ["Lungi Ngidi and Lhuan-dre Pretorius are out for South Africa","Asa Tribe is ruled out for England; Jamie Smith is expected to return"]
 previewFixture: "2026-12-26-south-africa-v-england"
-previewInputs: "1pdlhbt"
-previewUpdated: "2026-12-26T02:20Z"
+previewInputs: "1uzeznw"
+previewUpdated: "2026-12-26T03:07Z"
 ---
 
 ## Match overview
 
-England take a 1-0 lead into the Boxing Day Test at SuperSport Park, Centurion, after a 218-run win in Johannesburg. South Africa, the top-ranked Test side, need a result to keep the three-match series alive.
+South Africa, the top-ranked Test side, need a result to keep the three-match series alive.
 
-England are without Asa Tribe, who had eye surgery on Christmas Eve, while South Africa have lost Lungi Ngidi and Lhuan-dre Pretorius to injury.
+South Africa have delayed naming their XI and must replace the injured Lhuan-dre Pretorius, while fast bowler Lungi Ngidi has been ruled out of the rest of the series. England are without Asa Tribe, who had eye surgery, with Jamie Smith expected to return.
 
-*From: Sky Sports, ICC, BBC.*
+*From: Sky Sports, The Independent, ICC.*
 
 ## Venue, pitch and conditions
 
-South Africa captain Temba Bavuma expects another "green mamba" at Centurion, telling reporters the surface should offer something for the seamers and runs for batters once set, with rain and drizzles possible on day one. Sky Sports and The Independent note that only twice in the last 12 Tests there have touring sides passed 350.
+South Africa captain Temba Bavuma expects another Centurion "green mamba", saying the pitch should offer something for the seamers and also for batters once they get in. He added that rain or drizzle on day one would not surprise him.
 
-The figures show 21 Tests at the ground, an average first-innings score of 307 and a 50 per cent win rate for the side batting first. Sky Sports and The Independent report South Africa have won 25 and lost three of 31 Tests at SuperSport Park, with England's only win there in January 2000.
+England's only win at the ground came in January 2000.
 
 *From: Sky Sports, The Independent.*
 
 ## Form and head-to-head
 
-South Africa have won four of their last five Tests, beating Australia twice and Bangladesh twice before losing to England on 17 December. England have also won four of five, with their only defeat in that run coming against New Zealand on 25 June.
+South Africa have won four of their last five Tests, losing to England in Johannesburg after wins over Australia and Bangladesh. England have also won four of five, their only defeat coming against New Zealand in June.
 
-In the last 8 meetings in this format, England hold a 6-2 advantage over South Africa.
-
-*From: Sky Sports.*
+In the last eight meetings in this format, England have won six and South Africa two.
 
 ## Expected XIs
 
-Sky Sports says Ollie Pope has been retained in the squad as batting cover.
+South Africa have delayed naming their XI.
 
-*From: The Independent, BBC, Sky Sports.*
+The Independent reports that Jamie Smith is expected to return, leaving some uncertainty over who takes the wicketkeeper's gloves after Jordan Cox impressed.
+
+*From: Sky Sports, The Independent, ICC.*
 
 ## What the previews predict
 
 Dale Steyn told Sky Sports he still expects South Africa to win the series 2-1, arguing they have a history of recovering from poor starts.
 
-*From: Sky Sports, Radio Times.*
+*From: Sky Sports, Radio Times, The Independent.*
 
 ## Key players
 
-Sky Sports highlights Jofra Archer's adjusted role as first-change bowler and Sonny Baker's four wickets in Johannesburg, with Dale Steyn praising Baker's pace and control. Steyn also backs Joe Root, who scored 148 not out in the first Test.
+Steyn praised Sonny Baker's four wickets in Johannesburg.
 
-South Africa opener Marques Ackerman is singled out after his 87-ball hundred at the Wanderers.
+South Africa opener Marques Ackerman is singled out after his 87-ball century at the Wanderers, his third hundred in as many games.
 
 *From: Sky Sports.*
-
-> "I am open for the challenge." (Sky Sports)
 
 ## Sources and credits
 
@@ -72,6 +70,6 @@ This preview is our own summary of what these outlets published; team form, head
 - [South Africa ponder big change for second Test against England after thrashing](https://www.independent.co.uk/sport/cricket/south-africa-england-team-news-temba-bavuma-pretorius-b3108117.html) (The Independent)
 - [Ollie Robinson nearly quit cricket after being frozen out from England but admits becoming top-ranked bowler is 'surreal'](https://www.skysports.com/cricket/news/13627075/ollie-robinson-nearly-quit-cricket-after-being-frozen-out-from-england-but-admits-becoming-top-ranked-bowler-is-surreal) (Sky Sports)
 - [Proteas lose key pace option for remainder of England series](https://www.icc-cricket.com/tournaments/world-test-championship/news/proteas-lose-key-pace-option-for-remainder-of-england-series) (ICC)
-- [Ollie Pope retained in England Test squad for remainder of South Africa series](https://www.skysports.com/cricket/news/13626971/ollie-pope-retained-in-england-test-squad-for-remainder-of-south-africa-series) (Sky Sports)
 - [South Africa v England cricket on UK TV 2026/27: Boxing Day Test schedule, channel &amp; live stream](https://www.radiotimes.com/tv/sport/cricket/south-africa-england-test-2026-tv/) (Radio Times)
-- [Asa Tribe injury: England batter out of South Africa tour after eye surgery on Christmas Eve](https://www.bbc.com/sport/cricket/articles/c6jrr4rx7nxgo) (BBC)
+- [England cricket tour of South Africa: Venues, dates and squads with three Test matches and three one-day internationals live on Sky Sports](https://www.skysports.com/cricket/news/13619744/england-cricket-tour-of-south-africa-venues-dates-and-squads-with-three-test-matches-and-three-one-day-internationals-live-on-sky-sports) (Sky Sports)
+- [Asa Tribe ruled out against South Africa as England star set for return](https://www.independent.co.uk/sport/cricket/england-south-africa-team-news-asa-tribe-jamie-smith-b3108360.html) (The Independent)
