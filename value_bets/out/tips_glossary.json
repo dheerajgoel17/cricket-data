@@ -76,8 +76,9 @@
     "seen": 1
    },
    "sa": {
+    "conflict": true,
     "name": "South Africa",
-    "seen": 2
+    "seen": 0
    },
    "sl": {
     "name": "Sri Lanka Women",
@@ -99,6 +100,10 @@
    },
    "renegades": {
     "name": "Melbourne Renegades",
+    "seen": 1
+   },
+   "sa": {
+    "name": "South Africa Women",
     "seen": 1
    },
    "stars": {
