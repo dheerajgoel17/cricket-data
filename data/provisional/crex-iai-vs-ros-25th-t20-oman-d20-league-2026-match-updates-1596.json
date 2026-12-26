@@ -6,6 +6,54 @@
   "innings": [
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "MJU.0.3.0.0.3.0.1.F0O/-/",
+          "F0G.13.14.1.1.47.43.2.Q1O.8YI/-/",
+          "8JQ.22.18.1.2.32.33.1.7UJ/-/",
+          "ON6.0.1.0.0.33.33.2.7UJ.7QO/-/",
+          "4GL.12.16.2.0.54.49.1.CPY/-/",
+          "XM.17.17.1.1.87.89.2.OBV.7TP/-/",
+          "B7B.22.19.2.1.91.89.2.Q1O.7QO/-/",
+          "7VL.0.4.0.0.95.90.1.Q1O/-/",
+          "CPG.0.2.0.0.93.89.2.Q1O.7UJ/-/",
+          "GTT.8.7.0.0/-",
+          "7WO.7.15.1.0.116.104.2.7UJ.7U5/-/"
+        ],
+        "bowl": [
+          "F0O.15.24.0.1",
+          "OBV.11.18.0.1",
+          "CPY.27.24.0.1",
+          "7UJ.20.20.0.3",
+          "Q1O.22.24.0.4",
+          "8YI.8.6.0.0"
+        ],
+        "extras": "1.0.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4GL": "Amanullah Rafiqi",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "8JQ": "Abdul Rauf Atta Ullah",
+          "8YI": "Nagullulri Madhav",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "CPY": "Abdul Khaliq Khan",
+          "F0G": "Savindu Parera",
+          "F0O": "Sagar Parmar",
+          "GTT": "Pasindu Madhawa",
+          "MJU": "Sadeep K Hewadewage",
+          "OBV": "Nadeem Muhammad",
+          "ON6": "Shivansh Kapoor",
+          "Q1O": "Sabin Raj",
+          "XM": "Mehran Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         3,
         32,
@@ -36,6 +84,53 @@
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "F0I.18.8.1.2.12.21.2.CPG.4GL/-/",
+          "A33.11.20.1.0.40.35.1.7VL/-/",
+          "Q1O.4.3.1.0.25.26.2.7VL.ON6/-/",
+          "7U5.0.2.0.0.27.26.2.7VL.GTT/-/",
+          "7QO.30.41.1.1/-",
+          "OBV.41.29.3.2/-",
+          "CPY/-",
+          "7UJ/-",
+          "7TP/-",
+          "8YI/-",
+          "F0O/-"
+        ],
+        "bowl": [
+          "7WO.19.19.1.0",
+          "7VL.6.24.1.3",
+          "GTT.25.18.0.0",
+          "B7B.25.18.0.0",
+          "CPG.13.6.0.1",
+          "XM.18.18.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4GL": "Amanullah Rafiqi",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "8YI": "Nagullulri Madhav",
+          "A33": "Hasnain Ul Wahab",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "CPY": "Abdul Khaliq Khan",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "GTT": "Pasindu Madhawa",
+          "OBV": "Nadeem Muhammad",
+          "ON6": "Shivansh Kapoor",
+          "Q1O": "Sabin Raj",
+          "XM": "Mehran Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         12,
         25,

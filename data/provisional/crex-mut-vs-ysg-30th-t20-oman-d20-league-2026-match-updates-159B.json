@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7TZ.62.39.3.5.82.105.1.7UK/-/",
+          "Q18.3.6.0.0.16.15.2.DG3.XH/-/",
+          "D1B.23.22.2.1.55.68.2.7V0.7U3/-/",
+          "A2X.25.25.3.0.101.131.2.7UE.F17/-/",
+          "C2N.20.12.2.1.106.139.3.7UK/-/",
+          "Q1A.11.9.1.0/-",
+          "LB8.3.5.0.0.118.157.2.7V0.XH/-/",
+          "A2D.0.1.0.0.119.157.5.7V0/-/",
+          "CJK.1.1.0.0/-",
+          "GW3/-",
+          "A2Z/-"
+        ],
+        "bowl": [
+          "DG3.22.24.0.1",
+          "7UE.35.24.0.1",
+          "F0S.38.24.0.0",
+          "7UK.38.24.0.2",
+          "7V0.19.24.0.3"
+        ],
+        "extras": "5.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7TZ": "Zohaib Amanat",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "A2D": "Faisal Shah",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "D1B": "Ameer Zeeshan",
+          "DG3": "KT Afreidh",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "GW3": "Farman Ullah",
+          "LB8": "Usman Afridi",
+          "Q18": "Shravan Kurup",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "XH": "Jatinder Singh"
+        },
+        "partnerships": [
+          "7TZ.11.10.Q18.3.6.15.16",
+          "7TZ.29.17.D1B.23.22.53.39",
+          "7TZ.22.12.A2X.13.15.37.27",
+          "A2X.12.10.C2N.14.9.26.19",
+          "C2N.6.3.Q1A.2.2.8.5",
+          "Q1A.9.7.LB8.3.5.18.12",
+          "Q1A.0.0.A2D.0.1.0.1",
+          "Q1A.0.0.CJK.1.1.1.1"
+        ]
+      },
       "fow": [
         16,
         55,
@@ -21,6 +76,65 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XH.27.14.4.1.26.44.2.A2Z.A2X/-/",
+          "F0S.27.28.2.1.79.91.2.Q1A.C2N/-/",
+          "7U3.11.14.2.0.44.64.4.7TZ.C2N/-/",
+          "8JO.1.5.0.0.50.65.2.LB8.A2X/-/",
+          "XQ.14.15.0.1.75.91.2.LB8.A2X/-/",
+          "7UX.0.1.0.0.76.91.1.LB8/-/",
+          "F17.3.9.0.0.90.100.1.LB8/-/",
+          "7UK.17.17.1.0.113.136.2.A2Z.LB8/-/",
+          "7V0.41.16.3.4/-",
+          "7UE.0.1.0.0.114.136.1.A2Z/-/",
+          "DG3.0.0.0.0/-"
+        ],
+        "bowl": [
+          "GW3.66.24.0.0",
+          "A2D.19.18.0.0",
+          "A2Z.15.18.1.3",
+          "CJK.20.24.0.0",
+          "LB8.17.24.0.4",
+          "Q1A.16.12.0.1"
+        ],
+        "extras": "0.1.12.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7TZ": "Zohaib Amanat",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7UX": "Pranav Athawale",
+          "7V0": "Samay Shrivastava",
+          "8JO": "Usama Aqeel Ahmed",
+          "A2D": "Faisal Shah",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "DG3": "KT Afreidh",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "GW3": "Farman Ullah",
+          "LB8": "Usman Afridi",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "XH": "Jatinder Singh",
+          "XQ": "Sandeep Goud"
+        },
+        "partnerships": [
+          "XH.27.14.F0S.8.12.44.26",
+          "F0S.7.4.7U3.11.14.20.18",
+          "F0S.0.1.8JO.1.5.1.6",
+          "F0S.12.10.XQ.14.15.26.25",
+          "F0S.0.0.7UX.0.1.0.1",
+          "F0S.0.1.F17.0.2.0.3",
+          "F17.3.7.7UK.5.4.9.11",
+          "7UK.12.13.7V0.23.10.36.23",
+          "7V0.0.0.7UE.0.1.0.1",
+          "7V0.18.6.DG3.0.0.18.6"
+        ]
+      },
       "fow": [
         26,
         44,

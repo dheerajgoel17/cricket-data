@@ -6,6 +6,53 @@
   "innings": [
     {
       "balls": 42,
+      "card": {
+        "bat": [
+          "NCI.15.16.2.0.37.47.1.1D5/-/",
+          "AZ9.14.10.3.0.17.30.2.CZS.5XR/-/",
+          "QM9.11.9.0.1.33.45.2.CZT.QYH/-/",
+          "CYM.8.5.0.1/-",
+          "QY1.2.2.0.0/-",
+          "QMD/-",
+          "QXW/-",
+          "QXV/-",
+          "QME/-",
+          "34Y/-",
+          "FPV/-"
+        ],
+        "bowl": [
+          "CZS.17.12.0.1",
+          "5XR.12.6.0.0",
+          "CZT.13.12.0.1",
+          "1D5.13.12.0.1"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "1D5": "Zahid Mahmood",
+          "2": "Ganapathi Vignesh",
+          "34Y": "Muhammad Tayyab",
+          "5XR": "Shahnawaz Dahani",
+          "AZ9": "Mirza Tahir Baig",
+          "CYM": "Aashar Mehmood",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "CZT": "Ali Asghar",
+          "FPV": "Salman Aslam",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QXV": "Taha Tariq",
+          "QXW": "Ameer Hassan",
+          "QY1": "Mohammad Saleem",
+          "QYH": "Muhammad Saud"
+        },
+        "partnerships": [
+          "NCI.10.7.AZ9.14.10.30.17",
+          "NCI.4.7.QM9.11.9.15.16",
+          "NCI.1.2.CYM.1.2.2.4",
+          "CYM.7.3.QY1.2.2.9.5"
+        ]
+      },
       "fow": [
         17,
         45,
@@ -22,6 +69,62 @@
     },
     {
       "balls": 42,
+      "card": {
+        "bat": [
+          "CZR.0.1.0.0.1.0.1.FPV/-/",
+          "N5F.15.7.2.1.11.16.2.QMD.QXV/-/",
+          "CWW.0.1.0.0.2.0.2.FPV.QM9/-/",
+          "QOW.1.2.0.0.6.6.2.FPV.AZ9/-/",
+          "CWY.3.8.0.0.22.30.1.QY1/-/",
+          "QYH.0.1.0.0.12.17.2.QMD.QM9/-/",
+          "QM3.8.5.0.1.28.33.1.QME/-/",
+          "CZS.8.10.1.0.37.40.2.QME.QXW/-/",
+          "1D5.1.5.0.0/-",
+          "5XR.0.5.0.0/-",
+          "CZT/-"
+        ],
+        "bowl": [
+          "FPV.13.12.0.3",
+          "QMD.11.6.0.2",
+          "QXW.11.6.0.0",
+          "QY1.3.6.0.1",
+          "QME.2.12.1.2"
+        ],
+        "extras": "0.0.1.3.0",
+        "names": {
+          "1D5": "Zahid Mahmood",
+          "2": "Ganapathi Vignesh",
+          "5XR": "Shahnawaz Dahani",
+          "AZ9": "Mirza Tahir Baig",
+          "CWW": "Umar Khalid",
+          "CWY": "Ghulam Raza",
+          "CZR": "Aqeel Danish",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "CZT": "Ali Asghar",
+          "FPV": "Salman Aslam",
+          "N5F": "Malhar Rasool",
+          "QM3": "Muhammad Ibrahim",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QOW": "Najaf Ali",
+          "QXV": "Taha Tariq",
+          "QXW": "Ameer Hassan",
+          "QY1": "Mohammad Saleem",
+          "QYH": "Muhammad Saud"
+        },
+        "partnerships": [
+          "CZR.0.1.N5F.0.0.0.1",
+          "N5F.0.0.CWW.0.1.0.1",
+          "N5F.5.2.QOW.1.2.6.4",
+          "N5F.10.5.CWY.0.0.10.5",
+          "CWY.0.0.QYH.0.1.1.1",
+          "CWY.3.8.QM3.8.4.13.12",
+          "QM3.0.1.CZS.2.6.3.7",
+          "CZS.6.4.1D5.1.5.7.9",
+          "1D5.0.0.5XR.0.5.0.5"
+        ]
+      },
       "fow": [
         1,
         2,

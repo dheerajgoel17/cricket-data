@@ -6,6 +6,67 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7TZ.45.25.6.2.45.65.2.MK0.XV/-/",
+          "Q18.0.2.0.0.3.1.2.7UL.7UZ/-/",
+          "D1B.30.26.4.0.62.84.2.XV.LB7/-/",
+          "A2X.23.18.1.1.77.109.2.A2V.7UZ/-/",
+          "LB8.30.17.0.3.98.143.2.MK0.XV/-/",
+          "Q1A.15.14.0.1.105.147.2.7WQ.XV/-/",
+          "CJK.1.2.0.0.102.145.2.MK0.XV/-/",
+          "A2D.2.4.0.0.109.150.1.MK0/-/",
+          "C2N.9.5.0.1.117.162.2.7WQ.XV/-/",
+          "7UP.4.5.0.0/-",
+          "A2Z.2.2.0.0.120.165.4.LB7.7TV/-/"
+        ],
+        "bowl": [
+          "7UL.34.24.0.1",
+          "XN.18.12.0.0",
+          "A2V.32.24.0.1",
+          "F3G.14.6.0.0",
+          "MK0.31.24.0.4",
+          "XV.10.12.0.1",
+          "7WQ.25.18.0.2"
+        ],
+        "extras": "1.0.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TV": "Vinayak Shukla",
+          "7TZ": "Zohaib Amanat",
+          "7UL": "Hemal Tandel",
+          "7UP": "Shakeel Ahmed",
+          "7UZ": "Hammad Mirza",
+          "7WQ": "Ubaid Ullah",
+          "A2D": "Faisal Shah",
+          "A2V": "Aryan Bisht",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "D1B": "Ameer Zeeshan",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "LB8": "Usman Afridi",
+          "MK0": "Hamd Ullah Khalil",
+          "Q18": "Shravan Kurup",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "7TZ.1.1.Q18.0.2.1.3",
+          "7TZ.44.24.D1B.20.18.64.42",
+          "D1B.10.8.A2X.8.9.19.17",
+          "A2X.15.9.LB8.10.6.25.15",
+          "LB8.20.11.Q1A.13.10.34.21",
+          "Q1A.1.2.CJK.1.2.2.4",
+          "Q1A.1.2.A2D.1.1.2.3",
+          "A2D.1.3.C2N.1.1.3.4",
+          "C2N.8.4.7UP.3.4.12.8",
+          "7UP.1.1.A2Z.2.2.3.3"
+        ]
+      },
       "fow": [
         3,
         45,
@@ -24,6 +85,64 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LCP.12.8.1.1.9.13.2.A2D.7TZ/-/",
+          "XN.34.17.2.3.38.61.2.Q1A.C2N/-/",
+          "7UZ.22.21.3.0.55.79.2.A2Z.C2N/-/",
+          "LB7.1.2.0.0.41.63.2.Q1A.GW3/-/",
+          "XV.34.30.3.0.104.138.2.A2Z.D1B/-/",
+          "7TV.1.2.0.0.58.81.5.A2Z/-/",
+          "A2V.17.19.0.1.94.122.2.A2Z.7TZ/-/",
+          "F3G.9.8.1.0.107.140.2.A2Z.CJK/-/",
+          "7WQ.16.11.1.1.120.159.2.A2D.D1B/-/",
+          "7UL.1.5.0.0/-",
+          "MK0/-"
+        ],
+        "bowl": [
+          "7UP.38.24.0.0",
+          "A2D.27.24.1.2",
+          "A2Z.43.24.0.5",
+          "LB8.28.24.0.0",
+          "Q1A.20.24.0.2"
+        ],
+        "extras": "1.2.6.3.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TV": "Vinayak Shukla",
+          "7TZ": "Zohaib Amanat",
+          "7UL": "Hemal Tandel",
+          "7UP": "Shakeel Ahmed",
+          "7UZ": "Hammad Mirza",
+          "7WQ": "Ubaid Ullah",
+          "A2D": "Faisal Shah",
+          "A2V": "Aryan Bisht",
+          "A2Z": "GL Yashas",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "D1B": "Ameer Zeeshan",
+          "F3G": "Syed Amir Shah",
+          "GW3": "Farman Ullah",
+          "LB7": "Adnan Khan",
+          "LB8": "Usman Afridi",
+          "LCP": "Abhinav Sharma",
+          "MK0": "Hamd Ullah Khalil",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.12.8.XN.1.1.13.9",
+          "XN.33.16.7UZ.13.13.48.29",
+          "7UZ.1.1.LB7.1.2.2.3",
+          "7UZ.8.7.XV.8.7.16.14",
+          "XV.1.1.7TV.1.2.2.3",
+          "XV.21.18.A2V.17.19.41.37",
+          "XV.4.4.F3G.9.7.16.11",
+          "F3G.0.1.7WQ.1.2.2.3",
+          "7WQ.15.9.7UL.1.5.19.14"
+        ]
+      },
       "fow": [
         9,
         38,

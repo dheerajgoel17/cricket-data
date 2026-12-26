@@ -6,6 +6,54 @@
   "innings": [
     {
       "balls": 291,
+      "card": {
+        "bat": [
+          "36G.17.19.3.0.28.28.1.TN/115.00-78.77/",
+          "PB.0.1.0.0.7.5.2.77Z.TN/62.50-105.93/",
+          "SB.148.111.21.0.246.280.2.1MC.TN/12.00-82.76/",
+          "4WK.11.14.2.0.66.73.2.1MC.389/15.50-53.45/",
+          "36D.91.106.9.0.253.287.2.1MC.TN/2.50-35.71/",
+          "36Z.2.2.0.0.251.287.1.3EV/3.50-87.50/",
+          "3EY.1.4.0.0.259.292.2.3EV.389/50.00-111.11/",
+          "3C8.11.9.1.0.278.314.2.TN.37D/34.00-100.00/",
+          "38N.3.6.0.0.289.326.3.1MC.1MC/0.00-0.00/",
+          "36P.0.2.0.0.291.326.2.1MC.37D/0.00-0.00/"
+        ],
+        "bowl": [
+          "TN.41.42.0.2",
+          "77Z.50.42.0.1",
+          "1MC.54.57.0.5",
+          "37D.49.42.0.0",
+          "FHD.32.30.0.0",
+          "A26.59.42.0.0",
+          "3EV.28.30.0.2",
+          "FGC.13.6.0.0"
+        ],
+        "extras": "0.0.20.1.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "36D": "Naomi Stalenberg",
+          "36G": "Rachel Trenaman",
+          "36P": "Maisy Gibson",
+          "36Z": "Laura Harris",
+          "37D": "Georgia Prestwidge",
+          "389": "Nicole Faltum",
+          "38N": "Lauren Smith",
+          "3C8": "Hayley Silver-Holmes",
+          "3EV": "Tess Flintoff",
+          "3EY": "Courtney Grace Sippel",
+          "4WK": "Ella Hayward",
+          "77Z": "Rhys McKenna",
+          "A26": "Hasrat Gill",
+          "FGC": "Samara Dulvin",
+          "FHD": "Zoe Samuel",
+          "PB": "Lizelle Lee",
+          "SB": "Nicola Carey",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": []
+      },
       "fow": [
         7,
         28,
@@ -24,6 +72,53 @@
     },
     {
       "balls": 245,
+      "card": {
+        "bat": [
+          "FGC.20.23.4.0.66.59.2.3EY.4WK/-/",
+          "77Z.0.2.0.0.4.2.2.SB.3EY/14.50-67.44/",
+          "A26.47.73.6.0.133.117.2.SB.36Y/19.50-55.71/",
+          "3EV.9.12.1.0.92.74.2.38N.36P/-/",
+          "389.29.26.3.0.136.118.5.SB/22.50-56.25/",
+          "A25.37.48.2.0.225.193.2.38N.36G/17.00-65.38/",
+          "1MC.15.13.2.0.162.142.4/-/",
+          "37D.20.37.1.0/18.50-102.78",
+          "TN.6.6.1.0.234.200.1.3C8/-/",
+          "FHD.1.2.0.0.241.204.5.3C8/13.50-77.14/",
+          "M25.0.4.0.0.245.205.2.3C8.38N/-/"
+        ],
+        "bowl": [
+          "SB.27.30.0.3",
+          "3C8.26.47.0.3",
+          "3EY.36.36.0.1",
+          "38N.41.54.0.2",
+          "36P.45.42.0.0",
+          "4WK.24.36.0.0"
+        ],
+        "extras": "1.5.14.1.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "36G": "Rachel Trenaman",
+          "36P": "Maisy Gibson",
+          "36Y": "Tabatha Saville",
+          "37D": "Georgia Prestwidge",
+          "389": "Nicole Faltum",
+          "38N": "Lauren Smith",
+          "3C8": "Hayley Silver-Holmes",
+          "3EV": "Tess Flintoff",
+          "3EY": "Courtney Grace Sippel",
+          "4WK": "Ella Hayward",
+          "77Z": "Rhys McKenna",
+          "A25": "Olivia Henry",
+          "A26": "Hasrat Gill",
+          "FGC": "Samara Dulvin",
+          "FHD": "Zoe Samuel",
+          "M25": "Ira Aery",
+          "SB": "Nicola Carey",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         66,

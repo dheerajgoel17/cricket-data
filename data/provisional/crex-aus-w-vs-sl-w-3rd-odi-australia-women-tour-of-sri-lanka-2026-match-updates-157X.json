@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4WO.31.25.6.0.48.53.2.8U1.UH/58.00-112.62/",
+          "3EQ.110.97.15.1.191.214.2.1GQ.8W7/47.42-96.15/",
+          "P6.115.117.10.1/49.86-78.77",
+          "PV.20.25.0.0.241.260.3.T6/48.81-88.98/",
+          "QH.2.6.0.0.248.263.3.OE6/31.69-110.60/",
+          "36M.26.22.4.0.281.304.2.PE.T6/26.06-87.69/",
+          "T8.11.9.0.0/14.70-80.77",
+          "T7/26.31-114.00",
+          "38G/18.44-99.33",
+          "R2/18.35-73.33",
+          "9Q4/0.00-0.00"
+        ],
+        "bowl": [
+          "H8L.26.12.0.0",
+          "8U1.58.54.0.1",
+          "PE.52.60.0.1",
+          "MHU.63.42.0.0",
+          "T6.46.60.0.1",
+          "OE6.64.60.0.1",
+          "1GQ.17.12.0.1"
+        ],
+        "extras": "3.3.10.1.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "38G": "Alana King",
+          "3EQ": "Phoebe Litchfield",
+          "4WO": "Georgia Voll",
+          "8U1": "Kawya Kavindi",
+          "8W7": "Kaushini Nuthyangana",
+          "9Q4": "Lucy Hamilton",
+          "H8L": "Chethana Vimukthi",
+          "MHU": "Nimasha Meepage",
+          "OE6": "Tharuka Shehani",
+          "P6": "Ellyse Perry",
+          "PE": "Chamari Athapaththu",
+          "PV": "Beth Mooney",
+          "QH": "Ashleigh Gardner",
+          "R2": "Kim Garth",
+          "T6": "Kavisha Dilhari",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "UH": "Harshitha Madavi Samarawickrama"
+        },
+        "partnerships": [
+          "4WO.31.25.3EQ.14.23.53.48",
+          "3EQ.96.74.P6.59.70.161.144",
+          "P6.23.25.PV.20.25.46.50",
+          "P6.1.1.QH.2.6.3.7",
+          "P6.15.11.36M.26.22.41.33",
+          "P6.17.10.T8.11.9.28.19"
+        ]
+      },
       "fow": [
         48,
         191,
@@ -26,6 +82,64 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "8W6.16.19.3.0.34.29.4.QH/28.17-74.07/",
+          "PE.35.37.2.2.81.86.5.QH/34.20-75.61/",
+          "UH.109.109.12.0.265.255.2.36M.9Q4/33.92-69.60/",
+          "7GF.44.61.6.1.204.196.5.38G/24.29-61.37/",
+          "T6.13.15.2.0.229.221.2.36M.T7/26.79-79.70/",
+          "8W7.0.1.0.0.230.221.2.36M.R2/15.80-65.83/",
+          "1GQ.3.9.0.0.242.228.2.36M.38G/28.51-73.90/",
+          "8U1.36.35.5.0.300.281.2.QH.38G/7.67-46.94/",
+          "H8L.1.2.0.0.269.257.2.36M.P6/3.00-25.71/",
+          "OE6.5.12.0.0/0.00-0.00",
+          "MHU/2.00-40.00"
+        ],
+        "bowl": [
+          "R2.24.24.0.0",
+          "QH.48.60.0.2",
+          "9Q4.19.18.0.0",
+          "T8.62.60.0.0",
+          "38G.42.60.1.1",
+          "36M.45.54.0.5",
+          "T7.27.24.0.0"
+        ],
+        "extras": "5.9.5.0.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "38G": "Alana King",
+          "7GF": "Imesha Dulani",
+          "8U1": "Kawya Kavindi",
+          "8W6": "Vishmi Gunaratne",
+          "8W7": "Kaushini Nuthyangana",
+          "9Q4": "Lucy Hamilton",
+          "H8L": "Chethana Vimukthi",
+          "MHU": "Nimasha Meepage",
+          "OE6": "Tharuka Shehani",
+          "P6": "Ellyse Perry",
+          "PE": "Chamari Athapaththu",
+          "QH": "Ashleigh Gardner",
+          "R2": "Kim Garth",
+          "T6": "Kavisha Dilhari",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "UH": "Harshitha Madavi Samarawickrama"
+        },
+        "partnerships": [
+          "8W6.16.19.PE.8.15.29.34",
+          "PE.27.22.UH.26.25.57.47",
+          "UH.58.62.7GF.44.61.110.123",
+          "UH.11.10.T6.13.15.25.25",
+          "UH.0.0.8W7.0.1.0.1",
+          "UH.3.3.1GQ.3.9.7.12",
+          "UH.11.9.8U1.16.14.27.23",
+          "8U1.1.2.H8L.1.2.2.4",
+          "8U1.19.19.OE6.5.12.24.31"
+        ]
+      },
       "fow": [
         34,
         81,

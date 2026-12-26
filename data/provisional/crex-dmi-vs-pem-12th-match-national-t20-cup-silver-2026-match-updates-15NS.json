@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "QYJ.18.21.2.1.43.35.2.9A4.BH8/-/",
+          "CZ3.0.2.0.0.8.9.3.6HY/-/",
+          "QXZ.10.14.2.0.31.24.2.9A4.70A/-/",
+          "FQ8.7.11.1.0.56.52.2.6HY.86X/-/",
+          "CZ7.27.15.2.2.77.78.2.QMF.70A/-/",
+          "QYL.5.9.0.0.67.64.2.6HY.70A/-/",
+          "CZ9.1.4.0.0.74.77.2.QMF.MB1/-/",
+          "QXY.1.2.0.0.79.79.1.70A/-/",
+          "QM5.1.3.0.0/-",
+          "CZA.2.6.0.0.87.82.1.QMF/-/",
+          "N6A.0.2.0.0.89.82.2.QMF.9OO/-/"
+        ],
+        "bowl": [
+          "1EB.15.12.0.0",
+          "6HY.22.24.1.3",
+          "MB1.3.12.0.0",
+          "9A4.14.12.0.2",
+          "QMF.20.23.0.4",
+          "70A.3.6.0.1"
+        ],
+        "extras": "5.0.5.0.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "8": "Shadab Jakati",
+          "86X": "Abbas Ali",
+          "9A4": "Ihsanullah",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "CZ3": "Nasir Khan",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "FQ8": "Dawood Khan",
+          "MB1": "Mohammad Sayyam",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QMF": "Haris Khan",
+          "QXY": "Atal Khan",
+          "QXZ": "Azizullah",
+          "QYJ": "Ishratul Ibad",
+          "QYL": "Pervaiz Ahmed"
+        },
+        "partnerships": [
+          "QYJ.8.6.CZ3.0.2.9.8",
+          "QYJ.3.9.QXZ.10.14.15.23",
+          "QYJ.7.6.FQ8.2.6.11.12",
+          "FQ8.5.5.CZ7.8.8.17.13",
+          "CZ7.7.2.QYL.5.9.12.11",
+          "CZ7.12.3.CZ9.1.4.13.7",
+          "CZ7.0.2.QXY.1.1.1.3",
+          "QXY.0.1.QM5.0.1.1.2",
+          "QM5.1.2.CZA.2.6.3.8",
+          "QM5.0.0.N6A.0.2.0.2"
+        ]
+      },
       "fow": [
         8,
         31,
@@ -36,6 +95,58 @@
     },
     {
       "balls": 50,
+      "card": {
+        "bat": [
+          "773.22.10.4.1.12.28.2.N6A.FQ8/-/",
+          "70A.15.13.2.0.45.78.8.CZ3.QM5/-/",
+          "QMF.13.9.1.1.27.45.1.QYJ/-/",
+          "9OO.27.15.5.0/-",
+          "BH8.2.3.0.0/-",
+          "1EC/-",
+          "938/-",
+          "9A4/-",
+          "1EB/-",
+          "MB1/-",
+          "6HY/-"
+        ],
+        "bowl": [
+          "CZA.18.6.0.0",
+          "N6A.17.12.0.1",
+          "QYJ.14.12.0.1",
+          "QXY.15.6.0.0",
+          "CZ9.12.8.0.0",
+          "CZ3.5.6.0.1"
+        ],
+        "extras": "1.1.2.0.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "773": "Muhammad Amir Barki",
+          "8": "Shadab Jakati",
+          "938": "Sajjad Ibrahim",
+          "9A4": "Ihsanullah",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "CZ3": "Nasir Khan",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "FQ8": "Dawood Khan",
+          "MB1": "Mohammad Sayyam",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QMF": "Haris Khan",
+          "QXY": "Atal Khan",
+          "QYJ": "Ishratul Ibad"
+        },
+        "partnerships": [
+          "773.22.10.70A.5.2.28.12",
+          "70A.3.6.QMF.13.9.17.15",
+          "70A.7.5.9OO.25.13.33.18",
+          "9OO.2.2.BH8.2.3.5.5"
+        ]
+      },
       "fow": [
         12,
         27,

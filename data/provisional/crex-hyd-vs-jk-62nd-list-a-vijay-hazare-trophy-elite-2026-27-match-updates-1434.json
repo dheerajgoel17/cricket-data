@@ -6,6 +6,56 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5IK.46.58.4.0.132.107.8.A2G.B80/-/",
+          "5IA.23.20.4.0.41.40.2.5K5.FGY/-/",
+          "GUF.8.7.2.0.51.50.2.5K5.GUO/-/",
+          "AM6.28.51.2.1.143.112.2.BM.ALM/-/",
+          "5JV.66.55.8.1.254.246.2.A2G.5K5/-/",
+          "4P7.45.42.3.2.223.210.2.P9N.5K5/-/",
+          "7PH.13.11.1.1.237.226.3.BM.BM/-/",
+          "60B.67.37.3.7.300.321.2.BM.CTB/-/",
+          "K80.6.18.1.0.282.274.2.BM.P72/-/",
+          "QXH.0.0.0.0.287.286.4.5K5/-/",
+          "A1H.1.1.0.0/-"
+        ],
+        "bowl": [
+          "BM.73.60.0.4",
+          "P9N.61.48.0.1",
+          "5K5.80.60.0.2",
+          "A2G.33.60.0.2",
+          "CX9.54.60.0.0",
+          "FGY.17.12.0.0"
+        ],
+        "extras": "1.2.15.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JV": "Shubham Pundir",
+          "5K5": "Ajay Dev Goud",
+          "60B": "Auqib Nabi",
+          "7PH": "Kanhaiya Wadhawan",
+          "A1H": "Sunil Kumar",
+          "A2G": "Aniketh Reddy",
+          "ALM": "Abhirath Reddy",
+          "AM6": "Musaif Ajaz",
+          "B80": "Rahul Radesh",
+          "BM": "Chama Milind",
+          "CTB": "Aniketh Reddy",
+          "CX9": "Nitin Sai Yadav",
+          "FGY": "Kodimela Himateja",
+          "GUF": "Yawer Hassan Khan",
+          "GUO": "Aelgani Varun Goud",
+          "K80": "Brijesh Sharma",
+          "P72": "Gadugu Ganesh",
+          "P9N": "Aryan Cariappa",
+          "QXH": "Vishal Kumar"
+        },
+        "partnerships": []
+      },
       "fow": [
         41,
         51,
@@ -36,6 +86,53 @@
     },
     {
       "balls": 284,
+      "card": {
+        "bat": [
+          "5JK.10.9.2.0.17.16.2.60B.GUF/-/",
+          "ALM.40.53.5.1.107.82.2.K80.A1H/-/",
+          "FGY.2.4.0.0.28.29.2.60B.4P7/-/",
+          "GUO.0.1.0.0.29.29.5.60B/-/",
+          "B80.12.30.1.0.81.62.1.K80/-/",
+          "5K5.27.28.2.1.136.111.2.QXH.5IK/-/",
+          "P72.91.59.11.4.218.254.1.QXH/-/",
+          "BM.100.68.8.5/-",
+          "A2G.19.27.1.0.264.292.2.5JV.GUF/-/",
+          "CX9.5.7.0.0/-",
+          "P9N/-"
+        ],
+        "bowl": [
+          "60B.44.60.0.3",
+          "A1H.57.54.1.0",
+          "QXH.55.60.0.2",
+          "K80.69.54.0.2",
+          "4P7.47.18.0.0",
+          "5JV.42.38.0.1"
+        ],
+        "extras": "5.3.6.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4P7": "Abdul Samad",
+          "5IK": "Qamran Iqbal",
+          "5JK": "Rahul Buddhi",
+          "5JV": "Shubham Pundir",
+          "5K5": "Ajay Dev Goud",
+          "60B": "Auqib Nabi",
+          "A1H": "Sunil Kumar",
+          "A2G": "Aniketh Reddy",
+          "ALM": "Abhirath Reddy",
+          "B80": "Rahul Radesh",
+          "BM": "Chama Milind",
+          "CX9": "Nitin Sai Yadav",
+          "FGY": "Kodimela Himateja",
+          "GUF": "Yawer Hassan Khan",
+          "GUO": "Aelgani Varun Goud",
+          "K80": "Brijesh Sharma",
+          "P72": "Gadugu Ganesh",
+          "P9N": "Aryan Cariappa",
+          "QXH": "Vishal Kumar"
+        },
+        "partnerships": []
+      },
       "fow": [
         0,
         17,

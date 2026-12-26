@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 283,
+      "card": {
+        "bat": [
+          "5G3.24.25.5.0.67.52.5.1FU/-/",
+          "1F9.17.15.3.0.27.32.2.5HH.Q8B/-/",
+          "755.61.88.5.0.177.156.4/-/",
+          "15C.60.69.5.1.208.175.2.1FU.M4P/-/",
+          "748.39.42.3.0.280.230.2.QDD.DA6/-/",
+          "HVD.0.1.0.0.209.175.1.1FU/-/",
+          "LX5.1.3.0.0.212.176.1.753/-/",
+          "8IH.9.17.0.0.246.201.4.76C/-/",
+          "QYM.14.15.2.0.271.228.2.5HH.76C/-/",
+          "8IM.1.6.0.0.283.232.4.QDD/-/",
+          "DCF.2.3.0.0/-",
+          "QJD/-",
+          "5XZ/-",
+          "737/-",
+          "M62/-"
+        ],
+        "bowl": [
+          "Q8B.39.30.0.0",
+          "QDD.33.42.0.1",
+          "5HH.10.31.2.2",
+          "1FU.45.60.0.3",
+          "73A.50.60.0.0",
+          "753.53.60.0.1"
+        ],
+        "extras": "0.2.1.1.0",
+        "names": {
+          "15C": "Jack Lees",
+          "1F9": "Kagiso Rapulana",
+          "1FU": "Tshepo Ntuli",
+          "2": "Ganapathi Vignesh",
+          "5G3": "Malcolm Nofal",
+          "5HH": "Romano Terblanche",
+          "5XZ": "Ziyaad Abrahams",
+          "737": "Yves Kamanzi",
+          "73A": "Orapeleng Motlhoaring",
+          "748": "Cameron Dean Shekleton",
+          "753": "Kyle Jacobs",
+          "755": "Ludwig Kaestner",
+          "76C": "Gerhardus Jacobus Maree",
+          "8IH": "Jesse Albanie",
+          "8IM": "Liyema Waqu",
+          "DA6": "Steve Stolk",
+          "DCF": "Parth Patel",
+          "HVD": "Chad Laycock",
+          "LX5": "Daelen Fynn",
+          "M4P": "Blake Simpson",
+          "M62": "Thabiso Ndlela",
+          "Q8B": "Hernus Marais",
+          "QDD": "Jordan Neil",
+          "QJD": "Rowan Rajah",
+          "QYM": "Sphamandla Dzanibe"
+        },
+        "partnerships": []
+      },
       "fow": [
         27,
         67,
@@ -24,6 +80,55 @@
     },
     {
       "balls": 293,
+      "card": {
+        "bat": [
+          "DA6.1.7.0.0.14.13.2.5G3.8IH/-/",
+          "QS9.19.34.2.0.80.49.2.HVD.748/-/",
+          "76C.20.28.2.0.64.46.4/-/",
+          "753.86.108.4.2/-",
+          "75F.15.30.1.0.127.71.2.HVD.LX5/-/",
+          "M4P.3.5.0.0.134.76.2.DCF.LX5/-/",
+          "QDD.37.62.1.0.258.173.2.QYM.LX5/-/",
+          "5HH.40.22.1.3/-",
+          "73A/-",
+          "Q8B/-",
+          "1FU/-"
+        ],
+        "bowl": [
+          "5G3.42.60.1.1",
+          "8IH.23.30.0.0",
+          "755.24.36.0.0",
+          "HVD.33.53.1.2",
+          "DCF.32.36.0.1",
+          "QYM.31.36.0.1",
+          "8IM.48.42.0.0"
+        ],
+        "extras": "1.1.9.3.0",
+        "names": {
+          "1FU": "Tshepo Ntuli",
+          "2": "Ganapathi Vignesh",
+          "5G3": "Malcolm Nofal",
+          "5HH": "Romano Terblanche",
+          "73A": "Orapeleng Motlhoaring",
+          "748": "Cameron Dean Shekleton",
+          "753": "Kyle Jacobs",
+          "755": "Ludwig Kaestner",
+          "75F": "Nonelela Yikha",
+          "76C": "Gerhardus Jacobus Maree",
+          "8IH": "Jesse Albanie",
+          "8IM": "Liyema Waqu",
+          "DA6": "Steve Stolk",
+          "DCF": "Parth Patel",
+          "HVD": "Chad Laycock",
+          "LX5": "Daelen Fynn",
+          "M4P": "Blake Simpson",
+          "Q8B": "Hernus Marais",
+          "QDD": "Jordan Neil",
+          "QS9": "Naziel Adams",
+          "QYM": "Sphamandla Dzanibe"
+        },
+        "partnerships": []
+      },
       "fow": [
         14,
         64,

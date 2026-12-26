@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LCP.8.11.0.1.17.14.2.F0O.7TP/-/",
+          "XN.6.7.1.0.19.14.2.OBV.Q1O/-/",
+          "71T.22.27.1.0.87.84.1.8YI/-/",
+          "7TV.14.9.0.2.31.29.1.CPY/-/",
+          "XV.4.5.0.0.43.39.4.7QO/-/",
+          "F3J.4.7.0.0.53.46.2.7UJ.7QO/-/",
+          "LB7.45.36.2.2/-",
+          "F3G.0.2.0.0.89.84.1.8YI/-/",
+          "7WQ.5.13.0.0.115.115.2.CPY.F0I/-/",
+          "MK0.1.3.0.0.120.118.4.7QO/-/",
+          "7UL/-"
+        ],
+        "bowl": [
+          "F0O.28.24.0.1",
+          "OBV.4.12.0.1",
+          "CPY.17.24.0.2",
+          "7UJ.33.24.0.1",
+          "8YI.21.24.0.2",
+          "Q1O.8.6.0.0",
+          "7TP.6.6.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "71T": "Pruthvikumar Machhi",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7TV": "Vinayak Shukla",
+          "7UJ": "Hassnain Ali Shah",
+          "7UL": "Hemal Tandel",
+          "7WQ": "Ubaid Ullah",
+          "8YI": "Nagullulri Madhav",
+          "CPY": "Abdul Khaliq Khan",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "F3G": "Syed Amir Shah",
+          "F3J": "Nitish Nadendla",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MK0": "Hamd Ullah Khalil",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.8.11.XN.6.6.14.17",
+          "XN.0.1.71T.0.1.0.2",
+          "71T.0.3.7TV.14.9.15.12",
+          "71T.5.7.XV.4.5.10.12",
+          "71T.3.3.F3J.4.7.7.10",
+          "71T.14.13.LB7.21.21.38.34",
+          "LB7.0.0.F3G.0.2.0.2",
+          "LB7.23.13.7WQ.5.13.31.26",
+          "LB7.0.1.MK0.2.3.3.4"
+        ]
+      },
       "fow": [
         17,
         19,
@@ -34,6 +93,55 @@
     },
     {
       "balls": 81,
+      "card": {
+        "bat": [
+          "F0I.25.18.3.1.36.74.2.MK0.LCP/-/",
+          "7U5.53.26.6.3.56.91.2.MK0.7TV/-/",
+          "7TP.5.5.0.0.44.83.1.MK0/-/",
+          "7QO.17.17.1.0/-",
+          "LB5.18.16.2.0/-",
+          "CPY/-",
+          "7UJ/-",
+          "8YI/-",
+          "OBV/-",
+          "Q1O/-",
+          "F0O/-"
+        ],
+        "bowl": [
+          "7UL.41.21.0.0",
+          "LB7.12.6.0.0",
+          "MK0.31.24.0.3",
+          "LCP.16.6.0.0",
+          "7WQ.22.24.0.0"
+        ],
+        "extras": "0.0.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7TV": "Vinayak Shukla",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7UL": "Hemal Tandel",
+          "7WQ": "Ubaid Ullah",
+          "8YI": "Nagullulri Madhav",
+          "CPY": "Abdul Khaliq Khan",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "LB5": "Junaid Ahmad",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MK0": "Hamd Ullah Khalil",
+          "OBV": "Nadeem Muhammad",
+          "Q1O": "Sabin Raj"
+        },
+        "partnerships": [
+          "F0I.25.18.7U5.48.19.74.37",
+          "7U5.3.3.7TP.5.5.9.8",
+          "7U5.2.4.7QO.5.8.8.12",
+          "7QO.12.9.LB5.18.16.31.25"
+        ]
+      },
       "fow": [
         36,
         83,

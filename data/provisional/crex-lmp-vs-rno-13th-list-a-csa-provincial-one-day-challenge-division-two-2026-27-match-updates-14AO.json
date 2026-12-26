@@ -6,6 +6,57 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "NA9.116.113.18.3.175.197.1.HWT/-/",
+          "73D.61.50.6.1.139.150.2.NAG.8IS/-/",
+          "74B.21.23.1.1.195.212.1.5GY/-/",
+          "9PN.70.56.5.3/-",
+          "CEO.19.9.1.2.210.234.2.O4Z.A3T/-/",
+          "9KV.77.46.6.5.294.386.2.HWT.QYK/-/",
+          "8NV.0.2.0.0.298.387.1.NAG/-/",
+          "CEP.6.2.0.1/-",
+          "1EW/-",
+          "75I/-",
+          "H1P/-",
+          "3JG/-"
+        ],
+        "bowl": [
+          "A3T.40.60.2.0",
+          "AZ7.80.60.0.0",
+          "HWT.96.60.0.2",
+          "5GY.66.60.0.1",
+          "AV9.7.6.0.0",
+          "NAG.76.42.0.2",
+          "O4Z.23.12.0.1"
+        ],
+        "extras": "2.3.17.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EW": "Marcello Piedt",
+          "3JG": "Leus du Plooy",
+          "5GY": "Smangaliso Nhlebela",
+          "73D": "Ernest Kemm",
+          "74B": "Liam Peters",
+          "75I": "Don Radebe",
+          "8IS": "Muhammed Mayet",
+          "8NV": "Shelton Ngobeni",
+          "9KV": "Ximus du Plooy",
+          "9PN": "Abdullah Bayoumy",
+          "A3T": "Tetelo Maphaka",
+          "AV9": "Garnett Tarr",
+          "AZ7": "Thabile Hlatuka",
+          "CEO": "Christoffel Klijnhans",
+          "CEP": "Atwell Mokgoloboto",
+          "H1P": "Lesego Kokohlabana",
+          "HWT": "Themba Maupa",
+          "NA9": "Tylor Trenoweth",
+          "NAG": "Bryn Brokensha",
+          "O4Z": "Ruben du Toit",
+          "QYK": "Bruce Nel"
+        },
+        "partnerships": []
+      },
       "fow": [
         139,
         175,
@@ -28,6 +79,53 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "AV9.85.79.6.5.136.169.5.CEP/-/",
+          "O4Z.103.80.12.2.196.231.1.CEP/-/",
+          "74C.4.8.0.0.147.177.2.CEP.CEO/-/",
+          "8IS.18.12.2.1.170.207.2.CEP.CEO/-/",
+          "8IR.22.28.2.0.228.251.1.75I/-/",
+          "NAG.2.6.0.0.203.234.2.75I.8NV/-/",
+          "AZ7.5.7.0.0.217.243.2.CEP.H1P/-/",
+          "QYK.34.30.3.1.269.294.1.1EW/-/",
+          "5GY.34.40.3.0/-",
+          "A3T.10.9.2.0.297.329.1.H1P/-/",
+          "HWT.1.2.0.0/-"
+        ],
+        "bowl": [
+          "75I.45.60.0.2",
+          "1EW.52.48.0.1",
+          "H1P.51.42.0.1",
+          "73D.49.30.0.0",
+          "9PN.70.60.0.0",
+          "CEP.61.60.0.5"
+        ],
+        "extras": "5.1.9.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EW": "Marcello Piedt",
+          "5GY": "Smangaliso Nhlebela",
+          "73D": "Ernest Kemm",
+          "74C": "Yassar Cook",
+          "75I": "Don Radebe",
+          "8IR": "Karabo Mogotsi",
+          "8IS": "Muhammed Mayet",
+          "8NV": "Shelton Ngobeni",
+          "9PN": "Abdullah Bayoumy",
+          "A3T": "Tetelo Maphaka",
+          "AV9": "Garnett Tarr",
+          "AZ7": "Thabile Hlatuka",
+          "CEO": "Christoffel Klijnhans",
+          "CEP": "Atwell Mokgoloboto",
+          "H1P": "Lesego Kokohlabana",
+          "HWT": "Themba Maupa",
+          "NAG": "Bryn Brokensha",
+          "O4Z": "Ruben du Toit",
+          "QYK": "Bruce Nel"
+        },
+        "partnerships": []
+      },
       "fow": [
         136,
         147,

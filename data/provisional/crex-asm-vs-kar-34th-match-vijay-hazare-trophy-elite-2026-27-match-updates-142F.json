@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PJJ.0.2.0.0.2.0.2.8E4.27I/-/",
+          "5KL.12.17.3.0.40.34.2.8E4.C33/-/",
+          "KTW.0.4.0.0.6.0.2.8E4.27I/-/",
+          "5V1.75.77.7.2.175.179.4.949/-/",
+          "9ZS.130.116.12.5.268.277.2.946.7K/-/",
+          "5LE.14.12.0.2.191.197.2.BJ.949/-/",
+          "QY7.8.21.1.0.230.217.2.949.C33/-/",
+          "7CX.44.33.3.3.300.327.2.8E4.949/-/",
+          "KC8.13.11.0.1.286.294.1.8E4/-/",
+          "5L1.16.7.3.0/-",
+          "5LA/-"
+        ],
+        "bowl": [
+          "8E4.64.60.1.5",
+          "946.63.54.0.1",
+          "C33.72.42.0.0",
+          "949.55.60.0.1",
+          "BJ.36.60.1.1",
+          "246.32.24.0.0"
+        ],
+        "extras": "0.5.10.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "246": "Nikin Jose",
+          "27I": "Krishnan Shrijith",
+          "5KL": "Rishav Das",
+          "5L1": "Amlanjyoti Paresh Das",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5V1": "Denish Das",
+          "7CX": "Akash Ashish Sengupta",
+          "7K": "Karun Nair",
+          "8E4": "Vidwath Kaverappa",
+          "946": "Abhilash Shetty",
+          "949": "Shreesha Achar",
+          "9ZS": "Sumit Ghadigaonkar",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "KC8": "Ayushman Malakar",
+          "KTW": "Rituraj Biswas",
+          "PJJ": "Nibir Deka",
+          "QY7": "Reshabh Dipok"
+        },
+        "partnerships": [
+          "PJJ.0.2.5V1.0.0.0.2",
+          "5V1.0.0.KTW.0.4.0.4",
+          "5V1.19.17.5KL.12.17.34.34",
+          "5V1.56.60.9ZS.81.75.144.135",
+          "9ZS.3.4.5LE.14.12.18.16",
+          "9ZS.11.18.QY7.8.21.20.39",
+          "9ZS.34.19.7CX.23.19.60.38",
+          "7CX.4.7.KC8.13.11.17.18",
+          "7CX.17.7.5L1.16.7.33.14"
+        ]
+      },
       "fow": [
         2,
         6,
@@ -34,6 +91,59 @@
     },
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "246.150.128.8.6.274.323.2.7CX.PJJ/-/",
+          "4C.124.107.17.3.201.225.2.QY7.5LE/-/",
+          "7K.41.40.2.1/-",
+          "C33.6.4.0.1/-",
+          "96H/-",
+          "96S/-",
+          "27I/-",
+          "8E4/-",
+          "946/-",
+          "BJ/-",
+          "949/-"
+        ],
+        "bowl": [
+          "5LA.66.36.0.0",
+          "KC8.54.51.1.0",
+          "7CX.32.42.0.1",
+          "5V1.21.18.0.0",
+          "QY7.60.60.0.1",
+          "KTW.63.48.0.0",
+          "5L1.32.24.0.0"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "246": "Nikin Jose",
+          "27I": "Krishnan Shrijith",
+          "4C": "Mayank Agarwal",
+          "5L1": "Amlanjyoti Paresh Das",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5V1": "Denish Das",
+          "7CX": "Akash Ashish Sengupta",
+          "7K": "Karun Nair",
+          "8E4": "Vidwath Kaverappa",
+          "946": "Abhilash Shetty",
+          "949": "Shreesha Achar",
+          "96H": "Smaran Ravichandran",
+          "96S": "Aneesh K V",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "KC8": "Ayushman Malakar",
+          "KTW": "Rituraj Biswas",
+          "PJJ": "Nibir Deka",
+          "QY7": "Reshabh Dipok"
+        },
+        "partnerships": [
+          "246.93.94.4C.124.107.225.201",
+          "246.57.34.7K.40.39.98.73",
+          "7K.1.1.C33.6.4.7.5"
+        ]
+      },
       "fow": [
         201,
         323
