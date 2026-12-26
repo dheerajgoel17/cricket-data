@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-vs-england-test-preview-2026-12-26"
 title: "South Africa vs England: Boxing Day Test at Centurion"
-excerpt: "England lead the series 1-0 and will look to seal a series win at Centurion, where South Africa have a dominant record."
+excerpt: "England lead 1-0 after a 218-run win in Johannesburg; South Africa seek a response on a green Centurion pitch."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,61 +10,57 @@ coverText: ["South Africa","England","Test"]
 coverAlt: "South Africa v England Test match preview"
 featured: false
 tags: ["match preview","South Africa","England","England tour of South Africa 2026-27"]
-keyPoints: ["England's Asa Tribe is out of the series after eye surgery; South Africa's Lungi Ngidi is also ruled out.","Dale Steyn expects South Africa to come back and win the series 2-1."]
+keyPoints: ["Asa Tribe and Lungi Ngidi are out for the series","Dale Steyn expects South Africa to win the series 2-1"]
 previewFixture: "2026-12-26-south-africa-v-england"
-previewInputs: "f8gqbe"
-previewUpdated: "2026-12-25T23:20Z"
+previewInputs: "1w4ggyu"
+previewUpdated: "2026-12-26T00:20Z"
 ---
 
 ## Match overview
 
-England take a 1-0 lead into the second Test against South Africa at SuperSport Park, Centurion, starting on Boxing Day.
+England take a 1-0 lead into the second Test at SuperSport Park, having beaten South Africa by 218 runs in Johannesburg. South Africa, the top-ranked Test side, need a result to keep the series alive before the final game in Cape Town.
 
-England are aiming to seal the series win.
+The hosts are dealing with the loss of Lhuan-dre Pretorius to a fractured thumb and Lungi Ngidi to a viral infection, while England must replace Asa Tribe, who has been ruled out after eye surgery.
+
+*From: Sky Sports, The Guardian, 巴士的報.*
 
 ## Venue, pitch and conditions
 
-South Africa captain Temba Bavuma has described the Centurion pitch as a 'green mamba', expecting seam movement and a tough batting challenge. He noted that the weather could bring rain or drizzle on day one, but once batsmen get in, the ground is quick-scoring.
+South Africa captain Temba Bavuma has described the Centurion surface as a "green mamba", telling reporters it has offered seamers movement since the 2017-18 India Test and that rain or drizzle on day one would not surprise him. The Guardian's preview notes two days of unseasonal chill before a return to warmth on Boxing Day.
 
-The Guardian reports that England have had to train indoors due to weather.
+The figures show 21 matches at the venue, an average first-innings score of 307 and a 50% win rate for teams batting first.
 
 *From: The Guardian, Sky Sports.*
 
 ## Form and head-to-head
 
-South Africa have won four of their last five Tests, with the only defeat coming against England in the first Test of this series. England have also won four of their last five, with the sole loss against New Zealand in June.
+South Africa have won four of their last five Tests, with the defeat to England at Johannesburg their only loss in that run. England have also won four of five, their sole defeat coming against New Zealand in June.
 
-In the last eight meetings between the sides in this format, England have won six and South Africa two.
+In the last eight meetings in this format, England hold a 6-2 advantage over South Africa.
+
+*From: Sky Sports.*
 
 ## Expected XIs
 
-Ollie Pope has been retained in the squad as batting cover.
+The Guardian's preview expects Jamie Smith to bat at No 3 for England, with Jordan Cox now the first-choice wicketkeeper, after Asa Tribe was ruled out of the series. Sky Sports reports that Ollie Pope has been retained in the squad as batting cover.
 
-South Africa's Lungi Ngidi will miss the rest of the series due to a viral infection, and Lhuan-dre Pretorius is out with a broken thumb. Bavuma has suggested that Tony de Zorzi or Corbin Bosch will likely come in for Pretorius. The Guardian notes that David Bedingham was not mentioned by Bavuma as a replacement option.
-
-*From: The Guardian, Sky Sports, 巴士的報.*
-
-## Toss view
-
-The Guardian reports that South Africa captain Temba Bavuma said the first Test was affected by losing the toss, and that the Centurion pitch is 'always green mambas'. No source explicitly states what the captain winning the toss may do.
-
-*From: The Guardian.*
-
-## What the previews predict
-
-Sky Sports reports that Dale Steyn expects South Africa to come back and win the series 2-1, citing their history of recovering from poor starts. Steyn also said that England's win does not make them favourites for the series.
-
-The Guardian notes that South Africa are looking to improve in all three disciplines and that England captain Joe Root wants his team to be 'fluid' and adapt to conditions.
+The Guardian notes that David Bedingham was not mentioned by the captain when he discussed the selection dilemma.
 
 *From: The Guardian, Sky Sports.*
 
+## What the previews predict
+
+Dale Steyn told Sky Sports he still expects South Africa to win the series 2-1, citing their habit of recovering from poor starts and their record at Centurion. He said England's win in Johannesburg does not make them favourites.
+
+*From: Sky Sports.*
+
 ## Key players
 
-Sky Sports highlights England's Joe Root, who scored 148 not out in the first Test and returned to No 1 in the ICC batting rankings, and Ollie Robinson, who took five wickets and rose to No 1 in the bowling rankings. Jofra Archer discussed his new role as first-change bowler, and Sonny Baker was praised by Dale Steyn for his four wickets.
+Jofra Archer told Sky Sports he is "open for the challenge" of bowling first change behind Gus Atkinson and Ollie Robinson.
 
-For South Africa, Sky Sports notes Marques Ackerman's century in the first Test and his Test average of 74.50, and The Guardian reports that Ryan Rickelton said the defeat 'woken us up' and that South Africa must 'front up'.
+Sky Sports also singles out Marques Ackerman, whose 87-ball hundred at the Wanderers was his third in as many games, and Sonny Baker, who took four wickets on debut and was praised by Steyn.
 
-*From: Sky Sports, The Guardian.*
+*From: Sky Sports.*
 
 ## Sources and credits
 
@@ -76,5 +72,4 @@ This preview is our own summary of what these outlets published; team form, head
 - [South Africa warn of 'green mamba' pitch for second England Test as home side suffer Lungi Ngidi blow](https://www.skysports.com/cricket/news/13627207/south-africa-warn-of-green-mamba-pitch-for-second-england-test-as-home-side-suffer-lungi-ngidi-blow) (Sky Sports)
 - [Ollie Robinson nearly quit cricket after being frozen out from England but admits becoming top-ranked bowler is 'surreal'](https://www.skysports.com/cricket/news/13627075/ollie-robinson-nearly-quit-cricket-after-being-frozen-out-from-england-but-admits-becoming-top-ranked-bowler-is-surreal) (Sky Sports)
 - [Ollie Pope retained in England Test squad for remainder of South Africa series](https://www.skysports.com/cricket/news/13626971/ollie-pope-retained-in-england-test-squad-for-remainder-of-south-africa-series) (Sky Sports)
-- [Ollie Robinson says England are a stronger team without Stokes in bowling lineup](https://www.theguardian.com/sport/2026/dec/23/ollie-robinson-england-stronger-team-without-ben-stokes-cricket) (The Guardian)
 - [Tribe to miss rest of England’s cricket tour of South Africa after eye surgery](https://www.bastillepost.com/global/article/6486540-tribe-to-miss-rest-of-englands-cricket-tour-of-south-africa-after-eye-surgery) (巴士的報)
