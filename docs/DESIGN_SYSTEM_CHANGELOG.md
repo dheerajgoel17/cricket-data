@@ -9,6 +9,10 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - `MatchWeather` (new) replaces the single temperature line. `ScorecardAccordion` and the two expanders under the scoreboard are removed: **Scorecard** and **Odds graph** are section tabs.
 - `FormGames` rows open the match page, or their details in place.
 
+## 2026-12-26 — app: full type size on 360 dp Android
+
+- `lib/fit.ts`: type now shrinks only below 360 dp (was 390), so a common Android phone no longer draws 8% small in half points; scaled sizes are whole points. `Badge` and tip-card initials use the semibold family instead of a forced weight. No new variant.
+
 ## 2026-12-25 — web: the graph loader on desktop Home
 
 - `BrandLoader` (web twin of the app's) shows on desktop while Home is prepared: in place of the pre-rendered phone layout, which drew without the sidebar and then jumped, and in place of the props rows skeleton. Phones are unchanged.
