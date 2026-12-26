@@ -1,7 +1,7 @@
 ---
 slug: "perth-scorchers-vs-melbourne-stars-t20-preview-2026-12-26"
-title: "Perth Scorchers vs Melbourne Stars: BBL 2026-27 Match 13"
-excerpt: "Perth Scorchers, unbeaten this season, host Melbourne Stars at Optus Stadium, with Finn Allen set to face his former club."
+title: "Perth Scorchers vs Melbourne Stars: BBL 2026-27 Match 13 preview"
+excerpt: "Perth Scorchers meet Melbourne Stars at Optus Stadium on Boxing Day, with the Scorchers unbeaten and the Stars hoping Finn Allen fires against his former side."
 category: "Match preview"
 date: "2026-12-26"
 author: "The Fancy Desk"
@@ -10,33 +10,51 @@ coverText: ["Perth Scorchers","Melbourne Stars","T20"]
 coverAlt: "Perth Scorchers v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Perth Scorchers","Melbourne Stars","Big Bash League 2026-27"]
-keyPoints: ["Scorchers have won their last 5 matches and all 8 recent meetings with the Stars","Finn Allen is expected to debut for Melbourne Stars against his former side","Perth Stadium is expected to offer pace and bounce for the seamers","CricTracker's preview suggests the toss winner should bowl first"]
+keyPoints: ["Perth Scorchers have won their last 5 matches and are unbeaten this season","Melbourne Stars have won 2 and lost 3 of their last 5","Scorchers have won all 8 of the last 8 meetings between the sides","Finn Allen is expected to debut for the Stars against his former club"]
 previewFixture: "2026-12-26-perth-scorchers-v-melbourne-stars"
-previewInputs: "1ens6r"
-previewUpdated: "2026-12-26T05:20Z"
+previewInputs: "zcg9n2"
+previewUpdated: "2026-12-26T08:20Z"
 ---
 
 ## Match overview
 
-The Scorchers have started the season unbeaten, while the Stars have one win and one loss from their two games.
+CricTracker notes the Scorchers have started the season unbeaten, while the Stars have one win and one loss from their two games.
 
-Melbourne have added New Zealand batter Finn Allen, who is expected to debut against his former club.
+Cricket.com.au lists the first ball at 6:15pm local.
 
 *From: CricTracker, Tapmad, cricket.com.au.*
+
+## Venue, pitch and conditions
+
+Tapmad's preview expects pace and bounce at Perth Stadium, giving fast bowlers an early advantage, and says batters may need to negotiate early movement before accelerating.
+
+*From: CricTracker, Tapmad.*
 
 ## Form and head-to-head
 
-Perth Scorchers have won their last 5 matches, including a win over Melbourne Stars on 17 January 2026. Melbourne Stars have won 2 and lost 3 of their last 5.
+Perth Scorchers have won their last 5 matches, including a win over Melbourne Stars on 17 January 2026 and a win over Hobart Hurricanes on 20 December 2026.
 
-In the last 8 meetings in this format, Perth Scorchers have won 8 and Melbourne Stars 0.
+Melbourne Stars have won 2 and lost 3 of their last 5, with a loss to Perth Scorchers on 17 January 2026 and a loss to Brisbane Heat on 21 December 2026.
 
-*From: CricTracker, Tapmad, cricket.com.au.*
+In the last 8 meetings between the sides, Perth Scorchers have won 8 and Melbourne Stars 0.
 
-## Expected XIs
+## Our lines to watch
 
-The Stars' squad includes Finn Allen and Austin Anlezark in place of Todd Murphy and Paul Walter.
+**Player lines**
 
-*From: CricTracker, Tapmad, cricket.com.au.*
+- **C Connolly, player performance: under 47.5** at 1.85 (LeoVegas). Landed in 8 of the last 10; model edge +20%.
+- **FH Allen, runs: over 26.5** at 1.85 (1xBet). Landed in 8 of the last 10; model edge +20%.
+- **GJ Maxwell, fours: under 1.5** at 2.10 (1xBet). Landed in 7 of the last 10; model edge +20%.
+
+**Match and team lines**
+
+- **Melbourne Stars: sixes: under 6.5** at 1.85 (FairWin247 Premium). Landed in 15 of the last 20; model edge +24%.
+- **Match: 1st innings: under 169.5** at 1.85 (Dafabet). Landed in 27 of the last 39; model edge +21%.
+- **Perth Scorchers: sixes: under 7.5** at 1.90 (FairWin247 Premium). Landed in 14 of the last 20; model edge +20%.
+
+[See every line for this match](/fixture/2026-12-26-perth-scorchers-v-melbourne-stars)
+
+*Prices as of 08:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
