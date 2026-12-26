@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-27"
 title: "India vs Sri Lanka 3rd T20I preview: Pune"
-excerpt: "India, 2-0 up, eye a series sweep against Sri Lanka in Pune, with Shreyas Iyer's form and bench strength in focus."
+excerpt: "India, 2-0 up, eye a series sweep against Sri Lanka in Pune, with Shreyas Iyer's form and possible changes in focus."
 category: "Match preview"
 date: "2026-12-27"
 author: "The Fancy Desk"
@@ -10,37 +10,35 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["India lead the T20I series 2-0 after wins in Rajkot and Cuttack.","Shreyas Iyer's recent scores are 2 and 0 in the series.","India may test bench strength, with Mohammed Siraj and Prabhsimran Singh in contention."]
+keyPoints: ["India lead the series 2-0 after wins in Rajkot and Cuttack.","Shreyas Iyer's recent scores of 2 and 0 have raised concerns.","Ajit Agarkar suggests giving Mohammed Siraj, Gurnoor Brar and Shahbaz Ahmed a chance.","Ishan Kishan suffered back spasms in the second T20I."]
 previewFixture: "2026-12-27-india-v-sri-lanka"
-previewInputs: "8m0t60"
-previewUpdated: "2026-12-26T13:20Z"
+previewInputs: "xbwigv"
+previewUpdated: "2026-12-26T14:20Z"
 ---
 
 ## Match overview
 
-India won the first T20I in Rajkot by five wickets and the second in Cuttack by 30 runs.
-
-The match is India's last international of the year, and a win would complete a series whitewash. For Sri Lanka, the game offers a chance to end a difficult tour on a positive note.
+India will aim for a clean sweep, while Sri Lanka seek a consolation win.
 
 ## Form and head-to-head
 
-India have won 3 of their last 5 T20Is, including the first two matches of this series. Sri Lanka have won 1 of their last 5 T20Is and have lost both matches so far in this series.
+India have won 3 of their last 5 T20Is, including the two recent victories over Sri Lanka. Sri Lanka have won 1 of their last 5, losing both matches against India in this series.
 
-In the last 8 T20I meetings between the teams, India have won 6, Sri Lanka 0, with 2 matches not decided.
+In the last 8 meetings in this format, India have won 6, Sri Lanka 0, with 2 other results.
 
 ## Expected XIs
 
-Khel Now suggests Shahbaz Ahmed could replace Naman Dhir, Prabhsimran Singh could replace Ishan Kishan, and Mohammed Siraj could replace Arshdeep Singh.
+Hindustan Times reports that former BCCI chief selector Ajit Agarkar advised India to test bench strength in Pune, suggesting Mohammed Siraj, Gurnoor Brar and Shahbaz Ahmed could be given opportunities. Khel Now suggests Shahbaz Ahmed could replace Naman Dhir, Prabhsimran Singh could debut in place of Ishan Kishan, and Mohammed Siraj could replace Arshdeep Singh.
 
-*From: Hindustan Times, Khel Now.*
+Rediff.com notes that Ishan Kishan suffered back spasms in the second T20I and did not keep wickets, with Prabhsimran Singh stepping in. Rediff.com adds that India will hope Kishan is fit and available.
+
+*From: Hindustan Times, Rediff.com, Khel Now.*
 
 ## Key players
 
-Rediff.com also notes that Arshdeep Singh exploited the conditions in Cuttack, taking two for 26.
+ICC reports that Varun Chakravarthy returned an economical spell of 1/20 in the first T20I and is eyeing a place in India's 2027 ODI World Cup plans.
 
-ICC reports that Varun Chakravarthy returned an economical spell of 1/20 in the first T20I and is aiming for a place in India's 2027 ODI World Cup squad.
-
-*From: Rediff.com, ICC.*
+*From: ICC, Hindustan Times, Rediff.com.*
 
 ## Our lines to watch
 
@@ -52,12 +50,12 @@ ICC reports that Varun Chakravarthy returned an economical spell of 1/20 in the 
 **Match and team lines**
 
 - **Sri Lanka: if bats first, 15 overs: under 126.5** at 2.00 (Reddybook Fancy). Landed in 14 of the last 18; model edge +36%.
-- **Sri Lanka: if bats first, 12 overs: under 98.5** at 1.95 (bc.game). Landed in 14 of the last 18; model edge +30%.
-- **Match: total runs: under 365.5** at 2.08 (bc.game). Landed in 25 of the last 37; model edge +30%.
+- **Sri Lanka: if bats first, 10 overs: under 83.5** at 2.00 (FairWin247 Fancy). Landed in 13 of the last 18; model edge +29%.
+- **Sri Lanka: sixes: under 7.5** at 1.80 (FairWin247 Premium). Landed in 16 of the last 20; model edge +27%.
 
 [See every line for this match](/fixture/2026-12-27-india-v-sri-lanka)
 
-*Prices as of 13:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 14:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
