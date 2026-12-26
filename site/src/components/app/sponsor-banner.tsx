@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { AdSlot } from "@/components/app/ad-slot";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
@@ -172,9 +173,15 @@ const PHONE = "(max-width: 1023px)", NO_RAIL = "(max-width: 1399px)", RAIL = "(m
 /** Whether the ads inside phone lists and pages show here: a phone or tablet. */
 export const useFeedAds = () => { const sponsor = useSponsor(), phone = useWidth(PHONE); return sponsor && phone && !isDesignHost(); };
 
+/** An in-content TipRun place is shared with AdSense: each mount is a coin toss, and TipRun stays wherever Google fills nothing. Only for places in the page flow (never the strip, the side columns or the match rail). */
+function Shared({ children }: { children: ReactNode }) {
+  const [network] = useState(() => Math.random() < 0.5);
+  return network ? <AdSlot slotId="tiprun_places" fallback={children} /> : <>{children}</>;
+}
+
 /** Phones and tablets: an ad between the parts of a page or the rows of a list (`feedSpots` says after which). `chart` is the tall one with the example trading screen. Nothing, and no gap, on a desktop. */
 export function SponsorFeed({ slot, chart, className }: { slot: string; chart?: boolean; className?: string }) {
-  return useFeedAds() ? <div className={className}><SponsorMatchCard slot={slot} chart={chart} /></div> : null;
+  return useFeedAds() ? <div className={className}><Shared><SponsorMatchCard slot={slot} chart={chart} /></Shared></div> : null;
 }
 
 /** The ad at the foot of the phone pages that have none inside their content (`footPath`). */
@@ -185,7 +192,7 @@ export function SponsorFoot() {
 
 /** In the blog, at every width: a card between the parts of a page. */
 export function SponsorStory({ slot, look = "dark" }: { slot: string; look?: "orange" | "dark" }) {
-  return useSponsor() ? <div className="mx-auto w-full max-w-xl"><SponsorMatchCard slot={slot} look={look} /></div> : null;
+  return useSponsor() ? <div className="mx-auto w-full max-w-xl"><Shared><SponsorMatchCard slot={slot} look={look} /></Shared></div> : null;
 }
 
 const STORY_SIDE = "(min-width: 1280px)";
@@ -215,7 +222,7 @@ export function SponsorRail() {
 /** The static banner on a page, from `lg` to 1400 px (phones have the strip, wider screens the side column). */
 export function SponsorBanner({ slot }: { slot: string }) {
   const phone = useWidth(PHONE), rail = useWidth(RAIL);
-  return useSponsor() && !phone && !rail ? <SponsorCard slot={slot} className="max-lg:hidden min-[1400px]:hidden" /> : null;
+  return useSponsor() && !phone && !rail ? <Shared><SponsorCard slot={slot} className="max-lg:hidden min-[1400px]:hidden" /></Shared> : null;
 }
 
 const CLOSED = "sponsor-strip-closed";

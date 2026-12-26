@@ -1802,3 +1802,9 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Components:** `site/src/components/app/fancy-lines.tsx` (`FancyLines`, `FancyLineMeta`), `mobile/src/ui/fancy-row.tsx`, `mobile/src/ui/match-fancy.tsx`.
 - **Changed:** a row with no side reads No edge / Limited data / Not rated / Other line; a plain line and its "If bats first" twin show one side; pre-match rows with no side fold behind "N more lines"; cards preview picks only. No new variant or token.
 - **Callers:** Match Fancy tab, `/fancy` cards, Home rows (skip the other line), share message and poster.
+
+### 2026-12-26 — TipRun places shared with AdSense
+
+- **Components:** `AdSlot` (new `fallback` prop), `sponsor-banner.tsx` (`SponsorFeed`, `SponsorStory`, `SponsorBanner`).
+- **Changed:** each in-content TipRun place may show a Google unit; TipRun stays when none fills. No new placeholder or token.
+- **Callers:** unchanged.

@@ -1,6 +1,6 @@
 /** Catalogue of banner slots: sizes and which paths mount them.
  * Keep in sync with `ad_slots` rows in Supabase when remounting.
- * Empty until placements are remapped — no path mounts ads. */
+ * A path not listed here mounts no ads and loads no ad script. */
 
 export type AdSlotId = string;
 
@@ -12,8 +12,15 @@ export type AdSlotDef = {
   paths: RegExp[];
 };
 
-/** No live mounts until a remapped catalogue is added. */
-export const AD_SLOTS: AdSlotDef[] = [];
+/** The in-content TipRun places, shared with AdSense (`Shared` in sponsor-banner); never admin, sign-in or design-system pages. */
+export const AD_SLOTS: AdSlotDef[] = [
+  {
+    id: "tiprun_places",
+    label: "TipRun places (in content)",
+    sizeNote: "Full-bleed strip, about 1.75 × row height, square corners (GIF/PNG/WebP).",
+    paths: [/^\/(?!(?:admin|auth|design-system)(?:\/|$))/],
+  },
+];
 
 export const adSlotById = (id: string) => AD_SLOTS.find((s) => s.id === id);
 
