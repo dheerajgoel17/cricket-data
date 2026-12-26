@@ -267,13 +267,21 @@ def _merge(kind: str, old: list[dict], new: list[dict], refresh: bool) -> list[d
 
 def scoped_lines(lines: list[dict]) -> list[dict]:
     """A file's lines without the first-innings copies of a book's whole-match line: before "Match Runs" kept its scope it was also filed as innings 1, and the archive only grows,
-    so the copy is skipped on read. A copy is one with the same player, stat and number as a ``whole`` line, priced by no book that line lacks. Mirrored in ``lines.js``."""
-    whole: dict[tuple, set] = {}
+    so the copy is skipped on read. A copy is a first-innings line at 80% or more of the lowest whole-match number that each of its books has for the same player and stat
+    (a real innings line sits far below the match's; the whole-match number may have moved since the copy was filed). Mirrored in ``lines.js``."""
+    low: dict[tuple, float] = {}
     for x in lines:
         if x.get("whole"):
-            whole.setdefault((x.get("pid"), x.get("stat"), x.get("line")), set()).update(b.get("source") for b in x.get("books") or [])
-    return [x for x in lines if not (x.get("inn") == 1 and (books := whole.get((x.get("pid"), x.get("stat"), x.get("line"))))
-                                     and {b.get("source") for b in x.get("books") or []} <= books)]
+            for b in x.get("books") or []:
+                key = (x.get("pid"), x.get("stat"), b.get("source"))
+                low[key] = min(low.get(key, x["line"]), x["line"])
+
+    def copy(x: dict) -> bool:
+        books = x.get("books") or []
+        keys = [(x.get("pid"), x.get("stat"), b.get("source")) for b in books]
+        return x.get("inn") == 1 and bool(books) and all(k in low and x["line"] >= 0.8 * low[k] for k in keys)
+
+    return [x for x in lines if not copy(x)]
 
 
 def _read(path: Path) -> dict | None:

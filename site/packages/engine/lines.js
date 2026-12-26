@@ -417,9 +417,10 @@ export function fancyHeadline(lines) {
 
 /** An archive file's lines without the first-innings copies of a book's whole-match line (`scoped_lines` in src/value_bets/archive.py, same rule). */
 export function scopedLines(lines = []) {
-  const key = (x) => `${x.pid}|${x.stat}|${x.line}`, whole = new Map();
-  for (const x of lines.filter((l) => l.whole)) whole.set(key(x), new Set([...(whole.get(key(x)) || []), ...(x.books || []).map((b) => b.source)]));
-  return lines.filter((x) => !(x.inn === 1 && whole.has(key(x)) && (x.books || []).every((b) => whole.get(key(x)).has(b.source))));
+  const key = (x, b) => `${x.pid}|${x.stat}|${b.source}`, low = new Map();
+  for (const x of lines.filter((l) => l.whole)) for (const b of x.books || []) low.set(key(x, b), Math.min(low.get(key(x, b)) ?? x.line, x.line));
+  const copy = (x) => x.inn === 1 && x.books?.length > 0 && x.books.every((b) => low.has(key(x, b)) && x.line >= 0.8 * low.get(key(x, b)));
+  return lines.filter((x) => !copy(x));
 }
 
 /** A fixture id as the schedule makes it (start date + team slugs): the only thing the archive is asked for, so a link cannot name another path. */
