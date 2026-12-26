@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-26",
   "date": "2026-11-01",
   "event": "Hong Kong Sixes",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "44",
       "runs_conceded": "27",
       "sixes": "4",
+      "source_player_id": "1ZX",
       "stumpings": "0",
       "team": "Australia Sixes",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "5",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "5GH",
       "stumpings": "0",
       "team": "Australia Sixes",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "3M9",
       "stumpings": "0",
       "team": "Australia Sixes",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "29",
       "runs_conceded": "4",
       "sixes": "2",
+      "source_player_id": "1YS",
       "stumpings": "0",
       "team": "Australia Sixes",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "6",
       "runs_conceded": "30",
       "sixes": "1",
+      "source_player_id": "1SA",
       "stumpings": "0",
       "team": "Australia Sixes",
       "wickets": "1"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "84A",
       "stumpings": "0",
       "team": "Australia Sixes",
       "wickets": "1"
@@ -149,6 +156,7 @@
       "runs": "13",
       "runs_conceded": "27",
       "sixes": "1",
+      "source_player_id": "N1",
       "stumpings": "0",
       "team": "Afghanistan Sixes",
       "wickets": "1"
@@ -168,6 +176,7 @@
       "runs": "17",
       "runs_conceded": "25",
       "sixes": "2",
+      "source_player_id": "ME",
       "stumpings": "0",
       "team": "Afghanistan Sixes",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "26",
       "runs_conceded": "17",
       "sixes": "4",
+      "source_player_id": "4FO",
       "stumpings": "0",
       "team": "Afghanistan Sixes",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "7SO",
       "stumpings": "0",
       "team": "Afghanistan Sixes",
       "wickets": "1"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "4EU",
       "stumpings": "0",
       "team": "Afghanistan Sixes",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "53",
       "runs_conceded": "0",
       "sixes": "7",
+      "source_player_id": "178",
       "stumpings": "0",
       "team": "Afghanistan Sixes",
       "wickets": "0"

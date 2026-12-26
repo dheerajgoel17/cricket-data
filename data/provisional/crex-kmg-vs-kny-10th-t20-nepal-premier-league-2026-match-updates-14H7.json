@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-26",
   "date": "2026-11-02",
   "event": "Nepal Premier League",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "9M2",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7KV",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "17",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "KM",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "1"
@@ -92,6 +96,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "D0Z",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "30",
       "runs_conceded": "17",
       "sixes": "2",
+      "source_player_id": "YV",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "40",
       "runs_conceded": "32",
       "sixes": "2",
+      "source_player_id": "1CV",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "2"
@@ -149,6 +156,7 @@
       "runs": "20",
       "runs_conceded": "23",
       "sixes": "2",
+      "source_player_id": "7SA",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "1",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "Z3",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "2"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "6ZA",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "FV5",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "FUD",
       "stumpings": "0",
       "team": "Karnali Yaks",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "69O",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -263,6 +276,7 @@
       "runs": "44",
       "runs_conceded": "35",
       "sixes": "3",
+      "source_player_id": "YT",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "2"
@@ -282,6 +296,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "7KP",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -321,6 +336,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "6ZF",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "1"
@@ -380,6 +396,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4UH",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -419,6 +436,7 @@
       "runs": "50",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "6Z2",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
@@ -438,6 +456,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4O3",
       "stumpings": "0",
       "team": "Kathmandu Gurkhas",
       "wickets": "0"
