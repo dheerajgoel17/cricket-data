@@ -110,14 +110,15 @@ export function BatterSpot({ r, className }: { r: any; className?: string }) {
   const fmtIx = FORMATS.indexOf(r.fmt);
   const sourceId = identity?.sourceOf(r.pid) || "";
   const bat = useMemo(() => {
+    if (r.stat !== "runs") return null; // his history is kept in runs: it says nothing about a sixes, boundaries, balls faced or wickets line
     const sameSide = (liveBoard(match)?.batters || []).filter((p: any) => !p.team || teamKey(p.team) === teamKey(r.team));
     const b = uniquePlayerName(sameSide, r.name, sourceId);
     return b && b.balls >= PLAYER_RANGE[0] && b.balls <= PLAYER_RANGE[1] ? b : null;
-  }, [match, r.name, r.team, sourceId]);
+  }, [match, r.name, r.team, sourceId, r.stat]);
   const idx = useMemo(() => (store.P?.id ?? []).indexOf(r.pid), [store, r.pid]);
   const rows = useQuery({ queryKey: ["progression", idx], enabled: bat != null && idx >= 0, staleTime: Infinity, queryFn: () => store.playerProgression(idx) });
   const rep = useMemo(() => (bat && rows.data && store.M ? playerConditional(store, rows.data, { fmt: fmtIx, state: { balls: bat.balls, runs: bat.runs }, line: r.line }) : null), [bat, rows.data, store, fmtIx, r.line]);
-  const band = bat && r.stat === "runs" ? batterHistoryKey({ fmt: r.fmt, gender: r.gender, balls: bat.balls, runs: bat.runs, line: r.line }) : null;
+  const band = bat ? batterHistoryKey({ fmt: r.fmt, gender: r.gender, balls: bat.balls, runs: bat.runs, line: r.line }) : null;
   const archived = useQuery({ queryKey: ["inplay-history"], enabled: band != null, staleTime: Infinity, queryFn: () => loadJson("/data/inplay-history.json") });
   const summaries = archived.data as Record<string, { over: number; under: number; push: number }> | null | undefined;
   const counts = band ? summaries?.[band] : null;

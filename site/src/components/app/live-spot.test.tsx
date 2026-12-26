@@ -61,15 +61,24 @@ describe("BatterSpot", () => {
 
   it("counts the batter's own past innings in the same spot: 30 off 20, 3 innings in the band, 2 over 49.5 and 1 under", async () => {
     match = live({ players: [{ name: "Opener", team: "Alpha", runs: 30, balls: 20, out: false, strike: true }] });
-    render(wrap(<BatterSpot r={{ pid: "pid1", name: "Opener", team: "Alpha", opp: "Beta", fmt: "T20", start: "2026-11-09T10:00:00Z", line: 49.5 }} />));
+    render(wrap(<BatterSpot r={{ pid: "pid1", name: "Opener", team: "Alpha", opp: "Beta", fmt: "T20", start: "2026-11-09T10:00:00Z", stat: "runs", line: 49.5 }} />));
     expect(await screen.findByText("2 over · 1 under")).toBeInTheDocument();
     expect(screen.getByText(/Batter’s own history:/)).toHaveAttribute("title", "30 off 20, 3 of his innings · median finish 55"); // 41, 55, 62
     expect(screen.getByText(/small sample/)).toBeInTheDocument(); // 3 < 6
   });
 
+  it("shows nothing under a line that is not runs: the runs history says nothing about sixes, boundaries or balls faced", () => {
+    match = live({ players: [{ name: "Opener", team: "Alpha", runs: 30, balls: 20, out: false, strike: true }] });
+    for (const stat of ["sixes", "boundaries", "balls"]) {
+      const { container, unmount } = render(wrap(<BatterSpot r={{ pid: "pid1", name: "Opener", team: "Alpha", opp: "Beta", fmt: "T20", stat, line: 0.5 }} />));
+      expect(container).toBeEmptyDOMElement();
+      unmount();
+    }
+  });
+
   it("shows nothing before he has faced ten balls", () => {
     match = live({ players: [{ name: "Opener", team: "Alpha", runs: 8, balls: 6, out: false, strike: true }] });
-    const { container } = render(wrap(<BatterSpot r={{ pid: "pid1", name: "Opener", team: "Alpha", opp: "Beta", fmt: "T20", line: 49.5 }} />));
+    const { container } = render(wrap(<BatterSpot r={{ pid: "pid1", name: "Opener", team: "Alpha", opp: "Beta", fmt: "T20", stat: "runs", line: 49.5 }} />));
     expect(container).toBeEmptyDOMElement();
   });
 });
@@ -165,6 +174,6 @@ it("does not show batter estimates for a surname/initial shared by two current b
     { name: "Alex Smith", team: "Alpha", runs: 30, balls: 20, out: false, strike: true },
     { name: "Adam Smith", team: "Alpha", runs: 24, balls: 18, out: false },
   ] });
-  const { container } = render(wrap(<BatterSpot r={{ pid: "pid1", name: "A Smith", team: "Alpha", opp: "Beta", fmt: "T20", line: 49.5 }} />));
+  const { container } = render(wrap(<BatterSpot r={{ pid: "pid1", name: "A Smith", team: "Alpha", opp: "Beta", fmt: "T20", stat: "runs", line: 49.5 }} />));
   expect(container).toBeEmptyDOMElement();
 });

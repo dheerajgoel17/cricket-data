@@ -49,11 +49,12 @@ export function BatterSpot({ r }: { r: any }) {
   const live = useQuery(liveQuery).data;
   const fmtIx = FORMATS.indexOf(r.fmt);
   const match = useMemo(() => liveForFixture(live, { a: r.team, b: r.opp, start: r.start, fmt: r.fmt }), [live, r.team, r.opp, r.start, r.fmt]);
-  const bat = useMemo(() => (liveBoard(match)?.batters as any[] | undefined)?.find((b) => namesMatch(b.name, r.name) && b.balls >= PLAYER_RANGE[0] && b.balls <= PLAYER_RANGE[1]) ?? null, [match, r.name]);
+  // his history is kept in runs: it says nothing about a sixes, boundaries, balls faced or wickets line
+  const bat = useMemo(() => (r.stat !== "runs" ? null : (liveBoard(match)?.batters as any[] | undefined)?.find((b) => namesMatch(b.name, r.name) && b.balls >= PLAYER_RANGE[0] && b.balls <= PLAYER_RANGE[1]) ?? null), [match, r.name, r.stat]);
   const idx = useMemo(() => (store?.P?.id ?? []).indexOf(r.pid), [store, r.pid]);
   const rows = useQuery({ queryKey: ["progression", idx], enabled: !!store && matchesReady && bat != null && idx >= 0, staleTime: Infinity, queryFn: () => store.playerProgression(idx) });
   const rep = useMemo(() => (bat && rows.data && store?.M && matchesReady ? playerConditional(store, rows.data, { fmt: fmtIx, state: { balls: bat.balls, runs: bat.runs }, line: r.line }) : null), [bat, rows.data, store, matchesReady, fmtIx, r.line]);
-  const band = bat && r.stat === "runs" ? batterHistoryKey({ fmt: r.fmt, gender: r.gender, balls: bat.balls, runs: bat.runs, line: r.line }) : null;
+  const band = bat ? batterHistoryKey({ fmt: r.fmt, gender: r.gender, balls: bat.balls, runs: bat.runs, line: r.line }) : null;
   const archived = useQuery({ queryKey: ["inplay-history"], enabled: band != null, staleTime: Infinity, queryFn: async () => { try { return await getJson("/data/inplay-history.json"); } catch { return null; } } });
   const counts = band ? (archived.data as Record<string, { over: number; under: number; push: number }> | null | undefined)?.[band] : null;
   if (!bat || (!rep?.n && !counts)) return null;
