@@ -6,12 +6,100 @@
   "innings": [
     {
       "balls": 222,
+      "card": {
+        "bat": [
+          "5G3.40.40.6.0.64.64.2.HWT.AV9/-/",
+          "1F9.101.90.11.0.170.189.2.HWT.8IR/-/",
+          "755.56.45.5.2.176.200.2.NAG.9PQ/-/",
+          "15C.63.28.6.2.219.283.2.8IS/-/",
+          "HVD.11.8.1.0.192.229.2.NAG.AZ7/-/",
+          "748.11.10.0.0/-",
+          "LX5.3.2.0.0/-",
+          "QJD/-",
+          "5XZ/-",
+          "8IM/-",
+          "737/-"
+        ],
+        "bowl": [
+          "A3T.38.54.0.0",
+          "AZ7.56.42.1.0",
+          "HWT.70.42.0.2",
+          "Q7K.37.30.0.0",
+          "NAG.77.48.0.2",
+          "8IS.9.6.0.1"
+        ],
+        "extras": "0.0.1.1.0",
+        "names": {
+          "15C": "Jack Lees",
+          "1F9": "Kagiso Rapulana",
+          "2": "Ganapathi Vignesh",
+          "5G3": "Malcolm Nofal",
+          "5XZ": "Ziyaad Abrahams",
+          "737": "Yves Kamanzi",
+          "748": "Cameron Dean Shekleton",
+          "755": "Ludwig Kaestner",
+          "8IM": "Liyema Waqu",
+          "8IR": "Karabo Mogotsi",
+          "8IS": "Muhammed Mayet",
+          "9PQ": "Thebe Gazedi",
+          "A3T": "Tetelo Maphaka",
+          "AV9": "Garnett Tarr",
+          "AZ7": "Thabile Hlatuka",
+          "HVD": "Chad Laycock",
+          "HWT": "Themba Maupa",
+          "LX5": "Daelen Fynn",
+          "NAG": "Bryn Brokensha",
+          "Q7K": "Suhail Patel",
+          "QJD": "Rowan Rajah"
+        },
+        "partnerships": []
+      },
       "runs": 287,
       "team": "Tuskers",
       "wickets": 5
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "AV9.11.22.1.0/-",
+          "O4Z.10.13.1.0.23.21.2.5XZ.748/-/",
+          "74C.2.1.0.0/-",
+          "8IR/-",
+          "8IS/-",
+          "NAG/-",
+          "9PQ/-",
+          "AZ7/-",
+          "A3T/-",
+          "HWT/-",
+          "Q7K/-"
+        ],
+        "bowl": [
+          "5G3.9.18.0.0",
+          "QJD.12.6.0.0",
+          "5XZ.7.12.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5G3": "Malcolm Nofal",
+          "5XZ": "Ziyaad Abrahams",
+          "748": "Cameron Dean Shekleton",
+          "74C": "Yassar Cook",
+          "8IR": "Karabo Mogotsi",
+          "8IS": "Muhammed Mayet",
+          "9PQ": "Thebe Gazedi",
+          "A3T": "Tetelo Maphaka",
+          "AV9": "Garnett Tarr",
+          "AZ7": "Thabile Hlatuka",
+          "HWT": "Themba Maupa",
+          "NAG": "Bryn Brokensha",
+          "O4Z": "Ruben du Toit",
+          "Q7K": "Suhail Patel",
+          "QJD": "Rowan Rajah"
+        },
+        "partnerships": []
+      },
       "runs": 28,
       "team": "Mpumalanga Rhinos",
       "wickets": 1

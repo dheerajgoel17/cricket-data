@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "32L.30.52.1.0.98.85.2.9QH.77V/19.00-70.37/",
+          "9Q7.66.57.14.0.128.118.2.35X.3EX/11.50-74.19/",
+          "37Q.31.35.5.0.164.150.1.3EX/137.00-116.10/",
+          "3MB.87.79.11.0.299.329.1.35X/-/",
+          "3LB.101.76.15.2/56.50-100.00",
+          "4WR.0.1.0.0/-",
+          "374/55.00-68.75",
+          "B3T/15.50-49.21",
+          "SM/20.00-90.91",
+          "788/2.00-40.00",
+          "B3R/-"
+        ],
+        "bowl": [
+          "35X.55.54.0.2",
+          "B1Z.55.48.0.0",
+          "FGA.32.24.1.0",
+          "77V.72.60.0.0",
+          "3EX.42.60.0.1",
+          "9QH.66.54.0.1"
+        ],
+        "extras": "1.7.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "32L": "Bridget Patterson",
+          "35X": "Taneale Peschel",
+          "374": "Jemma Barsby",
+          "37Q": "Courtney Webb",
+          "3EX": "Lilly Mills",
+          "3LB": "Madeline Penna",
+          "3MB": "Hollie Armitage",
+          "4WR": "Kate Peterson",
+          "77V": "Amy Louise Edgar",
+          "788": "Ella Wilson",
+          "9Q7": "Emma de Broughe",
+          "9QH": "Zoe Britcliffe",
+          "B1Z": "Chloe Ainsworth",
+          "B3R": "Maggie Clark",
+          "B3T": "Eleanor Larosa",
+          "FGA": "Ruby Strange",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "32L.30.52.9Q7.49.46.85.98",
+          "9Q7.17.11.37Q.15.19.33.30",
+          "37Q.16.16.3MB.15.20.32.36",
+          "3MB.72.59.3LB.101.76.179.135",
+          "3LB.0.0.4WR.0.1.1.1"
+        ]
+      },
       "runs": 330,
       "team": "SA Scorpions Women",
       "wickets": 4
     },
     {
       "balls": 201,
+      "card": {
+        "bat": [
+          "32O.37.47.5.1.99.106.2.3LB.4WR/49.00-86.73/",
+          "BM1.4.3.1.0.12.10.2.B3T.SM/-/",
+          "36C.58.47.11.1.92.101.2.B3R.374/56.50-67.26/",
+          "367.20.22.1.0.140.146.2.B3T.37Q/24.00-84.21/",
+          "3C7.22.25.2.0.145.151.5.3LB/8.00-50.00/",
+          "B1Z.6.7.0.0.161.163.4.3LB/-/",
+          "3EX.12.18.2.0.168.168.1.SM/13.00-61.90/",
+          "35X.2.14.0.0.186.172.2.3LB.374/-/",
+          "FGA.2.6.0.0.188.172.2.SM.B3T/-/",
+          "77V.2.6.0.0/1.00-16.67",
+          "9QH.3.7.0.0.201.178.2.SM.3MB/-/"
+        ],
+        "bowl": [
+          "788.24.18.0.0",
+          "B3T.46.42.0.2",
+          "SM.36.39.0.3",
+          "B3R.15.24.0.1",
+          "374.25.24.0.0",
+          "3LB.30.54.2.3"
+        ],
+        "extras": "0.2.7.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "32O": "Chloe Piparo",
+          "35X": "Taneale Peschel",
+          "367": "Mathilda Carmichael",
+          "36C": "Mikayla Hinkley",
+          "374": "Jemma Barsby",
+          "37Q": "Courtney Webb",
+          "3C7": "Bhavi Devchand",
+          "3EX": "Lilly Mills",
+          "3LB": "Madeline Penna",
+          "3MB": "Hollie Armitage",
+          "4WR": "Kate Peterson",
+          "77V": "Amy Louise Edgar",
+          "788": "Ella Wilson",
+          "9QH": "Zoe Britcliffe",
+          "B1Z": "Chloe Ainsworth",
+          "B3R": "Maggie Clark",
+          "B3T": "Eleanor Larosa",
+          "BM1": "Ines McKeon",
+          "FGA": "Ruby Strange",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "32O.6.9.BM1.4.3.10.12",
+          "32O.30.34.36C.58.47.91.81",
+          "32O.1.4.367.2.3.5.7",
+          "367.18.19.3C7.20.22.40.41",
+          "3C7.2.3.B1Z.1.2.5.5",
+          "B1Z.5.5.3EX.7.11.12.16",
+          "3EX.5.7.35X.0.0.5.7",
+          "35X.2.14.FGA.2.4.4.18",
+          "FGA.0.2.77V.0.0.0.2",
+          "77V.2.6.9QH.3.7.6.13"
+        ]
+      },
       "runs": 178,
       "team": "Western Australia Women",
       "wickets": 10

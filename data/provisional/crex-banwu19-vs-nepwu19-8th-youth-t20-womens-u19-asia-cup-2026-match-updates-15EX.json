@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GCC.11.18.1.0.44.24.2.QDQ.CTL/13.71-76.80/",
+          "QTB.11.24.1.0.38.22.1.QDR/0.00-0.00/",
+          "BNE.24.25.2.0.93.60.4.GJS.GCS/6.00-55.56/",
+          "QT8.9.23.0.0.89.57.1.QVV/15.00-78.95/",
+          "QT3.3.6.0.0.97.61.2.QVV.GCS/20.00-71.43/",
+          "QT9.7.8.1.0.110.74.1.CTL/0.00-0.00/",
+          "QT7.7.9.1.0.114.79.2.CTL.QVV/-/",
+          "GCF.2.2.0.0.115.80.4.QDO/6.00-57.14/",
+          "GCJ.2.3.0.0.120.85.1.GCS/4.00-40.00/",
+          "QT5.1.2.0.0/0.00-0.00",
+          "QTC/0.00-0.00"
+        ],
+        "bowl": [
+          "GCS.16.24.0.1",
+          "QVV.17.18.0.2",
+          "QDR.11.24.0.1",
+          "CTL.12.18.0.2",
+          "QDQ.17.24.1.1",
+          "QVW.10.12.0.0"
+        ],
+        "extras": "2.0.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "BNE": "Sony Pakhrin",
+          "CTL": "Nishita Akter Nishi",
+          "GCC": "Sabitri Dhami",
+          "GCF": "Rachana Chaudhary",
+          "GCJ": "Riya Sharma",
+          "GCS": "Farjana Easmin",
+          "GJS": "Sadia Islam",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim",
+          "QT3": "Anjila Pathak",
+          "QT5": "Manisha Chaudhary",
+          "QT7": "Purnima Rajbanshi",
+          "QT8": "Tika Shah",
+          "QT9": "Prinsha Magar",
+          "QTB": "Duplicate Trishna Biswakarma",
+          "QTC": "Aashika Kumari Mahara",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba"
+        },
+        "partnerships": [
+          "GCC.10.14.QTB.11.24.22.38",
+          "GCC.1.4.BNE.0.2.2.6",
+          "BNE.24.22.QT8.9.23.33.45",
+          "BNE.0.1.QT3.2.3.3.4",
+          "QT3.1.3.QT9.0.1.1.4",
+          "QT9.7.7.QT7.3.6.13.13",
+          "QT7.4.3.GCF.1.1.5.4",
+          "GCF.1.1.GCJ.0.0.1.1",
+          "GCJ.2.3.QT5.1.2.5.5"
+        ]
+      },
       "runs": 85,
       "team": "Nepal U19-Women",
       "wickets": 9
     },
     {
       "balls": 94,
+      "card": {
+        "bat": [
+          "QVW.0.1.0.0.1.0.2.QTC.QT9/29.00-78.38/",
+          "QDK.35.32.5.0.66.62.8.GCF.QT9/13.00-88.14/",
+          "QDO.27.37.2.0.70.67.3.GCJ/12.80-83.12/",
+          "QDN.1.5.0.0/5.00-43.48",
+          "GJS.10.12.2.0.86.78.2.GCF.QT5/19.33-119.59/",
+          "CTL.8.7.1.0/13.08-79.07",
+          "GCS/12.17-72.28",
+          "GCU/28.22-110.43",
+          "QVV/0.00-0.00",
+          "QDR/1.00-20.00",
+          "QDQ/1.67-33.33"
+        ],
+        "bowl": [
+          "QTC.18.18.0.1",
+          "QT5.13.12.0.0",
+          "GCJ.23.24.0.1",
+          "QT8.8.12.0.0",
+          "GCF.20.24.0.2",
+          "QT7.3.4.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CTL": "Nishita Akter Nishi",
+          "GCF": "Rachana Chaudhary",
+          "GCJ": "Riya Sharma",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "GJS": "Sadia Islam",
+          "QDK": "Achena Jannat",
+          "QDN": "Bibi Ayesha",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim",
+          "QT5": "Manisha Chaudhary",
+          "QT7": "Purnima Rajbanshi",
+          "QT8": "Tika Shah",
+          "QT9": "Prinsha Magar",
+          "QTC": "Aashika Kumari Mahara",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba"
+        },
+        "partnerships": [
+          "QVW.0.1.QDK.0.0.0.1",
+          "QDK.35.32.QDO.23.33.62.65",
+          "QDO.4.4.QDN.0.0.5.4",
+          "QDN.1.4.GJS.10.12.11.16",
+          "QDN.0.1.CTL.8.7.8.8"
+        ]
+      },
       "runs": 86,
       "team": "Bangladesh U19-Women",
       "wickets": 4

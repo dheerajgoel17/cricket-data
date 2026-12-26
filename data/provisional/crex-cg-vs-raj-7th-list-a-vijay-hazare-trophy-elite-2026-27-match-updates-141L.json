@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "C8Y.187.136.16.11.255.269.8.FG1.A0J/-/",
+          "7OW.19.25.3.0.66.78.5.FG1/-/",
+          "C8K.13.21.1.0.100.106.5.FG1/-/",
+          "FSM.26.35.3.0.169.166.2.GDR.GZN/-/",
+          "AML.9.19.0.0.204.207.2.G2M.A0J/-/",
+          "B82.39.30.2.3/-",
+          "3U.10.16.0.0.262.269.2.GDR.GDR/-/",
+          "7OY.19.18.3.0/-",
+          "CH/-",
+          "CWJ/-",
+          "646/-"
+        ],
+        "bowl": [
+          "3X4.64.60.1.0",
+          "AXS.73.48.0.0",
+          "G2M.56.60.0.1",
+          "7JH.34.18.0.0",
+          "FG1.45.60.0.3",
+          "GDR.51.54.1.2"
+        ],
+        "extras": "2.1.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3U": "Deepak Chahar",
+          "3X4": "Jagjit Singh",
+          "646": "Arafat Khan",
+          "7JH": "Raj Angad Bawa",
+          "7OW": "Abhijeet Tomar",
+          "7OY": "Manav Suthar",
+          "A0J": "Akshit Rana",
+          "AML": "Karan Lamba",
+          "AXS": "Hartejassvi Kapoor",
+          "B82": "Mukul Choudhary",
+          "C8K": "Anshul Garhwal",
+          "C8Y": "Sachin Yadav",
+          "CH": "Khaleel Ahmed",
+          "CWJ": "Kukna Ajay Singh",
+          "FG1": "Nishunk Birla",
+          "FSM": "Kartik Sharma",
+          "G2M": "Chiragvir Dhindsa",
+          "GDR": "Hardik Chaudhary",
+          "GZN": "Nipun Sharda"
+        },
+        "partnerships": [
+          "C8Y.58.41.7OW.19.25.78.66",
+          "C8Y.13.13.C8K.13.21.28.34",
+          "C8Y.34.34.FSM.26.35.60.69",
+          "C8Y.32.16.AML.9.19.41.35",
+          "C8Y.50.32.B82.12.19.62.51",
+          "B82.-10.-9.3U.0.4.0.-5",
+          "B82.37.20.7OY.19.18.57.38"
+        ]
+      },
       "runs": 326,
       "team": "Rajasthan",
       "wickets": 6
     },
     {
       "balls": 280,
+      "card": {
+        "bat": [
+          "9S.58.81.8.0.145.136.2.CWJ.FSM/-/",
+          "CRC.1.4.0.0.14.3.2.3U.646/-/",
+          "5PP.0.1.0.0.15.3.2.3U.AML/-/",
+          "7JH.6.7.1.0.32.25.2.CH.C8Y/-/",
+          "GZ5.89.80.10.2.216.200.2.646.C8E/-/",
+          "A0J.36.50.1.1.229.204.8.7OY.FSM/-/",
+          "GDR.2.4.0.0.226.204.2.646.7OY/-/",
+          "G2M.3.8.0.0.240.214.1.CH/-/",
+          "FG1.16.16.2.0.263.233.1.CH/-/",
+          "3X4.35.25.1.4.280.260.2.CWJ.7OY/-/",
+          "AXS.1.4.0.0/-"
+        ],
+        "bowl": [
+          "3U.20.24.1.2",
+          "CH.50.48.0.3",
+          "646.41.54.0.2",
+          "7OY.50.60.0.1",
+          "CWJ.51.58.0.2",
+          "C8Y.40.36.0.0"
+        ],
+        "extras": "1.7.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3U": "Deepak Chahar",
+          "3X4": "Jagjit Singh",
+          "5PP": "Shivam Bhambri",
+          "646": "Arafat Khan",
+          "7JH": "Raj Angad Bawa",
+          "7OY": "Manav Suthar",
+          "9S": "Manan Vohra",
+          "A0J": "Akshit Rana",
+          "AML": "Karan Lamba",
+          "AXS": "Hartejassvi Kapoor",
+          "C8E": "Ajayraj Singh",
+          "C8Y": "Sachin Yadav",
+          "CH": "Khaleel Ahmed",
+          "CRC": "Arjun Azad",
+          "CWJ": "Kukna Ajay Singh",
+          "FG1": "Nishunk Birla",
+          "FSM": "Kartik Sharma",
+          "G2M": "Chiragvir Dhindsa",
+          "GDR": "Hardik Chaudhary",
+          "GZ5": "Sanyam Saini"
+        },
+        "partnerships": [
+          "9S.2.10.CRC.1.4.3.14",
+          "9S.0.0.5PP.0.1.0.1",
+          "9S.13.10.7JH.6.7.22.17",
+          "9S.43.61.GZ5.62.52.111.113",
+          "GZ5.27.28.A0J.34.43.64.71",
+          "A0J.2.6.GDR.2.4.4.10",
+          "A0J.0.1.G2M.0.2.0.3",
+          "G2M.3.6.FG1.7.5.10.11",
+          "FG1.9.11.3X4.10.12.19.23",
+          "3X4.25.13.AXS.1.4.27.17"
+        ]
+      },
       "runs": 260,
       "team": "Chandigarh",
       "wickets": 10

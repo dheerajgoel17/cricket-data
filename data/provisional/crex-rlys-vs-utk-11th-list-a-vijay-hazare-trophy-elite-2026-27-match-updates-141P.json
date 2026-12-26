@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "LUV.37.40.5.0.90.75.2.CB8.7BT/-/",
+          "5QB.6.15.1.0.33.26.5.C8Q/-/",
+          "5MQ.129.128.14.2.250.256.2.CB8.QOP/-/",
+          "5P8.88.75.9.0.266.274.2.633.QOP/-/",
+          "5MU.0.1.0.0.251.256.2.CB8.G35/-/",
+          "AYQ.7.9.0.0.268.275.1.633/-/",
+          "C4.17.17.0.0/-",
+          "5TR.3.4.0.0.278.283.2.ALL.7BT/-/",
+          "BVU.16.12.2.0.300.313.2.C8Q.7BT/-/",
+          "BWE/-",
+          "BWM/-"
+        ],
+        "bowl": [
+          "ALL.53.60.0.1",
+          "C8Q.56.60.0.2",
+          "CB8.61.48.0.3",
+          "C95.17.12.0.0",
+          "633.60.60.0.2",
+          "5V6.43.48.0.0",
+          "D00.20.12.0.0"
+        ],
+        "extras": "1.2.6.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5MQ": "Kunal Chandela",
+          "5MU": "Saurabh Rawat",
+          "5P8": "Vaibhav Kandpal",
+          "5QB": "Yuvraj Chaudhary",
+          "5TR": "Abhay Negi",
+          "5V6": "Shivam Chaudhary",
+          "633": "Mohit Raut",
+          "7BT": "Suraj Ajya Ahuja",
+          "ALL": "Rahul Sharma",
+          "AYQ": "Aanjaneya Suryavanshi",
+          "BVU": "Anmol Shah",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "C8Q": "Jamshed Alam",
+          "C95": "Pradhumn Parikh",
+          "CB8": "Zubair Ali",
+          "D00": "Sahab Yuvraj Singh",
+          "G35": "Ravi Singh",
+          "LUV": "Lakshya Raichandani",
+          "QOP": "Jayant Lakhan"
+        },
+        "partnerships": [
+          "LUV.19.18.5QB.6.15.26.33",
+          "LUV.18.22.5MQ.30.35.49.57",
+          "5MQ.99.93.5P8.79.67.181.160",
+          "5P8.0.0.5MU.0.1.0.1",
+          "5P8.9.8.AYQ.7.8.18.16",
+          "AYQ.0.1.C4.1.1.1.2",
+          "C4.5.6.5TR.3.4.8.10",
+          "C4.11.10.BVU.16.12.30.22"
+        ]
+      },
       "runs": 313,
       "team": "Uttarakhand",
       "wickets": 8
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "D00.66.84.8.1.169.161.1.BWE/-/",
+          "QOP.152.147.15.3/-",
+          "G35.38.31.3.3.220.212.2.BWM.BWE/-/",
+          "7BT.46.35.5.0/-",
+          "QGO/-",
+          "5V6/-",
+          "633/-",
+          "C95/-",
+          "ALL/-",
+          "CB8/-",
+          "C8Q/-"
+        ],
+        "bowl": [
+          "BWM.55.57.1.1",
+          "BWE.56.60.0.1",
+          "5TR.59.60.0.0",
+          "C4.55.54.0.0",
+          "BVU.45.42.0.0",
+          "5QB.12.6.0.0",
+          "LUV.27.12.0.0",
+          "5P8.6.6.0.0"
+        ],
+        "extras": "0.2.13.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5P8": "Vaibhav Kandpal",
+          "5QB": "Yuvraj Chaudhary",
+          "5TR": "Abhay Negi",
+          "5V6": "Shivam Chaudhary",
+          "633": "Mohit Raut",
+          "7BT": "Suraj Ajya Ahuja",
+          "ALL": "Rahul Sharma",
+          "BVU": "Anmol Shah",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "C8Q": "Jamshed Alam",
+          "C95": "Pradhumn Parikh",
+          "CB8": "Zubair Ali",
+          "D00": "Sahab Yuvraj Singh",
+          "G35": "Ravi Singh",
+          "LUV": "Lakshya Raichandani",
+          "QGO": "Eshaan Goyal",
+          "QOP": "Jayant Lakhan"
+        },
+        "partnerships": [
+          "D00.66.84.QOP.89.85.161.169",
+          "QOP.12.20.G35.38.31.51.51",
+          "QOP.51.42.7BT.46.35.105.77"
+        ]
+      },
       "runs": 317,
       "team": "Railways",
       "wickets": 2

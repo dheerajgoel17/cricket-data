@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GB4.4.9.0.0.20.18.2.QW3.QW4/28.40-116.87/",
+          "GB5.2.8.0.0.15.14.1.OV5/22.29-94.26/",
+          "GBB.18.20.3.0.48.42.2.QW4.QVY/14.17-75.22/",
+          "O03.0.1.0.0.21.18.1.QW3/12.78-75.16/",
+          "GB7.7.11.0.0.49.42.5.CIZ/7.50-82.57/",
+          "O0E.32.32.4.0/13.33-77.67",
+          "DQ4.27.25.3.1.95.86.4.QVZ.E9Q/6.27-71.13/",
+          "O0N.2.2.0.0.100.89.4.QW4/4.50-75.00/",
+          "GB6.12.12.1.0/4.67-29.17",
+          "GBA/7.00-43.75",
+          "QX1/0.00-0.00"
+        ],
+        "bowl": [
+          "OY0.6.6.0.0",
+          "QW2.18.12.0.0",
+          "OV5.26.24.0.1",
+          "QW3.19.24.0.2",
+          "CIZ.19.24.1.1",
+          "QW4.16.24.0.1",
+          "DOX.11.6.0.0"
+        ],
+        "extras": "1.0.11.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CIZ": "Al Maseera Jahangir",
+          "DOX": "Mehak Thakur",
+          "DQ4": "Shashini Gimhani",
+          "E9Q": "Emily Thomas",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0N": "Chamodhi Herath",
+          "OV5": "Janani Thirukkumaran",
+          "OY0": "Simran Sheth",
+          "QVY": "Malavika Rajeev",
+          "QVZ": "Neha Kumari",
+          "QW2": "Subaneetha Saravanan",
+          "QW3": "Fiza Ayub",
+          "QW4": "Sai Nikhil Thite",
+          "QX1": "Rashini Shehara"
+        },
+        "partnerships": [
+          "GB4.4.7.GB5.2.8.14.15",
+          "GB4.0.2.GBB.4.3.4.5",
+          "GBB.0.0.O03.0.1.0.1",
+          "GBB.14.17.GB7.7.10.24.27",
+          "GB7.0.1.O0E.0.0.0.1",
+          "O0E.16.21.DQ4.27.25.44.46",
+          "O0E.1.3.O0N.2.2.3.5",
+          "O0E.15.8.GB6.12.12.27.20"
+        ]
+      },
       "runs": 116,
       "team": "Sri Lanka U19-Women",
       "wickets": 7
     },
     {
       "balls": 75,
+      "card": {
+        "bat": [
+          "CIZ.0.3.0.0.3.0.2.GBA.GB4/1.00-25.00/",
+          "QW1.12.21.2.0.42.19.1.GB6/5.00-71.43/",
+          "OV5.1.6.0.0.9.1.5.O03/7.00-63.64/",
+          "QVY.2.5.0.0.17.4.2.GBA.GB7/32.00-80.00/",
+          "E9Q.0.1.0.0.18.5.1.GBA/11.00-84.62/",
+          "DOX.2.6.0.0.36.15.2.QX1.GB5/27.00-135.00/",
+          "QVZ.1.5.0.0.51.20.4.GBA/7.00-58.33/",
+          "QW4.1.8.0.0.55.21.5.QX1/0.00-0.00/",
+          "QW2.1.7.0.0.70.26.2.GBA.QX1/-/",
+          "QW3.3.9.0.0/0.00-0.00",
+          "OY0.0.4.0.0.75.27.2.GB7.GBB/0.00-0.00/"
+        ],
+        "bowl": [
+          "GBA.9.24.0.4",
+          "O03.4.12.0.1",
+          "QX1.6.18.1.2",
+          "GB6.5.12.0.1",
+          "GB7.3.9.0.1"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CIZ": "Al Maseera Jahangir",
+          "DOX": "Mehak Thakur",
+          "E9Q": "Emily Thomas",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "O03": "Danodya Sewmini",
+          "OV5": "Janani Thirukkumaran",
+          "OY0": "Simran Sheth",
+          "QVY": "Malavika Rajeev",
+          "QVZ": "Neha Kumari",
+          "QW1": "Merlin Abraham",
+          "QW2": "Subaneetha Saravanan",
+          "QW3": "Fiza Ayub",
+          "QW4": "Sai Nikhil Thite",
+          "QX1": "Rashini Shehara"
+        },
+        "partnerships": [
+          "CIZ.0.3.QW1.0.0.0.3",
+          "QW1.0.0.OV5.1.6.1.6",
+          "QW1.1.3.QVY.2.5.3.8",
+          "QW1.0.0.E9Q.0.1.1.1",
+          "QW1.7.12.DOX.2.6.10.18",
+          "QW1.4.6.QVZ.0.0.4.6",
+          "QVZ.1.5.QW4.0.4.1.9",
+          "QW4.1.4.QW2.0.0.1.4",
+          "QW2.1.7.QW3.2.8.5.15",
+          "QW3.1.1.OY0.0.4.1.5"
+        ]
+      },
       "runs": 27,
       "team": "United Arab Emirates U19-Women",
       "wickets": 10

@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LCP.0.1.0.0.1.0.1.A2D/-/",
+          "71T.4.4.1.0.14.6.2.A2D.A2X/-/",
+          "7UZ.69.58.4.5.111.119.2.A2Z.Q1A/-/",
+          "7TV.3.7.0.0.31.35.1.LB8/-/",
+          "XV.15.21.1.0.73.65.3.7UP/-/",
+          "LB7.14.13.0.1.99.97.2.A2D.LB8/-/",
+          "A2V.1.2.0.0.102.99.2.A2D.7UP/-/",
+          "F3G.9.8.0.1/-",
+          "B77.7.6.0.1.119.128.2.A2D.Q1A/-/",
+          "7WQ.6.1.0.1/-",
+          "7UL/-"
+        ],
+        "bowl": [
+          "A2D.24.24.0.5",
+          "Q1A.49.18.0.0",
+          "7UP.21.24.1.1",
+          "LB8.16.24.0.1",
+          "A2Z.12.24.0.1",
+          "CJK.9.6.0.0"
+        ],
+        "extras": "0.3.2.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "71T": "Pruthvikumar Machhi",
+          "7TV": "Vinayak Shukla",
+          "7UL": "Hemal Tandel",
+          "7UP": "Shakeel Ahmed",
+          "7UZ": "Hammad Mirza",
+          "7WQ": "Ubaid Ullah",
+          "A2D": "Faisal Shah",
+          "A2V": "Aryan Bisht",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "B77": "Jan Shafiq",
+          "CJK": "Sanju Sanjeev",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "LB8": "Usman Afridi",
+          "LCP": "Abhinav Sharma",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.0.1.71T.0.0.0.1",
+          "71T.4.4.7UZ.1.9.6.13",
+          "7UZ.26.10.7TV.3.7.29.17",
+          "7UZ.12.21.XV.15.21.30.42",
+          "7UZ.18.13.LB7.14.13.32.26",
+          "7UZ.1.1.A2V.1.2.2.3",
+          "7UZ.11.4.F3G.8.6.20.10",
+          "F3G.1.2.B77.7.6.9.8",
+          "F3G.0.0.7WQ.6.1.6.1"
+        ]
+      },
       "runs": 134,
       "team": "Majees Titans",
       "wickets": 8
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "7TZ.21.11.2.2.11.21.2.B77.XV/-/",
+          "D1B.8.10.1.0.37.51.2.XV.7WQ/-/",
+          "Q1A.6.4.1.0.17.28.2.7UL.A2V/-/",
+          "A2X.30.32.3.0.71.79.4.7UZ.XV/-/",
+          "LB8.2.4.0.0.45.56.3.A2V/-/",
+          "CJK.38.29.2.1/-",
+          "7UP.5.6.1.0.80.86.2.A2V.7TV/-/",
+          "C2N.26.17.0.2/-",
+          "F0H/-",
+          "A2D/-",
+          "A2Z/-"
+        ],
+        "bowl": [
+          "7UL.47.24.0.1",
+          "B77.21.18.0.1",
+          "F3G.17.24.1.0",
+          "XV.13.18.0.1",
+          "A2V.32.23.0.2",
+          "7WQ.6.6.0.0"
+        ],
+        "extras": "1.0.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7TV": "Vinayak Shukla",
+          "7TZ": "Zohaib Amanat",
+          "7UL": "Hemal Tandel",
+          "7UP": "Shakeel Ahmed",
+          "7UZ": "Hammad Mirza",
+          "7WQ": "Ubaid Ullah",
+          "A2D": "Faisal Shah",
+          "A2V": "Aryan Bisht",
+          "A2X": "Saishiv Narayan",
+          "A2Z": "GL Yashas",
+          "B77": "Jan Shafiq",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "D1B": "Ameer Zeeshan",
+          "F0H": "Anshuman Alevur",
+          "F3G": "Syed Amir Shah",
+          "LB8": "Usman Afridi",
+          "Q1A": "Kamleshwaran Ambikapathy",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "7TZ.21.11.D1B.0.0.21.11",
+          "D1B.1.2.Q1A.6.4.7.6",
+          "D1B.7.8.A2X.16.12.23.20",
+          "A2X.3.4.LB8.2.4.5.8",
+          "A2X.11.16.CJK.12.10.23.26",
+          "CJK.5.6.7UP.1.3.7.9",
+          "CJK.25.16.C2N.26.17.51.33"
+        ]
+      },
       "runs": 137,
       "team": "Yalla Shabab Giants",
       "wickets": 6

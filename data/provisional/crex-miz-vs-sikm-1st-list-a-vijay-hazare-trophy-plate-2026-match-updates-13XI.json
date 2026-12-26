@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5SY.25.42.2.0.86.76.4.M83/-/",
+          "LZT.95.90.12.2.176.173.1.M2B/-/",
+          "5SK.57.53.7.0.195.201.2.7F3.M83/-/",
+          "ERI.75.65.6.2.292.310.1.G29/-/",
+          "5PZ.19.22.2.0.248.256.2.7E7.7E8/-/",
+          "25P.19.16.2.0.280.297.1.G29/-/",
+          "5RL.12.8.0.1/-",
+          "8D2.2.4.0.0/-",
+          "5T3/-",
+          "5SX/-",
+          "MJ3/-"
+        ],
+        "bowl": [
+          "66N.50.48.0.0",
+          "7E7.51.60.0.1",
+          "G29.62.48.0.2",
+          "M83.51.60.0.0",
+          "M2B.67.60.0.1",
+          "7F3.32.24.0.1"
+        ],
+        "extras": "4.5.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "25P": "Kranthi Kumar",
+          "5PZ": "Gurinder Singh",
+          "5RL": "Satyajeet Bachhav",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "8D2": "Ankur Malik",
+          "ERI": "Parth Palawat",
+          "G29": "Khiangte Vanrotlinga",
+          "LZT": "Amit Rajera",
+          "M2B": "Sahil Reza",
+          "M83": "Johan Lalbiakkima",
+          "MJ3": "Abishek Kumar"
+        },
+        "partnerships": [
+          "5SY.25.42.LZT.43.44.76.86",
+          "LZT.52.46.5SK.43.44.97.90",
+          "5SK.14.9.ERI.10.10.28.19",
+          "ERI.34.31.5PZ.19.22.55.53",
+          "ERI.22.16.25P.19.16.41.32",
+          "ERI.9.8.5RL.4.4.13.12",
+          "5RL.8.4.8D2.2.4.12.8"
+        ]
+      },
       "runs": 322,
       "team": "Sikkim",
       "wickets": 6
     },
     {
       "balls": 272,
+      "card": {
+        "bat": [
+          "M83.10.23.1.0.40.18.4.5T3/-/",
+          "M2B.7.14.1.0.37.18.1.5T3/-/",
+          "639.98.105.6.4/-",
+          "9ZO.11.25.1.0.84.38.3.25P/-/",
+          "5R2.2.5.0.0.94.46.2.25P.LZT/-/",
+          "7E8.5.6.1.0.107.52.1.25P/-/",
+          "668.56.60.3.2.211.158.2.5SX.ERI/-/",
+          "G29.8.10.1.0.232.185.1.5RL/-/",
+          "7F3.9.11.1.0.253.201.1.5T3/-/",
+          "66N.19.12.1.2.271.229.2.25P.5SY/-/",
+          "7E7.0.1.0.0.272.229.1.25P/-/"
+        ],
+        "bowl": [
+          "5T3.44.48.1.2",
+          "MJ3.20.36.0.0",
+          "5RL.36.60.2.1",
+          "25P.46.50.0.5",
+          "8D2.28.30.1.0",
+          "5PZ.31.24.0.0",
+          "5SX.22.24.0.1"
+        ],
+        "extras": "2.0.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "25P": "Kranthi Kumar",
+          "5PZ": "Gurinder Singh",
+          "5R2": "Manender Narender Singh",
+          "5RL": "Satyajeet Bachhav",
+          "5SX": "Lee Yong Lepcha",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "639": "Chinmay Sutar",
+          "668": "Vikash Kumar",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "8D2": "Ankur Malik",
+          "9ZO": "Jehu Anderson",
+          "ERI": "Parth Palawat",
+          "G29": "Khiangte Vanrotlinga",
+          "LZT": "Amit Rajera",
+          "M2B": "Sahil Reza",
+          "M83": "Johan Lalbiakkima",
+          "MJ3": "Abishek Kumar"
+        },
+        "partnerships": [
+          "M83.10.23.M2B.7.14.18.37",
+          "M83.0.0.639.0.3.0.3",
+          "639.9.19.9ZO.11.25.20.44",
+          "639.6.5.5R2.2.5.8.10",
+          "639.1.7.7E8.5.6.6.13",
+          "639.49.44.668.56.60.106.104",
+          "639.18.11.G29.8.10.27.21",
+          "639.7.10.7F3.9.11.16.21",
+          "639.8.6.66N.19.12.28.18",
+          "639.0.0.7E7.0.1.0.1"
+        ]
+      },
       "runs": 229,
       "team": "Mizoram",
       "wickets": 10

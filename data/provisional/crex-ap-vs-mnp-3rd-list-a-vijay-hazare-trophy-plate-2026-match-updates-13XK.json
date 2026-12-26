@@ -6,12 +6,131 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "MUT.1.8.0.0.9.4.2.GJW.MAE/-/",
+          "615.79.113.5.0.222.186.2.MAE.GIJ/-/",
+          "61P.0.1.0.0.10.4.5.GJW/-/",
+          "5UO.152.144.15.1/-",
+          "AN3.2.3.0.0.232.196.2.MAE.LI7/-/",
+          "MK2.5.7.0.0.245.206.4.65F/-/",
+          "A1B.4.4.0.0.262.233.1.LFY/-/",
+          "5UL.23.14.3.0.291.285.2.LFY.MAE/-/",
+          "614.7.5.0.1.297.294.2.GIJ.5OJ/-/",
+          "5VI.1.2.0.0/-",
+          "5UY/-"
+        ],
+        "bowl": [
+          "LFY.39.54.0.2",
+          "GJW.55.48.1.2",
+          "GIJ.53.54.0.1",
+          "LI7.55.48.0.0",
+          "MAE.49.60.0.2",
+          "5P3.20.18.0.0",
+          "65F.14.12.0.0",
+          "DCY.8.6.0.0"
+        ],
+        "extras": "0.3.18.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5OJ": "Kamsha Yangfo",
+          "5P3": "Techi Neri",
+          "5UL": "Rex Rajkumar Singh",
+          "5UO": "Langlonyamba Keishangbam",
+          "5UY": "Karnajit Yumnam",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "615": "Al Bashid Muhammed",
+          "61P": "Kangabam Priyojit Singh",
+          "65F": "Myendung Singpho",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "DCY": "Salil Malhotra",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "LFY": "Darge Bagra",
+          "LI7": "Likha Sonia",
+          "MAE": "Amarjeet Sharma",
+          "MK2": "Jameson Singh",
+          "MUT": "Yumnam Chingkhei Nganba"
+        },
+        "partnerships": [
+          "MUT.0.0.615.0.0.2.0",
+          "615.0.0.61P.0.1.0.1",
+          "615.79.111.5UO.91.101.182.212",
+          "5UO.5.7.AN3.2.3.10.10",
+          "5UO.5.6.MK2.5.7.10.13",
+          "5UO.22.13.A1B.4.4.27.17",
+          "5UO.26.15.5UL.23.14.52.29",
+          "5UO.2.1.614.7.5.9.6",
+          "5UO.1.1.5VI.1.2.2.3"
+        ]
+      },
       "runs": 296,
       "team": "Manipur",
       "wickets": 8
     },
     {
       "balls": 246,
+      "card": {
+        "bat": [
+          "5OP.13.19.1.1.44.23.1.A1B/-/",
+          "LHG.14.40.3.0.69.34.2.A1B.MK2/-/",
+          "65F.0.2.0.0.46.23.2.A1B.5UO/-/",
+          "MAE.61.80.5.1.196.138.1.5UL/-/",
+          "DCY.36.48.4.0.179.119.2.614.AN3/-/",
+          "5P3.14.18.0.1.215.153.2.MUT.614/-/",
+          "5OJ.6.15.0.0.231.158.2.614.61P/-/",
+          "GIJ.3.13.0.0.242.162.1.MUT/-/",
+          "LI7.2.7.0.0.240.162.5.A1B/-/",
+          "GJW.0.0.0.0/-",
+          "LFY.4.4.1.0.246.168.2.MUT.AN3/-/"
+        ],
+        "bowl": [
+          "5UL.43.42.0.1",
+          "AN3.17.36.1.0",
+          "5VI.24.24.0.0",
+          "A1B.15.30.2.4",
+          "614.36.60.0.2",
+          "MUT.29.54.0.3"
+        ],
+        "extras": "0.4.11.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5OJ": "Kamsha Yangfo",
+          "5OP": "Neelam Obi",
+          "5P3": "Techi Neri",
+          "5UL": "Rex Rajkumar Singh",
+          "5UO": "Langlonyamba Keishangbam",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "61P": "Kangabam Priyojit Singh",
+          "65F": "Myendung Singpho",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "DCY": "Salil Malhotra",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "LFY": "Darge Bagra",
+          "LHG": "Takam Jacob",
+          "LI7": "Likha Sonia",
+          "MAE": "Amarjeet Sharma",
+          "MK2": "Jameson Singh",
+          "MUT": "Yumnam Chingkhei Nganba"
+        },
+        "partnerships": [
+          "5OP.13.19.LHG.9.25.23.44",
+          "LHG.0.0.65F.0.2.0.2",
+          "LHG.5.15.MAE.4.8.11.23",
+          "MAE.43.62.DCY.36.48.85.110",
+          "MAE.14.10.5P3.4.7.19.17",
+          "5P3.10.11.5OJ.4.8.15.19",
+          "5OJ.2.7.GIJ.2.9.5.16",
+          "GIJ.1.2.LI7.2.7.4.9",
+          "GIJ.0.2.GJW.0.0.0.2",
+          "GJW.0.0.LFY.4.4.6.4"
+        ]
+      },
       "runs": 168,
       "team": "Arunachal Pradesh",
       "wickets": 10

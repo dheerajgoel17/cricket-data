@@ -6,12 +6,131 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5M4.5.21.0.0.41.34.2.5KZ.DVL/-/",
+          "5M3.39.43.4.1.76.57.5.DT/-/",
+          "154.57.78.6.0.205.166.2.7DD.1D8/-/",
+          "135.6.12.0.0.103.75.5.1D8/-/",
+          "DR.41.40.3.2.183.153.2.7DD.7DC/-/",
+          "C9N.15.30.1.1.238.184.2.64S.7DD/-/",
+          "CCQ.34.37.2.2.269.222.2.1D8.5KI/24.00-75.00/",
+          "36.36.28.4.1/-",
+          "LCS.15.9.1.1.290.250.2.5KZ.64S/-/",
+          "15B.2.2.0.0.294.259.4.64S/-/",
+          "C7F.0.0.0.0/-"
+        ],
+        "bowl": [
+          "5KZ.44.54.1.2",
+          "5KW.54.60.0.0",
+          "1D8.47.60.1.2",
+          "DT.50.42.0.1",
+          "64S.47.42.1.1",
+          "7DD.20.42.0.2"
+        ],
+        "extras": "5.6.12.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "135": "Sameer Rizvi",
+          "154": "Priyam Garg",
+          "15B": "Kartik Tyagi",
+          "1D8": "Shahbaz Ahmed",
+          "36": "Bhuvneshwar Kumar",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KZ": "Mukesh Kumar",
+          "5M3": "Aryan Juyal",
+          "5M4": "Madhav Kaushik",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "C7F": "Karan Chaudhary",
+          "C9N": "Prashant Veer",
+          "CCQ": "Vipraj Nigam",
+          "DR": "Rinku Singh",
+          "DT": "Sayan Ghosh",
+          "DVL": "Shashank Singh",
+          "LCS": "Kartik Yadav"
+        },
+        "partnerships": [
+          "5M4.5.21.5M3.22.20.34.41",
+          "5M3.17.23.154.5.12.23.35",
+          "154.11.15.135.6.12.18.27",
+          "154.31.40.DR.41.40.78.80",
+          "154.10.11.C9N.2.11.13.22",
+          "C9N.13.19.CCQ.5.14.18.33",
+          "CCQ.29.23.36.5.8.38.31",
+          "36.11.12.LCS.15.9.28.21",
+          "36.7.2.15B.2.2.9.4",
+          "36.13.6.C7F.0.0.14.6"
+        ]
+      },
       "runs": 273,
       "team": "Uttar Pradesh",
       "wickets": 9
     },
     {
       "balls": 281,
+      "card": {
+        "bat": [
+          "87L.51.64.6.1.139.123.2.CCQ.DR/-/",
+          "5KI.40.42.7.1.75.69.1.LCS/-/",
+          "64P.44.50.2.2.175.160.5.15B/-/",
+          "7DC.39.53.4.0.240.203.8.15B.5M3/-/",
+          "DVL.13.23.0.1.215.188.8.LCS.5M3/-/",
+          "1D8.4.9.0.0.241.203.1.36/-/",
+          "7DD.15.19.1.1.279.238.2.36.CCQ/-/",
+          "5KW.12.5.0.2.255.219.2.36.135/-/",
+          "64S.3.9.0.0.268.223.2.36.154/-/",
+          "5KZ.2.5.0.0/-",
+          "DT.0.2.0.0.281.238.1.36/-/"
+        ],
+        "bowl": [
+          "36.37.59.1.5",
+          "C7F.14.12.1.0",
+          "LCS.38.60.0.2",
+          "C9N.42.42.0.0",
+          "15B.49.48.1.2",
+          "CCQ.51.60.0.1"
+        ],
+        "extras": "0.7.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "135": "Sameer Rizvi",
+          "154": "Priyam Garg",
+          "15B": "Kartik Tyagi",
+          "1D8": "Shahbaz Ahmed",
+          "36": "Bhuvneshwar Kumar",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KZ": "Mukesh Kumar",
+          "5M3": "Aryan Juyal",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "87L": "Abishek Porel",
+          "C7F": "Karan Chaudhary",
+          "C9N": "Prashant Veer",
+          "CCQ": "Vipraj Nigam",
+          "DR": "Rinku Singh",
+          "DT": "Sayan Ghosh",
+          "DVL": "Shashank Singh",
+          "LCS": "Kartik Yadav"
+        },
+        "partnerships": [
+          "87L.28.33.5KI.40.42.69.75",
+          "87L.23.31.64P.24.33.54.64",
+          "64P.20.17.7DC.17.19.37.36",
+          "7DC.14.17.DVL.13.23.28.40",
+          "7DC.8.17.1D8.4.8.15.25",
+          "1D8.0.1.7DD.0.0.0.1",
+          "7DD.3.9.5KW.12.5.16.14",
+          "7DD.1.4.64S.3.9.4.13",
+          "7DD.11.6.5KZ.2.5.15.11",
+          "5KZ.0.0.DT.0.2.0.2"
+        ]
+      },
       "runs": 238,
       "team": "Bengal",
       "wickets": 10

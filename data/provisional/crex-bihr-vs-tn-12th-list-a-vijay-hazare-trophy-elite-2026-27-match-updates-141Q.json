@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6M2.231.153.26.9.278.370.2.G7A.A44/-/",
+          "E6.114.116.8.3.262.350.2.M8K.FGJ/-/",
+          "E7G.5.5.1.0.270.359.1.A44/-/",
+          "8WH.8.6.1.0.283.380.2.M8K.FGJ/-/",
+          "BPI.13.5.3.0.286.385.2.M8K.QOK/-/",
+          "5IT.16.7.1.1.296.415.2.A44.FGJ/-/",
+          "5IC.19.6.2.1/-",
+          "EK.2.2.0.0/-",
+          "284/-",
+          "6PW/0.00-0.00",
+          "K72/-"
+        ],
+        "bowl": [
+          "G7A.66.60.1.1",
+          "M8K.102.60.0.3",
+          "A44.76.60.0.2",
+          "5Y3.68.60.0.0",
+          "ARM.68.36.0.0",
+          "DBT.34.24.0.0"
+        ],
+        "extras": "0.8.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IC": "Pradosh Ranjan Paul",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5Y3": "Suraj Kashyap",
+          "6M2": "B Sai Sudharsan",
+          "6PW": "Gurjapneet Singh",
+          "8WH": "G Ajitesh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "BPI": "Sachin B",
+          "DBT": "Vaibhav Sooryavanshi",
+          "E6": "Narayan Jagadeesan",
+          "E7G": "C Andre Siddarth",
+          "EK": "Varun Chakaravarthy",
+          "FGJ": "Ayush Loharuka",
+          "G7A": "Prashant Kumar Singh",
+          "K72": "Deepesh Devendran",
+          "M8K": "Mohammed Izhar",
+          "QOK": "Altamish Ashraf"
+        },
+        "partnerships": [
+          "6M2.194.140.E6.114.116.350.256",
+          "6M2.33.9.E7G.5.5.9.14",
+          "6M2.4.4.8WH.7.4.11.8",
+          "8WH.1.2.BPI.9.3.10.5",
+          "BPI.4.2.5IT.1.1.5.3",
+          "5IT.15.6.5IC.14.4.30.10",
+          "5IC.5.2.EK.2.2.7.4"
+        ]
+      },
       "runs": 422,
       "team": "Tamil Nadu",
       "wickets": 6
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "DBT.102.42.3.13.94.152.2.5IC.5IT/-/",
+          "QXA.57.62.6.1.111.166.2.284.K72/-/",
+          "A16.123.92.11.5/-",
+          "FGJ.6.5.1.0.117.173.2.EK.6PW/-/",
+          "7E3.54.42.6.3.215.299.1.EK/-/",
+          "QOK.16.17.2.0.172.228.1.5IT/-/",
+          "5Y3.32.27.2.1.271.383.2.EK.8WH/-/",
+          "ARM.4.7.0.0.286.395.4.E7G/-/",
+          "G7A.3.5.0.0.294.407.2.6PW.E7G/-/",
+          "M8K.4.1.1.0/-",
+          "A44/-"
+        ],
+        "bowl": [
+          "6PW.83.60.0.1",
+          "5IT.86.60.0.1",
+          "K72.58.36.0.0",
+          "EK.62.60.0.3",
+          "5IC.42.24.0.1",
+          "284.81.60.0.1"
+        ],
+        "extras": "0.6.11.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IC": "Pradosh Ranjan Paul",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5Y3": "Suraj Kashyap",
+          "6PW": "Gurjapneet Singh",
+          "7E3": "Bipin Saurabh",
+          "8WH": "G Ajitesh",
+          "A16": "Piyush Singh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "DBT": "Vaibhav Sooryavanshi",
+          "E7G": "C Andre Siddarth",
+          "EK": "Varun Chakaravarthy",
+          "FGJ": "Ayush Loharuka",
+          "G7A": "Prashant Kumar Singh",
+          "K72": "Deepesh Devendran",
+          "M8K": "Mohammed Izhar",
+          "QOK": "Altamish Ashraf",
+          "QXA": "Ashish Kumar"
+        },
+        "partnerships": [
+          "DBT.102.42.QXA.47.52.152.94",
+          "QXA.10.10.A16.4.7.14.17",
+          "A16.1.1.FGJ.6.5.7.6",
+          "A16.29.23.QOK.0.2.55.25",
+          "A16.19.16.7E3.68.56.71.72",
+          "A16.50.29.5Y3.32.27.84.56",
+          "A16.5.8.ARM.4.7.12.15",
+          "A16.9.3.G7A.3.5.12.8",
+          "A16.6.5.M8K.4.1.11.6"
+        ]
+      },
       "runs": 418,
       "team": "Bihar",
       "wickets": 8
