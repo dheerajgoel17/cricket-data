@@ -23,7 +23,7 @@
    },
    "perth": {
     "name": "Perth Scorchers",
-    "seen": 6
+    "seen": 7
    },
    "renegades": {
     "name": "Melbourne Renegades",
@@ -35,7 +35,7 @@
    },
    "stars": {
     "name": "Melbourne Stars",
-    "seen": 4
+    "seen": 5
    },
    "thunders": {
     "name": "Sydney Thunder",
@@ -103,7 +103,7 @@
    },
    "stars": {
     "name": "Melbourne Stars",
-    "seen": 1
+    "seen": 2
    },
    "sydney": {
     "name": "Sydney Sixers",
@@ -118,6 +118,10 @@
    "hobart": {
     "name": "Hobart Hurricanes",
     "seen": 2
+   },
+   "perth": {
+    "name": "Perth Scorchers",
+    "seen": 1
    }
   },
   "x_iamenaam": {
