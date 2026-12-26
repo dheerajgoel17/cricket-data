@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.inset, paddingTop: space.inset },
   who: { flex: 1, minWidth: 0 },
   face: { overflow: "hidden", alignItems: "center", justifyContent: "center", backgroundColor: color.muted, borderWidth: StyleSheet.hairlineWidth, borderColor: color.border },
-  initials: { ...t.caption, color: color.foreground, fontWeight: "600" },
+  initials: { ...t.captionStrong, color: color.foreground },
   badge: { position: "absolute", alignItems: "center", justifyContent: "center", backgroundColor: color.card, borderWidth: StyleSheet.hairlineWidth, borderColor: color.background },
   foreground: { color: color.foreground },
   name: { ...t.calloutStrong, color: color.foreground, flexShrink: 1 },

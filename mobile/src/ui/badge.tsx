@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import { Text } from "@/ui/text";
-import { color, space, tint, type } from "@/ui/tokens";
+import { color, space, tint, t } from "@/ui/tokens";
 
 export type BadgeVariant = "default" | "secondary" | "destructive" | "outline" | "hit" | "pending" | "miss";
 
@@ -27,5 +27,5 @@ export function Badge({ variant = "default", children, style }: { variant?: Badg
 
 const styles = StyleSheet.create({
   badge: { alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: space.snug, paddingVertical: 2, flexShrink: 0 },
-  label: { ...type.caption, fontWeight: "600" },
+  label: t.captionStrong,
 });
