@@ -4,7 +4,7 @@ import { StyleSheet, View } from "react-native";
 import Animated, { ReduceMotion, useReducedMotion, ZoomIn } from "react-native-reanimated";
 import { useQuery } from "@tanstack/react-query";
 import { ballKind, ballsToOvers, expectsNextBall, liveBoard, liveCard, namesMatch, ongoingOverBalls, oversToBalls, teamKey } from "@cricket/engine/live.js";
-import { resolveBookPlayer } from "@site/lib/book-player";
+import { resolveCardPlayer } from "@site/lib/book-player";
 import { abbr } from "@site/lib/format";
 import { INNINGS_BALLS, shortDismissal, shortName } from "@site/lib/scorecard-names";
 import { teamColor, teamColors } from "@site/lib/team-colors";
@@ -32,11 +32,11 @@ const useStorePeek = () => useQuery({ ...storeQuery, enabled: false }).data;
 const NAME_SLOP = { top: 8, bottom: 8, left: 6, right: 6 };
 
 /** Resolve names against the fixture sides and reuse the result for the portrait, link and wicket row. */
-function useScorecardPlayers(sides?: Side[]) {
+function useScorecardPlayers(sides?: Side[], match?: any) {
   const stats = useStorePeek();
-  const rz = stats?.rz, store = stats?.store;
+  const rz = stats?.rz, store = stats?.store, identity = stats?.identity;
   return useMemo(() => {
-    const cache = new Map<string, ReturnType<typeof resolveBookPlayer>>();
+    const cache = new Map<string, ReturnType<typeof resolveCardPlayer>>();
     const known = (sides || []).map(([name]) => name);
     const teamIdx = (name: string) => sides?.find(([side]) => side === name)?.[1] ?? -1;
     return (name: string, team?: string) => {
@@ -44,11 +44,11 @@ function useScorecardPlayers(sides?: Side[]) {
       const key = JSON.stringify([name, team]);
       if (!cache.has(key)) {
         const choices = team ? [team, ...known.filter((side) => side !== team)] : known;
-        cache.set(key, resolveBookPlayer(name, choices, rz, store, teamIdx));
+        cache.set(key, resolveCardPlayer(name, choices, match, identity, rz, store, teamIdx));
       }
       return cache.get(key) ?? null;
     };
-  }, [rz, store, sides]);
+  }, [rz, store, identity, match, sides]);
 }
 
 function Who({ name, idx, short, strike, style }: { name: string; idx?: number; short?: boolean; strike?: boolean; style?: object }) {
@@ -126,7 +126,7 @@ function OverBalls({ balls, awaiting }: { balls: string[]; awaiting: boolean }) 
  * balls under the side bowling (`order` = [left, right] team names of the band; unknown: bowler left). The divider is the band's seam. Edge to edge, no headers.
  */
 export function LiveBoard({ match, teams, order, flat }: { match: any; teams?: Side[]; order?: [string, string]; flat?: boolean }) {
-  const playerFor = useScorecardPlayers(teams);
+  const playerFor = useScorecardPlayers(teams, match);
   const board = liveBoard(match);
   if (!board || (!board.batters.length && !board.bowler && !board.overs.length)) return null;
   const bw = board.bowler;
@@ -209,7 +209,7 @@ function WicketTrack({ fow, ballsSoFar, limitBalls }: { fow: any[]; ballsSoFar: 
 type ScorecardBodyProps = { match: any; teams?: Side[]; limitBalls?: number | null };
 
 const ScorecardBody = memo(function ScorecardBody({ match, teams, limitBalls }: ScorecardBodyProps) {
-  const playerFor = useScorecardPlayers(teams);
+  const playerFor = useScorecardPlayers(teams, match);
   const [pick, setPick] = useState<string>();
   const card = cardInns(match);
   if (!card.length) return null;

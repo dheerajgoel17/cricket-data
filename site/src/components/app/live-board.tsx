@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, Fragment, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ballKind, ballsToOvers, expectsNextBall, liveBoard, liveCard, namesMatch, teamKey, ongoingOverBalls, oversToBalls } from "@cricket/engine/live.js";
@@ -11,21 +11,25 @@ import { DataTable, FactRows, GroupCard, Section } from "@/components/app/page";
 import { abbr } from "@/lib/format";
 import { shortDismissal, shortName } from "@/lib/scorecard-names";
 import { teamColor, teamColors } from "@/lib/team-colors";
-import { resolveBookPlayer } from "@/lib/book-player";
+import { resolveCardPlayer } from "@/lib/book-player";
 import { useData } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useKept } from "@/lib/use-kept";
 
 type Side = [string, number];
 
+/** The match a scoreboard is drawing, for the source ids behind its names. */
+const MatchCtx = createContext<any>(null);
+
 function usePlayerIdx(name: string, team?: string, sides?: Side[]) {
-  const { rz, store } = useData();
+  const { rz, store, identity } = useData();
+  const match = useContext(MatchCtx);
   return useMemo(() => {
     // the batter's own side first, then the other: the same ranking the book lines use, so a namesake of another team cannot take the name
     const names = [team, ...(sides || []).map(([n]) => n).filter((n) => n !== team)].filter(Boolean) as string[];
     const teamIdx = (n: string) => sides?.find(([x]) => x === n)?.[1] ?? -1;
-    return resolveBookPlayer(name, names, rz, store, teamIdx)?.idx ?? null; // a debutant or unknown name stays plain text
-  }, [rz, store, name, team, sides]);
+    return resolveCardPlayer(name, names, match, identity, rz, store, teamIdx)?.idx ?? null; // a debutant or unknown name stays plain text
+  }, [rz, store, identity, match, name, team, sides]);
 }
 
 function Who({ name, team, sides, strike, short, plain, className }: { name: string; team?: string; sides?: Side[]; strike?: boolean; short?: boolean; /** No underline: a name inside a list row. */ plain?: boolean; className?: string }) {
@@ -257,7 +261,7 @@ function Stand({ p, team, teams, colour }: { p: any; team: string; teams?: Side[
  * and total as rows; the not-out batter carries the bat mark, 50+ turns primary; bowling: O · M · R · W · Econ) → Fall of wickets (a track of the innings with a red marker per wicket, then slim rows: wicket · batter · score · over · stand) → Partnerships → Yet to bat → Match info (toss, ground, series; shown even before the first ball).
  * No partnership / last-wkt / CRR strip here — that stays on the live strip above. So-far only, never settlement.
  */
-export function ScorecardBody({ match, teams, limitBalls, info = [] }: { match: any; teams?: Side[]; /** Match facts (toss, ground, series …) for the card at the end. */ info?: [string, ReactNode][]; /** The innings length in balls (T20 120, ODI 300 …): the fall-of-wickets track runs to it. Unknown: it runs to the overs so far. */ limitBalls?: number | null }) {
+function ScorecardView({ match, teams, limitBalls, info = [] }: { match: any; teams?: Side[]; /** Match facts (toss, ground, series …) for the card at the end. */ info?: [string, ReactNode][]; /** The innings length in balls (T20 120, ODI 300 …): the fall-of-wickets track runs to it. Unknown: it runs to the overs so far. */ limitBalls?: number | null }) {
   const [pick, setPick] = useKept<string | undefined>(`scorecard:${match?.a ?? ""}`, undefined);
   const card = cardInns(match);
   const facts = info.length ? <Section title="Match info"><GroupCard><FactRows rows={info} /></GroupCard></Section> : null;
@@ -402,7 +406,7 @@ export function ScorecardBody({ match, teams, limitBalls, info = [] }: { match: 
 }
 
 /** Current players and deliveries under the fixture scoreboard (bowler + balls | batters). */
-export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[]; /** [left, right] team names of the band above: each column sits under the side it describes. */ order?: [string, string] }) {
+function LiveView({ match, teams, order }: { match: any; teams?: Side[]; /** [left, right] team names of the band above: each column sits under the side it describes. */ order?: [string, string] }) {
   const board = liveBoard(match);
   if (!board || (!board.batters.length && !board.bowler && !board.overs.length)) return null;
   const bw = board.bowler;
@@ -454,4 +458,12 @@ export function LiveBoard({ match, teams, order }: { match: any; teams?: Side[];
       <div className={cn("grid min-w-0 content-start gap-tight py-snug pl-inset pr-gutter lg:gap-snug lg:pb-0 lg:pt-inset", !batLeft && "lg:grid-cols-2 lg:gap-inset")}>{batLeft ? bowl : bat}</div>
     </section>
   );
+}
+
+export function ScorecardBody(props: Parameters<typeof ScorecardView>[0]) {
+  return <MatchCtx.Provider value={props.match}><ScorecardView {...props} /></MatchCtx.Provider>;
+}
+
+export function LiveBoard(props: Parameters<typeof LiveView>[0]) {
+  return <MatchCtx.Provider value={props.match}><LiveView {...props} /></MatchCtx.Provider>;
 }
