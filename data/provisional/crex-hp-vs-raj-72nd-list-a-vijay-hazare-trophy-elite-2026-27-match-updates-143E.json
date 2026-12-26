@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 180,
+      "card": {
+        "bat": [
+          "C8Y.6.23.0.0.49.38.2.MJ7.G0W/-/",
+          "CK.49.41.7.1.79.81.2.BZ7.QGL/-/",
+          "FSM.13.6.3.0.62.69.2.5IY.7D4/-/",
+          "AML.4.4.1.0.66.73.2.5IY.QGL/-/",
+          "CB6.24.34.3.0.141.114.1.BZ7/-/",
+          "B82.7.27.0.0.127.111.1.BZ7/-/",
+          "7OY.2.10.0.0.148.114.8.7DK.BZ7/-/",
+          "N9E.0.8.0.0.155.114.1.BZ7/-/",
+          "QZK.8.17.1.0/-",
+          "QZM.0.5.0.0.166.116.2.BZ7.G0W/-/",
+          "CL4.4.5.1.0.180.131.1.BZ7/-/"
+        ],
+        "bowl": [
+          "MJ7.26.30.0.1",
+          "DGM.49.42.0.0",
+          "5IY.26.24.0.2",
+          "BZ7.18.54.4.6",
+          "7DK.10.30.1.1"
+        ],
+        "extras": "0.2.12.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "5IY": "Arpit Guleria",
+          "7D4": "Nehal Wadhera",
+          "7DK": "Akash Vasisht",
+          "7OY": "Manav Suthar",
+          "AML": "Karan Lamba",
+          "B82": "Mukul Choudhary",
+          "BZ7": "Aryaman Singh",
+          "C8Y": "Sachin Yadav",
+          "CB6": "Raj Sharma",
+          "CK": "Mahipal Lomror",
+          "CL4": "Sharwan Godara",
+          "DGM": "Vipin Sharma",
+          "FSM": "Kartik Sharma",
+          "G0W": "Mridul Surroch",
+          "MJ7": "Rohit Kumar",
+          "N9E": "Divya Pratap Singh",
+          "QGL": "Vaibhav Kalta",
+          "QZK": "Ansh Chaturvedi",
+          "QZM": "Mohit Gupta"
+        },
+        "partnerships": [
+          "C8Y.6.23.CK.27.26.38.49",
+          "CK.16.7.FSM.13.6.31.13",
+          "CK.0.0.AML.4.4.4.4",
+          "CK.6.8.CB6.2.5.8.13",
+          "CB6.21.21.B82.7.27.30.48",
+          "CB6.1.8.7OY.2.6.3.14",
+          "7OY.0.4.N9E.0.3.0.7",
+          "N9E.0.5.QZK.0.2.0.7",
+          "QZK.2.6.MXE.0.5.2.11",
+          "QZK.6.9.CL4.4.5.15.14"
+        ]
+      },
       "fow": [
         49,
         62,
@@ -24,6 +81,52 @@
     },
     {
       "balls": 70,
+      "card": {
+        "bat": [
+          "QQ8.0.5.0.0.5.2.3.QZM/-/",
+          "7DM.68.42.13.0/-",
+          "5LT.49.23.3.5/-",
+          "7DK/-",
+          "QGL/-",
+          "7D4/-",
+          "BZ7/-",
+          "DGM/-",
+          "5IY/-",
+          "MJ7/-",
+          "G0W/-"
+        ],
+        "bowl": [
+          "QZM.32.18.0.1",
+          "7OY.14.12.0.0",
+          "CL4.32.12.0.0",
+          "N9E.19.12.0.0",
+          "QZK.36.16.0.0"
+        ],
+        "extras": "0.1.16.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "5IY": "Arpit Guleria",
+          "5LT": "Ekant Sen",
+          "7D4": "Nehal Wadhera",
+          "7DK": "Akash Vasisht",
+          "7DM": "Shubham Arora",
+          "7OY": "Manav Suthar",
+          "BZ7": "Aryaman Singh",
+          "CL4": "Sharwan Godara",
+          "DGM": "Vipin Sharma",
+          "G0W": "Mridul Surroch",
+          "MJ7": "Rohit Kumar",
+          "N9E": "Divya Pratap Singh",
+          "QGL": "Vaibhav Kalta",
+          "QQ8": "Vaibhav Sharma",
+          "QZK": "Ansh Chaturvedi",
+          "QZM": "Mohit Gupta"
+        },
+        "partnerships": [
+          "QQ8.0.5.7DM.0.0.2.5",
+          "7DM.68.42.5LT.49.23.132.65"
+        ]
+      },
       "fow": [
         5
       ],

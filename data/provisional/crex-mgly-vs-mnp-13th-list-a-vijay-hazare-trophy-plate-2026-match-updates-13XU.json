@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "9ZY.67.86.8.3.147.116.2.7OH.AN3/-/",
+          "9ZZ.0.2.0.0.3.1.5.AN3/-/",
+          "5L6.131.131.16.1.285.262.2.5VI.AN3/-/",
+          "QLK.4.10.0.0.168.129.1.614/-/",
+          "24C.46.57.2.0.288.265.1.5VI/-/",
+          "5TS.17.9.1.1.300.288.2.5VI.5UL/-/",
+          "FFJ.8.5.1.0/-",
+          "CSM/-",
+          "IXD/-",
+          "5TV/-",
+          "M88/-"
+        ],
+        "bowl": [
+          "AN3.43.54.4.1",
+          "5UL.55.54.2.0",
+          "A1B.52.36.0.0",
+          "5VI.53.36.0.3",
+          "614.33.60.1.1",
+          "7OH.42.60.0.1"
+        ],
+        "extras": "1.9.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5L6": "Jiwanjot Singh",
+          "5TS": "Akash Kumar Choudhary",
+          "5TV": "Chengkam Sangma",
+          "5UL": "Rex Rajkumar Singh",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "7OH": "Sultan Karim",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "CSM": "Amiangshu Sen",
+          "FFJ": "Roshan Warbah",
+          "IXD": "Manish Sharma",
+          "M88": "Agreas Sangma",
+          "QLK": "Josiah Momin"
+        },
+        "partnerships": [
+          "9ZY.0.1.9ZZ.0.2.1.3",
+          "9ZY.67.85.5L6.42.59.115.144",
+          "5L6.9.11.QLK.4.10.13.21",
+          "5L6.80.61.24C.52.60.133.121",
+          "24C.-6.-3.5TS.3.2.3.-1",
+          "5TS.14.7.FFJ.8.5.23.12"
+        ]
+      },
       "fow": [
         3,
         147,
@@ -28,6 +80,67 @@
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "5UY.0.3.0.0.8.9.4.FFJ/-/",
+          "QYP.45.89.6.0.182.112.8.IXD.24C/-/",
+          "615.1.3.0.0.14.11.4.CSM/-/",
+          "5UO.2.16.0.0.41.18.2.5TV.24C/-/",
+          "61P.24.38.3.0.106.59.1.5TS/-/",
+          "AN3.118.85.14.3.297.259.2.M88.G6N/-/",
+          "A1B.11.11.1.0.206.156.2.5TV.FFJ/-/",
+          "614.6.7.1.0.215.167.2.5TS.24C/-/",
+          "5UL.26.25.3.0.259.221.2.5TS.5TV/-/",
+          "7OH.16.18.2.0.290.257.2.9ZZ.5TS/-/",
+          "5VI.1.2.0.0/-"
+        ],
+        "bowl": [
+          "5TV.51.60.1.2",
+          "9ZZ.43.60.1.1",
+          "M88.33.45.0.1",
+          "5TS.60.60.0.3",
+          "IXD.52.48.1.1",
+          "CSM.7.12.0.0",
+          "9ZY.10.12.0.0"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5TS": "Akash Kumar Choudhary",
+          "5TV": "Chengkam Sangma",
+          "5UL": "Rex Rajkumar Singh",
+          "5UO": "Langlonyamba Keishangbam",
+          "5UY": "Karnajit Yumnam",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "615": "Al Bashid Muhammed",
+          "61P": "Kangabam Priyojit Singh",
+          "7OH": "Sultan Karim",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "CSM": "Amiangshu Sen",
+          "FFJ": "Roshan Warbah",
+          "G6N": "Ibitlang Thabah",
+          "IXD": "Manish Sharma",
+          "M88": "Agreas Sangma",
+          "QYP": "Suresh Singh"
+        },
+        "partnerships": [
+          "5UY.0.3.QYP.8.5.9.8",
+          "QYP.0.0.615.0.2.2.2",
+          "QYP.4.11.5UO.2.16.7.27",
+          "QYP.17.27.61P.24.38.41.65",
+          "QYP.16.46.AN3.37.33.53.79",
+          "AN3.30.13.A1B.11.11.44.24",
+          "AN3.5.2.614.6.7.11.9",
+          "AN3.28.19.5UL.26.25.54.44",
+          "AN3.17.13.7OH.16.18.36.31",
+          "AN3.1.5.5VI.1.2.2.7"
+        ]
+      },
       "fow": [
         8,
         14,

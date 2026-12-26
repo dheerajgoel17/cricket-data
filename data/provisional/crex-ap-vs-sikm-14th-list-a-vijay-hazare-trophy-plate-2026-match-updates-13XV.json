@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5SY.31.56.4.0.110.81.5.B2T/-/",
+          "LZT.4.4.1.0.5.5.5.LFY/-/",
+          "5SK.19.21.3.0.48.39.2.GJW.65F/-/",
+          "ERI.48.57.3.2.159.122.1.5P3/-/",
+          "5PZ.131.93.12.5/-",
+          "25P.110.72.11.4/-",
+          "5RL/-",
+          "8D2/-",
+          "5T3/-",
+          "5SX/-",
+          "MJ3/-"
+        ],
+        "bowl": [
+          "LFY.46.54.0.1",
+          "GJW.94.60.0.1",
+          "B2T.55.54.0.1",
+          "DCY.38.48.0.0",
+          "5P3.53.36.0.1",
+          "GIJ.52.36.0.0",
+          "MAE.16.12.0.0"
+        ],
+        "extras": "2.2.8.3.0",
+        "names": {
+          "25P": "Kranthi Kumar",
+          "5P3": "Techi Neri",
+          "5PZ": "Gurinder Singh",
+          "5RL": "Satyajeet Bachhav",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "65F": "Myendung Singpho",
+          "8D2": "Ankur Malik",
+          "B2T": "Chandan Kumar Singh",
+          "DCY": "Salil Malhotra",
+          "ERI": "Parth Palawat",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "LFY": "Darge Bagra",
+          "LZT": "Amit Rajera",
+          "MAE": "Amarjeet Sharma",
+          "MJ3": "Abishek Kumar"
+        },
+        "partnerships": [
+          "5SY.1.1.LZT.4.4.5.5",
+          "5SY.12.22.5SK.19.21.34.43",
+          "5SY.18.33.ERI.20.30.42.63",
+          "ERI.28.27.5PZ.13.22.41.49",
+          "5PZ.118.71.25P.110.72.236.143"
+        ]
+      },
       "fow": [
         5,
         48,
@@ -24,6 +77,66 @@
     },
     {
       "balls": 278,
+      "card": {
+        "bat": [
+          "5OP.30.33.3.2.64.62.1.5RL/-/",
+          "65F.11.10.2.0.28.31.2.5T3.5PZ/-/",
+          "DCY.99.92.7.2.231.181.2.5PZ.5RL/-/",
+          "MAE.4.9.0.0.79.71.2.25P.5SK/-/",
+          "LHG.5.28.0.0.128.101.2.5T3.CS9/-/",
+          "GIJ.21.32.2.0.189.161.2.5SX.MJ3/-/",
+          "GJW.0.2.0.0.191.161.2.5SX.ERI/-/",
+          "5OJ.13.41.0.0.278.207.1.5RL/-/",
+          "B2T.17.31.2.0.276.207.2.MJ3.5SK/-/",
+          "LFY.0.0.0.0/-",
+          "5P3.0.0.0.0.278.207.13/-/"
+        ],
+        "bowl": [
+          "5T3.45.36.0.2",
+          "MJ3.20.36.0.1",
+          "5RL.29.44.1.2",
+          "25P.36.48.0.1",
+          "8D2.35.42.0.0",
+          "5SX.21.36.0.2",
+          "5PZ.17.36.1.1"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "25P": "Kranthi Kumar",
+          "5OJ": "Kamsha Yangfo",
+          "5OP": "Neelam Obi",
+          "5P3": "Techi Neri",
+          "5PZ": "Gurinder Singh",
+          "5RL": "Satyajeet Bachhav",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "65F": "Myendung Singpho",
+          "8D2": "Ankur Malik",
+          "B2T": "Chandan Kumar Singh",
+          "CS9": "Pranesh Chettri",
+          "DCY": "Salil Malhotra",
+          "ERI": "Parth Palawat",
+          "GIJ": "Shuhel Ansari",
+          "GJW": "Mibom Mosu",
+          "LFY": "Darge Bagra",
+          "LHG": "Takam Jacob",
+          "MAE": "Amarjeet Sharma",
+          "MJ3": "Abishek Kumar"
+        },
+        "partnerships": [
+          "5OP.19.18.65F.11.10.31.28",
+          "5OP.11.15.DCY.19.21.31.36",
+          "DCY.4.6.MAE.4.9.9.15",
+          "DCY.23.21.LHG.5.28.30.49",
+          "DCY.39.29.GIJ.21.32.60.61",
+          "DCY.0.0.GJW.0.2.0.2",
+          "DCY.14.15.5OJ.6.25.20.40",
+          "5OJ.7.14.B2T.17.31.26.45",
+          "5OJ.0.2.LFY.0.0.0.2"
+        ]
+      },
       "fow": [
         28,
         64,

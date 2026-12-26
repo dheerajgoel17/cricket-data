@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7KV.37.19.3.3.37.62.2.172.D1K/-/",
+          "13I.7.4.0.1.13.27.2.1KW.FJ/-/",
+          "G57.17.19.3.0.46.68.2.H9.7KP/-/",
+          "11S.7.9.0.0.56.73.8.H9.1K0/-/",
+          "1KD.1.1.0.0.49.70.4.172.H9/-/",
+          "1KM.46.36.3.3.118.143.2.7KP.LMR/-/",
+          "J6U.14.18.0.1.86.94.2.LXJ.D1K/-/",
+          "1K4.6.7.1.0.100.116.1.LXJ/-/",
+          "176.5.7.0.0/-",
+          "4YC.1.1.0.0/-",
+          "OAY/-"
+        ],
+        "bowl": [
+          "LXJ.23.24.0.2",
+          "7KP.38.18.0.1",
+          "1KW.31.18.0.1",
+          "H9.16.24.0.2",
+          "172.15.24.0.1",
+          "LMR.21.12.0.0"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "11S": "Aminul Islam",
+          "13I": "Mohammad Naim",
+          "172": "Rakibul Hasan",
+          "176": "Hasan Murad",
+          "1K0": "Mahidul Islam Ankon",
+          "1K4": "Sumon Khan",
+          "1KD": "Irfan Sukkur",
+          "1KM": "Jaker Ali",
+          "1KW": "Mukidul Islam",
+          "3": "Joginder Sharma",
+          "4YC": "Shafiqul Islam",
+          "7KP": "Ripon Mondol",
+          "7KV": "Jishan Alam",
+          "D1K": "Shahadat Hossain Dipu",
+          "FJ": "Mohammad Mahmudullah",
+          "G57": "Azizul Hakim",
+          "H9": "Mosaddek Hossain",
+          "J6U": "Tofael Ahmed",
+          "LMR": "Abdul Gaffar Saqlain",
+          "LXJ": "Md Rubel",
+          "OAY": "Leon Islam"
+        },
+        "partnerships": [
+          "7KV.20.9.13I.7.4.27.13",
+          "7KV.17.10.G57.16.14.35.24",
+          "G57.1.5.11S.5.4.6.9",
+          "11S.1.2.1KD.1.1.2.3",
+          "11S.1.3.1KM.1.4.3.7",
+          "1KM.7.12.J6U.14.18.21.30",
+          "1KM.16.7.1K4.6.7.22.14",
+          "1KM.22.13.176.4.6.27.19",
+          "176.1.1.4YC.1.1.2.2"
+        ]
+      },
       "fow": [
         13,
         37,
@@ -32,6 +90,62 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G54.11.9.0.1.11.13.2.J6U.4YC/-/",
+          "165.11.10.1.0.23.24.2.4YC.4YC/-/",
+          "D1K.13.18.2.0.49.45.5.176/-/",
+          "1K0.16.25.0.0.69.57.3.176/-/",
+          "H9.2.4.0.0.64.55.2.J6U.7KV/-/",
+          "FJ.21.20.2.1.105.103.2.4YC.1KD/-/",
+          "LMR.35.25.4.1.117.123.2.OAY.11S/-/",
+          "172.8.7.1.0.119.124.3.OAY/-/",
+          "7KP.1.1.0.0/-",
+          "LXJ.0.1.0.0/-",
+          "1KW/-"
+        ],
+        "bowl": [
+          "OAY.23.24.0.2",
+          "J6U.23.24.0.2",
+          "4YC.31.24.0.2",
+          "176.19.24.0.2",
+          "1K4.25.24.0.0"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "11S": "Aminul Islam",
+          "165": "Parvez Hossain Emon",
+          "172": "Rakibul Hasan",
+          "176": "Hasan Murad",
+          "1K0": "Mahidul Islam Ankon",
+          "1K4": "Sumon Khan",
+          "1KD": "Irfan Sukkur",
+          "1KW": "Mukidul Islam",
+          "3": "Joginder Sharma",
+          "4YC": "Shafiqul Islam",
+          "7KP": "Ripon Mondol",
+          "7KV": "Jishan Alam",
+          "D1K": "Shahadat Hossain Dipu",
+          "FJ": "Mohammad Mahmudullah",
+          "G54": "Zawad Abrar",
+          "H9": "Mosaddek Hossain",
+          "J6U": "Tofael Ahmed",
+          "LMR": "Abdul Gaffar Saqlain",
+          "LXJ": "Md Rubel",
+          "OAY": "Leon Islam"
+        },
+        "partnerships": [
+          "G54.11.9.165.2.2.13.11",
+          "165.9.8.D1K.2.4.11.12",
+          "D1K.11.14.1K0.9.12.21.26",
+          "1K0.7.11.H9.2.4.10.15",
+          "1K0.0.2.FJ.2.3.2.5",
+          "FJ.19.17.LMR.24.19.46.36",
+          "LMR.11.6.172.8.6.20.12",
+          "172.0.1.7KP.1.1.1.2",
+          "7KP.0.0.LXJ.0.1.0.1"
+        ]
+      },
       "fow": [
         11,
         23,

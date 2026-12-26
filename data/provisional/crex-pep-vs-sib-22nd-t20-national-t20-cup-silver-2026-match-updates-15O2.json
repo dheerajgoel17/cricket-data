@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AZ9.77.49.5.4.117.173.4.7MY.184/-/",
+          "QZ5.0.1.0.0.4.5.8.10Z.184/-/",
+          "NCI.59.43.4.4.76.116.4.9LV.184/-/",
+          "QQU.1.3.0.0.79.118.2.10Z.184/-/",
+          "QM9.14.10.2.0.101.155.2.CZW.9LV/-/",
+          "QZ3.10.9.2.0.112.167.1.6JP/-/",
+          "QZ4.1.3.0.0/-",
+          "QXV.1.2.0.0/-",
+          "QMD/-",
+          "QXX/-",
+          "QQW/-"
+        ],
+        "bowl": [
+          "10Z.22.24.0.2",
+          "6JP.31.24.0.1",
+          "77G.35.24.0.0",
+          "18X.46.24.0.0",
+          "CZW.40.24.0.1"
+        ],
+        "extras": "0.1.11.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "18X": "Abbas Afridi",
+          "6JP": "Mohammad Imran Jnr",
+          "77G": "Niaz Khan",
+          "7MY": "Maaz Sadaqat",
+          "9LV": "Ahmed Hussain",
+          "AZ9": "Mirza Tahir Baig",
+          "CZW": "Usman Tariq",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QQU": "Muhammad  Abdul Qadeer",
+          "QQW": "Sharjeel Ahmed",
+          "QXV": "Taha Tariq",
+          "QXX": "Hassan Sajjad",
+          "QZ3": "Ali Hassan",
+          "QZ4": "Rizwan Ahmad",
+          "QZ5": "Mohammad Taha"
+        },
+        "partnerships": [
+          "AZ9.5.3.4QQ.0.1.5.4",
+          "AZ9.43.29.NCI.59.43.111.72",
+          "AZ9.0.0.QQU.0.0.2.0",
+          "AZ9.21.12.QM9.14.10.37.22",
+          "AZ9.2.2.QZ3.10.9.12.11",
+          "AZ9.6.3.QZ4.0.2.6.5",
+          "QZ4.1.1.QXV.1.2.2.3"
+        ]
+      },
       "fow": [
         4,
         76,
@@ -20,6 +73,52 @@
     },
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "7MY.78.44.8.6/-",
+          "NA.91.45.8.6/-",
+          "18X/-",
+          "9LV/-",
+          "10Z/-",
+          "184/-",
+          "6JP/-",
+          "3LU/-",
+          "77G/-",
+          "D23/-",
+          "CZW/-"
+        ],
+        "bowl": [
+          "QMD.46.24.0.0",
+          "NCI.33.18.0.0",
+          "QXX.25.18.0.0",
+          "QQW.28.12.0.0",
+          "QQU.15.6.0.0",
+          "QM9.24.11.0.0"
+        ],
+        "extras": "0.6.2.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "18X": "Abbas Afridi",
+          "3LU": "Nabi Gul",
+          "6JP": "Mohammad Imran Jnr",
+          "77G": "Niaz Khan",
+          "7MY": "Maaz Sadaqat",
+          "9LV": "Ahmed Hussain",
+          "CZW": "Usman Tariq",
+          "D23": "Najab Khan",
+          "NA": "Mohammad Rizwan",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMD": "Abdullah Nawaz",
+          "QQU": "Muhammad  Abdul Qadeer",
+          "QQW": "Sharjeel Ahmed",
+          "QXX": "Hassan Sajjad"
+        },
+        "partnerships": [
+          "7MY.78.44.NA.91.45.177.89"
+        ]
+      },
       "runs": 177,
       "team": "Peshawar Panthers",
       "wickets": 0

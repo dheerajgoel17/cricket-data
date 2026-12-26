@@ -6,6 +6,67 @@
   "innings": [
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "63P.25.35.5.0.53.41.1.G34/-/",
+          "HPU.62.60.8.1.152.135.2.G34.LR5/-/",
+          "A13.28.36.1.1.119.102.2.AVQ.G34/-/",
+          "1Y.40.49.2.1.203.188.2.63T.G34/-/",
+          "5I8.127.81.15.3.288.312.2.63T.63U/-/",
+          "5IU.9.17.0.0.254.257.2.G34.5JE/-/",
+          "63N.11.7.1.0.274.285.2.63T.5JE/-/",
+          "M31.4.5.0.0.294.320.2.64E.63T/-/",
+          "5JA.6.3.0.1.292.319.2.64E.5JE/-/",
+          "5W9.2.2.0.0.295.321.4.5IV.LR5/-/",
+          "63O.0.0.0.0/-"
+        ],
+        "bowl": [
+          "63T.67.60.0.3",
+          "5JE.63.55.1.0",
+          "G34.57.60.0.3",
+          "LPT.46.42.0.0",
+          "A1M.12.12.0.0",
+          "AVQ.19.18.0.1",
+          "64E.56.48.0.2"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5IU": "Rajat Dey",
+          "5IV": "Subhranshu Senapati",
+          "5JA": "Abhijit Sarkar",
+          "5JE": "Rajesh Mohanty",
+          "5W9": "Parvez Sultan",
+          "63N": "Bikramjit Debnath",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "63T": "Debabrata Pradhan",
+          "63U": "Gourav Choudhury",
+          "64E": "Kartik Biswal",
+          "A13": "Sridam Paul",
+          "A1M": "Om T Munde",
+          "AVQ": "Swastik Samal",
+          "G34": "Sambit Baral",
+          "HPU": "Tanmay Ghosh",
+          "LPT": "Sayed T Ahmad",
+          "LR5": "Bikram Samal",
+          "M31": "Sentu Sarkar"
+        },
+        "partnerships": [
+          "63P.25.35.HPU.15.18.41.53",
+          "HPU.26.30.A13.31.36.60.66",
+          "HPU.21.12.1Y.16.21.34.33",
+          "1Y.24.28.5I8.29.23.53.51",
+          "5I8.60.34.5IU.9.17.69.51",
+          "5I8.14.13.63N.11.7.28.20",
+          "5I8.24.11.M31.3.3.27.14",
+          "M31.1.1.5JA.6.3.7.4",
+          "M31.0.1.5W9.1.1.1.2",
+          "5W9.1.1.63O.0.0.1.1"
+        ]
+      },
       "fow": [
         53,
         119,
@@ -36,6 +97,65 @@
     },
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "MAD.21.16.1.2.30.38.2.5I8.63N/-/",
+          "AVQ.15.16.1.1.37.43.2.5I8.5IU/-/",
+          "63U.72.73.7.1.199.206.2.5W9.5IU/-/",
+          "5IV.16.23.1.0.85.82.2.63N.5I8/-/",
+          "64E.19.16.1.0.105.110.1.63O/-/",
+          "G34.47.43.7.0.182.198.2.5JA.M31/-/",
+          "A1M.36.37.5.0.256.256.5.63O/-/",
+          "LR5.10.22.0.0.233.231.2.63N.5W9/-/",
+          "5JE.29.22.3.1.285.294.2.5I8.QON/-/",
+          "63T.20.19.1.0/-",
+          "LPT.1.2.0.0.288.296.2.5I8.63O/-/"
+        ],
+        "bowl": [
+          "5I8.54.54.0.4",
+          "5JA.63.54.0.1",
+          "5W9.54.60.0.1",
+          "63N.50.60.0.2",
+          "63O.55.48.0.2",
+          "1Y.15.12.0.0"
+        ],
+        "extras": "4.1.4.1.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5IU": "Rajat Dey",
+          "5IV": "Subhranshu Senapati",
+          "5JA": "Abhijit Sarkar",
+          "5JE": "Rajesh Mohanty",
+          "5W9": "Parvez Sultan",
+          "63N": "Bikramjit Debnath",
+          "63O": "Chiranjit Paul",
+          "63T": "Debabrata Pradhan",
+          "63U": "Gourav Choudhury",
+          "64E": "Kartik Biswal",
+          "A1M": "Om T Munde",
+          "AVQ": "Swastik Samal",
+          "G34": "Sambit Baral",
+          "LPT": "Sayed T Ahmad",
+          "LR5": "Bikram Samal",
+          "M31": "Sentu Sarkar",
+          "MAD": "Aditya Rout",
+          "QON": "Arindam Barman"
+        },
+        "partnerships": [
+          "MAD.21.16.AVQ.14.14.38.30",
+          "AVQ.1.2.63U.4.5.5.7",
+          "63U.22.25.5IV.16.23.39.48",
+          "63U.8.5.64E.19.16.28.21",
+          "63U.36.34.G34.47.43.88.77",
+          "63U.2.4.A1M.6.13.8.17",
+          "A1M.15.12.LR5.10.22.25.34",
+          "A1M.15.12.5JE.10.11.25.23",
+          "5JE.19.11.63T.19.18.38.29",
+          "63T.1.1.LPT.1.2.2.3"
+        ]
+      },
       "fow": [
         30,
         37,

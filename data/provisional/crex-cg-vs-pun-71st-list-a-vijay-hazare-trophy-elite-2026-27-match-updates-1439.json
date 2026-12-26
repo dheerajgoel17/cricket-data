@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7JB.10.22.1.0.49.21.2.7JH.9S/-/",
+          "E3N.14.29.1.0.56.29.2.3X4.7JH/-/",
+          "CI.61.71.6.0.219.183.2.FG1.9S/-/",
+          "7J5.92.93.7.2.211.181.2.GYO.7EI/-/",
+          "5JX.35.36.1.2.275.232.2.7JH.H04/-/",
+          "5KC.2.3.0.0.226.188.2.GYO.7EI/-/",
+          "5JR.27.35.1.1/-",
+          "ER.17.11.1.1/-",
+          "EA/-",
+          "BZJ/-",
+          "PU2/-"
+        ],
+        "bowl": [
+          "GYO.44.60.0.2",
+          "3X4.50.60.1.1",
+          "7JH.32.42.0.2",
+          "FG1.40.60.0.1",
+          "QYO.55.42.0.0",
+          "G2M.22.18.0.0",
+          "H04.23.18.0.0"
+        ],
+        "extras": "1.2.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "3X4": "Jagjit Singh",
+          "5JR": "Anmol Malhotra",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "7EI": "Arjit Pannu",
+          "7J5": "Uday Saharan",
+          "7JB": "Harnoor Singh",
+          "7JH": "Raj Angad Bawa",
+          "9S": "Manan Vohra",
+          "BZJ": "Gursimran Singh",
+          "CI": "Anmolpreet Singh",
+          "E3N": "Arjun Rajput",
+          "EA": "Mayank Markande",
+          "ER": "Harpreet Brar",
+          "FG1": "Nishunk Birla",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "H04": "Devang Kaushik",
+          "PU2": "Jashan Jindal",
+          "QYO": "Somit"
+        },
+        "partnerships": [
+          "7JB.10.22.E3N.10.27.21.49",
+          "E3N.4.2.CI.4.5.8.7",
+          "CI.56.62.7J5.92.93.152.155",
+          "CI.1.4.5JX.1.4.2.8",
+          "5JX.2.4.5KC.2.3.5.7",
+          "5JX.32.28.5JR.10.21.44.49",
+          "5JR.17.14.ER.17.11.37.25"
+        ]
+      },
       "fow": [
         49,
         56,
@@ -28,6 +85,67 @@
     },
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "GZS.15.26.3.0.59.53.2.ER.EA/-/",
+          "9S.0.2.0.0.8.4.1.BZJ/-/",
+          "H04.79.88.7.2.170.141.2.EA.5JX/-/",
+          "7EI.62.86.4.1.260.203.2.BZJ.EA/-/",
+          "GZ5.2.8.0.0.182.145.2.EA.ER/-/",
+          "7JH.35.47.2.1.255.203.2.ER.EA/-/",
+          "3X4.0.4.0.0.263.204.2.BZJ.5JX/-/",
+          "FG1.6.9.0.0.283.213.2.BZJ.5KC/-/",
+          "G2M.0.1.0.0.264.204.2.BZJ.CI/-/",
+          "QYO.4.16.0.0/-",
+          "GYO.10.9.2.0.295.226.1.5JX/-/"
+        ],
+        "bowl": [
+          "ER.25.60.0.2",
+          "BZJ.39.48.0.5",
+          "PU2.38.42.0.0",
+          "5KC.30.42.0.0",
+          "EA.42.60.0.2",
+          "E3N.33.30.1.0",
+          "7J5.15.12.0.0",
+          "5JX.0.1.0.1"
+        ],
+        "extras": "2.2.8.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "3X4": "Jagjit Singh",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "7EI": "Arjit Pannu",
+          "7J5": "Uday Saharan",
+          "7JH": "Raj Angad Bawa",
+          "9S": "Manan Vohra",
+          "BZJ": "Gursimran Singh",
+          "CI": "Anmolpreet Singh",
+          "E3N": "Arjun Rajput",
+          "EA": "Mayank Markande",
+          "ER": "Harpreet Brar",
+          "FG1": "Nishunk Birla",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "GZ5": "Sanyam Saini",
+          "GZS": "Gurneet Singh",
+          "H04": "Devang Kaushik",
+          "PU2": "Jashan Jindal",
+          "QYO": "Somit"
+        },
+        "partnerships": [
+          "GZS.4.6.9S.0.2.4.8",
+          "GZS.11.20.H04.33.31.49.51",
+          "H04.46.57.7EI.37.54.88.111",
+          "7EI.2.4.GZ5.2.8.4.12",
+          "7EI.23.26.7JH.35.47.58.73",
+          "7EI.0.2.3X4.0.3.0.5",
+          "3X4.0.1.FG1.1.2.1.3",
+          "FG1.0.0.G2M.0.1.0.1",
+          "FG1.5.7.QYO.3.12.9.19",
+          "QYO.1.4.GYO.10.9.13.13"
+        ]
+      },
       "fow": [
         8,
         59,

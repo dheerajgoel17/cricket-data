@@ -6,6 +6,60 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "246.117.116.8.2.268.304.1.5UH/-/",
+          "4C.19.22.3.0.39.34.2.7OK.274/-/",
+          "EI.85.69.11.2.161.173.2.U.A2S/-/",
+          "96H.53.48.4.1.244.269.5.5UH/-/",
+          "C33.17.12.1.1.266.303.2.5UH.A2S/-/",
+          "96S.51.22.6.2/-",
+          "P1F.16.11.0.1/-",
+          "8E4/-",
+          "EF/-",
+          "BJ/-",
+          "949/-"
+        ],
+        "bowl": [
+          "7OK.42.42.0.1",
+          "D0E.25.30.0.0",
+          "CA.72.54.0.0",
+          "A2S.70.54.0.0",
+          "5UH.73.54.0.3",
+          "274.21.18.0.0",
+          "U.64.48.0.1"
+        ],
+        "extras": "0.4.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "246": "Nikin Jose",
+          "274": "Aman Khan",
+          "4C": "Mayank Agarwal",
+          "5UH": "Sagar Paresh Udeshi",
+          "7OK": "Parth Vaghani",
+          "8E4": "Vidwath Kaverappa",
+          "949": "Shreesha Achar",
+          "96H": "Smaran Ravichandran",
+          "96S": "Aneesh K V",
+          "A2S": "Karan Kannan",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "CA": "Sagar Vijay Trivedi",
+          "D0E": "Vasudevan Nitin Pranaav",
+          "EF": "Prasidh Krishna",
+          "EI": "Devdutt Padikkal",
+          "P1F": "Anvay Dravid",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "246.13.17.4C.19.22.34.39",
+          "246.49.53.EI.85.69.139.122",
+          "246.40.35.96H.53.48.96.83",
+          "246.15.10.C33.17.12.34.22",
+          "246.0.1.96S.1.1.1.2",
+          "96S.50.21.P1F.16.11.67.32"
+        ]
+      },
       "fow": [
         39,
         161,
@@ -19,6 +73,62 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "B2P.24.47.2.0.93.75.8.949.P1F/-/",
+          "5V0.75.81.7.2.167.148.2.BJ.4C/-/",
+          "ATL.68.69.8.0.250.236.2.246.949/-/",
+          "274.17.12.2.1.189.174.2.C33.BJ/-/",
+          "D5.2.5.0.0.195.177.5.EF/-/",
+          "U.71.55.7.3/-",
+          "CA.15.9.0.2.264.263.2.246.P1F/-/",
+          "D0E.7.6.1.0.274.274.1.246/-/",
+          "A2S.22.16.4.0.300.316.8.246.P1F/-/",
+          "5UH/-",
+          "7OK/-"
+        ],
+        "bowl": [
+          "EF.54.54.0.1",
+          "8E4.43.48.0.0",
+          "949.59.60.0.1",
+          "BJ.58.54.1.1",
+          "C33.57.48.0.1",
+          "246.41.36.0.4"
+        ],
+        "extras": "2.2.11.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "246": "Nikin Jose",
+          "274": "Aman Khan",
+          "4C": "Mayank Agarwal",
+          "5UH": "Sagar Paresh Udeshi",
+          "5V0": "Mohit Kale",
+          "7OK": "Parth Vaghani",
+          "8E4": "Vidwath Kaverappa",
+          "949": "Shreesha Achar",
+          "A2S": "Karan Kannan",
+          "ATL": "Prasad Pawar",
+          "B2P": "Paras Ratnaparkhe",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "CA": "Sagar Vijay Trivedi",
+          "D0E": "Vasudevan Nitin Pranaav",
+          "D5": "Shashank Singh",
+          "EF": "Prasidh Krishna",
+          "P1F": "Anvay Dravid",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "B2P.24.47.5V0.45.46.75.93",
+          "5V0.30.35.ATL.43.39.73.74",
+          "ATL.8.10.274.17.12.26.22",
+          "ATL.1.1.D5.2.5.3.6",
+          "ATL.16.19.U.41.36.59.55",
+          "U.9.5.CA.15.9.27.14",
+          "U.3.4.D0E.7.6.11.10",
+          "U.18.10.A2S.22.16.42.26"
+        ]
+      },
       "fow": [
         93,
         167,

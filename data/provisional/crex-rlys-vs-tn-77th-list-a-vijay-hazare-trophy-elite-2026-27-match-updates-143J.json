@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6M2.88.90.10.1.163.158.11.EOG/-/",
+          "E6.82.96.7.0.206.190.2.5V6.C8Q/-/",
+          "BPI.33.40.3.1.244.211.2.5V6.QGO/-/",
+          "E7G.3.11.0.0.226.201.2.C8Q.633/-/",
+          "5IC.25.34.1.0.298.280.2.C8Q.CB8/-/",
+          "8WR.14.10.0.1.268.237.2.MP2.5V6/-/",
+          "284.28.17.1.1/-",
+          "5IT.5.2.1.0/-",
+          "6MX/-",
+          "6RR/-",
+          "K72/-"
+        ],
+        "bowl": [
+          "MP2.50.48.0.1",
+          "C8Q.61.54.0.2",
+          "CB8.33.30.0.0",
+          "633.36.42.0.0",
+          "5V6.54.60.0.2",
+          "EOG.39.48.0.0",
+          "JYX.12.18.0.0"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IC": "Pradosh Ranjan Paul",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5V6": "Shivam Chaudhary",
+          "633": "Mohit Raut",
+          "6M2": "B Sai Sudharsan",
+          "6MX": "S Ajith Ram",
+          "6RR": "Jhathavedh Subramanyan",
+          "8WR": "Sunny Sandhu",
+          "BPI": "Sachin B",
+          "C8Q": "Jamshed Alam",
+          "CB8": "Zubair Ali",
+          "E6": "Narayan Jagadeesan",
+          "E7G": "C Andre Siddarth",
+          "EOG": "Daman Singh",
+          "JYX": "Harshal Jadhav",
+          "K72": "Deepesh Devendran",
+          "MP2": "Varun Chaman Lal",
+          "QGO": "Eshaan Goyal"
+        },
+        "partnerships": [
+          "6M2.88.90.E6.72.85.167.175",
+          "E6.10.11.BPI.12.11.23.22",
+          "BPI.8.8.E7G.3.11.11.19",
+          "BPI.6.11.5IC.4.7.10.18",
+          "5IC.11.14.8WR.14.10.26.24",
+          "5IC.10.13.284.28.17.43.30",
+          "284.0.0.5IT.5.2.6.2"
+        ]
+      },
       "fow": [
         163,
         206,
@@ -28,6 +84,63 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QGO.14.15.3.0.27.33.2.8WR.E6/-/",
+          "QOP.16.12.4.0.24.33.2.5IT.E6/-/",
+          "972.21.32.1.1.103.86.1.6RR/-/",
+          "63K.101.127.9.1.279.242.2.K72.8WR/-/",
+          "JYX.31.32.3.1.169.145.2.K72.5IT/-/",
+          "5V6.39.48.1.2.255.219.2.5IT.BPI/-/",
+          "CB8.13.12.1.0.277.241.1.K72/-/",
+          "633.22.20.3.1/-",
+          "MP2.0.2.0.0.282.244.2.K72.8WR/-/",
+          "C8Q.0.0.0.0/-",
+          "EOG/-"
+        ],
+        "bowl": [
+          "8WR.23.30.2.1",
+          "5IT.68.60.0.2",
+          "6MX.49.60.1.0",
+          "284.40.60.1.0",
+          "6RR.51.48.0.1",
+          "K72.31.42.0.4"
+        ],
+        "extras": "0.3.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5V6": "Shivam Chaudhary",
+          "633": "Mohit Raut",
+          "63K": "Upendra Yadav",
+          "6MX": "S Ajith Ram",
+          "6RR": "Jhathavedh Subramanyan",
+          "8WR": "Sunny Sandhu",
+          "972": "Kush Tushar Marathe",
+          "BPI": "Sachin B",
+          "C8Q": "Jamshed Alam",
+          "CB8": "Zubair Ali",
+          "E6": "Narayan Jagadeesan",
+          "EOG": "Daman Singh",
+          "JYX": "Harshal Jadhav",
+          "K72": "Deepesh Devendran",
+          "MP2": "Varun Chaman Lal",
+          "QGO": "Eshaan Goyal",
+          "QOP": "Jayant Lakhan"
+        },
+        "partnerships": [
+          "QGO.14.12.QOP.16.12.33.24",
+          "QGO.0.3.972.0.0.0.3",
+          "972.21.32.63K.31.44.53.76",
+          "63K.27.34.JYX.31.32.59.66",
+          "63K.34.38.5V6.39.48.74.86",
+          "63K.9.10.CB8.13.12.22.22",
+          "63K.0.1.633.1.1.1.2",
+          "633.1.1.MP2.0.2.2.3",
+          "633.20.18.C8Q.0.0.21.18"
+        ]
+      },
       "fow": [
         24,
         27,

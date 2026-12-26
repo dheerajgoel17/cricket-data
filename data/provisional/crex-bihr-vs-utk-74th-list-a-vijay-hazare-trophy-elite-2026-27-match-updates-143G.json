@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 251,
+      "card": {
+        "bat": [
+          "5QJ.0.2.0.0.2.0.5.5TR/-/",
+          "QXA.1.6.0.0.11.2.2.BWM.5MU/-/",
+          "A16.59.98.3.0.204.135.3.5MH/-/",
+          "OYL.1.3.0.0.27.8.4.C4/-/",
+          "FGJ.41.54.3.2.129.80.5.5TR/-/",
+          "7E3.29.37.3.1.199.134.2.5MH.C4/-/",
+          "QZJ.2.11.0.0.213.136.5.5MH/-/",
+          "QOK.11.23.1.0.249.151.2.5MH.5MQ/-/",
+          "G7A.4.15.0.0.240.150.2.5MH.5MU/-/",
+          "A44.0.0.0.0/-",
+          "QLM.0.2.0.0.251.151.2.5MH.LUV/-/"
+        ],
+        "bowl": [
+          "5TR.26.36.0.2",
+          "BWM.18.36.2.1",
+          "BWE.43.36.0.0",
+          "5MS.24.54.0.0",
+          "C4.32.54.0.0",
+          "5MH.7.35.2.6"
+        ],
+        "extras": "1.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5MS": "Mayank Mishra",
+          "5MU": "Saurabh Rawat",
+          "5QJ": "Mangal Mahrour",
+          "5TR": "Abhay Negi",
+          "7E3": "Bipin Saurabh",
+          "A16": "Piyush Singh",
+          "A44": "Sakib Hussain",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "FGJ": "Ayush Loharuka",
+          "G7A": "Prashant Kumar Singh",
+          "LUV": "Lakshya Raichandani",
+          "OYL": "Aditya Raj Jha",
+          "QLM": "Vasudev Prasad Singh",
+          "QOK": "Altamish Ashraf",
+          "QXA": "Ashish Kumar",
+          "QZJ": "Suraj Rathore"
+        },
+        "partnerships": [
+          "5QJ.0.2.QXA.0.0.0.2",
+          "QXA.1.6.A16.1.3.2.9",
+          "A16.4.13.OYL.1.3.6.16",
+          "A16.29.48.FGJ.41.54.72.102",
+          "A16.25.33.7E3.29.37.54.70",
+          "A16.0.1.QZJ.1.4.1.5",
+          "QZJ.1.7.QOK.0.2.1.9",
+          "QOK.10.12.G7A.4.15.14.27",
+          "QOK.1.9.A44.0.0.1.9",
+          "A44.0.0.QLM.0.2.0.2"
+        ]
+      },
       "fow": [
         2,
         11,
@@ -36,6 +95,56 @@
     },
     {
       "balls": 179,
+      "card": {
+        "bat": [
+          "LUV.37.46.5.0.114.88.2.G7A.A16/-/",
+          "5MQ.69.81.8.1.136.115.2.A44.QXA/-/",
+          "5MH.13.16.1.0.148.126.2.A44.A16/-/",
+          "5P8.14.22.1.0/-",
+          "BUK.17.14.2.0/-",
+          "5MU/-",
+          "C4/-",
+          "5TR/-",
+          "5MS/-",
+          "BWE/-",
+          "BWM/-"
+        ],
+        "bowl": [
+          "QLM.15.30.1.0",
+          "G7A.52.48.0.1",
+          "A44.28.42.0.2",
+          "QZJ.36.42.0.0",
+          "OYL.23.17.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5MS": "Mayank Mishra",
+          "5MU": "Saurabh Rawat",
+          "5P8": "Vaibhav Kandpal",
+          "5TR": "Abhay Negi",
+          "A16": "Piyush Singh",
+          "A44": "Sakib Hussain",
+          "BUK": "Harsh Rana",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "G7A": "Prashant Kumar Singh",
+          "LUV": "Lakshya Raichandani",
+          "OYL": "Aditya Raj Jha",
+          "QLM": "Vasudev Prasad Singh",
+          "QXA": "Ashish Kumar",
+          "QZJ": "Suraj Rathore"
+        },
+        "partnerships": [
+          "LUV.37.46.5MQ.48.68.88.114",
+          "5MQ.21.13.5MH.6.9.27.22",
+          "5MH.7.7.5P8.2.5.11.12",
+          "5P8.12.17.BUK.17.14.29.31"
+        ]
+      },
       "fow": [
         114,
         136,
