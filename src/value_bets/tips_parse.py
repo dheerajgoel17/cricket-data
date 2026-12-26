@@ -589,8 +589,50 @@ _BOSS_TERSE_RUNLINE = re.compile(
 )
 
 
+# A tipster with the to_score_runline setting posts a side's run line as "{side} to score N runs": Yes at N (N or more wins, even odds),
+# or "to score over N" as a plain over. Only a whole line, only a side (a side word or a team code), and only above 100: a lower or
+# century number can be a batter's, so those stay as posted.
+_TO_SCORE_RUNS = re.compile(
+    r"^(?P<team>[A-Za-z][A-Za-z .&'-]{0,40}?)[ \t]+to[ \t]+score[ \t]+(?:(?P<over>over)[ \t]+)?(?P<line>10[1-9]|1[1-9]\d|[2-9]\d{2})[ \t]+runs?"
+    r"(?P<price>[ \t]*(?:@|\bat\b)[ \t]*(?:\d+(?:\.\d+)?|evens?))?[ \t]*$", re.I | re.M,
+)
+_TEAM_CODE = re.compile(r"[A-Z]{2,4}(?: W)?")
+
+
+def _to_score_runline(m: re.Match[str]) -> str:
+    team = m["team"]
+    if not (_boss_side(team) or _TEAM_CODE.fullmatch(team)):
+        return m[0]
+    line = f"{team} team total runs over {m['line']}" if m["over"] else f"{team} lambi {m['line']} Yes"
+    return line + (m["price"] or "")
+
+
+# A tipster with the more_on_winner setting adds to a match bet with "More On {side} @ price": a second winner bet at that price.
+_MORE_ON = re.compile(r"^(?:add(?:ed)?[ \t]+)?more[ \t]+on[ \t]+(?P<team>[A-Za-z][A-Za-z .&'-]{0,40}?)[ \t]*(?P<price>@[ \t]*\d+(?:\.\d+)?)", re.I | re.M)
+
+
+def _more_on(m: re.Match[str]) -> str:
+    team = m["team"]
+    return f"{team} backed {m['price']}" if _boss_side(team) or _TEAM_CODE.fullmatch(team) else m[0]
+
+
+def _verified_wording(text: str, tipster_key: str) -> str:
+    """The post with the tipster's own verified wordings (config/tipsters.json) put into words the rules read."""
+    if tipster_settings.setting(tipster_key, "to_score_runline"):
+        text = _TO_SCORE_RUNS.sub(_to_score_runline, text)
+    if tipster_settings.setting(tipster_key, "more_on_winner"):
+        text = _MORE_ON.sub(_more_on, text)
+    return text
+
+
+def reads_verified_wording(text: str, tipster_key: str) -> bool:
+    """Is this post in one of the tipster's verified wordings? The rules alone read it: the readers are not asked."""
+    return _verified_wording(text, tipster_key) != text
+
+
 def tip_market_text(text: str, tipster_key: str) -> str:
     """Normalize verified tipster-specific phrasing without changing the source text (the tipster's settings in config/tipsters.json)."""
+    text = _verified_wording(text, tipster_key)
     if tipster_settings.setting(tipster_key, "boundary_rewrite"):
         return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
     if tipster_settings.setting(tipster_key, "terse_runline"):
