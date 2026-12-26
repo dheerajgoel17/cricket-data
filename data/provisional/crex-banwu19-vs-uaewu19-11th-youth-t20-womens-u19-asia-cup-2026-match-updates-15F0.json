@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QDK.31.32.3.0.60.52.1.QW4/15.44-92.67/",
+          "QVW.0.2.0.0.4.1.1.OV5/14.50-76.32/",
+          "QDO.8.16.0.0.39.31.2.QW3.E9Q/15.17-79.82/",
+          "CTL.10.18.0.0.75.65.4.OV5/13.69-80.18/",
+          "GJS.14.15.2.0.87.74.2.CIZ.DOX/18.62-117.48/",
+          "GCU.18.14.2.0.112.101.2.CIZ.OV5/28.22-110.43/",
+          "QDN.2.7.0.0.98.84.8.QW4.E9Q/5.50-39.29/",
+          "GCS.12.10.1.0/12.17-72.28",
+          "QDQ.9.6.1.0/1.67-33.33",
+          "QVX/-",
+          "QVV/0.00-0.00"
+        ],
+        "bowl": [
+          "OV5.23.24.0.1",
+          "CIZ.18.24.0.2",
+          "OY0.19.18.0.0",
+          "QW3.17.18.0.1",
+          "QW4.21.24.0.2",
+          "QW5.13.12.0.0"
+        ],
+        "extras": "2.1.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "CIZ": "Al Maseera Jahangir",
+          "CTL": "Nishita Akter Nishi",
+          "DOX": "Mehak Thakur",
+          "E9Q": "Emily Thomas",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "GJS": "Sadia Islam",
+          "OV5": "Janani Thirukkumaran",
+          "OY0": "Simran Sheth",
+          "QDK": "Achena Jannat",
+          "QDN": "Bibi Ayesha",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba",
+          "QVX": "Otoshi Mojumder",
+          "QW3": "Fiza Ayub",
+          "QW4": "Sai Nikhil Thite",
+          "QW5": "Afsha Khan"
+        },
+        "partnerships": [
+          "QDK.1.2.QVW.0.2.1.4",
+          "QDK.19.19.QDO.8.16.30.35",
+          "QDK.11.11.CTL.6.10.21.21",
+          "CTL.4.8.GJS.9.7.13.15",
+          "GJS.5.8.GCU.4.4.9.12",
+          "GCU.7.4.QDN.2.7.10.11",
+          "GCU.7.6.GCS.10.8.17.14",
+          "GCS.2.2.QDQ.9.6.13.8"
+        ]
+      },
       "fow": [
         4,
         39,
@@ -30,6 +86,64 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CIZ.5.7.1.0.16.9.5.QVX/0.50-14.29/",
+          "QW1.1.2.0.0.7.7.5.CTL/8.50-60.71/",
+          "QVY.16.26.1.0.59.37.1.QDQ/17.00-75.56/",
+          "DOX.0.6.0.0.24.10.2.CTL.QVV/29.00-111.54/",
+          "OV5.36.47.3.0/4.00-47.06",
+          "E9Q.4.9.0.0.77.44.2.QVW.QVV/5.50-78.57/",
+          "QVZ.5.3.1.0.83.51.2.QDQ.QDK/8.00-47.06/",
+          "QW5.4.9.0.0.100.64.4.QDK.GJS/-/",
+          "QW4.2.6.0.0.110.72.5.CTL/1.00-12.50/",
+          "QW3.3.4.0.0.118.85.1.QVW/3.00-33.33/",
+          "OY0.1.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "QVV.16.18.0.0",
+          "CTL.12.24.0.3",
+          "QVX.15.24.0.1",
+          "GCS.8.12.0.0",
+          "QDQ.11.24.0.2",
+          "QVW.19.18.0.2"
+        ],
+        "extras": "4.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "CIZ": "Al Maseera Jahangir",
+          "CTL": "Nishita Akter Nishi",
+          "DOX": "Mehak Thakur",
+          "E9Q": "Emily Thomas",
+          "GCS": "Farjana Easmin",
+          "GJS": "Sadia Islam",
+          "OV5": "Janani Thirukkumaran",
+          "OY0": "Simran Sheth",
+          "QDK": "Achena Jannat",
+          "QDQ": "Tithi Das Aporna",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba",
+          "QVX": "Otoshi Mojumder",
+          "QVY": "Malavika Rajeev",
+          "QVZ": "Neha Kumari",
+          "QW1": "Merlin Abraham",
+          "QW3": "Fiza Ayub",
+          "QW4": "Sai Nikhil Thite",
+          "QW5": "Afsha Khan"
+        },
+        "partnerships": [
+          "CIZ.5.5.QW1.1.2.7.7",
+          "CIZ.0.2.QVY.2.7.2.9",
+          "QVY.1.2.DOX.0.6.1.8",
+          "QVY.13.17.OV5.8.18.27.35",
+          "OV5.3.9.E9Q.4.9.7.18",
+          "OV5.2.3.QVZ.5.3.7.6",
+          "OV5.7.8.QW5.4.9.13.17",
+          "OV5.6.4.QW4.2.6.8.10",
+          "OV5.10.4.QW3.3.4.13.8",
+          "OV5.0.1.OY0.1.1.1.2"
+        ]
+      },
       "fow": [
         7,
         16,

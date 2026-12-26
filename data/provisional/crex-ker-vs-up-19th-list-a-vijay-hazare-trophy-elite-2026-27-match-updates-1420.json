@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 242,
+      "card": {
+        "bat": [
+          "5M4.36.50.1.1.105.55.2.ACU.5TL/-/",
+          "C9L.3.23.0.0.46.22.2.EY3.5TL/-/",
+          "154.2.12.0.0.66.28.5.62O/-/",
+          "8DI.41.62.5.0.178.116.4.EY3/-/",
+          "DR.32.35.3.0.181.117.8.9U.5TL/-/",
+          "135.51.35.7.2.241.171.2.62O.A1Q/-/",
+          "CCQ.0.2.0.0.183.117.2.9U.EWB/24.00-75.00/",
+          "36.0.1.0.0.184.117.4.EY3/-/",
+          "LCS.0.3.0.0.190.120.4.5TH/-/",
+          "15B.3.19.0.0/-",
+          "C7F.0.1.0.0.242.171.1.62O/-/"
+        ],
+        "bowl": [
+          "QMO.30.42.1.0",
+          "EY3.14.36.0.1",
+          "62O.37.38.0.3",
+          "ACU.29.36.0.1",
+          "9U.31.60.1.2",
+          "EG2.29.30.0.0"
+        ],
+        "extras": "0.1.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "135": "Sameer Rizvi",
+          "154": "Priyam Garg",
+          "15B": "Kartik Tyagi",
+          "36": "Bhuvneshwar Kumar",
+          "5M4": "Madhav Kaushik",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "62O": "Sijomon Joseph",
+          "8DI": "Karan Sharma",
+          "9U": "Jalaj Saxena",
+          "A1Q": "Krishna Prasad",
+          "ACU": "Akhil Scaria",
+          "C7F": "Karan Chaudhary",
+          "C9L": "Aditya Sharma",
+          "CCQ": "Vipraj Nigam",
+          "DR": "Rinku Singh",
+          "EG2": "Karthik B Nair",
+          "EWB": "Hari Krishnan MU",
+          "EY3": "Nikhil M",
+          "LCS": "Kartik Yadav",
+          "QMO": "Pavan Raj"
+        },
+        "partnerships": [
+          "5M4.19.23.C9L.3.23.22.46",
+          "5M4.2.8.154.2.12.6.20",
+          "5M4.15.19.8DI.11.21.27.40",
+          "8DI.30.41.DR.26.38.61.79",
+          "DR.6.-5.135.0.0.1.-5",
+          "135.0.0.CCQ.0.1.0.1",
+          "135.0.0.36.0.1.0.1",
+          "135.3.3.LCS.0.3.3.6",
+          "135.48.32.15B.3.19.51.51",
+          "15B.0.0.C7F.0.1.0.1"
+        ]
+      },
       "fow": [
         46,
         66,
@@ -36,6 +96,66 @@
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "A1Q.2.12.0.0.18.8.1.36/-/",
+          "5TL.15.32.1.0.78.35.2.CCQ.15B/-/",
+          "9U.17.31.2.0.71.33.2.LCS.36/-/",
+          "HC5.46.39.5.2.165.99.4.5LJ/-/",
+          "ACU.16.58.0.0.177.103.5.LCS/-/",
+          "5TH.41.64.2.2/-",
+          "62O.2.20.0.0.207.110.2.15B.C9L/-/",
+          "HF0.22.26.0.2.254.144.2.36.5M4/-/",
+          "EY3.0.6.0.0.270.149.1.36/-/",
+          "EG2.5.9.1.0/-",
+          "QMO/-"
+        ],
+        "bowl": [
+          "36.21.60.1.3",
+          "C7F.17.24.0.0",
+          "LCS.32.54.2.2",
+          "CCQ.36.48.0.1",
+          "8DI.28.60.2.0",
+          "15B.32.45.1.1",
+          "DR.6.6.0.0"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15B": "Kartik Tyagi",
+          "36": "Bhuvneshwar Kumar",
+          "5LJ": "Abhishek Goswami",
+          "5M4": "Madhav Kaushik",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "62O": "Sijomon Joseph",
+          "8DI": "Karan Sharma",
+          "9U": "Jalaj Saxena",
+          "A1Q": "Krishna Prasad",
+          "ACU": "Akhil Scaria",
+          "C7F": "Karan Chaudhary",
+          "C9L": "Aditya Sharma",
+          "CCQ": "Vipraj Nigam",
+          "DR": "Rinku Singh",
+          "EG2": "Karthik B Nair",
+          "EY3": "Nikhil M",
+          "HC5": "Abhishek P Nair",
+          "HF0": "Krishna Devan",
+          "LCS": "Kartik Yadav",
+          "QMO": "Pavan Raj"
+        },
+        "partnerships": [
+          "A1Q.2.12.5TL.6.6.8.18",
+          "5TL.8.22.9U.17.31.25.53",
+          "5TL.1.4.HC5.1.3.2.7",
+          "HC5.45.36.ACU.15.51.64.87",
+          "ACU.1.7.5TH.3.5.4.12",
+          "5TH.4.10.62O.2.20.7.30",
+          "5TH.10.21.HF0.22.26.34.47",
+          "5TH.4.10.EY3.0.6.5.16",
+          "5TH.20.18.EG2.5.9.26.27"
+        ]
+      },
       "fow": [
         18,
         71,

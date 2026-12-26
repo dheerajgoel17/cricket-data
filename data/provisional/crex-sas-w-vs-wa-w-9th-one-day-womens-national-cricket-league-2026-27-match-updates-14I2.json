@@ -6,6 +6,55 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "32O.40.32.8.0.56.62.2.374.4WR/49.00-86.73/",
+          "BM1.40.49.4.1.109.102.2.3LB.32L/-/",
+          "36C.4.12.0.0.73.80.5.SM/56.50-67.26/",
+          "367.65.72.8.0.250.212.2.B3T.32L/24.00-84.21/",
+          "3C7.13.16.2.0.134.132.1.SM/8.00-50.00/",
+          "B1Z.1.4.0.0.139.133.5.374/-/",
+          "35X.58.82.8.1/-",
+          "3EX.10.18.1.0.273.228.8.SM.32L/13.00-61.90/",
+          "FGA.12.14.1.0.299.257.1.3LB/-/",
+          "77V.0.1.0.0.300.257.3.3LB.3LB/1.00-16.67/",
+          "9QH/-"
+        ],
+        "bowl": [
+          "B3R.30.48.1.0",
+          "788.28.12.0.0",
+          "SM.56.60.0.3",
+          "B3T.62.60.0.1",
+          "374.30.60.2.2",
+          "3LB.47.60.0.3"
+        ],
+        "extras": "0.4.10.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "32L": "Bridget Patterson",
+          "32O": "Chloe Piparo",
+          "35X": "Taneale Peschel",
+          "367": "Mathilda Carmichael",
+          "36C": "Mikayla Hinkley",
+          "374": "Jemma Barsby",
+          "3C7": "Bhavi Devchand",
+          "3EX": "Lilly Mills",
+          "3LB": "Madeline Penna",
+          "4WR": "Kate Peterson",
+          "77V": "Amy Louise Edgar",
+          "788": "Ella Wilson",
+          "9QH": "Zoe Britcliffe",
+          "B1Z": "Chloe Ainsworth",
+          "B3R": "Maggie Clark",
+          "B3T": "Eleanor Larosa",
+          "BM1": "Ines McKeon",
+          "FGA": "Ruby Strange",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "35X.0.0.77V.0.1.0.1"
+        ]
+      },
       "fow": [
         56,
         73,
@@ -23,6 +72,62 @@
     },
     {
       "balls": 268,
+      "card": {
+        "bat": [
+          "9Q7.24.30.4.0.56.45.2.77V.3C7/11.50-74.19/",
+          "32L.52.72.6.0.158.152.1.FGA/19.00-70.37/",
+          "37Q.123.106.14.1/137.00-116.10",
+          "3MB.10.13.1.0.183.181.2.3EX.35X/-/",
+          "3LB.0.2.0.0.185.181.2.3EX.3C7/56.50-100.00/",
+          "4WR.1.2.0.0.187.182.2.77V.36C/-/",
+          "374.16.24.2.0.230.217.1.77V/55.00-68.75/",
+          "B3T.22.19.3.0/15.50-49.21",
+          "SM/20.00-90.91",
+          "788/2.00-40.00",
+          "B3R/-"
+        ],
+        "bowl": [
+          "9QH.31.34.0.0",
+          "77V.59.60.0.3",
+          "FGA.45.48.0.1",
+          "3EX.53.60.0.2",
+          "35X.23.24.0.0",
+          "B1Z.31.30.0.0",
+          "3C7.14.12.0.0"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "32L": "Bridget Patterson",
+          "35X": "Taneale Peschel",
+          "36C": "Mikayla Hinkley",
+          "374": "Jemma Barsby",
+          "37Q": "Courtney Webb",
+          "3C7": "Bhavi Devchand",
+          "3EX": "Lilly Mills",
+          "3LB": "Madeline Penna",
+          "3MB": "Hollie Armitage",
+          "4WR": "Kate Peterson",
+          "77V": "Amy Louise Edgar",
+          "788": "Ella Wilson",
+          "9Q7": "Emma de Broughe",
+          "9QH": "Zoe Britcliffe",
+          "B1Z": "Chloe Ainsworth",
+          "B3R": "Maggie Clark",
+          "B3T": "Eleanor Larosa",
+          "FGA": "Ruby Strange",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "9Q7.24.30.32L.15.26.45.56",
+          "32L.37.46.37Q.68.56.107.102",
+          "37Q.18.12.3MB.10.13.29.25",
+          "37Q.0.0.3LB.0.1.0.1",
+          "37Q.0.0.4WR.1.2.1.2",
+          "37Q.19.19.374.16.24.35.43",
+          "37Q.18.19.B3T.22.19.41.38"
+        ]
+      },
       "fow": [
         56,
         158,

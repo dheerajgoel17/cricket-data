@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "DF.127.104.17.3.207.214.4.ARK/-/",
+          "BRL.12.10.1.1.28.28.1.CH/-/",
+          "BRR.54.74.5.1.175.181.2.C8K.B82/-/",
+          "2WJ.79.61.5.3/-",
+          "BQW.11.8.2.0.220.231.8.ARK.FSM/-/",
+          "DYK.11.17.0.0.248.259.8.7OY.FSM/-/",
+          "7JR.24.20.3.0.283.297.2.646.B82/-/",
+          "5RV.10.7.0.1/-",
+          "5RX/-",
+          "5RO/-",
+          "DTZ/-"
+        ],
+        "bowl": [
+          "CH.58.60.0.1",
+          "646.66.60.1.1",
+          "ARK.87.60.0.1",
+          "7OY.56.60.0.1",
+          "CWJ.55.42.0.0",
+          "C8K.15.18.0.1"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WJ": "Ankit Bawne",
+          "5RO": "Pradeep Dadhe",
+          "5RV": "Shamshuzama Kazi",
+          "5RX": "Mukesh Choudhary",
+          "646": "Arafat Khan",
+          "7JR": "Vicky Ostwal",
+          "7OY": "Manav Suthar",
+          "ARK": "Sahil Dhiwan",
+          "B82": "Mukul Choudhary",
+          "BQW": "Arshin Kulkarni",
+          "BRL": "Sahil Parakh",
+          "BRR": "Rushikesh Sonavne",
+          "C8K": "Anshul Garhwal",
+          "CH": "Khaleel Ahmed",
+          "CWJ": "Kukna Ajay Singh",
+          "DF": "Prithvi Shaw",
+          "DTZ": "Tanay Sanghavi",
+          "DYK": "Niraj Joshi",
+          "FSM": "Kartik Sharma"
+        },
+        "partnerships": [
+          "DF.9.18.BRL.12.10.28.28",
+          "DF.99.73.BRR.54.74.153.147",
+          "DF.19.13.2WJ.14.19.33.32",
+          "2WJ.6.5.BQW.11.8.17.13",
+          "2WJ.16.12.DYK.5.8.28.20",
+          "2WJ.13.15.7JR.24.20.38.35",
+          "2WJ.30.10.5RV.10.7.41.17"
+        ]
+      },
       "fow": [
         28,
         175,
@@ -28,6 +83,64 @@
     },
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "C8Y.15.14.3.0.21.22.1.5RO/-/",
+          "7OW.18.18.4.0.35.39.5.5RO/-/",
+          "C8K.11.19.2.0.54.47.2.DTZ.5RX/-/",
+          "FSM.60.64.4.2.173.156.2.DYK.DTZ/-/",
+          "AML.41.45.5.0.146.135.4.BRL/-/",
+          "B82.9.14.0.0.175.156.5.DTZ/-/",
+          "7OY.28.50.3.0.256.219.2.5RV.7JR/-/",
+          "CWJ.45.50.4.2.292.257.2.DTZ.BSG/-/",
+          "ARK.13.12.2.0.277.237.5.5RV/-/",
+          "646.7.4.0.1.282.245.2.5RV.DYK/-/",
+          "CH.1.2.0.0/-"
+        ],
+        "bowl": [
+          "5RX.49.54.0.0",
+          "5RO.38.42.0.2",
+          "DTZ.41.58.3.3",
+          "7JR.45.60.1.0",
+          "5RV.61.60.0.3",
+          "DYK.17.18.0.1"
+        ],
+        "extras": "5.1.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5RO": "Pradeep Dadhe",
+          "5RV": "Shamshuzama Kazi",
+          "5RX": "Mukesh Choudhary",
+          "646": "Arafat Khan",
+          "7JR": "Vicky Ostwal",
+          "7OW": "Abhijeet Tomar",
+          "7OY": "Manav Suthar",
+          "AML": "Karan Lamba",
+          "ARK": "Sahil Dhiwan",
+          "B82": "Mukul Choudhary",
+          "BRL": "Sahil Parakh",
+          "BSG": "Harshal Kate",
+          "C8K": "Anshul Garhwal",
+          "C8Y": "Sachin Yadav",
+          "CH": "Khaleel Ahmed",
+          "CWJ": "Kukna Ajay Singh",
+          "DTZ": "Tanay Sanghavi",
+          "DYK": "Niraj Joshi",
+          "FSM": "Kartik Sharma"
+        },
+        "partnerships": [
+          "C8Y.15.14.7OW.5.7.22.21",
+          "7OW.13.11.C8K.4.3.17.14",
+          "C8K.7.16.FSM.1.3.8.19",
+          "FSM.47.47.AML.41.45.88.92",
+          "FSM.12.14.B82.9.13.21.27",
+          "B82.0.1.7OY.0.1.0.2",
+          "7OY.28.49.CWJ.30.32.63.81",
+          "CWJ.4.9.ARK.13.12.18.21",
+          "CWJ.1.1.646.7.4.8.5",
+          "CWJ.10.8.CH.1.2.12.10"
+        ]
+      },
       "fow": [
         21,
         35,

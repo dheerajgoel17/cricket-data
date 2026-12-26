@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5R2.80.84.4.1.218.175.4.CSM/-/",
+          "M2B.7.14.1.0.26.19.2.9ZZ.9ZY/-/",
+          "M83.34.55.4.1.110.80.1.IXD/-/",
+          "639.43.47.2.1.183.149.2.IXD.M88/-/",
+          "9ZO.4.12.0.0.203.160.2.5TS.24C/-/",
+          "7E8.10.14.1.0.237.187.2.IXD.M88/-/",
+          "668.11.21.0.0.256.202.5.M88/-/",
+          "G29.38.41.5.0/-",
+          "66N.1.3.0.0.259.203.5.9ZY/-/",
+          "7E7.1.4.0.0.266.206.1.5TV/-/",
+          "QPT.4.5.1.0/-"
+        ],
+        "bowl": [
+          "9ZZ.38.48.0.1",
+          "5TV.43.42.0.1",
+          "5TS.40.54.0.1",
+          "IXD.37.60.0.3",
+          "M88.39.42.0.1",
+          "CSM.24.30.0.0",
+          "9ZY.16.24.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5R2": "Manender Narender Singh",
+          "5TS": "Akash Kumar Choudhary",
+          "5TV": "Chengkam Sangma",
+          "639": "Chinmay Sutar",
+          "668": "Vikash Kumar",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7E8": "Joseph Lalthankhuma",
+          "9ZO": "Jehu Anderson",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "CSM": "Amiangshu Sen",
+          "G29": "Khiangte Vanrotlinga",
+          "IXD": "Manish Sharma",
+          "M2B": "Sahil Reza",
+          "M83": "Johan Lalbiakkima",
+          "M88": "Agreas Sangma",
+          "QPT": "Lalthianawma Omoma"
+        },
+        "partnerships": [
+          "5R2.12.12.M2B.7.14.19.26",
+          "5R2.26.29.M83.34.55.61.84",
+          "5R2.25.26.639.43.47.69.73",
+          "5R2.7.8.9ZO.4.12.11.20",
+          "5R2.10.9.7E8.5.6.15.15",
+          "5R2.5.8.668.6.11.12.19",
+          "668.5.10.G29.9.9.15.19",
+          "G29.0.0.66N.1.3.1.3",
+          "G29.2.3.7E7.1.4.3.7",
+          "G29.27.29.QPT.4.5.32.34"
+        ]
+      },
       "fow": [
         26,
         110,
@@ -23,6 +82,65 @@
     },
     {
       "balls": 280,
+      "card": {
+        "bat": [
+          "9ZY.15.25.3.0.47.27.2.7E7.5R2/-/",
+          "GEH.25.64.2.0.126.82.1.M2B/-/",
+          "5L6.14.17.2.0.73.44.1.G29/-/",
+          "QLK.91.91.10.0.239.193.2.M83.7F3/-/",
+          "24C.23.26.2.0.183.145.2.G29.9ZO/-/",
+          "CSM.27.39.1.0.275.235.2.7E7.7E8/-/",
+          "9ZZ.29.17.2.2/-",
+          "5TS.3.4.0.0/-",
+          "IXD/-",
+          "5TV/-",
+          "M88/-"
+        ],
+        "bowl": [
+          "66N.13.30.0.0",
+          "7E7.46.54.1.2",
+          "G29.41.58.0.2",
+          "QPT.27.30.0.0",
+          "M83.40.42.0.1",
+          "M2B.37.30.0.1",
+          "639.32.36.0.0"
+        ],
+        "extras": "0.3.6.3.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5L6": "Jiwanjot Singh",
+          "5R2": "Manender Narender Singh",
+          "5TS": "Akash Kumar Choudhary",
+          "5TV": "Chengkam Sangma",
+          "639": "Chinmay Sutar",
+          "66N": "Kuldip Yadav",
+          "7E7": "Remruatdika Ralte",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "9ZO": "Jehu Anderson",
+          "9ZY": "Raj Biswa",
+          "9ZZ": "Swarajeet Das",
+          "CSM": "Amiangshu Sen",
+          "G29": "Khiangte Vanrotlinga",
+          "GEH": "Nishanta Chakraborty",
+          "IXD": "Manish Sharma",
+          "M2B": "Sahil Reza",
+          "M83": "Johan Lalbiakkima",
+          "M88": "Agreas Sangma",
+          "QLK": "Josiah Momin",
+          "QPT": "Lalthianawma Omoma"
+        },
+        "partnerships": [
+          "9ZY.15.25.GEH.8.25.27.50",
+          "GEH.3.9.5L6.14.17.17.26",
+          "GEH.14.30.QLK.21.23.38.53",
+          "QLK.39.31.24C.23.26.63.57",
+          "QLK.31.37.CSM.14.19.48.56",
+          "CSM.13.20.9ZZ.28.16.42.36",
+          "9ZZ.1.1.5TS.3.4.4.5"
+        ]
+      },
       "fow": [
         47,
         73,

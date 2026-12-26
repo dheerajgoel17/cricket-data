@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5MW.109.124.13.1.255.230.2.5NZ.MAQ/-/",
+          "5MR.48.55.6.2.99.87.2.MAQ.G2D/-/",
+          "5MG.0.1.0.0.100.87.1.MAQ/-/",
+          "70.45.61.3.1.217.193.2.MAQ.5NZ/-/",
+          "C68.32.30.3.0.286.271.2.16E.A9/-/",
+          "C6A.2.6.0.0.263.238.2.8EX.A9/-/",
+          "C5X.19.15.1.1.300.286.2.16E.8EX/-/",
+          "5MM.5.5.1.0.293.282.2.5NZ.FH2/-/",
+          "5MX.0.1.0.0.294.282.2.5NZ.16E/-/",
+          "C67.1.3.0.0/-",
+          "C5R/-"
+        ],
+        "bowl": [
+          "5NZ.51.54.1.3",
+          "16E.30.60.1.2",
+          "5NS.48.42.1.0",
+          "A9.45.42.1.0",
+          "MAQ.43.54.0.3",
+          "8EX.53.48.0.1"
+        ],
+        "extras": "5.11.8.1.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5NS": "Chintan Gaja",
+          "5NZ": "Arzan Nagwaswalla",
+          "70": "Chirag Jani",
+          "8EX": "Vishal Jayswal",
+          "A9": "Axar Patel",
+          "C5R": "Ankur Panwar",
+          "C5X": "Hetvik Kotak",
+          "C67": "Pranav Karia",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir",
+          "FH2": "Jaymeet Patel",
+          "G2D": "Smit Patel",
+          "MAQ": "Japagnya Bhatt"
+        },
+        "partnerships": [
+          "5MW.28.44.5MR.48.55.87.99",
+          "5MW.0.0.5MG.0.1.0.1",
+          "5MW.59.56.70.45.61.106.117",
+          "5MW.22.24.C68.11.15.37.39",
+          "C68.5.2.C6A.2.6.8.8",
+          "C68.16.13.C5X.16.10.33.23",
+          "C5X.1.2.5MM.5.5.11.7",
+          "C5X.0.0.5MX.0.1.0.1",
+          "C5X.2.3.C67.1.3.4.6"
+        ]
+      },
       "fow": [
         99,
         100,
@@ -23,6 +80,63 @@
     },
     {
       "balls": 265,
+      "card": {
+        "bat": [
+          "G2D.11.24.1.0.33.19.1.C5R/-/",
+          "B6V.69.62.8.3.134.126.2.C5R.5MW/-/",
+          "5NI.17.14.2.1.61.54.2.5MM.5MX/-/",
+          "FH2.40.44.3.0.170.167.4.C68/-/",
+          "A9.70.69.7.1.251.262.1.5MX/-/",
+          "5SI.12.16.1.0.209.208.2.70.5MX/-/",
+          "8EX.46.25.6.2/-",
+          "5NS.9.7.2.0.258.271.2.70.C5X/-/",
+          "16E.9.4.2.0/27.00-87.10",
+          "5NZ/-",
+          "MAQ/-"
+        ],
+        "bowl": [
+          "5MX.66.54.0.1",
+          "70.42.48.0.2",
+          "C5R.57.49.0.2",
+          "5MM.64.48.0.1",
+          "C67.34.36.0.0",
+          "5MG.26.30.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5NI": "Urvil Patel",
+          "5NS": "Chintan Gaja",
+          "5NZ": "Arzan Nagwaswalla",
+          "5SI": "Ashutosh Sharma",
+          "70": "Chirag Jani",
+          "8EX": "Vishal Jayswal",
+          "A9": "Axar Patel",
+          "B6V": "Aarya Desai",
+          "C5R": "Ankur Panwar",
+          "C5X": "Hetvik Kotak",
+          "C67": "Pranav Karia",
+          "C68": "Sammar Gajjar",
+          "FH2": "Jaymeet Patel",
+          "G2D": "Smit Patel",
+          "MAQ": "Japagnya Bhatt"
+        },
+        "partnerships": [
+          "G2D.11.24.B6V.5.9.19.33",
+          "B6V.18.14.5NI.17.14.35.28",
+          "B6V.46.39.FH2.23.34.72.73",
+          "FH2.17.10.A9.24.26.41.36",
+          "A9.29.23.5SI.12.16.41.39",
+          "A9.17.20.8EX.37.22.54.42",
+          "8EX.0.0.5NS.9.7.9.7",
+          "8EX.9.3.16E.9.4.19.7"
+        ]
+      },
       "fow": [
         33,
         61,

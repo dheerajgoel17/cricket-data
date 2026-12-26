@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 257,
+      "card": {
+        "bat": [
+          "M8D.22.35.4.0.58.34.2.62Q.177/-/",
+          "5PJ.4.11.0.0.33.20.2.62Q.CSC/-/",
+          "26U.27.45.2.0.141.84.2.5OQ.CSC/-/",
+          "7JM.7.17.1.0.90.58.2.CSC.177/7.00-73.68/",
+          "G2B.39.55.3.1.199.139.2.16Y.GE3/-/",
+          "KBV.64.62.2.4/-",
+          "8C5.2.7.0.0.210.147.2.CSC.MJ1/-/",
+          "BK.1.2.0.0.214.150.2.16Y.177/-/",
+          "5QD.3.8.0.0.223.154.2.16Y.5OQ/-/",
+          "QVA.9.10.2.0.240.174.2.62Q.177/-/",
+          "31.0.5.0.0.257.192.2.16Y.177/-/"
+        ],
+        "bowl": [
+          "16Y.30.47.1.4",
+          "62Q.32.42.0.3",
+          "CSC.40.54.0.2",
+          "MJ1.17.30.0.0",
+          "DG.33.48.1.0",
+          "5OQ.21.30.0.1",
+          "MK3.9.6.0.0"
+        ],
+        "extras": "0.10.4.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "5OQ": "Utkarsh Singh",
+          "5PJ": "Himanshu Rana",
+          "5QD": "Sumit Kumar",
+          "62Q": "Shubham Kumar Singh",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "BK": "Rahul Tewatia",
+          "CSC": "Harsh Raj",
+          "DG": "Anukul Roy",
+          "G2B": "Parth Vats",
+          "GE3": "Shikhar Mohan",
+          "KBV": "Kanishk Chouhan",
+          "M8D": "Yashvardhan Dalal",
+          "MJ1": "Shubh Sharma",
+          "MK3": "Md Kounain Quraishi",
+          "QVA": "Ganesh Suthar"
+        },
+        "partnerships": [
+          "M8D.16.22.5PJ.4.11.20.33",
+          "M8D.6.13.26U.5.12.14.25",
+          "26U.12.15.7JM.7.17.24.32",
+          "26U.10.18.G2B.15.33.26.51",
+          "G2B.24.22.KBV.31.36.55.58",
+          "KBV.5.4.8C5.2.7.8.11",
+          "KBV.2.2.BK.1.2.3.4",
+          "KBV.1.1.5QD.3.8.4.9",
+          "KBV.10.7.QVA.9.10.20.17",
+          "KBV.15.12.31.0.5.18.17"
+        ]
+      },
       "fow": [
         33,
         58,
@@ -24,6 +84,57 @@
     },
     {
       "balls": 231,
+      "card": {
+        "bat": [
+          "GE3.3.6.0.0.11.4.2.5QD.BK/-/",
+          "5OQ.62.84.9.1.146.109.2.QVA.KBV/-/",
+          "FFF.79.102.8.1/-",
+          "177.20.10.1.2.168.140.2.31.BK/-/",
+          "4P5.0.2.0.0.172.141.2.8C5.M8D/-/",
+          "DG.22.28.1.0/-",
+          "MK3/-",
+          "MJ1/-",
+          "16Y/-",
+          "CSC/-",
+          "62Q/-"
+        ],
+        "bowl": [
+          "8C5.40.48.0.1",
+          "5QD.37.36.0.1",
+          "QVA.47.57.0.1",
+          "31.53.60.0.1",
+          "KBV.17.30.0.0"
+        ],
+        "extras": "0.0.7.1.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "31": "Yuzvendra Chahal",
+          "4P5": "Virat Singh",
+          "5OQ": "Utkarsh Singh",
+          "5QD": "Sumit Kumar",
+          "62Q": "Shubham Kumar Singh",
+          "8C5": "Anshul Kamboj",
+          "BK": "Rahul Tewatia",
+          "CSC": "Harsh Raj",
+          "DG": "Anukul Roy",
+          "FFF": "Sharandeep Singh",
+          "GE3": "Shikhar Mohan",
+          "KBV": "Kanishk Chouhan",
+          "M8D": "Yashvardhan Dalal",
+          "MJ1": "Shubh Sharma",
+          "MK3": "Md Kounain Quraishi",
+          "QVA": "Ganesh Suthar"
+        },
+        "partnerships": [
+          "GE3.3.6.5OQ.0.5.4.11",
+          "5OQ.62.79.FFF.36.57.105.136",
+          "FFF.11.12.177.20.10.31.22",
+          "FFF.1.2.4P5.0.2.1.4",
+          "FFF.31.31.DG.22.28.53.59"
+        ]
+      },
       "fow": [
         11,
         146,

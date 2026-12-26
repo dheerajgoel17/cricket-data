@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6M2.84.84.9.2.166.172.2.BWM.LUV/-/",
+          "E6.124.106.6.5.222.249.2.5QB.5MQ/-/",
+          "BPI.37.35.4.1.223.249.2.BWE.5MU/-/",
+          "E7G.28.30.2.0.298.330.2.5TR.5MU/-/",
+          "5IC.15.19.0.0.261.277.2.BWM.5MU/-/",
+          "BQ1.15.13.0.1.281.302.1.5QB/-/",
+          "5IT.2.4.0.0.286.305.1.5TR/-/",
+          "284.22.10.2.1/-",
+          "K72.1.1.0.0/-",
+          "EK/-",
+          "6PW/0.00-0.00"
+        ],
+        "bowl": [
+          "5TR.55.60.0.2",
+          "BWM.66.54.0.2",
+          "BWE.44.48.0.1",
+          "C4.44.48.0.0",
+          "5P8.17.12.0.0",
+          "LUV.23.18.0.0",
+          "BVU.45.24.0.0",
+          "5QB.38.36.0.2"
+        ],
+        "extras": "0.0.2.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IC": "Pradosh Ranjan Paul",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5MQ": "Kunal Chandela",
+          "5MU": "Saurabh Rawat",
+          "5P8": "Vaibhav Kandpal",
+          "5QB": "Yuvraj Chaudhary",
+          "5TR": "Abhay Negi",
+          "6M2": "B Sai Sudharsan",
+          "6PW": "Gurjapneet Singh",
+          "BPI": "Sachin B",
+          "BQ1": "S Mohamed Ali",
+          "BVU": "Anmol Shah",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "E6": "Narayan Jagadeesan",
+          "E7G": "C Andre Siddarth",
+          "EK": "Varun Chakaravarthy",
+          "K72": "Deepesh Devendran",
+          "LUV": "Lakshya Raichandani"
+        },
+        "partnerships": [
+          "6M2.84.84.E6.87.82.172.166",
+          "E6.37.24.BPI.37.34.77.58",
+          "BPI.0.1.E7G.0.0.0.1",
+          "E7G.13.19.5IC.15.19.28.38",
+          "E7G.10.7.BQ1.15.13.25.20",
+          "E7G.1.1.5IT.2.4.3.5",
+          "E7G.4.3.284.21.9.25.12",
+          "284.1.1.K72.1.1.2.2"
+        ]
+      },
       "fow": [
         166,
         222,
@@ -30,6 +90,63 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "LUV.5.7.1.0.10.9.1.5IT/-/",
+          "5QB.4.6.1.0.15.9.2.6PW.K72/-/",
+          "5MQ.21.36.1.1.74.60.2.K72.6PW/-/",
+          "5P8.45.46.6.0.120.101.2.EK.E6/-/",
+          "AYQ.20.26.1.1.121.101.2.284.BPI/-/",
+          "C4.74.78.3.2.283.272.2.5IT.BPI/-/",
+          "5MU.29.40.1.1.199.166.2.K72.E6/-/",
+          "5TR.38.33.5.0.257.225.1.284/-/",
+          "BVU.30.18.4.0/-",
+          "BWM.6.10.0.0/-",
+          "BWE/-"
+        ],
+        "bowl": [
+          "6PW.36.48.0.1",
+          "5IT.56.54.0.2",
+          "K72.63.54.0.2",
+          "EK.51.60.0.1",
+          "284.49.60.1.2",
+          "BQ1.24.24.0.0"
+        ],
+        "extras": "4.7.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5MQ": "Kunal Chandela",
+          "5MU": "Saurabh Rawat",
+          "5P8": "Vaibhav Kandpal",
+          "5QB": "Yuvraj Chaudhary",
+          "5TR": "Abhay Negi",
+          "6PW": "Gurjapneet Singh",
+          "AYQ": "Aanjaneya Suryavanshi",
+          "BPI": "Sachin B",
+          "BQ1": "S Mohamed Ali",
+          "BVU": "Anmol Shah",
+          "BWE": "Devendra Bora",
+          "BWM": "Janmejay Joshi",
+          "C4": "Jagadeesha Suchith",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy",
+          "K72": "Deepesh Devendran",
+          "LUV": "Lakshya Raichandani"
+        },
+        "partnerships": [
+          "LUV.5.7.5QB.4.3.9.10",
+          "5QB.0.3.5MQ.0.2.0.5",
+          "5MQ.21.34.5P8.24.27.51.61",
+          "5P8.21.19.AYQ.20.25.41.44",
+          "AYQ.0.1.C4.0.0.0.1",
+          "C4.32.38.5MU.29.40.65.78",
+          "C4.21.25.5TR.38.33.59.58",
+          "C4.21.15.BVU.20.11.47.26",
+          "BVU.10.7.BWM.6.10.18.17"
+        ]
+      },
       "fow": [
         10,
         15,

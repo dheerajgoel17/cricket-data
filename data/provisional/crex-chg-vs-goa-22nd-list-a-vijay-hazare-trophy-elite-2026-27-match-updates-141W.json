@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 285,
+      "card": {
+        "bat": [
+          "A1X.44.50.5.2.101.98.1.5SM/-/",
+          "5L8.11.11.1.1.31.28.1.A0M/-/",
+          "E1V.87.82.11.1.201.182.2.1DE.MXH/-/",
+          "DZW.9.16.0.0.140.131.8.5T6.C35/-/",
+          "E2E.3.9.0.0.155.143.2.5T6.A0M/-/",
+          "5LM.26.26.0.3.192.179.2.1DE.A0M/-/",
+          "E0X.2.10.0.0.207.184.3.MXH/-/",
+          "5MV.22.24.1.1.249.223.1.5SM/-/",
+          "BB.25.34.3.0.274.241.5.24S/-/",
+          "E13.15.18.2.0/-",
+          "5W8.0.5.0.0.285.247.4.5SM/-/"
+        ],
+        "bowl": [
+          "24S.34.51.0.1",
+          "A0M.48.54.0.1",
+          "MXH.36.36.0.1",
+          "1DE.38.48.0.2",
+          "5SM.57.54.0.2",
+          "5T6.33.42.0.2"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "24S": "Vasuki Koushik",
+          "5": "Murali Vijay",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5MV": "Dharmendra Jadeja",
+          "5SM": "Deepraj Gaonkar",
+          "5T6": "Amulya Pandrekar",
+          "5W8": "Sourabh Majumdar",
+          "A0M": "Ruthvik Naik",
+          "A1X": "Aayush Pandey",
+          "BB": "Jayant Yadav",
+          "C35": "Rajashekhar Harikant",
+          "DZW": "Dev Aditya Singh",
+          "E0X": "Rahul Pradhan",
+          "E13": "Vijay Yadav",
+          "E1V": "Vikalp Tiwari",
+          "E2E": "Pratham Jachak",
+          "MXH": "Yash Kasvankar"
+        },
+        "partnerships": [
+          "A1X.17.20.5L8.11.11.28.31",
+          "A1X.27.30.E1V.43.40.70.70",
+          "E1V.24.23.DZW.9.16.33.39",
+          "E1V.9.6.E2E.3.9.12.15",
+          "E1V.10.11.5LM.26.26.36.37",
+          "E1V.1.2.E0X.2.7.3.9",
+          "E0X.0.3.5MV.2.3.2.6",
+          "5MV.20.21.BB.18.21.39.42",
+          "BB.7.13.E13.9.12.18.25",
+          "E13.6.6.5W8.0.5.6.11"
+        ]
+      },
       "fow": [
         31,
         101,
@@ -36,6 +93,67 @@
     },
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "LZZ.1.7.0.0.9.3.1.5W8/-/",
+          "5SZ.18.26.2.0.58.46.5.5W8/-/",
+          "7RP.13.20.1.0.49.36.2.5MV.A1X/-/",
+          "5T2.44.48.7.1.128.93.2.E1V.5W8/-/",
+          "1DE.33.57.1.0.193.149.2.BB.E0X/-/",
+          "MXH.37.47.4.0.211.158.1.5W8/-/",
+          "5SM.43.57.1.2.296.220.5.5W8/-/",
+          "C35.6.12.0.0.246.175.1.5LM/-/",
+          "A0M.1.4.0.0.252.178.5.5MV/-/",
+          "5T6.11.16.1.0.282.204.2.E13.5L8/-/",
+          "24S.1.2.0.0/-"
+        ],
+        "bowl": [
+          "BB.30.60.2.1",
+          "5W8.45.56.0.4",
+          "DZW.10.12.0.0",
+          "5MV.38.60.0.2",
+          "5LM.42.48.0.1",
+          "E1V.20.24.0.1",
+          "E13.33.36.0.1"
+        ],
+        "extras": "1.1.10.0.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "24S": "Vasuki Koushik",
+          "5": "Murali Vijay",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5MV": "Dharmendra Jadeja",
+          "5SM": "Deepraj Gaonkar",
+          "5SZ": "Snehal Suhas Kauthankar",
+          "5T2": "Darshan Misal",
+          "5T6": "Amulya Pandrekar",
+          "5W8": "Sourabh Majumdar",
+          "7RP": "Manthan Khutkar",
+          "A0M": "Ruthvik Naik",
+          "A1X": "Aayush Pandey",
+          "BB": "Jayant Yadav",
+          "C35": "Rajashekhar Harikant",
+          "DZW": "Dev Aditya Singh",
+          "E0X": "Rahul Pradhan",
+          "E13": "Vijay Yadav",
+          "E1V": "Vikalp Tiwari",
+          "LZZ": "Abhinav Tejrana",
+          "MXH": "Yash Kasvankar"
+        },
+        "partnerships": [
+          "LZZ.1.7.5SZ.2.2.3.9",
+          "5SZ.14.20.7RP.13.20.33.40",
+          "5SZ.2.4.5T2.8.5.10.9",
+          "5T2.36.43.1DE.11.27.47.70",
+          "1DE.22.30.MXH.34.35.56.65",
+          "MXH.3.12.5SM.4.6.9.18",
+          "5SM.11.23.C35.6.12.17.35",
+          "5SM.2.2.A0M.1.4.3.6",
+          "5SM.13.14.5T6.11.16.26.30",
+          "5SM.13.12.24S.1.2.16.14"
+        ]
+      },
       "fow": [
         9,
         49,

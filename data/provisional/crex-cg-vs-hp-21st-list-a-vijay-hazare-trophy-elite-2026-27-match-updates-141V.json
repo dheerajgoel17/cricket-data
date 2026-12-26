@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 294,
+      "card": {
+        "bat": [
+          "AW.24.25.4.0.48.50.5.G2M/-/",
+          "7DM.25.25.2.1.51.52.1.3X4/-/",
+          "A24.29.40.2.0.129.105.3.5PP/-/",
+          "5LT.1.6.0.0.64.58.2.GYO.A0J/-/",
+          "7D4.8.11.1.0.85.72.1.GYO/-/",
+          "7DK.66.82.7.0.255.207.8.FG1.A0J/-/",
+          "CSI.15.31.1.0.196.153.2.3X4.G2M/-/",
+          "BZ7.56.51.2.3.294.242.4.A0J/-/",
+          "5IY.8.9.2.0.267.223.8.FG1.A0J/-/",
+          "DGM.1.5.0.0.278.231.2.FG1.GYO/-/",
+          "MJ7.4.9.0.0/-"
+        ],
+        "bowl": [
+          "3X4.56.60.0.2",
+          "GYO.44.54.1.2",
+          "G2M.46.60.0.1",
+          "7JH.17.18.0.0",
+          "5PP.38.48.0.1",
+          "FG1.40.54.0.3"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3X4": "Jagjit Singh",
+          "5IY": "Arpit Guleria",
+          "5LT": "Ekant Sen",
+          "5PP": "Shivam Bhambri",
+          "7D4": "Nehal Wadhera",
+          "7DK": "Akash Vasisht",
+          "7DM": "Shubham Arora",
+          "7JH": "Raj Angad Bawa",
+          "A0J": "Akshit Rana",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "BZ7": "Aryaman Singh",
+          "CSI": "Mukul Negi",
+          "DGM": "Vipin Sharma",
+          "FG1": "Nishunk Birla",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "MJ7": "Rohit Kumar"
+        },
+        "partnerships": [
+          "AW.24.25.7DM.24.23.50.48",
+          "7DM.1.2.A24.1.1.2.3",
+          "A24.5.7.5LT.1.6.6.13",
+          "A24.6.10.7D4.8.11.14.21",
+          "A24.17.22.7DK.15.22.33.44",
+          "7DK.32.36.CSI.15.31.48.67",
+          "7DK.19.24.BZ7.34.35.54.59",
+          "BZ7.8.3.5IY.8.9.16.12",
+          "BZ7.7.6.DGM.1.5.8.11",
+          "BZ7.7.7.MJ7.4.9.11.16"
+        ]
+      },
       "fow": [
         48,
         51,
@@ -36,6 +93,59 @@
     },
     {
       "balls": 258,
+      "card": {
+        "bat": [
+          "9S.90.98.12.2.170.159.2.BZ7.G0W/-/",
+          "CRC.5.4.1.0.32.36.1.MJ7/-/",
+          "5PP.0.2.0.0.34.37.1.MJ7/-/",
+          "H04.51.54.7.1.136.132.4.G0W/-/",
+          "7JH.36.49.2.1/-",
+          "A0J.7.10.1.0.187.170.2.MJ7.BZ7/-/",
+          "GZ5.45.41.1.3/-",
+          "G2M/-",
+          "3X4/-",
+          "FG1/-",
+          "GYO/-"
+        ],
+        "bowl": [
+          "DGM.43.36.0.0",
+          "MJ7.37.42.0.3",
+          "5IY.34.30.0.0",
+          "CSI.37.60.0.0",
+          "BZ7.39.42.0.1",
+          "7DK.51.48.0.0"
+        ],
+        "extras": "1.2.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3X4": "Jagjit Singh",
+          "5IY": "Arpit Guleria",
+          "5PP": "Shivam Bhambri",
+          "7DK": "Akash Vasisht",
+          "7JH": "Raj Angad Bawa",
+          "9S": "Manan Vohra",
+          "A0J": "Akshit Rana",
+          "BZ7": "Aryaman Singh",
+          "CRC": "Arjun Azad",
+          "CSI": "Mukul Negi",
+          "DGM": "Vipin Sharma",
+          "FG1": "Nishunk Birla",
+          "G0W": "Mridul Surroch",
+          "G2M": "Chiragvir Dhindsa",
+          "GYO": "Mandeep Singh",
+          "GZ5": "Sanyam Saini",
+          "H04": "Devang Kaushik",
+          "MJ7": "Rohit Kumar"
+        },
+        "partnerships": [
+          "9S.29.28.CRC.5.4.36.32",
+          "9S.0.0.5PP.0.2.1.2",
+          "9S.40.48.H04.51.54.95.102",
+          "9S.21.22.7JH.5.12.27.34",
+          "7JH.4.7.A0J.7.10.11.17",
+          "7JH.27.30.GZ5.45.41.74.71"
+        ]
+      },
       "fow": [
         32,
         34,

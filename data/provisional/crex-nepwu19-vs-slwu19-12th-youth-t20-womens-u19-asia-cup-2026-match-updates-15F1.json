@@ -6,6 +6,56 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GB4.37.31.6.0.66.70.2.QT5.GCJ/27.24-115.56/",
+          "GB5.7.12.0.0.23.26.2.QT8.BNE/20.93-92.63/",
+          "GBB.82.55.7.4/14.46-76.42",
+          "O03.8.14.0.0.108.147.12/11.50-74.68/",
+          "O0E.23.10.4.0/18.67-82.96",
+          "GBA/7.00-43.75",
+          "O02/6.14-68.25",
+          "DQ4/8.00-78.69",
+          "GB6/8.67-43.33",
+          "GB7/7.46-80.83",
+          "O0N/3.67-78.57"
+        ],
+        "bowl": [
+          "QTC.45.24.0.0",
+          "QT5.27.18.0.1",
+          "QT8.29.24.0.1",
+          "GCF.26.24.0.0",
+          "QTD.6.12.0.0",
+          "GCJ.35.18.0.0"
+        ],
+        "extras": "4.4.9.2.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "BNE": "Sony Pakhrin",
+          "DQ4": "Shashini Gimhani",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCF": "Rachana Chaudhary",
+          "GCJ": "Riya Sharma",
+          "O02": "Nethagi Isuranjali",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0N": "Chamodhi Herath",
+          "QT5": "Manisha Chaudhary",
+          "QT8": "Tika Shah",
+          "QTC": "Aashika Kumari Mahara",
+          "QTD": "Anju Parki"
+        },
+        "partnerships": [
+          "GB4.15.11.GB5.7.12.26.23",
+          "GB4.22.20.GBB.20.23.44.43",
+          "GBB.62.32.O0E.23.10.106.42"
+        ]
+      },
       "fow": [
         23,
         66,
@@ -22,6 +72,63 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GCC.28.28.3.0.62.49.3.GB7/13.38-74.83/",
+          "QTB.2.5.0.0.12.15.2.O03.GB7/5.50-40.74/",
+          "BNE.14.22.1.0.52.44.1.GB7/9.00-68.35/",
+          "QT8.2.3.0.0.57.47.4.O02.DQ4/12.00-57.14/",
+          "QT3.16.29.1.0/11.50-67.65",
+          "QT9.8.11.1.0.78.59.2.GB7.GB5/3.50-77.78/",
+          "QTD.12.11.2.0.107.82.4.O0N/-/",
+          "GCF.6.11.1.0.120.90.8.GB6.O02/4.67-60.87/",
+          "QTC/0.00-0.00",
+          "QT5/1.00-50.00",
+          "GCJ/3.33-43.48"
+        ],
+        "bowl": [
+          "GBA.7.12.0.0",
+          "O03.24.18.0.1",
+          "O0N.11.24.0.0",
+          "GB6.18.18.0.1",
+          "GBB.6.18.0.0",
+          "GB7.19.24.0.3",
+          "GB5.5.6.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "BNE": "Sony Pakhrin",
+          "DQ4": "Shashini Gimhani",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCC": "Sabitri Dhami",
+          "GCF": "Rachana Chaudhary",
+          "GCJ": "Riya Sharma",
+          "O02": "Nethagi Isuranjali",
+          "O03": "Danodya Sewmini",
+          "O0N": "Chamodhi Herath",
+          "QT3": "Anjila Pathak",
+          "QT5": "Manisha Chaudhary",
+          "QT8": "Tika Shah",
+          "QT9": "Prinsha Magar",
+          "QTB": "Duplicate Trishna Biswakarma",
+          "QTC": "Aashika Kumari Mahara",
+          "QTD": "Anju Parki"
+        },
+        "partnerships": [
+          "GCC.12.7.QTB.2.5.15.12",
+          "GCC.15.18.BNE.14.22.29.40",
+          "GCC.1.2.QT8.2.3.3.5",
+          "GCC.0.1.QT3.2.4.2.5",
+          "QT3.2.5.QT9.8.11.10.16",
+          "QT3.10.18.QTD.12.11.23.29",
+          "QT3.2.2.GCF.6.11.8.13"
+        ]
+      },
       "fow": [
         12,
         52,

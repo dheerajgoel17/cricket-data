@@ -6,6 +6,64 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "D00.18.34.4.0.55.43.2.DX.606/-/",
+          "QOP.103.111.8.3.219.186.2.901.606/-/",
+          "QGO.9.20.0.0.97.70.2.8YW.7XM/-/",
+          "7BT.23.16.4.0.143.114.4.8YW/-/",
+          "G35.8.12.0.0.162.133.2.8XQ.8YW/-/",
+          "5V6.33.47.2.0.257.221.1.8YW/-/",
+          "CB8.23.23.3.0.267.231.2.8YW.8XQ/-/",
+          "633.45.23.3.3/-",
+          "4OK.5.9.0.0.281.244.2.8YW.8ZN/-/",
+          "ALL.1.5.0.0/-",
+          "C8Q/-"
+        ],
+        "bowl": [
+          "8YW.66.60.1.4",
+          "C4E.52.60.0.0",
+          "901.56.54.0.1",
+          "DX.38.60.0.1",
+          "E6T.45.30.0.0",
+          "8XQ.24.36.0.1"
+        ],
+        "extras": "0.1.13.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4OK": "Arpit Yadav",
+          "5V6": "Shivam Chaudhary",
+          "606": "CR Gnaneshwar",
+          "633": "Mohit Raut",
+          "7BT": "Suraj Ajya Ahuja",
+          "7XM": "Shaik Rasheed",
+          "8XQ": "M Hemanth Reddy",
+          "8YW": "Kavuri Saiteja",
+          "8ZN": "Panduranga Raju",
+          "901": "Kalidindi Raju",
+          "ALL": "Rahul Sharma",
+          "C4E": "Satyanarayana Raju",
+          "C8Q": "Jamshed Alam",
+          "CB8": "Zubair Ali",
+          "D00": "Sahab Yuvraj Singh",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "G35": "Ravi Singh",
+          "QGO": "Eshaan Goyal",
+          "QOP": "Jayant Lakhan"
+        },
+        "partnerships": [
+          "D00.18.34.QOP.22.21.43.55",
+          "QOP.16.22.QGO.9.20.27.42",
+          "QOP.20.30.7BT.23.16.44.46",
+          "QOP.11.7.G35.8.12.19.19",
+          "QOP.34.31.5V6.17.26.53.57",
+          "5V6.16.21.CB8.17.17.35.38",
+          "CB8.6.6.633.3.4.10.10",
+          "633.7.5.4OK.5.9.13.14",
+          "633.35.14.ALL.1.5.38.19"
+        ]
+      },
       "fow": [
         55,
         97,
@@ -32,6 +90,58 @@
     },
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "606.19.22.3.0.52.53.3.CB8/-/",
+          "8XQ.61.69.4.2.121.107.2.4OK.CB8/-/",
+          "7XM.86.90.5.1.261.245.2.633.QOP/-/",
+          "8ZN.49.63.4.1.226.208.2.5V6.C8Q/-/",
+          "AU.47.33.5.1/-",
+          "5N8.14.11.2.0/-",
+          "901/-",
+          "DX/-",
+          "C4E/-",
+          "E6T/-",
+          "8YW/-"
+        ],
+        "bowl": [
+          "ALL.28.42.1.0",
+          "C8Q.53.42.0.0",
+          "CB8.55.48.0.1",
+          "633.60.60.0.1",
+          "4OK.55.54.0.1",
+          "5V6.30.42.0.1"
+        ],
+        "extras": "0.4.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4OK": "Arpit Yadav",
+          "5N8": "Ashwin Hebbar",
+          "5V6": "Shivam Chaudhary",
+          "606": "CR Gnaneshwar",
+          "633": "Mohit Raut",
+          "7XM": "Shaik Rasheed",
+          "8XQ": "M Hemanth Reddy",
+          "8YW": "Kavuri Saiteja",
+          "8ZN": "Panduranga Raju",
+          "901": "Kalidindi Raju",
+          "ALL": "Rahul Sharma",
+          "AU": "Ricky Bhui",
+          "C4E": "Satyanarayana Raju",
+          "C8Q": "Jamshed Alam",
+          "CB8": "Zubair Ali",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "QOP": "Jayant Lakhan"
+        },
+        "partnerships": [
+          "606.19.22.8XQ.32.30.53.52",
+          "8XQ.29.39.7XM.24.30.54.69",
+          "7XM.50.42.8ZN.49.63.101.105",
+          "7XM.12.18.AU.23.17.37.35",
+          "AU.24.16.5N8.14.11.40.27"
+        ]
+      },
       "fow": [
         52,
         121,
