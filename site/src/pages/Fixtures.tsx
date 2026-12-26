@@ -176,7 +176,7 @@ export function FixturePage() {
   const known = teams.filter(([, i]) => i >= 0);
   const hasGround = fixtureHasGround(store, fx?.venue);
   const hasInnings = useMemo(() => !!fx && matchIndexForFixture(store, fx) >= 0, [store, fx]);
-  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "ground" ? hasGround : k === "scorecard" ? !!fx && (hasCard(match) || fixtureState(fx, match?.status) !== "upcoming") : k === "odds" ? !!match && (!!match.markets || match.status !== "upcoming") : k === "preview" ? known.length > 0 : k === "innings" ? hasInnings : true));
+  const tabs = TABS.filter(([k]) => (k === "props" ? books.props || (!!fx && (final && savedRows(saved, [fx.a, fx.b], "props").length > 0)) : k === "fancy" ? books.fancy || !!saved || (!!fx && fx.status !== "Completed") : k === "ground" ? hasGround : k === "scorecard" ? !!fx && (hasCard(match) || fixtureState(fx, match?.status) !== "upcoming") : k === "odds" ? fx?.source !== "history" && !!match && (!!match.markets || match.status !== "upcoming") : k === "preview" ? known.length > 0 : k === "innings" ? hasInnings : true));
   // old links: ?tab=markets → fancy; ?tab=form → preview (form lives on Preview now)
   const wanted = q.tab === "markets" ? "fancy" : q.tab === "form" ? "preview" : q.tab;
   const tab = tabs.some(([k]) => k === wanted) ? wanted : tabs[0][0];
