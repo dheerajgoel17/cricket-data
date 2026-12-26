@@ -416,10 +416,26 @@ export function fancyHeadline(lines) {
 }
 
 const EVEN = [0.42, 0.58], GAP = { runs: 15, boundaries: 3, fours: 3, sixes: 2, wickets: 2, points: 20 }, RATIO = 1.8, MAX_INNINGS_WICKETS = 4.5;
+const OLD_WHOLE_STATS = ["sixes", "wickets"], OLD_WHOLE_BEFORE = "2026-12-27";
+function oldWhole(lines, start) {
+  const old = (x) => x.inn === 1 && OLD_WHOLE_STATS.includes(x.stat) && !!(x.start_utc || start) && String(x.start_utc || start).slice(0, 10) < OLD_WHOLE_BEFORE;
+  if (!lines.some(old)) return lines;
+  const out = [], at = new Map();
+  for (let x of lines) {
+    if (old(x)) { const { inn: _inn, ...rest } = x; x = { ...rest, whole: true }; }
+    if (x.inn || !OLD_WHOLE_STATS.includes(x.stat)) { out.push(x); continue; }
+    const k = `${x.match}|${x.start_utc}|${x.pid || x.player}|${x.stat}|${x.line}`;
+    if (!at.has(k)) { at.set(k, out.length); out.push(x); continue; }
+    const y = out[at.get(k)], have = new Set((y.books || []).map((b) => `${b.source}|${b.kind}`));
+    out[at.get(k)] = { ...y, books: [...(y.books || []), ...(x.books || []).filter((b) => !have.has(`${b.source}|${b.kind}`))] };
+  }
+  return out;
+}
 const evenMoney = (b) => { if (!b.over || !b.under) return false; const p = (1 / b.over) / (1 / b.over + 1 / b.under); return p >= EVEN[0] && p <= EVEN[1]; };
 
 /** An archive file's lines without whole-match numbers filed under an innings (`scoped` in src/cricket_site/linescope.py, same rule and the reasons for it). */
-export function scopedLines(lines = []) {
+export function scopedLines(all = [], start = null) {
+  const lines = oldWhole(all, start);
   const who = (x) => `${x.match}|${x.start_utc}|${x.pid || x.player}|${x.stat}`, middle = new Map(), whole = new Map();
   const least = (map, k, v) => map.set(k, Math.min(map.get(k) ?? v, v));
   for (const x of lines) for (const b of x.books || []) {
@@ -472,5 +488,5 @@ export function withArchive(doc, entry) {
   const archived = (l) => (done.has(rkey(l)) ? { ...l, ...shared, result: done.get(rkey(l)) } : { ...l, ...shared });
   // a match the price file still holds keeps its own lines, with the stored results put on them
   const settled = (l) => (done.has(rkey(l)) && sameFixture(l, fx, doc) ? { ...l, result: done.get(rkey(l)) } : l);
-  return { ...doc, lines: have.props ? (done.size ? doc.lines.map(settled) : doc.lines) : [...(doc?.lines || []), ...scopedLines(entry.lines).map(archived)], fancy: have.fancy ? doc?.fancy : [...(doc?.fancy || []), ...(entry.fancy || [])] };
+  return { ...doc, lines: have.props ? (done.size ? doc.lines.map(settled) : doc.lines) : [...(doc?.lines || []), ...scopedLines(entry.lines, entry.start_utc).map(archived)], fancy: have.fancy ? doc?.fancy : [...(doc?.fancy || []), ...(entry.fancy || [])] };
 }

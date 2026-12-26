@@ -396,7 +396,7 @@ def _prev_from_archive(book: dict, root: Path, extra: list[dict] | None = None) 
                   "start_utc": g["start_utc"] if g.get("scheduled") else d.get("start_utc") or g["start_utc"]}
         prev["events"].extend(d.get("events") or [])
         prev["fancy"].extend(d.get("fancy") or [])
-        prev["lines"].extend([{**shared, **ln} for ln in linescope.scoped(d.get("lines") or [])])
+        prev["lines"].extend([{**shared, **ln} for ln in linescope.scoped(d.get("lines") or [], d.get("start_utc"))])
     return prev
 
 
@@ -640,7 +640,8 @@ def settle(root: Path, bodies: list[dict], now: dt.datetime) -> tuple[list[str],
                 continue
             if not d or not _same_match(d, keys, start):
                 continue
-            priced = {(x["pid"], x["stat"], x.get("inn", 0)) for x in d.get("lines", [])}
+            # as filed and as read (``linescope``): an old line filed under an innings may be read as the match's, and then needs the match's result
+            priced = {(x["pid"], x["stat"], x.get("inn", 0)) for x in [*d.get("lines", []), *linescope.scoped(d.get("lines", []), d.get("start_utc"))]}
             have = {(r["pid"], r["stat"], r.get("inn", 0)) for r in d.get("results", [])}
             add = [{"pid": p, "stat": s, **({"inn": i} if i else {}), "value": v} for (p, s, i), v in sorted(got.items()) if (p, s, i) in priced and (p, s, i) not in have]
             if not add:

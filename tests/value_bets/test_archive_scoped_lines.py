@@ -36,3 +36,12 @@ def test_a_wickets_line_no_single_innings_has():
 def test_the_guard_reports_one_that_slipped_through():
     c = guard.check_innings_scope({"lines": [line(3.5, "fours", inn=1), line(9.5, "fours", inn=1)]})
     assert c.status == "warn (1)"
+
+
+def test_an_old_innings_sixes_or_wickets_line_is_the_matchs():
+    sixes, runs = line(0.5, "sixes", inn=1), line(24.5, inn=1)
+    got = linescope.scoped([sixes, line(4.5, "wickets", inn=1), runs], "2026-12-26T08:00:00Z")
+    assert [(x["stat"], x.get("inn"), x.get("whole")) for x in got] == [("sixes", None, True), ("wickets", None, True), ("runs", 1, None)]
+    assert linescope.scoped([sixes], "2027-01-03T08:00:00Z") == [sixes]
+    both = linescope.scoped([line(0.5, "sixes", source="B"), sixes], "2026-12-26T08:00:00Z")
+    assert [[b["source"] for b in x["books"]] for x in both] == [["B", "A"]]
