@@ -1,8 +1,10 @@
+import gzip
+import io
 import json
 
 import pytest
 
-from value_bets import config, store
+from value_bets import config, store, util
 from value_bets.adapters import betfair, moviodds, oddsapi, smarkets
 from value_bets.names import PlayerResolver, TeamResolver, norm_team
 from value_bets.pricing import devig, edge, effective_odds, exchange_mid, kelly_pct
@@ -386,3 +388,11 @@ def test_a_state_named_after_its_country_is_not_the_national_side():
     assert t.resolve("Australia", "male") == "Australia" and t.resolve("South Africa", "male") == "South Africa"
     assert t.resolve("Australia (W)", "female") == "Australia" and t.resolve("New Zealand Women", "female") == "New Zealand"
 
+
+
+def test_http_json_reads_a_packed_reply(monkeypatch):
+    class Reply(io.BytesIO):
+        headers = {"Content-Encoding": "gzip"}
+
+    monkeypatch.setattr(util.urllib.request, "urlopen", lambda req, timeout=None: Reply(gzip.compress(b'{"a": 1}')))
+    assert util.http_json("https://book.invalid/x")[0] == {"a": 1}

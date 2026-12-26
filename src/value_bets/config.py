@@ -69,6 +69,7 @@ DEFAULTS = {
     "FEEDG_SPACING_SECS": 2.0,     # Feed G (adapters/feedg.py, on whenever FEEDG_NAME and FEEDG_API are set): seconds between its requests
     "FEEDG_MAX_EVENTS": 30,        # ... matches read per run (a catalogue call and an odds call each)
     "FEEDG_HORIZON_HOURS": 240.0,  # ... only matches starting within this many hours (10 days)
+    "FEEDG_LIVE_SECS": 120.0,      # ... seconds between its in-play reads when a run reads several times: its hop has a small transfer allowance
     "FEEDG_STATE_MAX_HOURS": 3.0,  # how old state/feedg_latest.json may be when the live Mumbai hop is refused
     "FEEDG_BUDGET_SECS": 150.0,    # ... starts no request after this long (the whole source is cut at SOURCE_TIMEOUT)
     "FEEDH_SPACING_SECS": 0.5,     # Feed H (adapters/feedh.py, on whenever FEEDH_URL and FEEDH_NAME are set): seconds between its requests

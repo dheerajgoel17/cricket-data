@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       hops_only:
-        description: Only compare the hops and reply sizes (spends little of a hop's allowance)
+        description: Only measure the reply sizes (spends little of the hop's allowance)
         type: boolean
         default: false
 
@@ -26,8 +26,6 @@ jobs:
       FEEDG_API: ${{ secrets.FEEDG_API }}
       FEEDG_RELAY: ${{ secrets.FEEDG_RELAY }}
       FEEDG_RELAY_KEY: ${{ secrets.FEEDG_RELAY_KEY }}
-      FEEDG_RELAY_ALT: ${{ secrets.FEEDG_RELAY_ALT }}
-      FEEDG_RELAY_ALT_KEY: ${{ secrets.FEEDG_RELAY_ALT_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,10 +34,7 @@ jobs:
           cache: pip
       - name: Install
         run: pip install -e ".[value-bets]"
-      - name: Compare hops and reply sizes
-        env:
-          FEEDH_RELAY: ${{ secrets.FEEDH_RELAY }}
-          FEEDH_RELAY_KEY: ${{ secrets.FEEDH_RELAY_KEY }}
+      - name: Reply sizes through the hop
         run: python scripts/probe_feedg_hops.py
       - name: Relay health (colo)
         if: ${{ !inputs.hops_only }}

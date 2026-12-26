@@ -1,3 +1,4 @@
+import gzip
 import io
 import json
 import urllib.error
@@ -237,6 +238,8 @@ def test_with_a_relay_every_call_goes_through_it_with_the_key_and_the_real_addre
     assert all(h.get("x-relay-origin", "").startswith("https://") and h.get("x-relay-referer", "").endswith("/") for _, _, h, _ in calls)
     assert [m for m, *_ in calls] == ["GET", "POST", "POST"] and calls[0][1].endswith("%2Fapi%2Fguest%2Fevent_list")
     assert calls[1][2]["Content-Type"] == "application/x-www-form-urlencoded" and calls[2][3].startswith(b"market_ids[]=")
+    assert all(h["Accept-Encoding"] == "gzip" for _, _, h, _ in calls)
+    assert [h.get("x-relay-sport") for _, _, h, _ in calls] == [str(feedg.CRICKET), None, None]  # only the list of every sport is trimmed
     monkeypatch.delenv("FEEDG_RELAY_KEY")
     assert feedg.relay() is None  # no key: direct calls
 
@@ -397,3 +400,9 @@ def test_the_market_that_needs_the_ball_log_leaves_out():
     quote = {"status": "1", "active_rate": "1", "back_price": "30", "back_rate": "100"}
     rows, fx, left = feedg.parse_event(cat, {c["market_id"]: dict(quote) for c in cat}, ev)
     assert rows == [] and fx == [] and len(left) == 1
+
+
+def test_a_packed_refusal_from_the_relay_is_still_read():
+    page = gzip.compress(b"<!doctype html><title>Just a moment...</title>")
+    err = urllib.error.HTTPError("u", 403, "Forbidden", {"Content-Encoding": "gzip"}, io.BytesIO(page))
+    assert "cloudflare challenge" in feedg._http_body(err)

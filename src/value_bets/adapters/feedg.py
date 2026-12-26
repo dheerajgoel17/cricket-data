@@ -26,7 +26,7 @@ from collections import Counter
 
 from .. import config
 from ..fancy import day_runs_key
-from ..util import http_json, iso, parse_ts
+from ..util import http_json, iso, parse_ts, unzipped
 from .base import Pace, gender_hint, row
 from .feedf import RULES, abbreviates, live_session, session
 
@@ -34,6 +34,7 @@ NAME = "feedg"
 AUTO = True  # on whenever FEEDG_NAME and FEEDG_API are set; no need to list it in CV_SOURCES
 SOURCE = "feedg_f"
 CRICKET = 4
+EVENT_LIST = "/api/guest/event_list"
 HUB_CHUNK = 80
 
 MATCH_TOTAL = re.compile(r"^Total Match (?P<what>Fours|Sixes|Boundaries|Wkts|Fifties|50s|30s|Extras|Duck Out|100s|Double Digit Scores|Single Digit Scores) \(.+ vs .+\) Adv$")
@@ -102,7 +103,7 @@ def _http_body(err: urllib.error.HTTPError) -> str:
     """Upstream / hop body on a 4xx (``host not allowed``, Cloudflare HTML, book JSON), else empty. ``HTTPError.read`` is one-shot.
     The relay writes the refused host after ``host not allowed``; it is dropped, because the repository's logs are public."""
     try:
-        text = (err.read() or b"").decode("utf-8", "replace").strip()
+        text = unzipped(err.read() or b"", err.headers).decode("utf-8", "replace").strip()
     except Exception:  # noqa: BLE001
         return ""
     low = text[:400].lower()
@@ -126,7 +127,10 @@ def _relay_headers(url: str, body: bytes | None, key: str) -> dict[str, str]:
         "x-relay-origin": origin,
         "x-relay-referer": f"{origin}/",
         "x-relay-ua": random.choice(_UA_POOL),
+        "Accept-Encoding": "gzip",
     }
+    if url.endswith(EVENT_LIST):  # every sport's events come back otherwise: a hop that knows the header sends cricket's only
+        head["x-relay-sport"] = str(CRICKET)
     if body is not None:
         head["Content-Type"] = "application/x-www-form-urlencoded"
     cookie = os.environ.get("FEEDG_RELAY_COOKIE", "").strip()
@@ -358,7 +362,7 @@ def _fetch(fetched_at: str, *, live: bool = False, wanted=None):
     horizon = now + dt.timedelta(hours=config.get("FEEDG_HORIZON_HOURS"))
     info = {"events": 0, "rows": 0, "fancy": 0, "left_out": Counter()}
     rows, fancy, errors, matches = [], [], [], []
-    listing = pace.get(f"{s['API']}/api/guest/event_list")
+    listing = pace.get(f"{s['API']}{EVENT_LIST}")
     stubs = []
     events = (listing.get("data") or {}).get("events") or []
     info["listed"] = sum(e.get("event_type_id") == CRICKET for e in events)

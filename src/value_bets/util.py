@@ -1,4 +1,5 @@
 import datetime as dt
+import gzip
 import json
 import random
 import re
@@ -55,6 +56,11 @@ def ist(d):
     return d.astimezone(IST).strftime("%Y-%m-%d %H:%M IST") if d else None
 
 
+def unzipped(raw: bytes, headers) -> bytes:
+    """A reply's body before compression: urllib hands a gzip reply over still packed."""
+    return gzip.decompress(raw) if headers and str(headers.get("Content-Encoding") or "").lower() == "gzip" else raw
+
+
 def http_json(url, method="GET", headers=None, data=None, timeout=None, retries=1):
     h = {"User-Agent": _ua(), "Accept": "application/json", "Accept-Language": "en-IN,en;q=0.9,hi;q=0.8"}
     h.update(headers or {})
@@ -72,7 +78,7 @@ def http_json(url, method="GET", headers=None, data=None, timeout=None, retries=
         try:
             req = urllib.request.Request(url, data=body, headers=h, method=method)
             with urllib.request.urlopen(req, timeout=timeout or config.get("HTTP_TIMEOUT")) as r:
-                raw = r.read()
+                raw = unzipped(r.read(), r.headers)
                 return json.loads(raw), dict(r.headers)
         except urllib.error.HTTPError as e:
             last = e
