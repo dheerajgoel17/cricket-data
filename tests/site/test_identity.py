@@ -303,3 +303,29 @@ def test_checked_links_distinguish_finn_and_fabian_allen_and_share_duplicate_por
         "Abu Dhabi Knight Riders": [("FA Allen", "b52ffbbd", "2026-11-27", 20)],
     })
     assert resolver.resolve("Finn Allen", ["Abu Dhabi Knight Riders"])["player_id"] == "bf74b130"
+
+
+def cards(**rows):
+    return {pid: {"ids": set(sids), "name": name, "n": n} for pid, (sids, name, n) in rows.items()}
+
+
+def test_the_scorecard_id_beats_a_name_match_to_a_namesake():
+    sitemap = [("C1", "Rizwan Amanat Ali"), ("C2", "Rizwan Ali")]
+    table, _, _, _ = I.build({"a": "c:C1"}, sitemap, {"a": "Rizwan Ali"}, {}, {}, cards(a=(["C2"], "Rizwan Ali", 8)), {"a": 8})
+    assert table["s"] == {"a": "C2"}
+
+
+def test_one_source_player_under_a_record_per_franchise_links_the_base_one_and_shares_the_face():
+    sitemap = [("C1", "Shaun Marsh")]
+    seen = cards(minted=(["C1"], "Shaun Marsh", 1))
+    table, _, _, also = I.build({"base": "c:C1"}, sitemap, {"base": "S Marsh"}, {}, {}, seen, {"base": 375})
+    assert table["s"] == {"base": "C1"} and also == {"minted": "C1"}
+
+
+def test_a_stray_card_does_not_move_a_long_history_and_two_ids_on_one_record_prove_nothing():
+    sitemap = [("C1", "Niraj Kumar Yadav"), ("C2", "Nandan Yadav")]
+    names = {"a": "NK Yadav"}
+    table, _, _, _ = I.build({"a": "c:C1"}, sitemap, names, {}, {}, cards(a=(["C2"], "Nandan Yadav", 3)), {"a": 97})
+    assert table["s"] == {"a": "C1"}
+    table, _, _, _ = I.build({}, sitemap, names, {}, {}, cards(a=(["C1", "C2"], "Niraj Yadav", 9)), {"a": 9})
+    assert table["s"] == {}
