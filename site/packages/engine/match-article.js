@@ -3,6 +3,7 @@
 // is reported as the sources' view. The writer never settles anything and nothing here feeds the props tables (docs/SITE.md "Match preview articles").
 import { teamForm } from "./form.js";
 import { headToHead } from "./preview.js";
+import { PICKS_HEADING } from "./match-picks.js";
 import { mentionsSide } from "./match-news.js";
 import { FORMATS, norm } from "./util.js";
 
@@ -152,6 +153,7 @@ export const SYSTEM_PROMPT = [
   "Include a section ONLY when the sources actually report it: venue = pitch report and conditions (weather, dew, the ground); xi = expected or probable playing XIs and team news (name players only as the sources do, and say 'expected' or 'likely'); toss = a view on what the captain winning the toss may do; predictions = who the sources expect to win and why; players = players the sources single out. overview and form are always allowed.",
   "Every section except overview and form must list the source ids it draws on, and its paragraphs must say whose view it is ('ESPN's preview expects...', 'one preview says'): a claim from the press is reported as the sources' view, never as fact, and when sources disagree say so.",
   "Numbers: use ONLY numbers that appear in the figures JSON or in the cited source text, written the same way. Do not compute, estimate or round anything. Team form, head-to-head and venue figures come from the figures JSON alone; if a figure is missing, leave it out.",
+  "Each sentence must make sense on its own: name the person or outlet instead of 'it', 'he' or 'also'. Never write that a source does not say something: leave the section out.",
   "No betting talk: no odds, prices, stakes, tips to back or lay, no 'bet'. No invented players, injuries, weather or pitch descriptions. Neutral, plain, compact prose; two or three short paragraphs per section at most.",
 ].join(" ");
 
@@ -178,6 +180,9 @@ const numbers = (s) => (String(s).match(/(?<![\w.])\d+(?:[.,]\d+)*(?!\d|(?:st|nd
 const words = (s) => norm(s).split(" ").filter(Boolean);
 const BETTING = /\b(?:odds|bet(?:s|ting)?|stakes?|wager|punt|lay(?:ing)?|back (?:the|them)|bookmakers?|price(?:d|s)? at)\b/i;
 export const COPY_RUN = 8;
+// filler about what the press did not say, and a sentence that leans on the one before it
+const FILLER = /\b(?:no (?:source|report|preview)s?\b|(?:sources|reports|previews) (?:do not|don't|did not) )/i;
+const LEANS = /^(?:(?:It|He|She|They|This|That|These|Those)\b|[^,.]{0,40}\balso\b)/;
 
 /** Eight-word runs of a text, for the copy check. */
 const runs = (text) => { const w = words(text), out = new Set(); for (let i = 0; i + COPY_RUN <= w.length; i++) out.add(w.slice(i, i + COPY_RUN).join(" ")); return out; };
@@ -208,9 +213,11 @@ export function checkDraft(draft, { facts, sources }) {
     const keep = [];
     for (const para of Array.isArray(sec.paragraphs) ? sec.paragraphs : []) {
       const sentences = String(para).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+      let cut = false; // the sentence before this one was dropped
       const good = sentences.filter((s) => {
-        const why = numbers(s).some((n) => !allowed.has(n)) ? "unverified number" : [...runs(s)].some((r) => corpus.has(r)) ? "copied run" : BETTING.test(s) ? "betting talk" : "";
+        const why = numbers(s).some((n) => !allowed.has(n)) ? "unverified number" : [...runs(s)].some((r) => corpus.has(r)) ? "copied run" : BETTING.test(s) ? "betting talk" : FILLER.test(s) ? "filler" : cut && LEANS.test(s) ? "orphaned" : "";
         if (why) dropped.push({ key, why, sentence: s });
+        cut = !!why;
         return !why;
       });
       if (good.length) keep.push(good.join(" "));
@@ -224,8 +231,8 @@ export function checkDraft(draft, { facts, sources }) {
   const keyPoints = (Array.isArray(draft.keyPoints) ? draft.keyPoints : []).map((k) => String(k).trim()).filter((k) => k && numbers(k).every((n) => figureNums.has(n)) && !BETTING.test(k)).slice(0, 4);
   const everyNum = new Set([...figureNums, ...sources.flatMap((x) => numbers(`${x.headline} ${x.text || ""}`))]);
   if (numbers(`${title} ${excerpt}`).some((n) => !everyNum.has(n))) reasons.push("title or excerpt holds a number that is not in the figures or the sources");
-  const ok = !!title && !!excerpt && seen.has("overview") && sections.length >= 2 && !numbers(`${title} ${excerpt}`).some((n) => !everyNum.has(n));
-  if (!ok) reasons.push("needs a title, an excerpt, an overview and one more section");
+  const ok = !!title && !!excerpt && seen.has("overview") && sections.length >= 2 && sections.some((s) => NEEDS_SOURCE.has(s.key)) && !numbers(`${title} ${excerpt}`).some((n) => !everyNum.has(n));
+  if (!ok) reasons.push("needs a title, an excerpt, an overview and one section of press coverage (venue, xi, toss, predictions or players)");
   return { ok, article: ok ? { title, excerpt, keyPoints: keyPoints.length >= 2 ? keyPoints : [], sections, quote: goodQuote } : null, dropped, reasons };
 }
 
@@ -243,7 +250,7 @@ const fmtLabel = (fx) => (fx.tier === "international" ? (fx.fmt === "T20" ? "T20
  * The Markdown story (frontmatter + body + credits). `sources` are all the sources given to the writer; the credits list the ones the article cites.
  * `previewInputs` is the hash of what the press said, `previewUpdated` when this version was written (UTC), `previewFixture` the fixture id.
  */
-export function renderStory({ fx, article, sources, hash, now }) {
+export function renderStory({ fx, article, sources, hash, now, picks = "" }) {
   const ids = new Set(article.sections.flatMap((s) => s.sources).concat(article.quote ? [article.quote.source] : []));
   const used = sources.map((s, i) => ({ ...s, id: `S${i + 1}` })).filter((s) => ids.has(s.id));
   const side = (s) => s.sources.map((id) => used.find((u) => u.id === id)?.outlet).filter(Boolean);
@@ -251,7 +258,7 @@ export function renderStory({ fx, article, sources, hash, now }) {
   for (const sec of article.sections) {
     lines.push(`## ${sec.heading}`, "");
     for (const p of sec.paragraphs) lines.push(md(p), "");
-    const from = [...new Set(side(sec))];
+    const from = sec.key === "form" ? [] : [...new Set(side(sec))]; // form and head-to-head are our own figures
     if (from.length) lines.push(`*From: ${from.map(md).join(", ")}.*`, "");
     if (article.quote && sec.sources.includes(article.quote.source) && sec.key !== "form") {
       const o = used.find((u) => u.id === article.quote.source);
@@ -259,6 +266,7 @@ export function renderStory({ fx, article, sources, hash, now }) {
       article = { ...article, quote: null };
     }
   }
+  if (picks) lines.push(picks, "");
   lines.push("## Sources and credits", "", "This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:", "");
   for (const s of used) lines.push(`- [${md(s.headline)}](${s.url}) (${md(s.outlet)})`);
   const date = String(fx.start).slice(0, 10);
@@ -270,6 +278,22 @@ export function renderStory({ fx, article, sources, hash, now }) {
     `previewFixture: ${q(fx.id)}`, `previewInputs: ${q(hash)}`, `previewUpdated: ${q(new Date(now).toISOString().slice(0, 16) + "Z")}`,
   ];
   return `---\n${front.join("\n")}\n---\n\n${lines.join("\n").trim()}\n`;
+}
+
+// our own lines section comes and goes with the prices: it is not part of how full a story is
+const size = (story) => ((body) => ({ sections: (body.match(/^## (?!Sources and credits)/gm) || []).length, words: body.split("## Sources and credits")[0].replace(/^---[\s\S]*?\n---/, "").split(/\s+/).filter(Boolean).length }))(story.replace(new RegExp(`## ${PICKS_HEADING}[\\s\\S]*?(?=## Sources and credits)`), ""));
+/** Whether a new story is a poorer one than the stored one (fewer sections, or under three quarters of the words): a thin hour of press never replaces a full story. */
+export function isWeaker(next, stored) {
+  if (!stored) return false;
+  const a = size(next), b = size(stored);
+  return a.sections < b.sections || a.words < 0.75 * b.words;
+}
+
+/** The sources a stored story credits, so a rewrite reads them again even when this hour's search misses them. */
+export function creditedSources(story) {
+  const block = String(story || "").split("## Sources and credits")[1] || "";
+  const plain = (s) => s.replace(/\\([\\`*_[\]])/g, "$1");
+  return [...block.matchAll(/^- \[(.*)\]\((https?:\S+)\) \((.*)\)$/gm)].map((m) => ({ headline: plain(m[1]), url: m[2], outlet: plain(m[3]) }));
 }
 
 /** Whether a stored story needs a rewrite: it is missing, or the press has said something different since. A started match is never rewritten. */

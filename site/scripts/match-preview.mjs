@@ -6,13 +6,15 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadMatchNews } from "../api/match-news.js";
-import { articleSlug, articleText, checkDraft, inputsHash, matchFacts, needsWrite, parseDraft, relevantSource, renderStory, selectMajor, splitTitle, SYSTEM_PROMPT, userPrompt } from "../packages/engine/match-article.js";
+import { articleSlug, articleText, checkDraft, creditedSources, inputsHash, isWeaker, matchFacts, needsWrite, parseDraft, relevantSource, renderStory, selectMajor, splitTitle, SYSTEM_PROMPT, userPrompt } from "../packages/engine/match-article.js";
+import { matchPicks, picksKey, picksSection } from "../packages/engine/match-picks.js";
 import { createStore } from "../packages/engine/store.js";
 import { unwrap } from "../packages/engine/wrap.js";
 
 const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
 const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const MAX_SOURCES = 10;
+const PREVIEWISH = /preview|pitch|playing (?:xi|11)|predicted|probable|team news|prediction/i;
 const FRESH_MS = 5 * 864e5; // press older than this before the match is not about this match
 
 // ---- the built data ---------------------------------------------------------------------------------------------------------------------------------
@@ -67,23 +69,28 @@ async function pageText(url, fetchImpl = fetch) {
 
 /**
  * The press for one fixture: the news search's items for the sides (with extra words for pitch, XI and prediction), fresh only, the redirect resolved and the page read where it can be.
- * A source whose page cannot be read stays as a headline (the writer is told so). At most MAX_SOURCES, readable ones first.
+ * A source whose page cannot be read stays as a headline (the writer is told so). `keep` (what the stored story credits) is read
+ * again and goes first. At most MAX_SOURCES, then readable ones, previews and team news before other stories.
  */
-export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetch, now = Date.now() } = {}) {
+export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetch, now = Date.now(), keep = [] } = {}) {
   const got = await news({ a: fx.a, b: fx.b, series: fx.series, terms: "pitch report playing XI prediction preview" });
   const start = Date.parse(fx.start);
   const fresh = (got.items || []).filter((i) => { const t = Date.parse(i.published || ""); return !Number.isFinite(t) || (t >= start - FRESH_MS && t <= now + 36e5); });
   const out = [];
+  for (const k of keep) {
+    const text = await pageText(k.url, fetchImpl);
+    if (text) out.push({ ...k, published: "", text, kept: true });
+  }
   for (const it of fresh) {
-    if (out.length >= MAX_SOURCES + 4) break;
+    if (out.length >= MAX_SOURCES * 2) break;
     const { headline, outlet } = splitTitle(it.title, it.url);
     if (!relevantSource(fx, { headline })) continue; // a cheap look at the headline before any page is fetched
     const real = (await resolveRedirect(it.url, fetchImpl)) || "";
     const text = real ? await pageText(real, fetchImpl) : (/news\.google\./.test(it.url) ? "" : await pageText(it.url, fetchImpl));
     const src = { url: real || it.url, headline, outlet, published: it.published || "", text, kind: it.kind };
-    if (relevantSource(fx, src, { both: true })) out.push(src);
+    if (!out.some((s) => s.url === src.url) && relevantSource(fx, src, { both: true })) out.push(src);
   }
-  const rank = (s) => (s.text ? 0 : 1) + (s.kind === "preview" || s.kind === "squad" ? 0 : 0.5);
+  const rank = (s) => (s.kept ? -2 : 0) + (s.text ? 0 : 1) + (PREVIEWISH.test(s.headline) ? 0 : 0.5);
   return out.sort((a, b) => rank(a) - rank(b)).slice(0, MAX_SOURCES);
 }
 
@@ -134,9 +141,9 @@ export async function writeArticle(facts, sources, { ask = chat } = {}) {
 
 // ---- the run ----------------------------------------------------------------------------------------------------------------------------------------
 
-/** The hash a stored story carries, "" when there is none. */
-async function storedHash(dir, slug) {
-  try { return /^previewInputs:\s*"([^"]*)"/m.exec(await readFile(join(dir, `${slug}.md`), "utf8"))?.[1] || ""; } catch { return ""; }
+/** The stored story, "" when there is none. */
+async function storedStory(dir, slug) {
+  try { return await readFile(join(dir, `${slug}.md`), "utf8"); } catch { return ""; }
 }
 
 export async function run({ dataDir, site, out, now = Date.now(), max = 6, only = "", dryRun = false, deps = {} } = {}) {
@@ -145,18 +152,23 @@ export async function run({ dataDir, site, out, now = Date.now(), max = 6, only 
   const fixtures = await store.loadFixtures();
   const picks = selectMajor(fixtures, now, { max }).filter((f) => !only || f.id === only);
   await mkdir(out, { recursive: true });
+  const lines = picks.length ? await read("lines.json").catch(() => null) : null;
   const report = [];
   for (const fx of picks) {
     const slug = articleSlug(fx);
     try {
-      const sources = await (deps.gather || gatherSources)(fx, { now });
+      const stored = await storedStory(out, slug);
+      const sources = await (deps.gather || gatherSources)(fx, { now, keep: creditedSources(stored) });
       if (sources.length < 2) { report.push({ slug, status: "skipped", why: `only ${sources.length} source(s)` }); continue; }
-      const hash = inputsHash(sources);
-      if (!needsWrite(await storedHash(out, slug), hash, Date.parse(fx.start), now)) { report.push({ slug, status: "unchanged" }); continue; }
+      // our own lines are best effort: without them the story is still written
+      const ours = lines ? await matchPicks(store, fx, lines, now).catch((e) => { console.error(`${slug}: lines not scored: ${e?.message || e}`); return null; }) : null;
+      const hash = inputsHash([...sources, { url: "our-lines", headline: "", text: picksKey(ours) }]);
+      if (!needsWrite(/^previewInputs:\s*"([^"]*)"/m.exec(stored)?.[1] || "", hash, Date.parse(fx.start), now)) { report.push({ slug, status: "unchanged" }); continue; }
       const facts = matchFacts(store, fx);
       const res = await writeArticle(facts, sources, { ask: deps.ask });
       if (!res.ok) { report.push({ slug, status: "rejected", why: res.reasons.join("; ") }); continue; }
-      const md = renderStory({ fx, article: res.article, sources, hash, now });
+      const md = renderStory({ fx, article: res.article, sources, hash, now, picks: picksSection(ours, { fixtureId: fx.id, now }) });
+      if (isWeaker(md, stored)) { report.push({ slug, status: "kept", why: "the new draft is thinner than the published story" }); continue; }
       if (!dryRun) await writeFile(join(out, `${slug}.md`), md, "utf8");
       report.push({ slug, status: dryRun ? "dry-run" : "written", sources: sources.length, dropped: res.dropped.length });
     } catch (e) {

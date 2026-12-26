@@ -4,8 +4,9 @@ import { mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  articleSlug, articleText, checkDraft, inputsHash, matchFacts, matchTier, needsWrite, parseDraft, renderStory, selectMajor, splitTitle, venueFacts, userPrompt,
+  articleSlug, articleText, checkDraft, inputsHash, matchFacts, matchTier, needsWrite, parseDraft, renderStory, selectMajor, splitTitle, venueFacts, userPrompt, creditedSources, isWeaker,
 } from "@cricket/engine/match-article.js";
+import { picksKey, picksSection } from "@cricket/engine/match-picks.js";
 import { parseBlogDocument, markdownToHtml } from "@cricket/engine/blog.js";
 import { chat, gatherSources, providers, resolveRedirect, run, writeArticle } from "../scripts/match-preview.mjs";
 
@@ -270,4 +271,43 @@ test("run: writes a story for a major match, skips unchanged ones, never touches
   const after = await run({ out, now: Date.parse("2026-12-22T14:00:00Z"), deps: { read, ask, gather } });
   assert.deepEqual(after, [], "nothing is selected once the match has started");
   assert.match(await readFile(join(out, "india-vs-sri-lanka-t20-preview-2026-12-22.md"), "utf8"), /Samson is a doubt|previewInputs/);
+});
+
+test("a sentence leaning on a dropped one goes with it, and filler about silent sources goes", () => {
+  const d = draft();
+  d.sections[1].paragraphs = ["The par score is 215 here. It also suggests some dew. One report expects a flat surface."];
+  d.sections[3].paragraphs = ["No source gives a view on the toss. Another preview leans to India for their batting depth."];
+  const r = checkDraft(d, { facts, sources });
+  assert.deepEqual(r.dropped.map((x) => x.why), ["unverified number", "orphaned", "filler"]);
+  assert.deepEqual(r.article.sections[1].paragraphs, ["One report expects a flat surface."]);
+});
+
+test("a draft with no press section is not published", () => {
+  const d = draft();
+  d.sections = d.sections.filter((s) => s.key === "overview" || s.key === "form");
+  assert.equal(checkDraft(d, { facts, sources }).ok, false);
+});
+
+test("a thinner story never replaces a fuller one, and credited sources are read back", () => {
+  const story = (n, words) => `---\nslug: "x"\n---\n\n${Array.from({ length: n }, (_, i) => `## S${i}\n\n${"word ".repeat(words)}`).join("\n\n")}\n\n## Sources and credits\n\n- [A \\[live\\] preview](https://p.example/a) (Example Sport)\n`;
+  assert.equal(isWeaker(story(2, 40), story(6, 60)), true);
+  assert.equal(isWeaker(story(6, 20), story(6, 60)), true);
+  assert.equal(isWeaker(story(6, 55), story(6, 60)), false);
+  assert.equal(isWeaker(story(2, 10), ""), false);
+  assert.deepEqual(creditedSources(story(1, 1)), [{ headline: "A [live] preview", url: "https://p.example/a", outlet: "Example Sport" }]);
+});
+
+test("our lines: rendered from the engine's picks, left out of the thinness count", () => {
+  const picks = { players: [{ label: "A Batter, runs", side: "over", line: 29.5, price: 1.9, book: "bet365", hits: 7, played: 10, edge: 0.12 }], teams: [] };
+  const sec = picksSection(picks, { fixtureId: "2026-12-22-india-v-sri-lanka", now: NOW });
+  assert.match(sec, /\*\*A Batter, runs: over 29\.5\*\* at 1\.90 \(bet365\)\. Landed in 7 of the last 10; model edge \+12%\./);
+  assert.match(sec, /\(\/fixture\/2026-12-22-india-v-sri-lanka\)/);
+  assert.equal(picksSection({ players: [], teams: [] }, { fixtureId: "x", now: NOW }), "");
+  const r = checkDraft(draft(), { facts, sources });
+  const args = { fx: fx(), article: r.article, sources, hash: "h", now: NOW };
+  const withPicks = renderStory({ ...args, picks: sec }), without = renderStory(args);
+  assert.ok(withPicks.indexOf("Our lines to watch") < withPicks.indexOf("Sources and credits"));
+  assert.equal(isWeaker(without, withPicks), false);
+  assert.notEqual(picksKey(picks), picksKey({ players: [{ ...picks.players[0], line: 30.5 }], teams: [] }));
+  assert.equal(picksKey(picks), picksKey({ players: [{ ...picks.players[0], price: 2.1 }], teams: [] }));
 });
