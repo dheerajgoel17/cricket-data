@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D13.32.19.3.2.26.42.2.MCQ.FO9/35.33-147.22/",
+          "FUC.58.41.2.5.82.125.5.FO7/34.00-141.67/",
+          "D0Z.1.3.0.0.33.46.2.FO6.NC2/20.33-184.85/",
+          "730.4.6.0.0.52.77.5.FOB/22.36-152.80/",
+          "72V.20.14.2.0.85.125.2.FOB.FO4/3.00-75.00/",
+          "G6J.19.10.2.1.99.153.2.NC2.FO9/6.00-85.71/",
+          "FUG.36.17.4.2/32.33-176.36",
+          "FVB.35.10.2.4/17.00-100.00",
+          "D11/0.00-0.00",
+          "72S/7.75-110.71",
+          "FV5/11.00-275.00"
+        ],
+        "bowl": [
+          "MCQ.30.24.0.1",
+          "NC2.51.24.0.1",
+          "FO6.70.24.0.1",
+          "FO7.21.24.0.1",
+          "FOB.39.18.0.2",
+          "MCP.11.6.0.0"
+        ],
+        "extras": "0.1.17.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "72S": "Pratis GC",
+          "72V": "Santosh Yadav",
+          "730": "Bibek Kumar Yadav",
+          "D0Z": "Deepak Dumre",
+          "D11": "Dipesh Kandel",
+          "D13": "Deepak Bohara",
+          "FO4": "Ranjung Dorji",
+          "FO6": "Thinley Jamtsho",
+          "FO7": "Namgay Thinley",
+          "FO9": "Tenjin Rabgey",
+          "FOB": "Sonam Yeshey",
+          "FUC": "Arjun Gharti",
+          "FUG": "Rupesh Singh",
+          "FV5": "Yuvraj Khatri",
+          "FVB": "Abhisekh Tiwari",
+          "G6J": "Bishal Shusling",
+          "MCP": "Tashi Dorji",
+          "MCQ": "Tashi Phuntsho",
+          "NC2": "Tashi Chopel"
+        },
+        "partnerships": [
+          "D13.32.19.FUC.3.7.42.26",
+          "FUC.2.4.D0Z.1.3.4.7",
+          "FUC.25.13.730.4.6.31.19",
+          "FUC.28.17.72V.20.13.48.30",
+          "72V.0.1.G6J.0.2.0.3",
+          "G6J.19.8.FUG.7.6.28.14",
+          "FUG.29.11.FVB.35.10.70.21"
+        ]
+      },
       "runs": 223,
       "team": "Nepal A",
       "wickets": 6
     },
     {
       "balls": 70,
+      "card": {
+        "bat": [
+          "FO7.0.1.0.0.1.0.2.72S.FVB/11.79-100.20/",
+          "FO4.13.7.3.0.19.36.1.D11/16.18-103.59/",
+          "FOH.1.3.0.0.7.10.3.FVB/12.00-109.09/",
+          "FO9.27.23.3.2.43.51.2.FV5.72V/17.43-93.26/",
+          "MCP.1.7.0.0.36.49.4.FV5/10.76-151.24/",
+          "MCN.0.0.0.0.38.49.4.FVB/13.86-77.60/",
+          "FOE.4.6.0.0.51.59.1.72V/12.14-89.73/",
+          "MCQ.6.9.1.0.60.61.5.FV5/10.21-66.67/",
+          "FO6.14.12.0.2.70.77.2.G6J.72V/16.05-112.78/",
+          "NC2.0.1.0.0.65.64.5.72V/0.50-33.33/",
+          "FOB.0.1.0.0/4.94-68.70"
+        ],
+        "bowl": [
+          "72S.20.12.0.1",
+          "FVB.21.12.0.1",
+          "D11.2.12.1.1",
+          "72V.5.18.0.2",
+          "FV5.8.12.0.2",
+          "G6J.13.4.0.1"
+        ],
+        "extras": "3.5.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "72S": "Pratis GC",
+          "72V": "Santosh Yadav",
+          "D11": "Dipesh Kandel",
+          "FO4": "Ranjung Dorji",
+          "FO6": "Thinley Jamtsho",
+          "FO7": "Namgay Thinley",
+          "FO9": "Tenjin Rabgey",
+          "FOB": "Sonam Yeshey",
+          "FOE": "Gakul Ghalley",
+          "FOH": "Sonam Chophel",
+          "FV5": "Yuvraj Khatri",
+          "FVB": "Abhisekh Tiwari",
+          "G6J": "Bishal Shusling",
+          "MCN": "Namgang Chejay",
+          "MCP": "Tashi Dorji",
+          "MCQ": "Tashi Phuntsho",
+          "NC2": "Tashi Chopel"
+        },
+        "partnerships": [
+          "FO7.0.1.FO4.0.0.0.1",
+          "FO4.8.3.FOH.1.3.10.6",
+          "FO4.5.4.FO9.19.8.26.12",
+          "FO9.7.10.MCP.1.7.13.17",
+          "FO9.0.2.MCN.0.0.0.2",
+          "FO9.1.3.FOE.1.2.2.5",
+          "FOE.3.4.MCQ.5.4.8.8",
+          "MCQ.1.5.FO6.1.4.2.9",
+          "FO6.1.4.NC2.0.1.3.5",
+          "FO6.12.4.FOB.0.1.13.5"
+        ]
+      },
       "runs": 77,
       "team": "Bhutan",
       "wickets": 10

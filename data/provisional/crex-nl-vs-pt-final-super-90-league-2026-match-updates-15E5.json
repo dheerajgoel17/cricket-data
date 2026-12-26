@@ -6,12 +6,119 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "BQ.9.4.2.0.8.18.1.86/-/",
+          "6L.18.18.1.1.38.43.8.1C0.7PK/-/",
+          "1F0.0.2.0.0.10.18.5.86/-/",
+          "M4P.25.21.3.0.51.73.2.1C0.CP/-/",
+          "11P.8.5.0.1.49.72.2.1C0.4VJ/-/",
+          "8.19.17.1.1.86.120.2.NQ.86/-/",
+          "PTU.6.8.0.0.68.90.2.NQ.1C0/-/",
+          "KL.29.14.0.4.90.131.2.NQ.4VJ/-/",
+          "2O.1.1.0.0/-",
+          "A2/-",
+          "QTE/-"
+        ],
+        "bowl": [
+          "94.26.18.0.0",
+          "86.26.18.0.2",
+          "1C0.35.24.0.3",
+          "CP.20.12.0.0",
+          "NQ.19.18.0.3"
+        ],
+        "extras": "4.1.11.0.0",
+        "names": {
+          "11P": "Minod Bhanuka",
+          "1C0": "Samit Patel",
+          "1F0": "Sarel Erwee",
+          "2": "Ganapathi Vignesh",
+          "2O": "Abu Nechim",
+          "4VJ": "Katene Clarke",
+          "6L": "Tillakaratne Dilshan",
+          "7PK": "Tillakaratne Sampath",
+          "8": "Shadab Jakati",
+          "86": "Anureet Singh",
+          "94": "Nathan Coulter-Nile",
+          "A2": "Ankit Rajpoot",
+          "BQ": "Cameron Delport",
+          "CP": "Asela Gunaratne",
+          "KL": "Isuru Udana",
+          "M4P": "Blake Simpson",
+          "NQ": "Shehan Jayasuriya",
+          "PTU": "Tavleen Singh",
+          "QTE": "Neel Doshi"
+        },
+        "partnerships": [
+          "6L.9.5.BQ.4.3.18.8",
+          "BQ.0.0.1F0.0.2.0.2",
+          "6L.9.13.M4P.10.14.25.27",
+          "M4P.15.6.11P.8.5.29.11",
+          "M4P.0.1.8.1.1.1.2",
+          "8.11.9.PTU.6.8.17.17",
+          "8.7.7.KL.23.11.30.18",
+          "KL.6.3.2O.1.1.11.4"
+        ]
+      },
       "runs": 131,
       "team": "Punjab Titans",
       "wickets": 8
     },
     {
       "balls": 68,
+      "card": {
+        "bat": [
+          "4VJ.4.3.1.0.3.4.1.2O/-/",
+          "1VA.38.23.4.1.56.97.5.1F0/-/",
+          "NQ.56.33.5.3.63.117.2.QTE.11P/-/",
+          "1C0.23.6.2.2/-",
+          "7PK.8.3.2.0/-",
+          "DLN/-",
+          "7A/-",
+          "CP/-",
+          "94/-",
+          "86/-",
+          "QUT/-"
+        ],
+        "bowl": [
+          "2O.30.12.0.1",
+          "A2.16.12.0.0",
+          "6L.18.6.0.0",
+          "KL.18.12.0.0",
+          "8.15.8.0.0",
+          "QTE.18.12.0.1",
+          "1F0.17.6.0.1"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "11P": "Minod Bhanuka",
+          "1C0": "Samit Patel",
+          "1F0": "Sarel Erwee",
+          "1VA": "Jonathan Wells",
+          "2": "Ganapathi Vignesh",
+          "2O": "Abu Nechim",
+          "4VJ": "Katene Clarke",
+          "6L": "Tillakaratne Dilshan",
+          "7A": "Richard Levi",
+          "7PK": "Tillakaratne Sampath",
+          "8": "Shadab Jakati",
+          "86": "Anureet Singh",
+          "94": "Nathan Coulter-Nile",
+          "A2": "Ankit Rajpoot",
+          "CP": "Asela Gunaratne",
+          "DLN": "Naman Sharma",
+          "KL": "Isuru Udana",
+          "NQ": "Shehan Jayasuriya",
+          "QTE": "Neel Doshi",
+          "QUT": "Ravindu Shah"
+        },
+        "partnerships": [
+          "4VJ.4.3.1VA.0.0.4.3",
+          "1VA.38.23.NQ.52.30.93.53",
+          "NQ.4.3.1C0.16.4.20.7",
+          "1C0.7.2.7PK.8.3.15.5"
+        ]
+      },
       "runs": 132,
       "team": "Nairobi Lions",
       "wickets": 3

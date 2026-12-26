@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "6R6.45.32.4.2.61.112.2.GYT.23I/-/",
+          "QUN.32.20.3.2.44.76.1.GYT/-/",
+          "2XG.31.25.2.1/-",
+          "QUO.1.3.0.0.66.114.5.GYT/-/",
+          "QVN.1.2.0.0.70.117.1.10O/-/",
+          "C0R.1.3.0.0.79.127.2.10O.QTG/-/",
+          "7FS.0.1.0.0.80.127.2.10O.GYT/-/",
+          "QUP.5.4.1.0/-",
+          "1Q2/-",
+          "6CN/-",
+          "1YY/-"
+        ],
+        "bowl": [
+          "IN.29.24.0.0",
+          "7JU.14.12.0.0",
+          "ERU.16.6.0.0",
+          "1NM.21.12.0.0",
+          "GYT.27.18.0.3",
+          "8H.19.6.0.0",
+          "10O.6.12.0.3"
+        ],
+        "extras": "6.3.16.0.0",
+        "names": {
+          "10O": "Jermaine Blackwood",
+          "1NM": "Saeed Ajmal",
+          "1Q2": "Morris Ouma",
+          "1YY": "Hiren Varaiya",
+          "23I": "Ramaal Lewis",
+          "2XG": "Derval Green",
+          "4": "Kuthethur Vasudevadas",
+          "6CN": "Nicholson Gordon",
+          "6R6": "Kadeem Alleyne",
+          "7FS": "Hafeez Ur Rehman",
+          "7JU": "Akalanka Ganegama",
+          "8H": "Jeevan Mendis",
+          "C0R": "Gurpal Sidhu",
+          "ERU": "Faiz Ahmed",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "QTG": "Yash Gohil",
+          "QUN": "Ajay Singh",
+          "QUO": "Abdullah Amin",
+          "QUP": "Nithin Arvind",
+          "QVN": "Sourav Saini"
+        },
+        "partnerships": [
+          "6R6.36.24.QUN.32.20.76.44",
+          "6R6.9.8.2XG.17.9.36.17",
+          "2XG.1.2.QUO.1.3.2.5",
+          "2XG.1.2.QVN.1.2.3.4",
+          "2XG.8.6.C0R.1.3.10.9",
+          "2XG.0.0.7FS.0.1.0.1",
+          "2XG.4.6.QUP.5.4.14.10"
+        ]
+      },
       "runs": 141,
       "team": "Eldoret Tigers",
       "wickets": 6
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "10O.28.25.0.3.43.52.8.QUO.1Q2/-/",
+          "5YR.14.12.2.0.31.39.6.QUP/-/",
+          "ERU.6.9.1.0.49.54.2.1YY.QUO/-/",
+          "5VT.14.12.2.0.62.70.2.QUP.C0R/-/",
+          "23I.31.23.3.1/-",
+          "8H.0.1.0.0.63.70.1.QUP/-/",
+          "7JU.0.3.0.0.67.71.4.C0R.1Q2/-/",
+          "QTG.11.7.0.1/-",
+          "GYT/-",
+          "1NM/-",
+          "IN/-"
+        ],
+        "bowl": [
+          "7FS.17.12.0.0",
+          "QUO.23.24.0.1",
+          "6R6.10.6.0.0",
+          "6CN.20.12.0.0",
+          "QUP.6.12.0.3",
+          "1YY.11.12.0.1",
+          "C0R.21.12.0.0"
+        ],
+        "extras": "4.0.2.2.0",
+        "names": {
+          "10O": "Jermaine Blackwood",
+          "1NM": "Saeed Ajmal",
+          "1Q2": "Morris Ouma",
+          "1YY": "Hiren Varaiya",
+          "23I": "Ramaal Lewis",
+          "4": "Kuthethur Vasudevadas",
+          "5VT": "Chirag J Gandhi",
+          "5YR": "Romaine Morris",
+          "6CN": "Nicholson Gordon",
+          "6R6": "Kadeem Alleyne",
+          "7FS": "Hafeez Ur Rehman",
+          "7JU": "Akalanka Ganegama",
+          "8H": "Jeevan Mendis",
+          "C0R": "Gurpal Sidhu",
+          "ERU": "Faiz Ahmed",
+          "GYT": "Saurin Thakar",
+          "IN": "Miguel Cummins",
+          "QTG": "Yash Gohil",
+          "QUO": "Abdullah Amin",
+          "QUP": "Nithin Arvind"
+        },
+        "partnerships": [
+          "10O.20.20.5YR.14.12.39.32",
+          "10O.8.5.ERU.5.7.13.12",
+          "ERU.1.2.5VT.1.4.2.6",
+          "5VT.13.8.23I.2.6.16.14",
+          "23I.0.0.8H.0.1.0.1",
+          "23I.0.1.7JU.0.3.0.4",
+          "23I.29.16.QTG.11.7.42.23"
+        ]
+      },
       "runs": 112,
       "team": "Meru Thunders",
       "wickets": 6

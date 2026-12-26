@@ -6,12 +6,109 @@
   "innings": [
     {
       "balls": 240,
+      "card": {
+        "bat": [
+          "CGC.55.67.4.0.151.135.2.753.DA6/-/",
+          "KE.72.81.6.3.146.131.2.73A.DA6/-/",
+          "8IC.16.17.1.1.176.158.1.753/-/",
+          "EV7.11.13.1.0.179.161.2.753.KVS/-/",
+          "O51.30.26.1.0.227.223.2.753.DA6/-/",
+          "Q7G.19.12.0.2.201.190.2.753.QDD/-/",
+          "76G.12.10.1.0.222.219.3.KVS/-/",
+          "KWP.4.5.0.0.238.236.1.QDD/-/",
+          "FN0.10.6.2.0.235.235.4.QDD/-/",
+          "73G.1.3.0.0/-",
+          "73L.1.1.0.0/-"
+        ],
+        "bowl": [
+          "Q8B.29.30.0.0",
+          "QDD.25.36.1.1",
+          "KVS.50.48.0.1",
+          "5HH.28.24.0.0",
+          "1FU.24.24.0.0",
+          "73A.29.30.0.1",
+          "753.49.48.0.5"
+        ],
+        "extras": "2.1.2.1.0",
+        "names": {
+          "1FU": "Tshepo Ntuli",
+          "2": "Ganapathi Vignesh",
+          "5HH": "Romano Terblanche",
+          "73A": "Orapeleng Motlhoaring",
+          "73G": "Reagon Rhode",
+          "73L": "Sintu Majiza",
+          "753": "Kyle Jacobs",
+          "76G": "Liam Alder",
+          "8IC": "Slade van Staden",
+          "CGC": "Yaseen Valli",
+          "DA6": "Steve Stolk",
+          "EV7": "Nathan Engelbrecht",
+          "FN0": "Banele Cele",
+          "KE": "Janneman Malan",
+          "KVS": "Ruan Van Rooyen",
+          "KWP": "Leo Sadler",
+          "O51": "Ross Coetzee",
+          "Q7G": "Modise Maloka",
+          "Q8B": "Hernus Marais",
+          "QDD": "Jordan Neil"
+        },
+        "partnerships": []
+      },
       "runs": 237,
       "team": "Garden Route Badgers",
       "wickets": 9
     },
     {
       "balls": 217,
+      "card": {
+        "bat": [
+          "76C.11.11.2.0.21.30.1.KWP/-/",
+          "DA6.21.25.0.2.57.71.4.KE/-/",
+          "75F.27.27.5.0.73.75.1.73G/-/",
+          "753.27.41.1.1.141.128.2.FN0.73L/-/",
+          "QDD.2.5.0.0.82.80.5.76G/-/",
+          "HVS.3.5.0.0.94.91.4.KE/-/",
+          "5HH.18.22.1.0.134.125.2.73G.76G/-/",
+          "QS9.13.24.1.0.191.159.4.KE/-/",
+          "73A.12.20.1.0.173.149.2.KWP.O51/-/",
+          "1FU.13.25.1.0/-",
+          "Q8B.7.12.1.0.217.176.2.73L.EV7/-/",
+          "KVS/-"
+        ],
+        "bowl": [
+          "FN0.47.42.0.1",
+          "KWP.34.48.0.2",
+          "73L.18.19.0.1",
+          "76G.18.48.2.1",
+          "73G.39.48.0.2",
+          "O51.10.12.0.0"
+        ],
+        "extras": "0.10.12.0.0",
+        "names": {
+          "1FU": "Tshepo Ntuli",
+          "2": "Ganapathi Vignesh",
+          "5HH": "Romano Terblanche",
+          "73A": "Orapeleng Motlhoaring",
+          "73G": "Reagon Rhode",
+          "73L": "Sintu Majiza",
+          "753": "Kyle Jacobs",
+          "75F": "Nonelela Yikha",
+          "76C": "Gerhardus Jacobus Maree",
+          "76G": "Liam Alder",
+          "DA6": "Steve Stolk",
+          "EV7": "Nathan Engelbrecht",
+          "FN0": "Banele Cele",
+          "HVS": "Abel Mokwena",
+          "KE": "Janneman Malan",
+          "KVS": "Ruan Van Rooyen",
+          "KWP": "Leo Sadler",
+          "O51": "Ross Coetzee",
+          "Q8B": "Hernus Marais",
+          "QDD": "Jordan Neil",
+          "QS9": "Naziel Adams"
+        },
+        "partnerships": []
+      },
       "runs": 176,
       "team": "Northern Cape Heat",
       "wickets": 10

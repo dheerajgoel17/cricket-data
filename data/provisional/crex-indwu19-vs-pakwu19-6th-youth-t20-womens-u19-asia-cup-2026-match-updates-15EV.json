@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "OM6.8.10.1.0.13.10.2.GAP.GAN/31.83-113.02/",
+          "M6C.14.12.1.1.35.33.2.GAN.GAP/33.00-165.00/",
+          "EQF.1.7.0.0.25.19.2.GAP.PEK/52.00-150.00/",
+          "GBG.86.47.10.2/35.00-133.15",
+          "QQK.45.30.7.1.91.125.2.GAO.GAN/50.00-164.84/",
+          "QL1.26.14.3.1/45.00-160.71",
+          "P20/56.00-164.71",
+          "LC4/40.00-173.91",
+          "P22/0.00-0.00",
+          "KA3/0.00-0.00",
+          "P23/0.00-0.00"
+        ],
+        "bowl": [
+          "GAP.16.24.1.2",
+          "GAO.40.24.0.1",
+          "GAN.46.24.0.1",
+          "PFO.34.24.0.0",
+          "PFN.46.24.0.0"
+        ],
+        "extras": "4.2.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "EQF": "Nidhi Mahto",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GBG": "Bhavika Ahire",
+          "KA3": "Anaadi Tagde",
+          "LC4": "Purva Siwach",
+          "M6C": "Deeya Yadav",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "PEK": "Aqsa Habib",
+          "PFN": "Mah Noor",
+          "PFO": "Maham Nazakat",
+          "QL1": "Uma Kashvi",
+          "QQK": "Achsah Parmar"
+        },
+        "partnerships": [
+          "OM6.8.10.M6C.2.3.10.13",
+          "M6C.7.5.EQF.1.7.9.12",
+          "M6C.5.4.GBG.9.6.14.10",
+          "GBG.41.26.QQK.45.30.92.56",
+          "GBG.36.15.QL1.26.14.63.29"
+        ]
+      },
       "runs": 188,
       "team": "India U19-Women",
       "wickets": 4
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "DPT.7.9.1.0.21.26.2.LC4.QL1/20.67-90.29/",
+          "GAL.32.44.2.1.95.66.2.P23.KA3/18.06-94.75/",
+          "Q4P.9.8.1.0.33.38.1.P23/4.50-36.00/",
+          "GAM.4.2.1.0.35.42.1.P23/16.88-93.79/",
+          "PEK.6.13.0.0.58.52.1.P22/21.38-83.01/",
+          "GAK.1.9.0.0.71.55.2.EQF.OM6/7.92-84.07/",
+          "GAN.17.21.0.0.112.83.8.P20.GBG/23.71-139.50/",
+          "PFN.4.2.1.0.100.73.1.P20/1.00-22.22/",
+          "GAP.0.1.0.0.101.73.4.QQK/21.00-61.76/",
+          "GAO.2.4.0.0/17.00-68.00",
+          "PFO.4.4.1.0.116.89.2.KA3.LC4/2.00-40.00/"
+        ],
+        "bowl": [
+          "KA3.12.14.0.1",
+          "LC4.17.12.0.1",
+          "QL1.11.12.0.0",
+          "P23.13.18.0.3",
+          "EQF.5.18.1.1",
+          "QQK.8.12.0.0",
+          "P22.11.18.0.1",
+          "P20.12.12.0.2"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "DPT": "Komal Khan",
+          "EQF": "Nidhi Mahto",
+          "GAK": "Fizza Fiaz",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GBG": "Bhavika Ahire",
+          "KA3": "Anaadi Tagde",
+          "LC4": "Purva Siwach",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P22": "Mahak Narwase",
+          "P23": "Maniar Maitri",
+          "PEK": "Aqsa Habib",
+          "PFN": "Mah Noor",
+          "PFO": "Maham Nazakat",
+          "Q4P": "Pakeeza Shabbir",
+          "QL1": "Uma Kashvi",
+          "QQK": "Achsah Parmar"
+        },
+        "partnerships": [
+          "DPT.7.9.GAL.18.12.26.21",
+          "GAL.3.4.Q4P.9.8.12.12",
+          "GAL.0.0.GAM.4.2.4.2",
+          "GAL.4.10.PEK.6.13.10.23",
+          "GAL.1.4.GAK.1.9.3.13",
+          "GAL.6.14.GAN.5.10.11.24",
+          "GAN.3.3.PFN.4.2.7.5",
+          "GAN.0.0.GAP.0.1.0.1",
+          "GAN.9.8.GAO.1.3.10.11",
+          "GAO.1.1.PFO.4.4.6.5"
+        ]
+      },
       "runs": 89,
       "team": "Pakistan U19-Women",
       "wickets": 10

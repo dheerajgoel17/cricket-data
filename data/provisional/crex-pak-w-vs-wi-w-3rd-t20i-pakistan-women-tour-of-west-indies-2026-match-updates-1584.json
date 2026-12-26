@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8TX.0.3.0.0.3.0.2.VL.PP/12.38-92.20/",
+          "AVL.53.44.7.1.78.83.2.PP.VL/21.61-113.08/",
+          "8TW.2.7.0.0.17.4.2.VL.PU/17.46-106.43/",
+          "SN.2.7.0.0.35.22.2.PU.B4W/21.90-101.13/",
+          "R8.19.15.3.0.74.79.1.PP/17.40-112.84/",
+          "101.14.20.1.0.104.107.2.B4T.QM/33.40-134.50/",
+          "8TV.4.8.0.0.98.103.4.PP/12.17-108.11/",
+          "1H4.2.3.0.0.112.117.2.1GO.6X4/5.25-56.76/",
+          "8UT.12.8.1.0/8.91-75.38",
+          "88Q.6.5.1.0.119.127.2.B4T.QM/4.00-70.59/",
+          "DDW.1.1.0.0/4.00-50.00"
+        ],
+        "bowl": [
+          "VL.13.24.0.2",
+          "6X2.11.12.0.0",
+          "PU.16.12.0.1",
+          "SC.9.6.0.0",
+          "1GO.31.18.0.1",
+          "PP.21.24.0.2",
+          "B4T.26.24.0.2"
+        ],
+        "extras": "0.1.11.1.0",
+        "names": {
+          "101": "Fatima Sana",
+          "1GO": "Aaliyah Alleyne",
+          "1H4": "Syeda Aroob Shah",
+          "2": "Ganapathi Vignesh",
+          "6X2": "Zaida James",
+          "6X4": "Jannillea Glasgow",
+          "88Q": "Waheeda Akhtar",
+          "8TV": "Tuba Hassan",
+          "8TW": "Gull Feroza",
+          "8TX": "Sadaf Shamas",
+          "8UT": "Umm-e-Hani",
+          "AVL": "Shawaal Zulfiqar",
+          "B4T": "Jahzara Claxton",
+          "B4W": "Realeanna Grimmond",
+          "DDW": "Momina Riasat",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "QM": "Shemaine Campbelle",
+          "R8": "Ayesha Zafar",
+          "SC": "Afy Fletcher",
+          "SN": "Muneeba Ali",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "8TX.0.3.AVL.0.0.0.3",
+          "AVL.2.7.8TW.2.7.4.14",
+          "AVL.14.11.SN.2.7.18.18",
+          "AVL.36.24.R8.19.15.57.39",
+          "AVL.1.2.101.2.2.4.4",
+          "101.10.12.8TV.4.8.20.20",
+          "101.2.6.1H4.1.1.4.7",
+          "1H4.1.2.8UT.9.6.10.8",
+          "8UT.3.2.88Q.6.5.10.7",
+          "8UT.0.0.DDW.1.1.1.1"
+        ]
+      },
       "runs": 128,
       "team": "Pakistan Women",
       "wickets": 9
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "IXP.0.1.0.0.1.0.5.88Q/24.00-154.84/",
+          "PU.68.48.10.0.91.108.2.8UT.1H4/28.96-115.71/",
+          "B4T.0.1.0.0.2.0.1.88Q/17.53-97.05/",
+          "QM.18.23.2.0.50.50.2.8TV.101/17.13-91.21/",
+          "B4W.18.18.1.1.90.108.1.DDW/14.57-108.51/",
+          "VL.16.5.1.1/17.55-99.72",
+          "PP.2.7.0.0.100.117.2.8TV.R8/25.86-104.80/",
+          "6X4.2.4.0.0.106.122.2.8UT.101/19.29-101.12/",
+          "6X2.3.1.0.0/11.58-82.25",
+          "1GO/11.91-90.07",
+          "SC/7.72-85.50"
+        ],
+        "bowl": [
+          "88Q.19.18.0.2",
+          "101.18.12.0.0",
+          "DDW.32.18.0.1",
+          "8TV.30.24.0.2",
+          "1H4.21.24.0.0",
+          "8UT.11.12.1.2"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "101": "Fatima Sana",
+          "1GO": "Aaliyah Alleyne",
+          "1H4": "Syeda Aroob Shah",
+          "2": "Ganapathi Vignesh",
+          "6X2": "Zaida James",
+          "6X4": "Jannillea Glasgow",
+          "88Q": "Waheeda Akhtar",
+          "8TV": "Tuba Hassan",
+          "8UT": "Umm-e-Hani",
+          "B4T": "Jahzara Claxton",
+          "B4W": "Realeanna Grimmond",
+          "DDW": "Momina Riasat",
+          "IXP": "Eboni Brathwaite",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "QM": "Shemaine Campbelle",
+          "R8": "Ayesha Zafar",
+          "SC": "Afy Fletcher",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "IXP.0.1.PU.0.0.0.1",
+          "PU.0.0.B4T.0.1.0.1",
+          "PU.30.25.QM.18.23.50.48",
+          "PU.38.22.B4W.18.18.58.40",
+          "PU.0.1.VL.0.0.0.1",
+          "VL.7.2.PP.2.7.9.9",
+          "VL.3.2.6X4.2.4.5.6",
+          "VL.6.1.6X2.3.1.9.2"
+        ]
+      },
       "runs": 131,
       "team": "West Indies Women",
       "wickets": 7

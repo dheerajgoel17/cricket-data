@@ -6,12 +6,108 @@
   "innings": [
     {
       "balls": 252,
+      "card": {
+        "bat": [
+          "879.9.17.2.0.25.11.2.1EW.73D/-/",
+          "76M.1.15.0.0.38.12.2.1EW.NA9/-/",
+          "766.56.74.4.0.195.140.1.1EW/-/",
+          "5HR.36.46.3.0.118.85.5.H1P/-/",
+          "9PP.2.5.0.0.129.96.2.H1P.CEO/-/",
+          "Q7H.19.39.1.0.192.140.2.75I.8NV/-/",
+          "9PY.34.23.3.2.252.226.4.CEP/-/",
+          "9PJ.1.7.0.0.206.142.2.9PN.NA9/-/",
+          "76F.15.17.3.0.242.195.1.1EW/-/",
+          "76W.0.1.0.0.243.195.4.73D/-/",
+          "QHZ.26.9.0.4/-"
+        ],
+        "bowl": [
+          "1EW.31.48.3.4",
+          "75I.29.54.0.1",
+          "9PN.61.48.1.1",
+          "H1P.49.42.0.2",
+          "73D.30.42.0.0",
+          "CEP.16.18.0.0"
+        ],
+        "extras": "4.6.16.1.0",
+        "names": {
+          "1EW": "Marcello Piedt",
+          "5HR": "Kabelo Sekhukhune",
+          "73D": "Ernest Kemm",
+          "75I": "Don Radebe",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "8NV": "Shelton Ngobeni",
+          "9PJ": "Amaan Khan",
+          "9PN": "Abdullah Bayoumy",
+          "9PP": "Dewan Marais",
+          "9PY": "Leander Lubbe",
+          "CEO": "Christoffel Klijnhans",
+          "CEP": "Atwell Mokgoloboto",
+          "H1P": "Lesego Kokohlabana",
+          "NA9": "Tylor Trenoweth",
+          "Q7H": "Sabelo Mabanga",
+          "QHZ": "Thabiso Lekhoana"
+        },
+        "partnerships": []
+      },
       "runs": 226,
       "team": "Eastern Storm",
       "wickets": 10
     },
     {
       "balls": 224,
+      "card": {
+        "bat": [
+          "NA9.5.4.1.0.7.5.2.9PJ.Q7H/-/",
+          "73D.32.46.3.1.100.69.2.766.9PY/-/",
+          "74B.4.10.0.0.25.14.2.76F.9PY/-/",
+          "9PN.48.83.4.1.179.151.8.9PY.879/-/",
+          "CEO.81.60.9.2/-",
+          "9KV.38.22.3.2/-",
+          "8NV/-",
+          "CEP/-",
+          "1EW/-",
+          "75I/-",
+          "H1P/-"
+        ],
+        "bowl": [
+          "76F.27.42.1.1",
+          "9PJ.31.38.0.1",
+          "QHZ.53.48.0.0",
+          "766.25.24.0.1",
+          "76W.31.36.0.0",
+          "9PY.30.24.0.1",
+          "76M.23.12.0.0"
+        ],
+        "extras": "1.2.11.1.0",
+        "names": {
+          "1EW": "Marcello Piedt",
+          "73D": "Ernest Kemm",
+          "74B": "Liam Peters",
+          "75I": "Don Radebe",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "8": "Shadab Jakati",
+          "879": "Ronan Hermann",
+          "8NV": "Shelton Ngobeni",
+          "9KV": "Ximus du Plooy",
+          "9PJ": "Amaan Khan",
+          "9PN": "Abdullah Bayoumy",
+          "9PY": "Leander Lubbe",
+          "CEO": "Christoffel Klijnhans",
+          "CEP": "Atwell Mokgoloboto",
+          "H1P": "Lesego Kokohlabana",
+          "NA9": "Tylor Trenoweth",
+          "Q7H": "Sabelo Mabanga",
+          "QHZ": "Thabiso Lekhoana"
+        },
+        "partnerships": []
+      },
       "runs": 223,
       "team": "Limpopo Impalas",
       "wickets": 4

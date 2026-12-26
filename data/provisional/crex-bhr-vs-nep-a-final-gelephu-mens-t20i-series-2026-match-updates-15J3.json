@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D13.15.27.0.0.58.46.4.AOD/34.50-151.65/",
+          "FUC.8.13.1.0.23.14.5.PU5/40.00-141.59/",
+          "D0Z.17.20.1.0.60.48.1.M7M/15.50-172.22/",
+          "730.19.16.2.1.86.75.2.GYV.FRN/20.83-149.70/",
+          "72V.1.4.0.0.75.64.1.GYV/7.25-111.54/",
+          "FUG.36.23.3.2.118.117.1.PU5/44.33-184.72/",
+          "G6J.4.6.0.0.100.93.2.GYV.AN0/12.50-147.06/",
+          "FVB.4.5.0.0.110.106.2.AOD.AN0/34.50-156.82/",
+          "72S.0.2.0.0.112.106.2.AOD.AYX/7.75-110.71/",
+          "FV5.1.3.0.0.120.118.1.PU5/11.00-275.00/",
+          "D11.1.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "AMS.23.24.0.0",
+          "PU5.17.24.0.3",
+          "AOD.15.18.0.2",
+          "M7M.22.24.0.1",
+          "NFM.16.12.0.0",
+          "GYV.19.18.0.3"
+        ],
+        "extras": "3.3.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "72S": "Pratis GC",
+          "72V": "Santosh Yadav",
+          "730": "Bibek Kumar Yadav",
+          "AMS": "Imran Khan",
+          "AN0": "Sohail Ahmed",
+          "AOD": "Imran Javed Anwar",
+          "AYX": "Junaid Aziz Niazi",
+          "D0Z": "Deepak Dumre",
+          "D11": "Dipesh Kandel",
+          "D13": "Deepak Bohara",
+          "FRN": "Asif Ali",
+          "FUC": "Arjun Gharti",
+          "FUG": "Rupesh Singh",
+          "FV5": "Yuvraj Khatri",
+          "FVB": "Abhisekh Tiwari",
+          "G6J": "Bishal Shusling",
+          "GYV": "Asif Shaikh",
+          "M7M": "Asif Javed Basher",
+          "NFM": "Shujaat Rasool Khan",
+          "PU5": "Amaish Rana"
+        },
+        "partnerships": [
+          "D13.4.10.FUC.8.13.14.23",
+          "D13.11.17.D0Z.15.18.32.35",
+          "D0Z.2.2.730.0.0.2.2",
+          "730.14.11.72V.1.4.16.15",
+          "730.5.5.FUG.6.6.11.11",
+          "FUG.14.8.G6J.4.6.18.14",
+          "FUG.8.5.FVB.4.5.13.10",
+          "FUG.0.0.72S.0.2.0.2",
+          "FUG.8.4.FV5.1.2.11.6",
+          "FV5.0.1.D11.1.1.1.2"
+        ]
+      },
       "runs": 118,
       "team": "Nepal A",
       "wickets": 10
     },
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "FRN.11.8.2.0.8.11.1.FVB/27.29-135.64/",
+          "AYW.15.22.2.0.51.42.2.72V.FUC/25.41-108.34/",
+          "AN0.0.4.0.0.17.20.5.72S/42.29-118.47/",
+          "AYX.4.12.0.0.45.40.8.D11.FUC/22.32-109.35/",
+          "AMR.5.12.0.0.68.52.5.D11/27.47-123.97/",
+          "NFM.12.15.1.0.80.65.2.D11.G6J/23.83-145.92/",
+          "M7M.20.19.2.1.97.82.1.FUG/11.00-152.78/",
+          "AOD.0.1.0.0.81.65.5.D11/19.81-127.35/",
+          "GYV.1.7.0.0.101.83.2.FUG.FUC/5.50-84.62/",
+          "AMS.5.5.1.0.111.91.2.FVB.FV5/1.50-51.72/",
+          "PU5.3.6.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "72S.26.18.0.1",
+          "FVB.12.21.0.2",
+          "FUG.22.24.0.2",
+          "D11.11.24.0.4",
+          "72V.15.24.0.1"
+        ],
+        "extras": "0.5.10.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "72S": "Pratis GC",
+          "72V": "Santosh Yadav",
+          "AMR": "Ahmer Bin Nasir",
+          "AMS": "Imran Khan",
+          "AN0": "Sohail Ahmed",
+          "AOD": "Imran Javed Anwar",
+          "AYW": "Prashant Kurup",
+          "AYX": "Junaid Aziz Niazi",
+          "D11": "Dipesh Kandel",
+          "FRN": "Asif Ali",
+          "FUC": "Arjun Gharti",
+          "FUG": "Rupesh Singh",
+          "FV5": "Yuvraj Khatri",
+          "FVB": "Abhisekh Tiwari",
+          "G6J": "Bishal Shusling",
+          "GYV": "Asif Shaikh",
+          "M7M": "Asif Javed Basher",
+          "NFM": "Shujaat Rasool Khan",
+          "PU5": "Amaish Rana"
+        },
+        "partnerships": [
+          "FRN.11.8.AYW.0.0.11.8",
+          "AYW.5.5.AN0.0.4.8.9",
+          "AYW.10.16.AYX.4.12.21.28",
+          "AYW.0.1.AMR.2.5.2.6",
+          "AMR.3.7.NFM.7.10.10.17",
+          "NFM.5.5.M7M.8.7.13.12",
+          "M7M.0.0.AOD.0.1.0.1",
+          "M7M.12.12.GYV.1.4.17.16",
+          "GYV.0.3.AMS.1.1.1.4",
+          "AMS.4.4.PU5.3.6.8.10"
+        ]
+      },
       "runs": 91,
       "team": "Bahrain",
       "wickets": 10

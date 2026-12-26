@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "F0I.1.5.0.0.6.3.2.7WO.B7B/-/",
+          "A33.8.14.2.0.27.18.1.CPG/-/",
+          "7U5.1.5.0.0.20.8.2.B7B.ON6/-/",
+          "Q1O.38.22.2.3.67.86.2.7WO.XM/-/",
+          "LB5.7.7.1.0.36.27.2.B7B.ON6/-/",
+          "7TP.34.25.2.1.92.126.4.A3H.XM/-/",
+          "7QO.30.20.2.2.101.130.2.7WO.B7B/-/",
+          "8YI.11.9.0.1.119.156.2.XM.CPG/-/",
+          "OBV.15.7.0.2.109.146.2.XT.A3H/-/",
+          "7UJ.0.3.0.0.112.148.2.XT.ON6/-/",
+          "F0O.0.2.0.0/-"
+        ],
+        "bowl": [
+          "7WO.10.24.0.3",
+          "B7B.29.24.0.2",
+          "CPG.24.24.0.1",
+          "XM.49.23.0.1",
+          "XT.38.24.0.2"
+        ],
+        "extras": "4.2.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7WO": "Imran Mohammed",
+          "8YI": "Nagullulri Madhav",
+          "A33": "Hasnain Ul Wahab",
+          "A3H": "Sufyan Yousuf",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "LB5": "Junaid Ahmad",
+          "OBV": "Nadeem Muhammad",
+          "ON6": "Shivansh Kapoor",
+          "Q1O": "Sabin Raj",
+          "XM": "Mehran Khan",
+          "XT": "Sufyan Mehmood"
+        },
+        "partnerships": [
+          "F0I.1.5.A33.0.1.3.6",
+          "A33.4.9.7U5.1.5.5.14",
+          "A33.4.4.Q1O.5.3.10.7",
+          "Q1O.2.2.LB5.7.7.9.9",
+          "Q1O.31.17.7TP.22.14.59.31",
+          "7TP.12.11.7QO.28.14.40.25",
+          "7QO.2.6.8YI.2.3.4.9",
+          "8YI.1.1.OBV.15.7.16.8",
+          "8YI.0.0.7UJ.0.3.2.3",
+          "8YI.8.5.F0O.0.2.8.7"
+        ]
+      },
       "runs": 156,
       "team": "Royal Oman Stallions",
       "wickets": 10
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MJU.8.12.1.0.25.23.4.A33.7QO/-/",
+          "GTU.12.14.2.0.31.31.5.F0O/-/",
+          "F0G.15.15.0.1.54.51.4.7UJ.F0I/-/",
+          "ON6.7.8.1.0.42.40.1.OBV/-/",
+          "4GL.11.12.0.0.71.69.1.8YI/-/",
+          "A3H.13.14.1.0.79.79.2.F0O.7UJ/-/",
+          "XM.38.19.1.4.109.127.2.7UJ.A33/-/",
+          "XT.10.15.0.0.108.127.12/-/",
+          "B7B.4.4.1.0.118.140.2.Q1O.LB5/-/",
+          "CPG.10.6.2.0/-",
+          "7WO.0.1.0.0/-"
+        ],
+        "bowl": [
+          "7UJ.34.24.0.1",
+          "F0O.19.24.0.2",
+          "7U5.14.12.0.0",
+          "OBV.25.24.0.1",
+          "Q1O.36.24.0.1",
+          "8YI.13.12.0.1"
+        ],
+        "extras": "0.2.13.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4GL": "Amanullah Rafiqi",
+          "7QO": "Sami Khan",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7WO": "Imran Mohammed",
+          "8YI": "Nagullulri Madhav",
+          "A33": "Hasnain Ul Wahab",
+          "A3H": "Sufyan Yousuf",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "F0G": "Savindu Parera",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "GTU": "Asif Khan",
+          "LB5": "Junaid Ahmad",
+          "MJU": "Sadeep K Hewadewage",
+          "OBV": "Nadeem Muhammad",
+          "ON6": "Shivansh Kapoor",
+          "Q1O": "Sabin Raj",
+          "XM": "Mehran Khan",
+          "XT": "Sufyan Mehmood"
+        },
+        "partnerships": [
+          "MJU.8.12.GTU.12.13.23.25",
+          "GTU.0.1.F0G.8.5.8.6",
+          "F0G.2.3.ON6.7.8.9.11",
+          "F0G.5.7.4GL.5.5.11.12",
+          "4GL.6.7.A3H.12.10.18.17",
+          "A3H.1.4.XM.7.4.10.8",
+          "XM.31.15.B7B.0.0.48.15",
+          "B7B.4.4.CPG.8.5.13.9",
+          "CPG.2.1.7WO.0.1.3.2"
+        ]
+      },
       "runs": 143,
       "team": "IAS Invincibles",
       "wickets": 9

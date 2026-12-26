@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QVW.29.37.3.0.59.55.4.GB5.GB4/-/",
+          "QDK.15.24.0.0.61.55.2.GB6.DQ4/12.71-94.68/",
+          "CTL.13.14.1.0.89.85.4.GB5.GBB/13.08-78.11/",
+          "GJS.16.16.2.0.94.87.2.GBA.O0E/19.64-121.35/",
+          "GCU.11.12.1.0/27.00-111.47",
+          "GCS.7.10.1.0.109.100.2.O0N.O0E/13.20-72.53/",
+          "QDJ.0.6.0.0.116.102.2.O03.GBB/6.33-59.38/",
+          "QDO.1.2.0.0/12.60-84.00",
+          "QVV/-",
+          "QDR/1.00-20.00",
+          "QDQ/1.67-33.33"
+        ],
+        "bowl": [
+          "O03.13.18.0.1",
+          "O0N.12.18.0.1",
+          "QX1.20.18.0.0",
+          "GBA.23.24.0.1",
+          "O0M.7.12.0.0",
+          "GB6.16.18.0.1",
+          "GBB.10.12.0.0"
+        ],
+        "extras": "6.0.8.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "CTL": "Nishita Akter Nishi",
+          "DQ4": "Shashini Gimhani",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "GJS": "Sadia Islam",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "QDJ": "Mymuna Naher",
+          "QDK": "Achena Jannat",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba",
+          "QX1": "Rashini Shehara"
+        },
+        "partnerships": [
+          "QVW.29.37.QDK.15.23.55.60",
+          "QDK.0.1.CTL.0.1.0.2",
+          "CTL.13.13.GJS.16.15.30.28",
+          "GJS.0.1.GCU.2.4.2.5",
+          "GCU.4.5.GCS.7.10.13.15",
+          "GCU.1.1.QDJ.0.6.2.7",
+          "GCU.4.2.QDO.1.2.5.4"
+        ]
+      },
       "runs": 107,
       "team": "Bangladesh U19-Women",
       "wickets": 6
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "GB4.6.11.0.0.17.11.2.QVV.GJS/29.58-118.32/",
+          "GB5.23.20.4.0.48.39.5.QVW/22.23-92.93/",
+          "O0M.24.30.4.0.64.56.2.QDQ.GJS/23.00-84.02/",
+          "GBB.9.11.1.0.82.67.4.GJS.QDK/14.64-74.88/",
+          "O03.10.20.0.0.103.87.2.GCS.QDK/13.13-78.95/",
+          "O0E.20.15.2.1.111.101.4.QVV/12.00-68.18/",
+          "DQ4.7.8.0.0.115.104.1.GCS/6.20-69.66/",
+          "O0N.2.2.0.0/3.50-70.00",
+          "GB6.0.0.0.0/4.67-29.17",
+          "GBA/7.00-43.75",
+          "QX1/-"
+        ],
+        "bowl": [
+          "QVV.20.24.0.1",
+          "CTL.19.24.0.0",
+          "QDR.13.6.0.0",
+          "GCS.19.21.1.2",
+          "QVW.14.18.0.1",
+          "QDQ.22.24.0.1"
+        ],
+        "extras": "1.0.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "CTL": "Nishita Akter Nishi",
+          "DQ4": "Shashini Gimhani",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCS": "Farjana Easmin",
+          "GJS": "Sadia Islam",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "QDK": "Achena Jannat",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim",
+          "QVV": "Lima Khatun",
+          "QVW": "Shamiha Saba",
+          "QX1": "Rashini Shehara"
+        },
+        "partnerships": [
+          "GB4.6.11.GB5.4.6.11.17",
+          "GB5.19.14.O0M.9.17.28.31",
+          "O0M.15.13.GBB.1.3.17.16",
+          "GBB.8.8.O03.3.10.11.18",
+          "O03.7.10.O0E.11.11.20.21",
+          "O0E.9.3.DQ4.4.4.15.7",
+          "DQ4.3.4.O0N.0.0.2.4",
+          "O0N.2.2.GB6.0.0.4.2"
+        ]
+      },
       "runs": 108,
       "team": "Sri Lanka U19-Women",
       "wickets": 7

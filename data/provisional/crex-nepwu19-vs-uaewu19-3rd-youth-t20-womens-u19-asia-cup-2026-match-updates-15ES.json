@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GCC.53.55.6.0/6.14-61.43",
+          "QTB.0.3.0.0.4.1.1.OY0/-/",
+          "BNE.7.8.1.0.21.15.2.QW3.CIZ/5.75-50.00/",
+          "QT8.15.19.1.0.48.35.2.QW4.DOX/-/",
+          "QT3.20.28.1.0.107.100.2.OY0.QVY/-/",
+          "QT9.0.1.0.0.110.100.4.E9Q.OV6/-/",
+          "GCF.6.7.0.0/3.00-42.86",
+          "GCJ/4.00-40.00",
+          "QT5/-",
+          "QT4/-",
+          "QTC/-"
+        ],
+        "bowl": [
+          "OY0.28.24.0.2",
+          "QW3.12.24.0.1",
+          "OV5.13.24.0.0",
+          "QW4.20.18.0.1",
+          "CIZ.21.24.0.0",
+          "QVY.11.6.0.0"
+        ],
+        "extras": "1.1.3.1.0",
+        "names": {
+          "BNE": "Sony Pakhrin",
+          "CIZ": "Al Maseera Jahangir",
+          "DOX": "Mehak Thakur",
+          "E9Q": "Emily Thomas",
+          "GCC": "Sabitri Dhami",
+          "GCF": "Rachana Chaudhary",
+          "GCJ": "Riya Sharma",
+          "OV5": "Janani Thirukkumaran",
+          "OV6": "Mehul Kulkarni",
+          "OY0": "Simran Sheth",
+          "QT3": "Anjila Pathak",
+          "QT4": "Sakshi Yadav",
+          "QT5": "Manisha Chaudhary",
+          "QT8": "Tika Shah",
+          "QT9": "Prinsha Magar",
+          "QTB": "Duplicate Trishna Biswakarma",
+          "QTC": "Aashika Kumari Mahara",
+          "QVY": "Malavika Rajeev",
+          "QW3": "Fiza Ayub",
+          "QW4": "Sai Nikhil Thite"
+        },
+        "partnerships": [
+          "GCC.1.1.QTB.0.3.1.4",
+          "GCC.4.10.BNE.7.8.14.18",
+          "GCC.5.8.QT8.15.19.20.27",
+          "GCC.42.31.QT3.20.28.65.59",
+          "GCC.0.2.QT9.0.1.0.3",
+          "GCC.1.3.GCF.6.7.7.10"
+        ]
+      },
       "runs": 107,
       "team": "Nepal U19-Women",
       "wickets": 5
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "CIZ.1.4.0.0.10.6.4.QTB/-/",
+          "QW1.5.7.1.0.11.6.2.QT5.GCF/-/",
+          "OV5.7.11.1.0.28.17.2.QT8.QT3/-/",
+          "QVY.32.40.4.0.84.73.5.QT4/-/",
+          "OV6.2.2.0.0.36.26.4.QT3/-/",
+          "E9Q.11.13.1.0.70.60.2.GCF.QTC/-/",
+          "DOX.27.20.5.0/-",
+          "QVZ.7.12.1.0/-",
+          "OY0/-",
+          "QW4/-",
+          "QW3/-"
+        ],
+        "bowl": [
+          "QTC.11.18.0.0",
+          "QT5.13.12.0.1",
+          "QT8.17.18.0.1",
+          "GCJ.13.12.0.0",
+          "GCF.18.17.0.1",
+          "BNE.25.18.0.0",
+          "QT4.8.12.0.1"
+        ],
+        "extras": "4.1.11.2.0",
+        "names": {
+          "5": "Murali Vijay",
+          "BNE": "Sony Pakhrin",
+          "CIZ": "Al Maseera Jahangir",
+          "DOX": "Mehak Thakur",
+          "E9Q": "Emily Thomas",
+          "GCF": "Rachana Chaudhary",
+          "GCJ": "Riya Sharma",
+          "OV5": "Janani Thirukkumaran",
+          "OV6": "Mehul Kulkarni",
+          "OY0": "Simran Sheth",
+          "QT3": "Anjila Pathak",
+          "QT4": "Sakshi Yadav",
+          "QT5": "Manisha Chaudhary",
+          "QT8": "Tika Shah",
+          "QTB": "Duplicate Trishna Biswakarma",
+          "QTC": "Aashika Kumari Mahara",
+          "QVY": "Malavika Rajeev",
+          "QVZ": "Neha Kumari",
+          "QW1": "Merlin Abraham",
+          "QW3": "Fiza Ayub",
+          "QW4": "Sai Nikhil Thite"
+        },
+        "partnerships": [
+          "CIZ.1.4.QW1.5.6.6.10",
+          "CIZ.0.1.OV5.0.0.0.1",
+          "OV5.7.11.QVY.3.6.11.17",
+          "QVY.4.6.OV6.2.2.9.8",
+          "QVY.19.22.E9Q.11.13.34.35",
+          "QVY.6.6.DOX.7.8.13.14",
+          "DOX.20.12.QVZ.7.12.37.24"
+        ]
+      },
       "runs": 110,
       "team": "United Arab Emirates U19-Women",
       "wickets": 6

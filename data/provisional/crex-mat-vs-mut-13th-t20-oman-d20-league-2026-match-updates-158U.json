@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LCP.54.29.4.4.49.72.2.F0S.F17/-/",
+          "71T.1.3.0.0.9.4.2.7UE.F17/-/",
+          "7UZ.66.37.1.6.79.132.2.7V0.MJY/-/",
+          "7TV.3.4.0.0.55.77.2.7V0.F0S/-/",
+          "XV.5.8.0.0.82.133.2.7V0.F0S/-/",
+          "LB7.40.24.1.4/-",
+          "A2V.9.15.0.0/-",
+          "7UL/-",
+          "B77/-",
+          "F3G/-",
+          "7WQ/-"
+        ],
+        "bowl": [
+          "DG3.40.24.0.0",
+          "7UE.24.24.0.1",
+          "7UK.31.18.0.0",
+          "F0S.53.24.0.1",
+          "7V0.27.24.0.3",
+          "XQ.11.6.0.0"
+        ],
+        "extras": "5.1.8.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "71T": "Pruthvikumar Machhi",
+          "7TV": "Vinayak Shukla",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7UL": "Hemal Tandel",
+          "7UZ": "Hammad Mirza",
+          "7V0": "Samay Shrivastava",
+          "7WQ": "Ubaid Ullah",
+          "A2V": "Aryan Bisht",
+          "B77": "Jan Shafiq",
+          "DG3": "KT Afreidh",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "LCP": "Abhinav Sharma",
+          "MJY": "Aryadevsinh Vaghela",
+          "XQ": "Sandeep Goud",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "LCP.2.6.71T.1.3.4.9",
+          "LCP.52.23.7UZ.16.17.68.40",
+          "7UZ.2.2.7TV.3.4.5.6",
+          "7UZ.48.18.XV.5.6.55.24",
+          "XV.0.2.LB7.1.1.1.3",
+          "LB7.39.23.A2V.9.15.59.38"
+        ]
+      },
       "runs": 192,
       "team": "Majees Titans",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XH.5.5.1.0.9.9.2.B77.7TV/-/",
+          "MJY.17.13.2.1.32.38.3.A2V/-/",
+          "F0S.22.22.3.0.49.50.2.7WQ.7UZ/-/",
+          "7U3.20.18.1.1.65.71.2.7WQ.MKJ/-/",
+          "8JO.24.18.0.2.89.100.8.XV.7TV/-/",
+          "F17.32.27.2.1/-",
+          "XQ.3.5.0.0.97.104.2.XV.A2V/-/",
+          "7UK.1.4.0.0.106.113.4.LB7/-/",
+          "7V0.6.8.1.0/-",
+          "DG3/-",
+          "7UE/-"
+        ],
+        "bowl": [
+          "7UL.19.18.0.0",
+          "B77.19.12.0.1",
+          "A2V.23.24.0.1",
+          "7WQ.30.24.0.2",
+          "F3G.21.24.0.0",
+          "XV.20.18.0.2"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "7TV": "Vinayak Shukla",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7UL": "Hemal Tandel",
+          "7UZ": "Hammad Mirza",
+          "7V0": "Samay Shrivastava",
+          "7WQ": "Ubaid Ullah",
+          "8JO": "Usama Aqeel Ahmed",
+          "A2V": "Aryan Bisht",
+          "B77": "Jan Shafiq",
+          "DG3": "KT Afreidh",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "MJY": "Aryadevsinh Vaghela",
+          "MKJ": "Pratheish Ramesh",
+          "XH": "Jatinder Singh",
+          "XQ": "Sandeep Goud",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "XH.5.5.MJY.4.4.9.9",
+          "MJY.13.9.F0S.16.14.29.23",
+          "F0S.6.8.7U3.4.9.12.17",
+          "7U3.16.9.8JO.5.7.21.16",
+          "8JO.19.11.F17.10.13.29.24",
+          "F17.1.3.XQ.3.5.4.8",
+          "F17.8.5.7UK.1.4.9.9",
+          "F17.13.6.7V0.6.8.19.14"
+        ]
+      },
       "runs": 132,
       "team": "Muscat Thunders",
       "wickets": 7

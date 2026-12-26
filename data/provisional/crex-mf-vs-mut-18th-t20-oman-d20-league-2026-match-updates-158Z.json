@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XH.78.37.12.3.72.125.8.A2U.Q14/-/",
+          "MJY.53.43.5.3.84.138.2.AQJ.A2U/-/",
+          "F0S.3.7.0.0.89.144.2.Q16.CJ8/-/",
+          "7U3.28.16.2.1.117.192.8.AQJ.Q14/-/",
+          "8JO.25.15.1.2/-",
+          "XQ.0.3.0.0/-",
+          "DG3/-",
+          "7UE/-",
+          "7V0/-",
+          "F17/-",
+          "7UK/-"
+        ],
+        "bowl": [
+          "Q1V.52.24.0.0",
+          "Q16.31.24.0.1",
+          "Q15.26.6.0.0",
+          "CJB.26.18.0.0",
+          "AQJ.21.24.0.2",
+          "A2U.28.18.0.1",
+          "CJ8.7.6.0.0"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7U3": "Hashir Dafedar",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "8JO": "Usama Aqeel Ahmed",
+          "A2U": "Lakshmi Narayana Satish",
+          "AQJ": "Ali Imran Zaidi",
+          "CJ8": "Sohail Ahmad",
+          "CJB": "Shazaf Ali",
+          "DG3": "KT Afreidh",
+          "F0S": "Jeet Shah",
+          "F17": "Saumya Sampat",
+          "MJY": "Aryadevsinh Vaghela",
+          "Q14": "Maurya Sanket",
+          "Q15": "Muhammad Umar Jamil",
+          "Q16": "Usman Ali",
+          "Q1V": "Qaloob Muhammad",
+          "XH": "Jatinder Singh",
+          "XQ": "Sandeep Goud"
+        },
+        "partnerships": [
+          "XH.78.37.MJY.43.36.125.73",
+          "MJY.10.7.F0S.2.5.13.12",
+          "F0S.1.2.7U3.5.3.6.5",
+          "7U3.23.13.8JO.25.15.48.28",
+          "8JO.0.0.XQ.0.3.0.3"
+        ]
+      },
       "runs": 192,
       "team": "Muscat Thunders",
       "wickets": 4
     },
     {
       "balls": 65,
+      "card": {
+        "bat": [
+          "Q1P.7.9.1.0.17.16.2.DG3.MJY/-/",
+          "Q14.5.3.1.0.7.6.2.7UE.XH/-/",
+          "A2U.0.3.0.0.10.6.1.7UE/-/",
+          "CJ6.10.9.2.0.34.39.1.F17/-/",
+          "7WT.16.12.3.0.38.41.5.7V0/-/",
+          "CJB.3.5.0.0.42.44.1.7V0/-/",
+          "CJ8.3.4.0.0.52.53.2.7V0.7UK/-/",
+          "AQJ.16.16.0.2.64.66.1.7V0/-/",
+          "Q16.5.4.1.0.60.60.1.F17/-/",
+          "Q15.0.0.0.0/-",
+          "Q1V.0.1.0.0.65.66.2.7V0.MJY/-/"
+        ],
+        "bowl": [
+          "DG3.19.18.0.1",
+          "7UE.10.12.0.2",
+          "F17.16.18.0.2",
+          "7V0.21.17.0.5"
+        ],
+        "extras": "0.0.0.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7UE": "Ganesh Chandrashekhar",
+          "7UK": "Siddharth Bukkapatnam",
+          "7V0": "Samay Shrivastava",
+          "7WT": "Shehbaz Nasar",
+          "A2U": "Lakshmi Narayana Satish",
+          "AQJ": "Ali Imran Zaidi",
+          "CJ6": "Ghouse Hussaini Syed",
+          "CJ8": "Sohail Ahmad",
+          "CJB": "Shazaf Ali",
+          "DG3": "KT Afreidh",
+          "F17": "Saumya Sampat",
+          "MJY": "Aryadevsinh Vaghela",
+          "Q14": "Maurya Sanket",
+          "Q15": "Muhammad Umar Jamil",
+          "Q16": "Usman Ali",
+          "Q1P": "Jabir Khan",
+          "Q1V": "Qaloob Muhammad",
+          "XH": "Jatinder Singh"
+        },
+        "partnerships": [
+          "Q1P.1.4.Q14.5.3.6.7",
+          "Q1P.0.0.A2U.0.3.0.3",
+          "Q1P.6.5.CJ6.4.2.10.7",
+          "CJ6.6.7.7WT.16.11.23.18",
+          "7WT.0.1.CJB.2.3.2.4",
+          "CJB.1.2.CJ8.2.2.3.4",
+          "CJ8.1.2.AQJ.8.8.9.10",
+          "AQJ.2.4.Q16.5.4.7.8",
+          "AQJ.6.4.Q15.0.0.6.4",
+          "Q15.0.0.Q1V.0.1.0.1"
+        ]
+      },
       "runs": 66,
       "team": "Mustafa Fragrance Strikers",
       "wickets": 10

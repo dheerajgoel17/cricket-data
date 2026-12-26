@@ -6,12 +6,130 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "F0I.52.47.8.0.99.114.5.CJB/-/",
+          "7TP.0.2.0.0.9.15.1.Q16/-/",
+          "A33.0.2.0.0.11.15.5.Q16/-/",
+          "7U5.20.9.3.1.29.49.2.AQJ.A2E/-/",
+          "7QO.1.4.0.0.33.50.8.Q16.Q14/-/",
+          "LB5.42.40.3.1.110.125.2.CJB.Q16/-/",
+          "Q1O.2.4.0.0.106.123.2.AQJ.CJB/-/",
+          "7UJ.16.7.0.2.119.141.2.7VO.A2U/-/",
+          "8YI.0.1.0.0.111.125.1.CJB/-/",
+          "OBV.0.2.0.0.113.125.2.CJB.Q16/-/",
+          "F0O.0.1.0.0/-"
+        ],
+        "bowl": [
+          "7VO.41.23.0.1",
+          "Q16.29.24.0.3",
+          "AQJ.27.24.0.2",
+          "Q15.26.24.0.0",
+          "A2U.12.12.0.0",
+          "CJB.6.12.0.4"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "7QO": "Sami Khan",
+          "7TP": "Karan Sonavale",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7VO": "Shahbaz Shah",
+          "8YI": "Nagullulri Madhav",
+          "A2E": "Mainuddin Monir",
+          "A2U": "Lakshmi Narayana Satish",
+          "A33": "Hasnain Ul Wahab",
+          "AQJ": "Ali Imran Zaidi",
+          "CJB": "Shazaf Ali",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "LB5": "Junaid Ahmad",
+          "OBV": "Nadeem Muhammad",
+          "Q14": "Maurya Sanket",
+          "Q15": "Muhammad Umar Jamil",
+          "Q16": "Usman Ali",
+          "Q1O": "Sabin Raj"
+        },
+        "partnerships": [
+          "F0I.10.7.7TP.0.2.15.9",
+          "F0I.0.0.A33.0.2.0.2",
+          "F0I.13.9.7U5.20.9.34.18",
+          "F0I.0.0.7QO.1.4.1.4",
+          "F0I.29.31.LB5.35.35.64.66",
+          "LB5.7.3.Q1O.2.4.9.7",
+          "LB5.0.2.7UJ.2.2.2.4",
+          "7UJ.0.0.8YI.0.1.0.1",
+          "7UJ.0.0.OBV.0.2.0.2",
+          "7UJ.14.5.F0O.0.1.16.6"
+        ]
+      },
       "runs": 141,
       "team": "Royal Oman Stallions",
       "wickets": 10
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "A2U.7.7.1.0.20.13.2.7U5.A33/-/",
+          "Q1P.12.18.1.0.39.37.2.7UJ.7U5/-/",
+          "Q14.35.34.2.1.80.71.8.F0O.7QO/-/",
+          "CJB.0.2.0.0.41.37.2.7UJ.7QO/-/",
+          "7WT.10.15.1.0.71.65.2.Q1O.LB5/-/",
+          "CJ6.3.6.0.0.84.72.2.F0O.LB5/-/",
+          "A2E.2.6.0.0.89.74.2.8YI.A33/-/",
+          "AQJ.6.8.0.0.105.90.2.OBV.7QO/-/",
+          "7VO.10.8.0.1.103.89.2.OBV.PZS/-/",
+          "Q16.5.3.1.0.108.95.5.OBV/-/",
+          "Q15.1.1.0.0/-"
+        ],
+        "bowl": [
+          "F0O.12.24.0.2",
+          "7U5.18.12.0.1",
+          "OBV.29.24.0.3",
+          "7UJ.9.18.0.2",
+          "Q1O.12.12.0.1",
+          "8YI.15.18.0.1"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "7QO": "Sami Khan",
+          "7U5": "Mujibur Imran Ali",
+          "7UJ": "Hassnain Ali Shah",
+          "7VO": "Shahbaz Shah",
+          "7WT": "Shehbaz Nasar",
+          "8YI": "Nagullulri Madhav",
+          "A2E": "Mainuddin Monir",
+          "A2U": "Lakshmi Narayana Satish",
+          "A33": "Hasnain Ul Wahab",
+          "AQJ": "Ali Imran Zaidi",
+          "CJ6": "Ghouse Hussaini Syed",
+          "CJB": "Shazaf Ali",
+          "F0O": "Sagar Parmar",
+          "LB5": "Junaid Ahmad",
+          "OBV": "Nadeem Muhammad",
+          "PZS": "Arjun Meena",
+          "Q14": "Maurya Sanket",
+          "Q15": "Muhammad Umar Jamil",
+          "Q16": "Usman Ali",
+          "Q1O": "Sabin Raj",
+          "Q1P": "Jabir Khan"
+        },
+        "partnerships": [
+          "A2U.7.7.Q1P.6.13.13.20",
+          "Q1P.6.5.Q14.18.14.24.19",
+          "Q14.0.0.CJB.0.2.0.2",
+          "Q14.15.15.7WT.10.15.28.30",
+          "Q14.2.5.CJ6.3.4.6.9",
+          "CJ6.0.2.A2E.1.2.1.4",
+          "A2E.1.4.AQJ.1.1.2.5",
+          "AQJ.5.6.7VO.10.8.15.14",
+          "AQJ.0.1.Q16.1.1.1.2",
+          "Q16.4.2.Q15.1.1.5.3"
+        ]
+      },
       "runs": 95,
       "team": "Mustafa Fragrance Strikers",
       "wickets": 10
