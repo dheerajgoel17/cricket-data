@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -8,6 +9,7 @@ import {
 } from "@cricket/engine/match-article.js";
 import { picksKey, picksSection } from "@cricket/engine/match-picks.js";
 import { parseBlogDocument, markdownToHtml } from "@cricket/engine/blog.js";
+import { hostFilter } from "../scripts/forbidden-hosts.mjs";
 import { chat, gatherSources, providers, resolveRedirect, run, writeArticle } from "../scripts/match-preview.mjs";
 
 const NOW = Date.parse("2026-12-22T08:00:00Z");
@@ -310,4 +312,72 @@ test("our lines: rendered from the engine's picks, left out of the thinness coun
   assert.equal(isWeaker(without, withPicks), false);
   assert.notEqual(picksKey(picks), picksKey({ players: [{ ...picks.players[0], line: 30.5 }], teams: [] }));
   assert.equal(picksKey(picks), picksKey({ players: [{ ...picks.players[0], price: 2.1 }], teams: [] }));
+});
+
+// ---- providers that may not be named ----------------------------------------------------------------------------------------------------------------
+
+// a made-up provider, so no real one is written here
+const filter = hostFilter([createHash("sha256").update("blockedfeed.example.com").digest("hex"), createHash("sha256").update("hiddenwire.com").digest("hex")]);
+
+test("refused providers: the host, a subdomain of it, and its name as an outlet", () => {
+  assert.equal(filter.host("see https://www.blockedfeed.example.com/a"), true);
+  assert.equal(filter.host("HiddenWire.com says"), true);
+  assert.equal(filter.host("https://nothiddenwire.com/a"), false);
+  assert.equal(filter.named("Hidden Wire"), true);
+  assert.equal(filter.named("HiddenWire (video)"), true);
+  assert.equal(filter.named("A wire story, hidden well"), false);
+  assert.equal(filter.source({ url: "https://search.example/rss/x", outlet: "Hidden Wire", headline: "India preview" }), true, "an unresolved link is caught by the outlet's name");
+  assert.equal(filter.source({ url: "https://news.example/a", outlet: "Example Sport", headline: "India preview" }), false);
+  assert.ok(hostFilter().host("plain words, news.example") === false, "the shipped list loads");
+});
+
+test("sources on the refused list are never fetched or returned: searched, redirected, stored or video", async () => {
+  const item = (title, url) => ({ title, url, published: "2026-12-21T10:00:00Z", kind: "preview" });
+  const news = async () => ({ items: [
+    item("India v Sri Lanka preview - Some Desk", "https://hiddenwire.com/p"),
+    item("India v Sri Lanka playing XI - Hidden Wire", "https://search.example/rss/articles/AAA"),
+    item("India v Sri Lanka pitch report - Quiet Desk", "https://search.example/rss/articles/BBB"),
+    item("India v Sri Lanka prediction - Read News", "https://read.example/xi"),
+  ] });
+  const fetched = [], inner = JSON.stringify(["garturlres", "https://hiddenwire.com/story", 1]);
+  const fetchImpl = async (url) => {
+    fetched.push(url);
+    if (url.includes("batchexecute")) return { text: async () => `)]}'\n\n${JSON.stringify([["wrb.fr", "Fbv4je", inner]])}` };
+    if (url.includes("/BBB")) return { text: async () => '<c-wiz data-n-a-sg="SIG" data-n-a-ts="1"></c-wiz>' };
+    return { ok: true, headers: { get: () => "text/html" }, text: async () => "<p>India and Sri Lanka meet again and the expected XI has one change at the top.</p>" };
+  };
+  const video = { search: async () => [{ url: "https://v.example/1", headline: "India v Sri Lanka preview", outlet: "Hidden Wire (video)" }], transcript: async () => "words" };
+  const keep = [
+    { url: "https://blockedfeed.example.com/s", headline: "India v Sri Lanka", outlet: "Old Desk" },
+    { url: "https://kept.example/k", headline: "India v Sri Lanka", outlet: "Kept Desk" },
+  ];
+  const got = await gatherSources(fx(), { news, fetchImpl, now: NOW, keep, video: { ...video }, filter });
+  assert.deepEqual(got.map((s) => s.outlet), ["Kept Desk", "Read News"]);
+  assert.equal(fetched.some((u) => /hiddenwire|blockedfeed|\/AAA/.test(u)), false);
+});
+
+test("a sentence, key point, quote or title naming a refused provider is dropped", () => {
+  const d = draft();
+  d.sections[1].paragraphs = ["Hidden Wire expects a flat surface. One report expects some dew late on."];
+  d.keyPoints = ["Dew is expected in the evening", "India won 4 of their last 5", "Hidden Wire likes India"];
+  const r = checkDraft(d, { facts, sources, banned: filter.named });
+  assert.deepEqual(r.dropped.map((x) => x.why), ["unnamable provider"]);
+  assert.equal(r.article.keyPoints.length, 2);
+  assert.equal(checkDraft({ ...draft(), title: "India v Sri Lanka: the Hidden Wire view" }, { facts, sources, banned: filter.named }).ok, false);
+});
+
+test("run: a stored story crediting a refused provider is rewritten without it, however thin", async () => {
+  const out = await mkdtemp(join(tmpdir(), "preview-"));
+  const s = store();
+  s.M.id = s.M.f.map((_, i) => `m${i}`);
+  const files = {
+    "meta.json": { built_at: "x" }, "index.json": { players: { id: [], nm: [], g: [] }, teams: s.teams, venues: s.venues, events: [], nshard: 1 }, "matches.json": s.M, "fixtures.json": [fx()],
+  };
+  const read = async (p) => { if (!(p in files)) throw new Error(`no ${p}`); return files[p]; };
+  const bad = { url: "https://hiddenwire.com/p", headline: "India v Sri Lanka", outlet: "Hidden Wire", text: "x" };
+  const file = join(out, `${articleSlug(fx())}.md`);
+  await writeFile(file, `---\nslug: "x"\n---\n\n${"## S\n\n" + "word ".repeat(900)}\n\n## Sources and credits\n\n- [India v Sri Lanka](${bad.url}) (${bad.outlet})\n`);
+  const report = await run({ out, now: NOW, deps: { read, ask: async () => JSON.stringify(draft()), gather: async () => [...sources, bad], filter, video: null } });
+  assert.deepEqual(report.map((r) => [r.status, r.sources]), [["written", 2]]);
+  assert.equal(filter.named(await readFile(file, "utf8")), false);
 });

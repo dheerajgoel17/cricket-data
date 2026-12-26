@@ -10,6 +10,7 @@ import { articleSlug, articleText, checkDraft, creditedSources, inputsHash, isWe
 import { matchPicks, picksKey, picksSection } from "../packages/engine/match-picks.js";
 import { createStore } from "../packages/engine/store.js";
 import { unwrap } from "../packages/engine/wrap.js";
+import { hostFilter } from "./forbidden-hosts.mjs";
 import { VIDEO_MARK, VIDEOS_PER_MATCH, videoSource } from "./preview-video.mjs";
 
 const UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.2; +https://github.com/dheerajgoel17/cricket-data)";
@@ -17,6 +18,7 @@ const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/
 const MAX_SOURCES = 10;
 const PREVIEWISH = /preview|pitch|playing (?:xi|11)|predicted|probable|team news|prediction/i;
 const FRESH_MS = 5 * 864e5; // press older than this before the match is not about this match
+const FILTER = hostFilter();
 
 // ---- the built data ---------------------------------------------------------------------------------------------------------------------------------
 
@@ -72,14 +74,16 @@ async function pageText(url, fetchImpl = fetch) {
  * The press for one fixture: the news search's items for the sides (with extra words for pitch, XI and prediction), fresh only, the redirect resolved and the page read where it can be.
  * A source whose page cannot be read stays as a headline (the writer is told so). `keep` (what the stored story credits) is read
  * again and goes first. At most MAX_SOURCES, then readable ones, previews and team news before other stories.
+ * A source on the refused list (forbidden-hosts.mjs) is left out, stored credit or not, and its page is never read.
  * With `video` (preview-video.mjs) up to VIDEOS_PER_MATCH transcripts take places at the end, only beside at least two press sources.
  */
-export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetch, now = Date.now(), keep = [], video = null } = {}) {
+export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetch, now = Date.now(), keep = [], video = null, filter = FILTER } = {}) {
   const got = await news({ a: fx.a, b: fx.b, series: fx.series, terms: "pitch report playing XI prediction preview" });
   const start = Date.parse(fx.start);
   const fresh = (got.items || []).filter((i) => { const t = Date.parse(i.published || ""); return !Number.isFinite(t) || (t >= start - FRESH_MS && t <= now + 36e5); });
   const out = [];
   const isVideo = (s) => String(s.outlet || "").endsWith(VIDEO_MARK);
+  keep = keep.filter((k) => !filter.source(k));
   for (const k of keep.filter((k) => !isVideo(k))) {
     const text = await pageText(k.url, fetchImpl);
     if (text) out.push({ ...k, published: "", text, kept: true });
@@ -87,23 +91,24 @@ export async function gatherSources(fx, { news = loadMatchNews, fetchImpl = fetc
   for (const it of fresh) {
     if (out.length >= MAX_SOURCES * 2) break;
     const { headline, outlet } = splitTitle(it.title, it.url);
-    if (!relevantSource(fx, { headline })) continue; // a cheap look at the headline before any page is fetched
+    if (!relevantSource(fx, { headline }) || filter.source({ url: it.url, outlet, headline })) continue; // a cheap look before any page is fetched
     const real = (await resolveRedirect(it.url, fetchImpl)) || "";
+    if (filter.host(real)) continue;
     const text = real ? await pageText(real, fetchImpl) : (/news\.google\./.test(it.url) ? "" : await pageText(it.url, fetchImpl));
     const src = { url: real || it.url, headline, outlet, published: it.published || "", text, kind: it.kind };
     if (!out.some((s) => s.url === src.url) && relevantSource(fx, src, { both: true })) out.push(src);
   }
   const rank = (s) => (s.kept ? -2 : 0) + (s.text ? 0 : 1) + (PREVIEWISH.test(s.headline) ? 0 : 0.5);
   const press = out.sort((a, b) => rank(a) - rank(b));
-  const videos = video && press.length >= 2 ? await gatherVideos(fx, { video, now, keep: keep.filter(isVideo) }) : [];
+  const videos = video && press.length >= 2 ? await gatherVideos(fx, { video, now, keep: keep.filter(isVideo), filter }) : [];
   return [...press.slice(0, MAX_SOURCES - videos.length), ...videos];
 }
 
 /** Transcripts: the credited videos first, then this hour's search. A video without a transcript is left out. */
-async function gatherVideos(fx, { video, now, keep }) {
+async function gatherVideos(fx, { video, now, keep, filter }) {
   const out = [];
   const add = async (s) => {
-    if (out.length >= VIDEOS_PER_MATCH || out.some((o) => o.url === s.url)) return;
+    if (out.length >= VIDEOS_PER_MATCH || filter.source(s) || out.some((o) => o.url === s.url)) return;
     const text = await video.transcript(s.url);
     if (text) out.push({ ...s, text });
   };
@@ -149,12 +154,12 @@ export async function chat(messages, { env = process.env, fetchImpl = fetch } = 
 }
 
 /** The draft for one fixture: asks, checks, and asks once more with the reasons when the first draft fails the checks. */
-export async function writeArticle(facts, sources, { ask = chat } = {}) {
+export async function writeArticle(facts, sources, { ask = chat, filter = FILTER } = {}) {
   const messages = [{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: userPrompt(facts, sources) }];
   let last;
   for (let attempt = 0; attempt < 2; attempt++) {
     const reply = await ask(messages);
-    last = checkDraft(parseDraft(reply), { facts, sources });
+    last = checkDraft(parseDraft(reply), { facts, sources, banned: filter.named });
     if (last.ok) return last;
     messages.push({ role: "assistant", content: reply }, { role: "user", content: `Rejected: ${last.reasons.join("; ")}. Write it again as JSON, keeping to the rules.` });
   }
@@ -177,21 +182,26 @@ export async function run({ dataDir, site, out, now = Date.now(), max = 6, only 
   const lines = picks.length ? await read("lines.json").catch(() => null) : null;
   const report = [];
   const video = deps.video !== undefined ? deps.video : videoSource(); // one call budget for the whole run
+  const filter = deps.filter || FILTER;
   for (const fx of picks) {
     const slug = articleSlug(fx);
     try {
       const stored = await storedStory(out, slug);
-      const sources = await (deps.gather || gatherSources)(fx, { now, keep: creditedSources(stored), video });
+      const found = await (deps.gather || gatherSources)(fx, { now, keep: creditedSources(stored), video, filter });
+      const sources = found.filter((s) => !filter.source(s));
       if (sources.length < 2) { report.push({ slug, status: "skipped", why: `only ${sources.length} source(s)` }); continue; }
       // our own lines are best effort: without them the story is still written
       const ours = lines ? await matchPicks(store, fx, lines, now).catch((e) => { console.error(`${slug}: lines not scored: ${e?.message || e}`); return null; }) : null;
       const hash = inputsHash([...sources, { url: "our-lines", headline: "", text: picksKey(ours) }]);
       if (!needsWrite(/^previewInputs:\s*"([^"]*)"/m.exec(stored)?.[1] || "", hash, Date.parse(fx.start), now)) { report.push({ slug, status: "unchanged" }); continue; }
       const facts = matchFacts(store, fx);
-      const res = await writeArticle(facts, sources, { ask: deps.ask });
+      const res = await writeArticle(facts, sources, { ask: deps.ask, filter });
       if (!res.ok) { report.push({ slug, status: "rejected", why: res.reasons.join("; ") }); continue; }
       const md = renderStory({ fx, article: res.article, sources, hash, now, picks: picksSection(ours, { fixtureId: fx.id, now }) });
-      if (isWeaker(md, stored)) { report.push({ slug, status: "kept", why: "the new draft is thinner than the published story" }); continue; }
+      // the last word, over the whole file (our lines and the series name too): a story that would fail CI is not written
+      if (filter.host(md)) { report.push({ slug, status: "rejected", why: "the story holds a refused host" }); continue; }
+      // a stored story that holds one is replaced however thin the new one is
+      if (!filter.host(stored) && isWeaker(md, stored)) { report.push({ slug, status: "kept", why: "the new draft is thinner than the published story" }); continue; }
       if (!dryRun) await writeFile(join(out, `${slug}.md`), md, "utf8");
       report.push({ slug, status: dryRun ? "dry-run" : "written", sources: sources.length, dropped: res.dropped.length });
     } catch (e) {

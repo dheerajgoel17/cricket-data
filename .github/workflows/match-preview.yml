@@ -21,6 +21,8 @@ on:
       - "site/scripts/match-preview.mjs"
       - "site/scripts/preview-video.mjs"
       - "site/packages/engine/match-article.js"
+      - "site/scripts/forbidden-hosts.mjs"
+      - "scripts/forbidden_hosts.json"
       - ".github/workflows/match-preview.yml"
 
 permissions:

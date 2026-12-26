@@ -189,10 +189,10 @@ const runs = (text) => { const w = words(text), out = new Set(); for (let i = 0;
 
 /**
  * Check and clean a draft. A sentence is dropped, never rewritten, when it holds a number that is in neither the figures nor the sources it cites, when it shares an
- * eight-word run with any source, or when it talks betting. A section with nothing left, with no cited source (where one is required) or with an unknown key is dropped.
+ * eight-word run with any source, when `banned` refuses it (a provider the story may not name), or when it talks betting. A section with nothing left, with no cited source (where one is required) or with an unknown key is dropped.
  * Returns { ok, article, dropped, reasons }; `ok` is false when no overview is left or there are fewer than two sections.
  */
-export function checkDraft(draft, { facts, sources }) {
+export function checkDraft(draft, { facts, sources, banned = () => false }) {
   const reasons = [], dropped = [];
   if (!draft || typeof draft !== "object") return { ok: false, article: null, dropped, reasons: ["no JSON"] };
   const byId = new Map(sources.map((s, i) => [`S${i + 1}`, s]));
@@ -200,7 +200,7 @@ export function checkDraft(draft, { facts, sources }) {
   const corpus = new Set(sources.flatMap((s) => [...runs(`${s.headline}. ${s.text || ""}`)]));
   const quote = draft.quote && typeof draft.quote === "object" ? draft.quote : null;
   let goodQuote = null;
-  if (quote && byId.has(quote.source) && words(quote.text).length >= 3 && words(quote.text).length < 15 && words(byId.get(quote.source).text || "").join(" ").includes(words(quote.text).join(" "))) goodQuote = { text: String(quote.text).trim(), source: quote.source };
+  if (quote && byId.has(quote.source) && words(quote.text).length >= 3 && words(quote.text).length < 15 && words(byId.get(quote.source).text || "").join(" ").includes(words(quote.text).join(" ")) && !banned(quote.text)) goodQuote = { text: String(quote.text).trim(), source: quote.source };
   else if (quote) reasons.push("quote not found in its source or too long");
   const sections = [], seen = new Set();
   for (const sec of Array.isArray(draft.sections) ? draft.sections : []) {
@@ -215,7 +215,7 @@ export function checkDraft(draft, { facts, sources }) {
       const sentences = String(para).replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
       let cut = false; // the sentence before this one was dropped
       const good = sentences.filter((s) => {
-        const why = numbers(s).some((n) => !allowed.has(n)) ? "unverified number" : [...runs(s)].some((r) => corpus.has(r)) ? "copied run" : BETTING.test(s) ? "betting talk" : FILLER.test(s) ? "filler" : cut && LEANS.test(s) ? "orphaned" : "";
+        const why = numbers(s).some((n) => !allowed.has(n)) ? "unverified number" : [...runs(s)].some((r) => corpus.has(r)) ? "copied run" : banned(s) ? "unnamable provider" : BETTING.test(s) ? "betting talk" : FILLER.test(s) ? "filler" : cut && LEANS.test(s) ? "orphaned" : "";
         if (why) dropped.push({ key, why, sentence: s });
         cut = !!why;
         return !why;
@@ -228,10 +228,12 @@ export function checkDraft(draft, { facts, sources }) {
   }
   sections.sort((x, y) => SECTION_KEYS.indexOf(x.key) - SECTION_KEYS.indexOf(y.key));
   const title = String(draft.title || "").replace(/\s+/g, " ").trim(), excerpt = String(draft.excerpt || "").replace(/\s+/g, " ").trim();
-  const keyPoints = (Array.isArray(draft.keyPoints) ? draft.keyPoints : []).map((k) => String(k).trim()).filter((k) => k && numbers(k).every((n) => figureNums.has(n)) && !BETTING.test(k)).slice(0, 4);
+  const keyPoints = (Array.isArray(draft.keyPoints) ? draft.keyPoints : []).map((k) => String(k).trim()).filter((k) => k && numbers(k).every((n) => figureNums.has(n)) && !BETTING.test(k) && !banned(k)).slice(0, 4);
   const everyNum = new Set([...figureNums, ...sources.flatMap((x) => numbers(`${x.headline} ${x.text || ""}`))]);
   if (numbers(`${title} ${excerpt}`).some((n) => !everyNum.has(n))) reasons.push("title or excerpt holds a number that is not in the figures or the sources");
-  const ok = !!title && !!excerpt && seen.has("overview") && sections.length >= 2 && sections.some((s) => NEEDS_SOURCE.has(s.key)) && !numbers(`${title} ${excerpt}`).some((n) => !everyNum.has(n));
+  const unnamable = banned(`${title} ${excerpt}`);
+  if (unnamable) reasons.push("title or excerpt names a provider that may not be named");
+  const ok = !unnamable && !!title && !!excerpt && seen.has("overview") && sections.length >= 2 && sections.some((s) => NEEDS_SOURCE.has(s.key)) && !numbers(`${title} ${excerpt}`).some((n) => !everyNum.has(n));
   if (!ok) reasons.push("needs a title, an excerpt, an overview and one section of press coverage (venue, xi, toss, predictions or players)");
   return { ok, article: ok ? { title, excerpt, keyPoints: keyPoints.length >= 2 ? keyPoints : [], sections, quote: goodQuote } : null, dropped, reasons };
 }
