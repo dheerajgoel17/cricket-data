@@ -415,12 +415,30 @@ export function fancyHeadline(lines) {
   return { over: two ?? all.find((l) => l.over != null) ?? null, under: two ?? all.find((l) => l.under != null) ?? null };
 }
 
-/** An archive file's lines without the first-innings copies of a book's whole-match line (`scoped_lines` in src/value_bets/archive.py, same rule). */
+const EVEN = [0.42, 0.58], GAP = { runs: 15, boundaries: 3, fours: 3, sixes: 2, wickets: 2, points: 20 }, RATIO = 1.8, MAX_INNINGS_WICKETS = 4.5;
+const evenMoney = (b) => { if (!b.over || !b.under) return false; const p = (1 / b.over) / (1 / b.over + 1 / b.under); return p >= EVEN[0] && p <= EVEN[1]; };
+
+/** An archive file's lines without whole-match numbers filed under an innings (`scoped` in src/cricket_site/linescope.py, same rule and the reasons for it). */
 export function scopedLines(lines = []) {
-  const key = (x, b) => `${x.pid}|${x.stat}|${b.source}`, low = new Map();
-  for (const x of lines.filter((l) => l.whole)) for (const b of x.books || []) low.set(key(x, b), Math.min(low.get(key(x, b)) ?? x.line, x.line));
-  const copy = (x) => x.inn === 1 && x.books?.length > 0 && x.books.every((b) => low.has(key(x, b)) && x.line >= 0.8 * low.get(key(x, b)));
-  return lines.filter((x) => !copy(x));
+  const who = (x) => `${x.match}|${x.start_utc}|${x.pid || x.player}|${x.stat}`, middle = new Map(), whole = new Map();
+  const least = (map, k, v) => map.set(k, Math.min(map.get(k) ?? v, v));
+  for (const x of lines) for (const b of x.books || []) {
+    if (x.inn && evenMoney(b)) least(middle, `${who(x)}|${x.inn}`, x.line);
+    if (x.whole) least(whole, `${who(x)}|${b.source}`, x.line);
+  }
+  const wrong = (x, b) => {
+    const full = whole.get(`${who(x)}|${b.source}`);
+    if (x.inn === 1 && full != null && x.line >= 0.8 * full) return true;
+    if (!evenMoney(b)) return false;
+    if (x.stat === "wickets" && x.line >= MAX_INNINGS_WICKETS) return true;
+    const low = middle.get(`${who(x)}|${x.inn}`) ?? x.line;
+    return x.line >= RATIO * low && x.line - low >= (GAP[x.stat] ?? 3);
+  };
+  return lines.flatMap((x) => {
+    const books = x.books || [], keep = x.inn ? books.filter((b) => !wrong(x, b)) : books;
+    if (keep.length === books.length) return [x];
+    return keep.length ? [{ ...x, books: keep }] : [];
+  });
 }
 
 /** A fixture id as the schedule makes it (start date + team slugs): the only thing the archive is asked for, so a link cannot name another path. */

@@ -19,7 +19,7 @@ import json
 import re
 from collections import defaultdict
 
-from cricket_site import testend
+from cricket_site import linescope, testend
 from cricket_site.sides import (
     WOMEN,
     alike,
@@ -109,7 +109,7 @@ def book_lines(rows: list[dict], generated_at: str, fancy: list[dict] | None = N
         if books:
             lines.append({**g, "books": books})
     lines.sort(key=lambda x: (x["start_utc"] or "", x["player"] or "", x["stat"], x.get("inn", 0), x["line"]))
-    return {"generated_at_utc": generated_at, "lines": lines, "events": prop_events(rows), "fancy": scoped_fancy}
+    return {"generated_at_utc": generated_at, "lines": linescope.scoped(lines), "events": prop_events(rows), "fancy": scoped_fancy}
 
 
 def _model_key(row: dict) -> tuple:
@@ -562,6 +562,7 @@ def carry_started(book: dict, prev: dict | None, now: dt.datetime, ended: list |
             elif kind == "lines":
                 by[k] = merge_books(by[k], y)
         out[kind] = sorted(by.values(), key=order)
+    out["lines"] = linescope.scoped(out.get("lines") or [])  # carried rows too: a whole-match number never stays filed as an innings line
     # an event row summarises the match's lines. A started match with none left keeps it while the match is on (LIVE_KEEP): the live feed reads which matches the books price from these
     # rows, so a match priced only by an event row (top batter, say) would lose its score at the first ball. Past LIVE_KEEP it is a leftover (a finished Test the books still list, its
     # lines let go) with no format to say how long to keep it, and the data guard read it as a limited-overs match days old.

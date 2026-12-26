@@ -33,6 +33,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+from cricket_site import linescope
 from cricket_site.sides import (
     SAME_SIDE,
     WOMEN,
@@ -265,25 +266,6 @@ def _merge(kind: str, old: list[dict], new: list[dict], refresh: bool) -> list[d
     return sorted(items.values(), key=ORDER[kind])
 
 
-def scoped_lines(lines: list[dict]) -> list[dict]:
-    """A file's lines without the first-innings copies of a book's whole-match line: before "Match Runs" kept its scope it was also filed as innings 1, and the archive only grows,
-    so the copy is skipped on read. A copy is a first-innings line at 80% or more of the lowest whole-match number that each of its books has for the same player and stat
-    (a real innings line sits far below the match's; the whole-match number may have moved since the copy was filed). Mirrored in ``lines.js``."""
-    low: dict[tuple, float] = {}
-    for x in lines:
-        if x.get("whole"):
-            for b in x.get("books") or []:
-                key = (x.get("pid"), x.get("stat"), b.get("source"))
-                low[key] = min(low.get(key, x["line"]), x["line"])
-
-    def copy(x: dict) -> bool:
-        books = x.get("books") or []
-        keys = [(x.get("pid"), x.get("stat"), b.get("source")) for b in books]
-        return x.get("inn") == 1 and bool(books) and all(k in low and x["line"] >= 0.8 * low[k] for k in keys)
-
-    return [x for x in lines if not copy(x)]
-
-
 def _read(path: Path) -> dict | None:
     """The file, or None if there is none. An unreadable one raises: it is left as it is, never overwritten."""
     if not path.exists():
@@ -414,7 +396,7 @@ def _prev_from_archive(book: dict, root: Path, extra: list[dict] | None = None) 
                   "start_utc": g["start_utc"] if g.get("scheduled") else d.get("start_utc") or g["start_utc"]}
         prev["events"].extend(d.get("events") or [])
         prev["fancy"].extend(d.get("fancy") or [])
-        prev["lines"].extend([{**shared, **ln} for ln in scoped_lines(d.get("lines") or [])])
+        prev["lines"].extend([{**shared, **ln} for ln in linescope.scoped(d.get("lines") or [])])
     return prev
 
 
