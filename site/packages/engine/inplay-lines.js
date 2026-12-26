@@ -333,7 +333,7 @@ export const totalId = (team, inn) => `total|${core(team)}|${inn || 1}`;
  */
 export function marketId(l, sides = []) {
   // Append |1 / |2 only when scoped so unscoped trail keys stay `player|runs|name` (backward compatible).
-  const scope = lineScope(l), scopeSuffix = scope ? `|${scope}` : "";
+  const scope = lineScope(l), scopeSuffix = scope ? `|${scope}` : l.whole ? "|match" : "";
   if (l.kind === "player_runs") return `player|runs|${flat(cleanPlayerScope(l.player).player)}${scopeSuffix}`;
   if (l.kind === "team_runs") return totalId(l.team, l.inn);
   if (l.kind === "pick") return `pick|${flat(l.market)}`;
@@ -475,6 +475,7 @@ export function liveMerge(doc, inplay, resolve, fixtures = [], innOf = null, _so
      * player_runs / "innings runs" (Book A style); else unscoped (CMM) — never invent 1st innings for fours etc.
      */
     const propInn = (l, team, cleanedInn = null) => {
+      if (l.whole) return 0; // the book's whole-match line: never the current dig
       if (cleanedInn === 1 || cleanedInn === 2) return cleanedInn;
       if (Number.isFinite(l.inn) && l.inn >= 1) return l.inn;
       if (l.kind === "player_runs" || /innings runs$/i.test(l.market || "")) return innsOf(team);

@@ -188,3 +188,18 @@ def test_an_odi_championship_is_limited_overs_not_multi_day():
     ]
     rows, *_ = feedi.parse_game(game(outcomes, home="Australia", away="England", league="ICC ODI Championship"), "feedi_d", STAMP)
     assert [r["market_type"] for r in rows] == ["batter_runs", "batter_runs"]  # was dropped as a "multi-day" game
+
+
+def test_a_tests_blocks_say_whether_a_line_is_the_innings_or_the_match():
+    def block(line, **kw):
+        fours = [{"T": t, "P": line, "PL": {"N": "Aiden Markram"}, "C": 1.85, "G": 9182} for t in (9532, 9533)]
+        top = [{"T": 2054, "PL": {"N": "Aiden Markram"}, "C": 4.75, "G": 1006}]
+        return {**game(fours + top, home="South Africa", away="England", league="South Africa vs England"), "DI": "2nd test", **kw}
+
+    whole = feedi.parse_game(block(9.5), "feedi_d", STAMP)[0]
+    assert {(r["line"], r.get("whole"), r.get("inn")) for r in whole if r["market_type"] == "batter_fours"} == {(9.5, True, None)}
+    first = feedi.parse_game(block(3.5, PN="1st innings", P=1), "feedi_d", STAMP)[0]
+    assert {(r["market_type"], r["line"], r.get("whole"), r.get("inn")) for r in first} == {("batter_fours", 3.5, None, 1)}
+    assert feedi.parse_game(block(0.5, PN="1st over", P=1), "feedi_d", STAMP)[0] == []
+    assert [x["whole"] for x in feedi.live_game_lines(block(9.5), "Book")] == [True]
+    assert [x["inn"] for x in feedi.live_game_lines(block(3.5, PN="1st innings", P=1), "Book")] == [1]

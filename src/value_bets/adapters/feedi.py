@@ -339,6 +339,15 @@ def outcomes_of(value: dict) -> list[dict]:
     return out
 
 
+def _scope(value: dict) -> tuple[bool, int | None, bool]:
+    """(multi-day match?, the innings this block is about, a period block that is not an innings?). A Test is listed as one main game plus sub-games: a sub-game named
+    "1st innings" (``PN``, ``P``) quotes that innings, one with no period name quotes the whole match. ``DI`` ("2nd test") is often the only word that it is a Test."""
+    multi = multi_day(_competition(value), value.get("DI"))
+    period = str(value.get("PN") or "").strip()
+    inn = value.get("P") if "inning" in period.lower() and value.get("P") in (1, 2) else None
+    return multi, inn, bool(period) and inn is None
+
+
 def parse_game(value: dict, src: str, fetched_at: str, *, in_play: bool = False) -> tuple[list[dict], list[dict], list[dict], Counter]:
     """(player rows, fancy, catalogue, left_out) from one GetGameZip Value."""
     home, away = _sides(value)
@@ -349,8 +358,9 @@ def parse_game(value: dict, src: str, fetched_at: str, *, in_play: bool = False)
         return [], [], [], Counter()
     start = _start(value)
     female = "female" if WOMEN.search(f"{competition} {home} {away}") else gender_hint(home, away)
-    multi = multi_day(competition)
-    fmt = _fmt(competition, home, away)
+    multi, inn, other_period = _scope(value)
+    fmt = _fmt(f"{competition} {value.get('DI') or ''}", home, away)
+    scope = ({"inn": inn} if inn else {"whole": True}) if multi else {}
     eid = str(value.get("I") or value.get("CI") or "")
     common = dict(
         source=src, source_type="bookmaker", event_id=eid, match=f"{home} vs {away}",
@@ -367,16 +377,13 @@ def parse_game(value: dict, src: str, fetched_at: str, *, in_play: bool = False)
 
     def add_player_ou(mt: str, player: str, line: float, ov: float, un: float, raw: str):
         catalogue.append(_cat(common, raw, player, None, line, ov, un, mt))
-        if in_play or mapped_skip_multiday(mt, multi):
+        if in_play or other_period:
             return
         gk = f"{src}:{eid}:{mt}:{player}:{line}"
         for side, price in (("over", ov), ("under", un)):
             rows.append(row(**{k: v for k, v in common.items() if k != "fmt"}, market_type=mt, market_raw=raw,
                             group_key=gk, selection=f"{player} {side} {line}", player=player,
-                            line=line, side=side, back=price))
-
-    def mapped_skip_multiday(mt: str, multi_day: bool) -> bool:
-        return bool(multi_day and mt.startswith("batter_") and mt != "batter_milestone")
+                            line=line, side=side, back=price, **scope))
 
     for g, outs in by_g.items():
         if g in WINNER_G:
@@ -396,7 +403,7 @@ def parse_game(value: dict, src: str, fetched_at: str, *, in_play: bool = False)
                     continue
                 line = float(n) - 0.5
                 catalogue.append(_cat(common, f"G{g} to score {int(n)}", player, None, line, ov, un, mt))
-                if in_play:
+                if in_play or other_period:
                     continue
                 gk = f"{src}:{eid}:{mt}:{player}:{line}"
                 for side, price, sel in (
@@ -406,7 +413,7 @@ def parse_game(value: dict, src: str, fetched_at: str, *, in_play: bool = False)
                     rows.append(row(**{k: v for k, v in common.items() if k != "fmt"}, market_type=mt,
                                     market_raw=f"To score {int(n)} - {player}", group_key=gk,
                                     selection=sel, player=player, line=line, side=side, back=price,
-                                    ms_scope="match"))
+                                    ms_scope="innings" if inn else "match", **({"inn": inn} if inn else {})))
             continue
         if g in TOP_G:
             mt = TOP_G[g]
@@ -415,7 +422,7 @@ def parse_game(value: dict, src: str, fetched_at: str, *, in_play: bool = False)
                 if not player or price is None:
                     continue
                 catalogue.append(_cat(common, f"G{g} {mt}", player, None, None, price, None, mt))
-                if not in_play:
+                if not in_play and not inn and not other_period:  # "top batter of the 1st innings" is not the match's
                     rows.append(row(**{k: v for k, v in common.items() if k != "fmt"}, market_type=mt,
                                     market_raw=f"G{g}", group_key=f"{src}:{eid}:{mt}",
                                     selection=player, player=player, back=price))
@@ -586,6 +593,10 @@ def live_game_lines(value: dict, book: str) -> list[dict]:
     home, away = _sides(value)
     if not home or not away:
         return []
+    multi, inn, other_period = _scope(value)
+    if other_period:
+        return []
+    scope = ({"inn": inn} if inn else {"whole": True}) if multi else {}
     out: list[dict] = []
     by_g: dict[int, list[dict]] = defaultdict(list)
     for o in outcomes_of(value):
@@ -600,9 +611,9 @@ def live_game_lines(value: dict, book: str) -> list[dict]:
                 if not player or line is None:
                     continue
                 if mt == "batter_runs":
-                    out.append(_live_ou("player_runs", line, {"over": ov, "under": un}, book, player=player))
+                    out.append(_live_ou("player_runs", line, {"over": ov, "under": un}, book, player=player, **scope))
                 else:
-                    out.append(_live_ou("ou", line, {"over": ov, "under": un}, book, market=f"{player} · {LIVE_PLAYER_STAT[mt]}"))
+                    out.append(_live_ou("ou", line, {"over": ov, "under": un}, book, market=f"{player} · {LIVE_PLAYER_STAT[mt]}", **scope))
             continue
         if g in FANCY_G:
             # Mixed per-innings / per-over ladders — catalogue-only pre-match; do not crowd the live snapshot as bare G{id}.

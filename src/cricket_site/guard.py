@@ -39,6 +39,7 @@ from pathlib import Path
 
 from cricket_data.quarantine import MAX_BAD as SET_ASIDE
 
+from . import linescope
 from .build import _side
 from .parse import FORMAT_NAMES, INN_LEN
 from .sides import find_scheduled, same_pair, side_key
@@ -266,6 +267,18 @@ def check_book_sides(lines: dict | None) -> Check:
                         seen.add(key)
                         c.add(f"{label}: {a.get('source')} {a['over']}/{a['under']} is the reverse of {b.get('source')} {b['over']}/{b['under']}",
                               "lines.json", lambda books=source_list, a=a, b=b: unquote(books, a, b))
+    return c
+
+
+def check_innings_scope(lines: dict | None) -> Check:
+    """No source's whole-match number is published as an innings line (``linescope``). The price file is cleaned where it is made, so anything here slipped past that."""
+    c = Check("b-scope", "No innings line is really a whole-match number", WARN)
+    rows = (lines or {}).get("lines") or []
+    c.checked = sum(1 for x in rows if x.get("inn"))
+    kept = {id(x) for x in linescope.scoped(rows)}
+    for x in rows:
+        if id(x) not in kept:
+            c.add(f"{x.get('match')} {x.get('player')} {x.get('stat')} {x.get('line')} innings {x.get('inn')}: {', '.join(str(b.get('source')) for b in x.get('books') or [])}")
     return c
 
 
@@ -676,7 +689,7 @@ def run(site: Path, data: Path, live: dict | None = None, now: float | None = No
     if schedule_path.is_file():
         with schedule_path.open(encoding="utf-8", newline="") as fh:
             schedule = list(csv.DictReader(fh))
-    checks = [*check_live_evidence(fixtures, live, now), *([check_live_gap(fixtures, live, now)] if live is not None else []), check_keep_window(fixtures, lines, now, schedule), check_lines_fresh(lines, now), check_book_sides(lines)]
+    checks = [*check_live_evidence(fixtures, live, now), *([check_live_gap(fixtures, live, now)] if live is not None else []), check_keep_window(fixtures, lines, now, schedule), check_lines_fresh(lines, now), check_book_sides(lines), check_innings_scope(lines)]
     checks.append(check_bat_first(M, engine_editions(site) if editions == "run" else editions))
     checks += [check_complete_not_void(M), check_void_share(M, today), check_toss(M)]
     docs = [d for f in sorted((data / "provisional").glob("*.json")) if (d := _read(f))]

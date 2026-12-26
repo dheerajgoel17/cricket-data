@@ -414,11 +414,12 @@ def test_a_started_tests_day_two_line_is_held_back_but_the_pre_match_one_stays()
 
 
 def test_the_same_pull_without_the_rule_is_what_leaked():
-    """The leak, kept as a check on the test above: carry_started alone restamps the 10 Nov rows to the first morning and files 95.5 as one of the pre-match lines."""
+    """The leak, kept as a check on the test above: carry_started alone restamps the 10 Nov rows to the first morning and files an in-play number as one of the pre-match lines.
+    (45.5, not 95.5: a number that far from 31.5 is now also taken out by ``linescope``.)"""
     prev = pull(tline("sk", 31.5, ["Dafabet", "Ladbrokes"]))
-    new = pull(tline("sk", 95.5, ["LeoVegas"], TEST_DAY2))
+    new = pull(tline("sk", 45.5, ["LeoVegas"], TEST_DAY2))
     out = carry_started(new, prev, utc(2026, 11, 9, 11, 59))
-    assert sorted(x["line"] for x in out["lines"]) == [31.5, 95.5]
+    assert sorted(x["line"] for x in out["lines"]) == [31.5, 45.5]
 
 
 def test_a_second_innings_line_priced_after_the_first_innings_is_held_too():
