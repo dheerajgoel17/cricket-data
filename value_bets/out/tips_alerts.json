@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-26T09:13:58Z",
+ "generated_at_utc": "2026-12-26T09:24:01Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 45.4,
+   "hours_after_end": 45.5,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -209,7 +209,6 @@
   "mp-vs-tn-42nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142K": "2026-12-19T09:17:56Z",
   "mut-vs-ysg-30th-t20-oman-d20-league-2026-match-updates-159B": "2026-12-20T18:53:10Z",
   "nagl-vs-sikm-9th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XQ": "2026-12-19T09:17:56Z",
-  "nam-vs-nep-23rd-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156L": "2026-12-18T09:19:22Z",
   "nam-vs-uae-25th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156N": "2026-12-20T08:53:29Z",
   "nch-vs-tus-15th-list-a-csa-provincial-one-day-challenge-division-two-2026-27-match-updates-14AN": "2026-12-20T13:53:31Z",
   "odsa-vs-tri-65th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143A": "2026-12-24T13:31:11Z",
