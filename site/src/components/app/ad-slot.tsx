@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
 import { type AdSlotId } from "@/lib/ad-slots";
@@ -15,7 +15,7 @@ type Fill = "pending" | "filled" | "empty";
  * (no reserved hole). AdSense stays in the DOM while pending but takes no layout / no chrome until
  * `data-ad-status="filled"`, so an unfilled auction cannot flash a white strip.
  */
-export function AdSlot({ slotId, slot = AD_SLOT, className }: { slotId: AdSlotId; slot?: string; className?: string }) {
+export function AdSlot({ slotId, slot = AD_SLOT, className, fallback = null }: { slotId: AdSlotId; slot?: string; className?: string; fallback?: ReactNode }) {
   const { pathname } = useLocation();
   const manualQ = useQuery({
     queryKey: ["ad-placement", slotId],
@@ -75,7 +75,7 @@ export function AdSlot({ slotId, slot = AD_SLOT, className }: { slotId: AdSlotId
     return () => { mo.disconnect(); window.clearTimeout(t); };
   }, [wantAdsense, pathname, slotId, slot]);
 
-  if (manualQ.isLoading) return null;
+  if (manualQ.isLoading) return <>{fallback}</>;
 
   if (manual && manualUrl) {
     if (img === "error") return null;
@@ -97,12 +97,12 @@ export function AdSlot({ slotId, slot = AD_SLOT, className }: { slotId: AdSlotId
     );
   }
 
-  if (!wantAdsense || fill === "empty") return null;
+  const network = wantAdsense && fill !== "empty";
+  const shown = network && fill === "filled";
 
-  const shown = fill === "filled";
-
+  // `fallback` holds the place until a network unit fills, and keeps it when none does.
   return (
-    <aside
+    <>{shown ? null : fallback}{network ? <aside
       aria-label="Advertisement"
       aria-hidden={!shown}
       data-ad-fill={fill}
@@ -122,6 +122,6 @@ export function AdSlot({ slotId, slot = AD_SLOT, className }: { slotId: AdSlotId
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
-    </aside>
+    </aside> : null}</>
   );
 }

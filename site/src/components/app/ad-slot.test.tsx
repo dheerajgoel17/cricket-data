@@ -140,3 +140,18 @@ test("empty AdSense slot id draws nothing when no manual", async () => {
   expect(container.querySelector("ins")).toBeNull();
   expect(container.querySelector("aside")).toBeNull();
 });
+
+test("the fallback holds the place until a unit fills", async () => {
+  const { container, findByText, queryByText } = render(
+    <QueryClientProvider client={new QueryClient()}><MemoryRouter><AdSlot slotId="slot_f" slot="1234567890" fallback={<p>house ad</p>} /></MemoryRouter></QueryClientProvider>,
+  );
+  expect(await findByText("house ad")).toBeTruthy();
+  await waitFor(() => expect(container.querySelector("ins.adsbygoogle")).toBeTruthy());
+  const ins = container.querySelector("ins.adsbygoogle") as HTMLElement;
+  const frame = document.createElement("iframe");
+  frame.getBoundingClientRect = () => ({ width: 300, height: 100 }) as DOMRect;
+  Object.defineProperty(frame, "offsetHeight", { value: 100 });
+  ins.appendChild(frame);
+  ins.setAttribute("data-ad-status", "filled");
+  await waitFor(() => expect(queryByText("house ad")).toBeNull());
+});

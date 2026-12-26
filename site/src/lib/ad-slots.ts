@@ -12,13 +12,13 @@ export type AdSlotDef = {
   paths: RegExp[];
 };
 
-/** Written blog stories only: never tipster reports, props or odds pages. */
+/** The in-content TipRun places, shared with AdSense (`Shared` in sponsor-banner); never admin, sign-in or design-system pages. */
 export const AD_SLOTS: AdSlotDef[] = [
   {
-    id: "blog_article_end",
-    label: "Blog article end",
+    id: "tiprun_places",
+    label: "TipRun places (in content)",
     sizeNote: "Full-bleed strip, about 1.75 × row height, square corners (GIF/PNG/WebP).",
-    paths: [/^\/blog\/(?!tipster-report-)[^/]+\/?$/],
+    paths: [/^\/(?!(?:admin|auth|design-system)(?:\/|$))/],
   },
 ];
 

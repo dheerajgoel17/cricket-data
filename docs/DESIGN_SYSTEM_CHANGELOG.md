@@ -1803,8 +1803,8 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Changed:** a row with no side reads No edge / Limited data / Not rated / Other line; a plain line and its "If bats first" twin show one side; pre-match rows with no side fold behind "N more lines"; cards preview picks only. No new variant or token.
 - **Callers:** Match Fancy tab, `/fancy` cards, Home rows (skip the other line), share message and poster.
 
-### 2026-12-26 — Ad slot at the end of blog stories
+### 2026-12-26 — TipRun places shared with AdSense
 
-- **Components:** existing `AdSlot`, mounted in `site/src/pages/Blog.tsx` (`StoryPageInner`). No new variant or token.
-- **Changed:** catalogue has `blog_article_end`; nothing renders until a manual creative or an approved AdSense unit fills it.
-- **Callers:** written blog stories only.
+- **Components:** `AdSlot` (new `fallback` prop), `sponsor-banner.tsx` (`SponsorFeed`, `SponsorStory`, `SponsorBanner`).
+- **Changed:** each in-content TipRun place may show a Google unit; TipRun stays when none fills. No new placeholder or token.
+- **Callers:** unchanged.

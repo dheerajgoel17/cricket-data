@@ -3284,6 +3284,7 @@
       "SponsorTowerCard"
     ],
     "dependencies": [
+      "site/src/components/app/ad-slot.tsx",
       "site/src/components/app/sponsor-market.tsx",
       "site/src/components/app/tiprun-logo.tsx"
     ]
@@ -3989,7 +3990,6 @@
       "BlogPostPage"
     ],
     "dependencies": [
-      "site/src/components/app/ad-slot.tsx",
       "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/card.tsx",

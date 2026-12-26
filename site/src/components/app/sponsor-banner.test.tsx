@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
-import { adsAllowed } from "@/lib/ads";
 import { feedSpots, footPath, orangeAt, railPath, sponsorAllowed, stripPath } from "@/lib/sponsor";
 import { holdCopy, markCopySeen, nextCopy, resetCopy, SPONSOR_COPY } from "@/lib/sponsor-copy";
 import { MemoryRouter, useNavigate } from "react-router-dom";
@@ -56,8 +55,6 @@ test("no place note where people can sign up", async () => {
   show({ country: "IN", region: "" });
   expect(await screen.findByRole("complementary", { name: "Sponsored by TipRun" })).not.toHaveTextContent("Not open");
 });
-
-test("sponsor pages do not load the ad network", () => { for (const p of ["/props", "/fancy", "/fixture/x"]) expect(adsAllowed(p)).toBe(false); });
 
 test("the phone strip is on the tabs and the inside pages, never on legal or admin pages", () => {
   for (const p of ["/", "/props", "/fancy", "/tips", "/leagues", "/fixture/x", "/player/42", "/team/3", "/league/9", "/venue/7"]) expect(stripPath(p), p).toBe(true);
