@@ -57,8 +57,14 @@ test("every page gets its own title, description, canonical link and structured 
   assert.match(render(TPL, by["team/1"]), /India Women: stats and player grid/); // the women's side keeps its name
   assert.ok(by["league/0"] && !by["player/9"]); // a player the data does not know gets no page
   assert.match(render(TPL, by["venue/0"]), /<title>Sharjah Cricket Stadium, Sharjah: ground stats/);
-  assert.ok(!by.saved && !by.contact);
-  assert.ok(!by.privacy && !by["privacy-policy"] && !by.docs && !by["terms-of-use"]);
+  assert.ok(!by.saved && !by.privacy && !by.docs);
+  // the legal and contact pages have their own title and text, not the home page's
+  for (const [path, h1] of [["privacy-policy", "Privacy policy"], ["terms-of-use", "Terms of use"], ["contact", "Contact"]]) {
+    const html = render(TPL, by[path]);
+    assert.match(html, new RegExp(`<title>${h1} \\| Fancy.cash</title>`), path);
+    assert.match(html, new RegExp(`<h1>${h1}</h1>`), path);
+    assert.match(html, /<meta name="robots" content="noindex, follow"/, path);
+  }
   assert.doesNotMatch(render(TPL, by[""]), /href="\/privacy|href="\/docs|href="\/terms/);
 });
 
@@ -137,7 +143,7 @@ test("wrapped fixtures.json is unwrapped for SEO, and a wrap with no key does no
   writeFileSync(join(d2, "index.html"), TPL);
   writeFileSync(join(d2, "data/fixtures.json"), JSON.stringify(wrapped));
   writeFileSync(join(d2, "data/index.json"), JSON.stringify(index));
-  assert.equal(build(d2, SITE, ""), Object.keys(ROUTES).length + journalPosts().length + 2, "no key: skip wrapped fixtures rather than throw");
+  assert.equal(build(d2, SITE, ""), Object.keys(ROUTES).length + journalPosts().length + 5, "no key: skip wrapped fixtures rather than throw"); // 2 tipster reports and the privacy, terms and contact pages
 });
 
 test("the site address is SITE_URL, else the one in the sitemap the data build wrote", async () => {

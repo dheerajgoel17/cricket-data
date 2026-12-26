@@ -6,6 +6,7 @@ import { Header } from "./Header";
 import { SponsorFoot, SponsorRail, SponsorStrip } from "@/components/app/sponsor-banner";
 import { LineTicker } from "@/components/app/line-ticker";
 import { IosTabBar } from "./IosTabBar";
+import { LegalNav } from "@/components/app/legal-nav";
 import { AppSidebar } from "./AppSidebar";
 import { useMetaSync } from "@/lib/title";
 import { pageTheme } from "@/lib/page-tint";
@@ -93,7 +94,7 @@ export function Shell() {
             <div className="flex min-w-0 flex-1 flex-col">
               <LineTicker />
               <div ref={content} className="relative z-10 mx-auto w-full min-w-0 flex-1 max-w-(--content-max) px-gutter pb-section pt-stack has-[[data-flush]]:pt-0">
-                <Suspense fallback={<PageSkeleton />}><Outlet /><SponsorFoot /></Suspense>
+                <Suspense fallback={<PageSkeleton />}><Outlet /><SponsorFoot />{pathname === "/" && <footer className="pt-section"><LegalNav /></footer>}</Suspense>
               </div>
             </div>
             <SponsorRail />

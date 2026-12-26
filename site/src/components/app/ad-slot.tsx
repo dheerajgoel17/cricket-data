@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
 import { type AdSlotId } from "@/lib/ad-slots";
 import { clearAdEmpty, isAdEmptyCached, markAdEmpty } from "@/lib/ad-fill";
-import { AD_SLOT, CLIENT, adsAllowed } from "@/lib/ads";
+import { AD_SLOT, CLIENT, adsAllowed, whenAdsBlocked } from "@/lib/ads";
 import { creativePublicUrl, fetchManualPlacement } from "@/lib/manual-ads";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -11,9 +11,9 @@ import { cn } from "@/lib/utils";
 type Fill = "pending" | "filled" | "empty";
 
 /**
- * Banner slot: manual creative (dashboard) overrides AdSense; if neither fills, render nothing
- * (no reserved hole). AdSense stays in the DOM while pending but takes no layout / no chrome until
- * `data-ad-status="filled"`, so an unfilled auction cannot flash a white strip.
+ * Banner slot: manual creative (dashboard) overrides AdSense; if neither fills, `fallback` (or nothing) takes the place.
+ * A Google unit is requested in view, at full width: AdSense asks publishers not to request hidden units and reveal them later.
+ * So its place is a blank strip until the answer; unfilled, no answer in 4 s or a blocked script hands the place to `fallback`.
  */
 export function AdSlot({ slotId, slot = AD_SLOT, className, fallback = null }: { slotId: AdSlotId; slot?: string; className?: string; fallback?: ReactNode }) {
   const { pathname } = useLocation();
@@ -25,34 +25,30 @@ export function AdSlot({ slotId, slot = AD_SLOT, className, fallback = null }: {
   });
   const manual = manualQ.data;
   const manualUrl = manual ? creativePublicUrl(manual.image_path) : "";
-  const skipAdsense = !!slot && isAdEmptyCached(slotId, slot);
-  const wantAdsense = !manualQ.isLoading && !manual && !!slot && adsAllowed(pathname) && !skipAdsense;
-  const [fill, setFill] = useState<Fill>(() => (skipAdsense ? "empty" : "pending"));
-  const insRef = useRef<HTMLModElement | null>(null);
+  const answered = () => (!!slot && isAdEmptyCached(slotId, slot) ? "empty" : "pending");
+  const [fill, setFill] = useState<Fill>(answered);
+  useEffect(() => { setFill(answered()); }, [pathname, slotId, slot]); // eslint-disable-line react-hooks/exhaustive-deps
+  // every place shares one unit id, so another place's empty answer must not take down a unit that is on screen
+  const network = !manual && !!slot && adsAllowed(pathname) && fill !== "empty" && (fill === "filled" || !isAdEmptyCached(slotId, slot));
+  const [ins, setIns] = useState<HTMLModElement | null>(null); // the effect follows the element, so a unit is never asked for before it is on the page
   const [img, setImg] = useState<"loading" | "ok" | "error">("loading"); // a manual creative draws its strip only once its image is on screen
   useEffect(() => { setImg("loading"); }, [manualUrl]);
 
   useEffect(() => {
-    if (!wantAdsense) {
-      if (skipAdsense) setFill("empty");
-      else setFill("pending");
-      return;
-    }
-    setFill("pending");
-    try { ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({}); } catch {
-      setFill("empty");
+    if (!ins) return;
+    const giveUp = () => setFill((f) => {
+      if (f === "filled") return f;
       markAdEmpty(slotId, slot);
+      return "empty";
+    });
+    if (!ins.dataset.asked) {
+      ins.dataset.asked = "1";
+      try { ((window as unknown as { adsbygoogle?: unknown[] }).adsbygoogle ||= []).push({}); } catch { giveUp(); }
     }
-  }, [wantAdsense, pathname, slotId, slot, skipAdsense]);
-
-  useEffect(() => {
-    if (!wantAdsense) return;
-    const el = insRef.current;
-    if (!el) return;
     const read = () => {
-      const st = el.getAttribute("data-ad-status");
+      const st = ins.getAttribute("data-ad-status");
       // AdSense reports "filled" for a blank fill too: an iframe of zero size (seen on a phone, `aswift_*`). Only a creative with a real size counts.
-      if (st === "filled" && [...el.querySelectorAll("iframe")].some((f) => f.getBoundingClientRect().height >= 24)) {
+      if (st === "filled" && [...ins.querySelectorAll("iframe")].some((f) => f.getBoundingClientRect().height >= 24)) {
         clearAdEmpty(slotId, slot);
         setFill("filled");
       } else if (st === "unfilled") {
@@ -62,20 +58,11 @@ export function AdSlot({ slotId, slot = AD_SLOT, className, fallback = null }: {
     };
     read();
     const mo = new MutationObserver(read);
-    mo.observe(el, { attributes: true, childList: true, subtree: true });
-    const t = window.setTimeout(() => {
-      if (el.getAttribute("data-ad-status") !== "filled") {
-        setFill((f) => {
-          if (f === "filled") return f;
-          markAdEmpty(slotId, slot);
-          return "empty";
-        });
-      }
-    }, 4000);
-    return () => { mo.disconnect(); window.clearTimeout(t); };
-  }, [wantAdsense, pathname, slotId, slot]);
-
-  if (manualQ.isLoading) return <>{fallback}</>;
+    mo.observe(ins, { attributes: true, childList: true, subtree: true });
+    const t = window.setTimeout(giveUp, 4000); // also a blank "filled" answer, which would otherwise leave the strip blank for good
+    const stop = whenAdsBlocked(giveUp);
+    return () => { mo.disconnect(); window.clearTimeout(t); stop(); };
+  }, [ins, slotId, slot]);
 
   if (manual && manualUrl) {
     if (img === "error") return null;
@@ -97,31 +84,20 @@ export function AdSlot({ slotId, slot = AD_SLOT, className, fallback = null }: {
     );
   }
 
-  const network = wantAdsense && fill !== "empty";
-  const shown = network && fill === "filled";
+  if (!network) return <>{fallback}</>;
 
-  // `fallback` holds the place until a network unit fills, and keeps it when none does.
   return (
-    <>{shown ? null : fallback}{network ? <aside
-      aria-label="Advertisement"
-      aria-hidden={!shown}
-      data-ad-fill={fill}
-      className={cn(
-        shown
-          ? cn("-mx-gutter", className)
-          : "pointer-events-none absolute h-0 w-full overflow-hidden border-0 opacity-0",
-      )}
-    >
+    <aside aria-label="Advertisement" data-ad-fill={fill} className={cn("-mx-gutter min-h-[calc(var(--row-min)*1.75)]", className)}>
       <span className="sr-only">Advertisement</span>
-      <ins
+      {!manualQ.isLoading && <ins
         key={`${pathname}-${slotId}`}
-        ref={insRef}
-        className={cn("adsbygoogle block w-full", shown ? "min-h-[calc(var(--row-min)*1.75)]" : "h-0 min-h-0 max-h-0 overflow-hidden")}
+        ref={setIns}
+        className="adsbygoogle block w-full"
         data-ad-client={CLIENT}
         data-ad-slot={slot}
         data-ad-format="auto"
         data-full-width-responsive="true"
-      />
-    </aside> : null}</>
+      />}
+    </aside>
   );
 }

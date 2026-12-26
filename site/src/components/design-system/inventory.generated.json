@@ -2660,6 +2660,15 @@
     ]
   },
   {
+    "path": "site/src/components/app/legal-nav.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "LegalNav"
+    ],
+    "dependencies": []
+  },
+  {
     "path": "site/src/components/app/line-ladder.tsx",
     "platform": "web",
     "route": false,
@@ -3502,6 +3511,7 @@
       "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/line-ticker.tsx",
       "site/src/components/layout/IosTabBar.tsx",
+      "site/src/components/app/legal-nav.tsx",
       "site/src/components/layout/AppSidebar.tsx"
     ]
   },
@@ -4132,11 +4142,13 @@
     "platform": "web",
     "route": true,
     "exports": [
+      "ContactPage",
       "DisclaimerPage",
       "PrivacyPage",
       "TermsPage"
     ],
     "dependencies": [
+      "site/src/components/app/legal-nav.tsx",
       "site/src/components/app/page.tsx"
     ]
   },
@@ -4265,7 +4277,8 @@
       "site/src/components/app/forms.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
-      "site/src/components/app/forms.tsx"
+      "site/src/components/app/forms.tsx",
+      "site/src/components/app/legal-nav.tsx"
     ]
   },
   {

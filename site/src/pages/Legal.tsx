@@ -1,31 +1,18 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { LEGAL_NAV } from "@/components/layout/nav";
+import { LegalNav } from "@/components/app/legal-nav";
 import { setTitle } from "@/lib/title";
 import { Crumbs, Muted, PageTitle } from "@/components/app/page";
 
 const UPDATED = "23 December 2026";
 
-function LegalNav({ current }: { current: string }) {
-  return (
-    <nav aria-label="Legal pages" className="flex flex-wrap gap-snug">
-      {LEGAL_NAV.map(([label, to]) => (
-        to === current
-          ? <span key={to} className="text-callout font-label text-foreground">{label}</span>
-          : <Link key={to} to={to} className="text-callout text-primary underline underline-offset-2">{label}</Link>
-      ))}
-      <Link to="/about" className="text-callout text-primary underline underline-offset-2">Rules &amp; data</Link>
-    </nav>
-  );
-}
-
-function LegalDoc({ title, sub, path, crumbs, children }: { title: string; sub: string; path: string; crumbs: string; children: ReactNode }) {
+function LegalDoc({ title, sub, path, crumbs, dated = true, children }: { title: string; sub: string; path: string; crumbs: string; dated?: boolean; children: ReactNode }) {
   setTitle(title);
   return (
     <div className="flex flex-col gap-stack">
       <Crumbs items={[["Home", "/"], [crumbs]]} />
       <PageTitle sub={sub}>{title}</PageTitle>
-      <p className="text-footnote text-muted-foreground">Last updated {UPDATED}.</p>
+      {dated && <p className="text-footnote text-muted-foreground">Last updated {UPDATED}.</p>}
       <div className="flex flex-col gap-stack text-callout text-muted-foreground [&_h2]:text-body [&_h2]:font-label [&_h2]:text-foreground [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-tight">{children}</div>
       <LegalNav current={path} />
       <Muted>Fancy.cash is a free cricket stats and data site. It takes no wagers. Some pages carry paid sponsor banners, marked “Sponsored”.</Muted>
@@ -115,6 +102,23 @@ export function TermsPage() {
 
       <h2>Changes</h2>
       <p>We may change the site or these terms. The date at the top is the current version.</p>
+    </LegalDoc>
+  );
+}
+
+export function ContactPage() {
+  return (
+    <LegalDoc title="Contact" sub="One inbox for corrections, privacy requests and anything else about the site." path="/contact" crumbs="Contact" dated={false}>
+      <h2>Email</h2>
+      <p>Write to <a href="mailto:tech@fancy.cash" className="text-primary underline underline-offset-2">tech@fancy.cash</a>.</p>
+
+      <h2>What to send</h2>
+      <ul>
+        <li>A number that looks wrong: name the match or player and send the page’s address.</li>
+        <li>A privacy question, or a request to delete your account and Saved list.</li>
+        <li>A photo, name or mark of yours that should not be shown.</li>
+        <li>Advertising and sponsorship.</li>
+      </ul>
     </LegalDoc>
   );
 }

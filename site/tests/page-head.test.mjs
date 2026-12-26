@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { namesOf, shellFor, withHead } from "../cloudflare/page-head.js";
+import { namesOf, shellFor, withBody, withHead } from "../cloudflare/page-head.js";
+import { wrapBody } from "../src/lib/seo-body.js";
 
 const names = namesOf({ players: { nm: ["Ada One", "\u0001"] }, teams: [{ n: "Alpha" }, "Beta"], venues: ["Green Park"], events: ["Test League"] });
 
@@ -32,4 +33,15 @@ test("the shell keeps its tags unless the page has a title, and the title is esc
   assert.match(out, /name="description" content="d"/);
   assert.match(out, /name="robots" content="noindex, follow"/);
   assert.match(out, /twitter:title" content="A &lt;b&gt;/);
+});
+
+test("a page served from the app shell carries its own heading, not the home page's", () => {
+  const shell = `<body><div id="root">${wrapBody('<div id="home-start">Home rail</div><script>x()</script>')}</div></body>`;
+  assert.equal(withBody(shell, "/", { status: 200 }), shell);
+  const player = withBody(shell, "/player/1", { status: 200, title: "A <b>: stats", description: "d" });
+  assert.match(player, /<h1>A &lt;b&gt;: stats<\/h1><p>d<\/p>/);
+  assert.doesNotMatch(player, /home-start|Home rail/);
+  assert.match(withBody(shell, "/trends", { status: 200 }), /<h1>Cricket player trends<\/h1>/);
+  assert.match(withBody(shell, "/fixture/x-y-1", { status: 200 }), /<h1>Fancy.cash: Free cricket stats and data<\/h1>/);
+  assert.equal(withBody("<p>no marks</p>", "/player/1", { status: 200 }), "<p>no marks</p>");
 });

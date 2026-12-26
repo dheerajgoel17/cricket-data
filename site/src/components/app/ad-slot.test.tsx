@@ -75,14 +75,14 @@ test("a manual creative whose image fails leaves nothing", async () => {
   await waitFor(() => expect(container.querySelector("aside")).toBeNull());
 });
 
-test("pending AdSense takes no layout chrome (no border strip)", async () => {
+test("a unit being asked for is on the page at full size, never hidden", async () => {
   manual.fetch.mockResolvedValue(null);
   const { container } = wrap("/fixture/2026-11-11-a-v-b/fancy");
   await waitFor(() => expect(container.querySelector("ins.adsbygoogle")).toBeTruthy());
   const aside = container.querySelector("aside")!;
   expect(aside.getAttribute("data-ad-fill")).toBe("pending");
-  expect(aside.className).toMatch(/opacity-0/);
-  expect(aside.className).not.toMatch(/border-b/);
+  expect(aside.getAttribute("aria-hidden")).toBeNull();
+  for (const el of [aside, container.querySelector("ins")!]) expect(el.className).not.toMatch(/opacity-0|absolute|(^| )h-0|max-h-0|hidden/);
   expect((window as unknown as { adsbygoogle: unknown[] }).adsbygoogle).toHaveLength(1);
 });
 
@@ -141,17 +141,59 @@ test("empty AdSense slot id draws nothing when no manual", async () => {
   expect(container.querySelector("aside")).toBeNull();
 });
 
-test("the fallback holds the place until a unit fills", async () => {
-  const { container, findByText, queryByText } = render(
-    <QueryClientProvider client={new QueryClient()}><MemoryRouter><AdSlot slotId="slot_f" slot="1234567890" fallback={<p>house ad</p>} /></MemoryRouter></QueryClientProvider>,
-  );
-  expect(await findByText("house ad")).toBeTruthy();
+const withFallback = () => render(
+  <QueryClientProvider client={new QueryClient()}><MemoryRouter><AdSlot slotId="slot_f" slot="1234567890" fallback={<p>house ad</p>} /></MemoryRouter></QueryClientProvider>,
+);
+const unit = async (container: HTMLElement) => {
   await waitFor(() => expect(container.querySelector("ins.adsbygoogle")).toBeTruthy());
-  const ins = container.querySelector("ins.adsbygoogle") as HTMLElement;
+  return container.querySelector("ins.adsbygoogle") as HTMLElement;
+};
+const fill = (ins: HTMLElement, height: number) => {
   const frame = document.createElement("iframe");
-  frame.getBoundingClientRect = () => ({ width: 300, height: 100 }) as DOMRect;
-  Object.defineProperty(frame, "offsetHeight", { value: 100 });
+  frame.getBoundingClientRect = () => ({ width: 300, height }) as DOMRect;
   ins.appendChild(frame);
   ins.setAttribute("data-ad-status", "filled");
-  await waitFor(() => expect(queryByText("house ad")).toBeNull());
+};
+
+test("an unfilled unit hands its place to the fallback", async () => {
+  manual.fetch.mockResolvedValue(null);
+  const { container, queryByText, findByText } = withFallback();
+  const ins = await unit(container);
+  expect(queryByText("house ad")).toBeNull();
+  ins.setAttribute("data-ad-status", "unfilled");
+  expect(await findByText("house ad")).toBeTruthy();
+  expect(container.querySelector("ins")).toBeNull();
+});
+
+test("a filled unit keeps the place, also after another place's unit came back empty", async () => {
+  manual.fetch.mockResolvedValue(null);
+  const { container, queryByText } = withFallback();
+  fill(await unit(container), 100);
+  await waitFor(() => expect(container.querySelector("aside")?.getAttribute("data-ad-fill")).toBe("filled"));
+  markAdEmpty("slot_f", "1234567890");
+  fill(container.querySelector("ins") as HTMLElement, 100); // any change to the unit re-reads it
+  await new Promise((r) => setTimeout(r, 50));
+  expect(container.querySelector("ins.adsbygoogle")).toBeTruthy();
+  expect(queryByText("house ad")).toBeNull();
+});
+
+test("a blank fill or no answer gives the place to the fallback after four seconds", async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    manual.fetch.mockResolvedValue(null);
+    const { container, findByText } = withFallback();
+    fill(await unit(container), 0);
+    await vi.advanceTimersByTimeAsync(4100);
+    expect(await findByText("house ad")).toBeTruthy();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("a session with an empty answer shows the fallback at once", async () => {
+  markAdEmpty("slot_f", "1234567890");
+  manual.fetch.mockResolvedValue(null);
+  const { container, getByText } = withFallback();
+  expect(getByText("house ad")).toBeTruthy();
+  expect(container.querySelector("ins")).toBeNull();
 });

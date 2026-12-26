@@ -44,7 +44,7 @@ export function BlogLayout({ children }: { children: ReactNode }) {
           <Link to={blogStoryHref(REPORT_LIVE.week)} className="text-callout text-muted-foreground hover:text-foreground">Weekly report</Link>
           <Link to={blogStoryHref(REPORT_LIVE.month)} className="text-callout text-muted-foreground hover:text-foreground">Monthly report</Link></nav>
         <nav aria-label="Fancy.cash" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Fancy.cash</h2>
-          {product("/", "Fixtures")}{product("/props", "Player props")}{product("/tips", "Live tipster feed")}{product("/glossary", "Stats explained")}{product("/about", "How the numbers work")}</nav>
+          {product("/", "Fixtures")}{product("/props", "Player props")}{product("/tips", "Live tipster feed")}{product("/glossary", "Stats explained")}{product("/about", "How the numbers work")}{product("/privacy-policy", "Privacy")}{product("/terms-of-use", "Terms")}{product("/contact", "Contact")}</nav>
       </div>
     </footer>
     <SponsorStrip always />

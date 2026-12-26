@@ -1,4 +1,4 @@
-import { ASSISTANT_UA, BOT_UA, fromOurPage } from "./packages/engine/guard.js";
+import { ASSISTANT_UA, BOT_UA, GOOGLE_UA, fromOurPage } from "./packages/engine/guard.js";
 // Edge: block known scrapers on /data and /api (AI assistants too: they only get the share pages), require the gate cookie for /data JSON (except meta.json),
 // and send link-preview crawlers the share HTML (so WhatsApp/Twitter see the card without running the app).
 // Link-preview fetchers (not search indexers): they get the share HTML so they never have to run the app.
@@ -70,6 +70,7 @@ export default async function middleware(req) {
   if (secret && req.headers.get("x-cd-k") === secret) return;
   if (!fromOurPage((h) => req.headers.get(h))) return new Response("no", { status: 403, headers: { "Cache-Control": "private, no-store" } }); // a script with a browser's User-Agent but not a page's request
   if (!secret) return;
+  if (GOOGLE_UA.test(ua)) return; // Google's renderer may not carry the cookie to its next request; anyone faking the name gets no more than a script that asks /api/gate for one
   if (await cookieOk(secret, req.headers.get("cookie"))) return;
   return new Response("no", { status: 403, headers: { "Cache-Control": "private, no-store" } });
 }

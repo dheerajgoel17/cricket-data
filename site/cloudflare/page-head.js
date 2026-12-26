@@ -4,10 +4,11 @@
 //  - the page's own title and description when it is a player, team, competition or ground that the data knows,
 //  - the shell's tags unchanged otherwise (a match page: its id is the match identity, which this file does not judge).
 // The browser still runs the app, which shows the same not-found screen or the page itself; this only fixes what link previews, search engines and the tab see first.
-import { DEFAULT_DESC, ROUTES, UNLISTED, fullTitle, pageMeta } from "../src/lib/seo.js";
+import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, UNLISTED, fullTitle, pageMeta } from "../src/lib/seo.js";
+import { bodyHtml, swapBody } from "../src/lib/seo-body.js";
 
 /** One-segment pages of the app that are not in ROUTES or UNLISTED: each redirects in the app (`src/App.tsx`), so the link is not broken. */
-const REDIRECTS = ["fixtures", "stats", "features", "saved", "ask", "contact", "privacy", "terms", "disclaimer", "responsible"];
+const REDIRECTS = ["fixtures", "stats", "features", "saved", "ask", "privacy", "terms", "disclaimer", "responsible"];
 const ONE = new Set([...Object.keys(ROUTES).filter(Boolean), ...Object.keys(UNLISTED), ...REDIRECTS]);
 const TWO = new Set(["admin/ads", "admin/card", "admin/sources", "auth/callback"]);
 
@@ -78,4 +79,14 @@ export function withHead(html, head) {
     meta("name", "twitter:description", card),
   ];
   return steps.reduce((s, step) => step(s), String(html));
+}
+
+/**
+ * The shell is the home page's file, so its text is the home page's (its live rail, on this host). Any other path gets its own heading and sentence in its place.
+ */
+export function withBody(html, pathname, head) {
+  const seg = String(pathname || "/").split("/").filter(Boolean)[0];
+  if (!seg) return html;
+  const page = ROUTES[seg] || UNLISTED[seg];
+  return swapBody(html, bodyHtml(head?.title || page?.title || `${BRAND}: ${TAGLINE}`, head?.description || page?.description || DEFAULT_DESC));
 }

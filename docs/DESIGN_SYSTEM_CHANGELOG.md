@@ -1808,3 +1808,10 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Components:** `AdSlot` (new `fallback` prop), `sponsor-banner.tsx` (`SponsorFeed`, `SponsorStory`, `SponsorBanner`).
 - **Changed:** each in-content TipRun place may show a Google unit; TipRun stays when none fills. No new placeholder or token.
 - **Callers:** unchanged.
+
+### 2026-12-26 — Contact page, legal links, ad units in view
+
+- **Components:** `LegalNav` (moved from `pages/Legal.tsx` to `components/app/legal-nav.tsx`), `ContactPage`, `AdSlot`.
+- **Changed:** `/contact` is a page again, in the legal layout and outside the menus; `LegalNav` also sits under the home page and on About, and the blog footer links the same pages. A Google unit holds its place as a blank strip while it loads, then shows or hands over to TipRun. No new variant or token.
+- **Callers:** `Shell` (home), `AboutPage`, the legal pages, `BlogLayout`, every `AdSlot` place.
+

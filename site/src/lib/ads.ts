@@ -8,6 +8,14 @@ export const CLIENT = "ca-pub-2168706546154604";
 export const adsAllowed = (pathname: string) => slotForPath(pathname) != null;
 
 let loaded = false;
+let blocked = false;
+const waiting = new Set<() => void>();
+/** Calls `fn` when the script cannot load (a blocker, no network), at once if it already failed, so a unit does not wait for nothing. Returns the unsubscribe. */
+export function whenAdsBlocked(fn: () => void) {
+  if (blocked) fn();
+  else waiting.add(fn);
+  return () => { waiting.delete(fn); };
+}
 /** Called on every route change. Once the script is in, it cannot be taken out, so leaving for a page without ads is a full page load (without the script). */
 export function syncAds(pathname: string) {
   if (typeof document === "undefined") return;
@@ -18,6 +26,7 @@ export function syncAds(pathname: string) {
     s.async = true;
     s.crossOrigin = "anonymous";
     s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`;
+    s.onerror = () => { blocked = true; waiting.forEach((fn) => fn()); waiting.clear(); };
     document.head.appendChild(s);
   } else if (loaded) {
     window.location.assign(pathname + window.location.search);

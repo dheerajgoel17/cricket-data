@@ -30,6 +30,7 @@ export function verify(secret, token) {
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Robots-Tag", "noindex"); // crawlable for Google's renderer (robots.txt), never a search result
   if (req.method !== "GET") return res.status(405).json({ error: "GET only" });
   const ua = String(req.headers["user-agent"] || "");
   if (!ua || BOT_UA.test(ua) || ASSISTANT_UA.test(ua) || !fromOurPage((h) => req.headers[h])) return res.status(403).json({ error: "no" }); // refused: a named bot, an assistant, or a modern browser UA with no Sec-Fetch-Site. Not a lock: a script that sends neither is let through

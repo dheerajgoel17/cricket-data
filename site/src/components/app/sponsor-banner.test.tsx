@@ -7,6 +7,9 @@ import { MemoryRouter, useNavigate } from "react-router-dom";
 import { examplePrice } from "./sponsor-market";
 import { SponsorBanner, SponsorFeed, SponsorRail, SponsorStrip } from "./sponsor-banner";
 
+// a place may toss to a Google unit (`Shared`): these tests are about the sponsor, so none is allowed here
+vi.mock("@/lib/ads", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/ads")>()), adsAllowed: () => false }));
+
 const at = (country: string, region = "") => sponsorAllowed({ country, region });
 const show = (geo: unknown, ok = true) => {
   const f = vi.fn().mockResolvedValue({ ok, json: async () => geo });
