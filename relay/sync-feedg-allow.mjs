@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // One-shot: put FEEDG_API's hostname into RELAY_ALLOW_FEEDG on the Cloudflare Worker and (when linked) the Vercel bom1 project.
+// The Vercel project applies it from its next deploy, which is by hand (docs/OPERATIONS.md).
 // Usage (from relay/, wrangler + vercel logged in, FEEDG_API in the env — never commit the host):
 //   FEEDG_API='https://…' node sync-feedg-allow.mjs
 //   FEEDG_API='https://…' FEEDG_ODDS_HUBS='hub1.example,hub2.example' node sync-feedg-allow.mjs
