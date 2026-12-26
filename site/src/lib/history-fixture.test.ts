@@ -28,3 +28,14 @@ describe("history fixtures", () => {
     expect(historyFixture(store, "nonsense")).toBeNull();
   });
 });
+
+describe("a schedule's own id for a past match", () => {
+  const one = { ...store, n: 1 };
+  it("finds it whatever the women tag, side order, or a next-day date", () => {
+    for (const id of ["2026-12-05-india-a-women-v-england-a-women", "2026-12-05-england-a-women-v-india-a-women", "2026-12-04-india-a-women-v-england-a-women"]) expect(historyFixture(one, id)?.storeMatch).toBe(0);
+  });
+  it("never crosses men and women, or guesses between two games", () => {
+    expect(historyFixture(one, "2026-12-05-india-a-v-england-a")).toBeNull();
+    expect(historyFixture(store, "2026-12-05-england-a-women-v-india-a-women")).toBeNull();
+  });
+});

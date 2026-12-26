@@ -4,6 +4,7 @@
  * and the ground KPI strip (1st/2nd inns, powerplay, chase/defend, boundaries, extras).
  * The site's `fixture-ground.tsx` and the app's `ground-page.tsx` both import this, so a fix lands in one place.
  */
+import { teamKey } from "@cricket/engine/lines.js";
 import { ballsToOvers } from "@cricket/engine/live.js";
 import { currentVenue, oversScore, sameVenue, venueIndices, venueStem } from "@cricket/engine/markets.js";
 import { FORMATS, pctiles, round } from "@cricket/engine/util.js";
@@ -241,10 +242,36 @@ function historyIndex(store: any) {
   return hit;
 }
 
+/** The id that opens history row `m`'s match page. */
+export const historyLink = (store: any, m: number): string => historyIndex(store).byM[m];
+
+const WOMEN_TAG = /\b(women|w)\b/gi;
+const sideKey = (name: string) => teamKey(String(name).replace(/-/g, " ").replace(WOMEN_TAG, " "));
+
+/** The history row a schedule's own id means: the schedule writes "-women" where the history has "-w", may name the sides the other way round, and the history can date a late match a day on. */
+function looseRow(store: any, id: string): number | null {
+  const hit = /^(\d{4}-\d{2}-\d{2})-(.+)-v-(.+)$/.exec(id);
+  if (!hit) return null;
+  const [, day, x, y] = hit;
+  const female = /(^|-)(women|w)(-|$)/.test(x) || /(^|-)(women|w)(-|$)/.test(y);
+  const want = [sideKey(x), sideKey(y)].sort().join("|");
+  const next = new Date(Date.parse(`${day}T00:00:00Z`) + 864e5);
+  if (Number.isNaN(next.getTime())) return null;
+  for (const date of [day, next.toISOString().slice(0, 10)]) {
+    const found: number[] = [];
+    for (let m = 0; m < store.n; m++) {
+      if (String(store.M.d[m]).slice(0, 10) !== date || !!store.M.g[m] !== female) continue;
+      if ([sideKey(store.teamName(store.M.a[m], true)), sideKey(store.teamName(store.M.b[m], true))].sort().join("|") === want) found.push(m);
+    }
+    if (found.length) return found.length === 1 ? found[0] : null; // two candidates: never guess
+  }
+  return null;
+}
+
 /** The past match a fixture link names, for a match the schedule and the archive no longer (or never) held; null when the history has none. */
 export function historyFixture(store: any, id: string) {
   if (!store?.M?.d || !/^\d{4}-\d{2}-\d{2}-/.test(id)) return null;
-  const m = historyIndex(store).byId.get(id);
+  const m = historyIndex(store).byId.get(id) ?? looseRow(store, id);
   return m == null ? null : historyRow(store, m, id);
 }
 
