@@ -81,5 +81,5 @@ export function TeamOverview({ store, teamIdx, fmt, onResults }: { store: any; t
 export function TeamResults({ store, teamIdx, fmt }: { store: any; teamIdx: number; fmt: string }) {
   const games: any[] = useMemo(() => teamForm(store, teamIdx, FORMATS.indexOf(fmt), RESULTS), [store, teamIdx, fmt]);
   if (!games.length) return <EmptyState title={`No ${fmt} results yet`} body="Choose another format." />;
-  return <View style={{ marginHorizontal: -space.gutter }}><FormGames games={games} store={store} inset /></View>;
+  return <View style={{ marginHorizontal: -space.gutter }}><FormGames games={games} store={store} team={teamIdx} inset /></View>;
 }

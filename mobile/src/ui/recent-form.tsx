@@ -1,7 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
 import { shortDate } from "@site/lib/format";
-import { push } from "@/lib/nav";
+import { formFixture, historyLink } from "@site/lib/ground";
+import { openFixture } from "@/lib/nav";
+import { fixturesQuery } from "@/lib/queries";
 import { Press } from "@/ui/press";
 import { TeamBadge } from "@/ui/team-badge";
 import { Text } from "@/ui/text";
@@ -37,19 +40,20 @@ export function FormHeadline({ forms }: { forms: { name: string; idx: number; ga
   );
 }
 
-/** One side's last games, newest first (result, opponent, date, scores). */
-export function FormGames({ games, store, inset }: { games: any[]; store: any; inset?: boolean }) {
+/** One side's last games, newest first (result, opponent, date, scores). A row opens that game's match page, as on the site. */
+export function FormGames({ games, store, team, inset }: { games: any[]; store: any; /** The team whose games these are. */ team: number; inset?: boolean }) {
+  const fixtures = useQuery(fixturesQuery).data;
   return (
     <>
           {[...games].reverse().map((g) => (
-            <View key={g.m} style={[styles.game, inset && { paddingHorizontal: space.gutter }]}>
+            <Press key={g.m} scale={0.98} onPress={() => openFixture({ id: formFixture(fixtures, g, team, store.M?.f?.[g.m])?.id ?? historyLink(store, g.m) })} accessibilityRole="link" style={[styles.game, inset && { paddingHorizontal: space.gutter }]}>
               <View style={[styles.mark, { backgroundColor: CHIP[g.result] }]}><Text style={styles.chipText}>{g.result}</Text></View>
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Press scale={0.98} onPress={() => push(`/team/${g.opp}`)} accessibilityRole="link"><Text style={styles.vs} numberOfLines={1}>vs {store.teamName(g.opp)}</Text></Press>
+                <Text style={styles.vs} numberOfLines={1}>vs {store.teamName(g.opp)}</Text>
                 <Text style={styles.muted} numberOfLines={1}>{shortDate(g.date)}{g.event != null && store.events[g.event] ? ` · ${store.events[g.event]}` : ""}</Text>
               </View>
               <View style={{ alignItems: "flex-end" }}><Text style={styles.own}>{g.own ?? "–"}</Text><Text style={styles.muted}>{g.theirs ?? "–"}</Text></View>
-            </View>
+            </Press>
           ))}
     </>
   );
@@ -66,7 +70,7 @@ export function RecentForm({ forms, store, fmt }: { forms: { name: string; idx: 
             <Text style={styles.teamName} numberOfLines={1}>{name}</Text>
             {games.length ? <FormChips results={games.map((g) => g.result)} /> : <EmptyState compact title={`No ${fmt} results`} />}
           </View>
-          <FormGames games={games} store={store} />
+          <FormGames games={games} store={store} team={idx} />
         </View>
       ))}
     </View>

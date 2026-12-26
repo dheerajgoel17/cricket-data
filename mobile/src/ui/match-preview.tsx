@@ -133,7 +133,7 @@ export function MatchPreview({ fx, teams, fmt, match }: { fx: any; teams: [strin
           <Head title="Team form" />
           {forms.map((f) => (
             <Accordion key={f.idx} flush title={f.name} right={f.results.length ? <FormChips compact results={f.results.slice(-5)} /> : <Text style={styles.meta}>No {fmt} results</Text>}>
-              <FormGames games={f.games} store={store} inset />
+              <FormGames games={f.games} store={store} team={f.idx} inset />
             </Accordion>
           ))}
         </View>

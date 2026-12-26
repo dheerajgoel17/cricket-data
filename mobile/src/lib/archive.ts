@@ -2,6 +2,7 @@
 // A match's page when the live book file has let it go (a finished match): the permanent archive file for its fixture id, as the site's `useFixtureBooks` does
 // (site/src/hooks/useEngine.ts, a React hook). Props are never deleted, so a link to an old match keeps working.
 import { useMemo } from "react";
+import { historyFixture } from "@site/lib/ground";
 import { useQuery } from "@tanstack/react-query";
 import { archiveFixture, preMatchBooks, isFixtureId, keepMsFor, teamKey, withArchive } from "@cricket/engine/lines.js";
 import { ARCHIVE_URL, SAVED_INPLAY_URL } from "@/lib/config";
@@ -31,7 +32,7 @@ export function useSavedInplay(id: string) {
 
 /**
  * The fixture for an id and the book doc to read it with: the schedule's row and the live book file while the match is listed and priced; else the archive file's (`archived` says so),
- * with the archive's lines added to the doc.
+ * with the archive's lines added to the doc. A match neither has (nobody priced it) is read from the stats history, as on the site.
  */
 export function useFixtureBooks(id: string) {
   const stats = useStore(), fixtures = useQuery(fixturesQuery), lines = useLinesLive();
@@ -47,13 +48,16 @@ export function useFixtureBooks(id: string) {
   // a match nobody priced before the start has no archive file; its saved in-play file still names it
   const kept = useQuery({ ...savedQuery(id), enabled: need && !listed && archive.isFetched && !entry });
   const k: any = !listed && !entry ? kept.data : null;
+  const unheld = need && !listed && archive.isFetched && !entry && kept.isFetched && !kept.data;
+  const waiting = unheld && !stats.matchesReady && !stats.isError;
   return useMemo(() => {
+    const past = unheld && stats.matchesReady ? historyFixture(store, id) : null;
     const teamIx = (name: string, g: string) => {
       const ts: any[] = store?.teams || [], gi = g === "female" ? 1 : 0, mine = (t: any) => (t.g ?? 0) === gi;
       const i = ts.findIndex((t) => mine(t) && t.n === name);
       return i >= 0 ? i : ts.findIndex((t) => mine(t) && teamKey(t.n) === teamKey(name));
     };
     const only = k ? { id: k.id, fixture: { start: k.start, fmt: k.fmt, gender: k.gender, a: k.a, b: k.b, venue: "", series: k.league } } : null;
-    return { fx: listed ?? (entry || only ? archiveFixture(entry ?? only, teamIx) : null), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry, isLoading: (fixtures.isLoading && !fixtures.data) || (need && archive.isLoading && !entry) || kept.isLoading };
-  }, [listed, entry, k, lines.data, fixtures.isLoading, need, archive.isLoading, kept.isLoading, store]);
+    return { fx: listed ?? (entry || only ? archiveFixture(entry ?? only, teamIx) : past), doc: entry ? withArchive(lines.data, entry) : lines.data, archived: !!entry, isLoading: (fixtures.isLoading && !fixtures.data) || (need && archive.isLoading && !entry) || kept.isLoading || waiting };
+  }, [listed, entry, k, lines.data, fixtures.isLoading, need, archive.isLoading, kept.isLoading, store, unheld, waiting, stats.matchesReady, id]);
 }
