@@ -8,7 +8,7 @@ import { FONT_SCALE_MAX } from "@/ui/platform";
  * The one text component of the app (import `Text` and `TextInput` from here, not from react-native), so the sizes are tuned in one place:
  * - the system font size setting is honoured (iOS Dynamic Type, Android font scale) up to `FONT_SCALE_MAX` (1.3 iOS, 1.2 Android, from tokens.json `platform`), so dense rows keep fitting
  *   while people who need larger text get it; the design's sizes are further scaled by the screen's width (below);
- * - on a narrower screen than the design's (a 360 dp Android, a 320 dp one, a phone set to a larger display size) sizes shrink in proportion (`FIT`, never below 0.85, never above 1) so the same
+ * - on a screen narrower than 360 dp (a 320 dp one, a phone set to a larger display size) sizes shrink in proportion (`FIT`, never below 0.85, never above 1) so the same
  *   rows fit; it follows the window (a fold, a rotation, a resized browser) for what is drawn after the change; in a browser the width counts only up to the app's column;
  * - on Android the font's extra top and bottom padding is off, which otherwise sits text low in its box and makes it look larger than on iOS, and lines break the simple (greedy) way
  *   iOS does, not by Android's slower balancing "high quality" strategy.
@@ -23,8 +23,8 @@ export function tuned(style: StyleProp<TextStyle>): StyleProp<TextStyle> {
   if (FIT === 1) return Platform.OS === "android" ? [style, NO_PAD] : style;
   const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
   const out = { ...flat } as { -readonly [K in keyof TextStyle]: TextStyle[K] };
-  if (typeof flat.fontSize === "number") out.fontSize = Math.round(flat.fontSize * FIT * 2) / 2;
-  if (typeof flat.lineHeight === "number") out.lineHeight = Math.round(flat.lineHeight * FIT * 2) / 2;
+  if (typeof flat.fontSize === "number") out.fontSize = Math.round(flat.fontSize * FIT);
+  if (typeof flat.lineHeight === "number") out.lineHeight = Math.round(flat.lineHeight * FIT);
   if (Platform.OS === "android") out.includeFontPadding = false;
   return out;
 }
