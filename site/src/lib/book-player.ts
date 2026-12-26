@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export type ResolvedPlayer = { pid: string; name: string; team: string; idx: number };
 
 /** How much a player's own side (and, reversed, the other side) moves a name hit; the resolver already adds its own +3 for a team it is asked about. */
@@ -20,6 +21,8 @@ export function resolveBookPlayer(
   rz: { players: (text: string, opts?: Record<string, unknown>, limit?: number) => { idx: number; score: number }[] },
   store: { P: { id: string[]; nm: string[]; tm?: number[]; g?: number[] }; teams?: { n: string; g?: number }[] },
   teamIdx: (team: string) => number,
+  /** Players who cannot be meant. */
+  skip?: (idx: number) => boolean,
 ): ResolvedPlayer | null {
   const women = sides.some((s) => WOMEN.test(s));
   // the caller finds a team by its name alone, which gives the men's side of that name
@@ -34,7 +37,7 @@ export function resolveBookPlayer(
     if (ti < 0) { if (unfiltered) return; unfiltered = true; }
     // a women's match asks for more hits, so men of the same surname cannot crowd her out of the list
     for (const h of rz.players(name, ti >= 0 ? { team: ti } : {}, women ? 50 : 8)) {
-      if (h.score < 8 || (women && store.P.g && store.P.g[h.idx] !== 1)) continue;
+      if (h.score < 8 || (women && store.P.g && store.P.g[h.idx] !== 1) || skip?.(h.idx)) continue;
       const tm = store.P.tm?.[h.idx];
       const score = h.score + (ti >= 0 && tm === ti ? SIDE : 0) - (other >= 0 && tm === other ? SIDE : 0);
       if (!best || score > best.score) best = { score, idx: h.idx, side };
@@ -42,4 +45,35 @@ export function resolveBookPlayer(
   });
   const hit = best as { idx: number; side: string } | null;
   return hit ? { pid: store.P.id[hit.idx], name: store.P.nm[hit.idx], team: hit.side, idx: hit.idx } : null;
+}
+
+/** The live source's own id for a name on its card, from that match's squads, card and player list; "" when none, or two players share the name. */
+export function sourceIdOf(match: any, name: string): string {
+  const rows = [
+    ...(match?.players || []),
+    ...(match?.squads || []).flatMap((s: any) => s.players || []),
+    ...(match?.card || []).flatMap((i: any) => [...(i.xi || []), ...(i.batters || []), ...(i.bowlers || [])]),
+  ];
+  const ids = new Set(rows.filter((p: any) => p?.id && p.name === name).map((p: any) => String(p.id)));
+  return ids.size === 1 ? [...ids][0] : "";
+}
+
+/**
+ * The player a scorecard names. The source's id decides (the player-identity table); the name is only the fallback, and it can then never land on a player
+ * the table already ties to a different source id ("Thomas Rogers", id 204, is not the Tom Rogers who holds another).
+ */
+export function resolveCardPlayer(
+  name: string,
+  sides: string[],
+  match: any,
+  identity: { pidOf: (sid: string) => string; sourceOf: (pid: string) => string } | null | undefined,
+  rz: Parameters<typeof resolveBookPlayer>[2],
+  store: Parameters<typeof resolveBookPlayer>[3],
+  teamIdx: (team: string) => number,
+): ResolvedPlayer | null {
+  const sid = sourceIdOf(match, name), pid = sid ? identity?.pidOf(sid) : "";
+  const idx = pid ? store.P.id.indexOf(pid) : -1;
+  if (idx >= 0) return { pid: store.P.id[idx], name: store.P.nm[idx], team: sides[0] || "", idx };
+  const taken = sid && identity ? (i: number) => { const own = identity.sourceOf(store.P.id[i]); return !!own && own !== sid; } : undefined;
+  return resolveBookPlayer(name, sides, rz, store, teamIdx, taken);
 }
