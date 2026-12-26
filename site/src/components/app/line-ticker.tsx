@@ -30,12 +30,14 @@ function Entry({ m, href, spare }: { m: TickerMove; href: string; spare: boolean
   const name = m.what === "odds" ? `${m.player} to win` : moveLabel({ ...m, open: m.from, line: m.to }), at = m.what === "price" ? ` over ${m.line}` : "";
   return (
     <li aria-hidden={spare || undefined} className="shrink-0">
-      <Link to={href} tabIndex={spare ? -1 : undefined} aria-label={`${name}${at}, ${m.match}: ${odds ? "price" : "line"} moved ${up ? "up" : "down"} from ${show(m.from)} to ${show(m.to)}`}
-        className="flex h-9 items-center gap-snug whitespace-nowrap px-inset text-footnote outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+      <Link to={href} tabIndex={spare ? -1 : undefined}
+        className="relative flex h-9 items-center gap-snug whitespace-nowrap px-inset text-footnote outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
         {m.what === "odds" ? <span aria-hidden className="size-1.5 rounded-full bg-miss" /> : null}
-        <span className="font-label"><span className={m.what === "odds" ? undefined : "capitalize"}>{name}</span>{at}</span>
-        <span className="font-condensed text-callout tabular-nums text-muted-foreground">{odds ? "@ " : ""}{show(m.from)} → <span className="font-emphasis text-foreground">{show(m.to)}</span></span>
+        <span className="font-label"><span className={m.what === "odds" ? undefined : "capitalize"}>{name}</span>{at}</span>{" "}
+        <span className="font-condensed text-callout tabular-nums text-muted-foreground">{odds ? "@ " : ""}{show(m.from)} → <span className="font-emphasis text-foreground">{show(m.to)}</span></span>{" "}
         <span className={cn("font-condensed text-callout font-emphasis tabular-nums", up ? "text-primary" : "text-miss")}>{up ? "▲" : "▼"} {odds ? Math.abs(m.to - m.from).toFixed(2) : Math.round(Math.abs(m.to - m.from) * 10) / 10}</span>
+        {/* The link is named by what it shows, so voice control can say it; this adds what only the colour and the place tell. */}
+        <span className="sr-only">, {m.match}: {odds ? "price" : "line"} moved {up ? "up" : "down"}</span>
       </Link>
     </li>
   );

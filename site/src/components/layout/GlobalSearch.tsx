@@ -38,7 +38,7 @@ export function useSearchDialog() {
 /** Search opens on activation and remains a normal tab stop. */
 export function SearchField({ onOpen, className = "" }: { onOpen: () => void; className?: string }) {
   return (
-    <button type="button" aria-haspopup="dialog" aria-label="Search" onClick={onOpen}
+    <button type="button" aria-haspopup="dialog" onClick={onOpen}
       className={`h-10 items-center gap-snug rounded-[var(--chip-radius)] bg-muted px-inset text-left text-body text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring ${className}`}>
       <MagnifyingGlassIcon className="size-4 shrink-0" aria-hidden />
       <span className="min-w-0 flex-1 truncate">Search players, teams, matches</span>
