@@ -6,6 +6,57 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9MH.123.68.11.7/-",
+          "33P.0.4.0.0.10.9.2.720.QPF/-/",
+          "B1J.0.1.0.0.11.9.1.720/-/",
+          "18U.0.2.0.0.27.38.2.CYW.CZ2/-/",
+          "4NA.55.37.7.1.102.164.2.1MB.CYW/-/",
+          "CWU.17.8.3.0/-",
+          "QQH/-",
+          "QUX/-",
+          "18O/-",
+          "13O/-",
+          "CWV/-"
+        ],
+        "bowl": [
+          "CYW.38.24.0.1",
+          "720.45.24.1.2",
+          "AZ8.32.24.0.0",
+          "1MB.26.24.0.1",
+          "CZ1.60.24.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "13O": "Musa Khan",
+          "18O": "Mohammad Wasim Jnr",
+          "18U": "Rohail Nazir",
+          "1MB": "Salman Irshad",
+          "33P": "Ali Imran",
+          "4NA": "Hasan Nawaz",
+          "720": "Zaman Khan",
+          "8": "Shadab Jakati",
+          "9MH": "Shamyl Hussain",
+          "AZ8": "Sufyan Moqim",
+          "B1J": "Raja Hamza Waheed",
+          "CWU": "Azan Tariq",
+          "CWV": "Umair Afridi",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "QPF": "Saad Mumtaz",
+          "QQH": "Asfand Yar",
+          "QUX": "Mohammad Sufiyan"
+        },
+        "partnerships": [
+          "9MH.8.6.33P.0.4.9.10",
+          "9MH.0.0.B1J.0.1.0.1",
+          "9MH.28.14.18U.0.2.29.16",
+          "9MH.66.38.4NA.55.37.126.75",
+          "9MH.21.10.CWU.17.8.38.18"
+        ]
+      },
       "fow": [
         10,
         11,
@@ -24,6 +75,64 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AO4.2.5.0.0.13.28.2.4NA.QQH/-/",
+          "G1Q.34.17.5.2.32.50.1.13O/-/",
+          "QQT.1.7.0.0.27.44.2.4NA.B1J/-/",
+          "CYR.1.9.0.0.44.62.2.13O.9MH/-/",
+          "QPF.0.3.0.0.35.50.5.13O/-/",
+          "CZ2.103.47.12.6/-",
+          "CZ1.0.2.0.0.46.62.5.13O/-/",
+          "CYW.22.22.0.2.91.123.2.CWV.18U/-/",
+          "720.7.4.0.1.100.143.8.QQH.18U/-/",
+          "AZ8.3.5.0.0/-",
+          "1MB/-"
+        ],
+        "bowl": [
+          "18O.51.24.0.0",
+          "CWV.48.24.0.1",
+          "4NA.2.12.1.2",
+          "13O.38.24.0.4",
+          "QUX.14.18.0.0",
+          "QQH.26.18.0.1"
+        ],
+        "extras": "4.11.5.1.0",
+        "names": {
+          "13O": "Musa Khan",
+          "18O": "Mohammad Wasim Jnr",
+          "18U": "Rohail Nazir",
+          "1MB": "Salman Irshad",
+          "4NA": "Hasan Nawaz",
+          "720": "Zaman Khan",
+          "8": "Shadab Jakati",
+          "9MH": "Shamyl Hussain",
+          "AO4": "Hasan Raza",
+          "AZ8": "Sufyan Moqim",
+          "B1J": "Raja Hamza Waheed",
+          "CWV": "Umair Afridi",
+          "CYR": "Usman Maroof",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "G1Q": "Hasnain Nadeem",
+          "QPF": "Saad Mumtaz",
+          "QQH": "Asfand Yar",
+          "QQT": "Muhammad Hassaan Ali",
+          "QUX": "Mohammad Sufiyan"
+        },
+        "partnerships": [
+          "AO4.2.5.G1Q.22.8.28.13",
+          "G1Q.6.7.QQT.1.7.16.14",
+          "G1Q.6.2.CYR.0.3.6.5",
+          "CYR.0.0.QPF.0.3.0.3",
+          "CYR.1.6.CZ2.9.3.12.9",
+          "CZ2.0.0.CZ1.0.2.0.2",
+          "CZ2.37.23.CYW.22.22.61.45",
+          "CZ2.12.5.720.7.4.20.9",
+          "CZ2.45.16.AZ8.3.5.51.21"
+        ]
+      },
       "fow": [
         13,
         27,

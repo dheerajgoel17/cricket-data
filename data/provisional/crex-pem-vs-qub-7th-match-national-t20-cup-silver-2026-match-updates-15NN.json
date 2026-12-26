@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "773.58.37.7.3.59.114.1.17Q/-/",
+          "70A.62.33.5.5.87.171.5.71X/-/",
+          "9OO.8.7.1.0.69.123.4.FQT/-/",
+          "QMF.64.23.5.6.112.230.2.FQT.71X/-/",
+          "BH8.11.4.1.1.92.186.2.FWS.QP5/-/",
+          "1EC.17.12.1.1.115.232.1.CY3/-/",
+          "938.1.3.0.0.118.233.2.CY3.QYI/-/",
+          "6HY.1.1.0.0/-",
+          "1EB.6.2.1.0/-",
+          "MB1/-",
+          "9A4/-"
+        ],
+        "bowl": [
+          "771.48.24.0.0",
+          "FQT.40.18.0.1",
+          "FWS.49.24.0.1",
+          "QY4.22.18.0.0",
+          "17Q.20.12.0.1",
+          "71X.18.12.0.1",
+          "QP5.32.6.0.0",
+          "CY3.7.6.0.2"
+        ],
+        "extras": "0.3.6.2.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "773": "Muhammad Amir Barki",
+          "938": "Sajjad Ibrahim",
+          "9A4": "Ihsanullah",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "CY3": "Salahuddin",
+          "FQT": "Naqeebullah",
+          "FWS": "Khalil Ahmed",
+          "MB1": "Mohammad Sayyam",
+          "QMF": "Haris Khan",
+          "QP5": "Abdul Ghafar",
+          "QY4": "Syed Zainullah",
+          "QYI": "Mohammad Umar"
+        },
+        "partnerships": [
+          "773.58.38.70A.49.23.114.61",
+          "70A.1.3.9OO.8.7.9.10",
+          "70A.12.8.QMF.35.10.48.18",
+          "QMF.4.1.BH8.11.4.15.5",
+          "QMF.25.11.1EC.16.10.44.21",
+          "1EC.1.2.938.1.1.2.3",
+          "938.0.2.6HY.1.1.1.3",
+          "6HY.0.0.1EB.6.2.6.2"
+        ]
+      },
       "fow": [
         59,
         123,
@@ -21,6 +80,58 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CY3.42.27.3.3.49.71.1.QMF/-/",
+          "17Q.0.1.0.0.5.2.2.1EB.938/-/",
+          "32I.10.10.0.1.21.23.2.9A4.QMF/-/",
+          "7MW.44.31.4.1.88.127.2.1EB.QMF/-/",
+          "QP5.7.11.0.0.70.95.2.6HY.70A/-/",
+          "QYI.26.20.2.1/-",
+          "71X.43.21.3.4/-",
+          "FWS/-",
+          "QY4/-",
+          "771/-",
+          "FQT/-"
+        ],
+        "bowl": [
+          "1EB.32.24.0.2",
+          "MB1.36.24.0.0",
+          "9A4.46.24.0.1",
+          "QMF.36.24.0.1",
+          "6HY.31.24.0.1"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "1EB": "Mohammad Ilyas",
+          "2": "Ganapathi Vignesh",
+          "32I": "Bismillah Khan",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "7MW": "Haseebullah Khan",
+          "938": "Sajjad Ibrahim",
+          "9A4": "Ihsanullah",
+          "CY3": "Salahuddin",
+          "FQT": "Naqeebullah",
+          "FWS": "Khalil Ahmed",
+          "MB1": "Mohammad Sayyam",
+          "QMF": "Haris Khan",
+          "QP5": "Abdul Ghafar",
+          "QY4": "Syed Zainullah",
+          "QYI": "Mohammad Umar"
+        },
+        "partnerships": [
+          "CY3.1.4.17Q.0.1.2.5",
+          "CY3.5.6.32I.10.10.21.16",
+          "CY3.36.17.7MW.12.11.48.28",
+          "7MW.16.10.QP5.7.11.24.21",
+          "7MW.16.10.QYI.16.8.32.18",
+          "QYI.10.12.71X.43.21.55.33"
+        ]
+      },
       "fow": [
         5,
         21,

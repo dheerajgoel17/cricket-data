@@ -6,6 +6,68 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "5IK.61.77.4.2.160.139.2.7JM.KBV/-/",
+          "5IA.57.62.6.2.118.98.2.31.5PJ/-/",
+          "GUF.15.20.1.0.158.138.2.7JM.BK/-/",
+          "64T.7.21.0.0.206.172.2.8C5.G2B/-/",
+          "4P7.13.12.1.0.178.154.8.31.M8D/-/",
+          "7PH.37.45.2.0.278.234.1.8C5/-/",
+          "60B.41.45.4.1.290.247.1.8C5/-/",
+          "CZZ.2.6.0.0.286.239.2.QVA.FGH/-/",
+          "K80.5.6.0.0.296.251.1.QVA/-/",
+          "A1H.2.3.0.0/-",
+          "QXH.3.3.0.0/-"
+        ],
+        "bowl": [
+          "8C5.56.60.0.3",
+          "QVA.49.60.1.2",
+          "GT4.14.12.0.0",
+          "31.45.60.0.2",
+          "7JM.47.60.0.2",
+          "BK.31.36.0.0",
+          "KBV.8.12.0.0"
+        ],
+        "extras": "0.5.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31": "Yuzvendra Chahal",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5PJ": "Himanshu Rana",
+          "60B": "Auqib Nabi",
+          "64T": "Vivrant Sharma",
+          "7JM": "Nishant Sindhu",
+          "7PH": "Kanhaiya Wadhawan",
+          "8C5": "Anshul Kamboj",
+          "A1H": "Sunil Kumar",
+          "BK": "Rahul Tewatia",
+          "CZZ": "Vanshaj Sharma",
+          "FGH": "Lakshya Suman Dalal",
+          "G2B": "Parth Vats",
+          "GT4": "Anuj Thakral",
+          "GUF": "Yawer Hassan Khan",
+          "K80": "Brijesh Sharma",
+          "KBV": "Kanishk Chouhan",
+          "M8D": "Yashvardhan Dalal",
+          "QVA": "Ganesh Suthar",
+          "QXH": "Vishal Kumar"
+        },
+        "partnerships": [
+          "5IK.39.56.5IA.57.62.98.118",
+          "5IK.22.20.GUF.15.20.40.40",
+          "5IK.0.1.64T.1.1.1.2",
+          "64T.2.6.4P7.13.12.15.18",
+          "64T.4.14.7PH.14.14.18.28",
+          "7PH.23.31.60B.33.41.62.72",
+          "60B.2.2.CZZ.2.6.5.8",
+          "60B.6.2.K80.2.2.8.4",
+          "K80.3.4.A1H.1.2.4.6",
+          "A1H.1.1.QXH.3.3.4.4"
+        ]
+      },
       "fow": [
         118,
         158,
@@ -34,6 +96,56 @@
     },
     {
       "balls": 253,
+      "card": {
+        "bat": [
+          "FGH.9.10.1.0.14.10.1.60B/-/",
+          "5PJ.39.59.5.0.119.101.4.K80/-/",
+          "M8D.38.42.3.1.105.81.2.CZZ.5IA/-/",
+          "7JM.61.67.8.0.230.216.2.A1H.60B/7.00-73.68/",
+          "G2B.84.66.7.5/-",
+          "KBV.19.10.3.0/-",
+          "BK/-",
+          "GT4/-",
+          "8C5/-",
+          "QVA/-",
+          "31/-"
+        ],
+        "bowl": [
+          "60B.50.48.1.1",
+          "A1H.50.54.0.1",
+          "K80.65.48.0.0",
+          "CZZ.42.54.1.1",
+          "QXH.47.49.0.0"
+        ],
+        "extras": "2.1.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31": "Yuzvendra Chahal",
+          "5IA": "Shubham Khajuria",
+          "5PJ": "Himanshu Rana",
+          "60B": "Auqib Nabi",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A1H": "Sunil Kumar",
+          "BK": "Rahul Tewatia",
+          "CZZ": "Vanshaj Sharma",
+          "FGH": "Lakshya Suman Dalal",
+          "G2B": "Parth Vats",
+          "GT4": "Anuj Thakral",
+          "K80": "Brijesh Sharma",
+          "KBV": "Kanishk Chouhan",
+          "M8D": "Yashvardhan Dalal",
+          "QVA": "Ganesh Suthar",
+          "QXH": "Vishal Kumar"
+        },
+        "partnerships": [
+          "FGH.9.10.5PJ.1.4.10.14",
+          "5PJ.24.43.M8D.38.42.71.85",
+          "5PJ.6.6.7JM.14.8.20.14",
+          "7JM.47.59.G2B.62.53.115.112",
+          "G2B.22.13.KBV.19.10.41.23"
+        ]
+      },
       "fow": [
         14,
         105,

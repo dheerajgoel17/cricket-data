@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "606.101.113.10.1.223.227.2.ARM.A44/-/",
+          "8XQ.36.30.8.0.71.74.2.A44.QOK/-/",
+          "7XM.114.97.10.4.267.306.2.QOL.5RZ/-/",
+          "E76.28.21.2.2.254.267.2.QOK.5RZ/-/",
+          "5N8.55.23.4.4/-",
+          "AU.4.4.0.0.278.324.4.QOK/-/",
+          "5O1.32.13.2.3/-",
+          "DX/-",
+          "C4E/-",
+          "7RQ/-",
+          "5O2/-"
+        ],
+        "bowl": [
+          "A44.89.60.1.1",
+          "5RZ.60.48.0.0",
+          "QOL.61.60.0.1",
+          "QYG.64.60.0.0",
+          "ARM.82.54.0.1",
+          "QOK.19.18.0.1"
+        ],
+        "extras": "0.0.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "5RZ": "Amod Yadav",
+          "606": "CR Gnaneshwar",
+          "7RQ": "Tripurana Vijay",
+          "7XM": "Shaik Rasheed",
+          "8XQ": "M Hemanth Reddy",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "AU": "Ricky Bhui",
+          "C4E": "Satyanarayana Raju",
+          "DX": "Saurabh Kumar",
+          "E76": "SDNV Prasad",
+          "QOK": "Altamish Ashraf",
+          "QOL": "Mayank Kumar",
+          "QYG": "Prashant Srivastava"
+        },
+        "partnerships": [
+          "606.36.41.8XQ.36.30.74.71",
+          "606.65.72.7XM.88.80.153.152",
+          "7XM.11.11.E76.28.21.40.32",
+          "7XM.15.6.5N8.24.7.39.13",
+          "5N8.13.7.AU.4.4.18.11",
+          "5N8.18.9.5O1.32.13.51.22"
+        ]
+      },
       "fow": [
         71,
         223,
@@ -26,6 +78,65 @@
     },
     {
       "balls": 273,
+      "card": {
+        "bat": [
+          "DBT.2.2.0.0.2.2.2.5O2.AU/-/",
+          "QXA.5.9.1.0.19.20.2.C4E.E76/-/",
+          "A16.102.88.11.1.203.211.1.DX/-/",
+          "5QJ.18.27.2.0.69.57.2.5O1.AU/-/",
+          "7E3.106.94.4.8.273.286.2.7RQ.5N8/-/",
+          "QOK.25.20.4.0.226.240.2.DX.8XQ/-/",
+          "QYG.18.16.2.0.235.245.2.7RQ.7RQ.AU/-/",
+          "QOL.5.9.0.0.241.255.3.5O2/-/",
+          "ARM.1.4.0.0.246.257.2.5O2.8XQ/-/",
+          "5RZ.0.3.0.0.252.258.1.DX/-/",
+          "A44.0.1.0.0/-"
+        ],
+        "bowl": [
+          "5O2.65.60.0.3",
+          "C4E.49.48.1.1",
+          "DX.46.60.0.3",
+          "5O1.63.54.0.1",
+          "7RQ.36.33.0.2",
+          "8XQ.26.18.0.0"
+        ],
+        "extras": "1.0.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "5QJ": "Mangal Mahrour",
+          "5RZ": "Amod Yadav",
+          "7E3": "Bipin Saurabh",
+          "7RQ": "Tripurana Vijay",
+          "8XQ": "M Hemanth Reddy",
+          "A16": "Piyush Singh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "AU": "Ricky Bhui",
+          "C4E": "Satyanarayana Raju",
+          "DBT": "Vaibhav Sooryavanshi",
+          "DX": "Saurabh Kumar",
+          "E76": "SDNV Prasad",
+          "QOK": "Altamish Ashraf",
+          "QOL": "Mayank Kumar",
+          "QXA": "Ashish Kumar",
+          "QYG": "Prashant Srivastava"
+        },
+        "partnerships": [
+          "DBT.2.2.QXA.0.0.2.2",
+          "QXA.5.9.A16.13.8.18.17",
+          "A16.18.23.5QJ.18.27.37.50",
+          "A16.71.57.7E3.82.77.154.134",
+          "QOK.25.20.QYG.14.10.29.30",
+          "QYG.4.6.QOL.3.6.5.12",
+          "7E3.17.6.QOL.2.3.10.9",
+          "7E3.1.1.ARM.1.4.2.5",
+          "7E3.1.3.5RZ.0.3.1.6",
+          "7E3.5.7.A44.0.1.28.8"
+        ]
+      },
       "fow": [
         2,
         19,

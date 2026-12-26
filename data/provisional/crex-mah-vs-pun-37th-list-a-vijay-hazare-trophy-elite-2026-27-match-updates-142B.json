@@ -6,6 +6,62 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "DF.4.7.0.0.19.26.2.BZJ.5JR/-/",
+          "BRL.81.64.14.0.127.131.5.E3N/-/",
+          "BRR.40.52.4.1.116.122.2.E3N.5JR/-/",
+          "2WJ.77.75.6.1.293.297.1.BZJ/-/",
+          "BQW.59.74.6.0.258.251.3.5KC/-/",
+          "DYK.0.3.0.0.262.253.3.EA/-/",
+          "7JR.20.14.2.1.285.281.1.BXT/-/",
+          "5RV.17.7.2.1/-",
+          "DTZ.4.3.1.0.299.310.2.BXT.EA/-/",
+          "5RX.4.1.1.0/-",
+          "5RO/-"
+        ],
+        "bowl": [
+          "BXT.86.60.0.2",
+          "BZJ.51.42.0.2",
+          "EA.53.60.0.1",
+          "5KC.55.48.0.1",
+          "ER.48.60.0.0",
+          "E3N.18.30.1.2"
+        ],
+        "extras": "1.2.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WJ": "Ankit Bawne",
+          "5JR": "Anmol Malhotra",
+          "5KC": "Sanvir Singh",
+          "5RO": "Pradeep Dadhe",
+          "5RV": "Shamshuzama Kazi",
+          "5RX": "Mukesh Choudhary",
+          "7JR": "Vicky Ostwal",
+          "BQW": "Arshin Kulkarni",
+          "BRL": "Sahil Parakh",
+          "BRR": "Rushikesh Sonavne",
+          "BXT": "Sukhdeep Bajwa",
+          "BZJ": "Gursimran Singh",
+          "DF": "Prithvi Shaw",
+          "DTZ": "Tanay Sanghavi",
+          "DYK": "Niraj Joshi",
+          "E3N": "Arjun Rajput",
+          "EA": "Mayank Markande",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": [
+          "DF.4.7.BRL.18.12.26.19",
+          "BRL.56.45.BRR.40.52.96.97",
+          "BRL.7.7.2WJ.2.4.9.11",
+          "2WJ.58.57.BQW.59.74.120.131",
+          "2WJ.1.1.DYK.0.3.2.4",
+          "2WJ.8.9.7JR.20.14.28.23",
+          "2WJ.8.4.5RV.8.4.16.8",
+          "5RV.9.3.DTZ.4.3.13.6",
+          "5RV.0.0.5RX.4.1.4.1"
+        ]
+      },
       "fow": [
         19,
         116,
@@ -32,6 +88,62 @@
     },
     {
       "balls": 289,
+      "card": {
+        "bat": [
+          "BZ0.3.10.0.0.10.4.2.5RO.BRR/-/",
+          "E3N.9.18.2.0.42.35.2.5RX.DYK/-/",
+          "CI.38.32.4.2.87.88.4.BRL/-/",
+          "7J5.162.134.20.2.286.309.2.5RV.DTZ/-/",
+          "5JX.53.51.4.1.203.200.1.7JR/-/",
+          "5KC.45.42.4.0/-",
+          "5JR.2.2.0.0/-",
+          "BXT/-",
+          "ER/-",
+          "EA/-",
+          "BZJ/-"
+        ],
+        "bowl": [
+          "5RX.30.36.0.1",
+          "5RO.48.48.0.1",
+          "DTZ.79.54.0.0",
+          "7JR.48.60.0.1",
+          "5RV.47.42.0.1",
+          "DYK.58.48.0.0",
+          "DF.4.1.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5JR": "Anmol Malhotra",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5RO": "Pradeep Dadhe",
+          "5RV": "Shamshuzama Kazi",
+          "5RX": "Mukesh Choudhary",
+          "7J5": "Uday Saharan",
+          "7JR": "Vicky Ostwal",
+          "BRL": "Sahil Parakh",
+          "BRR": "Rushikesh Sonavne",
+          "BXT": "Sukhdeep Bajwa",
+          "BZ0": "Vishwanath Pratap Singh",
+          "BZJ": "Gursimran Singh",
+          "CI": "Anmolpreet Singh",
+          "DF": "Prithvi Shaw",
+          "DTZ": "Tanay Sanghavi",
+          "DYK": "Niraj Joshi",
+          "E3N": "Arjun Rajput",
+          "EA": "Mayank Markande",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": [
+          "BZ0.3.10.E3N.0.0.4.10",
+          "E3N.9.18.CI.20.14.31.32",
+          "CI.18.18.7J5.35.27.53.45",
+          "7J5.59.65.5JX.53.51.112.116",
+          "7J5.68.42.5KC.41.41.109.83",
+          "5KC.4.1.5JR.2.2.6.3"
+        ]
+      },
       "fow": [
         10,
         42,

@@ -6,6 +6,61 @@
   "innings": [
     {
       "balls": 344,
+      "card": {
+        "bat": [
+          "8SU.21.48.3.0.85.48.1.BEK/-/",
+          "6EB.33.67.7.0.136.71.2.BEK.BWY/-/",
+          "8O4.29.62.4.0.203.107.2.FA8.BWY/-/",
+          "143.12.18.3.0.168.84.1.AOP/-/",
+          "6E7.8.11.1.0.212.108.1.FA8/-/",
+          "6F7.19.52.2.0.287.145.2.AUB.AOP/-/",
+          "A7B.1.2.0.0.217.109.5.BEK/-/",
+          "8O3.34.51.6.0.329.163.1.AOP/-/",
+          "6CX.8.27.1.0.344.171.3.BEK/-/",
+          "DRC.1.5.0.0.341.169.1.AOP/-/",
+          "6DE.0.1.0.0/-"
+        ],
+        "bowl": [
+          "AUB.15.42.2.1",
+          "M8P.33.36.1.0",
+          "AOP.45.102.6.3",
+          "FA8.40.78.4.2",
+          "BEK.33.86.5.4"
+        ],
+        "extras": "4.1.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "6CX": "Hannah L Baker",
+          "6DE": "Grace Ballinger",
+          "6E7": "Bess Heath",
+          "6EB": "Grace Scrivens",
+          "6F7": "Eleanor Threlkeld",
+          "8O3": "Alexa Stonehouse",
+          "8O4": "Kira Meghan Chathli",
+          "8SU": "Jodi Grewcock",
+          "A7B": "Charis Pavely",
+          "AOP": "Shreyanka Patil",
+          "AUB": "Shabnam Shakil",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "DRC": "Tilly Corteen-Coleman",
+          "FA8": "Amisha Bahukhandi",
+          "M8P": "Happy Kumari"
+        },
+        "partnerships": [
+          "8SU.21.48.6EB.22.37.48.85",
+          "6EB.11.30.8O4.12.21.23.51",
+          "8O4.1.14.143.12.18.13.32",
+          "8O4.12.27.6E7.7.8.19.35",
+          "6E7.1.3.6F7.0.6.1.9",
+          "6F7.0.3.A7B.1.2.1.5",
+          "6F7.19.43.8O3.17.27.36.70",
+          "8O3.17.24.6CX.1.18.22.42",
+          "6CX.5.7.DRC.1.5.6.12",
+          "6CX.2.2.6DE.0.1.2.3"
+        ]
+      },
       "fow": [
         85,
         107,
@@ -24,6 +79,65 @@
     },
     {
       "balls": 361,
+      "card": {
+        "bat": [
+          "EOL.8.23.1.0.38.20.2.6DE.6F7/-/",
+          "D6V.8.7.2.0.17.9.2.6DE.6E7/-/",
+          "BWY.16.24.4.0.65.43.2.143.8SU/-/",
+          "FNP.125.170.14.4.361.240.1.6DE/-/",
+          "Q58.8.15.1.0.87.55.2.143.6F7/-/",
+          "XE.4.19.1.0.126.73.2.143.6E7/-/",
+          "BEK.0.3.0.0.143.84.5.DRC/-/",
+          "AOP.42.51.6.1.258.175.2.6DE.8SU/-/",
+          "AUB.0.2.0.0.269.177.1.6DE/-/",
+          "M8P.12.43.3.0.356.236.1.8O3/-/",
+          "FA8.4.4.1.0/-"
+        ],
+        "bowl": [
+          "6DE.22.67.3.5",
+          "8O3.37.48.0.1",
+          "143.72.84.1.3",
+          "DRC.61.120.3.1",
+          "6CX.31.36.0.0",
+          "A7B.4.6.0.0"
+        ],
+        "extras": "8.5.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "6CX": "Hannah L Baker",
+          "6DE": "Grace Ballinger",
+          "6E7": "Bess Heath",
+          "6F7": "Eleanor Threlkeld",
+          "8O3": "Alexa Stonehouse",
+          "8SU": "Jodi Grewcock",
+          "A7B": "Charis Pavely",
+          "AOP": "Shreyanka Patil",
+          "AUB": "Shabnam Shakil",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6V": "Satheesh Shubha",
+          "DRC": "Tilly Corteen-Coleman",
+          "EOL": "Tanisha Singh",
+          "FA8": "Amisha Bahukhandi",
+          "FNP": "Tejal Hasabnis",
+          "M8P": "Happy Kumari",
+          "Q58": "Henrietta Pereira",
+          "XE": "Priya Punia"
+        },
+        "partnerships": [
+          "EOL.1.10.D6V.8.7.9.17",
+          "EOL.7.13.BWY.0.8.11.21",
+          "BWY.16.16.FNP.7.11.23.27",
+          "FNP.4.7.Q58.8.15.12.22",
+          "FNP.14.20.XE.4.19.18.39",
+          "FNP.11.15.BEK.0.2.11.17",
+          "FNP.45.64.AOP.46.51.91.115",
+          "FNP.2.9.AUB.0.2.2.11",
+          "FNP.42.44.M8P.12.43.59.87",
+          "FNP.0.1.FA8.4.4.4.5"
+        ]
+      },
       "fow": [
         17,
         38,
@@ -54,6 +168,63 @@
     },
     {
       "balls": 178,
+      "card": {
+        "bat": [
+          "8SU.12.35.1.0.69.44.2.M8P.Q58/-/",
+          "6EB.27.29.4.0.61.39.1.AOP/-/",
+          "8O4.9.12.2.0.86.58.2.AOP.BWY/-/",
+          "143.1.6.0.0.77.49.5.AOP/-/",
+          "6E7.9.8.2.0.94.60.2.FA8.BWY/-/",
+          "6F7.17.30.3.0.147.86.5.AOP/-/",
+          "A7B.4.12.1.0.108.64.2.FA8.M8S/-/",
+          "8O3.5.8.1.0.122.71.2.AOP.BEK/-/",
+          "6CX.8.21.1.0/-",
+          "DRC.8.11.1.0.171.102.1.AOP/-/",
+          "6DE.5.7.1.0.178.107.2.BEK.BWY/-/"
+        ],
+        "bowl": [
+          "BEK.16.40.1.1",
+          "AOP.30.66.4.6",
+          "AUB.17.18.0.0",
+          "FA8.23.36.0.2",
+          "M8P.20.18.0.1"
+        ],
+        "extras": "1.0.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "6CX": "Hannah L Baker",
+          "6DE": "Grace Ballinger",
+          "6E7": "Bess Heath",
+          "6EB": "Grace Scrivens",
+          "6F7": "Eleanor Threlkeld",
+          "8O3": "Alexa Stonehouse",
+          "8O4": "Kira Meghan Chathli",
+          "8SU": "Jodi Grewcock",
+          "A7B": "Charis Pavely",
+          "AOP": "Shreyanka Patil",
+          "AUB": "Shabnam Shakil",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "DRC": "Tilly Corteen-Coleman",
+          "FA8": "Amisha Bahukhandi",
+          "M8P": "Happy Kumari",
+          "M8S": "Shipra Giri",
+          "Q58": "Henrietta Pereira"
+        },
+        "partnerships": [
+          "8SU.12.32.6EB.27.29.39.61",
+          "8SU.0.3.8O4.4.6.5.9",
+          "8O4.4.2.143.1.6.5.8",
+          "8O4.1.4.6E7.8.5.9.9",
+          "6E7.1.3.6F7.1.5.2.8",
+          "6F7.0.6.A7B.4.8.4.14",
+          "6F7.2.6.8O3.5.8.7.14",
+          "6F7.14.17.6CX.0.8.15.25",
+          "6CX.8.13.DRC.8.11.16.24",
+          "6CX.0.0.6DE.5.7.5.7"
+        ]
+      },
       "fow": [
         61,
         64,
@@ -72,6 +243,52 @@
     },
     {
       "balls": 51,
+      "card": {
+        "bat": [
+          "EOL.9.12.2.0.22.11.2.DRC.6E7/-/",
+          "D6V.9.21.1.0/-",
+          "BWY.17.17.4.0.50.36.1.143/-/",
+          "FNP.4.1.1.0/-",
+          "XE/-",
+          "Q58/-",
+          "BEK/-",
+          "AOP/-",
+          "M8P/-",
+          "AUB/-",
+          "FA8/-"
+        ],
+        "bowl": [
+          "6DE.8.18.0.0",
+          "DRC.21.24.1.1",
+          "8O3.5.6.0.0",
+          "143.5.3.0.1"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "6DE": "Grace Ballinger",
+          "6E7": "Bess Heath",
+          "8O3": "Alexa Stonehouse",
+          "AOP": "Shreyanka Patil",
+          "AUB": "Shabnam Shakil",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6V": "Satheesh Shubha",
+          "DRC": "Tilly Corteen-Coleman",
+          "EOL": "Tanisha Singh",
+          "FA8": "Amisha Bahukhandi",
+          "FNP": "Tejal Hasabnis",
+          "M8P": "Happy Kumari",
+          "Q58": "Henrietta Pereira",
+          "XE": "Priya Punia"
+        },
+        "partnerships": [
+          "EOL.9.12.D6V.2.10.11.22",
+          "D6V.7.11.BWY.13.17.21.28",
+          "D6V.0.0.FNP.4.1.8.1"
+        ]
+      },
       "fow": [
         22,
         36
