@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-26T10:17:22Z",
+ "generated_at_utc": "2026-12-26T10:28:30Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 46.4,
+   "hours_after_end": 46.6,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -103,7 +103,6 @@
   "ajj-vs-lab-25th-t20-national-t20-cup-silver-2026-match-updates-15O5": "2026-12-24T10:01:49Z",
   "ajj-vs-lae-21st-t20-national-t20-cup-silver-2026-match-updates-15O1": "2026-12-23T09:47:36Z",
   "ajj-vs-pep-13th-t20-national-t20-cup-silver-2026-match-updates-15NT": "2026-12-21T09:24:17Z",
-  "ajj-vs-sib-1st-t20-national-t20-cup-silver-2026-match-updates-15NH": "2026-12-18T10:22:09Z",
   "andr-vs-bihr-45th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142N": "2026-12-19T09:17:56Z",
   "andr-vs-tn-60th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1432": "2026-12-21T09:24:17Z",
   "andr-vs-vid-75th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143H": "2026-12-24T13:46:37Z",
@@ -113,7 +112,6 @@
   "asm-vs-kar-34th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142F": "2026-12-19T08:51:57Z",
   "asm-vs-tri-52nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142X": "2026-12-21T09:24:17Z",
   "asm-vs-up-67th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143C": "2026-12-24T13:31:11Z",
-  "aus-w-vs-sl-w-2nd-odi-australia-women-tour-of-sri-lanka-2026-match-updates-157W": "2026-12-18T10:22:09Z",
   "aus-w-vs-sl-w-3rd-odi-australia-women-tour-of-sri-lanka-2026-match-updates-157X": "2026-12-20T10:16:44Z",
   "ban-w-vs-nz-w-2nd-odi-bangladesh-women-tour-of-new-zealand-2026-match-updates-12K9": "2026-12-21T03:50:00Z",
   "ban-w-vs-nz-w-3rd-odi-bangladesh-women-tour-of-new-zealand-2026-match-updates-12KA": "2026-12-23T08:20:43Z",
@@ -138,6 +136,7 @@
   "chg-vs-del-69th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1437": "2026-12-24T13:46:37Z",
   "chg-vs-hp-38th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142C": "2026-12-19T09:17:56Z",
   "chg-vs-pun-56th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142Y": "2026-12-21T09:24:17Z",
+  "cib-vs-ser-5th-t20-d3-t20-trophy-2026-27-match-updates-15MU": "2026-12-26T10:22:51Z",
   "dc-vs-gg-qualifier-2-international-league-t20-2026-match-updates-14SN": "2026-12-18T18:15:30Z",
   "del-vs-raj-39th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142D": "2026-12-19T09:17:56Z",
   "dmi-vs-fac-8th-t20-national-t20-cup-silver-2026-match-updates-15NO": "2026-12-19T12:19:50Z",
