@@ -355,7 +355,7 @@ A page's text before the app starts comes from `lib/seo-body.js`: the build writ
 
 **Admin:** `/admin/ads` (`AdminAdsPage`, `noindex`) — sign-in + `ad_admins` membership. Upload creatives to Storage bucket `ad-creatives`, CRUD `ad_placements`, add/remove admins by email (Auth passwords stay in Supabase Auth; `api/ads-admin.js` + service role). Bootstrap the first admin in SQL (OPERATIONS). New placements need a non-empty catalogue.
 
-**AdSense:** script via `src/lib/ads.ts` on catalogue paths only; leaving an ad path for a non-ad path is a full load. Unit id "stats footer" (`DEFAULT_SLOT` / `ADSENSE_SLOT`). `public/ads.txt` lists the publisher. EEA/UK consent is in the AdSense console. 
+**AdSense:** script via `src/lib/ads.ts` on catalogue paths only; leaving an ad path for a non-ad path is a full load. Unit id "stats footer" (`DEFAULT_SLOT` / `ADSENSE_SLOT`). `public/ads.txt` lists the publisher. The EEA/UK consent message for ads is set in the AdSense console: switch it on once the site is approved, then say so on the privacy page. Analytics needs none: it sets no cookie there (`NO_COOKIE_REGIONS` in `src/lib/ga.ts`). 
 
 **Layout (when remounted):** edge-to-edge, square corners, full-bleed creative. Phone dock above `IosTabBar` can remount the path’s catalogue slot. A slot with nothing to show reserves no layout (a unit still being asked for does). Home in-feed rejected.
 

@@ -27,6 +27,24 @@ describe("GA", () => {
     expect(s.async).toBe(true);
   });
 
+  it("asks for no analytics cookie in the EEA, the UK and Switzerland, and allows it elsewhere", () => {
+    window.dataLayer = [];
+    initGa("G-TEST");
+    const calls = (window.dataLayer as ArrayLike<unknown>[]).map((a) => Array.from(a));
+    const defaults = calls.filter((c) => c[0] === "consent" && c[1] === "default").map((c) => c[2] as { analytics_storage: string; ad_storage: string; region?: string[] });
+    const regional = defaults.find((d) => d.region)!;
+    const general = defaults.find((d) => !d.region)!;
+    expect(regional.analytics_storage).toBe("denied");
+    expect(general.analytics_storage).toBe("granted");
+    expect(defaults.map((d) => d.ad_storage)).toEqual(["denied", "denied"]);
+    expect(regional.region).toHaveLength(32); // 27 EU + Iceland, Liechtenstein, Norway + UK + Switzerland
+    expect(new Set(regional.region).size).toBe(32);
+    expect(regional.region).toEqual(expect.arrayContaining(["DE", "FR", "IE", "NO", "GB", "CH"]));
+    expect(regional.region).not.toContain("IN");
+    expect(calls.findIndex((c) => c[0] === "config")).toBeGreaterThan(calls.map((c) => c[0]).lastIndexOf("consent")); // defaults come before the tag is configured
+    window.dispatchEvent(new Event("pointerdown")); // uses up this tag's listeners, so they cannot fire in a later test
+  });
+
   it("never loads the script for an automated browser, even after a touch", () => {
     expect(looksAutomated({ userAgent: "Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/120" })).toBe(true);
     expect(looksAutomated({ userAgent: "Mozilla/5.0 Chrome/120", webdriver: true })).toBe(true);
