@@ -9,3 +9,9 @@ test("only the first-innings copy of a whole-match line is skipped", () => {
   assert.deepEqual(scopedLines([whole, other]), [whole, other]);
   assert.deepEqual(scopedLines([copy]), [copy]);
 });
+
+test("an old innings sixes or wickets line is the match's", () => {
+  const sixes = { pid: "p", stat: "sixes", line: 0.5, inn: 1, books: [{ source: "A", over: 3.75, under: 1.25 }] };
+  assert.deepEqual(scopedLines([sixes], "2026-12-26T08:00:00Z").map((x) => [x.inn, x.whole]), [[undefined, true]]);
+  assert.deepEqual(scopedLines([sixes], "2027-01-03T08:00:00Z"), [sixes]);
+});
