@@ -5,12 +5,11 @@ import { Image } from "expo-image";
 import { Text } from "@/ui/text";
 import { Ionicons } from "@expo/vector-icons";
 import { color, control, d, dStrong, icon, metric, radius, space, surface, t, tint, cap } from "@/ui/tokens";
-import Svg, { Line } from "react-native-svg";
 import { LinePlot } from "@/ui/line-plot";
 import { Chips } from "@/ui/chips";
 import { HScroll } from "@/ui/h-scroll";
 import { CHIP_SLOP } from "@/ui/platform";
-import { tipExitNote, tipMatch, tipPosted, tipResult, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
+import { tipExitNote, tipMatch, tipPayoffs, tipPosted, tipSteps, tipTitle } from "@cricket/engine/tip-label.js";
 import { Press } from "@/ui/press";
 import { push } from "@/lib/nav";
 import { SourceMark } from "@/ui/source-mark";
@@ -34,6 +33,7 @@ export type TipRow = {
   odds?: number | null;
   action?: string;
   units?: number | null;
+  liability_u?: number | null;
   status: string;
   result_value?: number | null;
   pnl_u?: number | null;
@@ -113,7 +113,7 @@ export function pnlSeries(tips: TipRow[]): number[] {
   return tips.filter((x) => SETTLED.includes(x.status) && x.pnl_u != null).reverse().map((x) => (run += Number(x.pnl_u)));
 }
 
-/** One tipster tip as a bet slip (twin of the site's `TipCard`): who and when, the pick with the tipster's own words, a perforated tear line notched at both edges, the slip lines Type / Stake / Odds / Result, and a status strip at the foot (Open amber, Won / Lost with units green / red, Push / Void neutral). Memoised and flat (no nested shadows or animated wrappers) because a long feed of them sits in a recycling list. */
+/** One tipster tip as a bet slip (twin of the site's `TipCard`): who and when, the pick with the tipster's own words, what an open tip makes on each result, its history newest first, and a status strip at the foot (Open amber, Won / Lost with units green / red, Push / Void neutral). Memoised and flat (no nested shadows or animated wrappers) because a long feed of them sits in a recycling list. */
 export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
   const title = tipTitle(tip);
   const posted = tipPosted(tip);
@@ -126,10 +126,11 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
   const strip = tip.status === "unparseable" ? null
     : closing && pnl != null ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: "Closed the position", glyph: "" }
     : decided ? { bg: tint[pnl > 0 ? "primary" : "miss"](0.15), fg: pnl > 0 ? color.primary : color.miss, label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, glyph: pnl > 0 ? "checkmark" : "close" }
-    : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: `Open${note ? ` · ${note}` : ""}`, glyph: "" }
+    : tip.status === "open" ? { bg: tint.amber(0.15), fg: color.amber, label: "Open", glyph: "" }
     : { bg: color.secondary, fg: color["muted-foreground"], label: STATUS[tip.status] || tip.status, glyph: "" };
-  const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled ? tipResult(tip) : "–"]];
-  const spoken = [name, title || tip.text, title ? lines.map(([k, v]) => `${k} ${v}`).join(", ") : "", strip?.label, pnl != null && (settled || closing) ? units(pnl) : ""].filter(Boolean).join(", ");
+  const stands = tipPayoffs(tip) as [string, number][];
+  const steps = tipSteps(tip, when(tip.posted_at)) as { name: string; detail: string }[];
+  const spoken = [name, title || tip.text, ...stands.map(([k, v]) => `${k} ${units(v)}`), title ? steps.map((x) => `${x.name} ${x.detail}`).join(", ") : "", strip?.label, pnl != null && (settled || closing) ? units(pnl) : ""].filter(Boolean).join(", ");
   const body = (
     <View style={styles.slip} accessible accessibilityLabel={spoken}>
       <View style={styles.head}>
@@ -149,22 +150,31 @@ export const TipCard = memo(function TipCard({ tip }: { tip: TipRow }) {
           <Text style={styles.text} numberOfLines={3}>{tip.text}</Text>
         )}
       </View>
+      {stands.length ? (
+        <View style={styles.stands}>
+          {stands.map(([k, v]) => (
+            <View key={k} style={styles.stand}>
+              <Text style={styles.cap} numberOfLines={1}>{k}</Text>
+              <Text style={[dStrong.callout, { color: v ? pnlColor(v) : color.foreground }]}>{units(v)}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
       {title ? (
-        <>
-          <View style={styles.tear}>
-            <Svg height={1} width="100%"><Line x1="0" x2="100%" y1={0.5} y2={0.5} stroke={color["muted-foreground"]} strokeOpacity={0.4} strokeWidth={1} strokeDasharray="4 4" /></Svg>
-            <View style={[styles.notch, { left: -8 }]} />
-            <View style={[styles.notch, { right: -8 }]} />
-          </View>
-          <View style={styles.lines}>
-            {lines.map(([k, v]) => (
-              <View key={k} style={styles.line}>
-                <Text style={styles.cap}>{k}</Text>
-                <Text style={styles.lineValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{v}</Text>
+        <View style={styles.steps}>
+          {steps.map((step, i) => (
+            <View key={step.name} style={styles.step}>
+              <View style={styles.rail}>
+                <View style={[styles.dot, i === 0 && styles.dotNow]} />
+                {i < steps.length - 1 ? <View style={styles.stem} /> : null}
               </View>
-            ))}
-          </View>
-        </>
+              <View style={[styles.stepBody, i < steps.length - 1 && { paddingBottom: space.snug }]}>
+                <Text style={styles.stepName}>{step.name}</Text>
+                <Text style={styles.when}>{step.detail}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
       ) : null}
       {strip ? (
         <View style={[styles.strip, { backgroundColor: strip.bg }]}>
@@ -256,12 +266,17 @@ const styles = StyleSheet.create({
   when: { ...t.footnote, color: color["muted-foreground"] },
   pick: { gap: 2, paddingHorizontal: space.inset, paddingTop: space.snug, paddingBottom: space.inset },
   text: { ...t.callout, color: color["muted-foreground"] },
-  tear: { height: 1, justifyContent: "center" },
-  notch: { position: "absolute", top: -7, width: 16, height: 16, borderRadius: 8, backgroundColor: color.background, borderWidth: StyleSheet.hairlineWidth, borderColor: color.hairline },
-  lines: { flexDirection: "row", gap: space.snug, paddingHorizontal: space.inset, paddingVertical: space.snug },
-  line: { flex: 1, minWidth: 0, gap: 2 },
   cap: { ...cap, color: color["muted-foreground"] },
-  lineValue: { ...dStrong.body, color: color.foreground },
+  stands: { flexDirection: "row", gap: space.snug, paddingHorizontal: space.inset, paddingBottom: space.snug },
+  stand: { flex: 1, minWidth: 0, gap: 2, padding: space.snug, borderRadius: radius.control, backgroundColor: color.secondary },
+  steps: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: color.hairline, paddingHorizontal: space.inset, paddingVertical: space.snug },
+  step: { flexDirection: "row", gap: space.snug },
+  rail: { width: space.snug, alignItems: "center", paddingTop: space.tight },
+  dot: { width: space.snug, height: space.snug, borderRadius: space.snug / 2, backgroundColor: color["muted-foreground"] },
+  dotNow: { backgroundColor: color.primary },
+  stem: { flex: 1, width: StyleSheet.hairlineWidth, backgroundColor: color.hairline },
+  stepBody: { flex: 1, minWidth: 0 },
+  stepName: { ...t.footnote, color: color.foreground },
   strip: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: space.inset, paddingVertical: space.snug },
   stripLabel: { flexDirection: "row", alignItems: "center", gap: 2 },
   stripText: { ...t.footnoteStrong },

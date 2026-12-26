@@ -23,11 +23,10 @@ describe("Tips screen contract", () => {
     expect(card).toMatch(/style=\{\[t\.calloutStrong, styles\.foreground\]\}/);
     expect(card).toMatch(/cellValue: \{ \.\.\.dStrong\.body, color: color\.foreground \}/);
   });
-  it("is a bet slip with Type, Stake, Odds and Result lines and a status strip", () => {
-    expect(card).toMatch(/\["Type", tipType\(tip\)\]/);
-    expect(card).toMatch(/\["Stake", tipStake\(tip\)\.replace/);
+  it("shows what an open tip makes, its history and a status strip, from the shared helpers", () => {
+    expect(card).toMatch(/tipPayoffs\(tip\)/);
+    expect(card).toMatch(/tipSteps\(tip,/);
     expect(card).toMatch(/styles\.strip/);
-    expect(card).toMatch(/strokeDasharray="4 4"/);
   });
   it("uses parent pills for tipsters and sub chips for the month and status, with the head kept while a filter loads", () => {
     expect(screen).toMatch(/<TipsterPills/);

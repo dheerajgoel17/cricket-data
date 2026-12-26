@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType, tipMatch } from "../packages/engine/tip-label.js";
+import { tipExitNote, tipPosted, tipResult, tipStake, tipTitle, tipType, tipMatch, tipPayoffs, tipSteps } from "../packages/engine/tip-label.js";
 
 test("a team's fours line says what it counts and which innings", () => {
   assert.equal(tipTitle({ kind: "fancy", market: "team_total_fours", team: "PAK A", side: "under", line: 19.5 }), "PAK A fours under 19.5");
@@ -85,4 +85,20 @@ test("most-expensive-player auction picks and match top-score parlays label clea
 test("a market with no name of its own never shows its raw key", () => {
   assert.equal(tipTitle({ kind: "fancy", market: "match_total_runs", side: "over", line: 332.5 }), "Match total runs over 332.5");
   assert.equal(tipTitle({ kind: "fancy", market: "some_new_market", side: "over", line: 2 }), "Some new market over 2");
+});
+
+test("open tip payoffs and history, with and without a loss removal", () => {
+  const round = (rows) => rows.map(([k, v]) => [k, Math.round(v * 100) / 100]);
+  // Lay with 5 liability at 1.9 wins 5 / 0.9 = 5.56; laying the other side at 1.34 costs 5 * 0.34 = 1.70.
+  const lay = { status: "open", kind: "fancy", action: "lay", odds: 1.9, units: 5, liability_u: 5, team: "Heat" };
+  assert.deepEqual(round(tipPayoffs(lay)), [["If it wins", 5.56], ["If it loses", -5]]);
+  const removed = { ...lay, loss_removed_team: "Sixers", loss_removed_odds: 1.34 };
+  assert.deepEqual(round(tipPayoffs(removed)), [["If Sixers win", 3.86], ["If Heat win", 0]]);
+  // Back 5 at 2.5 wins 7.5; backing the other side at 2.0 takes 5 / 1.0 = 5.
+  const backed = { ...removed, action: "back", odds: 2.5, loss_removed_odds: 2 };
+  assert.deepEqual(round(tipPayoffs(backed)), [["If Heat win", 2.5], ["If Sixers win", 0]]);
+  assert.deepEqual(tipPayoffs({ ...lay, status: "won" }), []);
+  assert.deepEqual(tipPayoffs({ ...lay, kind: "parlay" }), []);
+  assert.deepEqual(tipSteps(removed, "14:11"), [{ name: "Loss removed", detail: "Sixers at 1.34" }, { name: "Entry", detail: "14:11 · Lay at 1.90 · 5u" }]);
+  assert.deepEqual(tipSteps({ ...lay, status: "lost", pnl_u: -5, exit_odds: 1.4, exit_how: "green" }, "").map((s) => s.name), ["Result", "Green-up", "Entry"]);
 });

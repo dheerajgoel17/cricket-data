@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { StatusLabel } from "@/components/app/status-label";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import { tipExitNote, tipMatch, tipPosted, tipResult, tipStake, tipTitle, tipType } from "@cricket/engine/tip-label.js";
+import { tipExitNote, tipMatch, tipPayoffs, tipPosted, tipSteps, tipTitle } from "@cricket/engine/tip-label.js";
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SourceMark } from "@/components/app/source-mark";
 import { Badge } from "@/components/ui/badge";
@@ -131,7 +131,7 @@ export function TipStatus({ status }: { status: string }) {
 }
 
 /**
- * One tipster tip as a bet slip: who and when, the pick with the tipster's own words, a hairline, then the slip lines — Type (Back / Lay) / Stake / Odds / Result —
+ * One tipster tip as a bet slip: who and when, the pick with the tipster's own words, what an open tip makes on each result, its history newest first (entry, loss removed or exit, result),
  * and a status strip at the foot (Open amber, Won / Lost with the units green / red, Push / Void neutral). `index` staggers the first slips in.
  */
 export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => void; index?: number }) {
@@ -148,11 +148,11 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
   const strip = tip.status === "unparseable" ? null
     : closing && pnl != null ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: "Closed the position", stamp: "" }
     : decided ? { tone: pnl > 0 ? "bg-primary/15 text-primary" : "bg-miss/15 text-miss", label: `${pnl > 0 ? "Won" : "Lost"}${note ? ` · ${note}` : ""}`, stamp: pnl > 0 ? "Hit" : "Miss" }
-    : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: `Open${note ? ` · ${note}` : ""}`, stamp: "" }
+    : tip.status === "open" ? { tone: "bg-amber/15 text-amber", label: "Open", stamp: "" }
     : { tone: "bg-secondary text-muted-foreground", label: STATUS[tip.status] || tip.status, stamp: "" };
-  const lines: [string, string][] = [["Type", tipType(tip)], ["Stake", tipStake(tip).replace(/^(Back|Lay) /, "")], ["Odds", tip.odds != null ? Number(tip.odds).toFixed(2) : "–"], ["Result", settled ? tipResult(tip) : "–"]];
+  const stands = tipPayoffs(tip) as [string, number][];
   const body = (
-    <div className={cn("relative flex flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
+    <div className={cn("relative flex flex-1 flex-col overflow-hidden rounded-2xl bg-card ring-1 ring-hairline transition-colors", linked && "group-hover:bg-surface-raised")}>
       <header className="flex items-center gap-snug px-inset pt-inset">
         <TipsterFace name={name} avatar={tip.tipster_avatar} source={tip.source} size="sm" />
         <div className="flex min-w-0 flex-1 flex-col">
@@ -160,7 +160,7 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
           <p className="truncate text-footnote text-muted-foreground tabular-nums">{when(tip.posted_at)}{tip.match_key ? ` · ${tipMatch(tip)}` : ""}</p>
         </div>
       </header>
-      <div className="flex flex-col gap-hair px-inset pb-inset pt-snug">
+      <div className="flex flex-1 flex-col gap-hair px-inset pb-inset pt-snug">
         {title ? (
           <>
             <p className="line-clamp-2 break-words text-callout font-emphasis leading-snug" title={title}>{title}</p>
@@ -170,20 +170,34 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
           <p className="line-clamp-3 break-words text-callout text-muted-foreground">{tip.text}</p>
         )}
       </div>
+      {stands.length ? (
+        <dl className="grid grid-cols-2 gap-snug px-inset pb-snug">
+          {stands.map(([k, v]) => (
+            <div key={k} className="flex min-w-0 flex-col gap-hair rounded-xl bg-secondary px-snug py-snug">
+              <dt className="label-cap truncate text-caption font-copy text-muted-foreground">{k}</dt>
+              <dd className={cn("num-cond text-metric font-emphasis", v > 0 ? "text-primary" : v < 0 ? "text-miss" : "")}>{units(v)}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
       {title ? (
-        <>
-          <dl className="grid grid-cols-4 gap-snug border-t border-hairline px-inset py-snug">
-            {lines.map(([k, v]) => (
-              <div key={k} className="flex min-w-0 flex-col gap-hair">
-                <dt className="label-cap text-caption font-copy text-muted-foreground">{k}</dt>
-                <dd className="num-cond truncate text-body font-emphasis">{v}</dd>
+        <ol className="flex flex-col border-t border-hairline px-inset py-snug">
+          {(tipSteps(tip, when(tip.posted_at)) as { name: string; detail: string }[]).map((step, i, all) => (
+            <li key={step.name} className="flex gap-snug">
+              <span aria-hidden className="flex w-2 flex-col items-center pt-1">
+                <span className={cn("size-2 shrink-0 rounded-full", i === 0 ? "bg-primary" : "bg-muted-foreground/50")} />
+                {i < all.length - 1 ? <span className="w-px flex-1 bg-hairline" /> : null}
+              </span>
+              <div className={cn("flex min-w-0 flex-1 flex-col", i < all.length - 1 && "pb-snug")}>
+                <p className="text-footnote font-emphasis">{step.name}</p>
+                <p className="text-footnote text-muted-foreground tabular-nums">{step.detail}</p>
               </div>
-            ))}
-          </dl>
-        </>
+            </li>
+          ))}
+        </ol>
       ) : null}
       {strip ? (
-        <div className={cn("flex items-center justify-between border-t border-hairline px-inset py-snug text-footnote font-emphasis", strip.tone)}>
+        <div className={cn("mt-auto flex items-center justify-between border-t border-hairline px-inset py-snug text-footnote font-emphasis", strip.tone)}>
           <span className="flex items-center gap-hair">{strip.stamp ? <ResultStamp kind={strip.stamp as "Hit" | "Miss"} className="size-3" /> : null}{strip.label}</span>
           {pnl != null && (settled || closing) ? <span className="num-cond text-callout">{units(pnl)}</span> : null}
         </div>
@@ -191,13 +205,13 @@ export function TipCard({ tip, onOpen, index }: { tip: TipRow; onOpen?: () => vo
     </div>
   );
   const inner = linked ? (
-    <Link to={`/player/${encodeURIComponent(tip.player_id as string)}`} onClick={onOpen} className="group block rounded-2xl outline-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]">
+    <Link to={`/player/${encodeURIComponent(tip.player_id as string)}`} onClick={onOpen} className="group flex h-full flex-col rounded-2xl outline-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]">
       {body}
     </Link>
-  ) : <div onClick={onOpen}>{body}</div>;
+  ) : <div className="flex h-full flex-col" onClick={onOpen}>{body}</div>;
   // Only the first screenful rises in (a short stagger); a slip further down just appears, so a long feed costs no animation work.
   if (calm || index == null || index > 7) return inner;
-  return <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.03, duration: T_ENTER, ease: EASE }}>{inner}</motion.div>;
+  return <motion.div className="flex flex-col" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.03, duration: T_ENTER, ease: EASE }}>{inner}</motion.div>;
 }
 
 /** Chip label for the tipster rail (`PillGroup` chips): the face and the name. */

@@ -107,6 +107,32 @@ export function tipExitNote(t) {
   return Number.isFinite(o) && o >= 1.01 ? `${t.exit_how === "green" ? "greened up" : "exited"} at ${o.toFixed(2)}${t.exit_price_estimated ? " (estimated)" : ""}` : "";
 }
 
+/** What an open tip stands to make on each result, as [label, units]. A lay's size is its liability. With a loss
+ * removed, the tip's side losing is 0 and the hedge that covered it comes off the winning side. */
+export function tipPayoffs(t) {
+  const odds = Number(t?.odds), lay = t?.action === "lay";
+  const size = Number((lay && t?.liability_u) || t?.units || 1);
+  if (t?.status !== "open" || t?.kind === "parlay" || !(odds >= 1.01) || !(size > 0)) return [];
+  const win = lay ? size / (odds - 1) : size * (odds - 1);
+  const quote = Number(t.loss_removed_odds);
+  if (!(quote >= 1.01)) return [["If it wins", win], ["If it loses", -size]];
+  const cost = lay ? size * (quote - 1) : size / (quote - 1);
+  const [ours, theirs] = lay ? [t.loss_removed_team, t.team] : [t.team, t.loss_removed_team];
+  return [[`If ${ours} win`, win - cost], [`If ${theirs} win`, 0]];
+}
+
+/** A tip's history, newest first, with only the steps the feed carries. `at` is the entry's time as the card writes it. */
+export function tipSteps(t, at) {
+  const price = t?.odds != null ? Number(t.odds).toFixed(2) : "–";
+  const out = [{ name: "Entry", detail: [at, `${tipType(t)} at ${price}`, tipStake(t).replace(/^(Back|Lay) /, "")].filter(Boolean).join(" · ") }];
+  const note = tipExitNote(t);
+  if (note) out.unshift(Number(t.loss_removed_odds) >= 1.01
+    ? { name: "Loss removed", detail: `${t.loss_removed_team} at ${Number(t.loss_removed_odds).toFixed(2)}` }
+    : { name: t.exit_how === "green" ? "Green-up" : "Exit", detail: note });
+  if (["won", "lost", "push"].includes(t?.status)) out.unshift({ name: "Result", detail: tipResult(t) });
+  return out;
+}
+
 /** A tip's match as the card names it. Tipsters write "Africa" for South Africa; "West Africa" and "Africa A" are other sides. The saved tip keeps the poster's words. */
 export function tipMatch(t) {
   return String(t?.match_key || "").replace(/(^|\bvs?\.?\s+|🆚\s*)(?:s(?:th)?\.?\s*)?africa(?=\s*(?:$|·|🆚|\bvs?\b))/giu, "$1South Africa");
