@@ -23,6 +23,8 @@ describe("scorecard short forms", () => {
     expect(shortDismissal("lbw b Duan Jansen")).toBe("lbw b Jansen");
     expect(shortDismissal("b Duan Jansen")).toBe("b Jansen");
     expect(shortDismissal("c & b Tristan Stubbs")).toBe("c & b Stubbs");
+    expect(shortDismissal("c b Keshav Maharaj")).toBe("c b Maharaj"); // the catcher is unknown
+    expect(shortDismissal("st b Keshav Maharaj")).toBe("st b Maharaj");
     expect(shortDismissal("st Quinton de Kock b Keshav Maharaj")).toBe("st de Kock b Maharaj");
     expect(shortDismissal("run out (Tristan Stubbs)")).toBe("run out (Stubbs)");
     expect(shortDismissal("run out (Tristan Stubbs/Dewald Brevis)")).toBe("run out (Stubbs/Brevis)");

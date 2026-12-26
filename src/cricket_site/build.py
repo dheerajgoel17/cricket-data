@@ -11,6 +11,7 @@ Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   p/NN.json      player shards: batting rows, bowling spells, fielding and XI; the optional families sit in their own
                  p/NN-mw.json (batter vs pace/spin), p/NN-bw.json (bowler vs LHB/RHB), p/NN-ph.json (PP / middle / death) and
                  p/NN-pt.json (partnerships) files and are loaded with store.loadPlayerFamilies when a view reads them
+  sc/NNN.json    full scorecards ({match id: innings}, ``sheet.py``), 256 shards by id; read when a finished match's page is opened
   um/NN.json     umpire shards: on-field stands + DRS reviews (same NSHARD as players)
   ev/E.json      the batting, bowling and fielding rows of one named competition (E = its index in `index.events`), same columns as the player files; read only by the Leagues stats so a season needs one file, not every player file. `index.ev` lists the E that exist
   pp/NN.json     batting progression (runs after 10 / 20 / 30 / 50 / 75 / 100 / 150 balls faced), same shard number, read only by the live rows of the tables
@@ -29,7 +30,7 @@ from concurrent.futures import ProcessPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import identity, profiles, registers, testend
+from . import identity, profiles, registers, sheet, testend
 from .crex_assets import display_name as ca_display_name
 from .crex_assets import league_key
 from .crex_doc import balls_doc
@@ -40,6 +41,7 @@ from .parse import (
     INN_STATS,
     KINDS,
     MATCHUP_KEYS,
+    NOT_A_WICKET,
     OFFICIAL_KEYS,
     REVIEW_DECISIONS,
     hand_bucket,
@@ -121,11 +123,24 @@ def _work(args: tuple[str, str]) -> dict | None:
                 pass
         _ZIP = zipfile.ZipFile(zpath)
     try:
-        m = parse_match(name[:-5].rsplit("/", 1)[-1], json.loads(_ZIP.read(name)))
+        doc = json.loads(_ZIP.read(name))
+        m = parse_match(name[:-5].rsplit("/", 1)[-1], doc)
     except Exception as exc:  # one bad file must not sink the build
         print(f"skip {name}: {exc}", file=sys.stderr)
         return None
-    return _compact(m) if m else None
+    if not m:
+        return None
+    out = _compact(m)
+    try:
+        out["sheet"] = _packed(sheet.from_doc(doc))
+    except Exception as exc:  # a match without a full card is still a match
+        print(f"no scorecard for {name}: {exc!r}", file=sys.stderr)
+    return out
+
+
+def _packed(innings: list[dict]) -> str:
+    """A match's sheet as JSON text: held that way for some 25,000 matches, it costs a fraction of the objects."""
+    return json.dumps(innings, separators=(",", ":"), ensure_ascii=False)
 
 
 def parse_zip(zpath: Path, workers: int = 4) -> list[dict]:
@@ -301,6 +316,8 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
             _with_deliveries(m, d, fmt, deliveries[mid], registry, stat)
         elif m["bat"]:
             _inn_from_totals(m, d, fmt, stat)
+        if full := sheet.scraped_sheet(d, deliveries.get(mid), _side):
+            m["sheet"] = _packed(full)
         out.append(m)
         stat["matches"] += 1
         marks.setdefault(key, []).append(mark)
@@ -1048,6 +1065,9 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     (out / "ev").mkdir(exist_ok=True)
     for f in (out / "ev").glob("*.json"):
         f.unlink()
+    (out / "sc").mkdir(exist_ok=True)
+    for f in (out / "sc").glob("*.json"):
+        f.unlink()
     dump = lambda o: json.dumps(o, separators=(",", ":"), ensure_ascii=False)  # noqa: E731
     cols = dict(A["cols"])
     cols["inn"] = A["inn"]
@@ -1077,10 +1097,17 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "teams": [{"n": t, "g": g} for t, g in A["teams"]], "venues": A["venues"], "events": A["events"],
              "hosts": A["hosts"], "umpires": ucols,
              "kinds": KINDS, "formats": FORMAT_NAMES, "reviews": list(REVIEW_DECISIONS),
-             "nshard": NSHARD, "pp": 1, "tg": 1, "um": 1, "ph": 1, "mw": 1, "ev": sorted(A.get("evshards", {}))}
+             "nshard": NSHARD, "pp": 1, "tg": 1, "um": 1, "ph": 1, "mw": 1, "sc": sheet.SHARDS, "ev": sorted(A.get("evshards", {}))}
     if A.get("venueAliases"):
         index["venueAliases"] = A["venueAliases"]
     (out / "index.json").write_text(dump(index), encoding="utf-8")
+    cards: list[list[str]] = [[] for _ in range(sheet.SHARDS)]
+    for m in A["ms"]:
+        if m.get("sheet"):
+            mid = _public_id(m["id"])
+            cards[sheet.bucket(mid)].append(f"{json.dumps(mid)}:{m['sheet']}")
+    for n, rows in enumerate(cards):  # every shard is written, so asking for one is never a 404
+        (out / "sc" / f"{n:03d}.json").write_text("{" + ",".join(rows) + "}", encoding="utf-8")
     for e, d in sorted(A.get("evshards", {}).items()):
         (out / "ev" / f"{e}.json").write_text(dump({k: dict(v) for k, v in d.items()}), encoding="utf-8")
     for s, d in sorted(A["shards"].items()):
@@ -1323,6 +1350,23 @@ def _store_matches(data_dir: Path, month: str) -> list[dict]:
     return Store(data_dir).read("matches", month)
 
 
+def _store_balls(data_dir: Path, month: str, cache: dict) -> dict[str, list[dict]]:
+    """The stored ball-by-ball of one month, by match id (read once per build)."""
+    from cricket_data.store import Store
+
+    if ("balls", month) not in cache:
+        by_match: dict[str, list[dict]] = {}
+        for r in Store(data_dir).read("balls", month):
+            by_match.setdefault(r["match_id"], []).append(r)
+        cache["balls", month] = by_match
+    return cache["balls", month]
+
+
+def _how_out(how: str) -> dict:
+    """A card row's dismissal fields; nothing when it is unknown, never a guessed "not out"."""
+    return {"out": how != "not out" and how not in NOT_A_WICKET, "dismissal": how} if how else {}
+
+
 def _base_final_by_identity(row: dict, data_dir: Path, zpath: Path | None, cache: dict) -> dict | None:
     """A Base card for a row the schedule never linked, found by exact identity and then validated like any other.
 
@@ -1363,7 +1407,7 @@ def _base_final_by_identity(row: dict, data_dir: Path, zpath: Path | None, cache
         return None
     # The store hit is already unique by date, sides, gender and format. A venue spelling the two sources write differently
     # (The Gabba / Brisbane Cricket Ground) must not make this identity-only path reject a card the direct path would refuse.
-    return _completed_base_card({**row, "status": "Completed", "venue": ""}, (parsed, doc.get("info", {})))
+    return _completed_base_card({**row, "status": "Completed", "venue": ""}, (parsed, doc.get("info", {}), sheet.from_doc(doc)))
 
 
 def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict, zpath: Path | None = None) -> None:
@@ -1377,7 +1421,7 @@ def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict,
         if r.get("archivedFinal") or r.get("status") not in ("Completed", "Started"):
             continue
         sched = _schedule_row_for_card(r)
-        card = _completed_fixture_card(data_dir, sched) if sched["match_id"] else None
+        card = _completed_fixture_card(data_dir, sched, cache) if sched["match_id"] else None
         if not card and sched["match_id"] and (entry := base_finals.get(sched["match_id"])):
             card = _completed_base_card(sched, entry)
         if not card:
@@ -1433,7 +1477,7 @@ def _untracked(path: Path = UNTRACKED) -> tuple[set[str], list[str]]:
     return set(c.get("formats") or []), [str(x).lower() for x in c.get("series") or []]
 
 
-def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
+def _completed_fixture_card(data_dir: Path, row: dict, cache: dict | None = None) -> dict | None:
     """Restore a completed one-innings-per-side card by stable source ID, never by team/date proximity."""
     mid = row.get("match_id", "")
     if row.get("status") != "Completed" or row["format"] not in ("T20", "ODI", "T10"):
@@ -1482,6 +1526,8 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
         k = _side(p.get("team", ""))
         if k in sides and p.get("player"):
             players[k].append(p)
+    deliveries = [] if all(i.get("card") for i in raw) else _store_balls(data_dir, d["date"][:7], {} if cache is None else cache).get(rid, [])
+    full = sheet.scraped_sheet(d, deliveries, _side)
     innings, scores = [], []
     for n, i in enumerate(raw, 1):
         k = _side(i["team"])
@@ -1491,12 +1537,15 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
             return None
         overs = balls // 6 + balls % 6 / 10
         batting, bowling = [], []
+        place = {row[0]: (at, row[1]) for s in full if _side(s["t"]) == k for at, row in enumerate(s["bat"])}
         for p in players[k]:
             m = _int_getter(p)
-            if m("balls") or m("runs"):
+            how = place.get(p["player"], (0, ""))[1]
+            if m("balls") or m("runs") or (how and how != "not out"):  # run out without facing is still a wicket
                 batting.append({"name": p["player"], "id": p.get("source_player_id", ""), "team": sides[k],
                                 "runs": m("runs"), "balls": m("balls"), "fours": m("fours"), "sixes": m("sixes"),
-                                "sr": 100 * m("runs") / m("balls") if m("balls") else None})
+                                "sr": 100 * m("runs") / m("balls") if m("balls") else None, **_how_out(how)})
+        batting.sort(key=lambda x: place.get(x["name"], (len(place), ""))[0])
         for p in players[opp]:
             m = _int_getter(p)
             bb = m("balls_bowled")
@@ -1566,12 +1615,12 @@ def _verified_base_finals(data_dir: Path, zpath: Path | None) -> dict:
             except (KeyError, TypeError, ValueError, zipfile.BadZipFile):
                 continue
             if parsed:
-                out[a] = (parsed, doc.get("info", {}))
+                out[a] = (parsed, doc.get("info", {}), sheet.from_doc(doc))
     return out
 
 
 def _completed_base_card(row: dict, entry: tuple) -> dict | None:
-    m, info = entry
+    m, info, card = entry
     if (row["status"] != "Completed" or row["format"] not in ("T20", "ODI", "T10")
             or row["format"] != FORMAT_NAMES[m["fmt"]] or m["date"] != row["start_utc"][:10]
             or info.get("gender") != row["gender"] or m["bpo"] != 6):
@@ -1619,9 +1668,11 @@ def _completed_base_card(row: dict, entry: tuple) -> dict | None:
     for i in ar:
         team, opp = sides[_side(i["team"])], sides[_side(i["opp"])]
         overs = i["balls"] // 6 + i["balls"] % 6 / 10
+        outs = next(({row[0]: row[1] for row in s["bat"]} for s in card if _side(s["t"]) == _side(i["team"])), {})
         batting = [{"name": people[pid], "team": team, "runs": v["r"], "balls": v["b"],
-                    "fours": v["f"], "sixes": v["s"], "sr": 100 * v["r"] / v["b"] if v["b"] else None}
-                   for pid, v in i["bat"].items() if pid in people]
+                    "fours": v["f"], "sixes": v["s"], "sr": 100 * v["r"] / v["b"] if v["b"] else None,
+                    **_how_out(outs.get(people[pid], ""))}
+                   for pid, v in sorted(i["bat"].items(), key=lambda x: x[1]["o"]) if pid in people]
         bowling = [{"name": people[pid], "team": opp, "overs": v["bb"] // 6 + v["bb"] % 6 / 10,
                     "conceded": v["rc"], "wickets": v["w"], "econ": 6 * v["rc"] / v["bb"] if v["bb"] else None}
                    for pid, v in i["bowl"].items() if pid in people]
@@ -1648,13 +1699,14 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
     rows = []
     p = data_dir / "fixtures" / "upcoming.csv"
     base_finals = _verified_base_finals(data_dir, base_zip)
+    card_cache: dict = {}
     if p.exists():
         with p.open(encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh):
                 rows.append({"start": r["start_utc"], "fmt": r["format"], "gender": r["gender"], "a": r["team_a"],
                              "b": r["team_b"], "venue": r.get("venue", ""), "series": r.get("series", ""),
                              "status": r.get("status", ""), "result": r.get("result", ""), "source": "src"})
-                card = _completed_fixture_card(data_dir, r)
+                card = _completed_fixture_card(data_dir, r, card_cache)
                 if not card and (entry := base_finals.get(r["match_id"])):
                     card = _completed_base_card(r, entry)
                 if card:

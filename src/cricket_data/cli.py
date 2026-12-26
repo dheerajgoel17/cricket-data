@@ -19,6 +19,7 @@ from .hosts import host
 from .models import MATCH_FIELDS, PLAYER_FIELDS
 from .polite import PoliteFetcher
 from .provisional import (
+    card_gaps,
     find_canonical,
     incomplete_crex_slugs,
     innings_gaps,
@@ -380,10 +381,10 @@ def cmd_refresh_innings(a: argparse.Namespace) -> int:
 
     store = Store(a.data_dir)
     base = f"{host('LIVE_SOURCE_BASE')}/cricket-live-score/"
-    before = len(innings_gaps(store))
+    before, uncarded = len(innings_gaps(store)), len(card_gaps(store))
     with CREXBrowser(min_interval=a.min_interval) as browser:
         res = refresh_innings(store, browser, base, limit=a.limit, max_seconds=a.max_minutes * 60)
-    print(f"refresh-innings: {res['saved']} saved, {res['failed']} without a usable scorecard, {res['left']} left for later runs ({before} lacked it before this run)")
+    print(f"refresh-innings: {res['saved']} saved, {res['failed']} without a usable scorecard, {res['left']} left for later runs ({before} lacked totals and {uncarded} lacked the full scorecard before this run)")
     return 0
 
 

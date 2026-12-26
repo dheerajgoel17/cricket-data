@@ -32,6 +32,19 @@ _MM = re.compile(r"&q;mm&q;:&q;([A-Za-z0-9]+)\^")
 _YEAR_TAIL = re.compile(r"\s*(?:19|20)\d{2}(?:[-/]\d{2,4})?\s*$")
 
 BOWLED, CAUGHT, CAUGHT_BOWLED, RUN_OUT, LBW, STUMPED = 1, 2, 3, 4, 5, 8
+KIND_OF_CODE = {BOWLED: "bowled", CAUGHT: "caught", CAUGHT_BOWLED: "caught and bowled", RUN_OUT: "run out", LBW: "lbw", STUMPED: "stumped"}
+
+
+def dismissal_text(kind: str, bowler: str = "", fielders: tuple[str, ...] | list[str] = ()) -> str:
+    """One dismissal in scorecard words, the same as the live card writes (``howOut`` in ``live.js``)."""
+    f = "/".join(x for x in fielders if x)
+    if kind == "run out":
+        return f"run out ({f})" if f else kind
+    if kind in ("caught", "stumped"):
+        mark = "c" if kind == "caught" else "st"
+        return " ".join(x for x in (mark, f, "b", bowler) if x) if bowler else kind
+    lead = {"bowled": "b", "lbw": "lbw b", "caught and bowled": "c & b", "hit wicket": "hit wicket b"}.get(kind)
+    return f"{lead} {bowler}" if lead and bowler else kind or "out"
 
 
 def unescape_state(s: str) -> str:
@@ -51,6 +64,7 @@ class Batter:
     code: int = 0  # dismissal code, 0 = not out / did not bat
     bowler: str = ""
     fielders: list[str] = field(default_factory=list)
+    batted: bool = False  # a row with figures; a bare id is a batter who did not bat
 
 
 @dataclass
@@ -59,6 +73,7 @@ class Bowler:
     runs: int = 0
     balls: int = 0
     wickets: int = 0
+    maidens: int = 0
 
 
 @dataclass
@@ -70,6 +85,7 @@ class Innings:
     runs: int | None = None
     wickets: int | None = None
     balls: int | None = None
+    raw: dict = field(default_factory=dict)  # the page's own rows: b batting, a bowling, e extras, p partnerships
 
 
 @dataclass
@@ -88,6 +104,7 @@ def _batter(row: str) -> Batter:
     f = row.split("/")[0].split(".")
     b = Batter(pid=f[0])
     if len(f) >= 5:
+        b.batted = True
         b.runs, b.balls, b.fours, b.sixes = _i(f[1]), _i(f[2]), _i(f[3]), _i(f[4])
     if len(f) >= 7:  # dismissed rows carry fowScore.fowBalls before the code; not-out rows stop after sixes
         b.fow_runs, b.fow_balls = _i(f[5]), _i(f[6])
@@ -102,6 +119,17 @@ def _batter(row: str) -> Batter:
         else:
             b.bowler = rest[0] if rest else ""
     return b
+
+
+def card_rows(inn: Innings, names: dict[str, str]) -> dict:
+    """The innings' scorecard rows as the page gave them, with the names its keys stand for: enough to draw the full card
+    later (``cricket_site.sheet.from_rows``) without reading the page again. {} when the innings lists nobody."""
+    raw = inn.raw
+    if not raw.get("b"):
+        return {}
+    keys = {x for row in [*raw["b"], *raw.get("a", [])] for x in str(row).split("/")[0].split(".")}
+    return {"bat": raw["b"], "bowl": raw.get("a", []), "extras": raw.get("e", ""), "partnerships": raw.get("p", []),
+            "names": {k: names[k] for k in sorted(keys) if k in names}}
 
 
 def fix_fall(w: dict, total_runs: int | None, total_balls: int | None) -> dict:
@@ -150,7 +178,7 @@ def innings_falls(inn: Innings) -> tuple[list[int], list[int]]:
 def _bowler(row: str) -> Bowler:
     f = row.split("/")[0].split(".")
     return Bowler(pid=f[0], runs=_i(f[1]) if len(f) > 1 else 0, balls=_i(f[2]) if len(f) > 2 else 0,
-                  wickets=_i(f[4]) if len(f) > 4 else 0)
+                  wickets=_i(f[4]) if len(f) > 4 else 0, maidens=_i(f[3]) if len(f) > 3 else 0)
 
 
 _SUMMARY = re.compile(r"^\s*(\d+)/(\d+)\((\d+)")
@@ -200,7 +228,8 @@ def parse_scorecard(html: str) -> Scorecard | None:
     for i in rows:
         runs, wickets, balls = _summary(i.get("d", ""))
         innings.append(Innings(batting_team=i.get("c", ""), batters=[_batter(r) for r in i.get("b", [])],
-                               bowlers=[_bowler(r) for r in i.get("a", [])], runs=runs, wickets=wickets, balls=balls))
+                               bowlers=[_bowler(r) for r in i.get("a", [])], runs=runs, wickets=wickets, balls=balls,
+                               raw={k: i[k] for k in ("b", "a", "e", "p") if i.get(k)}))
     return Scorecard(teams=teams, names=names, innings=innings, series_name=series)
 
 
