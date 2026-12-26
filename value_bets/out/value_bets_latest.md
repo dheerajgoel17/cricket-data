@@ -1,28 +1,28 @@
-# Cricket value bets - 2026-12-26 23:00 IST
+# Cricket value bets - 2026-12-27 00:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 22 prices
-- **smarkets**: ok, 434 prices
+- **smarkets**: ok, 417 prices
 - **feedl**: ok, 815 prices, 29 events
 - **feedk**: ok, 156 prices, 7 events
 - **feedg**: ok, 40 prices, 5 events
-- **feedh**: ok, 3025 prices, 50 events
 - **feedf**: ok, 504 prices, 10 events
-- **feedj**: ok, 276 prices, 9 events
+- **feedh**: ok, 3025 prices, 52 events
 - **feede**: ok, 1140 prices, 29 events
-- **feedi**: ok, 2770 prices, 35 events
+- **feedj**: ok, 527 prices, 14 events
+- **feedi**: ok, 2827 prices, 37 events
 
-Matches starting in next 168h: **36**, markets priced: **461**, value bets: **6** (new alerts: 2). Min edge 5%.
+Matches starting in next 168h: **36**, markets priced: **484**, value bets: **6** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-27 04:00 IST | Central Hinds W vs Wellington Blaze W | 1st innings - McLeod, Emma total | Emma McLeod under 14.5 | 1.90 @ feedf_p | 1.80 | 0.6265 | 5.8% | 1.62% | medium |
-| 12-27 07:45 IST | Central Stags vs Wellington Firebirds | 1st innings - Clarkson, Josh total | Josh Clarkson under 18.5 | 1.90 @ feedf_p | 1.78 | 0.6395 | 6.9% | 1.92% | medium |
-| 12-27 08:15 IST | Auckland Aces vs Northern Districts | 1st innings - Fletcher, Cam total | Cam Fletcher under 20.5 | 1.90 @ feedf_p | 1.78 | 0.6399 | 7.0% | 1.93% | medium |
-| 12-27 08:15 IST | Auckland Aces vs Northern Districts | 1st innings - Kelly, Nicholas Frederick total | Nicholas Frederick Kelly under 23.5 | 1.90 @ feedf_p | 1.78 | 0.6367 | 6.7% | 1.86% | medium |
-| 12-27 08:20 IST | Otago Volts vs Canterbury Kings | 1st innings - Carter, Leo total | Leo Carter under 16.5 | 1.90 @ feedf_p | 1.80 | 0.6242 | 5.6% | 1.56% | medium |
+| 12-27 04:30 IST | Central Hinds W vs Wellington Blaze W | 1st innings - McLeod, Emma total | Emma McLeod under 14.5 | 1.90 @ feedf_p | 1.80 | 0.6265 | 5.8% | 1.62% | medium |
+| 12-27 08:15 IST | Central Stags vs Wellington Firebirds | 1st innings - Clarkson, Josh total | Josh Clarkson under 18.5 | 1.90 @ feedf_p | 1.78 | 0.6395 | 6.9% | 1.92% | medium |
+| 12-27 08:45 IST | Auckland Aces vs Northern Districts | 1st innings - Fletcher, Cam total | Cam Fletcher under 20.5 | 1.90 @ feedf_p | 1.78 | 0.6399 | 7.0% | 1.93% | medium |
+| 12-27 08:45 IST | Auckland Aces vs Northern Districts | 1st innings - Kelly, Nicholas Frederick total | Nicholas Frederick Kelly under 23.5 | 1.90 @ feedf_p | 1.78 | 0.6367 | 6.7% | 1.86% | medium |
+| 12-27 08:50 IST | Otago Volts vs Canterbury Kings | 1st innings - Carter, Leo total | Leo Carter under 16.5 | 1.90 @ feedf_p | 1.80 | 0.6242 | 5.6% | 1.56% | medium |
 | 12-27 19:00 IST | India vs Sri Lanka | G3555 bowler_wickets | Eshan Malinga over 1.5 | 4.00 @ feedi_d | 3.69 | 0.317 | 8.6% | 0.71% | low |
 
 ### Why / notes per bet
@@ -35,4 +35,4 @@ Matches starting in next 168h: **36**, markets priced: **461**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Central Districts Stags (male), Kelvin Cc (male), Melbourne Pirates (male), Z Sports (male)
 
-Runtime 316.8s. Snapshot: `odds_20261226T173054Z.jsonl.gz`
+Runtime 230.0s. Snapshot: `odds_20261226T183049Z.jsonl.gz`
