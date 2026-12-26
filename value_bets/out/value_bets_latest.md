@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-26 13:19 IST
+# Cricket value bets - 2026-12-26 13:30 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 23 prices
+- **moviodds_bet365**: ok, 20 prices
 - **smarkets**: ok, 320 prices
-- **feedl**: ok, 550 prices, 15 events
-- **feedg**: ok, 32 prices, 4 events
-- **feedk**: ok, 293 prices, 9 events
-- **feede**: ok, 208 prices, 14 events
+- **feedl**: ok, 638 prices, 15 events
+- **feedg**: ok, 24 prices, 3 events
+- **feedk**: ok, 229 prices, 8 events
+- **feede**: ok, 206 prices, 13 events
 - **feedh**: ok, 1528 prices, 38 events
-- **feedf**: ok, 386 prices, 11 events
-- **feedj**: ok, 650 prices, 12 events
-- **feedi**: ok, 1574 prices, 23 events
+- **feedj**: ok, 618 prices, 11 events
+- **feedf**: ok, 448 prices, 12 events
+- **feedi**: ok, 1574 prices, 22 events
 
-Matches starting in next 168h: **23**, markets priced: **274**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **21**, markets priced: **274**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -28,8 +28,8 @@ Matches starting in next 168h: **23**, markets priced: **274**, value bets: **8*
 | 12-27 19:00 IST | India vs Sri Lanka | G3555 bowler_wickets | Eshan Malinga over 1.5 | 4.00 @ feedi_d | 3.69 | 0.3161 | 8.4% | 0.70% | low |
 
 ### Why / notes per bet
-- **Fortune vs Blue Star / 1st innings - Hridoy, Towhid total / Towhid Hridoy under 24.5** - why: Model 64% vs market 50% for under 24.5 runs; form 25.8 runs/inn recency-weighted T20 (n_eff 55.1; last 5: 4, 1, 23, 11, 42), bats in 92% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 1 inns avg 4.0; context adj: opposition strength -3%; weather: high humidity 83%, cloud cover 81%. Notes: 3 market source(s) for fair price; model 0.642 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **Fortune vs Blue Star / To score 50 - Najmul Hossain Shanto / Najmul Hossain Shanto 50+ no** - why: Model 88% vs market 80% for 50+ runs; form 23.7 runs/inn recency-weighted T20 (n_eff 28.6; last 5: 63, 11, 7, 8, 3), bats in 93% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 1 inns avg 63.0; context adj: opposition strength -3%; weather: high humidity 83%, cloud cover 81%. Notes: 3 market source(s) for fair price; model 0.884 vs market 0.803; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Fortune vs Blue Star / 1st innings - Hridoy, Towhid total / Towhid Hridoy under 24.5** - why: Model 64% vs market 50% for under 24.5 runs; form 25.8 runs/inn recency-weighted T20 (n_eff 55.1; last 5: 4, 1, 23, 11, 42), bats in 92% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 1 inns avg 4.0; context adj: opposition strength -3%; weather: high humidity 80%. Notes: 3 market source(s) for fair price; model 0.642 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Fortune vs Blue Star / To score 50 - Najmul Hossain Shanto / Najmul Hossain Shanto 50+ no** - why: Model 88% vs market 80% for 50+ runs; form 23.7 runs/inn recency-weighted T20 (n_eff 28.6; last 5: 63, 11, 7, 8, 3), bats in 93% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 1 inns avg 63.0; context adj: opposition strength -3%; weather: high humidity 80%. Notes: 3 market source(s) for fair price; model 0.884 vs market 0.803; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Central Stags vs Wellington Firebirds / 1st innings - Clarkson, Josh total / Josh Clarkson under 18.5** - why: Model 64% vs market 50% for under 18.5 runs; form 19.9 runs/inn recency-weighted T20 (n_eff 16.0; last 5: 27, 13, 10, 26, 46), bats in 85% of games played; at Fitzherbert Park: 5 inns avg 26.0. Notes: 3 market source(s) for fair price; model 0.639 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Auckland Aces vs Northern Districts / 1st innings - Fletcher, Cam total / Cam Fletcher under 19.5** - why: Model 62% vs market 50% for under 19.5 runs; form 22.5 runs/inn recency-weighted T20 (n_eff 15.8; last 5: 40, 32, 32, 9, 80), bats in 86% of games played; at Eden Park Outer Oval, Auckland: 16 inns avg 29.5; vs Northern Districts: 13 inns avg 18.5; context adj: opposition strength +2%. Notes: 5 market source(s) for fair price; model 0.624 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Auckland Aces vs Northern Districts / 1st innings - Kelly, Nicholas Frederick total / Nicholas Frederick Kelly under 22.5** - why: Model 62% vs market 50% for under 22.5 runs; form 22.9 runs/inn recency-weighted T20 (n_eff 23.9; last 5: 1, 0, 49, 44, 30), bats in 97% of games played; at Eden Park Outer Oval, Auckland: 6 inns avg 17.8. Notes: 4 market source(s) for fair price; model 0.623 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
@@ -39,4 +39,4 @@ Matches starting in next 168h: **23**, markets priced: **274**, value bets: **8*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), Central Districts Stags (male), GHK Properties (male), Karwan Cricket Club (male), Kelvin Cc (male), Z Sports (male)
 
-Runtime 160.9s. Snapshot: `odds_20261226T074945Z.jsonl.gz`
+Runtime 188.9s. Snapshot: `odds_20261226T080040Z.jsonl.gz`
