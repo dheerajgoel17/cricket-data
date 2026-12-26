@@ -1015,6 +1015,39 @@ def test_completed_fixture_uses_only_its_own_exact_source_card(tmp_path):
     assert "archivedFinal" not in second
 
 
+def test_a_saved_scraped_card_says_how_each_batter_got_out_in_batting_order(tmp_path):
+    """From the card's own batting list when the scrape kept it, else from the stored deliveries; "not out" only when every wicket is accounted for."""
+    from cricket_data.store import Store
+
+    (tmp_path / "provisional").mkdir()
+    names = {"p1": "A One", "p2": "B Two", "p3": "C Three", "p4": "D Four"}
+    players = [{"team": "Alpha", "player": names[i], "source_player_id": i, "runs": r, "balls": b}
+               for i, r, b in (("p3", "7", "5"), ("p1", "30", "20"), ("p2", "4", "6"), ("p4", "0", "0"))]
+    innings = [{"team": "Alpha", "runs": 45, "wickets": 2, "balls": 120}, {"team": "Beta", "runs": 40, "wickets": 0, "balls": 120}]
+    doc = {"match_id": "crex-g1", "date": "2026-12-11", "gender": "male", "match_type": "T20", "team_a": "Alpha", "team_b": "Beta",
+           "innings": innings, "players": players}
+    row = {"match_id": "g1", "status": "Completed", "format": "T20", "gender": "male", "team_a": "Alpha", "team_b": "Beta",
+           "start_utc": "2026-12-11T12:00Z", "result": "Alpha won by 5 runs"}
+
+    def card():
+        (tmp_path / "provisional" / "crex-g1.json").write_text(json.dumps(doc))
+        return [(x["name"], x.get("dismissal"), x.get("out")) for x in B._completed_fixture_card(tmp_path, row)["card"][0]["batters"]]
+
+    assert [(n, d) for n, d, _ in card()] == [("C Three", None), ("A One", None), ("B Two", None)]  # nothing known: nothing claimed
+
+    def ball(seq, striker, non, dismissed="", kind=""):
+        return {"match_id": "crex-g1", "date": "2026-12-11", "innings": "1", "seq": str(seq), "striker": striker, "non_striker": non,
+                "wicket": "1" if dismissed else "0", "dismissed": dismissed, "dismissal": kind, "bowler_name": "Z Bowl"}
+
+    Store(tmp_path).upsert_balls("crex-g1", "2026-12-11", [ball(1, "p1", "p2"), ball(2, "p2", "p1", "p2", "caught"), ball(3, "p3", "p1", "p4", "run out")])
+    assert card() == [("A One", "not out", False), ("B Two", "c b Z Bowl", True), ("C Three", "not out", False), ("D Four", "run out", True)]
+    innings[0]["wickets"] = 3  # a wicket the deliveries do not show: the others may not be "not out"
+    assert [d for _, d, _ in card()] == [None, "c b Z Bowl", None, "run out"]
+
+    innings[0]["batting"] = [["p2", "c F Field b Z Bowl"], ["p1", "not out"], ["p3", "lbw b Z Bowl"]]
+    assert card() == [("B Two", "c F Field b Z Bowl", True), ("A One", "not out", False), ("C Three", "lbw b Z Bowl", True)]
+
+
 def test_stop_gap_row_gets_archived_final_from_stamped_match_id(tmp_path):
     """A priced archive stop-gap keeps a scorecard via fixture.match_id after the schedule drops the row."""
     from datetime import datetime, timezone
@@ -1105,6 +1138,7 @@ def test_completed_fixture_uses_explicit_base_id_only(tmp_path):
     assert B._completed_base_card({**row, "gender": "female"}, source["exact"]) is None
     assert B._completed_base_card({**row, "result": "Alpha won by 119 runs"}, source["exact"]) is None
     card = B._completed_base_card(row, source["exact"])
+    assert all(x["dismissal"] and x["out"] == (x["dismissal"] != "not out") for i in card["card"] for x in i["batters"])
     assert card["summary"] == "Alpha won by 120 runs" and card["archiveSource"] == "cricsheet"
     assert [t["display"] for t in card["teams"]] == ["120/0", "0/0"]
     assert card["card"][0]["batters"][0]["name"] == "A"
@@ -1250,7 +1284,7 @@ def test_a_finished_row_with_no_source_doc_gets_its_card_from_base_by_identity(t
     B._attach_completed_cards([other], tmp_path, {}, z)
     assert other["status"] == "Completed" and other["archivedFinal"]["summary"] == "Alpha won by 120 runs"
     # The venue rule still refuses a row that names a different ground.
-    entry = (B.parse_match("10", doc), doc["info"])
+    entry = (B.parse_match("10", doc), doc["info"], B._base_how_out(doc))
     assert B._completed_base_card({"status": "Completed", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",
                                    "team_a": "Alpha", "team_b": "Beta", "venue": "Other Ground", "result": ""}, entry) is None
     assert B._completed_base_card({"status": "Completed", "start_utc": "2026-12-10T12:00Z", "format": "T20", "gender": "male",

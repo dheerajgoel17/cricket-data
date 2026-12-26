@@ -216,11 +216,12 @@ def _scorecard_fixture():
     return html, [sc.teams[i.batting_team] for i in sc.innings]
 
 
-def _saved(tmp_path, teams, mid, date, status="provisional", runs=(163, 171), innings=None, players=None):
+def _saved(tmp_path, teams, mid, date, status="provisional", runs=(163, 171), innings=None, players=None, **extra):
     d = {"match_id": mid, "date": date, "team_a": teams[0], "team_b": teams[1], "status": status,
          "players": players if players is not None else [{"team": teams[0], "runs": str(runs[0])}, {"team": teams[1], "runs": str(runs[1])}]}
     if innings:
         d["innings"] = innings
+    d.update(extra)
     path = tmp_path / "provisional" / f"{mid}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(d, indent=2, sort_keys=True) + "\n")
@@ -247,6 +248,27 @@ def test_refresh_innings_stores_the_stated_totals_of_every_saved_match_provision
     assert "innings" not in json.loads(paths["perm"].read_text())
     assert refresh_innings(Store(tmp_path), _Pages(html), "https://src.test/cricket-live-score/", limit=5)["saved"] == 1  # the permanent match is reached too
     assert json.loads(paths["perm"].read_text())["status"] == "cricsheet_withheld" and len(json.loads(done.read_text())["innings"]) == 1
+
+
+def test_refresh_innings_adds_the_dismissals_to_a_recent_match_that_only_has_totals(tmp_path):
+    from datetime import date
+
+    from cricket_data.provisional import how_out_gaps, refresh_innings
+
+    html, teams = _scorecard_fixture()
+    totals = [{"team": teams[0], "runs": 171, "wickets": 10, "balls": 115}, {"team": teams[1], "runs": 172, "wickets": 2, "balls": 88}]
+    new = _saved(tmp_path, teams, "crex-new", "2026-10-30", match_type="T20", innings=totals)
+    _saved(tmp_path, teams, "crex-old", "2026-07-01", match_type="T20", innings=totals)  # past the window: left alone
+    other = _saved(tmp_path, teams, "crex-other", "2026-10-29", match_type="T20", innings=[{**totals[0], "runs": 170}, totals[1]])
+    today = date(2026, 10, 31)
+    before = json.loads(new.read_text())
+    assert [d["match_id"] for _, d in how_out_gaps(Store(tmp_path), today)] == ["crex-new", "crex-other"]
+    assert refresh_innings(Store(tmp_path), _Pages(html), "u/", limit=5, today=today) == {"saved": 1, "failed": 1, "left": 0}
+    got = json.loads(new.read_text())
+    batting = [i.pop("batting") for i in got["innings"]]
+    assert got == before and len(batting[0]) >= 10
+    assert all(how == "not out" or how.startswith(("b ", "c ", "st ", "lbw", "run out", "hit wicket", "out")) for card in batting for _, how in card)
+    assert "batting" not in json.dumps(json.loads(other.read_text()))  # the page states other totals than the saved ones
 
 
 def test_refresh_innings_rejects_a_wrong_scorecard_and_gives_up_on_a_dead_page_after_three_tries(tmp_path):

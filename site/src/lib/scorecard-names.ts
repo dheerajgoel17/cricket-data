@@ -25,7 +25,7 @@ export function shortDismissal(d: string | null | undefined): string {
   if (!s) return "";
   let m = s.match(/^(c|st)\s+(.+?)\s+b\s+(.+)$/i);
   if (m) return `${m[1].toLowerCase()} ${surname(m[2])} b ${surname(m[3])}`;
-  m = s.match(/^(lbw b|c & b|hit wicket b|b)\s+(.+)$/i);
+  m = s.match(/^(lbw b|c & b|c b|st b|hit wicket b|b)\s+(.+)$/i);
   if (m) return `${m[1].toLowerCase()} ${surname(m[2])}`;
   m = s.match(/^(run out|obstructing the field|handled the ball)\s*\((.+)\)$/i);
   if (m) return `${m[1].toLowerCase()} (${m[2].split("/").map((x) => surname(x.trim())).join("/")})`;

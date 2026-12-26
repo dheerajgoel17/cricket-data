@@ -424,7 +424,7 @@ def stated_innings(scorecard, teams: tuple[str, str]) -> list[dict]:
     When the batting rows carry FOW runs/balls (Crex indices 5/6), ``fow`` / ``fowb`` are filled after
     ``fix_fall`` so a totals-only provisional match can still place worm markers. Empty when unknown.
     """
-    from .crex_scorecard import innings_falls
+    from .crex_scorecard import batting_order, innings_falls
 
     def canon(n: str) -> str:
         return next((t for t in teams if names_match(n, t)), n)
@@ -434,6 +434,9 @@ def stated_innings(scorecard, teams: tuple[str, str]) -> list[dict]:
         if i.runs is None:
             continue
         row = {"team": canon(scorecard.teams.get(i.batting_team, "")), "runs": i.runs, "wickets": i.wickets, "balls": i.balls}
+        batting = batting_order(i, scorecard.names)
+        if batting:
+            row["batting"] = batting
         fow, fowb = innings_falls(i)
         if fow:
             row["fow"] = fow

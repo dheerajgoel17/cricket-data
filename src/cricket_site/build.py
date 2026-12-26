@@ -40,6 +40,7 @@ from .parse import (
     INN_STATS,
     KINDS,
     MATCHUP_KEYS,
+    NOT_A_WICKET,
     OFFICIAL_KEYS,
     REVIEW_DECISIONS,
     hand_bucket,
@@ -1320,6 +1321,56 @@ def _store_matches(data_dir: Path, month: str) -> list[dict]:
     return Store(data_dir).read("matches", month)
 
 
+def _store_balls(data_dir: Path, month: str, cache: dict) -> dict[str, list[dict]]:
+    """The stored ball-by-ball of one month, by match id (read once per build)."""
+    from cricket_data.store import Store
+
+    if ("balls", month) not in cache:
+        by_match: dict[str, list[dict]] = {}
+        for r in Store(data_dir).read("balls", month):
+            by_match.setdefault(r["match_id"], []).append(r)
+        cache["balls", month] = by_match
+    return cache["balls", month]
+
+
+def _batting_from_balls(rows: list[dict], n: int, wickets: int) -> list[tuple[str, str]]:
+    """``(player key, how out)`` of innings ``n`` in batting order, from the stored deliveries. A batter not dismissed reads
+    "not out" only when the dismissals seen are the innings' stated wickets; otherwise theirs is left unknown ("")."""
+    from cricket_data.crex_scorecard import dismissal_text
+
+    order: dict[str, str] = {}
+    for r in sorted((r for r in rows if r["innings"] == str(n)), key=lambda r: int(r["seq"])):
+        for pid in (r["striker"], r["non_striker"]):
+            if pid:
+                order.setdefault(pid, "")
+        if r["wicket"] == "1" and r["dismissed"]:
+            order[r["dismissed"]] = dismissal_text(r["dismissal"], r.get("bowler_name") or "")
+    complete = sum(bool(how) and how not in NOT_A_WICKET for how in order.values()) == wickets
+    return [(pid, how or ("not out" if complete else "")) for pid, how in order.items()]
+
+
+def _how_out(how: str) -> dict:
+    """A card row's dismissal fields; nothing when it is unknown, never a guessed "not out"."""
+    return {"out": how != "not out" and how not in NOT_A_WICKET, "dismissal": how} if how else {}
+
+
+def _base_how_out(doc: dict) -> dict[str, dict[str, str]]:
+    """{side: {batter: how out}} from the official deliveries, fielders and bowler named."""
+    from cricket_data.crex_scorecard import dismissal_text
+
+    out: dict[str, dict[str, str]] = {}
+    for inn in doc.get("innings") or []:
+        if inn.get("super_over"):
+            continue
+        card = out.setdefault(_side(inn.get("team", "")), {})
+        for over in inn.get("overs") or []:
+            for ball in over.get("deliveries") or []:
+                for w in ball.get("wickets") or []:
+                    fielders = [f.get("name", "") for f in w.get("fielders") or []]
+                    card[w.get("player_out", "")] = dismissal_text(w.get("kind", ""), ball.get("bowler", ""), fielders)
+    return out
+
+
 def _base_final_by_identity(row: dict, data_dir: Path, zpath: Path | None, cache: dict) -> dict | None:
     """A Base card for a row the schedule never linked, found by exact identity and then validated like any other.
 
@@ -1360,7 +1411,7 @@ def _base_final_by_identity(row: dict, data_dir: Path, zpath: Path | None, cache
         return None
     # The store hit is already unique by date, sides, gender and format. A venue spelling the two sources write differently
     # (The Gabba / Brisbane Cricket Ground) must not make this identity-only path reject a card the direct path would refuse.
-    return _completed_base_card({**row, "status": "Completed", "venue": ""}, (parsed, doc.get("info", {})))
+    return _completed_base_card({**row, "status": "Completed", "venue": ""}, (parsed, doc.get("info", {}), _base_how_out(doc)))
 
 
 def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict, zpath: Path | None = None) -> None:
@@ -1374,7 +1425,7 @@ def _attach_completed_cards(rows: list[dict], data_dir: Path, base_finals: dict,
         if r.get("archivedFinal") or r.get("status") not in ("Completed", "Started"):
             continue
         sched = _schedule_row_for_card(r)
-        card = _completed_fixture_card(data_dir, sched) if sched["match_id"] else None
+        card = _completed_fixture_card(data_dir, sched, cache) if sched["match_id"] else None
         if not card and sched["match_id"] and (entry := base_finals.get(sched["match_id"])):
             card = _completed_base_card(sched, entry)
         if not card:
@@ -1430,7 +1481,7 @@ def _untracked(path: Path = UNTRACKED) -> tuple[set[str], list[str]]:
     return set(c.get("formats") or []), [str(x).lower() for x in c.get("series") or []]
 
 
-def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
+def _completed_fixture_card(data_dir: Path, row: dict, cache: dict | None = None) -> dict | None:
     """Restore a completed one-innings-per-side card by stable source ID, never by team/date proximity."""
     mid = row.get("match_id", "")
     if row.get("status") != "Completed" or row["format"] not in ("T20", "ODI", "T10"):
@@ -1488,12 +1539,19 @@ def _completed_fixture_card(data_dir: Path, row: dict) -> dict | None:
             return None
         overs = balls // 6 + balls % 6 / 10
         batting, bowling = [], []
+        order = i.get("batting")
+        if not order:  # scraped before the card's own batting order was kept: the stored deliveries, if any
+            deliveries = _store_balls(data_dir, d["date"][:7], {} if cache is None else cache).get(rid, [])
+            order = _batting_from_balls(deliveries, n, w)
+        place = {pid: (at, how) for at, (pid, how) in enumerate(order)}
         for p in players[k]:
             m = _int_getter(p)
-            if m("balls") or m("runs"):
+            how = place.get(p.get("source_player_id"), (0, ""))[1]
+            if m("balls") or m("runs") or (how and how != "not out"):  # run out without facing is still a wicket
                 batting.append({"name": p["player"], "id": p.get("source_player_id", ""), "team": sides[k],
                                 "runs": m("runs"), "balls": m("balls"), "fours": m("fours"), "sixes": m("sixes"),
-                                "sr": 100 * m("runs") / m("balls") if m("balls") else None})
+                                "sr": 100 * m("runs") / m("balls") if m("balls") else None, **_how_out(how)})
+        batting.sort(key=lambda x: place.get(x["id"], (len(place), ""))[0])
         for p in players[opp]:
             m = _int_getter(p)
             bb = m("balls_bowled")
@@ -1563,12 +1621,12 @@ def _verified_base_finals(data_dir: Path, zpath: Path | None) -> dict:
             except (KeyError, TypeError, ValueError, zipfile.BadZipFile):
                 continue
             if parsed:
-                out[a] = (parsed, doc.get("info", {}))
+                out[a] = (parsed, doc.get("info", {}), _base_how_out(doc))
     return out
 
 
 def _completed_base_card(row: dict, entry: tuple) -> dict | None:
-    m, info = entry
+    m, info, how = entry
     if (row["status"] != "Completed" or row["format"] not in ("T20", "ODI", "T10")
             or row["format"] != FORMAT_NAMES[m["fmt"]] or m["date"] != row["start_utc"][:10]
             or info.get("gender") != row["gender"] or m["bpo"] != 6):
@@ -1616,9 +1674,11 @@ def _completed_base_card(row: dict, entry: tuple) -> dict | None:
     for i in ar:
         team, opp = sides[_side(i["team"])], sides[_side(i["opp"])]
         overs = i["balls"] // 6 + i["balls"] % 6 / 10
+        outs = how.get(_side(i["team"]), {})
         batting = [{"name": people[pid], "team": team, "runs": v["r"], "balls": v["b"],
-                    "fours": v["f"], "sixes": v["s"], "sr": 100 * v["r"] / v["b"] if v["b"] else None}
-                   for pid, v in i["bat"].items() if pid in people]
+                    "fours": v["f"], "sixes": v["s"], "sr": 100 * v["r"] / v["b"] if v["b"] else None,
+                    **_how_out(outs.get(people[pid], "not out"))}
+                   for pid, v in sorted(i["bat"].items(), key=lambda x: x[1]["o"]) if pid in people]
         bowling = [{"name": people[pid], "team": opp, "overs": v["bb"] // 6 + v["bb"] % 6 / 10,
                     "conceded": v["rc"], "wickets": v["w"], "econ": 6 * v["rc"] / v["bb"] if v["bb"] else None}
                    for pid, v in i["bowl"].items() if pid in people]
@@ -1645,13 +1705,14 @@ def build_fixtures(data_dir: Path, vb_dir: Path | None, team_ix: dict, now: date
     rows = []
     p = data_dir / "fixtures" / "upcoming.csv"
     base_finals = _verified_base_finals(data_dir, base_zip)
+    card_cache: dict = {}
     if p.exists():
         with p.open(encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh):
                 rows.append({"start": r["start_utc"], "fmt": r["format"], "gender": r["gender"], "a": r["team_a"],
                              "b": r["team_b"], "venue": r.get("venue", ""), "series": r.get("series", ""),
                              "status": r.get("status", ""), "result": r.get("result", ""), "source": "src"})
-                card = _completed_fixture_card(data_dir, r)
+                card = _completed_fixture_card(data_dir, r, card_cache)
                 if not card and (entry := base_finals.get(r["match_id"])):
                     card = _completed_base_card(r, entry)
                 if card:

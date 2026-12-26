@@ -32,6 +32,19 @@ _MM = re.compile(r"&q;mm&q;:&q;([A-Za-z0-9]+)\^")
 _YEAR_TAIL = re.compile(r"\s*(?:19|20)\d{2}(?:[-/]\d{2,4})?\s*$")
 
 BOWLED, CAUGHT, CAUGHT_BOWLED, RUN_OUT, LBW, STUMPED = 1, 2, 3, 4, 5, 8
+KIND_OF_CODE = {BOWLED: "bowled", CAUGHT: "caught", CAUGHT_BOWLED: "caught and bowled", RUN_OUT: "run out", LBW: "lbw", STUMPED: "stumped"}
+
+
+def dismissal_text(kind: str, bowler: str = "", fielders: tuple[str, ...] | list[str] = ()) -> str:
+    """One dismissal in scorecard words, the same as the live card writes (``howOut`` in ``live.js``)."""
+    f = "/".join(x for x in fielders if x)
+    if kind == "run out":
+        return f"run out ({f})" if f else kind
+    if kind in ("caught", "stumped"):
+        mark = "c" if kind == "caught" else "st"
+        return " ".join(x for x in (mark, f, "b", bowler) if x) if bowler else kind
+    lead = {"bowled": "b", "lbw": "lbw b", "caught and bowled": "c & b", "hit wicket": "hit wicket b"}.get(kind)
+    return f"{lead} {bowler}" if lead and bowler else kind or "out"
 
 
 def unescape_state(s: str) -> str:
@@ -51,6 +64,7 @@ class Batter:
     code: int = 0  # dismissal code, 0 = not out / did not bat
     bowler: str = ""
     fielders: list[str] = field(default_factory=list)
+    batted: bool = False  # a row with figures; a bare id is a batter who did not bat
 
 
 @dataclass
@@ -88,6 +102,7 @@ def _batter(row: str) -> Batter:
     f = row.split("/")[0].split(".")
     b = Batter(pid=f[0])
     if len(f) >= 5:
+        b.batted = True
         b.runs, b.balls, b.fours, b.sixes = _i(f[1]), _i(f[2]), _i(f[3]), _i(f[4])
     if len(f) >= 7:  # dismissed rows carry fowScore.fowBalls before the code; not-out rows stop after sixes
         b.fow_runs, b.fow_balls = _i(f[5]), _i(f[6])
@@ -102,6 +117,16 @@ def _batter(row: str) -> Batter:
         else:
             b.bowler = rest[0] if rest else ""
     return b
+
+
+def batting_order(inn: Innings, names: dict[str, str]) -> list[list[str]]:
+    """``[player key, how out]`` of everyone who batted, in the order the card lists them."""
+    out = []
+    for b in inn.batters:
+        if b.batted:
+            how = dismissal_text(KIND_OF_CODE.get(b.code, ""), names.get(b.bowler, ""), [names.get(x, "") for x in b.fielders]) if b.code else "not out"
+            out.append([b.pid, how])
+    return out
 
 
 def fix_fall(w: dict, total_runs: int | None, total_balls: int | None) -> dict:
