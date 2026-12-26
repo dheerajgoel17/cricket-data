@@ -1,7 +1,7 @@
 ---
 slug: "india-vs-sri-lanka-t20-preview-2026-12-27"
-title: "India vs Sri Lanka: third T20I preview, Pune"
-excerpt: "India, already 2-0 up, meet Sri Lanka in the final T20I in Pune, with Varun Chakravarthy in form and Sri Lanka seeking a response."
+title: "India vs Sri Lanka: 3rd T20I preview, Pune"
+excerpt: "India, 2-0 up, meet Sri Lanka in the final T20I in Pune, with the hosts eyeing a sweep and some bench time for squad players."
 category: "Match preview"
 date: "2026-12-27"
 author: "The Fancy Desk"
@@ -10,39 +10,39 @@ coverText: ["India","Sri Lanka","T20I"]
 coverAlt: "India v Sri Lanka T20I match preview"
 featured: false
 tags: ["match preview","India","Sri Lanka","SL vs IND 2026"]
-keyPoints: ["India have won 3 of their last 5 T20Is; Sri Lanka have won 1 of their last 5.","India have won 6 of the last 8 meetings in this format; Sri Lanka have won 0.","The Maharashtra Cricket Association Stadium has hosted 80 matches, with an average first-innings score of 166."]
+keyPoints: ["India lead the three-match T20I series 2-0 after wins in Rajkot and Cuttack.","India have won 6 of the last 8 meetings in this format; Sri Lanka have won 0.","The Maharashtra Cricket Association Stadium has hosted 80 matches, with an average first-innings score of 166.","Former selector Ajit Agarkar has suggested India test their bench in Pune."]
 previewFixture: "2026-12-27-india-v-sri-lanka"
-previewInputs: "vi4ym3"
-previewUpdated: "2026-12-26T08:20Z"
+previewInputs: "l7bsxq"
+previewUpdated: "2026-12-26T10:20Z"
 ---
 
 ## Match overview
 
-India and Sri Lanka meet in the third and final T20I of their series at the Maharashtra Cricket Association Stadium in Pune on 27 December.
+Rediff.com reports that India are aiming for a series whitewash, while Khel Now says the team management could make changes to the playing XI after sealing the series.
 
-Cricinfo's headline for the Cuttack match framed India as looking for more of the same while Sri Lanka needed much more, and Cricinfo's report on that game noted Sri Lanka made three changes against an unchanged India.
-
-*From: Outlook India, Cricinfo.*
+*From: Outlook India, Rediff.com, Khel Now.*
 
 ## Form and head-to-head
 
-India have won 3 of their last 5 T20Is, with wins against New Zealand and two against Sri Lanka, and losses to New Zealand. Sri Lanka have won 1 of their last 5, beating Pakistan once and losing to Pakistan twice and to India twice.
+India have won 3 of their last 5 T20Is, including the two most recent matches against Sri Lanka on 22 and 24 December.
 
-In the last 8 meetings in this format, India have won 6 and Sri Lanka have won 0, with 2 other results.
+Sri Lanka have won 1 of their last 5 T20Is, losing the two matches against India in this series.
+
+In the last 8 meetings in this format, India have won 6, Sri Lanka have won 0, and 2 were not decided.
 
 ## Expected XIs
 
-Cricinfo's report on the Cuttack match noted that Sri Lanka made three changes against an unchanged India.
+Khel Now suggests India could bring in Shahbaz Ahmed for Naman Dhir, Prabhsimran Singh for Ishan Kishan, and Mohammed Siraj for Arshdeep Singh.
 
-*From: Outlook India, Cricinfo.*
+Rediff.com reports that Ishan Kishan suffered back spasms in the second T20I and did not keep wickets, with Prabhsimran Singh stepping in; Rediff.com says India will hope Kishan is fit and available.
+
+*From: Hindustan Times, Rediff.com, Khel Now.*
 
 ## Key players
 
-ICC reports that Varun Chakravarthy took 1/20 in India's five-wicket win over Sri Lanka in the opening T20I in Rajkot and said he is aiming to push for a place in the 2027 Cricket World Cup.
+Rediff.com says all eyes are on India captain Shreyas Iyer, who scored 2 and 0 in the first two T20Is against Sri Lanka and will want runs before the ODI series against Zimbabwe.
 
-*From: ICC.*
-
-> "I am aspiring to play at the coming 50-over World Cup also" (ICC)
+*From: ICC, Rediff.com.*
 
 ## Our lines to watch
 
@@ -59,7 +59,7 @@ ICC reports that Varun Chakravarthy took 1/20 in India's five-wicket win over Sr
 
 [See every line for this match](/fixture/2026-12-27-india-v-sri-lanka)
 
-*Prices as of 08:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 10:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
@@ -67,5 +67,6 @@ This preview is our own summary of what these outlets published; team form, head
 
 - [India spinner reveals CWC27 goal after frustrating period](https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/india-spinner-reveals-cwc27-goal-after-frustrating-period) (ICC)
 - [Swag On Point! Shreyas Iyer, Tilak Varma, Mohammed Siraj &amp; Team India Leave Cuttack for Pune In Style | See Pics](https://www.outlookindia.com/sports/cricket/ind-vs-sl-3rd-t20i-team-india-travels-cuttack-to-pune-shreyas-iyer-arshdeep-singh-vaibhav-sooryavanshi-in-pics) (Outlook India)
-- [Sri Lanka bowl, make three changes against unchanged India](https://www.cricinfo.com/ci/content/story/1568233.html?ex_cid=OTC-RSS) (Cricinfo)
-- [India look for more of the same in Cuttack, Sri Lanka need much more](https://www.cricinfo.com/ci/content/story/1568108.html?ex_cid=OTC-RSS) (Cricinfo)
+- [Ajit Agarkar wants Mohammed Siraj back in India's XI for 3rd T20I vs Sri Lanka: ‘Has been in and out for a long time’ | Cricket](https://www.hindustantimes.com/cricket/ajit-agarkar-wants-mohammed-siraj-back-in-indias-xi-for-3rd-t20i-vs-sri-lanka-has-been-in-and-out-for-a-long-time-101798275118222.html) (Hindustan Times)
+- [India eye Sri Lanka sweep as Shreyas Iyer looks to silence form concerns](https://www.rediff.com/cricket/report/ind-vs-sl-3rd-t20i-preview-india-eye-sri-lanka-sweep-as-shreyas-iyer-aims-to-silence-doubters/20261226.htm) (Rediff.com)
+- [3 changes India could make for 3rd IND vs SL T20I](https://khelnow.com/cricket/changes-india-make-3rd-ind-vs-sl-t20i-202612) (Khel Now)
