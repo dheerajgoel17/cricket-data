@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1H9.55.47.5.1.84.94.1.U9/31.02-99.08/",
+          "1HD.2.4.0.0.5.3.5.U9/11.77-83.58/",
+          "1HH.54.49.4.0/29.25-91.30",
+          "1H7.22.20.1.0/23.20-81.60",
+          "6V6/11.42-73.49",
+          "1HE/13.90-89.38",
+          "1HK/4.43-76.88",
+          "QOH/-",
+          "1HL/6.60-60.00",
+          "6V7/8.23-62.94",
+          "1HA/13.50-72.13"
+        ],
+        "bowl": [
+          "U9.15.24.0.2",
+          "7HY.28.24.0.0",
+          "DW7.15.12.0.0",
+          "7I1.13.6.0.0",
+          "WP.27.24.0.0",
+          "6SR.23.18.0.0",
+          "C3K.13.12.0.0"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "1H7": "Naruemol Chaiwai",
+          "1H9": "Natthakan Chantham",
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HE": "Chanida Sutthiruang",
+          "1HH": "Nannapat Koncharoenkai",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "6SR": "Frederique Overdijk",
+          "6V6": "Aphisara Suwanchonrathi",
+          "6V7": "Sunida Chaturongrattana",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "C3K": "Carlijn van Koolwijk",
+          "DW7": "Sanya Khurana",
+          "QOH": "Sarnsiree Plant",
+          "U9": "Heather Siegers",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "1H9.1.1.1HD.2.4.3.5",
+          "1H9.54.46.1HH.34.33.91.79",
+          "1HH.20.16.1H7.22.20.42.36"
+        ]
+      },
       "runs": 136,
       "team": "Thailand Women",
       "wickets": 2
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "W1.37.39.3.0.66.78.3.1HK/22.50-97.09/",
+          "U9.42.28.5.1.69.79.4.1HE.1HH/19.99-119.66/",
+          "TT.33.26.2.1/34.80-104.05",
+          "VK.0.2.0.0.71.80.5.1HL/20.23-100.88/",
+          "98E.12.13.0.0.91.101.2.6V7.1HA/18.07-94.08/",
+          "6SR.7.5.1.0.103.115.8.6V7.1HH/9.20-81.33/",
+          "7HY.3.4.0.0/14.44-92.94",
+          "DW7/16.46-100.00",
+          "C3K/5.44-73.13",
+          "7I1/5.50-67.54",
+          "WP/5.23-66.02"
+        ],
+        "bowl": [
+          "1HD.35.24.0.0",
+          "1HA.20.21.0.0",
+          "6V7.26.24.0.2",
+          "1HL.25.24.0.1",
+          "1HK.30.24.0.1"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HE": "Chanida Sutthiruang",
+          "1HH": "Nannapat Koncharoenkai",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "6SR": "Frederique Overdijk",
+          "6V7": "Sunida Chaturongrattana",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "8": "Shadab Jakati",
+          "98E": "Phebe Molkenboer",
+          "C3K": "Carlijn van Koolwijk",
+          "DW7": "Sanya Khurana",
+          "TT": "Sterre Kalis",
+          "U9": "Heather Siegers",
+          "VK": "Robine Rijke",
+          "W1": "Babette de Leede",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "W1.37.39.U9.41.27.78.66",
+          "U9.1.1.TT.0.2.1.3",
+          "TT.0.0.VK.0.1.1.1",
+          "TT.8.7.98E.12.13.21.20",
+          "TT.7.7.6SR.7.5.14.12",
+          "TT.18.10.7HY.3.4.22.14"
+        ]
+      },
       "runs": 137,
       "team": "Netherlands Women",
       "wickets": 5

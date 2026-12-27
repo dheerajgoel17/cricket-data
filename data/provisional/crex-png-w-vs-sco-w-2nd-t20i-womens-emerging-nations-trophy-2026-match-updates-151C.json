@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9K3.9.18.1.0.37.22.2.VC.TU/15.15-109.75/",
+          "WF.4.6.1.0.15.10.4.TV.VC/25.02-82.64/",
+          "U4.2.7.0.0.26.14.5.VP/27.38-91.39/",
+          "VD.8.11.1.0.46.29.2.2Y5.B59/15.63-92.02/",
+          "WL.22.31.4.0.98.73.1.VP/33.18-96.26/",
+          "UP.24.28.2.0.106.77.2.2Y5.GJ1/15.36-113.17/",
+          "10C.9.9.1.0.120.93.2.WG.VC/14.40-74.61/",
+          "LLE.0.1.0.0.107.77.1.2Y5/13.00-77.38/",
+          "9LL.4.4.0.0.112.82.2.TU.B59/6.00-64.29/",
+          "DNU.5.4.0.0.117.88.4.2Y5.TV/8.67-54.17/",
+          "DNV.1.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "TU.15.24.0.1",
+          "VR.18.18.0.0",
+          "2Y5.10.24.0.3",
+          "VP.15.24.0.2",
+          "VC.17.18.0.1",
+          "WG.15.12.0.1"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "10C": "Henao Thomas",
+          "2": "Ganapathi Vignesh",
+          "2Y5": "Katherine Fraser",
+          "9K3": "Hollan Doriga",
+          "9LL": "Geua Pauke Tom",
+          "B59": "Darcey Carter",
+          "DNU": "Dika Lohia",
+          "DNV": "Vicky Buruka",
+          "GJ1": "Pippa Sproul",
+          "LLE": "Hane Tau",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "U4": "Brenda Tau",
+          "UP": "Pauke Siaka",
+          "VC": "Abtaha Maqsood",
+          "VD": "Sibona Jimmy",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey",
+          "WF": "Naoani Vare",
+          "WG": "Priyanaz Chatterji",
+          "WL": "Tanya Ruma"
+        },
+        "partnerships": [
+          "9K3.6.9.WF.4.6.10.15",
+          "9K3.2.2.U4.2.6.4.8",
+          "9K3.3.6.VD.4.7.8.13",
+          "VD.4.5.WL.1.4.7.9",
+          "WL.21.27.UP.23.25.44.52",
+          "UP.1.3.10C.3.5.4.8",
+          "10C.0.0.LLE.0.1.0.1",
+          "10C.1.1.9LL.4.4.5.5",
+          "10C.1.1.DNU.5.4.6.5",
+          "10C.4.2.DNV.1.1.5.3"
+        ]
+      },
       "runs": 93,
       "team": "Papua New Guinea Women",
       "wickets": 10
     },
     {
       "balls": 79,
+      "card": {
+        "bat": [
+          "B59.8.10.1.0.25.38.1.10C/28.42-103.55/",
+          "2Y5.45.29.7.1.54.70.2.UP.9K3/16.61-108.19/",
+          "TU.14.14.2.0.47.58.2.LLE.WF/34.31-110.41/",
+          "TV.12.15.1.0/30.45-112.44",
+          "GJ1.11.11.1.0/18.00-117.39",
+          "6AW/13.32-103.66",
+          "WG/14.33-94.99",
+          "VP/14.50-116.00",
+          "VC/3.35-50.53",
+          "VR/1.63-23.64",
+          "DOY/10.14-68.27"
+        ],
+        "bowl": [
+          "9LL.21.12.0.0",
+          "DNV.13.7.0.0",
+          "10C.17.18.0.1",
+          "VD.15.12.0.0",
+          "LLE.8.12.0.1",
+          "UP.16.12.0.1",
+          "DNU.5.6.0.0"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "10C": "Henao Thomas",
+          "2": "Ganapathi Vignesh",
+          "2Y5": "Katherine Fraser",
+          "6AW": "Megan McColl",
+          "9K3": "Hollan Doriga",
+          "9LL": "Geua Pauke Tom",
+          "B59": "Darcey Carter",
+          "DNU": "Dika Lohia",
+          "DNV": "Vicky Buruka",
+          "DOY": "Chloe Abel",
+          "GJ1": "Pippa Sproul",
+          "LLE": "Hane Tau",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "UP": "Pauke Siaka",
+          "VC": "Abtaha Maqsood",
+          "VD": "Sibona Jimmy",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey",
+          "WF": "Naoani Vare",
+          "WG": "Priyanaz Chatterji"
+        },
+        "partnerships": [
+          "B59.8.10.2Y5.30.15.38.25",
+          "2Y5.5.8.TU.14.14.20.22",
+          "2Y5.10.6.TV.0.1.12.7",
+          "TV.12.14.GJ1.11.11.25.25"
+        ]
+      },
       "runs": 95,
       "team": "Scotland Women",
       "wickets": 3

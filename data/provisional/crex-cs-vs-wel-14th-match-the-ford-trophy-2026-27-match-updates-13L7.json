@@ -6,6 +6,53 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "BGU.24.38.2.1.85.49.4.B7P/-/",
+          "7KL.19.37.3.0.73.46.1.M77/-/",
+          "7KM.10.18.0.1.100.66.2.M77.4VU/-/",
+          "14H.68.87.7.0.240.185.2.BHJ.B7P/-/",
+          "CTG.93.84.8.2.297.277.2.5EP.B7P/-/",
+          "D7I.27.16.3.1.266.230.2.5EX.AL2/-/",
+          "7IS.9.7.1.0.277.243.2.5EX.M77/-/",
+          "1T8.13.6.3.0.286.260.2.5EP.B7P/-/",
+          "5FY.2.3.0.0.290.263.2.BHJ.5EP/-/",
+          "5F3.4.4.0.0/-",
+          "5EZ.3.2.0.0/-"
+        ],
+        "bowl": [
+          "5EX.46.60.1.2",
+          "BHJ.48.48.0.2",
+          "5EP.65.54.0.2",
+          "M77.46.54.0.2",
+          "IS.52.60.0.0",
+          "B7P.23.24.0.0"
+        ],
+        "extras": "0.1.6.2.0",
+        "names": {
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5FY": "Henry Shipley",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "7KM": "Tim Robinson",
+          "AL2": "Curtis Heaphy",
+          "B7P": "Angus Schaw",
+          "BGU": "Gareth Severin",
+          "BHJ": "Toby Findlay",
+          "CTG": "Muhammad Abbas",
+          "D7I": "Oscar Jackson",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin"
+        },
+        "partnerships": []
+      },
       "fow": [
         73,
         85,
@@ -23,6 +70,56 @@
     },
     {
       "balls": 209,
+      "card": {
+        "bat": [
+          "4VV.0.4.0.0.4.0.2.5F3.7IS/-/",
+          "AL2.3.18.0.0.43.12.2.5EZ.BGU/-/",
+          "GI6.17.44.3.0.96.35.5.5FY/-/",
+          "MF.0.13.0.0.69.22.3.5FY/-/",
+          "4VU.33.57.2.0.164.80.2.5EZ.1T8/-/",
+          "5EX.12.12.0.0.193.128.2.CTG.7KM/-/",
+          "5EP.35.30.3.1.193.128.3.5FY/-/",
+          "B7P.12.7.2.0.179.108.2.5EZ.7IS/-/",
+          "IS.8.7.1.0.191.124.3.5EZ/-/",
+          "BHJ.6.3.1.0/-",
+          "M77.4.14.0.0.209.134.2.14H.5FY/-/"
+        ],
+        "bowl": [
+          "5F3.7.30.1.1",
+          "5EZ.35.54.2.4",
+          "1T8.14.30.1.0",
+          "5FY.27.36.0.3",
+          "14H.15.29.0.1",
+          "CTG.10.18.0.1",
+          "D7I.22.12.0.0"
+        ],
+        "extras": "0.4.0.0.0",
+        "names": {
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5FY": "Henry Shipley",
+          "7IS": "Callum McLachlan",
+          "7KM": "Tim Robinson",
+          "AL2": "Curtis Heaphy",
+          "B7P": "Angus Schaw",
+          "BGU": "Gareth Severin",
+          "BHJ": "Toby Findlay",
+          "CTG": "Muhammad Abbas",
+          "D7I": "Oscar Jackson",
+          "GI6": "Sam Cassidy",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin",
+          "MF": "Tom Bruce"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         43,

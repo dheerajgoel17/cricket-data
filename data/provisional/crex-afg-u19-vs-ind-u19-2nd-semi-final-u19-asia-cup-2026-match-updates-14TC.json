@@ -6,12 +6,119 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QI1.14.23.2.0.41.29.2.P1N.P1F/36.75-86.98/",
+          "QI2.13.29.1.0.77.51.1.P1L/33.25-97.08/",
+          "QHA.31.44.4.1.118.86.1.P1A/50.38-91.59/",
+          "QHC.51.78.2.2.216.143.2.E3N.P1A/24.86-70.73/",
+          "QN9.51.72.2.0.290.206.1.P1N/-/",
+          "QH9.0.1.0.0.218.144.2.OHD.LUV/23.40-150.00/",
+          "QHE.1.3.0.0.222.146.1.OHD/83.50-146.49/",
+          "D0T.36.44.1.1/9.00-51.92",
+          "QIS.8.4.0.1.294.214.1.P1N/21.00-110.53/",
+          "QHH.8.3.0.1/6.50-81.25",
+          "QKW/0.00-0.00"
+        ],
+        "bowl": [
+          "P1N.43.54.1.3",
+          "P1L.38.48.1.1",
+          "K7G.36.42.0.0",
+          "P1P.31.48.0.0",
+          "P1A.26.42.1.1",
+          "OHD.29.42.0.2",
+          "E3N.20.24.0.1"
+        ],
+        "extras": "1.3.9.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "D0T": "Sohail Khan",
+          "E3N": "Arjun Rajput",
+          "K7G": "Mohit Ulva",
+          "LUV": "Lakshya Raichandani",
+          "OHD": "Aryan Savsani",
+          "P1A": "Yashbardhan Singh Chauhan",
+          "P1F": "Anvay Dravid",
+          "P1L": "Kavya Paresh Patel",
+          "P1N": "Ishan Sood",
+          "P1P": "Manal Chauhan",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas",
+          "QIS": "Mohammad Ali Barakzai",
+          "QKW": "Bilal Sulimankhil",
+          "QN9": "Shah Rahimi"
+        },
+        "partnerships": [
+          "QI1.14.23.QI2.10.19.29.42",
+          "QI2.3.10.QHA.13.26.22.36",
+          "QHA.18.18.QHC.16.23.35.41",
+          "QHC.35.55.QN9.22.43.57.98",
+          "QN9.1.1.QH9.0.1.1.2",
+          "QN9.1.1.QHE.1.3.2.4",
+          "QN9.27.27.D0T.32.41.60.68",
+          "D0T.0.0.QIS.8.4.8.4",
+          "D0T.4.3.QHH.8.3.13.6"
+        ]
+      },
       "runs": 227,
       "team": "Afghanistan U19",
       "wickets": 8
     },
     {
       "balls": 221,
+      "card": {
+        "bat": [
+          "LUV.93.90.13.1.191.194.2.D0T.QIS/53.17-87.16/",
+          "L1U.51.57.4.4.102.117.2.QHH.QI2/72.20-98.90/",
+          "P1C.57.62.5.1/54.50-82.99",
+          "P1A.16.14.3.0/33.86-113.40",
+          "P1F/28.33-124.09",
+          "E3N/32.71-103.62",
+          "OHD/2.00-66.67",
+          "P1N/2.00-28.57",
+          "P1L/23.00-51.11",
+          "P1P/4.67-56.00",
+          "K7G/17.50-109.38"
+        ],
+        "bowl": [
+          "QHH.58.47.0.1",
+          "QH9.31.36.0.0",
+          "QKW.41.42.0.0",
+          "D0T.56.54.1.1",
+          "QIS.44.42.0.0"
+        ],
+        "extras": "0.0.11.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "D0T": "Sohail Khan",
+          "E3N": "Arjun Rajput",
+          "K7G": "Mohit Ulva",
+          "L1U": "Aaryavir Sehwag",
+          "LUV": "Lakshya Raichandani",
+          "OHD": "Aryan Savsani",
+          "P1A": "Yashbardhan Singh Chauhan",
+          "P1C": "VK Vineeth",
+          "P1F": "Anvay Dravid",
+          "P1L": "Kavya Paresh Patel",
+          "P1N": "Ishan Sood",
+          "P1P": "Manal Chauhan",
+          "QH9": "Amir Hamza",
+          "QHH": "Noor Niazi",
+          "QI2": "Faridullah Ihsas",
+          "QIS": "Mohammad Ali Barakzai",
+          "QKW": "Bilal Sulimankhil"
+        },
+        "partnerships": [
+          "LUV.57.46.L1U.51.57.117.103",
+          "LUV.36.44.P1C.37.46.77.90",
+          "P1C.20.16.P1A.16.14.36.30"
+        ]
+      },
       "runs": 230,
       "team": "India U19",
       "wickets": 2

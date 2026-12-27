@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 190,
+      "card": {
+        "bat": [
+          "QHJ.50.45.4.2.111.98.2.NDB.MAZ/25.86-112.42/",
+          "QHU.1.2.0.0.7.4.2.MB1.MAZ/30.00-78.26/",
+          "QHN.9.16.1.0.32.25.1.MB1/33.00-72.53/",
+          "G56.17.26.2.0.75.68.2.NDB.9PE/18.27-57.76/",
+          "QHK.1.6.0.0.83.69.2.PYM.9PE/73.40-89.51/",
+          "QJS.20.22.2.1.123.111.3.NDB/10.67-72.73/",
+          "QMW.26.39.4.0.182.136.2.NDB.MAZ/9.00-69.23/",
+          "QHR.0.3.0.0.126.111.5.NDB/27.17-85.79/",
+          "QHS.0.11.0.0.144.116.5.DA7/19.00-135.71/",
+          "QMY.1.16.0.0.190.138.8.9LV.MAZ/0.50-33.33/",
+          "QMU.2.4.0.0/4.00-50.00"
+        ],
+        "bowl": [
+          "DA7.36.48.1.1",
+          "MB1.29.42.1.2",
+          "MAR.12.12.0.0",
+          "PYM.22.30.1.1",
+          "NDB.30.48.0.5",
+          "9LV.4.10.0.1"
+        ],
+        "extras": "4.1.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9PE": "Usman Khan JNR",
+          "DA7": "Ali Raza",
+          "G56": "Farid Hasan Faysal",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "NDB": "Rizwanullah",
+          "PYM": "Hasnain Abbas Dar",
+          "QHJ": "Abdullah Al Muhi",
+          "QHK": "Ahsan Al Mumin",
+          "QHN": "Kawser Ahmed",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHU": "SK Zarif Siam",
+          "QJS": "All Rafi",
+          "QMU": "Tafiul Alam Tamim",
+          "QMW": "Rakibul Hossan",
+          "QMY": "Sheikh Atiqur Rahman"
+        },
+        "partnerships": [
+          "QHJ.2.5.QHU.1.2.4.7",
+          "QHJ.7.9.QHN.9.16.21.25",
+          "QHJ.22.17.G56.17.26.43.43",
+          "QHJ.0.2.QHK.1.6.1.8",
+          "QHJ.19.12.QJS.9.16.29.28",
+          "QJS.11.6.QMW.2.6.13.12",
+          "QMW.0.0.QHR.0.3.0.3",
+          "QMW.5.7.QHS.0.11.5.18",
+          "QMW.19.26.QMY.1.12.20.38",
+          "QMY.0.4.QMU.2.4.2.8"
+        ]
+      },
       "runs": 138,
       "team": "Bangladesh U19",
       "wickets": 10
     },
     {
       "balls": 131,
+      "card": {
+        "bat": [
+          "9PE.64.54.7.2/55.27-90.60",
+          "PYN.69.72.8.1.124.123.2.QHR.G56/24.00-109.09/",
+          "MXN.8.5.0.1/44.33-123.15",
+          "9LV/34.17-65.18",
+          "DA7/0.50-11.11",
+          "MAZ/49.50-107.61",
+          "PYM/25.80-76.33",
+          "MB1/4.86-53.97",
+          "9LW/48.27-89.24",
+          "MAR/6.00-14.29",
+          "NDB/7.00-77.78"
+        ],
+        "bowl": [
+          "QMU.12.18.0.0",
+          "QMY.37.24.0.0",
+          "QHS.5.6.0.0",
+          "QHU.26.30.0.0",
+          "QJS.8.12.0.0",
+          "QHR.22.24.0.1",
+          "QMW.31.17.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "DA7": "Ali Raza",
+          "G56": "Farid Hasan Faysal",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PYM": "Hasnain Abbas Dar",
+          "PYN": "Hayam Khan",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHU": "SK Zarif Siam",
+          "QJS": "All Rafi",
+          "QMU": "Tafiul Alam Tamim",
+          "QMW": "Rakibul Hossan",
+          "QMY": "Sheikh Atiqur Rahman"
+        },
+        "partnerships": [
+          "9PE.54.52.PYN.69.72.123.124",
+          "9PE.10.2.MXN.8.5.18.7"
+        ]
+      },
       "runs": 141,
       "team": "Pakistan U19",
       "wickets": 1

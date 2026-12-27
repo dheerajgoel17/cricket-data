@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6AZ.21.16.3.0.20.25.2.1GX.H8M/29.39-114.07/",
+          "675.4.5.0.0.27.28.2.H8L.8W7/31.23-116.41/",
+          "TD.13.19.1.0.57.53.8.T6.8W7/7.77-89.74/",
+          "TC.28.36.1.0.95.86.4.1GQ/12.71-107.87/",
+          "R1.15.18.1.0.93.84.2.T6.8W7/21.27-88.91/",
+          "8UA.1.4.0.0.105.93.2.1GX.T6/6.17-82.22/",
+          "AT5.13.11.0.0/-",
+          "TJ.0.1.0.0.106.93.5.1GX/3.64-75.47/",
+          "6B0.1.4.0.0.113.99.2.H8L.QZ/7.86-100.00/",
+          "ATA.2.5.0.0.118.102.8.T6.8W7/-/",
+          "AT9.1.1.0.0/3.33-43.48"
+        ],
+        "bowl": [
+          "H8L.26.24.0.2",
+          "SS.19.24.0.0",
+          "H8M.29.24.0.0",
+          "1GX.9.24.0.3",
+          "T6.20.24.0.3"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "1GX": "Sathya Sandeepani",
+          "675": "Gaby Lewis",
+          "6AZ": "Amy Hunter",
+          "6B0": "Jane Maguire",
+          "8UA": "Alana Dalzell",
+          "8W7": "Kaushini Nuthyangana",
+          "AT5": "Abbi Harrison",
+          "AT9": "Aimee Maguire",
+          "ATA": "Kia McCartney",
+          "H8L": "Chethana Vimukthi",
+          "H8M": "Malki Madara",
+          "QZ": "Hasini Perera",
+          "R1": "Laura Delany",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray"
+        },
+        "partnerships": [
+          "6AZ.21.15.675.4.4.25.19",
+          "675.0.1.TD.2.6.3.7",
+          "TD.11.13.TC.12.17.25.30",
+          "TC.15.18.R1.15.18.31.36",
+          "TC.1.1.8UA.1.1.2.2",
+          "8UA.0.3.AT5.7.7.7.10",
+          "AT5.0.0.TJ.0.1.0.1",
+          "AT5.4.3.6B0.1.4.6.7",
+          "AT5.0.0.ATA.2.5.3.5",
+          "AT5.2.1.AT9.1.1.3.2"
+        ]
+      },
       "runs": 105,
       "team": "Ireland Women",
       "wickets": 9
     },
     {
       "balls": 78,
+      "card": {
+        "bat": [
+          "8W6.53.37.6.1/17.49-87.97",
+          "QZ.53.41.8.1/13.95-85.74",
+          "7GF/23.55-109.51",
+          "8W7/13.25-110.42",
+          "UH/27.12-101.96",
+          "T6/15.23-107.84",
+          "1GQ/20.03-102.35",
+          "1GX/0.00-0.00",
+          "SS/5.00-58.25",
+          "H8L/0.00-0.00",
+          "H8M/16.00-55.17"
+        ],
+        "bowl": [
+          "6B0.21.12.0.0",
+          "AT9.18.18.0.0",
+          "TC.14.12.0.0",
+          "ATA.15.12.0.0",
+          "TJ.28.18.0.0",
+          "TD.12.6.0.0"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "1GX": "Sathya Sandeepani",
+          "6B0": "Jane Maguire",
+          "7GF": "Imesha Dulani",
+          "8W6": "Vishmi Gunaratne",
+          "8W7": "Kaushini Nuthyangana",
+          "AT9": "Aimee Maguire",
+          "ATA": "Kia McCartney",
+          "H8L": "Chethana Vimukthi",
+          "H8M": "Malki Madara",
+          "QZ": "Hasini Perera",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray",
+          "UH": "Harshitha Madavi Samarawickrama"
+        },
+        "partnerships": [
+          "8W6.53.37.QZ.53.41.110.78"
+        ]
+      },
       "runs": 110,
       "team": "Sri Lanka Women",
       "wickets": 0

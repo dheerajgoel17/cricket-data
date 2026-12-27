@@ -6,6 +6,56 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4VI.21.35.3.0.68.38.2.4X5.8XC/-/",
+          "8MA.15.33.1.0.67.38.4.ARH/-/",
+          "4VH.66.84.5.0.237.182.2.DH1.14C/-/",
+          "4WX.72.80.4.1.221.168.2.5F1.4WA/-/",
+          "4VM.34.27.2.1.276.229.5.5F1/-/",
+          "M26.29.26.1.0/-",
+          "14F.4.3.1.0.282.238.1.4X5/-/",
+          "8VM.5.6.0.0.289.244.1.4X5/-/",
+          "AZ3.9.7.1.0/-",
+          "MAH/-",
+          "MIE/-"
+        ],
+        "bowl": [
+          "5F1.47.60.1.2",
+          "FEF.39.48.1.0",
+          "4X5.45.54.1.3",
+          "DH1.48.60.1.1",
+          "D7E.16.12.0.0",
+          "4WD.34.42.0.0",
+          "ARH.28.24.0.0"
+        ],
+        "extras": "0.4.1.1.0",
+        "names": {
+          "14C": "Rhys Mariu",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "4WX": "Robert O'Donnell",
+          "4X5": "Michael Rae",
+          "5F1": "Angus McKenzie",
+          "8MA": "Michael Sclanders",
+          "8VM": "Tim Pringle",
+          "8XC": "Jesse Frew",
+          "ARH": "Matthew Boyle",
+          "AZ3": "Josh Brown",
+          "D7E": "Matt Rowe",
+          "DH1": "Raunaq Kapur",
+          "FEF": "Lachie Harper",
+          "M26": "Xavier Bell",
+          "MAH": "James Naylor",
+          "MIE": "Flynn Morey"
+        },
+        "partnerships": []
+      },
       "fow": [
         67,
         68,
@@ -21,6 +71,53 @@
     },
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "4WC.40.54.3.0.120.83.1.8VM/-/",
+          "14C.27.39.3.0.63.55.2.4VM.14F/-/",
+          "ARH.4.10.0.0.80.64.4.14F/-/",
+          "4WA.3.8.0.0.104.72.2.8VM.14F/-/",
+          "4WD.103.103.5.2/-",
+          "8XC.9.18.1.0.166.107.4.14F/-/",
+          "D7E.1.3.0.0.170.110.2.AZ3.4WX/-/",
+          "5F1.69.64.6.1/-",
+          "FEF/-",
+          "DH1/-",
+          "4X5/-"
+        ],
+        "bowl": [
+          "MIE.47.48.1.0",
+          "MAH.54.48.0.0",
+          "4VM.49.53.0.1",
+          "8VM.32.60.1.2",
+          "AZ3.30.42.0.1",
+          "4VI.50.48.0.0"
+        ],
+        "extras": "1.1.6.0.0",
+        "names": {
+          "14C": "Rhys Mariu",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WA": "Leo Carter",
+          "4WC": "Chad Bowes",
+          "4WD": "Cole McConchie",
+          "4WX": "Robert O'Donnell",
+          "4X5": "Michael Rae",
+          "5F1": "Angus McKenzie",
+          "8VM": "Tim Pringle",
+          "8XC": "Jesse Frew",
+          "ARH": "Matthew Boyle",
+          "AZ3": "Josh Brown",
+          "D7E": "Matt Rowe",
+          "DH1": "Raunaq Kapur",
+          "FEF": "Lachie Harper",
+          "MAH": "James Naylor",
+          "MIE": "Flynn Morey"
+        },
+        "partnerships": []
+      },
       "fow": [
         63,
         80,
