@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T11:27:01Z",
+ "generated_at_utc": "2026-12-27T11:37:00Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 71.6,
+   "hours_after_end": 71.7,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -52,7 +52,6 @@
   "adkr-vs-gg-final-international-league-t20-2026-match-updates-14SO": "2026-12-20T18:53:10Z",
   "ads-vs-syt-10th-t20-big-bash-league-2026-27-match-updates-130A": "2026-12-23T11:52:39Z",
   "ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": "2026-12-27T02:21:45Z",
-  "ajj-vs-isl-6th-t20-national-t20-cup-silver-2026-match-updates-15NM": "2026-12-19T11:33:01Z",
   "ajj-vs-lab-25th-t20-national-t20-cup-silver-2026-match-updates-15O5": "2026-12-24T10:01:49Z",
   "ajj-vs-lae-21st-t20-national-t20-cup-silver-2026-match-updates-15O1": "2026-12-23T09:47:36Z",
   "ajj-vs-pep-13th-t20-national-t20-cup-silver-2026-match-updates-15NT": "2026-12-21T09:24:17Z",
@@ -68,7 +67,6 @@
   "ban-w-vs-nz-w-3rd-odi-bangladesh-women-tour-of-new-zealand-2026-match-updates-12KA": "2026-12-23T08:20:43Z",
   "ben-vs-ker-66th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143B": "2026-12-24T13:31:11Z",
   "ben-vs-pdc-51st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142W": "2026-12-21T09:24:17Z",
-  "bhr-vs-bhu-final-bhutan-t20i-tri-series-2026-match-updates-15H1": "2026-12-19T11:33:01Z",
   "bihr-vs-mp-59th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1431": "2026-12-21T09:24:17Z",
   "bihr-vs-utk-74th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143G": "2026-12-24T13:46:37Z",
   "bls-vs-frt-6th-t20-d3-t20-trophy-2026-27-match-updates-15MV": "2026-12-26T16:18:36Z",
