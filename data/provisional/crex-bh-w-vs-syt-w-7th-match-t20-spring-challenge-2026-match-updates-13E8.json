@@ -5,6 +5,37 @@
   "innings": [
     {
       "balls": 0,
+      "card": {
+        "bat": [
+          "3EH/-",
+          "M1W/-",
+          "36Z/-",
+          "QH0/-",
+          "36N/-",
+          "M1S/-",
+          "374/-",
+          "A26/-",
+          "38E/-",
+          "M1P/-",
+          "36L/-"
+        ],
+        "bowl": [],
+        "extras": "",
+        "names": {
+          "36L": "Samantha Bates",
+          "36N": "Hannah Darlington",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "A26": "Hasrat Gill",
+          "M1P": "Tara French",
+          "M1S": "Alexandra Mavros",
+          "M1W": "Emily Powell",
+          "QH0": "Olivia Callaghan"
+        },
+        "partnerships": []
+      },
       "runs": 0,
       "team": "Sydney Thunder Women",
       "wickets": 0

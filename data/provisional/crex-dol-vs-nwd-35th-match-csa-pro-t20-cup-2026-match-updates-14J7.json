@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FHK.13.14.1.0.30.34.1.1FF/-/",
+          "9PS.2.4.0.0.8.6.2.1FS.1G5/-/",
+          "1F6.35.30.4.0.55.59.2.1FF.KKC/-/",
+          "5HE.45.34.6.0.112.134.1.1G5/-/",
+          "CEM.17.15.1.1.76.86.2.14L.HVE/-/",
+          "9PO.17.18.1.0/-",
+          "KKA.9.5.1.0/-",
+          "762/-",
+          "1FH/-",
+          "2PH/-",
+          "2PE/-"
+        ],
+        "bowl": [
+          "KKC.27.24.0.0",
+          "1FS.29.24.0.1",
+          "1FF.25.24.0.2",
+          "COV.28.18.0.0",
+          "1G5.20.18.0.1",
+          "14L.11.12.0.1"
+        ],
+        "extras": "0.4.2.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F6": "Wihan Lubbe",
+          "1FF": "Prenelan Subrayen",
+          "1FH": "Daryn Dupavillon",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "762": "Caleb Seleka",
+          "9PO": "Juan James",
+          "9PS": "Meeka-eel Prince",
+          "CEM": "Dian Forrester",
+          "COV": "Tristan Luus",
+          "FHK": "Ludwich Schuld",
+          "HVE": "Sean Murray Gilson",
+          "KKA": "Paul James",
+          "KKC": "Buyanda Majola"
+        },
+        "partnerships": [
+          "FHK.2.4.9PS.2.4.6.8",
+          "FHK.11.10.1F6.17.12.28.22",
+          "1F6.18.18.5HE.5.7.25.25",
+          "5HE.10.6.CEM.17.15.27.21",
+          "5HE.30.21.9PO.16.15.48.36",
+          "9PO.1.3.KKA.9.5.10.8"
+        ]
+      },
       "runs": 144,
       "team": "North West Dragons",
       "wickets": 5
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "CFU.25.16.3.1.38.55.4.2PE/-/",
+          "14L.60.47.7.1.90.135.2.762.5HE/-/",
+          "1F2.8.4.0.1.45.65.2.2PH.2PE/-/",
+          "1G5.50.28.7.2/-",
+          "HVE.0.1.0.0/-",
+          "73H/-",
+          "M32/-",
+          "1FF/-",
+          "COV/-",
+          "1FS/-",
+          "KKC/-"
+        ],
+        "bowl": [
+          "1FH.30.18.0.0",
+          "1F6.14.12.0.0",
+          "CEM.35.18.0.0",
+          "2PE.32.18.0.0",
+          "2PH.33.24.0.1",
+          "762.3.6.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F2": "Grant Roelofsen",
+          "1F6": "Wihan Lubbe",
+          "1FF": "Prenelan Subrayen",
+          "1FH": "Daryn Dupavillon",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "73H": "Hanu Viljoen",
+          "762": "Caleb Seleka",
+          "CEM": "Dian Forrester",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "HVE": "Sean Murray Gilson",
+          "KKC": "Buyanda Majola",
+          "M32": "Gomolemo Phiri"
+        },
+        "partnerships": [
+          "CFU.25.16.14L.29.22.55.38",
+          "14L.2.3.1F2.8.4.10.7",
+          "14L.29.22.1G5.39.23.70.45",
+          "1G5.11.5.HVE.0.1.13.6"
+        ]
+      },
       "runs": 148,
       "team": "Dolphins",
       "wickets": 3

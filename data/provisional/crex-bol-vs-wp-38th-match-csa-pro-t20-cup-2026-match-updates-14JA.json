@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "73I.50.36.6.1.63.101.5.HB2/-/",
+          "882.31.14.2.2.31.66.1.1ER/-/",
+          "DM1.12.10.1.0.58.97.8.5HC.8IL/-/",
+          "5M6.23.18.1.0.87.134.2.CMH.M4Q/-/",
+          "M0N.12.10.0.1.89.135.2.CMH.8IL/-/",
+          "73P.6.9.0.0.107.151.5.126/-/",
+          "EUI.1.5.0.0.97.137.1.HB2/-/",
+          "2PF.24.12.2.1/-",
+          "1EY.7.6.0.0/-",
+          "5XX/-",
+          "737/-"
+        ],
+        "bowl": [
+          "126.34.24.0.1",
+          "DGA.24.12.0.0",
+          "1ER.20.18.0.1",
+          "CMH.18.12.0.2",
+          "76J.13.12.0.0",
+          "HB2.30.24.0.2",
+          "5HC.33.18.0.1"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "126": "George Linde",
+          "1ER": "Tshepo Moreki",
+          "1EY": "Glenton Stuurman",
+          "2PF": "Imran Manack",
+          "5HC": "Mihlali Mpongwana",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "76J": "Asakhe Tshaka",
+          "882": "Gavin Kaplan",
+          "8IL": "Daniel Smith",
+          "CMH": "Oliver Whitehead",
+          "DGA": "Raeeq Daniels",
+          "DM1": "Lehan Botha",
+          "EUI": "Nathan Jacobs",
+          "HB2": "Josh Breed",
+          "M0N": "Jason Muirhead",
+          "M4Q": "Kashief Joseph"
+        },
+        "partnerships": [
+          "73I.35.17.882.31.14.66.31",
+          "73I.15.17.DM1.12.10.30.27",
+          "73I.0.2.5M6.4.3.4.5",
+          "5M6.19.15.M0N.12.9.33.24",
+          "M0N.0.1.73P.1.1.1.2",
+          "73P.1.3.EUI.1.5.2.8",
+          "73P.4.5.2PF.10.5.14.10",
+          "2PF.14.7.1EY.7.6.23.13"
+        ]
+      },
       "fow": [
         31,
         58,
@@ -20,6 +78,60 @@
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "73Y.10.8.2.0.9.11.1.2PF/-/",
+          "M4Q.82.41.4.6.81.121.2.737.73P/-/",
+          "75N.11.15.1.0.46.60.2.5M6.DM1/-/",
+          "8IL.44.36.3.0/-",
+          "CMH.13.12.1.0.105.158.1.DM1/-/",
+          "126.9.8.1.0/-",
+          "5HC/-",
+          "HB2/-",
+          "DGA/-",
+          "1ER/-",
+          "76J/-"
+        ],
+        "bowl": [
+          "1EY.28.24.0.0",
+          "2PF.32.24.0.1",
+          "5XX.26.18.0.0",
+          "DM1.35.18.0.1",
+          "5M6.10.12.0.1",
+          "EUI.26.17.0.0",
+          "737.15.6.0.1"
+        ],
+        "extras": "3.0.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "126": "George Linde",
+          "1ER": "Tshepo Moreki",
+          "1EY": "Glenton Stuurman",
+          "2PF": "Imran Manack",
+          "5HC": "Mihlali Mpongwana",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "737": "Yves Kamanzi",
+          "73P": "Jhedli van Briesies",
+          "73Y": "Jiveshan Pillay",
+          "75N": "Joshua van Heerden",
+          "76J": "Asakhe Tshaka",
+          "8IL": "Daniel Smith",
+          "CMH": "Oliver Whitehead",
+          "DGA": "Raeeq Daniels",
+          "DM1": "Lehan Botha",
+          "EUI": "Nathan Jacobs",
+          "HB2": "Josh Breed",
+          "M4Q": "Kashief Joseph"
+        },
+        "partnerships": [
+          "73Y.10.8.M4Q.1.1.11.9",
+          "M4Q.36.22.75N.11.15.49.37",
+          "M4Q.45.18.8IL.16.17.61.35",
+          "8IL.22.12.CMH.13.12.37.24",
+          "8IL.6.7.126.9.8.17.15"
+        ]
+      },
       "fow": [
         9,
         46,

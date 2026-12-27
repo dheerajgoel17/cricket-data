@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "M.18.14.1.1.25.42.2.IU.IF/-/",
+          "64.22.13.1.2.33.46.2.GU.1KQ/-/",
+          "4Z.89.49.7.5/-",
+          "1M7.30.19.1.3.71.108.2.IF.1KQ/-/",
+          "4M.40.25.3.2/-",
+          "1F0/-",
+          "M8/-",
+          "1FW/-",
+          "AM/-",
+          "LS/-",
+          "5L/-"
+        ],
+        "bowl": [
+          "IF.47.21.0.1",
+          "GU.27.21.0.1",
+          "1JW.25.18.0.0",
+          "1JS.18.12.0.0",
+          "IU.36.24.0.1",
+          "FJ.53.24.0.0"
+        ],
+        "extras": "1.3.7.0.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "1F0": "Sarel Erwee",
+          "1FW": "Shaun von Berg",
+          "1JS": "Nasir Hossain",
+          "1JW": "Enamul Haque jnr",
+          "1KQ": "Jahurul Islam",
+          "1M7": "Morne van Wyk",
+          "4M": "Colin Ingram",
+          "4Z": "JP Duminy",
+          "5L": "Marchant de Lange",
+          "64": "Wayne Parnell",
+          "AM": "Hardus Viljoen",
+          "FJ": "Mohammad Mahmudullah",
+          "GU": "Abu Jayed",
+          "IF": "Rubel Hossain",
+          "IU": "Kamrul Islam Rabbi",
+          "LS": "Aaron Phangiso",
+          "M": "Faf du Plessis",
+          "M8": "Robbie Frylinck"
+        },
+        "partnerships": [
+          "M.18.14.64.22.11.42.25",
+          "64.0.2.4Z.2.6.4.8",
+          "4Z.31.19.1M7.30.19.62.38",
+          "4Z.56.24.4M.40.25.102.49"
+        ]
+      },
       "runs": 210,
       "team": "South Africa Champions",
       "wickets": 3
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "1KQ.2.4.0.0.6.4.1.64/-/",
+          "1KL.2.5.0.0.9.4.2.M8.1F0/-/",
+          "G6.11.9.0.1.26.20.1.AM/-/",
+          "NZ.2.4.0.0.18.9.1.AM/-/",
+          "FJ.37.26.2.2.76.83.2.1FW.1F0/-/",
+          "1JS.6.9.1.0.38.29.2.M8.1FW/-/",
+          "1KT.31.30.2.1.98.102.1.AM/-/",
+          "IU.14.18.2.0.112.122.5.AM/-/",
+          "1JW.7.7.1.0/-",
+          "IF.0.1.0.0.113.122.1.AM/-/",
+          "GU.0.0.0.0.113.122.13/-/"
+        ],
+        "bowl": [
+          "64.12.18.0.1",
+          "M8.20.24.0.2",
+          "AM.16.23.0.5",
+          "5L.28.24.0.0",
+          "LS.22.12.0.0",
+          "1FW.17.12.0.1"
+        ],
+        "extras": "4.3.3.0.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "1F0": "Sarel Erwee",
+          "1FW": "Shaun von Berg",
+          "1JS": "Nasir Hossain",
+          "1JW": "Enamul Haque jnr",
+          "1KL": "Rony Talukdar",
+          "1KQ": "Jahurul Islam",
+          "1KT": "Arafat Sunny",
+          "5L": "Marchant de Lange",
+          "64": "Wayne Parnell",
+          "AM": "Hardus Viljoen",
+          "FJ": "Mohammad Mahmudullah",
+          "G6": "Imrul Kayes",
+          "GU": "Abu Jayed",
+          "IF": "Rubel Hossain",
+          "IU": "Kamrul Islam Rabbi",
+          "LS": "Aaron Phangiso",
+          "M8": "Robbie Frylinck",
+          "NZ": "Fazle Mahmud"
+        },
+        "partnerships": [
+          "1KQ.2.4.1KL.2.2.4.6",
+          "1KL.0.3.G6.0.0.0.3",
+          "G6.3.5.NZ.2.4.5.9",
+          "G6.8.4.FJ.3.4.11.8",
+          "FJ.2.3.1JS.6.9.9.12",
+          "FJ.32.19.1KT.21.19.54.38",
+          "1KT.10.11.IU.7.11.18.22",
+          "IU.7.7.1JW.7.7.21.14",
+          "1JW.0.0.IF.0.1.0.1"
+        ]
+      },
       "runs": 122,
       "team": "Bangladesh Champions",
       "wickets": 10

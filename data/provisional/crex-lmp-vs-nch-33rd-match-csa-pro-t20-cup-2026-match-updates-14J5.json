@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DA6.89.45.9.4.100.149.2.1EW.71O/-/",
+          "83G.39.37.3.2.57.69.2.H1P.1EW/-/",
+          "75F.22.22.1.0.107.158.1.75I/-/",
+          "753.6.7.0.0.117.167.2.71O.74B/-/",
+          "76C.2.2.0.0.110.161.1.1EW/-/",
+          "D7O.1.2.0.0.113.163.4.71O/-/",
+          "761.4.3.0.0/-",
+          "1FU.3.2.0.0/-",
+          "73M/-",
+          "15O/-",
+          "73A/-"
+        ],
+        "bowl": [
+          "71O.37.24.0.1",
+          "1EW.24.24.0.2",
+          "75I.28.24.0.1",
+          "CEP.39.18.0.0",
+          "H1P.24.18.0.1",
+          "9PN.16.12.0.0"
+        ],
+        "extras": "2.1.2.0.0",
+        "names": {
+          "15O": "Odirile Modimokoane",
+          "1EW": "Marcello Piedt",
+          "1FU": "Tshepo Ntuli",
+          "2": "Ganapathi Vignesh",
+          "71O": "Thomas Mayes",
+          "73A": "Orapeleng Motlhoaring",
+          "73M": "Johan van Dyk",
+          "74B": "Liam Peters",
+          "753": "Kyle Jacobs",
+          "75F": "Nonelela Yikha",
+          "75I": "Don Radebe",
+          "761": "Tahir Isaacs",
+          "76C": "Gerhardus Jacobus Maree",
+          "83G": "Liam Conor Doherty",
+          "9PN": "Abdullah Bayoumy",
+          "CEP": "Atwell Mokgoloboto",
+          "D7O": "Jordan Neill",
+          "DA6": "Steve Stolk",
+          "H1P": "Lesego Kokohlabana"
+        },
+        "partnerships": [
+          "DA6.27.20.83G.39.37.69.57",
+          "DA6.62.25.75F.17.18.80.43",
+          "75F.5.4.753.3.3.9.7",
+          "753.1.1.76C.2.2.3.3",
+          "753.1.1.QDD.1.2.2.3",
+          "753.1.2.761.3.2.4.4",
+          "761.1.1.1FU.3.2.4.3"
+        ]
+      },
       "runs": 171,
       "team": "Northern Cape Heat",
       "wickets": 6
     },
     {
       "balls": 51,
+      "card": {
+        "bat": [
+          "QER.0.2.0.0.2.0.1.73M/-/",
+          "9KV.27.21.5.0.28.41.2.73M.75F/-/",
+          "1FO.21.18.2.0/-",
+          "74B.11.9.1.0.50.65.2.D7O.15O/-/",
+          "885.0.1.0.0.51.65.2.D7O.761/-/",
+          "9PN.0.0.0.0/-",
+          "71O/-",
+          "CEP/-",
+          "75I/-",
+          "1EW/-",
+          "H1P/-"
+        ],
+        "bowl": [
+          "73M.16.18.0.2",
+          "1FU.22.12.0.0",
+          "15O.15.12.0.0",
+          "73A.7.6.0.0",
+          "D7O.1.3.0.2"
+        ],
+        "extras": "0.4.2.0.0",
+        "names": {
+          "15O": "Odirile Modimokoane",
+          "1EW": "Marcello Piedt",
+          "1FO": "Raynard van Tonder",
+          "1FU": "Tshepo Ntuli",
+          "2": "Ganapathi Vignesh",
+          "71O": "Thomas Mayes",
+          "73A": "Orapeleng Motlhoaring",
+          "73M": "Johan van Dyk",
+          "74B": "Liam Peters",
+          "75F": "Nonelela Yikha",
+          "75I": "Don Radebe",
+          "761": "Tahir Isaacs",
+          "885": "CP Klijnhans",
+          "9KV": "Ximus du Plooy",
+          "9PN": "Abdullah Bayoumy",
+          "CEP": "Atwell Mokgoloboto",
+          "D7O": "Jordan Neill",
+          "H1P": "Lesego Kokohlabana",
+          "QER": "Lukas van Rensburg"
+        },
+        "partnerships": [
+          "QER.0.2.3JG.0.0.0.2",
+          "9KV.27.21.1FO.8.5.41.26",
+          "1FO.13.13.74B.11.9.24.22",
+          "1FO.0.0.885.0.1.0.1"
+        ]
+      },
       "runs": 65,
       "team": "Limpopo Impalas",
       "wickets": 4

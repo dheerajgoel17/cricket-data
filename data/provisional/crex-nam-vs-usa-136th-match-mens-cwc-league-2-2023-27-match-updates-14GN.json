@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4UH.1.14.0.0.21.9.2.2X0.738/34.14-79.84/",
+          "6WQ.30.40.5.0.91.59.2.BX2.6WG/34.79-81.91/",
+          "NQ.76.99.9.2.227.174.2.2WZ.E98/34.44-82.01/",
+          "70S.10.13.1.0.115.77.1.BX2/23.12-96.09/",
+          "BD.5.17.0.0.148.97.2.E98.29O/65.48-101.10/",
+          "ET.5.10.1.0.162.103.5.E98/38.14-85.30/",
+          "3HJ.73.64.4.4/31.04-91.86",
+          "2PU.9.11.1.0.239.184.5.2WZ/15.00-150.00/",
+          "9Y.54.34.2.4/22.63-104.32",
+          "1V0/10.75-75.44",
+          "3HE/12.32-71.46"
+        ],
+        "bowl": [
+          "68B.39.60.0.0",
+          "2X0.38.60.1.1",
+          "BX2.59.60.1.2",
+          "E98.69.60.0.2",
+          "29O.31.24.0.0",
+          "2WZ.39.36.0.2"
+        ],
+        "extras": "0.2.10.2.0",
+        "names": {
+          "1V0": "Ehsan Adil",
+          "2": "Ganapathi Vignesh",
+          "29O": "Gerhard Erasmus",
+          "2PU": "Hassan Khan",
+          "2WZ": "Bernard Scholtz",
+          "2X0": "JJ Smit",
+          "3HE": "Jasdeep Singh",
+          "3HJ": "Shayan Jahangir",
+          "4UH": "Smit Patel",
+          "68B": "Ruben Trumpelmann",
+          "6WG": "Zane Green",
+          "6WQ": "Monank Patel",
+          "70S": "Sanjay Krishnamurthi",
+          "738": "Louren Steenkamp",
+          "9Y": "Harmeet Singh",
+          "BD": "Milind Kumar",
+          "BX2": "Jack Brassell",
+          "E98": "Max Heingo",
+          "ET": "Shubham Ranjane",
+          "NQ": "Shehan Jayasuriya"
+        },
+        "partnerships": [
+          "4UH.1.14.6WQ.2.7.9.21",
+          "6WQ.28.33.NQ.20.37.50.70",
+          "NQ.8.11.70S.10.13.18.24",
+          "NQ.14.17.BD.5.17.20.34",
+          "NQ.1.4.ET.5.10.6.14",
+          "NQ.33.30.3HJ.37.36.71.66",
+          "3HJ.1.1.2PU.9.11.10.12",
+          "3HJ.35.27.9Y.54.34.93.61"
+        ]
+      },
       "runs": 277,
       "team": "United States",
       "wickets": 7
     },
     {
       "balls": 291,
+      "card": {
+        "bat": [
+          "67W.11.14.2.0.16.14.2.1V0.BD/38.31-89.69/",
+          "738.102.114.7.3.246.221.1.3HE/36.67-70.06/",
+          "68G.29.36.4.0.86.72.1.2PU/27.63-73.83/",
+          "29O.95.102.4.1.289.270.2.9Y.2PU/37.04-78.77/",
+          "6WG.28.23.1.1/23.76-78.21",
+          "2X0.8.2.2.0/24.10-78.21",
+          "D5X/16.00-39.02",
+          "2WZ/12.07-65.20",
+          "BX2/1.88-31.25",
+          "E98/20.00-222.22",
+          "68B/16.13-85.69"
+        ],
+        "bowl": [
+          "1V0.50.60.0.1",
+          "BD.11.12.0.0",
+          "ET.30.30.0.0",
+          "3HE.55.54.0.1",
+          "9Y.44.51.0.1",
+          "2PU.57.60.0.1",
+          "NQ.28.24.0.0"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "1V0": "Ehsan Adil",
+          "2": "Ganapathi Vignesh",
+          "29O": "Gerhard Erasmus",
+          "2PU": "Hassan Khan",
+          "2WZ": "Bernard Scholtz",
+          "2X0": "JJ Smit",
+          "3HE": "Jasdeep Singh",
+          "67W": "Michael Van Lingen",
+          "68B": "Ruben Trumpelmann",
+          "68G": "Jan Frylinck",
+          "6WG": "Zane Green",
+          "738": "Louren Steenkamp",
+          "9Y": "Harmeet Singh",
+          "BD": "Milind Kumar",
+          "BX2": "Jack Brassell",
+          "D5X": "Alexander Busing Volschenk",
+          "E98": "Max Heingo",
+          "ET": "Shubham Ranjane",
+          "NQ": "Shehan Jayasuriya"
+        },
+        "partnerships": [
+          "67W.11.14.738.1.2.14.16",
+          "738.28.34.68G.29.36.58.70",
+          "738.73.78.29O.75.82.149.160",
+          "29O.20.20.6WG.28.23.49.43",
+          "6WG.0.0.2X0.8.2.8.2"
+        ]
+      },
       "runs": 278,
       "team": "Namibia",
       "wickets": 4

@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "CFT.81.36.11.4.54.112.2.HVD.NFN/-/",
+          "YO.46.29.7.0.70.138.2.5G3.5I1/-/",
+          "769.33.24.1.2.104.185.2.74H.NFN/-/",
+          "5H5.17.13.3.0.95.174.1.744/-/",
+          "3JG.2.4.0.0.109.193.1.HVD/-/",
+          "DN7.15.8.0.2/-",
+          "1EP.2.2.0.0.111.195.2.HVD.5G3/-/",
+          "76I.0.1.0.0.112.195.1.HVD/-/",
+          "LVE.0.1.0.0.113.195.1.HVD/-/",
+          "DCM.0.1.0.0.114.195.1.HVD/-/",
+          "D6.1.1.0.0.119.204.4.748.8IM/-/"
+        ],
+        "bowl": [
+          "5G3.24.12.0.1",
+          "744.31.18.0.1",
+          "8IM.42.23.0.0",
+          "74H.35.18.0.1",
+          "5I1.10.6.0.0",
+          "HVD.26.24.0.6",
+          "DCF.34.18.0.0"
+        ],
+        "extras": "1.1.4.1.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "2": "Ganapathi Vignesh",
+          "3JG": "Leus du Plooy",
+          "5G3": "Malcolm Nofal",
+          "5H5": "Rivaldo Moonsamy",
+          "5I1": "Michael Erlank",
+          "744": "Gareth Dukes",
+          "748": "Cameron Dean Shekleton",
+          "74H": "Bamanye Xenxe",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "8IM": "Liyema Waqu",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "DCF": "Parth Patel",
+          "DCM": "Esosa Aihevba",
+          "DN7": "Keagan Lion-Cachet",
+          "HVD": "Chad Laycock",
+          "LVE": "Janco Smit",
+          "NFN": "Matthew Urquhart",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "CFT.81.36.YO.29.19.112.55",
+          "YO.17.10.769.9.6.26.16",
+          "769.16.12.5H5.17.13.36.25",
+          "769.8.6.3JG.2.3.11.9",
+          "3JG.0.1.DN7.8.4.8.5",
+          "DN7.0.0.1EP.2.2.2.2",
+          "DN7.0.0.76I.0.1.0.1",
+          "DN7.0.0.LVE.0.1.0.1",
+          "DN7.0.0.DCM.0.1.0.1",
+          "DN7.7.4.D6.1.1.9.5"
+        ]
+      },
       "runs": 204,
       "team": "Titans",
       "wickets": 10
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "15C.34.23.7.0.47.65.2.DCM.76I/-/",
+          "NFN.0.1.0.0.3.1.2.1EP.76I/-/",
+          "744.7.4.1.0.7.8.2.LVE.1EP/-/",
+          "748.14.12.1.0.33.52.2.LVE.DN7/-/",
+          "5G3.19.18.2.0.68.93.2.D6.3JG/-/",
+          "5I1.56.33.3.4.108.162.2.LVE.5H5/-/",
+          "HVD.31.25.2.1/-",
+          "74H.8.6.1.0/-",
+          "8IM/-",
+          "DCF/-",
+          "1F9/-"
+        ],
+        "bowl": [
+          "1EP.35.24.0.1",
+          "LVE.41.24.0.3",
+          "DCM.23.18.0.1",
+          "76I.18.12.0.0",
+          "D6.34.24.0.1",
+          "769.25.18.0.0"
+        ],
+        "extras": "4.3.5.2.0",
+        "names": {
+          "15C": "Jack Lees",
+          "1EP": "Dayyaan Galiem",
+          "1F9": "Kagiso Rapulana",
+          "2": "Ganapathi Vignesh",
+          "3JG": "Leus du Plooy",
+          "5G3": "Malcolm Nofal",
+          "5H5": "Rivaldo Moonsamy",
+          "5I1": "Michael Erlank",
+          "744": "Gareth Dukes",
+          "748": "Cameron Dean Shekleton",
+          "74H": "Bamanye Xenxe",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "8IM": "Liyema Waqu",
+          "D6": "Tabraiz Shamsi",
+          "DCF": "Parth Patel",
+          "DCM": "Esosa Aihevba",
+          "DN7": "Keagan Lion-Cachet",
+          "HVD": "Chad Laycock",
+          "LVE": "Janco Smit",
+          "NFN": "Matthew Urquhart"
+        },
+        "partnerships": [
+          "15C.1.2.NFN.0.1.1.3",
+          "15C.0.0.744.7.4.7.4",
+          "15C.27.14.748.14.12.44.26",
+          "15C.6.7.5G3.7.7.13.14",
+          "5G3.12.11.5I1.15.10.28.21",
+          "5I1.41.23.HVD.21.17.69.40",
+          "HVD.10.8.74H.8.6.21.14"
+        ]
+      },
       "runs": 183,
       "team": "Tuskers",
       "wickets": 6

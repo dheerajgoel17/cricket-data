@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "789.9.10.1.0.15.22.2.M25.3C8/-/",
+          "9Q7.40.27.5.0.63.81.2.HY7.4WK/-/",
+          "B3T.52.43.6.1.94.120.2.364.K1C/-/",
+          "3LB.3.5.0.0.70.86.3.1MC/-/",
+          "32L.27.19.3.1/-",
+          "SM.13.14.2.0.117.157.1.364/-/",
+          "4WR.7.3.1.0/-",
+          "788/-",
+          "B3R/-",
+          "3F1/-",
+          "BEB/-"
+        ],
+        "bowl": [
+          "1MC.23.18.0.1",
+          "3C8.32.24.0.0",
+          "M25.12.12.0.1",
+          "364.23.24.0.2",
+          "4WK.35.18.0.0",
+          "K1C.17.12.0.0",
+          "HY7.19.12.0.1"
+        ],
+        "extras": "4.0.9.1.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "32L": "Bridget Patterson",
+          "364": "Heather Graham",
+          "3C8": "Hayley Silver-Holmes",
+          "3F1": "Courtney Neale",
+          "3LB": "Madeline Penna",
+          "4WK": "Ella Hayward",
+          "4WR": "Kate Peterson",
+          "788": "Ella Wilson",
+          "789": "Ellie Johnston",
+          "9Q7": "Emma de Broughe",
+          "B3R": "Maggie Clark",
+          "B3T": "Eleanor Larosa",
+          "BEB": "Isabella Malgioglio",
+          "HY7": "Mia Barwick",
+          "K1C": "Ayaka Stafford",
+          "M25": "Ira Aery",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "789.9.10.9Q7.9.5.22.15",
+          "9Q7.31.22.B3T.26.26.59.48",
+          "B3T.2.2.3LB.3.5.5.7",
+          "B3T.24.15.32L.8.9.34.24",
+          "32L.28.15.SM.4.10.37.25",
+          "32L.-9.-5.4WR.7.3.8.-2"
+        ]
+      },
       "runs": 165,
       "team": "Adelaide Strikers Women",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B7Q.20.14.4.0.24.34.2.3F1.789/-/",
+          "4WK.38.34.4.0.69.80.2.788.789/-/",
+          "364.18.17.2.0.61.76.2.3LB.B3T/-/",
+          "HY7.9.14.0.0.91.104.1.3LB/-/",
+          "36Y.12.8.0.1.81.97.2.B3T.788/-/",
+          "77Q.4.8.0.0.100.112.1.SM/-/",
+          "3C8.15.17.0.0.117.133.2.B3T.B3R/-/",
+          "1MC.9.6.1.0.119.135.4.B3T/-/",
+          "78P.3.3.0.0/-",
+          "K1C.0.0.0.0/-",
+          "M25/-"
+        ],
+        "bowl": [
+          "B3T.32.24.0.2",
+          "788.20.18.0.1",
+          "B3R.8.6.0.0",
+          "3F1.18.12.0.1",
+          "BEB.25.24.0.0",
+          "3LB.11.24.0.2",
+          "SM.18.12.0.1"
+        ],
+        "extras": "2.2.3.1.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "364": "Heather Graham",
+          "36Y": "Tabatha Saville",
+          "3C8": "Hayley Silver-Holmes",
+          "3F1": "Courtney Neale",
+          "3LB": "Madeline Penna",
+          "4": "Kuthethur Vasudevadas",
+          "4WK": "Ella Hayward",
+          "77Q": "Ruth Johnston",
+          "788": "Ella Wilson",
+          "789": "Ellie Johnston",
+          "78P": "Ava Curtis",
+          "B3R": "Maggie Clark",
+          "B3T": "Eleanor Larosa",
+          "B7Q": "Kate Maree Pelle",
+          "BEB": "Isabella Malgioglio",
+          "HY7": "Mia Barwick",
+          "K1C": "Ayaka Stafford",
+          "M25": "Ira Aery",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "B7Q.20.14.4WK.13.10.34.24",
+          "4WK.23.20.364.18.17.42.37",
+          "4WK.2.4.HY7.2.4.4.8",
+          "HY7.3.4.36Y.12.8.17.12",
+          "HY7.4.6.77Q.3.4.7.10",
+          "77Q.1.4.3C8.7.5.8.9",
+          "3C8.8.12.1MC.9.6.21.18",
+          "1MC.0.0.78P.2.2.2.2",
+          "78P.1.1.K1C.0.0.1.1"
+        ]
+      },
       "runs": 136,
       "team": "Hobart Hurricanes Women",
       "wickets": 8

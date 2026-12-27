@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1F0.7.7.0.0.12.15.2.229.G0/-/",
+          "6E.56.31.4.4.68.109.2.KI.BS/-/",
+          "4Z.76.43.6.5.98.171.2.KI.G0/-/",
+          "1M7.11.8.1.1.83.139.1.KI/-/",
+          "4M.4.3.1.0.87.144.5.83/-/",
+          "64.35.18.4.1/-",
+          "M8.10.10.1.0/-",
+          "1FW/-",
+          "AM/-",
+          "LS/-",
+          "98/-"
+        ],
+        "bowl": [
+          "1C0.25.24.0.0",
+          "229.20.12.0.1",
+          "D7.43.24.0.0",
+          "1PT.27.12.0.0",
+          "KI.35.24.0.3",
+          "83.21.12.0.1",
+          "B8.30.12.0.0"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1F0": "Sarel Erwee",
+          "1FW": "Shaun von Berg",
+          "1M7": "Morne van Wyk",
+          "1PT": "Ajmal Shahzad",
+          "2": "Ganapathi Vignesh",
+          "229": "Ryan Jay Sidebottom",
+          "4M": "Colin Ingram",
+          "4Z": "JP Duminy",
+          "64": "Wayne Parnell",
+          "6E": "AB de Villiers",
+          "83": "Ravi Bopara",
+          "98": "Imran Tahir",
+          "AM": "Hardus Viljoen",
+          "B8": "Moeen Ali",
+          "BS": "Jason Roy",
+          "D7": "Tymal Mills",
+          "G0": "Dawid Malan",
+          "KI": "Liam Plunkett",
+          "LS": "Aaron Phangiso",
+          "M8": "Robbie Frylinck"
+        },
+        "partnerships": [
+          "1F0.7.7.6E.7.5.15.12",
+          "6E.49.26.4Z.42.30.94.56",
+          "4Z.19.7.1M7.11.8.30.15",
+          "4Z.1.1.4M.4.3.5.4",
+          "4Z.14.5.64.13.6.27.11",
+          "64.22.12.M8.10.10.33.22"
+        ]
+      },
       "runs": 204,
       "team": "South Africa Champions",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "83.27.11.2.3.21.40.2.AM.4Z/-/",
+          "G0.88.51.8.5.112.186.2.64.1FW/-/",
+          "BS.18.10.2.1.44.78.3.LS/-/",
+          "1C0.5.7.1.0.52.85.2.1FW.4Z/-/",
+          "B8.37.26.2.2.98.174.2.64.LS/-/",
+          "1TD.1.4.0.0.105.177.2.98.64/-/",
+          "7J.3.5.0.0.114.187.2.64.4Z/-/",
+          "KI.7.5.1.0/-",
+          "D7.1.2.0.0/-",
+          "1PT/-",
+          "229/-"
+        ],
+        "bowl": [
+          "64.30.24.0.3",
+          "AM.30.24.0.1",
+          "M8.27.6.0.0",
+          "98.39.24.0.1",
+          "1FW.24.18.0.1",
+          "LS.8.6.0.1",
+          "4Z.35.18.0.0"
+        ],
+        "extras": "0.2.5.1.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1FW": "Shaun von Berg",
+          "1PT": "Ajmal Shahzad",
+          "1TD": "Phil Mustard",
+          "2": "Ganapathi Vignesh",
+          "229": "Ryan Jay Sidebottom",
+          "4Z": "JP Duminy",
+          "64": "Wayne Parnell",
+          "7J": "Owais Shah",
+          "83": "Ravi Bopara",
+          "98": "Imran Tahir",
+          "AM": "Hardus Viljoen",
+          "B8": "Moeen Ali",
+          "BS": "Jason Roy",
+          "D7": "Tymal Mills",
+          "G0": "Dawid Malan",
+          "KI": "Liam Plunkett",
+          "LS": "Aaron Phangiso",
+          "M8": "Robbie Frylinck"
+        },
+        "partnerships": [
+          "83.27.11.G0.12.10.40.21",
+          "G0.18.13.BS.18.10.38.23",
+          "G0.1.1.1C0.5.7.7.8",
+          "G0.50.21.B8.37.26.89.47",
+          "G0.2.3.1TD.1.4.3.7",
+          "G0.5.3.7J.3.4.9.7",
+          "7J.0.1.KI.1.1.1.2",
+          "KI.6.4.D7.1.2.8.6"
+        ]
+      },
       "runs": 195,
       "team": "England Champions",
       "wickets": 7
