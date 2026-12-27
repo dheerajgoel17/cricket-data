@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-28 02:00 IST
+# Cricket value bets - 2026-12-28 03:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 10 prices
-- **smarkets**: ok, 342 prices
-- **feedl**: ok, 578 prices, 16 events
+- **smarkets**: ok, 346 prices
+- **feedl**: ok, 578 prices, 17 events
 - **feedk**: ok, 164 prices, 5 events
 - **feedg**: ok, 24 prices, 3 events
 - **feede**: ok, 160 prices, 7 events
 - **feedf**: ok, 130 prices, 6 events
-- **feedj**: ok, 573 prices, 7 events
-- **feedh**: ok, 1414 prices, 39 events
-- **feedi**: ok, 1315 prices, 24 events
+- **feedj**: ok, 447 prices, 6 events
+- **feedh**: ok, 1414 prices, 40 events
+- **feedi**: ok, 1384 prices, 25 events
 
-Matches starting in next 168h: **20**, markets priced: **240**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **21**, markets priced: **236**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,6 @@ Matches starting in next 168h: **20**, markets priced: **240**, value bets: **7*
 - **Fortune vs Seven Rings Cement / 1st innings - Shanto, Najmul Hossain total / Najmul Hossain Shanto under 20.5** - why: Model 62% vs market 50% for under 20.5 runs; form 24.5 runs/inn recency-weighted T20 (n_eff 29.5; last 5: 47, 63, 11, 7, 8), bats in 93% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 2 inns avg 55.0; context adj: opposition strength -7%; weather: high humidity 84%, cloud cover 92%. Notes: 2 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **South Africa (Women) vs India (Women) / To score 50 - Tazmin Brits / Tazmin Brits 50+ no** - why: Model 85% vs market 79% for 50+ runs; form 28.0 runs/inn recency-weighted T20 (n_eff 30.1; last 5: 51, 22, 35, 46, 15), bats in 94% of games played; at JB Marks Oval, Potchefstroom: 2 inns avg 11.5; vs India Women: 1 inns avg 51.0; context adj: opposition strength +2%; weather: rain chance up to 78%, high humidity 87%. Notes: 4 market source(s) for fair price; model 0.853 vs market 0.795; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 78% rain chance, 0.7 mm forecast during the match - shortened match or void props possible
 
-Unmatched team names (add to mappings/teams.csv): Ghani Glass (male), Ghani Value Glass (male), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Kingsmen Academy (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
+Unmatched team names (add to mappings/teams.csv): Ghani Glass (male), Ghani Value Glass (male), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Kingsmen Academy (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male), Z Sports (male)
 
-Runtime 140.9s. Snapshot: `odds_20261227T203040Z.jsonl.gz`
+Runtime 158.1s. Snapshot: `odds_20261227T213050Z.jsonl.gz`
