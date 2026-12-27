@@ -4,35 +4,10 @@
   "start_utc": "2026-12-27T13:30:00Z",
   "alerted_at": "2026-12-24T18:34:25.925623+00:00"
  },
- "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_milestone||David Warner 50+ no|49.5|under": {
-  "edge": 0.1131,
-  "start_utc": "2026-12-27T08:15:00Z",
-  "alerted_at": "2026-12-25T06:04:19.226195+00:00"
- },
- "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_milestone||Jake Fraser-McGurk 50+ no|49.5|under": {
-  "edge": 0.0842,
-  "start_utc": "2026-12-27T08:15:00Z",
-  "alerted_at": "2026-12-25T06:04:19.226195+00:00"
- },
- "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_milestone||Cameron Bancroft 50+ no|49.5|under": {
-  "edge": 0.0655,
-  "start_utc": "2026-12-27T08:15:00Z",
-  "alerted_at": "2026-12-25T06:04:19.226195+00:00"
- },
- "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_sixes||David Warner under 0.5|0.5|under": {
-  "edge": 0.1024,
-  "start_utc": "2026-12-27T08:15:00Z",
-  "alerted_at": "2026-12-26T08:33:49.737194+00:00"
- },
  "female|India Women|South Africa Women|2026-12-29|batter_milestone||Tazmin Brits 50+ no|49.5|under": {
   "edge": 0.078,
   "start_utc": "2026-12-29T16:00:00Z",
   "alerted_at": "2026-12-26T23:34:40.018980+00:00"
- },
- "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_runs||Michael Bracewell under 16.5|16.5|under": {
-  "edge": 0.0573,
-  "start_utc": "2026-12-27T08:15:00Z",
-  "alerted_at": "2026-12-27T01:35:15.815211+00:00"
  },
  "male|Adelaide Strikers|Brisbane Heat|2026-12-28|batter_runs||Mackenzie Harvey under 17.5|17.5|under": {
   "edge": 0.0889,
@@ -43,5 +18,10 @@
   "edge": 0.0524,
   "start_utc": "2026-12-28T08:15:00Z",
   "alerted_at": "2026-12-27T03:32:43.991555+00:00"
+ },
+ "male|Adelaide Strikers|Brisbane Heat|2026-12-28|batter_fours||Tim Robinson under 1.5|1.5|under": {
+  "edge": 0.0575,
+  "start_utc": "2026-12-28T08:15:00Z",
+  "alerted_at": "2026-12-27T08:32:19.710078+00:00"
  }
 }
