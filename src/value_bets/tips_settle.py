@@ -1469,9 +1469,14 @@ def settle_parlay(tip: dict, index: list[dict], matches: list[dict], *, scorecar
         return None
     elif "won" in statuses:
         status = "won"
-        # A quoted price may include a boost. A reduced ticket uses the remaining leg prices.
+        # A quoted price may include a boost. A reduced ticket uses the remaining leg prices; when the slip priced only the whole ticket, what a
+        # reduced one pays is not known, so the stake is returned rather than a price made up.
         if any(leg_status != "won" for leg_status in statuses):
-            odds = prod(leg["odds"] for leg, leg_status in zip(legs, statuses, strict=True) if leg_status == "won")
+            left = [leg.get("odds") for leg, leg_status in zip(legs, statuses, strict=True) if leg_status == "won"]
+            if all(left):
+                odds = prod(left)
+            else:
+                status = "void"
     else:
         status = "push" if "push" in statuses else "void"
     return {"status": status, "pnl_u": tip_pnl_u(status, odds, units=tip["units"]),

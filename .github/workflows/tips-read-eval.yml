@@ -1,7 +1,7 @@
 name: Tips reader eval
 
-# Runs the two free models over the golden tipster posts (tests/value_bets/golden_tips.json). Every case must pass before TIPS_AI_READ is turned on,
-# and again whenever the reader or the golden file changes. Uses the Cloudflare and Groq keys the repository already holds; nothing is pasted anywhere.
+# Reads the golden tipster posts (tests/value_bets/golden_tips.json) with the live reader model. Every case must pass before TIPS_AI_READ is turned on,
+# and again whenever the reader or the golden file changes. Uses the Deploy key the repository already holds; nothing is pasted anywhere.
 on:
   pull_request:
     paths:
@@ -10,12 +10,8 @@ on:
       - ".github/workflows/tips-read-eval.yml"
   workflow_dispatch:
     inputs:
-      solo:
-        description: "Diagnosis: let the one working reader answer both slots"
-        type: boolean
-        default: false
       ping:
-        description: "Only check that each reader answers (one small call each)"
+        description: "Only check that the reader answers (one small call)"
         type: boolean
         default: false
 
@@ -24,11 +20,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      TIPS_CLOUDFLARE_API_BASE: ${{ vars.TIPS_CLOUDFLARE_API_BASE }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.TIPS_CLOUDFLARE_AI_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       DEPLOY_API_KEY: ${{ secrets.DEPLOY_API_KEY }}
-      TIPS_EVAL_SOLO: ${{ inputs.solo && '1' || '' }}
+      NEWS_RSS_SEARCH_URL: ${{ vars.NEWS_RSS_SEARCH_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

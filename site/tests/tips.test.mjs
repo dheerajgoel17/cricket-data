@@ -140,7 +140,11 @@ test("normalizes a parlay as one open tip and validates all legs", () => {
   assert.equal(normalizeIngestTip(body, { ...pick, legs }).tip.odds, 1.797304);
   assert.equal(normalizeIngestTip(body, { ...pick, legs, odds: 1.82 }).tip.odds, 1.82);
   assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, action: "lay" }] }).error);
-  assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, odds: null }] }).error);
+  assert.ok(normalizeIngestTip(body, { ...pick, legs: [first, { ...second, odds: null }] }).error);  // no price anywhere for that leg
+  const priced = normalizeIngestTip(body, { ...pick, odds: 1.7, legs: [first, { ...second, odds: undefined }] }).tip;
+  assert.equal(priced.odds, 1.7);
+  assert.deepEqual(priced.legs.map((leg) => leg.odds), [1.5, null]);  // never the 1.85 default on a leg the slip did not price
+  assert.ok(normalizeIngestTip(body, { ...pick, odds: 1.7, legs: [first, { ...second, odds: 1 }] }).error);
 });
 
 test("dedupeTips: one bet posted on two channels is one tip, keeping the copy with its own price", async () => {

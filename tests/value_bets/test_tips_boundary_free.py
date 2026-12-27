@@ -1,6 +1,6 @@
 import copy
 
-from value_bets import tips_ai, tips_parse, tips_poll, tips_repair, tips_settle
+from value_bets import tips_parse, tips_poll, tips_repair, tips_settle
 
 POST = "Total Boundaries Over Not 12\nPS vs MR\n5 units"
 MARKET = "match_total_boundary_free_overs"
@@ -13,7 +13,6 @@ def test_tradecric_boundary_free_is_not_total_boundaries_or_overs():
         "fancy", MARKET, "under", 11.5, 2.0)
     assert tips_parse.parse_tip_text("Total boundaries under 40.5")["market"] == "match_total_boundaries"
     assert tips_parse.parse_tip_text("Total overs without a boundary 12 Not")["market"] == MARKET
-    assert tips_ai.validate(POST, {"market": "match_total_boundaries", "line": "12", "side": "under"}) is None
 
 
 def test_open_tradecric_reclassified_without_touching_closed_rows():
