@@ -234,3 +234,19 @@ describe("useHotRows on the page of a match priced only in play", () => {
     expect(r.result.current.data.map((x: any) => [x.pid, x.line])).toEqual([["id0", 20.5]]);
   });
 });
+
+describe("useHotRows on the page of a match whose sides also play a women's match that day", () => {
+  // 27 Dec 2026: Auckland v Northern Brave, women then men. Both pairs read as the same two side keys, so only the gender keeps them apart.
+  const men = { ...line("id0", at(28, 15), "Auckland Aces vs Northern Districts Knights"), team: "Auckland Aces" };
+  const women = { ...line("id1", at(28, 11), "Auckland Hearts (Wom) vs Northern Brave (Wom)"), team: "Auckland Hearts (Wom)" };
+
+  it.each([["male", "id0"], ["female", "id1"]])("lists only the %s match's lines", async (gender, pid) => {
+    env.doc.lines = [women, men];
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const wrapper = ({ children }: { children: ReactNode }) => createElement(QueryClientProvider, { client }, children);
+    const start = gender === "male" ? men.start_utc : women.start_utc;
+    const r = renderHook(() => useHotRows(undefined, ["Auckland", "Northern Brave"], 0, "all", undefined, undefined, false, { start, fmt: "T20", gender }), { wrapper });
+    await flush(); landAll(); await settle();
+    expect(r.result.current.data.map((x: any) => x.pid)).toEqual([pid]);
+  });
+});

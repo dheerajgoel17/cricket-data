@@ -242,7 +242,7 @@ export function FixturePage() {
           <AnimatedHeight>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="flex min-w-0 flex-col gap-tight">
-          {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} archive={archived ? doc : undefined} saved={final ? saved : null} archivedScore={match?.archivedSummary ? match : undefined} />}
+          {tab === "props" && <HotProps teams={[fx.a, fx.b]} start={fx.start} fmt={fx.fmt} gender={fx.gender} archive={archived ? doc : undefined} saved={final ? saved : null} archivedScore={match?.archivedSummary ? match : undefined} />}
           {tab === "scorecard" && <Scorecard fx={fx} match={match} teams={known} />}
           {tab === "odds" && <MovementPanel fx={fx} match={match} />}
           {tab === "preview" && <MatchPreview fx={fx} teams={known} fmt={fmt} match={match} />}

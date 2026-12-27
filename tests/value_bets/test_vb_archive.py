@@ -482,6 +482,24 @@ def test_heal_book_restores_lines_a_partial_post_start_pull_wiped(tmp_path):
     assert by[30.5] == ["Dafabet", "FairWin247 Premium"]
 
 
+def test_heal_book_never_takes_the_other_genders_match_for_the_same_two_sides(tmp_path):
+    """27 Dec 2026: Auckland v Northern Brave, the women at 23:30 UTC and the men at 03:15. The side keys drop "Women", so the heal filed each one's lines under the other's start."""
+    men, women = "Auckland Aces vs Northern Districts Knights", "Auckland Hearts (Wom) vs Northern Brave (Wom)"
+    first, second = "2026-12-26T23:30:00Z", "2026-12-27T03:15:00Z"
+    sched = [{"start_utc": "2026-12-26T23:30Z", "format": "T20", "gender": "female", "team_a": "Auckland Women", "team_b": "Northern Brave Women", "series": "Women's Super Smash", "status": ""},
+             {"start_utc": "2026-12-27T03:15Z", "format": "T20", "gender": "male", "team_a": "Auckland", "team_b": "Northern Brave", "series": "Super Smash", "status": ""}]
+    rows = [line(pid="w1", match=women, competition="Super Smash, Women", start_utc=first), line(pid="m1", match=men, competition="super-smash", start_utc=second)]
+    update(tmp_path, {"generated_at_utc": "a", "events": [], "fancy": [], "lines": rows}, dt.datetime(2026, 12, 26, 20, 0, tzinfo=dt.timezone.utc), None, sched)
+    now = dt.datetime(2026, 12, 27, 2, 38, tzinfo=dt.timezone.utc)
+    pulled = {"generated_at_utc": "b", "lines": [], "fancy": [], "events": [{"match": men, "competition": "super-smash", "start_utc": second}]}
+
+    def healed(schedule):
+        return sorted((x["pid"], x["start_utc"][:16]) for x in heal_book(pulled, tmp_path, now, None, schedule)["lines"])
+
+    assert healed(sched) == [("m1", second[:16]), ("w1", first[:16])], "both still on: each under its own start"
+    assert healed([{**sched[0], "status": "Completed"}, sched[1]]) == [("m1", second[:16])], "the women's match is over: it does not come back at the men's time"
+
+
 def test_a_tests_in_play_line_never_reaches_the_archive_or_the_published_file(tmp_path):
     """Day 1 at stumps the book re-lists the Test under 10 Nov and prices a batter on 57 not out at 95.5. Held before the archive, it is in neither: not filed, not healed back."""
     from value_bets.booklines import carry_started, hold_started

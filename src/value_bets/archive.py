@@ -388,7 +388,7 @@ def _prev_from_archive(book: dict, root: Path, extra: list[dict] | None = None) 
             continue
         if not d:
             continue
-        g = next((g for g in wanted if _same_match(d, g["k"], g["start"])), None)
+        g = next((g for g in wanted if g["gender"] == _archived_gender(d) and _same_match(d, g["k"], g["start"])), None)  # the side keys drop "Women"
         if not g:
             continue
         # a match the schedule has on is stamped with the schedule's start: the archive keeps the first start a book gave, which can be hours off (a delayed or re-timed match)

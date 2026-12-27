@@ -63,7 +63,7 @@ export function otherHotCount(lines: any[], day: number, now = Date.now()): numb
 
 export type HotScope =
   | { day: number }                                            // the home: the lines of one local day
-  | { teams: [string, string]; archive: boolean; start?: string; fmt?: string };            // a fixture page: the lines of that pair of sides (an archived match whatever its age)
+  | { teams: [string, string]; archive: boolean; start?: string; fmt?: string; gender?: string }; // a fixture page: the lines of that pair of sides (an archived match whatever its age); `gender` keeps the other one's match off it
 
 /** A fixture page that knows its match shows that match's lines whatever their age: the price file can hold a match a while longer than the home keeps it. */
 export const anyAge = (scope: HotScope): boolean => "teams" in scope && (scope.archive || !!scope.start);
@@ -75,7 +75,7 @@ export const anyAge = (scope: HotScope): boolean => "teams" in scope && (scope.a
 export function hotLines(lines: any[], scope: HotScope, now = Date.now()): any[] {
   const priced = (l: any) => l.start_utc && l.books?.length;
   if ("teams" in scope) {
-    const fixture = { a: scope.teams[0], b: scope.teams[1], start: scope.start, fmt: scope.fmt };
+    const fixture = { a: scope.teams[0], b: scope.teams[1], start: scope.start, fmt: scope.fmt, gender: scope.gender };
     return lines.filter((l) => priced(l) && sameFixture(l, fixture) && (anyAge(scope) || Date.parse(l.start_utc) > now - keepMsFor(l.fmt)));
   }
   return lines.filter((l) => priced(l) && hotDay(l.start_utc, l.fmt, now) === scope.day);
