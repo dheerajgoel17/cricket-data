@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "3EH.16.10.3.0.17.24.5.GJT/-/",
+          "36G.20.15.2.1.33.42.2.DIK.BEE/-/",
+          "37Q.52.42.5.1.101.142.2.GJT.ATM/-/",
+          "4WP.61.42.5.3.116.160.1.DIK/-/",
+          "389.7.9.0.0.118.164.4.ATM/-/",
+          "B3U.3.1.0.0/-",
+          "3C8.4.2.0.0/-",
+          "3EX/-",
+          "B8B/-",
+          "66F/-",
+          "TN/-"
+        ],
+        "bowl": [
+          "DIK.25.24.0.2",
+          "65O.32.18.0.0",
+          "GJT.32.24.0.2",
+          "BEK.17.18.0.0",
+          "BEE.34.18.0.0",
+          "GBD.25.18.0.0"
+        ],
+        "extras": "2.1.1.1.0",
+        "names": {
+          "36G": "Rachel Trenaman",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3C8": "Hayley Silver-Holmes",
+          "3EH": "Tahlia Wilson",
+          "3EX": "Lilly Mills",
+          "4": "Kuthethur Vasudevadas",
+          "4WP": "Anika Learoyd",
+          "65O": "Simran Dil Bahadur",
+          "66F": "Darcie Brown",
+          "ATM": "Shweta Sehrawat",
+          "B3U": "Sianna Ginger",
+          "B8B": "Frankie Nicklin",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "DIK": "Sayali Satghare",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "3EH.16.10.36G.7.7.24.17",
+          "36G.13.8.37Q.5.8.18.16",
+          "37Q.47.34.4WP.49.35.100.69",
+          "4WP.12.7.389.6.8.18.15",
+          "389.1.1.B3U.3.1.4.2",
+          "B3U.0.0.3C8.4.2.4.2"
+        ]
+      },
       "runs": 168,
       "team": "Australia A Women",
       "wickets": 5
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "D6U.69.41.5.5.89.129.1.3C8/-/",
+          "FNP.42.24.3.3.46.84.2.B3U.389/-/",
+          "KAG.11.10.1.0.63.105.2.TN.66F/-/",
+          "BEK.3.7.0.0.79.127.2.3EX.4WP/-/",
+          "GBD.0.2.0.0.81.127.2.3EX.66F/-/",
+          "ATM.9.9.0.1.97.140.1.TN/-/",
+          "BEE.3.4.0.0.96.140.5.3EX/-/",
+          "BWY.2.3.0.0.107.148.2.B8B.3C8/-/",
+          "DIK.1.3.0.0.101.142.1.TN/-/",
+          "65O.15.11.2.0/-",
+          "GJT.1.5.0.0.119.161.4.B3U/-/"
+        ],
+        "bowl": [
+          "B8B.21.24.0.1",
+          "TN.24.18.0.3",
+          "66F.27.17.0.0",
+          "3EX.40.24.1.3",
+          "B3U.34.24.0.1",
+          "3C8.12.12.0.1"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "389": "Nicole Faltum",
+          "3C8": "Hayley Silver-Holmes",
+          "3EX": "Lilly Mills",
+          "4": "Kuthethur Vasudevadas",
+          "4WP": "Anika Learoyd",
+          "65O": "Simran Dil Bahadur",
+          "66F": "Darcie Brown",
+          "ATM": "Shweta Sehrawat",
+          "B3U": "Sianna Ginger",
+          "B8B": "Frankie Nicklin",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6U": "Dinesh Vrinda",
+          "DIK": "Sayali Satghare",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "D6U.40.22.FNP.42.24.84.46",
+          "D6U.10.7.KAG.11.10.21.17",
+          "D6U.18.9.BEK.3.7.22.16",
+          "D6U.0.0.GBD.0.2.0.2",
+          "D6U.1.3.ATM.1.5.2.8",
+          "ATM.8.3.BEE.3.4.11.7",
+          "ATM.0.1.BWY.0.0.0.1",
+          "BWY.1.1.DIK.1.3.2.4",
+          "BWY.1.2.65O.5.4.6.6",
+          "65O.10.7.GJT.1.5.13.12"
+        ]
+      },
       "runs": 161,
       "team": "India A Women",
       "wickets": 10

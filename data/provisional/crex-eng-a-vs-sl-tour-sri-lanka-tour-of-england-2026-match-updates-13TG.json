@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "65I.23.16.2.1.21.38.2.31V.1HY/30.33-128.59/",
+          "17B.31.18.4.2.39.70.2.1HY.KC4/26.95-130.41/",
+          "4XE.13.11.0.1.48.77.2.6JL.1HY/0.00-0.00/",
+          "4XR.23.22.0.1.94.121.2.698.1BR/22.40-125.95/",
+          "LN.2.4.0.0.55.81.2.6JL.46U/20.70-130.05/",
+          "K2.13.14.2.0.75.100.2.1HY.46U/20.92-129.63/",
+          "7NM.5.7.0.0.88.117.2.46U.1BR/22.63-103.43/",
+          "7XP.10.13.1.0.118.154.4.KC5/19.57-113.22/",
+          "4XH.22.12.1.2.114.151.3.46U/-/",
+          "4XS.1.3.0.0/4.31-61.54",
+          "IY.0.1.0.0/4.88-75.48",
+          "17J/0.40-22.22",
+          "BUC/5.00-50.00"
+        ],
+        "bowl": [
+          "1C3.25.12.0.0",
+          "31V.12.18.0.1",
+          "698.30.18.0.1",
+          "6TY.13.6.0.0",
+          "1HY.20.24.0.2",
+          "6JL.22.24.0.2",
+          "46U.27.18.0.2"
+        ],
+        "extras": "0.7.5.1.0",
+        "names": {
+          "17B": "Kamil Mishara",
+          "17J": "Dilshan Madushanka",
+          "1BR": "Paul Walter",
+          "1C3": "Luke Wood",
+          "1HY": "Mason Crane",
+          "2": "Ganapathi Vignesh",
+          "31V": "Saqib Mahmood",
+          "46U": "Tom Hartley",
+          "4XE": "Lahiru Udara",
+          "4XH": "Tharindu Ratnayake",
+          "4XR": "Charith Asalanka",
+          "4XS": "Maheesh Theekshana",
+          "65I": "Pathum Nissanka",
+          "698": "Henry Crocombe",
+          "6JL": "James Coles",
+          "6TY": "James Sales",
+          "7NM": "Janith Liyanage",
+          "7XP": "Dunith Wellalage",
+          "BUC": "Eshan Malinga",
+          "IY": "Dushmantha Chameera",
+          "K2": "Dasun Shanaka",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "LN": "Kamindu Mendis"
+        },
+        "partnerships": [
+          "65I.23.16.17B.10.6.38.22",
+          "17B.21.12.4XE.9.6.32.18",
+          "4XE.4.5.4XR.2.4.7.9",
+          "4XR.2.3.LN.2.4.4.7",
+          "4XR.6.6.K2.13.14.19.20",
+          "4XR.11.6.7NM.5.7.17.13",
+          "4XR.2.3.7XP.2.3.4.6",
+          "7XP.7.8.4XH.22.12.30.20",
+          "7XP.1.2.4XS.0.2.3.4",
+          "4XS.1.1.IY.0.1.2.2"
+        ]
+      },
       "runs": 156,
       "team": "Sri Lanka",
       "wickets": 9
     },
     {
       "balls": 38,
+      "card": {
+        "bat": [
+          "1BR.34.20.3.2/-",
+          "B8L.19.12.3.0.26.50.2.4XS.BUC/-/",
+          "KC4.10.7.2.0/-",
+          "6JL/-",
+          "KC5/-",
+          "M6Z/-",
+          "46V/-",
+          "6TY/-",
+          "46U/-",
+          "1HY/0.00-0.00",
+          "1C3/4.00-80.00",
+          "31V/7.00-77.78",
+          "698/-"
+        ],
+        "bowl": [
+          "17J.25.12.0.0",
+          "4XS.19.12.0.1",
+          "IY.23.8.0.0",
+          "BUC.8.6.0.0"
+        ],
+        "extras": "0.1.11.1.0",
+        "names": {
+          "17J": "Dilshan Madushanka",
+          "1BR": "Paul Walter",
+          "1C3": "Luke Wood",
+          "1HY": "Mason Crane",
+          "2": "Ganapathi Vignesh",
+          "31V": "Saqib Mahmood",
+          "46U": "Tom Hartley",
+          "46V": "Matthew Revis",
+          "4XS": "Maheesh Theekshana",
+          "698": "Henry Crocombe",
+          "6JL": "James Coles",
+          "6TY": "James Sales",
+          "B8L": "Ben McKinney",
+          "BUC": "Eshan Malinga",
+          "IY": "Dushmantha Chameera",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "M6Z": "Caleb Falconer"
+        },
+        "partnerships": [
+          "1BR.20.15.B8L.19.12.50.27",
+          "1BR.14.5.KC4.10.7.26.12"
+        ]
+      },
       "runs": 76,
       "team": "England A",
       "wickets": 1

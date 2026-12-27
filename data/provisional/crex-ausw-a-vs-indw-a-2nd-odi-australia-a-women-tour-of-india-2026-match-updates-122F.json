@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "EOL.37.49.6.0.111.118.2.B3S.66F/-/",
+          "XE.36.32.7.0.63.58.2.B3S.3EH/-/",
+          "65J.112.84.16.2.211.242.2.66F.3EX/-/",
+          "FNP.60.66.7.1.254.284.2.3EX.4WP/28.00-65.12/",
+          "KAG.60.46.7.2/-",
+          "GBD.0.6.0.0.262.289.2.66F.3EV/-/",
+          "BEK.3.7.0.0.276.299.2.66F.B3S/39.00-73.58/",
+          "DIK.12.12.1.0/0.00-0.00",
+          "GJT/-",
+          "D6Z/-",
+          "PYP/-"
+        ],
+        "bowl": [
+          "TN.33.36.0.0",
+          "66F.39.48.0.3",
+          "3C8.57.54.0.0",
+          "3EV.47.36.0.0",
+          "3EX.70.60.0.1",
+          "B3S.44.30.0.2",
+          "37H.47.36.0.0"
+        ],
+        "extras": "0.1.15.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "37H": "Charli Knott",
+          "3C8": "Hayley Silver-Holmes",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "3EX": "Lilly Mills",
+          "4WP": "Anika Learoyd",
+          "65J": "Yastika Bhatia",
+          "66F": "Darcie Brown",
+          "B3S": "Milly Illingworth",
+          "BEK": "Minnu Mani",
+          "D6Z": "Amandeep Kaur",
+          "DIK": "Sayali Satghare",
+          "EOL": "Tanisha Singh",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma",
+          "PYP": "Akshita Bhagat",
+          "TN": "Tayla Vlaeminck",
+          "XE": "Priya Punia"
+        },
+        "partnerships": [
+          "EOL.14.31.XE.36.32.58.63",
+          "EOL.23.18.65J.33.30.60.48",
+          "65J.79.54.FNP.41.48.124.102",
+          "FNP.19.18.KAG.21.25.42.43",
+          "KAG.5.2.GBD.0.6.5.8",
+          "KAG.7.7.BEK.3.7.10.14",
+          "KAG.27.12.DIK.12.12.39.24"
+        ]
+      },
       "runs": 338,
       "team": "India A Women",
       "wickets": 6
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "3EH.79.77.8.0.183.219.2.BEK.65J/56.50-94.17/",
+          "389.12.20.1.0.41.34.1.DIK/22.50-56.25/",
+          "4WP.54.29.9.2.85.110.2.BEK.65J/12.50-69.44/",
+          "37H.63.37.7.3.148.202.2.BEK.KAG/38.50-70.00/",
+          "386.2.12.0.0.168.209.8.GJT.65J/24.00-94.12/",
+          "3EV.38.43.4.0.254.284.3.GBD/-/",
+          "3C8.47.51.5.0.289.321.1.DIK/34.00-100.00/",
+          "3EX.12.11.2.0.272.303.2.GBD.PYP/13.00-61.90/",
+          "B3S.22.14.1.2/-",
+          "66F.2.4.0.0/-",
+          "TN/-"
+        ],
+        "bowl": [
+          "DIK.69.60.0.2",
+          "PYP.34.30.0.0",
+          "D6Z.71.48.0.0",
+          "GJT.73.60.0.1",
+          "BEK.48.60.0.3",
+          "GBD.43.39.0.2"
+        ],
+        "extras": "0.3.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "37H": "Charli Knott",
+          "386": "Katie Mack",
+          "389": "Nicole Faltum",
+          "3C8": "Hayley Silver-Holmes",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "3EX": "Lilly Mills",
+          "4WP": "Anika Learoyd",
+          "65J": "Yastika Bhatia",
+          "66F": "Darcie Brown",
+          "B3S": "Milly Illingworth",
+          "BEK": "Minnu Mani",
+          "D6Z": "Amandeep Kaur",
+          "DIK": "Sayali Satghare",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma",
+          "PYP": "Akshita Bhagat",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "3EH.20.21.389.12.20.34.41",
+          "3EH.20.15.4WP.54.29.76.44",
+          "3EH.29.26.37H.63.37.92.63",
+          "3EH.5.8.386.2.12.7.20",
+          "3EH.5.7.3EV.5.8.10.15",
+          "3EV.33.35.3C8.28.36.65.71",
+          "3C8.7.7.3EX.12.11.19.18",
+          "3C8.12.8.B3S.6.9.18.17",
+          "B3S.16.5.66F.2.4.20.9"
+        ]
+      },
       "runs": 341,
       "team": "Australia A Women",
       "wickets": 8

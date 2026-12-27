@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "9PE.79.93.9.1.187.185.2.Q2T.KC5/48.00-89.30/",
+          "PYO.79.81.13.0.149.148.5.Q2V/-/",
+          "MXN.22.18.0.2.200.197.2.Q2T.KBJ/66.00-144.53/",
+          "9LV.63.53.8.1.297.341.1.KC0/27.78-52.52/",
+          "9LW.80.54.8.3/41.67-84.84",
+          "MAZ.7.2.0.1/39.71-110.76",
+          "PYM/22.00-83.54",
+          "MB1/4.67-57.14",
+          "NDB/2.00-33.33",
+          "FUX/6.00-66.67",
+          "MAR/4.00-15.38"
+        ],
+        "bowl": [
+          "M5F.56.48.0.0",
+          "PJM.53.60.0.0",
+          "Q2T.55.42.0.2",
+          "Q2U.40.42.0.0",
+          "KC0.80.60.0.1",
+          "LLR.21.18.0.0",
+          "Q2V.41.30.0.1"
+        ],
+        "extras": "0.4.15.1.0",
+        "names": {
+          "5": "Murali Vijay",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "FUX": "Umar Zaib",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PJM": "Tom Edwards",
+          "PYM": "Hasnain Abbas Dar",
+          "PYO": "Jahangir Bilal",
+          "Q2T": "Subhaan Ali",
+          "Q2U": "Tom Bradley",
+          "Q2V": "George Harris"
+        },
+        "partnerships": [
+          "9PE.60.68.PYO.79.81.148.149",
+          "9PE.19.25.MXN.15.13.37.38",
+          "MXN.7.5.9LV.4.9.12.14",
+          "9LV.59.44.9LW.78.53.144.97",
+          "9LW.2.1.MAZ.7.2.9.3"
+        ]
+      },
       "runs": 350,
       "team": "Pakistan U19",
       "wickets": 4
     },
     {
       "balls": 124,
+      "card": {
+        "bat": [
+          "KBJ.32.20.6.0.36.59.5.MAR/27.31-81.99/",
+          "KC0.46.24.6.2.46.81.2.MAR.9LV/13.50-75.23/",
+          "KC5.15.11.3.0.75.108.2.MB1.9LW/23.67-83.39/",
+          "PQ7.0.4.0.0.52.82.2.MB1.PYM/58.00-68.24/",
+          "LLR.21.25.2.1.101.132.1.9LV/20.38-91.57/",
+          "LCA.21.22.1.2.108.140.1.NDB/37.33-123.08/",
+          "Q2V.6.6.1.0.116.149.1.PYO/17.00-130.77/",
+          "M5F.0.1.0.0.111.142.1.9LV/4.50-39.13/",
+          "Q2U.3.6.0.0/6.00-35.29",
+          "Q2T.0.4.0.0.120.149.8.PYO.MAZ/8.00-64.00/",
+          "PJM.0.1.0.0.124.150.5.9LV/1.00-16.67/"
+        ],
+        "bowl": [
+          "FUX.34.18.0.0",
+          "MAR.35.30.0.2",
+          "MB1.40.30.0.2",
+          "NDB.22.24.0.1",
+          "9LV.16.16.0.3",
+          "PYO.2.6.0.2"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "FUX": "Umar Zaib",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "NDB": "Rizwanullah",
+          "PJM": "Tom Edwards",
+          "PQ7": "Theo Lamey",
+          "PYM": "Hasnain Abbas Dar",
+          "PYO": "Jahangir Bilal",
+          "Q2T": "Subhaan Ali",
+          "Q2U": "Tom Bradley",
+          "Q2V": "George Harris"
+        },
+        "partnerships": [
+          "KBJ.32.20.KC0.26.16.59.36",
+          "KC0.20.8.KC5.1.2.22.10",
+          "KC5.1.2.PQ7.0.4.1.6",
+          "KC5.13.7.LLR.12.16.26.23",
+          "LLR.9.9.LCA.14.17.24.26",
+          "LCA.7.5.Q2V.1.2.8.7",
+          "Q2V.1.2.M5F.0.1.2.3",
+          "Q2V.4.2.Q2U.2.3.7.5",
+          "Q2U.0.0.Q2T.0.4.0.4",
+          "Q2U.1.3.PJM.0.1.1.4"
+        ]
+      },
       "runs": 150,
       "team": "England U19",
       "wickets": 10

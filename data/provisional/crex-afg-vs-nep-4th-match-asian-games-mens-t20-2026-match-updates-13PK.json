@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4IS.2.8.0.0.14.10.2.124.72Y/34.00-117.24/",
+          "8W1.0.2.0.0.6.1.1.124/3.00-30.00/",
+          "N1.9.9.2.0.25.16.1.124/16.96-116.77/",
+          "M51.30.33.2.1.75.55.2.69M.4NY/-/",
+          "JH.30.40.2.0.114.95.2.69M.YT/28.70-137.19/",
+          "163.7.10.1.0.87.65.5.69M/18.43-110.26/",
+          "2YI.0.1.0.0.88.65.5.69M/21.19-123.54/",
+          "7SO.17.15.3.0/15.00-96.77",
+          "EQ7.1.2.0.0/6.00-120.00",
+          "DBG/0.00-0.00",
+          "91X/0.00-0.00"
+        ],
+        "bowl": [
+          "124.13.24.0.3",
+          "YT.9.6.0.0",
+          "122.2.6.0.0",
+          "4NY.21.24.0.0",
+          "CN.18.24.0.0",
+          "69M.21.24.1.4",
+          "4G6.14.12.0.0"
+        ],
+        "extras": "3.1.2.0.0",
+        "names": {
+          "122": "Kushal Malla",
+          "124": "Lalit Rajbanshi",
+          "163": "Mohammad Ishaq",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "4G6": "Rohit Paudel",
+          "4IS": "Mohammad Akram Zazai",
+          "4NY": "Dipendra Singh Airee",
+          "69M": "Kushal Bhurtel",
+          "72Y": "Lokesh Bahadur Bam",
+          "7SO": "Nangeyalia Kharote",
+          "8W1": "Hassan Eisakhil",
+          "91X": "Faridoon Dawoodzai",
+          "CN": "Sandeep Lamichhane",
+          "DBG": "Arab Gul Momand",
+          "EQ7": "Abdullah Ahmadzai",
+          "JH": "Najibullah Zadran",
+          "M51": "Faisal Shinozada",
+          "N1": "Karim Janat",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "4IS.1.4.8W1.0.2.1.6",
+          "4IS.1.4.N1.8.4.9.8",
+          "N1.1.5.M51.4.6.6.11",
+          "M51.26.27.JH.13.23.39.50",
+          "JH.1.2.163.9.10.10.12",
+          "JH.0.0.2YI.0.1.0.1",
+          "JH.16.15.7SO.11.11.30.26",
+          "7SO.6.4.EQ7.1.2.7.6"
+        ]
+      },
       "runs": 102,
       "team": "Afghanistan",
       "wickets": 7
     },
     {
       "balls": 104,
+      "card": {
+        "bat": [
+          "69M.0.2.0.0.2.0.2.91X.8W1/32.75-137.17/",
+          "69P.2.4.0.0.19.12.2.EQ7.2YI/24.86-122.35/",
+          "YS.34.35.3.1.60.56.4.2YI.163/18.21-119.44/",
+          "122.9.12.1.0.39.31.4.N1.163/25.18-138.85/",
+          "4G6.33.32.4.0/28.83-122.59",
+          "4NY.15.18.0.0.103.102.2.DBG.JH/34.15-139.62/",
+          "7SA.1.1.0.0/20.27-139.96",
+          "72Y/17.93-147.80",
+          "YT/14.14-151.84",
+          "CN/6.14-87.76",
+          "124/2.67-44.44"
+        ],
+        "bowl": [
+          "91X.10.18.0.1",
+          "7SO.30.24.0.0",
+          "EQ7.15.18.0.1",
+          "N1.25.18.0.0",
+          "DBG.13.20.0.1",
+          "JH.9.6.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "122": "Kushal Malla",
+          "124": "Lalit Rajbanshi",
+          "163": "Mohammad Ishaq",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "4G6": "Rohit Paudel",
+          "4NY": "Dipendra Singh Airee",
+          "69M": "Kushal Bhurtel",
+          "69P": "Aasif Sheikh",
+          "72Y": "Lokesh Bahadur Bam",
+          "7SA": "Gulshan Jha",
+          "7SO": "Nangeyalia Kharote",
+          "8W1": "Hassan Eisakhil",
+          "91X": "Faridoon Dawoodzai",
+          "CN": "Sandeep Lamichhane",
+          "DBG": "Arab Gul Momand",
+          "EQ7": "Abdullah Ahmadzai",
+          "JH": "Najibullah Zadran",
+          "N1": "Karim Janat",
+          "YS": "Sundeep Jora",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "69M.0.2.69P.0.0.0.2",
+          "69P.2.4.YS.10.13.12.17",
+          "YS.7.8.122.9.12.19.20",
+          "YS.17.14.4G6.5.7.25.21",
+          "4G6.28.25.4NY.15.18.46.43",
+          "4G6.0.0.7SA.1.1.1.1"
+        ]
+      },
       "runs": 103,
       "team": "Nepal",
       "wickets": 5

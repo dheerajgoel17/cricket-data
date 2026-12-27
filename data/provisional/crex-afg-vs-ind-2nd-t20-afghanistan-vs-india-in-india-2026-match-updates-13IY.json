@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10Q.37.33.6.0.49.51.2.7OV.16E/32.91-114.81/",
+          "10U.0.3.0.0.9.0.2.E5.16E/25.91-135.39/",
+          "17A.12.15.2.0.56.59.2.16E.15Q/22.64-116.97/",
+          "ME.10.8.1.0.61.67.2.7OV.72/20.23-122.23/",
+          "2YI.26.15.1.2.85.100.2.E5.15Q/21.54-123.09/",
+          "1CG.11.10.2.0.81.96.2.A9.15Q/19.38-127.30/",
+          "8S.20.14.2.1.113.148.2.AJ.B1/22.35-136.17/",
+          "CE.28.16.3.1.115.148.2.7OV.A9/14.49-129.79/",
+          "174.7.3.0.1/8.50-98.84",
+          "11F.4.3.0.0/10.44-120.51",
+          "5XK/4.25-45.95"
+        ],
+        "bowl": [
+          "AJ.25.24.1.1",
+          "E5.35.24.0.2",
+          "A9.28.24.0.1",
+          "16E.32.24.0.1",
+          "7OV.24.18.0.3",
+          "EJ.13.6.0.0"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "15Q": "Tilak Varma",
+          "16E": "Ravi Bishnoi",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "5XK": "Fazalhaq Farooqi",
+          "72": "Sanju Samson",
+          "7OV": "Nitish Kumar Reddy",
+          "8S": "Mohammad Nabi",
+          "A9": "Axar Patel",
+          "AJ": "Jasprit Bumrah",
+          "B1": "Shreyas Iyer",
+          "CE": "Rashid Khan",
+          "E5": "Arshdeep Singh",
+          "EJ": "Shivam Dube",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10Q.0.6.10U.0.3.0.9",
+          "10Q.37.27.17A.11.13.51.40",
+          "17A.1.2.ME.7.5.8.7",
+          "ME.3.3.2YI.5.2.8.5",
+          "2YI.18.10.1CG.11.10.29.20",
+          "2YI.3.3.8S.1.1.4.4",
+          "8S.19.13.CE.28.15.48.28",
+          "CE.0.1.174.0.1.0.2",
+          "174.7.2.11F.4.3.11.5"
+        ]
+      },
       "runs": 159,
       "team": "Afghanistan",
       "wickets": 8
     },
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "72.57.22.7.4.42.99.2.CE.8S/26.70-155.72/",
+          "1DH.39.19.2.4.38.88.2.CE.17A/31.69-189.69/",
+          "CM.38.23.3.2/30.00-145.76",
+          "B1.11.11.0.1.64.123.2.CE.10Q/32.34-138.16/",
+          "15Q.15.14.1.0/44.54-144.94",
+          "7OV/45.00-180.00",
+          "EJ/29.66-152.09",
+          "A9/16.67-130.43",
+          "E5/6.06-99.04",
+          "AJ/2.00-66.67",
+          "16E/9.29-125.00"
+        ],
+        "bowl": [
+          "11F.37.18.0.0",
+          "8S.44.18.0.0",
+          "1CG.25.12.0.0",
+          "CE.36.23.0.3",
+          "174.14.12.0.0",
+          "5XK.6.6.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "15Q": "Tilak Varma",
+          "16E": "Ravi Bishnoi",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "5XK": "Fazalhaq Farooqi",
+          "72": "Sanju Samson",
+          "7OV": "Nitish Kumar Reddy",
+          "8S": "Mohammad Nabi",
+          "A9": "Axar Patel",
+          "AJ": "Jasprit Bumrah",
+          "B1": "Shreyas Iyer",
+          "CE": "Rashid Khan",
+          "CM": "Ishan Kishan",
+          "E5": "Arshdeep Singh",
+          "EJ": "Shivam Dube"
+        },
+        "partnerships": [
+          "72.47.19.1DH.39.19.88.38",
+          "72.10.3.CM.1.1.11.4",
+          "CM.13.11.B1.11.11.24.22",
+          "CM.24.11.15Q.15.14.40.25"
+        ]
+      },
       "runs": 163,
       "team": "India",
       "wickets": 3

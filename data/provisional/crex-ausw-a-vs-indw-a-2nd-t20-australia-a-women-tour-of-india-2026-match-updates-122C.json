@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "386.83.60.11.0/-",
+          "36G.37.25.5.1.54.75.1.GBD/-/",
+          "37H.26.20.3.1.84.113.5.GBD/-/",
+          "4WP.24.16.0.2/-",
+          "37Q/-",
+          "3EV/-",
+          "389/-",
+          "3C8/-",
+          "B8B/-",
+          "B3S/-",
+          "TN/-"
+        ],
+        "bowl": [
+          "BEI.21.18.0.0",
+          "DIK.35.24.0.0",
+          "AUB.13.6.0.0",
+          "BEK.39.24.0.0",
+          "BEE.29.24.0.0",
+          "GBD.41.24.0.2"
+        ],
+        "extras": "0.0.7.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "36G": "Rachel Trenaman",
+          "37H": "Charli Knott",
+          "37Q": "Courtney Webb",
+          "386": "Katie Mack",
+          "389": "Nicole Faltum",
+          "3C8": "Hayley Silver-Holmes",
+          "3EV": "Tess Flintoff",
+          "4WP": "Anika Learoyd",
+          "AUB": "Shabnam Shakil",
+          "B3S": "Milly Illingworth",
+          "B8B": "Frankie Nicklin",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "DIK": "Sayali Satghare",
+          "GBD": "Niki Prasad",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "386.36.30.36G.37.25.75.55",
+          "386.11.10.37H.26.20.38.30",
+          "386.36.20.4WP.24.16.65.36"
+        ]
+      },
       "runs": 178,
       "team": "Australia A Women",
       "wickets": 2
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "M8S.13.18.2.0.28.29.2.B3S.3EV/-/",
+          "D6U.1.3.0.0.11.9.1.3EV/-/",
+          "DYN.8.7.0.1.24.25.2.B8B.4WP/-/",
+          "KAG.11.12.2.0.53.54.2.3C8.B8B/-/",
+          "FNP.6.10.0.0.45.52.2.B8B.3EV/-/",
+          "BEK.16.25.1.0.95.107.2.B3S.B8B/-/",
+          "GBD.54.31.6.2/-",
+          "BEE.16.12.2.0.115.142.2.TN.B8B/-/",
+          "DIK.3.3.0.0/-",
+          "BEI/-",
+          "AUB/-"
+        ],
+        "bowl": [
+          "TN.31.24.0.1",
+          "3EV.24.18.0.1",
+          "3C8.15.18.0.1",
+          "B8B.36.24.0.2",
+          "B3S.13.18.0.2",
+          "37H.21.18.0.0"
+        ],
+        "extras": "1.7.11.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "37H": "Charli Knott",
+          "3C8": "Hayley Silver-Holmes",
+          "3EV": "Tess Flintoff",
+          "4WP": "Anika Learoyd",
+          "AUB": "Shabnam Shakil",
+          "B3S": "Milly Illingworth",
+          "B8B": "Frankie Nicklin",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "D6U": "Dinesh Vrinda",
+          "DIK": "Sayali Satghare",
+          "DYN": "Sujata Dey",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "KAG": "Anushka Sharma",
+          "M8S": "Shipra Giri",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "M8S.6.8.D6U.1.3.9.11",
+          "M8S.3.6.DYN.8.7.16.13",
+          "M8S.4.4.KAG.0.0.4.4",
+          "KAG.11.8.FNP.6.10.23.18",
+          "KAG.0.4.BEK.2.4.2.8",
+          "BEK.14.21.GBD.34.21.53.42",
+          "GBD.17.8.BEE.16.12.35.20",
+          "GBD.3.2.DIK.3.3.6.5"
+        ]
+      },
       "runs": 148,
       "team": "India A Women",
       "wickets": 7

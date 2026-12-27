@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "KBJ.24.26.3.0.56.49.2.FUT.9PE/27.58-81.33/",
+          "PZU.31.48.3.0.103.95.2.NDB.MAR/19.00-65.52/",
+          "KC5.36.34.3.3.119.108.2.NDB.MAZ/23.05-82.03/",
+          "PQ7.58.85.8.0.249.228.2.NDB.MAR/-/",
+          "LLR.74.68.8.2.268.245.2.MB1.9LW/12.71-80.91/",
+          "LCA.32.22.3.1/26.67-115.94",
+          "Q2V.23.14.5.0.286.272.1.MAR/11.00-91.67/",
+          "L9U.7.5.1.0/12.40-54.39",
+          "M5F/4.50-39.13",
+          "Q2U/6.00-35.29",
+          "PZW/-"
+        ],
+        "bowl": [
+          "MAR.55.60.1.1",
+          "MB1.58.60.0.1",
+          "FUT.75.60.0.1",
+          "PYM.6.6.0.0",
+          "9LV.47.54.0.0",
+          "NDB.59.60.0.3"
+        ],
+        "extras": "1.1.13.2.0",
+        "names": {
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "FUT": "Abdul Subhan",
+          "KBJ": "Isaac Mohammed",
+          "KC5": "Joseph Moores",
+          "L9U": "Luke Hands",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "NDB": "Rizwanullah",
+          "PQ7": "Theo Lamey",
+          "PYM": "Hasnain Abbas Dar",
+          "PZU": "Leo Selvey-Clinton",
+          "PZW": "Jack Andrew Geoffrey Auld",
+          "Q2U": "Tom Bradley",
+          "Q2V": "George Harris"
+        },
+        "partnerships": [
+          "KBJ.24.26.PZU.20.30.49.56",
+          "PZU.11.18.KC5.34.29.46.47",
+          "KC5.2.5.PQ7.9.12.13.17",
+          "PQ7.49.73.LLR.67.58.120.131",
+          "LLR.7.10.LCA.9.9.17.19",
+          "LCA.3.4.Q2V.23.14.27.18",
+          "LCA.20.9.L9U.7.5.30.14"
+        ]
+      },
       "runs": 302,
       "team": "England U19",
       "wickets": 6
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "9PE.8.14.2.0.17.12.2.PZW.L9U/51.64-90.02/",
+          "PYN.11.17.2.0.35.29.2.M5F.PZW/37.00-137.04/",
+          "MXN.26.24.4.0.65.51.2.L9U.LCA/86.00-152.21/",
+          "9LV.38.67.2.0.171.124.8.LLR.LCA/26.50-51.83/",
+          "9LW.24.30.3.0.129.103.2.PZW.PQ7/43.88-85.19/",
+          "PYM.56.67.5.0.281.278.1.PZW/5.00-83.33/",
+          "MAZ.86.65.6.5.285.278.1.Q2U/32.00-103.23/",
+          "MB1.14.8.0.2.298.298.4.LCA/2.80-34.15/",
+          "FUT.5.3.1.0.289.283.2.L9U.Q2T/8.20-37.96/",
+          "NDB.2.4.0.0/0.00-0.00",
+          "MAR.0.1.0.0/4.00-16.00"
+        ],
+        "bowl": [
+          "PZW.67.60.0.3",
+          "M5F.41.60.1.1",
+          "L9U.65.48.0.2",
+          "Q2U.59.60.0.1",
+          "LLR.39.48.0.1",
+          "Q2V.21.24.0.0"
+        ],
+        "extras": "2.6.22.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "FUT": "Abdul Subhan",
+          "L9U": "Luke Hands",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PQ7": "Theo Lamey",
+          "PYM": "Hasnain Abbas Dar",
+          "PYN": "Hayam Khan",
+          "PZW": "Jack Andrew Geoffrey Auld",
+          "Q2T": "Subhaan Ali",
+          "Q2U": "Tom Bradley",
+          "Q2V": "George Harris"
+        },
+        "partnerships": [
+          "9PE.8.14.PYN.2.3.12.17",
+          "PYN.9.14.MXN.7.4.17.18",
+          "MXN.19.20.9LV.3.10.22.30",
+          "9LV.24.34.9LW.24.30.52.64",
+          "9LV.11.23.PYM.7.19.20.42",
+          "PYM.49.48.MAZ.86.62.154.110",
+          "MAZ.0.3.MB1.0.1.0.4",
+          "MB1.0.1.FUT.5.3.5.4",
+          "MB1.14.6.NDB.1.3.15.9",
+          "NDB.1.1.MAR.0.1.2.2"
+        ]
+      },
       "runs": 300,
       "team": "Pakistan U19",
       "wickets": 9

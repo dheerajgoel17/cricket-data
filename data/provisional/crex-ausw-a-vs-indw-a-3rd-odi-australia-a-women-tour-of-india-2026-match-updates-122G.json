@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "36G.29.39.2.1.78.76.1.GJT/115.00-78.77/",
+          "3EH.38.38.6.0.74.75.1.GJT/56.50-94.17/",
+          "37Q.95.92.7.0.285.338.2.GBD.EOL/137.00-116.10/",
+          "37H.109.70.12.5.194.242.2.GBD.D6U/38.50-70.00/",
+          "386.11.18.0.0.225.268.8.GJT.BWY/24.00-94.12/",
+          "389.22.21.3.0.264.313.2.GJT.KAG/22.50-56.25/",
+          "B3U.16.13.2.0.287.339.2.GBD.BEI/27.00-65.85/",
+          "3C8.19.8.2.1.299.362.4.BEK/34.00-100.00/",
+          "B8B.4.5.0.0/-",
+          "3EX.0.1.0.0.300.362.2.GBD.EOL/13.00-61.90/",
+          "TN/-"
+        ],
+        "bowl": [
+          "BEI.56.30.0.0",
+          "PYP.36.30.0.0",
+          "GJT.48.60.0.4",
+          "BEK.56.60.0.0",
+          "D6Z.62.54.0.0",
+          "GBD.84.60.0.4",
+          "EOL.15.6.0.0"
+        ],
+        "extras": "0.5.9.5.0",
+        "names": {
+          "36G": "Rachel Trenaman",
+          "37H": "Charli Knott",
+          "37Q": "Courtney Webb",
+          "386": "Katie Mack",
+          "389": "Nicole Faltum",
+          "3C8": "Hayley Silver-Holmes",
+          "3EH": "Tahlia Wilson",
+          "3EX": "Lilly Mills",
+          "4": "Kuthethur Vasudevadas",
+          "B3U": "Sianna Ginger",
+          "B8B": "Frankie Nicklin",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6U": "Dinesh Vrinda",
+          "D6Z": "Amandeep Kaur",
+          "EOL": "Tanisha Singh",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma",
+          "PYP": "Akshita Bhagat",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "36G.29.38.3EH.38.38.75.76",
+          "36G.0.1.37Q.1.3.1.4",
+          "37Q.50.49.37H.109.70.166.119",
+          "37Q.14.13.386.11.18.26.31",
+          "37Q.23.18.389.22.21.45.39",
+          "37Q.7.9.B3U.16.12.25.21",
+          "B3U.0.1.3C8.1.1.1.2",
+          "3C8.18.7.B8B.4.5.23.12",
+          "B8B.0.0.3EX.0.1.0.1"
+        ]
+      },
       "runs": 362,
       "team": "Australia A Women",
       "wickets": 9
     },
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "EOL.60.58.11.0.118.119.2.37H.37Q/-/",
+          "D6U.34.31.6.0.68.67.2.B8B.386/0.00-0.00/",
+          "BWY.2.8.0.0.80.74.2.37H.389/45.00-90.00/",
+          "FNP.2.6.0.0.90.85.2.3EX.B3U/28.00-65.12/",
+          "KAG.58.42.4.3.181.210.2.3EX.TN/-/",
+          "GBD.76.71.10.1.258.317.4.3C8/-/",
+          "BEK.88.56.12.3/39.00-73.58",
+          "BEI.19.19.2.0/-",
+          "GJT/-",
+          "D6Z/-",
+          "PYP/-"
+        ],
+        "bowl": [
+          "TN.26.36.1.0",
+          "3C8.70.54.0.0",
+          "B3U.57.50.0.0",
+          "B8B.67.42.0.1",
+          "3EX.81.60.0.2",
+          "37H.57.48.0.2"
+        ],
+        "extras": "4.2.18.1.0",
+        "names": {
+          "37H": "Charli Knott",
+          "37Q": "Courtney Webb",
+          "386": "Katie Mack",
+          "389": "Nicole Faltum",
+          "3C8": "Hayley Silver-Holmes",
+          "3EX": "Lilly Mills",
+          "4": "Kuthethur Vasudevadas",
+          "B3U": "Sianna Ginger",
+          "B8B": "Frankie Nicklin",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6U": "Dinesh Vrinda",
+          "D6Z": "Amandeep Kaur",
+          "EOL": "Tanisha Singh",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma",
+          "PYP": "Akshita Bhagat",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "EOL.30.37.D6U.34.31.67.68",
+          "EOL.4.4.BWY.2.8.7.12",
+          "EOL.5.4.FNP.2.6.11.10",
+          "EOL.21.13.KAG.13.15.34.28",
+          "KAG.45.27.GBD.38.36.91.63",
+          "GBD.38.35.BEK.64.42.107.77",
+          "BEK.24.14.BEI.19.19.47.33"
+        ]
+      },
       "runs": 364,
       "team": "India A Women",
       "wickets": 6

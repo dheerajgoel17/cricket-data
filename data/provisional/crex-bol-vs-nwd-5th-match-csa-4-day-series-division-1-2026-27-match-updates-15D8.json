@@ -5,6 +5,54 @@
   "innings": [
     {
       "balls": 900,
+      "card": {
+        "bat": [
+          "1ES.5.17.0.0.43.26.1.1G9/-/",
+          "9PS.74.106.9.1.197.143.4.1EY/-/",
+          "5HE.211.270.20.2.593.453.5.2ON/-/",
+          "5M7.90.98.9.4.378.301.2.1EY.8MQ/-/",
+          "5I2.138.260.5.2/-",
+          "1F6.107.156.8.1/-",
+          "9PO/-",
+          "1EQ/-",
+          "1FH/-",
+          "2PH/-",
+          "762/-"
+        ],
+        "bowl": [
+          "1EY.61.114.3.1",
+          "2ON.58.90.1.1",
+          "1G9.84.102.0.1",
+          "737.116.168.1.0",
+          "DM1.47.48.0.0",
+          "2PF.176.264.1.0",
+          "5M6.92.114.0.0"
+        ],
+        "extras": "1.7.2.7.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1EY": "Glenton Stuurman",
+          "1F6": "Wihan Lubbe",
+          "1FH": "Daryn Dupavillon",
+          "1G9": "Akhona Mnyaka",
+          "2ON": "Lizaad Williams",
+          "2PF": "Imran Manack",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "5I2": "Ruan de Swardt",
+          "5M6": "Neil Brand",
+          "5M7": "Rubin Hermann",
+          "737": "Yves Kamanzi",
+          "762": "Caleb Seleka",
+          "8MQ": "Ruan Terblanche",
+          "9PO": "Juan James",
+          "9PS": "Meeka-eel Prince",
+          "DM1": "Lehan Botha"
+        },
+        "partnerships": []
+      },
       "fow": [
         43,
         197,
@@ -23,6 +71,58 @@
     },
     {
       "balls": 1117,
+      "card": {
+        "bat": [
+          "8MQ.24.53.3.0.104.47.2.2PH.9PS/-/",
+          "73I.45.103.7.0.204.121.2.2PH.1ES/-/",
+          "882.123.195.17.0.545.287.2.2PH.5M7/-/",
+          "5M6.39.112.4.1.392.202.1.1F6/-/",
+          "DM1.213.320.17.2/-",
+          "73P.54.167.7.0.837.433.1.2PH/-/",
+          "1EY.36.57.3.0.938.498.2.5I2.9PO/-/",
+          "2PF.9.57.1.0.1026.533.1.1FH/-/",
+          "737.6.29.1.0.1070.553.1.762/-/",
+          "1G9.0.11.0.0.1086.557.1.762/-/",
+          "2ON.26.19.4.1/-"
+        ],
+        "bowl": [
+          "1FH.77.156.5.1",
+          "1EQ.99.162.5.0",
+          "5I2.40.108.2.1",
+          "2PH.118.192.5.4",
+          "1F6.72.198.4.1",
+          "762.135.223.2.2",
+          "9PO.42.72.2.0",
+          "5HE.1.6.0.0"
+        ],
+        "extras": "6.6.3.6.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1EY": "Glenton Stuurman",
+          "1F6": "Wihan Lubbe",
+          "1FH": "Daryn Dupavillon",
+          "1G9": "Akhona Mnyaka",
+          "2ON": "Lizaad Williams",
+          "2PF": "Imran Manack",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "5I2": "Ruan de Swardt",
+          "5M6": "Neil Brand",
+          "5M7": "Rubin Hermann",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "762": "Caleb Seleka",
+          "882": "Gavin Kaplan",
+          "8MQ": "Ruan Terblanche",
+          "9PO": "Juan James",
+          "9PS": "Meeka-eel Prince",
+          "DM1": "Lehan Botha"
+        },
+        "partnerships": []
+      },
       "fow": [
         104,
         204,

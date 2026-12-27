@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "72.50.35.2.4.79.164.2.1CG.CE/27.25-158.12/",
+          "1DH.108.34.9.11.59.142.2.CE.10U/31.82-190.01/",
+          "15Q.2.5.0.0.67.152.4.CE/44.95-144.48/",
+          "B1.29.20.0.2.118.218.4.10Q/31.87-137.75/",
+          "EJ.14.10.1.1.93.186.2.1CG.CE/29.66-152.09/",
+          "CM.10.8.1.0.107.205.4.10U/30.69-146.15/",
+          "7OV.1.4.0.0.111.206.2.EQ7.11F/45.00-180.00/",
+          "A9.5.4.0.0/16.67-130.43",
+          "16E.0.0.0.0/9.29-125.00",
+          "AJ/2.00-66.67",
+          "5UZ/0.00-0.00"
+        ],
+        "bowl": [
+          "5XK.39.24.0.0",
+          "1CG.27.18.0.2",
+          "11F.45.24.0.0",
+          "8S.29.6.0.0",
+          "CE.43.24.0.1",
+          "EQ7.38.24.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "15Q": "Tilak Varma",
+          "16E": "Ravi Bishnoi",
+          "1CG": "Azmatullah Omarzai",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "5UZ": "Yash Ravisingh Thakur",
+          "5XK": "Fazalhaq Farooqi",
+          "72": "Sanju Samson",
+          "7OV": "Nitish Kumar Reddy",
+          "8S": "Mohammad Nabi",
+          "A9": "Axar Patel",
+          "AJ": "Jasprit Bumrah",
+          "B1": "Shreyas Iyer",
+          "CE": "Rashid Khan",
+          "CM": "Ishan Kishan",
+          "EJ": "Shivam Dube",
+          "EQ7": "Abdullah Ahmadzai"
+        },
+        "partnerships": [
+          "72.34.25.1DH.108.34.142.59",
+          "72.8.3.15Q.2.5.10.8",
+          "72.8.7.B1.4.5.12.12",
+          "B1.8.4.EJ.14.10.22.14",
+          "B1.7.6.CM.10.8.19.14",
+          "B1.0.0.7OV.1.4.1.4",
+          "B1.10.5.A9.2.2.12.7",
+          "A9.3.2.16E.0.0.3.2"
+        ]
+      },
       "runs": 221,
       "team": "India",
       "wickets": 7
     },
     {
       "balls": 85,
+      "card": {
+        "bat": [
+          "10U.15.11.3.0.19.31.1.A9/25.62-135.15/",
+          "10Q.25.16.4.1.32.47.2.5UZ.CM/32.98-114.76/",
+          "17A.1.3.0.0.24.33.2.A9.1DH/22.28-115.98/",
+          "2YI.0.1.0.0.29.39.1.AJ/21.72-124.83/",
+          "1CG.17.13.1.1.69.82.2.7OV.16E/19.20-127.05/",
+          "KEV.11.15.2.0.53.70.2.16E.7OV/-/",
+          "8S.8.9.1.0.67.81.1.7OV/22.33-136.22/",
+          "CE.6.5.1.0.77.89.1.16E/14.80-131.25/",
+          "11F.0.2.0.0.71.82.1.7OV/10.89-120.99/",
+          "EQ7.6.8.1.0.85.94.2.16E.A9/6.00-300.00/",
+          "5XK.0.2.0.0/4.25-45.95"
+        ],
+        "bowl": [
+          "7OV.25.24.0.3",
+          "AJ.16.12.0.1",
+          "5UZ.17.12.0.1",
+          "A9.9.18.0.2",
+          "16E.26.19.0.3"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "16E": "Ravi Bishnoi",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "5UZ": "Yash Ravisingh Thakur",
+          "5XK": "Fazalhaq Farooqi",
+          "7OV": "Nitish Kumar Reddy",
+          "8S": "Mohammad Nabi",
+          "A9": "Axar Patel",
+          "AJ": "Jasprit Bumrah",
+          "CE": "Rashid Khan",
+          "CM": "Ishan Kishan",
+          "EQ7": "Abdullah Ahmadzai",
+          "KEV": "Noor ul Rahman"
+        },
+        "partnerships": [
+          "10U.15.11.10Q.15.8.31.19",
+          "10Q.1.2.17A.1.3.2.5",
+          "10Q.5.4.2YI.0.1.6.5",
+          "10Q.4.2.1CG.4.1.8.3",
+          "1CG.10.6.KEV.11.14.23.20",
+          "1CG.3.5.8S.8.9.11.14",
+          "1CG.0.1.CE.1.1.1.2",
+          "CE.0.0.11F.0.2.0.2",
+          "CE.5.4.EQ7.1.2.7.6",
+          "EQ7.5.6.5XK.0.2.5.8"
+        ]
+      },
       "runs": 94,
       "team": "Afghanistan",
       "wickets": 10
