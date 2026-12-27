@@ -1,23 +1,23 @@
 {
- "generated_at_utc": "2026-12-27T11:38:31Z",
- "n": 377,
- "pnl_u": 12.475,
+ "generated_at_utc": "2026-12-27T12:36:53Z",
+ "n": 382,
+ "pnl_u": 11.594,
  "by": {
+  "model|?|batter_runs": {
+   "n": 69,
+   "won": 29,
+   "lost": 27,
+   "push": 0,
+   "void": 13,
+   "pnl_u": -1.992
+  },
   "model|?|batter_milestone": {
-   "n": 91,
-   "won": 51,
+   "n": 94,
+   "won": 54,
    "lost": 32,
    "push": 0,
    "void": 8,
-   "pnl_u": -3.139
-  },
-  "model|?|batter_runs": {
-   "n": 68,
-   "won": 29,
-   "lost": 26,
-   "push": 0,
-   "void": 13,
-   "pnl_u": -0.992
+   "pnl_u": -2.02
   },
   "model|?|batter_fours": {
    "n": 119,
@@ -44,12 +44,12 @@
    "pnl_u": 0.333
   },
   "model|?|batter_sixes": {
-   "n": 68,
+   "n": 69,
    "won": 24,
-   "lost": 27,
+   "lost": 28,
    "push": 0,
    "void": 17,
-   "pnl_u": 2.407
+   "pnl_u": 1.407
   },
   "model|T20|batter_runs": {
    "n": 1,
