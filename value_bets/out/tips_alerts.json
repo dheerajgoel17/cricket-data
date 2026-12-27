@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T14:17:10Z",
+ "generated_at_utc": "2026-12-27T14:32:20Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 74.4,
+   "hours_after_end": 74.7,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -122,7 +122,6 @@
   "iai-vs-mf-28th-t20-oman-d20-league-2026-match-updates-1599": "2026-12-20T10:01:02Z",
   "ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026-match-updates-11AT": "2026-12-22T16:52:30Z",
   "ind-vs-sl-2nd-t20i-sri-lanka-tour-of-india-2026-match-updates-11AU": "2026-12-24T17:25:46Z",
-  "ind-vs-sl-3rd-odi-sri-lanka-tour-of-india-2026-match-updates-11AS": "2026-12-19T14:19:47Z",
   "ind-w-vs-sa-w-1st-t20i-india-women-tour-of-south-africa-2026-match-updates-146E": "2026-12-26T19:19:24Z",
   "ind-w-vs-sa-w-2nd-odi-india-women-tour-of-south-africa-2026-match-updates-146C": "2026-12-19T17:46:00Z",
   "ind-w-vs-sa-w-3rd-odi-india-women-tour-of-south-africa-2026-match-updates-146D": "2026-12-22T17:53:52Z",
@@ -149,7 +148,6 @@
   "mat-vs-ros-eliminator-1-oman-d20-league-2026-match-updates-159C": "2026-12-22T15:19:49Z",
   "mat-vs-ysg-27th-t20-oman-d20-league-2026-match-updates-1598": "2026-12-19T18:47:23Z",
   "mat-vs-ysg-final-oman-d20-league-2026-match-updates-159D": "2026-12-23T19:20:13Z",
-  "mf-vs-mut-26th-t20-oman-d20-league-2026-match-updates-1597": "2026-12-19T14:19:47Z",
   "mgly-vs-mnp-13th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XU": "2026-12-24T13:46:37Z",
   "mgly-vs-sikm-12th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XT": "2026-12-21T09:24:17Z",
   "mgly-vs-sikm-final-vijay-hazare-trophy-plate-2026-match-updates-13XX": "2026-12-27T13:50:53Z",
