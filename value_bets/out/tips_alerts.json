@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T02:15:54Z",
+ "generated_at_utc": "2026-12-27T02:27:05Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 62.4,
+   "hours_after_end": 62.6,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -51,6 +51,7 @@
   "acm-vs-ser-1st-t20-d3-t20-trophy-2026-27-match-updates-15MQ": "2026-12-23T17:24:02Z",
   "adkr-vs-gg-final-international-league-t20-2026-match-updates-14SO": "2026-12-20T18:53:10Z",
   "ads-vs-syt-10th-t20-big-bash-league-2026-27-match-updates-130A": "2026-12-23T11:52:39Z",
+  "ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": "2026-12-27T02:21:45Z",
   "ajj-vs-isl-6th-t20-national-t20-cup-silver-2026-match-updates-15NM": "2026-12-19T11:33:01Z",
   "ajj-vs-lab-25th-t20-national-t20-cup-silver-2026-match-updates-15O5": "2026-12-24T10:01:49Z",
   "ajj-vs-lae-21st-t20-national-t20-cup-silver-2026-match-updates-15O1": "2026-12-23T09:47:36Z",
@@ -88,6 +89,7 @@
   "chg-vs-del-69th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1437": "2026-12-24T13:46:37Z",
   "chg-vs-hp-38th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142C": "2026-12-19T09:17:56Z",
   "chg-vs-pun-56th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142Y": "2026-12-21T09:24:17Z",
+  "chw-vs-wbw-1st-t20-womens-super-smash-2026-27-match-updates-155D": "2026-12-27T02:21:45Z",
   "cib-vs-ser-5th-t20-d3-t20-trophy-2026-27-match-updates-15MU": "2026-12-26T10:22:51Z",
   "del-vs-raj-39th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142D": "2026-12-19T09:17:56Z",
   "dmi-vs-fac-8th-t20-national-t20-cup-silver-2026-match-updates-15NO": "2026-12-19T12:19:50Z",
