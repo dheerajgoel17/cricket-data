@@ -5,12 +5,113 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HR.45.25.6.2.66.112.5.11X/-/",
+          "879.62.38.7.3.59.106.2.751.JS/-/",
+          "766.37.24.3.2.114.194.2.73R.5XY/-/",
+          "76M.12.11.0.1.87.139.2.11X.5XY/-/",
+          "9PP.33.19.3.2.116.197.2.8MV.73R/-/",
+          "M33.0.1.0.0.118.198.2.8MV.5XY/-/",
+          "QL2.1.1.0.0/-",
+          "9PJ.0.2.0.0/-",
+          "76F/-",
+          "QHZ/-",
+          "76W/-"
+        ],
+        "bowl": [
+          "73R.40.24.0.1",
+          "8MV.48.24.0.2",
+          "M5L.45.24.0.0",
+          "11X.33.24.0.2",
+          "751.30.24.0.1"
+        ],
+        "extras": "0.2.5.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "2": "Ganapathi Vignesh",
+          "5HR": "Kabelo Sekhukhune",
+          "5XY": "Mitchell Van Buuren",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "8MV": "Siya Plaatjie",
+          "9PJ": "Amaan Khan",
+          "9PP": "Dewan Marais",
+          "JS": "Rassie van der Dussen",
+          "M33": "Aryan Gopalan",
+          "M5L": "Wilco de Bruin",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "5HR.40.21.879.62.38.106.59",
+          "5HR.5.4.766.1.3.6.7",
+          "766.14.10.76M.12.11.27.21",
+          "766.22.11.9PP.31.16.55.27",
+          "9PP.2.3.M33.0.0.3.3",
+          "M33.0.1.QL2.1.1.1.2",
+          "QL2.0.0.9PJ.0.2.0.2"
+        ]
+      },
       "runs": 198,
       "team": "Eastern Storm",
       "wickets": 6
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "HJ.45.26.6.3.41.72.2.76W.QHZ/-/",
+          "M5K.107.55.12.5/-",
+          "JS.46.27.1.4/-",
+          "8NA/-",
+          "5XY/-",
+          "9PT/-",
+          "11X/-",
+          "751/-",
+          "M5L/-",
+          "73R/-",
+          "8MV/-"
+        ],
+        "bowl": [
+          "76F.24.18.0.0",
+          "9PJ.50.18.0.0",
+          "QHZ.26.12.0.0",
+          "76W.22.18.0.1",
+          "QL2.38.24.0.0",
+          "M33.40.18.0.0"
+        ],
+        "extras": "1.3.2.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "2": "Ganapathi Vignesh",
+          "5XY": "Mitchell Van Buuren",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "76F": "Chad Classen",
+          "76W": "Tumelo Simelane",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PJ": "Amaan Khan",
+          "9PT": "Richard Seletswane",
+          "HJ": "Zubayr Hamza",
+          "JS": "Rassie van der Dussen",
+          "M33": "Aryan Gopalan",
+          "M5K": "Neil Timmers",
+          "M5L": "Wilco de Bruin",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "HJ.45.26.M5K.27.15.72.41",
+          "M5K.80.40.JS.46.27.132.67"
+        ]
+      },
       "runs": 204,
       "team": "Lions",
       "wickets": 1

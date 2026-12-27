@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "10U.18.21.2.0.53.45.2.ID.FO/25.50-135.16/",
+          "10Q.5.6.1.0.11.11.2.6I1.84U/32.85-115.15/",
+          "17A.2.2.0.0.16.14.2.8TN.19K/21.57-115.54/",
+          "4IS.4.2.1.0.18.18.5.8TN/18.00-97.30/",
+          "4E7.46.42.2.3.97.123.2.DB4.N8/26.00-128.40/",
+          "1CG.7.8.0.0.68.66.3.FO/19.15-127.12/",
+          "7SB.52.22.4.4.109.156.2.6I1.N8/10.25-80.39/",
+          "CE.30.10.1.4.116.174.2.DB4.18S/14.60-131.13/",
+          "174.6.4.1.0.118.175.2.DB4.6I1/9.20-103.37/",
+          "11F.1.2.0.0.119.177.2.DB4.FO/9.80-118.07/",
+          "5XK.0.0.0.0/4.25-43.59"
+        ],
+        "bowl": [
+          "DB4.31.23.0.4",
+          "6I1.34.24.0.2",
+          "8TN.41.24.0.2",
+          "ID.38.24.0.1",
+          "FO.33.24.0.1"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "18S": "Wessly Madhevere",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4E7": "Shahidullah Kamal",
+          "4IS": "Mohammad Akram Zazai",
+          "5XK": "Fazalhaq Farooqi",
+          "6I1": "Brad Evans",
+          "7SB": "Ijaz Ahmad Ahmadzai",
+          "84U": "Brian Bennett",
+          "8TN": "Ernest Masuku",
+          "CE": "Rashid Khan",
+          "DB4": "Newman Nyamhuri",
+          "FO": "Sikandar Raza",
+          "ID": "Wellington Masakadza",
+          "N8": "Ryan Burl"
+        },
+        "partnerships": [
+          "10U.3.5.10Q.5.6.11.11",
+          "10U.1.3.17A.2.2.3.5",
+          "10U.0.0.4IS.4.2.4.2",
+          "10U.14.13.4E7.13.22.27.35",
+          "4E7.14.7.1CG.7.8.21.15",
+          "4E7.19.13.7SB.37.16.57.29",
+          "7SB.15.6.CE.18.6.33.12",
+          "CE.12.4.174.6.3.18.7",
+          "174.0.1.11F.1.1.1.2",
+          "11F.0.1.5XK.0.0.2.1"
+        ]
+      },
       "runs": 177,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "84U.13.18.0.0.57.56.1.11F/33.79-142.50/",
+          "3G1.7.8.1.0.14.12.2.5XK.1CG/12.75-134.21/",
+          "717.24.26.2.1.48.48.1.CE/17.68-114.07/",
+          "N8.32.24.0.2.97.111.2.5XK.4E7/26.20-124.49/",
+          "FO.17.13.1.1.82.94.2.11F.1CG/25.54-135.67/",
+          "19K.7.6.1.0.92.107.5.CE/19.36-129.96/",
+          "18S.17.8.1.1.106.127.2.4E7.17A/18.17-113.40/",
+          "6I1.4.6.0.0.110.132.5.1CG/15.85-135.47/",
+          "DB4.2.3.0.0.115.140.2.5XK.CE/13.67-97.62/",
+          "8TN.0.1.0.0.111.132.1.1CG/-/",
+          "ID.7.2.0.1/8.74-95.09"
+        ],
+        "bowl": [
+          "5XK.13.19.0.3",
+          "1CG.39.24.0.2",
+          "11F.27.24.0.2",
+          "CE.20.24.0.2",
+          "174.28.18.0.0",
+          "4E7.12.6.0.1"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "18S": "Wessly Madhevere",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "3G1": "Ben Curran",
+          "4E7": "Shahidullah Kamal",
+          "5XK": "Fazalhaq Farooqi",
+          "6I1": "Brad Evans",
+          "717": "Innocent Kaia",
+          "84U": "Brian Bennett",
+          "8TN": "Ernest Masuku",
+          "CE": "Rashid Khan",
+          "DB4": "Newman Nyamhuri",
+          "FO": "Sikandar Raza",
+          "ID": "Wellington Masakadza",
+          "N8": "Ryan Burl"
+        },
+        "partnerships": [
+          "84U.3.6.3G1.7.8.12.14",
+          "84U.7.8.717.24.26.36.34",
+          "84U.3.4.N8.4.5.8.9",
+          "N8.21.12.FO.17.13.38.25",
+          "N8.5.4.19K.7.6.13.10",
+          "N8.2.3.18S.2.2.4.5",
+          "18S.15.6.6I1.1.3.16.9",
+          "6I1.3.3.DB4.1.1.5.4",
+          "DB4.0.0.8TN.0.1.0.1",
+          "DB4.1.2.ID.7.2.8.4"
+        ]
+      },
       "runs": 140,
       "team": "Zimbabwe",
       "wickets": 10

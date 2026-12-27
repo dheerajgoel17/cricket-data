@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LZ8.100.58.6.8/-",
+          "J6G.6.10.0.0.28.48.2.CEF.A64/-/",
+          "D33.49.41.3.0.99.148.4.A64/-/",
+          "8VQ.5.5.0.0.109.166.5.A64/-/",
+          "MWK.12.7.0.1/-",
+          "QK4/-",
+          "30Y/-",
+          "7QB/-",
+          "QC3/-",
+          "QCH/-",
+          "QCJ/-"
+        ],
+        "bowl": [
+          "CEF.27.18.0.1",
+          "A63.20.12.0.0",
+          "QCL.24.12.0.0",
+          "QIV.26.24.0.0",
+          "91U.27.18.0.0",
+          "A64.28.18.0.1",
+          "AFJ.31.18.0.0"
+        ],
+        "extras": "0.0.10.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "30Y": "Muhammad Qasim",
+          "7QB": "Mohammad Zubair Khan",
+          "8VQ": "Ethan Carl D'Souza",
+          "91U": "Ibrahim Masood",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AFJ": "Ali Iqbal",
+          "CEF": "Mohammed Irshad",
+          "D33": "Ahmed Tariq",
+          "J6G": "Zainullah Khan",
+          "LZ8": "Asif Taniwal",
+          "MWK": "Aditya Sarna",
+          "QC3": "Naseem Mehsud",
+          "QCH": "Usama Jameel",
+          "QCJ": "Vicky Ranjan",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QK4": "Fazal Abubakr Farooq"
+        },
+        "partnerships": [
+          "LZ8.37.18.J6G.6.10.48.28",
+          "LZ8.47.30.D33.49.41.100.71",
+          "LZ8.13.5.8VQ.5.5.18.10",
+          "LZ8.3.5.MWK.12.7.17.12"
+        ]
+      },
       "runs": 183,
       "team": "Emirates Blues",
       "wickets": 3
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "91I.6.8.1.0.19.10.1.QCH/-/",
+          "QIY.16.34.0.0.83.59.2.QCJ.QC3/-/",
+          "QIX.2.8.0.0.30.17.4.J6G.MWK/-/",
+          "QIV.1.6.0.0.44.24.2.QK4.8VQ/-/",
+          "CEF.24.23.2.1.76.55.1.7QB/-/",
+          "QCL.0.2.0.0.78.55.1.7QB/-/",
+          "91U.16.16.0.1.111.85.2.7QB.7RH/-/",
+          "A63.12.16.2.0.114.86.8.7QB.MWK/-/",
+          "AFJ.0.1.0.0.112.85.1.7QB/-/",
+          "A64.1.2.0.0.115.86.1.QCH/-/",
+          "QKQ.0.0.0.0/-"
+        ],
+        "bowl": [
+          "QC3.10.18.0.0",
+          "QCH.6.19.0.2",
+          "30Y.23.18.0.0",
+          "QK4.10.18.1.1",
+          "7QB.18.24.0.5",
+          "QCJ.14.18.0.1"
+        ],
+        "extras": "4.1.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "30Y": "Muhammad Qasim",
+          "7QB": "Mohammad Zubair Khan",
+          "7RH": "Yuvraj Barua",
+          "8VQ": "Ethan Carl D'Souza",
+          "91I": "Masood Gurbaz",
+          "91U": "Ibrahim Masood",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AFJ": "Ali Iqbal",
+          "CEF": "Mohammed Irshad",
+          "J6G": "Zainullah Khan",
+          "MWK": "Aditya Sarna",
+          "QC3": "Naseem Mehsud",
+          "QCH": "Usama Jameel",
+          "QCJ": "Vicky Ranjan",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QIX": "Muhammad Hamdan",
+          "QIY": "Abdur Raheem",
+          "QK4": "Fazal Abubakr Farooq",
+          "QKQ": "Syed Abuzar"
+        },
+        "partnerships": [
+          "91I.6.8.QIY.3.12.10.20",
+          "QIY.1.3.QIX.2.8.7.11",
+          "QIY.4.8.QIV.1.6.7.14",
+          "QIY.7.9.CEF.24.23.31.32",
+          "QIY.0.0.QCL.0.2.0.2",
+          "QIY.1.2.91U.3.3.4.5",
+          "91U.13.13.A63.12.15.26.28",
+          "A63.0.0.AFJ.0.1.0.1",
+          "A63.0.1.A64.1.1.1.2",
+          "A64.0.1.QKQ.0.0.0.1"
+        ]
+      },
       "runs": 86,
       "team": "Sharjah",
       "wickets": 10

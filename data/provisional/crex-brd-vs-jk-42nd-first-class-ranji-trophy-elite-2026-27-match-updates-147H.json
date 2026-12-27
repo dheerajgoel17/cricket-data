@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 1014,
+      "card": {
+        "bat": [
+          "OR7.21.67.1.1.145.62.2.CZZ.MJC/-/",
+          "60N.29.42.4.1.83.36.2.5JO.MJC/-/",
+          "AXP.321.492.36.1/-",
+          "173.1.4.0.0.151.63.2.A1H.4P7/-/",
+          "AV.45.47.6.0.282.154.2.8DS.MJC/-/",
+          "60L.5.21.0.0.319.169.2.60H.MC6/-/",
+          "139.20.32.4.0.368.197.2.5JO.MJC/-/",
+          "A0H.102.214.6.2.783.435.2.8DS.CZZ/-/",
+          "D0P.11.50.0.0.863.469.1.CZZ/-/",
+          "EO.47.53.5.1.1012.614.2.8DS.A1H/-/",
+          "1U.2.2.0.0.1014.616.2.8DS.4P7/-/"
+        ],
+        "bowl": [
+          "A1H.89.162.4.1",
+          "8DS.160.234.2.4",
+          "60H.70.126.4.1",
+          "5JO.74.144.3.2",
+          "CZZ.185.300.2.2",
+          "4P7.23.30.0.0",
+          "MC6.15.18.1.0"
+        ],
+        "extras": "0.0.2.10.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "1U": "Bhargav Bhatt",
+          "20": "Paras Dogra",
+          "4P7": "Abdul Samad",
+          "5JO": "Umar Nazir Mir",
+          "60H": "Rohit Sharma",
+          "60L": "Mitesh Girishbhai Patel",
+          "60N": "Shivalik Sharma",
+          "8DS": "Sahil Lotra",
+          "A0H": "Mahesh Pithiya",
+          "A1H": "Sunil Kumar",
+          "AV": "Deepak Hooda",
+          "AXP": "Priyanshu Moliya",
+          "CZZ": "Vanshaj Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "MC6": "Kawalpreet Singh",
+          "MJC": "Rydham Sharma",
+          "OR7": "Dhruv N Patel"
+        },
+        "partnerships": [
+          "OR7.7.41.60N.29.42.36.83",
+          "OR7.14.26.AXP.12.36.26.62",
+          "AXP.0.2.173.1.4.1.6",
+          "AXP.46.84.AV.45.47.91.131",
+          "AXP.10.16.60L.5.21.15.37",
+          "AXP.8.17.139.20.32.28.49",
+          "AXP.127.208.A0H.102.214.238.422",
+          "AXP.22.31.D0P.11.50.34.81",
+          "AXP.96.98.EO.47.53.145.151",
+          "AXP.0.0.1U.2.2.2.2"
+        ]
+      },
       "fow": [
         83,
         145,
@@ -35,6 +95,63 @@
     },
     {
       "balls": 467,
+      "card": {
+        "bat": [
+          "5IK.121.193.11.5.386.192.1.A0H/-/",
+          "5IA.7.40.1.0.71.20.2.139.60L/-/",
+          "MC6.1.9.0.0.98.29.2.D0P.60L/-/",
+          "20.27.45.2.1.184.83.2.139.60N/-/",
+          "4P7.2.7.0.0.197.87.2.139.AV/-/",
+          "8DS.1.18.0.0.235.100.2.A0H.AV/-/",
+          "MJC.7.18.0.1.266.117.8.1U.60L/-/",
+          "CZZ.0.2.0.0.268.117.2.1U.60N/-/",
+          "5JO.101.117.8.7.467.303.2.1U.D0P/-/",
+          "A1H.2.4.0.0.395.204.2.139.60N/-/",
+          "60H.19.14.2.1/-"
+        ],
+        "bowl": [
+          "D0P.60.72.2.1",
+          "139.61.102.6.4",
+          "1U.55.143.7.3",
+          "EO.28.54.2.0",
+          "A0H.87.96.3.2"
+        ],
+        "extras": "8.4.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "139": "Atit Sheth",
+          "1U": "Bhargav Bhatt",
+          "20": "Paras Dogra",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JO": "Umar Nazir Mir",
+          "60H": "Rohit Sharma",
+          "60L": "Mitesh Girishbhai Patel",
+          "60N": "Shivalik Sharma",
+          "8DS": "Sahil Lotra",
+          "A0H": "Mahesh Pithiya",
+          "A1H": "Sunil Kumar",
+          "AV": "Deepak Hooda",
+          "CZZ": "Vanshaj Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "MC6": "Kawalpreet Singh",
+          "MJC": "Rydham Sharma"
+        },
+        "partnerships": [
+          "5IK.5.31.5IA.7.40.20.71",
+          "5IK.8.18.MC6.1.9.9.27",
+          "5IK.27.41.20.27.45.54.86",
+          "5IK.2.6.4P7.2.7.4.13",
+          "5IK.12.20.8DS.1.18.13.38",
+          "5IK.10.13.MJC.7.18.17.31",
+          "5IK.0.0.CZZ.0.2.0.2",
+          "5IK.57.64.5JO.14.54.75.118",
+          "5JO.9.5.A1H.2.4.12.9",
+          "5JO.78.58.60H.19.14.99.72"
+        ]
+      },
       "fow": [
         71,
         98,
@@ -53,6 +170,62 @@
     },
     {
       "balls": 576,
+      "card": {
+        "bat": [
+          "5IK.20.65.1.0.117.45.2.A0H.D0P/-/",
+          "5IA.5.18.1.0.34.8.2.A0H.173/-/",
+          "MC6.22.51.3.0.152.53.2.A0H.60N/-/",
+          "20.1.8.0.0.134.48.2.139.60L/-/",
+          "8DS.96.240.12.0/-",
+          "4P7.143.152.16.7.487.278.2.EO.139/-/",
+          "MJC.11.21.2.0.515.302.1.1U/-/",
+          "CZZ.1.21.0.0/-",
+          "60H/-",
+          "A1H/-",
+          "5JO/-"
+        ],
+        "bowl": [
+          "EO.31.48.0.1",
+          "1U.87.216.10.1",
+          "A0H.132.216.7.3",
+          "139.13.42.1.1",
+          "D0P.26.42.1.0",
+          "AXP.14.12.0.0"
+        ],
+        "extras": "12.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "1U": "Bhargav Bhatt",
+          "20": "Paras Dogra",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JO": "Umar Nazir Mir",
+          "60H": "Rohit Sharma",
+          "60L": "Mitesh Girishbhai Patel",
+          "60N": "Shivalik Sharma",
+          "8DS": "Sahil Lotra",
+          "A0H": "Mahesh Pithiya",
+          "A1H": "Sunil Kumar",
+          "AXP": "Priyanshu Moliya",
+          "CZZ": "Vanshaj Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "MC6": "Kawalpreet Singh",
+          "MJC": "Rydham Sharma"
+        },
+        "partnerships": [
+          "5IK.3.16.5IA.5.18.8.34",
+          "5IK.17.49.MC6.16.34.37.83",
+          "MC6.2.9.20.1.8.3.17",
+          "MC6.4.8.8DS.0.10.5.18",
+          "8DS.74.183.4P7.143.152.225.335",
+          "8DS.9.7.MJC.11.21.24.28",
+          "8DS.13.40.CZZ.1.21.14.61"
+        ]
+      },
       "fow": [
         34,
         117,

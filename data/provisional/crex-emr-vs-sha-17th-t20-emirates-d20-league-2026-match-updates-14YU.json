@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CU1.28.28.1.2.53.76.1.91U/-/",
+          "7QA.28.13.3.2.33.53.2.A63.QIV/-/",
+          "GDM.20.18.1.0.65.88.2.91U.QIX/-/",
+          "MWF.29.19.2.1.93.140.2.AFJ.7R2/-/",
+          "QJ3.22.13.3.0.88.134.2.A64.QIY/-/",
+          "QC8.12.7.1.1.101.153.2.A64.91I/-/",
+          "QJ1.14.9.1.1.111.168.1.A64/-/",
+          "QJ0.10.8.0.1/-",
+          "DR6.3.4.0.0.119.180.2.AFJ.QIY/-/",
+          "AIX.0.1.0.0/-",
+          "MWJ/-"
+        ],
+        "bowl": [
+          "QCL.16.12.0.0",
+          "D9G.16.12.0.0",
+          "QIV.37.18.0.0",
+          "A63.17.12.0.1",
+          "91U.27.24.0.2",
+          "AFJ.38.24.0.2",
+          "A64.28.18.0.3"
+        ],
+        "extras": "2.0.13.0.0",
+        "names": {
+          "7QA": "Harsh Desai",
+          "7R2": "Faisal Altaf",
+          "91I": "Masood Gurbaz",
+          "91U": "Ibrahim Masood",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AFJ": "Ali Iqbal",
+          "AIX": "Pratham Mahale",
+          "CU1": "Aditya Singh Chauhan",
+          "D9G": "Ahmad Khan",
+          "DR6": "Ali Asgar Shums",
+          "GDM": "Punya Bhatia",
+          "MWF": "Mohammad Shariq Lakdawala",
+          "MWJ": "Sudais Ur Rehman",
+          "QC8": "Abubakar Sidique",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QIX": "Muhammad Hamdan",
+          "QIY": "Abdur Raheem",
+          "QJ0": "Pranay Susurla",
+          "QJ1": "Ayan PC",
+          "QJ3": "Vedhas Khot"
+        },
+        "partnerships": [
+          "CU1.24.20.7QA.28.13.53.33",
+          "CU1.4.8.GDM.14.12.23.20",
+          "GDM.6.6.MWF.5.6.12.12",
+          "MWF.20.10.QJ3.22.13.46.23",
+          "MWF.4.3.QC8.2.2.6.5",
+          "QC8.10.5.QJ1.2.3.13.8",
+          "QJ1.12.6.QJ0.3.4.15.10",
+          "QJ0.7.4.DR6.3.4.12.8",
+          "QJ0.0.0.AIX.0.1.1.1"
+        ]
+      },
       "runs": 181,
       "team": "Emirates Red",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "91I.25.25.0.2.49.66.5.7QA/-/",
+          "QIX.19.21.4.0.36.38.2.DR6.QJ1/-/",
+          "QCL.33.11.1.4.63.87.8.7QA.QJ0/-/",
+          "7R2.35.32.1.2/-",
+          "QIY.4.8.0.0.78.97.2.7QA.QC8/-/",
+          "QIV.9.7.2.0.89.109.2.7QA.QC8/-/",
+          "91U.2.3.0.0.96.125.2.AIX.7QA/-/",
+          "A63.7.9.1.0.111.141.6.QJ3/-/",
+          "D9G.1.5.0.0/-",
+          "AFJ/-",
+          "A64/-"
+        ],
+        "bowl": [
+          "MWJ.23.24.0.0",
+          "QC8.12.24.0.0",
+          "DR6.45.24.0.1",
+          "AIX.28.12.0.1",
+          "7QA.19.24.0.4",
+          "QJ3.14.12.0.1"
+        ],
+        "extras": "4.2.5.1.0",
+        "names": {
+          "6": "Ravichandran Ashwin",
+          "7QA": "Harsh Desai",
+          "7R2": "Faisal Altaf",
+          "91I": "Masood Gurbaz",
+          "91U": "Ibrahim Masood",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AFJ": "Ali Iqbal",
+          "AIX": "Pratham Mahale",
+          "D9G": "Ahmad Khan",
+          "DR6": "Ali Asgar Shums",
+          "MWJ": "Sudais Ur Rehman",
+          "QC8": "Abubakar Sidique",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QIX": "Muhammad Hamdan",
+          "QIY": "Abdur Raheem",
+          "QJ0": "Pranay Susurla",
+          "QJ1": "Ayan PC",
+          "QJ3": "Vedhas Khot"
+        },
+        "partnerships": [
+          "91I.15.15.QIX.19.21.38.36",
+          "91I.10.10.QCL.14.4.28.14",
+          "QCL.19.7.7R2.2.7.21.14",
+          "7R2.6.7.QIY.4.8.10.15",
+          "7R2.1.4.QIV.9.7.12.11",
+          "7R2.13.4.91U.2.3.16.7",
+          "7R2.8.6.A63.7.9.16.15",
+          "7R2.5.4.D9G.1.5.6.9"
+        ]
+      },
       "runs": 147,
       "team": "Sharjah",
       "wickets": 7

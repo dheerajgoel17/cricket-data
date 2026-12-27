@@ -5,12 +5,132 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1KL.22.23.2.0.58.76.4.2HU/-/",
+          "JK.9.12.0.0.23.27.3.E5G/-/",
+          "21L.19.13.3.1.35.53.2.QL0.EG/-/",
+          "1J5.32.25.2.1.76.97.2.EG.6JX/-/",
+          "4M.50.29.2.4.118.176.2.EG.20U/-/",
+          "1JS.17.13.1.1.101.140.2.84F.EBI/-/",
+          "EOI.1.5.0.0.113.155.2.84F.EG/-/",
+          "FDI.7.2.0.1/-",
+          "C0U.0.2.0.0/-",
+          "I3/-",
+          "QKB/-",
+          "8OG/-"
+        ],
+        "bowl": [
+          "EG.40.24.0.2",
+          "E5G.10.11.0.1",
+          "EBI.17.19.0.0",
+          "2RS.25.18.0.0",
+          "QL0.18.12.0.1",
+          "84F.24.18.0.2",
+          "NMB.24.12.0.0",
+          "2HU.13.6.0.0"
+        ],
+        "extras": "6.0.10.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1J5": "Tom Abell",
+          "1JS": "Nasir Hossain",
+          "1KL": "Rony Talukdar",
+          "20U": "Hamza Tariq",
+          "21L": "Kennar Lewis",
+          "2HU": "Dillon Douglas",
+          "2RS": "Shadrack Descarte",
+          "4M": "Colin Ingram",
+          "6JX": "Toby Albert",
+          "84F": "Ethan Gibson",
+          "8OG": "Bradley James Currie",
+          "C0U": "Uday Bhagwan",
+          "E5G": "Thomas Draca",
+          "EBI": "Yuvraj Samra",
+          "EG": "Oshane Thomas",
+          "EOI": "Zen Malik",
+          "FDI": "Shivam Sharma",
+          "I3": "Malinda Pushpakumara",
+          "JK": "George Munsey",
+          "NMB": "Ravinder Singh",
+          "QKB": "Rana Salman",
+          "QL0": "Abhishek Bharth"
+        },
+        "partnerships": [
+          "1KL.15.12.JK.9.12.27.24",
+          "1KL.1.1.21L.19.13.26.14",
+          "1KL.6.10.1J5.17.13.23.23",
+          "1J5.15.12.4M.6.6.21.18",
+          "4M.23.12.1JS.17.13.43.25",
+          "4M.12.7.EOI.1.5.15.12",
+          "4M.9.4.FDI.7.2.21.6",
+          "FDI.0.0.C0U.0.2.1.2"
+        ]
+      },
       "runs": 177,
       "team": "Vancouver Guardians",
       "wickets": 7
     },
     {
       "balls": 73,
+      "card": {
+        "bat": [
+          "6JX.12.7.0.2.13.12.2.I3.FDI/-/",
+          "EBI.0.6.0.0.12.12.2.FDI.C0U/-/",
+          "6WQ.10.16.0.0.61.58.2.C0U.EOI/-/",
+          "BX.0.8.0.0.23.13.2.FDI.1JS/-/",
+          "20U.1.2.0.0.25.14.5.I3/-/",
+          "2RS.0.1.0.0.26.14.8.I3.21L/-/",
+          "NMB.1.5.0.0.32.15.1.FDI/-/",
+          "2HU.39.18.1.5.66.69.2.C0U.8OG/-/",
+          "84F.17.7.0.2.70.81.2.FDI.QKB/-/",
+          "E5G.0.1.0.0.73.81.1.I3/-/",
+          "QL0.0.2.0.0/-"
+        ],
+        "bowl": [
+          "8OG.17.12.0.0",
+          "FDI.21.24.1.4",
+          "I3.1.13.1.4",
+          "QKB.9.6.0.0",
+          "1JS.15.6.0.0",
+          "C0U.18.12.0.2"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1JS": "Nasir Hossain",
+          "20U": "Hamza Tariq",
+          "21L": "Kennar Lewis",
+          "2HU": "Dillon Douglas",
+          "2RS": "Shadrack Descarte",
+          "6JX": "Toby Albert",
+          "6WQ": "Monank Patel",
+          "84F": "Ethan Gibson",
+          "8OG": "Bradley James Currie",
+          "BX": "KS Bharat",
+          "C0U": "Uday Bhagwan",
+          "E5G": "Thomas Draca",
+          "EBI": "Yuvraj Samra",
+          "EOI": "Zen Malik",
+          "FDI": "Shivam Sharma",
+          "I3": "Malinda Pushpakumara",
+          "NMB": "Ravinder Singh",
+          "QKB": "Rana Salman",
+          "QL0": "Abhishek Bharth"
+        },
+        "partnerships": [
+          "6JX.12.6.EBI.0.6.12.12",
+          "6JX.0.1.6WQ.0.0.0.1",
+          "6WQ.1.2.BX.0.8.1.10",
+          "6WQ.0.0.20U.1.2.1.2",
+          "6WQ.0.0.2RS.0.1.0.1",
+          "6WQ.0.1.NMB.1.5.1.6",
+          "6WQ.9.13.2HU.33.16.43.29",
+          "2HU.6.2.84F.5.3.11.5",
+          "84F.12.4.E5G.0.0.12.4",
+          "E5G.0.1.QL0.0.2.0.3"
+        ]
+      },
       "runs": 81,
       "team": "Brampton Blazers",
       "wickets": 10

@@ -5,6 +5,56 @@
   "innings": [
     {
       "balls": 54,
+      "card": {
+        "bat": [
+          "6JX.0.1.0.0.1.0.2.2XE.AMK/-/",
+          "EBI.3.5.0.0.15.15.1.2XE/-/",
+          "BX.6.7.1.0.10.10.2.QD8.EBF/-/",
+          "6WQ.45.30.6.1/-",
+          "20U.12.11.0.1/-",
+          "2RS/-",
+          "ML/-",
+          "BU6/-",
+          "C14/-",
+          "E5G/-",
+          "84F/-"
+        ],
+        "bowl": [
+          "2XE.9.12.0.2",
+          "QD8.23.12.0.1",
+          "6R6.19.12.0.0",
+          "IJE.21.12.0.0",
+          "21W.1.6.0.0"
+        ],
+        "extras": "0.3.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "20U": "Hamza Tariq",
+          "21W": "Kristopher Ramsaran",
+          "2RS": "Shadrack Descarte",
+          "2XE": "Dominic Drakes",
+          "6JX": "Toby Albert",
+          "6R6": "Kadeem Alleyne",
+          "6WQ": "Monank Patel",
+          "84F": "Ethan Gibson",
+          "AMK": "Harsh Thaker",
+          "BU6": "Farhan Malik",
+          "BX": "KS Bharat",
+          "C14": "Sandeep Singh",
+          "E5G": "Thomas Draca",
+          "EBF": "Dilraj Deol",
+          "EBI": "Yuvraj Samra",
+          "IJE": "Sukhjinder Singh",
+          "ML": "Chadwick Walton",
+          "QD8": "Tajinder Johal"
+        },
+        "partnerships": [
+          "6JX.0.1.EBI.0.0.0.1",
+          "EBI.1.2.BX.6.7.10.9",
+          "EBI.2.3.6WQ.1.2.5.5",
+          "6WQ.44.28.20U.12.11.61.39"
+        ]
+      },
       "runs": 76,
       "team": "Brampton Blazers",
       "wickets": 3

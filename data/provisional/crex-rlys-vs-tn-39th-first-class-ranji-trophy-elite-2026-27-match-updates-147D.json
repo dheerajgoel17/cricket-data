@@ -5,6 +5,63 @@
   "innings": [
     {
       "balls": 321,
+      "card": {
+        "bat": [
+          "D00.4.15.1.0.24.7.2.5IT.5I7/-/",
+          "5KO.14.36.1.0.89.33.2.284.LZW/-/",
+          "QGO.0.3.0.0.33.7.5.5IT/-/",
+          "7DR.0.2.0.0.35.7.5.5IT/-/",
+          "CRE.7.20.1.0.64.18.1.284/-/",
+          "61H.17.26.2.0.117.51.2.6PW.5I7/-/",
+          "G35.21.43.3.0.175.82.2.LZW.5IC/-/",
+          "CB8.75.121.7.4.321.184.2.284.6PX/-/",
+          "DTM.18.17.4.0.204.102.2.LZW.5I7/-/",
+          "C95.9.13.2.0.242.123.2.6MX.5IC/-/",
+          "5K9.7.25.1.0/-"
+        ],
+        "bowl": [
+          "6PW.27.72.3.1",
+          "5IT.46.66.2.3",
+          "284.53.81.0.3",
+          "6MX.27.72.3.1",
+          "LZW.20.30.0.2"
+        ],
+        "extras": "9.2.1.0.0",
+        "names": {
+          "284": "Sai Kishore",
+          "5": "Murali Vijay",
+          "5I7": "Baba Indrajith",
+          "5IC": "Pradosh Ranjan Paul",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5K9": "Himanshu Sangwan",
+          "5KO": "Vivek Singh",
+          "61H": "Bhargav Merai",
+          "6MX": "S Ajith Ram",
+          "6PW": "Gurjapneet Singh",
+          "6PX": "R Vimal Khumar",
+          "7DR": "Mohammad Saif",
+          "C95": "Pradhumn Parikh",
+          "CB8": "Zubair Ali",
+          "CRE": "Raj Kamal Choudhary",
+          "D00": "Sahab Yuvraj Singh",
+          "DTM": "Toufik Uddin Mondal",
+          "G35": "Ravi Singh",
+          "LZW": "Jeganathan Hemchudeshan",
+          "QGO": "Eshaan Goyal"
+        },
+        "partnerships": [
+          "D00.4.15.5KO.1.9.5.24",
+          "5KO.2.6.QGO.0.3.2.9",
+          "5KO.0.0.7DR.0.2.0.2",
+          "5KO.3.9.CRE.7.20.11.29",
+          "5KO.8.12.61H.7.13.15.25",
+          "61H.10.13.G35.4.15.18.28",
+          "G35.17.28.CB8.10.30.31.58",
+          "CB8.2.12.DTM.18.17.20.29",
+          "CB8.11.25.C95.9.13.21.38",
+          "CB8.52.54.5K9.7.25.61.79"
+        ]
+      },
       "fow": [
         24,
         33,
@@ -23,6 +80,67 @@
     },
     {
       "balls": 379,
+      "card": {
+        "bat": [
+          "6PX.0.8.0.0.16.10.1.5K9/-/",
+          "E6.30.31.4.0.74.44.1.DTM/46.00-64.79/",
+          "5IC.19.54.2.0.112.55.3.DTM/-/",
+          "5I7.59.167.1.0.379.165.8.CRE.G35/-/",
+          "E7G.8.19.0.0.159.71.5.CRE/-/",
+          "K6U.0.1.0.0.160.71.1.CRE/-/",
+          "5IT.0.3.0.0.174.75.2.CRE.QGO/-/",
+          "284.14.24.1.0.225.98.2.DTM.5KO/-/",
+          "6MX.7.10.0.1.252.112.5.DTM/-/",
+          "LZW.26.56.2.1.356.162.2.CRE.QGO/-/",
+          "6PW.0.6.0.0/-"
+        ],
+        "bowl": [
+          "5K9.32.78.2.1",
+          "CB8.11.24.0.0",
+          "D00.7.6.0.0",
+          "CRE.41.115.4.5",
+          "DTM.48.114.1.4",
+          "C95.23.36.0.0",
+          "7DR.2.6.0.0"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "284": "Sai Kishore",
+          "5": "Murali Vijay",
+          "5I7": "Baba Indrajith",
+          "5IC": "Pradosh Ranjan Paul",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5K9": "Himanshu Sangwan",
+          "5KO": "Vivek Singh",
+          "6MX": "S Ajith Ram",
+          "6PW": "Gurjapneet Singh",
+          "6PX": "R Vimal Khumar",
+          "7DR": "Mohammad Saif",
+          "C95": "Pradhumn Parikh",
+          "CB8": "Zubair Ali",
+          "CRE": "Raj Kamal Choudhary",
+          "D00": "Sahab Yuvraj Singh",
+          "DTM": "Toufik Uddin Mondal",
+          "E6": "Narayan Jagadeesan",
+          "E7G": "C Andre Siddarth",
+          "G35": "Ravi Singh",
+          "K6U": "S R Athish",
+          "LZW": "Jeganathan Hemchudeshan",
+          "QGO": "Eshaan Goyal"
+        },
+        "partnerships": [
+          "6PX.0.8.E6.10.8.10.16",
+          "E6.20.23.5IC.13.35.34.58",
+          "5IC.6.19.5I7.5.19.11.38",
+          "5I7.8.28.E7G.8.19.16.47",
+          "5I7.0.0.K6U.0.1.0.1",
+          "5I7.4.11.5IT.0.3.4.14",
+          "5I7.9.27.284.14.24.23.51",
+          "5I7.7.17.6MX.7.10.14.27",
+          "5I7.23.48.LZW.26.56.50.104",
+          "5I7.3.17.6PW.0.6.3.23"
+        ]
+      },
       "fow": [
         16,
         74,
@@ -41,6 +159,61 @@
     },
     {
       "balls": 315,
+      "card": {
+        "bat": [
+          "D00.42.155.2.0.291.100.1.LZW/-/",
+          "5KO.3.5.0.0.12.6.1.6PW/-/",
+          "QGO.4.10.0.0.37.15.1.284/-/",
+          "7DR.8.21.1.0.75.31.5.284/-/",
+          "61H.0.3.0.0.78.31.1.284/-/",
+          "G35.19.18.2.0.115.56.2.LZW.6PX/-/",
+          "CB8.10.26.0.0.166.72.1.6MX/-/",
+          "DTM.11.17.2.0.198.85.5.LZW/-/",
+          "CRE.0.21.0.0.243.89.2.284.E6/-/",
+          "C95.2.25.0.0/-",
+          "5K9.2.14.0.0.315.108.2.6MX.K6U/-/"
+        ],
+        "bowl": [
+          "284.39.108.5.4",
+          "6PW.15.24.0.1",
+          "LZW.21.90.5.3",
+          "6MX.26.93.3.2"
+        ],
+        "extras": "5.2.0.0.0",
+        "names": {
+          "284": "Sai Kishore",
+          "5": "Murali Vijay",
+          "5K9": "Himanshu Sangwan",
+          "5KO": "Vivek Singh",
+          "61H": "Bhargav Merai",
+          "6MX": "S Ajith Ram",
+          "6PW": "Gurjapneet Singh",
+          "6PX": "R Vimal Khumar",
+          "7DR": "Mohammad Saif",
+          "C95": "Pradhumn Parikh",
+          "CB8": "Zubair Ali",
+          "CRE": "Raj Kamal Choudhary",
+          "D00": "Sahab Yuvraj Singh",
+          "DTM": "Toufik Uddin Mondal",
+          "E6": "Narayan Jagadeesan",
+          "G35": "Ravi Singh",
+          "K6U": "S R Athish",
+          "LZW": "Jeganathan Hemchudeshan",
+          "QGO": "Eshaan Goyal"
+        },
+        "partnerships": [
+          "D00.3.7.5KO.3.5.6.12",
+          "D00.5.15.QGO.4.10.9.25",
+          "D00.8.17.7DR.8.21.16.38",
+          "D00.0.0.61H.0.3.0.3",
+          "D00.5.19.G35.19.18.25.37",
+          "D00.6.25.CB8.10.26.16.51",
+          "D00.1.15.DTM.11.17.13.32",
+          "D00.4.24.CRE.0.21.4.45",
+          "D00.10.33.C95.1.15.11.48",
+          "C95.1.10.5K9.2.14.8.24"
+        ]
+      },
       "fow": [
         12,
         37,
@@ -59,6 +232,57 @@
     },
     {
       "balls": 355,
+      "card": {
+        "bat": [
+          "K6U.21.48.2.0.84.37.2.CRE.CB8/-/",
+          "E6.12.34.0.0.78.31.1.DTM/46.00-64.79/",
+          "5IT.2.4.0.0.90.39.2.DTM.D00/-/",
+          "5I7.23.85.1.0.240.89.2.DTM.G35/-/",
+          "E7G.56.128.2.0/-",
+          "5IC.1.4.0.0.248.91.5.DTM/-/",
+          "6PX.10.52.0.0/-",
+          "284/-",
+          "6PW/-",
+          "LZW/-",
+          "6MX/-"
+        ],
+        "bowl": [
+          "DTM.50.139.3.4",
+          "CRE.46.150.8.1",
+          "7DR.4.12.0.0",
+          "C95.25.54.0.0"
+        ],
+        "extras": "1.4.0.0.0",
+        "names": {
+          "284": "Sai Kishore",
+          "5": "Murali Vijay",
+          "5I7": "Baba Indrajith",
+          "5IC": "Pradosh Ranjan Paul",
+          "5IT": "Ramsingh Sonu Yadav",
+          "6MX": "S Ajith Ram",
+          "6PW": "Gurjapneet Singh",
+          "6PX": "R Vimal Khumar",
+          "7DR": "Mohammad Saif",
+          "C95": "Pradhumn Parikh",
+          "CB8": "Zubair Ali",
+          "CRE": "Raj Kamal Choudhary",
+          "D00": "Sahab Yuvraj Singh",
+          "DTM": "Toufik Uddin Mondal",
+          "E6": "Narayan Jagadeesan",
+          "E7G": "C Andre Siddarth",
+          "G35": "Ravi Singh",
+          "K6U": "S R Athish",
+          "LZW": "Jeganathan Hemchudeshan"
+        },
+        "partnerships": [
+          "K6U.16.44.E6.12.34.31.78",
+          "K6U.5.4.5IT.1.2.6.6",
+          "5IT.1.2.5I7.1.4.2.6",
+          "5I7.22.81.E7G.28.69.50.150",
+          "E7G.1.4.5IC.1.4.2.8",
+          "E7G.27.55.6PX.10.52.39.107"
+        ]
+      },
       "fow": [
         78,
         84,

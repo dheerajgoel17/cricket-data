@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.0.2.0.0.2.0.2.6I1.FO/25.42-134.55/",
+          "10Q.1.9.0.0.19.5.1.GPH/32.38-115.04/",
+          "4IS.0.2.0.0.4.1.2.6I1.GV7/13.33-102.56/",
+          "17A.17.21.2.0.49.38.2.GV7.19K/20.94-115.48/",
+          "4E7.0.1.0.0.20.5.2.GPH.19K/30.00-121.95/",
+          "1CG.116.50.5.12.113.195.2.FO.6I1/18.90-126.68/",
+          "7SB.52.27.5.3.108.180.2.8TN.GPH/18.60-127.40/",
+          "CE.25.6.0.4/14.93-134.44",
+          "11F.2.2.0.0/9.00-116.47",
+          "MA/16.50-84.62",
+          "EQ7/6.50-108.33"
+        ],
+        "bowl": [
+          "6I1.40.24.0.2",
+          "8TN.42.24.0.1",
+          "GPH.48.24.1.2",
+          "GV7.21.18.0.1",
+          "FO.53.24.0.1",
+          "N8.16.6.0.0"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17A": "Sediqullah Atal",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4E7": "Shahidullah Kamal",
+          "4IS": "Mohammad Akram Zazai",
+          "6I1": "Brad Evans",
+          "7SB": "Ijaz Ahmad Ahmadzai",
+          "8TN": "Ernest Masuku",
+          "CE": "Rashid Khan",
+          "EQ7": "Abdullah Ahmadzai",
+          "FO": "Sikandar Raza",
+          "GPH": "Kundai Matigimu",
+          "GV7": "Vincent Masekesa",
+          "MA": "Fareed Ahmad Malik",
+          "N8": "Ryan Burl"
+        },
+        "partnerships": [
+          "10U.0.2.10Q.0.0.0.2",
+          "10Q.0.0.4IS.0.2.1.2",
+          "10Q.1.9.17A.2.6.4.15",
+          "17A.0.0.4E7.0.1.0.1",
+          "17A.15.15.1CG.16.14.33.29",
+          "1CG.87.32.7SB.52.27.142.59",
+          "1CG.13.4.CE.1.1.15.5",
+          "CE.24.5.11F.2.2.26.7"
+        ]
+      },
       "runs": 221,
       "team": "Afghanistan",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "84U.22.15.1.2.35.59.2.EQ7.CE/33.47-141.67/",
+          "717.25.13.3.1.21.39.2.1CG.4E7/17.96-112.53/",
+          "FO.106.56.5.9/25.48-135.65",
+          "N8.2.4.0.0.43.65.1.EQ7/26.27-124.61/",
+          "19K.2.5.0.0.51.69.5.CE/19.20-129.89/",
+          "18S.4.4.0.0.60.82.2.MA.4IS/18.16-114.07/",
+          "8R4.31.23.1.2/-",
+          "6I1/15.29-133.75",
+          "GPH/30.00-166.66",
+          "8TN/0.00-0.00",
+          "GV7/-"
+        ],
+        "bowl": [
+          "MA.51.24.0.1",
+          "1CG.17.12.0.1",
+          "11F.43.24.0.0",
+          "EQ7.34.24.0.2",
+          "CE.29.24.0.1",
+          "4E7.10.6.0.0",
+          "7SB.16.6.0.0"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "18S": "Wessly Madhevere",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4E7": "Shahidullah Kamal",
+          "4IS": "Mohammad Akram Zazai",
+          "6I1": "Brad Evans",
+          "717": "Innocent Kaia",
+          "7SB": "Ijaz Ahmad Ahmadzai",
+          "84U": "Brian Bennett",
+          "8R4": "Tafadzwa Tsiga",
+          "8TN": "Ernest Masuku",
+          "CE": "Rashid Khan",
+          "EQ7": "Abdullah Ahmadzai",
+          "FO": "Sikandar Raza",
+          "GPH": "Kundai Matigimu",
+          "GV7": "Vincent Masekesa",
+          "MA": "Fareed Ahmad Malik",
+          "N8": "Ryan Burl"
+        },
+        "partnerships": [
+          "84U.13.8.717.25.13.39.21",
+          "84U.9.7.FO.9.7.20.14",
+          "FO.4.4.N8.2.4.6.8",
+          "FO.1.3.19K.2.5.4.8",
+          "FO.9.5.18S.4.4.13.9",
+          "FO.83.37.8R4.31.23.120.60"
+        ]
+      },
       "runs": 202,
       "team": "Zimbabwe",
       "wickets": 5
