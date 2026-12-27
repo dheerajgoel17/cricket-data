@@ -6,12 +6,104 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "61S.39.37.3.0.75.77.1.8D2/-/",
+          "7B0.10.16.0.0.37.32.1.5PZ/-/",
+          "AN3.5.5.0.0.45.39.2.5W5.CVQ/-/",
+          "5UO.8.4.0.1.51.50.2.8D2.CS9/-/",
+          "61P.10.5.2.0.61.66.2.8D2.653/-/",
+          "MB6.21.23.1.1.107.113.2.653.5SK/-/",
+          "5XC.1.4.0.0.80.78.5.5SX/-/",
+          "A1B.22.17.1.1.116.132.2.653.5SX/-/",
+          "614.14.6.1.1/-",
+          "M8C.1.1.0.0.118.134.4.8D2/-/",
+          "5VI.0.1.0.0.119.134.4.653/-/"
+        ],
+        "bowl": [
+          "5T3.31.18.0.0",
+          "653.19.23.0.2",
+          "5PZ.22.24.0.1",
+          "8D2.18.24.0.3",
+          "5W5.22.12.0.1",
+          "5SX.20.18.0.1"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5PZ": "Gurinder Singh",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5UO": "Langlonyamba Keishangbam",
+          "5VI": "Bishworjit Konthoujam",
+          "5W5": "Md Saptulla",
+          "5XC": "Nongthombam Denin",
+          "614": "L Kishan Singha",
+          "61P": "Kangabam Priyojit Singh",
+          "61S": "Johnson Singh",
+          "653": "C Kranthi Kumar",
+          "7B0": "Sanatombaroy Laiphangbam",
+          "8D2": "Ankur Malik",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "CS9": "Pranesh Chettri",
+          "CVQ": "Bijay Prasad",
+          "M8C": "Kiran Laishram",
+          "MB6": "Mandingbam Andyroshan"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "Manipur",
       "wickets": 10
     },
     {
       "balls": 92,
+      "card": {
+        "bat": [
+          "LZT.17.14.1.1.28.27.2.5VI.MB6/-/",
+          "EHV.7.9.0.0.20.17.2.AN3.614/-/",
+          "653.79.45.8.2/-",
+          "5SK.32.24.4.0/-",
+          "5SX/-",
+          "G23/-",
+          "5PZ/-",
+          "5T3/-",
+          "8D2/-",
+          "CVQ/-",
+          "5W5/-"
+        ],
+        "bowl": [
+          "5VI.28.24.0.1",
+          "AN3.27.24.0.1",
+          "614.33.24.0.0",
+          "M8C.21.6.0.0",
+          "5XC.28.14.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5PZ": "Gurinder Singh",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5VI": "Bishworjit Konthoujam",
+          "5W5": "Md Saptulla",
+          "5XC": "Nongthombam Denin",
+          "614": "L Kishan Singha",
+          "653": "C Kranthi Kumar",
+          "8D2": "Ankur Malik",
+          "AN3": "Pheiroijam Jotin Singh",
+          "CVQ": "Bijay Prasad",
+          "EHV": "K Sai Satwik",
+          "G23": "Robin Limboo",
+          "LZT": "Amit Rajera",
+          "M8C": "Kiran Laishram",
+          "MB6": "Mandingbam Andyroshan"
+        },
+        "partnerships": []
+      },
       "runs": 138,
       "team": "Sikkim",
       "wickets": 2

@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DBT.46.25.4.4.35.59.2.5SM.24S/-/",
+          "5S1.60.41.4.3.104.155.2.5SM.LZZ/-/",
+          "5WG.40.31.5.0.87.124.2.24S.1DE/-/",
+          "7E3.1.2.0.0.91.130.5.5SM/-/",
+          "FGJ.17.14.0.1.118.179.2.5PQ.7O1/-/",
+          "A18.0.1.0.0.105.155.5.5SM/-/",
+          "5Y3.9.5.0.1.120.180.2.5PQ.LZZ/-/",
+          "IFR.1.1.0.0/-",
+          "A44/-",
+          "M8K/-",
+          "ARM/-"
+        ],
+        "bowl": [
+          "5PQ.32.24.0.2",
+          "24S.34.18.0.1",
+          "5TC.33.18.0.0",
+          "5SM.38.24.0.4",
+          "5T2.21.24.0.0",
+          "B54.20.12.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DE": "Lalit Yadav",
+          "24S": "Vasuki Koushik",
+          "5PQ": "Arjun Tendulkar",
+          "5S1": "Sakibul Gani",
+          "5SM": "Deepraj Gaonkar",
+          "5T2": "Darshan Misal",
+          "5TC": "Heramb Parab",
+          "5WG": "Akash Raj",
+          "5Y3": "Suraj Kashyap",
+          "7E3": "Bipin Saurabh",
+          "7O1": "Kashyap Bakhale",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "B54": "Vikash Singh",
+          "DBT": "Vaibhav Sooryavanshi",
+          "FGJ": "Ayush Loharuka",
+          "IFR": "Khalid Alam",
+          "LZZ": "Abhinav Tejrana",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": []
+      },
       "runs": 180,
       "team": "Bihar",
       "wickets": 7
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "7O1.64.49.5.1.96.152.2.5Y3.DBT/-/",
+          "5PQ.5.4.1.0.8.10.1.5Y3/-/",
+          "LZZ.0.1.0.0.9.10.1.5Y3/-/",
+          "5SS.79.46.6.3.100.154.5.M8K/-/",
+          "1DE.21.12.2.0/-",
+          "B54.6.5.0.0.113.170.1.A44/-/",
+          "5T2.4.3.0.0/-",
+          "C35/-",
+          "5SM/-",
+          "5TC/-",
+          "24S/-"
+        ],
+        "bowl": [
+          "M8K.32.24.0.1",
+          "5Y3.24.24.0.3",
+          "IFR.23.18.0.0",
+          "A44.33.18.0.1",
+          "A18.15.6.0.0",
+          "ARM.21.12.0.0",
+          "5S1.34.17.0.0"
+        ],
+        "extras": "0.2.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DE": "Lalit Yadav",
+          "24S": "Vasuki Koushik",
+          "5PQ": "Arjun Tendulkar",
+          "5S1": "Sakibul Gani",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "5TC": "Heramb Parab",
+          "5Y3": "Suraj Kashyap",
+          "7O1": "Kashyap Bakhale",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "B54": "Vikash Singh",
+          "C35": "Rajashekhar Harikant",
+          "DBT": "Vaibhav Sooryavanshi",
+          "IFR": "Khalid Alam",
+          "LZZ": "Abhinav Tejrana",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": []
+      },
       "runs": 184,
       "team": "Goa",
       "wickets": 5

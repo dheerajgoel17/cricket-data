@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "5IK.2.3.0.0.3.2.2.5WT.AX/-/",
+          "5IA.35.33.3.1.71.81.2.5K5.5WP/-/",
+          "GUF.13.6.3.0.11.19.2.AX.5WP/-/",
+          "MC6.21.17.3.0.46.59.1.CX9/-/",
+          "5JG.5.7.0.0.59.71.2.CX9.5K5/-/",
+          "4P7.6.9.0.0.79.84.3.CX9/-/",
+          "CPW.17.23.3.0.112.103.2.AX.7GW/-/",
+          "60B.1.3.0.0.85.85.4.CX9/-/",
+          "5K7.2.7.0.0.98.94.2.AX.5KE/-/",
+          "60D.8.7.0.1/-",
+          "D0.1.2.0.0.117.112.2.5WT.7GW/-/"
+        ],
+        "bowl": [
+          "5WT.21.21.0.2",
+          "AX.31.24.0.3",
+          "5KE.24.24.0.0",
+          "CX9.17.24.0.3",
+          "5K5.19.24.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K5": "Ajay Dev Goud",
+          "5K7": "Yudhvir Singh",
+          "5KE": "Tanay Thyagarajan",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "7GW": "Hrishikesh Simha",
+          "AX": "Duplicate Chama Milind",
+          "CPW": "Lone Nasir Muzaffar",
+          "CX9": "Nitin Sai Yadav",
+          "D0": "Murugan Ashwin",
+          "GUF": "Yawer Hassan Khan",
+          "MC6": "Kawalpreet Singh"
+        },
+        "partnerships": []
+      },
       "runs": 112,
       "team": "Jammu and Kashmir",
       "wickets": 10
     },
     {
       "balls": 91,
+      "card": {
+        "bat": [
+          "E0.9.7.2.0.8.13.1.5K7/-/",
+          "G7C.16.8.4.0.27.31.2.60B.D0/-/",
+          "7GW.1.6.0.0.14.14.2.60B.5IA/-/",
+          "5WP.31.29.4.1/-",
+          "5JK.1.3.0.0.32.38.2.5K7.60B/-/",
+          "5KE.50.33.7.1.85.110.2.D0.GUF/-/",
+          "M8H.0.2.0.0.87.111.2.D0.5JG/-/",
+          "5K5.0.3.0.0/-",
+          "AX/-",
+          "5WT/-",
+          "CX9/-"
+        ],
+        "bowl": [
+          "60B.25.18.1.2",
+          "5K7.18.18.0.2",
+          "5JG.19.19.0.0",
+          "D0.16.18.0.2",
+          "60D.24.12.0.0",
+          "CPW.8.6.0.0"
+        ],
+        "extras": "4.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5IA": "Shubham Khajuria",
+          "5JG": "Abid Mushtaq",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5K7": "Yudhvir Singh",
+          "5KE": "Tanay Thyagarajan",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "7GW": "Hrishikesh Simha",
+          "AX": "Duplicate Chama Milind",
+          "CPW": "Lone Nasir Muzaffar",
+          "CX9": "Nitin Sai Yadav",
+          "D0": "Murugan Ashwin",
+          "E0": "Tanmay Agarwal",
+          "G7C": "Aman Rao",
+          "GUF": "Yawer Hassan Khan",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 115,
       "team": "Hyderabad",
       "wickets": 6

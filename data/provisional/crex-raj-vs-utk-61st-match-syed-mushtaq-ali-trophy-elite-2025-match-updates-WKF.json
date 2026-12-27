@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "C8A.24.17.3.1.25.38.2.A0D.5MQ/-/",
+          "7P0.12.10.2.0.31.48.2.5NP.7SN/-/",
+          "AV.90.50.10.3/-",
+          "FSM.18.12.1.1.58.92.5.5QB/-/",
+          "CK.26.17.2.1.95.149.1.A0D/-/",
+          "A0Q.9.7.1.0.104.163.1.A0D/-/",
+          "7OY.0.1.0.0.105.163.5.A0D/-/",
+          "DE.2.3.0.0.113.174.2.5NP.62J/-/",
+          "8FU.6.2.0.1.116.182.1.62J/-/",
+          "1DO.1.1.0.0/-",
+          "16W/-"
+        ],
+        "bowl": [
+          "62J.48.24.0.1",
+          "A0D.37.24.0.4",
+          "5NP.33.24.0.2",
+          "C4.24.12.0.0",
+          "5QB.30.24.0.1",
+          "EQ.20.12.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "5": "Murali Vijay",
+          "5MQ": "Kunal Chandela",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "7SN": "Shashwat Dangwal",
+          "8FU": "Ashok Sharma",
+          "A0D": "Rajan Kumar",
+          "A0Q": "Kunal Singh Rathore",
+          "AV": "Deepak Hooda",
+          "C4": "Jagadeesha Suchith",
+          "C8A": "Bharat Sharma",
+          "CK": "Mahipal Lomror",
+          "DE": "Rahul Chahar",
+          "EQ": "Agnivesh Ayachi",
+          "FSM": "Kartik Sharma"
+        },
+        "partnerships": [
+          "C8A.24.17.7P0.11.8.38.25",
+          "7P0.1.2.AV.9.4.10.6",
+          "AV.26.15.FSM.18.12.44.27",
+          "AV.30.20.CK.26.17.57.37",
+          "AV.5.2.A0Q.9.7.14.9",
+          "AV.0.0.7OY.0.1.0.1",
+          "AV.9.5.DE.2.3.11.8",
+          "AV.1.1.8FU.6.2.8.3",
+          "AV.10.3.1DO.1.1.11.4"
+        ]
+      },
       "runs": 193,
       "team": "Rajasthan",
       "wickets": 8
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "D4.19.18.3.0.28.28.2.1DO.8FU/-/",
+          "5QB.2.6.0.0.18.14.2.8FU.7OY/5.00-166.67/",
+          "5MQ.8.11.1.0.39.38.1.7OY/33.00-173.68/",
+          "AYQ.8.6.1.0.42.43.5.7OY/2.00-50.00/",
+          "C4.14.20.0.0.80.83.3.DE/68.00-200.00/",
+          "25U.2.4.0.0.53.51.5.7OY/25.00-151.52/",
+          "7SN.25.19.0.2.89.86.2.1DO.A0Q/101.00-138.36/",
+          "EQ.11.12.1.0/-",
+          "A0D.24.10.1.3.105.120.1.8FU/-/",
+          "5NP.0.1.0.0.106.120.2.8FU.DE/2.00-200.00/",
+          "62J.0.2.0.0.108.120.5.8FU/-/"
+        ],
+        "bowl": [
+          "7OY.21.24.0.3",
+          "16W.20.18.0.0",
+          "8FU.16.18.0.4",
+          "1DO.32.24.0.2",
+          "DE.29.24.0.1"
+        ],
+        "extras": "1.1.4.1.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "25U": "Dikshanshu Negi",
+          "5": "Murali Vijay",
+          "5MQ": "Kunal Chandela",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "7OY": "Manav Suthar",
+          "7SN": "Shashwat Dangwal",
+          "8FU": "Ashok Sharma",
+          "A0D": "Rajan Kumar",
+          "A0Q": "Kunal Singh Rathore",
+          "AYQ": "Aanjaneya Suryavanshi",
+          "C4": "Jagadeesha Suchith",
+          "D4": "Prashant Chopra",
+          "DE": "Rahul Chahar",
+          "EQ": "Agnivesh Ayachi"
+        },
+        "partnerships": [
+          "D4.9.12.5QB.2.6.15.18",
+          "D4.10.6.5MQ.3.4.13.10",
+          "5MQ.5.7.AYQ.4.4.10.11",
+          "AYQ.4.2.C4.1.1.5.3",
+          "C4.6.7.25U.2.4.8.11",
+          "C4.7.12.7SN.25.15.32.27",
+          "7SN.0.4.EQ.2.6.3.10",
+          "EQ.9.6.A0D.24.10.34.16",
+          "EQ.0.0.5NP.0.1.0.1",
+          "EQ.0.0.62J.0.2.0.2"
+        ]
+      },
       "runs": 120,
       "team": "Uttarakhand",
       "wickets": 10

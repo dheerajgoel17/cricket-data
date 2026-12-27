@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FCM.21.15.3.1.23.34.2.9ZR.DI1/-/",
+          "3P.42.33.6.0.62.85.2.7CX.9ZS/-/",
+          "B2.100.47.8.7/-",
+          "2Y.20.12.2.1.89.135.2.DI1.MB4/-/",
+          "A23.9.6.0.1.104.174.2.MB4.E2/-/",
+          "5PG.25.9.2.2/-",
+          "5PK/-",
+          "5PW/-",
+          "175/-",
+          "BG/-",
+          "4O1/-"
+        ],
+        "bowl": [
+          "5LI.44.24.0.0",
+          "DI1.46.24.0.1",
+          "9ZR.43.24.0.1",
+          "7CX.47.24.0.1",
+          "MB4.39.24.0.1"
+        ],
+        "extras": "0.1.0.2.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2Y": "Suryakumar Yadav",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5LI": "Mukhtar Hussain",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "DI1": "Abdul Ajij Kuraishi",
+          "E2": "Riyan Parag",
+          "FCM": "Ayush Mhatre",
+          "MB4": "Sadak Anwar Hussain"
+        },
+        "partnerships": []
+      },
       "runs": 220,
       "team": "Mumbai",
       "wickets": 4
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "5V1.0.1.0.0.1.0.2.BG.2Y/-/",
+          "9ZS.1.2.0.0.13.19.2.BG.5PW/-/",
+          "DI1.4.2.1.0.3.4.5.BG/-/",
+          "E2.0.2.0.0.5.4.2.BG.B2/-/",
+          "60C.41.33.7.0.75.100.2.5PK.FCM/-/",
+          "KTT.19.9.2.1.30.48.2.BG.FCM/-/",
+          "5LE.0.2.0.0.33.49.2.5PG.BG/-/",
+          "7CX.13.8.1.1.45.68.2.5PG.5PK/-/",
+          "5LI.15.13.0.2.70.94.2.175.BG/-/",
+          "9ZR.12.37.1.0.115.122.2.175.4O1/-/",
+          "MB4.10.6.1.1/-"
+        ],
+        "bowl": [
+          "BG.23.18.0.5",
+          "4O1.25.12.0.0",
+          "5PG.12.18.0.2",
+          "A23.21.18.0.0",
+          "175.17.19.0.2",
+          "5PK.18.24.0.1",
+          "FCM.5.6.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2Y": "Suryakumar Yadav",
+          "4O1": "Tushar Deshpande",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "5V1": "Denish Das",
+          "60C": "Sibsankar Roy",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "DI1": "Abdul Ajij Kuraishi",
+          "E2": "Riyan Parag",
+          "FCM": "Ayush Mhatre",
+          "KTT": "Nihar Deka",
+          "MB4": "Sadak Anwar Hussain"
+        },
+        "partnerships": []
+      },
       "runs": 122,
       "team": "Assam",
       "wickets": 10

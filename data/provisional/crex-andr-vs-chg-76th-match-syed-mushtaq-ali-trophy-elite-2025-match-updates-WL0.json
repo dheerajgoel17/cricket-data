@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7YW.12.8.1.1.16.16.2.5O1.AU/-/",
+          "5M0.7.12.1.0.29.31.2.2WP.AU/-/",
+          "5L8.44.35.6.0.90.113.2.5O1.BX/-/",
+          "7CI.18.13.3.0.54.65.2.E6T.E76/-/",
+          "AXT.11.10.2.0.74.92.1.E6T/-/",
+          "D5.46.29.3.3.120.158.2.2WP.5N8/-/",
+          "5LM.12.13.0.0/-",
+          "DN/-",
+          "5W8/-",
+          "5LR/-",
+          "62P/-"
+        ],
+        "bowl": [
+          "5O1.36.24.0.2",
+          "C4E.28.24.0.0",
+          "2WP.35.24.0.2",
+          "DX.32.24.0.0",
+          "E6T.24.24.0.2"
+        ],
+        "extras": "0.3.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WP": "Prithvi Raj",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5M0": "Sanidhya Hurkat",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5W8": "Sourabh Majumdar",
+          "62P": "Aditya Sarwate",
+          "7CI": "Sanjeet Jitendra Desai",
+          "7YW": "Amit Kumar Yadav",
+          "AU": "Ricky Bhui",
+          "AXT": "Mayank Verma",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "E76": "SDNV Prasad"
+        },
+        "partnerships": []
+      },
       "runs": 158,
       "team": "Chhattisgarh",
       "wickets": 6
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "BX.24.17.4.0.27.31.2.5LR.D5/-/",
+          "5N8.50.40.4.1.88.121.2.DN.A1Z/-/",
+          "7XM.59.44.4.2/-",
+          "AU.14.12.1.0/-",
+          "E6T/-",
+          "5O1/-",
+          "2WP/-",
+          "DX/-",
+          "8Z0/-",
+          "E76/-",
+          "C4E/-"
+        ],
+        "bowl": [
+          "62P.26.24.0.0",
+          "5LR.25.24.0.1",
+          "5W8.42.23.0.0",
+          "DN.24.24.0.1",
+          "5LM.39.18.0.0"
+        ],
+        "extras": "0.3.9.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WP": "Prithvi Raj",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5W8": "Sourabh Majumdar",
+          "62P": "Aditya Sarwate",
+          "7XM": "Shaik Rasheed",
+          "8Z0": "Pyla Avinash",
+          "A1Z": "Prateek Yadav",
+          "AU": "Ricky Bhui",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "E76": "SDNV Prasad"
+        },
+        "partnerships": []
+      },
       "runs": 159,
       "team": "Andhra",
       "wickets": 2

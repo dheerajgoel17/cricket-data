@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "72.46.28.8.1.37.56.2.BG.B2/-/",
+          "5TG.2.5.0.0.24.42.1.5PK/-/",
+          "2WK.43.40.3.0/-",
+          "5TL.32.25.3.0.88.121.2.5PG.FCM/-/",
+          "5TH.1.2.0.0.92.124.2.175.3P/-/",
+          "7XL.8.5.2.0.98.133.2.EJ.5PK/-/",
+          "7E0.35.15.5.2/-",
+          "ACU/-",
+          "G3U/-",
+          "5TN/-",
+          "E7/-"
+        ],
+        "bowl": [
+          "BG.34.18.0.1",
+          "4O1.29.18.0.0",
+          "175.30.24.0.1",
+          "5PK.35.24.0.1",
+          "5PG.29.24.0.1",
+          "EJ.18.12.0.1"
+        ],
+        "extras": "1.2.8.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2WK": "Vishnu Vinod",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "72": "Sanju Samson",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "ACU": "Akhil Scaria",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "E7": "KM Asif",
+          "EJ": "Shivam Dube",
+          "FCM": "Ayush Mhatre",
+          "G3U": "Vignesh Puthur"
+        },
+        "partnerships": []
+      },
       "runs": 178,
       "team": "Kerala",
       "wickets": 5
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "FCM.3.4.0.0.5.4.1.7E0/-/",
+          "3P.32.18.5.0.57.84.2.G3U.7E0/-/",
+          "B2.52.40.8.1.72.99.2.7XL.5TG/-/",
+          "2Y.32.25.4.0.105.149.2.E7.ETD/-/",
+          "EJ.11.7.1.1.87.127.8.G3U.72/-/",
+          "5PG.13.10.0.1.103.148.1.E7/-/",
+          "175.4.4.0.0.110.153.2.5TN.5TG/-/",
+          "BG.0.1.0.0.106.149.2.E7.7E0/-/",
+          "5PW.9.5.0.1.118.163.2.E7.5TG/-/",
+          "5PK.1.3.0.0.116.162.2.E7.5TG/-/",
+          "4O1.1.1.0.0/-"
+        ],
+        "bowl": [
+          "7E0.23.18.0.1",
+          "E7.24.22.0.5",
+          "5TN.37.24.0.1",
+          "ACU.19.12.0.0",
+          "7XL.27.18.0.1",
+          "G3U.31.24.0.2"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2Y": "Suryakumar Yadav",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "5TG": "Rohan Kunnummal",
+          "5TN": "MD Nidheesh",
+          "72": "Sanju Samson",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "ACU": "Akhil Scaria",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "E7": "KM Asif",
+          "EJ": "Shivam Dube",
+          "ETD": "Imran Ahammed",
+          "FCM": "Ayush Mhatre",
+          "G3U": "Vignesh Puthur"
+        },
+        "partnerships": []
+      },
       "runs": 163,
       "team": "Mumbai",
       "wickets": 10

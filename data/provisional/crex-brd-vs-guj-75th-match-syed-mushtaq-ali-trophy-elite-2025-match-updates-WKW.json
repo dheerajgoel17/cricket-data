@@ -6,12 +6,98 @@
   "innings": [
     {
       "balls": 85,
+      "card": {
+        "bat": [
+          "B6V.22.15.3.1.19.29.2.D0P.CW/-/",
+          "5NI.7.4.0.1.18.29.3.C3/-/",
+          "5K4.4.4.1.0.24.34.4.5U1/-/",
+          "7OL.7.19.0.0.54.42.2.EO.CY/-/",
+          "7BB.0.5.0.0.35.34.3.D0P/-/",
+          "7BK.13.18.0.1.85.73.3.D0P/-/",
+          "8EX.5.6.1.0.61.48.2.CW.A0H/-/",
+          "5OE.2.3.0.0.67.51.4.5KQ/-/",
+          "MAQ.9.9.2.0.82.69.2.139.A0H/-/",
+          "16E.0.1.0.0.83.69.2.139.EO/-/",
+          "5NZ.4.1.1.0/-"
+        ],
+        "bowl": [
+          "CW.25.18.0.1",
+          "EO.13.12.0.1",
+          "C3.16.24.1.1",
+          "D0P.5.13.1.3",
+          "139.14.18.0.2"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "5K4": "Dhrushant Soni",
+          "5KQ": "Vishnu Solanki",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "5U1": "Bhanu Pania",
+          "7BB": "Umang Kumar",
+          "7BK": "Hemang Patel",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "A0H": "Mahesh Pithiya",
+          "B6V": "Aarya Desai",
+          "C3": "Hardik Pandya",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "MAQ": "Japagnya Bhatt"
+        },
+        "partnerships": []
+      },
       "runs": 73,
       "team": "Gujarat",
       "wickets": 10
     },
     {
       "balls": 40,
+      "card": {
+        "bat": [
+          "173.30.19.6.0/-",
+          "5KQ.27.15.4.1.30.55.1.16E/-/",
+          "C3.10.6.2.0.38.69.2.16E.5NZ/-/",
+          "CY.1.1.0.0/-",
+          "CW/-",
+          "60N/-",
+          "5U1/-",
+          "A0H/-",
+          "139/-",
+          "EO/-",
+          "D0P/-"
+        ],
+        "bowl": [
+          "5NZ.27.18.0.0",
+          "MAQ.21.12.0.0",
+          "16E.26.10.0.2"
+        ],
+        "extras": "0.0.5.1.0",
+        "names": {
+          "139": "Atit Sheth",
+          "16E": "Ravi Bishnoi",
+          "173": "Shashwat Rawat",
+          "2": "Ganapathi Vignesh",
+          "5KQ": "Vishnu Solanki",
+          "5NZ": "Arzan Nagwaswalla",
+          "5U1": "Bhanu Pania",
+          "60N": "Shivalik Sharma",
+          "A0H": "Mahesh Pithiya",
+          "C3": "Hardik Pandya",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "MAQ": "Japagnya Bhatt"
+        },
+        "partnerships": []
+      },
       "runs": 74,
       "team": "Baroda",
       "wickets": 2

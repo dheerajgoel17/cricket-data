@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MC7.12.9.1.1.20.13.2.653.CVQ/-/",
+          "M00.1.9.0.0.13.6.4.5SX/-/",
+          "5P3.33.37.1.1.103.70.2.5T3.5W5/-/",
+          "CRP.0.7.0.0.29.17.1.5PZ/-/",
+          "FFO.2.6.0.0.37.22.2.5PZ.8D2/-/",
+          "MC8.8.19.0.0.73.48.8.8D2.5SK/-/",
+          "60A.0.4.0.0.77.48.1.8D2/-/",
+          "5OA.9.14.1.0.108.71.2.5T3.653/-/",
+          "LGO.8.8.1.0.114.79.1.653/-/",
+          "AXV.12.7.0.1/-",
+          "5ON.0.0.0.0/-"
+        ],
+        "bowl": [
+          "5T3.25.24.0.2",
+          "653.9.18.1.2",
+          "5PZ.15.24.0.2",
+          "5W5.8.12.0.0",
+          "8D2.8.18.1.2",
+          "CVQ.14.12.0.0",
+          "5SX.8.12.0.0"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5OA": "Nabam Tempol",
+          "5ON": "Yab Niya",
+          "5P3": "Techi Neri",
+          "5PZ": "Gurinder Singh",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "60A": "Indiya Toku",
+          "653": "C Kranthi Kumar",
+          "8D2": "Ankur Malik",
+          "AXV": "TNR Mohith",
+          "CRP": "Licha Jhon",
+          "CVQ": "Bijay Prasad",
+          "FFO": "Aditya Verma",
+          "LGO": "Chera Mapu",
+          "M00": "Jainath Mansingh",
+          "MC7": "ViAman Vidush",
+          "MC8": "Anshuman"
+        },
+        "partnerships": []
+      },
       "runs": 90,
       "team": "Arunachal Pradesh",
       "wickets": 9
     },
     {
       "balls": 57,
+      "card": {
+        "bat": [
+          "EHV.17.11.3.0.20.31.2.AXV.5P3/-/",
+          "LZT.42.28.4.1/-",
+          "5SK.26.18.2.1/-",
+          "5SX/-",
+          "G23/-",
+          "5PZ/-",
+          "653/-",
+          "5T3/-",
+          "8D2/-",
+          "CVQ/-",
+          "5W5/-"
+        ],
+        "bowl": [
+          "5ON.20.12.0.0",
+          "AXV.29.24.0.1",
+          "5OA.24.12.0.0",
+          "5P3.8.6.0.0",
+          "MC7.10.3.0.0"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5OA": "Nabam Tempol",
+          "5ON": "Yab Niya",
+          "5P3": "Techi Neri",
+          "5PZ": "Gurinder Singh",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "653": "C Kranthi Kumar",
+          "8D2": "Ankur Malik",
+          "AXV": "TNR Mohith",
+          "CVQ": "Bijay Prasad",
+          "EHV": "K Sai Satwik",
+          "G23": "Robin Limboo",
+          "LZT": "Amit Rajera",
+          "MC7": "ViAman Vidush"
+        },
+        "partnerships": []
+      },
       "runs": 93,
       "team": "Sikkim",
       "wickets": 1

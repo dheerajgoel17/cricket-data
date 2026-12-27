@@ -5,12 +5,102 @@
   "innings": [
     {
       "balls": 79,
+      "card": {
+        "bat": [
+          "C5.14.7.2.1.13.19.2.MAQ.8EX/-/",
+          "8E0.4.3.1.0.9.19.2.7BK.5NI/-/",
+          "A0Y.20.20.2.1.54.67.5.16E/-/",
+          "D2X.0.2.0.0.15.19.2.MAQ.16E/-/",
+          "274.9.10.1.0.28.32.2.MAQ.5K4/-/",
+          "BB.18.15.2.0.61.70.2.5NZ.B6V/-/",
+          "KIZ.0.1.0.0.56.68.5.8EX/-/",
+          "EH4.3.7.0.0.72.80.3.16E/-/",
+          "5UH.9.10.1.0.76.82.2.5NZ.5NI/-/",
+          "EGE.0.1.0.0/-",
+          "64L.0.3.0.0.79.83.5.16E/-/"
+        ],
+        "bowl": [
+          "5NZ.22.18.0.2",
+          "7BK.26.24.0.1",
+          "MAQ.17.18.0.3",
+          "16E.13.13.0.3",
+          "8EX.3.6.0.1"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "274": "Aman Khan",
+          "5K4": "Dhrushant Soni",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5UH": "Sagar Paresh Udeshi",
+          "64L": "Gaurav Yadav",
+          "7BK": "Hemang Patel",
+          "8E0": "Ajay Rohera",
+          "8EX": "Vishal Jayswal",
+          "A0Y": "Parameeswaran Sivaraman",
+          "B6V": "Aarya Desai",
+          "BB": "Jayant Yadav",
+          "C5": "Aditya Garhwal",
+          "D2X": "Akash Pugazhendi",
+          "EGE": "Adil Ayub Tunda",
+          "EH4": "Sidak Singh",
+          "KIZ": "Shrikaran A",
+          "MAQ": "Japagnya Bhatt"
+        },
+        "partnerships": []
+      },
       "runs": 83,
       "team": "Puducherry",
       "wickets": 10
     },
     {
       "balls": 54,
+      "card": {
+        "bat": [
+          "B6V.53.30.8.1/-",
+          "5NI.2.4.0.0.9.11.2.EGE.A0Y/-/",
+          "7BB.28.20.3.1/-",
+          "7OL/-",
+          "5OE/-",
+          "7BK/-",
+          "8EX/-",
+          "16E/-",
+          "5NZ/-",
+          "MAQ/-",
+          "5K4/-"
+        ],
+        "bowl": [
+          "64L.16.12.0.0",
+          "EGE.15.12.0.1",
+          "274.17.6.0.0",
+          "5UH.23.12.0.0",
+          "BB.13.12.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "274": "Aman Khan",
+          "5K4": "Dhrushant Soni",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "5UH": "Sagar Paresh Udeshi",
+          "64L": "Gaurav Yadav",
+          "7BB": "Umang Kumar",
+          "7BK": "Hemang Patel",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "A0Y": "Parameeswaran Sivaraman",
+          "B6V": "Aarya Desai",
+          "BB": "Jayant Yadav",
+          "EGE": "Adil Ayub Tunda",
+          "MAQ": "Japagnya Bhatt"
+        },
+        "partnerships": []
+      },
       "runs": 84,
       "team": "Gujarat",
       "wickets": 1

@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G25.0.2.0.0.2.0.2.7PJ.FOU/-/",
+          "5RM.17.12.3.0.28.29.4.7E4/-/",
+          "24I.0.1.0.0.3.0.5.7PJ/-/",
+          "5QY.53.48.5.0.94.103.4.7PJ/-/",
+          "61Y.30.33.3.0.97.105.2.7PJ.5TW/-/",
+          "5RB.20.14.3.0/-",
+          "M85.11.8.0.1.116.136.3.7PJ/-/",
+          "5R9.3.2.0.0/-",
+          "M84/-",
+          "FFU/-",
+          "620/-"
+        ],
+        "bowl": [
+          "7PJ.30.24.0.4",
+          "M54.13.12.0.0",
+          "9ZZ.18.24.0.0",
+          "7E4.28.24.0.0",
+          "MAG.25.18.0.0",
+          "5TV.23.18.0.0"
+        ],
+        "extras": "1.1.3.0.0",
+        "names": {
+          "24I": "Rongsen Jonathan",
+          "4": "Kuthethur Vasudevadas",
+          "5QY": "Sedezhalie Rupero",
+          "5R9": "Imliwati Lemtur",
+          "5RB": "Chetan Bist",
+          "5RM": "Joshua Ozukum",
+          "5TV": "Chengkam Sangma",
+          "5TW": "Larry Sangma",
+          "61Y": "Hem Chetri",
+          "620": "Akavi Yeptho",
+          "7E4": "Ram Gurung",
+          "7PJ": "Akash Choudhary",
+          "9ZZ": "Swarajeet Das",
+          "FFU": "Dip Jugan Borah",
+          "FOU": "Arpit Bhatewara",
+          "G25": "Shamphri Terang",
+          "M54": "Aaron Nongrum",
+          "M84": "Saurav Kumar",
+          "M85": "Nchumbemo Humtsoe",
+          "MAG": "Badonnam Mylliemngap"
+        },
+        "partnerships": []
+      },
       "runs": 139,
       "team": "Nagaland",
       "wickets": 6
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "7E5.14.18.1.0.35.29.1.5R9/-/",
+          "MAF.6.7.1.0.16.13.1.FFU/-/",
+          "FOU.13.18.1.0.50.39.1.620/-/",
+          "M6Q.19.22.0.0.82.76.2.M85.24I/-/",
+          "7PJ.3.5.0.0.57.44.2.M85.5R9/-/",
+          "5TW.2.4.0.0.64.49.1.620/-/",
+          "9ZZ.6.2.0.1.67.56.4.M85/-/",
+          "7E4.12.8.0.1.92.81.5.5R9/-/",
+          "MAG.1.4.0.0.87.79.4.620/-/",
+          "5TV.2.4.0.0.96.81.4.24I/-/",
+          "M54.0.4.0.0/-"
+        ],
+        "bowl": [
+          "FFU.8.12.0.1",
+          "M84.13.12.0.0",
+          "5R9.9.18.0.2",
+          "24I.15.18.0.0",
+          "M85.22.24.0.2",
+          "620.14.12.0.2"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "24I": "Rongsen Jonathan",
+          "4": "Kuthethur Vasudevadas",
+          "5R9": "Imliwati Lemtur",
+          "5TV": "Chengkam Sangma",
+          "5TW": "Larry Sangma",
+          "620": "Akavi Yeptho",
+          "7E4": "Ram Gurung",
+          "7E5": "Kishan Lyngdoh",
+          "7PJ": "Akash Choudhary",
+          "9ZZ": "Swarajeet Das",
+          "FFU": "Dip Jugan Borah",
+          "FOU": "Arpit Bhatewara",
+          "M54": "Aaron Nongrum",
+          "M6Q": "Kush Agarwal",
+          "M84": "Saurav Kumar",
+          "M85": "Nchumbemo Humtsoe",
+          "MAF": "Sengsrang K Sangma",
+          "MAG": "Badonnam Mylliemngap"
+        },
+        "partnerships": []
+      },
       "runs": 81,
       "team": "Meghalaya",
       "wickets": 10

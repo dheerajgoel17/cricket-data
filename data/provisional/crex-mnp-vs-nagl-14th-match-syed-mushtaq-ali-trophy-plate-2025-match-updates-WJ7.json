@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5RM.45.23.5.3.48.111.2.614.5UO/-/",
+          "24B.108.49.13.5.97.193.5.5XC/-/",
+          "61Y.15.13.1.1.69.137.2.61S.5XC/-/",
+          "5RB.16.15.0.1.104.203.5.5VI/-/",
+          "24I.21.12.1.2.118.219.1.5VI/-/",
+          "M85.2.7.0.0/-",
+          "5R9.1.1.0.0.120.220.4.MB6/-/",
+          "5QY/-",
+          "M84/-",
+          "FFU/-",
+          "620/-"
+        ],
+        "bowl": [
+          "5VI.22.24.0.2",
+          "AN3.43.18.0.0",
+          "5XC.40.18.0.1",
+          "614.47.24.0.1",
+          "M8C.44.24.0.0",
+          "61S.15.12.0.1"
+        ],
+        "extras": "1.8.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "5QY": "Sedezhalie Rupero",
+          "5R9": "Imliwati Lemtur",
+          "5RB": "Chetan Bist",
+          "5RM": "Joshua Ozukum",
+          "5UO": "Langlonyamba Keishangbam",
+          "5VI": "Bishworjit Konthoujam",
+          "5XC": "Nongthombam Denin",
+          "614": "L Kishan Singha",
+          "61S": "Johnson Singh",
+          "61Y": "Hem Chetri",
+          "620": "Akavi Yeptho",
+          "AN3": "Pheiroijam Jotin Singh",
+          "FFU": "Dip Jugan Borah",
+          "M84": "Saurav Kumar",
+          "M85": "Nchumbemo Humtsoe",
+          "M8C": "Kiran Laishram",
+          "MB6": "Mandingbam Andyroshan"
+        },
+        "partnerships": []
+      },
       "runs": 220,
       "team": "Nagaland",
       "wickets": 6
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "61S.0.4.0.0.4.0.2.FFU.5RB/-/",
+          "AN3.34.12.5.2.26.50.2.M84.FFU/-/",
+          "GFV.10.10.2.0.24.49.4.M84/-/",
+          "5UO.30.26.4.0.71.123.2.24I.61Y/-/",
+          "61P.66.32.3.6.96.165.2.5R9.M85/-/",
+          "7B0.1.2.0.0.74.127.2.24B.620/-/",
+          "MB6.13.9.2.0.91.156.3.5R9/-/",
+          "614.20.10.2.1.109.188.2.M84.61Y/-/",
+          "5XC.2.3.0.0.106.185.2.24I.61Y/-/",
+          "M8C.1.2.0.0.108.188.2.24I.M85/-/",
+          "5VI.0.0.0.0/-"
+        ],
+        "bowl": [
+          "FFU.23.18.0.1",
+          "M84.33.19.0.2",
+          "5R9.45.24.0.2",
+          "M85.31.12.0.0",
+          "620.9.6.0.0",
+          "24I.39.24.0.3",
+          "24B.6.6.0.1"
+        ],
+        "extras": "0.2.8.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "5R9": "Imliwati Lemtur",
+          "5RB": "Chetan Bist",
+          "5UO": "Langlonyamba Keishangbam",
+          "5VI": "Bishworjit Konthoujam",
+          "5XC": "Nongthombam Denin",
+          "614": "L Kishan Singha",
+          "61P": "Kangabam Priyojit Singh",
+          "61S": "Johnson Singh",
+          "61Y": "Hem Chetri",
+          "620": "Akavi Yeptho",
+          "7B0": "Sanatombaroy Laiphangbam",
+          "AN3": "Pheiroijam Jotin Singh",
+          "FFU": "Dip Jugan Borah",
+          "GFV": "Lamabam Jotin",
+          "M84": "Saurav Kumar",
+          "M85": "Nchumbemo Humtsoe",
+          "M8C": "Kiran Laishram",
+          "MB6": "Mandingbam Andyroshan"
+        },
+        "partnerships": []
+      },
       "runs": 188,
       "team": "Manipur",
       "wickets": 10
