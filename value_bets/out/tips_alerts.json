@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T05:42:15Z",
+ "generated_at_utc": "2026-12-27T05:58:53Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 65.8,
+   "hours_after_end": 66.1,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -92,6 +92,7 @@
   "chw-vs-wbw-1st-t20-womens-super-smash-2026-27-match-updates-155D": "2026-12-27T02:21:45Z",
   "cib-vs-ser-5th-t20-d3-t20-trophy-2026-27-match-updates-15MU": "2026-12-26T10:22:51Z",
   "cmw-vs-osw-3rd-t20-womens-super-smash-2026-27-match-updates-155F": "2026-12-27T02:53:52Z",
+  "cs-vs-wel-1st-t20-super-smash-2026-27-match-updates-14TL": "2026-12-27T05:53:38Z",
   "del-vs-raj-39th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142D": "2026-12-19T09:17:56Z",
   "dmi-vs-fac-8th-t20-national-t20-cup-silver-2026-match-updates-15NO": "2026-12-19T12:19:50Z",
   "dmi-vs-hyh-24th-t20-national-t20-cup-silver-2026-match-updates-15O4": "2026-12-23T10:20:19Z",
