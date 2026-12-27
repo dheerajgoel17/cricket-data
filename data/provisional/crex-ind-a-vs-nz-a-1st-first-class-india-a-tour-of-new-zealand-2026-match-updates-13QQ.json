@@ -5,6 +5,62 @@
   "innings": [
     {
       "balls": 237,
+      "card": {
+        "bat": [
+          "15K.17.45.2.0.86.35.2.5FK.ARH/-/",
+          "AK.0.8.0.0.15.5.2.4WG.5GN/187.00-79.91/",
+          "EI.32.77.5.0.170.56.2.5FK.5GN/52.00-52.00/",
+          "6M2.0.13.0.0.115.44.1.14N/82.67-56.88/",
+          "16J.1.13.0.0.139.52.2.14N.14C/65.67-74.06/",
+          "5UP.44.49.3.3/91.00-59.48",
+          "LQ.0.6.0.0.182.58.2.5FK.ARH/-/",
+          "8C5.10.13.2.0.202.73.2.149.5FK/10.00-111.11/",
+          "60B.5.5.1.0.212.81.1.14N/-/",
+          "5KW.0.2.0.0.214.81.2.14N.5FK/14.00-140.00/",
+          "5RX.0.7.0.0.237.113.2.14N.7KM/-/"
+        ],
+        "bowl": [
+          "4WG.37.60.3.1",
+          "14N.24.69.4.5",
+          "149.20.48.1.1",
+          "5FK.29.60.3.3"
+        ],
+        "extras": "0.3.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "14N": "Simon Keene",
+          "15K": "Yashasvi Jaiswal",
+          "16J": "Dhruv Jurel",
+          "4WG": "Fraser Sheat",
+          "5FK": "Zak Gibson",
+          "5GN": "Mitchell Hay",
+          "5KW": "Akash Deep",
+          "5RX": "Mukesh Choudhary",
+          "5UP": "Yash Rathod",
+          "60B": "Auqib Nabi",
+          "6M2": "B Sai Sudharsan",
+          "7KM": "Tim Robinson",
+          "8C5": "Anshul Kamboj",
+          "AK": "KL Rahul",
+          "ARH": "Matthew Boyle",
+          "EI": "Devdutt Padikkal",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "15K.5.7.AK.0.8.5.15",
+          "15K.12.38.EI.14.34.30.72",
+          "EI.9.16.6M2.0.13.9.29",
+          "EI.7.11.16J.1.13.8.24",
+          "EI.2.16.5UP.2.15.4.31",
+          "5UP.2.6.LQ.0.6.2.12",
+          "5UP.5.7.8C5.10.13.15.20",
+          "5UP.3.5.60B.5.5.8.10",
+          "5UP.0.0.5KW.0.2.0.2",
+          "5UP.32.16.5RX.0.7.32.23"
+        ]
+      },
       "fow": [
         15,
         44,
@@ -23,6 +79,64 @@
     },
     {
       "balls": 537,
+      "card": {
+        "bat": [
+          "14C.76.137.12.0.234.132.5.5RX/-/",
+          "AL2.44.134.3.0.296.159.2.8C5.5RX/-/",
+          "5EY.0.4.0.0.239.133.1.60B/-/",
+          "7KM.0.1.0.0.240.133.5.60B/-/",
+          "ARH.17.31.3.0.307.162.2.8C5.15K/-/",
+          "5GI.51.79.7.0.457.251.5.LQ/-/",
+          "5GN.24.36.4.0.372.205.2.5KW.16J/-/",
+          "14N.4.15.1.0.401.218.1.8C5/-/",
+          "149.42.67.3.2.537.317.1.5KW/-/",
+          "4WG.7.21.1.0.505.285.2.60B.6M2/-/",
+          "5FK.6.18.1.0/-"
+        ],
+        "bowl": [
+          "8C5.52.120.6.3",
+          "5KW.57.135.5.2",
+          "60B.69.108.1.3",
+          "5RX.67.114.1.1",
+          "LQ.29.48.2.1",
+          "15K.5.12.0.0"
+        ],
+        "extras": "19.19.2.6.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "14N": "Simon Keene",
+          "15K": "Yashasvi Jaiswal",
+          "16J": "Dhruv Jurel",
+          "4WG": "Fraser Sheat",
+          "5EY": "Jayden Lennox",
+          "5FK": "Zak Gibson",
+          "5GI": "Dean Foxcroft",
+          "5GN": "Mitchell Hay",
+          "5KW": "Akash Deep",
+          "5RX": "Mukesh Choudhary",
+          "60B": "Auqib Nabi",
+          "6M2": "B Sai Sudharsan",
+          "7KM": "Tim Robinson",
+          "8C5": "Anshul Kamboj",
+          "AL2": "Curtis Heaphy",
+          "ARH": "Matthew Boyle",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "14C.76.137.AL2.35.102.132.239",
+          "AL2.1.1.5EY.0.4.1.5",
+          "AL2.0.0.7KM.0.1.0.1",
+          "AL2.8.31.ARH.16.26.26.57",
+          "ARH.1.5.5GI.1.6.3.11",
+          "5GI.18.29.5GN.24.36.43.65",
+          "5GI.9.14.14N.4.15.13.29",
+          "5GI.23.30.149.6.26.33.56",
+          "149.15.27.4WG.7.21.34.48",
+          "149.21.14.5FK.6.18.32.32"
+        ]
+      },
       "fow": [
         205,
         218,
@@ -41,6 +155,68 @@
     },
     {
       "balls": 739,
+      "card": {
+        "bat": [
+          "15K.5.9.1.0.19.6.2.14N.5GN/-/",
+          "AK.4.15.1.0.28.10.6.4WG/187.00-79.91/",
+          "EI.199.248.24.3.533.369.2.5FK.5GN/52.00-52.00/",
+          "6M2.91.184.12.0.368.225.2.149.5GI/82.67-56.88/",
+          "16J.2.12.0.0.391.227.2.5FK.5F2/65.67-74.06/",
+          "5UP.66.72.8.0.543.378.2.5GI.5GN/91.00-59.48/",
+          "LQ.52.80.6.0.723.491.2.5EY.7KM/-/",
+          "8C5.23.36.4.0.607.419.1.5EY/10.00-111.11/",
+          "60B.38.63.3.2.713.488.2.149.AL2/-/",
+          "5KW.25.17.1.3/14.00-140.00",
+          "5RX.2.4.0.0.739.516.3.5FK/-/"
+        ],
+        "bowl": [
+          "4WG.97.138.4.1",
+          "14N.19.48.2.1",
+          "149.99.156.3.2",
+          "5FK.80.121.3.3",
+          "5GI.81.138.2.1",
+          "5EY.119.126.0.2",
+          "ARH.19.12.0.0"
+        ],
+        "extras": "0.2.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "149": "Kristian Clarke",
+          "14N": "Simon Keene",
+          "15K": "Yashasvi Jaiswal",
+          "16J": "Dhruv Jurel",
+          "4WG": "Fraser Sheat",
+          "5EY": "Jayden Lennox",
+          "5F2": "Jarrod McKay",
+          "5FK": "Zak Gibson",
+          "5GI": "Dean Foxcroft",
+          "5GN": "Mitchell Hay",
+          "5KW": "Akash Deep",
+          "5RX": "Mukesh Choudhary",
+          "5UP": "Yash Rathod",
+          "60B": "Auqib Nabi",
+          "6M2": "B Sai Sudharsan",
+          "7KM": "Tim Robinson",
+          "8C5": "Anshul Kamboj",
+          "AK": "KL Rahul",
+          "AL2": "Curtis Heaphy",
+          "ARH": "Matthew Boyle",
+          "EI": "Devdutt Padikkal",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "15K.5.9.AK.0.11.6.20",
+          "AK.4.4.EI.0.5.4.9",
+          "EI.118.156.6M2.91.184.215.340",
+          "EI.0.11.16J.2.12.2.23",
+          "EI.81.76.5UP.61.66.142.142",
+          "5UP.5.6.LQ.3.4.9.10",
+          "LQ.18.28.8C5.23.36.41.64",
+          "LQ.30.43.60B.38.63.69.106",
+          "LQ.1.5.5KW.2.5.3.10",
+          "5KW.23.12.5RX.2.4.25.16"
+        ]
+      },
       "fow": [
         19,
         28,
@@ -59,6 +235,65 @@
     },
     {
       "balls": 390,
+      "card": {
+        "bat": [
+          "14C.2.10.0.0.13.8.1.60B/-/",
+          "AL2.90.187.12.0/-",
+          "7KM.0.5.0.0.18.8.5.60B/-/",
+          "ARH.4.3.1.0.26.13.1.60B/-/",
+          "5GI.42.67.6.0.148.91.2.5RX.5UP/-/",
+          "5GN.12.22.3.0.180.110.2.8C5.16J/-/",
+          "149.3.24.0.0.220.130.2.LQ.EI/-/",
+          "4WG.11.22.2.0.264.156.2.EI.AK/-/",
+          "5FK.1.8.0.0.287.160.2.EI.AK/-/",
+          "14N.5.24.1.0.333.170.1.5KW/-/",
+          "5EY.6.24.1.0/-"
+        ],
+        "bowl": [
+          "60B.28.60.1.3",
+          "8C5.51.84.3.1",
+          "5KW.25.78.6.1",
+          "5RX.42.66.1.1",
+          "LQ.26.72.4.1",
+          "EI.11.30.2.2"
+        ],
+        "extras": "0.4.1.6.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "14N": "Simon Keene",
+          "16J": "Dhruv Jurel",
+          "4WG": "Fraser Sheat",
+          "5EY": "Jayden Lennox",
+          "5FK": "Zak Gibson",
+          "5GI": "Dean Foxcroft",
+          "5GN": "Mitchell Hay",
+          "5KW": "Akash Deep",
+          "5RX": "Mukesh Choudhary",
+          "5UP": "Yash Rathod",
+          "60B": "Auqib Nabi",
+          "7KM": "Tim Robinson",
+          "8C5": "Anshul Kamboj",
+          "AK": "KL Rahul",
+          "AL2": "Curtis Heaphy",
+          "ARH": "Matthew Boyle",
+          "EI": "Devdutt Padikkal",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "14C.2.10.AL2.2.3.8.13",
+          "AL2.0.0.7KM.0.5.0.5",
+          "AL2.0.6.ARH.4.3.5.9",
+          "AL2.34.57.5GI.42.67.78.124",
+          "AL2.7.10.5GN.12.22.19.32",
+          "AL2.14.19.149.3.24.20.43",
+          "AL2.14.22.4WG.11.22.26.44",
+          "AL2.3.15.5FK.1.8.4.23",
+          "AL2.5.22.14N.5.24.10.46",
+          "AL2.11.33.5EY.6.24.17.57"
+        ]
+      },
       "fow": [
         13,
         18,

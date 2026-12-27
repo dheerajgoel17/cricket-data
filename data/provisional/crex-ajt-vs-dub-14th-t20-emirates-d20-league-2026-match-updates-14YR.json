@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 104,
+      "card": {
+        "bat": [
+          "7TG.23.16.4.1.23.29.1.QJB/-/",
+          "8LM.3.4.0.0.16.17.4.AQV.QJA/-/",
+          "15W.8.15.0.0.50.48.2.D7P.M15/-/",
+          "LY2.6.9.1.0.37.38.2.D7P.AFE/-/",
+          "7Q4.27.27.1.1.98.109.1.QIW/-/",
+          "QIZ.17.15.2.0.69.70.2.D7P.AFG/-/",
+          "7TE.16.12.0.1.96.109.5.8KL/-/",
+          "QCD.0.0.0.0.99.110.4.QJA.AFE/-/",
+          "CCA.2.4.0.0.104.112.2.8KL.AFG/-/",
+          "M1Y.1.2.0.0.102.112.1.QIW/-/",
+          "QJC.0.0.0.0/-"
+        ],
+        "bowl": [
+          "QIW.18.24.0.2",
+          "QJB.26.18.0.1",
+          "8KL.20.20.0.2",
+          "D7P.19.24.0.3",
+          "AFE.11.6.0.0",
+          "7R7.17.12.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "15W": "Aryan Lakra",
+          "2": "Ganapathi Vignesh",
+          "7Q4": "Aryan Saxena",
+          "7R7": "Essam Muti Ur Rab",
+          "7TE": "Dhruv Parashar",
+          "7TG": "Ronak Panoly",
+          "8KL": "Sheraz Ahmad Piya",
+          "8LM": "Yash Jaikumar Sabnani",
+          "AFE": "Abdullah Saleem",
+          "AFG": "Shahrukh Amin",
+          "AQV": "Faisur Rahman",
+          "CCA": "Sawai Choudhary",
+          "D7P": "Muhammed Aniq",
+          "LY2": "Saleh Amin",
+          "M15": "Ishan Rajesh",
+          "M1Y": "Baitullah Khan Zadran",
+          "QCD": "Sayed Ullah",
+          "QIW": "Rahim Khan Muhammad",
+          "QIZ": "Shashank Mantra",
+          "QJA": "Hasith Fernando",
+          "QJB": "Muhammad Rohaan",
+          "QJC": "Yarav Mehta"
+        },
+        "partnerships": [
+          "7TG.13.12.8LM.3.4.17.16",
+          "7TG.10.4.15W.2.3.12.7",
+          "15W.2.5.LY2.6.9.9.14",
+          "15W.4.7.7Q4.2.6.10.13",
+          "7Q4.4.4.QIZ.17.15.22.19",
+          "7Q4.21.15.7TE.16.12.39.27",
+          "7Q4.0.2.QCD.0.0.0.2",
+          "QCD.0.0.CCA.1.1.1.1",
+          "CCA.1.1.M1Y.1.2.2.3",
+          "CCA.0.2.QJC.0.0.0.2"
+        ]
+      },
       "runs": 112,
       "team": "Dubai",
       "wickets": 10
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "AFG.4.16.0.0.21.9.3.M1Y/-/",
+          "3EM.60.43.6.2.91.95.2.CCA.8LM/-/",
+          "QJA.0.1.0.0.22.9.2.M1Y.15W/-/",
+          "AQV.28.30.1.0.89.94.2.7TE.CCA/-/",
+          "QCG.2.3.0.0/-",
+          "AFE.9.6.2.0.97.104.2.QJC.7Q4/-/",
+          "D7P.7.4.1.0/-",
+          "7R7/-",
+          "QJB/-",
+          "QIW/-",
+          "8KL/-"
+        ],
+        "bowl": [
+          "7TE.15.24.0.1",
+          "M1Y.23.24.0.2",
+          "15W.26.18.0.0",
+          "CCA.23.19.0.1",
+          "7TG.18.12.0.0",
+          "QJC.8.6.0.1"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "15W": "Aryan Lakra",
+          "2": "Ganapathi Vignesh",
+          "3EM": "Lovepreet Singh",
+          "7Q4": "Aryan Saxena",
+          "7R7": "Essam Muti Ur Rab",
+          "7TE": "Dhruv Parashar",
+          "7TG": "Ronak Panoly",
+          "8KL": "Sheraz Ahmad Piya",
+          "8LM": "Yash Jaikumar Sabnani",
+          "AFE": "Abdullah Saleem",
+          "AFG": "Shahrukh Amin",
+          "AQV": "Faisur Rahman",
+          "CCA": "Sawai Choudhary",
+          "D7P": "Muhammed Aniq",
+          "M1Y": "Baitullah Khan Zadran",
+          "QCG": "Alam Khan Sahar",
+          "QIW": "Rahim Khan Muhammad",
+          "QJA": "Hasith Fernando",
+          "QJB": "Muhammad Rohaan",
+          "QJC": "Yarav Mehta"
+        },
+        "partnerships": [
+          "AFG.4.16.3EM.5.5.9.21",
+          "3EM.0.0.QJA.0.1.0.1",
+          "3EM.55.37.AQV.28.30.85.67",
+          "3EM.0.1.QCG.0.1.1.2",
+          "QCG.0.0.AFE.9.6.9.6",
+          "QCG.2.2.D7P.7.4.9.6"
+        ]
+      },
       "runs": 113,
       "team": "Ajman",
       "wickets": 5

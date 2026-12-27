@@ -5,12 +5,133 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "12B.57.29.5.5.67.122.1.QKB/-/",
+          "J6.54.22.3.6.36.79.1.GFF/-/",
+          "2Q1.46.39.4.1.116.192.4.8OG.JK/-/",
+          "MO.3.5.0.0.79.136.1.1JS/-/",
+          "1FV.11.8.1.1.89.149.2.QKA.C0U/-/",
+          "NG.13.6.1.1.99.169.2.QKA.1J5/-/",
+          "18F.1.2.0.0.103.178.2.8OG.1KL/-/",
+          "IJD.7.8.1.0/-",
+          "3HU.1.1.0.0/-",
+          "HH/-",
+          "3OS/-",
+          "1DR/-"
+        ],
+        "bowl": [
+          "8OG.19.24.1.1",
+          "GFF.32.12.0.1",
+          "C0U.23.6.0.0",
+          "QKB.33.18.0.1",
+          "I3.16.12.0.0",
+          "1JS.30.24.0.1",
+          "QKA.41.24.0.2"
+        ],
+        "extras": "1.2.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "12B": "Rahkeem Cornwall",
+          "18F": "Akhil Kumar",
+          "1DR": "Ali Khan",
+          "1FV": "Obus Pienaar",
+          "1J5": "Tom Abell",
+          "1JS": "Nasir Hossain",
+          "1KL": "Rony Talukdar",
+          "2Q1": "Mark Deyal",
+          "3HU": "Saad Bin Zafar",
+          "3OS": "Kaleem Sana",
+          "8OG": "Bradley James Currie",
+          "C0U": "Uday Bhagwan",
+          "GFF": "Jayden Roberts",
+          "HH": "Mohammad Amir",
+          "I3": "Malinda Pushpakumara",
+          "IJD": "Ali Nadeem Abbasi",
+          "J6": "Evin Lewis",
+          "JK": "George Munsey",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius",
+          "QKA": "Arun Nag Sai",
+          "QKB": "Rana Salman"
+        },
+        "partnerships": [
+          "12B.23.14.J6.54.22.79.36",
+          "12B.34.15.2Q1.8.16.43.31",
+          "2Q1.11.7.MO.3.5.14.12",
+          "2Q1.2.2.1FV.11.8.13.10",
+          "2Q1.7.4.NG.13.6.20.10",
+          "2Q1.8.2.18F.1.2.9.4",
+          "2Q1.10.8.IJD.3.5.14.13",
+          "IJD.4.3.3HU.1.1.5.4"
+        ]
+      },
       "runs": 197,
       "team": "Toronto Kings",
       "wickets": 7
     },
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "JK.32.35.1.1.73.77.2.MO.1FV/-/",
+          "1KL.17.21.1.0.44.38.1.2Q1/-/",
+          "21L.1.4.0.0.50.41.3.MO/-/",
+          "1JS.9.6.0.1.63.64.2.MO.3HU/-/",
+          "4M.22.14.1.2.81.89.2.1DR.NG/-/",
+          "1J5.10.10.0.0.106.111.8.3HU.IJD/-/",
+          "GFF.7.8.0.1.90.98.5.MO/-/",
+          "I3.0.2.0.0.94.101.1.3HU/-/",
+          "C0U.0.1.0.0.95.101.1.3HU/-/",
+          "QKB.5.6.0.0/-",
+          "QKA.0.3.0.0.110.112.1.1FV/-/"
+        ],
+        "bowl": [
+          "HH.7.12.0.0",
+          "3OS.20.18.0.0",
+          "1DR.14.18.0.1",
+          "2Q1.24.18.0.1",
+          "MO.30.24.0.4",
+          "3HU.7.12.0.3",
+          "1FV.7.8.0.1"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DR": "Ali Khan",
+          "1FV": "Obus Pienaar",
+          "1J5": "Tom Abell",
+          "1JS": "Nasir Hossain",
+          "1KL": "Rony Talukdar",
+          "21L": "Kennar Lewis",
+          "2Q1": "Mark Deyal",
+          "3HU": "Saad Bin Zafar",
+          "3OS": "Kaleem Sana",
+          "4M": "Colin Ingram",
+          "C0U": "Uday Bhagwan",
+          "GFF": "Jayden Roberts",
+          "HH": "Mohammad Amir",
+          "I3": "Malinda Pushpakumara",
+          "IJD": "Ali Nadeem Abbasi",
+          "JK": "George Munsey",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius",
+          "QKA": "Arun Nag Sai",
+          "QKB": "Rana Salman"
+        },
+        "partnerships": [
+          "JK.17.23.1KL.17.21.38.44",
+          "JK.2.2.21L.1.4.3.6",
+          "JK.11.7.1JS.9.6.23.13",
+          "JK.2.3.4M.11.7.13.10",
+          "4M.11.7.1J5.1.1.12.8",
+          "1J5.1.1.GFF.7.8.9.9",
+          "1J5.3.2.I3.0.2.3.4",
+          "1J5.0.0.C0U.0.1.0.1",
+          "1J5.5.6.QKB.4.5.10.11",
+          "QKB.1.1.QKA.0.3.1.4"
+        ]
+      },
       "runs": 112,
       "team": "Vancouver Guardians",
       "wickets": 10

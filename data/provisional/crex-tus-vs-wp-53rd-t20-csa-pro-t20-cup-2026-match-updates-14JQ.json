@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "15C.73.39.3.6.75.122.2.HB2.733/-/",
+          "DCO.69.51.6.2/-",
+          "HVD.12.11.0.0.101.164.2.HB2.76A/-/",
+          "5I1.0.1.0.0.102.164.5.HB2/-/",
+          "5G3/-",
+          "748/-",
+          "744/-",
+          "QJD/-",
+          "74H/-",
+          "5XZ/-",
+          "8IM/-"
+        ],
+        "bowl": [
+          "74Z.10.6.0.0",
+          "DGA.35.18.0.0",
+          "733.45.24.0.0",
+          "CMH.12.18.0.0",
+          "5HC.14.12.0.0",
+          "HB2.44.24.0.3"
+        ],
+        "extras": "0.4.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15C": "Jack Lees",
+          "5G3": "Malcolm Nofal",
+          "5HC": "Mihlali Mpongwana",
+          "5I1": "Michael Erlank",
+          "5XZ": "Ziyaad Abrahams",
+          "733": "Kyle Simmonds",
+          "744": "Gareth Dukes",
+          "748": "Cameron Dean Shekleton",
+          "74H": "Bamanye Xenxe",
+          "74Z": "Sinalo Gobeni",
+          "76A": "Valentine Kitime",
+          "8IM": "Liyema Waqu",
+          "CMH": "Oliver Whitehead",
+          "DCO": "Ntando Zuma",
+          "DGA": "Raeeq Daniels",
+          "HB2": "Josh Breed",
+          "HVD": "Chad Laycock",
+          "QJD": "Rowan Rajah"
+        },
+        "partnerships": [
+          "15C.73.39.DCO.39.36.122.75",
+          "DCO.30.15.HVD.12.11.42.26",
+          "DCO.0.0.5I1.0.1.0.1"
+        ]
+      },
       "runs": 164,
       "team": "Tuskers",
       "wickets": 3
     },
     {
       "balls": 72,
+      "card": {
+        "bat": [
+          "73Y.43.27.7.0.52.83.3.8IM/-/",
+          "M4Q.32.18.5.1.36.66.2.HVD.5G3/-/",
+          "5HA.6.10.0.0.57.88.4.744/-/",
+          "5HC.2.2.0.0.60.88.4.74H/-/",
+          "8IL.12.10.1.1.69.105.1.HVD/-/",
+          "733.3.3.0.0/-",
+          "CMH.12.3.1.1/-",
+          "76A/-",
+          "HB2/-",
+          "DGA/-",
+          "74Z/-"
+        ],
+        "bowl": [
+          "5G3.13.12.0.0",
+          "QJD.18.6.0.0",
+          "5XZ.14.6.0.0",
+          "8IM.22.18.0.1",
+          "744.11.6.0.0",
+          "HVD.34.18.0.2",
+          "74H.2.6.0.0"
+        ],
+        "extras": "0.3.3.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5G3": "Malcolm Nofal",
+          "5HA": "Edward Moore",
+          "5HC": "Mihlali Mpongwana",
+          "5XZ": "Ziyaad Abrahams",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "744": "Gareth Dukes",
+          "74H": "Bamanye Xenxe",
+          "74Z": "Sinalo Gobeni",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "8IM": "Liyema Waqu",
+          "CMH": "Oliver Whitehead",
+          "DGA": "Raeeq Daniels",
+          "HB2": "Josh Breed",
+          "HVD": "Chad Laycock",
+          "M4Q": "Kashief Joseph",
+          "QJD": "Rowan Rajah"
+        },
+        "partnerships": [
+          "73Y.32.18.M4Q.32.18.66.36",
+          "73Y.11.9.5HA.5.7.17.16",
+          "5HA.1.3.5HC.2.2.5.5",
+          "5HC.0.0.8IL.0.3.0.3",
+          "8IL.12.7.733.3.3.17.10",
+          "733.0.0.CMH.12.3.12.3"
+        ]
+      },
       "runs": 117,
       "team": "Western Province",
       "wickets": 5

@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "14A.22.24.3.0.62.66.2.A3T.8IS/-/",
+          "2P2.45.47.4.0.78.79.2.A3T.8IS/-/",
+          "5HW.18.17.1.0.99.100.2.74K.8J4/-/",
+          "NA5.1.3.0.0.83.84.1.5GY/-/",
+          "KD.6.7.0.0.96.98.2.5GY.74K/-/",
+          "CRF.18.15.1.0/-",
+          "CQZ.1.4.0.0.110.110.1.74K/-/",
+          "14U.5.3.0.0/-",
+          "1FC/-",
+          "125/-",
+          "8LL/-"
+        ],
+        "bowl": [
+          "74K.18.24.0.2",
+          "AZ7.23.18.0.0",
+          "NAG.15.6.0.0",
+          "A3T.20.24.0.2",
+          "HWT.26.24.0.0",
+          "5GY.16.24.0.2"
+        ],
+        "extras": "0.8.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "125": "Dane Piedt",
+          "14A": "Jonathan Bird",
+          "14U": "Tiaan Van Vuuren",
+          "1FC": "Malusi Siboto",
+          "2P2": "Jacques Snyman",
+          "5GY": "Smangaliso Nhlebela",
+          "5HW": "Lesego Senokwane",
+          "74K": "Jon Henry Hinrichsen",
+          "8IS": "Muhammed Mayet",
+          "8J4": "Benjamin van Niekerk",
+          "8LL": "Mbongiseni Mhlanga",
+          "A3T": "Tetelo Maphaka",
+          "AZ7": "Thabile Hlatuka",
+          "CQZ": "Emmanuel Motswiri",
+          "CRF": "Seth Flerdermaus",
+          "HWT": "Themba Maupa",
+          "KD": "Gihahn Cloete",
+          "NA5": "Wian Ruthven",
+          "NAG": "Bryn Brokensha"
+        },
+        "partnerships": [
+          "14A.22.24.2P2.41.38.66.62",
+          "2P2.4.9.5HW.8.7.13.16",
+          "5HW.2.2.NA5.1.3.5.5",
+          "5HW.8.6.KD.6.7.14.13",
+          "5HW.0.2.CRF.1.1.2.3",
+          "CRF.8.7.CQZ.1.4.10.11",
+          "CRF.9.7.14U.5.3.16.10"
+        ]
+      },
       "runs": 126,
       "team": "Knights",
       "wickets": 6
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "74C.8.6.2.0.15.16.1.14U/-/",
+          "O4Z.28.21.4.0.39.49.5.125/-/",
+          "8IS.12.13.2.0.42.50.8.125.KD/-/",
+          "AV9.3.7.0.0.53.57.1.125/-/",
+          "8J4.14.17.2.0.72.73.5.8LL/-/",
+          "NAG.14.28.0.0.101.89.2.125.5HW/-/",
+          "5GY.3.9.0.0.92.86.4.125.2P2/-/",
+          "74K.3.3.0.0/-",
+          "AZ7.0.1.0.0.102.89.5.125/-/",
+          "A3T.1.2.0.0.106.92.2.14U.NA5/-/",
+          "HWT.0.2.0.0.108.92.1.14U/-/"
+        ],
+        "bowl": [
+          "14U.16.24.0.3",
+          "CQZ.9.6.0.0",
+          "1FC.25.12.0.0",
+          "125.7.24.1.5",
+          "8LL.20.24.0.1",
+          "CRF.10.12.0.0",
+          "2P2.3.6.0.0"
+        ],
+        "extras": "0.2.3.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "125": "Dane Piedt",
+          "14U": "Tiaan Van Vuuren",
+          "1FC": "Malusi Siboto",
+          "2P2": "Jacques Snyman",
+          "5GY": "Smangaliso Nhlebela",
+          "5HW": "Lesego Senokwane",
+          "74C": "Yassar Cook",
+          "74K": "Jon Henry Hinrichsen",
+          "8IS": "Muhammed Mayet",
+          "8J4": "Benjamin van Niekerk",
+          "8LL": "Mbongiseni Mhlanga",
+          "A3T": "Tetelo Maphaka",
+          "AV9": "Garnett Tarr",
+          "AZ7": "Thabile Hlatuka",
+          "CQZ": "Emmanuel Motswiri",
+          "CRF": "Seth Flerdermaus",
+          "HWT": "Themba Maupa",
+          "KD": "Gihahn Cloete",
+          "NA5": "Wian Ruthven",
+          "NAG": "Bryn Brokensha",
+          "O4Z": "Ruben du Toit"
+        },
+        "partnerships": [
+          "74C.8.6.O4Z.7.9.16.15",
+          "O4Z.21.12.8IS.12.12.33.24",
+          "8IS.0.1.AV9.1.2.1.3",
+          "AV9.2.5.8J4.5.6.7.11",
+          "8J4.9.11.NAG.4.8.16.19",
+          "NAG.8.12.5GY.3.9.13.21",
+          "NAG.2.8.74K.1.1.3.9",
+          "74K.0.0.AZ7.0.1.0.1",
+          "74K.2.2.A3T.1.2.3.4",
+          "74K.0.0.HWT.0.2.0.2"
+        ]
+      },
       "runs": 92,
       "team": "Mpumalanga Rhinos",
       "wickets": 10

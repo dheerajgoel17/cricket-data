@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "12B.20.25.4.0.43.41.2.84F.2HU/-/",
+          "HSH.1.4.0.0.9.6.2.AQ3.BU6/-/",
+          "AMG.17.16.2.1.47.42.1.84F/-/",
+          "MO.2.5.0.0.52.44.1.C14/-/",
+          "2Q1.0.1.0.0.48.42.3.84F/-/",
+          "1FV.77.41.6.5/-",
+          "IJD.27.22.2.1.102.119.2.AQ3.84F/-/",
+          "NG.4.6.0.0/-",
+          "18F/-",
+          "HH/-",
+          "3HU/-",
+          "1DR/-"
+        ],
+        "bowl": [
+          "EG.32.24.0.0",
+          "AQ3.37.24.0.2",
+          "BU6.28.24.0.0",
+          "C14.29.24.0.1",
+          "84F.25.24.0.3"
+        ],
+        "extras": "1.1.3.0.0",
+        "names": {
+          "12B": "Rahkeem Cornwall",
+          "18F": "Akhil Kumar",
+          "1DR": "Ali Khan",
+          "1FV": "Obus Pienaar",
+          "2HU": "Dillon Douglas",
+          "2Q1": "Mark Deyal",
+          "3": "Joginder Sharma",
+          "3HU": "Saad Bin Zafar",
+          "84F": "Ethan Gibson",
+          "AMG": "Aaron Johnson",
+          "AQ3": "Fahad Ahmed",
+          "BU6": "Farhan Malik",
+          "C14": "Sandeep Singh",
+          "EG": "Oshane Thomas",
+          "HH": "Mohammad Amir",
+          "HSH": "Dejourn Charles",
+          "IJD": "Ali Nadeem Abbasi",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "12B.5.5.HSH.1.4.6.9",
+          "12B.15.20.AMG.17.14.35.34",
+          "AMG.0.2.MO.1.2.1.4",
+          "MO.0.0.2Q1.0.1.0.1",
+          "MO.1.3.1FV.1.1.2.4",
+          "1FV.47.28.IJD.27.22.75.50",
+          "1FV.29.12.NG.4.6.34.18"
+        ]
+      },
       "runs": 153,
       "team": "Toronto Kings",
       "wickets": 6
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "6JX.17.10.0.2.10.17.8.12B.IJD/-/",
+          "EBI.22.17.3.0.37.45.2.NG.IJD/-/",
+          "BX.4.9.0.0.35.45.2.18F.NG/-/",
+          "AMP.16.20.1.0.73.92.2.MO.HSH/-/",
+          "20U.44.32.4.2.95.121.3.18F/-/",
+          "2RS.20.18.1.1/-",
+          "2HU.16.11.1.1/-",
+          "6WQ/-",
+          "BU6/-",
+          "EG/-",
+          "AQ3/-",
+          "C14/-",
+          "84F/-"
+        ],
+        "bowl": [
+          "HH.17.24.0.0",
+          "12B.27.12.0.1",
+          "NG.25.13.0.1",
+          "18F.25.18.0.2",
+          "MO.22.24.0.1",
+          "1DR.26.18.0.0",
+          "3HU.9.6.0.0"
+        ],
+        "extras": "0.3.10.2.0",
+        "names": {
+          "12B": "Rahkeem Cornwall",
+          "18F": "Akhil Kumar",
+          "1DR": "Ali Khan",
+          "20U": "Hamza Tariq",
+          "2HU": "Dillon Douglas",
+          "2RS": "Shadrack Descarte",
+          "3": "Joginder Sharma",
+          "3HU": "Saad Bin Zafar",
+          "6JX": "Toby Albert",
+          "6WQ": "Monank Patel",
+          "84F": "Ethan Gibson",
+          "AMP": "Shreyas Movva",
+          "AQ3": "Fahad Ahmed",
+          "BU6": "Farhan Malik",
+          "BX": "KS Bharat",
+          "C14": "Sandeep Singh",
+          "EBI": "Yuvraj Samra",
+          "EG": "Oshane Thomas",
+          "HH": "Mohammad Amir",
+          "HSH": "Dejourn Charles",
+          "IJD": "Ali Nadeem Abbasi",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "6JX.17.10.EBI.0.0.17.10",
+          "EBI.22.16.BX.4.9.28.25",
+          "EBI.0.1.AMP.0.1.0.2",
+          "AMP.16.19.20U.28.17.47.36",
+          "20U.16.15.2RS.9.8.29.23",
+          "2RS.11.10.2HU.16.11.33.21"
+        ]
+      },
       "runs": 154,
       "team": "Brampton Blazers",
       "wickets": 5

@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "EQX.61.67.4.2.134.143.2.6CC.DFI/51.56-83.70/",
+          "P5.0.2.0.0.4.1.2.WA.WE/47.75-90.39/",
+          "13Z.8.8.1.0.16.19.2.WA.6CC/26.10-89.20/",
+          "PN.126.121.15.0.278.301.2.8P2.B49/37.22-76.86/",
+          "FNP.3.5.0.0.141.148.2.B48.8P2/46.67-78.65/",
+          "PM.106.86.15.0/35.99-70.44",
+          "141.7.9.1.0.288.309.2.FHU.B49/28.76-102.46/",
+          "DIK.3.3.0.0/2.00-66.67",
+          "GCY/3.67-64.71",
+          "BEI/0.00-0.00",
+          "GJT/10.00-200.00"
+        ],
+        "bowl": [
+          "WA.38.24.0.2",
+          "FHU.71.60.0.1",
+          "8P2.47.60.0.1",
+          "WE.36.30.0.0",
+          "6CC.43.42.0.1",
+          "B48.61.54.0.1",
+          "DFI.27.30.0.0"
+        ],
+        "extras": "4.1.8.1.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "141": "Richa Ghosh",
+          "2": "Ganapathi Vignesh",
+          "6CC": "Nyasha Gwanzura",
+          "8P2": "Michelle Mavunga",
+          "B48": "Olinder Chare",
+          "B49": "Kudzai Chigora",
+          "BEI": "Jintimani Kalita",
+          "DFI": "Beloved Biza",
+          "DIK": "Sayali Satghare",
+          "EQX": "Pratika Rawal",
+          "FHU": "Tendai Makusha",
+          "FNP": "Tejal Hasabnis",
+          "GCY": "Shree Charani",
+          "GJT": "Vaishnavi Sharma",
+          "P5": "Smriti Mandhana",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "WA": "Nomvelo Sibanda",
+          "WE": "Loryn Phiri"
+        },
+        "partnerships": [
+          "EQX.1.2.P5.0.2.1.4",
+          "EQX.6.5.13Z.8.8.18.13",
+          "EQX.54.60.PN.64.58.124.118",
+          "PN.2.2.FNP.3.5.5.7",
+          "PN.60.61.PM.92.76.153.137",
+          "PM.0.1.141.7.9.8.10",
+          "PM.14.9.DIK.3.3.19.12"
+        ]
+      },
       "runs": 328,
       "team": "India Women",
       "wickets": 6
     },
     {
       "balls": 293,
+      "card": {
+        "bat": [
+          "UB.49.70.9.0.166.120.2.GJT.Y5/24.94-59.47/",
+          "WE.6.23.0.0.51.38.2.GCY.13Z/21.00-57.98/",
+          "U8.46.57.7.0.134.107.1.DIK/30.30-69.15/",
+          "DFI.34.49.4.0.226.154.5.GJT/28.83-66.45/",
+          "WK.20.36.2.0.249.179.5.GJT/42.93-67.15/",
+          "8P2.3.6.0.0.237.168.1.GJT/9.00-74.12/",
+          "6CC.20.18.1.1.274.198.5.PM/14.86-55.47/",
+          "109.12.28.1.0.293.207.2.BEI.Y5/12.63-42.33/",
+          "WA.0.1.0.0.275.198.2.PM.FNP/12.00-48.00/",
+          "FHU.0.2.0.0.285.207.2.PM.Y5/6.17-60.66/",
+          "B48.0.3.0.0/3.75-22.06"
+        ],
+        "bowl": [
+          "DIK.33.54.0.1",
+          "BEI.34.47.0.1",
+          "GCY.37.48.0.1",
+          "PM.32.54.0.3",
+          "GJT.39.60.1.4",
+          "13Z.26.30.0.0"
+        ],
+        "extras": "4.2.11.0.0",
+        "names": {
+          "109": "Chiedza Dhururu",
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "6CC": "Nyasha Gwanzura",
+          "8P2": "Michelle Mavunga",
+          "B48": "Olinder Chare",
+          "BEI": "Jintimani Kalita",
+          "DFI": "Beloved Biza",
+          "DIK": "Sayali Satghare",
+          "FHU": "Tendai Makusha",
+          "FNP": "Tejal Hasabnis",
+          "GCY": "Shree Charani",
+          "GJT": "Vaishnavi Sharma",
+          "PM": "Deepti Sharma",
+          "U8": "Chipo Mugeri-Tiripano",
+          "UB": "Modester Mupachikwa",
+          "WA": "Nomvelo Sibanda",
+          "WE": "Loryn Phiri",
+          "WK": "Josephine Nkomo",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "UB.27.28.WE.6.23.38.51",
+          "UB.18.26.U8.46.57.69.83",
+          "UB.4.16.DFI.8.16.13.32",
+          "DFI.26.33.WK.7.27.34.60",
+          "WK.11.5.8P2.3.6.14.11",
+          "WK.2.4.6CC.7.8.11.12",
+          "6CC.13.10.109.4.15.19.25",
+          "109.0.0.WA.0.1.0.1",
+          "109.8.8.FHU.0.2.9.10",
+          "109.0.5.B48.0.3.0.8"
+        ]
+      },
       "runs": 207,
       "team": "Zimbabwe Women",
       "wickets": 10

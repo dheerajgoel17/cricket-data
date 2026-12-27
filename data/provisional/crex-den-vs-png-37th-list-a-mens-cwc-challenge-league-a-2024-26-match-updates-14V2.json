@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "9J2.31.46.5.0.84.68.2.8MP.83S/-/",
+          "AUZ.73.82.6.3.185.151.4.OK.O0/-/",
+          "9J0.114.111.8.3/-",
+          "AV0.22.22.0.1.227.203.5.8MP/-/",
+          "9J7.13.14.1.0.253.229.2.1V5.83S/-/",
+          "9J8.26.19.2.1.285.277.1.8MP/-/",
+          "LD4.3.4.0.0.291.282.1.OM/-/",
+          "AV1.7.4.1.0/-",
+          "9IN/-",
+          "AV7/-",
+          "9L9/-"
+        ],
+        "bowl": [
+          "1V5.57.60.0.1",
+          "OM.59.48.0.1",
+          "8MP.64.60.0.3",
+          "83S.22.30.0.0",
+          "QKD.20.12.0.0",
+          "OK.41.48.0.0",
+          "NT.33.42.0.0"
+        ],
+        "extras": "2.6.5.2.0",
+        "names": {
+          "1V5": "Kabua Morea",
+          "3": "Joginder Sharma",
+          "83S": "John Kariko",
+          "8MP": "Semo Igo Kamea",
+          "9IN": "Abdullah Mahmood",
+          "9J0": "Lucky Ali Malik",
+          "9J2": "Musa Mahmood",
+          "9J7": "Shangeev Thanikaithasan",
+          "9J8": "Taranjit Bharaj",
+          "9L9": "Shakeel Zeb",
+          "AUZ": "Hamid Shah",
+          "AV0": "Saif Ahmad",
+          "AV1": "Surya Anand",
+          "AV7": "Saud Munir",
+          "LD4": "Sebastian Heath",
+          "NT": "Sese Bau",
+          "O0": "Tony Ura",
+          "OK": "Assad Vala",
+          "OM": "Alei Nao",
+          "QKD": "Dauncey Tom"
+        },
+        "partnerships": [
+          "9J2.31.46.AUZ.29.38.68.84",
+          "AUZ.44.44.9J0.38.58.83.102",
+          "9J0.29.20.AV0.22.22.52.42",
+          "9J0.11.13.9J7.13.14.26.27",
+          "9J0.20.13.9J8.26.19.48.32",
+          "9J0.2.2.LD4.3.4.5.6",
+          "9J0.14.5.AV1.7.4.22.9"
+        ]
+      },
       "runs": 304,
       "team": "Denmark",
       "wickets": 6
     },
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "NT.9.8.2.0.13.21.2.AV1.LD4/-/",
+          "O0.70.61.6.2.127.144.2.9IN.9J2/-/",
+          "NS.83.81.9.1.178.191.2.9IN.AV0/-/",
+          "83Z.54.60.8.0.245.257.2.AV1.9IN/-/",
+          "OK.61.56.7.1/-",
+          "QKD.10.15.0.0.272.278.5.9IN/-/",
+          "OM.0.3.0.0.275.278.3.9IN/-/",
+          "1V5.14.11.1.1/-",
+          "LXY/-",
+          "83S/-",
+          "8MP/-"
+        ],
+        "bowl": [
+          "AV1.47.60.0.2",
+          "9L9.34.24.0.0",
+          "9J0.38.30.0.0",
+          "AV7.45.31.0.0",
+          "AV0.60.54.0.0",
+          "9IN.42.60.1.4",
+          "AUZ.37.36.0.0"
+        ],
+        "extras": "0.4.2.0.0",
+        "names": {
+          "1V5": "Kabua Morea",
+          "3": "Joginder Sharma",
+          "83S": "John Kariko",
+          "83Z": "Patrick Nou",
+          "8MP": "Semo Igo Kamea",
+          "9IN": "Abdullah Mahmood",
+          "9J0": "Lucky Ali Malik",
+          "9J2": "Musa Mahmood",
+          "9L9": "Shakeel Zeb",
+          "AUZ": "Hamid Shah",
+          "AV0": "Saif Ahmad",
+          "AV1": "Surya Anand",
+          "AV7": "Saud Munir",
+          "LD4": "Sebastian Heath",
+          "LXY": "Doko Rupa",
+          "NS": "Lega Siaka",
+          "NT": "Sese Bau",
+          "O0": "Tony Ura",
+          "OK": "Assad Vala",
+          "OM": "Alei Nao",
+          "QKD": "Dauncey Tom"
+        },
+        "partnerships": [
+          "NT.9.8.O0.0.0.21.8",
+          "O0.59.56.NS.61.58.123.114",
+          "NS.22.23.83Z.25.28.47.51",
+          "83Z.29.32.OK.36.35.66.67",
+          "OK.10.12.QKD.10.15.21.27",
+          "OK.0.0.OM.0.2.0.2",
+          "OK.15.9.1V5.14.11.29.20"
+        ]
+      },
       "runs": 307,
       "team": "Papua New Guinea",
       "wickets": 6

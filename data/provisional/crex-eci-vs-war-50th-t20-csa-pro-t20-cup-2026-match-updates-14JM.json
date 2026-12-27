@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CMI.8.11.1.0.18.15.2.1F1.8IP/-/",
+          "A7Q.5.7.0.0.12.12.1.AT0/-/",
+          "CRD.50.41.4.1.94.109.4.74L/-/",
+          "5XV.25.23.0.1.65.80.2.752.PE8/-/",
+          "5HV.21.23.1.0.115.127.2.1F1.758/-/",
+          "M3Q.8.8.1.0.109.125.2.AT0.1EX/-/",
+          "8KC.1.3.0.0.113.127.1.AT0/-/",
+          "QK7.2.3.0.0.118.130.1.1F1/-/",
+          "82L.0.1.0.0/-",
+          "87Z.6.2.1.0/-",
+          "750/-"
+        ],
+        "bowl": [
+          "1F1.22.24.0.3",
+          "AT0.25.24.0.3",
+          "752.25.18.0.1",
+          "1EX.29.18.0.0",
+          "74L.22.24.0.0",
+          "76L.11.12.0.0"
+        ],
+        "extras": "0.2.6.2.0",
+        "names": {
+          "1EX": "Ayabulela Gqamane",
+          "1F1": "Sithembile Langa",
+          "5": "Murali Vijay",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "74L": "Kgaudisa Molefe",
+          "750": "Gideon Peters",
+          "752": "Alindile Mhletywa",
+          "758": "Jason Niemand",
+          "76L": "Michael Copeland",
+          "82L": "Matthew Boast",
+          "87Z": "Jason Raubenheimer",
+          "8IP": "Nathan Roux",
+          "8KC": "Ethan Frosler",
+          "A7Q": "Muhammad Manack",
+          "AT0": "Jan Hendrick Coetzer",
+          "CMI": "Modiri Litheko",
+          "CRD": "JP King",
+          "M3Q": "Jordan Morris",
+          "PE8": "Riley Miller",
+          "QK7": "Wezo Gqiba"
+        },
+        "partnerships": [
+          "CMI.7.5.A7Q.5.7.12.12",
+          "CMI.1.6.CRD.1.1.3.7",
+          "CRD.33.25.5XV.25.23.65.48",
+          "CRD.16.15.5HV.12.14.29.29",
+          "5HV.8.7.M3Q.8.8.16.15",
+          "5HV.1.1.8KC.1.3.2.4",
+          "5HV.0.1.QK7.0.1.0.2",
+          "QK7.2.2.82L.0.1.3.3",
+          "82L.0.0.87Z.6.2.6.2"
+        ]
+      },
       "runs": 136,
       "team": "Warriors",
       "wickets": 8
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "8IP.56.49.2.3/-",
+          "NA6.23.18.5.0.30.39.2.M3Q.5XV/-/",
+          "75H.13.10.0.1.61.72.2.82L.5HV/-/",
+          "758.44.32.5.2.108.135.5.82L/-/",
+          "PE8.0.0.0.0/-",
+          "76L/-",
+          "1EX/-",
+          "AT0/-",
+          "752/-",
+          "1F1/-",
+          "74L/-"
+        ],
+        "bowl": [
+          "82L.31.24.0.2",
+          "87Z.24.18.0.0",
+          "8KC.19.18.0.0",
+          "M3Q.23.18.0.1",
+          "750.29.19.0.0",
+          "5HV.13.12.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1EX": "Ayabulela Gqamane",
+          "1F1": "Sithembile Langa",
+          "5": "Murali Vijay",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "74L": "Kgaudisa Molefe",
+          "750": "Gideon Peters",
+          "752": "Alindile Mhletywa",
+          "758": "Jason Niemand",
+          "75H": "Jerome Bossr",
+          "76L": "Michael Copeland",
+          "82L": "Matthew Boast",
+          "87Z": "Jason Raubenheimer",
+          "8IP": "Nathan Roux",
+          "8KC": "Ethan Frosler",
+          "AT0": "Jan Hendrick Coetzer",
+          "M3Q": "Jordan Morris",
+          "NA6": "Christiaan du Toit",
+          "PE8": "Riley Miller"
+        },
+        "partnerships": [
+          "8IP.14.12.NA6.23.18.39.30",
+          "8IP.19.21.75H.13.10.33.31",
+          "8IP.19.15.758.44.32.63.47",
+          "8IP.4.1.PE8.0.0.4.1"
+        ]
+      },
       "runs": 139,
       "team": "Eastern Cape Iinyathi",
       "wickets": 3

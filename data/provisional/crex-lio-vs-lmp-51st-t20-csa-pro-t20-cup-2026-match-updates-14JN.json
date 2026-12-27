@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1FO.11.6.2.0.13.16.2.KK6.8NA/-/",
+          "73D.9.11.1.0.21.22.1.M39/-/",
+          "74B.24.23.4.0.54.51.1.M39/-/",
+          "9PN.6.11.0.0.48.49.4.9PT/-/",
+          "885.28.23.1.1.95.93.1.73R/-/",
+          "71O.21.24.0.1.103.106.2.KK6.8NA/-/",
+          "8NV.13.13.2.0/-",
+          "CEP.5.9.0.0/-",
+          "75I/-",
+          "HYL/-",
+          "8IF/-"
+        ],
+        "bowl": [
+          "KK6.13.24.0.2",
+          "M39.23.24.0.2",
+          "73R.25.18.0.1",
+          "8MV.19.18.0.0",
+          "751.21.24.0.0",
+          "11X.16.12.0.0"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1FO": "Raynard van Tonder",
+          "2": "Ganapathi Vignesh",
+          "71O": "Thomas Mayes",
+          "73D": "Ernest Kemm",
+          "73R": "Codi Ethan Yusuf",
+          "74B": "Liam Peters",
+          "751": "Nqaba Peter",
+          "75I": "Don Radebe",
+          "885": "CP Klijnhans",
+          "8IF": "Irvin Modimokoane",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "8NV": "Shelton Ngobeni",
+          "9PN": "Abdullah Bayoumy",
+          "9PT": "Richard Seletswane",
+          "CEP": "Atwell Mokgoloboto",
+          "HYL": "Kyle Adrian Landsberg",
+          "KK6": "Jacob Basson",
+          "M39": "Morteza Manack"
+        },
+        "partnerships": [
+          "1FO.11.6.73D.5.7.16.13",
+          "73D.4.4.74B.2.4.6.8",
+          "74B.21.16.9PN.6.11.27.27",
+          "74B.1.3.885.1.3.2.6",
+          "885.27.20.71O.14.21.42.41",
+          "71O.7.3.8NV.6.5.13.8",
+          "8NV.7.8.CEP.5.9.13.17"
+        ]
+      },
       "runs": 119,
       "team": "Limpopo Impalas",
       "wickets": 6
     },
     {
       "balls": 73,
+      "card": {
+        "bat": [
+          "HJ.26.26.1.1.67.113.2.9PN.71O/-/",
+          "M5K.11.9.1.1.11.15.2.CEP.71O/-/",
+          "8NA.74.37.6.5/-",
+          "5XY.3.3.0.0/-",
+          "9PT/-",
+          "M39/-",
+          "11X/-",
+          "751/-",
+          "73R/-",
+          "8MV/-",
+          "KK6/-"
+        ],
+        "bowl": [
+          "71O.24.12.0.0",
+          "CEP.24.12.0.1",
+          "8IF.18.12.0.0",
+          "75I.18.13.0.0",
+          "9PN.8.12.0.1",
+          "73D.10.6.0.0",
+          "HYL.15.6.0.0"
+        ],
+        "extras": "0.3.1.2.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "2": "Ganapathi Vignesh",
+          "5XY": "Mitchell Van Buuren",
+          "71O": "Thomas Mayes",
+          "73D": "Ernest Kemm",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "75I": "Don Radebe",
+          "8IF": "Irvin Modimokoane",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PN": "Abdullah Bayoumy",
+          "9PT": "Richard Seletswane",
+          "CEP": "Atwell Mokgoloboto",
+          "HJ": "Zubayr Hamza",
+          "HYL": "Kyle Adrian Landsberg",
+          "KK6": "Jacob Basson",
+          "M39": "Morteza Manack",
+          "M5K": "Neil Timmers"
+        },
+        "partnerships": [
+          "HJ.3.3.M5K.11.9.15.12",
+          "HJ.23.23.8NA.71.33.98.56",
+          "8NA.3.4.5XY.3.3.7.7"
+        ]
+      },
       "runs": 120,
       "team": "Lions",
       "wickets": 2

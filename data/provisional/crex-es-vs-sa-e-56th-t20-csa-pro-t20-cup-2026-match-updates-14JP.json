@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QEP.9.7.1.0.13.10.2.QHZ.766/-/",
+          "HWG.22.19.3.1.44.46.2.9PJ.879/-/",
+          "PD6.13.13.1.0.33.39.2.76F.QHZ/-/",
+          "HV1.3.7.0.0.49.52.2.76M.766/-/",
+          "KKD.7.5.0.0.55.55.4.M33.879/-/",
+          "HV2.11.14.1.0.75.81.2.QHZ.879/-/",
+          "QI9.12.7.1.1.70.74.1.76W/-/",
+          "9PM.27.21.2.1/-",
+          "HV4.30.16.5.0.100.123.1.M33/-/",
+          "QEO.8.11.0.0/-",
+          "QGS/-"
+        ],
+        "bowl": [
+          "9PJ.30.24.0.1",
+          "76F.14.24.1.1",
+          "QHZ.33.18.0.2",
+          "76W.34.24.0.1",
+          "M33.25.18.0.1",
+          "76M.8.12.0.1"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PJ": "Amaan Khan",
+          "9PM": "Schalk Engelbrecht",
+          "HV1": "Jason Rowles",
+          "HV2": "Kamo Phiri",
+          "HV4": "Bandile Mbatha",
+          "HWG": "Armaan Manack",
+          "KKD": "Vihan Pretorius",
+          "M33": "Aryan Gopalan",
+          "PD6": "Joshua van Biljon",
+          "QEO": "Jaydon Brooker",
+          "QEP": "Ombesa Matsha",
+          "QGS": "Ayabonga Tongo",
+          "QHZ": "Thabiso Lekhoana",
+          "QI9": "Markus Bakkar"
+        },
+        "partnerships": [
+          "QEP.9.7.HWG.1.6.10.13",
+          "HWG.16.7.PD6.13.13.29.20",
+          "HWG.5.6.HV1.2.5.7.11",
+          "HV1.1.2.KKD.5.3.6.5",
+          "KKD.2.2.HV2.1.4.3.6",
+          "HV2.6.8.QI9.12.8.19.16",
+          "HV2.4.2.9PM.2.3.7.5",
+          "9PM.12.9.HV4.30.16.42.25",
+          "9PM.14.9.QEO.8.11.23.20"
+        ]
+      },
       "runs": 145,
       "team": "South Africa Emerging",
       "wickets": 8
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "5HR.7.8.1.0.11.18.2.9PM.QI9/-/",
+          "879.33.22.6.0.46.76.2.QI9.HV1/-/",
+          "766.26.19.3.1.53.80.2.9PM.KKD/-/",
+          "76M.36.26.2.3.86.129.5.HV1/-/",
+          "9PP.22.16.1.1/-",
+          "9PY.3.2.0.0.88.132.4.HV4/-/",
+          "M33.4.2.1.0.90.136.2.HV1.PD6/-/",
+          "9PJ.2.2.0.0/-",
+          "76F/-",
+          "76W/-",
+          "QHZ/-"
+        ],
+        "bowl": [
+          "HV4.22.18.0.0",
+          "9PM.26.24.0.2",
+          "QEO.21.12.0.0",
+          "QI9.37.24.0.1",
+          "HV1.19.12.0.2",
+          "QGS.14.6.0.0"
+        ],
+        "extras": "5.2.5.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5HR": "Kabelo Sekhukhune",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PJ": "Amaan Khan",
+          "9PM": "Schalk Engelbrecht",
+          "9PP": "Dewan Marais",
+          "9PY": "Leander Lubbe",
+          "HV1": "Jason Rowles",
+          "HV4": "Bandile Mbatha",
+          "KKD": "Vihan Pretorius",
+          "M33": "Aryan Gopalan",
+          "PD6": "Joshua van Biljon",
+          "QEO": "Jaydon Brooker",
+          "QGS": "Ayabonga Tongo",
+          "QHZ": "Thabiso Lekhoana",
+          "QI9": "Markus Bakkar"
+        },
+        "partnerships": [
+          "5HR.1.4.879.11.7.18.11",
+          "879.28.19.766.24.17.58.36",
+          "766.1.2.76M.3.5.4.7",
+          "76M.33.21.9PP.14.12.49.33",
+          "9PP.0.0.9PY.3.2.3.2",
+          "9PP.0.0.M33.4.2.4.2",
+          "9PP.8.4.9PJ.2.2.10.6"
+        ]
+      },
       "runs": 146,
       "team": "Eastern Storm",
       "wickets": 6

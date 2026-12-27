@@ -5,6 +5,63 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CFT.4.4.1.0.4.7.2.1EY.73P/-/",
+          "HVQ.11.16.1.0.43.40.1.5XX/-/",
+          "769.3.9.0.0.22.19.1.2PF/-/",
+          "5H5.26.21.3.1.53.52.2.5M6.1G9/-/",
+          "1EP.31.24.4.0.93.99.2.5XX.73P/-/",
+          "2OT.26.23.1.1.101.113.2.EUI.73P/-/",
+          "2OO.27.18.1.1/-",
+          "5TF.0.1.0.0.102.113.1.EUI/-/",
+          "76I.0.3.0.0.112.125.1.1EY/-/",
+          "KU.0.1.0.0/-",
+          "D6/-"
+        ],
+        "bowl": [
+          "1EY.22.24.0.2",
+          "2PF.18.24.0.1",
+          "5XX.22.24.0.2",
+          "1G9.21.12.0.0",
+          "5M6.21.18.0.1",
+          "2OV.10.6.0.0",
+          "EUI.21.12.0.2"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1EY": "Glenton Stuurman",
+          "1G9": "Akhona Mnyaka",
+          "2OO": "Eathan Bosch",
+          "2OT": "Donovan Ferreira",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5H5": "Rivaldo Moonsamy",
+          "5M6": "Neil Brand",
+          "5TF": "Duan Jansen",
+          "5XX": "Siyabonga Mahima",
+          "73P": "Jhedli van Briesies",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "EUI": "Nathan Jacobs",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KU": "Junior Dala"
+        },
+        "partnerships": [
+          "CFT.4.4.HVQ.0.0.7.4",
+          "HVQ.8.9.769.3.9.12.18",
+          "HVQ.3.7.5H5.17.14.21.21",
+          "5H5.9.7.1EP.3.3.12.10",
+          "1EP.28.21.2OT.18.19.47.40",
+          "2OT.8.4.2OO.6.4.14.8",
+          "2OO.0.0.5TF.0.1.0.1",
+          "2OO.10.7.76I.0.3.12.10",
+          "2OO.11.7.KU.0.1.12.8"
+        ]
+      },
       "fow": [
         4,
         22,
@@ -21,6 +78,66 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "882.6.6.1.0.6.7.2.5TF.769/-/",
+          "73I.4.3.1.0.9.11.2.2OO.2OT/-/",
+          "DM1.52.47.3.2/-",
+          "5M6.13.12.2.0.28.32.2.2OO.HVQ/-/",
+          "73P.26.29.3.0.85.102.2.5TF.2OT/-/",
+          "2OV.3.5.0.0.94.109.1.D6/-/",
+          "EUI.6.7.1.0.103.118.8.D6.CFT/-/",
+          "2PF.1.2.0.0.106.120.5.D6/-/",
+          "1EY.8.7.0.1.115.135.1.2OO/-/",
+          "5XX.1.3.0.0.120.137.1.2OO/-/",
+          "1G9/-"
+        ],
+        "bowl": [
+          "5TF.28.24.0.2",
+          "2OO.22.24.0.4",
+          "1EP.16.12.0.0",
+          "76I.6.6.0.0",
+          "D6.24.24.0.3",
+          "KU.14.12.0.0",
+          "2OT.12.12.0.0",
+          "769.9.6.0.0"
+        ],
+        "extras": "0.6.10.1.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1EY": "Glenton Stuurman",
+          "1G9": "Akhona Mnyaka",
+          "2OO": "Eathan Bosch",
+          "2OT": "Donovan Ferreira",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "5TF": "Duan Jansen",
+          "5XX": "Siyabonga Mahima",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "882": "Gavin Kaplan",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "DM1": "Lehan Botha",
+          "EUI": "Nathan Jacobs",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KU": "Junior Dala"
+        },
+        "partnerships": [
+          "882.6.6.73I.0.0.7.6",
+          "73I.4.3.DM1.0.0.4.3",
+          "DM1.6.7.5M6.13.12.21.19",
+          "DM1.34.28.73P.26.29.70.57",
+          "DM1.4.4.2OV.3.5.7.9",
+          "DM1.2.2.EUI.6.7.9.9",
+          "DM1.1.1.2PF.1.2.2.3",
+          "DM1.4.3.1EY.8.7.15.10",
+          "DM1.1.2.5XX.1.3.2.5"
+        ]
+      },
       "fow": [
         6,
         9,
@@ -38,6 +155,44 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "DM1.1.3.0.0/-",
+          "73I.0.1.0.0.4.2.2.2OO.1EP/-/",
+          "2OV.6.2.0.1/-",
+          "5M6/-",
+          "882/-",
+          "73P/-",
+          "EUI/-",
+          "2PF/-",
+          "1EY/-",
+          "5XX/-",
+          "1G9/-"
+        ],
+        "bowl": [
+          "2OO.8.6.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1EY": "Glenton Stuurman",
+          "1G9": "Akhona Mnyaka",
+          "2OO": "Eathan Bosch",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "882": "Gavin Kaplan",
+          "DM1": "Lehan Botha",
+          "EUI": "Nathan Jacobs"
+        },
+        "partnerships": [
+          "DM1.1.3.73I.0.1.2.4",
+          "DM1.0.0.2OV.6.2.7.2"
+        ]
+      },
       "fow": [
         4
       ],
@@ -50,6 +205,43 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "769.2.2.0.0.2.2.1.1EY/-/",
+          "2OT.2.1.0.0/-",
+          "CFT.5.3.1.0/-",
+          "HVQ/-",
+          "5H5/-",
+          "1EP/-",
+          "2OO/-",
+          "5TF/-",
+          "76I/-",
+          "D6/-",
+          "KU/-"
+        ],
+        "bowl": [
+          "1EY.9.6.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1EY": "Glenton Stuurman",
+          "2OO": "Eathan Bosch",
+          "2OT": "Donovan Ferreira",
+          "5H5": "Rivaldo Moonsamy",
+          "5TF": "Duan Jansen",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KU": "Junior Dala"
+        },
+        "partnerships": [
+          "769.2.2.2OT.0.0.2.2",
+          "2OT.2.1.CFT.5.3.7.4"
+        ]
+      },
       "fow": [
         2
       ],
@@ -62,6 +254,44 @@
     },
     {
       "balls": 3,
+      "card": {
+        "bat": [
+          "2OT.0.1.0.0.1.0.2.EUI.73P/-/",
+          "1EP.0.0.0.0/-",
+          "2OO.4.2.1.0.3.4.1.EUI/-/",
+          "CFT/-",
+          "HVQ/-",
+          "769/-",
+          "5H5/-",
+          "5TF/-",
+          "76I/-",
+          "D6/-",
+          "KU/-"
+        ],
+        "bowl": [
+          "EUI.4.3.0.2"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "2OO": "Eathan Bosch",
+          "2OT": "Donovan Ferreira",
+          "5H5": "Rivaldo Moonsamy",
+          "5TF": "Duan Jansen",
+          "73P": "Jhedli van Briesies",
+          "769": "Dewald Brevis",
+          "76I": "Aphiwe Mnyanda",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "EUI": "Nathan Jacobs",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KU": "Junior Dala"
+        },
+        "partnerships": [
+          "2OT.0.1.1EP.0.0.0.1",
+          "1EP.0.0.2OO.4.2.4.2"
+        ]
+      },
       "fow": [
         1,
         4
@@ -76,6 +306,42 @@
     },
     {
       "balls": 4,
+      "card": {
+        "bat": [
+          "2OV.3.2.0.0/-",
+          "DM1.4.2.1.0/-",
+          "5M6/-",
+          "73I/-",
+          "882/-",
+          "73P/-",
+          "EUI/-",
+          "2PF/-",
+          "1EY/-",
+          "5XX/-",
+          "1G9/-"
+        ],
+        "bowl": [
+          "D6.7.4.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1EY": "Glenton Stuurman",
+          "1G9": "Akhona Mnyaka",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "882": "Gavin Kaplan",
+          "D6": "Tabraiz Shamsi",
+          "DM1": "Lehan Botha",
+          "EUI": "Nathan Jacobs"
+        },
+        "partnerships": [
+          "2OV.3.2.DM1.4.2.7.4"
+        ]
+      },
       "runs": 7,
       "team": "Boland",
       "wickets": 0
