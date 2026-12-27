@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "90I.10.21.0.1.25.16.5.N4/-/",
+          "OS.77.87.5.2.244.180.2.172.LXJ/-/",
+          "O2.10.19.2.0.57.40.5.D5R/-/",
+          "NT7.4.16.0.0.85.52.2.13U.D1K/-/",
+          "ON.67.106.5.1.263.192.2.D5R.1KD/-/",
+          "IBP.1.2.0.0.246.181.4.H2.172/-/",
+          "OG.17.26.2.0.291.215.1.D5R/-/",
+          "90G.2.4.0.0.268.195.1.LXJ/-/",
+          "NK.9.12.1.0/-",
+          "90L.1.7.0.0/-",
+          "98H/-"
+        ],
+        "bowl": [
+          "N4.33.54.0.1",
+          "LXJ.43.60.2.1",
+          "172.52.60.0.1",
+          "D5R.33.54.0.3",
+          "13U.33.54.0.1",
+          "G59.20.18.0.0"
+        ],
+        "extras": "0.5.16.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "172": "Rakibul Hasan",
+          "1KD": "Irfan Sukkur",
+          "2": "Ganapathi Vignesh",
+          "90G": "Yasim Murtaza",
+          "90I": "Zeeshan Ali",
+          "90L": "Ayush Shukla",
+          "98H": "Ateeq Iqbal",
+          "D1K": "Shahadat Hossain Dipu",
+          "D5R": "Iqbal Hossain Emmon",
+          "G59": "Samiun Basir Ratul",
+          "H2": "Sabbir Rahman",
+          "IBP": "Abdul Samad Khan",
+          "LXJ": "Md Rubel",
+          "N4": "Mohammad Saifuddin",
+          "NK": "Ehsan Khan",
+          "NT7": "Reyansh Sharma",
+          "O2": "Babar Hayat",
+          "OG": "Shahid Wasif",
+          "ON": "Aizaz Khan",
+          "OS": "Anshuman Rath"
+        },
+        "partnerships": [
+          "90I.10.21.OS.4.4.16.25",
+          "OS.11.13.O2.10.19.24.32",
+          "OS.5.12.NT7.4.16.12.28",
+          "OS.57.58.ON.63.101.128.159",
+          "ON.0.0.IBP.1.2.1.2",
+          "ON.4.5.OG.5.12.11.17",
+          "OG.1.1.90G.2.4.3.5",
+          "OG.11.13.NK.7.10.20.23",
+          "NK.2.2.90L.1.7.4.9"
+        ]
+      },
       "runs": 219,
       "team": "Hong Kong",
       "wickets": 8
     },
     {
       "balls": 246,
+      "card": {
+        "bat": [
+          "13U.86.116.4.1/-",
+          "165.12.20.2.0.29.23.2.90L.ON/-/",
+          "D1K.43.59.6.1.151.107.2.98H.O2/-/",
+          "1CO.71.51.3.5/-",
+          "H2/-",
+          "1KD/-",
+          "N4/-",
+          "G59/-",
+          "172/-",
+          "LXJ/-",
+          "D5R/-"
+        ],
+        "bowl": [
+          "90L.41.42.0.1",
+          "98H.46.60.0.1",
+          "90G.40.60.0.0",
+          "NK.48.42.1.0",
+          "ON.36.36.0.0",
+          "OS.9.6.0.0"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "165": "Parvez Hossain Emon",
+          "172": "Rakibul Hasan",
+          "1CO": "Yasir Ali",
+          "1KD": "Irfan Sukkur",
+          "2": "Ganapathi Vignesh",
+          "90G": "Yasim Murtaza",
+          "90L": "Ayush Shukla",
+          "98H": "Ateeq Iqbal",
+          "D1K": "Shahadat Hossain Dipu",
+          "D5R": "Iqbal Hossain Emmon",
+          "G59": "Samiun Basir Ratul",
+          "H2": "Sabbir Rahman",
+          "LXJ": "Md Rubel",
+          "N4": "Mohammad Saifuddin",
+          "NK": "Ehsan Khan",
+          "O2": "Babar Hayat",
+          "ON": "Aizaz Khan",
+          "OS": "Anshuman Rath"
+        },
+        "partnerships": [
+          "13U.5.9.165.12.20.23.29",
+          "13U.40.63.D1K.43.59.84.122",
+          "13U.41.44.1CO.71.51.113.95"
+        ]
+      },
       "runs": 220,
       "team": "Bangladesh A",
       "wickets": 2

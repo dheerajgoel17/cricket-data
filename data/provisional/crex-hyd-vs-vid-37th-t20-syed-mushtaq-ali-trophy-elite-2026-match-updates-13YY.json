@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "E0.49.24.7.3.38.73.2.K05.G0V/14.00-133.33/",
+          "G7C.27.21.3.0.56.90.2.D1A.K0T/13.50-150.00/",
+          "FGY.41.33.4.1.99.155.2.62M.D1A/31.00-163.16/",
+          "ALM.8.6.1.0.67.104.1.D1A/34.50-138.00/",
+          "MNB.14.6.0.2.75.123.2.K0T.230/14.00-121.74/",
+          "5JK.27.18.2.1.114.187.2.5UT.230/28.00-107.69/",
+          "A46.13.7.1.1.118.194.4.OSO/5.50-84.62/",
+          "5KE.4.4.1.0.120.195.2.62M.FGK/13.00-144.44/",
+          "BM.0.1.0.0/11.50-164.29",
+          "5WT/6.00-60.00",
+          "5K5/14.00-175.00"
+        ],
+        "bowl": [
+          "5UT.34.24.0.1",
+          "62M.30.24.0.2",
+          "G0V.35.12.0.0",
+          "K05.46.24.0.1",
+          "D1A.21.24.0.2",
+          "K0T.23.12.0.1"
+        ],
+        "extras": "1.5.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "230": "Ravikumar Samarth",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5UT": "Nachiket Bhute",
+          "5WT": "Rakshan Readdi",
+          "62M": "Saurabh Dubey",
+          "A46": "Bhavesh Seth",
+          "ALM": "Abhirath Reddy",
+          "BM": "Chama Milind",
+          "D1A": "Yash Kadam",
+          "E0": "Tanmay Agarwal",
+          "FGK": "Danish Malewar",
+          "FGY": "Kodimela Himateja",
+          "G0V": "Parth Rekhade",
+          "G7C": "Aman Rao",
+          "K05": "Adhyayan Daga",
+          "K0T": "Varun Bisht",
+          "MNB": "Pranav Varma",
+          "OSO": "Vedant Jajoo"
+        },
+        "partnerships": [
+          "E0.49.24.G7C.18.14.73.38",
+          "G7C.9.7.FGY.7.11.17.18",
+          "FGY.6.5.ALM.8.6.14.11",
+          "FGY.5.2.MNB.14.6.19.8",
+          "FGY.23.15.5JK.8.9.32.24",
+          "5JK.19.9.A46.12.6.32.15",
+          "A46.1.1.5KE.4.3.7.4",
+          "5KE.0.1.BM.0.1.1.2"
+        ]
+      },
       "runs": 195,
       "team": "Hyderabad",
       "wickets": 8
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "5UR.82.45.11.3.90.140.2.FGY.5WT/63.00-140.00/",
+          "K05.15.9.3.0.21.33.2.5K5.5KE/-/",
+          "FGK.12.6.1.1.31.62.2.5K5.5WT/75.00-159.57/",
+          "230.3.5.0.0.40.72.2.5KE.FGY/53.00-135.90/",
+          "OSO.7.15.0.0.70.120.2.5WT.ALM/34.00-178.95/",
+          "D1A.27.20.0.2.106.166.2.5WT.G7C/9.00-112.50/",
+          "5UT.2.4.0.0.99.150.2.BM.ALM/0.00-0.00/",
+          "650.15.6.1.1/0.00-0.00",
+          "K0T.22.6.0.3/6.00-75.00",
+          "G0V/0.00-0.00",
+          "62M/0.00-0.00"
+        ],
+        "bowl": [
+          "5WT.37.24.0.2",
+          "BM.55.24.0.1",
+          "5K5.40.20.0.2",
+          "5KE.31.18.0.1",
+          "MNB.19.18.0.0",
+          "FGY.9.12.0.1"
+        ],
+        "extras": "4.3.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "230": "Ravikumar Samarth",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5WT": "Rakshan Readdi",
+          "62M": "Saurabh Dubey",
+          "650": "Shubham Dubey",
+          "ALM": "Abhirath Reddy",
+          "BM": "Chama Milind",
+          "D1A": "Yash Kadam",
+          "FGK": "Danish Malewar",
+          "FGY": "Kodimela Himateja",
+          "G0V": "Parth Rekhade",
+          "G7C": "Aman Rao",
+          "K05": "Adhyayan Daga",
+          "K0T": "Varun Bisht",
+          "MNB": "Pranav Varma",
+          "OSO": "Vedant Jajoo"
+        },
+        "partnerships": [
+          "5UR.16.12.K05.15.9.33.21",
+          "5UR.16.4.FGK.12.6.29.10",
+          "5UR.6.4.230.3.5.10.9",
+          "5UR.38.15.OSO.7.15.48.30",
+          "5UR.6.10.D1A.14.10.20.20",
+          "D1A.4.5.5UT.2.4.10.9",
+          "D1A.9.5.650.5.2.16.7",
+          "650.10.4.K0T.22.6.32.10"
+        ]
+      },
       "runs": 198,
       "team": "Vidarbha",
       "wickets": 7

@@ -6,12 +6,116 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "214.7.7.1.0.7.11.2.77A.HT/23.22-170.61/",
+          "8K.5.7.0.0.36.75.11/19.06-165.92/",
+          "B7.102.39.9.8/32.81-191.61",
+          "97.25.10.1.2/33.44-214.00",
+          "6JX/4.00-80.00",
+          "FD/25.29-185.34",
+          "1SA/11.67-155.56",
+          "BOV/0.00-0.00",
+          "9M/21.00-105.00",
+          "CJ4/6.00-120.00",
+          "D7/1.00-50.00"
+        ],
+        "bowl": [
+          "HT.25.12.0.0",
+          "77A.12.6.0.1",
+          "18X.14.6.0.0",
+          "CZW.28.12.0.0",
+          "GDP.22.12.0.0",
+          "4Q6.42.12.0.0"
+        ],
+        "extras": "4.0.1.3.0",
+        "names": {
+          "18X": "Abbas Afridi",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "214": "Kyle Mayers",
+          "4Q6": "Zeeshan Naseer",
+          "6JX": "Toby Albert",
+          "77A": "Ali Majid",
+          "8K": "Alex Hales",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "B7": "Shimron Hetmyer",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "CZW": "Usman Tariq",
+          "D7": "Tymal Mills",
+          "FD": "Kusal Perera",
+          "GDP": "Siyam Khan",
+          "HT": "Faheem Ashraf"
+        },
+        "partnerships": [
+          "214.7.7.8K.0.0.11.7",
+          "B7.102.39.97.25.10.136.49"
+        ]
+      },
       "runs": 147,
       "team": "Emirates Eagles",
       "wickets": 1
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "N0.7.4.0.1.15.28.2.CJ4.1SA/11.57-176.09/",
+          "H6.45.26.3.3.47.80.1.D7/32.57-188.43/",
+          "1C6.18.11.1.1.33.57.2.9M.6JX/23.64-185.71/",
+          "18X.2.3.0.0.40.68.2.97.FD/8.86-200.00/",
+          "10Z.6.4.1.0.49.86.2.97.D27/24.29-197.61/",
+          "HT.20.7.1.2.58.102.2.BOV.97/6.00-141.18/",
+          "84U.6.4.1.0/-",
+          "GDP.1.1.0.0/5.00-166.67",
+          "4Q6/3.00-66.67",
+          "77A/0.00-0.00",
+          "CZW/0.00-0.00"
+        ],
+        "bowl": [
+          "9M.23.12.0.1",
+          "1SA.20.12.0.0",
+          "CJ4.21.12.0.1",
+          "97.14.12.0.2",
+          "D7.13.6.0.1",
+          "BOV.14.6.0.1"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "18X": "Abbas Afridi",
+          "1C6": "Joe Clarke",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "4Q6": "Zeeshan Naseer",
+          "6JX": "Toby Albert",
+          "77A": "Ali Majid",
+          "84U": "Brian Bennett",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "CZW": "Usman Tariq",
+          "D27": "Luqman Faisal",
+          "D7": "Tymal Mills",
+          "FD": "Kusal Perera",
+          "GDP": "Siyam Khan",
+          "H6": "Fakhar Zaman",
+          "HT": "Faheem Ashraf",
+          "N0": "Sahibzada Farhan"
+        },
+        "partnerships": [
+          "N0.7.4.H6.20.11.28.15",
+          "H6.11.7.1C6.18.11.29.18",
+          "H6.8.4.18X.2.3.11.7",
+          "H6.6.4.10Z.6.3.12.7",
+          "10Z.0.1.HT.6.1.6.2",
+          "HT.14.6.84U.2.3.16.9",
+          "84U.4.1.GDP.1.1.5.2"
+        ]
+      },
       "runs": 107,
       "team": "United Tigers",
       "wickets": 6

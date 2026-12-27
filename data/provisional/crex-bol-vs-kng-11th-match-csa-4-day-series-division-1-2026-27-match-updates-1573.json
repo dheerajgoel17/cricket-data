@@ -6,18 +6,153 @@
   "innings": [
     {
       "balls": 514,
+      "card": {
+        "bat": [
+          "8MQ.10.39.1.0.58.27.2.1FC.14A/-/",
+          "73I.60.83.8.0.183.137.1.1FC/-/",
+          "882.79.86.11.0.234.159.3.1FC/-/",
+          "5M6.17.70.0.0.347.199.1.14U/-/",
+          "76D.2.10.0.0.253.163.5.9PX/-/",
+          "73P.29.87.1.0.386.218.1.9PX/-/",
+          "EUI.0.4.0.0.356.202.2.14U.KD/-/",
+          "1EY.49.65.5.0/-",
+          "DP4.36.61.5.0.495.292.2.14U.76B/-/",
+          "5XX.1.4.0.0.501.293.1.1FC/-/",
+          "1G9.2.7.0.0.514.297.2.1FC.KD/-/"
+        ],
+        "bowl": [
+          "14U.60.114.5.3",
+          "9PX.49.90.1.2",
+          "1FC.67.130.1.5",
+          "QE7.61.72.0.0",
+          "125.52.108.3.0"
+        ],
+        "extras": "2.6.2.2.0",
+        "names": {
+          "125": "Dane Piedt",
+          "14A": "Jonathan Bird",
+          "14U": "Tiaan Van Vuuren",
+          "1EY": "Glenton Stuurman",
+          "1FC": "Malusi Siboto",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "76B": "George Van Heerden",
+          "76D": "Kaden Solomons",
+          "882": "Gavin Kaplan",
+          "8MQ": "Ruan Terblanche",
+          "9PX": "Nico Van Zyl",
+          "DP4": "Jevano Baron",
+          "EUI": "Nathan Jacobs",
+          "KD": "Gihahn Cloete",
+          "QE7": "Ross Boast"
+        },
+        "partnerships": []
+      },
       "runs": 297,
       "team": "Boland",
       "wickets": 10
     },
     {
       "balls": 725,
+      "card": {
+        "bat": [
+          "5HW.39.70.4.0.107.61.5.EUI/-/",
+          "14A.53.130.8.0.254.149.2.5XX.882/-/",
+          "1G3.4.4.1.0.117.69.1.EUI/-/",
+          "76B.154.267.18.0/-",
+          "KD.0.10.0.0.270.151.2.5XX.8MQ/-/",
+          "HVT.48.135.3.0.511.261.5.EUI/-/",
+          "14U.21.44.3.0.596.299.2.1G9.5XX/-/",
+          "QE7.67.72.5.2.725.410.2.5XX.882/-/",
+          "1FC/-",
+          "125/-",
+          "9PX/-"
+        ],
+        "bowl": [
+          "1EY.79.150.3.0",
+          "1G9.64.102.1.1",
+          "EUI.82.114.3.3",
+          "DP4.44.90.2.0",
+          "5XX.98.191.3.3",
+          "5M6.26.78.2.0"
+        ],
+        "extras": "11.6.0.7.0",
+        "names": {
+          "125": "Dane Piedt",
+          "14A": "Jonathan Bird",
+          "14U": "Tiaan Van Vuuren",
+          "1EY": "Glenton Stuurman",
+          "1FC": "Malusi Siboto",
+          "1G3": "Isaac Dikgale",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "5HW": "Lesego Senokwane",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "76B": "George Van Heerden",
+          "882": "Gavin Kaplan",
+          "8MQ": "Ruan Terblanche",
+          "9PX": "Nico Van Zyl",
+          "DP4": "Jevano Baron",
+          "EUI": "Nathan Jacobs",
+          "HVT": "Cole Abrahams",
+          "KD": "Gihahn Cloete",
+          "QE7": "Ross Boast"
+        },
+        "partnerships": []
+      },
       "runs": 410,
       "team": "Knights",
       "wickets": 7
     },
     {
       "balls": 138,
+      "card": {
+        "bat": [
+          "8MQ.21.72.2.0/-",
+          "73I.13.25.2.0.48.20.2.9PX.125/-/",
+          "882.5.15.0.0.84.30.2.1FC.KD/-/",
+          "5M6.15.29.2.0/-",
+          "73P/-",
+          "76D/-",
+          "EUI/-",
+          "1EY/-",
+          "DP4/-",
+          "5XX/-",
+          "1G9/-"
+        ],
+        "bowl": [
+          "14U.5.24.2.0",
+          "9PX.24.36.0.1",
+          "125.18.48.1.0",
+          "1FC.10.30.1.1"
+        ],
+        "extras": "0.1.0.3.0",
+        "names": {
+          "125": "Dane Piedt",
+          "14U": "Tiaan Van Vuuren",
+          "1EY": "Glenton Stuurman",
+          "1FC": "Malusi Siboto",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "76D": "Kaden Solomons",
+          "882": "Gavin Kaplan",
+          "8MQ": "Ruan Terblanche",
+          "9PX": "Nico Van Zyl",
+          "DP4": "Jevano Baron",
+          "EUI": "Nathan Jacobs",
+          "KD": "Gihahn Cloete"
+        },
+        "partnerships": []
+      },
       "runs": 58,
       "team": "Boland",
       "wickets": 2

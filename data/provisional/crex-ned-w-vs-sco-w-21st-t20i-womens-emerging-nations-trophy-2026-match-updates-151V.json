@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B59.19.23.2.0.56.78.1.6T4/28.10-103.33/",
+          "2Y5.25.25.3.0.37.60.3.DW7/17.03-111.61/",
+          "TU.34.31.2.0.100.123.1.7I1/34.45-110.80/",
+          "TV.19.19.0.0.84.108.2.6T4.DW6/30.45-111.69/",
+          "GJ1.23.15.3.0/20.50-98.80",
+          "WG.4.5.0.0.108.130.2.7HY.VK/14.22-94.65/",
+          "PY1.5.5.0.0.119.153.2.7HY.6T4/-/",
+          "VP.1.1.0.0.120.154.4.7HY.DW6/11.33-113.33/",
+          "DOY/11.14-71.56",
+          "VR/1.75-24.56",
+          "VC/3.35-50.53"
+        ],
+        "bowl": [
+          "7HY.38.24.0.2",
+          "DW6.13.6.0.0",
+          "VK.14.12.0.0",
+          "DW7.18.18.0.1",
+          "6T4.19.24.0.2",
+          "WP.19.18.0.0",
+          "6SR.10.6.0.0",
+          "7I1.15.12.0.1"
+        ],
+        "extras": "6.2.12.4.0",
+        "names": {
+          "2Y5": "Katherine Fraser",
+          "4": "Kuthethur Vasudevadas",
+          "6SR": "Frederique Overdijk",
+          "6T4": "Caroline de Lange",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "B59": "Darcey Carter",
+          "DOY": "Chloe Abel",
+          "DW6": "Myrthe Van Den Raad",
+          "DW7": "Sanya Khurana",
+          "GJ1": "Pippa Sproul",
+          "PY1": "Isabella Watson",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "VC": "Abtaha Maqsood",
+          "VK": "Robine Rijke",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey",
+          "WG": "Priyanaz Chatterji",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "B59.15.15.2Y5.25.25.60.40",
+          "B59.4.8.TU.13.11.18.19",
+          "TU.11.9.TV.19.19.30.28",
+          "TU.10.11.GJ1.4.6.15.17",
+          "GJ1.3.3.WG.4.5.7.8",
+          "GJ1.16.6.PY1.5.5.23.11",
+          "GJ1.0.0.VP.1.1.1.1"
+        ]
+      },
       "runs": 154,
       "team": "Scotland Women",
       "wickets": 7
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "98E.43.44.5.0.82.94.8.TU.TV/17.79-92.99/",
+          "DW7.41.36.6.0.75.87.4.GJ1.VP/16.93-97.53/",
+          "TT.52.27.6.2/36.53-105.44",
+          "6SR.8.7.0.0.102.130.4.TV.2Y5/9.59-82.74/",
+          "VK.4.5.0.0/20.13-100.71",
+          "GD1/1.00-33.33",
+          "7HY/14.23-93.05",
+          "DW6/7.67-87.34",
+          "6T4/5.73-61.17",
+          "WP/5.23-66.02",
+          "7I1/5.50-67.54"
+        ],
+        "bowl": [
+          "VP.24.24.0.0",
+          "TU.32.24.0.1",
+          "VR.18.24.0.0",
+          "2Y5.37.18.0.0",
+          "VC.16.12.0.0",
+          "DOY.12.6.0.0",
+          "WG.13.10.0.0"
+        ],
+        "extras": "0.3.3.1.0",
+        "names": {
+          "2Y5": "Katherine Fraser",
+          "4": "Kuthethur Vasudevadas",
+          "6SR": "Frederique Overdijk",
+          "6T4": "Caroline de Lange",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "98E": "Phebe Molkenboer",
+          "DOY": "Chloe Abel",
+          "DW6": "Myrthe Van Den Raad",
+          "DW7": "Sanya Khurana",
+          "GD1": "Rosalie Lawrence",
+          "GJ1": "Pippa Sproul",
+          "TT": "Sterre Kalis",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "VC": "Abtaha Maqsood",
+          "VK": "Robine Rijke",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey",
+          "WG": "Priyanaz Chatterji",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "98E.41.40.DW7.41.36.87.76",
+          "98E.2.4.TT.5.3.7.7",
+          "TT.28.13.6SR.8.7.36.20",
+          "TT.19.11.VK.4.5.25.16"
+        ]
+      },
       "runs": 155,
       "team": "Netherlands Women",
       "wickets": 3

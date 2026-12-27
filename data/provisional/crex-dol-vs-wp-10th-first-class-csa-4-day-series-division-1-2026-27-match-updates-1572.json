@@ -6,24 +6,203 @@
   "innings": [
     {
       "balls": 363,
+      "card": {
+        "bat": [
+          "NQV.12.31.1.0.71.43.2.CMH.8IL/-/",
+          "1F2.21.27.4.0.47.32.2.DGA.1G7/-/",
+          "735.36.58.7.0.183.107.1.733/-/",
+          "14L.14.37.2.0.135.70.2.733.74Z/-/",
+          "1G5.46.64.6.1.247.136.1.733/-/",
+          "AM.4.28.0.0.244.136.2.DGA.1G7/-/",
+          "5I3.16.28.2.0.296.173.1.733/-/",
+          "HC.16.18.1.1.280.161.2.CMH.H3H/-/",
+          "1FF.28.31.1.2.363.235.2.H3H.8IL/-/",
+          "DCQ.35.41.7.0.360.229.2.733.H3H/-/",
+          "1FS/-"
+        ],
+        "bowl": [
+          "1ER.57.96.3.0",
+          "DGA.33.48.2.2",
+          "CMH.28.42.3.2",
+          "733.85.138.4.5",
+          "H3H.21.27.0.1",
+          "74Z.5.12.0.0"
+        ],
+        "extras": "4.2.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "14L": "Bryce Parsons",
+          "1ER": "Tshepo Moreki",
+          "1F2": "Grant Roelofsen",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "1G7": "Kyle Verreynne",
+          "5I3": "Andile Simelane",
+          "733": "Kyle Simmonds",
+          "735": "Joshua Richards",
+          "74Z": "Sinalo Gobeni",
+          "8IL": "Daniel Smith",
+          "AM": "Hardus Viljoen",
+          "CMH": "Oliver Whitehead",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "H3H": "Jody Terence Lawrence",
+          "HC": "Keshav Maharaj",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "runs": 235,
       "team": "Dolphins",
       "wickets": 10
     },
     {
       "balls": 505,
+      "card": {
+        "bat": [
+          "73Y.32.59.6.0.133.68.5.HC/-/",
+          "74Z.97.247.10.0.488.244.4/-/",
+          "1G6.0.1.0.0.134.68.2.HC.AM/-/",
+          "8IL.55.84.9.0.305.164.1.1FF/-/",
+          "1G7.13.18.1.0.333.183.2.HC.DCQ/-/",
+          "76A.1.9.0.0.345.187.2.HC.NQV/-/",
+          "CMH.1.12.0.0.360.189.5.HC/-/",
+          "733.6.17.0.0.398.200.2.1FF.AM/-/",
+          "DGA.32.54.2.2.505.251.2.1FS.AM/-/",
+          "1ER.0.1.0.0.493.244.1.1FS/-/"
+        ],
+        "bowl": [
+          "1FS.38.79.3.2",
+          "1FF.90.186.6.2",
+          "DCQ.31.54.2.0",
+          "5I3.17.30.0.0",
+          "HC.67.156.3.5"
+        ],
+        "extras": "5.3.1.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1ER": "Tshepo Moreki",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G6": "David Bedingham",
+          "1G7": "Kyle Verreynne",
+          "5I3": "Andile Simelane",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "AM": "Hardus Viljoen",
+          "CMH": "Oliver Whitehead",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "HC": "Keshav Maharaj",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "runs": 251,
       "team": "Western Province",
       "wickets": 10
     },
     {
       "balls": 557,
+      "card": {
+        "bat": [
+          "NQV.8.24.0.0.43.15.5.733/-/",
+          "1F2.1.8.0.0.20.8.5.733/-/",
+          "735.5.6.1.0.37.15.1.1ER/-/",
+          "14L.47.101.6.0.241.102.2.733.74Z/-/",
+          "1G5.25.57.3.0.156.76.1.1ER/-/",
+          "AM.39.109.3.1.369.171.2.733.1G7/-/",
+          "5I3.98.163.10.1.557.294.2.1ER.1G7/-/",
+          "HC.21.34.2.1.440.217.2.74Z.73Y/-/",
+          "1FF.15.33.2.0.502.249.2.1ER.1G7/-/",
+          "DCQ.6.12.1.0.514.255.2.733.1G7/-/"
+        ],
+        "bowl": [
+          "1ER.39.95.0.4",
+          "733.97.234.0.5",
+          "DGA.47.84.0.0",
+          "74Z.43.66.0.1",
+          "H3H.32.36.0.0",
+          "CMH.22.42.0.0"
+        ],
+        "extras": "1.8.1.1.5",
+        "names": {
+          "1": "Abhinav Mukund",
+          "14L": "Bryce Parsons",
+          "1ER": "Tshepo Moreki",
+          "1F2": "Grant Roelofsen",
+          "1FF": "Prenelan Subrayen",
+          "1G5": "Jason Smith",
+          "1G7": "Kyle Verreynne",
+          "5I3": "Andile Simelane",
+          "733": "Kyle Simmonds",
+          "735": "Joshua Richards",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "AM": "Hardus Viljoen",
+          "CMH": "Oliver Whitehead",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "H3H": "Jody Terence Lawrence",
+          "HC": "Keshav Maharaj",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "runs": 294,
       "team": "Dolphins",
       "wickets": 10
     },
     {
       "balls": 598,
+      "card": {
+        "bat": [
+          "73Y.87.258.9.1.528.209.2.1FF.AM/-/",
+          "74Z.3.19.0.0.50.15.5.HC/-/",
+          "1G6.23.47.2.0.135.59.5.HC/-/",
+          "8IL.6.9.0.0.151.73.2.1FS.AM/-/",
+          "1G7.63.154.7.0.449.179.2.HC.14L/-/",
+          "76A.21.60.1.0.567.225.5.HC/-/",
+          "CMH.3.15.0.0.555.216.1.HC/-/",
+          "733.16.16.1.1.595.253.2.1FF.1FS/-/",
+          "DGA.9.18.1.0.594.253.1.HC/-/",
+          "1ER.0.0.0.0/-",
+          "H3H.0.3.0.0.598.253.1.1FF/-/"
+        ],
+        "bowl": [
+          "HC.101.294.0.6",
+          "1FS.21.30.0.1",
+          "DCQ.16.24.0.0",
+          "1FF.88.244.0.3",
+          "14L.6.6.0.0"
+        ],
+        "extras": "14.7.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "14L": "Bryce Parsons",
+          "1ER": "Tshepo Moreki",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G6": "David Bedingham",
+          "1G7": "Kyle Verreynne",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "AM": "Hardus Viljoen",
+          "CMH": "Oliver Whitehead",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "H3H": "Jody Terence Lawrence",
+          "HC": "Keshav Maharaj"
+        },
+        "partnerships": []
+      },
       "runs": 253,
       "team": "Western Province",
       "wickets": 10

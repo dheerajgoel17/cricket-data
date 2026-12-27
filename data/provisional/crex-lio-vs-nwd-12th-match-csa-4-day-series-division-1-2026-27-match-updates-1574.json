@@ -6,18 +6,159 @@
   "innings": [
     {
       "balls": 770,
+      "card": {
+        "bat": [
+          "1F4.39.74.6.0.146.73.2.5I2.1FH/-/",
+          "9PT.56.147.6.0.300.128.2.1F6.2PH/-/",
+          "1FY.13.48.2.0.238.103.2.QEQ.9PO/-/",
+          "5XY.74.213.9.0.662.259.1.5I2/-/",
+          "8NA.10.26.2.0.342.147.2.1FH.QPX/-/",
+          "2OM.48.109.6.1.564.243.5.1F6/-/",
+          "11X.8.47.1.0.657.257.2.2PH.CEM/-/",
+          "146.57.47.5.4.737.346.2.2PH.5M7/-/",
+          "73R.50.51.6.1/-",
+          "751.14.15.1.1/-",
+          "6AH/-"
+        ],
+        "bowl": [
+          "1FH.65.144.8.1",
+          "2PE.35.114.6.0",
+          "5I2.69.120.7.2",
+          "2PH.76.140.9.2",
+          "QEQ.62.114.2.1",
+          "1F6.57.120.3.2",
+          "9PO.14.18.0.0"
+        ],
+        "extras": "5.1.2.7.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "146": "Gerald Coetzee",
+          "1F4": "Dominic Hendricks",
+          "1F6": "Wihan Lubbe",
+          "1FH": "Daryn Dupavillon",
+          "1FY": "Wandile Makwetu",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "2PE": "Mthiwekhaya Nabe",
+          "2PH": "Alfred Mothoa",
+          "5I2": "Ruan de Swardt",
+          "5M7": "Rubin Hermann",
+          "5XY": "Mitchell Van Buuren",
+          "6AH": "Greg Ford",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "8NA": "Connor Esterhuizen",
+          "9PO": "Juan James",
+          "9PT": "Richard Seletswane",
+          "CEM": "Dian Forrester",
+          "QEQ": "Lleyton Troskie",
+          "QPX": "William September"
+        },
+        "partnerships": []
+      },
       "runs": 384,
       "team": "Lions",
       "wickets": 8
     },
     {
       "balls": 487,
+      "card": {
+        "bat": [
+          "9PO.28.75.1.2.141.58.1.11X/-/",
+          "QEQ.8.42.1.0.91.31.2.146.8NA/-/",
+          "5HE.5.14.0.0.119.37.5.11X/-/",
+          "5M7.13.17.2.0.154.61.1.11X/-/",
+          "1F6.0.2.0.0.143.58.2.11X.146/-/",
+          "5I2.4.12.0.0.171.65.2.146.8NA/-/",
+          "QPX.73.161.8.1.430.191.1.73R/-/",
+          "1FH.15.57.2.0.322.139.2.751.8NA/-/",
+          "1ES.45.78.5.2.464.206.2.6AH.5XY/-/",
+          "2PH.9.19.2.0/-",
+          "2PE.3.15.0.0.487.218.5.11X/-/"
+        ],
+        "bowl": [
+          "146.18.90.8.2",
+          "73R.37.114.9.1",
+          "6AH.54.78.1.1",
+          "11X.61.145.5.5",
+          "751.33.54.3.1",
+          "1F4.5.6.0.0"
+        ],
+        "extras": "4.6.0.5.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "146": "Gerald Coetzee",
+          "1ES": "Lesiba Ngoepe",
+          "1F4": "Dominic Hendricks",
+          "1F6": "Wihan Lubbe",
+          "1FH": "Daryn Dupavillon",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "5I2": "Ruan de Swardt",
+          "5M7": "Rubin Hermann",
+          "5XY": "Mitchell Van Buuren",
+          "6AH": "Greg Ford",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "8NA": "Connor Esterhuizen",
+          "9PO": "Juan James",
+          "QEQ": "Lleyton Troskie",
+          "QPX": "William September"
+        },
+        "partnerships": []
+      },
       "runs": 218,
       "team": "North West Dragons",
       "wickets": 10
     },
     {
       "balls": 366,
+      "card": {
+        "bat": [
+          "QEQ.16.81.2.0.153.54.2.751.1F4/-/",
+          "9PO.1.4.0.0.8.2.5.73R/-/",
+          "5HE.50.94.6.0.201.82.5.6AH/-/",
+          "5M7.79.114.6.4/-",
+          "1F6.20.52.1.0.305.148.2.11X.5XY/-/",
+          "5I2.12.27.1.0/-",
+          "1ES/-",
+          "QPX/-",
+          "2PE/-",
+          "1FH/-",
+          "2PH/-"
+        ],
+        "bowl": [
+          "11X.55.162.6.1",
+          "73R.16.42.3.1",
+          "6AH.37.60.2.1",
+          "751.62.96.2.1",
+          "1F4.14.6.0.0"
+        ],
+        "extras": "4.0.0.6.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1ES": "Lesiba Ngoepe",
+          "1F4": "Dominic Hendricks",
+          "1F6": "Wihan Lubbe",
+          "1FH": "Daryn Dupavillon",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "5I2": "Ruan de Swardt",
+          "5M7": "Rubin Hermann",
+          "5XY": "Mitchell Van Buuren",
+          "6AH": "Greg Ford",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "9PO": "Juan James",
+          "QEQ": "Lleyton Troskie",
+          "QPX": "William September"
+        },
+        "partnerships": []
+      },
       "runs": 188,
       "team": "North West Dragons",
       "wickets": 4

@@ -6,18 +6,158 @@
   "innings": [
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "8TX.7.7.1.0.15.10.2.6AV.8UA/10.83-84.42/",
+          "AVL.1.3.0.0.7.6.5.AT9/23.09-112.74/",
+          "SN.14.14.2.0.32.29.2.ATA.6AZ/21.64-100.39/",
+          "AVE.12.14.1.0.54.49.2.TC.TJ/14.00-120.99/",
+          "R8.8.12.1.0.46.39.2.ATA.TD/18.33-113.99/",
+          "1GW.35.30.3.0.100.101.8.TC.6AZ/11.45-84.09/",
+          "8TV.20.21.2.0.102.102.4.ATA/10.85-103.83/",
+          "8UT.1.2.0.0.104.103.2.TJ.675/9.78-70.97/",
+          "DEB.1.2.0.0.106.104.2.TJ.TC/8.00-66.67/",
+          "S5.2.2.0.0/4.67-54.26",
+          "DDW.2.5.0.0.112.107.6.TC/0.00-0.00/"
+        ],
+        "bowl": [
+          "6AV.22.18.0.1",
+          "AT9.15.24.0.1",
+          "ATA.24.24.0.2",
+          "TC.21.22.0.3",
+          "TJ.18.18.0.2",
+          "TD.7.6.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "1GW": "Omaima Sohail",
+          "2": "Ganapathi Vignesh",
+          "675": "Gaby Lewis",
+          "6AV": "Georgina Dempsey",
+          "6AZ": "Amy Hunter",
+          "8TV": "Tuba Hassan",
+          "8TX": "Sadaf Shamas",
+          "8UA": "Alana Dalzell",
+          "8UT": "Umm-e-Hani",
+          "AT9": "Aimee Maguire",
+          "ATA": "Kia McCartney",
+          "AVE": "Eyman Fatima",
+          "AVL": "Shawaal Zulfiqar",
+          "DDW": "Momina Riasat",
+          "DEB": "Tasmia Rubab",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "SN": "Muneeba Ali",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray"
+        },
+        "partnerships": [
+          "8TX.5.4.AVL.1.3.6.7",
+          "8TX.2.3.SN.2.5.4.8",
+          "SN.12.9.AVE.6.8.19.17",
+          "AVE.2.2.R8.8.12.10.14",
+          "AVE.4.4.1GW.6.4.10.8",
+          "1GW.29.26.8TV.20.20.51.46",
+          "8TV.0.1.8UT.1.1.1.2",
+          "8UT.0.1.DEB.1.1.1.2",
+          "DEB.0.1.S5.1.1.1.2",
+          "S5.1.1.DDW.2.5.3.6"
+        ]
+      },
       "runs": 107,
       "team": "Pakistan Women",
       "wickets": 10
     },
     {
       "balls": 80,
+      "card": {
+        "bat": [
+          "6AZ.37.32.4.0/28.45-113.50",
+          "675.71.46.9.1.76.103.2.1GW.DDW/31.51-117.48/",
+          "TD.1.3.0.0/10.00-92.86",
+          "TC/13.83-103.32",
+          "R1/21.36-89.10",
+          "8UA/6.13-87.50",
+          "AT5/42.00-107.69",
+          "6AV/8.50-65.38",
+          "TJ/3.15-66.13",
+          "AT9/3.50-51.85",
+          "ATA/2.00-40.00"
+        ],
+        "bowl": [
+          "8UT.20.12.0.0",
+          "DDW.25.18.0.0",
+          "DEB.12.6.0.0",
+          "S5.24.24.0.0",
+          "8TV.8.6.0.0",
+          "1GW.14.12.0.1",
+          "R8.8.2.0.0"
+        ],
+        "extras": "0.0.1.1.0",
+        "names": {
+          "1GW": "Omaima Sohail",
+          "2": "Ganapathi Vignesh",
+          "675": "Gaby Lewis",
+          "6AV": "Georgina Dempsey",
+          "6AZ": "Amy Hunter",
+          "8TV": "Tuba Hassan",
+          "8UA": "Alana Dalzell",
+          "8UT": "Umm-e-Hani",
+          "AT5": "Abbi Harrison",
+          "AT9": "Aimee Maguire",
+          "ATA": "Kia McCartney",
+          "DDW": "Momina Riasat",
+          "DEB": "Tasmia Rubab",
+          "R1": "Laura Delany",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray"
+        },
+        "partnerships": [
+          "6AZ.32.30.675.71.46.103.76",
+          "6AZ.5.2.TD.1.3.8.5"
+        ]
+      },
       "runs": 111,
       "team": "Ireland Women",
       "wickets": 1
     },
     {
       "balls": 0,
+      "card": {
+        "bat": [
+          "675/31.51-117.48",
+          "6AZ/28.45-113.50",
+          "TD/10.00-92.86",
+          "TC/13.83-103.32",
+          "R1/21.36-89.10",
+          "8UA/6.13-87.50",
+          "AT5/42.00-107.69",
+          "6AV/8.50-65.38",
+          "TJ/3.15-66.13",
+          "AT9/3.50-51.85",
+          "ATA/2.00-40.00"
+        ],
+        "bowl": [],
+        "extras": "",
+        "names": {
+          "675": "Gaby Lewis",
+          "6AV": "Georgina Dempsey",
+          "6AZ": "Amy Hunter",
+          "8UA": "Alana Dalzell",
+          "AT5": "Abbi Harrison",
+          "AT9": "Aimee Maguire",
+          "ATA": "Kia McCartney",
+          "R1": "Laura Delany",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray"
+        },
+        "partnerships": []
+      },
       "runs": 0,
       "team": "Ireland Women",
       "wickets": 0

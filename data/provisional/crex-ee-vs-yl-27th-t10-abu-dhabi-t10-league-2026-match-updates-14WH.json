@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "214.3.5.0.0.9.11.3.D69/24.41-172.92/",
+          "8K.36.21.3.1.54.91.2.D25.9P/18.56-165.62/",
+          "B7.26.12.1.3.25.44.2.MV.N1/33.27-190.46/",
+          "6JX.6.6.1.0.39.64.1.MV/2.00-50.00/",
+          "FD.21.11.3.0/23.79-185.00",
+          "97.17.5.0.2/32.38-211.43",
+          "1SA/11.67-155.56",
+          "BOV/0.00-0.00",
+          "9M/21.00-105.00",
+          "AM/7.00-100.00",
+          "CJ4/6.00-120.00"
+        ],
+        "bowl": [
+          "9P.24.12.0.0",
+          "D69.7.6.0.1",
+          "N1.30.12.0.0",
+          "4JA.16.6.0.0",
+          "MV.12.12.0.2",
+          "21J.11.6.0.0",
+          "D25.9.6.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "214": "Kyle Mayers",
+          "21J": "Akeal Hosein",
+          "4JA": "Aryan Dutt",
+          "6JX": "Toby Albert",
+          "8K": "Alex Hales",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "9P": "Jason Holder",
+          "AM": "Hardus Viljoen",
+          "B7": "Shimron Hetmyer",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "D25": "Khuzaima Bin Tanvir",
+          "D69": "Awais Ahmed",
+          "FD": "Kusal Perera",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "214.3.5.8K.8.4.11.9",
+          "8K.7.4.B7.26.12.33.16",
+          "8K.14.8.6JX.6.6.20.14",
+          "8K.7.5.FD.20.10.27.15",
+          "FD.1.1.97.17.5.18.6"
+        ]
+      },
       "runs": 109,
       "team": "Emirates Eagles",
       "wickets": 4
     },
     {
       "balls": 52,
+      "card": {
+        "bat": [
+          "GB.47.24.3.4.44.91.2.9M.97/25.13-171.96/",
+          "1FX.27.13.1.3.23.42.2.BOV.97/28.61-180.00/",
+          "1C7.18.11.1.1/27.75-181.97",
+          "N1.13.5.3.0/18.97-184.56",
+          "70S/-",
+          "9P/16.30-189.53",
+          "MV/7.00-140.00",
+          "4JA/0.00-0.00",
+          "21J/28.25-154.79",
+          "D69/0.00-0.00",
+          "D25/21.00-123.53"
+        ],
+        "bowl": [
+          "9M.20.12.0.1",
+          "1SA.11.6.0.0",
+          "AM.38.12.0.0",
+          "BOV.8.6.0.1",
+          "97.17.6.0.0",
+          "CJ4.16.10.0.0"
+        ],
+        "extras": "0.0.4.1.0",
+        "names": {
+          "1C7": "Tom Moores",
+          "1FX": "Andries Gous",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "21J": "Akeal Hosein",
+          "4JA": "Aryan Dutt",
+          "70S": "Sanjay Krishnamurthi",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "9P": "Jason Holder",
+          "AM": "Hardus Viljoen",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "D25": "Khuzaima Bin Tanvir",
+          "D69": "Awais Ahmed",
+          "GB": "James Vince",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "GB.15.10.1FX.27.13.42.23",
+          "GB.32.14.1C7.13.8.49.22",
+          "1C7.5.3.N1.13.5.19.8"
+        ]
+      },
       "runs": 110,
       "team": "Yas Lions",
       "wickets": 2

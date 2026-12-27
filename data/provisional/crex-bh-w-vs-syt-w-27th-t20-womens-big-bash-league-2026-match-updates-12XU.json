@@ -6,12 +6,117 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "37F.121.67.9.9/24.67-131.57",
+          "37H.62.34.8.3.67.118.2.36L.3EH/21.74-125.86/",
+          "37X.0.1.0.0.68.118.2.36L.3EQ/25.79-107.29/",
+          "6B2.0.2.0.0.70.118.8.36L.3EH/21.70-131.52/",
+          "65J.29.18.3.1/21.44-101.05",
+          "9Q4/9.40-109.30",
+          "375/16.18-141.27",
+          "B3U/12.50-103.09",
+          "FG9/10.00-96.77",
+          "142/5.12-107.89",
+          "QCP/0.00-0.00"
+        ],
+        "bowl": [
+          "6FG.49.24.0.0",
+          "36L.33.24.0.3",
+          "38E.33.18.0.0",
+          "374.22.12.0.0",
+          "1GY.47.24.0.0",
+          "4WO.37.18.0.0"
+        ],
+        "extras": "4.0.7.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "142": "Sarah Glenn",
+          "1GY": "Nadine de Klerk",
+          "36L": "Samantha Bates",
+          "374": "Jemma Barsby",
+          "375": "Annie O'Neil",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "37X": "Georgia Redmayne",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "3EQ": "Phoebe Litchfield",
+          "4WO": "Georgia Voll",
+          "65J": "Yastika Bhatia",
+          "6B2": "Orla Prendergast",
+          "6FG": "Lauren Bell",
+          "9Q4": "Lucy Hamilton",
+          "B3U": "Sianna Ginger",
+          "FG9": "Lucinda Bourke",
+          "QCP": "Catherine White"
+        },
+        "partnerships": [
+          "37F.47.34.37H.62.34.118.68",
+          "37F.0.0.37X.0.1.0.1",
+          "37F.0.0.6B2.0.2.0.2",
+          "37F.74.33.65J.29.18.107.51"
+        ]
+      },
       "runs": 225,
       "team": "Brisbane Heat Women",
       "wickets": 3
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "3EQ.28.17.4.1.28.51.1.B3U/25.47-121.15/",
+          "4WO.8.4.0.1.16.32.2.QCP.B3U/20.80-117.23/",
+          "4WP.60.43.4.3/20.72-99.60",
+          "PI.44.29.6.1.80.134.2.37H.B3U/31.10-117.24/",
+          "1GY.2.4.0.0.88.145.1.B3U/17.25-124.32/",
+          "36Z.63.20.7.5/16.76-163.82",
+          "3EH/20.94-99.12",
+          "374/9.47-93.78",
+          "38E/10.03-110.40",
+          "36L/4.50-54.22",
+          "6FG/18.00-105.88"
+        ],
+        "bowl": [
+          "9Q4.37.24.0.0",
+          "6B2.41.20.0.0",
+          "QCP.10.6.0.1",
+          "B3U.45.24.0.2",
+          "142.36.18.0.0",
+          "37H.42.18.0.1",
+          "37F.12.6.0.0"
+        ],
+        "extras": "1.2.17.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "142": "Sarah Glenn",
+          "1GY": "Nadine de Klerk",
+          "36L": "Samantha Bates",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "3EQ": "Phoebe Litchfield",
+          "4WO": "Georgia Voll",
+          "4WP": "Anika Learoyd",
+          "6B2": "Orla Prendergast",
+          "6FG": "Lauren Bell",
+          "9Q4": "Lucy Hamilton",
+          "B3U": "Sianna Ginger",
+          "PI": "Heather Knight",
+          "QCP": "Catherine White"
+        },
+        "partnerships": [
+          "3EQ.17.12.4WO.8.4.32.16",
+          "3EQ.11.5.4WP.6.7.19.12",
+          "4WP.37.23.PI.44.29.83.52",
+          "4WP.9.4.1GY.2.4.11.8",
+          "4WP.8.9.36Z.63.20.81.29"
+        ]
+      },
       "runs": 226,
       "team": "Sydney Thunder Women",
       "wickets": 4

@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 213,
+      "card": {
+        "bat": [
+          "178.8.8.1.0.13.12.5.7NM/-/",
+          "8W1.10.11.1.1.26.19.2.7NM.MDR/-/",
+          "M51.12.38.0.0.90.60.2.7XV.179/-/",
+          "2YI.80.89.8.2.208.132.1.MDR/-/",
+          "YG.15.29.0.0.140.94.5.179/-/",
+          "7SB.0.8.0.0.150.99.3.5G5/-/",
+          "4FO.3.15.0.0.179.120.2.179.7NM/-/",
+          "12A.0.2.0.0.183.121.2.MDR.6UY/-/",
+          "93C.0.3.0.0.186.121.1.MDR/-/",
+          "7SI.0.5.0.0/-",
+          "4FC.7.5.0.1.213.139.2.7XV.6UP/-/"
+        ],
+        "bowl": [
+          "7NM.28.36.0.2",
+          "4XW.17.30.2.0",
+          "7XV.28.45.0.2",
+          "D1V.15.24.0.0",
+          "5G5.29.36.0.1",
+          "179.10.24.1.2",
+          "MDR.11.18.0.3"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "12A": "Qais Ahmad",
+          "178": "Imran Mir",
+          "179": "Nipun Dhananjaya",
+          "2YI": "Darwish Rasooli",
+          "4FC": "Bilal Sami",
+          "4FO": "Farmanullah Safi",
+          "4XW": "Lahiru Samarakoon",
+          "5G5": "Vijayakanth Viyaskanth",
+          "6UP": "Lasith Croospulle",
+          "6UY": "Pavan Rathnayake",
+          "7NM": "Janith Liyanage",
+          "7SB": "Ijaz Ahmad Ahmadzai",
+          "7SI": "Naveed Zadran",
+          "7XV": "Wanuja Sahan",
+          "8W1": "Hassan Eisakhil",
+          "93C": "Allah Mohammad Ghazanfar",
+          "D1V": "Garuka Sanketh",
+          "M51": "Faisal Shinozada",
+          "MDR": "Chamika Heenatigala",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "178.8.8.8W1.4.5.12.13",
+          "8W1.6.6.M51.0.7.7.13",
+          "M51.12.31.2YI.27.33.41.64",
+          "2YI.18.21.YG.15.29.34.50",
+          "2YI.5.2.7SB.0.8.5.10",
+          "2YI.18.14.4FO.3.15.21.29",
+          "2YI.1.2.12A.0.2.1.4",
+          "2YI.0.0.93C.0.3.0.3",
+          "2YI.11.17.7SI.0.5.11.22",
+          "7SI.0.0.4FC.7.5.7.5"
+        ]
+      },
       "runs": 139,
       "team": "Afghanistan A",
       "wickets": 10
     },
     {
       "balls": 130,
+      "card": {
+        "bat": [
+          "6UP.40.48.3.1.107.119.2.7SI.YG/-/",
+          "D1N.28.15.2.3.27.36.2.4FC.12A/-/",
+          "4XU.30.24.3.1.74.91.2.4FO.178/-/",
+          "6UY.29.28.3.1/-",
+          "179.0.1.0.0.108.119.1.7SI/-/",
+          "7NM.12.14.2.0/-",
+          "MDR/-",
+          "4XW/-",
+          "7XV/-",
+          "D1V/-",
+          "5G5/-"
+        ],
+        "bowl": [
+          "4FC.41.30.0.1",
+          "93C.37.36.0.0",
+          "7SI.45.40.0.2",
+          "4FO.18.24.0.1"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "12A": "Qais Ahmad",
+          "178": "Imran Mir",
+          "179": "Nipun Dhananjaya",
+          "4FC": "Bilal Sami",
+          "4FO": "Farmanullah Safi",
+          "4XU": "Nishan Madushka",
+          "4XW": "Lahiru Samarakoon",
+          "5G5": "Vijayakanth Viyaskanth",
+          "6UP": "Lasith Croospulle",
+          "6UY": "Pavan Rathnayake",
+          "7NM": "Janith Liyanage",
+          "7SI": "Naveed Zadran",
+          "7XV": "Wanuja Sahan",
+          "93C": "Allah Mohammad Ghazanfar",
+          "D1N": "Sineth Jayawardena",
+          "D1V": "Garuka Sanketh",
+          "MDR": "Chamika Heenatigala",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "6UP.5.12.D1N.28.15.36.27",
+          "6UP.23.23.4XU.30.24.55.47",
+          "6UP.12.13.6UY.16.20.28.33",
+          "6UY.0.0.179.0.1.0.1",
+          "6UY.13.8.7NM.12.14.25.22"
+        ]
+      },
       "runs": 144,
       "team": "Sri Lanka A",
       "wickets": 4

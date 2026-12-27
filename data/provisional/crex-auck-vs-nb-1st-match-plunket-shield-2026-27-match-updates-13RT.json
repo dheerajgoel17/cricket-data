@@ -6,6 +6,50 @@
   "innings": [
     {
       "balls": 311,
+      "card": {
+        "bat": [
+          "4Y6.0.7.0.0.17.1.3.149.149/-/",
+          "4WV.0.4.0.0.4.0.2.149.4WX/-/",
+          "D7H.11.35.1.0.70.26.2.DI9.CTF/-/",
+          "CZY.68.114.10.1.295.133.1.4VM/-/",
+          "MM.2.18.0.0.94.34.1.DI9/-/",
+          "5EU.0.3.0.0.103.34.5.DI9/-/",
+          "4WF.20.50.1.0.194.82.2.5FK.14F/-/",
+          "G1S.24.69.5.0.302.133.2.149.14F/-/",
+          "DH2.0.8.0.0.306.134.2.149.4WX/-/",
+          "QKZ.0.2.0.0.311.137.5.4VM/-/"
+        ],
+        "bowl": [
+          "149.28.84.3.4",
+          "5FK.33.78.2.1",
+          "DI9.46.72.1.3",
+          "4VM.26.65.0.2",
+          "8VM.1.12.0.0"
+        ],
+        "extras": "0.3.2.3.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8VM": "Tim Pringle",
+          "CTF": "Sandeep Patel",
+          "CZY": "Bevon-John Jacobs",
+          "D7H": "Luke Watson",
+          "DH2": "Angus Olliver",
+          "DI9": "Joshua Brown",
+          "G1S": "Siddhesh Dixit",
+          "MM": "Max O'Dowd",
+          "QKZ": "Harry Cullen Hieatt"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         17,
@@ -24,6 +68,54 @@
     },
     {
       "balls": 483,
+      "card": {
+        "bat": [
+          "CTF.2.17.0.0.37.3.5.DH2/-/",
+          "4VI.2.29.0.0.57.14.5.QKZ/-/",
+          "4VH.15.37.3.0.109.32.2.DH2.4WV/-/",
+          "3QQ.10.26.0.0.101.31.2.DH2.G1S/-/",
+          "4WX.0.1.0.0.102.31.5.DH2/-/",
+          "4VM.128.169.20.0.412.236.2.FUS.5EU/-/",
+          "149.46.79.5.0.283.168.2.FUS.D7H/-/",
+          "14F.17.57.2.0.405.236.8.G1S.4WF/-/",
+          "5FK.34.39.4.0.483.292.2.DH2.D7H/-/",
+          "DI9.19.28.3.0.456.266.2.G1S.CZY/-/",
+          "5RM/-"
+        ],
+        "bowl": [
+          "DH2.80.147.5.5",
+          "QKZ.71.90.1.1",
+          "4WV.8.24.0.0",
+          "FUS.66.108.0.2",
+          "5EU.44.60.0.0",
+          "G1S.19.54.0.2"
+        ],
+        "extras": "0.4.6.7.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "3QQ": "Nick Kelly",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "5RM": "Joshua Ozukum",
+          "CTF": "Sandeep Patel",
+          "CZY": "Bevon-John Jacobs",
+          "D7H": "Luke Watson",
+          "DH2": "Angus Olliver",
+          "DI9": "Joshua Brown",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "QKZ": "Harry Cullen Hieatt"
+        },
+        "partnerships": []
+      },
       "fow": [
         37,
         57,
@@ -42,6 +134,49 @@
     },
     {
       "balls": 616,
+      "card": {
+        "bat": [
+          "4Y6.78.79.14.0.144.111.5.149/-/",
+          "4WV.0.4.0.0.4.0.2.149.4VM/-/",
+          "D7H.54.199.4.0.384.206.2.4VM.DI9/-/",
+          "CZY.60.111.8.1.393.209.2.4VM.4WX/-/",
+          "MM.12.27.1.0.449.239.2.DI9.149/-/",
+          "5EU.26.73.1.1.531.266.2.4VM.5FK/-/",
+          "4WF.13.43.2.0.526.266.2.149.4WX/-/",
+          "G1S.6.39.0.0.610.288.1.5FK/-/",
+          "DH2.0.7.0.0.544.268.2.4VM.5FK/-/",
+          "FUS.20.39.3.0.616.292.2.8VM.4VI/-/"
+        ],
+        "bowl": [
+          "149.57.132.0.3",
+          "5FK.78.114.0.1",
+          "DI9.32.108.0.1",
+          "4VM.50.114.0.4",
+          "8VM.62.148.0.1"
+        ],
+        "extras": "4.9.3.7.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "2": "Ganapathi Vignesh",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8VM": "Tim Pringle",
+          "CZY": "Bevon-John Jacobs",
+          "D7H": "Luke Watson",
+          "DH2": "Angus Olliver",
+          "DI9": "Joshua Brown",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "MM": "Max O'Dowd"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         144,
@@ -72,6 +207,50 @@
     },
     {
       "balls": 128,
+      "card": {
+        "bat": [
+          "CTF.31.39.5.0.71.78.2.DH2.4WV/-/",
+          "4VI.53.52.6.1/-",
+          "4VH.13.8.3.0.80.92.6.DH2/-/",
+          "3QQ.34.29.2.3.119.136.2.5EU.QKZ/-/",
+          "4WX.0.4.0.0/-",
+          "4VM/-",
+          "149/-",
+          "14F/-",
+          "5FK/-",
+          "DI9/-",
+          "8VM/-"
+        ],
+        "bowl": [
+          "DH2.32.42.0.2",
+          "QKZ.25.18.0.0",
+          "FUS.38.24.0.0",
+          "G1S.8.24.0.0",
+          "5EU.33.20.0.1"
+        ],
+        "extras": "0.2.1.4.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "2": "Ganapathi Vignesh",
+          "3QQ": "Nick Kelly",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8VM": "Tim Pringle",
+          "CTF": "Sandeep Patel",
+          "DH2": "Angus Olliver",
+          "DI9": "Joshua Brown",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "QKZ": "Harry Cullen Hieatt"
+        },
+        "partnerships": []
+      },
       "fow": [
         71,
         80,
