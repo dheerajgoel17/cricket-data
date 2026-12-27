@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 274,
+      "card": {
+        "bat": [
+          "NQV.11.16.2.0.31.11.2.73K.2OT/-/",
+          "1F2.65.106.13.0.247.141.2.1EP.2OT/-/",
+          "735.16.32.2.0.92.45.5.2OR/-/",
+          "14L.19.24.2.0.141.84.2.73K.2OR/-/",
+          "OA.4.16.1.0.164.96.2.73K.1BP/-/",
+          "CFU.11.19.2.0.188.108.5.2OR/-/",
+          "DCO.1.11.0.0.203.116.5.2OR/-/",
+          "HC.1.8.0.0.223.126.5.DD/-/",
+          "COV.23.31.1.2/-",
+          "1G0.1.6.0.0.261.143.5.1EP/-/",
+          "KKC.0.5.0.0.274.157.1.1EP/-/"
+        ],
+        "bowl": [
+          "DD.28.48.2.1",
+          "73K.31.54.1.3",
+          "1EP.29.52.2.3",
+          "2OR.39.54.1.3",
+          "KU.19.54.0.0",
+          "1BP.7.12.1.0"
+        ],
+        "extras": "0.4.1.0.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "14L": "Bryce Parsons",
+          "1BP": "Simon Harmer",
+          "1EP": "Dayyaan Galiem",
+          "1F2": "Grant Roelofsen",
+          "1G0": "Ottneil Baartman",
+          "2OR": "Marco Jansen",
+          "2OT": "Donovan Ferreira",
+          "735": "Joshua Richards",
+          "73K": "Beyers Swanepoel",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "DD": "Lungi Ngidi",
+          "HC": "Keshav Maharaj",
+          "KKC": "Buyanda Majola",
+          "KU": "Junior Dala",
+          "NQV": "Semal Pillay",
+          "OA": "Khaya Zondo"
+        },
+        "partnerships": []
+      },
       "fow": [
         31,
         92,
@@ -23,6 +69,53 @@
     },
     {
       "balls": 572,
+      "card": {
+        "bat": [
+          "5ZC.43.60.6.0.118.96.2.COV.DCO/-/",
+          "1FP.4.10.1.0.11.6.1.KKC/-/",
+          "HVQ.40.72.5.0.552.406.5.COV/-/",
+          "DN7.15.15.3.0.131.106.2.COV.DCO/-/",
+          "2OR.37.45.7.0.202.167.1.COV/-/",
+          "1EP.8.13.0.1.162.125.5.HC/-/",
+          "2OT.163.180.15.6.512.383.2.COV.NQV/-/",
+          "1BP.56.140.5.1.481.334.2.KKC.DCO/-/",
+          "73K.32.37.4.1.572.421.1.COV/-/",
+          "KU.0.1.0.0.559.410.2.COV.DCO/-/",
+          "DD.0.5.0.0/-"
+        ],
+        "bowl": [
+          "1G0.14.30.1.0",
+          "KKC.114.108.3.2",
+          "HC.111.192.3.1",
+          "COV.110.128.2.7",
+          "14L.35.84.2.0",
+          "CFU.22.30.2.0"
+        ],
+        "extras": "1.9.3.5.5",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "14L": "Bryce Parsons",
+          "1BP": "Simon Harmer",
+          "1EP": "Dayyaan Galiem",
+          "1FP": "Keegan Petersen",
+          "1G0": "Ottneil Baartman",
+          "2OR": "Marco Jansen",
+          "2OT": "Donovan Ferreira",
+          "5ZC": "Tshepang Dithole",
+          "73K": "Beyers Swanepoel",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "DD": "Lungi Ngidi",
+          "DN7": "Keagan Lion-Cachet",
+          "HC": "Keshav Maharaj",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KKC": "Buyanda Majola",
+          "KU": "Junior Dala",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": []
+      },
       "fow": [
         11,
         118,
@@ -53,6 +146,52 @@
     },
     {
       "balls": 324,
+      "card": {
+        "bat": [
+          "NQV.35.52.6.0.95.55.2.2OR.DN7/-/",
+          "1F2.1.9.0.0.16.1.2.DD.DN7/-/",
+          "735.5.9.1.0.31.10.2.73K.1EP/-/",
+          "14L.5.18.0.0.69.28.5.2OR/-/",
+          "OA.54.95.5.0.303.173.2.2OR.DN7/-/",
+          "CFU.37.89.5.1.251.143.4.73K/-/",
+          "DCO.12.20.2.0.286.165.2.73K.2OR/-/",
+          "HC.0.4.0.0.291.166.3.2OR/-/",
+          "COV.24.19.4.1/-",
+          "KKC.12.9.3.0.324.204.2.73K.DN7/-/",
+          "1G0.0.0.0.0.324.204.13/-/"
+        ],
+        "bowl": [
+          "DD.27.51.1.1",
+          "73K.47.69.0.3",
+          "2OR.61.102.3.4",
+          "1BP.24.30.0.0",
+          "KU.22.36.1.0",
+          "1EP.14.36.0.0"
+        ],
+        "extras": "4.5.10.0.0",
+        "names": {
+          "13": "Shikhar Dhawan",
+          "14L": "Bryce Parsons",
+          "1BP": "Simon Harmer",
+          "1EP": "Dayyaan Galiem",
+          "1F2": "Grant Roelofsen",
+          "1G0": "Ottneil Baartman",
+          "2OR": "Marco Jansen",
+          "735": "Joshua Richards",
+          "73K": "Beyers Swanepoel",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCO": "Ntando Zuma",
+          "DD": "Lungi Ngidi",
+          "DN7": "Keagan Lion-Cachet",
+          "HC": "Keshav Maharaj",
+          "KKC": "Buyanda Majola",
+          "KU": "Junior Dala",
+          "NQV": "Semal Pillay",
+          "OA": "Khaya Zondo"
+        },
+        "partnerships": []
+      },
       "fow": [
         16,
         31,

@@ -5,18 +5,147 @@
   "innings": [
     {
       "balls": 691,
+      "card": {
+        "bat": [
+          "5HW.111.169.13.1.301.190.5.I7/-/",
+          "5ZC.4.13.1.0.24.10.2.7KR.1KM/-/",
+          "HJ.68.104.10.1.254.161.2.5EN.7KR/-/",
+          "1FE.4.5.1.0.261.166.2.176.14D/-/",
+          "YO.128.171.16.1.581.411.1.5EN/-/",
+          "882.97.128.7.1.607.436.1.176/-/",
+          "2OM.4.9.1.0.594.417.1.I7/-/",
+          "733.66.41.8.3.691.512.2.176.7KR/-/",
+          "82L.19.31.3.0.652.472.2.I7.7KR/-/",
+          "1FU.7.17.0.0.686.512.5.I7/-/",
+          "1ER.0.4.0.0/-"
+        ],
+        "bowl": [
+          "N4.71.72.1.0",
+          "7KR.75.96.1.1",
+          "5EN.79.108.0.2",
+          "176.142.223.2.3",
+          "I7.132.180.1.4",
+          "M1.11.12.0.0"
+        ],
+        "extras": "0.2.1.1.0",
+        "names": {
+          "14D": "Towhid Hridoy",
+          "176": "Hasan Murad",
+          "1ER": "Tshepo Moreki",
+          "1FE": "Marques Ackerman",
+          "1FU": "Tshepo Ntuli",
+          "1KM": "Jaker Ali",
+          "2OM": "Delano Potgieter",
+          "5EN": "Rejaur Rahman Raja",
+          "5HW": "Lesego Senokwane",
+          "5ZC": "Tshepang Dithole",
+          "733": "Kyle Simmonds",
+          "7KR": "Musfik Hasan",
+          "82L": "Matthew Boast",
+          "882": "Gavin Kaplan",
+          "HJ": "Zubayr Hamza",
+          "I7": "Nayeem Hasan",
+          "M1": "Afif Hossain",
+          "N4": "Mohammad Saifuddin",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 512,
       "team": "South Africa A",
       "wickets": 10
     },
     {
       "balls": 1148,
+      "card": {
+        "bat": [
+          "158.9.14.2.0.29.26.1.1ER/-/",
+          "13I.34.81.4.0.145.86.5.733/-/",
+          "165.5.18.1.0.65.37.2.733.882/-/",
+          "14D.350.481.27.0/-",
+          "M1.29.54.5.0.221.135.2.82L.YO/-/",
+          "1KM.94.168.11.3.513.286.1.1ER/-/",
+          "N4.87.171.10.1.839.471.2.733.HJ/-/",
+          "I7.16.27.2.0.877.498.8.1FU.YO/-/",
+          "176.11.30.1.1.924.519.1.733/-/",
+          "5EN.31.110.4.2/-",
+          "7KR/-"
+        ],
+        "bowl": [
+          "1ER.63.150.6.2",
+          "82L.92.150.2.1",
+          "733.239.354.3.4",
+          "2OM.46.120.8.0",
+          "1FU.214.326.7.1",
+          "1FE.21.48.1.0"
+        ],
+        "extras": "0.1.3.6.0",
+        "names": {
+          "13I": "Mohammad Naim",
+          "14D": "Towhid Hridoy",
+          "158": "Mahmudul Hasan Joy",
+          "165": "Parvez Hossain Emon",
+          "176": "Hasan Murad",
+          "1ER": "Tshepo Moreki",
+          "1FE": "Marques Ackerman",
+          "1FU": "Tshepo Ntuli",
+          "1KM": "Jaker Ali",
+          "2OM": "Delano Potgieter",
+          "5EN": "Rejaur Rahman Raja",
+          "733": "Kyle Simmonds",
+          "7KR": "Musfik Hasan",
+          "82L": "Matthew Boast",
+          "882": "Gavin Kaplan",
+          "HJ": "Zubayr Hamza",
+          "I7": "Nayeem Hasan",
+          "M1": "Afif Hossain",
+          "N4": "Mohammad Saifuddin",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 676,
       "team": "Bangladesh A",
       "wickets": 8
     },
     {
       "balls": 72,
+      "card": {
+        "bat": [
+          "5HW.5.40.1.0/-",
+          "5ZC.9.32.1.0/-",
+          "HJ/-",
+          "1FE/-",
+          "YO/-",
+          "882/-",
+          "2OM/-",
+          "1FU/-",
+          "1ER/-",
+          "733/-",
+          "82L/-"
+        ],
+        "bowl": [
+          "7KR.8.36.3.0",
+          "176.6.36.3.0"
+        ],
+        "extras": "4.0.0.0.0",
+        "names": {
+          "176": "Hasan Murad",
+          "1ER": "Tshepo Moreki",
+          "1FE": "Marques Ackerman",
+          "1FU": "Tshepo Ntuli",
+          "2OM": "Delano Potgieter",
+          "5HW": "Lesego Senokwane",
+          "5ZC": "Tshepang Dithole",
+          "733": "Kyle Simmonds",
+          "7KR": "Musfik Hasan",
+          "82L": "Matthew Boast",
+          "882": "Gavin Kaplan",
+          "HJ": "Zubayr Hamza",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 18,
       "team": "South Africa A",
       "wickets": 0

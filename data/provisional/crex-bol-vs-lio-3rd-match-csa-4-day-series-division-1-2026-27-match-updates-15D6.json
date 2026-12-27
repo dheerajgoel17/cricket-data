@@ -5,24 +5,211 @@
   "innings": [
     {
       "balls": 578,
+      "card": {
+        "bat": [
+          "1F4.9.34.1.0.61.22.5.2ON/-/",
+          "JF.28.67.5.0.137.71.2.DM1.73P/-/",
+          "1FG.49.60.10.0.178.108.2.2ON.73P/-/",
+          "F9.91.146.14.0.457.270.2.5XX.2ON/-/",
+          "9PT.15.76.2.0.304.156.2.2ON.73P/-/",
+          "5XY.52.81.5.0.441.258.1.5XX/-/",
+          "1FY.19.35.1.1.510.288.2.1EY.DM1/-/",
+          "M5L.4.34.1.0.534.293.2.1EY.DM1/-/",
+          "8MV.8.28.1.0.578.314.5.DM1/-/",
+          "KK6.0.2.0.0.542.297.2.1EY.DM1/-/",
+          "M38.14.25.1.1/-"
+        ],
+        "bowl": [
+          "1EY.51.132.5.3",
+          "2ON.40.114.7.3",
+          "1G9.43.66.2.0",
+          "2OV.45.72.1.0",
+          "DM1.30.50.0.2",
+          "5XX.69.108.1.2",
+          "5M6.27.36.0.0"
+        ],
+        "extras": "0.9.6.10.0",
+        "names": {
+          "1EY": "Glenton Stuurman",
+          "1F4": "Dominic Hendricks",
+          "1FG": "Ryan Rickelton",
+          "1FY": "Wandile Makwetu",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "5XY": "Mitchell Van Buuren",
+          "73P": "Jhedli van Briesies",
+          "8MV": "Siya Plaatjie",
+          "9PT": "Richard Seletswane",
+          "DM1": "Lehan Botha",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "KK6": "Jacob Basson",
+          "M38": "Rafeeq Patel",
+          "M5L": "Wilco de Bruin"
+        },
+        "partnerships": []
+      },
       "runs": 314,
       "team": "Lions",
       "wickets": 10
     },
     {
       "balls": 502,
+      "card": {
+        "bat": [
+          "8MQ.23.69.2.0.143.79.2.KK6.1FG/-/",
+          "73I.15.16.3.0.38.21.1.KK6/-/",
+          "882.0.2.0.0.40.21.2.KK6.JF/-/",
+          "5M6.41.58.7.0.151.86.1.KK6/-/",
+          "DM1.170.189.20.5.502.348.2.KK6.M5L/-/",
+          "73P.0.6.0.0.163.90.2.KK6.JF/-/",
+          "2OV.0.3.0.0.166.90.2.KK6.JF/-/",
+          "1EY.52.83.6.0.320.212.1.JF/-/",
+          "5XX.20.44.4.0.485.334.2.8MV.JF/-/",
+          "2ON.12.25.2.0.440.304.2.M38.JF/-/",
+          "1G9.6.7.1.0/-"
+        ],
+        "bowl": [
+          "KK6.62.112.5.7",
+          "M5L.73.126.3.0",
+          "8MV.102.132.2.1",
+          "M38.74.72.0.1",
+          "JF.24.54.0.1",
+          "1F4.5.6.0.0"
+        ],
+        "extras": "0.8.1.0.0",
+        "names": {
+          "1EY": "Glenton Stuurman",
+          "1F4": "Dominic Hendricks",
+          "1FG": "Ryan Rickelton",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "882": "Gavin Kaplan",
+          "8MQ": "Ruan Terblanche",
+          "8MV": "Siya Plaatjie",
+          "DM1": "Lehan Botha",
+          "JF": "Reeza Hendricks",
+          "KK6": "Jacob Basson",
+          "M38": "Rafeeq Patel",
+          "M5L": "Wilco de Bruin"
+        },
+        "partnerships": []
+      },
       "runs": 348,
       "team": "Boland",
       "wickets": 10
     },
     {
       "balls": 617,
+      "card": {
+        "bat": [
+          "1F4.21.55.3.0.102.56.5.2ON/-/",
+          "JF.0.2.0.0.4.1.2.1EY.882/-/",
+          "1FG.127.200.14.0.396.218.2.5M6.882/-/",
+          "F9.9.18.2.0.145.84.2.DM1.768/-/",
+          "9PT.19.24.4.0.396.218.1.5M6/-/",
+          "5XY.1.9.0.0.202.118.2.5M6.882/-/",
+          "1FY.60.198.3.0/-",
+          "M5L.54.115.7.0.604.310.1.1G9/-/",
+          "8MV.1.9.0.0.617.312.5.1G9/-/",
+          "M38/-",
+          "KK6/-"
+        ],
+        "bowl": [
+          "1EY.51.114.4.1",
+          "2ON.52.96.5.1",
+          "1G9.57.85.0.2",
+          "2OV.16.34.0.0",
+          "DM1.46.90.1.1",
+          "5M6.87.198.2.3"
+        ],
+        "extras": "0.3.4.13.0",
+        "names": {
+          "1EY": "Glenton Stuurman",
+          "1F4": "Dominic Hendricks",
+          "1FG": "Ryan Rickelton",
+          "1FY": "Wandile Makwetu",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "5M6": "Neil Brand",
+          "5XY": "Mitchell Van Buuren",
+          "768": "Ethan Cunningham",
+          "882": "Gavin Kaplan",
+          "8MV": "Siya Plaatjie",
+          "9PT": "Richard Seletswane",
+          "DM1": "Lehan Botha",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "KK6": "Jacob Basson",
+          "M38": "Rafeeq Patel",
+          "M5L": "Wilco de Bruin"
+        },
+        "partnerships": []
+      },
       "runs": 312,
       "team": "Lions",
       "wickets": 8
     },
     {
       "balls": 228,
+      "card": {
+        "bat": [
+          "8MQ.66.129.6.3/-",
+          "73I.21.21.5.0.40.30.2.KK6.JF/-/",
+          "882.0.6.0.0.52.36.5.KK6/-/",
+          "5M6.0.2.0.0.54.36.5.KK6/-/",
+          "DM1.28.24.5.1.106.80.2.KK6.1FG/-/",
+          "73P.16.46.1.0/-",
+          "2OV/-",
+          "1EY/-",
+          "5XX/-",
+          "1G9/-",
+          "2ON/-"
+        ],
+        "bowl": [
+          "KK6.37.66.5.4",
+          "M5L.21.24.0.0",
+          "8MV.15.24.1.0",
+          "JF.44.72.0.0",
+          "M38.13.24.0.0",
+          "1F4.3.18.1.0"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "1EY": "Glenton Stuurman",
+          "1F4": "Dominic Hendricks",
+          "1FG": "Ryan Rickelton",
+          "1G9": "Akhona Mnyaka",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "882": "Gavin Kaplan",
+          "8MQ": "Ruan Terblanche",
+          "8MV": "Siya Plaatjie",
+          "DM1": "Lehan Botha",
+          "JF": "Reeza Hendricks",
+          "KK6": "Jacob Basson",
+          "M38": "Rafeeq Patel",
+          "M5L": "Wilco de Bruin"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Boland",
       "wickets": 4

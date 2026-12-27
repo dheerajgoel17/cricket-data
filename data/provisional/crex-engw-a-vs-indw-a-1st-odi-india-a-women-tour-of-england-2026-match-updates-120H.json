@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6HQ.25.47.3.0.83.43.2.GJT.FNP/-/",
+          "8SU.2.14.0.0.34.20.2.BEI.BWY/-/",
+          "6EB.88.118.6.0.297.216.2.DIK.Y5/-/",
+          "8SI.14.29.1.0.139.77.2.BEK.Y5/-/",
+          "8O4.0.1.0.0.140.77.1.BEK/-/",
+          "A7B.54.84.5.0.277.186.2.AUB.BWY/-/",
+          "BWT.13.9.1.0/-",
+          "8SE.5.2.1.0/-",
+          "6D6/-",
+          "6DE/-",
+          "DP0/-"
+        ],
+        "bowl": [
+          "DIK.59.60.0.1",
+          "BEI.29.36.1.1",
+          "AUB.35.54.2.1",
+          "GJT.27.48.0.1",
+          "BEK.39.60.1.2",
+          "GBD.32.42.0.0"
+        ],
+        "extras": "0.1.16.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6D6": "Grace Potts",
+          "6DE": "Grace Ballinger",
+          "6EB": "Grace Scrivens",
+          "6HQ": "Ella McCaughan",
+          "8O4": "Kira Meghan Chathli",
+          "8SE": "Chloe Skelton",
+          "8SI": "Davina Perrin",
+          "8SU": "Jodi Grewcock",
+          "A7B": "Charis Pavely",
+          "AUB": "Shabnam Shakil",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "BWT": "Abi Norgrove",
+          "BWY": "Uma Chetry",
+          "DIK": "Sayali Satghare",
+          "DP0": "Charley Phillips",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "6HQ.12.20.8SU.2.14.20.34",
+          "6HQ.13.27.6EB.8.23.23.50",
+          "6EB.20.27.8SI.14.29.34.56",
+          "6EB.0.0.8O4.0.1.0.1",
+          "6EB.44.55.A7B.54.85.109.140",
+          "6EB.16.12.BWT.12.8.30.20",
+          "BWT.1.1.8SE.5.2.6.3"
+        ]
+      },
       "runs": 222,
       "team": "England A Women",
       "wickets": 6
     },
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "EQX.46.71.8.0.119.93.2.A7B.8O4/0.00-0.00/",
+          "XE.23.26.5.0.48.46.2.DP0.BWT/-/",
+          "Y5.53.76.6.0.215.163.2.6DE.8SL/5.00-62.50/",
+          "FNP.57.71.7.0/28.00-65.12",
+          "GBD.28.33.5.0/-",
+          "BWY/45.00-90.00",
+          "BEK/39.00-73.58",
+          "DIK/0.00-0.00",
+          "BEI/-",
+          "GJT/-",
+          "AUB/-"
+        ],
+        "bowl": [
+          "6DE.56.54.2.1",
+          "DP0.39.48.0.1",
+          "8SE.47.36.1.0",
+          "6D6.29.54.1.0",
+          "6EB.19.36.0.0",
+          "A7B.33.48.0.1"
+        ],
+        "extras": "0.3.15.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6D6": "Grace Potts",
+          "6DE": "Grace Ballinger",
+          "6EB": "Grace Scrivens",
+          "8O4": "Kira Meghan Chathli",
+          "8SE": "Chloe Skelton",
+          "8SL": "Sophia Smale",
+          "A7B": "Charis Pavely",
+          "AUB": "Shabnam Shakil",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "BWT": "Abi Norgrove",
+          "BWY": "Uma Chetry",
+          "DIK": "Sayali Satghare",
+          "DP0": "Charley Phillips",
+          "EQX": "Pratika Rawal",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "XE": "Priya Punia",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "EQX.17.22.XE.23.26.46.48",
+          "EQX.29.49.Y5.16.22.47.71",
+          "Y5.38.54.FNP.32.42.70.96",
+          "FNP.25.29.GBD.28.33.63.62"
+        ]
+      },
       "runs": 226,
       "team": "India A Women",
       "wickets": 3

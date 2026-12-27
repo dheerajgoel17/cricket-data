@@ -5,24 +5,248 @@
   "innings": [
     {
       "balls": 935,
+      "card": {
+        "bat": [
+          "HV0.29.84.3.0.158.65.2.PFS.KC5/34.00-50.75/",
+          "HWJ.0.4.0.0.9.6.2.M5F.LLR/62.00-44.29/",
+          "PD6.72.203.8.0.405.177.5.MOP/32.00-40.25/",
+          "HV1.201.296.23.2.803.400.5.MOP/59.00-59.90/",
+          "KKD.19.33.2.0.469.228.4.PFS/29.50-70.24/",
+          "HV4.81.223.11.0.912.452.1.MOP/-/",
+          "KKA.17.46.3.0.880.446.2.LLR.MOP/20.50-34.17/",
+          "PE9.1.15.0.0.902.450.1.LLR/-/",
+          "PE7.2.12.0.0.916.452.1.LLR/-/",
+          "KK6.6.11.1.0.935.460.1.MOP/15.00-55.56/",
+          "KKC.2.8.0.0/9.00-64.29"
+        ],
+        "bowl": [
+          "PFS.60.168.12.1",
+          "M5F.44.78.3.1",
+          "PDY.52.150.6.0",
+          "MOP.102.245.5.4",
+          "KC0.121.210.3.0",
+          "LLR.55.84.1.3"
+        ],
+        "extras": "12.14.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV1": "Jason Rowles",
+          "HV4": "Bandile Mbatha",
+          "HWJ": "Muhammed Bulbulia",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "KK6": "Jacob Basson",
+          "KKA": "Paul James",
+          "KKC": "Buyanda Majola",
+          "KKD": "Vihan Pretorius",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MOP": "Ali Farooq",
+          "PD6": "Joshua van Biljon",
+          "PDY": "Charlie Harmison",
+          "PE7": "Kamo Matlala",
+          "PE9": "Tahseen Hanslo",
+          "PFS": "Bradley Sylvester"
+        },
+        "partnerships": [
+          "HV0.0.5.HWJ.0.3.6.8",
+          "HV0.29.79.PD6.23.70.59.149",
+          "PD6.49.133.HV1.62.114.112.247",
+          "HV1.32.31.KKD.19.33.51.64",
+          "HV1.107.151.HV4.51.183.172.334",
+          "HV4.27.31.KKA.17.46.46.77",
+          "HV4.3.7.PE9.1.15.4.22",
+          "HV4.0.2.PE7.2.8.2.10",
+          "PE7.0.4.KK6.0.0.0.4",
+          "KK6.6.11.KKC.2.8.8.19"
+        ]
+      },
       "runs": 460,
       "team": "South Africa U19",
       "wickets": 10
     },
     {
       "balls": 433,
+      "card": {
+        "bat": [
+          "KC1.0.1.0.0.1.0.1.KK6/40.00-62.26/",
+          "PH1.4.16.1.0.41.28.1.KK6/-/",
+          "KC5.4.9.1.0.16.16.2.KK6.PD6/-/",
+          "EE4.22.30.3.0.68.48.1.HV4/36.50-73.74/",
+          "KC0.100.159.15.1.401.293.2.KKC.PD6/26.50-55.21/",
+          "LCA.0.6.0.0.76.53.2.KKC.HWJ/-/",
+          "LLR.128.179.23.1.394.285.2.HV4.PD6/-/",
+          "M5F.9.16.2.0.433.320.1.KK6/-/",
+          "PFS.10.14.1.0.428.320.2.KKD.PE9/18.00-50.00/",
+          "PDY.0.2.0.0.430.320.2.KKD.KKA/-/",
+          "MOP.0.2.0.0/8.00-94.12"
+        ],
+        "bowl": [
+          "KK6.44.103.3.4",
+          "KKC.76.102.2.2",
+          "HV4.62.90.2.2",
+          "HV1.13.6.0.0",
+          "PE7.60.66.0.0",
+          "KKD.23.54.3.2",
+          "PE9.6.12.0.0"
+        ],
+        "extras": "22.14.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "EE4": "Rocky Flintoff",
+          "HV1": "Jason Rowles",
+          "HV4": "Bandile Mbatha",
+          "HWJ": "Muhammed Bulbulia",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC5": "Joseph Moores",
+          "KK6": "Jacob Basson",
+          "KKA": "Paul James",
+          "KKC": "Buyanda Majola",
+          "KKD": "Vihan Pretorius",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MOP": "Ali Farooq",
+          "PD6": "Joshua van Biljon",
+          "PDY": "Charlie Harmison",
+          "PE7": "Kamo Matlala",
+          "PE9": "Tahseen Hanslo",
+          "PFS": "Bradley Sylvester",
+          "PH1": "Luke Symington"
+        },
+        "partnerships": [
+          "KC1.0.1.PH1.0.0.0.1",
+          "PH1.4.6.KC5.4.9.16.15",
+          "PH1.0.10.EE4.7.15.12.25",
+          "EE4.15.15.KC0.4.12.20.27",
+          "KC0.1.2.LCA.0.6.5.8",
+          "KC0.85.140.LLR.128.179.232.319",
+          "KC0.8.5.M5F.0.2.8.7",
+          "M5F.9.13.PFS.10.14.27.27",
+          "M5F.0.0.PDY.0.2.0.2",
+          "M5F.0.1.MOP.0.2.0.3"
+        ]
+      },
       "runs": 320,
       "team": "England U19",
       "wickets": 10
     },
     {
       "balls": 474,
+      "card": {
+        "bat": [
+          "HV0.0.1.0.0.1.0.2.PFS.LCA/34.00-50.75/",
+          "HWJ.7.20.1.0.46.22.5.M5F/62.00-44.29/",
+          "PD6.97.167.11.1.375.183.2.LLR.KC1/32.00-40.25/",
+          "HV1.0.1.0.0.47.22.2.M5F.LLR/59.00-59.90/",
+          "PE9.2.10.0.0.65.25.1.PFS/-/",
+          "KKD.21.24.3.1.99.47.3.MOP/29.50-70.24/",
+          "HV4.0.1.0.0.100.47.2.MOP.LCA/-/",
+          "KKA.28.56.4.0.217.122.3.PFS/20.50-34.17/",
+          "PE7.13.94.0.0.371.179.1.MOP/-/",
+          "KK6.11.48.2.0/15.00-55.56",
+          "KKC.14.52.2.0.474.209.2.LLR.KC1/9.00-64.29/"
+        ],
+        "bowl": [
+          "PFS.37.78.3.3",
+          "M5F.12.36.3.2",
+          "PDY.43.66.0.0",
+          "MOP.55.162.7.3",
+          "LLR.47.132.6.2"
+        ],
+        "extras": "10.5.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV1": "Jason Rowles",
+          "HV4": "Bandile Mbatha",
+          "HWJ": "Muhammed Bulbulia",
+          "KC1": "Ben Dawkins",
+          "KK6": "Jacob Basson",
+          "KKA": "Paul James",
+          "KKC": "Buyanda Majola",
+          "KKD": "Vihan Pretorius",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MOP": "Ali Farooq",
+          "PD6": "Joshua van Biljon",
+          "PDY": "Charlie Harmison",
+          "PE7": "Kamo Matlala",
+          "PE9": "Tahseen Hanslo",
+          "PFS": "Bradley Sylvester"
+        },
+        "partnerships": [
+          "HV0.0.1.HWJ.0.0.0.1",
+          "HWJ.7.20.PD6.11.25.22.45",
+          "PD6.0.0.HV1.0.1.0.1",
+          "PD6.1.8.PE9.2.10.3.18",
+          "PD6.1.10.KKD.21.24.22.34",
+          "PD6.0.0.HV4.0.1.0.1",
+          "PD6.41.61.KKA.28.56.75.117",
+          "PD6.39.60.PE7.13.94.57.154",
+          "PD6.4.3.KK6.0.1.4.4",
+          "KK6.11.47.KKC.14.52.26.99"
+        ]
+      },
       "runs": 209,
       "team": "South Africa U19",
       "wickets": 10
     },
     {
       "balls": 210,
+      "card": {
+        "bat": [
+          "KC1.13.40.1.0.84.42.1.HV4/40.00-62.26/",
+          "PH1.17.33.3.0.61.30.2.KK6.PD6/-/",
+          "KC5.22.72.3.0/-",
+          "EE4.25.65.1.1/36.50-73.74",
+          "KC0/26.50-55.21",
+          "LCA/-",
+          "LLR/-",
+          "M5F/-",
+          "PFS/18.00-50.00",
+          "PDY/-",
+          "MOP/8.00-94.12"
+        ],
+        "bowl": [
+          "KK6.24.54.1.1",
+          "KKC.29.54.2.0",
+          "HV4.13.48.2.1",
+          "PE7.10.24.0.0",
+          "KKD.7.18.1.0",
+          "PE9.1.12.1.0"
+        ],
+        "extras": "5.11.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "EE4": "Rocky Flintoff",
+          "HV4": "Bandile Mbatha",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC5": "Joseph Moores",
+          "KK6": "Jacob Basson",
+          "KKC": "Buyanda Majola",
+          "KKD": "Vihan Pretorius",
+          "LCA": "Robbie Bowman",
+          "LLR": "Jack Nelson",
+          "M5F": "Charlie Taylor",
+          "MOP": "Ali Farooq",
+          "PD6": "Joshua van Biljon",
+          "PDY": "Charlie Harmison",
+          "PE7": "Kamo Matlala",
+          "PE9": "Tahseen Hanslo",
+          "PFS": "Bradley Sylvester",
+          "PH1": "Luke Symington"
+        },
+        "partnerships": [
+          "KC1.8.28.PH1.17.33.30.61",
+          "KC1.5.12.KC5.6.11.12.23",
+          "KC5.16.61.EE4.25.65.58.126"
+        ]
+      },
       "runs": 100,
       "team": "England U19",
       "wickets": 2

@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "EOL.58.72.7.0.150.129.2.6EB.8O4/-/",
+          "XE.61.68.6.0.136.116.2.6EB.6DE/-/",
+          "Y5.39.53.2.0.243.219.2.A7B.BWT/5.00-62.50/",
+          "FNP.24.29.4.0.212.179.2.8SE.6HQ/28.00-65.12/",
+          "BEK.31.23.3.0.248.219.1.DP0/39.00-73.58/",
+          "GBD.34.29.3.0.300.281.2.DP0.6ER/-/",
+          "BEE.15.18.1.0.286.266.2.6DE.DP0/0.00-0.00/",
+          "BWY.8.9.0.0/45.00-90.00",
+          "DIK/0.00-0.00",
+          "D6T/0.00-0.00",
+          "GJT/-"
+        ],
+        "bowl": [
+          "6DE.35.42.1.1",
+          "DP0.36.48.0.2",
+          "8SL.40.42.0.0",
+          "6ER.20.12.0.0",
+          "8SE.54.60.0.1",
+          "6EB.49.54.0.2",
+          "A7B.41.42.0.1"
+        ],
+        "extras": "6.0.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6DE": "Grace Ballinger",
+          "6EB": "Grace Scrivens",
+          "6ER": "Niamh Holland",
+          "6HQ": "Ella McCaughan",
+          "8O4": "Kira Meghan Chathli",
+          "8SE": "Chloe Skelton",
+          "8SL": "Sophia Smale",
+          "A7B": "Charis Pavely",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "BWT": "Abi Norgrove",
+          "BWY": "Uma Chetry",
+          "D6T": "Saima Thakor",
+          "DIK": "Sayali Satghare",
+          "DP0": "Charley Phillips",
+          "EOL": "Tanisha Singh",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "XE": "Priya Punia",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "EOL.52.68.XE.61.68.116.136",
+          "EOL.6.4.Y5.7.10.13.14",
+          "Y5.23.33.FNP.24.29.50.62",
+          "Y5.9.10.BEK.31.21.40.31",
+          "BEK.0.2.GBD.0.3.0.5",
+          "GBD.27.21.BEE.15.18.47.39",
+          "GBD.7.5.BWY.8.9.15.14"
+        ]
+      },
       "runs": 281,
       "team": "India A Women",
       "wickets": 7
     },
     {
       "balls": 272,
+      "card": {
+        "bat": [
+          "6HQ.0.8.0.0.14.4.2.DIK.FNP/-/",
+          "6EB.46.68.2.0.150.84.5.GJT/-/",
+          "BWT.16.32.1.0.79.42.3.BEE/-/",
+          "8SU.1.6.0.0.85.43.2.BEK.EOL/-/",
+          "8O4.39.53.2.0.187.118.5.BEK/-/",
+          "A7B.62.52.5.2.258.208.2.DIK.BEK/-/",
+          "6ER.22.24.1.0.222.160.2.GJT.BWY/-/",
+          "8SL.5.6.1.0.232.175.2.GJT.Y5/-/",
+          "8SE.17.16.1.0.272.222.2.BEK.BEE/-/",
+          "6DE.0.3.0.0.263.209.2.BEE.Y5/-/",
+          "DP0.2.5.0.0/-"
+        ],
+        "bowl": [
+          "DIK.38.48.1.2",
+          "D6T.35.42.0.0",
+          "BEE.44.60.0.2",
+          "BEK.39.56.0.3",
+          "GJT.52.60.0.3",
+          "GBD.9.6.0.0"
+        ],
+        "extras": "4.1.6.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6DE": "Grace Ballinger",
+          "6EB": "Grace Scrivens",
+          "6ER": "Niamh Holland",
+          "6HQ": "Ella McCaughan",
+          "8O4": "Kira Meghan Chathli",
+          "8SE": "Chloe Skelton",
+          "8SL": "Sophia Smale",
+          "8SU": "Jodi Grewcock",
+          "A7B": "Charis Pavely",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "BWT": "Abi Norgrove",
+          "BWY": "Uma Chetry",
+          "D6T": "Saima Thakor",
+          "DIK": "Sayali Satghare",
+          "DP0": "Charley Phillips",
+          "EOL": "Tanisha Singh",
+          "FNP": "Tejal Hasabnis",
+          "GBD": "Niki Prasad",
+          "GJT": "Vaishnavi Sharma",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "6HQ.0.8.6EB.4.6.4.14",
+          "6EB.21.33.BWT.16.32.38.65",
+          "6EB.0.0.8SU.1.6.1.6",
+          "6EB.21.29.8O4.20.36.41.65",
+          "8O4.19.17.A7B.13.20.34.37",
+          "A7B.17.11.6ER.22.24.42.35",
+          "A7B.9.4.8SL.5.6.15.10",
+          "A7B.23.17.8SE.10.9.33.26",
+          "8SE.0.2.6DE.0.3.1.5",
+          "8SE.7.5.DP0.2.5.13.10"
+        ]
+      },
       "runs": 222,
       "team": "England A Women",
       "wickets": 10

@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "M6C.12.11.2.0.29.38.1.8SN/-/",
+          "D6U.79.52.10.3.107.155.2.8SL.6HQ/-/",
+          "P78.30.25.5.0.73.93.1.8SN/-/",
+          "KAG.37.25.3.1/-",
+          "GBF.1.6.0.0.117.167.4.8O4/-/",
+          "ATM.1.1.0.0/-",
+          "BEK/-",
+          "GJT/-",
+          "D6T/-",
+          "AUB/-",
+          "65O/-"
+        ],
+        "bowl": [
+          "6DE.36.24.0.0",
+          "8SN.10.24.1.2",
+          "A7B.23.18.0.0",
+          "8SL.34.24.0.1",
+          "6V0.39.18.0.0",
+          "6RG.24.12.0.0"
+        ],
+        "extras": "6.0.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "65O": "Simran Dil Bahadur",
+          "6DE": "Grace Ballinger",
+          "6HQ": "Ella McCaughan",
+          "6RG": "Kalea Moore",
+          "6V0": "Emma Jones",
+          "8O4": "Kira Meghan Chathli",
+          "8SL": "Sophia Smale",
+          "8SN": "Ryana MacDonald-Gay",
+          "A7B": "Charis Pavely",
+          "ATM": "Shweta Sehrawat",
+          "AUB": "Shabnam Shakil",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "GBF": "Gunalan Kamalini",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma",
+          "M6C": "Deeya Yadav",
+          "P78": "Purvaja Verlekar"
+        },
+        "partnerships": [
+          "M6C.12.11.D6U.24.18.38.29",
+          "D6U.19.19.P78.30.25.55.44",
+          "D6U.36.15.KAG.26.19.62.34",
+          "KAG.7.4.GBF.1.6.12.10",
+          "KAG.4.2.ATM.1.1.5.3"
+        ]
+      },
       "runs": 172,
       "team": "India A Women",
       "wickets": 4
     },
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "6EB.39.26.5.0.50.83.2.65O.BEK/-/",
+          "6HQ.10.7.2.0.13.22.1.GJT/-/",
+          "8O4.53.26.9.1.62.109.1.AUB/-/",
+          "8SU.11.17.0.0.87.139.5.BEK/-/",
+          "6E7.40.23.7.0/-",
+          "A7B.9.9.0.0.104.160.2.AUB.KAG/-/",
+          "6V0.8.5.1.0/-",
+          "8SN/-",
+          "6RG/-",
+          "8SL/-",
+          "6DE/-"
+        ],
+        "bowl": [
+          "D6T.32.21.0.0",
+          "AUB.30.24.0.2",
+          "GJT.33.18.0.1",
+          "BEK.29.24.0.1",
+          "D6U.16.6.0.0",
+          "65O.16.12.0.1",
+          "KAG.17.6.0.0"
+        ],
+        "extras": "0.0.1.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "65O": "Simran Dil Bahadur",
+          "6DE": "Grace Ballinger",
+          "6E7": "Bess Heath",
+          "6EB": "Grace Scrivens",
+          "6HQ": "Ella McCaughan",
+          "6RG": "Kalea Moore",
+          "6V0": "Emma Jones",
+          "8O4": "Kira Meghan Chathli",
+          "8SL": "Sophia Smale",
+          "8SN": "Ryana MacDonald-Gay",
+          "8SU": "Jodi Grewcock",
+          "A7B": "Charis Pavely",
+          "AUB": "Shabnam Shakil",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma"
+        },
+        "partnerships": [
+          "6EB.11.7.6HQ.10.7.22.14",
+          "6EB.28.19.8O4.33.18.61.37",
+          "8O4.20.8.8SU.5.5.26.13",
+          "8SU.6.12.6E7.23.13.30.25",
+          "6E7.12.8.A7B.9.9.21.17",
+          "6E7.5.2.6V0.8.5.13.7"
+        ]
+      },
       "runs": 173,
       "team": "England A Women",
       "wickets": 5

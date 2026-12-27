@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "GBF.8.12.1.0.13.9.2.8O3.8SN/-/",
+          "D6U.2.6.0.0.27.14.2.8SL.A7B/-/",
+          "KAG.14.20.2.0.53.34.2.8SN.8O3/-/",
+          "GBD.23.26.1.1.72.58.2.6D6.8SN/-/",
+          "ATM.4.5.0.0.66.52.2.8O3.A7B/-/",
+          "BEK.16.12.2.0.98.92.2.8SN.6E7/-/",
+          "BWY.21.21.4.0.106.96.4.8O3.8O4/-/",
+          "BEE.0.1.0.0.99.92.2.8SN.8O4/-/",
+          "65O.6.8.1.0/-",
+          "BEI.10.6.0.1.116.109.3.8SL/-/",
+          "GJT.1.2.0.0.119.111.4.A7B.8SL/-/"
+        ],
+        "bowl": [
+          "8O3.23.24.0.2",
+          "8SN.19.24.0.3",
+          "6D6.19.24.0.1",
+          "8SL.18.23.0.2",
+          "6RG.29.24.0.0"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "65O": "Simran Dil Bahadur",
+          "6D6": "Grace Potts",
+          "6E7": "Bess Heath",
+          "6RG": "Kalea Moore",
+          "8O3": "Alexa Stonehouse",
+          "8O4": "Kira Meghan Chathli",
+          "8SL": "Sophia Smale",
+          "8SN": "Ryana MacDonald-Gay",
+          "A7B": "Charis Pavely",
+          "ATM": "Shweta Sehrawat",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6U": "Dinesh Vrinda",
+          "GBD": "Niki Prasad",
+          "GBF": "Gunalan Kamalini",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma"
+        },
+        "partnerships": [
+          "GBF.8.12.D6U.0.1.9.13",
+          "D6U.2.5.KAG.3.9.5.14",
+          "KAG.11.11.GBD.8.15.20.26",
+          "GBD.14.8.ATM.4.5.18.13",
+          "GBD.1.3.BEK.5.3.6.6",
+          "BEK.11.9.BWY.23.17.34.26",
+          "BWY.0.0.BEE.0.1.0.1",
+          "BWY.2.4.65O.4.3.6.7",
+          "65O.1.4.BEI.10.6.13.10",
+          "65O.1.1.GJT.1.2.2.3"
+        ]
+      },
       "runs": 111,
       "team": "India A Women",
       "wickets": 10
     },
     {
       "balls": 100,
+      "card": {
+        "bat": [
+          "6EB.20.17.3.0.35.38.8.BEE.BWY/-/",
+          "6HQ.27.28.3.0.64.71.1.BEI/-/",
+          "8O4.8.7.1.0.47.55.4.KAG/-/",
+          "8SU.29.27.4.0/-",
+          "A7B.20.19.3.0.97.107.2.GJT.GBF/-/",
+          "6E7.4.2.0.0/-",
+          "8SN/-",
+          "6RG/-",
+          "8SL/-",
+          "8O3/-",
+          "6D6/-"
+        ],
+        "bowl": [
+          "BEI.28.24.0.1",
+          "GJT.14.16.0.1",
+          "65O.16.12.0.0",
+          "BEE.19.18.0.1",
+          "BEK.23.18.0.0",
+          "GBD.12.12.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "65O": "Simran Dil Bahadur",
+          "6D6": "Grace Potts",
+          "6E7": "Bess Heath",
+          "6EB": "Grace Scrivens",
+          "6HQ": "Ella McCaughan",
+          "6RG": "Kalea Moore",
+          "8O3": "Alexa Stonehouse",
+          "8O4": "Kira Meghan Chathli",
+          "8SL": "Sophia Smale",
+          "8SN": "Ryana MacDonald-Gay",
+          "8SU": "Jodi Grewcock",
+          "A7B": "Charis Pavely",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "GBD": "Niki Prasad",
+          "GBF": "Gunalan Kamalini",
+          "GJT": "Vaishnavi Sharma",
+          "KAG": "Anushka Sharma"
+        },
+        "partnerships": [
+          "6EB.20.17.6HQ.17.18.38.35",
+          "6HQ.7.5.8O4.8.7.17.12",
+          "6HQ.3.5.8SU.12.12.16.17",
+          "8SU.16.14.A7B.20.19.36.33",
+          "8SU.1.1.6E7.4.2.5.3"
+        ]
+      },
       "runs": 112,
       "team": "England A Women",
       "wickets": 4

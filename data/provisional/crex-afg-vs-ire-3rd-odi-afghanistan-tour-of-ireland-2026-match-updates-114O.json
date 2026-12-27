@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "GV.7.17.1.0.25.19.2.5XK.17A/32.50-74.56/",
+          "IE.23.31.3.0.75.63.2.GT.2YI/37.56-87.43/",
+          "8VJ.32.52.4.0.112.82.5.CE/35.50-84.02/",
+          "10T.14.27.0.0.158.106.1.CE/45.39-83.10/",
+          "XX.1.2.0.0.115.85.5.93C/25.05-84.21/",
+          "3LV.4.11.0.0.129.89.3.93C/33.41-79.61/",
+          "18N.20.29.0.1.178.128.2.93C.CE/27.00-180.00/",
+          "ZX.4.8.0.0.174.125.1.CE/17.48-102.83/",
+          "6K8.36.67.2.0.279.206.1.1CG/12.50-73.53/",
+          "ESD.31.33.5.0.275.204.2.GT.10U/3.00-50.00/",
+          "BNA.0.2.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "5XK.36.48.0.1",
+          "GT.35.54.0.2",
+          "1CG.45.51.0.1",
+          "93C.29.54.0.3",
+          "CE.44.60.0.3",
+          "4EK.10.12.0.0"
+        ],
+        "extras": "4.3.27.0.0",
+        "names": {
+          "10T": "Harry Tector",
+          "10U": "Rahmanullah Gurbaz",
+          "17A": "Sediqullah Atal",
+          "18N": "Benjamin Calitz",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "3LV": "Curtis Campher",
+          "4EK": "Hashmatullah Shahidi",
+          "5XK": "Fazalhaq Farooqi",
+          "6K8": "Gavin Hoey",
+          "8VJ": "Cade Carmichael",
+          "93C": "Allah Mohammad Ghazanfar",
+          "BNA": "Byron McDonough",
+          "CE": "Rashid Khan",
+          "ESD": "Jai Moondra",
+          "GT": "Yamin Ahmadzai",
+          "GV": "Andrew Balbirnie",
+          "IE": "Paul Stirling",
+          "XX": "Lorcan Tucker",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "GV.7.17.IE.7.8.19.25",
+          "IE.16.23.8VJ.21.27.44.50",
+          "8VJ.11.25.10T.5.12.19.37",
+          "10T.2.1.XX.1.2.3.3",
+          "10T.0.3.3LV.4.11.4.14",
+          "10T.7.11.18N.9.18.17.29",
+          "18N.10.8.ZX.4.8.19.16",
+          "18N.1.3.6K8.1.1.3.4",
+          "6K8.34.64.ESD.31.33.76.97",
+          "6K8.1.2.BNA.0.2.2.4"
+        ]
+      },
       "runs": 206,
       "team": "Ireland",
       "wickets": 10
     },
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "10U.71.77.2.5.169.149.2.6K8.ZX/37.60-90.50/",
+          "10Q.12.23.1.0.56.53.2.BNA.GV/49.65-82.10/",
+          "17A.27.25.5.0.85.84.2.6K8.ZX/33.14-79.32/",
+          "IM.4.8.0.0.107.97.1.ZX/34.88-71.50/",
+          "4EK.22.24.1.1.149.132.2.6K8.ESD/33.88-68.37/",
+          "2YI.13.14.1.0.185.154.2.6K8.3LV/7.67-76.67/",
+          "1CG.13.29.1.0.214.176.2.ZX.10T/41.45-98.69/",
+          "CE.37.43.4.0/18.45-104.26",
+          "GT.4.26.0.0/3.00-28.13",
+          "93C/7.22-101.56",
+          "5XK/3.50-31.34"
+        ],
+        "bowl": [
+          "ZX.36.60.1.2",
+          "ESD.67.60.0.0",
+          "BNA.51.60.2.1",
+          "6K8.34.60.0.4",
+          "10T.19.29.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10T": "Harry Tector",
+          "10U": "Rahmanullah Gurbaz",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "3LV": "Curtis Campher",
+          "4EK": "Hashmatullah Shahidi",
+          "5XK": "Fazalhaq Farooqi",
+          "6K8": "Gavin Hoey",
+          "93C": "Allah Mohammad Ghazanfar",
+          "BNA": "Byron McDonough",
+          "CE": "Rashid Khan",
+          "ESD": "Jai Moondra",
+          "GT": "Yamin Ahmadzai",
+          "GV": "Andrew Balbirnie",
+          "IM": "Rahmat Shah",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "10U.40.33.10Q.12.23.53.56",
+          "10U.4.4.17A.27.25.31.29",
+          "10U.9.14.IM.4.8.13.22",
+          "10U.13.18.4EK.22.24.35.42",
+          "10U.5.8.2YI.12.12.17.20",
+          "2YI.1.2.1CG.4.14.5.16",
+          "1CG.9.15.CE.11.14.22.29",
+          "CE.26.29.GT.4.26.31.55"
+        ]
+      },
       "runs": 207,
       "team": "Afghanistan",
       "wickets": 7
