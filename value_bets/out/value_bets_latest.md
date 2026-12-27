@@ -1,18 +1,18 @@
-# Cricket value bets - 2026-12-27 11:00 IST
+# Cricket value bets - 2026-12-27 11:49 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 10 prices
-- **smarkets**: ok, 218 prices
+- **smarkets**: ok, 214 prices
 - **feedl**: ok, 429 prices, 9 events
 - **feedk**: ok, 192 prices, 4 events
 - **feedg**: ok, 24 prices, 3 events
 - **feede**: ok, 132 prices, 8 events
-- **feedf**: ok, 244 prices, 6 events
-- **feedj**: ok, 485 prices, 7 events
-- **feedh**: ok, 1151 prices, 17 events
-- **feedi**: ok, 1113 prices, 18 events
+- **feedf**: ok, 348 prices, 7 events
+- **feedj**: ok, 485 prices, 8 events
+- **feedh**: ok, 1151 prices, 16 events
+- **feedi**: ok, 1121 prices, 17 events
 
 Matches starting in next 168h: **12**, markets priced: **163**, value bets: **6** (new alerts: 0). Min edge 5%.
 
@@ -22,7 +22,7 @@ Matches starting in next 168h: **12**, markets priced: **163**, value bets: **6*
 | 12-27 13:45 IST | Sydney Thunder vs Melbourne Renegades | 1st innings - Bracewell, Michael total | Michael Bracewell under 16.5 | 1.90 @ feedf_p | 1.80 | 0.6255 | 5.7% | 1.59% | medium |
 | 12-27 19:00 IST | India vs Sri Lanka | G3555 bowler_wickets | Eshan Malinga over 1.5 | 4.00 @ feedi_d | 3.69 | 0.317 | 8.5% | 0.71% | low |
 | 12-28 13:45 IST | Brisbane Heat vs Adelaide Strikers | 1st innings - Harvey, Mackenzie total | Mackenzie Harvey under 17.5 | 1.90 @ feedf_p | 1.75 | 0.6523 | 8.9% | 2.00% | medium |
-| 12-28 13:45 IST | Brisbane Heat vs Adelaide Strikers | 1st innings - Robinson, Tim total | Tim Robinson under 20.5 | 1.90 @ feedf_p | 1.80 | 0.6096 | 5.2% | 1.46% | medium |
+| 12-28 13:45 IST | Brisbane Heat vs Adelaide Strikers | 1st innings - Robinson, Tim total | Tim Robinson under 20.5 | 1.90 @ feedf_p | 1.80 | 0.6096 | 5.2% | 1.45% | medium |
 | 12-29 21:30 IST | South Africa (Women) vs India (Women) | To score 50 - Tazmin Brits | Tazmin Brits 50+ no | 1.30 @ feedi_d | 1.21 | 0.853 | 7.8% | 2.00% | medium |
 
 ### Why / notes per bet
@@ -35,4 +35,4 @@ Matches starting in next 168h: **12**, markets priced: **163**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): ALIF Pharma (male), GHK Properties (male), Karwan Cricket Club (male), Kelvin Cc (male), Melbourne Pirates (male), Z Sports (male)
 
-Runtime 121.5s. Snapshot: `odds_20261227T053054Z.jsonl.gz`
+Runtime 101.7s. Snapshot: `odds_20261227T061918Z.jsonl.gz`
