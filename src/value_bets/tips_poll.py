@@ -136,6 +136,8 @@ def post_tips(tips: list[dict[str, Any]]) -> dict[str, Any]:
                 held = sum(row.get("intent") == "loss_removal_needs_timing_review" for row in (last.get("skipped") or []))
                 if held:
                     print(f"::warning::{held} loss-removal reply(s) retained without reliable in-play timing; review required")
+                if retired := last.get("retired"):
+                    print(f"::notice::re-dated sheet row(s), old copy no longer counted: {', '.join(retired)}")
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", errors="replace")[:240]
             raise RuntimeError(f"ingest HTTP {e.code}: {detail}") from e
