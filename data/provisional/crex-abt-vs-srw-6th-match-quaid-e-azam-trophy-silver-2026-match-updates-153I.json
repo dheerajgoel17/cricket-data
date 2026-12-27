@@ -6,6 +6,54 @@
   "innings": [
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "FQV.16.31.2.0.63.34.2.FPV.QMC/-/",
+          "9N2.27.64.2.0.118.59.5.QMB/-/",
+          "31Y.1.9.0.0.79.37.2.QMD.QMA/-/",
+          "D22.28.39.3.1.167.98.2.FPV.34Y/-/",
+          "LYI.13.33.2.0.170.98.2.QME.QMA/-/",
+          "8I8.4.8.1.0.185.105.2.QME.AZ9/-/",
+          "MB2.7.17.0.0.202.118.2.FPV.QMA/-/",
+          "3CE.19.23.1.1.235.131.1.QME/-/",
+          "CYI.31.46.4.0/-",
+          "CYK.11.21.1.0.281.172.2.FPV.CYM/-/",
+          "G2R.2.5.0.0.288.175.2.QMB.34Y/-/"
+        ],
+        "bowl": [
+          "FPV.72.102.0.4",
+          "QMD.39.78.2.1",
+          "QME.30.72.1.3",
+          "QMB.23.30.0.2",
+          "NCI.3.6.0.0"
+        ],
+        "extras": "7.1.0.8.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "31Y": "Kamran Ghulam",
+          "34Y": "Muhammad Tayyab",
+          "3CE": "Khalid Usman",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "AZ9": "Mirza Tahir Baig",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CYM": "Aashar Mehmood",
+          "D22": "Mohammad Riazullah",
+          "FPV": "Salman Aslam",
+          "FQV": "Zain Ishaq",
+          "G2R": "Aftab Ahmad",
+          "LYI": "Mohammad Mohsin Khan",
+          "MB2": "Mohammad Shayan",
+          "NCI": "Khawaja Arham",
+          "QMA": "Raza Shahzaib",
+          "QMB": "Inzamam-ul-Haq",
+          "QMC": "Qasim Sajjad",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam"
+        },
+        "partnerships": []
+      },
       "fow": [
         63,
         79,
@@ -24,6 +72,52 @@
     },
     {
       "balls": 275,
+      "card": {
+        "bat": [
+          "QM9.63.135.8.0/-",
+          "NCI.16.32.3.0.58.26.5.G2R/-/",
+          "CYM.0.3.0.0.66.27.2.CYK.MB2/-/",
+          "AZ9.42.60.6.0.201.110.2.CYI.9N2/-/",
+          "34Y.3.6.0.0.208.113.2.G2R.8I8/-/",
+          "QMC.0.1.0.0.209.124.5.G2R/-/",
+          "QMA.0.7.0.0.227.114.5.CYI/-/",
+          "QMB.1.5.0.0.232.115.1.G2R/-/",
+          "QME.2.12.0.0.247.124.5.CYK/-/",
+          "FPV.6.13.0.0.274.136.1.CYK/-/",
+          "QMD.0.1.0.0.275.136.5.CYK/-/"
+        ],
+        "bowl": [
+          "CYI.29.72.2.2",
+          "CYK.30.65.1.4",
+          "G2R.30.84.5.4",
+          "3CE.28.36.0.0",
+          "LYI.16.18.0.0"
+        ],
+        "extras": "0.3.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "34Y": "Muhammad Tayyab",
+          "3CE": "Khalid Usman",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "AZ9": "Mirza Tahir Baig",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CYM": "Aashar Mehmood",
+          "FPV": "Salman Aslam",
+          "G2R": "Aftab Ahmad",
+          "LYI": "Mohammad Mohsin Khan",
+          "MB2": "Mohammad Shayan",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QMB": "Inzamam-ul-Haq",
+          "QMC": "Qasim Sajjad",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam"
+        },
+        "partnerships": []
+      },
       "fow": [
         58,
         66,
@@ -42,6 +136,52 @@
     },
     {
       "balls": 355,
+      "card": {
+        "bat": [
+          "9N2.66.88.9.1.136.99.5.FPV/-/",
+          "FQV.50.104.6.0.265.184.2.FPV.CYM/-/",
+          "31Y.0.1.0.0.137.99.2.FPV.34Y/-/",
+          "D22.1.6.0.0.143.100.2.QME.QMA/-/",
+          "LYI.41.40.6.0.220.158.5.QMD/-/",
+          "8I8.1.10.0.0.231.161.2.QMD.NCI/-/",
+          "MB2.30.37.5.0.297.214.1.QMB/-/",
+          "3CE.28.42.3.0.353.239.2.FPV.QMA/-/",
+          "CYI.8.27.1.0.345.238.2.QMB.QME/-/",
+          "CYK.0.4.0.0.355.243.1.QMB/-/",
+          "G2R.4.1.1.0/-"
+        ],
+        "bowl": [
+          "FPV.67.96.3.4",
+          "QMD.42.72.1.2",
+          "QME.61.78.3.1",
+          "QMB.48.61.0.3",
+          "NCI.17.48.2.0"
+        ],
+        "extras": "5.3.1.5.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "31Y": "Kamran Ghulam",
+          "34Y": "Muhammad Tayyab",
+          "3CE": "Khalid Usman",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CYM": "Aashar Mehmood",
+          "D22": "Mohammad Riazullah",
+          "FPV": "Salman Aslam",
+          "FQV": "Zain Ishaq",
+          "G2R": "Aftab Ahmad",
+          "LYI": "Mohammad Mohsin Khan",
+          "MB2": "Mohammad Shayan",
+          "NCI": "Khawaja Arham",
+          "QMA": "Raza Shahzaib",
+          "QMB": "Inzamam-ul-Haq",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam"
+        },
+        "partnerships": []
+      },
       "fow": [
         136,
         137,
@@ -60,6 +200,52 @@
     },
     {
       "balls": 312,
+      "card": {
+        "bat": [
+          "QM9.22.41.2.1.95.46.2.CYI.31Y/-/",
+          "NCI.18.62.2.0.114.60.2.G2R.8I8/-/",
+          "CYM.18.20.2.1.125.69.5.G2R/-/",
+          "AZ9.10.22.1.0.161.86.2.CYI.31Y/-/",
+          "34Y.29.51.4.0.238.120.2.CYI.MB2/-/",
+          "QMC.7.22.1.0.195.100.2.31Y.MB2/-/",
+          "QMA.15.45.1.0.310.177.2.3CE.8I8/-/",
+          "QMB.2.6.0.0.247.124.1.CYI/-/",
+          "QME.29.25.2.2.284.156.5.CYI/-/",
+          "FPV.11.16.2.0/-",
+          "QMD.0.2.0.0.312.177.1.3CE/-/"
+        ],
+        "bowl": [
+          "G2R.28.78.5.2",
+          "CYK.37.60.1.0",
+          "8I8.6.6.0.0",
+          "CYI.48.96.0.5",
+          "3CE.33.54.3.2",
+          "31Y.10.18.1.1"
+        ],
+        "extras": "9.6.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "31Y": "Kamran Ghulam",
+          "34Y": "Muhammad Tayyab",
+          "3CE": "Khalid Usman",
+          "8I8": "Ahmed Khan",
+          "AZ9": "Mirza Tahir Baig",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CYM": "Aashar Mehmood",
+          "FPV": "Salman Aslam",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QMB": "Inzamam-ul-Haq",
+          "QMC": "Qasim Sajjad",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam"
+        },
+        "partnerships": []
+      },
       "fow": [
         95,
         100,

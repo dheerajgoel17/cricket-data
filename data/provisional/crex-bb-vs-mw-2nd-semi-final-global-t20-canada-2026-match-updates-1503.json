@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "6JX.48.37.3.2.83.85.2.21W.AMK/-/",
+          "20U.1.3.0.0.8.12.2.IJE.JR/-/",
+          "ML.1.2.0.0.12.14.8.IJE.JR/-/",
+          "6WQ.0.2.0.0.16.21.5.7YQ/-/",
+          "84F.21.21.1.1.54.57.1.IJE/-/",
+          "BX.2.3.0.0.62.63.5.7YQ/-/",
+          "2HU.0.2.0.0.64.63.1.7YQ/-/",
+          "6HC.39.32.1.3.117.118.2.9V.IJE/-/",
+          "BU6.1.10.0.0.102.104.1.2XE/-/",
+          "C14.0.6.0.0.119.119.1.9V/-/",
+          "EG.1.1.0.0/-",
+          "5ZX/-"
+        ],
+        "bowl": [
+          "2XE.15.18.0.1",
+          "IJE.10.24.0.3",
+          "7YQ.21.24.0.3",
+          "AMK.20.18.0.0",
+          "21W.36.24.0.1",
+          "9V.14.11.0.2"
+        ],
+        "extras": "2.1.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "20U": "Hamza Tariq",
+          "21W": "Kristopher Ramsaran",
+          "2HU": "Dillon Douglas",
+          "2XE": "Dominic Drakes",
+          "5ZX": "Kofi James",
+          "6HC": "Darron Nedd",
+          "6JX": "Toby Albert",
+          "6WQ": "Monank Patel",
+          "7YQ": "Ali Sheikh",
+          "84F": "Ethan Gibson",
+          "9V": "Rishi Dhawan",
+          "AMK": "Harsh Thaker",
+          "BU6": "Farhan Malik",
+          "BX": "KS Bharat",
+          "C14": "Sandeep Singh",
+          "EG": "Oshane Thomas",
+          "IJE": "Sukhjinder Singh",
+          "JR": "Andre Fletcher",
+          "ML": "Chadwick Walton"
+        },
+        "partnerships": [
+          "6JX.11.5.20U.1.3.12.8",
+          "6JX.1.2.ML.1.2.2.4",
+          "6JX.7.2.6WQ.0.2.7.4",
+          "6JX.13.17.84F.21.21.36.38",
+          "6JX.4.5.BX.2.3.6.8",
+          "6JX.0.0.2HU.0.2.0.2",
+          "6JX.12.6.6HC.10.13.22.19",
+          "6HC.17.9.BU6.1.10.19.19",
+          "6HC.12.10.C14.0.5.14.15",
+          "C14.0.1.EG.1.1.1.2"
+        ]
+      },
       "runs": 119,
       "team": "Brampton Blazers",
       "wickets": 10
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "6R6.17.12.3.0.23.32.8.BU6.BX/-/",
+          "JR.8.7.1.0.15.24.2.EG.2HU/-/",
+          "EBF.16.15.1.1.40.55.2.84F.BX/-/",
+          "9M8.16.19.0.1.77.87.1.C14/-/",
+          "20N.21.18.1.1.67.82.2.84F.AQ3/-/",
+          "MA4.4.8.0.0.84.89.3.5ZX/-/",
+          "7YQ.7.11.0.0.98.103.1.BU6/-/",
+          "9V.15.14.1.0/-",
+          "2XE.11.12.1.0/-",
+          "AMK/-",
+          "21W/-"
+        ],
+        "bowl": [
+          "EG.31.24.0.1",
+          "BU6.24.24.0.2",
+          "5ZX.26.24.0.1",
+          "84F.23.24.0.2",
+          "C14.16.20.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "20N": "William Bosisto",
+          "21W": "Kristopher Ramsaran",
+          "2HU": "Dillon Douglas",
+          "2XE": "Dominic Drakes",
+          "5ZX": "Kofi James",
+          "6R6": "Kadeem Alleyne",
+          "7YQ": "Ali Sheikh",
+          "84F": "Ethan Gibson",
+          "9M8": "Matthew Tromp",
+          "9V": "Rishi Dhawan",
+          "AMK": "Harsh Thaker",
+          "AQ3": "Fahad Ahmed",
+          "BU6": "Farhan Malik",
+          "BX": "KS Bharat",
+          "C14": "Sandeep Singh",
+          "EBF": "Dilraj Deol",
+          "EG": "Oshane Thomas",
+          "JR": "Andre Fletcher",
+          "MA4": "Shamar Apple"
+        },
+        "partnerships": [
+          "6R6.15.8.JR.8.7.24.15",
+          "6R6.2.4.EBF.6.4.8.8",
+          "EBF.10.11.9M8.10.6.23.17",
+          "9M8.6.9.20N.21.18.27.27",
+          "9M8.0.4.MA4.4.6.5.10",
+          "MA4.0.2.7YQ.2.5.2.7",
+          "7YQ.5.6.9V.9.8.14.14",
+          "9V.6.6.2XE.11.12.17.18"
+        ]
+      },
       "runs": 120,
       "team": "Montreal Warriors",
       "wickets": 7

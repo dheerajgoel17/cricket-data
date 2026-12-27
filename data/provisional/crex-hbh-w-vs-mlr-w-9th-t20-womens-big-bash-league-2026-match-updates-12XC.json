@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PB.6.6.1.0.7.8.5.T8/30.13-227.47/",
+          "PE.9.18.1.0.42.37.2.T7.4WS/22.66-105.46/",
+          "36G.0.2.0.0.9.8.1.T8/14.06-95.87/",
+          "SB.62.43.10.0.93.105.1.PU/20.00-104.62/",
+          "364.9.13.1.0.67.66.2.T8.1H0/17.21-103.52/",
+          "1HN.17.16.1.0.107.124.5.T8/20.14-105.53/",
+          "VL.36.18.7.0.119.150.4.T7.389/17.90-125.17/",
+          "3C8.2.4.0.0/9.83-84.89",
+          "38N.4.1.1.0/13.35-98.02",
+          "1MC/14.41-102.00",
+          "BEB/1.00-50.00"
+        ],
+        "bowl": [
+          "TN.27.18.0.0",
+          "T8.22.24.0.4",
+          "PU.39.24.0.1",
+          "B3S.22.18.0.0",
+          "T7.23.24.0.1",
+          "1H0.18.12.0.0"
+        ],
+        "extras": "0.3.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1H0": "Chloe Lesleigh Tryon",
+          "1HN": "Maddy Green",
+          "1MC": "Molly Strano",
+          "364": "Heather Graham",
+          "36G": "Rachel Trenaman",
+          "389": "Nicole Faltum",
+          "38N": "Lauren Smith",
+          "3C8": "Hayley Silver-Holmes",
+          "4WS": "Olivia Porter",
+          "B3S": "Milly Illingworth",
+          "BEB": "Isabella Malgioglio",
+          "PB": "Lizelle Lee",
+          "PE": "Chamari Athapaththu",
+          "PU": "Hayley Kristen Matthews",
+          "SB": "Nicola Carey",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "PB.6.6.PE.1.1.8.7",
+          "PE.0.0.36G.0.2.0.2",
+          "PE.8.17.SB.20.16.29.33",
+          "SB.18.12.364.9.13.29.25",
+          "SB.24.15.1HN.13.11.39.26",
+          "1HN.4.5.VL.15.9.19.14",
+          "VL.21.9.3C8.2.4.26.13",
+          "3C8.0.0.38N.4.1.4.1"
+        ]
+      },
       "runs": 154,
       "team": "Hobart Hurricanes Women",
       "wickets": 7
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "4WS.14.11.3.0.23.32.1.364/9.78-111.39/",
+          "PU.59.44.8.0.87.110.1.364/20.82-107.83/",
+          "37Q.29.25.3.0.75.101.1.SB/21.83-105.57/",
+          "T8.6.4.1.0.82.108.3.1MC/20.35-105.68/",
+          "T7.17.11.3.0.102.133.1.SB/30.95-131.77/",
+          "389.9.11.0.0/16.63-109.91",
+          "1H0.4.3.1.0.107.138.1.364/20.47-127.35/",
+          "PP.15.11.2.0/19.67-111.32",
+          "3EV/14.00-116.00",
+          "B3S/5.50-91.67",
+          "TN/8.10-110.96"
+        ],
+        "bowl": [
+          "1MC.22.24.0.1",
+          "SB.30.23.0.2",
+          "VL.14.6.0.0",
+          "364.24.24.0.3",
+          "BEB.25.18.0.0",
+          "38N.19.12.0.0",
+          "3C8.9.6.0.0",
+          "PE.12.6.0.0"
+        ],
+        "extras": "0.0.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1H0": "Chloe Lesleigh Tryon",
+          "1MC": "Molly Strano",
+          "364": "Heather Graham",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "38N": "Lauren Smith",
+          "3C8": "Hayley Silver-Holmes",
+          "3EV": "Tess Flintoff",
+          "4WS": "Olivia Porter",
+          "B3S": "Milly Illingworth",
+          "BEB": "Isabella Malgioglio",
+          "PE": "Chamari Athapaththu",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "SB": "Nicola Carey",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "4WS.14.11.PU.17.12.32.23",
+          "PU.40.27.37Q.29.25.69.52",
+          "PU.1.3.T8.6.4.7.7",
+          "PU.1.2.T7.1.3.2.5",
+          "T7.16.8.389.7.7.23.15",
+          "389.1.2.1H0.4.3.5.5",
+          "389.1.2.PP.15.11.17.13"
+        ]
+      },
       "runs": 155,
       "team": "Melbourne Renegades Women",
       "wickets": 6

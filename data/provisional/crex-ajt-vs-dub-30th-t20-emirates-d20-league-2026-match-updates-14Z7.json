@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7TG.0.5.0.0.7.2.2.8KL.3EM/-/",
+          "QCO.22.26.1.1.49.65.2.D7P.GDB/-/",
+          "7QR.25.17.2.1.45.61.2.AAD.3EM/-/",
+          "8LM.41.24.2.3.95.148.2.AAD.QCG/-/",
+          "7TM.67.34.2.6.110.189.2.8KL.AFG/-/",
+          "QCD.24.9.2.2/-",
+          "CCA.7.7.1.0/-",
+          "QC6/-",
+          "M1Y/-",
+          "GDF/-",
+          "QIZ/-"
+        ],
+        "bowl": [
+          "QIW.31.24.0.0",
+          "8KL.41.24.0.2",
+          "AAD.41.24.0.2",
+          "D7P.40.24.0.1",
+          "M15.53.24.0.0"
+        ],
+        "extras": "1.3.18.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3EM": "Lovepreet Singh",
+          "7QR": "Ammar Badami",
+          "7TG": "Ronak Panoly",
+          "7TM": "Nilansh Keswani",
+          "8KL": "Sheraz Ahmad Piya",
+          "8LM": "Yash Jaikumar Sabnani",
+          "AAD": "Lahiru Sandaruwan",
+          "AFG": "Shahrukh Amin",
+          "CCA": "Sawai Choudhary",
+          "D7P": "Muhammed Aniq",
+          "GDB": "Muhammad Aftab",
+          "GDF": "Gatin Wadhwa",
+          "M15": "Ishan Rajesh",
+          "M1Y": "Baitullah Khan Zadran",
+          "QC6": "Aiden Manian",
+          "QCD": "Sayed Ullah",
+          "QCG": "Alam Khan Sahar",
+          "QCO": "Jaimeek Shah",
+          "QIW": "Rahim Khan Muhammad",
+          "QIZ": "Shashank Mantra"
+        },
+        "partnerships": [
+          "7TG.0.5.QCO.0.2.2.7",
+          "QCO.21.22.7QR.25.17.59.39",
+          "QCO.1.2.8LM.1.2.4.4",
+          "8LM.40.22.7TM.40.24.83.46",
+          "7TM.27.10.QCD.12.5.41.15",
+          "QCD.12.4.CCA.7.7.21.11"
+        ]
+      },
       "runs": 210,
       "team": "Dubai",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QJA.9.6.1.0.13.21.2.M1Y.QCO/-/",
+          "AFG.10.6.2.0.11.21.3.7TG/-/",
+          "QCG.37.15.3.4.41.81.2.GDF.8LM/-/",
+          "GDB.21.13.3.1.36.79.2.CCA.7QR/-/",
+          "3EM.89.45.7.6/-",
+          "AFE.1.4.0.0.47.84.2.CCA.8LM/-/",
+          "AAD.2.3.0.0.52.87.2.GDF.QC6/-/",
+          "8KL.3.4.0.0.59.93.2.CCA.7QR/-/",
+          "M15.29.25.2.1/-",
+          "D7P/-",
+          "QIW/-"
+        ],
+        "bowl": [
+          "M1Y.41.24.0.1",
+          "7TG.47.18.0.1",
+          "CCA.35.24.0.3",
+          "GDF.21.24.0.2",
+          "QC6.43.18.0.0",
+          "7TM.23.12.0.0"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3EM": "Lovepreet Singh",
+          "7QR": "Ammar Badami",
+          "7TG": "Ronak Panoly",
+          "7TM": "Nilansh Keswani",
+          "8KL": "Sheraz Ahmad Piya",
+          "8LM": "Yash Jaikumar Sabnani",
+          "AAD": "Lahiru Sandaruwan",
+          "AFE": "Abdullah Saleem",
+          "AFG": "Shahrukh Amin",
+          "CCA": "Sawai Choudhary",
+          "D7P": "Muhammed Aniq",
+          "GDB": "Muhammad Aftab",
+          "GDF": "Gatin Wadhwa",
+          "M15": "Ishan Rajesh",
+          "M1Y": "Baitullah Khan Zadran",
+          "QC6": "Aiden Manian",
+          "QCG": "Alam Khan Sahar",
+          "QCO": "Jaimeek Shah",
+          "QIW": "Rahim Khan Muhammad",
+          "QJA": "Hasith Fernando"
+        },
+        "partnerships": [
+          "QJA.9.5.AFG.10.6.21.11",
+          "QJA.0.1.QCG.0.1.0.2",
+          "QCG.36.10.GDB.21.13.58.23",
+          "QCG.1.4.3EM.1.1.2.5",
+          "3EM.2.2.AFE.1.4.3.6",
+          "3EM.1.2.AAD.2.3.3.5",
+          "3EM.2.3.8KL.3.4.6.7",
+          "3EM.83.37.M15.29.25.118.62"
+        ]
+      },
       "runs": 211,
       "team": "Ajman",
       "wickets": 7

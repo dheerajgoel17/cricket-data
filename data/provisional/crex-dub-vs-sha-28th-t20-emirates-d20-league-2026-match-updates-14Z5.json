@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7TG.43.22.3.4.49.78.2.A64.QBX/-/",
+          "QCO.33.26.3.1.43.72.2.A63.QIV/-/",
+          "QIZ.15.15.2.0.78.129.2.QIV.AFJ/-/",
+          "QCD.36.17.0.4.81.132.1.A63/-/",
+          "7TM.10.9.0.1.98.152.2.AFJ.QLH/-/",
+          "7Q4.26.19.1.1/-",
+          "15W.12.6.1.1.106.165.2.QKQ.QIX/-/",
+          "LY2.7.7.1.0/-",
+          "QJC/-",
+          "GDF/-",
+          "QLQ/-"
+        ],
+        "bowl": [
+          "CEF.30.18.0.0",
+          "A63.29.24.0.2",
+          "QIV.35.24.0.1",
+          "A64.22.12.0.1",
+          "QCL.21.12.0.0",
+          "QKQ.37.18.0.1",
+          "AFJ.13.12.0.1"
+        ],
+        "extras": "3.0.4.1.0",
+        "names": {
+          "15W": "Aryan Lakra",
+          "2": "Ganapathi Vignesh",
+          "7Q4": "Aryan Saxena",
+          "7TG": "Ronak Panoly",
+          "7TM": "Nilansh Keswani",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AFJ": "Ali Iqbal",
+          "CEF": "Mohammed Irshad",
+          "GDF": "Gatin Wadhwa",
+          "LY2": "Saleh Amin",
+          "QBX": "Kamran Khan",
+          "QCD": "Sayed Ullah",
+          "QCL": "Mohd Anas KHAN",
+          "QCO": "Jaimeek Shah",
+          "QIV": "Hazrat Hussain",
+          "QIX": "Muhammad Hamdan",
+          "QIZ": "Shashank Mantra",
+          "QJC": "Yarav Mehta",
+          "QKQ": "Syed Abuzar",
+          "QLH": "Mohammad Ali Gurbaz",
+          "QLQ": "Rayhan Roy"
+        },
+        "partnerships": [
+          "7TG.39.17.QCO.33.26.72.43",
+          "7TG.4.5.QIZ.1.1.6.6",
+          "QIZ.14.14.QCD.35.15.51.29",
+          "QCD.1.2.7TM.0.1.3.3",
+          "7TM.10.8.7Q4.9.9.20.17",
+          "7Q4.1.2.15W.12.6.13.8",
+          "7Q4.16.8.LY2.7.7.25.15"
+        ]
+      },
       "runs": 190,
       "team": "Dubai",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QLH.7.14.0.0.32.36.8.GDF.LY2/-/",
+          "QIX.1.3.0.0.5.4.1.7TG/-/",
+          "QBX.24.13.1.3.27.36.2.7TG.7Q4/-/",
+          "CEF.47.38.3.2.110.133.2.QJC.GDF/-/",
+          "QIY.8.15.0.0.66.73.2.7TM.QIZ/-/",
+          "QCL.12.8.0.2.78.89.6.7TM/-/",
+          "QIV.39.26.2.3/-",
+          "A63.6.5.1.0/-",
+          "QKQ/-",
+          "AFJ/-",
+          "A64/-"
+        ],
+        "bowl": [
+          "QLQ.2.0.0.0",
+          "7TG.12.24.0.2",
+          "QJC.32.24.0.1",
+          "GDF.35.24.0.1",
+          "7TM.24.24.0.2",
+          "15W.30.18.0.0",
+          "7Q4.18.6.0.0"
+        ],
+        "extras": "0.0.7.2.0",
+        "names": {
+          "15W": "Aryan Lakra",
+          "2": "Ganapathi Vignesh",
+          "7Q4": "Aryan Saxena",
+          "7TG": "Ronak Panoly",
+          "7TM": "Nilansh Keswani",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AFJ": "Ali Iqbal",
+          "CEF": "Mohammed Irshad",
+          "GDF": "Gatin Wadhwa",
+          "LY2": "Saleh Amin",
+          "QBX": "Kamran Khan",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QIX": "Muhammad Hamdan",
+          "QIY": "Abdur Raheem",
+          "QIZ": "Shashank Mantra",
+          "QJC": "Yarav Mehta",
+          "QKQ": "Syed Abuzar",
+          "QLH": "Mohammad Ali Gurbaz",
+          "QLQ": "Rayhan Roy"
+        },
+        "partnerships": [
+          "QLH.2.3.QIX.1.3.4.6",
+          "QLH.5.9.QBX.24.13.32.22",
+          "QLH.0.2.CEF.0.3.0.5",
+          "CEF.29.19.QIY.8.15.37.34",
+          "CEF.2.4.QCL.12.8.16.12",
+          "CEF.16.12.QIV.25.21.44.33",
+          "QIV.14.5.A63.6.5.20.10"
+        ]
+      },
       "runs": 153,
       "team": "Sharjah",
       "wickets": 6

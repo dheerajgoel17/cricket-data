@@ -6,24 +6,210 @@
   "innings": [
     {
       "balls": 475,
+      "card": {
+        "bat": [
+          "17Y.117.143.13.1.325.172.2.3EL.N51/-/",
+          "A55.0.3.0.0.4.1.2.60G.7N1/-/",
+          "4QM.1.9.0.0.18.10.1.60G/-/",
+          "FPT.2.10.0.0.40.14.2.60G.725/-/",
+          "FPU.0.1.0.0.41.14.2.60G.7N1/-/",
+          "CYO.24.75.3.0.170.103.1.N51/-/",
+          "DEZ.43.127.4.1.419.215.2.1XF.322/-/",
+          "13P.15.44.3.0.403.204.5.1XF/-/",
+          "FP1.13.48.1.0.475.241.2.1XF.N51/-/",
+          "HQ.14.15.2.1.470.241.2.3EL.1XF/-/",
+          "784.0.4.0.0/-"
+        ],
+        "bowl": [
+          "60G.19.27.1.4",
+          "FRT.49.102.4.0",
+          "CN9.14.21.0.0",
+          "N51.58.66.0.1",
+          "1XF.55.187.8.3",
+          "3EL.38.72.5.2"
+        ],
+        "extras": "0.8.0.4.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "1XF": "Mohammad Asghar",
+          "322": "Saifullah Bangash",
+          "3EL": "Danish Aziz",
+          "4QM": "Abdullah Shafique",
+          "5": "Murali Vijay",
+          "60G": "Muhammad Umar",
+          "725": "Omair Yousuf",
+          "784": "Athar Mahmood",
+          "7N1": "Ghazi Ghori",
+          "A55": "Hamza Sheraz",
+          "CN9": "Rameez Aziz",
+          "CYO": "Hamza Nazar",
+          "DEZ": "Ahmad Hassan",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "FRT": "Mohammad Hamza Sohail",
+          "HQ": "Hasan Ali",
+          "N51": "Mohammad Raza"
+        },
+        "partnerships": []
+      },
       "runs": 241,
       "team": "Sialkot Region Blue",
       "wickets": 10
     },
     {
       "balls": 454,
+      "card": {
+        "bat": [
+          "9PC.4.6.0.0.12.1.2.784.FP1/-/",
+          "QLU.37.78.4.1.158.85.2.13P.FP1/-/",
+          "1XF.7.5.1.0.25.14.2.HQ.FP1/-/",
+          "725.29.52.6.0.130.71.1.CYO/-/",
+          "CN9.49.79.7.0.271.161.2.DEZ.FP1/-/",
+          "7N1.88.124.14.0.421.267.3.784/-/",
+          "3EL.31.59.5.0.383.237.5.CYO/-/",
+          "322.14.29.2.0/-",
+          "N51.11.17.0.1.446.279.1.784/-/",
+          "FRT.1.5.0.0.454.280.1.HQ/-/",
+          "60G.0.0.0.0.454.280.13/-/"
+        ],
+        "bowl": [
+          "HQ.37.82.1.2",
+          "784.72.108.2.3",
+          "13P.46.90.4.1",
+          "DEZ.41.48.1.1",
+          "CYO.75.126.1.2"
+        ],
+        "extras": "5.4.0.0.0",
+        "names": {
+          "13P": "Amad Butt",
+          "1XF": "Mohammad Asghar",
+          "322": "Saifullah Bangash",
+          "3EL": "Danish Aziz",
+          "5": "Murali Vijay",
+          "60G": "Muhammad Umar",
+          "725": "Omair Yousuf",
+          "784": "Athar Mahmood",
+          "7N1": "Ghazi Ghori",
+          "9PC": "Haroon Arshad",
+          "CN9": "Rameez Aziz",
+          "CYO": "Hamza Nazar",
+          "DEZ": "Ahmad Hassan",
+          "FP1": "Afzal Manzoor",
+          "FRT": "Mohammad Hamza Sohail",
+          "HQ": "Hasan Ali",
+          "N51": "Mohammad Raza",
+          "QLU": "Abdul Basit"
+        },
+        "partnerships": []
+      },
       "runs": 280,
       "team": "Karachi Region Blues",
       "wickets": 10
     },
     {
       "balls": 472,
+      "card": {
+        "bat": [
+          "17Y.141.195.17.1.415.307.2.1XF.7N1/-/",
+          "A55.14.20.2.0.33.23.2.N51.3EL/-/",
+          "4QM.48.78.9.0.170.110.2.3EL.7N1/-/",
+          "FPT.26.52.2.1.282.182.2.FRT.7N1/-/",
+          "FPU.95.96.10.3/-",
+          "CYO.13.11.1.1.435.336.2.FRT.60G/-/",
+          "13P.33.14.2.3/-",
+          "FP1/-",
+          "DEZ/-",
+          "784/-",
+          "HQ/-"
+        ],
+        "bowl": [
+          "FRT.94.112.0.2",
+          "1XF.131.138.1.1",
+          "N51.63.72.2.1",
+          "CN9.28.36.0.0",
+          "3EL.63.102.1.1",
+          "QLU.4.6.0.0",
+          "9PC.4.6.0.0"
+        ],
+        "extras": "0.1.4.5.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "1XF": "Mohammad Asghar",
+          "3EL": "Danish Aziz",
+          "4QM": "Abdullah Shafique",
+          "60G": "Muhammad Umar",
+          "784": "Athar Mahmood",
+          "7N1": "Ghazi Ghori",
+          "9PC": "Haroon Arshad",
+          "A55": "Hamza Sheraz",
+          "CN9": "Rameez Aziz",
+          "CYO": "Hamza Nazar",
+          "DEZ": "Ahmad Hassan",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "FRT": "Mohammad Hamza Sohail",
+          "HQ": "Hasan Ali",
+          "N51": "Mohammad Raza",
+          "QLU": "Abdul Basit"
+        },
+        "partnerships": []
+      },
       "runs": 388,
       "team": "Sialkot Region Blue",
       "wickets": 5
     },
     {
       "balls": 462,
+      "card": {
+        "bat": [
+          "QLU.0.4.0.0.4.0.5.784/-/",
+          "322.41.118.7.0.221.85.5.784/-/",
+          "1XF.18.45.3.0.96.31.8.CYO.FP1/-/",
+          "9PC.5.18.1.0.140.41.1.CYO/-/",
+          "725.100.161.14.0/-",
+          "CN9.53.116.7.0/-",
+          "3EL/-",
+          "7N1/-",
+          "FRT/-",
+          "60G/-",
+          "N51/-"
+        ],
+        "bowl": [
+          "784.43.96.5.2",
+          "CYO.106.168.2.2",
+          "HQ.13.60.4.0",
+          "13P.9.72.7.0",
+          "DEZ.25.30.0.0",
+          "A55.21.36.0.0"
+        ],
+        "extras": "6.4.0.0.0",
+        "names": {
+          "13P": "Amad Butt",
+          "1XF": "Mohammad Asghar",
+          "322": "Saifullah Bangash",
+          "3EL": "Danish Aziz",
+          "5": "Murali Vijay",
+          "60G": "Muhammad Umar",
+          "725": "Omair Yousuf",
+          "784": "Athar Mahmood",
+          "7N1": "Ghazi Ghori",
+          "9PC": "Haroon Arshad",
+          "A55": "Hamza Sheraz",
+          "CN9": "Rameez Aziz",
+          "CYO": "Hamza Nazar",
+          "DEZ": "Ahmad Hassan",
+          "FP1": "Afzal Manzoor",
+          "FRT": "Mohammad Hamza Sohail",
+          "HQ": "Hasan Ali",
+          "N51": "Mohammad Raza",
+          "QLU": "Abdul Basit"
+        },
+        "partnerships": []
+      },
       "runs": 227,
       "team": "Karachi Region Blues",
       "wickets": 4

@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9M2.44.22.5.3.40.66.2.69O.4O/37.50-182.93/",
+          "7KV.7.5.0.1.12.20.2.YT.CQD/-/",
+          "KM.17.20.2.0.55.78.2.72V.YT/1.00-16.67/",
+          "D0Z.8.6.0.1.50.76.2.6ZF.YT/16.50-206.25/",
+          "YV.30.24.0.2/36.50-112.31",
+          "1CV.40.30.1.2.102.143.6.CQD/1.50-16.67/",
+          "7SA.20.12.0.2.118.171.2.YT.6Z2/40.00-133.33/",
+          "Z3.1.2.0.0/63.00-170.27",
+          "6ZA/9.00-75.00",
+          "FV5/1.00-100.00",
+          "FUD/0.00-0.00"
+        ],
+        "bowl": [
+          "69O.31.24.0.1",
+          "YT.35.24.0.2",
+          "7KP.39.18.0.0",
+          "CQD.37.24.0.1",
+          "6ZF.28.18.0.1",
+          "72V.8.12.0.1"
+        ],
+        "extras": "1.1.10.1.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "2": "Ganapathi Vignesh",
+          "4O": "David Warner",
+          "69O": "Shahab Alam",
+          "6Z2": "Rashid Khan",
+          "6ZA": "Nandan Yadav",
+          "6ZF": "Dev Shah",
+          "72V": "Santosh Yadav",
+          "7KP": "Ripon Mondol",
+          "7KV": "Jishan Alam",
+          "7SA": "Gulshan Jha",
+          "9M2": "Ariful Islam",
+          "CQD": "Jahandad Khan",
+          "D0Z": "Deepak Dumre",
+          "FUD": "Unish Singh Thakuri",
+          "FV5": "Yuvraj Khatri",
+          "KM": "Mark Watt",
+          "YT": "Karan KC",
+          "YV": "Pawan Sarraf",
+          "Z3": "Sompal Kami"
+        },
+        "partnerships": [
+          "9M2.13.7.7KV.7.5.20.12",
+          "9M2.31.15.KM.15.13.46.28",
+          "KM.7.6.D0Z.2.4.10.10",
+          "D0Z.1.3.YV.1.2.2.5",
+          "YV.20.17.1CV.40.30.65.47",
+          "YV.3.4.7SA.20.12.28.16",
+          "YV.6.1.Z3.1.2.9.3"
+        ]
+      },
       "runs": 180,
       "team": "Karnali Yaks",
       "wickets": 6
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "4O.16.10.3.0.12.18.1.Z3/-/",
+          "4UH.9.11.0.1.25.28.1.6ZA/13.00-100.00/",
+          "7SJ.20.27.0.1.69.82.2.KM.7SA/0.00-0.00/",
+          "6Z2.50.33.3.2.101.144.2.1CV.YV/17.00-121.43/",
+          "4O3.5.4.0.0.75.89.2.1CV.D0Z/33.00-113.79/",
+          "YT.44.20.4.3.108.160.2.Z3.9M2/8.00-44.44/",
+          "CQD.22.10.1.2/5.00-62.50",
+          "72V.5.3.1.0/-",
+          "6ZF/-",
+          "7KP/9.00-112.50",
+          "69O/4.00-66.67"
+        ],
+        "bowl": [
+          "KM.26.24.0.1",
+          "Z3.44.24.0.2",
+          "6ZA.28.22.0.1",
+          "1CV.32.24.0.2",
+          "FV5.10.6.0.0",
+          "7SA.23.12.0.0",
+          "YV.17.6.0.0"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "2": "Ganapathi Vignesh",
+          "4O": "David Warner",
+          "4O3": "Bhim Sharki",
+          "4UH": "Smit Patel",
+          "69O": "Shahab Alam",
+          "6Z2": "Rashid Khan",
+          "6ZA": "Nandan Yadav",
+          "6ZF": "Dev Shah",
+          "72V": "Santosh Yadav",
+          "7KP": "Ripon Mondol",
+          "7SA": "Gulshan Jha",
+          "7SJ": "Mohammad Aadil Alam",
+          "9M2": "Ariful Islam",
+          "CQD": "Jahandad Khan",
+          "D0Z": "Deepak Dumre",
+          "FV5": "Yuvraj Khatri",
+          "KM": "Mark Watt",
+          "YT": "Karan KC",
+          "YV": "Pawan Sarraf",
+          "Z3": "Sompal Kami"
+        },
+        "partnerships": [
+          "4O.16.10.4UH.1.2.18.12",
+          "4UH.8.9.7SJ.2.4.10.13",
+          "7SJ.18.23.6Z2.32.21.54.44",
+          "6Z2.2.2.4O3.5.4.7.6",
+          "6Z2.16.10.YT.34.16.55.26",
+          "YT.10.4.CQD.6.3.16.7",
+          "CQD.16.7.72V.5.3.21.10"
+        ]
+      },
       "runs": 181,
       "team": "Kathmandu Gurkhas",
       "wickets": 6

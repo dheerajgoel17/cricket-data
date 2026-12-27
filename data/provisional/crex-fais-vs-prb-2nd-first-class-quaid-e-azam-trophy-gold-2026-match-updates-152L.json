@@ -6,18 +6,158 @@
   "innings": [
     {
       "balls": 692,
+      "card": {
+        "bat": [
+          "7MY.29.41.5.0.85.59.2.LXU.7MO/-/",
+          "70A.7.14.1.0.23.11.2.9KS.CUJ/-/",
+          "3LU.48.93.9.0.200.127.2.9KS.7MO/-/",
+          "D23.133.226.20.1.566.373.2.LXU.MAY/-/",
+          "NA.200.252.35.1/-",
+          "184.70.69.9.2/-",
+          "199/-",
+          "QLV/-",
+          "QLW/-",
+          "77G/-",
+          "6HY/-"
+        ],
+        "bowl": [
+          "CPQ.75.168.6.0",
+          "9KS.139.180.5.2",
+          "LXU.103.132.2.2",
+          "MAY.100.120.1.0",
+          "B1U.66.84.3.0",
+          "CUJ.8.8.0.0"
+        ],
+        "extras": "3.9.1.3.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3LU": "Nabi Gul",
+          "5": "Murali Vijay",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "77G": "Niaz Khan",
+          "7MO": "Ali Shan",
+          "7MY": "Maaz Sadaqat",
+          "9KS": "Asad Raza",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "D23": "Najab Khan",
+          "LXU": "Mudasar Zunair",
+          "MAY": "Daniyal Ali Khan",
+          "NA": "Mohammad Rizwan",
+          "QLV": "Muhammad Adnan",
+          "QLW": "Mohammad Wisal"
+        },
+        "partnerships": []
+      },
       "runs": 503,
       "team": "Peshawar Region Blue",
       "wickets": 4
     },
     {
       "balls": 554,
+      "card": {
+        "bat": [
+          "B1U.31.57.5.0.108.44.5.QLV/-/",
+          "LDO.25.74.4.0.141.69.5.QLV/-/",
+          "B01.42.90.6.0.291.147.2.199.QLW/-/",
+          "CUJ.72.98.14.0.350.192.2.6HY.NA/-/",
+          "3YP.16.46.2.0.375.193.1.6HY/-/",
+          "7MO.21.65.2.0.487.241.2.77G.6HY/-/",
+          "QLX.24.62.4.0.494.241.2.199.184/-/",
+          "MAY.0.16.0.0.514.242.1.77G/-/",
+          "CPQ.6.25.0.0.548.257.1.QLV/-/",
+          "LXU.8.20.1.0/-",
+          "9KS.1.6.0.0.554.259.5.6HY/-/"
+        ],
+        "bowl": [
+          "199.66.132.7.2",
+          "QLW.42.102.6.0",
+          "77G.55.114.4.2",
+          "QLV.50.96.4.3",
+          "6HY.25.74.2.3",
+          "7MY.13.36.0.0"
+        ],
+        "extras": "4.4.0.5.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3YP": "Awais Zafar",
+          "5": "Murali Vijay",
+          "6HY": "Sajid Khan",
+          "77G": "Niaz Khan",
+          "7MO": "Ali Shan",
+          "7MY": "Maaz Sadaqat",
+          "9KS": "Asad Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "LDO": "Sameer Saqib",
+          "LXU": "Mudasar Zunair",
+          "MAY": "Daniyal Ali Khan",
+          "NA": "Mohammad Rizwan",
+          "QLV": "Muhammad Adnan",
+          "QLW": "Mohammad Wisal",
+          "QLX": "Muhammad Afzal"
+        },
+        "partnerships": []
+      },
       "runs": 259,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 579,
+      "card": {
+        "bat": [
+          "B1U.39.121.7.0.234.76.2.QLW.NA/-/",
+          "LDO.1.7.0.0.17.8.2.QLW.184/-/",
+          "B01.35.166.3.0.350.131.5.7MY/-/",
+          "CUJ.19.9.3.0.259.95.2.199.184/-/",
+          "3YP.65.117.10.1.496.203.2.QLW.184/-/",
+          "7MO.31.71.4.1.480.195.5.6HY/-/",
+          "QLX.5.18.0.0.515.207.2.77G.QLW/-/",
+          "MAY.7.29.1.0.545.213.2.QLW.184/-/",
+          "CPQ.0.11.0.0.548.213.2.199.184/-/",
+          "LXU.4.21.0.0.579.219.5.7MY/-/",
+          "9KS.2.11.0.0/-"
+        ],
+        "bowl": [
+          "QLW.37.120.7.4",
+          "199.78.114.4.2",
+          "6HY.43.132.8.1",
+          "QLV.15.72.5.0",
+          "77G.17.96.8.1",
+          "7MY.23.45.1.2"
+        ],
+        "extras": "5.1.3.2.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3YP": "Awais Zafar",
+          "5": "Murali Vijay",
+          "6HY": "Sajid Khan",
+          "77G": "Niaz Khan",
+          "7MO": "Ali Shan",
+          "7MY": "Maaz Sadaqat",
+          "9KS": "Asad Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "LDO": "Sameer Saqib",
+          "LXU": "Mudasar Zunair",
+          "MAY": "Daniyal Ali Khan",
+          "NA": "Mohammad Rizwan",
+          "QLV": "Muhammad Adnan",
+          "QLW": "Mohammad Wisal",
+          "QLX": "Muhammad Afzal"
+        },
+        "partnerships": []
+      },
       "runs": 219,
       "team": "Faisalabad Region",
       "wickets": 10

@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "D7H.0.5.0.0.5.0.2.4W0.GI6/-/",
+          "4Y6.106.108.12.2.230.223.2.5EP.BHJ/-/",
+          "4WF.72.87.8.2.172.162.2.5EX.4VV/-/",
+          "CZY.58.46.9.1.257.262.2.IS.M77/-/",
+          "D79.36.23.5.1.288.337.2.5EX.4VV/-/",
+          "5EU.54.22.6.3/-",
+          "M4X.11.7.1.1.297.353.2.BHJ.5EP/-/",
+          "147.2.2.0.0.299.355.2.BHJ.5EX/-/",
+          "DH2.2.1.0.0/-",
+          "FUS/-",
+          "QKZ/-"
+        ],
+        "bowl": [
+          "4W0.65.48.0.1",
+          "5EP.69.54.0.1",
+          "5EX.60.60.0.2",
+          "IS.61.60.0.1",
+          "BHJ.72.48.0.2",
+          "B7P.25.30.0.0"
+        ],
+        "extras": "0.5.11.0.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "2": "Ganapathi Vignesh",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4WF": "Cam Fletcher",
+          "4Y6": "Dale Phillips",
+          "5EP": "Jake Gibson",
+          "5EU": "Ryan Harrison",
+          "5EX": "Josh Clarkson",
+          "B7P": "Angus Schaw",
+          "BHJ": "Toby Findlay",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "D7H": "Luke Watson",
+          "DH2": "Angus Olliver",
+          "FUS": "Samrath Singh",
+          "GI6": "Sam Cassidy",
+          "IS": "Ajaz Patel",
+          "M4X": "Jaskaran Sandhu",
+          "M77": "Oscar Mabin",
+          "QKZ": "Harry Cullen Hieatt"
+        },
+        "partnerships": [
+          "D7H.0.5.4Y6.0.0.0.5",
+          "4Y6.82.81.4WF.72.87.162.168",
+          "4Y6.24.27.CZY.33.31.61.58",
+          "CZY.25.15.D79.14.12.39.27",
+          "D79.22.11.5EU.49.20.75.31",
+          "5EU.5.2.M4X.11.7.16.9",
+          "5EU.0.0.147.2.2.2.2",
+          "5EU.0.0.DH2.2.1.2.1"
+        ]
+      },
       "fow": [
         5,
         172,
@@ -30,6 +87,65 @@
     },
     {
       "balls": 275,
+      "card": {
+        "bat": [
+          "4VV.31.29.4.0.63.53.2.FUS.CZY/-/",
+          "M7X.3.13.0.0.20.13.2.QKZ.5EU/-/",
+          "GI6.1.6.0.0.37.26.2.DH2.5EU/-/",
+          "MF.101.103.7.3.223.228.2.147.5EU/-/",
+          "4VU.11.10.2.0.78.71.2.FUS.D7H/-/",
+          "5EX.88.77.6.3.246.256.2.FUS.8FQ/-/",
+          "5EP.9.11.1.0.247.256.2.147.QKZ/-/",
+          "B7P.6.7.1.0.268.275.2.DH2.147/-/",
+          "IS.8.11.0.0.262.269.4.8FQ/-/",
+          "BHJ.9.7.1.0.275.283.2.147.CZY/-/",
+          "4W0.0.3.0.0/-"
+        ],
+        "bowl": [
+          "DH2.40.48.1.2",
+          "QKZ.67.54.0.1",
+          "FUS.59.60.0.3",
+          "M4X.32.36.0.0",
+          "5EU.31.36.0.0",
+          "147.49.41.0.3"
+        ],
+        "extras": "0.5.9.2.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "5EP": "Jake Gibson",
+          "5EU": "Ryan Harrison",
+          "5EX": "Josh Clarkson",
+          "8FQ": "Jock McKenzie",
+          "B7P": "Angus Schaw",
+          "BHJ": "Toby Findlay",
+          "CZY": "Bevon-John Jacobs",
+          "D7H": "Luke Watson",
+          "DH2": "Angus Olliver",
+          "FUS": "Samrath Singh",
+          "GI6": "Sam Cassidy",
+          "IS": "Ajaz Patel",
+          "M4X": "Jaskaran Sandhu",
+          "M7X": "Taylor Bettelheim",
+          "MF": "Tom Bruce",
+          "QKZ": "Harry Cullen Hieatt"
+        },
+        "partnerships": [
+          "4VV.9.7.M7X.3.13.13.20",
+          "4VV.10.11.GI6.1.6.13.17",
+          "4VV.12.11.MF.15.15.27.26",
+          "MF.7.5.4VU.11.10.18.15",
+          "MF.79.83.5EX.69.64.157.147",
+          "5EX.19.13.5EP.9.10.28.23",
+          "5EP.0.1.B7P.0.0.0.1",
+          "B7P.5.4.IS.8.11.13.15",
+          "B7P.1.3.BHJ.3.3.6.6",
+          "BHJ.6.4.4W0.0.3.8.7"
+        ]
+      },
       "fow": [
         20,
         37,

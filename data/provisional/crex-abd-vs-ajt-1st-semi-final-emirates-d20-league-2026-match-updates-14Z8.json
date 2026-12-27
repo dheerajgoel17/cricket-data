@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QJA.40.25.8.0.39.58.2.8KW.NUD/-/",
+          "AFG.15.16.0.1.43.62.2.NUD.QJ6/-/",
+          "GDB.22.19.2.1.74.108.1.8KW/-/",
+          "3EM.55.33.3.4.114.175.2.QD2.A7R/-/",
+          "QCG.4.5.1.0.85.124.2.AP9.GDG/-/",
+          "AAD.35.22.2.2/-",
+          "M15.0.1.0.0/-",
+          "D7P/-",
+          "QJB/-",
+          "QIW/-",
+          "8KL/-"
+        ],
+        "bowl": [
+          "AP9.37.24.0.1",
+          "NUD.33.18.0.1",
+          "GDP.35.24.0.0",
+          "8KW.26.24.0.2",
+          "GW3.15.6.0.0",
+          "QD2.35.24.0.1"
+        ],
+        "extras": "2.2.9.1.0",
+        "names": {
+          "3EM": "Lovepreet Singh",
+          "4": "Kuthethur Vasudevadas",
+          "8KL": "Sheraz Ahmad Piya",
+          "8KW": "Zuhaib Zubair",
+          "A7R": "Nasir Faraz",
+          "AAD": "Lahiru Sandaruwan",
+          "AFG": "Shahrukh Amin",
+          "AP9": "Omid Rehman",
+          "D7P": "Muhammed Aniq",
+          "GDB": "Muhammad Aftab",
+          "GDG": "Syed Haider Wasi Shah",
+          "GDP": "Siyam Khan",
+          "GW3": "Farman Ullah",
+          "M15": "Ishan Rajesh",
+          "NUD": "Ahmad Ali Khilji",
+          "QCG": "Alam Khan Sahar",
+          "QD2": "Muditha Disanayaka",
+          "QIW": "Rahim Khan Muhammad",
+          "QJ6": "MD Aftab",
+          "QJA": "Hasith Fernando",
+          "QJB": "Muhammad Rohaan"
+        },
+        "partnerships": [
+          "QJA.40.25.AFG.15.15.58.40",
+          "AFG.0.1.GDB.4.3.4.4",
+          "GDB.18.16.3EM.26.15.46.31",
+          "3EM.12.6.QCG.4.5.16.11",
+          "3EM.17.12.AAD.26.17.51.29",
+          "AAD.9.5.M15.0.1.10.6"
+        ]
+      },
       "runs": 185,
       "team": "Ajman",
       "wickets": 5
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "QJ6.9.7.1.0.19.26.2.QJB.QJA/-/",
+          "QCW.73.51.6.4/-",
+          "A7R.33.15.4.1.46.80.2.D7P.AFG/-/",
+          "GDG.11.10.1.0.63.105.2.GDB.QCG/-/",
+          "CQP.8.8.0.0.75.115.2.GDB.D7P/-/",
+          "8KW.11.10.0.1.89.129.4.3EM.GDB/-/",
+          "NUD.28.13.0.3/-",
+          "GW3/-",
+          "QD2/-",
+          "AP9/-",
+          "GDP/-"
+        ],
+        "bowl": [
+          "QIW.23.12.0.0",
+          "QJB.29.18.0.1",
+          "8KL.33.18.0.0",
+          "AAD.33.18.0.0",
+          "D7P.44.24.0.1",
+          "GDB.20.24.0.2"
+        ],
+        "extras": "3.1.9.0.0",
+        "names": {
+          "3EM": "Lovepreet Singh",
+          "4": "Kuthethur Vasudevadas",
+          "8KL": "Sheraz Ahmad Piya",
+          "8KW": "Zuhaib Zubair",
+          "A7R": "Nasir Faraz",
+          "AAD": "Lahiru Sandaruwan",
+          "AFG": "Shahrukh Amin",
+          "AP9": "Omid Rehman",
+          "CQP": "Rayan Khan",
+          "D7P": "Muhammed Aniq",
+          "GDB": "Muhammad Aftab",
+          "GDG": "Syed Haider Wasi Shah",
+          "GDP": "Siyam Khan",
+          "GW3": "Farman Ullah",
+          "NUD": "Ahmad Ali Khilji",
+          "QCG": "Alam Khan Sahar",
+          "QCW": "Muhammad Fawad",
+          "QD2": "Muditha Disanayaka",
+          "QIW": "Rahim Khan Muhammad",
+          "QJ6": "MD Aftab",
+          "QJA": "Hasith Fernando",
+          "QJB": "Muhammad Rohaan"
+        },
+        "partnerships": [
+          "QJ6.9.7.QCW.15.12.26.19",
+          "QCW.18.12.A7R.33.15.54.27",
+          "QCW.9.7.GDG.11.10.25.17",
+          "QCW.2.4.CQP.8.8.10.12",
+          "QCW.3.4.8KW.11.10.14.14",
+          "QCW.26.12.NUD.28.13.57.25"
+        ]
+      },
       "runs": 186,
       "team": "Abu Dhabi",
       "wickets": 5

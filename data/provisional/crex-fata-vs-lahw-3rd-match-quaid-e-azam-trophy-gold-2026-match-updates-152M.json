@@ -6,24 +6,208 @@
   "innings": [
     {
       "balls": 505,
+      "card": {
+        "bat": [
+          "9MV.32.39.6.0.78.72.2.QLR.M72/-/",
+          "CN3.29.39.5.0.75.67.2.QLR.HIM/-/",
+          "CWM.33.29.6.0.119.108.2.QLS.HIM/-/",
+          "8FV.4.12.0.0.112.106.5.QLR/-/",
+          "CN4.29.61.4.0.228.167.5.778/-/",
+          "QLT.115.190.17.0.495.355.2.600.QLS/-/",
+          "791.69.92.9.1.416.299.1.QLR/-/",
+          "IZ.25.38.4.0.490.351.2.QLR.7GY/-/",
+          "CT0.0.2.0.0.492.351.5.QLR/-/",
+          "BFE.0.1.0.0.505.362.2.600.778/-/",
+          "FTY.7.9.1.0/-"
+        ],
+        "bowl": [
+          "600.73.121.2.2",
+          "QLS.57.96.1.1",
+          "778.70.84.2.1",
+          "QLR.97.126.3.6",
+          "CU6.37.36.0.0",
+          "F2.16.42.2.0"
+        ],
+        "extras": "10.2.0.7.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "600": "Salman Mirza",
+          "778": "Aamir Jamal",
+          "791": "Rehan Afridi",
+          "7GY": "Ali Zaryab Asif",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CT0": "Shahid Aziz",
+          "CU6": "Mohammad Faiq",
+          "CWM": "Salman Khan JNR",
+          "F2": "Babar Azam",
+          "FTY": "Afaq Afridi",
+          "HIM": "Zain Bin Farooq",
+          "IZ": "Shaheen Afridi",
+          "M72": "Mohib Haider Bhatti",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLT": "Fawad Arshad"
+        },
+        "partnerships": []
+      },
       "runs": 362,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "M72.5.8.1.0.12.8.2.CT0.9MV/-/",
+          "7GY.51.76.6.0.141.111.2.CT0.791/-/",
+          "CU6.26.33.3.1.93.71.2.IZ.9MV/-/",
+          "F2.28.40.6.0.168.120.2.FTY.791/-/",
+          "722.7.22.1.0.183.128.1.IZ/-/",
+          "API.10.10.2.0.189.136.1.FTY/-/",
+          "HIM.0.1.0.0.184.128.5.IZ/-/",
+          "778.74.63.12.2.275.230.5.QLT/-/",
+          "600.13.8.3.0.217.189.4.FTY/-/",
+          "QLS.8.30.1.0/-",
+          "QLR.2.8.0.0.296.234.2.FTY.CWM/-/"
+        ],
+        "bowl": [
+          "IZ.69.114.4.3",
+          "CT0.56.78.3.2",
+          "FTY.55.56.1.3",
+          "BFE.45.36.0.0",
+          "QLT.5.12.0.1"
+        ],
+        "extras": "4.0.3.3.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "600": "Salman Mirza",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "791": "Rehan Afridi",
+          "7GY": "Ali Zaryab Asif",
+          "9MV": "Mohammad Farooq",
+          "API": "Mohammad Mohsin",
+          "BFE": "Siraj Uddin",
+          "CT0": "Shahid Aziz",
+          "CU6": "Mohammad Faiq",
+          "CWM": "Salman Khan JNR",
+          "F2": "Babar Azam",
+          "FTY": "Afaq Afridi",
+          "HIM": "Zain Bin Farooq",
+          "IZ": "Shaheen Afridi",
+          "M72": "Mohib Haider Bhatti",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLT": "Fawad Arshad"
+        },
+        "partnerships": []
+      },
       "runs": 234,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 355,
+      "card": {
+        "bat": [
+          "9MV.123.113.9.8.200.196.2.CU6.778/-/",
+          "CN3.8.20.1.0.42.22.1.778/-/",
+          "BFE.0.6.0.0.54.22.2.778.CU6/-/",
+          "CWM.53.64.6.0.205.196.5.600/-/",
+          "CN4.6.31.0.0.248.211.2.QLR.HIM/-/",
+          "8FV.18.55.2.0.337.259.1.600/-/",
+          "QLT.3.15.0.0.265.215.2.QLS.HIM/-/",
+          "791.14.29.2.0.319.243.1.CU6/-/",
+          "CT0.33.19.2.3.355.283.2.QLR.CU6/-/",
+          "IZ.0.1.0.0.338.259.1.600/-/",
+          "FTY.2.6.0.0/-"
+        ],
+        "bowl": [
+          "600.78.96.3.3",
+          "QLR.42.85.2.2",
+          "778.66.72.1.2",
+          "QLS.45.60.1.1",
+          "CU6.39.42.1.2"
+        ],
+        "extras": "5.8.6.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "600": "Salman Mirza",
+          "778": "Aamir Jamal",
+          "791": "Rehan Afridi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CT0": "Shahid Aziz",
+          "CU6": "Mohammad Faiq",
+          "CWM": "Salman Khan JNR",
+          "FTY": "Afaq Afridi",
+          "HIM": "Zain Bin Farooq",
+          "IZ": "Shaheen Afridi",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLT": "Fawad Arshad"
+        },
+        "partnerships": []
+      },
       "runs": 283,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 259,
+      "card": {
+        "bat": [
+          "M72.0.3.0.0.3.0.5.IZ/-/",
+          "7GY.0.6.0.0.12.4.2.CT0.791/-/",
+          "CU6.18.31.3.0.69.29.5.FTY/-/",
+          "F2.42.78.6.0.201.102.2.CT0.9MV/-/",
+          "722.1.11.0.0.82.31.1.FTY/-/",
+          "API.31.43.5.0.164.89.2.CT0.IZ/-/",
+          "HIM.44.57.3.3.252.161.4.CN4/-/",
+          "778.23.21.4.0.238.150.5.FTY/-/",
+          "600.0.3.0.0.259.170.2.FTY.8FV/-/",
+          "QLS.0.2.0.0.254.161.1.CT0/-/",
+          "QLR.4.4.1.0/-"
+        ],
+        "bowl": [
+          "IZ.45.60.1.1",
+          "CT0.32.54.4.4",
+          "FTY.46.79.0.4",
+          "QLT.34.54.1.0",
+          "CN4.11.12.0.0"
+        ],
+        "extras": "2.0.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "600": "Salman Mirza",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "791": "Rehan Afridi",
+          "7GY": "Ali Zaryab Asif",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "API": "Mohammad Mohsin",
+          "CN4": "Mohammad Wasim Khan",
+          "CT0": "Shahid Aziz",
+          "CU6": "Mohammad Faiq",
+          "F2": "Babar Azam",
+          "FTY": "Afaq Afridi",
+          "HIM": "Zain Bin Farooq",
+          "IZ": "Shaheen Afridi",
+          "M72": "Mohib Haider Bhatti",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLT": "Fawad Arshad"
+        },
+        "partnerships": []
+      },
       "runs": 170,
       "team": "Lahore Region Whites",
       "wickets": 10

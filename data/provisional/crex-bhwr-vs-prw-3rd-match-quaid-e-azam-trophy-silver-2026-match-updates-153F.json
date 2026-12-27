@@ -6,6 +6,53 @@
   "innings": [
     {
       "balls": 649,
+      "card": {
+        "bat": [
+          "HIK.35.80.4.0.138.55.2.1EC.QMF/-/",
+          "CX2.25.102.1.0.220.74.1.1EC/-/",
+          "CX5.3.33.0.0.206.73.2.1EC.BFF/-/",
+          "FQ2.39.100.5.0.404.148.1.LYK/-/",
+          "B20.55.124.3.0.494.191.2.1EB.773/-/",
+          "G2W.73.120.7.0.631.298.2.QMF.773/-/",
+          "M44.7.13.1.0.517.214.5.1EB/-/",
+          "6C7.33.42.4.0.595.269.1.QMF/-/",
+          "QM4.12.15.1.0.624.297.2.QMF.BH8/-/",
+          "M1H.6.15.1.0.649.304.5.1EB/-/",
+          "H5B.0.8.0.0/-"
+        ],
+        "bowl": [
+          "1EB.38.109.6.3",
+          "6JP.70.108.3.0",
+          "QMF.72.186.9.3",
+          "1EC.49.138.4.3",
+          "LYK.45.84.4.1",
+          "BFF.17.24.0.0"
+        ],
+        "extras": "9.4.0.3.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "6C7": "Muhammad Imran Randhawa",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "B20": "Mohammad Umair",
+          "BFF": "Abubakar Khan",
+          "BH8": "Abuzar Tariq",
+          "CX2": "Aun Shehzad",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "G2W": "Ali Afzal",
+          "H5B": "Mohammad Azab",
+          "HIK": "Mohammad Sudais",
+          "LYK": "Muhammed Abuzar",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "QM4": "Muhammad Khaqan Bashir",
+          "QMF": "Haris Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         138,
         148,
@@ -24,6 +71,54 @@
     },
     {
       "balls": 440,
+      "card": {
+        "bat": [
+          "773.86.96.9.3.156.115.5.M1H/-/",
+          "BFF.4.11.0.0.18.11.2.6C7.G2W/-/",
+          "9OO.13.39.1.0.126.89.2.H5B.M44/-/",
+          "BH8.0.1.0.0.128.90.2.M1H.FQ2/-/",
+          "1EC.8.12.0.1.157.115.1.QM4/-/",
+          "86X.14.25.1.0.227.143.1.M1H/-/",
+          "QMG.39.130.4.0.383.204.2.M1H.G2W/-/",
+          "QMF.45.103.4.1.440.219.5.M1H/-/",
+          "1EB.0.5.0.0.394.204.2.M1H.G2W/-/",
+          "6JP.6.18.0.1.431.218.5.M1H/-/",
+          "LYK.0.2.0.0/-"
+        ],
+        "bowl": [
+          "6C7.35.66.1.1",
+          "H5B.37.48.0.1",
+          "M1H.93.176.7.7",
+          "QM4.36.78.2.1",
+          "B20.15.60.2.0",
+          "HIK.1.12.1.0"
+        ],
+        "extras": "1.1.0.2.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "6C7": "Muhammad Imran Randhawa",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "86X": "Abbas Ali",
+          "9OO": "Waqar Ahmed",
+          "B20": "Mohammad Umair",
+          "BFF": "Abubakar Khan",
+          "BH8": "Abuzar Tariq",
+          "FQ2": "Mohammad Sheharyar",
+          "G2W": "Ali Afzal",
+          "H5B": "Mohammad Azab",
+          "HIK": "Mohammad Sudais",
+          "LYK": "Muhammed Abuzar",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "QM4": "Muhammad Khaqan Bashir",
+          "QMF": "Haris Khan",
+          "QMG": "Adil Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         18,
         126,
@@ -42,6 +137,50 @@
     },
     {
       "balls": 211,
+      "card": {
+        "bat": [
+          "HIK.0.4.0.0.4.0.5.1EB/-/",
+          "CX2.4.9.0.0.17.7.5.1EB/-/",
+          "CX5.20.30.2.0.58.29.1.LYK/-/",
+          "FQ2.0.1.0.0.18.7.2.1EB.LYK/-/",
+          "B20.22.61.0.0.149.69.2.1EB.773/-/",
+          "G2W.22.47.2.0.153.69.5.QMF/-/",
+          "M44.21.34.3.0/-",
+          "6C7.0.10.0.0.181.78.5.1EB/-/",
+          "QM4.1.6.0.0.190.81.1.QMF/-/",
+          "M1H.6.8.1.0.204.89.1.QMF/-/",
+          "H5B.0.1.0.0.211.97.2.QMF.1EC/-/"
+        ],
+        "bowl": [
+          "1EB.35.78.3.5",
+          "6JP.9.24.0.0",
+          "LYK.19.30.0.1",
+          "1EC.21.30.0.0",
+          "QMF.12.49.3.4"
+        ],
+        "extras": "1.0.0.0.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "6C7": "Muhammad Imran Randhawa",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "B20": "Mohammad Umair",
+          "CX2": "Aun Shehzad",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "G2W": "Ali Afzal",
+          "H5B": "Mohammad Azab",
+          "HIK": "Mohammad Sudais",
+          "LYK": "Muhammed Abuzar",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "QM4": "Muhammad Khaqan Bashir",
+          "QMF": "Haris Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         17,
@@ -72,6 +211,52 @@
     },
     {
       "balls": 214,
+      "card": {
+        "bat": [
+          "773.69.49.9.3.111.98.2.H5B.M44/-/",
+          "BFF.0.2.0.0.8.2.5.H5B/-/",
+          "9OO.5.10.0.0.27.9.5.6C7/-/",
+          "BH8.75.110.6.3/-",
+          "1EC.9.20.0.0.159.130.1.QM4/-/",
+          "86X.24.23.5.0.210.182.2.QM4.B20/-/",
+          "QMG.0.0.0.0/-",
+          "1EB/-",
+          "QMF/-",
+          "LYK/-",
+          "6JP/-"
+        ],
+        "bowl": [
+          "6C7.26.30.0.1",
+          "H5B.39.48.0.2",
+          "M1H.64.72.0.0",
+          "CX2.8.18.2.0",
+          "QM4.31.36.0.2",
+          "B20.14.10.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "6C7": "Muhammad Imran Randhawa",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "86X": "Abbas Ali",
+          "9OO": "Waqar Ahmed",
+          "B20": "Mohammad Umair",
+          "BFF": "Abubakar Khan",
+          "BH8": "Abuzar Tariq",
+          "CX2": "Aun Shehzad",
+          "H5B": "Mohammad Azab",
+          "LYK": "Muhammed Abuzar",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "QM4": "Muhammad Khaqan Bashir",
+          "QMF": "Haris Khan",
+          "QMG": "Adil Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         8,
         27,
