@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T09:47:48Z",
+ "generated_at_utc": "2026-12-27T09:53:55Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 69.9,
+   "hours_after_end": 70.0,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -111,7 +111,6 @@
   "hyh-vs-qub-16th-t20-national-t20-cup-silver-2026-match-updates-15NW": "2026-12-21T10:17:46Z",
   "hyh-vs-rar-19th-t20-national-t20-cup-silver-2026-match-updates-15NZ": "2026-12-22T10:53:27Z",
   "iai-vs-mf-28th-t20-oman-d20-league-2026-match-updates-1599": "2026-12-20T10:01:02Z",
-  "iai-vs-ros-25th-t20-oman-d20-league-2026-match-updates-1596": "2026-12-19T09:50:49Z",
   "ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026-match-updates-11AT": "2026-12-22T16:52:30Z",
   "ind-vs-sl-2nd-t20i-sri-lanka-tour-of-india-2026-match-updates-11AU": "2026-12-24T17:25:46Z",
   "ind-vs-sl-3rd-odi-sri-lanka-tour-of-india-2026-match-updates-11AS": "2026-12-19T14:19:47Z",
