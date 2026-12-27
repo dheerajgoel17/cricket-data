@@ -15,7 +15,7 @@ const base = { tipster_key: "one", tipster_name: "One", posted_at, match_key: "I
 
 describe("tipster report article", () => {
   const originalFetch = globalThis.fetch;
-  afterEach(() => { globalThis.fetch = originalFetch; });
+  afterEach(() => { globalThis.fetch = originalFetch; vi.useRealTimers(); });
 
   it("leads with published calls and prose without a record appendix", () => {
     const report = buildReport({ kind: "week", key: "2026-12-14", now: Date.parse("2026-12-21T00:00:00Z"), tips: [
@@ -47,6 +47,8 @@ describe("tipster report article", () => {
   });
 
   it("includes only dated, relevant external coverage when a fixture is named", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });  // news is only fetched for 7 days after the report's week ends
+    vi.setSystemTime(new Date("2026-12-22T00:00:00Z"));
     const report = buildReport({ kind: "week", key: "2026-12-14", tips: [
       { ...base, id: "settled", match_key: "Sydney Thunder vs Sydney Sixers", status: "won", pnl_u: 1 },
     ] as never[] }) as unknown as Report;
