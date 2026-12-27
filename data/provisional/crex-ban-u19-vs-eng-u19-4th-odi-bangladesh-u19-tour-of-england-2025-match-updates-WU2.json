@@ -5,6 +5,61 @@
   "innings": [
     {
       "balls": 270,
+      "card": {
+        "bat": [
+          "LM2.33.42.4.0.77.73.5.KLV/-/",
+          "KBJ.17.23.3.0.55.64.8.G57.KLW/89.50-120.95/",
+          "KP2.23.40.0.1.125.111.2.G59.G5C/24.00-102.13/",
+          "JVN.93.86.7.4/19.50-78.00",
+          "LLR.28.33.2.0.192.182.2.G53.G5A/0.00-0.00/",
+          "KC0.52.43.5.2.265.271.2.G5C.KLV/9.50-73.08/",
+          "LCM.6.4.0.0/6.00-100.00",
+          "KUC/-",
+          "ECY/3.00-23.08",
+          "EIQ/8.00-88.89",
+          "KML/0.00-0.00"
+        ],
+        "bowl": [
+          "G5C.60.42.0.1",
+          "KKH.23.24.0.0",
+          "G57.31.36.0.1",
+          "G59.42.60.0.1",
+          "KLV.35.54.0.1",
+          "G5A.18.12.0.0",
+          "G53.60.42.0.1"
+        ],
+        "extras": "4.6.16.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "ECY": "James Minto",
+          "EIQ": "Alex Green",
+          "G53": "Rizan Hossain",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5A": "Debasish Sarkar",
+          "G5C": "MD Al Fahad",
+          "JVN": "Thomas Rew",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "KKH": "Shariar Al Amin",
+          "KLV": "Shadhin Islam",
+          "KLW": "MD Abdullah",
+          "KML": "James Joseph Feldman",
+          "KP2": "Will Bennison",
+          "KUC": "Joe Hawkins",
+          "LCM": "Byron Lowe",
+          "LLR": "Jack Nelson",
+          "LM2": "Jack Hope Bell"
+        },
+        "partnerships": [
+          "LM2.30.33.KBJ.17.22.64.55",
+          "LM2.3.9.KP2.3.12.9.21",
+          "KP2.20.28.JVN.16.21.38.49",
+          "JVN.43.34.LLR.28.33.71.67",
+          "JVN.33.30.KC0.52.43.89.73",
+          "JVN.1.1.LCM.6.4.8.5"
+        ]
+      },
       "runs": 279,
       "team": "England U19",
       "wickets": 5

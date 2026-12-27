@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "13U.30.28.2.1.40.63.1.CE/20.00-109.89/",
+          "14K.52.31.4.3.77.104.2.174.10Q/25.93-126.17/",
+          "31R.9.11.0.0.61.87.5.174/24.04-126.71/",
+          "14D.26.20.1.1.109.139.2.1CG.N1/26.44-122.37/",
+          "15S.11.11.2.0.93.121.5.CE/21.26-127.34/",
+          "1KM.12.13.1.0/30.10-126.40",
+          "HA.12.6.2.0/17.30-120.67",
+          "1JU/9.13-89.02",
+          "1KU/8.95-129.77",
+          "KY/10.00-95.24",
+          "B3/4.58-74.36"
+        ],
+        "bowl": [
+          "5XK.37.24.0.0",
+          "1CG.19.18.0.1",
+          "93C.32.18.0.0",
+          "CE.26.24.0.2",
+          "8S.17.12.0.0",
+          "174.23.24.0.2"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "13U": "Saif Hassan",
+          "14D": "Towhid Hridoy",
+          "14K": "Tanzid Hasan",
+          "15S": "Shamim Hossain",
+          "174": "Noor Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "1JU": "Nasum Ahmed",
+          "1KM": "Jaker Ali",
+          "1KU": "Rishad Hossain",
+          "2": "Ganapathi Vignesh",
+          "31R": "Litton Das",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "HA": "Nurul Hasan",
+          "KY": "Taskin Ahmed",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "13U.30.28.14K.32.12.63.40",
+          "14K.15.10.31R.9.11.24.21",
+          "14K.5.9.14D.12.7.17.16",
+          "14D.6.5.15S.11.11.17.16",
+          "14D.8.8.1KM.10.8.18.16",
+          "1KM.2.5.HA.12.6.15.11"
+        ]
+      },
       "runs": 154,
       "team": "Bangladesh",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "17A.0.1.0.0.1.0.5.1JU/24.85-114.95/",
+          "10U.35.31.2.2.62.62.2.1KU.1KM/24.85-132.81/",
+          "10Q.5.12.1.0.25.18.5.1JU/29.55-110.17/",
+          "ME.16.14.2.0.51.51.3.1KU/20.64-121.71/",
+          "8S.15.15.0.1.78.77.1.B3/22.16-135.11/",
+          "1CG.30.16.1.3.94.109.2.KY.13U/15.27-117.46/",
+          "N1.6.8.0.0.103.124.4.HA.31R/17.49-118.61/",
+          "CE.20.11.2.1.110.132.2.B3.KY/14.83-130.56/",
+          "174.14.9.0.2.120.146.2.KY.HA/6.29-74.58/",
+          "93C.0.1.0.0.111.132.2.B3.31R/7.00-100.00/",
+          "5XK.2.3.0.0/5.00-44.12"
+        ],
+        "bowl": [
+          "1JU.11.24.1.2",
+          "KY.34.24.0.2",
+          "B3.28.24.0.3",
+          "1KU.18.24.0.2",
+          "15S.16.6.0.0",
+          "13U.39.18.0.0"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "13U": "Saif Hassan",
+          "15S": "Shamim Hossain",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1JU": "Nasum Ahmed",
+          "1KM": "Jaker Ali",
+          "1KU": "Rishad Hossain",
+          "2": "Ganapathi Vignesh",
+          "31R": "Litton Das",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "HA": "Nurul Hasan",
+          "KY": "Taskin Ahmed",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "17A.0.1.10U.0.0.0.1",
+          "10U.11.12.10Q.5.12.18.24",
+          "10U.16.13.ME.16.14.33.27",
+          "10U.8.6.8S.3.5.11.11",
+          "8S.12.10.1CG.3.6.15.16",
+          "1CG.27.10.N1.5.6.32.16",
+          "N1.1.2.CE.14.7.15.9",
+          "CE.6.4.174.2.3.8.7",
+          "174.0.0.93C.0.1.0.1",
+          "174.12.6.5XK.2.3.14.9"
+        ]
+      },
       "runs": 146,
       "team": "Afghanistan",
       "wickets": 10

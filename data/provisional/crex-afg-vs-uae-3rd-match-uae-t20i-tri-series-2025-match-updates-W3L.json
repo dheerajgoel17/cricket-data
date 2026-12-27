@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.7.11.1.0.19.16.2.A5R.7RD/25.69-134.56/",
+          "17A.54.40.4.3.74.100.2.AAN.7RD/11.90-92.25/",
+          "10Q.63.40.3.4.106.160.2.AAN.5I0/28.56-107.01/",
+          "2YI.10.7.1.0.86.120.2.A5R.8VQ/15.44-110.32/",
+          "1CG.20.12.0.2/13.94-109.72",
+          "N1.23.10.2.2/17.27-115.36",
+          "8S/22.40-135.92",
+          "CE/14.46-131.09",
+          "KV/7.67-83.64",
+          "11F/8.29-109.43",
+          "5XK/4.33-56.52"
+        ],
+        "bowl": [
+          "5I0.34.24.0.0",
+          "A5R.34.24.0.2",
+          "AAU.28.24.0.0",
+          "AAN.52.24.0.2",
+          "7TE.30.18.0.0",
+          "APJ.8.6.0.0"
+        ],
+        "extras": "0.2.9.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "5I0": "Junaid Siddique",
+          "5XK": "Fazalhaq Farooqi",
+          "7RD": "Rahul Chopra",
+          "7TE": "Dhruv Parashar",
+          "8S": "Mohammad Nabi",
+          "8VQ": "Ethan Carl D'Souza",
+          "A5R": "Muhammad Rohid Khan",
+          "AAN": "Muhammad Saghir Khan",
+          "AAU": "Haider Ali",
+          "APJ": "Harshit Kaushik",
+          "CE": "Rashid Khan",
+          "KV": "Sharafuddin Ashraf",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "10U.7.11.17A.6.8.16.19",
+          "17A.48.32.10Q.32.23.84.55",
+          "10Q.10.5.2YI.10.7.20.12",
+          "10Q.21.12.1CG.17.8.40.20",
+          "1CG.3.4.N1.23.10.28.14"
+        ]
+      },
       "runs": 188,
       "team": "Afghanistan",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D57.7.7.1.0.11.15.2.5XK.10Q/22.77-110.86/",
+          "3DX.67.37.4.6.58.90.2.KV.11F/37.73-155.80/",
+          "8VQ.12.11.1.0.49.76.5.CE/18.50-118.09/",
+          "7RD.52.35.3.3/31.82-118.12",
+          "3DY.1.3.0.0.61.91.1.CE/31.25-140.13/",
+          "APJ.4.11.0.0.83.107.2.8S.174/-/",
+          "7TE.1.4.0.0.90.111.2.CE.163/13.63-109.00/",
+          "AAN.0.2.0.0.93.112.2.KV.1CG/14.50-161.11/",
+          "AAU.2.5.0.0.103.122.2.KV.8S/22.00-169.23/",
+          "5I0.1.5.0.0/8.50-101.19",
+          "A5R/0.00-0.00"
+        ],
+        "bowl": [
+          "11F.36.24.0.0",
+          "5XK.24.18.0.1",
+          "KV.24.24.0.3",
+          "1CG.36.18.0.0",
+          "CE.21.24.0.3",
+          "8S.9.12.0.1"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "163": "Mohammad Ishaq",
+          "174": "Noor Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "3DX": "Muhammad Waseem",
+          "3DY": "Asif Khan",
+          "5I0": "Junaid Siddique",
+          "5XK": "Fazalhaq Farooqi",
+          "7RD": "Rahul Chopra",
+          "7TE": "Dhruv Parashar",
+          "8S": "Mohammad Nabi",
+          "8VQ": "Ethan Carl D'Souza",
+          "A5R": "Muhammad Rohid Khan",
+          "AAN": "Muhammad Saghir Khan",
+          "AAU": "Haider Ali",
+          "APJ": "Harshit Kaushik",
+          "CE": "Rashid Khan",
+          "D57": "Mohammad Zuhaib Khan",
+          "KV": "Sharafuddin Ashraf"
+        },
+        "partnerships": [
+          "D57.5.4.3DX.8.4.15.8",
+          "3DX.49.27.8VQ.12.11.61.38",
+          "3DX.10.6.7RD.4.3.14.9",
+          "7RD.0.0.3DY.1.3.1.3",
+          "7RD.11.11.APJ.4.11.16.22",
+          "7RD.2.3.7TE.1.4.4.7",
+          "7RD.1.1.AAN.0.2.1.3",
+          "7RD.8.5.AAU.2.5.10.10",
+          "7RD.26.12.5I0.1.5.28.17"
+        ]
+      },
       "runs": 150,
       "team": "United Arab Emirates",
       "wickets": 8

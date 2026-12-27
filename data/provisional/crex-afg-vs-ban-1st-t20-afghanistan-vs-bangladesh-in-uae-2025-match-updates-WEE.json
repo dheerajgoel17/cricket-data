@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10Q.15.10.3.0.21.25.1.1JU/28.89-109.02/",
+          "17A.10.12.1.0.28.31.2.16K.165/22.73-115.20/",
+          "10U.40.31.2.3.89.95.2.16K.1KU/24.84-132.61/",
+          "2YI.0.2.0.0.32.31.4.B3.1KM/13.17-102.60/",
+          "163.1.4.0.0.40.40.2.1KU.15S/16.20-119.12/",
+          "1CG.18.18.1.1.67.73.2.1KU.16K/15.41-119.96/",
+          "8S.38.25.1.4.107.127.2.KY.1KU/22.45-136.56/",
+          "KV.17.12.1.1/7.67-83.64",
+          "CE.4.2.1.0.110.132.2.B3.1KM/15.21-130.47/",
+          "174.6.4.1.0.120.151.4.16K.1KM/8.00-88.89/",
+          "MA/16.50-84.62"
+        ],
+        "bowl": [
+          "KY.40.24.0.1",
+          "1JU.18.24.0.1",
+          "16K.34.24.0.2",
+          "B3.24.24.0.1",
+          "1KU.33.24.0.2"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "15S": "Shamim Hossain",
+          "163": "Mohammad Ishaq",
+          "165": "Parvez Hossain Emon",
+          "16K": "Tanzim Hasan Sakib",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1JU": "Nasum Ahmed",
+          "1KM": "Jaker Ali",
+          "1KU": "Rishad Hossain",
+          "2YI": "Darwish Rasooli",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "KV": "Sharafuddin Ashraf",
+          "KY": "Taskin Ahmed",
+          "MA": "Fareed Ahmad Malik"
+        },
+        "partnerships": [
+          "10Q.15.10.17A.10.11.25.21",
+          "17A.0.1.10U.6.6.6.7",
+          "10U.0.2.2YI.0.2.0.4",
+          "10U.8.4.163.1.4.9.8",
+          "10U.15.9.1CG.18.18.33.27",
+          "10U.11.10.8S.10.12.22.22",
+          "8S.28.13.KV.4.5.32.18",
+          "KV.0.1.CE.4.2.5.3",
+          "KV.13.6.174.6.4.19.10"
+        ]
+      },
       "runs": 151,
       "team": "Afghanistan",
       "wickets": 9
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "14K.51.37.3.3.78.111.2.CE.163/25.16-127.37/",
+          "165.54.37.4.3.70.109.5.MA/20.50-133.43/",
+          "13U.0.3.0.0.74.110.5.CE/30.89-120.87/",
+          "1KM.6.7.1.0.86.116.5.CE/27.58-124.67/",
+          "15S.0.4.0.0.88.117.5.CE/20.92-125.06/",
+          "HA.23.13.1.2/17.68-119.57",
+          "16K.0.3.0.0.94.118.5.174/12.42-102.05/",
+          "1KU.14.9.3.0/9.40-129.66",
+          "KY/9.71-96.23",
+          "1JU/10.25-94.25",
+          "B3/4.95-75.00"
+        ],
+        "bowl": [
+          "MA.26.18.0.1",
+          "1CG.32.16.0.0",
+          "8S.27.18.0.0",
+          "CE.18.24.0.4",
+          "174.21.24.0.1",
+          "KV.25.12.0.0"
+        ],
+        "extras": "4.0.0.1.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "14K": "Tanzid Hasan",
+          "15S": "Shamim Hossain",
+          "163": "Mohammad Ishaq",
+          "165": "Parvez Hossain Emon",
+          "16K": "Tanzim Hasan Sakib",
+          "174": "Noor Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "1JU": "Nasum Ahmed",
+          "1KM": "Jaker Ali",
+          "1KU": "Rishad Hossain",
+          "5": "Murali Vijay",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "HA": "Nurul Hasan",
+          "KV": "Sharafuddin Ashraf",
+          "KY": "Taskin Ahmed",
+          "MA": "Fareed Ahmad Malik"
+        },
+        "partnerships": [
+          "14K.50.34.165.54.37.109.71",
+          "14K.1.1.13U.0.3.1.4",
+          "14K.0.2.1KM.1.2.1.4",
+          "1KM.5.5.15S.0.3.5.8",
+          "15S.0.1.HA.1.1.1.2",
+          "HA.1.3.16K.0.3.1.6",
+          "HA.21.9.1KU.14.9.35.18"
+        ]
+      },
       "runs": 153,
       "team": "Bangladesh",
       "wickets": 6

@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "17A.73.52.6.3/19.23-109.17",
+          "10U.8.5.0.1.14.25.2.90L.OX/25.08-132.71/",
+          "10Q.1.4.0.0.20.26.2.98H.90I/30.21-110.46/",
+          "8S.33.26.3.1.61.77.2.NO.OX/22.05-135.24/",
+          "ME.5.8.0.0.78.95.2.NO.90G/20.98-122.31/",
+          "1CG.53.21.2.5.113.177.2.90L.ON/14.22-111.30/",
+          "N1.2.3.0.0.118.184.2.NK.OX/17.86-118.86/",
+          "CE.3.1.0.0/14.75-130.15",
+          "174/6.29-74.58",
+          "93C/7.00-100.00",
+          "5XK/5.00-44.12"
+        ],
+        "bowl": [
+          "90L.54.24.0.2",
+          "98H.32.18.1.1",
+          "NK.28.24.0.1",
+          "ON.26.12.0.0",
+          "90G.23.24.0.0",
+          "NO.24.18.0.2"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "3": "Joginder Sharma",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "90G": "Yasim Murtaza",
+          "90I": "Zeeshan Ali",
+          "90L": "Ayush Shukla",
+          "93C": "Allah Mohammad Ghazanfar",
+          "98H": "Ateeq Iqbal",
+          "CE": "Rashid Khan",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat",
+          "NK": "Ehsan Khan",
+          "NO": "Kinchit Shah",
+          "ON": "Aizaz Khan",
+          "OX": "Nizakat Khan"
+        },
+        "partnerships": [
+          "17A.17.9.10U.8.5.25.14",
+          "17A.0.2.10Q.1.4.1.6",
+          "17A.13.15.8S.33.26.51.41",
+          "17A.13.9.ME.5.8.18.17",
+          "17A.26.14.1CG.53.21.82.35",
+          "17A.3.2.N1.2.3.7.5",
+          "17A.1.1.CE.3.1.4.2"
+        ]
+      },
       "runs": 188,
       "team": "Afghanistan",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "90I.5.6.1.0.12.12.2.1CG.8S/29.60-141.97/",
+          "OS.0.1.0.0.2.1.2.5XK.10U/30.40-121.76/",
+          "O2.39.43.0.3.77.63.2.ME.17A/28.41-131.20/",
+          "OX.0.0.0.0.14.13.4.CE/21.94-121.25/",
+          "I8Y.4.8.0.0.27.22.4.1CG/28.60-136.19/",
+          "NO.6.10.0.0.59.43.2.174.N1/19.08-106.97/",
+          "90G.16.26.1.0.112.91.5.ME/16.95-116.56/",
+          "ON.6.10.0.0.98.78.2.CE.8S/15.85-109.71/",
+          "NK.6.11.0.0.116.93.3.5XK/14.81-107.84/",
+          "90L.1.2.0.0/2.67-52.17",
+          "98H.1.3.0.0/8.00-88.89"
+        ],
+        "bowl": [
+          "5XK.16.18.0.2",
+          "1CG.4.12.0.1",
+          "93C.4.12.0.0",
+          "CE.24.24.0.1",
+          "174.16.24.0.1",
+          "ME.8.18.0.2",
+          "N1.21.12.0.0"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "3": "Joginder Sharma",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "90G": "Yasim Murtaza",
+          "90I": "Zeeshan Ali",
+          "90L": "Ayush Shukla",
+          "93C": "Allah Mohammad Ghazanfar",
+          "98H": "Ateeq Iqbal",
+          "CE": "Rashid Khan",
+          "I8Y": "Kalhan Marc Challu",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat",
+          "NK": "Ehsan Khan",
+          "NO": "Kinchit Shah",
+          "O2": "Babar Hayat",
+          "ON": "Aizaz Khan",
+          "OS": "Anshuman Rath",
+          "OX": "Nizakat Khan"
+        },
+        "partnerships": [
+          "90I.1.1.OS.0.1.1.2",
+          "90I.4.5.O2.2.5.11.10",
+          "O2.0.2.OX.0.0.1.2",
+          "O2.5.5.I8Y.4.8.9.13",
+          "O2.15.22.NO.6.10.21.32",
+          "O2.17.9.90G.3.9.20.18",
+          "90G.7.11.ON.6.10.15.21",
+          "90G.6.6.NK.5.8.13.14",
+          "NK.1.3.90L.1.1.2.4",
+          "90L.0.1.98H.1.3.1.4"
+        ]
+      },
       "runs": 94,
       "team": "Hong Kong",
       "wickets": 9

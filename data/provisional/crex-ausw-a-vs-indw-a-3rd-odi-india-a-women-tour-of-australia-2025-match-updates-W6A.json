@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 286,
+      "card": {
+        "bat": [
+          "13Z.52.59.7.0.109.86.2.36M.389/20.00-114.29/",
+          "FA4.28.53.2.0.116.88.1.4WK/-/",
+          "FB0.18.32.2.0.180.135.2.B3U.36M/39.00-84.78/",
+          "FNP.1.5.0.0.121.89.2.36M.PL/13.50-51.92/",
+          "65J.42.54.5.0.221.169.2.36M.PL/62.50-88.65/",
+          "K84.17.22.0.0.229.170.1.9Q4/3.00-60.00/",
+          "VE.18.22.1.1.268.199.1.4WP/40.50-75.00/",
+          "BEK.5.14.0.0.252.179.2.4WK.3EH/2.00-36.36/",
+          "BEE.15.18.0.0.286.216.5.B3U/50.00-87.72/",
+          "D6T.0.2.0.0.270.199.3.4WP/0.00-0.00/",
+          "AUB.7.5.1.0/0.00-0.00"
+        ],
+        "bowl": [
+          "66F.26.48.0.0",
+          "9Q4.34.60.1.1",
+          "B3U.50.52.0.2",
+          "36M.40.48.0.3",
+          "4WK.43.60.0.2",
+          "4WP.16.18.0.2"
+        ],
+        "extras": "1.6.6.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "4WK": "Ella Hayward",
+          "4WP": "Anika Learoyd",
+          "65J": "Yastika Bhatia",
+          "66F": "Darcie Brown",
+          "9Q4": "Lucy Hamilton",
+          "AUB": "Shabnam Shakil",
+          "B3U": "Sianna Ginger",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "FA4": "Nandini Kashyap",
+          "FB0": "Raghvi Anand Bist",
+          "FNP": "Tejal Hasabnis",
+          "K84": "Tanusree Sarkar",
+          "PL": "Alyssa Healy",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "13Z.52.59.FA4.27.50.86.109",
+          "FA4.1.3.FB0.1.4.2.7",
+          "FB0.0.0.FNP.1.5.1.5",
+          "FB0.17.28.65J.24.31.46.59",
+          "65J.18.23.K84.16.18.34.41",
+          "K84.1.4.VE.0.4.1.8",
+          "VE.4.9.BEK.5.14.9.23",
+          "VE.14.9.BEE.6.7.20.16",
+          "BEE.0.0.D6T.0.2.0.2",
+          "BEE.9.11.AUB.7.5.17.16"
+        ]
+      },
       "runs": 216,
       "team": "India A Women",
       "wickets": 10
     },
     {
       "balls": 167,
+      "card": {
+        "bat": [
+          "3EH.59.51.8.0.97.137.2.VE.65J/40.48-78.33/",
+          "PL.137.85.24.3/25.75-85.83",
+          "36G.21.31.2.0/47.70-76.57",
+          "36M/41.40-88.09",
+          "4WP/32.97-71.93",
+          "3EV/32.88-74.93",
+          "389/31.20-73.85",
+          "4WK/30.39-70.40",
+          "B3U/22.50-76.70",
+          "9Q4/17.00-63.91",
+          "66F/38.00-76.00"
+        ],
+        "bowl": [
+          "AUB.32.24.0.0",
+          "VE.42.36.0.1",
+          "D6T.42.24.0.0",
+          "BEK.55.36.0.0",
+          "BEE.32.30.0.0",
+          "K84.18.17.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "36G": "Rachel Trenaman",
+          "36M": "Tahlia McGrath",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "4WK": "Ella Hayward",
+          "4WP": "Anika Learoyd",
+          "65J": "Yastika Bhatia",
+          "66F": "Darcie Brown",
+          "9Q4": "Lucy Hamilton",
+          "AUB": "Shabnam Shakil",
+          "B3U": "Sianna Ginger",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "K84": "Tanusree Sarkar",
+          "PL": "Alyssa Healy",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "3EH.59.51.PL.74.46.137.97",
+          "PL.63.39.36G.21.31.85.70"
+        ]
+      },
       "runs": 222,
       "team": "Australia A Women",
       "wickets": 1

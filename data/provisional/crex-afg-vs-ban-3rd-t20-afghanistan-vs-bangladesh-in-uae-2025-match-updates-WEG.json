@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.12.9.2.0.19.24.2.1JU.15S/25.11-132.59/",
+          "10Q.7.6.1.0.13.20.2.16T.HA/28.79-109.16/",
+          "17A.28.23.1.1.61.73.2.N4.14K/22.00-114.37/",
+          "4F6.11.13.0.1.36.39.1.N4/1.00-25.00/",
+          "2YI.32.29.2.1.110.132.2.N4.16T/12.29-104.24/",
+          "1CG.3.6.0.0.69.81.2.1KU.HA/15.95-119.03/",
+          "8S.1.4.0.0.75.82.1.1JU/22.78-136.98/",
+          "CE.12.7.1.1.87.98.2.16K.1JU/14.92-130.79/",
+          "EQ7.0.1.0.0.88.98.2.16K.N4/0.00-0.00/",
+          "11F.23.18.4.0/8.29-109.43",
+          "D5F.2.5.0.0/-"
+        ],
+        "bowl": [
+          "16T.33.24.0.1",
+          "1JU.24.24.0.2",
+          "16K.24.24.0.2",
+          "N4.15.18.0.3",
+          "13U.6.6.0.0",
+          "1KU.39.24.0.1"
+        ],
+        "extras": "1.1.9.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "13U": "Saif Hassan",
+          "14K": "Tanzid Hasan",
+          "15S": "Shamim Hossain",
+          "16K": "Tanzim Hasan Sakib",
+          "16T": "Shoriful Islam",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1JU": "Nasum Ahmed",
+          "1KU": "Rishad Hossain",
+          "2YI": "Darwish Rasooli",
+          "4F6": "Wafiullah Tarakhil",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "D5F": "Bashir Ahmad",
+          "EQ7": "Abdullah Ahmadzai",
+          "HA": "Nurul Hasan",
+          "N4": "Mohammad Saifuddin"
+        },
+        "partnerships": [
+          "10U.12.7.10Q.7.6.20.13",
+          "10U.0.2.17A.3.4.4.6",
+          "17A.4.4.4F6.11.13.15.17",
+          "17A.21.15.2YI.7.10.34.25",
+          "2YI.4.3.1CG.3.6.8.9",
+          "2YI.0.2.8S.1.4.1.6",
+          "2YI.4.5.CE.12.7.16.12",
+          "2YI.0.0.EQ7.0.1.0.1",
+          "2YI.17.9.11F.16.13.34.22",
+          "11F.7.5.D5F.2.5.11.10"
+        ]
+      },
       "runs": 143,
       "team": "Afghanistan",
       "wickets": 9
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "165.14.16.1.1.25.24.2.1CG.CE/21.13-133.42/",
+          "14K.33.33.4.1.64.79.2.EQ7.10Q/25.24-126.92/",
+          "13U.64.38.2.7/26.91-119.84",
+          "1KM.10.11.1.0.83.109.5.11F/26.92-124.33/",
+          "15S.0.1.0.0.84.109.1.11F/20.61-125.16/",
+          "HA.10.9.0.1/19.61-122.54",
+          "1KU/9.71-130.77",
+          "1JU/10.22-93.88",
+          "N4/19.62-113.33",
+          "16K/11.46-100.00",
+          "16T/5.92-124.19"
+        ],
+        "bowl": [
+          "11F.26.24.1.2",
+          "1CG.12.18.0.1",
+          "D5F.38.18.0.0",
+          "CE.13.24.1.0",
+          "EQ7.50.24.0.1"
+        ],
+        "extras": "0.5.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "13U": "Saif Hassan",
+          "14K": "Tanzid Hasan",
+          "15S": "Shamim Hossain",
+          "165": "Parvez Hossain Emon",
+          "16K": "Tanzim Hasan Sakib",
+          "16T": "Shoriful Islam",
+          "1CG": "Azmatullah Omarzai",
+          "1JU": "Nasum Ahmed",
+          "1KM": "Jaker Ali",
+          "1KU": "Rishad Hossain",
+          "CE": "Rashid Khan",
+          "D5F": "Bashir Ahmad",
+          "EQ7": "Abdullah Ahmadzai",
+          "HA": "Nurul Hasan",
+          "N4": "Mohammad Saifuddin"
+        },
+        "partnerships": [
+          "165.14.16.14K.8.9.24.25",
+          "14K.25.24.13U.23.15.55.39",
+          "13U.17.8.1KM.10.11.30.19",
+          "13U.0.0.15S.0.1.0.1",
+          "13U.24.15.HA.10.9.35.24"
+        ]
+      },
       "runs": 144,
       "team": "Bangladesh",
       "wickets": 4

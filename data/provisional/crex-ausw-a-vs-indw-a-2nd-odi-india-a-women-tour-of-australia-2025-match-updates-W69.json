@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "3EH.8.13.1.0.28.19.1.AU9/41.31-78.43/",
+          "PL.91.87.8.3.178.155.2.VE.65J/16.43-75.16/",
+          "36G.24.30.3.0.88.77.5.BEK/50.33-76.39/",
+          "36M.15.24.2.0.132.113.2.BEE.F9K/48.00-91.00/",
+          "4WP.9.22.0.0.173.153.2.BEK.F9K/33.62-72.33/",
+          "389.8.13.1.0.200.170.2.D6T.VE/31.77-73.94/",
+          "4WK.28.47.3.0.268.208.1.F9K/30.47-70.80/",
+          "R2.41.45.4.0/8.50-57.95",
+          "77V.7.6.1.0.275.219.2.BEK.D6T/21.19-69.57/",
+          "37D.18.9.0.2.290.246.2.D6T.BEK/15.60-83.42/",
+          "66F.4.4.0.0/34.00-73.91"
+        ],
+        "bowl": [
+          "AU9.53.36.0.1",
+          "D6T.30.48.1.2",
+          "BEK.46.60.1.3",
+          "VE.56.60.0.1",
+          "F9K.40.54.0.1",
+          "BEE.40.42.0.1"
+        ],
+        "extras": "0.0.12.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "36G": "Rachel Trenaman",
+          "36M": "Tahlia McGrath",
+          "37D": "Georgia Prestwidge",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "4WK": "Ella Hayward",
+          "4WP": "Anika Learoyd",
+          "65J": "Yastika Bhatia",
+          "66F": "Darcie Brown",
+          "77V": "Amy Louise Edgar",
+          "AU9": "Titas Sadhu",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "F9K": "Prema Rawat",
+          "PL": "Alyssa Healy",
+          "R2": "Kim Garth",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "3EH.8.13.PL.10.15.19.28",
+          "PL.34.30.36G.24.30.58.60",
+          "PL.16.20.36M.15.24.36.44",
+          "PL.30.19.4WP.9.22.40.41",
+          "PL.1.3.389.1.2.2.5",
+          "389.7.11.4WK.8.11.15.22",
+          "4WK.20.36.R2.16.32.38.68",
+          "R2.2.1.77V.7.6.11.7",
+          "R2.9.6.37D.18.9.27.15",
+          "R2.14.6.66F.4.4.19.10"
+        ]
+      },
       "runs": 265,
       "team": "Australia A Women",
       "wickets": 9
     },
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "65J.66.71.9.0.174.151.1.37D/59.00-84.29/",
+          "13Z.4.4.1.0.23.18.2.R2.36M/36.00-116.13/",
+          "AP1.0.6.0.0.30.20.4.4WK.66F/31.00-58.49/",
+          "FNP.19.29.3.0.79.67.2.77V.3EH/8.00-34.78/",
+          "FB0.14.12.3.0.94.83.2.77V.4WK/25.00-73.53/",
+          "VE.60.78.5.1.233.193.2.4WK.37D/21.00-70.00/",
+          "BEK.3.7.0.0.186.157.2.37D.4WK/1.00-25.00/",
+          "BEE.50.57.3.0.295.261.2.4WK.36M/-/",
+          "F9K.32.33.3.0/1.00-25.00",
+          "AU9.0.2.0.0/0.00-0.00",
+          "D6T/-"
+        ],
+        "bowl": [
+          "66F.49.60.0.0",
+          "R2.33.60.0.1",
+          "37D.68.60.0.2",
+          "77V.55.60.0.2",
+          "4WK.57.59.1.2"
+        ],
+        "extras": "0.4.14.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "37D": "Georgia Prestwidge",
+          "3EH": "Tahlia Wilson",
+          "4WK": "Ella Hayward",
+          "65J": "Yastika Bhatia",
+          "66F": "Darcie Brown",
+          "77V": "Amy Louise Edgar",
+          "AP1": "Dhara Gujjar",
+          "AU9": "Titas Sadhu",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "F9K": "Prema Rawat",
+          "FB0": "Raghvi Anand Bist",
+          "FNP": "Tejal Hasabnis",
+          "R2": "Kim Garth",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "65J.12.19.13Z.4.4.18.23",
+          "65J.1.1.AP1.0.6.2.7",
+          "65J.22.20.FNP.19.29.47.49",
+          "65J.2.3.FB0.14.12.16.15",
+          "65J.29.28.VE.39.52.68.80",
+          "VE.3.5.BEK.3.7.6.12",
+          "VE.18.21.BEE.14.26.36.47",
+          "BEE.36.31.F9K.29.31.68.62",
+          "F9K.3.2.AU9.0.2.5.4"
+        ]
+      },
       "runs": 266,
       "team": "India A Women",
       "wickets": 8

@@ -5,6 +5,57 @@
   "innings": [
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "G54.23.23.2.2.55.50.2.KML.JVN/25.00-98.04/",
+          "G55.51.57.7.1.102.96.2.LLR.KC5/31.00-88.57/",
+          "G57.19.26.1.0/25.00-87.72",
+          "G53.2.2.0.0/78.50-99.37",
+          "G59/13.50-150.00",
+          "G5C/26.00-108.33",
+          "G5B/36.00-76.60",
+          "KKG/0.00-0.00",
+          "KLV/2.00-50.00",
+          "KKH/16.50-86.84",
+          "KLW/8.50-70.83"
+        ],
+        "bowl": [
+          "EIQ.38.30.0.0",
+          "KML.14.30.0.1",
+          "L8H.18.18.0.0",
+          "LCM.10.12.0.0",
+          "KC0.13.12.0.0",
+          "LLR.8.6.0.1"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "EIQ": "Alex Green",
+          "G53": "Rizan Hossain",
+          "G54": "Zawad Abrar",
+          "G55": "Rifat Beg",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5B": "Kalam Siddiki Aleen",
+          "G5C": "MD Al Fahad",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "KKG": "Sanjid Mozumder",
+          "KKH": "Shariar Al Amin",
+          "KLV": "Shadhin Islam",
+          "KLW": "MD Abdullah",
+          "KML": "James Joseph Feldman",
+          "L8H": "Manny Lumsden",
+          "LCM": "Byron Lowe",
+          "LLR": "Jack Nelson"
+        },
+        "partnerships": [
+          "G54.23.23.G55.23.32.50.55",
+          "G55.28.25.G57.16.22.46.47",
+          "G57.3.4.G53.2.2.5.6"
+        ]
+      },
       "runs": 101,
       "team": "Bangladesh U19",
       "wickets": 2

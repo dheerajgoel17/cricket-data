@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 252,
+      "card": {
+        "bat": [
+          "PA.19.23.4.0.45.38.2.GCW.GCY/10.00-142.86/",
+          "7KA.3.7.0.0.19.14.5.GCW/6.00-31.58/",
+          "QD.40.67.4.0.145.129.2.GCY.BWY/1.00-20.00/",
+          "PG.54.54.9.0.159.132.1.GCY/34.00-117.24/",
+          "5Z4.11.18.2.0.175.153.5.EQX/22.00-61.11/",
+          "1HN.49.42.4.1/30.00-85.71",
+          "7M9.25.31.4.0.231.200.8.VW.BWY/101.00-101.00/",
+          "13X.12.10.1.0.246.219.1.VW/36.00-100.00/",
+          "B2O.1.2.0.0.252.232.3.GCY/10.00-90.91/",
+          "RV/0.00-0.00",
+          "7L5/2.00-66.67",
+          "7Z0/0.00-0.00"
+        ],
+        "bowl": [
+          "6VB.22.30.0.0",
+          "GCW.31.30.0.2",
+          "VW.42.54.0.2",
+          "6BS.28.18.0.0",
+          "PM.21.30.1.0",
+          "GCY.53.54.0.3",
+          "EQX.12.18.1.1",
+          "PN.16.18.0.0"
+        ],
+        "extras": "1.6.9.2.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "1HN": "Maddy Green",
+          "3": "Joginder Sharma",
+          "5Z4": "Brooke Halliday",
+          "6BS": "Sneh Rana",
+          "6VB": "Renuka Singh Thakur",
+          "7KA": "Georgia Plimmer",
+          "7L5": "Eden Carson",
+          "7M9": "Isabella Gaze",
+          "7Z0": "Bree Illing",
+          "B2O": "Flora Devonshire",
+          "BWY": "Uma Chetry",
+          "EQX": "Pratika Rawal",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "PA": "Suzie Bates",
+          "PG": "Sophie Devine",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "QD": "Melie Kerr",
+          "RV": "Lea Tahuhu",
+          "VW": "Arundhati Reddy"
+        },
+        "partnerships": [
+          "PA.10.12.7KA.3.7.14.19",
+          "PA.9.11.QD.7.15.24.26",
+          "QD.33.52.PG.53.49.91.101",
+          "PG.1.5.5Z4.2.9.3.14",
+          "5Z4.9.9.1HN.11.7.21.16",
+          "1HN.21.25.7M9.25.31.47.56",
+          "1HN.6.6.13X.12.10.19.16",
+          "1HN.11.4.B2O.1.2.13.6"
+        ]
+      },
       "runs": 232,
       "team": "New Zealand Women",
       "wickets": 8
     },
     {
       "balls": 242,
+      "card": {
+        "bat": [
+          "EQX.15.18.2.0.49.54.1.13X/0.00-0.00/",
+          "BWY.38.36.5.1.59.71.2.7L5.PG/45.00-90.00/",
+          "Y5.74.79.10.0.205.203.12.13X/5.00-62.50/",
+          "PN.69.86.8.0.235.230.3.13X/0.00-0.00/",
+          "141.9.7.2.0.218.218.1.7Z0/21.00-91.30/",
+          "1GP.8.7.1.0.232.230.1.7Z0/66.00-97.06/",
+          "AOT.2.5.0.0/0.00-0.00",
+          "PM.5.4.1.0/19.00-76.00",
+          "6BS/3.00-25.00",
+          "GCY/11.00-157.14",
+          "6VB/1.00-100.00",
+          "VW/0.00-0.00",
+          "GCW/0.00-0.00"
+        ],
+        "bowl": [
+          "7Z0.34.54.1.2",
+          "13X.43.36.0.2",
+          "7L5.48.38.0.1",
+          "QD.41.54.0.0",
+          "RV.35.30.0.0",
+          "PG.35.30.0.0"
+        ],
+        "extras": "0.1.16.0.0",
+        "names": {
+          "13X": "Jess Kerr",
+          "141": "Richa Ghosh",
+          "1GP": "Jemimah Rodrigues",
+          "3": "Joginder Sharma",
+          "6BS": "Sneh Rana",
+          "6VB": "Renuka Singh Thakur",
+          "7L5": "Eden Carson",
+          "7Z0": "Bree Illing",
+          "AOT": "Amanjot Kaur",
+          "BWY": "Uma Chetry",
+          "EQX": "Pratika Rawal",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "PG": "Sophie Devine",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "QD": "Melie Kerr",
+          "RV": "Lea Tahuhu",
+          "VW": "Arundhati Reddy",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "EQX.15.18.BWY.30.31.54.49",
+          "BWY.8.5.Y5.7.5.17.10",
+          "Y5.67.74.PN.59.71.132.145",
+          "PN.6.7.141.9.7.15.14",
+          "PN.4.7.1GP.8.7.12.14",
+          "PN.0.1.AOT.0.2.0.3",
+          "AOT.2.3.PM.5.4.7.7"
+        ]
+      },
       "runs": 237,
       "team": "India Women",
       "wickets": 6
