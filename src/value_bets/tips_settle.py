@@ -212,6 +212,55 @@ _DOMESTIC_CODES = {
 }
 
 
+# Nicknames only one of the two teams of a city uses: the plain name is shared, so dropping the nickname would cross men and women.
+_MEN_NICKNAMES = frozenset({"aucklandaces", "canterburykings", "wellingtonfirebirds", "otagovolts"})
+_WOMEN_NICKNAMES = frozenset({"aucklandhearts", "canterburymagicians", "centralhinds", "otagosparks", "wellingtonblaze"})
+# Words that make a pick a women's one: "SA W", "#SAWvINDW", a women's league.
+_WOMEN_LEAGUE = re.compile(r"\b(?:wbbl|wpl|wcpl|wncl|wodi|wt20i?|ladies)\b", re.I)
+_WOMEN_CODE = re.compile(r"\b[A-Z]{2,5} W\b|\b[A-Z]{2,4}Wv[A-Z]{2,4}W\b")
+
+
+def _other_gender(name: str, female: bool, sides: tuple[str, str]) -> bool:
+    """Does the name belong to the men's side only (and this is a women's match), or the other way round?"""
+    key = re.sub(r"[^a-z]", "", (name or "").lower())
+    if female:
+        return key in _MEN_NICKNAMES
+    return key in _WOMEN_NICKNAMES and not any(_WOMEN.search(s) for s in sides)
+
+
+def _says_women(tip: dict) -> bool:
+    words = [str(tip.get(k) or "").strip() for k in ("team", "match_a", "match_b", "match_key", "text")]
+    if any(_WOMEN.search(w) or _WOMEN_LEAGUE.search(w) or _WOMEN_CODE.search(w) for w in words):
+        return True
+    squashed = re.sub(r"[^a-z]", "", " ".join(words).lower())  # "#WomensSuperSmash", "Auckland Hearts"
+    if "women" in squashed or any(n in squashed for n in _WOMEN_NICKNAMES):
+        return True
+    return any(re.fullmatch(r"[A-Z]{2,4}W", w) and w[:-1] in _NATIONAL for w in words[:3])
+
+
+def _men_play_too(tip: dict, match: dict, fixtures: list[dict]) -> bool:
+    """Is this women's match half of a double header, the men of the same two sides playing within a day of it (``fixtures``: the schedule and the
+    finished matches)? Such a pick is the men's unless it says women, even while their match is still to finish."""
+    def pair(row: dict) -> frozenset:
+        return frozenset(archive.team_key(_WOMEN.sub("", row.get(k) or "").strip()) for k in ("team_a", "team_b"))
+
+    day, team = date.fromisoformat(match["date"]), str(tip.get("team") or "")
+    for row in fixtures:
+        when = str(row.get("start_utc") or row.get("date") or "")[:10]
+        if row.get("gender") != "male" or not when or abs((date.fromisoformat(when) - day).days) > 1 or not same_pair(pair(match), pair(row)):
+            continue
+        if not team or _team_match(team, (row["team_a"], row["team_b"]), False, prefix=True):
+            return True
+    return False
+
+
+def _gradable(tip: dict, matches: list[dict], fixtures: list[dict]) -> list[dict]:
+    """The finished matches a pick may be graded on. A player pick is decided by who is in the squad, so it keeps them all."""
+    if tip.get("player_id") or tip.get("player_name") or _says_women(tip):
+        return matches
+    return [m for m in matches if m.get("gender") != "female" or not _men_play_too(tip, m, fixtures)]
+
+
 def _named_side(name: str) -> str:
     """Expand a tipster code or spelling to the side name settlement matches on."""
     raw = (name or "").strip()
@@ -309,7 +358,7 @@ def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
 
 
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
-    if not name or (_WOMEN.search(name) and not female):
+    if not name or (_WOMEN.search(name) and not female) or _other_gender(name, female, sides):
         return None
     name = re.sub(r"(?<=\S)\s+BBL$", "", name)  # "HH BBL": the league written after the code
     name = _named_side(name)  # "Eng" is England: a national code is case-insensitive
@@ -461,7 +510,7 @@ def _matches_as_written(tip: dict, matches: list[dict], index: list[dict], team:
         for ahead in (False, True):
             loose_hits = _one_each(_matches_by(loose, matches, index, team, player, pid, False, ahead))
             if loose_hits:
-                return loose_hits if len(loose_hits) == 1 else []
+                return loose_hits if len(loose_hits) == 1 and not _names_another_side(tip, loose_hits[0][0]) else []
     if tip.get("match_a") and tip.get("match_b") and not tip.get("start_utc") and (posted := parse_ts(tip.get("posted_at"))):
         for n in (2, 3):  # a post that names both sides can come days early: the first later day with exactly that one match
             later = {**tip, "posted_at": (posted + timedelta(days=n)).isoformat()}
@@ -469,6 +518,16 @@ def _matches_as_written(tip: dict, matches: list[dict], index: list[dict], team:
             if hits:
                 return hits if len(hits) == 1 else []
     return []
+
+
+def _names_another_side(tip: dict, match: dict) -> bool:
+    """The post names a national side this match does not have: "IND vs SL" is not South Africa v India, though "India" alone fits it. The match it
+    names may simply not be over yet, so the pick waits. A name that is no national side (a garbled header, a player inside it) says nothing."""
+    a, b = tip.get("match_a"), tip.get("match_b")
+    if not (a and b):
+        a, b = archive._sides({"match": tip.get("match_key")})
+    sides, female = (match["team_a"], match["team_b"]), match.get("gender") == "female"
+    return any(archive.team_key(_named_side(n)) in _NATIONAL_KEYS and not _team_match(n, sides, female, prefix=True) for n in (a, b) if n)
 
 
 def _bbl_opener_hits(tip: dict, matches: list[dict], index: list[dict]) -> list | None:
@@ -541,6 +600,8 @@ def _matches_by(tip: dict, matches: list[dict], index: list[dict], team: str, pl
         sides = m["team_a"], m["team_b"]
         female = m.get("gender") == "female"
         side = _team_match(team, sides, female, prefix) if team else None
+        if any(_other_gender(n, female, sides) for n in (a, b)):
+            continue
         if len(keys) == 2:
             codes = all(re.fullmatch(r"[A-Z][A-Z ]{1,7}", n or "") for n in (a, b))  # a header like "ADKR vs GG"
             resolved_codes = (codes or all(len(n or "") >= 4 for n in (a, b))) and len({_team_match(n, sides, female, prefix=True) for n in (a, b)} - {None}) == 2  # ADKR vs GG, or HOBART vs RENEGADES
@@ -1562,7 +1623,8 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
         m.setdefault("players", players[m["match_id"]])
     # A scraped card's margin drops "(DLS Method)"; the schedule's result line keeps it. Without the mark a rain-hit chase looks like a
     # half-read card (the "winner" has fewer runs) and its team and match lines never grade.
-    weather = {row.get("match_id") for row in _schedule(data_root) if _dls_margin({"result_margin": row.get("result")})}
+    schedule = _schedule(data_root)
+    weather = {row.get("match_id") for row in schedule if _dls_margin({"result_margin": row.get("result")})}
     for m in matches:
         if m["match_id"].removeprefix("crex-") in weather:
             m["method"] = "DLS"
@@ -1592,13 +1654,15 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
                                              deliveries[report["match_id"]], None)
         return scores[mid]
 
+    fixtures = [*schedule, *matches]
     try:
         for tip in open_tips:
-            patch = (settle_day(tip, day_totals, matches) if _DAY_MARKET.fullmatch(str(tip.get("market") or ""))
-                     else settle_parlay(tip, index, matches, scorecard=scorecard) if tip.get("kind") == "parlay"
-                     else settle_one(tip, index, matches, scorecard=scorecard, cashout=tip["id"] in cashouts))
+            eligible = _gradable(tip, matches, fixtures)
+            patch = (settle_day(tip, day_totals, eligible) if _DAY_MARKET.fullmatch(str(tip.get("market") or ""))
+                     else settle_parlay(tip, index, eligible, scorecard=scorecard) if tip.get("kind") == "parlay"
+                     else settle_one(tip, index, eligible, scorecard=scorecard, cashout=tip["id"] in cashouts))
             replies = (loss_replies or {}).get(tip["id"])
-            changed = loss_removal_grade(tip, patch, replies, matches) if patch and replies else None
+            changed = loss_removal_grade(tip, patch, replies, eligible) if patch and replies else None
             if tip["id"] in already_graded:
                 if changed and tip["status"] == patch["status"] and tip["result_value"] == patch["result_value"]:
                     yield tip["id"], {**changed, "settled_at": tip["settled_at"]}
@@ -1766,7 +1830,7 @@ def settle_live_day(tip: dict, body: dict) -> dict[str, Any] | None:
             "settled_at": now_utc().isoformat()}
 
 
-def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
+def live_patches(open_tips: list[dict], body: dict, archive_root: Path, fixtures: list[dict] = ()):
     remaining = []
     for tip in open_tips:
         if tips_auction.is_auction_tip(tip):
@@ -1784,7 +1848,7 @@ def live_patches(open_tips: list[dict], body: dict, archive_root: Path):
         return
     index = ledger._archive_index(archive_root)
     for tip in open_tips:
-        if patch := settle_live(tip, live, index):
+        if patch := settle_live(tip, _gradable(tip, live, [*fixtures, *live]), index):
             yield tip["id"], patch
 
 
@@ -1945,7 +2009,7 @@ def run(*, archive_root: Path = DEFAULT_ARCHIVE, data_root: Path = ROOT / "data"
     graded |= set(junk)
     live_n = 0
     if body := _live_body():
-        for tip_id, patch in live_patches([t for t in open_tips if t["id"] not in graded], body, archive_root):
+        for tip_id, patch in live_patches([t for t in open_tips if t["id"] not in graded], body, archive_root, _schedule(data_root)):
             graded.add(tip_id)
             live_n += 1
             if not dry_run:

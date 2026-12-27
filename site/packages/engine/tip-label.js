@@ -51,7 +51,8 @@ export function tipTitle(t) {
   if (day) return `Day ${day[1]} runs ${end}`;
   const team = t.team || "Team";
   const inn = INNINGS[t.inn] ? `${INNINGS[t.inn]} ` : "";
-  if (TEAM_STAT[market]) return upper(`${team} ${inn}${TEAM_STAT[market]} ${end}`);
+  const teamStat = TEAM_STAT[market.replace(/_bf$/, "")];  // a bat-first line counts the same thing as the plain one
+  if (teamStat) return upper(`${team} ${inn}${teamStat} ${end}`);
   const fall = /^fow_(\d+)$/.exec(market);
   if (fall) return upper(`${team} score at ${fall[1]}th wicket ${end}`);
   const session = /^overs_(\d+)(?:_bf)?$/.exec(market);
