@@ -23,5 +23,10 @@
   "edge": 0.078,
   "start_utc": "2026-12-29T08:15:00Z",
   "alerted_at": "2026-12-27T13:32:38.811914+00:00"
+ },
+ "male|Hobart Hurricanes|Melbourne Stars|2026-12-29|batter_fours||Shai Hope under 2.5|2.5|under": {
+  "edge": 0.0811,
+  "start_utc": "2026-12-29T08:15:00Z",
+  "alerted_at": "2026-12-27T13:51:42.513847+00:00"
  }
 }
