@@ -507,7 +507,10 @@ def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | Non
         match_a = pick.pop("match_a", "")
         match_b = pick.pop("match_b", "")
         posted = _posted(day, start, row.get("PreMatch/InPlay") or "")
-        text = f"{row.get('MATCH') or ''}\n{bet} @ {odds} · {stake}u".strip()
+        match_cell = row.get("MATCH") or ""
+        if _SHEET_WOMEN.search(row.get("SERIES") or "") and not _SHEET_WOMEN.search(match_cell):
+            match_cell += " (Women)"  # the settler reads only the stored text: a WBBL row must not read as the men's
+        text = f"{match_cell}\n{bet} @ {odds} · {stake}u".strip()
         tip: dict[str, Any] = {
             "id": ext_id,
             "source": "sheet",

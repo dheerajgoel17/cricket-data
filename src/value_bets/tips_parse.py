@@ -480,9 +480,14 @@ def is_conditional_entry(text: str) -> bool:
     return bool(re.match(r"^[^A-Za-z0-9]*(?:will|may|might|would|plan to|looking to)\s+(?:back|lay)\b", text, re.I))
 
 
+# A line on each side, only one of which the toss leaves standing: "On exchange .. one will be void after toss".
+_ONE_VOID_AT_TOSS = re.compile(r"\b(?:one|other)\b[^\n.!?]{0,20}\bvoid(?:ed)?\b[^\n.!?]{0,15}\b(?:after|at|on)\s+(?:the\s+)?toss\b", re.I)
+
+
 def valid_only_if_bats_first(text: str) -> bool:
-    """A team line that stands only if that side bats first ("Valid only if MI E Bats First"; the _bf market suffix)."""
-    return bool(re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", text or "", re.I))
+    """A team line that stands only if that side bats first ("Valid only if MI E Bats First", or a pair where "one will be void after toss";
+    the _bf market suffix)."""
+    return bool(re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", text or "", re.I) or _ONE_VOID_AT_TOSS.search(text or ""))
 
 
 def clean_sides(a: str, b: str, player: str = "") -> tuple[str, str]:

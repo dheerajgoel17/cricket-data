@@ -198,7 +198,7 @@ def play_pick(play: dict, text: str) -> dict | None:
     if market == "session_runs":
         suffix = "_bf" if tips_parse.valid_only_if_bats_first(text) else ""
         return {**pick, "kind": "fancy", "team": subject, "market": f"overs_{number}{suffix}"} if number.isdigit() and 1 <= int(number) <= 50 and _in_text(number, text) else None
-    suffix = "_bf" if tips_parse.valid_only_if_bats_first(text) else ""
+    suffix = "_bf" if market not in MATCH_MARKETS and tips_parse.valid_only_if_bats_first(text) else ""  # a whole-match line has no batting side
     return {**pick, "kind": "fancy", "team": subject, "market": f"{market}{suffix}"}
 
 
