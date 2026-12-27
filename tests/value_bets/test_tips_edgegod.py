@@ -227,3 +227,30 @@ def test_a_dual_total_match_runs_cell_is_not_silently_given_one_of_its_lines():
     row = {"BET TYPE": "Total Match Runs", "MATCH": "Alpha vs Beta", "ODDS": "1.9", "STAKE": "1",
            "BET": "Total Match Runs o307.5/301.5"}
     assert eg.map_bet(row) is None
+
+
+def fours(day: str) -> str:
+    return f"{day}/12/2026,T20,OTG vs CANT,Total fours o24.5,Fours/Sixes,PreMatch,Overs,1,1.85,,,\n"
+
+
+def test_a_row_says_every_date_the_sheet_lists_its_cells_on():
+    (moved,), _ = eg.parse_rows(HEAD + fours("26"), fixtures=[])
+    assert moved["sheet_days"] == ["20261226"]
+    both, _ = eg.parse_rows(HEAD + fours("26") + fours("27"), fixtures=[])  # the same bet listed twice: two bets
+    assert [t["sheet_days"] for t in both] == [["20261226", "20261227"]] * 2
+    assert len({t["id"] for t in both}) == 2
+    (late,), _ = eg.parse_rows(HEAD + fours("26") + fours("27"), since=date(2026, 12, 27), fixtures=[])
+    assert late["sheet_days"] == ["20261226", "20261227"]  # a date before the floor is still listed
+
+
+def test_the_cursor_forgets_a_date_the_sheet_dropped_so_a_date_put_back_is_sent_again():
+    def read(csv_text, seen):
+        return eg.fetch_tips(csv_text=csv_text, seen=seen, fixtures=[])
+
+    (first,), seen = read(HEAD + fours("27"), set())
+    (moved,), seen = read(HEAD + fours("26"), seen)
+    assert moved["id"] != first["id"] and moved["sheet_days"] == ["20261226"]
+    assert seen == {moved["id"]}
+    (back,), seen = read(HEAD + fours("27"), seen)
+    assert back["id"] == first["id"] and seen == {first["id"]}
+    assert read("not the sheet\n", seen) == ([], seen)  # a bad read forgets nothing

@@ -88,6 +88,21 @@ def tip_id_sheet(tipster_key: str, day: date, match: str, bet: str, stake: str, 
     return f"sheet:{tipster_key}:{day.strftime('%Y%m%d')}:{digest}"
 
 
+def _row_id(day: date, row: dict[str, str]) -> str:
+    return tip_id_sheet(KEY, day, row.get("MATCH") or "", row.get("BET") or "", row.get("STAKE") or "", row.get("ODDS") or "")
+
+
+def _dated_rows(csv_text: str) -> list[tuple[date, dict[str, str]]] | None:
+    """Every row of the sheet that has a date, as its named cells; None when the header row is missing."""
+    rows = list(csv.reader(io.StringIO(csv_text)))
+    hdr_i = next((i for i, r in enumerate(rows) if r and (r[0] or "").strip() == "DATE"), -1)
+    if hdr_i < 0:
+        return None
+    header = [(c or "").strip() for c in rows[hdr_i]]
+    return [(day, {header[j]: (r[j] if j < len(r) else "").strip() for j in range(len(header))})
+            for r in rows[hdr_i + 1:] if r and (day := _parse_day(r[0]))]
+
+
 def sheet_csv_url() -> str:
     return (os.environ.get("TIPS_EDGEGOD_SHEET_CSV") or "").strip()
 
@@ -462,32 +477,25 @@ def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | Non
     tips: list[dict[str, Any]] = []
     have = set(seen or ())
     floor = since or DEFAULT_FLOOR
-    reader = csv.reader(io.StringIO(csv_text))
-    rows = list(reader)
-    hdr_i = next((i for i, r in enumerate(rows) if r and (r[0] or "").strip() == "DATE"), -1)
-    if hdr_i < 0:
+    rows = _dated_rows(csv_text)
+    if rows is None:
         stats["status"] = "no_header"
         return [], stats
-    header = [(c or "").strip() for c in rows[hdr_i]]
+    listed: dict[str, set[str]] = {}  # an id's digest -> every date the sheet shows those cells on now, before the floor too
+    for day, row in rows:
+        listed.setdefault(_row_id(day, row).rsplit(":", 1)[1], set()).add(f"{day:%Y%m%d}")
     if fixtures is None:  # only the dates of rows not read before: the archive is large and the cursor skips the rest
         fresh = set()
-        for r in rows[hdr_i + 1:]:
-            if r and (d := _parse_day(r[0])) and d >= floor:
-                cells = {header[j]: (r[j] if j < len(r) else "").strip() for j in range(len(header))}
-                if (cells.get("BET TYPE") or "") in _SKIP_TYPES or _NON_CRICKET.search(f"{cells.get('BET') or ''} {cells.get('BET TYPE') or ''}"):
+        for day, row in rows:
+            if day >= floor:
+                if (row.get("BET TYPE") or "") in _SKIP_TYPES or _NON_CRICKET.search(f"{row.get('BET') or ''} {row.get('BET TYPE') or ''}"):
                     continue
-                if tip_id_sheet(KEY, d, cells.get("MATCH") or "", cells.get("BET") or "", cells.get("STAKE") or "", cells.get("ODDS") or "") not in have:
-                    fresh.add(d)
+                if _row_id(day, row) not in have:
+                    fresh.add(day)
         fixtures = load_fixtures(fresh) if fresh else []
-    for raw in rows[hdr_i + 1:]:
-        if not raw or not (raw[0] or "").strip():
-            continue
-        day = _parse_day(raw[0])
-        if day is None:
-            continue
+    for day, row in rows:
         if day < floor:
             continue
-        row = {header[j]: (raw[j] if j < len(raw) else "").strip() for j in range(len(header))}
         stats["rows"] += 1
         bet_type = (row.get("BET TYPE") or "").strip()
         bet = row.get("BET") or ""
@@ -495,7 +503,7 @@ def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | Non
             stats["non_cricket"] += 1
             continue
         stake, odds = row.get("STAKE") or "", row.get("ODDS") or ""
-        ext_id = tip_id_sheet(KEY, day, row.get("MATCH") or "", bet, stake, odds)
+        ext_id = _row_id(day, row)
         if ext_id in have:
             stats["duplicate"] += 1
             continue
@@ -522,6 +530,8 @@ def parse_rows(csv_text: str, *, since: date | None = None, seen: set[str] | Non
             "pick": pick,
             "action": "back",
             "units": pick.get("units") if pick.get("units") is not None else 1,
+            # The id carries the date, so a re-dated row is a new tip: ingest hides the stored copy on a date no longer listed here.
+            "sheet_days": sorted(listed[ext_id.rsplit(":", 1)[1]]),
         }
         if match_a and match_b:
             tip["match_a"] = match_a
@@ -565,4 +575,8 @@ def fetch_tips(
     read.update(stats)
     read["posts"] = stats.get("rows", 0)
     new_seen = set(seen or ()) | {t["id"] for t in tips}
+    rows = _dated_rows(body)
+    if rows is not None:
+        # An id the sheet no longer lists is forgotten: a row whose date is put back is then sent again, and ingest shows it again.
+        new_seen &= {_row_id(day, row) for day, row in rows}
     return tips, new_seen

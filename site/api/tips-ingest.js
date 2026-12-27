@@ -246,6 +246,51 @@ async function openShift(db, update) {
   return true;
 }
 
+// A sheet row's id carries its date (sheet:<tipster>:<YYYYMMDD>:<digest of its cells>), so a re-dated row arrives as a new tip.
+const SHEET_ID = /^sheet:([^:]+):(\d{8}):([0-9a-f]{12})$/;
+// A moved date is a correction of a few days at most; further apart, the same cells are another bet.
+const REDATE_DAYS = 3;
+const dayAt = (day, offset) => new Date(Date.UTC(+day.slice(0, 4), +day.slice(4, 6) - 1, +day.slice(6) + offset)).toISOString().slice(0, 10).replaceAll("-", "");
+
+/**
+ * One bet, one counted row, after a sheet row's date is changed. `days` is every date the sheet lists the row's cells on now: a stored copy on a
+ * date it no longer lists is the old one, while the same cells listed on two dates are two bets and both stay. Rows are not deleted: the old copy
+ * loses its kind, which the feed, the record and the settler all leave out, and gets it back if the sheet lists that date again.
+ */
+async function redatedSheetRows(db, rows, now) {
+  const listed = new Map(), moved = new Set();
+  for (const { tip, days } of rows) {
+    const [, tipster, day, digest] = SHEET_ID.exec(tip.id) || [];
+    if (!day || tipster !== tip.tipster_key || !Array.isArray(days) || !days.includes(day)) continue;
+    listed.set(tip.id, tip);
+    for (let offset = -REDATE_DAYS; offset <= REDATE_DAYS; offset++) {
+      const other = dayAt(day, offset);
+      if (!days.includes(other)) moved.add(`sheet:${tipster}:${other}:${digest}`);
+    }
+  }
+  const headers = { apikey: db.key, Authorization: `Bearer ${db.key}`, "Content-Type": "application/json" };
+  const inList = (ids) => `in.(${ids.map((id) => `"${id}"`).join(",")})`;
+  const at = (filter) => `${db.base}/rest/v1/tips?${new URLSearchParams({ source: "eq.sheet", ...filter })}`;
+  const patch = async (filter, body) => {
+    const r = await fetch(at(filter), { method: "PATCH", headers: { ...headers, Prefer: "return=minimal" }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`move sheet row HTTP ${r.status}`);
+  };
+  const ids = [...listed.keys(), ...moved], stored = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const r = await fetch(at({ id: inList(ids.slice(i, i + 100)), select: "id,kind" }), { headers });
+    if (!r.ok) throw new Error(`read re-dated sheet rows HTTP ${r.status}`);
+    stored.push(...await r.json());
+  }
+  for (const row of stored) {
+    if (row.kind === "" && listed.has(row.id)) {
+      await patch({ id: `eq.${row.id}`, kind: "eq." }, { ...listed.get(row.id), result_value: null, pnl_u: null, settled_at: null, updated_at: now });
+    }
+  }
+  const retired = stored.filter((row) => row.kind && moved.has(row.id)).map((row) => row.id);
+  if (retired.length) await patch({ id: inList(retired) }, { kind: "", status: "unsettled", updated_at: now });
+  return retired;
+}
+
 function one(raw) {
   const text = String(raw?.text || "");
   const canonical = tipMarketText(text, raw?.tipster_key);
@@ -266,6 +311,7 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
   const cashouts = [];
   const shifts = [];
   const unpricedExits = [];
+  const sheetRows = [];
   const now = new Date().toISOString();
 
   for (const raw of list) {
@@ -324,6 +370,7 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
     });
     tips.push({ ...out.tip, updated_at: now });
     accepted.push(out.tip.id);
+    if (out.tip.source === "sheet") sheetRows.push({ tip: out.tip, days: raw.sheet_days });
   }
 
   // A bulk upsert needs every row to carry the same keys. Rows with an avatar and rows without go separately,
@@ -340,6 +387,7 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
       await upsertRows(db, "tips", group.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
     }
   }
+  const retired = await redatedSheetRows(db, sheetRows, now); // after the insert: a failed write never hides a bet with no copy left
   for (const update of unpricedExits.sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
     if (await closeUnpriced(db, update, readExitOdds)) accepted.push(update.id);
     else skipped.push({ id: update.id, intent: "unresolved_unpriced_exit" });
@@ -368,7 +416,7 @@ export async function ingestTips(items, db = sb(), { readExitOdds } = {}) {
   for (let i = 0; i < unresolved.length; i += TIP_BATCH) {
     await upsertRows(db, "tips", unresolved.slice(i, i + TIP_BATCH), "id", "ignore-duplicates");
   }
-  return { ok: true, accepted, rejected, skipped, status: 200 };
+  return { ok: true, accepted, rejected, skipped, ...(retired.length ? { retired } : {}), status: 200 };
 }
 
 export default async function handler(req, res, options) {
@@ -386,7 +434,7 @@ export default async function handler(req, res, options) {
   try {
     const out = await ingestTips(items, undefined, options);
     if (out.error) return res.status(out.status || 400).json({ error: out.error, rejected: out.rejected, skipped: out.skipped });
-    return res.status(200).json({ ok: true, accepted: out.accepted, rejected: out.rejected, skipped: out.skipped });
+    return res.status(200).json({ ok: true, accepted: out.accepted, rejected: out.rejected, skipped: out.skipped, ...(out.retired ? { retired: out.retired } : {}) });
   } catch (e) {
     return fail(res, 502, String(e.message || "upsert failed").slice(0, 160));
   }
