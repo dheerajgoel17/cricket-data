@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B7Q.12.10.1.0.34.42.2.QH1.4WS/-/",
+          "78P.37.32.6.0.48.59.1.CTU/-/",
+          "36G.8.14.1.0.61.67.1.QH1/-/",
+          "364.19.26.1.1.94.102.2.CTU.NZT/-/",
+          "4WK.14.15.1.0.102.107.1.TN/-/",
+          "77Q.1.6.0.0.103.107.2.NZT.389/-/",
+          "36Y.4.3.0.0.107.112.8.NZT.389/-/",
+          "1MC.5.5.0.0.116.128.2.TN.QH6/-/",
+          "HY7.11.7.2.0/-",
+          "K1C.0.2.0.0/-",
+          "M25/-"
+        ],
+        "bowl": [
+          "TN.32.24.0.2",
+          "CTU.14.24.0.2",
+          "QH1.19.24.0.2",
+          "QH6.32.24.0.0",
+          "NZT.31.24.0.2"
+        ],
+        "extras": "0.1.17.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1MC": "Molly Strano",
+          "364": "Heather Graham",
+          "36G": "Rachel Trenaman",
+          "36Y": "Tabatha Saville",
+          "389": "Nicole Faltum",
+          "4WK": "Ella Hayward",
+          "4WS": "Olivia Porter",
+          "77Q": "Ruth Johnston",
+          "78P": "Ava Curtis",
+          "B7Q": "Kate Maree Pelle",
+          "CTU": "Sara Kennedy",
+          "HY7": "Mia Barwick",
+          "K1C": "Ayaka Stafford",
+          "M25": "Ira Aery",
+          "NZT": "Ava Drury",
+          "QH1": "Lucy Wilson",
+          "QH6": "Annabell Glossop",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "B7Q.12.10.78P.22.24.42.34",
+          "78P.15.8.36G.2.6.17.14",
+          "36G.6.8.364.2.5.8.13",
+          "364.17.21.4WK.13.12.35.33",
+          "4WK.1.3.77Q.1.5.5.8",
+          "77Q.0.1.36Y.0.0.0.1",
+          "36Y.4.3.1MC.1.1.5.4",
+          "1MC.4.4.HY7.11.5.16.9",
+          "HY7.0.2.K1C.0.2.1.4"
+        ]
+      },
       "runs": 129,
       "team": "Hobart Hurricanes Women",
       "wickets": 8
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "4WS.23.20.3.0.36.44.5.K1C/-/",
+          "9QM.59.49.5.0/-",
+          "A25.6.8.0.0.48.55.1.K1C/-/",
+          "37Q.33.26.4.0/-",
+          "389/-",
+          "9HJ/-",
+          "QH1/-",
+          "QH6/-",
+          "TN/-",
+          "CTU/-",
+          "NZT/-"
+        ],
+        "bowl": [
+          "1MC.22.18.0.0",
+          "M25.24.18.0.0",
+          "4WK.17.12.0.0",
+          "HY7.20.19.0.0",
+          "K1C.26.24.0.2",
+          "364.19.12.0.0"
+        ],
+        "extras": "4.0.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1MC": "Molly Strano",
+          "364": "Heather Graham",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "4WK": "Ella Hayward",
+          "4WS": "Olivia Porter",
+          "9HJ": "Sophie Reid",
+          "9QM": "Annie Wikman",
+          "A25": "Olivia Henry",
+          "CTU": "Sara Kennedy",
+          "HY7": "Mia Barwick",
+          "K1C": "Ayaka Stafford",
+          "M25": "Ira Aery",
+          "NZT": "Ava Drury",
+          "QH1": "Lucy Wilson",
+          "QH6": "Annabell Glossop",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "4WS.23.20.9QM.14.16.44.36",
+          "9QM.4.4.A25.6.8.11.12",
+          "9QM.41.29.37Q.33.26.77.55"
+        ]
+      },
       "runs": 132,
       "team": "Melbourne Renegades Women",
       "wickets": 2

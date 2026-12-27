@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "14A.97.46.8.7.72.125.2.HV1.HV4/-/",
+          "KD.41.34.2.1.84.144.1.QI9/-/",
+          "5HW.12.9.1.0.92.163.5.QI9/-/",
+          "NA5.20.10.1.2.108.190.1.QI9/-/",
+          "HVT.29.15.2.1/-",
+          "QE7.0.1.0.0.112.195.5.O50/-/",
+          "14U.3.4.0.0.119.205.2.QI9.HV2/-/",
+          "CRF.0.1.0.0/-",
+          "125/-",
+          "1FC/-",
+          "8LL/-"
+        ],
+        "bowl": [
+          "9PM.28.24.0.0",
+          "QEO.27.12.0.0",
+          "O50.34.24.0.1",
+          "M7V.30.12.0.0",
+          "QEP.25.12.0.0",
+          "HV1.26.12.0.1",
+          "QI9.33.24.0.4"
+        ],
+        "extras": "0.3.1.0.0",
+        "names": {
+          "125": "Dane Piedt",
+          "14A": "Jonathan Bird",
+          "14U": "Tiaan Van Vuuren",
+          "1FC": "Malusi Siboto",
+          "2": "Ganapathi Vignesh",
+          "5HW": "Lesego Senokwane",
+          "8LL": "Mbongiseni Mhlanga",
+          "9PM": "Schalk Engelbrecht",
+          "CRF": "Seth Flerdermaus",
+          "HV1": "Jason Rowles",
+          "HV2": "Kamo Phiri",
+          "HV4": "Bandile Mbatha",
+          "HVT": "Cole Abrahams",
+          "KD": "Gihahn Cloete",
+          "M7V": "Zakwan Patel",
+          "NA5": "Wian Ruthven",
+          "O50": "Conrad Mouton",
+          "QE7": "Ross Boast",
+          "QEO": "Jaydon Brooker",
+          "QEP": "Ombesa Matsha",
+          "QI9": "Markus Bakkar"
+        },
+        "partnerships": [
+          "14A.97.46.KD.27.26.125.72",
+          "KD.14.8.5HW.4.4.19.12",
+          "5HW.8.5.NA5.11.3.19.8",
+          "NA5.9.7.HVT.18.9.27.16",
+          "HVT.5.3.QE7.0.1.5.4",
+          "HVT.6.3.14U.3.4.10.7",
+          "HVT.0.0.CRF.0.1.1.1"
+        ]
+      },
       "runs": 206,
       "team": "Knights",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QEP.14.12.1.1.26.32.2.1FC.KD/-/",
+          "KKB.0.3.0.0.5.1.8.8LL.KD/-/",
+          "HV2.30.22.3.1.48.52.1.125/-/",
+          "HV1.8.14.0.0.57.63.2.125.2P2/-/",
+          "KKD.46.35.2.2.110.135.2.14U.125/-/",
+          "QI9.26.21.2.1.97.122.1.14U/-/",
+          "9PM.5.9.0.0/-",
+          "HV4.13.5.1.1/-",
+          "QEO/-",
+          "M7V/-",
+          "O50/-"
+        ],
+        "bowl": [
+          "8LL.17.12.0.1",
+          "QE7.24.24.0.0",
+          "14U.27.24.0.2",
+          "1FC.30.24.0.1",
+          "125.29.18.0.2",
+          "CRF.20.18.0.0"
+        ],
+        "extras": "2.3.4.1.0",
+        "names": {
+          "125": "Dane Piedt",
+          "14U": "Tiaan Van Vuuren",
+          "1FC": "Malusi Siboto",
+          "2": "Ganapathi Vignesh",
+          "2P2": "Jacques Snyman",
+          "8LL": "Mbongiseni Mhlanga",
+          "9PM": "Schalk Engelbrecht",
+          "CRF": "Seth Flerdermaus",
+          "HV1": "Jason Rowles",
+          "HV2": "Kamo Phiri",
+          "HV4": "Bandile Mbatha",
+          "KD": "Gihahn Cloete",
+          "KKB": "Adnaan Lagadien",
+          "KKD": "Vihan Pretorius",
+          "M7V": "Zakwan Patel",
+          "O50": "Conrad Mouton",
+          "QE7": "Ross Boast",
+          "QEO": "Jaydon Brooker",
+          "QEP": "Ombesa Matsha",
+          "QI9": "Markus Bakkar"
+        },
+        "partnerships": [
+          "KKB.0.3.QEP.1.2.1.5",
+          "QEP.14.10.HV2.18.11.31.21",
+          "HV2.12.11.HV1.6.11.20.22",
+          "HV1.2.3.KKD.9.6.11.9",
+          "KKD.27.20.QI9.26.21.59.41",
+          "KKD.10.9.9PM.2.4.13.13",
+          "9PM.3.5.HV4.13.5.17.10"
+        ]
+      },
       "runs": 152,
       "team": "South Africa Emerging",
       "wickets": 6

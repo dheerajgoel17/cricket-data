@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "CFU.11.12.2.0.15.16.1.1FA/-/",
+          "14L.9.11.1.0.37.37.1.BN/-/",
+          "1F2.5.7.1.0.23.21.2.5ZT.A7Q/-/",
+          "1G5.47.38.4.1.107.110.2.5HJ.BN/-/",
+          "HVE.0.2.0.0.39.37.1.BN/-/",
+          "73H.4.6.0.0.50.48.5.BN/-/",
+          "M32.1.6.0.0.56.49.8.5HJ.5ZT/-/",
+          "1FF.33.28.2.2.110.116.5.DO6/-/",
+          "1FT.0.1.0.0/-",
+          "DCQ.0.1.0.0.111.116.2.DO6.HF3/-/",
+          "1FS.0.2.0.0.113.116.2.DO6.5ZT/-/"
+        ],
+        "bowl": [
+          "1FA.21.24.0.1",
+          "BN.26.24.0.3",
+          "5ZT.11.12.0.1",
+          "1F8.10.6.0.0",
+          "5HJ.19.24.0.2",
+          "DO6.20.17.0.3",
+          "5HV.6.6.0.0"
+        ],
+        "extras": "0.3.2.1.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F2": "Grant Roelofsen",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1FT": "Keith Dudgeon",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "5HJ": "Thomas Kaber",
+          "5HV": "Andile Mokgakane",
+          "5ZT": "Tristan Stubbs",
+          "73H": "Hanu Viljoen",
+          "A7Q": "Muhammad Manack",
+          "BN": "Beuran Hendricks",
+          "CFU": "Romashan Pillay",
+          "DCQ": "Nqobani Mokoena",
+          "DO6": "Wesley Bedja",
+          "HF3": "Matthew de Villiers",
+          "HVE": "Sean Murray Gilson",
+          "M32": "Gomolemo Phiri"
+        },
+        "partnerships": [
+          "CFU.11.12.14L.5.3.16.15",
+          "14L.0.1.1F2.5.7.5.8",
+          "14L.4.7.1G5.12.7.16.14",
+          "1G5.0.0.HVE.0.2.0.2",
+          "1G5.6.5.73H.4.6.11.11",
+          "1G5.0.0.M32.1.6.1.6",
+          "1G5.29.26.1FF.27.26.61.52",
+          "1FF.6.2.1FT.0.1.6.3",
+          "1FT.0.0.DCQ.0.1.0.1",
+          "1FT.0.0.1FS.0.2.0.2"
+        ]
+      },
       "fow": [
         15,
         23,
@@ -35,6 +95,56 @@
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "8II.36.20.3.2.45.65.2.1FT.73H/-/",
+          "1F5.23.19.4.0.34.52.2.1FT.14L/-/",
+          "HF3.6.7.1.0.53.69.1.14L/-/",
+          "5ZT.26.17.0.3.70.93.2.1FT.1FF/-/",
+          "CRD.6.13.0.0/-",
+          "1F8.19.14.2.1/-",
+          "5HV/-",
+          "5HJ/-",
+          "BN/-",
+          "DO6/-",
+          "1FA/-"
+        ],
+        "bowl": [
+          "1FS.28.18.0.0",
+          "DCQ.29.18.0.0",
+          "1FF.16.12.0.0",
+          "1FT.35.24.0.3",
+          "14L.9.18.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1FT": "Keith Dudgeon",
+          "2": "Ganapathi Vignesh",
+          "5HJ": "Thomas Kaber",
+          "5HV": "Andile Mokgakane",
+          "5ZT": "Tristan Stubbs",
+          "73H": "Hanu Viljoen",
+          "8II": "Jordan Hermann",
+          "BN": "Beuran Hendricks",
+          "CRD": "JP King",
+          "DCQ": "Nqobani Mokoena",
+          "DO6": "Wesley Bedja",
+          "HF3": "Matthew de Villiers"
+        },
+        "partnerships": [
+          "8II.29.15.1F5.23.19.52.34",
+          "8II.7.5.HF3.6.6.13.11",
+          "HF3.0.1.5ZT.4.7.4.8",
+          "5ZT.22.10.CRD.2.7.24.17",
+          "CRD.4.6.1F8.19.14.24.20"
+        ]
+      },
       "fow": [
         34,
         45,

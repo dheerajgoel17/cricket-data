@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7KA.85.68.10.1/16.17-104.62",
+          "B2O.1.4.0.0.13.5.1.R2/0.00-0.00/",
+          "QD.9.12.1.0.40.35.2.145.9Q4/31.05-118.58/",
+          "1HN.56.37.6.1/18.93-105.34",
+          "7Y8/26.00-127.17",
+          "5Z4/16.10-98.69",
+          "13X/13.35-110.19",
+          "7L6/2.33-77.78",
+          "VO/9.83-89.39",
+          "7M6/2.00-40.00",
+          "7Z0/5.00-41.67"
+        ],
+        "bowl": [
+          "R2.34.24.0.1",
+          "T8.25.24.0.0",
+          "9Q4.23.12.0.0",
+          "145.28.24.0.1",
+          "T7.25.24.0.0",
+          "QH.12.6.0.0",
+          "SB.11.6.0.0"
+        ],
+        "extras": "0.4.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13X": "Jess Kerr",
+          "145": "Annabel Sutherland",
+          "1HN": "Maddy Green",
+          "5Z4": "Brooke Halliday",
+          "7KA": "Georgia Plimmer",
+          "7L6": "Polly Inglis",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "7Z0": "Bree Illing",
+          "9Q4": "Lucy Hamilton",
+          "B2O": "Flora Devonshire",
+          "QD": "Melie Kerr",
+          "QH": "Ashleigh Gardner",
+          "R2": "Kim Garth",
+          "SB": "Nicola Carey",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "7KA.4.9.B2O.1.4.5.13",
+          "7KA.18.16.QD.9.12.30.28",
+          "7KA.63.43.1HN.56.37.127.80"
+        ]
+      },
       "runs": 162,
       "team": "New Zealand Women",
       "wickets": 2
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "4WO.0.2.0.0.2.0.5.7Z0/33.56-152.91/",
+          "PV.38.25.6.0.50.86.4.B2O/41.12-126.48/",
+          "P6.52.30.9.0.62.102.2.13X.7Y8/30.80-118.36/",
+          "QH.23.17.1.1.85.141.5.13X/25.92-130.12/",
+          "T7.10.7.2.0.72.115.2.QD.7M6/16.24-142.96/",
+          "145.9.5.2.0.87.142.2.13X.7Y8/13.35-140.53/",
+          "SB.3.4.0.0.94.145.4.QD.7M6/30.20-108.63/",
+          "36M.6.9.0.0/41.21-132.04",
+          "T8.11.5.2.0.102.159.1.VO/8.23-118.89/",
+          "R2.4.9.1.0/22.88-79.15",
+          "9Q4/0.00-0.00"
+        ],
+        "bowl": [
+          "7Z0.33.23.0.1",
+          "13X.25.24.0.3",
+          "7M6.18.18.0.0",
+          "VO.34.24.0.1",
+          "QD.50.24.0.1"
+        ],
+        "extras": "0.5.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13X": "Jess Kerr",
+          "145": "Annabel Sutherland",
+          "36M": "Tahlia McGrath",
+          "4WO": "Georgia Voll",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "7Z0": "Bree Illing",
+          "9Q4": "Lucy Hamilton",
+          "B2O": "Flora Devonshire",
+          "P6": "Ellyse Perry",
+          "PV": "Beth Mooney",
+          "QD": "Melie Kerr",
+          "QH": "Ashleigh Gardner",
+          "R2": "Kim Garth",
+          "SB": "Nicola Carey",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "4WO.0.2.PV.0.0.0.2",
+          "PV.38.25.P6.41.23.86.48",
+          "P6.11.7.QH.4.5.16.12",
+          "QH.3.3.T7.10.7.13.10",
+          "QH.16.9.145.9.4.26.13",
+          "145.0.1.SB.1.1.1.2",
+          "SB.2.3.36M.1.4.3.7",
+          "36M.3.3.T8.11.5.14.8",
+          "36M.2.2.R2.4.9.6.11"
+        ]
+      },
       "runs": 165,
       "team": "Australia Women",
       "wickets": 8

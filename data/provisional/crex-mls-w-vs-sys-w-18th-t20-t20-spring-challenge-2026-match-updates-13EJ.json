@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9LP.65.41.12.1.72.111.2.384.36P/-/",
+          "FHH.16.12.1.1.32.57.2.384.FGC/-/",
+          "144.20.23.3.0.79.114.2.FGC.M22/-/",
+          "FGE.1.2.0.0.77.114.1.37D/-/",
+          "3EY.10.14.0.0.110.143.2.384.37D/-/",
+          "36H.15.16.2.0.103.139.8.36P.M22/-/",
+          "Y4.0.1.0.0.104.139.5.36P/-/",
+          "B8B.5.4.0.0/-",
+          "786.8.7.1.0.118.152.2.4WL.37D/-/",
+          "QGP.1.1.0.0/-",
+          "FHG/-"
+        ],
+        "bowl": [
+          "4WL.35.24.0.1",
+          "77Z.30.12.0.0",
+          "FH5.10.6.0.0",
+          "36P.22.24.0.2",
+          "384.25.24.0.3",
+          "FGC.12.12.0.1",
+          "37D.15.18.0.1"
+        ],
+        "extras": "4.2.7.1.0",
+        "names": {
+          "144": "Erin Burns",
+          "2": "Ganapathi Vignesh",
+          "36H": "Sarah Coyte",
+          "36P": "Maisy Gibson",
+          "37D": "Georgia Prestwidge",
+          "384": "Carly Leeson",
+          "3EY": "Courtney Grace Sippel",
+          "4WL": "Sophie Day",
+          "77Z": "Rhys McKenna",
+          "786": "Claire Moore",
+          "9LP": "Elsa Hunter",
+          "B8B": "Frankie Nicklin",
+          "FGC": "Samara Dulvin",
+          "FGE": "Caoimhe Bray",
+          "FH5": "Bronte Leishman",
+          "FHG": "Juliette Morton",
+          "FHH": "Lauren Kua",
+          "M22": "Charli Mclennan",
+          "QGP": "Hayley Zauch",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "9LP.31.20.FHH.16.12.56.32",
+          "9LP.28.20.144.18.19.54.39",
+          "144.2.3.FGE.1.2.3.5",
+          "144.0.1.3EY.0.1.0.2",
+          "3EY.8.9.36H.15.16.25.25",
+          "3EY.0.0.Y4.0.1.0.1",
+          "3EY.2.4.B8B.2.2.4.6",
+          "B8B.1.1.786.8.7.9.8",
+          "B8B.2.1.QGP.1.1.3.2"
+        ]
+      },
       "runs": 155,
       "team": "Sydney Sixers Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "77Z.0.1.0.0.1.0.1.Y4/-/",
+          "P7.96.62.11.3.118.154.2.36H.9LP/-/",
+          "FGC.23.29.3.0.57.64.1.36H/-/",
+          "FHF.3.7.0.0.74.82.4.FHH/-/",
+          "36D.24.19.2.1/-",
+          "384.0.1.0.0.119.154.2.36H.Y4/-/",
+          "37D.4.1.1.0/-",
+          "M22/-",
+          "36P/-",
+          "FH5/-",
+          "4WL/-"
+        ],
+        "bowl": [
+          "Y4.34.24.1.1",
+          "FGE.20.24.0.0",
+          "B8B.35.24.0.0",
+          "FHG.17.6.0.0",
+          "36H.21.24.0.3",
+          "144.28.18.0.0"
+        ],
+        "extras": "0.3.5.0.0",
+        "names": {
+          "144": "Erin Burns",
+          "2": "Ganapathi Vignesh",
+          "36D": "Naomi Stalenberg",
+          "36H": "Sarah Coyte",
+          "36P": "Maisy Gibson",
+          "37D": "Georgia Prestwidge",
+          "384": "Carly Leeson",
+          "4WL": "Sophie Day",
+          "77Z": "Rhys McKenna",
+          "9LP": "Elsa Hunter",
+          "B8B": "Frankie Nicklin",
+          "FGC": "Samara Dulvin",
+          "FGE": "Caoimhe Bray",
+          "FH5": "Bronte Leishman",
+          "FHF": "Indigo Noble",
+          "FHG": "Juliette Morton",
+          "FHH": "Lauren Kua",
+          "M22": "Charli Mclennan",
+          "P7": "Meg Lanning",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "77Z.0.1.P7.0.0.0.1",
+          "P7.37.27.FGC.23.29.64.56",
+          "P7.15.10.FHF.3.7.18.17",
+          "P7.44.25.36D.24.19.72.44",
+          "36D.0.0.384.0.1.0.1",
+          "36D.0.0.37D.4.1.4.1"
+        ]
+      },
       "runs": 158,
       "team": "Melbourne Stars Women",
       "wickets": 5

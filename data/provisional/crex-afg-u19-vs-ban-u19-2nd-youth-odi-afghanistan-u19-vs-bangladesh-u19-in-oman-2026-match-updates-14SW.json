@@ -5,6 +5,67 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QI1.23.27.4.0.51.56.2.QHS.QHR/15.00-62.50/",
+          "QI2.51.47.9.0.89.100.2.QHU.QHR/27.00-57.45/",
+          "QHA.27.38.1.2.134.129.2.QHU.QHQ/24.00-77.42/",
+          "QHC.76.90.5.2.283.279.2.QHS.G56/25.00-58.14/",
+          "FVI.29.44.0.1.224.198.5.QHO/51.00-71.83/",
+          "QHE.43.31.1.3.271.255.2.QHS.QHQ/12.00-63.16/",
+          "QH9.21.11.1.2.291.291.2.QIA.QHL/16.00-66.67/",
+          "KMO.1.1.0.0.284.280.4.QHQ.QHJ/21.00-91.30/",
+          "4FT.5.7.0.0.298.298.2.QHS.QHQ/6.00-120.00/",
+          "OBT.4.3.0.0/0.00-0.00",
+          "QHH.6.2.1.0/0.00-0.00"
+        ],
+        "bowl": [
+          "QHT.52.42.0.0",
+          "QHS.72.54.0.4",
+          "QIA.44.30.0.1",
+          "QHU.34.60.0.2",
+          "QHO.44.48.0.1",
+          "QHR.42.60.0.0",
+          "QHQ.9.6.0.0"
+        ],
+        "extras": "0.7.10.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4FT": "Imran Mohammadi",
+          "FVI": "Hamza Khan Alikhil",
+          "G56": "Farid Hasan Faysal",
+          "KMO": "Sohail Khan Zurmati",
+          "OBT": "Lutfullah Mohammadi",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QHJ": "Abdullah Al Muhi",
+          "QHL": "Al Amin Hossain Rony",
+          "QHO": "Shakil Khan",
+          "QHQ": "Rakibul Hasan Rusafi",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHT": "Atikur Rahman Akash",
+          "QHU": "SK Zarif Siam",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas",
+          "QIA": "Al Amin Hossen Md"
+        },
+        "partnerships": [
+          "QI1.23.27.QI2.26.24.56.51",
+          "QI2.25.23.QHA.16.16.44.39",
+          "QHA.11.22.QHC.18.23.29.45",
+          "QHC.36.46.FVI.29.44.69.90",
+          "QHC.13.16.QHE.43.31.57.47",
+          "QHC.9.5.QH9.14.7.24.12",
+          "QH9.0.0.KMO.1.1.1.1",
+          "QH9.7.4.4FT.3.3.11.7",
+          "4FT.2.4.OBT.4.3.7.7",
+          "OBT.0.0.QHH.6.2.6.2"
+        ]
+      },
       "fow": [
         51,
         89,
@@ -33,6 +94,65 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QHJ.50.45.9.0.91.101.1.OBT/0.00-0.00/",
+          "QHU.22.28.1.0.58.70.2.KMO.QI2/50.00-94.34/",
+          "QIA.71.56.8.2.165.180.2.QH9.QI2/-/",
+          "QHK.56.66.5.0.243.239.5.OBT/54.00-77.14/",
+          "QHQ.25.30.3.0.208.220.3.KMO/79.00-101.28/",
+          "G56.12.29.0.0.262.252.2.QHH.QHA/14.40-65.45/",
+          "QHR.15.13.2.0.272.265.2.QHH.QI2/10.00-41.67/",
+          "QHO.4.8.0.0.284.282.2.QHH.QI2/0.00-0.00/",
+          "QHS.33.19.3.2/3.00-150.00",
+          "QHT.3.6.0.0/0.00-0.00",
+          "QHL/26.00-56.52"
+        ],
+        "bowl": [
+          "4FT.64.48.0.0",
+          "QHH.63.60.0.3",
+          "KMO.36.60.0.2",
+          "OBT.51.60.1.2",
+          "QI1.34.24.0.0",
+          "QHE.11.12.0.0",
+          "QH9.42.36.0.1"
+        ],
+        "extras": "1.2.10.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4FT": "Imran Mohammadi",
+          "G56": "Farid Hasan Faysal",
+          "KMO": "Sohail Khan Zurmati",
+          "OBT": "Lutfullah Mohammadi",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QHJ": "Abdullah Al Muhi",
+          "QHK": "Ahsan Al Mumin",
+          "QHL": "Al Amin Hossain Rony",
+          "QHO": "Shakil Khan",
+          "QHQ": "Rakibul Hasan Rusafi",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHT": "Atikur Rahman Akash",
+          "QHU": "SK Zarif Siam",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas",
+          "QIA": "Al Amin Hossen Md"
+        },
+        "partnerships": [
+          "QHJ.42.30.QHU.22.28.70.58",
+          "QHJ.8.15.QIA.21.18.31.33",
+          "QIA.50.38.QHK.12.11.79.49",
+          "QHK.14.13.QHQ.25.30.40.43",
+          "QHK.13.17.G56.6.18.19.35",
+          "G56.6.11.QHR.5.8.13.19",
+          "QHR.10.5.QHO.3.5.13.10",
+          "QHO.1.3.QHS.15.9.17.12",
+          "QHS.18.10.QHT.3.6.22.16"
+        ]
+      },
       "fow": [
         58,
         91,
@@ -59,6 +179,44 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "QIA.3.3.0.0.5.6.4.4FT/-/",
+          "QHJ.6.3.1.0/0.00-0.00",
+          "QHS.0.0.0.0/3.00-150.00",
+          "QHK/54.00-77.14",
+          "QHL/26.00-56.52",
+          "QHT/0.00-0.00",
+          "G56/14.40-65.45",
+          "QHU/50.00-94.34",
+          "QHQ/79.00-101.28",
+          "QHR/10.00-41.67",
+          "QHO/0.00-0.00"
+        ],
+        "bowl": [
+          "QHH.9.6.0.0"
+        ],
+        "extras": "1.0.0.0.0",
+        "names": {
+          "4FT": "Imran Mohammadi",
+          "G56": "Farid Hasan Faysal",
+          "QHH": "Noor Niazi",
+          "QHJ": "Abdullah Al Muhi",
+          "QHK": "Ahsan Al Mumin",
+          "QHL": "Al Amin Hossain Rony",
+          "QHO": "Shakil Khan",
+          "QHQ": "Rakibul Hasan Rusafi",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHT": "Atikur Rahman Akash",
+          "QHU": "SK Zarif Siam",
+          "QIA": "Al Amin Hossen Md"
+        },
+        "partnerships": [
+          "QIA.3.3.QHJ.2.2.6.5",
+          "QHJ.4.1.QHS.0.0.4.1"
+        ]
+      },
       "fow": [
         5
       ],
@@ -71,6 +229,45 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "QH9.2.3.0.0/16.00-66.67",
+          "QHE.0.1.0.0.2.1.2.QHS.QHL/12.00-63.16/",
+          "QHC.0.2.0.0/25.00-58.14",
+          "QI2/27.00-57.45",
+          "QI1/15.00-62.50",
+          "KMO/21.00-91.30",
+          "QHA/24.00-77.42",
+          "FVI/51.00-71.83",
+          "OBT/0.00-0.00",
+          "QHH/0.00-0.00",
+          "4FT/6.00-120.00"
+        ],
+        "bowl": [
+          "QHS.2.6.0.1"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4FT": "Imran Mohammadi",
+          "FVI": "Hamza Khan Alikhil",
+          "KMO": "Sohail Khan Zurmati",
+          "OBT": "Lutfullah Mohammadi",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QHL": "Al Amin Hossain Rony",
+          "QHS": "Rubai Islam Rizon",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas"
+        },
+        "partnerships": [
+          "QH9.1.1.QHE.0.1.1.2",
+          "QH9.1.2.QHC.0.2.2.4"
+        ]
+      },
       "fow": [
         2
       ],

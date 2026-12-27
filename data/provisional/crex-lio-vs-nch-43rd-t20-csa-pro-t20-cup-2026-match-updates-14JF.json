@@ -5,12 +5,114 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DA6.35.29.2.3.57.68.2.751.KK6/-/",
+          "83G.16.15.2.1.28.39.2.73R.5XY/-/",
+          "75F.2.6.0.0.43.42.1.751/-/",
+          "753.34.30.3.0.98.109.2.73R.751/-/",
+          "76C.2.4.0.0.62.71.2.2OM.9PT/-/",
+          "D7O.30.26.2.1/-",
+          "HVS.12.11.1.0/-",
+          "1FU/-",
+          "15O/-",
+          "73M/-",
+          "73A/-"
+        ],
+        "bowl": [
+          "KK6.25.24.0.0",
+          "73R.16.24.0.2",
+          "2OM.33.24.0.1",
+          "8MV.28.18.0.0",
+          "751.27.24.0.2",
+          "5XY.8.6.0.0"
+        ],
+        "extras": "0.0.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15O": "Odirile Modimokoane",
+          "1FU": "Tshepo Ntuli",
+          "2OM": "Delano Potgieter",
+          "5XY": "Mitchell Van Buuren",
+          "73A": "Orapeleng Motlhoaring",
+          "73M": "Johan van Dyk",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "753": "Kyle Jacobs",
+          "75F": "Nonelela Yikha",
+          "76C": "Gerhardus Jacobus Maree",
+          "83G": "Liam Conor Doherty",
+          "8MV": "Siya Plaatjie",
+          "9PT": "Richard Seletswane",
+          "D7O": "Jordan Neill",
+          "DA6": "Steve Stolk",
+          "HVS": "Abel Mokwena",
+          "KK6": "Jacob Basson"
+        },
+        "partnerships": [
+          "DA6.19.13.83G.16.15.39.28",
+          "DA6.1.9.75F.2.6.3.15",
+          "DA6.15.7.753.10.8.26.15",
+          "753.1.1.76C.2.4.3.5",
+          "753.23.21.D7O.14.15.38.36",
+          "D7O.16.11.HVS.12.11.28.22"
+        ]
+      },
       "runs": 137,
       "team": "Northern Cape Heat",
       "wickets": 5
     },
     {
       "balls": 72,
+      "card": {
+        "bat": [
+          "HJ.52.31.5.3.57.116.1.1FU/-/",
+          "8NA.19.7.1.2.8.20.2.73M.73A/-/",
+          "JS.47.25.3.2/-",
+          "5XY.13.10.2.0/-",
+          "9PT/-",
+          "2OM/-",
+          "1FY/-",
+          "751/-",
+          "73R/-",
+          "8MV/-",
+          "KK6/-"
+        ],
+        "bowl": [
+          "15O.18.6.0.0",
+          "73M.33.18.0.1",
+          "73A.31.12.0.0",
+          "D7O.28.18.0.0",
+          "753.13.6.0.0",
+          "1FU.13.12.0.1"
+        ],
+        "extras": "2.1.4.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15O": "Odirile Modimokoane",
+          "1FU": "Tshepo Ntuli",
+          "1FY": "Wandile Makwetu",
+          "2OM": "Delano Potgieter",
+          "5XY": "Mitchell Van Buuren",
+          "73A": "Orapeleng Motlhoaring",
+          "73M": "Johan van Dyk",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "753": "Kyle Jacobs",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PT": "Richard Seletswane",
+          "D7O": "Jordan Neill",
+          "HJ": "Zubayr Hamza",
+          "JS": "Rassie van der Dussen",
+          "KK6": "Jacob Basson"
+        },
+        "partnerships": [
+          "HJ.1.1.8NA.19.7.20.8",
+          "HJ.51.30.JS.37.20.96.50",
+          "JS.10.5.5XY.13.10.23.15"
+        ]
+      },
       "runs": 139,
       "team": "Lions",
       "wickets": 2

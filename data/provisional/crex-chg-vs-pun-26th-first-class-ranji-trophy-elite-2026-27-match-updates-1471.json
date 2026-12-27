@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 917,
+      "card": {
+        "bat": [
+          "BZD.40.77.4.0.151.65.5.5MV/-/",
+          "7JB.20.70.2.0.136.55.5.5LM/-/",
+          "7J5.161.299.15.0.790.389.2.5MV.E0X/-/",
+          "O5.1.5.0.0.159.68.1.5LM/-/",
+          "EN.62.133.6.1.398.198.2.5MV.5M0/-/",
+          "7D0.107.226.10.0.834.409.5.5MV/-/",
+          "ER.27.57.2.1.894.444.2.5MV.E0X/-/",
+          "BZ4.7.11.1.0.851.422.5.9Z/-/",
+          "BYH.16.24.2.0.905.449.5.5MV/-/",
+          "7O3.6.12.1.0.917.456.2.5MV.A1X/7.00-39.62/",
+          "1L.2.3.0.0/-"
+        ],
+        "bowl": [
+          "9Z.92.156.2.1",
+          "DZW.57.138.4.0",
+          "5MV.173.335.7.7",
+          "5LM.98.246.7.2",
+          "E1V.27.36.0.0",
+          "A1X.3.6.0.0"
+        ],
+        "extras": "0.6.1.0.0",
+        "names": {
+          "1L": "Umesh Yadav",
+          "2": "Ganapathi Vignesh",
+          "5LM": "Ajay Jadav Mandal",
+          "5M0": "Sanidhya Hurkat",
+          "5MV": "Dharmendra Jadeja",
+          "7D0": "Salil Arora",
+          "7J5": "Uday Saharan",
+          "7JB": "Harnoor Singh",
+          "7O3": "Gurnoor Brar",
+          "9Z": "Sandeep Warrier",
+          "A1X": "Aayush Pandey",
+          "BYH": "Harjas Tandon",
+          "BZ4": "Emanjot Singh Chahal",
+          "BZD": "Vihaan Malhotra",
+          "DZW": "Dev Aditya Singh",
+          "E0X": "Rahul Pradhan",
+          "E1V": "Vikalp Tiwari",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "BZD.34.66.7JB.20.70.55.136",
+          "BZD.6.11.7J5.4.4.10.15",
+          "7J5.2.3.O5.1.5.3.8",
+          "7J5.67.106.EN.62.133.130.239",
+          "7J5.88.186.7D0.98.206.191.392",
+          "7D0.9.20.ER.11.24.20.44",
+          "ER.6.6.BZ4.7.11.13.17",
+          "ER.10.27.BYH.12.16.22.43",
+          "BYH.4.8.7O3.1.3.5.11",
+          "7O3.5.9.1L.2.3.7.12"
+        ]
+      },
       "fow": [
         136,
         151,
@@ -23,6 +81,65 @@
     },
     {
       "balls": 389,
+      "card": {
+        "bat": [
+          "A1X.14.34.2.0.49.21.2.ER.EN/-/",
+          "5M0.4.9.1.0.37.17.2.ER.O5/-/",
+          "60R.16.44.2.0.115.45.5.ER/-/",
+          "7CI.5.19.0.0.93.36.5.ER/-/",
+          "5L8.91.154.11.1.389.206.2.ER.7J5/-/",
+          "5MV.0.2.0.0.117.45.2.ER.BZD/-/",
+          "E1V.47.81.7.0.263.128.5.BYH/-/",
+          "E0X.0.4.0.0.268.129.5.ER/-/",
+          "5LM.22.23.0.3.310.170.1.BYH/-/",
+          "DZW.2.11.0.0.336.186.2.BYH.7D0/-/",
+          "9Z.0.12.0.0/-"
+        ],
+        "bowl": [
+          "7O3.43.72.1.0",
+          "1L.3.12.1.0",
+          "ER.56.143.5.7",
+          "BZ4.35.78.1.0",
+          "BYH.68.84.2.3"
+        ],
+        "extras": "0.1.0.4.0",
+        "names": {
+          "1L": "Umesh Yadav",
+          "2": "Ganapathi Vignesh",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5M0": "Sanidhya Hurkat",
+          "5MV": "Dharmendra Jadeja",
+          "60R": "Ashutosh Singh",
+          "7CI": "Sanjeet Jitendra Desai",
+          "7D0": "Salil Arora",
+          "7J5": "Uday Saharan",
+          "7O3": "Gurnoor Brar",
+          "9Z": "Sandeep Warrier",
+          "A1X": "Aayush Pandey",
+          "BYH": "Harjas Tandon",
+          "BZ4": "Emanjot Singh Chahal",
+          "BZD": "Vihaan Malhotra",
+          "DZW": "Dev Aditya Singh",
+          "E0X": "Rahul Pradhan",
+          "E1V": "Vikalp Tiwari",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "A1X.13.28.5M0.4.9.17.37",
+          "A1X.1.6.60R.2.7.4.13",
+          "60R.10.25.7CI.5.19.15.44",
+          "60R.4.12.5L8.5.10.9.22",
+          "5L8.0.0.5MV.0.2.0.2",
+          "5L8.33.68.E1V.47.81.83.149",
+          "5L8.1.1.E0X.0.4.1.5",
+          "5L8.19.19.5LM.22.23.41.42",
+          "5L8.13.15.DZW.2.11.16.26",
+          "5L8.20.41.9Z.0.12.20.53"
+        ]
+      },
       "fow": [
         37,
         49,
@@ -53,6 +170,67 @@
     },
     {
       "balls": 698,
+      "card": {
+        "bat": [
+          "A1X.111.252.16.2.532.233.4.5JX/-/",
+          "5M0.25.58.5.0.99.48.2.BZ4.BZD/-/",
+          "60R.0.1.0.0.100.48.5.BZ4/-/",
+          "7CI.0.17.0.0.132.49.1.ER/-/",
+          "5L8.62.149.7.0.698.335.5.BZ4/-/",
+          "E1V.1.12.0.0.424.176.1.BYH/-/",
+          "E0X.35.57.4.0.528.233.2.BYH.BZ4/-/",
+          "5LM.45.61.7.0.656.317.1.ER/-/",
+          "5MV.47.80.3.2.686.334.1.BYH/-/",
+          "DZW.0.5.0.0.662.318.2.7O3.BZD/-/",
+          "9Z.1.10.0.0/-"
+        ],
+        "bowl": [
+          "7O3.34.54.0.1",
+          "ER.117.228.8.2",
+          "BYH.92.174.7.3",
+          "BZ4.45.140.8.3",
+          "BZD.15.24.0.0",
+          "7J5.3.30.3.0",
+          "1L.16.42.1.0",
+          "O5.9.6.0.0"
+        ],
+        "extras": "4.0.0.4.0",
+        "names": {
+          "1L": "Umesh Yadav",
+          "2": "Ganapathi Vignesh",
+          "5JX": "Ramandeep Singh",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5M0": "Sanidhya Hurkat",
+          "5MV": "Dharmendra Jadeja",
+          "60R": "Ashutosh Singh",
+          "7CI": "Sanjeet Jitendra Desai",
+          "7J5": "Uday Saharan",
+          "7O3": "Gurnoor Brar",
+          "9Z": "Sandeep Warrier",
+          "A1X": "Aayush Pandey",
+          "BYH": "Harjas Tandon",
+          "BZ4": "Emanjot Singh Chahal",
+          "BZD": "Vihaan Malhotra",
+          "DZW": "Dev Aditya Singh",
+          "E0X": "Rahul Pradhan",
+          "E1V": "Vikalp Tiwari",
+          "ER": "Harpreet Brar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "A1X.22.42.5M0.25.58.48.100",
+          "A1X.0.0.60R.0.1.0.1",
+          "A1X.1.15.7CI.0.17.1.32",
+          "A1X.66.144.E1V.1.12.127.156",
+          "A1X.22.47.E0X.35.57.57.104",
+          "A1X.0.4.5LM.0.0.0.4",
+          "5LM.45.61.5MV.35.63.84.124",
+          "5MV.1.1.DZW.0.5.1.6",
+          "5L8.62.147.5MV.11.16.16.163",
+          "5L8.0.2.9Z.1.10.1.12"
+        ]
+      },
       "fow": [
         99,
         100,
@@ -83,6 +261,52 @@
     },
     {
       "balls": 101,
+      "card": {
+        "bat": [
+          "BZD.6.7.0.0.16.12.5.5MV/-/",
+          "7JB.6.11.0.0.20.14.2.5LM.7CI/-/",
+          "7J5.40.36.3.1/-",
+          "EN.24.21.4.0.50.47.2.5MV.5M0/-/",
+          "7D0.10.26.0.0/-",
+          "O5/-",
+          "BZ4/-",
+          "BYH/-",
+          "ER/-",
+          "1L/-",
+          "7O3/7.00-39.62"
+        ],
+        "bowl": [
+          "5MV.40.53.0.2",
+          "5LM.31.36.0.1",
+          "E1V.15.12.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1L": "Umesh Yadav",
+          "2": "Ganapathi Vignesh",
+          "5LM": "Ajay Jadav Mandal",
+          "5M0": "Sanidhya Hurkat",
+          "5MV": "Dharmendra Jadeja",
+          "7CI": "Sanjeet Jitendra Desai",
+          "7D0": "Salil Arora",
+          "7J5": "Uday Saharan",
+          "7JB": "Harnoor Singh",
+          "7O3": "Gurnoor Brar",
+          "BYH": "Harjas Tandon",
+          "BZ4": "Emanjot Singh Chahal",
+          "BZD": "Vihaan Malhotra",
+          "E1V": "Vikalp Tiwari",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "BZD.6.7.7JB.6.9.12.16",
+          "7JB.0.2.7J5.2.2.2.4",
+          "7J5.9.9.EN.24.21.33.30",
+          "7J5.29.25.7D0.10.26.39.51"
+        ]
+      },
       "fow": [
         16,
         20,

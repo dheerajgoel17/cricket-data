@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 426,
+      "card": {
+        "bat": [
+          "P2.6.13.0.0.44.25.2.LM8.LXJ/-/",
+          "G57.42.74.3.1.139.79.4.LM8.PVI/-/",
+          "G5B.11.12.2.0.61.40.5.LYF/-/",
+          "HB.9.11.1.0.83.59.2.LXJ.QI7/-/",
+          "M1.18.45.2.0.170.95.3.176/-/",
+          "LM5.64.143.10.0/-",
+          "G59.7.11.1.0.190.114.2.LXJ.QI7/-/",
+          "OAW.6.23.1.0.233.127.2.176.15S/-/",
+          "16F.19.49.2.0.331.164.5.QI7/-/",
+          "D5N.18.42.2.0.423.201.5.LM8/-/",
+          "O56.0.3.0.0.426.201.1.LM8/-/",
+          "JZO/-"
+        ],
+        "bowl": [
+          "LXJ.58.138.6.2",
+          "LM8.40.54.2.3",
+          "LYF.27.66.3.1",
+          "QI7.33.78.2.1",
+          "176.42.90.2.2"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "15S": "Shamim Hossain",
+          "16F": "Mrittunjoy Chowdhury",
+          "176": "Hasan Murad",
+          "5": "Murali Vijay",
+          "D5N": "Sheikh Parvez Jibon",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5B": "Kalam Siddiki Aleen",
+          "HB": "Mohammad Mithun",
+          "JZO": "Rakib Hasan",
+          "LM5": "Md Imranuzzaman",
+          "LM8": "Ahmed Sharif",
+          "LXJ": "Md Rubel",
+          "LYF": "Ashraful Hasan Rohan",
+          "M1": "Afif Hossain",
+          "O56": "Sofor Ali",
+          "OAW": "Mahadi Hasan",
+          "P2": "Anamul Haque",
+          "PVI": "Irfaan Shukkur",
+          "QI7": "Abul Hasant"
+        },
+        "partnerships": [
+          "P2.6.13.G57.19.31.25.44",
+          "G57.4.5.G5B.11.12.15.17",
+          "G57.10.11.LM5.9.11.19.22",
+          "G57.9.27.M1.11.29.20.56",
+          "M1.-2.3.LM5.9.15.16.18",
+          "LM5.12.9.G59.7.11.19.20",
+          "LM5.6.20.OAW.6.23.13.43",
+          "LM5.18.49.16F.19.49.37.98",
+          "LM5.19.50.D5N.18.42.37.92",
+          "LM5.0.0.O56.0.3.0.3"
+        ]
+      },
       "fow": [
         44,
         61,
@@ -23,6 +81,61 @@
     },
     {
       "balls": 378,
+      "card": {
+        "bat": [
+          "158.25.43.3.1.73.46.2.16F.O56/-/",
+          "LXK.12.28.1.0.63.38.2.16F.D5N/-/",
+          "D1K.50.62.7.1.193.154.1.G59/-/",
+          "1CO.2.10.0.0.94.63.2.OAW.D5N/-/",
+          "PVI.59.55.9.1.202.166.3.D5N/-/",
+          "15S.51.65.3.3.331.225.2.D5N.O56/-/",
+          "176.8.8.2.0.216.174.1.D5N/-/",
+          "LXJ.1.12.0.0.239.192.2.D5N.O56/-/",
+          "LM8.6.39.1.0.306.213.1.G59/-/",
+          "QI7.9.22.1.0/-",
+          "LYF.17.35.2.0.378.250.1.G59/-/",
+          "QEL/-"
+        ],
+        "bowl": [
+          "O56.32.36.1.0",
+          "OAW.74.114.4.1",
+          "16F.62.60.0.2",
+          "D5N.47.96.3.4",
+          "G59.34.72.0.3"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "158": "Mahmudul Hasan Joy",
+          "15S": "Shamim Hossain",
+          "16F": "Mrittunjoy Chowdhury",
+          "176": "Hasan Murad",
+          "1CO": "Yasir Ali",
+          "D1K": "Shahadat Hossain Dipu",
+          "D5N": "Sheikh Parvez Jibon",
+          "G59": "Samiun Basir Ratul",
+          "LM8": "Ahmed Sharif",
+          "LXJ": "Md Rubel",
+          "LXK": "Sadikur Rahman",
+          "LYF": "Ashraful Hasan Rohan",
+          "O56": "Sofor Ali",
+          "OAW": "Mahadi Hasan",
+          "PVI": "Irfaan Shukkur",
+          "QEL": "Tasamul Haque",
+          "QI7": "Abul Hasant"
+        },
+        "partnerships": [
+          "158.24.36.LXK.12.28.38.64",
+          "158.1.7.D1K.4.3.8.10",
+          "D1K.15.11.1CO.2.10.17.21",
+          "D1K.31.48.PVI.55.51.91.99",
+          "PVI.4.4.15S.8.5.12.9",
+          "15S.0.6.176.8.8.8.14",
+          "15S.17.11.LXJ.1.12.18.23",
+          "15S.15.28.LM8.6.39.21.67",
+          "15S.11.15.QI7.1.10.12.25",
+          "QI7.8.12.LYF.17.35.25.47"
+        ]
+      },
       "fow": [
         63,
         73,
@@ -41,6 +154,65 @@
     },
     {
       "balls": 476,
+      "card": {
+        "bat": [
+          "P2.53.55.7.1.141.99.1.158/-/",
+          "G57.142.147.9.10.476.323.5.158/-/",
+          "G5B.1.3.0.0.62.37.5.LXJ/-/",
+          "HB.0.5.0.0.68.38.5.176/-/",
+          "M1.59.100.9.0.278.169.2.LM8.QI7/-/",
+          "LM5.9.19.2.0.174.116.4.15S/-/",
+          "OAW.20.37.3.1.231.152.5.176/-/",
+          "16F.8.13.1.0.256.160.2.158.PVI/-/",
+          "G59.21.58.0.1.371.221.5.LXJ/-/",
+          "D5N.7.18.0.1.402.256.1.LXJ/-/",
+          "O56.0.21.0.0/-"
+        ],
+        "bowl": [
+          "LM8.57.54.0.1",
+          "LXJ.109.168.4.3",
+          "LYF.19.54.3.0",
+          "QI7.46.54.0.0",
+          "176.61.96.3.2",
+          "158.30.50.0.3"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "158": "Mahmudul Hasan Joy",
+          "15S": "Shamim Hossain",
+          "16F": "Mrittunjoy Chowdhury",
+          "176": "Hasan Murad",
+          "5": "Murali Vijay",
+          "D5N": "Sheikh Parvez Jibon",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5B": "Kalam Siddiki Aleen",
+          "HB": "Mohammad Mithun",
+          "LM5": "Md Imranuzzaman",
+          "LM8": "Ahmed Sharif",
+          "LXJ": "Md Rubel",
+          "LYF": "Ashraful Hasan Rohan",
+          "M1": "Afif Hossain",
+          "O56": "Sofor Ali",
+          "OAW": "Mahadi Hasan",
+          "P2": "Anamul Haque",
+          "PVI": "Irfaan Shukkur",
+          "QI7": "Abul Hasant"
+        },
+        "partnerships": [
+          "P2.24.24.G57.12.34.36.58",
+          "P2.0.1.G5B.1.3.1.4",
+          "P2.1.1.HB.0.5.1.6",
+          "P2.28.29.M1.33.44.61.73",
+          "M1.8.14.LM5.9.19.17.33",
+          "M1.16.20.OAW.20.37.36.57",
+          "M1.0.12.16F.8.13.8.25",
+          "G57.7.12.M1.2.10.9.22",
+          "G57.30.35.G59.21.58.52.93",
+          "G57.28.13.D5N.7.17.35.30",
+          "G57.65.53.O56.0.21.67.74"
+        ]
+      },
       "fow": [
         62,
         68,
@@ -59,6 +231,68 @@
     },
     {
       "balls": 437,
+      "card": {
+        "bat": [
+          "158.60.107.7.0.225.129.1.JZO/-/",
+          "LXK.76.131.8.2.247.138.2.JZO.HB/-/",
+          "QEL.2.11.0.0.254.138.2.OAW.G57/-/",
+          "D1K.7.19.1.0.284.154.2.JZO.O56/-/",
+          "176.5.15.1.0.276.149.5.JZO/-/",
+          "PVI.46.37.5.2.353.210.8.OAW.P2/-/",
+          "15S.10.18.2.0.316.177.5.OAW/-/",
+          "QI7.28.57.2.1.418.248.2.D5N.1KC/-/",
+          "LXJ.27.34.3.0.437.264.5.OAW/-/",
+          "LM8.2.6.0.0.429.258.5.JZO/-/",
+          "LYF.1.2.0.0/-",
+          "1CO/-"
+        ],
+        "bowl": [
+          "OAW.72.161.7.4",
+          "O56.13.18.0.0",
+          "JZO.89.132.4.5",
+          "16F.29.18.0.0",
+          "D5N.41.78.2.1",
+          "M1.20.30.1.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "158": "Mahmudul Hasan Joy",
+          "15S": "Shamim Hossain",
+          "16F": "Mrittunjoy Chowdhury",
+          "176": "Hasan Murad",
+          "1CO": "Yasir Ali",
+          "1KC": "Nahidul Islam",
+          "5": "Murali Vijay",
+          "D1K": "Shahadat Hossain Dipu",
+          "D5N": "Sheikh Parvez Jibon",
+          "G57": "Azizul Hakim",
+          "HB": "Mohammad Mithun",
+          "JZO": "Rakib Hasan",
+          "LM8": "Ahmed Sharif",
+          "LXJ": "Md Rubel",
+          "LXK": "Sadikur Rahman",
+          "LYF": "Ashraful Hasan Rohan",
+          "M1": "Afif Hossain",
+          "O56": "Sofor Ali",
+          "OAW": "Mahadi Hasan",
+          "P2": "Anamul Haque",
+          "PVI": "Irfaan Shukkur",
+          "QEL": "Tasamul Haque",
+          "QI7": "Abul Hasant"
+        },
+        "partnerships": [
+          "158.60.107.LXK.69.118.129.225",
+          "LXK.7.13.QEL.2.9.9.22",
+          "QEL.0.2.D1K.0.5.0.7",
+          "D1K.6.7.176.5.15.11.22",
+          "D1K.1.7.PVI.4.1.5.8",
+          "PVI.13.14.15S.10.18.23.32",
+          "PVI.29.22.QI7.4.15.33.37",
+          "QI7.24.42.LXJ.14.23.38.65",
+          "LXJ.8.5.LM8.2.6.10.11",
+          "LXJ.5.6.LYF.1.2.6.8"
+        ]
+      },
       "fow": [
         149,
         154,

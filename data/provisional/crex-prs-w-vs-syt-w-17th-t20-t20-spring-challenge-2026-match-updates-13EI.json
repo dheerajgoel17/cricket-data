@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "386.6.6.1.0.6.6.2.M1P.36L/-/",
+          "BM1.9.14.1.0.34.25.1.A26/-/",
+          "36C.23.22.3.0.46.42.2.374.38E/-/",
+          "32O.3.7.0.0.50.44.1.38E/-/",
+          "B1Z.17.14.2.0.76.69.2.FGG.4WP/-/",
+          "NZR.10.15.0.0.79.71.2.A26.374/-/",
+          "3EX.1.2.0.0.82.72.1.A26/-/",
+          "35X.7.7.1.0.98.83.2.36L.A26/-/",
+          "77V.4.8.0.0.93.83.2.374.36Z/-/",
+          "CLM.1.6.0.0/-",
+          "9T3.7.10.1.0.110.92.5.FGG/-/"
+        ],
+        "bowl": [
+          "M1P.12.18.0.1",
+          "36L.8.18.0.1",
+          "38E.18.18.0.1",
+          "A26.21.24.0.3",
+          "FGG.14.14.0.2",
+          "374.18.18.1.2"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "32O": "Chloe Piparo",
+          "35X": "Taneale Peschel",
+          "36C": "Mikayla Hinkley",
+          "36L": "Samantha Bates",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "386": "Katie Mack",
+          "38E": "Nicola Hancock",
+          "3EX": "Lilly Mills",
+          "4WP": "Anika Learoyd",
+          "77V": "Amy Louise Edgar",
+          "9T3": "Ebony Hoskin",
+          "A26": "Hasrat Gill",
+          "B1Z": "Chloe Ainsworth",
+          "BM1": "Ines McKeon",
+          "CLM": "Shay Manolini",
+          "FGG": "Lucy Finn",
+          "M1P": "Tara French",
+          "NZR": "Alyssa Dermody"
+        },
+        "partnerships": [
+          "386.6.6.BM1.0.0.6.6",
+          "BM1.9.14.36C.8.14.19.28",
+          "36C.15.8.32O.2.4.17.12",
+          "32O.1.3.B1Z.1.1.2.4",
+          "B1Z.15.13.NZR.9.13.25.26",
+          "NZR.1.2.3EX.1.1.2.3",
+          "3EX.0.1.35X.1.2.1.3",
+          "35X.6.3.77V.4.8.11.11",
+          "35X.0.2.CLM.0.3.0.5",
+          "CLM.1.3.9T3.7.10.9.13"
+        ]
+      },
       "runs": 92,
       "team": "Perth Scorchers Women",
       "wickets": 10
     },
     {
       "balls": 79,
+      "card": {
+        "bat": [
+          "M1W.11.15.1.0.28.25.2.3EX.CLM/-/",
+          "374.24.32.3.0.67.68.1.77V/-/",
+          "4WP.31.22.5.0/-",
+          "36Z.19.10.2.1/-",
+          "PI/-",
+          "3EH/-",
+          "FGG/-",
+          "A26/-",
+          "38E/-",
+          "M1P/-",
+          "36L/-"
+        ],
+        "bowl": [
+          "B1Z.26.24.0.0",
+          "9T3.12.6.0.0",
+          "77V.25.18.0.1",
+          "3EX.13.19.1.1",
+          "35X.15.12.0.0"
+        ],
+        "extras": "1.1.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "35X": "Taneale Peschel",
+          "36L": "Samantha Bates",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "3EX": "Lilly Mills",
+          "4WP": "Anika Learoyd",
+          "77V": "Amy Louise Edgar",
+          "9T3": "Ebony Hoskin",
+          "A26": "Hasrat Gill",
+          "B1Z": "Chloe Ainsworth",
+          "CLM": "Shay Manolini",
+          "FGG": "Lucy Finn",
+          "M1P": "Tara French",
+          "M1W": "Emily Powell",
+          "PI": "Heather Knight"
+        },
+        "partnerships": [
+          "M1W.11.15.374.9.13.25.28",
+          "374.15.19.4WP.27.20.43.39",
+          "4WP.5.2.36Z.19.10.25.12"
+        ]
+      },
       "runs": 93,
       "team": "Sydney Thunder Women",
       "wickets": 2

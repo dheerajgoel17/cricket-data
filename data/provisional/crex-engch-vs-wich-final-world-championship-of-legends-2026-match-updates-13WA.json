@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BS.7.7.1.0.11.9.5.LB/-/",
+          "G0.2.5.0.0.15.11.2.8P.ML/-/",
+          "83.16.17.1.0.46.55.2.N.ML/-/",
+          "B8.60.39.4.4.88.115.2.103.10O/-/",
+          "DA.0.1.0.0.47.55.2.N.6H/-/",
+          "1C0.3.6.0.0.55.61.5.N/-/",
+          "7J.38.28.2.2/-",
+          "1TD.5.8.0.0.101.131.2.BT.ML/-/",
+          "1B8.11.11.1.0/-",
+          "D7/-",
+          "1PT/-"
+        ],
+        "bowl": [
+          "8P.35.24.0.1",
+          "LB.29.24.0.1",
+          "103.42.24.0.1",
+          "BT.23.24.0.1",
+          "N.21.24.0.3"
+        ],
+        "extras": "1.8.6.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "103": "Raymon Reifer",
+          "10O": "Jermaine Blackwood",
+          "1B8": "Toby Roland-Jones",
+          "1C0": "Samit Patel",
+          "1PT": "Ajmal Shahzad",
+          "1TD": "Phil Mustard",
+          "6H": "Chris Gayle",
+          "7J": "Owais Shah",
+          "83": "Ravi Bopara",
+          "8P": "Fidel Edwards",
+          "B8": "Moeen Ali",
+          "BS": "Jason Roy",
+          "BT": "Carlos Brathwaite",
+          "D7": "Tymal Mills",
+          "DA": "Joe Denly",
+          "G0": "Dawid Malan",
+          "LB": "Sheldon Cottrell",
+          "ML": "Chadwick Walton",
+          "N": "Dwayne Bravo"
+        },
+        "partnerships": [
+          "BS.7.7.G0.2.4.9.11",
+          "G0.0.1.83.2.3.2.4",
+          "83.14.14.B8.27.17.44.31",
+          "B8.0.0.DA.0.1.0.1",
+          "B8.1.2.1C0.3.6.6.8",
+          "B8.32.20.7J.16.14.54.34",
+          "7J.8.6.1TD.5.8.16.14",
+          "7J.14.8.1B8.11.11.28.19"
+        ]
+      },
       "runs": 159,
       "team": "England Champions",
       "wickets": 7
     },
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "8R.77.53.8.3/-",
+          "6H.21.14.1.2.32.42.1.1PT/-/",
+          "ML.58.35.3.4/-",
+          "1LT/-",
+          "10O/-",
+          "BT/-",
+          "103/-",
+          "N/-",
+          "LB/-",
+          "8P/-",
+          "OI/-"
+        ],
+        "bowl": [
+          "B8.7.6.0.0",
+          "1B8.24.18.0.0",
+          "D7.25.18.0.0",
+          "1PT.42.24.0.1",
+          "83.23.12.0.0",
+          "1C0.8.6.0.0",
+          "DA.35.18.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "103": "Raymon Reifer",
+          "10O": "Jermaine Blackwood",
+          "1B8": "Toby Roland-Jones",
+          "1C0": "Samit Patel",
+          "1LT": "Shivnarine Chanderpaul",
+          "1PT": "Ajmal Shahzad",
+          "6H": "Chris Gayle",
+          "83": "Ravi Bopara",
+          "8P": "Fidel Edwards",
+          "8R": "Lendl Simmons",
+          "B8": "Moeen Ali",
+          "BT": "Carlos Brathwaite",
+          "D7": "Tymal Mills",
+          "DA": "Joe Denly",
+          "LB": "Sheldon Cottrell",
+          "ML": "Chadwick Walton",
+          "N": "Dwayne Bravo",
+          "OI": "Nikita Miller"
+        },
+        "partnerships": [
+          "8R.17.18.6H.21.14.42.32",
+          "8R.60.35.ML.58.35.123.70"
+        ]
+      },
       "runs": 165,
       "team": "West Indies Champions",
       "wickets": 1
