@@ -6,12 +6,101 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "6R6.4.8.0.0.19.24.4/-/",
+          "G7D.17.10.2.1.12.22.5.QQN/-/",
+          "AKI.14.7.0.2.36.44.2.QQM.G0/-/",
+          "QQA.2.2.0.0.22.28.4/-/",
+          "DIA.1.4.0.0.26.30.1.MO/-/",
+          "JUN.3.11.0.0.41.46.2.C6.H5L/-/",
+          "4A5.14.7.1.1.53.70.2.QQN.9Q/-/",
+          "49R.0.1.0.0.54.70.1.QQN/-/",
+          "EIX.0.2.0.0.59.75.4/-/",
+          "9R9/-"
+        ],
+        "bowl": [
+          "C6.3.12.0.1",
+          "QQM.20.12.0.1",
+          "MO.7.12.0.1",
+          "QQN.24.12.0.3",
+          "EMG.21.12.0.0"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "49R": "Sharif SM Raihan",
+          "4A5": "Chowdhury Shoel Ahmed",
+          "6R6": "Kadeem Alleyne",
+          "9Q": "Vijay Shankar",
+          "9R9": "Ali Hasan",
+          "AKI": "Gian-Piero Meade",
+          "C6": "KC Cariappa",
+          "DIA": "Nimna Nimsara De Silva",
+          "EIX": "Rifat Jamal",
+          "EMG": "Haseeb Khan",
+          "G0": "Dawid Malan",
+          "G7D": "Asad Tanveer",
+          "H5L": "Syed Zain Abbas",
+          "JUN": "Mohammad Chowdhury",
+          "MO": "JJ Smuts",
+          "QQA": "Thushan Perera",
+          "QQM": "Sahas Arachchige",
+          "QQN": "Shekar Singh"
+        },
+        "partnerships": []
+      },
       "runs": 76,
       "team": "Milan Icons",
       "wickets": 9
     },
     {
       "balls": 53,
+      "card": {
+        "bat": [
+          "6H.9.8.2.0.11.12.5.9R9/-/",
+          "G0.1.6.0.0.17.15.2.EIX.9R9/-/",
+          "MO.14.9.1.1.31.35.5.9R9/-/",
+          "9Q.34.20.0.4/-",
+          "H5L.13.9.0.1.49.70.2.20S.DIA/-/",
+          "QQ7.2.2.0.0/-",
+          "EMG/-",
+          "QQM/-",
+          "CPY/-",
+          "QQN/-",
+          "ELT/-",
+          "C6/-"
+        ],
+        "bowl": [
+          "49R.17.12.0.0",
+          "EIX.10.12.0.1",
+          "20S.21.11.0.1",
+          "9R9.13.12.0.2",
+          "DIA.17.6.0.0"
+        ],
+        "extras": "1.1.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "20S": "Anderson Phillip",
+          "49R": "Sharif SM Raihan",
+          "6H": "Chris Gayle",
+          "9Q": "Vijay Shankar",
+          "9R9": "Ali Hasan",
+          "C6": "KC Cariappa",
+          "CPY": "Abdul Khaliq Khan",
+          "DIA": "Nimna Nimsara De Silva",
+          "EIX": "Rifat Jamal",
+          "ELT": "Ali Hassan",
+          "EMG": "Haseeb Khan",
+          "G0": "Dawid Malan",
+          "H5L": "Syed Zain Abbas",
+          "MO": "JJ Smuts",
+          "QQ7": "Moiz Naveed",
+          "QQM": "Sahas Arachchige",
+          "QQN": "Shekar Singh"
+        },
+        "partnerships": []
+      },
       "runs": 80,
       "team": "Venice Livewire",
       "wickets": 4

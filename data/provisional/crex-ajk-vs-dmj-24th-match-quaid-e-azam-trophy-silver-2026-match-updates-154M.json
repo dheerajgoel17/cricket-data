@@ -6,24 +6,202 @@
   "innings": [
     {
       "balls": 317,
+      "card": {
+        "bat": [
+          "QQS.28.39.3.1.70.62.1.CZ1/-/",
+          "CZ3.12.14.2.0.21.32.1.N8H/-/",
+          "FQ8.24.36.4.0.91.79.1.CYW/-/",
+          "CZ7.4.7.0.0.103.84.1.CYW/-/",
+          "INF.13.50.1.0.185.121.5.CZ1/-/",
+          "QSF.3.11.0.0.119.92.5.CYW/-/",
+          "QM5.34.87.1.0.297.165.2.720.QPF/-/",
+          "CZ9.31.69.3.0.313.171.1.CYW/-/",
+          "QP1.0.1.0.0.298.165.1.720/-/",
+          "QQR.0.5.0.0.317.174.1.CYW/-/",
+          "QQQ.3.2.0.0/-"
+        ],
+        "bowl": [
+          "720.37.42.1.2",
+          "N8H.28.66.2.1",
+          "AO4.20.30.1.0",
+          "CZ1.49.102.1.2",
+          "CYW.14.47.2.5",
+          "CYT.9.30.1.0"
+        ],
+        "extras": "15.2.1.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ3": "Nasir Khan",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "FQ8": "Dawood Khan",
+          "INF": "Muhammad Ali Jr",
+          "N8H": "Jawad Imtiaz",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QPF": "Saad Mumtaz",
+          "QQQ": "Sajjad Ahmed",
+          "QQR": "Allah Bakash",
+          "QQS": "Ubaidullah",
+          "QSF": "Shahid Khan"
+        },
+        "partnerships": []
+      },
       "runs": 174,
       "team": "Dera Murad Jamali",
       "wickets": 10
     },
     {
       "balls": 354,
+      "card": {
+        "bat": [
+          "G1Q.38.30.5.1.50.44.2.QQQ.CZ3/-/",
+          "QQT.19.62.1.0.151.86.8.CZ9.QM5/-/",
+          "AO4.13.25.1.0.93.63.2.CZ9.QQR/-/",
+          "N72.82.132.7.1.350.178.2.CZ9.QM5/-/",
+          "QPF.1.5.0.0.158.87.5.QP1/-/",
+          "CYW.2.30.0.0.227.116.1.CZ9/-/",
+          "CZ2.5.20.0.0.260.134.1.CZ9/-/",
+          "CYT.9.36.1.0.328.167.1.CZ9/-/",
+          "CZ1.0.1.0.0.329.167.5.CZ9/-/",
+          "720.1.12.0.0.354.179.2.CZ9.CZ3/-/",
+          "N8H.1.1.0.0/-"
+        ],
+        "bowl": [
+          "QP1.37.54.0.1",
+          "QQR.19.36.1.0",
+          "QQQ.45.102.3.1",
+          "CZ9.58.138.4.8",
+          "CZ3.12.24.0.0"
+        ],
+        "extras": "5.3.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "CZ3": "Nasir Khan",
+          "CZ9": "Fahad Hussain",
+          "G1Q": "Hasnain Nadeem",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QPF": "Saad Mumtaz",
+          "QQQ": "Sajjad Ahmed",
+          "QQR": "Allah Bakash",
+          "QQT": "Muhammad Hassaan Ali"
+        },
+        "partnerships": []
+      },
       "runs": 179,
       "team": "AJK Region",
       "wickets": 10
     },
     {
       "balls": 175,
+      "card": {
+        "bat": [
+          "QQS.1.9.0.0.15.2.1.N8H/-/",
+          "CZ3.36.87.4.0.168.73.8.AO4.CZ2/-/",
+          "FQ8.2.8.0.0.26.4.1.N8H/-/",
+          "CZ7.2.5.0.0.37.6.1.N8H/-/",
+          "INF.0.1.0.0.38.6.1.N8H/-/",
+          "QSF.0.8.0.0.53.8.1.N8H/-/",
+          "QM5.12.32.1.0.105.30.2.CZ1.N72/-/",
+          "CZ9.17.15.3.0.164.72.2.AO4.QQT/-/",
+          "QP1.1.7.0.0.172.73.1.720/-/",
+          "QQR.0.1.0.0.175.73.1.CZ1/-/",
+          "QQQ.0.2.0.0/-"
+        ],
+        "bowl": [
+          "N8H.8.42.2.5",
+          "AO4.19.60.2.2",
+          "CYW.12.24.0.0",
+          "CZ1.16.19.0.2",
+          "720.12.24.1.1",
+          "CYT.5.6.0.0"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "CZ3": "Nasir Khan",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "FQ8": "Dawood Khan",
+          "INF": "Muhammad Ali Jr",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QQQ": "Sajjad Ahmed",
+          "QQR": "Allah Bakash",
+          "QQS": "Ubaidullah",
+          "QQT": "Muhammad Hassaan Ali",
+          "QSF": "Shahid Khan"
+        },
+        "partnerships": []
+      },
       "runs": 73,
       "team": "Dera Murad Jamali",
       "wickets": 10
     },
     {
       "balls": 67,
+      "card": {
+        "bat": [
+          "G1Q.23.40.2.0/-",
+          "QQT.0.1.0.0.7.6.2.CZ9.QM5/-/",
+          "AO4.47.26.4.3/-",
+          "N72/-",
+          "QPF/-",
+          "CYW/-",
+          "CZ2/-",
+          "CZ1/-",
+          "N8H/-",
+          "CYT/-",
+          "720/-"
+        ],
+        "bowl": [
+          "QP1.12.12.0.0",
+          "CZ9.25.31.0.1",
+          "QQQ.33.24.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "CZ9": "Fahad Hussain",
+          "G1Q": "Hasnain Nadeem",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "QM5": "Shahbaz Ali",
+          "QP1": "Qayyum Khan",
+          "QPF": "Saad Mumtaz",
+          "QQQ": "Sajjad Ahmed",
+          "QQT": "Muhammad Hassaan Ali"
+        },
+        "partnerships": []
+      },
       "runs": 70,
       "team": "AJK Region",
       "wickets": 1

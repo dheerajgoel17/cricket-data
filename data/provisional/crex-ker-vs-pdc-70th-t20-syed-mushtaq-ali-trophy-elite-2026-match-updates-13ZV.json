@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5TL.78.48.7.3.100.174.5.EGE/5.50-73.33/",
+          "5TG.59.35.3.4.71.118.3.5UH/39.00-148.10/",
+          "2WK.34.19.4.1.103.176.2.274.D2X/9.75-100.00/",
+          "72.17.9.0.2.117.199.2.274.D2X/26.33-225.71/",
+          "5TH.9.9.0.0/81.00-154.29",
+          "7XL.1.1.0.0/78.00-185.71",
+          "EG2/8.00-114.29",
+          "G3U/-",
+          "7E0/29.00-152.63",
+          "5TN/7.00-116.67",
+          "E7/0.00-0.00"
+        ],
+        "bowl": [
+          "CA.42.18.0.0",
+          "EGE.31.24.0.1",
+          "PFJ.31.18.0.0",
+          "5UH.34.24.0.1",
+          "U.13.6.0.0",
+          "274.41.24.0.2",
+          "D5.12.6.0.0"
+        ],
+        "extras": "0.0.5.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "274": "Aman Khan",
+          "2WK": "Vishnu Vinod",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "5UH": "Sagar Paresh Udeshi",
+          "72": "Sanju Samson",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "CA": "Sagar Vijay Trivedi",
+          "D2X": "Akash Pugazhendi",
+          "D5": "Shashank Singh",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "EGE": "Adil Ayub Tunda",
+          "G3U": "Vignesh Puthur",
+          "PFJ": "Badal Rawat",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "5TL.57.36.5TG.59.35.118.71",
+          "5TL.21.12.2WK.33.17.56.29",
+          "2WK.1.2.72.1.1.2.3",
+          "72.16.8.5TH.5.7.23.15",
+          "5TH.4.2.7XL.1.1.5.3"
+        ]
+      },
       "runs": 204,
       "team": "Kerala",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EGQ.9.11.0.0.28.44.2.5TN.2WK/31.00-145.88/",
+          "D2X.6.2.0.1.5.7.2.5TN.5TL/40.00-218.18/",
+          "A0Y.0.1.0.0.6.7.2.5TN.E7/39.00-171.43/",
+          "ATL.67.41.9.1.85.127.2.EG2.7XL/1.00-50.00/",
+          "D5.0.1.0.0.29.44.5.5TN/12.75-130.77/",
+          "274.7.5.1.0.38.54.2.EG2.2WK/36.75-150.00/",
+          "U.45.29.4.1.101.154.2.E7.72/47.00-111.90/",
+          "CA.34.19.2.3.116.179.2.7E0.5TG/17.67-170.97/",
+          "EGE.7.8.0.0/0.00-0.00",
+          "PFJ.1.3.0.0/1.00-100.00",
+          "5UH/-"
+        ],
+        "bowl": [
+          "5TN.39.24.0.4",
+          "E7.27.24.0.1",
+          "EG2.39.24.0.2",
+          "G3U.22.12.0.0",
+          "7XL.21.12.0.0",
+          "7E0.31.24.0.1"
+        ],
+        "extras": "4.3.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "274": "Aman Khan",
+          "2WK": "Vishnu Vinod",
+          "5TG": "Rohan Kunnummal",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "5UH": "Sagar Paresh Udeshi",
+          "72": "Sanju Samson",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "A0Y": "Parameeswaran Sivaraman",
+          "ATL": "Prasad Pawar",
+          "CA": "Sagar Vijay Trivedi",
+          "D2X": "Akash Pugazhendi",
+          "D5": "Shashank Singh",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "EGE": "Adil Ayub Tunda",
+          "EGQ": "Bhanu Anand",
+          "G3U": "Vignesh Puthur",
+          "PFJ": "Badal Rawat",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "EGQ.1.3.D2X.6.2.7.5",
+          "EGQ.0.0.A0Y.0.1.0.1",
+          "EGQ.8.8.ATL.29.14.37.22",
+          "ATL.0.0.D5.0.1.0.1",
+          "ATL.2.4.274.7.5.10.9",
+          "ATL.36.23.U.37.24.73.47",
+          "U.8.5.CA.16.11.27.16",
+          "CA.18.8.EGE.6.7.25.15",
+          "EGE.1.1.PFJ.1.3.7.4"
+        ]
+      },
       "runs": 186,
       "team": "Puducherry",
       "wickets": 8

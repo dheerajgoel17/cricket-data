@@ -6,12 +6,129 @@
   "innings": [
     {
       "balls": 270,
+      "card": {
+        "bat": [
+          "178.19.18.2.1.31.36.3.7KP/-/",
+          "8W1.16.13.2.1.24.28.5.7KP/-/",
+          "M51.17.32.2.0.117.87.5.7KP/-/",
+          "2YI.19.23.3.0.71.66.2.D5R.1CO/-/",
+          "YG.48.94.2.0.270.174.1.LXJ/-/",
+          "4EG.15.22.1.0.149.108.2.172.N4/-/",
+          "4FO.0.5.0.0.158.110.2.13U.1KD/-/",
+          "12A.8.28.1.0.203.127.2.13U.7KP/-/",
+          "D0X.17.31.0.0.257.171.2.LXJ.1KD/-/",
+          "93C.1.4.0.0.264.174.1.D5R/-/",
+          "7SI.0.0.0.0/-"
+        ],
+        "bowl": [
+          "N4.22.30.0.0",
+          "7KP.39.48.0.3",
+          "172.31.42.0.1",
+          "D5R.32.48.1.2",
+          "LXJ.21.60.2.2",
+          "13U.17.42.0.2"
+        ],
+        "extras": "1.11.2.0.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "13U": "Saif Hassan",
+          "172": "Rakibul Hasan",
+          "178": "Imran Mir",
+          "1CO": "Yasir Ali",
+          "1KD": "Irfan Sukkur",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "4EG": "Bahir Shah",
+          "4FO": "Farmanullah Safi",
+          "7KP": "Ripon Mondol",
+          "7SI": "Naveed Zadran",
+          "8W1": "Hassan Eisakhil",
+          "93C": "Allah Mohammad Ghazanfar",
+          "D0X": "Naseer Khan Maroofkhil",
+          "D5R": "Iqbal Hossain Emmon",
+          "LXJ": "Md Rubel",
+          "M51": "Faisal Shinozada",
+          "N4": "Mohammad Saifuddin",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "178.12.11.8W1.16.13.28.24",
+          "178.7.7.M51.0.0.8.7",
+          "M51.11.17.2YI.19.23.30.40",
+          "M51.6.15.YG.15.31.21.46",
+          "YG.5.10.4EG.15.22.21.32",
+          "YG.2.4.4FO.0.5.2.9",
+          "YG.6.17.12A.8.28.17.45",
+          "YG.19.23.D0X.17.31.44.54",
+          "YG.1.3.93C.1.4.3.7",
+          "YG.0.6.7SI.0.0.0.6"
+        ]
+      },
       "runs": 174,
       "team": "Afghanistan A",
       "wickets": 10
     },
     {
       "balls": 275,
+      "card": {
+        "bat": [
+          "13U.0.3.0.0.3.0.2.93C.M51/-/",
+          "165.33.27.2.3.60.50.2.7SI.YG/-/",
+          "D1K.24.48.2.0.101.83.2.D0X.8W1/-/",
+          "1CO.20.21.1.1.98.81.3.D0X/-/",
+          "1KD.1.3.0.0.103.83.2.4FO.2YI/-/",
+          "H2.28.43.2.0.192.132.2.7SI.YG/-/",
+          "N4.28.80.1.0.249.158.1.7SI/-/",
+          "LXJ.10.30.1.0.257.160.2.12A.4EG/-/",
+          "172.1.7.0.0.264.162.2.4FO.YG/-/",
+          "7KP.5.6.0.0/-",
+          "D5R.11.7.1.1/-"
+        ],
+        "bowl": [
+          "93C.51.60.0.1",
+          "7SI.27.60.2.3",
+          "D0X.24.60.0.2",
+          "4FO.40.53.0.2",
+          "12A.27.42.1.1"
+        ],
+        "extras": "0.7.8.0.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "13U": "Saif Hassan",
+          "165": "Parvez Hossain Emon",
+          "172": "Rakibul Hasan",
+          "1CO": "Yasir Ali",
+          "1KD": "Irfan Sukkur",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "4EG": "Bahir Shah",
+          "4FO": "Farmanullah Safi",
+          "7KP": "Ripon Mondol",
+          "7SI": "Naveed Zadran",
+          "8W1": "Hassan Eisakhil",
+          "93C": "Allah Mohammad Ghazanfar",
+          "D0X": "Naseer Khan Maroofkhil",
+          "D1K": "Shahadat Hossain Dipu",
+          "D5R": "Iqbal Hossain Emmon",
+          "H2": "Sabbir Rahman",
+          "LXJ": "Md Rubel",
+          "M51": "Faisal Shinozada",
+          "N4": "Mohammad Saifuddin",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "13U.0.3.165.0.0.0.3",
+          "165.33.27.D1K.14.30.50.57",
+          "D1K.10.17.1CO.20.21.31.38",
+          "D1K.0.1.1KD.1.2.2.3",
+          "1KD.0.1.H2.0.1.0.2",
+          "H2.28.42.N4.15.47.49.89",
+          "N4.13.33.LXJ.9.24.26.57",
+          "LXJ.1.6.172.1.2.2.8",
+          "172.0.5.7KP.2.2.2.7",
+          "7KP.3.4.D5R.11.7.14.11"
+        ]
+      },
       "runs": 176,
       "team": "Bangladesh A",
       "wickets": 9

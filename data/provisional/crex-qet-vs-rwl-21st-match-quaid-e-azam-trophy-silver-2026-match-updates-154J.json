@@ -6,24 +6,208 @@
   "innings": [
     {
       "balls": 376,
+      "card": {
+        "bat": [
+          "CY3.10.21.2.0.43.19.2.777.87M/-/",
+          "FQJ.33.78.2.0.176.86.2.9MW.2ZW/-/",
+          "32I.21.45.1.0.119.54.2.777.QNR/-/",
+          "17Q.19.44.2.0.197.94.5.LU/-/",
+          "7MW.12.21.2.0.222.107.5.LU/-/",
+          "QP5.55.105.7.0.376.173.1.QNR/-/",
+          "71X.2.6.0.0.234.111.3.LU/-/",
+          "DRB.3.21.0.0.282.130.2.LU.2ZW/-/",
+          "FQT.0.7.0.0.302.134.5.LU/-/",
+          "771.8.27.0.1.364.160.5.QNR/-/",
+          "FWS.4.4.1.0/-"
+        ],
+        "bowl": [
+          "9MW.28.66.1.1",
+          "QNR.16.28.0.2",
+          "7HA.36.90.2.0",
+          "777.57.90.1.2",
+          "LU.33.102.3.5"
+        ],
+        "extras": "2.1.0.3.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "2": "Ganapathi Vignesh",
+          "2ZW": "Taimur Khan",
+          "32I": "Bismillah Khan",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "777": "Mubasir Khan",
+          "7HA": "Mehran Mumtaz",
+          "7MW": "Haseebullah Khan",
+          "87M": "Yasir Khan",
+          "9MW": "Mohammad Nabeel",
+          "CY3": "Salahuddin",
+          "DRB": "Zainullah Khan",
+          "FQJ": "Hazrat Wali",
+          "FQT": "Naqeebullah",
+          "FWS": "Khalil Ahmed",
+          "LU": "Mohammad Nawaz",
+          "QNR": "Badaruddin",
+          "QP5": "Abdul Ghafar"
+        },
+        "partnerships": []
+      },
       "runs": 173,
       "team": "Quetta Region",
       "wickets": 10
     },
     {
       "balls": 237,
+      "card": {
+        "bat": [
+          "7H7.6.27.1.0.46.15.1.FQT/-/",
+          "87M.7.20.0.1.41.14.5.771/-/",
+          "3C6.0.4.0.0.51.15.1.771/-/",
+          "8MS.14.41.2.0.128.46.5.71X/-/",
+          "777.1.11.0.0.69.16.1.FWS/-/",
+          "N5G.42.80.6.0.232.113.2.FWS.FQJ/-/",
+          "2ZW.8.15.1.0.157.63.5.FWS/-/",
+          "LU.27.30.2.0.213.101.2.71X.32I/-/",
+          "QNR.0.8.0.0/-",
+          "7HA.1.4.0.0.236.114.2.71X.32I/-/",
+          "9MW.0.1.0.0.237.114.5.71X/-/"
+        ],
+        "bowl": [
+          "771.45.84.4.2",
+          "FQT.9.30.3.1",
+          "FWS.28.60.4.3",
+          "71X.28.63.2.4"
+        ],
+        "extras": "4.0.0.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2ZW": "Taimur Khan",
+          "32I": "Bismillah Khan",
+          "3C6": "Nasir Nawaz",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "777": "Mubasir Khan",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "87M": "Yasir Khan",
+          "8MS": "Aqib Shah",
+          "9MW": "Mohammad Nabeel",
+          "FQJ": "Hazrat Wali",
+          "FQT": "Naqeebullah",
+          "FWS": "Khalil Ahmed",
+          "LU": "Mohammad Nawaz",
+          "N5G": "Shehbaz Tabraiz",
+          "QNR": "Badaruddin"
+        },
+        "partnerships": []
+      },
       "runs": 114,
       "team": "Rawalpindi Region",
       "wickets": 10
     },
     {
       "balls": 664,
+      "card": {
+        "bat": [
+          "CY3.86.108.10.1.235.143.2.777.QNR/-/",
+          "FQJ.71.182.6.0.339.185.2.QNR.8MS/-/",
+          "32I.32.61.1.0.364.194.1.QNR/-/",
+          "17Q.21.67.1.1.474.231.2.QNR.LU/-/",
+          "7MW.15.20.1.1.398.212.4.777/-/",
+          "QP5.20.67.2.0.562.280.5.QNR/-/",
+          "71X.48.95.4.0.632.323.5.777/-/",
+          "DRB.43.47.5.2.652.339.8.LU.2ZW/-/",
+          "FQT.0.7.0.0.655.339.1.777/-/",
+          "771.0.6.0.0.655.339.2.LU.3C6/-/",
+          "FWS.0.5.0.0/-"
+        ],
+        "bowl": [
+          "9MW.61.78.3.0",
+          "QNR.76.144.4.4",
+          "LU.37.106.3.2",
+          "777.70.156.6.3",
+          "7HA.84.168.7.0",
+          "N5G.9.12.0.0"
+        ],
+        "extras": "6.0.0.1.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "2": "Ganapathi Vignesh",
+          "2ZW": "Taimur Khan",
+          "32I": "Bismillah Khan",
+          "3C6": "Nasir Nawaz",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "777": "Mubasir Khan",
+          "7HA": "Mehran Mumtaz",
+          "7MW": "Haseebullah Khan",
+          "8MS": "Aqib Shah",
+          "9MW": "Mohammad Nabeel",
+          "CY3": "Salahuddin",
+          "DRB": "Zainullah Khan",
+          "FQJ": "Hazrat Wali",
+          "FQT": "Naqeebullah",
+          "FWS": "Khalil Ahmed",
+          "LU": "Mohammad Nawaz",
+          "N5G": "Shehbaz Tabraiz",
+          "QNR": "Badaruddin",
+          "QP5": "Abdul Ghafar"
+        },
+        "partnerships": []
+      },
       "runs": 343,
       "team": "Quetta Region",
       "wickets": 10
     },
     {
       "balls": 665,
+      "card": {
+        "bat": [
+          "7H7.15.35.2.0.79.41.2.CY3.QP5/-/",
+          "87M.20.38.3.0.70.30.2.CY3.7MW/-/",
+          "3C6.27.33.1.1.141.78.2.71X.QP5/-/",
+          "8MS.5.24.0.0.124.64.5.FWS/-/",
+          "777.40.58.5.0.240.141.8.17Q.7MW/-/",
+          "N5G.111.258.13.0.665.337.2.FWS.7MW/-/",
+          "LU.37.100.2.0.445.334.3.DRB/-/",
+          "2ZW.49.92.4.1.620.303.8.DRB.7MW/-/",
+          "QNR.26.26.3.1.652.334.2.FWS.CY2/-/",
+          "7HA.0.1.0.0.653.334.1.FWS/-/",
+          "9MW.0.3.0.0/-"
+        ],
+        "bowl": [
+          "771.76.144.4.0",
+          "CY3.37.78.2.2",
+          "FWS.56.107.2.4",
+          "71X.79.186.4.1",
+          "DRB.75.132.2.2",
+          "17Q.10.18.1.1"
+        ],
+        "extras": "0.4.0.3.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "2": "Ganapathi Vignesh",
+          "2ZW": "Taimur Khan",
+          "3C6": "Nasir Nawaz",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "777": "Mubasir Khan",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "7MW": "Haseebullah Khan",
+          "87M": "Yasir Khan",
+          "8MS": "Aqib Shah",
+          "9MW": "Mohammad Nabeel",
+          "CY2": "Nadeem Ahmed",
+          "CY3": "Salahuddin",
+          "DRB": "Zainullah Khan",
+          "FWS": "Khalil Ahmed",
+          "LU": "Mohammad Nawaz",
+          "N5G": "Shehbaz Tabraiz",
+          "QNR": "Badaruddin",
+          "QP5": "Abdul Ghafar"
+        },
+        "partnerships": []
+      },
       "runs": 337,
       "team": "Rawalpindi Region",
       "wickets": 10
