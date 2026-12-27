@@ -6,18 +6,152 @@
   "innings": [
     {
       "balls": 176,
+      "card": {
+        "bat": [
+          "FQS.5.15.1.0.28.10.5.LDA/-/",
+          "FRY.5.18.1.0.35.10.1.4QN/-/",
+          "M44.2.24.0.0.85.19.2.LDA.MAZ/-/",
+          "CX5.2.7.0.0.47.13.5.4QN/-/",
+          "G2W.6.25.0.0.97.26.1.LDA/-/",
+          "FQ2.6.13.1.0.115.30.1.QQO/-/",
+          "B20.4.21.0.0.130.31.2.QQO.327/-/",
+          "FQ4.0.10.0.0.140.36.1.QQO/-/",
+          "M1H.3.3.0.0.133.34.2.4QN.3H1/-/",
+          "H5B.26.20.4.0/-",
+          "N7M.8.24.1.0.176.71.1.LDA/-/"
+        ],
+        "bowl": [
+          "LDA.19.68.5.4",
+          "4QN.28.66.1.3",
+          "QQO.24.42.1.3"
+        ],
+        "extras": "0.0.0.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "327": "Imran Butt",
+          "3H1": "Umar Siddique",
+          "4QN": "Ahmed Bashir",
+          "B20": "Mohammad Umair",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "FQ4": "Ali Shabbir",
+          "FQS": "Ali Hamza Wasim",
+          "FRY": "Mohammad Alamgir",
+          "G2W": "Ali Afzal",
+          "H5B": "Mohammad Azab",
+          "LDA": "Mohammad Salman",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "MAZ": "Hamza Zahoor",
+          "N7M": "Mohammad Basit",
+          "QQO": "Usama Tariq"
+        },
+        "partnerships": []
+      },
       "runs": 71,
       "team": "Bahawalpur Region",
       "wickets": 10
     },
     {
       "balls": 367,
+      "card": {
+        "bat": [
+          "CPK.0.3.0.0.3.0.1.H5B/-/",
+          "327.10.24.2.0.48.12.2.N7M.M44/-/",
+          "QQP.17.50.3.0.97.42.8.B20.M44/-/",
+          "CWF.37.53.6.0.174.89.2.B20.M1H/-/",
+          "FQC.13.24.2.0.125.63.5.B20/-/",
+          "HIL.16.42.2.0.193.105.2.B20.FRY/-/",
+          "MAZ.82.81.15.0.355.233.2.N7M.FQ2/-/",
+          "QQO.35.77.5.0.331.205.2.N7M.M44/-/",
+          "LDA.22.17.2.2.367.248.2.N7M.M44/-/",
+          "QPE.0.1.0.0.356.233.2.N7M.M44/-/",
+          "4QN.1.2.0.0/-"
+        ],
+        "bowl": [
+          "H5B.69.84.2.1",
+          "N7M.48.97.3.5",
+          "B20.38.96.6.4",
+          "G2W.15.12.0.0",
+          "FQ4.46.60.1.0",
+          "M1H.24.18.0.0"
+        ],
+        "extras": "6.2.0.7.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "327": "Imran Butt",
+          "4QN": "Ahmed Bashir",
+          "B20": "Mohammad Umair",
+          "CPK": "Hashim Ibrahim",
+          "CWF": "Ali Hassan Baloch",
+          "FQ2": "Mohammad Sheharyar",
+          "FQ4": "Ali Shabbir",
+          "FQC": "Usman Nadeem",
+          "FRY": "Mohammad Alamgir",
+          "G2W": "Ali Afzal",
+          "H5B": "Mohammad Azab",
+          "HIL": "Mohammad Azeem Dar",
+          "LDA": "Mohammad Salman",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "MAZ": "Hamza Zahoor",
+          "N7M": "Mohammad Basit",
+          "QPE": "Sajjad Khan",
+          "QQO": "Usama Tariq",
+          "QQP": "Mohammad Huzaifa Shujaat"
+        },
+        "partnerships": []
+      },
       "runs": 248,
       "team": "Lahore Region Blues",
       "wickets": 10
     },
     {
       "balls": 213,
+      "card": {
+        "bat": [
+          "FRY.4.26.0.0.46.21.2.4QN.327/-/",
+          "FQS.7.15.1.0.35.12.2.4QN.FQC/-/",
+          "M44.30.33.5.0.112.61.1.QQO/-/",
+          "CX5.3.13.0.0.69.37.5.4QN/-/",
+          "G2W.9.13.2.0.89.50.1.QQO/-/",
+          "FQ2.29.67.3.1.211.115.2.4QN.QPE/-/",
+          "B20.15.29.3.0.180.90.2.4QN.MAZ/-/",
+          "FQ4.0.2.0.0.188.96.2.4QN.MAZ/-/",
+          "M1H.13.10.0.2.202.110.1.4QN/-/",
+          "H5B.0.3.0.0/-",
+          "N7M.0.2.0.0.213.115.1.4QN/-/"
+        ],
+        "bowl": [
+          "LDA.41.72.0.0",
+          "4QN.24.69.2.8",
+          "QQO.21.48.3.2",
+          "QPE.24.24.0.0"
+        ],
+        "extras": "2.3.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "327": "Imran Butt",
+          "4QN": "Ahmed Bashir",
+          "B20": "Mohammad Umair",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "FQ4": "Ali Shabbir",
+          "FQC": "Usman Nadeem",
+          "FQS": "Ali Hamza Wasim",
+          "FRY": "Mohammad Alamgir",
+          "G2W": "Ali Afzal",
+          "H5B": "Mohammad Azab",
+          "LDA": "Mohammad Salman",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "MAZ": "Hamza Zahoor",
+          "N7M": "Mohammad Basit",
+          "QPE": "Sajjad Khan",
+          "QQO": "Usama Tariq"
+        },
+        "partnerships": []
+      },
       "runs": 115,
       "team": "Bahawalpur Region",
       "wickets": 10

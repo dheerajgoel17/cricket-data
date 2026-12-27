@@ -6,24 +6,210 @@
   "innings": [
     {
       "balls": 424,
+      "card": {
+        "bat": [
+          "FQG.50.93.3.1.167.102.5.QQW/-/",
+          "FP4.1.5.0.0.19.2.5.QME/-/",
+          "A7E.0.1.0.0.20.2.5.QME/-/",
+          "2Z5.58.99.3.0.211.123.2.FPV.QQV/-/",
+          "7EH.41.85.5.0.353.188.2.QQW.876/-/",
+          "7MZ.31.69.3.0.344.180.2.QQV.QMC/-/",
+          "CZI.3.12.0.0.376.201.2.QQW.34Y/-/",
+          "CZL.22.34.3.0.418.225.2.QQV.QMC/-/",
+          "CZM.11.18.0.0.410.223.2.QQW.QM9/-/",
+          "CZJ.2.8.0.0.424.229.2.QQW.QOX/-/",
+          "QM7.4.2.1.0/-"
+        ],
+        "bowl": [
+          "FPV.35.84.5.1",
+          "QME.44.84.2.2",
+          "QQU.10.18.0.0",
+          "QQW.75.142.2.5",
+          "QQV.61.96.3.2"
+        ],
+        "extras": "2.2.0.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2Z5": "Saad Khan",
+          "34Y": "Muhammad Tayyab",
+          "7EH": "Mohammad Suleman",
+          "7MZ": "Rizwan Mehmood",
+          "876": "Rizwan Ahmed",
+          "A7E": "Haris Khan",
+          "CZI": "Akbar Khan",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "CZM": "Asad Malik",
+          "FP4": "Ubaidullah",
+          "FPV": "Salman Aslam",
+          "FQG": "Mohammad Saddam",
+          "QM7": "Ayaz Khan",
+          "QM9": "Muhammad Husnain Khan",
+          "QMC": "Qasim Sajjad",
+          "QME": "Mubashir Aslam",
+          "QOX": "Hamad Sarwar",
+          "QQU": "Muhammad  Abdul Qadeer",
+          "QQV": "Muhammad  Musa Azeem",
+          "QQW": "Sharjeel Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 229,
       "team": "Hyderabad Region",
       "wickets": 10
     },
     {
       "balls": 298,
+      "card": {
+        "bat": [
+          "QM9.53.85.4.0.172.116.2.2Z5.A7E/-/",
+          "QQU.1.9.0.0.22.17.1.QM7/-/",
+          "QQV.11.10.1.0.33.29.3.QM7/-/",
+          "AZ9.36.40.3.1.119.90.2.QM7.7MZ/-/",
+          "QZ4.10.29.0.0.175.118.2.CZL.2Z5/-/",
+          "34Y.41.61.4.0.277.183.5.CZJ/-/",
+          "QOX.23.42.0.0.274.181.2.CZL.CZI/-/",
+          "QMA.0.1.0.0.275.181.5.CZL/-/",
+          "QME.12.10.2.0.295.195.8.CZL.CZI/-/",
+          "FPV.2.10.0.0.298.196.5.CZL/-/",
+          "QQW.1.2.0.0/-"
+        ],
+        "bowl": [
+          "CZJ.36.66.1.1",
+          "QM7.59.78.0.3",
+          "CZM.44.60.0.0",
+          "CZL.34.52.0.5",
+          "2Z5.20.42.1.1"
+        ],
+        "extras": "2.1.2.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2Z5": "Saad Khan",
+          "34Y": "Muhammad Tayyab",
+          "7MZ": "Rizwan Mehmood",
+          "A7E": "Haris Khan",
+          "AZ9": "Mirza Tahir Baig",
+          "CZI": "Akbar Khan",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "CZM": "Asad Malik",
+          "FPV": "Salman Aslam",
+          "QM7": "Ayaz Khan",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QME": "Mubashir Aslam",
+          "QOX": "Hamad Sarwar",
+          "QQU": "Muhammad  Abdul Qadeer",
+          "QQV": "Muhammad  Musa Azeem",
+          "QQW": "Sharjeel Ahmed",
+          "QZ4": "Rizwan Ahmad"
+        },
+        "partnerships": []
+      },
       "runs": 196,
       "team": "Sialkot Region White",
       "wickets": 10
     },
     {
       "balls": 544,
+      "card": {
+        "bat": [
+          "FQG.17.20.2.0.40.28.2.FPV.QMA/-/",
+          "FP4.10.25.1.0.50.29.2.FPV.QQU/-/",
+          "A7E.6.20.1.0/-",
+          "2Z5.207.268.20.3/-",
+          "7EH.43.62.2.1.185.137.5.FPV/-/",
+          "7MZ.52.74.4.1.351.260.5.QQW/-/",
+          "CZI.5.9.0.0.363.266.1.QQW/-/",
+          "CZM.24.46.0.0.459.324.2.QME.QME/-/",
+          "CZL.8.23.1.0.523.366.2.FPV.QMA/-/",
+          "CZJ/-",
+          "QM7/-"
+        ],
+        "bowl": [
+          "FPV.83.138.2.4",
+          "QME.76.118.1.1",
+          "QQV.50.66.1.0",
+          "QQW.111.126.0.2",
+          "AZ9.52.84.0.0",
+          "QM9.6.12.0.0"
+        ],
+        "extras": "6.3.3.3.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2Z5": "Saad Khan",
+          "7EH": "Mohammad Suleman",
+          "7MZ": "Rizwan Mehmood",
+          "A7E": "Haris Khan",
+          "AZ9": "Mirza Tahir Baig",
+          "CZI": "Akbar Khan",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "CZM": "Asad Malik",
+          "FP4": "Ubaidullah",
+          "FPV": "Salman Aslam",
+          "FQG": "Mohammad Saddam",
+          "QM7": "Ayaz Khan",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QME": "Mubashir Aslam",
+          "QQU": "Muhammad  Abdul Qadeer",
+          "QQV": "Muhammad  Musa Azeem",
+          "QQW": "Sharjeel Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 387,
       "team": "Hyderabad Region",
       "wickets": 7
     },
     {
       "balls": 503,
+      "card": {
+        "bat": [
+          "QM9.27.47.3.0.86.43.5.CZJ/-/",
+          "QQU.9.18.1.0.39.25.1.CZJ/-/",
+          "QQV.21.61.1.0.167.75.1.CZL/-/",
+          "AZ9.135.197.7.5.503.306.2.CZM.7MZ/-/",
+          "QZ4.5.21.0.0.214.93.1.CZL/-/",
+          "34Y.32.39.2.1.289.154.1.CZL/-/",
+          "QOX.4.11.0.0.303.158.2.CZL.CZI/-/",
+          "QMA.17.37.1.1.363.186.5.CZL/-/",
+          "QME.1.3.0.0.399.186.5.CZM/-/",
+          "FPV.7.27.0.0.399.201.5.CZL/-/",
+          "QQW.16.46.1.0/-"
+        ],
+        "bowl": [
+          "CZJ.58.114.1.2",
+          "QM7.59.60.0.0",
+          "CZM.52.107.2.2",
+          "CZL.104.192.3.6",
+          "2Z5.8.30.1.0"
+        ],
+        "extras": "18.7.3.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2Z5": "Saad Khan",
+          "34Y": "Muhammad Tayyab",
+          "7MZ": "Rizwan Mehmood",
+          "AZ9": "Mirza Tahir Baig",
+          "CZI": "Akbar Khan",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "CZM": "Asad Malik",
+          "FPV": "Salman Aslam",
+          "QM7": "Ayaz Khan",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QME": "Mubashir Aslam",
+          "QOX": "Hamad Sarwar",
+          "QQU": "Muhammad  Abdul Qadeer",
+          "QQV": "Muhammad  Musa Azeem",
+          "QQW": "Sharjeel Ahmed",
+          "QZ4": "Rizwan Ahmad"
+        },
+        "partnerships": []
+      },
       "runs": 306,
       "team": "Sialkot Region White",
       "wickets": 10

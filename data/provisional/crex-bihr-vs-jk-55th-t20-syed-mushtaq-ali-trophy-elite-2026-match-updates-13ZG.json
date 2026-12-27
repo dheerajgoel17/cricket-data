@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IK.20.10.4.0.14.22.1.G7A/31.33-174.07/",
+          "5IA.27.17.3.1.53.75.2.5Y3.QOL/25.00-147.06/",
+          "GUF.11.12.1.0.29.42.3.5RZ/32.33-114.12/",
+          "MC6.33.30.4.0.88.119.2.5Y3.QOL/52.00-144.44/",
+          "4P7.42.26.2.3.100.140.2.G7A.5RZ/37.33-180.65/",
+          "MJC.5.8.0.0.108.146.12/1.00-50.00/",
+          "CPW.13.8.0.1/0.50-20.00",
+          "5K7.36.9.2.4/2.67-80.00",
+          "CZZ/-",
+          "A1H/6.00-50.00",
+          "K80/1.50-25.00"
+        ],
+        "bowl": [
+          "G7A.46.24.0.2",
+          "CSB.34.24.0.0",
+          "5RZ.47.24.0.1",
+          "QOL.27.24.0.0",
+          "5Y3.36.24.0.2"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5K7": "Yudhvir Singh",
+          "5RZ": "Amod Yadav",
+          "5Y3": "Suraj Kashyap",
+          "A1H": "Sunil Kumar",
+          "CPW": "Lone Nasir Muzaffar",
+          "CSB": "Nawaz Khan",
+          "CZZ": "Vanshaj Sharma",
+          "G7A": "Prashant Kumar Singh",
+          "GUF": "Yawer Hassan Khan",
+          "K80": "Brijesh Sharma",
+          "MC6": "Kawalpreet Singh",
+          "MJC": "Rydham Sharma",
+          "QOL": "Mayank Kumar"
+        },
+        "partnerships": [
+          "5IK.20.10.5IA.2.4.22.14",
+          "5IA.9.3.GUF.11.12.20.15",
+          "5IA.16.10.MC6.17.14.33.24",
+          "MC6.16.16.4P7.27.19.44.35",
+          "4P7.15.7.MJC.4.5.21.12",
+          "CPW.13.8.5K7.36.9.50.17"
+        ]
+      },
       "runs": 190,
       "team": "Jammu and Kashmir",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FGJ.22.8.1.3.11.29.1.5K7/39.00-195.00/",
+          "5OI.46.27.6.1.55.92.1.4P7/11.00-183.33/",
+          "7E3.10.9.0.1.30.58.1.CZZ/49.00-257.89/",
+          "QOK.50.36.0.4.105.163.2.CPW.4P7/13.67-120.59/",
+          "QP9.15.15.0.1.83.126.2.4P7.CZZ/17.50-125.00/",
+          "MKM.20.16.2.0.119.181.2.K80.4P7/18.00-110.20/",
+          "5Y3.9.6.1.0.115.179.2.K80.4P7/16.00-100.00/",
+          "QOL.0.2.0.0.118.181.4.MJC.K80/30.00-176.47/",
+          "G7A.0.0.0.0/15.00-136.36",
+          "5RZ.0.1.0.0/-",
+          "CSB/0.00-0.00"
+        ],
+        "bowl": [
+          "A1H.37.24.0.0",
+          "5K7.14.6.0.1",
+          "K80.40.24.0.2",
+          "CZZ.23.24.0.1",
+          "CPW.40.18.0.1",
+          "4P7.22.24.0.2"
+        ],
+        "extras": "5.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4P7": "Abdul Samad",
+          "5K7": "Yudhvir Singh",
+          "5OI": "Ashish Kumar",
+          "5RZ": "Amod Yadav",
+          "5Y3": "Suraj Kashyap",
+          "7E3": "Bipin Saurabh",
+          "A1H": "Sunil Kumar",
+          "CPW": "Lone Nasir Muzaffar",
+          "CSB": "Nawaz Khan",
+          "CZZ": "Vanshaj Sharma",
+          "FGJ": "Ayush Loharuka",
+          "G7A": "Prashant Kumar Singh",
+          "K80": "Brijesh Sharma",
+          "MJC": "Rydham Sharma",
+          "MKM": "Prithvi Raj",
+          "QOK": "Altamish Ashraf",
+          "QOL": "Mayank Kumar",
+          "QP9": "Tarun Kumar Singh"
+        },
+        "partnerships": [
+          "FGJ.22.8.5OI.5.3.29.11",
+          "5OI.17.10.7E3.9.7.29.17",
+          "5OI.24.14.QOK.6.11.34.25",
+          "QOK.19.13.QP9.15.15.34.28",
+          "QOK.25.12.MKM.12.10.37.22",
+          "MKM.7.4.5Y3.9.6.16.10",
+          "MKM.1.1.QOL.0.2.2.3",
+          "MKM.0.1.G7A.0.0.0.1",
+          "G7A.0.0.5RZ.0.1.0.1"
+        ]
+      },
       "runs": 181,
       "team": "Bihar",
       "wickets": 8

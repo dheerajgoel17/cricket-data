@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 298,
+      "card": {
+        "bat": [
+          "69X.1.8.0.0.8.1.2.4WJ.858/-/",
+          "6A5.15.19.1.1.55.44.2.C18.858/-/",
+          "8VJ.27.29.5.0.57.45.2.C18.854/-/",
+          "C3J.10.11.0.1.90.73.2.84Y.4WJ/-/",
+          "18N.4.9.1.0.68.52.3.C18/-/",
+          "10S.112.119.9.3.288.245.2.84Y.17X/-/",
+          "D7O.50.71.5.0.237.190.2.84Y.C1I/-/",
+          "6C4.12.12.2.0.263.214.1.C18/-/",
+          "71P.8.12.0.0.289.245.1.4WJ/-/",
+          "KBD.3.6.0.0.298.254.1.C18/-/"
+        ],
+        "bowl": [
+          "84W.37.60.2.0",
+          "4WJ.62.60.0.2",
+          "C18.54.58.1.5",
+          "84Y.60.60.0.3",
+          "KPK.39.60.1.0"
+        ],
+        "extras": "0.2.3.1.0",
+        "names": {
+          "10S": "Gareth Delany",
+          "17X": "Milton Shumba",
+          "18N": "Benjamin Calitz",
+          "2": "Ganapathi Vignesh",
+          "4WJ": "Faraz Akram",
+          "69X": "Tim Heatley Tector",
+          "6A5": "Stephen Doheny",
+          "6C4": "Matthew Humphreys",
+          "71P": "Liam McCarthy",
+          "84W": "Victor Chirwa",
+          "84Y": "Alex Falao",
+          "854": "Panashe Taruvinga",
+          "858": "Clive Madande",
+          "8VJ": "Cade Carmichael",
+          "C18": "Tinotenda Maposa",
+          "C1I": "Matthew Campbell",
+          "C3J": "Christopher De Freitas",
+          "D7O": "Jordan Neill",
+          "KBD": "Matt Hollard",
+          "KPK": "Brandon Senzere"
+        },
+        "partnerships": []
+      },
       "runs": 254,
       "team": "Ireland A",
       "wickets": 10
     },
     {
       "balls": 282,
+      "card": {
+        "bat": [
+          "C1I.12.19.0.1.31.21.2.71P.KBD/-/",
+          "KPK.33.43.2.1.91.84.1.6C4/-/",
+          "854.39.35.5.0.99.92.2.KBD.18N/-/",
+          "6I2.33.32.6.0.153.149.5.10S/-/",
+          "1YB.16.19.1.1.138.137.2.71P.6A5/-/",
+          "17X.19.25.2.0.200.185.8.6C4.18N/-/",
+          "858.43.55.4.2.249.238.2.KBD.18N/-/",
+          "4WJ.30.28.0.3.266.249.2.71P.18N/-/",
+          "84W.14.16.0.1/-",
+          "C18.0.2.0.0.268.249.2.71P.18N/-/",
+          "84Y.3.9.0.0/-"
+        ],
+        "bowl": [
+          "D7O.29.36.0.0",
+          "71P.66.60.1.4",
+          "LE.18.30.0.0",
+          "KBD.45.48.0.2",
+          "6C4.34.60.1.2",
+          "10S.49.42.0.1",
+          "69X.14.6.0.0"
+        ],
+        "extras": "1.4.12.1.0",
+        "names": {
+          "10S": "Gareth Delany",
+          "17X": "Milton Shumba",
+          "18N": "Benjamin Calitz",
+          "1YB": "Roy Kaia",
+          "2": "Ganapathi Vignesh",
+          "4WJ": "Faraz Akram",
+          "69X": "Tim Heatley Tector",
+          "6A5": "Stephen Doheny",
+          "6C4": "Matthew Humphreys",
+          "6I2": "Takudzwanashe Kaitano",
+          "71P": "Liam McCarthy",
+          "84W": "Victor Chirwa",
+          "84Y": "Alex Falao",
+          "854": "Panashe Taruvinga",
+          "858": "Clive Madande",
+          "C18": "Tinotenda Maposa",
+          "C1I": "Matthew Campbell",
+          "D7O": "Jordan Neill",
+          "KBD": "Matt Hollard",
+          "KPK": "Brandon Senzere",
+          "LE": "Joshua Little"
+        },
+        "partnerships": []
+      },
       "runs": 260,
       "team": "Zimbabwe A",
       "wickets": 9

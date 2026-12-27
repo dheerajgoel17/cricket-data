@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D6V.48.39.9.0.76.97.2.R5.BEK/-/",
+          "D6U.7.4.0.1.0.0.2.BEK.QQ9/-/",
+          "L75.12.10.2.0.36.54.2.6BS.QQ9/-/",
+          "GBD.28.26.4.0.82.101.2.6BS.EQX/-/",
+          "L5Q.11.12.1.0.100.119.2.R5.M8S/-/",
+          "L3V.8.8.0.0.98.118.2.R5.QQ9/-/",
+          "AOP.11.8.2.0.114.135.2.2X5.6VB/-/",
+          "65M.8.4.1.0.120.149.2.6VB.6BS/-/",
+          "RJ/-",
+          "PH5/-"
+        ],
+        "bowl": [
+          "6VB.36.24.0.1",
+          "BEK.28.18.0.1",
+          "2X5.26.24.0.1",
+          "6BS.20.18.0.2",
+          "BEE.17.12.0.0",
+          "R5.18.24.0.3"
+        ],
+        "extras": "2.2.3.0.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "4": "Kuthethur Vasudevadas",
+          "65M": "Monica Patel",
+          "6BS": "Sneh Rana",
+          "6VB": "Renuka Singh Thakur",
+          "AOP": "Shreyanka Patil",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "D6U": "Dinesh Vrinda",
+          "D6V": "Satheesh Shubha",
+          "EQX": "Pratika Rawal",
+          "GBD": "Niki Prasad",
+          "L3V": "Tejashwini BG",
+          "L5Q": "Soumya Verma",
+          "L75": "Shishira Gowda",
+          "M8S": "Shipra Giri",
+          "PH5": "Ananya Hegde",
+          "QQ9": "Kaushalya Choudhary",
+          "R5": "Poonam Yadav",
+          "RJ": "Rajeshwari Gayakwad"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Karnataka Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EQX.18.16.3.0.29.31.2.65M.D6V/-/",
+          "M8S.21.21.2.0.44.45.1.PH5/-/",
+          "OP8.6.10.0.0.50.49.2.AOP.L5Q/-/",
+          "BEK.30.23.4.0.92.107.8.L3V.L5Q/-/",
+          "GCX.41.28.2.3.107.120.1.L3V/-/",
+          "QQ9.2.7.0.0.104.119.2.L3V.D6U/-/",
+          "6BS.1.4.0.0.112.126.8.AOP.L5Q/-/",
+          "BEE.18.7.2.1.120.146.4.L4R/-/",
+          "2X5.8.4.1.0/-",
+          "R5/-",
+          "6VB/-"
+        ],
+        "bowl": [
+          "65M.29.24.0.1",
+          "RJ.47.24.0.0",
+          "AOP.29.24.0.2",
+          "PH5.21.24.0.1",
+          "L3V.20.24.0.3"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "4": "Kuthethur Vasudevadas",
+          "65M": "Monica Patel",
+          "6BS": "Sneh Rana",
+          "6VB": "Renuka Singh Thakur",
+          "AOP": "Shreyanka Patil",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "D6U": "Dinesh Vrinda",
+          "D6V": "Satheesh Shubha",
+          "EQX": "Pratika Rawal",
+          "GCX": "Arushi Goel",
+          "L3V": "Tejashwini BG",
+          "L4R": "Shreya Mishra",
+          "L5Q": "Soumya Verma",
+          "M8S": "Shipra Giri",
+          "OP8": "Riya Chaudhari",
+          "PH5": "Ananya Hegde",
+          "QQ9": "Kaushalya Choudhary",
+          "R5": "Poonam Yadav",
+          "RJ": "Rajeshwari Gayakwad"
+        },
+        "partnerships": []
+      },
       "runs": 146,
       "team": "Railways Women",
       "wickets": 8

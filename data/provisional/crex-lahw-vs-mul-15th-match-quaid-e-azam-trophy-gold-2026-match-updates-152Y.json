@@ -6,24 +6,205 @@
   "innings": [
     {
       "balls": 227,
+      "card": {
+        "bat": [
+          "MAS.17.18.3.0.28.22.5.9I9/-/",
+          "FW.3.18.0.0.42.31.5.9I9/-/",
+          "8I2.44.84.6.0.185.102.2.9I9.600/-/",
+          "77I.0.10.0.0.60.34.5.600/-/",
+          "18A.4.5.1.0.71.40.2.600.HIM/-/",
+          "799.20.51.3.0.179.100.1.600/-/",
+          "9ME.1.3.0.0.187.102.2.600.7GV/-/",
+          "1DT.25.24.2.1.225.132.2.600.HIM/-/",
+          "FPP.3.11.0.0.213.125.1.600/-/",
+          "9M5.1.4.0.0/-",
+          "LYJ.0.2.0.0.227.132.1.600/-/"
+        ],
+        "bowl": [
+          "9I9.47.84.4.3",
+          "600.36.83.3.7",
+          "QLR.21.30.0.0",
+          "3FS.19.30.0.0"
+        ],
+        "extras": "6.3.2.3.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "1DT": "Aamer Yamin",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "600": "Salman Mirza",
+          "77I": "Sharoon Siraj",
+          "799": "Ali Usman",
+          "7GV": "Imran Dogar",
+          "8I2": "Waqar Hussain",
+          "9I9": "Hunain Shah",
+          "9M5": "Mohammad Shan",
+          "9ME": "Arafat Minhas",
+          "FPP": "Mohammad Ismail",
+          "FW": "Imam-ul-Haq",
+          "HIM": "Zain Bin Farooq",
+          "LYJ": "Hasan Hafeez",
+          "MAS": "Sameer Minhas",
+          "QLR": "Hammad Aziz"
+        },
+        "partnerships": []
+      },
       "runs": 132,
       "team": "Multan Region",
       "wickets": 10
     },
     {
       "balls": 281,
+      "card": {
+        "bat": [
+          "7GV.2.13.0.0.27.3.5.1DT/-/",
+          "7GY.9.38.1.0.68.26.5.18A/-/",
+          "CU6.22.38.4.0.103.37.5.18A/-/",
+          "4VD.0.11.0.0.89.33.2.LYJ.77I/-/",
+          "9I9.2.7.0.0.117.42.4.18A/-/",
+          "722.55.87.7.0.281.182.1.9M5/-/",
+          "QR0.18.23.4.0.154.78.5.9M5/-/",
+          "HIM.29.27.4.1.203.114.2.LYJ.8I2/-/",
+          "3FS.28.23.6.0.251.162.1.FPP/-/",
+          "600.7.16.0.1.278.181.2.9M5.9ME/-/",
+          "QLR.0.2.0.0/-"
+        ],
+        "bowl": [
+          "1DT.25.48.1.1",
+          "FPP.51.72.2.1",
+          "LYJ.26.60.4.2",
+          "18A.48.54.2.2",
+          "9M5.19.35.1.3",
+          "799.7.12.0.0"
+        ],
+        "extras": "4.2.0.4.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "1DT": "Aamer Yamin",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "4VD": "Mohammad Akhlaq",
+          "600": "Salman Mirza",
+          "722": "Tayyab Tahir",
+          "77I": "Sharoon Siraj",
+          "799": "Ali Usman",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "8I2": "Waqar Hussain",
+          "9I9": "Hunain Shah",
+          "9M5": "Mohammad Shan",
+          "9ME": "Arafat Minhas",
+          "CU6": "Mohammad Faiq",
+          "FPP": "Mohammad Ismail",
+          "HIM": "Zain Bin Farooq",
+          "LYJ": "Hasan Hafeez",
+          "QLR": "Hammad Aziz",
+          "QR0": "Noman Latif"
+        },
+        "partnerships": []
+      },
       "runs": 182,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 298,
+      "card": {
+        "bat": [
+          "MAS.6.7.1.0.13.6.5.9I9/-/",
+          "FW.19.30.3.0.57.46.2.600.HIM/-/",
+          "8I2.91.125.14.1.285.233.2.QLR.722/-/",
+          "77I.26.27.0.0.105.81.1.3FS/-/",
+          "799.0.9.0.0.122.94.5.QLR/-/",
+          "18A.10.21.1.0.154.114.1.9I9/-/",
+          "9ME.54.59.9.0.268.299.5.3FS/-/",
+          "1DT.2.6.0.0.279.233.2.3FS.4VD/-/",
+          "FPP.9.13.2.0.298.242.3.QLR/-/",
+          "9M5.0.1.0.0.286.233.1.QLR/-/",
+          "LYJ.0.2.0.0/-"
+        ],
+        "bowl": [
+          "9I9.67.84.3.2",
+          "600.64.84.2.1",
+          "QLR.56.88.1.4",
+          "3FS.25.36.2.3",
+          "CU6.7.6.0.0"
+        ],
+        "extras": "12.11.0.2.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "1DT": "Aamer Yamin",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "4VD": "Mohammad Akhlaq",
+          "600": "Salman Mirza",
+          "722": "Tayyab Tahir",
+          "77I": "Sharoon Siraj",
+          "799": "Ali Usman",
+          "8I2": "Waqar Hussain",
+          "9I9": "Hunain Shah",
+          "9M5": "Mohammad Shan",
+          "9ME": "Arafat Minhas",
+          "CU6": "Mohammad Faiq",
+          "FPP": "Mohammad Ismail",
+          "FW": "Imam-ul-Haq",
+          "HIM": "Zain Bin Farooq",
+          "LYJ": "Hasan Hafeez",
+          "MAS": "Sameer Minhas",
+          "QLR": "Hammad Aziz"
+        },
+        "partnerships": []
+      },
       "runs": 242,
       "team": "Multan Region",
       "wickets": 10
     },
     {
       "balls": 271,
+      "card": {
+        "bat": [
+          "7GV.3.7.0.0.9.3.2.FPP.77I/-/",
+          "7GY.0.6.0.0.16.3.5.1DT/-/",
+          "CU6.37.53.6.0.104.71.1.LYJ/-/",
+          "4VD.60.70.7.2.170.124.1.799/-/",
+          "QR0.9.14.1.0.170.124.2.9M5.77I/-/",
+          "722.53.86.6.0.271.179.2.FPP.9M5/-/",
+          "HIM.0.5.0.0.177.128.5.FPP/-/",
+          "3FS.0.2.0.0.178.129.1.FPP/-/",
+          "9I9.0.1.0.0.179.129.1.FPP/-/",
+          "600.10.19.2.0.234.167.5.799/-/",
+          "QLR.0.11.0.0/-"
+        ],
+        "bowl": [
+          "1DT.16.24.1.1",
+          "FPP.32.61.2.5",
+          "9M5.56.66.1.1",
+          "LYJ.42.48.0.1",
+          "799.32.72.3.2"
+        ],
+        "extras": "0.1.3.3.0",
+        "names": {
+          "1DT": "Aamer Yamin",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "4VD": "Mohammad Akhlaq",
+          "600": "Salman Mirza",
+          "722": "Tayyab Tahir",
+          "77I": "Sharoon Siraj",
+          "799": "Ali Usman",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "9I9": "Hunain Shah",
+          "9M5": "Mohammad Shan",
+          "CU6": "Mohammad Faiq",
+          "FPP": "Mohammad Ismail",
+          "HIM": "Zain Bin Farooq",
+          "LYJ": "Hasan Hafeez",
+          "QLR": "Hammad Aziz",
+          "QR0": "Noman Latif"
+        },
+        "partnerships": []
+      },
       "runs": 179,
       "team": "Lahore Region Whites",
       "wickets": 10
