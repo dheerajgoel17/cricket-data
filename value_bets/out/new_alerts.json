@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-27 18:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-27 19:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Hobart Hurricanes|Melbourne Stars|2026-12-29",
+   "match": "Hobart Hurricanes vs Melbourne Stars",
+   "start_utc": "2026-12-29T08:15:00Z",
+   "start_ist": "2026-12-29 13:45 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Ben McDermott",
+   "team_scope": "",
+   "selection": "Ben McDermott 50+ no",
+   "player_matched_as": "Ben McDermott",
+   "player_id": "c41043e6",
+   "player_team": "Hobart Hurricanes",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.286,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.286,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0633,
+   "implied_prob": 0.7776,
+   "fair_odds": 1.193,
+   "fair_prob": 0.8383,
+   "model_prob": 0.8633,
+   "market_prob": 0.8178,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.078,
+   "edge_pct": 7.8,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 86% vs market 82% for 50+ runs; form 23.2 runs/inn recency-weighted T20 (n_eff 61.0; last 5: 6, 9, 12, 3, 6), bats in 94% of games played; at Bellerive Oval, Hobart: 42 inns avg 29.4; vs Melbourne Stars: 16 inns avg 34.2",
+   "notes": "3 market source(s) for fair price; model 0.863 vs market 0.818; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 61.0,
+    "expected": 24.65,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.942,
+    "venue_matched": "bellerive oval",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 8,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 50,
+    "cloud_pct": 21,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "7e0823a8088d0157",
+   "alert_key": "male|Hobart Hurricanes|Melbourne Stars|2026-12-29|batter_milestone||Ben McDermott 50+ no|49.5|under",
+   "alerted_at_ist": "2026-12-27 19:02 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
