@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 248,
+      "card": {
+        "bat": [
+          "13U.41.82.2.1.189.121.2.8S.7SO/23.43-79.81/",
+          "14K.1.6.0.0.8.6.2.GT.10U/27.95-102.06/",
+          "G9.0.1.0.0.9.6.1.GT/31.61-93.52/",
+          "13J.15.23.3.0.40.27.2.1CG.10U/32.00-77.09/",
+          "14D.0.2.0.0.42.28.3.1CG/38.02-77.95/",
+          "165.70.96.5.2.236.156.5.CE/36.00-83.72/",
+          "1CP.2.7.0.0.197.124.2.4FC.7SO/23.91-75.74/",
+          "16T.7.14.1.0.225.147.1.CE/6.35-82.44/",
+          "1K7.0.10.0.0.247.160.2.CE.8S/0.00-0.00/",
+          "KY.2.6.0.0/7.50-60.00",
+          "B3.0.1.0.0.248.160.1.CE/7.31-50.13/"
+        ],
+        "bowl": [
+          "1CG.27.42.0.2",
+          "GT.21.36.0.2",
+          "4FC.23.36.0.1",
+          "93C.12.30.0.0",
+          "CE.31.50.0.4",
+          "8S.35.54.0.1"
+        ],
+        "extras": "4.7.11.0.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "13J": "Najmul Hossain Shanto",
+          "13U": "Saif Hassan",
+          "14D": "Towhid Hridoy",
+          "14K": "Tanzid Hasan",
+          "165": "Parvez Hossain Emon",
+          "16T": "Shoriful Islam",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "1K7": "Aliss Al Islam",
+          "2": "Ganapathi Vignesh",
+          "4FC": "Bilal Sami",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "G9": "Soumya Sarkar",
+          "GT": "Yamin Ahmadzai",
+          "KY": "Taskin Ahmed"
+        },
+        "partnerships": [
+          "13U.1.2.14K.1.6.6.8",
+          "13U.0.0.G9.0.1.0.1",
+          "13U.4.8.13J.15.23.21.31",
+          "13U.0.0.14D.0.2.1.2",
+          "13U.36.72.165.50.75.93.147",
+          "165.1.1.1CP.2.7.3.8",
+          "165.11.14.16T.7.14.23.28",
+          "165.8.6.1K7.0.5.9.11",
+          "1K7.0.5.KY.2.6.4.11",
+          "KY.0.0.B3.0.1.0.1"
+        ]
+      },
       "runs": 160,
       "team": "Bangladesh",
       "wickets": 10
     },
     {
       "balls": 213,
+      "card": {
+        "bat": [
+          "10U.6.8.1.0.17.26.1.KY/37.12-90.98/",
+          "10Q.34.48.2.0.120.95.2.B3.13J/50.00-82.43/",
+          "17A.4.13.1.0.42.39.1.KY/46.33-87.61/",
+          "IM.67.90.5.0/35.60-72.23",
+          "4EK.36.54.4.0/33.86-68.86",
+          "1CG/38.24-98.44",
+          "CE/18.70-103.79",
+          "8S/27.35-88.07",
+          "93C/6.45-98.61",
+          "4FC/14.28-14.28",
+          "GT/3.25-21.31"
+        ],
+        "bowl": [
+          "KY.36.48.2.2",
+          "16T.18.30.1.0",
+          "1K7.47.51.0.0",
+          "B3.32.36.1.1",
+          "1CP.25.48.0.0"
+        ],
+        "extras": "2.1.11.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "13J": "Najmul Hossain Shanto",
+          "16T": "Shoriful Islam",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "1K7": "Aliss Al Islam",
+          "2": "Ganapathi Vignesh",
+          "4EK": "Hashmatullah Shahidi",
+          "4FC": "Bilal Sami",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "GT": "Yamin Ahmadzai",
+          "IM": "Rahmat Shah",
+          "KY": "Taskin Ahmed"
+        },
+        "partnerships": [
+          "10U.6.8.10Q.10.9.26.17",
+          "10Q.8.12.17A.4.13.13.25",
+          "10Q.16.27.IM.38.51.56.78",
+          "IM.29.39.4EK.36.54.66.93"
+        ]
+      },
       "runs": 161,
       "team": "Afghanistan",
       "wickets": 3

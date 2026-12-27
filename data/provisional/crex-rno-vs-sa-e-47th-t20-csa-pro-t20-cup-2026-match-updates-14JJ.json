@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "KKB.10.10.0.1.32.56.2.AZ7.AV9/-/",
+          "HWG.65.42.12.1.69.93.2.HWT.AV9/-/",
+          "HV2.4.2.1.0.34.60.3.AZ7/-/",
+          "PD6.13.16.2.0.76.107.2.5GY.A3T/-/",
+          "NAX.0.1.0.0.70.93.2.HWT.8J4/-/",
+          "QI9.15.8.0.2.80.109.2.NAG.O4Z/-/",
+          "HV4.4.6.0.0.97.125.1.5GY/-/",
+          "9PM.34.20.2.2.119.153.2.74K.HWT/-/",
+          "O50.7.9.1.0.109.141.2.5GY.HWT/-/",
+          "QGS.0.2.0.0.111.141.1.5GY/-/",
+          "M7V.0.3.0.0/-"
+        ],
+        "bowl": [
+          "A3T.27.24.0.0",
+          "AZ7.28.24.0.2",
+          "74K.40.17.0.1",
+          "HWT.11.12.0.2",
+          "5GY.23.24.1.4",
+          "NAG.24.18.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5GY": "Smangaliso Nhlebela",
+          "74K": "Jon Henry Hinrichsen",
+          "8J4": "Benjamin van Niekerk",
+          "9PM": "Schalk Engelbrecht",
+          "A3T": "Tetelo Maphaka",
+          "AV9": "Garnett Tarr",
+          "AZ7": "Thabile Hlatuka",
+          "HV2": "Kamo Phiri",
+          "HV4": "Bandile Mbatha",
+          "HWG": "Armaan Manack",
+          "HWT": "Themba Maupa",
+          "KKB": "Adnaan Lagadien",
+          "M7V": "Zakwan Patel",
+          "NAG": "Bryn Brokensha",
+          "NAX": "Divan de Villiers",
+          "O4Z": "Ruben du Toit",
+          "O50": "Conrad Mouton",
+          "PD6": "Joshua van Biljon",
+          "QGS": "Ayabonga Tongo",
+          "QI9": "Markus Bakkar"
+        },
+        "partnerships": [
+          "KKB.10.10.HWG.45.22.56.32",
+          "HWG.0.0.HV2.4.2.4.2",
+          "HWG.20.20.PD6.13.15.33.35",
+          "PD6.0.0.NAX.0.1.0.1",
+          "PD6.0.1.QI9.14.5.14.6",
+          "QI9.1.3.HV4.1.1.2.4",
+          "HV4.3.5.9PM.13.12.16.17",
+          "9PM.9.3.O50.7.9.16.12",
+          "9PM.0.0.QGS.0.2.0.2",
+          "9PM.12.5.M7V.0.3.12.8"
+        ]
+      },
       "runs": 153,
       "team": "South Africa Emerging",
       "wickets": 10
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "74C.11.8.2.0.17.15.2.NAX.QGS/-/",
+          "O4Z.80.55.3.6/-",
+          "8IS.12.9.2.0.33.41.2.QI9.HV4/-/",
+          "AV9.36.32.3.1.96.126.5.M7V/-/",
+          "8J4.0.5.0.0.107.138.2.QGS.KKB/-/",
+          "NAG.8.6.1.0.112.149.1.O50/-/",
+          "AZ7.3.4.0.0/-",
+          "5GY/-",
+          "74K/-",
+          "A3T/-",
+          "HWT/-"
+        ],
+        "bowl": [
+          "NAX.31.22.0.1",
+          "O50.30.24.0.1",
+          "QI9.25.24.0.1",
+          "QGS.28.24.0.1",
+          "M7V.26.18.0.1",
+          "9PM.17.6.0.0"
+        ],
+        "extras": "0.1.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5GY": "Smangaliso Nhlebela",
+          "74C": "Yassar Cook",
+          "74K": "Jon Henry Hinrichsen",
+          "8IS": "Muhammed Mayet",
+          "8J4": "Benjamin van Niekerk",
+          "9PM": "Schalk Engelbrecht",
+          "A3T": "Tetelo Maphaka",
+          "AV9": "Garnett Tarr",
+          "AZ7": "Thabile Hlatuka",
+          "HV4": "Bandile Mbatha",
+          "HWT": "Themba Maupa",
+          "KKB": "Adnaan Lagadien",
+          "M7V": "Zakwan Patel",
+          "NAG": "Bryn Brokensha",
+          "NAX": "Divan de Villiers",
+          "O4Z": "Ruben du Toit",
+          "O50": "Conrad Mouton",
+          "QGS": "Ayabonga Tongo",
+          "QI9": "Markus Bakkar"
+        },
+        "partnerships": [
+          "74C.11.8.O4Z.3.9.15.17",
+          "O4Z.13.7.8IS.12.9.26.16",
+          "O4Z.47.31.AV9.36.32.85.63",
+          "O4Z.11.6.8J4.0.5.12.11",
+          "O4Z.0.0.NAG.8.6.11.6",
+          "O4Z.6.2.AZ7.3.4.9.6"
+        ]
+      },
       "runs": 158,
       "team": "Mpumalanga Rhinos",
       "wickets": 5

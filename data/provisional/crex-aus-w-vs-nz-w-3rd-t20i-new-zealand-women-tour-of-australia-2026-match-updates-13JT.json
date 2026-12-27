@@ -5,6 +5,47 @@
   "innings": [
     {
       "balls": 16,
+      "card": {
+        "bat": [
+          "7KA.2.12.0.0.16.11.1.R2/17.91-106.06/",
+          "QD.4.2.1.0.10.7.2.T8.145/30.74-117.55/",
+          "7Y8.4.2.1.0/24.40-126.42",
+          "1HN.0.0.0.0/19.75-106.74",
+          "B2O/6.50-65.00",
+          "5Z4/16.29-98.99",
+          "13X/13.00-109.86",
+          "7L6/6.50-136.84",
+          "VO/8.57-88.24",
+          "7M6/3.00-50.00",
+          "7Z0/5.00-41.67"
+        ],
+        "bowl": [
+          "R2.1.10.0.1",
+          "T8.10.6.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13X": "Jess Kerr",
+          "145": "Annabel Sutherland",
+          "1HN": "Maddy Green",
+          "5Z4": "Brooke Halliday",
+          "7KA": "Georgia Plimmer",
+          "7L6": "Polly Inglis",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "7Z0": "Bree Illing",
+          "B2O": "Flora Devonshire",
+          "QD": "Melie Kerr",
+          "R2": "Kim Garth",
+          "T8": "Sophie Molineux",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "7KA.2.8.QD.4.2.7.10",
+          "7KA.0.4.7Y8.4.2.4.6"
+        ]
+      },
       "runs": 11,
       "team": "New Zealand Women",
       "wickets": 2

@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "UB.25.44.4.0.89.55.2.GCY.GCW/24.94-59.55/",
+          "WE.1.9.0.0.15.3.3.GCW/23.50-59.31/",
+          "U8.21.27.3.0.61.46.5.GCY/30.72-68.90/",
+          "DFI.62.92.5.0.265.183.2.GCW.P5/26.88-66.33/",
+          "W2.8.12.0.0.108.70.2.PM.DIK/14.21-68.62/",
+          "6CC.13.28.2.0.165.113.3.GCY/15.00-56.19/",
+          "109.10.23.1.0.211.140.1.GCW/12.78-42.28/",
+          "8P2.29.23.3.1.255.180.2.GCY.BEI/5.67-54.84/",
+          "WA.2.7.0.0.264.183.5.13Z/12.71-48.37/",
+          "FHU.10.15.2.0.299.197.1.PM/5.40-58.70/",
+          "B48.4.19.0.0/2.75-22.45"
+        ],
+        "bowl": [
+          "GCW.42.60.1.3",
+          "DIK.33.42.0.0",
+          "BEI.23.30.0.0",
+          "GCY.23.60.3.4",
+          "PM.44.59.1.2",
+          "13Z.28.48.0.1"
+        ],
+        "extras": "0.4.8.0.0",
+        "names": {
+          "109": "Chiedza Dhururu",
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "6CC": "Nyasha Gwanzura",
+          "8P2": "Michelle Mavunga",
+          "B48": "Olinder Chare",
+          "BEI": "Jintimani Kalita",
+          "DFI": "Beloved Biza",
+          "DIK": "Sayali Satghare",
+          "FHU": "Tendai Makusha",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "P5": "Smriti Mandhana",
+          "PM": "Deepti Sharma",
+          "U8": "Chipo Mugeri-Tiripano",
+          "UB": "Modester Mupachikwa",
+          "W2": "Sharne Mayers",
+          "WA": "Nomvelo Sibanda",
+          "WE": "Loryn Phiri"
+        },
+        "partnerships": [
+          "UB.0.6.WE.1.9.3.15",
+          "UB.19.19.U8.21.27.43.46",
+          "UB.6.19.DFI.2.9.9.28",
+          "DFI.7.7.W2.8.12.15.19",
+          "DFI.26.29.6CC.13.28.43.57",
+          "DFI.16.23.109.10.23.27.46",
+          "DFI.10.21.8P2.29.23.40.44",
+          "DFI.1.2.WA.2.7.3.9",
+          "DFI.0.1.FHU.0.0.0.1",
+          "FHU.10.15.B48.4.19.14.34"
+        ]
+      },
       "runs": 197,
       "team": "Zimbabwe Women",
       "wickets": 10
     },
     {
       "balls": 163,
+      "card": {
+        "bat": [
+          "EQX.100.96.15.0/47.56-82.34",
+          "P5.32.34.4.0.93.94.2.B48.DFI/47.88-90.36/",
+          "13Z.64.33.5.4/24.03-85.24",
+          "PN/37.22-76.86",
+          "FNP/46.67-78.65",
+          "PM/35.99-70.44",
+          "141/28.76-102.46",
+          "GCY/3.67-64.71",
+          "GCW/8.80-70.97",
+          "DIK/2.00-66.67",
+          "BEI/-"
+        ],
+        "bowl": [
+          "WA.20.12.0.0",
+          "6CC.22.13.0.0",
+          "8P2.19.12.0.0",
+          "FHU.25.30.0.0",
+          "WE.28.30.0.0",
+          "B48.58.42.0.1",
+          "DFI.28.24.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "141": "Richa Ghosh",
+          "2": "Ganapathi Vignesh",
+          "6CC": "Nyasha Gwanzura",
+          "8P2": "Michelle Mavunga",
+          "B48": "Olinder Chare",
+          "BEI": "Jintimani Kalita",
+          "DFI": "Beloved Biza",
+          "DIK": "Sayali Satghare",
+          "EQX": "Pratika Rawal",
+          "FHU": "Tendai Makusha",
+          "FNP": "Tejal Hasabnis",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "P5": "Smriti Mandhana",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "WA": "Nomvelo Sibanda",
+          "WE": "Loryn Phiri"
+        },
+        "partnerships": [
+          "EQX.58.59.P5.32.34.94.93",
+          "EQX.42.37.13Z.64.33.106.70"
+        ]
+      },
       "runs": 200,
       "team": "India Women",
       "wickets": 1

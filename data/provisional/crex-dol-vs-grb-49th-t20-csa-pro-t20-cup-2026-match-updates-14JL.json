@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 48,
+      "card": {
+        "bat": [
+          "CGC.8.8.2.0.15.10.2.1G0.1F2/-/",
+          "KE.16.19.1.0/-",
+          "8IC.0.2.0.0.17.10.2.1G0.73H/-/",
+          "15T.10.8.2.0.27.24.2.1G0.5I3/-/",
+          "K6.12.8.3.0.40.39.2.1G0.CFU/-/",
+          "KWP.2.3.0.0/-",
+          "CJ3/-",
+          "76G/-",
+          "H42/-",
+          "8IQ/-",
+          "73G/-"
+        ],
+        "bowl": [
+          "1FT.17.12.0.0",
+          "1FS.13.12.0.0",
+          "1G0.12.18.0.4",
+          "1FF.7.6.0.0"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "15T": "Pheko Moletsane",
+          "1F2": "Grant Roelofsen",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1FT": "Keith Dudgeon",
+          "1G0": "Ottneil Baartman",
+          "5I3": "Andile Simelane",
+          "73G": "Reagon Rhode",
+          "73H": "Hanu Viljoen",
+          "76G": "Liam Alder",
+          "8IC": "Slade van Staden",
+          "8IQ": "Nhlakanipho Mpungose",
+          "CFU": "Romashan Pillay",
+          "CGC": "Yaseen Valli",
+          "CJ3": "Benjamin Hansen",
+          "H42": "Zack Momberg",
+          "K6": "Andile Phehlukwayo",
+          "KE": "Janneman Malan",
+          "KWP": "Leo Sadler"
+        },
+        "partnerships": [
+          "CGC.8.8.KE.2.7.10.15",
+          "KE.0.0.8IC.0.2.0.2",
+          "KE.4.2.15T.10.8.14.10",
+          "KE.2.5.K6.12.8.15.13",
+          "KE.8.5.KWP.2.3.12.8"
+        ]
+      },
       "runs": 51,
       "team": "Garden Route Badgers",
       "wickets": 4
     },
     {
       "balls": 23,
+      "card": {
+        "bat": [
+          "1F2.17.10.0.2/-",
+          "14L.32.13.5.1/-",
+          "CFU/-",
+          "1G5/-",
+          "73H/-",
+          "M32/-",
+          "5I3/-",
+          "1FF/-",
+          "1FT/-",
+          "1G0/-",
+          "1FS/-"
+        ],
+        "bowl": [
+          "KWP.10.6.0.0",
+          "H42.21.6.0.0",
+          "76G.9.6.0.0",
+          "8IQ.12.5.0.0"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F2": "Grant Roelofsen",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1FT": "Keith Dudgeon",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "5I3": "Andile Simelane",
+          "73H": "Hanu Viljoen",
+          "76G": "Liam Alder",
+          "8IQ": "Nhlakanipho Mpungose",
+          "CFU": "Romashan Pillay",
+          "H42": "Zack Momberg",
+          "KWP": "Leo Sadler",
+          "M32": "Gomolemo Phiri"
+        },
+        "partnerships": [
+          "1F2.17.10.14L.32.13.56.23"
+        ]
+      },
       "runs": 56,
       "team": "Dolphins",
       "wickets": 0

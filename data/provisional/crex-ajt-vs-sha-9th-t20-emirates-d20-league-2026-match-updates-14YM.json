@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AFG.14.8.3.0.9.14.4.A64.A63/-/",
+          "3EM.41.40.1.1.89.106.2.A63.QIY/-/",
+          "AA5.31.18.3.2.41.62.2.A64.IBX/-/",
+          "GDB.3.5.0.0.51.70.4.CEF.A64/-/",
+          "QCG.20.24.1.0.97.115.2.CEF.D9G/-/",
+          "AFE.26.14.1.2/-",
+          "AAD.23.11.3.1/-",
+          "QIW/-",
+          "CDG/-",
+          "M15/-",
+          "8KL/-"
+        ],
+        "bowl": [
+          "QCL.22.12.0.0",
+          "A63.21.24.0.1",
+          "CEF.37.24.0.1",
+          "QIV.27.24.0.0",
+          "A64.13.12.0.1",
+          "AFJ.43.24.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "3EM": "Lovepreet Singh",
+          "8KL": "Sheraz Ahmad Piya",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AA5": "Muhammad Asif",
+          "AAD": "Lahiru Sandaruwan",
+          "AFE": "Abdullah Saleem",
+          "AFG": "Shahrukh Amin",
+          "AFJ": "Ali Iqbal",
+          "CDG": "Aryaman Sharma",
+          "CEF": "Mohammed Irshad",
+          "D9G": "Ahmad Khan",
+          "GDB": "Muhammad Aftab",
+          "IBX": "Adithya Shetty",
+          "M15": "Ishan Rajesh",
+          "QCG": "Alam Khan Sahar",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QIW": "Rahim Khan Muhammad",
+          "QIY": "Abdur Raheem"
+        },
+        "partnerships": [
+          "AFG.14.8.3EM.0.1.14.9",
+          "3EM.12.14.AA5.31.18.48.32",
+          "3EM.5.5.GDB.3.5.8.10",
+          "3EM.24.20.QCG.12.18.36.38",
+          "QCG.8.6.AFE.1.2.9.8",
+          "AFE.25.12.AAD.23.11.49.23"
+        ]
+      },
       "runs": 164,
       "team": "Ajman",
       "wickets": 5
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "IBX.21.17.2.0.49.65.3.AAD/-/",
+          "QIX.1.6.0.0.15.14.2.QIW.8KL/-/",
+          "91I.5.7.1.0.22.23.2.8KL.AFG/-/",
+          "QIY.0.2.0.0.25.25.4.CDG/-/",
+          "CEF.29.26.1.2.89.104.2.AAD.AFG/-/",
+          "QIV.2.5.0.0.35.32.2.AAD.CDG/-/",
+          "QCL.24.13.2.2.59.74.2.GDB.AFG/-/",
+          "7R2.4.9.0.0.80.93.5.GDB/-/",
+          "A63.5.7.0.0/-",
+          "AFJ.0.3.0.0.95.107.1.CDG/-/",
+          "A64.0.1.0.0.96.107.1.CDG/-/"
+        ],
+        "bowl": [
+          "QIW.11.18.0.1",
+          "8KL.27.24.0.1",
+          "AAD.20.18.0.3",
+          "M15.20.6.0.0",
+          "CDG.16.12.0.2",
+          "GDB.6.18.0.2"
+        ],
+        "extras": "1.6.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7R2": "Faisal Altaf",
+          "8KL": "Sheraz Ahmad Piya",
+          "91I": "Masood Gurbaz",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AAD": "Lahiru Sandaruwan",
+          "AFG": "Shahrukh Amin",
+          "AFJ": "Ali Iqbal",
+          "CDG": "Aryaman Sharma",
+          "CEF": "Mohammed Irshad",
+          "GDB": "Muhammad Aftab",
+          "IBX": "Adithya Shetty",
+          "M15": "Ishan Rajesh",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QIW": "Rahim Khan Muhammad",
+          "QIX": "Muhammad Hamdan",
+          "QIY": "Abdur Raheem"
+        },
+        "partnerships": [
+          "IBX.11.9.QIX.1.6.14.15",
+          "IBX.0.0.91I.5.7.9.7",
+          "IBX.0.1.QIY.0.2.2.3",
+          "IBX.1.1.QIV.2.5.7.6",
+          "IBX.9.6.QCL.23.8.33.14",
+          "CEF.9.9.QCL.1.5.9.14",
+          "CEF.12.12.7R2.4.9.19.21",
+          "CEF.8.5.A63.2.4.11.9",
+          "A63.3.3.AFJ.0.3.3.6",
+          "A63.0.0.A64.0.1.0.1"
+        ]
+      },
       "runs": 107,
       "team": "Sharjah",
       "wickets": 10

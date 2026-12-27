@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GDG.0.1.0.0.1.0.2.A63.IBX/-/",
+          "QDE.3.4.0.0.11.15.1.QCL/-/",
+          "QJ6.85.47.5.6.87.139.2.AFJ.QIX/-/",
+          "A7R.15.22.0.1.60.83.2.7R2.QIX/-/",
+          "CQP.54.27.2.5.107.181.2.AFJ.QCL/-/",
+          "QCW.19.14.1.1/-",
+          "8KW.4.5.0.0.119.195.2.AFJ.91U/-/",
+          "NUD.0.1.0.0.120.195.2.AFJ.3DN/-/",
+          "QD2/-",
+          "AP9/-",
+          "GDP/-"
+        ],
+        "bowl": [
+          "A63.16.18.0.1",
+          "QCL.41.18.0.1",
+          "QIV.43.24.0.0",
+          "91U.26.24.0.0",
+          "7R2.26.12.0.1",
+          "AFJ.42.24.0.4"
+        ],
+        "extras": "0.1.13.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3DN": "Hamdan Tahir",
+          "7R2": "Faisal Altaf",
+          "8KW": "Zuhaib Zubair",
+          "91U": "Ibrahim Masood",
+          "A63": "Abdul Malik",
+          "A7R": "Nasir Faraz",
+          "AFJ": "Ali Iqbal",
+          "AP9": "Omid Rehman",
+          "CQP": "Rayan Khan",
+          "GDG": "Syed Haider Wasi Shah",
+          "GDP": "Siyam Khan",
+          "IBX": "Adithya Shetty",
+          "NUD": "Ahmad Ali Khilji",
+          "QCL": "Mohd Anas KHAN",
+          "QCW": "Muhammad Fawad",
+          "QD2": "Muditha Disanayaka",
+          "QDE": "Prashan Silva",
+          "QIV": "Hazrat Hussain",
+          "QIX": "Muhammad Hamdan",
+          "QJ6": "MD Aftab"
+        },
+        "partnerships": [
+          "GDG.0.1.QDE.0.0.0.1",
+          "QDE.3.4.QJ6.10.6.15.10",
+          "QJ6.51.27.A7R.15.22.69.49",
+          "QJ6.24.14.CQP.21.14.56.28",
+          "CQP.33.13.QCW.9.7.42.20",
+          "QCW.10.7.8KW.4.5.14.12",
+          "QCW.0.0.NUD.0.1.0.1"
+        ]
+      },
       "runs": 195,
       "team": "Abu Dhabi",
       "wickets": 7
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "IBX.55.41.8.1.67.87.2.8KW.QJ6/-/",
+          "QIX.1.5.0.0.17.27.2.AP9.QD2/-/",
+          "91I.8.10.1.0.45.55.2.QD2.GDG/-/",
+          "GDC.11.12.1.0.71.88.8.8KW.QJ6/-/",
+          "QIY.25.19.0.3.106.133.2.GDP.QJ6/-/",
+          "QCL.0.1.0.0.72.88.5.8KW/-/",
+          "QIV.18.21.0.1.111.135.2.NUD.QJ6/-/",
+          "7R2.0.1.0.0.107.133.2.GDP.NUD/-/",
+          "A63.0.1.0.0.108.133.1.GDP/-/",
+          "AFJ.0.1.0.0.115.143.2.GDP.QJ6/-/",
+          "91U.4.3.1.0/-"
+        ],
+        "bowl": [
+          "AP9.36.24.0.1",
+          "NUD.23.18.0.1",
+          "GDP.14.19.0.4",
+          "8KW.26.24.1.3",
+          "QD2.21.24.0.1",
+          "GDG.16.6.0.0"
+        ],
+        "extras": "5.2.14.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7R2": "Faisal Altaf",
+          "8KW": "Zuhaib Zubair",
+          "91I": "Masood Gurbaz",
+          "91U": "Ibrahim Masood",
+          "A63": "Abdul Malik",
+          "AFJ": "Ali Iqbal",
+          "AP9": "Omid Rehman",
+          "GDC": "Raheel Ali",
+          "GDG": "Syed Haider Wasi Shah",
+          "GDP": "Siyam Khan",
+          "IBX": "Adithya Shetty",
+          "NUD": "Ahmad Ali Khilji",
+          "QCL": "Mohd Anas KHAN",
+          "QD2": "Muditha Disanayaka",
+          "QIV": "Hazrat Hussain",
+          "QIX": "Muhammad Hamdan",
+          "QIY": "Abdur Raheem",
+          "QJ6": "MD Aftab"
+        },
+        "partnerships": [
+          "IBX.17.12.QIX.1.5.27.17",
+          "IBX.18.18.91I.8.10.28.28",
+          "IBX.20.11.GDC.11.11.32.22",
+          "GDC.0.1.QIY.0.3.1.4",
+          "QIY.0.0.QCL.0.1.0.1",
+          "QIY.25.16.QIV.16.18.45.34",
+          "QIV.0.0.7R2.0.1.0.1",
+          "QIV.0.0.A63.0.1.0.1",
+          "QIV.2.3.AFJ.0.0.2.3",
+          "AFJ.0.1.91U.4.3.8.4"
+        ]
+      },
       "runs": 143,
       "team": "Sharjah",
       "wickets": 10
