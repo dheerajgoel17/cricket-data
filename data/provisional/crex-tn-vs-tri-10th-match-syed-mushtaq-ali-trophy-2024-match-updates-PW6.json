@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5I7.78.39.5.5.88.167.1.5IE/-/",
+          "6M2.9.9.1.0.16.20.2.5I8.1Y/30.93-114.00/",
+          "E6.50.30.6.2.73.135.2.5JA.5IE/32.55-120.81/",
+          "3VF.31.18.2.2.117.221.2.5IE.63P/22.85-151.53/",
+          "9Q.38.17.3.3.109.210.2.5I8.5IU/26.81-126.89/",
+          "8WQ.17.6.2.1/-",
+          "5IT.1.1.0.0/16.00-100.00",
+          "284/6.67-111.11",
+          "6PW/-",
+          "EK/3.00-33.33",
+          "9Z/0.00-0.00"
+        ],
+        "bowl": [
+          "5I8.34.24.0.2",
+          "5JA.40.24.0.1",
+          "5W9.47.24.0.0",
+          "5IE.55.24.0.2",
+          "5JM.18.6.0.0",
+          "1Y.39.18.0.0"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1Y": "Mandeep Singh",
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "5I7": "Baba Indrajith",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5IU": "Rajat Dey",
+          "5JA": "Abhijit Sarkar",
+          "5JM": "Subham Ghosh",
+          "5W9": "Parvez Sultan",
+          "63P": "Bikramkumar Das",
+          "6M2": "B Sai Sudharsan",
+          "6PW": "Gurjapneet Singh",
+          "8WQ": "Rithik Easwaran",
+          "9Q": "Vijay Shankar",
+          "9Z": "Sandeep Warrier",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy"
+        },
+        "partnerships": [
+          "5I7.10.7.6M2.9.9.20.16",
+          "5I7.61.27.E6.50.30.115.57",
+          "5I7.7.5.3VF.24.10.32.15",
+          "3VF.4.4.9Q.38.17.43.21",
+          "3VF.3.4.8WQ.7.4.11.8",
+          "8WQ.10.2.5IT.1.1.13.3"
+        ]
+      },
       "runs": 234,
       "team": "Tamil Nadu",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "63P.10.8.1.0.25.51.2.284.5I7/30.65-114.51/",
+          "A13.45.20.7.2.31.59.2.6PW.E6/9.00-105.88/",
+          "FLX.1.2.0.0.29.57.2.284.5IT/-/",
+          "1Y.9.7.1.0.48.77.2.EK.284/30.03-132.12/",
+          "24C.24.26.2.0.72.102.5.EK/-/",
+          "5IU.38.24.3.2.106.176.2.9Z.6M2/29.13-142.81/",
+          "5I8.37.16.4.2.100.167.2.9Q.3VF/21.67-139.48/",
+          "5JA.2.2.0.0.102.170.2.9Q.5I7/4.00-80.00/",
+          "5JM.5.6.0.0/11.00-94.29",
+          "5W9.8.7.1.0.117.188.1.6PW/1.00-50.00/",
+          "5IE.2.2.0.0/10.00-111.11"
+        ],
+        "bowl": [
+          "9Z.39.24.0.1",
+          "6PW.28.24.0.2",
+          "EK.49.24.0.2",
+          "284.34.24.0.2",
+          "5IT.3.6.0.0",
+          "3VF.18.6.0.0",
+          "9Q.19.12.0.2"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1Y": "Mandeep Singh",
+          "24C": "Srinivas Sharath",
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "5I7": "Baba Indrajith",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5IU": "Rajat Dey",
+          "5JA": "Abhijit Sarkar",
+          "5JM": "Subham Ghosh",
+          "5W9": "Parvez Sultan",
+          "63P": "Bikramkumar Das",
+          "6M2": "B Sai Sudharsan",
+          "6PW": "Gurjapneet Singh",
+          "9Q": "Vijay Shankar",
+          "9Z": "Sandeep Warrier",
+          "A13": "Sridam Paul",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy",
+          "FLX": "Tejasvi Jaiswal"
+        },
+        "partnerships": [
+          "63P.10.8.A13.40.17.51.25",
+          "A13.5.2.FLX.1.2.6.4",
+          "A13.0.1.1Y.2.1.2.2",
+          "1Y.7.6.24C.10.11.18.17",
+          "24C.14.15.5IU.7.9.25.24",
+          "5IU.26.12.5I8.37.16.65.28",
+          "5IU.0.0.5JA.2.2.3.2",
+          "5IU.5.3.5JM.0.1.6.4",
+          "5JM.4.4.5W9.8.7.12.11",
+          "5JM.1.1.5IE.2.2.3.3"
+        ]
+      },
       "runs": 191,
       "team": "Tripura",
       "wickets": 9

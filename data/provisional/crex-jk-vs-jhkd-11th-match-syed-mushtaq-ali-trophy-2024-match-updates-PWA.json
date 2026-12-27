@@ -6,12 +6,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IK.61.32.3.6.55.98.2.5X3.177/26.25-114.96/",
+          "5IA.20.12.1.2.27.51.2.5X3.5OQ/30.13-132.94/",
+          "64T.15.15.1.0.63.109.2.5OQ.G17/18.46-119.40/",
+          "20.28.25.1.2.97.148.2.5OW.8C9/24.13-119.87/",
+          "4P7.74.29.5.7/37.29-151.74",
+          "5JG.12.7.1.1/8.50-91.40",
+          "60B/9.60-154.84",
+          "8DU/-",
+          "5K7/7.38-195.92",
+          "EO/10.00-153.85",
+          "D0/5.67-106.25"
+        ],
+        "bowl": [
+          "B54.43.24.0.0",
+          "5OW.63.24.0.1",
+          "DG.38.24.0.0",
+          "5X3.44.24.0.2",
+          "G17.28.18.0.0",
+          "5OQ.4.6.0.1"
+        ],
+        "extras": "0.4.10.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "177": "Kumar Kushagra",
+          "20": "Paras Dogra",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5OQ": "Utkarsh Singh",
+          "5OW": "Vivekanand Tiwari",
+          "5X3": "Bal Krishna",
+          "60B": "Auqib Nabi",
+          "64T": "Vivrant Sharma",
+          "8C9": "Pankaj Kumar",
+          "8DU": "Shivansh Sharma",
+          "B54": "Vikash Singh",
+          "D0": "Murugan Ashwin",
+          "DG": "Anukul Roy",
+          "EO": "Rasikh Salam",
+          "G17": "Ravi Kumar Yadav"
+        },
+        "partnerships": []
+      },
       "runs": 224,
       "team": "Jammu and Kashmir",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5OQ.54.28.8.2.61.98.1.5JG/22.86-118.52/",
+          "FFF.9.13.1.0.27.41.1.5JG/-/",
+          "4P5.24.9.4.1.44.82.2.D0.5K7/40.12-138.62/",
+          "177.3.4.0.0.52.89.1.5JG/15.56-117.65/",
+          "D9S.0.1.0.0.53.89.3.5JG/-/",
+          "8C9.56.32.3.4.113.193.2.5K7.4P7/18.50-115.63/",
+          "DG.16.12.1.1.83.130.2.D0.5IK/22.40-163.11/",
+          "5X3.33.18.3.2.118.198.2.EO.20/4.00-48.00/",
+          "G17.0.1.0.0/-",
+          "5OW.0.1.0.0.119.198.1.EO/4.00-80.00/",
+          "B54.1.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "EO.37.24.0.2",
+          "5K7.35.18.0.1",
+          "60B.39.24.0.0",
+          "5JG.42.24.0.4",
+          "D0.38.24.0.2",
+          "64T.8.6.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "177": "Kumar Kushagra",
+          "20": "Paras Dogra",
+          "4P5": "Virat Singh",
+          "4P7": "Abdul Samad",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5OQ": "Utkarsh Singh",
+          "5OW": "Vivekanand Tiwari",
+          "5X3": "Bal Krishna",
+          "60B": "Auqib Nabi",
+          "64T": "Vivrant Sharma",
+          "8C9": "Pankaj Kumar",
+          "B54": "Vikash Singh",
+          "D0": "Murugan Ashwin",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "EO": "Rasikh Salam",
+          "FFF": "Sharandeep Singh",
+          "G17": "Ravi Kumar Yadav"
+        },
+        "partnerships": []
+      },
       "runs": 199,
       "team": "Jharkhand",
       "wickets": 9

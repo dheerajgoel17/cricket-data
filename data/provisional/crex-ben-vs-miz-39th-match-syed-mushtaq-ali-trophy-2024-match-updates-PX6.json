@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9ZO.14.18.2.0.28.33.1.DJ/15.22-77.84/",
+          "CS4.13.13.2.0.36.37.2.DT.DJ/32.33-140.58/",
+          "G28.20.21.1.0.81.92.4.64P/-/",
+          "5LL.80.49.7.4/26.43-111.45",
+          "C6.6.5.0.1.88.100.2.7DD.5KX/11.00-130.26/",
+          "9ZP.17.14.2.0/17.33-63.41",
+          "7E8/12.38-74.44",
+          "G29/2.00-50.00",
+          "5RE/6.60-54.10",
+          "5QS/3.63-55.77",
+          "G27/-"
+        ],
+        "bowl": [
+          "2K.46.24.0.0",
+          "DJ.21.18.0.1",
+          "DT.22.24.0.1",
+          "5KX.15.18.0.0",
+          "1D8.19.12.0.0",
+          "7DD.14.12.0.1",
+          "64S.14.12.0.0"
+        ],
+        "extras": "0.6.1.0.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "5KX": "Writtick Chatterjee",
+          "5LL": "Mohit Jangra",
+          "5QS": "Lalhruai Ralte",
+          "5RE": "Parvez Ahmed",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DD": "Karan Lal",
+          "7E8": "Joseph Lalthankhuma",
+          "9ZO": "Jehu Anderson",
+          "9ZP": "Lalhriatrenga",
+          "C6": "KC Cariappa",
+          "CS4": "Agni Chopra",
+          "DJ": "Kanishk Seth",
+          "DT": "Sayan Ghosh",
+          "G27": "Lal Rin Fela",
+          "G28": "F Vanlalmuanzuala",
+          "G29": "Khiangte Vanrotlinga"
+        },
+        "partnerships": []
+      },
       "runs": 157,
       "team": "Mizoram",
       "wickets": 4
     },
     {
       "balls": 93,
+      "card": {
+        "bat": [
+          "87L.81.45.9.4.76.131.2.G29.C6/28.72-126.10/",
+          "7DD.67.40.7.3.90.155.2.G29.5LL/18.89-124.65/",
+          "7DC.8.10.0.0/12.78-121.05",
+          "5KM.0.0.0.0/26.75-135.87",
+          "64P/37.50-129.87",
+          "1D8/40.63-152.57",
+          "5KX/34.07-130.33",
+          "64S/19.57-159.30",
+          "2K/0.00-0.00",
+          "DJ/9.13-135.19",
+          "DT/7.50-93.75"
+        ],
+        "bowl": [
+          "C6.26.24.0.0",
+          "5LL.37.21.0.0",
+          "G29.35.24.0.2",
+          "G27.25.12.0.0",
+          "5QS.35.12.0.0"
+        ],
+        "extras": "0.0.0.2.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "5KM": "Ritwik Chowdhury",
+          "5KX": "Writtick Chatterjee",
+          "5LL": "Mohit Jangra",
+          "5QS": "Lalhruai Ralte",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "87L": "Abishek Porel",
+          "C6": "KC Cariappa",
+          "DJ": "Kanishk Seth",
+          "DT": "Sayan Ghosh",
+          "G27": "Lal Rin Fela",
+          "G29": "Khiangte Vanrotlinga"
+        },
+        "partnerships": []
+      },
       "runs": 158,
       "team": "Bengal",
       "wickets": 2

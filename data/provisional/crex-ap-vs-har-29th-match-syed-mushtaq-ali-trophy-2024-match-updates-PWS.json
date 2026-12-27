@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "26U.34.22.6.0.39.81.2.G31.5OA/23.74-144.44/",
+          "5PJ.91.45.11.4.109.226.2.5OA.G33/25.68-117.58/",
+          "7JM.100.48.11.4/18.57-113.04",
+          "5QD.16.5.2.1/21.00-133.47",
+          "FGI/0.00-0.00",
+          "5PM/21.29-133.04",
+          "BK/32.85-150.35",
+          "4B/19.00-140.27",
+          "8C5/11.50-85.19",
+          "A3/8.30-105.73",
+          "31/2.50-50.00"
+        ],
+        "bowl": [
+          "5XP.37.18.0.0",
+          "CRO.38.18.0.0",
+          "G2L.37.18.0.0",
+          "G31.40.24.0.1",
+          "G33.69.24.0.0",
+          "5OA.28.18.0.1"
+        ],
+        "extras": "4.2.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5OA": "Nabam Tempol",
+          "5PJ": "Himanshu Rana",
+          "5PM": "Rohit Parmod Sharma",
+          "5QD": "Sumit Kumar",
+          "5XP": "Nabam Tagam Abo",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A3": "Mohit Sharma",
+          "BK": "Rahul Tewatia",
+          "CRO": "Yorjum Sera",
+          "FGI": "Dheeru Singh",
+          "G2L": "Aryan Malik",
+          "G31": "Vivek Ranjan",
+          "G33": "Ramesh Rahul"
+        },
+        "partnerships": []
+      },
       "runs": 255,
       "team": "Haryana",
       "wickets": 2
     },
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "5O7.24.26.3.0.61.54.2.31.8C5/15.08-78.02/",
+          "G2K.20.20.3.1.34.34.1.8C5/0.00-0.00/",
+          "G33.9.11.1.0.58.54.2.4B.5QD/-/",
+          "FFQ.1.2.0.0.55.52.2.4B.5PM/0.00-0.00/",
+          "G31.0.2.0.0.60.54.2.4B.5PM/-/",
+          "G32.6.7.1.0.80.69.2.4B.5PM/-/",
+          "G0U.8.12.1.0.78.69.2.31.5PM/26.00-92.86/",
+          "5OA.2.4.0.0.97.73.1.A3/8.57-60.61/",
+          "5XP.1.2.0.0.84.71.1.4B/2.00-13.33/",
+          "CRO.7.15.0.0.102.80.1.A3/0.00-0.00/",
+          "G2L.1.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "A3.23.18.0.2",
+          "5QD.12.12.0.0",
+          "31.15.24.0.2",
+          "8C5.8.12.1.1",
+          "7JM.10.12.0.0",
+          "4B.12.24.1.5"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5O7": "Techi Doria",
+          "5OA": "Nabam Tempol",
+          "5PM": "Rohit Parmod Sharma",
+          "5QD": "Sumit Kumar",
+          "5XP": "Nabam Tagam Abo",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A3": "Mohit Sharma",
+          "CRO": "Yorjum Sera",
+          "FFQ": "Prince Yadav",
+          "G0U": "DP Licha Jhon",
+          "G2K": "Kara Hakap",
+          "G2L": "Aryan Malik",
+          "G31": "Vivek Ranjan",
+          "G32": "Abhishek Pujari",
+          "G33": "Ramesh Rahul"
+        },
+        "partnerships": []
+      },
       "runs": 80,
       "team": "Arunachal Pradesh",
       "wickets": 10

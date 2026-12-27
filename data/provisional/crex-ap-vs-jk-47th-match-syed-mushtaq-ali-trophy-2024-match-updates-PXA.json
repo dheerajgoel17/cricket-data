@@ -5,12 +5,94 @@
   "innings": [
     {
       "balls": 55,
+      "card": {
+        "bat": [
+          "A06.5.5.1.0.7.5.2.60B.7EW/0.00-0.00/",
+          "G2K.0.4.0.0.11.6.5.60B/10.00-95.24/",
+          "G31.1.4.0.0.14.8.2.EO.7EW/0.00-0.00/",
+          "5OA.5.15.1.0.35.23.2.60B.4P7/7.75-60.19/",
+          "G33.3.5.0.0.27.12.2.5K7.64T/9.00-81.82/",
+          "DFR.2.7.0.0.44.28.2.5JG.20/-/",
+          "G32.5.6.1.0/6.00-85.71",
+          "5XP.0.1.0.0.45.28.1.5JG/1.50-17.65/",
+          "CRO.2.3.0.0.48.30.5.5JG/7.00-46.67/",
+          "AXV.0.1.0.0.50.31.1.5K7/-/",
+          "G4M.1.4.0.0.55.32.2.5JG.60B/-/"
+        ],
+        "bowl": [
+          "EO.6.12.0.1",
+          "60B.9.18.0.3",
+          "5K7.14.18.0.2",
+          "5JG.2.7.1.4"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "20": "Paras Dogra",
+          "4P7": "Abdul Samad",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5OA": "Nabam Tempol",
+          "5XP": "Nabam Tagam Abo",
+          "60B": "Auqib Nabi",
+          "64T": "Vivrant Sharma",
+          "7EW": "Irfan-ul-Haq",
+          "A06": "Nabam Hachang",
+          "AXV": "TNR Mohith",
+          "CRO": "Yorjum Sera",
+          "DFR": "Suhas Pampana",
+          "EO": "Rasikh Salam",
+          "G2K": "Kara Hakap",
+          "G31": "Vivek Ranjan",
+          "G32": "Abhishek Pujari",
+          "G33": "Ramesh Rahul",
+          "G4M": "Toko Techir"
+        },
+        "partnerships": []
+      },
       "runs": 32,
       "team": "Arunachal Pradesh",
       "wickets": 10
     },
     {
       "balls": 18,
+      "card": {
+        "bat": [
+          "5IK.10.7.1.0/26.86-122.08",
+          "5K7.21.11.3.1/7.86-203.70",
+          "5IA/29.47-134.32",
+          "64T/17.00-116.44",
+          "20/24.94-115.85",
+          "4P7/40.40-157.40",
+          "7EW/8.00-61.54",
+          "5JG/9.00-97.06",
+          "60B/9.50-132.56",
+          "EO/14.00-155.56",
+          "8DS/6.00-128.57"
+        ],
+        "bowl": [
+          "G4M.15.6.0.0",
+          "CRO.7.6.0.0",
+          "AXV.11.6.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "20": "Paras Dogra",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "60B": "Auqib Nabi",
+          "64T": "Vivrant Sharma",
+          "7EW": "Irfan-ul-Haq",
+          "8DS": "Sahil Lotra",
+          "AXV": "TNR Mohith",
+          "CRO": "Yorjum Sera",
+          "EO": "Rasikh Salam",
+          "G4M": "Toko Techir"
+        },
+        "partnerships": []
+      },
       "runs": 34,
       "team": "Jammu and Kashmir",
       "wickets": 0

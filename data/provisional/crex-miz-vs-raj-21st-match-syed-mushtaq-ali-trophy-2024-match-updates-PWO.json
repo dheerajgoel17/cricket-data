@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7OW.22.14.2.2.17.28.2.5LL.C6/50.21-152.16/",
+          "C8A.74.47.7.4.103.187.1.C6/41.57-139.90/",
+          "AV.65.33.2.6.89.155.2.5RG.5LL/49.85-156.14/",
+          "CK.23.9.0.3.102.187.2.G26.C6/41.65-140.68/",
+          "FSM.19.8.1.2.119.215.2.5LL.C6/23.00-127.78/",
+          "CB8.5.5.1.0.111.198.2.G29.5LL/21.75-152.63/",
+          "3U.2.3.0.0/13.60-129.94",
+          "1DO.2.1.0.0/11.75-81.03",
+          "7OY/11.67-134.62",
+          "8E5/12.82-95.27",
+          "DE/12.06-125.32"
+        ],
+        "bowl": [
+          "5LL.38.24.0.2",
+          "C6.28.24.0.1",
+          "G26.41.24.0.1",
+          "G29.36.24.0.1",
+          "5RG.40.12.0.1",
+          "7E8.22.6.0.0",
+          "9ZP.9.6.0.0"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DO": "Kamlesh Nagarkoti",
+          "3U": "Deepak Chahar",
+          "5LL": "Mohit Jangra",
+          "5RG": "Bobby Zothansanga",
+          "7E8": "Joseph Lalthankhuma",
+          "7OW": "Abhijeet Tomar",
+          "7OY": "Manav Suthar",
+          "8E5": "Rajesh Barsingharam Bishnoi",
+          "9ZP": "Lalhriatrenga",
+          "AV": "Deepak Hooda",
+          "C6": "KC Cariappa",
+          "C8A": "Bharat Sharma",
+          "CB8": "Zubair Ali",
+          "CK": "Mahipal Lomror",
+          "DE": "Rahul Chahar",
+          "FSM": "Kartik Sharma",
+          "G26": "Naveen Gurung",
+          "G29": "Khiangte Vanrotlinga"
+        },
+        "partnerships": []
+      },
       "runs": 217,
       "team": "Rajasthan",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9ZO.37.30.6.0.52.71.5.AV/12.50-68.49/",
+          "CS4.47.34.6.1.79.106.2.DE.C8A/30.50-141.04/",
+          "9ZQ.3.5.0.0.64.84.4.FSM/6.40-52.46/",
+          "5LL.41.28.2.4/20.57-104.35",
+          "C6.15.12.1.1.97.133.2.1DO.CB8/10.50-131.25/",
+          "668.0.1.0.0.98.133.1.1DO/5.25-88.73/",
+          "9ZP.10.10.2.0/14.00-58.33",
+          "5RG/3.33-40.00",
+          "G29/2.00-50.00",
+          "G26/2.00-33.33",
+          "7E8/12.38-74.44"
+        ],
+        "bowl": [
+          "3U.33.24.0.0",
+          "1DO.23.24.0.2",
+          "8E5.14.12.0.0",
+          "CB8.10.6.0.0",
+          "DE.32.24.0.1",
+          "7OY.18.12.0.0",
+          "AV.24.18.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DO": "Kamlesh Nagarkoti",
+          "3U": "Deepak Chahar",
+          "5LL": "Mohit Jangra",
+          "5RG": "Bobby Zothansanga",
+          "668": "Vikash Kumar",
+          "7E8": "Joseph Lalthankhuma",
+          "7OY": "Manav Suthar",
+          "8E5": "Rajesh Barsingharam Bishnoi",
+          "9ZO": "Jehu Anderson",
+          "9ZP": "Lalhriatrenga",
+          "9ZQ": "F Lalmuanzuala",
+          "AV": "Deepak Hooda",
+          "C6": "KC Cariappa",
+          "C8A": "Bharat Sharma",
+          "CB8": "Zubair Ali",
+          "CS4": "Agni Chopra",
+          "DE": "Rahul Chahar",
+          "FSM": "Kartik Sharma",
+          "G26": "Naveen Gurung",
+          "G29": "Khiangte Vanrotlinga"
+        },
+        "partnerships": []
+      },
       "runs": 155,
       "team": "Mizoram",
       "wickets": 5

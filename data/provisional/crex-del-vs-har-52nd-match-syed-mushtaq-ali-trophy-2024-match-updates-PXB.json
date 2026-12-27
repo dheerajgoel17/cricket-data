@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 104,
+      "card": {
+        "bat": [
+          "26U.31.21.5.0.43.68.1.B2H/24.17-145.00/",
+          "5PJ.23.25.2.1.50.70.2.7AS.7AR/28.19-124.03/",
+          "7JM.2.8.0.0.62.75.2.7AS.5JT/25.71-129.50/",
+          "FGI.2.6.0.0.62.73.2.5JT.5PC/0.00-0.00/",
+          "5PM.8.12.0.0.85.95.5.DCZ/21.29-133.04/",
+          "BK.0.1.0.0.63.75.1.7AS/32.85-150.35/",
+          "5QD.17.15.2.0.94.106.2.5PC.8V0/22.07-137.34/",
+          "4B.0.2.0.0.87.96.2.DCZ.7AR/19.00-140.27/",
+          "8C5.17.11.2.1.103.117.2.5PC.7AS/11.50-85.19/",
+          "A3.0.2.0.0/8.30-105.73",
+          "31.0.1.0.0.104.117.1.5PC/2.50-50.00/",
+          "8HX.0.0.0.0/18.50-154.17"
+        ],
+        "bowl": [
+          "10.23.11.0.0",
+          "5PC.16.20.0.3",
+          "B2H.25.24.0.1",
+          "DCZ.18.13.0.2",
+          "5JT.26.24.0.1",
+          "7AS.5.12.0.3"
+        ],
+        "extras": "0.4.13.0.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5JT": "Harsh Tyagi",
+          "5PC": "Simarjeet Singh",
+          "5PJ": "Himanshu Rana",
+          "5PM": "Rohit Parmod Sharma",
+          "5QD": "Sumit Kumar",
+          "7AR": "Priyansh Arya",
+          "7AS": "Mayank Rawat",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "8HX": "Yuvraj Yogender Singh",
+          "8V0": "Prince Yadav",
+          "A3": "Mohit Sharma",
+          "B2H": "Suyash Sharma",
+          "BK": "Rahul Tewatia",
+          "DCZ": "Prince Yadav",
+          "FGI": "Dheeru Singh"
+        },
+        "partnerships": []
+      },
       "runs": 117,
       "team": "Haryana",
       "wickets": 10
     },
     {
       "balls": 92,
+      "card": {
+        "bat": [
+          "7AR.48.33.4.2.68.90.8.31.5PM/48.20-186.10/",
+          "7JE.11.11.2.0.21.31.2.8C5.26U/41.06-124.64/",
+          "5P9.20.16.1.1.52.72.2.4B.5QD/49.65-170.91/",
+          "EL.23.15.2.1/36.74-143.73",
+          "1DA.12.10.2.0.79.102.2.31.5QD/30.69-132.05/",
+          "7AS.4.7.0.0/79.50-184.88",
+          "5JT/22.73-134.01",
+          "5PC/12.00-171.43",
+          "B2H/2.00-100.00",
+          "10/0.00-0.00",
+          "DCZ/-"
+        ],
+        "bowl": [
+          "A3.14.12.0.0",
+          "8C5.30.20.0.1",
+          "5QD.22.12.0.0",
+          "31.16.24.0.2",
+          "4B.29.18.0.1",
+          "7JM.8.6.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "1DA": "Anuj Rawat",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5JT": "Harsh Tyagi",
+          "5P9": "Ayush Badoni",
+          "5PC": "Simarjeet Singh",
+          "5PM": "Rohit Parmod Sharma",
+          "5QD": "Sumit Kumar",
+          "7AR": "Priyansh Arya",
+          "7AS": "Mayank Rawat",
+          "7JE": "Yash Dhull",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A3": "Mohit Sharma",
+          "B2H": "Suyash Sharma",
+          "DCZ": "Prince Yadav",
+          "EL": "Himmat Singh"
+        },
+        "partnerships": []
+      },
       "runs": 119,
       "team": "Delhi",
       "wickets": 4

@@ -6,12 +6,109 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BXP.16.11.1.1.12.17.2.5TN.AB/40.89-150.82/",
+          "8C7.2.5.0.0.32.35.2.5TN.5TH/40.75-131.45/",
+          "CS7.35.28.3.2.56.75.2.62O.AB/24.29-127.82/",
+          "64A.41.29.1.2.98.128.2.ACU.5TL/19.44-119.86/",
+          "28F.28.22.1.2.93.124.2.CSP.5TG/-/",
+          "5OG.10.11.1.0.109.143.2.ACU.2WK/14.33-113.16/",
+          "B2I.8.4.0.1.112.144.2.ACU.2WK/20.00-166.67/",
+          "7BY.0.1.0.0.110.143.2.ACU.AB/0.00-0.00/",
+          "A0G.1.2.0.0.114.145.2.ACU.7XL/0.00-0.00/",
+          "C9A.2.4.0.0/0.00-0.00",
+          "FR1.3.3.0.0/-"
+        ],
+        "bowl": [
+          "7XL.32.24.0.0",
+          "5TN.26.24.0.2",
+          "CSP.28.24.0.1",
+          "62O.33.24.0.1",
+          "ACU.30.24.0.5"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "28F": "Arun Kumar",
+          "2WK": "Vishnu Vinod",
+          "5OG": "Pulkit Narang",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "62O": "Sijomon Joseph",
+          "64A": "Mohit Ahlawat",
+          "7BY": "Poonam Subhash Poonia",
+          "7XL": "Abdul Basith",
+          "8C7": "Shubham Rohilla",
+          "A0G": "Gaurav Sharma",
+          "AB": "Sachin Baby",
+          "ACU": "Akhil Scaria",
+          "B2I": "Mohit Rathee",
+          "BXP": "Kuwar Pathak",
+          "C9A": "Vishal Gaur",
+          "CS7": "Vineet Dhankhar",
+          "CSP": "Vinod Kumar",
+          "FR1": "Amit Shukla"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Services",
       "wickets": 9
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "72.75.45.10.3.84.123.2.5OG.7BY/28.44-131.00/",
+          "5TG.27.19.4.1.44.73.2.C9A.7BY/34.37-140.46/",
+          "2WK.4.3.1.0.47.77.2.C9A.28F/47.24-164.03/",
+          "5TL.11.15.0.0.78.121.3.FR1/31.20-146.94/",
+          "5TH.21.19.2.0/73.78-137.47",
+          "AB.6.4.1.0.96.138.2.5OG.BXP/57.76-145.97/",
+          "7XL.1.2.0.0.103.147.2.5OG.BXP/41.50-146.04/",
+          "ACU.1.3.0.0.107.149.1.5OG/26.33-125.40/",
+          "62O.0.1.0.0/16.80-100.60",
+          "CSP/10.50-93.33",
+          "5TN/22.50-155.17"
+        ],
+        "bowl": [
+          "A0G.30.12.0.0",
+          "B2I.20.24.0.0",
+          "7BY.25.12.0.0",
+          "C9A.26.18.0.2",
+          "FR1.40.24.0.1",
+          "5OG.7.18.0.4",
+          "64A.4.1.0.0"
+        ],
+        "extras": "0.1.4.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "28F": "Arun Kumar",
+          "2WK": "Vishnu Vinod",
+          "5OG": "Pulkit Narang",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "62O": "Sijomon Joseph",
+          "64A": "Mohit Ahlawat",
+          "72": "Sanju Samson",
+          "7BY": "Poonam Subhash Poonia",
+          "7XL": "Abdul Basith",
+          "A0G": "Gaurav Sharma",
+          "AB": "Sachin Baby",
+          "ACU": "Akhil Scaria",
+          "B2I": "Mohit Rathee",
+          "BXP": "Kuwar Pathak",
+          "C9A": "Vishal Gaur",
+          "CSP": "Vinod Kumar",
+          "FR1": "Amit Shukla"
+        },
+        "partnerships": []
+      },
       "runs": 153,
       "team": "Kerala",
       "wickets": 7

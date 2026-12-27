@@ -6,12 +6,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G25.59.56.5.2/-",
+          "24B.3.7.0.0.16.7.2.5RX.63G/-/",
+          "5RM.8.10.1.0.35.26.1.63G/29.60-129.82/",
+          "24I.14.15.0.0.69.66.2.BQW.DZ/25.20-103.07/",
+          "5RB.35.24.2.2.109.121.2.5RX.5RL/41.73-113.90/",
+          "C4.22.8.3.1/12.83-126.23",
+          "5QT/13.42-74.88",
+          "61Y/9.20-121.05",
+          "5VZ/2.33-77.78",
+          "FFU/-",
+          "5RH/9.00-112.50"
+        ],
+        "bowl": [
+          "5RX.20.18.0.2",
+          "A0E.18.18.0.0",
+          "BQW.24.18.0.1",
+          "5RW.28.18.0.0",
+          "63G.26.18.0.1",
+          "5RL.26.24.0.0",
+          "5RU.5.6.0.0"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "5QT": "Hokaito Zhimomi",
+          "5RB": "Chetan Bist",
+          "5RH": "Chopise Hopongkyu",
+          "5RL": "Satyajeet Bachhav",
+          "5RM": "Joshua Ozukum",
+          "5RU": "Azim Kazi",
+          "5RW": "Divyang Hinganekar",
+          "5RX": "Mukesh Choudhary",
+          "5VZ": "Khrievitso Kense",
+          "61Y": "Hem Chetri",
+          "63G": "Prashant Solanki",
+          "A0E": "Ramakrishna Ghosh",
+          "BQW": "Arshin Kulkarni",
+          "C4": "Jagadeesha Suchith",
+          "DZ": "Rahul Tripathi",
+          "FFU": "Dip Jugan Borah",
+          "G25": "Shamphri Terang"
+        },
+        "partnerships": []
+      },
       "runs": 150,
       "team": "Nagaland",
       "wickets": 4
     },
     {
       "balls": 91,
+      "card": {
+        "bat": [
+          "BQW.62.39.8.2.84.139.12/31.15-162.66/",
+          "DZ.5.6.1.0.8.7.2.5RH.5VZ/29.58-157.56/",
+          "2WJ.73.42.10.2/55.19-146.92",
+          "BUG.4.2.1.0.86.143.2.FFU.C4/32.33-204.21/",
+          "A0E.0.1.0.0.87.143.2.FFU.5RB/15.38-125.51/",
+          "5RW.1.1.0.0/31.00-135.57",
+          "5RU/25.35-112.29",
+          "BV/44.10-163.94",
+          "5RL/9.20-126.03",
+          "5RX/21.00-136.96",
+          "63G/9.50-105.56"
+        ],
+        "bowl": [
+          "FFU.24.18.0.2",
+          "5RH.20.13.0.1",
+          "C4.33.18.0.0",
+          "5VZ.29.18.0.0",
+          "5RM.15.12.0.0",
+          "24I.9.6.0.0",
+          "61Y.20.6.0.0"
+        ],
+        "extras": "1.0.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24I": "Rongsen Jonathan",
+          "2WJ": "Ankit Bawne",
+          "5RB": "Chetan Bist",
+          "5RH": "Chopise Hopongkyu",
+          "5RL": "Satyajeet Bachhav",
+          "5RM": "Joshua Ozukum",
+          "5RU": "Azim Kazi",
+          "5RW": "Divyang Hinganekar",
+          "5RX": "Mukesh Choudhary",
+          "5VZ": "Khrievitso Kense",
+          "61Y": "Hem Chetri",
+          "63G": "Prashant Solanki",
+          "A0E": "Ramakrishna Ghosh",
+          "BQW": "Arshin Kulkarni",
+          "BUG": "Dhanraj Shinde",
+          "BV": "Nikhil Naik",
+          "C4": "Jagadeesha Suchith",
+          "DZ": "Rahul Tripathi",
+          "FFU": "Dip Jugan Borah"
+        },
+        "partnerships": []
+      },
       "runs": 151,
       "team": "Maharashtra",
       "wickets": 4

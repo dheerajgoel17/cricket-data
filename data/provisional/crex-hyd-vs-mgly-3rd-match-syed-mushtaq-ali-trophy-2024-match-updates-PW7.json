@@ -6,12 +6,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "E0.55.23.4.0.59.123.2.7EN.BZQ/31.78-127.13/",
+          "5N9.0.3.0.0.5.1.2.5TS.9ZZ/43.00-147.94/",
+          "15Q.151.67.14.10.120.248.2.5TT.BZQ/46.95-137.18/",
+          "5JK.30.23.2.1.107.207.2.5TT.FOU/28.13-124.31/",
+          "5JU.7.4.0.0/25.80-140.22",
+          "5KA/1.00-21.05",
+          "5K0/8.73-100.77",
+          "5KE/16.30-135.83",
+          "AX/11.15-116.93",
+          "CTB/-",
+          "FGX/-"
+        ],
+        "bowl": [
+          "5TS.32.24.1.1",
+          "5TT.56.24.0.2",
+          "5VG.30.12.0.0",
+          "7E4.45.18.0.0",
+          "BZQ.23.12.0.0",
+          "7EN.35.18.0.1",
+          "9ZZ.26.12.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "5": "Murali Vijay",
+          "5JK": "Rahul Buddhi",
+          "5JU": "Mickil Jaiswal",
+          "5K0": "Ravi Teja",
+          "5KA": "Prateek Reddy",
+          "5KE": "Tanay Thyagarajan",
+          "5N9": "Gahlaut Rahul Singh",
+          "5TS": "Akash Kumar Choudhary",
+          "5TT": "Dippu Sangma",
+          "5VG": "Anish Charak",
+          "7E4": "Ram Gurung",
+          "7EN": "Heman Phukan",
+          "9ZZ": "Swarajeet Das",
+          "AX": "Duplicate Chama Milind",
+          "BZQ": "Jaskirat Singh",
+          "CTB": "Aniketh Reddy",
+          "E0": "Tanmay Agarwal",
+          "FGX": "Saranu Nishanth",
+          "FOU": "Arpit Bhatewara"
+        },
+        "partnerships": []
+      },
       "runs": 248,
       "team": "Hyderabad",
       "wickets": 4
     },
     {
       "balls": 91,
+      "card": {
+        "bat": [
+          "9ZZ.6.8.1.0.14.15.2.5K0.5N9/11.83-100.00/",
+          "FOU.27.23.4.0.61.52.1.5KE/-/",
+          "BZQ.16.17.3.0.41.43.2.FGX.5KA/5.00-50.00/",
+          "5TW.0.3.0.0.46.44.8.CTB.5KA/17.50-99.29/",
+          "5VG.0.3.0.0.52.49.2.5KE.E0/12.90-89.58/",
+          "FFJ.2.5.0.0.58.52.2.CTB.5K0/-/",
+          "5TU.0.2.0.0.60.44.2.CTB.5K0/-/",
+          "5TS.2.4.0.0.70.60.2.CTB.AX/16.00-64.86/",
+          "5TT.5.8.1.0.76.62.2.5KE.5N9/6.20-57.41/",
+          "7E4.6.7.0.0/5.33-66.67",
+          "7EN.3.11.0.0.91.69.5.5JU/0.00-0.00/"
+        ],
+        "bowl": [
+          "5K0.12.12.0.1",
+          "AX.20.18.0.0",
+          "FGX.10.12.0.1",
+          "CTB.11.24.0.4",
+          "5KE.15.24.0.3",
+          "5JU.0.1.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "5JU": "Mickil Jaiswal",
+          "5K0": "Ravi Teja",
+          "5KA": "Prateek Reddy",
+          "5KE": "Tanay Thyagarajan",
+          "5N9": "Gahlaut Rahul Singh",
+          "5TS": "Akash Kumar Choudhary",
+          "5TT": "Dippu Sangma",
+          "5TU": "Wanlambok Nongkhlaw",
+          "5TW": "Larry Sangma",
+          "5VG": "Anish Charak",
+          "7E4": "Ram Gurung",
+          "7EN": "Heman Phukan",
+          "9ZZ": "Swarajeet Das",
+          "AX": "Duplicate Chama Milind",
+          "BZQ": "Jaskirat Singh",
+          "CTB": "Aniketh Reddy",
+          "E0": "Tanmay Agarwal",
+          "FFJ": "Roshan Warbah",
+          "FGX": "Saranu Nishanth",
+          "FOU": "Arpit Bhatewara"
+        },
+        "partnerships": []
+      },
       "runs": 69,
       "team": "Meghalaya",
       "wickets": 10

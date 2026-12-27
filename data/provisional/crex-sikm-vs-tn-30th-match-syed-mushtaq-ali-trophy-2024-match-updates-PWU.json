@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5I7.33.18.2.2.42.78.1.CXG/78.00-200.00/",
+          "E6.88.49.6.5.95.174.1.G24/33.06-122.31/",
+          "BGN.36.22.3.2.83.153.2.G24.ERI/-/",
+          "8WQ.33.19.1.3.120.218.2.G24.ERI/17.00-283.33/",
+          "5IO.1.3.0.0.100.177.2.5T3.656/14.67-169.23/",
+          "EK.12.6.1.1.108.194.2.G24.5SK/3.00-33.33/",
+          "284.7.3.0.1/6.67-111.11",
+          "3VF/23.43-153.27",
+          "9Q/26.97-128.00",
+          "4PA/0.00-0.00",
+          "9Z/0.00-0.00"
+        ],
+        "bowl": [
+          "5T3.32.24.0.1",
+          "5W5.30.12.0.0",
+          "CXG.43.18.0.1",
+          "ERI.35.18.0.0",
+          "8D2.43.24.0.0",
+          "G24.34.24.0.4"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "4PA": "Manimaran Siddharth",
+          "5": "Murali Vijay",
+          "5I7": "Baba Indrajith",
+          "5IO": "Mohammed Mohammed",
+          "5SK": "Ashish Thapa",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "656": "Anwesh Sharma",
+          "8D2": "Ankur Malik",
+          "8WQ": "Rithik Easwaran",
+          "9Q": "Vijay Shankar",
+          "9Z": "Sandeep Warrier",
+          "BGN": "Boopathi Kumar",
+          "CXG": "Bhim Luitel",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy",
+          "ERI": "Parth Palawat",
+          "G24": "Roshan Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 218,
       "team": "Tamil Nadu",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5SY.0.1.0.0.1.1.2.9Z.E6/13.77-76.82/",
+          "ERI.2.9.0.0.22.11.5.4PA/16.80-102.44/",
+          "5SK.20.33.1.0.76.48.2.5IO.9Q/14.95-90.75/",
+          "656.10.19.1.0.48.28.2.284.EK/6.33-62.30/",
+          "5T3.5.6.1.0.58.36.1.284/7.71-72.97/",
+          "8D2.28.32.3.0/16.96-107.04",
+          "G24.1.2.0.0.81.51.2.3VF.BGN/16.00-114.29/",
+          "8I3.2.4.0.0.86.54.5.9Q/-/",
+          "G23.9.14.1.0/1.00-10.00",
+          "5W5/3.33-62.50",
+          "CXG/0.00-0.00"
+        ],
+        "bowl": [
+          "9Z.7.12.0.1",
+          "4PA.13.24.0.1",
+          "9Q.14.24.1.1",
+          "5IO.26.24.0.1",
+          "284.2.12.0.2",
+          "3VF.16.18.0.1",
+          "EK.3.6.0.0"
+        ],
+        "extras": "1.2.4.0.0",
+        "names": {
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "4PA": "Manimaran Siddharth",
+          "5": "Murali Vijay",
+          "5IO": "Mohammed Mohammed",
+          "5SK": "Ashish Thapa",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "656": "Anwesh Sharma",
+          "8D2": "Ankur Malik",
+          "8I3": "Tarun Sharma",
+          "9Q": "Vijay Shankar",
+          "9Z": "Sandeep Warrier",
+          "BGN": "Boopathi Kumar",
+          "CXG": "Bhim Luitel",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy",
+          "ERI": "Parth Palawat",
+          "G23": "Robin Limboo",
+          "G24": "Roshan Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 84,
       "team": "Sikkim",
       "wickets": 7

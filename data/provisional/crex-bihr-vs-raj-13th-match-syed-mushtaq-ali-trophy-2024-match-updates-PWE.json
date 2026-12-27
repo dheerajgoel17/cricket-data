@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7OW.64.33.5.5.67.119.4.ARM/49.15-148.95/",
+          "C8A.27.10.3.2.23.56.2.A44.FGJ/44.00-133.33/",
+          "AV.1.3.0.0.31.74.2.G2N.A44/53.92-157.04/",
+          "FSM.23.18.0.2.60.113.4.5RZ/-/",
+          "CK.51.32.2.4/39.43-139.75",
+          "CB8.49.26.5.3/9.50-122.58",
+          "7OY/11.67-134.62",
+          "3U/13.60-129.94",
+          "DE/12.06-125.32",
+          "1DO/11.75-81.03",
+          "A7/10.00-117.65"
+        ],
+        "bowl": [
+          "A44.41.18.0.1",
+          "5RZ.55.18.0.0",
+          "CSD.32.12.0.0",
+          "G2N.36.24.0.1",
+          "5S1.32.24.0.0",
+          "ARM.27.24.0.0"
+        ],
+        "extras": "0.1.6.2.0",
+        "names": {
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "3U": "Deepak Chahar",
+          "5RZ": "Amod Yadav",
+          "5S1": "Sakibul Gani",
+          "7OW": "Abhijeet Tomar",
+          "7OY": "Manav Suthar",
+          "A44": "Sakib Hussain",
+          "A7": "Aniket Choudhary",
+          "ARM": "Himanshu Singh",
+          "AV": "Deepak Hooda",
+          "C8A": "Bharat Sharma",
+          "CB8": "Zubair Ali",
+          "CK": "Mahipal Lomror",
+          "CSD": "Paramjeet Singh",
+          "DE": "Rahul Chahar",
+          "FGJ": "Ayush Loharuka",
+          "FSM": "Kartik Sharma",
+          "G2N": "Mrityunjay Kumar Singh"
+        },
+        "partnerships": []
+      },
       "runs": 224,
       "team": "Rajasthan",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7E3.0.2.0.0.2.0.2.3U.7OY/40.35-136.93/",
+          "DBT.13.6.0.2.14.16.2.3U.7OW/-/",
+          "5S1.20.23.1.0.71.84.2.7OY.AV/26.26-119.09/",
+          "FGJ.19.7.3.1.22.35.2.1DO.CK/-/",
+          "A18.21.18.2.1.50.70.2.DE.CK/23.75-126.67/",
+          "7CD.0.3.0.0.53.70.1.DE/3.50-41.18/",
+          "CSD.5.10.0.0.68.83.5.7OY/3.67-68.75/",
+          "ARM.11.31.1.0/-",
+          "5RZ.8.15.0.1.109.103.2.CK.3U/9.50-126.67/",
+          "A44.12.5.0.2/0.00-0.00",
+          "G2N/-"
+        ],
+        "bowl": [
+          "3U.19.24.0.2",
+          "A7.22.12.0.0",
+          "1DO.22.24.1.1",
+          "DE.14.24.0.2",
+          "7OY.12.24.1.2",
+          "CK.21.12.0.1"
+        ],
+        "extras": "4.2.1.0.0",
+        "names": {
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "3U": "Deepak Chahar",
+          "5RZ": "Amod Yadav",
+          "5S1": "Sakibul Gani",
+          "7CD": "Kumar Rajnish",
+          "7E3": "Bipin Saurabh",
+          "7OW": "Abhijeet Tomar",
+          "7OY": "Manav Suthar",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "A7": "Aniket Choudhary",
+          "ARM": "Himanshu Singh",
+          "AV": "Deepak Hooda",
+          "CK": "Mahipal Lomror",
+          "CSD": "Paramjeet Singh",
+          "DBT": "Vaibhav Sooryavanshi",
+          "DE": "Rahul Chahar",
+          "FGJ": "Ayush Loharuka",
+          "G2N": "Mrityunjay Kumar Singh"
+        },
+        "partnerships": []
+      },
       "runs": 116,
       "team": "Bihar",
       "wickets": 8

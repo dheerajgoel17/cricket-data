@@ -6,12 +6,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G1K.2.5.0.0.19.16.5.8EX/55.00-152.78/",
+          "A13.57.49.4.4.95.113.2.5NZ.7OL/14.83-145.90/",
+          "1Y.7.7.1.0.31.32.2.5NS.5NI/30.34-132.46/",
+          "G4I.16.14.1.1.57.63.2.A9.7BK/-/",
+          "5I8.9.9.0.1.69.73.2.5NZ.5NS/22.82-143.70/",
+          "24C.29.23.2.1.116.146.1.5NZ/35.00-100.00/",
+          "5IU.6.5.1.0.109.128.2.5NS.7OL/27.94-143.07/",
+          "5IE.15.7.0.2/12.00-109.09",
+          "5V3.1.1.0.0.120.155.4.5NI/15.00-101.94/",
+          "5W9/4.50-100.00",
+          "5IQ/17.00-212.50"
+        ],
+        "bowl": [
+          "5NS.18.18.0.2",
+          "A9.24.24.0.1",
+          "5NZ.35.24.0.3",
+          "8EX.32.24.0.1",
+          "16E.38.24.0.0",
+          "B6V.2.6.0.0"
+        ],
+        "extras": "4.2.7.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5NI": "Urvil Patel",
+          "5NS": "Chintan Gaja",
+          "5NZ": "Arzan Nagwaswalla",
+          "5V3": "Sankar Paul",
+          "5W9": "Parvez Sultan",
+          "7BK": "Hemang Patel",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "A13": "Sridam Paul",
+          "A9": "Axar Patel",
+          "B6V": "Aarya Desai",
+          "G1K": "Samrat Sutradhar",
+          "G4I": "Riaz Uddain"
+        },
+        "partnerships": []
+      },
       "runs": 155,
       "team": "Tripura",
       "wickets": 8
     },
     {
       "balls": 62,
+      "card": {
+        "bat": [
+          "B6V.38.24.4.2.53.150.2.5I8.A13/30.44-137.69/",
+          "5NI.113.35.7.12/21.83-161.23",
+          "8EX.0.2.0.0.56.151.2.5W9.5IU/6.00-109.09/",
+          "7BB.1.3.0.0/29.83-159.82",
+          "A9/21.80-130.22",
+          "7OL/32.46-170.16",
+          "5OE/25.41-152.11",
+          "7BK/52.50-152.17",
+          "5NS/9.14-90.14",
+          "16E/5.33-103.23",
+          "5NZ/4.50-52.94"
+        ],
+        "bowl": [
+          "5I8.41.20.0.1",
+          "5IE.29.12.0.0",
+          "5W9.26.12.0.1",
+          "5IQ.13.6.0.0",
+          "5V3.22.6.0.0",
+          "1Y.25.6.0.0"
+        ],
+        "extras": "0.0.2.2.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5NI": "Urvil Patel",
+          "5NS": "Chintan Gaja",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "5V3": "Sankar Paul",
+          "5W9": "Parvez Sultan",
+          "7BB": "Umang Kumar",
+          "7BK": "Hemang Patel",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "A13": "Sridam Paul",
+          "A9": "Axar Patel",
+          "B6V": "Aarya Desai"
+        },
+        "partnerships": []
+      },
       "runs": 156,
       "team": "Gujarat",
       "wickets": 2
