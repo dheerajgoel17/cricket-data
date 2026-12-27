@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "JR.4.5.1.0.5.4.2.NG.1FV/-/",
+          "6R6.17.18.2.0.40.42.1.3HU/-/",
+          "9M8.15.12.1.1.24.27.2.MO.84P/-/",
+          "20N.12.11.0.0.54.53.2.3HU.IJD/-/",
+          "MA4.1.4.0.0.46.45.2.QLE.HSH/-/",
+          "7YQ.30.18.0.3.79.88.2.BXF.1CT/-/",
+          "AMK.19.24.0.1/-",
+          "9V.2.12.0.0.95.92.2.BXF.18F/-/",
+          "2XE.11.8.0.1.106.110.2.BXF.HSH/-/",
+          "84K.5.6.0.0.115.118.2.BXF.HSH/-/",
+          "IJE.2.3.0.0/-",
+          "21W/-"
+        ],
+        "bowl": [
+          "NG.10.12.0.1",
+          "1FV.11.12.0.0",
+          "MO.25.24.0.1",
+          "18F.7.6.0.0",
+          "QLE.38.24.0.1",
+          "3HU.14.18.1.2",
+          "BXF.15.24.1.4"
+        ],
+        "extras": "0.1.1.1.0",
+        "names": {
+          "18F": "Akhil Kumar",
+          "1CT": "Saif Badar",
+          "1FV": "Obus Pienaar",
+          "2": "Ganapathi Vignesh",
+          "20N": "William Bosisto",
+          "21W": "Kristopher Ramsaran",
+          "2XE": "Dominic Drakes",
+          "3HU": "Saad Bin Zafar",
+          "6R6": "Kadeem Alleyne",
+          "7YQ": "Ali Sheikh",
+          "84K": "Sheel Patel",
+          "84P": "Gurnek Johal Singh",
+          "9M8": "Matthew Tromp",
+          "9V": "Rishi Dhawan",
+          "AMK": "Harsh Thaker",
+          "BXF": "Zia Shahzad",
+          "HSH": "Dejourn Charles",
+          "IJD": "Ali Nadeem Abbasi",
+          "IJE": "Sukhjinder Singh",
+          "JR": "Andre Fletcher",
+          "MA4": "Shamar Apple",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius",
+          "QLE": "Anubhav Jawla"
+        },
+        "partnerships": [
+          "JR.4.5.6R6.0.0.4.5",
+          "6R6.8.7.9M8.15.12.23.19",
+          "6R6.9.11.20N.5.5.15.16",
+          "20N.2.2.MA4.1.4.3.6",
+          "20N.5.4.7YQ.3.4.8.8",
+          "7YQ.27.14.AMK.7.12.35.26",
+          "AMK.1.4.9V.2.12.4.16",
+          "AMK.7.3.2XE.11.8.18.11",
+          "AMK.3.3.84K.5.6.8.9",
+          "AMK.1.2.IJE.2.3.3.5"
+        ]
+      },
       "runs": 121,
       "team": "Montreal Warriors",
       "wickets": 9
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "AMG.5.5.1.0.8.10.2.IJE.9M8/-/",
+          "MO.25.26.4.0.58.62.5.21W/-/",
+          "84P.2.7.0.0.20.15.2.IJE.84K/-/",
+          "1CT.44.38.2.3.97.101.1.7YQ/-/",
+          "IJD.33.28.0.3/-",
+          "1FV.1.2.0.0.101.103.2.7YQ.20N/-/",
+          "HSH.5.7.0.0/-",
+          "3HU/-",
+          "NG/-",
+          "BXF/-",
+          "18F/-"
+        ],
+        "bowl": [
+          "2XE.25.23.0.0",
+          "IJE.20.24.0.2",
+          "9V.14.12.0.0",
+          "21W.26.24.0.1",
+          "84K.20.12.0.0",
+          "7YQ.16.18.0.2"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "18F": "Akhil Kumar",
+          "1CT": "Saif Badar",
+          "1FV": "Obus Pienaar",
+          "2": "Ganapathi Vignesh",
+          "20N": "William Bosisto",
+          "21W": "Kristopher Ramsaran",
+          "2XE": "Dominic Drakes",
+          "3HU": "Saad Bin Zafar",
+          "7YQ": "Ali Sheikh",
+          "84K": "Sheel Patel",
+          "84P": "Gurnek Johal Singh",
+          "9M8": "Matthew Tromp",
+          "9V": "Rishi Dhawan",
+          "AMG": "Aaron Johnson",
+          "BXF": "Zia Shahzad",
+          "HSH": "Dejourn Charles",
+          "IJD": "Ali Nadeem Abbasi",
+          "IJE": "Sukhjinder Singh",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "AMG.5.5.MO.4.3.10.8",
+          "MO.2.5.84P.2.7.5.12",
+          "MO.19.18.1CT.24.20.47.38",
+          "1CT.20.18.IJD.18.21.39.39",
+          "IJD.1.2.1FV.1.2.2.4",
+          "IJD.14.5.HSH.5.7.21.12"
+        ]
+      },
       "runs": 124,
       "team": "Toronto Kings",
       "wickets": 5

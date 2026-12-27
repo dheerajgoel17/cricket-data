@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PK.70.50.9.0.103.136.2.R2.145/26.11-111.18/",
+          "6F8.30.21.5.0.41.54.3.145/18.84-110.30/",
+          "36M.43.36.6.0/21.65-106.72",
+          "3LB.36.13.4.3/29.13-114.63",
+          "32L/20.50-106.31",
+          "789/13.94-132.74",
+          "B3T/3.00-75.00",
+          "SM/13.02-132.22",
+          "SH/16.00-136.17",
+          "788/-",
+          "W8/18.00-163.64"
+        ],
+        "bowl": [
+          "R2.27.24.0.1",
+          "7YV.25.24.0.0",
+          "145.40.24.0.1",
+          "4WL.33.18.0.0",
+          "36P.11.6.0.0",
+          "6EH.47.24.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "145": "Annabel Sutherland",
+          "2": "Ganapathi Vignesh",
+          "32L": "Bridget Patterson",
+          "36M": "Tahlia McGrath",
+          "36P": "Maisy Gibson",
+          "3LB": "Madeline Penna",
+          "4WL": "Sophie Day",
+          "6EH": "Danielle Gibson",
+          "6F8": "Maia Bouchier",
+          "788": "Ella Wilson",
+          "789": "Ellie Johnston",
+          "7YV": "Charlie Dean",
+          "B3T": "Eleanor Larosa",
+          "PK": "Laura Wolvaardt",
+          "R2": "Kim Garth",
+          "SH": "Sophie Ecclestone",
+          "SM": "Amanda-Jade Wellington",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "PK.21.20.6F8.30.21.54.41",
+          "PK.49.30.36M.33.32.82.62",
+          "36M.10.4.3LB.36.13.49.17"
+        ]
+      },
       "runs": 185,
       "team": "Adelaide Strikers Women",
       "wickets": 2
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "77Z.44.31.8.0.65.92.1.SH/12.38-127.30/",
+          "P7.32.24.6.0.51.77.5.SM/40.40-122.31/",
+          "1GF.2.3.0.0.54.79.2.SM.SH/22.47-116.82/",
+          "145.29.19.3.1.88.124.2.SM.6F8/19.78-107.79/",
+          "36D.32.25.4.0.112.151.2.SH.B3T/16.39-105.66/",
+          "6EH.1.2.0.0.93.127.2.B3T.3LB/23.62-145.50/",
+          "7YV.0.2.0.0.95.127.1.B3T/0.00-0.00/",
+          "R2.13.9.2.0/15.62-100.76",
+          "384.4.5.0.0/12.12-107.12",
+          "36P/9.33-81.39",
+          "4WL/9.00-67.16"
+        ],
+        "bowl": [
+          "B3T.27.24.0.2",
+          "W8.34.18.0.0",
+          "SH.25.24.0.2",
+          "3LB.20.12.0.0",
+          "36M.19.12.0.0",
+          "SM.28.24.0.3",
+          "788.9.6.0.0"
+        ],
+        "extras": "1.1.5.0.0",
+        "names": {
+          "145": "Annabel Sutherland",
+          "1GF": "Amy Jones",
+          "2": "Ganapathi Vignesh",
+          "36D": "Naomi Stalenberg",
+          "36M": "Tahlia McGrath",
+          "36P": "Maisy Gibson",
+          "384": "Carly Leeson",
+          "3LB": "Madeline Penna",
+          "4WL": "Sophie Day",
+          "6EH": "Danielle Gibson",
+          "6F8": "Maia Bouchier",
+          "77Z": "Rhys McKenna",
+          "788": "Ella Wilson",
+          "7YV": "Charlie Dean",
+          "B3T": "Eleanor Larosa",
+          "P7": "Meg Lanning",
+          "R2": "Kim Garth",
+          "SH": "Sophie Ecclestone",
+          "SM": "Amanda-Jade Wellington",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "77Z.42.27.P7.32.24.77.51",
+          "77Z.0.0.1GF.2.3.2.3",
+          "77Z.2.4.145.9.7.13.11",
+          "145.20.12.36D.11.11.32.23",
+          "36D.2.3.6EH.1.2.3.5",
+          "36D.0.0.7YV.0.2.0.2",
+          "36D.19.11.R2.4.6.24.17",
+          "R2.9.3.384.4.5.13.8"
+        ]
+      },
       "runs": 164,
       "team": "Melbourne Stars Women",
       "wickets": 7

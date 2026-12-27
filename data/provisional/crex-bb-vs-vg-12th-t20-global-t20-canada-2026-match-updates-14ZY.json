@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "21L.0.1.0.0.1.0.1.EG/-/",
+          "JE.83.54.6.6/-",
+          "EOI.52.25.8.2.44.67.2.84F.E5G/-/",
+          "1KL.12.10.0.1.68.119.2.E5G.EBI/-/",
+          "1J5.20.16.2.0.97.163.2.E5G.84F/-/",
+          "4M.8.6.1.0.106.176.2.BU6.84F/-/",
+          "1JS.12.9.0.1.119.199.2.6HC.BU6/-/",
+          "FDI.0.1.0.0/-",
+          "I3/-",
+          "C0U/-",
+          "QKB/-",
+          "QKA/-"
+        ],
+        "bowl": [
+          "EG.49.24.0.1",
+          "E5G.37.24.0.2",
+          "BU6.26.24.0.1",
+          "5ZX.28.18.0.0",
+          "84F.28.12.0.1",
+          "6HC.30.18.0.1"
+        ],
+        "extras": "0.1.9.2.0",
+        "names": {
+          "1J5": "Tom Abell",
+          "1JS": "Nasir Hossain",
+          "1KL": "Rony Talukdar",
+          "2": "Ganapathi Vignesh",
+          "21L": "Kennar Lewis",
+          "4M": "Colin Ingram",
+          "5ZX": "Kofi James",
+          "6HC": "Darron Nedd",
+          "84F": "Ethan Gibson",
+          "BU6": "Farhan Malik",
+          "C0U": "Uday Bhagwan",
+          "E5G": "Thomas Draca",
+          "EBI": "Yuvraj Samra",
+          "EG": "Oshane Thomas",
+          "EOI": "Zen Malik",
+          "FDI": "Shivam Sharma",
+          "I3": "Malinda Pushpakumara",
+          "JE": "Hazratullah Zazai",
+          "QKA": "Arun Nag Sai",
+          "QKB": "Rana Salman"
+        },
+        "partnerships": [
+          "21L.0.1.JE.0.0.0.1",
+          "JE.12.18.EOI.52.25.67.43",
+          "JE.40.14.1KL.12.10.52.24",
+          "JE.19.14.1J5.20.16.44.30",
+          "JE.2.3.4M.8.6.13.9",
+          "JE.10.5.1JS.12.9.23.14",
+          "JE.0.0.FDI.0.1.0.1"
+        ]
+      },
       "runs": 199,
       "team": "Vancouver Guardians",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EBI.14.9.1.1.21.24.1.FDI/-/",
+          "6JX.1.4.0.0.7.10.2.FDI.1JS/-/",
+          "5ZX.48.36.4.2.71.108.2.1JS.1KL/-/",
+          "6WQ.81.46.4.6.118.184.2.1JS.1J5/-/",
+          "20U.3.9.0.0.94.124.2.FDI.QKB/-/",
+          "2HU.0.1.0.0.95.124.2.FDI.21L/-/",
+          "6HC.0.1.0.0.96.124.8.FDI.21L/-/",
+          "84F.13.5.0.2.103.141.2.FDI.4M/-/",
+          "AMP.15.7.3.0/-",
+          "BU6.2.2.0.0.120.186.8.1JS.21L/-/",
+          "EG/-",
+          "E5G/-"
+        ],
+        "bowl": [
+          "QKB.51.24.0.0",
+          "FDI.28.24.0.6",
+          "I3.28.24.0.0",
+          "QKA.30.24.0.0",
+          "C0U.24.6.0.0",
+          "1JS.22.18.0.3"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "1J5": "Tom Abell",
+          "1JS": "Nasir Hossain",
+          "1KL": "Rony Talukdar",
+          "2": "Ganapathi Vignesh",
+          "20U": "Hamza Tariq",
+          "21L": "Kennar Lewis",
+          "2HU": "Dillon Douglas",
+          "4M": "Colin Ingram",
+          "5ZX": "Kofi James",
+          "6HC": "Darron Nedd",
+          "6JX": "Toby Albert",
+          "6WQ": "Monank Patel",
+          "84F": "Ethan Gibson",
+          "AMP": "Shreyas Movva",
+          "BU6": "Farhan Malik",
+          "C0U": "Uday Bhagwan",
+          "E5G": "Thomas Draca",
+          "EBI": "Yuvraj Samra",
+          "EG": "Oshane Thomas",
+          "FDI": "Shivam Sharma",
+          "I3": "Malinda Pushpakumara",
+          "QKA": "Arun Nag Sai",
+          "QKB": "Rana Salman"
+        },
+        "partnerships": [
+          "EBI.9.3.6JX.1.4.10.7",
+          "EBI.5.6.5ZX.8.8.14.14",
+          "5ZX.40.28.6WQ.42.22.84.50",
+          "6WQ.10.14.20U.3.9.16.23",
+          "6WQ.0.0.2HU.0.1.0.1",
+          "6WQ.0.0.6HC.0.1.0.1",
+          "6WQ.2.2.84F.13.5.17.7",
+          "6WQ.27.8.AMP.15.7.43.15",
+          "AMP.0.0.BU6.2.2.2.2"
+        ]
+      },
       "runs": 186,
       "team": "Brampton Blazers",
       "wickets": 9

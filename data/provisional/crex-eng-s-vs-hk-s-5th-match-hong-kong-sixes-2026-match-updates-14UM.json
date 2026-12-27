@@ -5,12 +5,88 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "O2.53.15.1.8.30.128.2.3JJ.46J/-/",
+          "OS.62.13.2.9.29.128.2.3JJ.1BG/-/",
+          "OX.30.8.4.2/-",
+          "90G.0.1.0.0.26.116.2.3JJ.46J/-/",
+          "NK.0.0.0.0.26.116.12/-/",
+          "11J.0.0.0.0.26.116.12/-/"
+        ],
+        "bowl": [
+          "6AL.44.12.0.0",
+          "46J.25.6.0.0",
+          "1BG.29.6.0.0",
+          "46H.32.6.0.0",
+          "3JJ.18.6.0.3"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "11J": "Nasrulla Rana",
+          "1BG": "Ed Barnard",
+          "3": "Joginder Sharma",
+          "3JJ": "Fynn Hudson-Prentice",
+          "46H": "Luke Hollman",
+          "46J": "Martin Andersson",
+          "6AL": "Nathan Gilchrist",
+          "90G": "Yasim Murtaza",
+          "NK": "Ehsan Khan",
+          "O2": "Babar Hayat",
+          "OS": "Anshuman Rath",
+          "OX": "Nizakat Khan"
+        },
+        "partnerships": [
+          "OX.10.2.90G.0.1.116.3",
+          "OS.62.13.OX.0.0.12.13",
+          "OX.0.0.O2.53.15.0.15"
+        ]
+      },
       "runs": 149,
       "team": "Hong Kong Sixes",
       "wickets": 5
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "1BC.0.1.0.0.1.0.2.11J.OS/-/",
+          "46J.22.11.3.1/-",
+          "1BG.18.7.0.3.10.23.5.NK/-/",
+          "46H.22.8.2.2.23.57.3.OX/-/",
+          "3JJ.26.9.1.3/-",
+          "6AL/-"
+        ],
+        "bowl": [
+          "11J.12.6.0.1",
+          "NK.23.12.0.1",
+          "90G.18.6.0.0",
+          "OX.12.6.0.1",
+          "O2.23.6.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "11J": "Nasrulla Rana",
+          "1BC": "John Simpson",
+          "1BG": "Ed Barnard",
+          "3": "Joginder Sharma",
+          "3JJ": "Fynn Hudson-Prentice",
+          "46H": "Luke Hollman",
+          "46J": "Martin Andersson",
+          "6AL": "Nathan Gilchrist",
+          "90G": "Yasim Murtaza",
+          "NK": "Ehsan Khan",
+          "O2": "Babar Hayat",
+          "OS": "Anshuman Rath",
+          "OX": "Nizakat Khan"
+        },
+        "partnerships": [
+          "1BC.0.1.46J.0.0.0.1",
+          "46J.5.2.1BG.18.7.23.9",
+          "46J.12.5.46H.22.8.34.13",
+          "46J.5.4.3JJ.26.9.31.13"
+        ]
+      },
       "runs": 88,
       "team": "England Sixes",
       "wickets": 3

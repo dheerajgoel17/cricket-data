@@ -5,12 +5,78 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "1ZX.56.11.2.8.36.165.2.6AL.696/-/",
+          "5GH.40.11.5.3.30.139.12/-/",
+          "3M9.50.11.3.6.34.153.11/-/",
+          "1YS.6.2.0.1.32.146.1.6AL/-/",
+          "1SA.1.1.0.0/-",
+          "2US.0.0.0.0.34.153.12/-/"
+        ],
+        "bowl": [
+          "6AL.53.12.0.2",
+          "3JJ.30.6.0.0",
+          "46H.23.6.0.0",
+          "46J.30.6.0.0",
+          "696.23.6.0.0"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "11": "Kedar Devdhar",
+          "1SA": "Chris Green",
+          "1YS": "Alex Ross",
+          "1ZX": "Max Bryant",
+          "2US": "Matthew Kelly",
+          "3JJ": "Fynn Hudson-Prentice",
+          "3M9": "Nick Hobson",
+          "46H": "Luke Hollman",
+          "46J": "Martin Andersson",
+          "5GH": "Jack Wood",
+          "696": "Jack Carson",
+          "6AL": "Nathan Gilchrist"
+        },
+        "partnerships": []
+      },
       "runs": 159,
       "team": "Australia Sixes",
       "wickets": 4
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "46J.50.22.3.5/-",
+          "1BC.54.12.1.8.17.72.11/-/",
+          "3JJ.7.4.1.0/-",
+          "6AL/-",
+          "46H/-",
+          "696/-"
+        ],
+        "bowl": [
+          "2US.40.12.0.0",
+          "1SA.17.6.0.0",
+          "5GH.34.6.0.0",
+          "1ZX.15.6.0.0",
+          "1YS.14.6.0.0"
+        ],
+        "extras": "1.0.7.2.0",
+        "names": {
+          "11": "Kedar Devdhar",
+          "1BC": "John Simpson",
+          "1SA": "Chris Green",
+          "1YS": "Alex Ross",
+          "1ZX": "Max Bryant",
+          "2US": "Matthew Kelly",
+          "3JJ": "Fynn Hudson-Prentice",
+          "46H": "Luke Hollman",
+          "46J": "Martin Andersson",
+          "5GH": "Jack Wood",
+          "696": "Jack Carson",
+          "6AL": "Nathan Gilchrist"
+        },
+        "partnerships": []
+      },
       "runs": 121,
       "team": "England Sixes",
       "wickets": 0

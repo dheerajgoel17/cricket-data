@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "37H.57.47.5.3.89.117.2.QH.QD/18.45-118.68/",
+          "37F.3.5.0.0.15.20.2.Y4.6DO/24.36-130.32/",
+          "37X.58.44.8.0.107.138.2.36H.Y4/24.94-106.02/",
+          "6B2.0.3.0.0.93.119.1.FGE/15.71-123.59/",
+          "375.18.12.2.0.113.146.2.QH.FGE/10.70-142.66/",
+          "9Q4.8.5.1.0/7.25-111.54",
+          "B3U.2.4.0.0/11.00-107.32",
+          "FG9/10.00-96.77",
+          "142/5.12-107.89",
+          "FE3/0.00-0.00",
+          "K1C/-"
+        ],
+        "bowl": [
+          "Y4.31.24.0.1",
+          "FGE.40.24.0.1",
+          "QD.25.24.0.0",
+          "36H.31.24.0.1",
+          "QH.25.24.0.2"
+        ],
+        "extras": "1.1.6.0.0",
+        "names": {
+          "142": "Sarah Glenn",
+          "36H": "Sarah Coyte",
+          "375": "Annie O'Neil",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "37X": "Georgia Redmayne",
+          "4": "Kuthethur Vasudevadas",
+          "6B2": "Orla Prendergast",
+          "6DO": "Alice Capsey",
+          "9Q4": "Lucy Hamilton",
+          "B3U": "Sianna Ginger",
+          "FE3": "Lily Bassingthwaighte",
+          "FG9": "Lucinda Bourke",
+          "FGE": "Caoimhe Bray",
+          "K1C": "Ayaka Stafford",
+          "QD": "Melie Kerr",
+          "QH": "Ashleigh Gardner",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "37H.16.10.37F.3.5.20.15",
+          "37H.41.37.37X.53.37.97.74",
+          "37X.1.1.6B2.0.3.2.4",
+          "37X.4.6.375.12.8.19.14",
+          "375.6.4.9Q4.2.2.8.6",
+          "9Q4.6.3.B3U.2.4.8.7"
+        ]
+      },
       "runs": 154,
       "team": "Brisbane Heat Women",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "P6.58.38.7.1.92.118.2.37H.K1C/49.05-111.13/",
+          "UD.37.26.6.0.38.53.2.B3U.6B2/24.83-119.21/",
+          "QD.18.20.2.0.80.103.1.B3U/23.88-117.37/",
+          "QH.2.4.0.0.87.116.2.142.K1C/21.65-120.40/",
+          "6DO.21.14.3.0/19.12-118.43",
+          "FGF.4.7.0.0.103.130.2.37H.37X/-/",
+          "144.11.10.1.0.119.153.4.B3U.37X/18.87-113.94/",
+          "36H.4.1.1.0/13.62-113.30",
+          "Y4/8.73-90.57",
+          "FGE/7.50-120.00",
+          "B8B/0.00-0.00"
+        ],
+        "bowl": [
+          "9Q4.38.24.0.0",
+          "FE3.15.12.0.0",
+          "6B2.19.12.0.0",
+          "142.16.24.0.1",
+          "K1C.12.6.0.0",
+          "B3U.31.24.0.2",
+          "37H.25.18.0.2"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "142": "Sarah Glenn",
+          "144": "Erin Burns",
+          "36H": "Sarah Coyte",
+          "37H": "Charli Knott",
+          "37X": "Georgia Redmayne",
+          "4": "Kuthethur Vasudevadas",
+          "6B2": "Orla Prendergast",
+          "6DO": "Alice Capsey",
+          "9Q4": "Lucy Hamilton",
+          "B3U": "Sianna Ginger",
+          "B8B": "Frankie Nicklin",
+          "FE3": "Lily Bassingthwaighte",
+          "FGE": "Caoimhe Bray",
+          "FGF": "Eva Ragg",
+          "K1C": "Ayaka Stafford",
+          "P6": "Ellyse Perry",
+          "QD": "Melie Kerr",
+          "QH": "Ashleigh Gardner",
+          "UD": "Sophia Dunkley",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "P6.16.12.UD.37.26.53.38",
+          "P6.31.22.QD.18.20.50.42",
+          "P6.11.3.QH.2.4.13.7",
+          "P6.0.1.6DO.2.4.2.5",
+          "6DO.8.4.FGF.4.7.12.11",
+          "6DO.11.6.144.11.10.23.16",
+          "6DO.0.0.36H.4.1.4.1"
+        ]
+      },
       "runs": 157,
       "team": "Sydney Sixers Women",
       "wickets": 6

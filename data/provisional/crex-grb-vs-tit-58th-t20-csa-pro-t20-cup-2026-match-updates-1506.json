@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CFT.44.20.5.3.24.48.2.H42.15T/-/",
+          "HVQ.7.7.0.0.39.62.1.73G/-/",
+          "769.5.7.1.0.33.58.5.KWP/-/",
+          "3JG.11.14.0.0.58.80.2.H42.CJ3/-/",
+          "5H5.18.20.1.0.77.95.2.73G.KE/-/",
+          "2OT.6.8.0.0.74.94.2.73G.Q7G/-/",
+          "1EP.33.21.3.1/-",
+          "5TF.27.23.2.1/-",
+          "KU/-",
+          "5HP/-",
+          "D6/-"
+        ],
+        "bowl": [
+          "KWP.19.24.0.1",
+          "15T.10.6.0.0",
+          "76G.34.24.0.0",
+          "H42.32.18.0.2",
+          "73G.17.24.0.3",
+          "K6.44.24.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15T": "Pheko Moletsane",
+          "1EP": "Dayyaan Galiem",
+          "2OT": "Donovan Ferreira",
+          "3JG": "Leus du Plooy",
+          "5H5": "Rivaldo Moonsamy",
+          "5HP": "Tsepo Ndwandwa",
+          "5TF": "Duan Jansen",
+          "73G": "Reagon Rhode",
+          "769": "Dewald Brevis",
+          "76G": "Liam Alder",
+          "CFT": "Lhuan-dre Pretorius",
+          "CJ3": "Benjamin Hansen",
+          "D6": "Tabraiz Shamsi",
+          "H42": "Zack Momberg",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "K6": "Andile Phehlukwayo",
+          "KE": "Janneman Malan",
+          "KU": "Junior Dala",
+          "KWP": "Leo Sadler",
+          "Q7G": "Modise Maloka"
+        },
+        "partnerships": [
+          "CFT.45.20.HVQ.2.4.48.24",
+          "HVQ.5.2.769.5.7.10.9",
+          "HVQ.0.1.3JG.4.5.4.6",
+          "3JG.7.9.5H5.11.10.18.19",
+          "5H5.7.8.2OT.6.8.14.16",
+          "5H5.0.2.1EP.1.1.1.3",
+          "1EP.32.20.5TF.27.23.62.43"
+        ]
+      },
       "runs": 157,
       "team": "Titans",
       "wickets": 6
     },
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "KE.43.38.3.2.58.74.2.5HP.5TF/-/",
+          "CGC.28.24.1.2.63.76.2.D6.1EP/-/",
+          "Q7G.47.27.2.5/-",
+          "8IC.14.13.2.0.84.101.2.1EP.KU/-/",
+          "KWP.0.0.0.0.87.107.4.KU/-/",
+          "76G.8.4.0.1.92.117.2.5TF.3JG/-/",
+          "K6.1.2.0.0.96.127.5.5TF/-/",
+          "15T.0.1.0.0.105.143.1.1EP/-/",
+          "H42.5.4.1.0/-",
+          "CJ3/-",
+          "73G/-"
+        ],
+        "bowl": [
+          "2OT.34.24.0.0",
+          "5HP.25.18.0.1",
+          "5TF.41.21.0.2",
+          "1EP.16.18.0.2",
+          "D6.28.24.0.1",
+          "KU.9.6.0.0"
+        ],
+        "extras": "0.5.5.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15T": "Pheko Moletsane",
+          "1EP": "Dayyaan Galiem",
+          "2OT": "Donovan Ferreira",
+          "3JG": "Leus du Plooy",
+          "5HP": "Tsepo Ndwandwa",
+          "5TF": "Duan Jansen",
+          "73G": "Reagon Rhode",
+          "76G": "Liam Alder",
+          "8IC": "Slade van Staden",
+          "CGC": "Yaseen Valli",
+          "CJ3": "Benjamin Hansen",
+          "D6": "Tabraiz Shamsi",
+          "H42": "Zack Momberg",
+          "K6": "Andile Phehlukwayo",
+          "KE": "Janneman Malan",
+          "KU": "Junior Dala",
+          "KWP": "Leo Sadler",
+          "Q7G": "Modise Maloka"
+        },
+        "partnerships": [
+          "KE.43.38.CGC.27.22.74.60",
+          "CGC.1.2.Q7G.1.3.2.5",
+          "Q7G.11.8.8IC.14.13.25.21",
+          "Q7G.6.3.KWP.0.0.6.3",
+          "Q7G.1.1.76G.8.4.10.5",
+          "Q7G.9.2.K6.1.2.10.4",
+          "Q7G.16.8.15T.0.1.16.9",
+          "Q7G.6.1.H42.5.4.15.5"
+        ]
+      },
       "runs": 158,
       "team": "Garden Route Badgers",
       "wickets": 7

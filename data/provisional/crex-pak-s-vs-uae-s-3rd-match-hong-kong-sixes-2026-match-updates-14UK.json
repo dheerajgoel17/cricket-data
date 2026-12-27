@@ -5,12 +5,87 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "B57.3.4.0.0.8.7.2.3DK.7R8/-/",
+          "CMY.39.15.5.2/-",
+          "18X.53.13.1.8.24.72.12/-/",
+          "7MX.8.3.0.1.30.89.2.3E3.3DK/-/",
+          "9MG.1.1.0.0/-",
+          "5ZZ/-"
+        ],
+        "bowl": [
+          "7R8.23.12.0.0",
+          "3DK.20.6.0.1",
+          "D57.29.6.0.0",
+          "3E3.17.6.0.1",
+          "16L.17.6.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "12": "Manpreet Gony",
+          "16L": "Ansh Tandon",
+          "18X": "Abbas Afridi",
+          "3DK": "Muhammad Farooq",
+          "3E3": "Maroof Merchant",
+          "5ZZ": "Ahmed Daniyal",
+          "7MX": "Irfan Khan Niazi",
+          "7R8": "Zahid Ali",
+          "9MG": "Saad Masood",
+          "B57": "Khawaja Nafay",
+          "CMY": "Abdul Samad",
+          "D57": "Mohammad Zuhaib Khan"
+        },
+        "partnerships": [
+          "B57.3.4.CMY.4.4.7.8",
+          "CMY.20.6.7MX.8.3.82.9",
+          "CMY.15.5.9MG.1.1.17.6"
+        ]
+      },
       "runs": 106,
       "team": "Pakistan Sixes",
       "wickets": 3
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "3DJ.71.20.3.9.34.99.2.7MX.B57/-/",
+          "16L.0.1.0.0.4.11.1.18X/-/",
+          "D57.7.4.0.1.13.37.3.CMY/-/",
+          "3E3.2.3.0.0.29.82.12/-/",
+          "7R8.22.8.2.2/-",
+          "3DK.0.0.0.0.29.82.12/-/"
+        ],
+        "bowl": [
+          "18X.33.12.0.1",
+          "5ZZ.20.6.0.0",
+          "CMY.9.6.0.1",
+          "9MG.24.6.0.0",
+          "7MX.23.6.0.1"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "12": "Manpreet Gony",
+          "16L": "Ansh Tandon",
+          "18X": "Abbas Afridi",
+          "3DJ": "Khalid Shah",
+          "3DK": "Muhammad Farooq",
+          "3E3": "Maroof Merchant",
+          "5ZZ": "Ahmed Daniyal",
+          "7MX": "Irfan Khan Niazi",
+          "7R8": "Zahid Ali",
+          "9MG": "Saad Masood",
+          "B57": "Khawaja Nafay",
+          "CMY": "Abdul Samad",
+          "D57": "Mohammad Zuhaib Khan"
+        },
+        "partnerships": [
+          "3DJ.11.3.16L.0.1.11.4",
+          "3DJ.13.5.D57.7.4.26.9",
+          "3DJ.47.12.7R8.12.6.62.18"
+        ]
+      },
       "runs": 109,
       "team": "United Arab Emirates Sixes",
       "wickets": 5

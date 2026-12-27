@@ -5,12 +5,79 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "HV0.52.17.3.6.24.73.11/-/",
+          "DA6.26.11.1.3.28.79.2.ME.7SO/-/",
+          "9PN.11.3.1.1/-",
+          "M4P.17.5.1.2/-",
+          "752/-",
+          "1EX/-"
+        ],
+        "bowl": [
+          "N1.11.6.0.0",
+          "ME.24.12.0.1",
+          "4FO.28.6.0.0",
+          "7SO.21.6.0.0",
+          "178.22.6.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "178": "Imran Mir",
+          "1EX": "Ayabulela Gqamane",
+          "2": "Ganapathi Vignesh",
+          "4FO": "Farmanullah Safi",
+          "752": "Alindile Mhletywa",
+          "7SO": "Nangeyalia Kharote",
+          "9PN": "Abdullah Bayoumy",
+          "DA6": "Steve Stolk",
+          "HV0": "Jorich Van Schalkwyk",
+          "M4P": "Blake Simpson",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "runs": 107,
       "team": "South Africa Sixes",
       "wickets": 1
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "N1.22.10.3.1.13.30.3.752/-/",
+          "178.1.2.0.0.11.26.2.9PN.752/-/",
+          "ME.31.10.1.4.29.87.2.752.DA6/-/",
+          "4FO.38.14.1.5/-",
+          "4EU.12.3.0.2/-",
+          "7SO/-"
+        ],
+        "bowl": [
+          "1EX.8.6.0.0",
+          "9PN.21.6.0.1",
+          "752.25.12.0.2",
+          "M4P.31.6.0.0",
+          "HV0.25.6.0.0"
+        ],
+        "extras": "0.2.3.3.0",
+        "names": {
+          "178": "Imran Mir",
+          "1EX": "Ayabulela Gqamane",
+          "2": "Ganapathi Vignesh",
+          "4EU": "Sediqullah Pacha",
+          "4FO": "Farmanullah Safi",
+          "752": "Alindile Mhletywa",
+          "7SO": "Nangeyalia Kharote",
+          "9PN": "Abdullah Bayoumy",
+          "DA6": "Steve Stolk",
+          "HV0": "Jorich Van Schalkwyk",
+          "M4P": "Blake Simpson",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "runs": 112,
       "team": "Afghanistan Sixes",
       "wickets": 3

@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "91I.29.26.2.1.52.59.2.AAD.AQV/-/",
+          "QBX.7.5.1.0.10.13.2.QJB.QL3/-/",
+          "QIX.0.2.0.0.12.13.5.QJB/-/",
+          "7R2.29.35.1.1.85.100.2.AAD.3EM/-/",
+          "QCL.22.10.1.2.65.83.2.QIW.QCG/-/",
+          "QIY.13.20.0.0.109.123.2.QIW.QL3/-/",
+          "QIV.22.18.1.1/-",
+          "A63.2.3.0.0.115.128.4.QCG.AFE/-/",
+          "D9G.3.2.0.0/-",
+          "AFJ/-",
+          "A64/-"
+        ],
+        "bowl": [
+          "QIW.23.24.0.2",
+          "QJB.30.24.0.2",
+          "AAD.26.24.0.2",
+          "7R7.31.24.0.0",
+          "D7P.24.24.0.0"
+        ],
+        "extras": "0.0.6.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3EM": "Lovepreet Singh",
+          "7R2": "Faisal Altaf",
+          "7R7": "Essam Muti Ur Rab",
+          "91I": "Masood Gurbaz",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AAD": "Lahiru Sandaruwan",
+          "AFE": "Abdullah Saleem",
+          "AFJ": "Ali Iqbal",
+          "AQV": "Faisur Rahman",
+          "D7P": "Muhammed Aniq",
+          "D9G": "Ahmad Khan",
+          "QBX": "Kamran Khan",
+          "QCG": "Alam Khan Sahar",
+          "QCL": "Mohd Anas KHAN",
+          "QIV": "Hazrat Hussain",
+          "QIW": "Rahim Khan Muhammad",
+          "QIX": "Muhammad Hamdan",
+          "QIY": "Abdur Raheem",
+          "QJB": "Muhammad Rohaan",
+          "QL3": "Prithissh Kakkar"
+        },
+        "partnerships": [
+          "91I.3.5.QBX.7.5.13.10",
+          "91I.0.0.QIX.0.2.0.2",
+          "91I.26.21.7R2.16.20.46.41",
+          "7R2.2.3.QCL.22.10.24.13",
+          "7R2.11.12.QIY.6.8.17.20",
+          "QIY.7.12.QIV.16.12.23.24",
+          "QIV.3.3.A63.2.3.5.6",
+          "QIV.3.3.D9G.3.2.6.5"
+        ]
+      },
       "runs": 134,
       "team": "Sharjah",
       "wickets": 7
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "QL3.10.19.1.0.41.43.2.A63.D9G/-/",
+          "3EM.9.8.1.0.20.18.2.D9G.A63/-/",
+          "AA5.22.16.2.1.49.46.2.A63.D9G/-/",
+          "AQV.22.27.1.1.87.90.2.A64.QBX/-/",
+          "QCG.41.23.3.3.95.115.2.AFJ.7R2/-/",
+          "AAD.10.5.0.1/-",
+          "AFE.12.6.2.0/-",
+          "D7P/-",
+          "7R7/-",
+          "QJB/-",
+          "QIW/-"
+        ],
+        "bowl": [
+          "7R2.21.18.0.0",
+          "D9G.18.18.0.1",
+          "A63.18.24.0.2",
+          "QIV.27.18.0.0",
+          "AFJ.31.13.0.1",
+          "A64.20.12.0.1"
+        ],
+        "extras": "0.0.8.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3EM": "Lovepreet Singh",
+          "7R2": "Faisal Altaf",
+          "7R7": "Essam Muti Ur Rab",
+          "A63": "Abdul Malik",
+          "A64": "Hafeez Ur Rehman",
+          "AA5": "Muhammad Asif",
+          "AAD": "Lahiru Sandaruwan",
+          "AFE": "Abdullah Saleem",
+          "AFJ": "Ali Iqbal",
+          "AQV": "Faisur Rahman",
+          "D7P": "Muhammed Aniq",
+          "D9G": "Ahmad Khan",
+          "QBX": "Kamran Khan",
+          "QCG": "Alam Khan Sahar",
+          "QIV": "Hazrat Hussain",
+          "QIW": "Rahim Khan Muhammad",
+          "QJB": "Muhammad Rohaan",
+          "QL3": "Prithissh Kakkar"
+        },
+        "partnerships": [
+          "QL3.7.12.3EM.9.8.18.20",
+          "QL3.3.7.AA5.21.14.25.21",
+          "AA5.1.2.AQV.2.6.3.8",
+          "AQV.20.21.QCG.23.18.44.39",
+          "QCG.18.5.AAD.3.3.25.8",
+          "AAD.7.2.AFE.12.6.20.8"
+        ]
+      },
       "runs": 135,
       "team": "Ajman",
       "wickets": 5

@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HR.25.26.3.0.47.48.1.K6/-/",
+          "879.9.14.1.0.37.40.1.73G/-/",
+          "NAA.21.19.2.0.70.82.1.H42/-/",
+          "766.24.19.0.2.100.110.8.73G.CGC/-/",
+          "76M.22.24.2.1.104.116.2.KWP.15T/-/",
+          "9PP.18.9.2.1.119.143.2.KWP.CGC/-/",
+          "M33.1.2.0.0.107.118.1.KWP/-/",
+          "QL2.8.6.0.0/-",
+          "76F.0.1.0.0/-",
+          "QHZ/-",
+          "76W/-"
+        ],
+        "bowl": [
+          "76G.24.18.0.0",
+          "KWP.16.24.0.3",
+          "H42.33.24.0.1",
+          "15T.20.12.0.0",
+          "73G.27.24.0.2",
+          "K6.13.18.0.1"
+        ],
+        "extras": "1.10.5.0.0",
+        "names": {
+          "15T": "Pheko Moletsane",
+          "2": "Ganapathi Vignesh",
+          "5HR": "Kabelo Sekhukhune",
+          "73G": "Reagon Rhode",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76G": "Liam Alder",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PP": "Dewan Marais",
+          "CGC": "Yaseen Valli",
+          "H42": "Zack Momberg",
+          "K6": "Andile Phehlukwayo",
+          "KWP": "Leo Sadler",
+          "M33": "Aryan Gopalan",
+          "NAA": "Brayden Hicks",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "5HR.23.23.879.9.14.40.37",
+          "5HR.1.3.NAA.7.7.8.10",
+          "NAA.14.12.766.14.11.34.23",
+          "766.10.8.76M.18.22.28.30",
+          "76M.4.2.9PP.2.2.6.4",
+          "9PP.1.1.M33.1.2.2.3",
+          "9PP.15.6.QL2.8.5.25.11",
+          "QL2.0.0.76F.0.1.1.1"
+        ]
+      },
       "runs": 144,
       "team": "Eastern Storm",
       "wickets": 7
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "CGC.26.34.1.0.73.88.2.QL2.879/-/",
+          "KE.75.57.10.0.110.131.2.M33.76W/-/",
+          "Q7G.18.17.1.1.98.122.2.M33.76F/-/",
+          "K6.1.2.0.0.102.124.8.M33.879/-/",
+          "KWP.2.2.0.0/-",
+          "76G.18.4.1.2/-",
+          "8IC/-",
+          "15T/-",
+          "CJ3/-",
+          "H42/-",
+          "73G/-"
+        ],
+        "bowl": [
+          "76W.29.24.0.0",
+          "76F.27.18.0.0",
+          "QHZ.18.18.0.0",
+          "M33.37.24.0.3",
+          "76M.22.24.0.0",
+          "QL2.9.6.0.1"
+        ],
+        "extras": "4.3.0.2.0",
+        "names": {
+          "15T": "Pheko Moletsane",
+          "2": "Ganapathi Vignesh",
+          "73G": "Reagon Rhode",
+          "76F": "Chad Classen",
+          "76G": "Liam Alder",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "8IC": "Slade van Staden",
+          "CGC": "Yaseen Valli",
+          "CJ3": "Benjamin Hansen",
+          "H42": "Zack Momberg",
+          "K6": "Andile Phehlukwayo",
+          "KE": "Janneman Malan",
+          "KWP": "Leo Sadler",
+          "M33": "Aryan Gopalan",
+          "Q7G": "Modise Maloka",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "CGC.26.34.KE.56.39.88.73",
+          "KE.14.10.Q7G.18.17.34.27",
+          "KE.1.2.K6.1.2.2.4",
+          "KE.4.6.KWP.2.2.7.8",
+          "KWP.0.0.76G.18.4.18.4"
+        ]
+      },
       "runs": 149,
       "team": "Garden Route Badgers",
       "wickets": 4

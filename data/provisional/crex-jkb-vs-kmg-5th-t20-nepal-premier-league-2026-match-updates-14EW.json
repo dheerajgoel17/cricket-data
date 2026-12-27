@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "4UH.13.13.2.0.31.29.2.QKX.9Y/-/",
+          "1ZM.1.3.0.0.7.6.2.QKX.B8/-/",
+          "6ZE.9.8.0.1.18.19.2.13U.YR/-/",
+          "6Z2.17.14.2.0.46.47.2.B8.YR/-/",
+          "4O3.33.29.4.0.87.92.8.124.FD/-/",
+          "6YV.10.9.1.0.69.76.4.9Y.FD/-/",
+          "YT.8.18.0.0.101.99.2.QKX.QJG/-/",
+          "CQD.5.8.1.0.103.99.2.13U.QKX/-/",
+          "7SJ.0.1.0.0.102.99.5.QKX/-/",
+          "7KP.9.8.2.0.117.115.2.9Y.B8/-/",
+          "69O.4.6.0.0/-"
+        ],
+        "bowl": [
+          "B8.23.24.0.1",
+          "QKX.31.24.0.4",
+          "13U.11.24.0.2",
+          "9Y.18.21.0.1",
+          "124.30.24.0.1"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "124": "Lalit Rajbanshi",
+          "13U": "Saif Hassan",
+          "1ZM": "Sam Heazlett",
+          "4": "Kuthethur Vasudevadas",
+          "4O3": "Bhim Sharki",
+          "4UH": "Smit Patel",
+          "69O": "Shahab Alam",
+          "6YV": "Sumit Maharjan",
+          "6Z2": "Rashid Khan",
+          "6ZE": "Harishankar Shah",
+          "7KP": "Ripon Mondol",
+          "7SJ": "Mohammad Aadil Alam",
+          "9Y": "Harmeet Singh",
+          "B8": "Moeen Ali",
+          "CQD": "Jahandad Khan",
+          "FD": "Kusal Perera",
+          "QJG": "Abhishek Tiwari",
+          "QKX": "Rahul Yadav",
+          "YR": "Anil Sah",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "4UH.5.4.1ZM.1.3.6.7",
+          "4UH.4.3.6ZE.9.8.13.11",
+          "4UH.4.6.6Z2.5.7.10.13",
+          "6Z2.12.7.4O3.5.8.18.15",
+          "4O3.18.14.6YV.10.9.29.23",
+          "4O3.10.7.YT.6.11.16.18",
+          "YT.2.7.CQD.5.7.7.14",
+          "CQD.0.0.7SJ.0.1.0.1",
+          "CQD.0.1.7KP.0.0.0.1",
+          "7KP.9.8.69O.4.6.16.14"
+        ]
+      },
       "runs": 115,
       "team": "Kathmandu Gurkhas",
       "wickets": 10
     },
     {
       "balls": 104,
+      "card": {
+        "bat": [
+          "FUA.5.5.1.0.8.7.2.7KP.4UH/1.00-33.33/",
+          "B8.58.51.3.3/19.00-86.36",
+          "FV4.9.10.1.0.31.37.4.4UH.72V/14.00-127.27/",
+          "13U.40.39.1.3/-",
+          "YR/11.00-64.71",
+          "FD/6.00-150.00",
+          "9Y/19.00-146.15",
+          "QJG/20.00-117.65",
+          "6Z4/-",
+          "QKX/1.00-10.00",
+          "124/1.00-20.00"
+        ],
+        "bowl": [
+          "YT.18.12.0.0",
+          "7KP.17.18.0.1",
+          "CQD.13.12.0.0",
+          "6YV.4.6.0.0",
+          "69O.18.18.0.0",
+          "6ZE.25.24.0.0",
+          "1ZM.9.6.0.0",
+          "6Z2.5.6.0.0",
+          "4O3.7.2.0.0"
+        ],
+        "extras": "0.0.3.1.0",
+        "names": {
+          "124": "Lalit Rajbanshi",
+          "13U": "Saif Hassan",
+          "1ZM": "Sam Heazlett",
+          "4": "Kuthethur Vasudevadas",
+          "4O3": "Bhim Sharki",
+          "4UH": "Smit Patel",
+          "69O": "Shahab Alam",
+          "6YV": "Sumit Maharjan",
+          "6Z2": "Rashid Khan",
+          "6Z4": "Amar Routela",
+          "6ZE": "Harishankar Shah",
+          "72V": "Santosh Yadav",
+          "7KP": "Ripon Mondol",
+          "9Y": "Harmeet Singh",
+          "B8": "Moeen Ali",
+          "CQD": "Jahandad Khan",
+          "FD": "Kusal Perera",
+          "FUA": "Trit Raj Das",
+          "FV4": "Mayan Yadav",
+          "QJG": "Abhishek Tiwari",
+          "QKX": "Rahul Yadav",
+          "YR": "Anil Sah",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "FUA.5.5.B8.2.3.7.8",
+          "B8.18.13.FV4.9.10.30.23",
+          "B8.38.35.13U.40.39.79.74"
+        ]
+      },
       "runs": 116,
       "team": "Janakpur Bolts",
       "wickets": 2

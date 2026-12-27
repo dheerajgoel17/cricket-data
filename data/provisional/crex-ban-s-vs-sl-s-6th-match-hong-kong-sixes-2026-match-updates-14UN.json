@@ -5,12 +5,79 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "DF2.57.15.3.7/-",
+          "H2.39.12.1.5.27.95.3.D1P/-/",
+          "N7.11.6.1.1.35.123.2.18R.7NO/-/",
+          "16F.14.3.2.1/-",
+          "D5M.0.0.0.0.35.123.12/-/",
+          "D5J.0.0.0.0.35.123.12/-/"
+        ],
+        "bowl": [
+          "6UL.12.6.0.0",
+          "7NO.32.6.0.0",
+          "18R.31.12.0.1",
+          "7NT.32.6.0.0",
+          "D1P.16.6.0.1"
+        ],
+        "extras": "4.0.2.0.0",
+        "names": {
+          "16F": "Mrittunjoy Chowdhury",
+          "18R": "Chamindu Wijesinghe",
+          "2": "Ganapathi Vignesh",
+          "6UL": "Muditha Lakshan",
+          "7NO": "Sachitha Jayathilake",
+          "7NT": "Ravindu Fernando",
+          "D1P": "Vishen Halambage",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5M": "Ahrar Amin",
+          "DF2": "Habibur Rahman Sohan",
+          "H2": "Sabbir Rahman",
+          "N7": "Abu Hider"
+        },
+        "partnerships": []
+      },
       "runs": 127,
       "team": "Bangladesh Sixes",
       "wickets": 4
     },
     {
       "balls": 32,
+      "card": {
+        "bat": [
+          "D1P.80.17.3.11/-",
+          "6UM.6.3.0.1.11.44.2.16F.H2/-/",
+          "7NO.0.2.0.0.19.76.2.16F.D5J/-/",
+          "7NT.18.5.3.1.21.80.2.D5J.D5M/-/",
+          "6UL.0.1.0.0.25.98.3.16F/-/",
+          "18R.16.4.1.2.31.123.2.DF2.16F/-/"
+        ],
+        "bowl": [
+          "N7.23.6.0.0",
+          "16F.37.12.0.3",
+          "D5M.32.6.0.0",
+          "D5J.26.6.0.1",
+          "DF2.7.2.0.1"
+        ],
+        "extras": "4.0.5.0.0",
+        "names": {
+          "16F": "Mrittunjoy Chowdhury",
+          "18R": "Chamindu Wijesinghe",
+          "2": "Ganapathi Vignesh",
+          "6UL": "Muditha Lakshan",
+          "6UM": "Sangeeth Cooray",
+          "7NO": "Sachitha Jayathilake",
+          "7NT": "Ravindu Fernando",
+          "D1P": "Vishen Halambage",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5M": "Ahrar Amin",
+          "DF2": "Habibur Rahman Sohan",
+          "H2": "Sabbir Rahman",
+          "N7": "Abu Hider"
+        },
+        "partnerships": []
+      },
       "runs": 129,
       "team": "Sri Lanka Sixes",
       "wickets": 5
