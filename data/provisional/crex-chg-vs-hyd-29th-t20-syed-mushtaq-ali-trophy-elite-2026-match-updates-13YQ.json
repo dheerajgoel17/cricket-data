@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "E1V.0.1.0.0.1.0.3.BM/50.00-294.12/",
+          "A1X.37.28.4.1.61.82.2.5KE.G7C/0.00-0.00/",
+          "E0X.2.3.0.0.10.7.2.5WT.E0/25.00-131.58/",
+          "5LM.12.7.1.1.21.22.2.5K5.5KE/66.00-173.68/",
+          "DZW.47.29.4.3.77.115.2.5WT.5KE/-/",
+          "A1Z.21.15.2.1.88.138.2.5K5.E0/15.00-115.38/",
+          "5L3.17.10.1.1.94.146.2.BM.G7C/20.00-181.82/",
+          "E13.13.11.2.0.111.168.2.5K5.A46/-/",
+          "BB.10.9.1.0.116.168.2.BM.FGY/0.00-0.00/",
+          "DN.0.1.0.0.112.168.2.5K5.BM/0.00-0.00/",
+          "5W8.0.2.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "BM.20.20.0.3",
+          "5WT.34.24.0.2",
+          "5K5.28.24.0.4",
+          "5KE.36.18.0.1",
+          "FGY.10.6.0.0",
+          "MNB.36.24.0.0"
+        ],
+        "extras": "4.0.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5L3": "Shashank Chandrakar",
+          "5LM": "Ajay Jadav Mandal",
+          "5W8": "Sourabh Majumdar",
+          "5WT": "Rakshan Readdi",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "A46": "Bhavesh Seth",
+          "BB": "Jayant Yadav",
+          "BM": "Chama Milind",
+          "DN": "Shubham Agarwal",
+          "DZW": "Dev Aditya Singh",
+          "E0": "Tanmay Agarwal",
+          "E0X": "Rahul Pradhan",
+          "E13": "Vijay Yadav",
+          "E1V": "Vikalp Tiwari",
+          "FGY": "Kodimela Himateja",
+          "G7C": "Aman Rao",
+          "MNB": "Pranav Varma"
+        },
+        "partnerships": [
+          "E1V.0.1.A1X.0.0.0.1",
+          "A1X.5.6.E0X.2.3.7.9",
+          "A1X.2.4.5LM.12.7.15.11",
+          "A1X.30.18.DZW.28.22.60.40",
+          "DZW.19.7.A1Z.12.9.33.16",
+          "A1Z.9.6.5L3.10.5.23.11",
+          "5L3.7.5.E13.1.1.8.6",
+          "E13.12.10.BB.10.7.22.17",
+          "BB.0.0.DN.0.1.0.1",
+          "BB.0.2.5W8.0.2.0.4"
+        ]
+      },
       "runs": 168,
       "team": "Chhattisgarh",
       "wickets": 10
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "E0.19.13.2.1.27.45.8.BB.E0X/9.00-112.50/",
+          "G7C.11.6.1.1.10.20.2.DZW.BB/16.00-133.33/",
+          "ALM.34.26.3.2.65.107.5.5LM/35.00-145.83/",
+          "FGY.37.22.4.1.69.109.2.BB.5W8/25.00-156.25/",
+          "5JK.28.26.2.0.112.156.2.DZW.5LM/-/",
+          "A46.0.1.0.0.70.109.1.BB/11.00-91.67/",
+          "MNB.10.9.1.0.87.127.2.E13.BB/18.00-128.57/",
+          "BM.1.2.0.0.90.129.3.E13/22.00-183.33/",
+          "5KE.19.11.2.1.119.168.2.5W8.BB/7.00-100.00/",
+          "5K5.2.3.0.0/12.00-240.00",
+          "5WT.1.1.0.0/5.00-55.56"
+        ],
+        "bowl": [
+          "5W8.29.24.0.1",
+          "DZW.38.24.0.2",
+          "E13.28.18.0.2",
+          "BB.24.24.0.3",
+          "DN.28.18.0.0",
+          "5LM.22.12.0.1"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5LM": "Ajay Jadav Mandal",
+          "5W8": "Sourabh Majumdar",
+          "5WT": "Rakshan Readdi",
+          "A46": "Bhavesh Seth",
+          "ALM": "Abhirath Reddy",
+          "BB": "Jayant Yadav",
+          "BM": "Chama Milind",
+          "DN": "Shubham Agarwal",
+          "DZW": "Dev Aditya Singh",
+          "E0": "Tanmay Agarwal",
+          "E0X": "Rahul Pradhan",
+          "E13": "Vijay Yadav",
+          "FGY": "Kodimela Himateja",
+          "G7C": "Aman Rao",
+          "MNB": "Pranav Varma"
+        },
+        "partnerships": [
+          "E0.9.4.G7C.11.6.20.10",
+          "E0.10.9.ALM.10.8.25.17",
+          "ALM.24.18.FGY.37.20.62.38",
+          "FGY.0.2.5JK.2.2.2.4",
+          "5JK.0.0.A46.0.1.0.1",
+          "5JK.7.8.MNB.10.9.18.17",
+          "5JK.1.1.BM.1.2.2.3",
+          "5JK.18.15.5KE.9.7.27.22",
+          "5KE.10.4.5K5.2.3.12.7",
+          "5K5.0.0.5WT.1.1.1.1"
+        ]
+      },
       "runs": 169,
       "team": "Hyderabad",
       "wickets": 9

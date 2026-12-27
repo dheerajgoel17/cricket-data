@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1BR.14.8.0.2.16.28.1.4JA/39.50-223.58/",
+          "B8.14.9.1.1.18.29.1.4JA/27.39-200.26/",
+          "CD.78.25.5.8/14.33-156.36",
+          "DB.37.18.2.3/25.24-197.81",
+          "AET/12.00-123.08",
+          "4U/26.20-188.22",
+          "162/14.40-130.91",
+          "NG/15.50-153.90",
+          "1JM/2.50-50.00",
+          "IK/6.00-60.00",
+          "G2I/16.00-177.78"
+        ],
+        "bowl": [
+          "9P.26.12.0.0",
+          "D69.22.12.0.0",
+          "4JA.36.12.0.2",
+          "21J.12.6.0.0",
+          "MV.41.12.0.0",
+          "N1.7.6.0.0"
+        ],
+        "extras": "1.0.1.0.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "1BR": "Paul Walter",
+          "1JM": "Richard Gleeson",
+          "2": "Ganapathi Vignesh",
+          "21J": "Akeal Hosein",
+          "4JA": "Aryan Dutt",
+          "4U": "Andre Russell",
+          "9P": "Jason Holder",
+          "AET": "Quentin Sampson",
+          "B8": "Moeen Ali",
+          "CD": "Sam Billings",
+          "D69": "Awais Ahmed",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "IK": "Alzarri Joseph",
+          "MV": "David Willey",
+          "N1": "Karim Janat",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "1BR.14.8.B8.14.8.28.16",
+          "B8.0.1.CD.1.1.1.2",
+          "CD.77.24.DB.37.18.116.42"
+        ]
+      },
       "runs": 145,
       "team": "Arabian Aces",
       "wickets": 2
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "GB.38.20.3.1.37.95.2.NG.CD/24.70-171.13/",
+          "1FX.72.24.3.8.47.127.2.G2I.IK/27.00-173.16/",
+          "K2.14.8.2.0/24.78-191.42",
+          "N1.4.3.1.0.52.136.2.IK.CD/19.50-185.08/",
+          "9P.6.2.0.1.54.142.2.IK.DB/17.44-186.90/",
+          "1C7.0.1.0.0.57.145.2.DB.CD/29.60-182.72/",
+          "MV.4.1.1.0/3.00-75.00",
+          "91I/2.00-50.00",
+          "4JA/0.00-0.00",
+          "21J/28.25-154.79",
+          "D69/0.00-0.00"
+        ],
+        "bowl": [
+          "IK.36.12.0.2",
+          "1JM.30.12.0.0",
+          "NG.28.12.0.1",
+          "G2I.28.12.0.1",
+          "4U.20.6.0.0",
+          "DB.5.4.0.1"
+        ],
+        "extras": "0.2.8.1.0",
+        "names": {
+          "1C7": "Tom Moores",
+          "1FX": "Andries Gous",
+          "1JM": "Richard Gleeson",
+          "2": "Ganapathi Vignesh",
+          "21J": "Akeal Hosein",
+          "4JA": "Aryan Dutt",
+          "4U": "Andre Russell",
+          "91I": "Masood Gurbaz",
+          "9P": "Jason Holder",
+          "CD": "Sam Billings",
+          "D69": "Awais Ahmed",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "GB": "James Vince",
+          "IK": "Alzarri Joseph",
+          "K2": "Dasun Shanaka",
+          "MV": "David Willey",
+          "N1": "Karim Janat",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "GB.38.20.1FX.50.17.95.37",
+          "1FX.22.7.K2.8.4.32.11",
+          "K2.5.2.N1.4.3.9.5",
+          "K2.0.0.9P.6.2.6.2",
+          "K2.1.2.1C7.0.1.3.3",
+          "K2.0.0.MV.4.1.4.1"
+        ]
+      },
       "runs": 149,
       "team": "Yas Lions",
       "wickets": 5

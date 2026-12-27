@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5MW.45.20.4.4.46.91.2.CPW.GUF/32.00-172.97/",
+          "5MR.40.22.7.1.38.85.1.5JG/22.50-121.62/",
+          "FV1.18.15.2.0.71.132.2.CPW.MNF/16.50-275.00/",
+          "5MG.27.15.3.1.75.134.1.K80/44.00-118.92/",
+          "C6A.2.4.0.0.80.137.2.4P7.5IA/42.00-123.53/",
+          "C68.49.30.5.2.120.214.2.K80.CPW/2.00-57.14/",
+          "C5S.27.15.2.2/21.00-116.67",
+          "2C/0.00-0.00",
+          "5MX/0.00-0.00",
+          "GJY/0.00-0.00",
+          "5MM/0.00-0.00"
+        ],
+        "bowl": [
+          "A1H.32.24.0.0",
+          "5K7.62.24.0.0",
+          "5JG.21.18.0.1",
+          "K80.44.24.0.2",
+          "CPW.41.24.0.2",
+          "4P7.12.6.0.1"
+        ],
+        "extras": "0.2.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2C": "Jaydev Unadkat",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "A1H": "Sunil Kumar",
+          "C5S": "Siddhant Rana",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir",
+          "CPW": "Lone Nasir Muzaffar",
+          "FV1": "Harvansh Singh",
+          "GJY": "Krains Fuletra",
+          "GUF": "Yawer Hassan Khan",
+          "K80": "Brijesh Sharma",
+          "MNF": "Dikshant Kundal"
+        },
+        "partnerships": [
+          "5MW.43.16.5MR.40.22.85.38",
+          "5MW.2.4.FV1.4.4.6.8",
+          "FV1.14.11.5MG.27.14.41.25",
+          "5MG.0.1.C6A.2.3.2.4",
+          "C6A.0.1.C68.1.1.3.2",
+          "C68.48.29.C5S.27.15.77.44"
+        ]
+      },
       "runs": 214,
       "team": "Saurashtra",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IK.1.2.0.0.4.2.1.2C/46.50-178.85/",
+          "MNF.8.6.0.1.15.25.2.2C.5MM/8.00-88.89/",
+          "5IA.15.11.2.1.20.27.4.C68/30.00-150.00/",
+          "GUF.11.12.2.0.41.58.2.GJY.5MW/43.00-117.81/",
+          "MC6.46.33.3.3.94.152.2.5MX.GJY/6.00-200.00/",
+          "4P7.74.44.4.7.116.170.2.5MG.C5S/19.00-211.11/",
+          "CPW.1.3.0.0.97.153.2.GJY.5MM/0.00-0.00/",
+          "5K7.6.3.0.1.100.159.2.GJY.C5S/1.00-28.57/",
+          "K80.0.5.0.0.120.171.2.5MG.2C/3.00-42.86/",
+          "A1H.1.2.0.0/5.00-50.00",
+          "5JG/11.00-84.62"
+        ],
+        "bowl": [
+          "2C.22.24.0.2",
+          "5MX.24.24.0.1",
+          "5MM.38.18.0.0",
+          "5MG.38.18.0.2",
+          "GJY.29.24.0.3",
+          "C68.19.12.0.0"
+        ],
+        "extras": "0.1.6.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2C": "Jaydev Unadkat",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "A1H": "Sunil Kumar",
+          "C5S": "Siddhant Rana",
+          "C68": "Sammar Gajjar",
+          "CPW": "Lone Nasir Muzaffar",
+          "GJY": "Krains Fuletra",
+          "GUF": "Yawer Hassan Khan",
+          "K80": "Brijesh Sharma",
+          "MC6": "Kawalpreet Singh",
+          "MNF": "Dikshant Kundal"
+        },
+        "partnerships": [
+          "5IK.1.2.MNF.1.2.2.4",
+          "MNF.7.4.5IA.14.8.23.12",
+          "5IA.1.3.GUF.1.2.2.5",
+          "GUF.10.10.MC6.19.11.31.21",
+          "MC6.27.22.4P7.64.31.94.53",
+          "4P7.0.0.CPW.1.3.1.3",
+          "4P7.0.0.5K7.6.3.6.3",
+          "4P7.10.13.K80.0.3.11.16",
+          "K80.0.2.A1H.1.2.1.4"
+        ]
+      },
       "runs": 171,
       "team": "Jammu and Kashmir",
       "wickets": 9

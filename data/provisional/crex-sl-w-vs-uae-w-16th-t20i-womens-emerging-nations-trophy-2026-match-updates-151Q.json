@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8QG.42.41.2.0.80.70.2.MHU.QZ/34.98-119.97/",
+          "8FS.40.47.2.0.98.90.2.T6.8W7/31.64-110.63/",
+          "9G2.0.1.0.0.81.70.1.MHU/11.35-107.02/",
+          "WZ.12.16.0.0.117.102.8.SS.8W7/13.26-81.55/",
+          "UY.2.2.0.0.100.93.5.T6/12.76-80.37/",
+          "OV5.4.9.0.0.113.101.2.T6.B85/9.50-61.29/",
+          "OV6.0.1.0.0.116.102.4.1GQ.SS/6.67-54.05/",
+          "J0K.1.1.0.0.119.104.4.8W7.SS/3.80-52.78/",
+          "8QH.1.1.0.0/4.36-48.98",
+          "UQ.2.1.0.0/6.50-37.68",
+          "B3P/3.00-20.00"
+        ],
+        "bowl": [
+          "B85.15.18.0.0",
+          "SS.17.24.0.1",
+          "1GX.16.18.0.0",
+          "MHU.20.24.0.2",
+          "T6.22.24.0.3",
+          "1GQ.16.12.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "1GX": "Sathya Sandeepani",
+          "4": "Kuthethur Vasudevadas",
+          "8FS": "Theertha Satish",
+          "8QG": "Esha Rohit Oza",
+          "8QH": "Indhuja Nandakumar",
+          "8W7": "Kaushini Nuthyangana",
+          "9G2": "Rinitha Rajith",
+          "B3P": "Archara Supriya",
+          "B85": "Rashmika Sewwandi",
+          "J0K": "Athige Silva",
+          "MHU": "Nimasha Meepage",
+          "OV5": "Janani Thirukkumaran",
+          "OV6": "Mehul Kulkarni",
+          "QZ": "Hasini Perera",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari",
+          "UQ": "Suraksha Kotte",
+          "UY": "Heena Hotchandani",
+          "WZ": "Samaira Dharnidharka"
+        },
+        "partnerships": [
+          "8QG.42.41.8FS.27.39.70.80",
+          "8FS.0.0.9G2.0.1.0.1",
+          "8FS.13.8.WZ.7.9.20.17",
+          "WZ.0.0.UY.2.2.3.2",
+          "WZ.4.4.OV5.4.9.8.13",
+          "WZ.1.2.OV6.0.1.1.3",
+          "WZ.0.1.J0K.0.0.0.1",
+          "J0K.1.1.8QH.1.1.2.2",
+          "8QH.0.0.UQ.2.1.2.1"
+        ]
+      },
       "runs": 106,
       "team": "UAE Women",
       "wickets": 8
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "8W6.63.45.4.2/19.72-91.67",
+          "GB4.13.10.2.0.17.21.4.OV6.8FS/19.00-125.00/",
+          "7GF.0.1.0.0.18.21.5.8QH/23.58-109.48/",
+          "8W7.25.25.2.0.66.88.2.UY.9G2/15.42-115.63/",
+          "1GX.1.3.0.0.77.96.1.8QG/0.00-0.00/",
+          "UH.4.6.0.0.89.106.4.OV5.UY/26.83-101.93/",
+          "T6.0.0.0.0/14.98-107.82",
+          "1GQ/19.93-102.47",
+          "SS/5.00-58.25",
+          "B85/19.00-111.76",
+          "MHU/1.00-50.00"
+        ],
+        "bowl": [
+          "WZ.19.12.0.0",
+          "UQ.13.12.0.0",
+          "8QH.25.18.0.1",
+          "UY.19.18.0.1",
+          "B3P.10.6.0.0",
+          "OV5.9.6.0.0",
+          "8QG.5.12.0.1",
+          "J0K.7.6.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "1GX": "Sathya Sandeepani",
+          "4": "Kuthethur Vasudevadas",
+          "7GF": "Imesha Dulani",
+          "8FS": "Theertha Satish",
+          "8QG": "Esha Rohit Oza",
+          "8QH": "Indhuja Nandakumar",
+          "8W6": "Vishmi Gunaratne",
+          "8W7": "Kaushini Nuthyangana",
+          "9G2": "Rinitha Rajith",
+          "B3P": "Archara Supriya",
+          "B85": "Rashmika Sewwandi",
+          "GB4": "Sanjana Kavindi",
+          "J0K": "Athige Silva",
+          "MHU": "Nimasha Meepage",
+          "OV5": "Janani Thirukkumaran",
+          "OV6": "Mehul Kulkarni",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari",
+          "UH": "Harshitha Madavi Samarawickrama",
+          "UQ": "Suraksha Kotte",
+          "UY": "Heena Hotchandani",
+          "WZ": "Samaira Dharnidharka"
+        },
+        "partnerships": [
+          "8W6.7.7.GB4.13.10.21.17",
+          "8W6.0.0.7GF.0.1.0.1",
+          "8W6.42.23.8W7.25.25.67.48",
+          "8W6.7.8.1GX.1.3.8.11",
+          "8W6.6.6.UH.4.6.10.12",
+          "8W6.1.1.T6.0.0.1.1"
+        ]
+      },
       "runs": 107,
       "team": "Sri Lanka Women",
       "wickets": 5

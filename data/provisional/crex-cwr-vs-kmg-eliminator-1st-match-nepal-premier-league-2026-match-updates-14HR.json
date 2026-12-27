@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "72L.17.15.2.1.19.22.2.YT.6Z2/11.00-94.29/",
+          "17B.120.59.5.10/21.67-191.18",
+          "G0.0.1.0.0.20.22.2.YT.20N/49.67-111.19/",
+          "83.53.42.3.2.111.176.1.6Z2/45.75-126.21/",
+          "730.8.3.2.0.114.184.2.6Z2.72R/8.50-109.68/",
+          "122.0.1.0.0/14.25-87.69",
+          "69N/17.00-80.95",
+          "FUH/0.00-0.00",
+          "72A/2.00-66.67",
+          "1DV/28.00-121.74",
+          "G6G/7.00-63.64"
+        ],
+        "bowl": [
+          "CQD.34.24.0.0",
+          "4XN.19.12.0.0",
+          "YT.32.24.0.2",
+          "72V.21.12.0.0",
+          "QNQ.31.18.0.0",
+          "6Z2.38.24.0.2",
+          "72R.27.6.0.0"
+        ],
+        "extras": "1.1.3.1.0",
+        "names": {
+          "122": "Kushal Malla",
+          "17B": "Kamil Mishara",
+          "1DV": "Usama Mir",
+          "20N": "William Bosisto",
+          "3": "Joginder Sharma",
+          "4XN": "Sahan Arachchige",
+          "69N": "Kamal Singh Airee",
+          "6Z2": "Rashid Khan",
+          "72A": "Rijan Dhakal",
+          "72L": "Dev Khanal",
+          "72R": "Sonu Devkota",
+          "72V": "Santosh Yadav",
+          "730": "Bibek Kumar Yadav",
+          "83": "Ravi Bopara",
+          "CQD": "Jahandad Khan",
+          "FUH": "Ranjit Kumar",
+          "G0": "Dawid Malan",
+          "G6G": "Salahuddin Khan",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "72L.17.15.17B.4.4.22.19",
+          "17B.0.0.G0.0.1.0.1",
+          "17B.97.50.83.53.42.154.92",
+          "17B.0.0.730.8.3.8.3",
+          "17B.19.5.122.0.1.20.6"
+        ]
+      },
       "runs": 204,
       "team": "Chitwan Rhinos",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "I1L.2.6.0.0.8.4.2.72A.72L/18.67-94.92/",
+          "1ZM.3.10.0.0.29.30.1.72A/6.00-120.00/",
+          "20N.37.28.3.2.58.63.2.1DV.FUH/25.33-110.14/",
+          "6Z2.12.15.2.0.62.67.2.122.72A/37.20-141.98/",
+          "4XN.24.13.2.1.79.91.2.1DV.122/22.67-158.14/",
+          "YT.1.8.0.0.81.92.1.1DV/14.83-127.14/",
+          "CQD.1.2.0.0.85.94.1.G6G/17.00-128.30/",
+          "72R.6.6.1.0.93.106.2.72A.122/29.00-207.14/",
+          "72V.10.9.0.1.104.115.3.72A/8.33-92.59/",
+          "4O3.30.17.0.3/11.50-106.98",
+          "QNQ.4.6.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "69N.16.24.0.0",
+          "72A.16.24.0.4",
+          "G6G.47.24.0.1",
+          "FUH.33.18.0.0",
+          "1DV.15.24.0.3",
+          "122.9.6.0.1"
+        ],
+        "extras": "0.7.6.0.0",
+        "names": {
+          "122": "Kushal Malla",
+          "1DV": "Usama Mir",
+          "1ZM": "Sam Heazlett",
+          "20N": "William Bosisto",
+          "3": "Joginder Sharma",
+          "4O3": "Bhim Sharki",
+          "4XN": "Sahan Arachchige",
+          "69N": "Kamal Singh Airee",
+          "6Z2": "Rashid Khan",
+          "72A": "Rijan Dhakal",
+          "72L": "Dev Khanal",
+          "72R": "Sonu Devkota",
+          "72V": "Santosh Yadav",
+          "CQD": "Jahandad Khan",
+          "FUH": "Ranjit Kumar",
+          "G6G": "Salahuddin Khan",
+          "I1L": "Sahil Patel",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "I1L.2.6.1ZM.0.2.4.8",
+          "1ZM.3.8.20N.17.13.26.21",
+          "20N.20.15.6Z2.12.14.33.29",
+          "6Z2.0.1.4XN.4.3.4.4",
+          "4XN.20.10.YT.1.7.24.17",
+          "YT.0.1.CQD.1.1.1.2",
+          "CQD.0.1.72R.2.3.2.4",
+          "72R.4.3.72V.7.5.12.8",
+          "72V.3.4.4O3.6.7.9.11",
+          "4O3.24.10.QNQ.4.6.28.16"
+        ]
+      },
       "runs": 143,
       "team": "Kathmandu Gurkhas",
       "wickets": 9

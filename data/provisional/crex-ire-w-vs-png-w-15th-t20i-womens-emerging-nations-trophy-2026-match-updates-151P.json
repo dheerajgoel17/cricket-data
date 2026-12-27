@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6AZ.11.16.2.0.36.47.2.10C.UP/29.22-114.06/",
+          "675.60.40.7.1.80.98.2.10C.9K3/31.35-117.22/",
+          "TD.16.16.0.0.69.85.1.10C/10.18-93.33/",
+          "TC.33.26.5.0.108.131.5.9K3/13.31-102.90/",
+          "R1.17.16.0.0/21.42-89.05",
+          "AT5.16.6.1.1/15.00-125.00",
+          "6AV/7.33-73.33",
+          "TJ/3.33-74.07",
+          "6B0/7.00-94.92",
+          "GBW/3.00-50.00",
+          "ATA/2.00-40.00"
+        ],
+        "bowl": [
+          "UP.16.12.0.0",
+          "9LL.15.12.0.0",
+          "VD.29.18.0.0",
+          "10C.32.24.0.3",
+          "LLE.8.6.0.0",
+          "9K3.24.24.0.1",
+          "WF.29.24.0.0"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10C": "Henao Thomas",
+          "675": "Gaby Lewis",
+          "6AV": "Georgina Dempsey",
+          "6AZ": "Amy Hunter",
+          "6B0": "Jane Maguire",
+          "9K3": "Hollan Doriga",
+          "9LL": "Geua Pauke Tom",
+          "AT5": "Abbi Harrison",
+          "ATA": "Kia McCartney",
+          "GBW": "Lara McBride",
+          "LLE": "Hane Tau",
+          "R1": "Laura Delany",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray",
+          "UP": "Pauke Siaka",
+          "VD": "Sibona Jimmy",
+          "WF": "Naoani Vare"
+        },
+        "partnerships": [
+          "675.11.16.6AZ.35.20.47.36",
+          "675.20.15.TD.16.16.38.31",
+          "675.3.3.TC.10.8.13.11",
+          "TC.23.18.R1.9.10.33.28",
+          "R1.8.6.AT5.16.6.24.12"
+        ]
+      },
       "runs": 155,
       "team": "Ireland Women",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "WF.39.56.5.0.92.86.2.6AV.TJ/24.43-82.48/",
+          "VD.4.3.1.0.5.5.2.6AV.TJ/15.20-91.24/",
+          "WL.18.19.2.0.57.53.1.TJ/32.25-95.48/",
+          "UP.20.20.3.0.116.99.1.ATA/15.89-110.98/",
+          "9K3.10.7.1.0.103.98.1.TJ/14.39-106.33/",
+          "10C.0.2.0.0.105.98.8.TJ.6AZ/13.50-74.62/",
+          "DNW.1.5.0.0.110.99.2.6B0.ATA/4.67-42.42/",
+          "U4.0.2.0.0.112.99.8.6B0.6AZ/26.65-90.47/",
+          "LLE.10.5.2.0/10.00-74.47",
+          "9LL.1.1.0.0/7.75-79.49",
+          "DNU/7.75-58.49"
+        ],
+        "bowl": [
+          "6AV.33.24.0.2",
+          "6B0.13.18.1.2",
+          "GBW.11.18.0.0",
+          "TC.13.12.0.0",
+          "TJ.12.24.0.3",
+          "ATA.20.18.0.1",
+          "TD.5.6.0.0"
+        ],
+        "extras": "1.2.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10C": "Henao Thomas",
+          "6AV": "Georgina Dempsey",
+          "6AZ": "Amy Hunter",
+          "6B0": "Jane Maguire",
+          "9K3": "Hollan Doriga",
+          "9LL": "Geua Pauke Tom",
+          "ATA": "Kia McCartney",
+          "DNU": "Dika Lohia",
+          "DNW": "Lakshmi Rajadurai",
+          "GBW": "Lara McBride",
+          "LLE": "Hane Tau",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray",
+          "U4": "Brenda Tau",
+          "UP": "Pauke Siaka",
+          "VD": "Sibona Jimmy",
+          "WF": "Naoani Vare",
+          "WL": "Tanya Ruma"
+        },
+        "partnerships": [
+          "WF.1.2.VD.4.3.5.5",
+          "WF.29.33.WL.18.19.48.52",
+          "WF.9.21.UP.19.14.33.35",
+          "UP.1.4.9K3.10.7.12.11",
+          "UP.0.0.10C.0.2.0.2",
+          "UP.0.0.DNW.1.5.1.5",
+          "UP.0.0.U4.0.2.0.2",
+          "UP.0.2.LLE.0.2.0.4",
+          "LLE.10.3.9LL.1.1.11.4"
+        ]
+      },
       "runs": 110,
       "team": "Papua New Guinea Women",
       "wickets": 8

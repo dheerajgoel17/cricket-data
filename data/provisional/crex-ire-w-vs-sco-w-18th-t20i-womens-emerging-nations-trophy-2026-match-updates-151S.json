@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "6AZ.1.2.0.0.7.7.8.VP.TV/28.92-113.58/",
+          "675.20.22.3.0.58.38.5.TU/31.62-117.69/",
+          "TD.2.4.0.0.11.9.2.VP.TU/10.67-94.12/",
+          "TC.3.8.0.0.20.13.2.VP.VR/14.47-105.58/",
+          "R1.0.2.0.0.22.13.8.VP.TV/21.63-89.20/",
+          "AT5.11.21.0.0.61.38.2.VC.TU/31.00-172.22/",
+          "6AV.12.22.0.0.99.58.5.VC/7.33-73.33/",
+          "TJ.1.8.0.0.77.49.1.VC/3.33-74.07/",
+          "6B0.11.17.0.0/7.00-94.92",
+          "AT9.3.3.0.0.105.63.3.WG/3.67-45.83/",
+          "GBW.5.8.0.0.117.71.1.TU/3.00-50.00/"
+        ],
+        "bowl": [
+          "TU.14.21.0.2",
+          "VP.4.24.2.4",
+          "VR.10.12.0.0",
+          "2Y5.19.24.0.0",
+          "VC.15.24.0.3",
+          "B59.7.6.0.0",
+          "WG.1.6.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2Y5": "Katherine Fraser",
+          "675": "Gaby Lewis",
+          "6AV": "Georgina Dempsey",
+          "6AZ": "Amy Hunter",
+          "6B0": "Jane Maguire",
+          "AT5": "Abbi Harrison",
+          "AT9": "Aimee Maguire",
+          "B59": "Darcey Carter",
+          "GBW": "Lara McBride",
+          "R1": "Laura Delany",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "VC": "Abtaha Maqsood",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey",
+          "WG": "Priyanaz Chatterji"
+        },
+        "partnerships": [
+          "6AZ.1.2.675.6.5.7.7",
+          "675.0.0.TD.2.4.2.4",
+          "675.1.1.TC.3.8.4.9",
+          "675.0.0.R1.0.2.0.2",
+          "675.13.16.AT5.11.20.25.36",
+          "AT5.0.1.6AV.0.2.0.3",
+          "6AV.9.8.TJ.1.8.11.16",
+          "6AV.3.12.6B0.6.10.9.22",
+          "6B0.2.3.AT9.3.3.5.6",
+          "6B0.3.4.GBW.5.8.8.12"
+        ]
+      },
       "runs": 71,
       "team": "Ireland Women",
       "wickets": 10
     },
     {
       "balls": 51,
+      "card": {
+        "bat": [
+          "B59.30.31.4.0.46.61.1.6AV/28.05-103.51/",
+          "2Y5.21.13.2.0.41.53.3.TJ/16.91-110.36/",
+          "TU.7.5.1.0/34.32-110.71",
+          "TV.4.3.0.0/30.39-111.65",
+          "GJ1/20.50-98.80",
+          "6AW/13.40-103.99",
+          "WG/14.22-94.65",
+          "VP/11.33-113.33",
+          "VC/3.35-50.53",
+          "VR/1.75-24.56",
+          "DOY/11.14-71.56"
+        ],
+        "bowl": [
+          "AT9.14.12.0.0",
+          "6B0.12.6.0.0",
+          "TJ.30.21.0.1",
+          "GBW.8.6.0.0",
+          "6AV.8.6.0.1"
+        ],
+        "extras": "0.0.9.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2Y5": "Katherine Fraser",
+          "6AV": "Georgina Dempsey",
+          "6AW": "Megan McColl",
+          "6B0": "Jane Maguire",
+          "AT9": "Aimee Maguire",
+          "B59": "Darcey Carter",
+          "DOY": "Chloe Abel",
+          "GBW": "Lara McBride",
+          "GJ1": "Pippa Sproul",
+          "TJ": "Cara Murray",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "VC": "Abtaha Maqsood",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey",
+          "WG": "Priyanaz Chatterji"
+        },
+        "partnerships": [
+          "B59.24.28.2Y5.21.13.53.41",
+          "B59.6.3.TU.2.2.8.5",
+          "TU.5.3.TV.4.3.11.6"
+        ]
+      },
       "runs": 72,
       "team": "Scotland Women",
       "wickets": 2

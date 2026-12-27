@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1CQ.60.27.6.4/17.40-174.87",
+          "B6.22.13.2.1.22.40.2.5K.JR/31.34-217.85/",
+          "EH.38.20.4.2/27.16-214.80",
+          "ME/23.30-170.07",
+          "1FV/8.00-100.00",
+          "7TJ/14.00-135.48",
+          "7NM/12.33-119.35",
+          "182/2.00-50.00",
+          "AO/19.43-191.55",
+          "13T/18.00-180.00",
+          "IY/0.00-0.00"
+        ],
+        "bowl": [
+          "J7H.16.12.0.0",
+          "A5R.30.12.0.0",
+          "5K.24.12.0.1",
+          "1CR.14.6.0.0",
+          "HH.28.12.0.0",
+          "GE.11.6.0.0"
+        ],
+        "extras": "4.4.3.0.0",
+        "names": {
+          "13T": "Naseem Shah",
+          "182": "Ali Naseer",
+          "1CQ": "Brandon King",
+          "1CR": "Romario Shepherd",
+          "1FV": "Obus Pienaar",
+          "4": "Kuthethur Vasudevadas",
+          "5K": "Sunil Narine",
+          "7NM": "Janith Liyanage",
+          "7TJ": "Aayan Afzal Khan",
+          "A5R": "Muhammad Rohid Khan",
+          "AO": "Chris Jordan",
+          "B6": "Nicholas Pooran",
+          "EH": "Sherfane Rutherford",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "IY": "Dushmantha Chameera",
+          "J7H": "Tahir Zaman",
+          "JR": "Andre Fletcher",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1CQ.14.9.B6.22.13.40.22",
+          "1CQ.46.18.EH.38.20.91.38"
+        ]
+      },
       "runs": 131,
       "team": "Royal Desert Champions",
       "wickets": 1
     },
     {
       "balls": 59,
+      "card": {
+        "bat": [
+          "1ZX.7.11.1.0.18.27.2.7TJ.AO/26.50-176.67/",
+          "JR.12.10.1.0.23.29.2.AO.1CQ/20.46-185.21/",
+          "5R.7.8.1.0.31.43.1.IY/16.13-165.38/",
+          "GE.76.21.4.9/21.43-182.93",
+          "1D2.23.10.3.1.54.113.4.B6.182/24.07-164.84/",
+          "1CR.0.0.0.0/17.40-167.31",
+          "13R/19.00-237.50",
+          "5K/5.37-132.47",
+          "J7H/8.50-130.77",
+          "HH/9.00-75.00",
+          "A5R/0.00-0.00"
+        ],
+        "bowl": [
+          "13T.19.12.0.0",
+          "IY.27.12.0.1",
+          "7TJ.2.6.0.1",
+          "AO.28.12.0.1",
+          "182.32.11.0.0",
+          "ME.25.6.0.0"
+        ],
+        "extras": "4.0.7.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "13T": "Naseem Shah",
+          "182": "Ali Naseer",
+          "1CQ": "Brandon King",
+          "1CR": "Romario Shepherd",
+          "1D2": "Azam Khan",
+          "1ZX": "Max Bryant",
+          "4": "Kuthethur Vasudevadas",
+          "5K": "Sunil Narine",
+          "5R": "Kieron Pollard",
+          "7TJ": "Aayan Afzal Khan",
+          "A5R": "Muhammad Rohid Khan",
+          "AO": "Chris Jordan",
+          "B6": "Nicholas Pooran",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "IY": "Dushmantha Chameera",
+          "J7H": "Tahir Zaman",
+          "JR": "Andre Fletcher",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1ZX.7.11.JR.11.7.27.18",
+          "JR.1.3.5R.1.2.2.5",
+          "5R.6.6.GE.7.2.14.8",
+          "GE.45.14.1D2.23.10.70.24",
+          "GE.24.5.1CR.0.0.24.5"
+        ]
+      },
       "runs": 137,
       "team": "UAE Bulls",
       "wickets": 4

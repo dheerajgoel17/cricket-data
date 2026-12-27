@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "ANO.51.46.4.2.88.93.2.C3K.DW7/17.27-112.48/",
+          "BX0.2.4.0.0.15.10.2.U9.6SR/15.45-83.74/",
+          "678.19.22.1.0.58.54.2.7I1.C3K/20.19-83.84/",
+          "QR.20.22.0.0.97.104.5.7I1/27.16-93.55/",
+          "B4L.19.13.2.0.116.126.2.U9.98E/16.55-103.73/",
+          "1H8.6.9.0.0.114.124.8.7HY.W1/19.11-94.87/",
+          "WS.0.1.0.0.119.127.2.U9.TT/10.21-81.48/",
+          "9PL.0.1.0.0.117.126.2.U9.DW7/8.10-71.68/",
+          "TM.1.1.0.0/1.50-50.00",
+          "ANN.2.1.0.0/4.00-200.00",
+          "7EU/2.00-28.57"
+        ],
+        "bowl": [
+          "U9.21.24.0.4",
+          "7HY.17.24.0.1",
+          "VK.8.6.0.0",
+          "WP.27.18.0.0",
+          "7I1.21.24.0.2",
+          "C3K.20.12.0.1",
+          "6SR.7.6.0.0",
+          "DW7.8.6.0.0"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "1H8": "Sobhana Mostary",
+          "2": "Ganapathi Vignesh",
+          "678": "Sharmin Akhter",
+          "6SR": "Frederique Overdijk",
+          "7EU": "Sanjida Akter Meghla",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "98E": "Phebe Molkenboer",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "ANO": "Dilara Akter",
+          "B4L": "Shorna Akter",
+          "BX0": "Shathi Rani",
+          "C3K": "Carlijn van Koolwijk",
+          "DW7": "Sanya Khurana",
+          "QR": "Nigar Sultana",
+          "TM": "Jannatul Ferdus",
+          "TT": "Sterre Kalis",
+          "U9": "Heather Siegers",
+          "VK": "Robine Rijke",
+          "W1": "Babette de Leede",
+          "WP": "Silver Siegers",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": [
+          "ANO.7.11.BX0.2.4.10.15",
+          "ANO.22.21.678.19.22.44.43",
+          "ANO.22.14.QR.14.16.39.30",
+          "QR.6.6.B4L.3.3.11.9",
+          "B4L.14.8.1H8.6.9.20.17",
+          "B4L.2.2.WS.0.0.2.2",
+          "WS.0.0.9PL.0.1.0.1",
+          "WS.0.1.TM.1.1.1.2",
+          "TM.0.0.ANN.2.1.2.1"
+        ]
+      },
       "runs": 129,
       "team": "Bangladesh Women",
       "wickets": 8
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "W1.17.20.1.0.30.28.2.9PL.TM/22.88-97.91/",
+          "U9.8.7.1.0.14.11.8.7EU.QR/20.58-120.95/",
+          "98E.20.24.1.0.73.69.8.9PL.QR/18.11-93.57/",
+          "TT.68.50.8.0/35.92-104.64",
+          "VK.1.2.0.0.76.70.4.ANN.9PL/19.96-100.74/",
+          "7HY.3.4.0.0.83.76.2.WS.9PL/14.48-92.86/",
+          "6SR.12.11.0.0/9.15-81.91",
+          "7I1/5.50-67.54",
+          "WP/5.23-66.02",
+          "C3K/5.44-73.13",
+          "DW7/16.46-100.00"
+        ],
+        "bowl": [
+          "7EU.27.24.0.1",
+          "ANN.24.24.0.0",
+          "9PL.22.24.0.2",
+          "TM.34.22.0.0",
+          "WS.22.24.0.1"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6SR": "Frederique Overdijk",
+          "7EU": "Sanjida Akter Meghla",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "98E": "Phebe Molkenboer",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "C3K": "Carlijn van Koolwijk",
+          "DW7": "Sanya Khurana",
+          "QR": "Nigar Sultana",
+          "TM": "Jannatul Ferdus",
+          "TT": "Sterre Kalis",
+          "U9": "Heather Siegers",
+          "VK": "Robine Rijke",
+          "W1": "Babette de Leede",
+          "WP": "Silver Siegers",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": [
+          "W1.3.7.U9.8.7.11.14",
+          "W1.14.13.98E.3.3.17.16",
+          "98E.17.21.TT.23.22.41.43",
+          "TT.0.1.VK.1.2.1.3",
+          "TT.3.3.7HY.3.4.6.7",
+          "TT.42.24.6SR.12.11.55.35"
+        ]
+      },
       "runs": 131,
       "team": "Netherlands Women",
       "wickets": 5

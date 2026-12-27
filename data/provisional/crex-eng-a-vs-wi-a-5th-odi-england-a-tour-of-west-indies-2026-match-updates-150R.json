@@ -6,12 +6,130 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "KC4.33.44.6.0.72.75.2.IX0.CTM/-/",
+          "B8L.5.6.1.0.10.19.2.CTM.6XO/-/",
+          "6SV.69.54.7.4.132.150.2.6WU.6XO/-/",
+          "1BJ.95.82.7.6.219.246.2.IX0.GTN/-/",
+          "6TQ.11.15.1.0.174.193.4.6WU.6XO/-/",
+          "19M.61.54.2.1.298.325.4.17T/-/",
+          "BP2.1.6.0.0.226.247.1.6WU/-/",
+          "1C9.12.19.0.0.263.281.2.GTN.ABQ/-/",
+          "1HY.10.12.1.0.287.309.2.CTM.GTN/-/",
+          "6R7.6.8.1.0.300.326.2.CTM.5YW/-/",
+          "J8P.0.1.0.0/-"
+        ],
+        "bowl": [
+          "GTN.72.54.0.1",
+          "CTM.58.54.1.3",
+          "6WU.52.60.0.2",
+          "2RS.53.54.0.0",
+          "IX0.61.60.0.2",
+          "ABQ.25.18.0.0"
+        ],
+        "extras": "3.2.17.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "17T": "Kevlon Anderson",
+          "19M": "Jack Haynes",
+          "1BJ": "Daniel Lawrence",
+          "1C9": "Liam Patterson-White",
+          "1HY": "Mason Crane",
+          "2RS": "Shadrack Descarte",
+          "5YW": "Keacy Carty",
+          "6R7": "Sam Cook",
+          "6SV": "Rehan Ahmed",
+          "6TQ": "James Rew",
+          "6WU": "Karima Gore",
+          "6XO": "Rivaldo Clarke",
+          "ABQ": "Jyd Goolie",
+          "B8L": "Ben McKinney",
+          "BP2": "Benjamin Kellaway",
+          "CTM": "Jediah Blades",
+          "GTN": "Stewart Thompson",
+          "IX0": "Micah McKenzie",
+          "J8P": "Naavya Sharma",
+          "KC4": "Ben Mayes"
+        },
+        "partnerships": [
+          "KC4.9.4.B8L.5.6.19.10",
+          "KC4.24.40.6SV.26.22.56.62",
+          "6SV.43.32.1BJ.31.28.75.60",
+          "1BJ.30.27.6TQ.11.15.43.42",
+          "1BJ.34.27.19M.16.18.53.45",
+          "19M.0.1.BP2.1.6.1.7",
+          "19M.20.18.1C9.12.19.34.37",
+          "19M.16.13.1HY.10.12.28.25",
+          "19M.9.4.6R7.6.7.16.11",
+          "6R7.0.1.J8P.0.1.1.2"
+        ]
+      },
       "runs": 326,
       "team": "England A",
       "wickets": 10
     },
     {
       "balls": 264,
+      "card": {
+        "bat": [
+          "188.46.65.3.2.134.109.8.1BJ.KC4/-/",
+          "5YW.20.17.1.2.38.38.2.J8P.1HY/-/",
+          "17T.2.6.0.0.45.41.1.1C9/-/",
+          "5Z0.49.73.4.1.179.147.3.BP2/-/",
+          "ABQ.35.32.3.2.215.192.5.1HY/-/",
+          "6XO.9.9.0.1.194.168.1.6SV/-/",
+          "2RS.1.4.0.0.199.169.2.1HY.6R7/-/",
+          "6WU.61.40.2.7/-",
+          "CTM.0.3.0.0.222.201.1.6SV/-/",
+          "IX0.0.6.0.0.237.214.2.1HY.BP2/-/",
+          "GTN.0.11.0.0.264.238.1.6SV/-/"
+        ],
+        "bowl": [
+          "6R7.17.18.0.0",
+          "1C9.40.48.0.1",
+          "J8P.5.12.0.1",
+          "BP2.30.42.0.1",
+          "6SV.62.54.1.3",
+          "1HY.62.60.1.3",
+          "1BJ.16.30.1.1"
+        ],
+        "extras": "4.2.8.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "17T": "Kevlon Anderson",
+          "188": "Kirk McKenzie",
+          "1BJ": "Daniel Lawrence",
+          "1C9": "Liam Patterson-White",
+          "1HY": "Mason Crane",
+          "2RS": "Shadrack Descarte",
+          "5YW": "Keacy Carty",
+          "5Z0": "Alick Athanaze",
+          "6R7": "Sam Cook",
+          "6SV": "Rehan Ahmed",
+          "6WU": "Karima Gore",
+          "6XO": "Rivaldo Clarke",
+          "ABQ": "Jyd Goolie",
+          "BP2": "Benjamin Kellaway",
+          "CTM": "Jediah Blades",
+          "GTN": "Stewart Thompson",
+          "IX0": "Micah McKenzie",
+          "J8P": "Naavya Sharma",
+          "KC4": "Ben Mayes"
+        },
+        "partnerships": [
+          "188.17.21.5YW.20.17.38.38",
+          "188.1.1.17T.2.6.3.7",
+          "188.28.43.5Z0.30.47.68.90",
+          "5Z0.19.26.ABQ.15.20.38.46",
+          "ABQ.12.6.6XO.9.9.21.15",
+          "ABQ.0.1.2RS.1.4.1.5",
+          "ABQ.8.5.6WU.15.11.23.16",
+          "6WU.9.4.CTM.0.3.9.7",
+          "6WU.13.9.IX0.0.6.13.15",
+          "6WU.24.16.GTN.0.11.24.27"
+        ]
+      },
       "runs": 238,
       "team": "West Indies A",
       "wickets": 10

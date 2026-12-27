@@ -6,12 +6,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7XM.60.39.7.1.77.129.2.7XL.EG2/-/",
+          "8XQ.32.16.2.3.31.54.1.ETT/0.50-8.33/",
+          "AU.1.2.0.0.35.60.1.ETT/10.50-77.78/",
+          "C3V.64.30.5.4.95.179.2.EG2.EW9/21.00-95.45/",
+          "5N8.37.15.1.4.111.203.3.5TN/34.00-158.14/",
+          "E76.2.4.0.0.101.188.2.5TN.7XL/78.00-144.44/",
+          "5O1.5.4.1.0.109.202.2.5TN.EW9/15.00-150.00/",
+          "901.20.7.0.3/-",
+          "C4E.3.3.0.0/1.00-20.00",
+          "E6T/1.00-50.00",
+          "5O2/1.00-100.00"
+        ],
+        "bowl": [
+          "5TN.41.24.0.3",
+          "E7.45.24.0.0",
+          "ETT.53.24.0.2",
+          "EG2.34.24.0.1",
+          "7XL.20.12.0.1",
+          "7E0.32.12.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "5TN": "MD Nidheesh",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "7XM": "Shaik Rasheed",
+          "8XQ": "M Hemanth Reddy",
+          "901": "Kalidindi Raju",
+          "AU": "Ricky Bhui",
+          "C3V": "Seeram Venkata Rahul",
+          "C4E": "Satyanarayana Raju",
+          "E6T": "Bailapudi Yeswanth",
+          "E7": "KM Asif",
+          "E76": "SDNV Prasad",
+          "EG2": "Karthik B Nair",
+          "ETT": "Biju Narayanan",
+          "EW9": "Govind Pai"
+        },
+        "partnerships": [
+          "7XM.22.15.8XQ.32.16.54.31",
+          "7XM.5.2.AU.1.2.6.4",
+          "7XM.33.22.C3V.35.20.69.42",
+          "C3V.29.10.5N8.21.8.50.18",
+          "5N8.7.2.E76.2.4.9.6",
+          "5N8.9.4.5O1.5.4.14.8",
+          "5N8.0.1.901.1.1.1.2",
+          "901.19.6.C4E.3.3.22.9"
+        ]
+      },
       "runs": 225,
       "team": "Andhra",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "72.26.13.1.3.20.27.3.C4E/25.50-268.42/",
+          "5TG.4.10.0.0.26.33.2.5O1.AU/75.00-159.57/",
+          "EW9.36.25.1.2.70.91.2.901.E76/-/",
+          "2WK.13.14.0.0.56.74.2.5O1.901/12.50-108.70/",
+          "7XL.70.35.5.5/-",
+          "5TH.13.10.1.0.91.125.2.901.E6T/98.00-148.48/",
+          "7E0.27.13.3.1/-",
+          "EG2/8.00-114.29",
+          "ETT/0.00-0.00",
+          "5TN/7.00-116.67",
+          "E7/0.00-0.00"
+        ],
+        "bowl": [
+          "5O2.52.24.0.0",
+          "C4E.33.24.0.1",
+          "5O1.42.24.0.2",
+          "901.33.24.0.2",
+          "E6T.36.24.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WK": "Vishnu Vinod",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TN": "MD Nidheesh",
+          "72": "Sanju Samson",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "901": "Kalidindi Raju",
+          "AU": "Ricky Bhui",
+          "C4E": "Satyanarayana Raju",
+          "E6T": "Bailapudi Yeswanth",
+          "E7": "KM Asif",
+          "E76": "SDNV Prasad",
+          "EG2": "Karthik B Nair",
+          "ETT": "Biju Narayanan",
+          "EW9": "Govind Pai"
+        },
+        "partnerships": [
+          "72.26.13.5TG.1.7.27.20",
+          "5TG.3.3.EW9.3.3.6.6",
+          "EW9.28.16.2WK.13.14.41.30",
+          "EW9.5.6.7XL.12.8.17.14",
+          "7XL.19.11.5TH.13.10.34.21",
+          "7XL.39.16.7E0.27.13.71.29"
+        ]
+      },
       "runs": 196,
       "team": "Kerala",
       "wickets": 5

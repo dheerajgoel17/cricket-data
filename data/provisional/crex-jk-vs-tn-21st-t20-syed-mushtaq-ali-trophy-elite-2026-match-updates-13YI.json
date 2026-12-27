@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IK.70.37.10.3.58.97.2.28W.284/23.00-153.33/",
+          "MNF.8.9.1.0.19.27.2.284.6LU/-/",
+          "5IA.53.34.2.4.90.157.2.4PA.6LU/7.00-116.67/",
+          "GUF.16.12.0.1.91.157.1.284/70.00-114.75/",
+          "4P7.29.14.1.3.114.195.2.28W.4PA/9.00-225.00/",
+          "5JG.9.10.1.0/2.00-66.67",
+          "5K7.0.0.0.0.115.195.4.E6/2.00-28.57/",
+          "CPW.0.2.0.0.117.195.2.6PW.6Q4/-/",
+          "MC6.6.3.1.0/-",
+          "A1H/5.00-50.00",
+          "K80/3.00-42.86"
+        ],
+        "bowl": [
+          "8WR.20.12.0.0",
+          "28W.49.24.0.2",
+          "4PA.31.24.0.1",
+          "284.36.24.0.2",
+          "6PW.42.24.0.1",
+          "3VF.19.12.0.0"
+        ],
+        "extras": "4.0.5.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "28W": "V Athisayaraj Davidson",
+          "3VF": "Shahrukh Khan",
+          "4P7": "Abdul Samad",
+          "4PA": "Manimaran Siddharth",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "6LU": "Tushar Raheja",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "8WR": "Sunny Sandhu",
+          "A1H": "Sunil Kumar",
+          "CPW": "Lone Nasir Muzaffar",
+          "E6": "Narayan Jagadeesan",
+          "GUF": "Yawer Hassan Khan",
+          "K80": "Brijesh Sharma",
+          "MC6": "Kawalpreet Singh",
+          "MNF": "Dikshant Kundal"
+        },
+        "partnerships": [
+          "5IK.14.11.MNF.8.9.27.20",
+          "5IK.56.26.5IA.13.13.70.39",
+          "5IA.40.21.GUF.16.11.60.32",
+          "GUF.0.1.4P7.0.0.0.1",
+          "4P7.29.14.5JG.9.9.38.23",
+          "5JG.0.1.5K7.0.0.0.1",
+          "5JG.0.0.CPW.0.1.0.1",
+          "5JG.0.0.MC6.6.3.6.3"
+        ]
+      },
       "runs": 201,
       "team": "Jammu and Kashmir",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6Q4.67.31.9.3.62.104.2.5K7.K80/38.00-135.71/",
+          "6LU.0.2.0.0.5.5.2.A1H.5IK/0.00-0.00/",
+          "BPI.29.23.4.1.46.80.2.CPW.5JG/33.00-97.06/",
+          "E6.35.20.3.2.91.145.2.K80.4P7/5.00-71.43/",
+          "3VF.2.4.0.0.70.116.2.CPW.4P7/46.00-153.33/",
+          "8WR.5.5.0.0.77.123.2.K80.4P7/5.00-166.67/",
+          "284.3.5.0.0.86.133.2.5JG.4P7/4.00-200.00/",
+          "6MY.24.10.2.2.110.176.2.A1H.CPW/31.00-238.46/",
+          "6PW.7.9.1.0.107.172.2.CPW.5K7/1.00-100.00/",
+          "4PA.8.6.2.0/-",
+          "28W.10.6.2.0/0.00-0.00"
+        ],
+        "bowl": [
+          "A1H.32.24.0.2",
+          "5K7.40.24.0.1",
+          "5JG.48.24.0.1",
+          "K80.31.24.0.2",
+          "CPW.42.24.0.3"
+        ],
+        "extras": "0.2.2.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "28W": "V Athisayaraj Davidson",
+          "3VF": "Shahrukh Khan",
+          "4P7": "Abdul Samad",
+          "4PA": "Manimaran Siddharth",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "6LU": "Tushar Raheja",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "8WR": "Sunny Sandhu",
+          "A1H": "Sunil Kumar",
+          "BPI": "Sachin B",
+          "CPW": "Lone Nasir Muzaffar",
+          "E6": "Narayan Jagadeesan",
+          "K80": "Brijesh Sharma"
+        },
+        "partnerships": [
+          "6Q4.4.3.6LU.0.2.5.5",
+          "6Q4.45.18.BPI.29.23.75.41",
+          "6Q4.18.10.E6.6.6.24.16",
+          "E6.9.4.3VF.2.4.12.8",
+          "E6.2.2.8WR.5.5.7.7",
+          "E6.7.4.284.3.5.10.9",
+          "E6.11.4.6MY.1.1.12.5",
+          "6MY.19.7.6PW.7.9.27.16",
+          "6MY.4.2.4PA.0.1.4.3",
+          "4PA.8.5.28W.10.6.19.11"
+        ]
+      },
       "runs": 195,
       "team": "Tamil Nadu",
       "wickets": 9

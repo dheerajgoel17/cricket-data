@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1CQ.29.18.2.2.33.51.2.9M.97/16.79-176.24/",
+          "B6.50.23.3.5.46.88.4.AM/30.91-217.87/",
+          "EH.17.14.2.0.60.110.4.1SA.97/27.50-218.25/",
+          "ME.1.2.0.0.54.102.2.CJ4.BOV/25.78-171.85/",
+          "1FV.6.3.1.0/2.00-40.00",
+          "3DX/21.58-191.14",
+          "4O2/0.00-0.00",
+          "7TJ/14.00-135.48",
+          "13T/18.00-180.00",
+          "IY/0.00-0.00",
+          "4XS/8.00-72.73"
+        ],
+        "bowl": [
+          "9M.11.12.0.1",
+          "1SA.22.12.0.0",
+          "AM.31.12.0.0",
+          "CJ4.11.12.0.1",
+          "97.32.12.0.0"
+        ],
+        "extras": "0.3.4.0.0",
+        "names": {
+          "13T": "Naseem Shah",
+          "1CQ": "Brandon King",
+          "1FV": "Obus Pienaar",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "3DX": "Muhammad Waseem",
+          "4O2": "Tajinder Singh",
+          "4XS": "Maheesh Theekshana",
+          "7TJ": "Aayan Afzal Khan",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "AM": "Hardus Viljoen",
+          "B6": "Nicholas Pooran",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "EH": "Sherfane Rutherford",
+          "IY": "Dushmantha Chameera",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1CQ.29.18.B6.19.15.51.33",
+          "B6.31.8.EH.6.5.37.13",
+          "EH.9.6.ME.1.2.14.8",
+          "EH.2.3.1FV.6.3.8.6"
+        ]
+      },
       "runs": 110,
       "team": "Royal Desert Champions",
       "wickets": 4
     },
     {
       "balls": 50,
+      "card": {
+        "bat": [
+          "214.34.20.4.1.43.89.2.EH.1CQ/23.81-173.18/",
+          "8K.0.1.0.0.4.7.2.13T.1FV/19.12-166.05/",
+          "B7.59.25.6.4/29.33-185.65",
+          "D8.11.4.1.1/30.40-202.32",
+          "FD/23.79-185.00",
+          "97/32.38-211.43",
+          "1SA/11.67-155.56",
+          "BOV/0.00-0.00",
+          "9M/21.00-105.00",
+          "AM/7.00-100.00",
+          "CJ4/6.00-120.00"
+        ],
+        "bowl": [
+          "13T.19.12.0.1",
+          "IY.19.12.0.0",
+          "4XS.15.6.0.0",
+          "4O2.21.6.0.0",
+          "ME.15.6.0.0",
+          "EH.13.6.0.1",
+          "7TJ.9.2.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "13T": "Naseem Shah",
+          "1CQ": "Brandon King",
+          "1FV": "Obus Pienaar",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "214": "Kyle Mayers",
+          "4O2": "Tajinder Singh",
+          "4XS": "Maheesh Theekshana",
+          "7TJ": "Aayan Afzal Khan",
+          "8K": "Alex Hales",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "AM": "Hardus Viljoen",
+          "B7": "Shimron Hetmyer",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "D8": "Rovman Powell",
+          "EH": "Sherfane Rutherford",
+          "FD": "Kusal Perera",
+          "IY": "Dushmantha Chameera",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "214.7.3.8K.0.1.7.4",
+          "214.27.17.B7.51.22.82.39",
+          "B7.8.3.D8.11.4.22.7"
+        ]
+      },
       "runs": 111,
       "team": "Emirates Eagles",
       "wickets": 2

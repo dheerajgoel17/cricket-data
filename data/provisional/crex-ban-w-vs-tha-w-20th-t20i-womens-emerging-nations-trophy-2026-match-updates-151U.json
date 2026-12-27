@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "ANO.2.8.0.0.11.7.2.1HA.1HH/17.96-112.39/",
+          "BX0.12.8.1.0.18.15.1.6V7/14.33-83.09/",
+          "678.16.23.2.0.57.53.5.1HL/20.16-83.90/",
+          "QR.45.36.5.0.106.110.2.1HE.1H7/27.09-93.53/",
+          "1H8.28.26.5.0.96.99.1.1HE/18.90-94.67/",
+          "B4L.14.11.1.0/16.60-104.54",
+          "WS.12.8.1.0.120.132.4.6V7.1HK/10.04-81.37/",
+          "9PL/7.71-71.37",
+          "TM/2.00-57.14",
+          "ANN/6.00-200.00",
+          "7EU/2.00-28.57"
+        ],
+        "bowl": [
+          "1HD.21.18.0.0",
+          "1HA.24.24.1.1",
+          "6V7.21.18.0.1",
+          "1HL.20.24.0.1",
+          "1HK.23.18.0.0",
+          "QOH.11.6.0.0",
+          "1HE.11.12.0.2"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1H7": "Naruemol Chaiwai",
+          "1H8": "Sobhana Mostary",
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HE": "Chanida Sutthiruang",
+          "1HH": "Nannapat Koncharoenkai",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "4": "Kuthethur Vasudevadas",
+          "678": "Sharmin Akhter",
+          "6V7": "Sunida Chaturongrattana",
+          "7EU": "Sanjida Akter Meghla",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "ANO": "Dilara Akter",
+          "B4L": "Shorna Akter",
+          "BX0": "Shathi Rani",
+          "QOH": "Sarnsiree Plant",
+          "QR": "Nigar Sultana",
+          "TM": "Jannatul Ferdus",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": [
+          "ANO.2.8.BX0.5.3.7.11",
+          "BX0.7.5.678.1.2.8.7",
+          "678.15.21.QR.23.18.38.39",
+          "QR.15.13.1H8.28.26.46.39",
+          "QR.7.5.B4L.4.5.11.10",
+          "B4L.10.6.WS.12.8.22.14"
+        ]
+      },
       "runs": 132,
       "team": "Bangladesh Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1H9.0.3.0.0.3.0.5.7EU/31.10-100.00/",
+          "1HD.17.15.1.1.39.42.1.WS/12.14-86.33/",
+          "1HH.57.51.6.1.108.112.2.TM.B4L/29.32-91.59/",
+          "1H7.33.36.3.0.98.94.8.7EU.QR/23.25-81.89/",
+          "QOH.13.11.0.0/10.00-76.92",
+          "1HE.3.3.0.0.118.124.4.7EU.TM/13.84-89.38/",
+          "6V6.4.1.1.0/11.06-74.00",
+          "1HL/6.50-60.12",
+          "1HK/4.63-74.51",
+          "1HA/14.50-73.29",
+          "6V7/8.23-62.94"
+        ],
+        "bowl": [
+          "7EU.24.24.1.2",
+          "ANN.17.12.0.0",
+          "9PL.28.24.0.0",
+          "WS.20.18.0.1",
+          "B4L.12.18.0.0",
+          "TM.27.24.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "1H7": "Naruemol Chaiwai",
+          "1H9": "Natthakan Chantham",
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HE": "Chanida Sutthiruang",
+          "1HH": "Nannapat Koncharoenkai",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "4": "Kuthethur Vasudevadas",
+          "6V6": "Aphisara Suwanchonrathi",
+          "6V7": "Sunida Chaturongrattana",
+          "7EU": "Sanjida Akter Meghla",
+          "9PL": "Rabeya Khan",
+          "ANN": "Disha Biswas",
+          "B4L": "Shorna Akter",
+          "QOH": "Sarnsiree Plant",
+          "QR": "Nigar Sultana",
+          "TM": "Jannatul Ferdus",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": [
+          "1H9.0.3.1HD.0.0.0.3",
+          "1HD.17.15.1HH.23.21.42.36",
+          "1HH.19.23.1H7.33.36.52.59",
+          "1HH.15.7.QOH.3.3.18.10",
+          "QOH.9.7.1HE.3.3.12.10",
+          "QOH.1.1.6V6.4.1.5.2"
+        ]
+      },
       "runs": 129,
       "team": "Thailand Women",
       "wickets": 5
