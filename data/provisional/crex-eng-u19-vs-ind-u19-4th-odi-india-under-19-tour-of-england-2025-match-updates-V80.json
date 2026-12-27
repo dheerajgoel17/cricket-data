@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "FCM.5.14.1.0.19.14.2.ECY.KC5/10.50-67.74/",
+          "DBT.143.78.13.10.163.233.2.KC4.KC5/59.67-213.10/",
+          "BZD.129.121.15.3.256.328.2.E9R.KC4/37.67-91.87/",
+          "HN7.0.7.0.0.173.234.1.D55/45.50-85.05/",
+          "FV1.0.1.0.0.174.234.1.D55/11.00-47.83/",
+          "JYV.23.33.1.0.253.327.2.E9R.KC5/44.50-103.49/",
+          "KBV.2.6.0.0.266.331.2.E9R.D55/88.00-107.32/",
+          "K12.9.14.0.0.279.345.2.E9R.JVN/35.00-94.59/",
+          "K72.3.6.0.0.284.348.2.D55.KC1/0.00-0.00/",
+          "E33.15.11.2.0/1.00-33.33",
+          "JVD.2.9.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "D55.54.60.0.3",
+          "ECY.49.48.0.1",
+          "E9R.63.48.0.4",
+          "C2X.97.60.0.0",
+          "KC0.71.60.0.0",
+          "KC4.24.24.1.1"
+        ],
+        "extras": "0.5.27.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "BZD": "Vihaan Malhotra",
+          "C2X": "Tazeem Chaudry Ali",
+          "D55": "Sebastian Morgan",
+          "DBT": "Vaibhav Sooryavanshi",
+          "E33": "Yudhajit Guha",
+          "E9R": "Jack Home",
+          "ECY": "James Minto",
+          "FCM": "Ayush Mhatre",
+          "FV1": "Harvansh Singh",
+          "HN7": "Rahul Kumar",
+          "JVD": "Naman Pushpak",
+          "JVN": "Thomas Rew",
+          "JYV": "Abhigyan Kundu",
+          "K12": "RS Ambrish",
+          "K72": "Deepesh Devendran",
+          "KBV": "Kanishk Chouhan",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores"
+        },
+        "partnerships": [
+          "FCM.5.14.DBT.3.5.14.19",
+          "DBT.140.73.BZD.61.71.219.144",
+          "BZD.1.3.HN7.0.7.1.10",
+          "BZD.0.0.FV1.0.1.0.1",
+          "BZD.67.46.JYV.23.33.93.79",
+          "BZD.0.1.KBV.1.2.1.3",
+          "KBV.1.4.K12.2.6.3.10",
+          "K12.7.8.K72.3.5.14.13",
+          "K72.0.1.E33.2.4.3.5",
+          "E33.13.7.JVD.2.9.15.16"
+        ]
+      },
       "runs": 363,
       "team": "India U19",
       "wickets": 9
     },
     {
       "balls": 273,
+      "card": {
+        "bat": [
+          "KC1.67.59.10.0.118.132.2.KBV.BZD/29.00-89.69/",
+          "KC5.52.41.8.1.85.104.2.JVD.K72/7.33-55.00/",
+          "KC4.0.1.0.0.86.104.5.JVD/24.67-92.50/",
+          "EE4.107.91.7.4.260.284.5.K12/37.00-62.01/",
+          "JVN.19.24.2.0.169.192.4.E33/106.00-155.88/",
+          "KC3.2.10.0.0.186.201.2.K12.KBV/-/",
+          "KC0.3.2.0.0.192.205.4.BZD.FV1/14.67-70.97/",
+          "D55.8.10.1.0.209.226.4.BZD/53.00-108.16/",
+          "E9R.12.15.2.0.244.263.1.K72/4.00-47.06/",
+          "ECY.19.13.2.1/10.00-32.26",
+          "C2X.13.7.1.1.273.308.2.JVD.KBV/10.00-40.00/"
+        ],
+        "bowl": [
+          "E33.48.48.1.0",
+          "K72.65.54.0.1",
+          "KBV.54.48.0.1",
+          "K12.55.48.0.2",
+          "JVD.63.51.0.3",
+          "BZD.21.24.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "BZD": "Vihaan Malhotra",
+          "C2X": "Tazeem Chaudry Ali",
+          "D55": "Sebastian Morgan",
+          "E33": "Yudhajit Guha",
+          "E9R": "Jack Home",
+          "ECY": "James Minto",
+          "EE4": "Rocky Flintoff",
+          "FV1": "Harvansh Singh",
+          "JVD": "Naman Pushpak",
+          "JVN": "Thomas Rew",
+          "K12": "RS Ambrish",
+          "K72": "Deepesh Devendran",
+          "KBV": "Kanishk Chouhan",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC3": "James Isbell",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores"
+        },
+        "partnerships": [
+          "KC1.51.44.KC5.52.41.104.85",
+          "KC1.0.0.KC4.0.1.0.1",
+          "KC1.16.15.EE4.12.17.28.32",
+          "EE4.39.27.JVN.19.24.60.51",
+          "EE4.7.7.KC3.2.10.9.17",
+          "EE4.1.4.KC0.3.2.4.6",
+          "EE4.11.7.D55.8.10.21.17",
+          "EE4.25.20.E9R.12.15.37.35",
+          "EE4.12.9.ECY.8.7.21.16",
+          "ECY.11.6.C2X.13.7.24.13"
+        ]
+      },
       "runs": 308,
       "team": "England U19",
       "wickets": 10

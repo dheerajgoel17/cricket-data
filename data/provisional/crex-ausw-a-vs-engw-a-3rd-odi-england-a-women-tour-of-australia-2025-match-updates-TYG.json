@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 281,
+      "card": {
+        "bat": [
+          "3EH.14.25.2.0.33.17.2.6D6.8SJ/42.97-78.75/",
+          "4WO.0.2.0.0.8.0.2.6D6.8SJ/45.34-81.27/",
+          "37Q.53.80.6.0.199.129.2.6D1.3MB/42.65-87.49/",
+          "4WP.2.11.0.0.52.22.5.X0/31.94-71.03/",
+          "37H.2.13.0.0.72.27.2.6D6.8SJ/36.50-79.09/",
+          "389.0.4.0.0.77.29.5.8SN/32.97-74.49/",
+          "4WK.76.92.6.0.279.194.1.8SN/29.93-70.60/",
+          "B3U.0.3.0.0.202.129.2.6D1.8SJ/25.13-77.61/",
+          "36N.20.32.2.0.255.177.1.VP/20.08-77.68/",
+          "4WL.13.18.1.0.281.195.2.8SN.6DO/15.73-57.42/",
+          "38E.1.1.0.0/12.53-66.15"
+        ],
+        "bowl": [
+          "X0.20.42.2.1",
+          "6D6.30.60.1.3",
+          "8SN.32.53.0.3",
+          "VP.44.54.0.1",
+          "6D1.55.60.0.2",
+          "8SU.10.12.0.0"
+        ],
+        "extras": "0.4.10.0.0",
+        "names": {
+          "36N": "Hannah Darlington",
+          "37H": "Charli Knott",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "3MB": "Hollie Armitage",
+          "4": "Kuthethur Vasudevadas",
+          "4WK": "Ella Hayward",
+          "4WL": "Sophie Day",
+          "4WO": "Georgia Voll",
+          "4WP": "Anika Learoyd",
+          "6D1": "Georgia Davis",
+          "6D6": "Grace Potts",
+          "6DO": "Alice Capsey",
+          "8SJ": "Seren Anna Smale",
+          "8SN": "Ryana MacDonald-Gay",
+          "8SU": "Jodi Grewcock",
+          "B3U": "Sianna Ginger",
+          "VP": "Kirstie Gordon",
+          "X0": "Mahika Gaur"
+        },
+        "partnerships": [
+          "3EH.0.6.4WO.0.2.0.8",
+          "3EH.14.19.37Q.1.6.17.25",
+          "37Q.3.8.4WP.2.11.5.19",
+          "37Q.3.7.37H.2.13.5.20",
+          "37Q.1.1.389.0.4.2.5",
+          "37Q.45.58.4WK.49.64.100.122",
+          "4WK.0.0.B3U.0.3.0.3",
+          "4WK.23.21.36N.20.32.48.53",
+          "4WK.4.7.4WL.13.17.17.24",
+          "4WL.0.1.38E.1.1.1.2"
+        ]
+      },
       "runs": 195,
       "team": "Australia A Women",
       "wickets": 10
     },
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "6EB.0.9.0.0.10.1.1.B3U/38.90-69.30/",
+          "8SU.10.13.2.0.40.23.2.38E.389/28.00-65.95/",
+          "3MB.4.10.0.0.27.11.1.38E/37.17-83.76/",
+          "6DO.20.39.3.1.96.64.2.4WL.4WP/22.22-74.35/",
+          "6FC.83.102.9.0.256.164.1.4WK/29.31-86.69/",
+          "8SJ.34.67.2.0.233.152.4.B3U/29.00-68.70/",
+          "8SN.16.30.2.0.285.182.2.4WL.38E/20.30-70.98/",
+          "VP.0.3.0.0.260.165.2.37H.4WL/17.95-56.35/",
+          "6D1.18.19.2.0.294.195.4.4WK.389/12.18-57.02/",
+          "6D6.5.4.1.0/16.63-48.01",
+          "X0.0.0.0.0/5.86-45.05"
+        ],
+        "bowl": [
+          "38E.50.54.1.2",
+          "B3U.31.56.1.1",
+          "4WK.24.60.2.1",
+          "36N.8.6.0.0",
+          "4WL.43.60.0.2",
+          "37H.39.60.1.1"
+        ],
+        "extras": "2.2.5.0.0",
+        "names": {
+          "36N": "Hannah Darlington",
+          "37H": "Charli Knott",
+          "389": "Nicole Faltum",
+          "38E": "Nicola Hancock",
+          "3MB": "Hollie Armitage",
+          "4": "Kuthethur Vasudevadas",
+          "4WK": "Ella Hayward",
+          "4WL": "Sophie Day",
+          "4WP": "Anika Learoyd",
+          "6D1": "Georgia Davis",
+          "6D6": "Grace Potts",
+          "6DO": "Alice Capsey",
+          "6EB": "Grace Scrivens",
+          "6FC": "Paige Scholfield",
+          "8SJ": "Seren Anna Smale",
+          "8SN": "Ryana MacDonald-Gay",
+          "8SU": "Jodi Grewcock",
+          "B3U": "Sianna Ginger",
+          "VP": "Kirstie Gordon",
+          "X0": "Mahika Gaur"
+        },
+        "partnerships": [
+          "6EB.0.9.8SU.1.1.1.10",
+          "8SU.5.7.3MB.4.10.10.17",
+          "8SU.4.5.6DO.4.8.12.13",
+          "6DO.16.31.6FC.24.25.41.56",
+          "6FC.51.70.8SJ.34.67.88.137",
+          "6FC.8.7.8SN.4.16.12.23",
+          "8SN.1.1.VP.0.3.1.4",
+          "8SN.11.13.6D1.6.12.17.25",
+          "6D1.12.7.6D6.1.2.13.9",
+          "6D6.4.2.X0.0.0.4.2"
+        ]
+      },
       "runs": 199,
       "team": "England A Women",
       "wickets": 9

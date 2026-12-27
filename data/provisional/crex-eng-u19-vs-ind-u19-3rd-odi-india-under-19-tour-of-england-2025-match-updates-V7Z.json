@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 240,
+      "card": {
+        "bat": [
+          "KC1.62.61.8.1.129.133.1.JVD/12.50-69.44/",
+          "KBJ.41.43.4.2.78.78.2.BZD.JYV/26.50-91.38/",
+          "KC4.31.32.3.1.150.155.1.KBV/21.50-89.58/",
+          "EE4.16.21.2.0.159.160.2.KBV.BZD/47.50-60.13/",
+          "JVN.76.44.9.3/68.00-147.83",
+          "KC5.0.4.0.0.169.168.2.KBV.FV1/11.00-61.11/",
+          "KC0.21.26.1.1.220.228.2.K72.HN7/11.50-63.89/",
+          "D55.10.9.1.0/43.00-107.50",
+          "ECY/10.00-32.26",
+          "HK0/-",
+          "EIQ/12.00-109.09"
+        ],
+        "bowl": [
+          "KBX.46.36.0.0",
+          "K72.80.48.0.1",
+          "KBV.30.48.1.3",
+          "K12.45.42.0.0",
+          "BZD.18.18.0.1",
+          "JVD.45.48.0.1"
+        ],
+        "extras": "0.4.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "BZD": "Vihaan Malhotra",
+          "D55": "Sebastian Morgan",
+          "ECY": "James Minto",
+          "EE4": "Rocky Flintoff",
+          "EIQ": "Alex Green",
+          "FV1": "Harvansh Singh",
+          "HK0": "Alex Wade",
+          "HN7": "Rahul Kumar",
+          "JVD": "Naman Pushpak",
+          "JVN": "Thomas Rew",
+          "JYV": "Abhigyan Kundu",
+          "K12": "RS Ambrish",
+          "K72": "Deepesh Devendran",
+          "KBJ": "Isaac Mohammed",
+          "KBV": "Kanishk Chouhan",
+          "KBX": "Henil Patel",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores"
+        },
+        "partnerships": [
+          "KC1.30.35.KBJ.41.43.78.78",
+          "KC1.32.26.KC4.22.25.55.51",
+          "KC4.9.7.EE4.13.14.22.21",
+          "EE4.3.7.JVN.2.2.5.9",
+          "JVN.8.6.KC5.0.4.8.10",
+          "JVN.37.25.KC0.21.26.60.51",
+          "JVN.29.11.D55.10.9.40.20"
+        ]
+      },
       "runs": 268,
       "team": "England U19",
       "wickets": 6
     },
     {
       "balls": 207,
+      "card": {
+        "bat": [
+          "JYV.12.11.2.0.24.38.2.ECY.KC4/77.00-102.67/",
+          "DBT.86.31.6.9.48.111.2.HK0.KC5/46.50-175.47/",
+          "BZD.46.34.7.1.102.169.3.KC0/33.50-75.28/",
+          "KEP.0.3.0.0.57.122.2.HK0.KC5/19.00-65.52/",
+          "HN7.27.35.2.1.120.186.2.D55.KC4/64.00-88.89/",
+          "FV1.11.23.1.0.139.199.1.EIQ/-/",
+          "KBV.43.42.6.1/45.00-112.50",
+          "K12.31.30.3.1/4.00-57.14",
+          "K72/-",
+          "KBX/7.00-87.50",
+          "JVD/-"
+        ],
+        "bowl": [
+          "D55.61.39.0.1",
+          "ECY.50.30.0.1",
+          "KC0.47.48.0.1",
+          "HK0.58.48.0.2",
+          "EIQ.47.36.0.1",
+          "KC4.9.6.0.0"
+        ],
+        "extras": "1.1.14.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "BZD": "Vihaan Malhotra",
+          "D55": "Sebastian Morgan",
+          "DBT": "Vaibhav Sooryavanshi",
+          "ECY": "James Minto",
+          "EIQ": "Alex Green",
+          "FV1": "Harvansh Singh",
+          "HK0": "Alex Wade",
+          "HN7": "Rahul Kumar",
+          "JVD": "Naman Pushpak",
+          "JYV": "Abhigyan Kundu",
+          "K12": "RS Ambrish",
+          "K72": "Deepesh Devendran",
+          "KBV": "Kanishk Chouhan",
+          "KBX": "Henil Patel",
+          "KC0": "Ralphie Albert",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "KEP": "Maulyarajsinh Chavda"
+        },
+        "partnerships": [
+          "JYV.12.11.DBT.24.13.38.24",
+          "DBT.62.18.BZD.11.6.73.24",
+          "BZD.10.6.KEP.0.3.11.9",
+          "BZD.25.22.HN7.21.24.47.46",
+          "HN7.6.11.FV1.7.8.17.19",
+          "FV1.4.15.KBV.7.4.13.19",
+          "KBV.36.38.K12.31.30.75.68"
+        ]
+      },
       "runs": 274,
       "team": "India U19",
       "wickets": 6

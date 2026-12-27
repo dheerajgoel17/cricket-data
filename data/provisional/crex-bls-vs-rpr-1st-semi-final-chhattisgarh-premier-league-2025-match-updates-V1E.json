@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A1X.16.18.3.0.40.48.2.E1E.5L8/42.07-147.78/",
+          "E0G.29.20.3.1.35.44.2.7YW.E1C/15.73-135.16/",
+          "IWK.23.29.0.0.120.140.4.CR8.E1C/32.50-137.32/",
+          "D5.1.3.0.0.46.51.2.E02.E1D/19.83-132.22/",
+          "633.7.10.0.0.60.61.4.7YW.E1C/14.69-101.60/",
+          "IX1.21.15.0.2.81.87.2.E02.E1F/37.57-142.93/",
+          "A1Z.18.14.1.1.105.112.4.A20/27.53-177.27/",
+          "E0I.17.9.1.1.118.136.4.E1F.E1C/25.50-132.47/",
+          "E0O.4.2.0.0/10.57-119.35",
+          "E0S/1.00-50.00",
+          "26U/24.45-140.12",
+          "E07/5.00-125.00"
+        ],
+        "bowl": [
+          "CR8.35.24.0.0",
+          "A20.22.24.0.0",
+          "E1I.14.18.0.0",
+          "7YW.12.6.0.1",
+          "E1E.22.24.0.1",
+          "E02.23.18.0.2",
+          "E1D.9.6.0.0"
+        ],
+        "extras": "0.3.1.0.0",
+        "names": {
+          "26U": "Ankit Kumar",
+          "4": "Kuthethur Vasudevadas",
+          "5L8": "Amandeep Khare",
+          "633": "Mohit Raut",
+          "7YW": "Amit Kumar Yadav",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "A20": "Mayank Yadav -I",
+          "CR8": "Ashish Chouhan",
+          "D5": "Shashank Singh",
+          "E02": "Gaurav Chaturvedi",
+          "E07": "Ravi Roshan Singh",
+          "E0G": "Harsh Sahu",
+          "E0I": "Anurag Mishra",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E1C": "Daksh Kumar Parakh",
+          "E1D": "Harsh Sharma",
+          "E1E": "Sahban Khan",
+          "E1F": "Vaibhav Sahu",
+          "E1I": "Shreyam Sundram",
+          "IWK": "Shubham Maurya",
+          "IX1": "Mohammad Irfan"
+        },
+        "partnerships": []
+      },
       "fow": [
         35,
         40,
@@ -31,6 +83,51 @@
     },
     {
       "balls": 70,
+      "card": {
+        "bat": [
+          "7YW.65.25.4.7.51.97.4.IWK/19.40-131.08/",
+          "5L8.51.36.6.1/36.37-130.43",
+          "60T.19.10.2.1/44.75-134.25",
+          "E1F/43.17-138.50",
+          "E1C/15.09-138.33",
+          "E1E/41.20-141.10",
+          "E1D/28.00-119.15",
+          "E1I/18.00-100.00",
+          "CR8/1.00-25.00",
+          "A20/10.00-166.67",
+          "E02/0.00-0.00"
+        ],
+        "bowl": [
+          "E0S.24.12.0.0",
+          "633.40.12.0.0",
+          "E0O.20.18.0.0",
+          "E07.29.16.0.0",
+          "IWK.7.6.0.0",
+          "IX1.17.6.0.0"
+        ],
+        "extras": "4.1.1.1.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5L8": "Amandeep Khare",
+          "60T": "Anuj Tiwary",
+          "633": "Mohit Raut",
+          "7YW": "Amit Kumar Yadav",
+          "A20": "Mayank Yadav -I",
+          "CR8": "Ashish Chouhan",
+          "E02": "Gaurav Chaturvedi",
+          "E07": "Ravi Roshan Singh",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E1C": "Daksh Kumar Parakh",
+          "E1D": "Harsh Sharma",
+          "E1E": "Sahban Khan",
+          "E1F": "Vaibhav Sahu",
+          "E1I": "Shreyam Sundram",
+          "IWK": "Shubham Maurya",
+          "IX1": "Mohammad Irfan"
+        },
+        "partnerships": []
+      },
       "fow": [
         97
       ],

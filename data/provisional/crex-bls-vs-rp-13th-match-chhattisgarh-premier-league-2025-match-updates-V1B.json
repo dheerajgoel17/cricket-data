@@ -5,6 +5,57 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A1X.23.16.5.0.21.34.1.CXT/43.43-147.93/",
+          "E0G.18.16.2.0.47.67.5.5LM/15.50-138.39/",
+          "IWK.19.12.2.0.43.66.5.5LM/35.20-135.38/",
+          "IX1.43.26.2.3.106.169.2.CXT.IT5/36.67-139.24/",
+          "A1Z.9.10.0.0.65.90.2.E1Q.DZW/28.69-180.71/",
+          "ISH.78.36.7.5.120.200.1.CXT/43.50-145.00/",
+          "633.0.3.0.0.113.185.2.DZW.IWD/15.92-103.24/",
+          "E0O.0.1.0.0.117.194.4.DZW/12.33-121.31/",
+          "E0S.0.0.0.0/1.00-50.00",
+          "26U/24.45-140.12",
+          "IYB/6.00-100.00",
+          "E07/5.00-125.00"
+        ],
+        "bowl": [
+          "CXT.33.24.0.3",
+          "DZW.52.24.0.1",
+          "CR7.16.12.0.0",
+          "5LU.21.12.0.0",
+          "5LM.9.18.0.2",
+          "E1Q.36.18.0.1",
+          "63L.28.12.0.0"
+        ],
+        "extras": "1.4.5.0.0",
+        "names": {
+          "26U": "Ankit Kumar",
+          "3": "Joginder Sharma",
+          "5LM": "Ajay Jadav Mandal",
+          "5LU": "Sumit Ruikar",
+          "633": "Mohit Raut",
+          "63L": "Aishwarya Mourya",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "CR7": "Jivesh Butte",
+          "CXT": "Satyam Dubey",
+          "DZW": "Dev Aditya Singh",
+          "E07": "Ravi Roshan Singh",
+          "E0G": "Harsh Sahu",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E1Q": "Abhyuday Singh",
+          "ISH": "Shashank Singh",
+          "IT5": "Aryan Jaiswal",
+          "IWD": "Ashish Dahariya",
+          "IWK": "Shubham Maurya",
+          "IX1": "Mohammad Irfan",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         43,
@@ -31,6 +82,57 @@
     },
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "IWD.27.27.4.0.45.57.2.IX1.A1X/25.29-138.28/",
+          "5LM.47.28.5.2.61.79.2.E07.IX1/23.60-146.04/",
+          "7CI.11.10.2.0.68.89.1.633/31.65-137.10/",
+          "63L.13.13.0.1.91.118.2.E0S.IX5/12.82-121.55/",
+          "IR2.7.6.1.0.77.98.2.E0O.IX5/27.17-155.24/",
+          "E1L.13.13.0.1.101.128.2.E0O.IX1/29.30-130.22/",
+          "5LU.7.3.0.1.98.127.1.E0O/13.50-140.26/",
+          "DZW.2.4.0.0/46.25-160.87",
+          "IT5.2.3.0.0.106.131.2.E0S.IX1/0.00-0.00/",
+          "CR7.0.2.0.0.109.132.4.26U/9.33-70.00/",
+          "CXT.0.1.0.0.110.132.3.26U/8.00-72.73/",
+          "E1Q/5.00-250.00"
+        ],
+        "bowl": [
+          "26U.23.20.0.1",
+          "IYB.19.12.0.0",
+          "IX1.12.12.0.1",
+          "E07.19.18.0.1",
+          "633.29.18.0.1",
+          "E0O.19.18.0.3",
+          "E0S.10.12.0.2"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "26U": "Ankit Kumar",
+          "3": "Joginder Sharma",
+          "5LM": "Ajay Jadav Mandal",
+          "5LU": "Sumit Ruikar",
+          "633": "Mohit Raut",
+          "63L": "Aishwarya Mourya",
+          "7CI": "Sanjeet Jitendra Desai",
+          "A1X": "Aayush Pandey",
+          "CR7": "Jivesh Butte",
+          "CXT": "Satyam Dubey",
+          "DZW": "Dev Aditya Singh",
+          "E07": "Ravi Roshan Singh",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E1L": "Pawan Parnate",
+          "E1Q": "Abhyuday Singh",
+          "IR2": "Rahul Naik",
+          "IT5": "Aryan Jaiswal",
+          "IWD": "Ashish Dahariya",
+          "IX1": "Mohammad Irfan",
+          "IX5": "Aditya Shrivastava",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": []
+      },
       "fow": [
         45,
         61,

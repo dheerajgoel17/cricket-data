@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 254,
+      "card": {
+        "bat": [
+          "KC1.18.29.3.0.47.39.2.KBX.BZD/-/",
+          "KBJ.42.28.3.4.70.76.2.EW5.K12/-/",
+          "KC4.16.19.2.0.78.80.2.K12.JYV/-/",
+          "EE4.56.90.3.3.254.174.2.KBX.K12/-/",
+          "JVN.5.3.1.0.85.86.2.K12.BZD/-/",
+          "KC5.9.16.1.0.130.113.2.KBV.JYV/-/",
+          "KC0.5.15.0.0.152.121.1.KBV/-/",
+          "E9R.5.11.0.0.167.129.4.EW5.JYV/-/",
+          "ECY.10.31.0.0.215.154.2.KBV.JYV/-/",
+          "KEQ.1.5.0.0.220.155.5.EW5/-/",
+          "KC2.0.7.0.0/-"
+        ],
+        "bowl": [
+          "E33.46.42.0.0",
+          "KBX.41.50.1.2",
+          "K12.24.36.0.2",
+          "EW5.37.60.1.2",
+          "KBV.20.60.1.3",
+          "DBT.2.6.0.0"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "BZD": "Vihaan Malhotra",
+          "DBT": "Vaibhav Sooryavanshi",
+          "E33": "Yudhajit Guha",
+          "E9R": "Jack Home",
+          "ECY": "James Minto",
+          "EE4": "Rocky Flintoff",
+          "EW5": "Mohammed Enaan",
+          "JVN": "Thomas Rew",
+          "JYV": "Abhigyan Kundu",
+          "K12": "RS Ambrish",
+          "KBJ": "Isaac Mohammed",
+          "KBV": "Kanishk Chouhan",
+          "KBX": "Henil Patel",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "KEQ": "Taz Ali"
+        },
+        "partnerships": [
+          "KC1.18.29.KBJ.17.18.39.47",
+          "KBJ.25.10.KC4.12.13.37.23",
+          "KC4.4.6.EE4.0.2.4.8",
+          "EE4.1.4.JVN.5.3.6.7",
+          "EE4.18.29.KC5.9.16.27.45",
+          "EE4.3.7.KC0.5.15.8.22",
+          "EE4.3.4.E9R.5.11.8.15",
+          "EE4.14.17.ECY.10.31.25.48",
+          "EE4.0.0.KEQ.1.5.1.5",
+          "EE4.17.27.KC2.0.7.19.34"
+        ]
+      },
       "runs": 174,
       "team": "England U19",
       "wickets": 10
     },
     {
       "balls": 144,
+      "card": {
+        "bat": [
+          "FCM.21.30.4.0.52.79.2.KC2.EE4/-/",
+          "DBT.48.19.3.5.45.71.2.KC0.KEQ/-/",
+          "BZD.18.21.2.0.97.123.2.E9R.JVN/-/",
+          "KEP.16.15.2.0.73.99.1.KC2/-/",
+          "JYV.45.34.4.1/-",
+          "HN7.17.25.0.1/-",
+          "KBV/-",
+          "K12/-",
+          "EW5/-",
+          "KBX/-",
+          "E33/-"
+        ],
+        "bowl": [
+          "ECY.26.24.1.0",
+          "KC2.46.36.0.2",
+          "E9R.50.30.0.1",
+          "KC0.25.24.0.1",
+          "KEQ.30.30.0.0"
+        ],
+        "extras": "1.0.12.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "BZD": "Vihaan Malhotra",
+          "DBT": "Vaibhav Sooryavanshi",
+          "E33": "Yudhajit Guha",
+          "E9R": "Jack Home",
+          "ECY": "James Minto",
+          "EE4": "Rocky Flintoff",
+          "EW5": "Mohammed Enaan",
+          "FCM": "Ayush Mhatre",
+          "HN7": "Rahul Kumar",
+          "JVN": "Thomas Rew",
+          "JYV": "Abhigyan Kundu",
+          "K12": "RS Ambrish",
+          "KBV": "Kanishk Chouhan",
+          "KBX": "Henil Patel",
+          "KC0": "Ralphie Albert",
+          "KC2": "Alex French",
+          "KEP": "Maulyarajsinh Chavda",
+          "KEQ": "Taz Ali"
+        },
+        "partnerships": [
+          "FCM.13.26.DBT.48.19.71.45",
+          "FCM.8.4.BZD.0.3.8.7",
+          "BZD.4.6.KEP.16.15.20.21",
+          "BZD.14.12.JYV.9.12.24.24",
+          "JYV.36.22.HN7.17.25.55.47"
+        ]
+      },
       "runs": 178,
       "team": "India U19",
       "wickets": 4

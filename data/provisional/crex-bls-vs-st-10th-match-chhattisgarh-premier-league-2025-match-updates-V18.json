@@ -5,6 +5,54 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A1X.102.66.10.3/36.14-146.67",
+          "E0G.0.1.0.0.6.7.1.IS7/17.22-139.64/",
+          "IWK.31.23.1.2.63.81.2.E2P.IR5/36.25-135.51/",
+          "ISH.40.25.2.3.113.176.2.E2L.5V7/47.00-134.29/",
+          "IX1.9.5.0.1/35.17-137.91",
+          "A1Z/28.69-180.71",
+          "633/15.92-103.24",
+          "E0O/12.33-121.31",
+          "E0S/1.00-50.00",
+          "26U/24.45-140.12",
+          "E07/5.00-125.00"
+        ],
+        "bowl": [
+          "IS7.29.24.0.1",
+          "IRV.24.18.0.0",
+          "5V7.25.12.0.0",
+          "5LY.17.12.0.0",
+          "E2P.45.24.0.1",
+          "E1S.15.12.0.0",
+          "E2L.35.18.0.1"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5LY": "Shubham Singh",
+          "5V7": "Anand Rao",
+          "633": "Mohit Raut",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "E07": "Ravi Roshan Singh",
+          "E0G": "Harsh Sahu",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E1S": "Dhananjay Nayak",
+          "E2L": "Harsh Yadav",
+          "E2P": "Vasudev Bareth",
+          "IR5": "Krish Chopra",
+          "IRV": "Amitesh Pandey",
+          "IS7": "Diwakar Tamrakar",
+          "ISH": "Shashank Singh",
+          "IWK": "Shubham Maurya",
+          "IX1": "Mohammad Irfan"
+        },
+        "partnerships": []
+      },
       "fow": [
         6,
         63,
@@ -21,6 +69,59 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5M0.37.20.4.2.37.60.2.E0O.E0G/37.79-169.55/",
+          "60R.62.44.4.3.94.135.2.IX1.A1X/59.00-165.42/",
+          "E2J.8.7.1.0.50.76.5.E0O/23.00-129.21/",
+          "5V7.4.6.0.0.59.81.2.IWK.IX1/28.50-144.92/",
+          "A1W.25.20.2.0.108.151.2.IX1.A1X/18.69-146.57/",
+          "E2L.0.1.0.0.95.135.5.IX1/15.83-215.91/",
+          "E2P.15.8.1.1.104.151.2.IX1.E0G/15.67-195.83/",
+          "5LY.3.5.0.0.113.159.1.E0S/19.14-165.43/",
+          "IR5.1.3.0.0.116.161.2.26U.A1Z/92.50-162.28/",
+          "IRV.2.5.0.0/6.00-150.00",
+          "E1S.1.1.0.0/11.00-104.76",
+          "IS7/3.00-100.00"
+        ],
+        "bowl": [
+          "E0S.29.24.0.1",
+          "633.34.24.0.0",
+          "26U.17.12.0.1",
+          "E0O.24.18.0.2",
+          "E07.11.6.0.0",
+          "IWK.4.6.0.1",
+          "IX1.27.24.0.4",
+          "A1Z.15.6.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5LY": "Shubham Singh",
+          "5M0": "Sanidhya Hurkat",
+          "5V7": "Anand Rao",
+          "60R": "Ashutosh Singh",
+          "633": "Mohit Raut",
+          "A1W": "Gagandeep Singh",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "E07": "Ravi Roshan Singh",
+          "E0G": "Harsh Sahu",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E1S": "Dhananjay Nayak",
+          "E2J": "Shashwat Sharda",
+          "E2L": "Harsh Yadav",
+          "E2P": "Vasudev Bareth",
+          "IR5": "Krish Chopra",
+          "IRV": "Amitesh Pandey",
+          "IS7": "Diwakar Tamrakar",
+          "IWK": "Shubham Maurya",
+          "IX1": "Mohammad Irfan"
+        },
+        "partnerships": []
+      },
       "fow": [
         37,
         50,

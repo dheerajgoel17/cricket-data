@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PL.27.18.5.0.27.37.2.AOX.D6T/-/",
+          "3EH.17.23.2.0.49.52.2.F9K.BEK/40.75-117.27/",
+          "4WP.50.44.7.0/27.00-105.47",
+          "37Q.11.12.1.0.75.78.1.F9K/32.91-133.09/",
+          "3LB.6.8.0.0.91.97.2.D6T.AOX/26.64-107.59/",
+          "389.11.7.2.0.98.108.2.F9K.AOX/16.00-116.13/",
+          "3EV.2.4.0.0.105.111.4.F9K.BEK/45.50-118.18/",
+          "B3U.7.4.1.0/28.75-113.86",
+          "R2/4.33-76.47",
+          "77V/0.00-0.00",
+          "Y4/0.00-0.00"
+        ],
+        "bowl": [
+          "AU9.33.18.0.0",
+          "D6T.30.24.0.1",
+          "AOX.9.12.0.1",
+          "VE.32.24.0.0",
+          "F9K.15.24.0.3",
+          "BEK.17.18.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "3LB": "Madeline Penna",
+          "4WP": "Anika Learoyd",
+          "77V": "Amy Louise Edgar",
+          "AOX": "Sajeevan Sajana",
+          "AU9": "Titas Sadhu",
+          "B3U": "Sianna Ginger",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "F9K": "Prema Rawat",
+          "PL": "Alyssa Healy",
+          "R2": "Kim Garth",
+          "VE": "Radha Yadav",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "PL.27.18.3EH.4.9.37.27",
+          "3EH.13.14.4WP.2.8.15.22",
+          "4WP.15.14.37Q.11.12.26.26",
+          "4WP.13.8.3LB.6.8.19.16",
+          "4WP.0.0.389.11.7.11.7",
+          "4WP.1.3.3EV.2.4.3.7",
+          "4WP.19.11.B3U.7.4.26.15"
+        ]
+      },
       "runs": 137,
       "team": "Australia A Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "13Z.3.7.0.0.19.13.8.77V.389/29.13-160.69/",
+          "BWY.31.31.4.0.68.52.2.77V.37Q/-/",
+          "AP1.7.20.0.0.49.32.2.B3U.37Q/35.17-107.93/",
+          "D6U.5.9.1.0.64.48.2.3EV.R2/-/",
+          "FB0.33.20.2.2.99.104.2.B3U.3EH/9.00-64.29/",
+          "VE.26.22.3.0/2.50-71.43",
+          "AOX.7.11.0.0/6.50-118.18",
+          "BEK/-",
+          "F9K/38.00-108.57",
+          "AU9/-",
+          "D6T/-"
+        ],
+        "bowl": [
+          "Y4.21.18.0.0",
+          "R2.15.24.0.0",
+          "77V.23.24.0.2",
+          "B3U.26.24.0.2",
+          "3EV.23.24.0.1",
+          "3LB.12.6.0.0"
+        ],
+        "extras": "4.0.8.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "3LB": "Madeline Penna",
+          "77V": "Amy Louise Edgar",
+          "AOX": "Sajeevan Sajana",
+          "AP1": "Dhara Gujjar",
+          "AU9": "Titas Sadhu",
+          "B3U": "Sianna Ginger",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "F9K": "Prema Rawat",
+          "FB0": "Raghvi Anand Bist",
+          "R2": "Kim Garth",
+          "VE": "Radha Yadav",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "13Z.3.7.BWY.10.12.13.19",
+          "BWY.9.10.AP1.7.20.19.30",
+          "BWY.9.6.D6U.5.9.16.15",
+          "BWY.3.3.FB0.1.1.4.4",
+          "FB0.32.19.VE.14.12.52.31",
+          "VE.12.10.AOX.7.11.20.21"
+        ]
+      },
       "runs": 124,
       "team": "India A Women",
       "wickets": 5

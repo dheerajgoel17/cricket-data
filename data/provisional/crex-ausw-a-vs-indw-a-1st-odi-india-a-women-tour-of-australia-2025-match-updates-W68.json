@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 287,
+      "card": {
+        "bat": [
+          "PL.14.19.2.0.32.26.2.AUB.13Z/16.83-75.37/",
+          "3EH.7.10.1.0.27.23.1.AU9/42.21-78.47/",
+          "36G.51.62.6.0.140.113.4.AP1.65J/50.25-75.71/",
+          "36M.9.17.1.0.69.50.1.VE/61.00-94.33/",
+          "4WP.92.90.8.1/31.14-70.67",
+          "389.18.33.0.0.205.158.1.BEK/32.13-74.32/",
+          "3EV.0.1.0.0.206.158.1.BEK/34.25-75.00/",
+          "B3U.3.7.0.0.213.161.1.VE/23.65-77.16/",
+          "4WK.0.12.0.0.228.165.1.VE/31.52-71.46/",
+          "R2.5.21.0.0.266.199.2.K84.VE/9.20-68.66/",
+          "9Q4.7.16.1.0.287.214.1.AU9/19.50-66.67/"
+        ],
+        "bowl": [
+          "AU9.37.47.0.2",
+          "AUB.30.42.0.1",
+          "VE.45.60.1.3",
+          "F9K.54.60.0.0",
+          "BEK.38.60.0.2",
+          "K84.10.18.0.1"
+        ],
+        "extras": "0.0.7.1.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "36G": "Rachel Trenaman",
+          "36M": "Tahlia McGrath",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "4WK": "Ella Hayward",
+          "4WP": "Anika Learoyd",
+          "65J": "Yastika Bhatia",
+          "9Q4": "Lucy Hamilton",
+          "AP1": "Dhara Gujjar",
+          "AU9": "Titas Sadhu",
+          "AUB": "Shabnam Shakil",
+          "B3U": "Sianna Ginger",
+          "BEK": "Minnu Mani",
+          "F9K": "Prema Rawat",
+          "K84": "Tanusree Sarkar",
+          "PL": "Alyssa Healy",
+          "R2": "Kim Garth",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "PL.14.17.3EH.7.10.23.27",
+          "PL.0.2.36G.2.4.3.6",
+          "36G.15.20.36M.9.17.24.37",
+          "36G.34.38.4WP.27.33.63.71",
+          "4WP.25.31.389.18.33.45.64",
+          "4WP.0.0.3EV.0.1.0.1",
+          "4WP.0.0.B3U.3.7.3.7",
+          "4WP.4.3.4WK.0.12.4.15",
+          "4WP.28.18.R2.5.21.34.39",
+          "4WP.8.5.9Q4.7.16.15.21"
+        ]
+      },
       "runs": 214,
       "team": "Australia A Women",
       "wickets": 10
     },
     {
       "balls": 252,
+      "card": {
+        "bat": [
+          "65J.59.70.7.0.174.157.1.R2/-/",
+          "13Z.36.31.5.0.64.77.2.B3U.389/-/",
+          "AP1.31.53.2.0.142.140.2.3EV.PL/-/",
+          "FNP.8.23.1.0.178.159.2.4WK.B3U/-/",
+          "FB0.25.34.2.1/-",
+          "K84.3.5.0.0.188.166.2.4WK.4WP/-/",
+          "VE.19.28.3.0.227.195.2.9Q4.4WK/2.00-100.00/",
+          "BEK.1.4.0.0.240.204.2.9Q4.4WK/-/",
+          "F9K.1.4.0.0/-",
+          "AU9/-",
+          "AUB/-"
+        ],
+        "bowl": [
+          "R2.40.48.0.1",
+          "9Q4.36.42.1.2",
+          "B3U.37.36.0.1",
+          "4WK.46.60.1.2",
+          "36M.31.36.0.0",
+          "3EV.20.30.0.1"
+        ],
+        "extras": "5.0.27.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "4WK": "Ella Hayward",
+          "4WP": "Anika Learoyd",
+          "65J": "Yastika Bhatia",
+          "9Q4": "Lucy Hamilton",
+          "AP1": "Dhara Gujjar",
+          "AU9": "Titas Sadhu",
+          "AUB": "Shabnam Shakil",
+          "B3U": "Sianna Ginger",
+          "BEK": "Minnu Mani",
+          "F9K": "Prema Rawat",
+          "FB0": "Raghvi Anand Bist",
+          "FNP": "Tejal Hasabnis",
+          "K84": "Tanusree Sarkar",
+          "PL": "Alyssa Healy",
+          "R2": "Kim Garth",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "65J.25.33.13Z.36.31.77.64",
+          "65J.25.25.AP1.31.53.63.78",
+          "65J.9.12.FNP.7.20.17.32",
+          "FNP.1.3.FB0.1.1.2.4",
+          "FB0.3.5.K84.3.5.7.10",
+          "FB0.6.11.VE.19.28.29.39",
+          "FB0.5.9.BEK.1.4.9.13",
+          "FB0.10.8.F9K.1.4.11.12"
+        ]
+      },
       "runs": 215,
       "team": "India A Women",
       "wickets": 7

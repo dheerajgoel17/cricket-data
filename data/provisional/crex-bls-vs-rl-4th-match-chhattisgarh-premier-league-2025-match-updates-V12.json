@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BYB.44.19.5.3.30.52.3.E0O/16.25-104.84/",
+          "5LF.0.3.0.0.4.1.2.E0S.IX1/20.00-124.40/",
+          "DZX.55.47.5.1.108.137.2.IYB.E0U/22.57-138.60/",
+          "IWE.6.10.0.0.46.65.2.26U.IYB/26.50-116.48/",
+          "E0Y.9.10.1.0.64.78.5.A1Z/16.78-113.53/",
+          "DN.10.15.0.0.96.109.3.633/22.18-137.08/",
+          "E2R.8.4.0.1.105.132.2.IYB.A1X/26.67-145.45/",
+          "IT2.0.4.0.0.111.137.1.633/9.80-92.45/",
+          "7JL.9.4.0.1/4.00-84.85",
+          "E0P.9.5.0.1/21.50-91.49",
+          "E01/0.00-0.00",
+          "E03/0.00-0.00"
+        ],
+        "bowl": [
+          "E0S.19.18.0.1",
+          "IYB.50.24.0.2",
+          "633.26.24.0.2",
+          "E0O.34.24.0.1",
+          "26U.10.18.0.1",
+          "A1Z.12.12.0.1"
+        ],
+        "extras": "1.5.0.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5LF": "Rishabh Tiwari",
+          "633": "Mohit Raut",
+          "7JL": "Aayush Singh Thakur",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "BYB": "Aditya Singh",
+          "DN": "Shubham Agarwal",
+          "DZX": "Anurag Sahu",
+          "E01": "Aditya Agarwal",
+          "E03": "Praveen Yadav",
+          "E0O": "Varun Singh Bhuie",
+          "E0P": "Jitesh Verma",
+          "E0S": "Rudra Pratap",
+          "E0U": "Shobit Sharma",
+          "E0Y": "Alok Sahu",
+          "E2R": "Imtiyaj Khan",
+          "IT2": "Rohit Netani",
+          "IWE": "Kivnoor Chhabra",
+          "IX1": "Mohammad Irfan",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": [
+          "BYB.1.1.5LF.0.3.1.4",
+          "BYB.43.18.DZX.7.8.51.26",
+          "DZX.7.6.IWE.6.10.13.16",
+          "DZX.4.8.E0Y.9.10.13.18",
+          "DZX.19.17.DN.10.15.31.32",
+          "DZX.14.6.E2R.8.4.23.10",
+          "DZX.4.2.IT2.0.1.5.3",
+          "IT2.0.3.7JL.0.0.0.3",
+          "7JL.9.4.E0P.9.5.20.9"
+        ]
+      },
       "fow": [
         4,
         30,
@@ -21,6 +81,58 @@
     },
     {
       "balls": 93,
+      "card": {
+        "bat": [
+          "A1X.10.7.2.0.13.17.2.E03.E2R/38.75-147.62/",
+          "E0G.50.36.6.1.84.115.2.7JL.5LF/8.14-126.67/",
+          "633.35.31.4.1.69.94.2.7JL.IT2/15.50-104.03/",
+          "A1Z.28.16.2.1/26.20-180.28",
+          "IX1.8.3.0.1/40.20-139.58",
+          "ISH/41.00-164.00",
+          "E0U/10.22-86.79",
+          "26U/24.45-140.12",
+          "E0O/14.80-123.33",
+          "E0S/0.00-0.00",
+          "IYB/12.00-109.09"
+        ],
+        "bowl": [
+          "E03.33.24.0.1",
+          "E01.25.18.0.0",
+          "E2R.22.9.0.0",
+          "DN.25.18.0.0",
+          "E0P.12.6.0.0",
+          "7JL.18.18.0.2"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5LF": "Rishabh Tiwari",
+          "633": "Mohit Raut",
+          "7JL": "Aayush Singh Thakur",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "DN": "Shubham Agarwal",
+          "E01": "Aditya Agarwal",
+          "E03": "Praveen Yadav",
+          "E0G": "Harsh Sahu",
+          "E0O": "Varun Singh Bhuie",
+          "E0P": "Jitesh Verma",
+          "E0S": "Rudra Pratap",
+          "E0U": "Shobit Sharma",
+          "E2R": "Imtiyaj Khan",
+          "ISH": "Shashank Singh",
+          "IT2": "Rohit Netani",
+          "IX1": "Mohammad Irfan",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": [
+          "A1X.10.7.E0G.7.6.17.13",
+          "E0G.40.25.633.35.31.77.56",
+          "E0G.3.5.A1Z.16.10.21.15",
+          "A1Z.12.6.IX1.8.3.20.9"
+        ]
+      },
       "fow": [
         13,
         94,

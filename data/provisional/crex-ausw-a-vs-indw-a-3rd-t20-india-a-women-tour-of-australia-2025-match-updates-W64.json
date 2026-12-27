@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PL.27.21.3.1.35.37.2.AOX.BWY/48.50-156.45/",
+          "3EH.14.17.2.0.39.41.8.VE.BWY/37.17-113.20/",
+          "4WP.22.17.1.1.72.73.2.F9K.AOX/36.67-113.99/",
+          "37Q.1.4.0.0.45.44.2.F9K.FB0/33.25-134.34/",
+          "3LB.39.32.3.1.109.125.1.F9K/25.85-107.18/",
+          "389.11.11.1.0.92.95.4.GBJ.BWY/14.82-118.12/",
+          "3EV.11.9.1.0.117.141.2.VE.GBJ/31.00-114.81/",
+          "B3U.17.7.1.1/30.50-116.19",
+          "37D.0.1.0.0.118.141.1.VE/11.00-100.00/",
+          "77V.1.1.0.0/0.00-0.00",
+          "9Q4/8.00-80.00"
+        ],
+        "bowl": [
+          "AUB.26.24.0.0",
+          "GBJ.11.12.0.0",
+          "AOX.12.6.0.1",
+          "VE.31.24.0.3",
+          "F9K.24.24.0.3",
+          "BEK.23.18.0.0",
+          "BEE.17.12.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "37D": "Georgia Prestwidge",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "3LB": "Madeline Penna",
+          "4WP": "Anika Learoyd",
+          "77V": "Amy Louise Edgar",
+          "9Q4": "Lucy Hamilton",
+          "AOX": "Sajeevan Sajana",
+          "AUB": "Shabnam Shakil",
+          "B3U": "Sianna Ginger",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "F9K": "Prema Rawat",
+          "FB0": "Raghvi Anand Bist",
+          "GBJ": "VJ Joshitha",
+          "PL": "Alyssa Healy",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "PL.27.21.3EH.10.14.37.35",
+          "3EH.4.3.4WP.0.1.4.4",
+          "4WP.2.2.37Q.1.4.3.6",
+          "4WP.20.14.3LB.9.13.29.27",
+          "3LB.10.9.389.11.11.22.20",
+          "3LB.20.10.3EV.10.7.30.17",
+          "3EV.1.2.B3U.15.6.16.8",
+          "B3U.0.0.37D.0.1.0.1",
+          "B3U.2.1.77V.1.1.3.2"
+        ]
+      },
       "runs": 144,
       "team": "Australia A Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D6U.4.6.1.0.8.4.4.37D/13.00-72.22/",
+          "13Z.41.25.6.1.46.59.2.B3U.3EV/23.90-152.23/",
+          "BWY.3.7.0.0.21.16.2.77V.B3U/15.50-93.94/",
+          "FB0.25.25.2.0.89.107.8.B3U.389/15.67-102.17/",
+          "BEK.30.29.4.0.95.116.4.PL.389/20.00-133.33/",
+          "VE.9.11.0.0.113.130.2.B3U.3EH/8.20-93.18/",
+          "BEE.1.3.0.0.102.121.2.9Q4.3EV/0.00-0.00/",
+          "AOX.3.4.0.0.109.127.2.B3U.PL/8.67-81.25/",
+          "F9K.12.8.1.0/21.00-97.67",
+          "AUB.1.2.0.0/-",
+          "GBJ/-"
+        ],
+        "bowl": [
+          "9Q4.22.24.0.1",
+          "37D.42.24.0.0",
+          "77V.33.24.0.1",
+          "B3U.16.24.0.4",
+          "3EV.27.24.0.0"
+        ],
+        "extras": "0.0.11.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "2": "Ganapathi Vignesh",
+          "37D": "Georgia Prestwidge",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "77V": "Amy Louise Edgar",
+          "9Q4": "Lucy Hamilton",
+          "AOX": "Sajeevan Sajana",
+          "AUB": "Shabnam Shakil",
+          "B3U": "Sianna Ginger",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "BWY": "Uma Chetry",
+          "D6U": "Dinesh Vrinda",
+          "F9K": "Prema Rawat",
+          "FB0": "Raghvi Anand Bist",
+          "GBJ": "VJ Joshitha",
+          "PL": "Alyssa Healy",
+          "VE": "Radha Yadav"
+        },
+        "partnerships": [
+          "D6U.4.6.13Z.0.2.4.8",
+          "13Z.8.6.BWY.3.7.12.13",
+          "13Z.33.17.FB0.6.8.43.25",
+          "FB0.19.17.BEK.25.26.48.43",
+          "BEK.5.3.VE.2.4.9.7",
+          "VE.4.3.BEE.1.3.5.6",
+          "VE.3.3.AOX.3.4.6.7",
+          "VE.0.1.F9K.3.3.3.4",
+          "F9K.9.5.AUB.1.2.10.7"
+        ]
+      },
       "runs": 140,
       "team": "India A Women",
       "wickets": 8

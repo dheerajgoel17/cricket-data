@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "FCM.1.8.0.0.10.6.2.KJ6.D55/8.67-57.78/",
+          "DBT.33.42.3.2.86.60.2.D55.EIQ/80.50-198.77/",
+          "BZD.1.2.0.0.14.9.2.KC2.JVN/60.50-99.18/",
+          "HN7.21.48.1.0.110.80.2.EIQ.KC1/30.33-79.82/",
+          "FV1.24.37.3.0.165.112.5.KC0/5.50-45.83/",
+          "KBV.24.45.2.0.202.134.8.KC0.JVN/45.00-102.27/",
+          "K12.66.81.6.0/22.00-86.27",
+          "K72.0.3.0.0.209.135.5.KC2/3.00-50.00/",
+          "E33.10.34.0.0.295.203.4.KC0.C20/16.00-114.29/",
+          "JVD.0.1.0.0.297.204.2.C20.KC5/2.00-22.22/",
+          "BY6.5.2.1.0/-"
+        ],
+        "bowl": [
+          "KC2.37.60.0.2",
+          "KJ6.41.42.0.1",
+          "D55.15.36.1.1",
+          "EIQ.37.54.1.1",
+          "C20.49.48.0.1",
+          "KC0.24.60.0.2"
+        ],
+        "extras": "0.7.15.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "BY6": "Anmoljeet Singh",
+          "BZD": "Vihaan Malhotra",
+          "C20": "Ekansh Singh",
+          "D55": "Sebastian Morgan",
+          "DBT": "Vaibhav Sooryavanshi",
+          "E33": "Yudhajit Guha",
+          "EIQ": "Alex Green",
+          "FCM": "Ayush Mhatre",
+          "FV1": "Harvansh Singh",
+          "HN7": "Rahul Kumar",
+          "JVD": "Naman Pushpak",
+          "JVN": "Thomas Rew",
+          "K12": "RS Ambrish",
+          "K72": "Deepesh Devendran",
+          "KBV": "Kanishk Chouhan",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC5": "Joseph Moores",
+          "KJ6": "Matthew Steven Firbank"
+        },
+        "partnerships": [
+          "FCM.1.8.DBT.4.2.6.10",
+          "DBT.2.2.BZD.1.2.3.4",
+          "DBT.27.38.HN7.14.37.51.75",
+          "HN7.7.11.FV1.12.13.20.24",
+          "FV1.12.24.KBV.16.31.32.55",
+          "KBV.8.14.K12.13.23.22.37",
+          "K12.1.4.K72.0.3.1.7",
+          "K12.51.52.E33.10.34.68.86",
+          "K12.1.1.JVD.0.1.1.2",
+          "K12.0.1.BY6.5.2.6.3"
+        ]
+      },
       "runs": 210,
       "team": "India U19",
       "wickets": 9
     },
     {
       "balls": 187,
+      "card": {
+        "bat": [
+          "KC1.66.53.9.3.99.113.2.JVD.KBV/38.50-98.72/",
+          "KC5.5.13.1.0.22.6.2.K72.FV1/18.50-91.36/",
+          "KC4.82.76.11.1/18.50-91.36",
+          "EE4.4.8.0.0.114.121.1.JVD/54.50-80.74/",
+          "JVN.49.37.7.1/77.00-144.38",
+          "C20/-",
+          "D55/30.50-103.39",
+          "KC0/11.75-73.44",
+          "EIQ/12.00-109.09",
+          "KC2/3.00-25.00",
+          "KJ6/-"
+        ],
+        "bowl": [
+          "E33.24.42.1.0",
+          "K72.34.42.1.1",
+          "K12.44.24.0.0",
+          "KBV.24.18.0.0",
+          "JVD.65.48.0.2",
+          "BY6.17.12.0.0",
+          "BZD.1.1.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "BY6": "Anmoljeet Singh",
+          "BZD": "Vihaan Malhotra",
+          "C20": "Ekansh Singh",
+          "D55": "Sebastian Morgan",
+          "E33": "Yudhajit Guha",
+          "EE4": "Rocky Flintoff",
+          "EIQ": "Alex Green",
+          "FV1": "Harvansh Singh",
+          "JVD": "Naman Pushpak",
+          "JVN": "Thomas Rew",
+          "K12": "RS Ambrish",
+          "K72": "Deepesh Devendran",
+          "KBV": "Kanishk Chouhan",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "KJ6": "Matthew Steven Firbank"
+        },
+        "partnerships": [
+          "KC1.0.9.KC5.5.13.6.22",
+          "KC1.66.44.KC4.39.33.107.77",
+          "KC4.4.7.EE4.4.8.8.15",
+          "KC4.39.36.JVN.49.37.90.73"
+        ]
+      },
       "runs": 211,
       "team": "England U19",
       "wickets": 3

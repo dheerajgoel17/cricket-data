@@ -5,6 +5,61 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A1X.24.21.2.2.30.33.2.E1E.60T/40.09-150.00/",
+          "E0G.4.3.1.0.9.8.2.A20.E1C/8.83-126.19/",
+          "E0U.9.13.0.0.46.47.4.E1I/10.38-89.25/",
+          "633.11.16.1.0.59.63.2.CR6.CR8/16.00-108.27/",
+          "A1Z.27.15.3.1.75.79.2.E1I.60T/26.14-180.30/",
+          "IX1.20.20.0.1.101.117.8.E1I.E1C/45.25-145.97/",
+          "ISH.41.25.1.3/-",
+          "E0O.9.7.1.0/13.00-122.64",
+          "E0S/0.00-0.00",
+          "IYB/12.00-109.09",
+          "26U/24.45-140.12"
+        ],
+        "bowl": [
+          "CR8.34.24.0.0",
+          "A20.25.24.0.1",
+          "E1E.21.12.0.1",
+          "E1R.29.24.0.0",
+          "CR6.14.12.0.1",
+          "E1I.28.24.0.2"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "26U": "Ankit Kumar",
+          "4": "Kuthethur Vasudevadas",
+          "60T": "Anuj Tiwary",
+          "633": "Mohit Raut",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "A20": "Mayank Yadav -I",
+          "CR6": "Prashant Sai Painkra",
+          "CR8": "Ashish Chouhan",
+          "E0G": "Harsh Sahu",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0U": "Shobit Sharma",
+          "E1C": "Daksh Kumar Parakh",
+          "E1E": "Sahban Khan",
+          "E1I": "Shreyam Sundram",
+          "E1R": "Sudhanshu Verma",
+          "ISH": "Shashank Singh",
+          "IX1": "Mohammad Irfan",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": [
+          "A1X.4.6.E0G.4.3.8.9",
+          "A1X.20.15.E0U.4.6.25.21",
+          "E0U.5.7.633.9.9.14.16",
+          "633.2.7.A1Z.14.6.16.13",
+          "A1Z.13.9.IX1.3.7.16.16",
+          "IX1.17.13.ISH.18.13.37.26",
+          "ISH.23.12.E0O.9.7.34.19"
+        ]
+      },
       "fow": [
         9,
         30,
@@ -27,6 +82,60 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "E1C.10.7.2.0.11.13.2.IYB.ISH/16.44-134.55/",
+          "5L8.24.19.3.0.37.48.4.633/33.53-127.18/",
+          "60T.13.13.1.0.44.52.4.E0O/37.00-133.20/",
+          "E1D.42.41.2.1.106.121.2.IYB.E0S/28.13-122.95/",
+          "E1I.18.18.0.1.89.101.3.E0S/0.00-0.00/",
+          "E1E.16.14.1.0/53.33-164.95",
+          "E1F.21.8.1.2/36.40-131.88",
+          "A20/10.50-190.91",
+          "CR8/1.00-25.00",
+          "CR6/1.00-50.00",
+          "E1R/2.00-33.33"
+        ],
+        "bowl": [
+          "E0S.29.24.0.1",
+          "IYB.27.24.0.2",
+          "633.20.18.0.0",
+          "26U.13.6.0.0",
+          "E0O.31.24.0.0",
+          "IX1.11.18.0.0",
+          "ISH.19.6.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "26U": "Ankit Kumar",
+          "4": "Kuthethur Vasudevadas",
+          "5L8": "Amandeep Khare",
+          "60T": "Anuj Tiwary",
+          "633": "Mohit Raut",
+          "A20": "Mayank Yadav -I",
+          "CR6": "Prashant Sai Painkra",
+          "CR8": "Ashish Chouhan",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E1C": "Daksh Kumar Parakh",
+          "E1D": "Harsh Sharma",
+          "E1E": "Sahban Khan",
+          "E1F": "Vaibhav Sahu",
+          "E1I": "Shreyam Sundram",
+          "E1R": "Sudhanshu Verma",
+          "ISH": "Shashank Singh",
+          "IX1": "Mohammad Irfan",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": [
+          "E1C.10.7.5L8.1.4.13.11",
+          "5L8.23.15.60T.11.11.35.26",
+          "60T.2.2.E1D.1.5.4.7",
+          "E1D.29.27.E1I.18.18.49.45",
+          "E1D.12.9.E1E.8.8.20.17",
+          "E1E.8.6.E1F.21.8.30.14"
+        ]
+      },
       "fow": [
         11,
         37,
@@ -47,6 +156,45 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "E1F.8.5.1.0.6.9.1.E0S/36.40-131.88/",
+          "60T.1.1.0.0.5.9.4.E0S.IYB/37.00-133.20/",
+          "5L8.0.0.0.0/33.53-127.18",
+          "E1C/16.44-134.55",
+          "E1D/28.13-122.95",
+          "E1E/53.33-164.95",
+          "A20/10.50-190.91",
+          "E1I/0.00-0.00",
+          "CR8/1.00-25.00",
+          "CR6/1.00-50.00",
+          "E1R/2.00-33.33"
+        ],
+        "bowl": [
+          "E0S.9.6.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5L8": "Amandeep Khare",
+          "60T": "Anuj Tiwary",
+          "A20": "Mayank Yadav -I",
+          "CR6": "Prashant Sai Painkra",
+          "CR8": "Ashish Chouhan",
+          "E0S": "Rudra Pratap",
+          "E1C": "Daksh Kumar Parakh",
+          "E1D": "Harsh Sharma",
+          "E1E": "Sahban Khan",
+          "E1F": "Vaibhav Sahu",
+          "E1I": "Shreyam Sundram",
+          "E1R": "Sudhanshu Verma",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": [
+          "E1F.8.4.60T.1.1.9.5",
+          "E1F.0.1.5L8.0.0.0.1"
+        ]
+      },
       "fow": [
         9,
         9
@@ -61,6 +209,45 @@
     },
     {
       "balls": 4,
+      "card": {
+        "bat": [
+          "ISH.2.2.0.0.2.4.4.CR6/-/",
+          "A1Z.0.0.0.0/26.14-180.30",
+          "A1X.8.2.2.0/40.09-150.00",
+          "E0U/10.38-89.25",
+          "E0G/8.83-126.19",
+          "633/16.00-108.27",
+          "E0O/13.00-122.64",
+          "E0S/0.00-0.00",
+          "IYB/12.00-109.09",
+          "IX1/45.25-145.97",
+          "26U/24.45-140.12"
+        ],
+        "bowl": [
+          "A20.11.4.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "26U": "Ankit Kumar",
+          "4": "Kuthethur Vasudevadas",
+          "633": "Mohit Raut",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "A20": "Mayank Yadav -I",
+          "CR6": "Prashant Sai Painkra",
+          "E0G": "Harsh Sahu",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0U": "Shobit Sharma",
+          "ISH": "Shashank Singh",
+          "IX1": "Mohammad Irfan",
+          "IYB": "Harsh Rathore"
+        },
+        "partnerships": [
+          "ISH.3.2.A1Z.0.0.4.2",
+          "A1Z.0.0.A1X.8.2.7.2"
+        ]
+      },
       "fow": [
         2
       ],
