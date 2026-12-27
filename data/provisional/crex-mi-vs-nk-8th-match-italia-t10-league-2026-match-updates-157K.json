@@ -6,12 +6,98 @@
   "innings": [
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "6R6.10.10.1.0.19.20.2.PSL.C1Z/-/",
+          "G7D.5.3.1.0.6.9.4/-/",
+          "AKI.3.6.0.0.16.15.4/-/",
+          "DIA.2.2.0.0.24.25.4/-/",
+          "20S.1.4.0.0.24.25.2.3IA.46D/-/",
+          "QQA.1.8.0.0.37.28.1.3IA/-/",
+          "JUN.2.4.0.0.36.28.2.PSL.46D/-/",
+          "4A5.6.8.1.0.52.37.2.C1Z.QQD/-/",
+          "9R9.1.3.0.0.41.30.1.3IA/-/",
+          "EIX.2.3.0.0.58.44.4.46D/-/"
+        ],
+        "bowl": [
+          "C1Z.5.6.0.1",
+          "46D.14.10.0.0",
+          "6IH.7.6.0.0",
+          "3IA.3.12.0.3",
+          "IEJ.7.12.0.0",
+          "PSL.6.12.0.2"
+        ],
+        "extras": "1.1.3.0.0",
+        "names": {
+          "20S": "Anderson Phillip",
+          "3IA": "Jonathon Webb",
+          "46D": "Ben Allison",
+          "4A5": "Chowdhury Shoel Ahmed",
+          "5": "Murali Vijay",
+          "6IH": "Jack Blatherwick",
+          "6R6": "Kadeem Alleyne",
+          "9R9": "Ali Hasan",
+          "AKI": "Gian-Piero Meade",
+          "C1Z": "Jaydn Kennick Denly",
+          "DIA": "Nimna Nimsara De Silva",
+          "EIX": "Rifat Jamal",
+          "G7D": "Asad Tanveer",
+          "IEJ": "Ishaq Muhammad",
+          "JUN": "Mohammad Chowdhury",
+          "PSL": "Akash Senaratna",
+          "QQA": "Thushan Perera",
+          "QQD": "Gianluca Larucci"
+        },
+        "partnerships": []
+      },
       "runs": 44,
       "team": "Milan Icons",
       "wickets": 10
     },
     {
       "balls": 45,
+      "card": {
+        "bat": [
+          "QQD.0.1.0.0.7.12.1.EIX/-/",
+          "692.12.5.0.2.5.12.2.49R.9R9/-/",
+          "C1Z.1.4.0.0.13.16.2.4A5.JUN/-/",
+          "QR5.2.2.0.0.9.14.1.EIX/-/",
+          "IEJ.6.10.0.0.35.36.1.JUN/-/",
+          "6IH.1.2.0.0.16.18.1.4A5/-/",
+          "1E6.15.14.0.1.41.40.5.49R/-/",
+          "46D.6.5.0.0/-",
+          "PSL.4.2.1.0/-",
+          "C0D/-",
+          "3IA/-"
+        ],
+        "bowl": [
+          "49R.15.12.0.2",
+          "EIX.9.12.0.2",
+          "4A5.12.12.0.2",
+          "JUN.11.9.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1E6": "Wayne Madsen",
+          "3IA": "Jonathon Webb",
+          "46D": "Ben Allison",
+          "49R": "Sharif SM Raihan",
+          "4A5": "Chowdhury Shoel Ahmed",
+          "5": "Murali Vijay",
+          "692": "Rishi Patel",
+          "6IH": "Jack Blatherwick",
+          "9R9": "Ali Hasan",
+          "C0D": "Justin Mosca",
+          "C1Z": "Jaydn Kennick Denly",
+          "EIX": "Rifat Jamal",
+          "IEJ": "Ishaq Muhammad",
+          "JUN": "Mohammad Chowdhury",
+          "PSL": "Akash Senaratna",
+          "QQD": "Gianluca Larucci",
+          "QR5": "Sthefano Arachchilage"
+        },
+        "partnerships": []
+      },
       "runs": 47,
       "team": "Napoli Knights",
       "wickets": 7

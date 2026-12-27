@@ -6,12 +6,130 @@
   "innings": [
     {
       "balls": 257,
+      "card": {
+        "bat": [
+          "13U.28.36.1.2.80.77.2.7XV.7NT/-/",
+          "165.32.29.4.2.53.55.2.7NT.4XU/-/",
+          "D1K.13.15.1.1.78.77.1.5G5/-/",
+          "7KZ.31.75.1.0.234.137.2.7NT.4XU/-/",
+          "M1.0.5.0.0.88.78.2.7NT.6UY/-/",
+          "H2.3.13.0.0.107.81.2.7XV.4XW/-/",
+          "G59.10.15.0.1.133.100.2.7NT.6UP/-/",
+          "D5J.15.44.0.0.227.135.2.LBB.4XU/-/",
+          "LXJ.4.11.0.0.257.145.2.5G5.D1N/-/",
+          "172.2.9.0.0.249.143.1.7XV/-/",
+          "7KP.2.5.0.0/-"
+        ],
+        "bowl": [
+          "LBB.28.30.0.1",
+          "7NM.17.24.1.0",
+          "4XW.7.12.0.0",
+          "7NT.30.60.0.4",
+          "7XV.20.54.3.3",
+          "5G5.22.35.0.2",
+          "179.14.36.1.0",
+          "6UP.3.6.0.0"
+        ],
+        "extras": "4.0.1.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "165": "Parvez Hossain Emon",
+          "172": "Rakibul Hasan",
+          "179": "Nipun Dhananjaya",
+          "2": "Ganapathi Vignesh",
+          "4XU": "Nishan Madushka",
+          "4XW": "Lahiru Samarakoon",
+          "5G5": "Vijayakanth Viyaskanth",
+          "6UP": "Lasith Croospulle",
+          "6UY": "Pavan Rathnayake",
+          "7KP": "Ripon Mondol",
+          "7KZ": "Iftakhar Hossain",
+          "7NM": "Janith Liyanage",
+          "7NT": "Ravindu Fernando",
+          "7XV": "Wanuja Sahan",
+          "D1K": "Shahadat Hossain Dipu",
+          "D1N": "Sineth Jayawardena",
+          "D5J": "Chowdhury Md Rizwan",
+          "G59": "Samiun Basir Ratul",
+          "H2": "Sabbir Rahman",
+          "LBB": "Dulaj Samuditha",
+          "LXJ": "Md Rubel",
+          "M1": "Afif Hossain"
+        },
+        "partnerships": [
+          "13U.23.24.165.32.29.55.53",
+          "13U.5.10.D1K.13.15.22.25",
+          "13U.0.2.7KZ.0.0.0.2",
+          "7KZ.1.3.M1.0.5.1.8",
+          "7KZ.0.6.H2.3.13.3.19",
+          "7KZ.9.11.G59.10.15.19.26",
+          "7KZ.20.50.D5J.15.44.35.94",
+          "7KZ.1.5.LXJ.1.2.2.7",
+          "LXJ.3.6.172.2.9.6.15",
+          "LXJ.0.3.7KP.2.5.2.8"
+        ]
+      },
       "runs": 145,
       "team": "Bangladesh A",
       "wickets": 10
     },
     {
       "balls": 131,
+      "card": {
+        "bat": [
+          "6UP.29.27.2.2.61.61.2.G59.D5J/-/",
+          "D1N.11.8.1.1.13.23.2.172.M1/-/",
+          "4XU.51.59.6.1/-",
+          "6UY.45.36.6.1.130.142.2.M1.D1K/-/",
+          "179.4.1.1.0/-",
+          "7NM/-",
+          "7XV/-",
+          "4XW/-",
+          "7NT/-",
+          "LBB/-",
+          "5G5/-"
+        ],
+        "bowl": [
+          "LXJ.30.36.0.0",
+          "7KP.18.12.0.0",
+          "172.23.24.0.1",
+          "G59.29.24.0.1",
+          "13U.12.12.0.0",
+          "D5J.11.12.0.0",
+          "7KZ.12.6.0.0",
+          "M1.6.5.0.1"
+        ],
+        "extras": "3.2.1.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "172": "Rakibul Hasan",
+          "179": "Nipun Dhananjaya",
+          "2": "Ganapathi Vignesh",
+          "4XU": "Nishan Madushka",
+          "4XW": "Lahiru Samarakoon",
+          "5G5": "Vijayakanth Viyaskanth",
+          "6UP": "Lasith Croospulle",
+          "6UY": "Pavan Rathnayake",
+          "7KP": "Ripon Mondol",
+          "7KZ": "Iftakhar Hossain",
+          "7NM": "Janith Liyanage",
+          "7NT": "Ravindu Fernando",
+          "7XV": "Wanuja Sahan",
+          "D1K": "Shahadat Hossain Dipu",
+          "D1N": "Sineth Jayawardena",
+          "D5J": "Chowdhury Md Rizwan",
+          "G59": "Samiun Basir Ratul",
+          "LBB": "Dulaj Samuditha",
+          "LXJ": "Md Rubel",
+          "M1": "Afif Hossain"
+        },
+        "partnerships": [
+          "6UP.9.5.D1N.11.8.23.13",
+          "6UP.20.22.4XU.17.26.38.48",
+          "4XU.34.33.6UY.45.36.81.69",
+          "4XU.0.0.179.4.1.4.1"
+        ]
+      },
       "runs": 146,
       "team": "Sri Lanka A",
       "wickets": 3

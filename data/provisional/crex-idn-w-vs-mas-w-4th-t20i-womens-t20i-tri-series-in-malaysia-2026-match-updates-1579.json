@@ -6,12 +6,113 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8RW.3.5.0.0.10.6.1.KFG/14.63-67.68/",
+          "GAX.1.4.0.0.8.5.5.KFG/5.83-46.05/",
+          "8RR.27.47.1.0.96.61.2.QQ2.B64/11.88-68.40/",
+          "8RQ.14.19.0.0.55.33.1.QE3/19.64-87.97/",
+          "OBC.20.32.0.0/9.00-60.00",
+          "9LN.5.9.0.0.115.74.4.CEZ.B62/7.56-59.60/",
+          "9LM.4.4.0.0.120.79.4.CF1.2XZ/5.36-54.86/",
+          "8S9/9.04-61.75",
+          "C56/2.00-33.33",
+          "E6I/2.40-33.33",
+          "8RE/16.05-68.01"
+        ],
+        "bowl": [
+          "CF3.7.12.0.0",
+          "KFG.12.18.0.2",
+          "B64.10.24.0.0",
+          "QQ2.16.24.0.1",
+          "QE3.15.24.0.1",
+          "CF0.7.6.0.0",
+          "B62.11.12.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2XZ": "Ni Nanda Sakarini",
+          "8RE": "Winifred Duraisingam",
+          "8RQ": "Mas Elysa",
+          "8RR": "Mahirah Izzati Ismail",
+          "8RW": "Ainna Hamizah Hashim",
+          "8S9": "Aina Najwa",
+          "9LM": "Nur Arianna Natsya",
+          "9LN": "Nur Dania Syuhada",
+          "B62": "Ni Luh Dewi Wesika",
+          "B64": "Ni Kadek Ariani",
+          "C56": "Musfirah Nur Azmi",
+          "CEZ": "Fitria Rada Rani",
+          "CF0": "Rahmawati Pangestuti",
+          "CF1": "Sang Ayu Nyoman",
+          "CF3": "Ni Putri Suwandewi",
+          "E6I": "Suabika Manivannan",
+          "GAX": "Nazatul Hidayah Husna",
+          "KFG": "Dara Paramitha",
+          "OBC": "Nurin Imanina",
+          "QE3": "Anace Elna Yaung",
+          "QQ2": "SAN Maypriani"
+        },
+        "partnerships": [
+          "GAX.1.4.8RW.3.4.5.8",
+          "8RW.0.1.8RR.1.1.1.2"
+        ]
+      },
       "runs": 79,
       "team": "Malaysia Women",
       "wickets": 6
     },
     {
       "balls": 98,
+      "card": {
+        "bat": [
+          "CEV.25.27.0.2.36.30.4.8RE.8S9/25.69-112.30/",
+          "CF0.25.30.3.0.79.67.1.E6I/14.82-77.62/",
+          "B62.14.22.1.0.76.65.2.8RQ.8RR/26.59-102.98/",
+          "B6C.6.8.0.0/19.88-78.93",
+          "QE3.4.9.0.0.93.75.1.8RW/7.50-53.57/",
+          "CF3.4.3.0.0/12.43-69.33",
+          "KFG/2.89-50.00",
+          "B64/5.11-69.70",
+          "CEZ/20.05-75.52",
+          "2XZ/36.53-87.81",
+          "QQ2/0.00-0.00"
+        ],
+        "bowl": [
+          "8RW.16.24.0.1",
+          "9LN.20.12.0.0",
+          "E6I.12.24.0.1",
+          "8RE.14.12.0.0",
+          "8RR.7.6.0.0",
+          "9LM.3.6.0.0",
+          "8RQ.8.14.0.1"
+        ],
+        "extras": "0.0.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2XZ": "Ni Nanda Sakarini",
+          "8RE": "Winifred Duraisingam",
+          "8RQ": "Mas Elysa",
+          "8RR": "Mahirah Izzati Ismail",
+          "8RW": "Ainna Hamizah Hashim",
+          "8S9": "Aina Najwa",
+          "9LM": "Nur Arianna Natsya",
+          "9LN": "Nur Dania Syuhada",
+          "B62": "Ni Luh Dewi Wesika",
+          "B64": "Ni Kadek Ariani",
+          "B6C": "Desi Wulandari",
+          "CEV": "Maria Corazon",
+          "CEZ": "Fitria Rada Rani",
+          "CF0": "Rahmawati Pangestuti",
+          "CF3": "Ni Putri Suwandewi",
+          "E6I": "Suabika Manivannan",
+          "KFG": "Dara Paramitha",
+          "QE3": "Anace Elna Yaung",
+          "QQ2": "SAN Maypriani"
+        },
+        "partnerships": []
+      },
       "runs": 80,
       "team": "Indonesia Women",
       "wickets": 4

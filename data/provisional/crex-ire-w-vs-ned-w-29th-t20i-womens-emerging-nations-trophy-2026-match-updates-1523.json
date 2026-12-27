@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6AZ.46.35.5.0.82.113.2.WP.C3K/29.44-113.46/",
+          "675.37.24.7.0.42.61.2.6T4.VK/31.59-117.82/",
+          "TD.57.45.4.1/9.71-88.89",
+          "TC.0.1.0.0.83.113.2.WP.DW6/14.84-104.06/",
+          "AT5.16.15.0.1/23.00-104.55",
+          "AT9/3.50-51.85",
+          "8UA/7.50-93.75",
+          "TJ/3.54-68.66",
+          "6AV/7.60-67.86",
+          "ATA/2.00-40.00",
+          "74Q/-"
+        ],
+        "bowl": [
+          "7HY.31.18.0.0",
+          "VK.12.12.0.0",
+          "DW7.32.18.0.0",
+          "6SR.19.12.0.0",
+          "6T4.23.24.0.1",
+          "WP.24.24.0.2",
+          "C3K.20.12.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "675": "Gaby Lewis",
+          "6AV": "Georgina Dempsey",
+          "6AZ": "Amy Hunter",
+          "6SR": "Frederique Overdijk",
+          "6T4": "Caroline de Lange",
+          "74Q": "Zara Craig",
+          "7HY": "Iris Zwilling",
+          "8UA": "Alana Dalzell",
+          "AT5": "Abbi Harrison",
+          "AT9": "Aimee Maguire",
+          "ATA": "Kia McCartney",
+          "C3K": "Carlijn van Koolwijk",
+          "DW6": "Myrthe Van Den Raad",
+          "DW7": "Sanya Khurana",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray",
+          "VK": "Robine Rijke",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "6AZ.20.18.675.37.26.61.44",
+          "6AZ.26.17.TD.25.23.52.40",
+          "TD.0.0.TC.0.1.0.1",
+          "TD.32.22.AT5.16.15.49.37"
+        ]
+      },
       "runs": 162,
       "team": "Ireland Women",
       "wickets": 3
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "98E.46.38.6.0.65.70.2.AT9.TJ/18.08-92.20/",
+          "DW7.1.4.0.0.10.8.1.TJ/17.38-99.29/",
+          "TT.8.10.1.0.33.32.2.ATA.675/37.21-105.78/",
+          "6SR.35.28.2.0.95.105.1.ATA/9.35-82.99/",
+          "VK.3.4.0.0.73.79.5.TJ/19.92-100.45/",
+          "7HY.0.2.0.0.75.79.2.TJ.675/14.23-92.41/",
+          "DW6.9.11.0.0.97.105.2.TJ.AT9/7.20-86.75/",
+          "C3K.6.8.0.0.117.118.4.74Q/4.90-70.00/",
+          "GD1.1.3.0.0.101.107.3.TJ/0.50-25.00/",
+          "WP.2.3.0.0.105.110.2.74Q.675/5.38-62.50/",
+          "6T4.4.7.0.0/5.48-60.00"
+        ],
+        "bowl": [
+          "6AV.22.24.0.0",
+          "AT9.30.24.0.1",
+          "ATA.19.18.0.2",
+          "TC.22.18.0.0",
+          "TJ.17.24.0.5",
+          "74Q.6.9.0.1"
+        ],
+        "extras": "0.2.0.1.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "675": "Gaby Lewis",
+          "6AV": "Georgina Dempsey",
+          "6SR": "Frederique Overdijk",
+          "6T4": "Caroline de Lange",
+          "74Q": "Zara Craig",
+          "7HY": "Iris Zwilling",
+          "98E": "Phebe Molkenboer",
+          "AT9": "Aimee Maguire",
+          "ATA": "Kia McCartney",
+          "C3K": "Carlijn van Koolwijk",
+          "DW6": "Myrthe Van Den Raad",
+          "DW7": "Sanya Khurana",
+          "GD1": "Rosalie Lawrence",
+          "TC": "Louise Little",
+          "TJ": "Cara Murray",
+          "TT": "Sterre Kalis",
+          "VK": "Robine Rijke",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "DW7.1.4.98E.7.6.8.10",
+          "98E.15.13.TT.8.10.24.23",
+          "98E.24.19.6SR.13.13.38.32",
+          "6SR.5.5.VK.3.4.9.9",
+          "6SR.0.0.7HY.0.2.0.2",
+          "6SR.17.10.DW6.9.10.26.20",
+          "DW6.0.1.C3K.0.1.0.2",
+          "C3K.1.1.GD1.1.3.2.4",
+          "C3K.1.1.WP.2.3.3.4",
+          "C3K.4.5.6T4.4.7.8.12"
+        ]
+      },
       "runs": 118,
       "team": "Netherlands Women",
       "wickets": 10

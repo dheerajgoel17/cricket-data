@@ -6,6 +6,49 @@
   "innings": [
     {
       "balls": 30,
+      "card": {
+        "bat": [
+          "6H.1.4.0.0.12.30.4/-/",
+          "G0.18.10.2.1.17.37.1.PSL/-/",
+          "MO.6.10.1.0.27.52.1.LH/-/",
+          "9Q.2.3.0.0.21.42.1.3IA/-/",
+          "ELT/-",
+          "QQN/-",
+          "QQ7/-",
+          "CPY/-",
+          "C6/-",
+          "9R5/-",
+          "EMG/-"
+        ],
+        "bowl": [
+          "LH.2.6.0.1",
+          "46D.6.6.0.0",
+          "3IA.7.6.0.1",
+          "PSL.8.6.0.1",
+          "QR4.18.6.0.0"
+        ],
+        "extras": "11.2.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3IA": "Jonathon Webb",
+          "46D": "Ben Allison",
+          "6H": "Chris Gayle",
+          "9Q": "Vijay Shankar",
+          "9R5": "Pidusha Fernando",
+          "C6": "KC Cariappa",
+          "CPY": "Abdul Khaliq Khan",
+          "ELT": "Ali Hassan",
+          "EMG": "Haseeb Khan",
+          "G0": "Dawid Malan",
+          "LH": "Fred Klaassen",
+          "MO": "JJ Smuts",
+          "PSL": "Akash Senaratna",
+          "QQ7": "Moiz Naveed",
+          "QQN": "Shekar Singh",
+          "QR4": "Denesha Perera"
+        },
+        "partnerships": []
+      },
       "fow": [
         12,
         37,
@@ -18,6 +61,52 @@
     },
     {
       "balls": 26,
+      "card": {
+        "bat": [
+          "C0D.29.11.4.2.14.32.2.C6.4L7/-/",
+          "692.19.9.0.2/-",
+          "C1Z.9.5.0.1.21.43.2.9R5.4L7/-/",
+          "1E6.1.1.0.0/-",
+          "QQD/-",
+          "PSL/-",
+          "3IA/-",
+          "LH/-",
+          "46D/-",
+          "QR4/-",
+          "QR5/-",
+          "9R4/-"
+        ],
+        "bowl": [
+          "QQN.21.6.0.0",
+          "C6.8.6.0.1",
+          "9R5.11.6.0.1",
+          "9Q.10.6.0.0",
+          "CPY.8.2.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1E6": "Wayne Madsen",
+          "2": "Ganapathi Vignesh",
+          "3IA": "Jonathon Webb",
+          "46D": "Ben Allison",
+          "4L7": "James Wharton",
+          "692": "Rishi Patel",
+          "9Q": "Vijay Shankar",
+          "9R4": "Anik Ahmed",
+          "9R5": "Pidusha Fernando",
+          "C0D": "Justin Mosca",
+          "C1Z": "Jaydn Kennick Denly",
+          "C6": "KC Cariappa",
+          "CPY": "Abdul Khaliq Khan",
+          "LH": "Fred Klaassen",
+          "PSL": "Akash Senaratna",
+          "QQD": "Gianluca Larucci",
+          "QQN": "Shekar Singh",
+          "QR4": "Denesha Perera",
+          "QR5": "Sthefano Arachchilage"
+        },
+        "partnerships": []
+      },
       "fow": [
         32,
         43

@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "O8.1.4.0.0.4.3.1.8UD/-/",
+          "19K.33.39.4.1.77.65.2.QR1.CTC/-/",
+          "DMX.10.15.1.0.36.32.5.QR2/-/",
+          "E73.111.115.9.1.295.256.2.QR1.MR/-/",
+          "18S.51.51.6.1.165.141.2.HWM.QR2/-/",
+          "DB0.4.12.0.0.190.152.1.HWM/-/",
+          "QPG.12.35.1.0.238.182.2.N8.8UD/-/",
+          "GPH.13.21.1.0.283.232.5.QR1/-/",
+          "DMW.14.6.2.0/-",
+          "HX2.0.1.0.0.296.256.1.QR1/-/",
+          "DF4.2.4.0.0.300.258.1.QR1/-/"
+        ],
+        "bowl": [
+          "8UD.24.25.0.1",
+          "QR2.41.60.0.1",
+          "QR1.42.53.0.5",
+          "KK.54.54.0.0",
+          "N8.52.60.0.1",
+          "HWM.45.48.0.2"
+        ],
+        "extras": "0.0.4.3.0",
+        "names": {
+          "18S": "Wessly Madhevere",
+          "19K": "Tadiwanashe Marumani",
+          "2": "Ganapathi Vignesh",
+          "8UD": "Nkosilatu Nunu",
+          "CTC": "Nyasha Mayavo",
+          "DB0": "Ryan Kamwemba",
+          "DF4": "Ryan Simbi",
+          "DMW": "Kudakwashe Macheka",
+          "DMX": "Rodney Mupfudza",
+          "E73": "Antum Amir Naqvi",
+          "GPH": "Kundai Matigimu",
+          "HWM": "Ronald Masocha",
+          "HX2": "Munashe Chipara",
+          "KK": "Tendai Chisoro",
+          "MR": "Tarisai Musakanda",
+          "N8": "Ryan Burl",
+          "O8": "Tinashe Kamunhukamwe",
+          "QPG": "Alvin Chiradza",
+          "QR1": "Sheldon Mugari",
+          "QR2": "Ahsan Ali Aqil"
+        },
+        "partnerships": []
+      },
       "runs": 258,
       "team": "Mashonaland Eagles",
       "wickets": 10
     },
     {
       "balls": 138,
+      "card": {
+        "bat": [
+          "QR2.21.23.4.0.45.48.1.DF4/-/",
+          "3G1.55.63.7.0/-",
+          "HWN.4.20.0.0.87.76.2.E73.DB0/-/",
+          "N8.20.32.1.1/-",
+          "CTC/-",
+          "QR1/-",
+          "KK/-",
+          "HWM/-",
+          "C0Q/-",
+          "MR/-",
+          "8UD/-"
+        ],
+        "bowl": [
+          "GPH.28.18.0.0",
+          "DMW.20.24.0.0",
+          "HX2.12.18.1.0",
+          "DF4.13.24.1.1",
+          "E73.17.30.1.1",
+          "18S.25.24.0.0"
+        ],
+        "extras": "0.0.15.0.0",
+        "names": {
+          "18S": "Wessly Madhevere",
+          "2": "Ganapathi Vignesh",
+          "3G1": "Ben Curran",
+          "8UD": "Nkosilatu Nunu",
+          "C0Q": "Tashinga Musekiwa",
+          "CTC": "Nyasha Mayavo",
+          "DB0": "Ryan Kamwemba",
+          "DF4": "Ryan Simbi",
+          "DMW": "Kudakwashe Macheka",
+          "E73": "Antum Amir Naqvi",
+          "GPH": "Kundai Matigimu",
+          "HWM": "Ronald Masocha",
+          "HWN": "Villan Changa",
+          "HX2": "Munashe Chipara",
+          "KK": "Tendai Chisoro",
+          "MR": "Tarisai Musakanda",
+          "N8": "Ryan Burl",
+          "QR1": "Sheldon Mugari",
+          "QR2": "Ahsan Ali Aqil"
+        },
+        "partnerships": []
+      },
       "runs": 115,
       "team": "Mid West Rhinos",
       "wickets": 2

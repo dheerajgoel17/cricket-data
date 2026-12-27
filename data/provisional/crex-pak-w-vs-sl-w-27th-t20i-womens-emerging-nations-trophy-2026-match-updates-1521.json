@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8W6.30.23.2.1.52.66.2.8TV.1GW/22.19-94.61/",
+          "GB4.16.14.3.0.19.29.2.8UT.S5/18.00-125.58/",
+          "UH.6.8.1.0.34.43.2.8UT.R8/26.83-102.00/",
+          "7GF.56.38.5.2.112.132.1.S5/22.00-108.95/",
+          "QZ.9.15.1.0.76.88.2.8UT.AVL/14.58-86.82/",
+          "1GQ.13.15.0.0.106.121.4.8TV.1GW/19.93-102.47/",
+          "T6.4.5.0.0/14.98-107.82",
+          "B85.1.3.0.0/19.00-111.76",
+          "SS/5.00-58.25",
+          "H8M/16.00-55.17",
+          "1GX/0.50-25.00"
+        ],
+        "bowl": [
+          "DEB.10.6.0.0",
+          "8UT.17.24.0.3",
+          "DDW.36.24.0.0",
+          "S5.34.24.0.1",
+          "8TV.22.18.0.1",
+          "1GW.18.24.0.0"
+        ],
+        "extras": "2.1.1.1.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "1GW": "Omaima Sohail",
+          "1GX": "Sathya Sandeepani",
+          "2": "Ganapathi Vignesh",
+          "7GF": "Imesha Dulani",
+          "8TV": "Tuba Hassan",
+          "8UT": "Umm-e-Hani",
+          "8W6": "Vishmi Gunaratne",
+          "AVL": "Shawaal Zulfiqar",
+          "B85": "Rashmika Sewwandi",
+          "DDW": "Momina Riasat",
+          "DEB": "Tasmia Rubab",
+          "GB4": "Sanjana Kavindi",
+          "H8M": "Malki Madara",
+          "QZ": "Hasini Perera",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari",
+          "UH": "Harshitha Madavi Samarawickrama"
+        },
+        "partnerships": [
+          "8W6.12.5.GB4.16.14.29.19",
+          "8W6.8.7.UH.6.8.14.15",
+          "8W6.10.11.7GF.12.8.23.19",
+          "7GF.13.9.QZ.9.15.22.24",
+          "7GF.20.15.1GQ.13.15.33.30",
+          "7GF.11.6.T6.0.0.11.6",
+          "T6.4.5.B85.1.3.8.8"
+        ]
+      },
       "runs": 140,
       "team": "Sri Lanka Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AVL.4.6.0.0.11.8.1.1GX/21.80-112.14/",
+          "8TW.0.2.0.0.4.1.5.SS/17.94-106.78/",
+          "SN.7.11.0.0.23.16.1.H8M/22.18-100.91/",
+          "1GW.36.37.3.0.85.84.4.1GX.H8M/12.00-85.71/",
+          "R8.9.5.2.0.30.29.4.B85.QZ/18.12-113.27/",
+          "AVE.10.17.0.0.66.62.2.1GX.QZ/13.87-118.18/",
+          "8TV.24.18.2.1.102.105.8.1GX.QZ/11.29-103.04/",
+          "S5.5.7.0.0.103.105.2.1GQ.T6/4.80-54.96/",
+          "8UT.5.3.1.0.109.119.2.SS.7GF/8.90-70.63/",
+          "DEB.23.11.0.3/4.50-64.29",
+          "DDW.2.3.0.0/2.00-40.00"
+        ],
+        "bowl": [
+          "SS.17.24.0.2",
+          "1GX.29.24.0.3",
+          "T6.25.24.0.0",
+          "H8M.26.18.0.1",
+          "B85.19.18.0.0",
+          "1GQ.19.12.0.1"
+        ],
+        "extras": "0.1.10.0.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "1GW": "Omaima Sohail",
+          "1GX": "Sathya Sandeepani",
+          "2": "Ganapathi Vignesh",
+          "7GF": "Imesha Dulani",
+          "8TV": "Tuba Hassan",
+          "8TW": "Gull Feroza",
+          "8UT": "Umm-e-Hani",
+          "AVE": "Eyman Fatima",
+          "AVL": "Shawaal Zulfiqar",
+          "B85": "Rashmika Sewwandi",
+          "DDW": "Momina Riasat",
+          "DEB": "Tasmia Rubab",
+          "H8M": "Malki Madara",
+          "QZ": "Hasini Perera",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "SN": "Muneeba Ali",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari"
+        },
+        "partnerships": [
+          "AVL.1.2.8TW.0.2.1.4",
+          "AVL.3.4.SN.3.3.7.7",
+          "SN.4.8.1GW.2.4.8.12",
+          "1GW.1.2.R8.9.5.13.7",
+          "1GW.21.19.AVE.10.17.33.36",
+          "1GW.12.12.8TV.9.7.22.19",
+          "8TV.15.11.S5.5.6.21.17",
+          "S5.0.1.8UT.0.0.0.1",
+          "8UT.5.3.DEB.9.3.14.6",
+          "DEB.14.8.DDW.3.3.17.11"
+        ]
+      },
       "runs": 136,
       "team": "Pakistan Women",
       "wickets": 9

@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 261,
+      "card": {
+        "bat": [
+          "DMV.7.22.1.0.35.9.2.6I1.DB9/-/",
+          "QRU.16.31.3.0.0.0.4.FB8/-/",
+          "717.0.2.0.0.43.12.2.6I1.DB9/-/",
+          "8R4.4.2.1.0.45.17.2.6I1.8TN/-/",
+          "8R0.25.29.4.0.100.67.2.8TN.DB9/-/",
+          "DAX.16.34.1.0.154.89.4.6I1.DB9/-/",
+          "C1B.30.77.1.0.255.147.2.8TN.HX8/-/",
+          "DB4.36.29.3.3.211.134.2.FB8.HXE/-/",
+          "QRV.1.2.0.0.0.0.2.FB8.DB9/-/",
+          "DMY.3.30.0.0.261.149.3.6I1.6I1/-/",
+          "C1I/-"
+        ],
+        "bowl": [
+          "8TN.27.60.2.2",
+          "6I1.31.57.3.4",
+          "FB8.38.48.0.2",
+          "1TB.17.18.0.0",
+          "10J.14.42.2.0",
+          "HX7.22.36.1.0"
+        ],
+        "extras": "0.0.11.0.0",
+        "names": {
+          "10J": "Ainsley Ndlovu",
+          "1TB": "Luke Jongwe",
+          "2": "Ganapathi Vignesh",
+          "6I1": "Brad Evans",
+          "717": "Innocent Kaia",
+          "8R0": "Johnathan Campbell",
+          "8R4": "Tafadzwa Tsiga",
+          "8TN": "Ernest Masuku",
+          "C1B": "Owen Muzondo",
+          "C1I": "Matthew Campbell",
+          "DAX": "Nathaniel Hlabangana",
+          "DB4": "Newman Nyamhuri",
+          "DB9": "Munashe Chimusoro",
+          "DMV": "Ashley Mufandauya",
+          "DMY": "Takudzwa Chataira",
+          "FB8": "Tawanda Maposa",
+          "HX7": "Nkosana Mpofu",
+          "HX8": "Taffy Mupariwa",
+          "HXE": "Hamid Ali",
+          "QRU": "Lennox Chando",
+          "QRV": "Tanatswa Chisvo"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Southern Rocks",
       "wickets": 10
     },
     {
       "balls": 193,
+      "card": {
+        "bat": [
+          "HX7.10.17.2.0.0.0.2.DB4.717/-/",
+          "HD.33.53.3.1.128.98.2.C1B.QRV/-/",
+          "HXE.1.4.0.0.0.0.2.DMY.DAX/-/",
+          "8L.67.86.6.2/-",
+          "HX8.2.5.0.0.145.108.8.1OL/-/",
+          "6I1.17.19.2.0.174.138.2.1OL.DAX/-/",
+          "DB9.2.12.0.0/-",
+          "10J/-",
+          "1TB/-",
+          "8TN/-",
+          "FB8/-"
+        ],
+        "bowl": [
+          "DB4.28.30.0.1",
+          "DMY.22.36.0.1",
+          "QRV.21.24.0.0",
+          "C1B.45.54.0.1",
+          "1OL.34.49.1.2"
+        ],
+        "extras": "0.1.15.3.0",
+        "names": {
+          "10J": "Ainsley Ndlovu",
+          "1OL": "Natsai Mushangwe",
+          "1TB": "Luke Jongwe",
+          "2": "Ganapathi Vignesh",
+          "6I1": "Brad Evans",
+          "717": "Innocent Kaia",
+          "8L": "Brendan Taylor",
+          "8TN": "Ernest Masuku",
+          "C1B": "Owen Muzondo",
+          "DAX": "Nathaniel Hlabangana",
+          "DB4": "Newman Nyamhuri",
+          "DB9": "Munashe Chimusoro",
+          "DMY": "Takudzwa Chataira",
+          "FB8": "Tawanda Maposa",
+          "HD": "Brian Chari",
+          "HX7": "Nkosana Mpofu",
+          "HX8": "Taffy Mupariwa",
+          "HXE": "Hamid Ali",
+          "QRV": "Tanatswa Chisvo"
+        },
+        "partnerships": []
+      },
       "runs": 151,
       "team": "Matabeleland Tuskers",
       "wickets": 5
