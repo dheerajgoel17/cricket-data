@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "7YW.6.9.1.0.15.17.1.BG/-/",
+          "A1X.25.19.2.1.55.59.2.175.5PK/-/",
+          "5L8.0.2.0.0.17.17.2.BG.5PK/-/",
+          "7CI.4.4.1.0.23.26.2.4O1.5PG/-/",
+          "AXT.7.4.0.1.27.33.5.BG/-/",
+          "D5.10.6.0.1.39.50.1.5PK/-/",
+          "A1W.2.4.0.0.46.55.2.175.FCM/-/",
+          "DN.19.29.1.0.99.97.2.A23.5PK/-/",
+          "A20.24.27.2.0.110.112.2.A23.FCM/-/",
+          "62P.5.7.0.0.118.121.2.4O1.175/-/",
+          "5LR.5.7.1.0/-"
+        ],
+        "bowl": [
+          "BG.19.18.1.3",
+          "4O1.38.22.0.2",
+          "175.13.18.0.2",
+          "5PK.16.24.0.1",
+          "C2.17.18.0.0",
+          "A23.12.18.0.2"
+        ],
+        "extras": "0.6.8.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "4O1": "Tushar Deshpande",
+          "5L8": "Amandeep Khare",
+          "5LR": "Ravi Kiran",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "62P": "Aditya Sarwate",
+          "7CI": "Sanjeet Jitendra Desai",
+          "7YW": "Amit Kumar Yadav",
+          "A1W": "Gagandeep Singh",
+          "A1X": "Aayush Pandey",
+          "A20": "Mayank Yadav -I",
+          "A23": "Suryansh Shedge",
+          "AXT": "Mayank Verma",
+          "BG": "Shardul Thakur",
+          "C2": "Siddhesh Lad",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "FCM": "Ayush Mhatre"
+        },
+        "partnerships": [
+          "7YW.6.9.A1X.10.6.17.15",
+          "A1X.0.0.5L8.0.2.0.2",
+          "A1X.5.2.7CI.4.4.9.6",
+          "A1X.0.0.AXT.7.4.7.4",
+          "A1X.6.6.D5.10.6.17.12",
+          "A1X.3.3.A1W.2.4.5.7",
+          "A1X.1.2.DN.2.7.4.9",
+          "DN.17.22.A20.19.22.38.44",
+          "A20.5.5.62P.5.6.15.11",
+          "62P.0.1.5LR.5.7.9.8"
+        ]
+      },
       "runs": 121,
       "team": "Chhattisgarh",
       "wickets": 10
     },
     {
       "balls": 95,
+      "card": {
+        "bat": [
+          "FCM.69.49.3.5/-",
+          "3P.40.28.3.2.58.82.1.DN/-/",
+          "C2.5.9.0.0.79.106.2.DN.A1W/-/",
+          "B2.7.9.1.0/-",
+          "BG/-",
+          "4O1/-",
+          "5PK/-",
+          "175/-",
+          "A23/-",
+          "5PW/-",
+          "5PG/-"
+        ],
+        "bowl": [
+          "62P.25.18.0.0",
+          "5LR.19.18.0.0",
+          "A20.26.12.0.0",
+          "A1W.29.23.0.0",
+          "DN.24.24.0.2"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5LR": "Ravi Kiran",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "62P": "Aditya Sarwate",
+          "A1W": "Gagandeep Singh",
+          "A20": "Mayank Yadav -I",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "C2": "Siddhesh Lad",
+          "DN": "Shubham Agarwal",
+          "FCM": "Ayush Mhatre"
+        },
+        "partnerships": [
+          "FCM.40.30.3P.40.28.82.58",
+          "FCM.19.12.C2.5.9.24.21",
+          "FCM.10.7.B2.7.9.17.16"
+        ]
+      },
       "runs": 123,
       "team": "Mumbai",
       "wickets": 2

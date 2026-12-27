@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7E5.14.12.2.1.14.16.1.CS6/-/",
+          "FOU.3.5.0.0.25.19.2.CS6.5RA/-/",
+          "5X6.2.6.0.0.22.19.2.7F3.668/-/",
+          "5TW.23.17.2.1.55.59.2.7F3.7C4/-/",
+          "M87.17.16.0.1.58.64.2.7F3.5RA/-/",
+          "7PJ.28.12.2.2.71.89.2.7F3.7C4/-/",
+          "9ZZ.21.9.1.2.80.113.1.CS6/-/",
+          "7E4.17.20.0.0/-",
+          "7EN.18.19.0.1.109.142.2.C6.G29/-/",
+          "M54.1.4.0.0/-",
+          "M88/-"
+        ],
+        "bowl": [
+          "C6.20.24.0.1",
+          "7C4.22.24.0.0",
+          "CS6.32.24.0.3",
+          "7F3.25.24.1.4",
+          "5RA.17.12.0.0",
+          "G29.32.12.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5RA": "Sumit Lama",
+          "5TW": "Larry Sangma",
+          "5X6": "Rohit Shah",
+          "668": "Vikash Kumar",
+          "7C4": "Codanda Ajit Karthik",
+          "7E4": "Ram Gurung",
+          "7E5": "Kishan Lyngdoh",
+          "7EN": "Heman Phukan",
+          "7F3": "B Lalnunfela",
+          "7PJ": "Akash Choudhary",
+          "9ZZ": "Swarajeet Das",
+          "C6": "KC Cariappa",
+          "CS6": "TC Vanlalremruata",
+          "FOU": "Arpit Bhatewara",
+          "G29": "Khiangte Vanrotlinga",
+          "M54": "Aaron Nongrum",
+          "M87": "Abhishek Gupta",
+          "M88": "Agreas Sangma"
+        },
+        "partnerships": []
+      },
       "runs": 150,
       "team": "Meghalaya",
       "wickets": 8
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "9ZO.82.55.7.3/-",
+          "7C4.5.8.0.0.19.21.5.9ZZ/-/",
+          "M83.14.14.1.1.41.5.4.M87/-/",
+          "7E8.38.30.2.1/-",
+          "668/-",
+          "9ZP/-",
+          "7F3/-",
+          "C6/-",
+          "G29/-",
+          "5RA/-",
+          "CS6/-"
+        ],
+        "bowl": [
+          "7PJ.20.24.0.0",
+          "M54.13.6.0.0",
+          "9ZZ.26.17.0.1",
+          "7EN.16.12.0.0",
+          "M88.33.18.0.0",
+          "7E4.31.24.0.0",
+          "5TW.6.6.0.0"
+        ],
+        "extras": "0.6.6.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5RA": "Sumit Lama",
+          "5TW": "Larry Sangma",
+          "668": "Vikash Kumar",
+          "7C4": "Codanda Ajit Karthik",
+          "7E4": "Ram Gurung",
+          "7E8": "Joseph Lalthankhuma",
+          "7EN": "Heman Phukan",
+          "7F3": "B Lalnunfela",
+          "7PJ": "Akash Choudhary",
+          "9ZO": "Jehu Anderson",
+          "9ZP": "Lalhriatrenga",
+          "9ZZ": "Swarajeet Das",
+          "C6": "KC Cariappa",
+          "CS6": "TC Vanlalremruata",
+          "G29": "Khiangte Vanrotlinga",
+          "M54": "Aaron Nongrum",
+          "M83": "Johan Lalbiakkima",
+          "M87": "Abhishek Gupta",
+          "M88": "Agreas Sangma"
+        },
+        "partnerships": []
+      },
       "runs": 151,
       "team": "Mizoram",
       "wickets": 2

@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D0N.36.31.7.0.65.89.2.5NZ.MCI/-/",
+          "DHC.4.5.1.0.10.17.2.MAQ.7BK/-/",
+          "5LT.8.5.0.1.16.25.4.16E/-/",
+          "A24.0.3.0.0.21.26.1.MAQ/-/",
+          "G0W.88.48.8.4.108.176.2.4B.7OL/-/",
+          "7DK.49.25.4.3.117.192.4.4B/-/",
+          "EL4.0.1.0.0.114.184.2.5NZ.MAQ/-/",
+          "5IS.0.1.0.0.118.192.2.4B.B6V/-/",
+          "5IL.0.1.0.0/-",
+          "DGM.1.1.0.0/-",
+          "7EQ/-"
+        ],
+        "bowl": [
+          "5NZ.40.24.0.2",
+          "MAQ.31.24.0.2",
+          "7BK.25.12.0.0",
+          "4B.46.24.0.2",
+          "16E.38.24.0.0",
+          "8EX.12.12.0.0"
+        ],
+        "extras": "0.1.5.1.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "4B": "Harshal Patel",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5LT": "Ekant Sen",
+          "5NZ": "Arzan Nagwaswalla",
+          "7BK": "Hemang Patel",
+          "7DK": "Akash Vasisht",
+          "7EQ": "Naveen Kanwar",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "A24": "Pukhraj Mann",
+          "B6V": "Aarya Desai",
+          "D0N": "Innesh Mahajan",
+          "DGM": "Vipin Sharma",
+          "DHC": "Ravi Thakur",
+          "EL4": "Amanpreet Singh",
+          "G0W": "Mridul Surroch",
+          "MAQ": "Japagnya Bhatt",
+          "MCI": "Hiten Mehra"
+        },
+        "partnerships": []
+      },
       "runs": 193,
       "team": "Himachal Pradesh",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FH3.18.10.2.1.14.26.2.5IL.5IS/-/",
+          "5NI.39.11.2.5.27.64.2.7EQ.DHC/-/",
+          "MAQ.14.10.3.0.33.74.1.G0W/-/",
+          "B6V.37.32.3.0.104.176.2.5IS.EL4/-/",
+          "7OL.35.26.2.1.81.142.3.7DK/-/",
+          "8EX.13.7.1.1.92.159.2.G0W.DHC/-/",
+          "7BK.6.4.0.1.96.165.2.G0W.5IL/-/",
+          "MCI.9.5.1.0.106.176.4.G0W/-/",
+          "4B.12.8.2.0/-",
+          "16E.3.5.0.0.115.187.2.5IS.DHC/-/",
+          "5NZ.2.3.0.0/-"
+        ],
+        "bowl": [
+          "5IL.35.24.0.1",
+          "DGM.33.24.0.0",
+          "5IS.42.18.0.2",
+          "7EQ.19.18.0.1",
+          "G0W.45.24.0.3",
+          "7DK.9.6.0.1",
+          "EL4.10.6.0.0"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "4B": "Harshal Patel",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "7BK": "Hemang Patel",
+          "7DK": "Akash Vasisht",
+          "7EQ": "Naveen Kanwar",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "B6V": "Aarya Desai",
+          "DGM": "Vipin Sharma",
+          "DHC": "Ravi Thakur",
+          "EL4": "Amanpreet Singh",
+          "FH3": "Rishi Patel",
+          "G0W": "Mridul Surroch",
+          "MAQ": "Japagnya Bhatt",
+          "MCI": "Hiten Mehra"
+        },
+        "partnerships": []
+      },
       "runs": 194,
       "team": "Gujarat",
       "wickets": 9

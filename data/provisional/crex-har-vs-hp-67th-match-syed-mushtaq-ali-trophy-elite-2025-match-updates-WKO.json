@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D0N.2.5.0.0.10.13.2.8C5.M8D/-/",
+          "DHC.13.10.1.1.17.26.2.GT4.M8D/-/",
+          "5LT.44.35.4.1.97.144.2.8C5.G2B/-/",
+          "A24.43.21.5.2.51.79.2.7JM.7AZ/-/",
+          "7DK.17.12.2.0.69.102.2.7AZ.M8E/-/",
+          "G0W.31.24.3.0/-",
+          "AW.5.4.1.0.102.150.1.8C5/-/",
+          "5IS.4.5.0.0.115.169.2.GT4.7AZ/-/",
+          "5IL.1.2.0.0.118.171.1.GT4/-/",
+          "BZ7.5.2.1.0/-",
+          "DGM/-"
+        ],
+        "bowl": [
+          "7AZ.25.24.0.1",
+          "8C5.44.24.0.3",
+          "GT4.31.24.0.3",
+          "5QD.36.18.0.0",
+          "7JM.25.24.0.1",
+          "G2B.10.6.0.0"
+        ],
+        "extras": "0.5.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5LT": "Ekant Sen",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7DK": "Akash Vasisht",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "BZ7": "Aryaman Singh",
+          "D0N": "Innesh Mahajan",
+          "DGM": "Vipin Sharma",
+          "DHC": "Ravi Thakur",
+          "G0W": "Mridul Surroch",
+          "G2B": "Parth Vats",
+          "GT4": "Anuj Thakral",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar"
+        },
+        "partnerships": []
+      },
       "runs": 176,
       "team": "Himachal Pradesh",
       "wickets": 8
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "GQ9.39.28.3.2.68.109.3.7DK/-/",
+          "26U.44.23.8.1.35.68.2.DGM.DHC/-/",
+          "M8D.76.44.7.4/-",
+          "7JM.12.11.1.0.102.166.1.5IL/-/",
+          "MB7.2.2.0.0/-",
+          "G2B/-",
+          "M8E/-",
+          "5QD/-",
+          "8C5/-",
+          "GT4/-",
+          "7AZ/-"
+        ],
+        "bowl": [
+          "5IL.22.18.0.1",
+          "BZ7.23.12.0.0",
+          "DGM.39.18.0.1",
+          "G0W.37.24.0.0",
+          "5IS.35.24.0.0",
+          "7DK.17.12.0.1"
+        ],
+        "extras": "4.0.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "26U": "Ankit Kumar",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7DK": "Akash Vasisht",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "BZ7": "Aryaman Singh",
+          "DGM": "Vipin Sharma",
+          "DHC": "Ravi Thakur",
+          "G0W": "Mridul Surroch",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "GT4": "Anuj Thakral",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach"
+        },
+        "partnerships": []
+      },
       "runs": 177,
       "team": "Haryana",
       "wickets": 3

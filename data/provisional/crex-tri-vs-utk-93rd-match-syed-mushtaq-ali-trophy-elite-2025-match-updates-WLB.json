@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AD.22.20.1.0.52.76.2.5MH.A0D/-/",
+          "A13.43.22.6.2.35.60.1.C4/-/",
+          "FLX.51.37.1.4.105.138.2.5NP.F8W/-/",
+          "9Q.10.15.0.0.80.109.2.C4.F8W/-/",
+          "5I8.12.15.0.0.112.144.1.A0D/-/",
+          "CT.20.9.0.3/-",
+          "63R.0.1.0.0.113.144.1.A0D/-/",
+          "M31.0.1.0.0/-",
+          "B70/-",
+          "5IQ/-",
+          "63O/-"
+        ],
+        "bowl": [
+          "A0D.18.24.0.2",
+          "5NP.54.24.0.1",
+          "5QB.19.12.0.0",
+          "62J.23.12.0.0",
+          "C4.19.18.0.2",
+          "5MH.18.24.0.1",
+          "25U.10.6.0.0"
+        ],
+        "extras": "1.1.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "25U": "Dikshanshu Negi",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "5MH": "Avneesh Sudha",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "63O": "Chiranjit Paul",
+          "63R": "Arjun Kshitish Debnath",
+          "9Q": "Vijay Shankar",
+          "A0D": "Rajan Kumar",
+          "A13": "Sridam Paul",
+          "AD": "Hanuma Vihari",
+          "B70": "Viki Saha",
+          "C4": "Jagadeesha Suchith",
+          "CT": "Swapnil Singh",
+          "F8W": "Aarav Mahajan",
+          "FLX": "Tejasvi Jaiswal",
+          "M31": "Sentu Sarkar"
+        },
+        "partnerships": [
+          "AD.17.13.A13.43.22.60.35",
+          "AD.5.7.FLX.11.10.16.17",
+          "FLX.20.13.9Q.10.15.33.28",
+          "FLX.20.14.5I8.8.11.29.25",
+          "5I8.4.4.CT.2.3.6.7",
+          "CT.0.0.63R.0.1.0.1",
+          "CT.18.6.M31.0.1.19.7"
+        ]
+      },
       "runs": 163,
       "team": "Tripura",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5QB.14.14.2.0.28.29.2.CT.A13/5.00-166.67/",
+          "CDT.19.19.3.0.40.44.2.CT.M31/25.67-167.39/",
+          "5MQ.51.37.5.1.86.105.8.CT.M31/33.00-173.68/",
+          "8U3.17.14.1.0.81.103.5.9Q/42.00-120.00/",
+          "25U.12.9.1.0.105.135.2.9Q.63R/25.00-151.52/",
+          "5MH.26.19.3.0.119.163.2.5I8.A13/14.00-175.00/",
+          "C4.21.7.3.1/68.00-200.00",
+          "F8W.4.1.1.0/0.67-11.76",
+          "A0D/-",
+          "62J/-",
+          "5NP/2.00-200.00"
+        ],
+        "bowl": [
+          "5I8.40.24.0.1",
+          "5IQ.35.18.0.0",
+          "B70.9.12.0.0",
+          "CT.21.24.0.3",
+          "63R.14.6.0.0",
+          "63O.17.12.0.0",
+          "9Q.30.24.0.2"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "25U": "Dikshanshu Negi",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "63O": "Chiranjit Paul",
+          "63R": "Arjun Kshitish Debnath",
+          "8U3": "Bhupen Lalwani",
+          "9Q": "Vijay Shankar",
+          "A0D": "Rajan Kumar",
+          "A13": "Sridam Paul",
+          "B70": "Viki Saha",
+          "C4": "Jagadeesha Suchith",
+          "CDT": "Rahul Raj Namala",
+          "CT": "Swapnil Singh",
+          "F8W": "Aarav Mahajan",
+          "M31": "Sentu Sarkar"
+        },
+        "partnerships": [
+          "5QB.14.14.CDT.13.14.29.28",
+          "CDT.6.5.5MQ.9.7.15.12",
+          "5MQ.42.27.8U3.17.14.59.41",
+          "5MQ.0.3.25U.2.2.2.5",
+          "25U.10.7.5MH.20.12.30.19",
+          "5MH.6.7.C4.21.7.28.14",
+          "C4.0.0.F8W.4.1.4.1"
+        ]
+      },
       "runs": 167,
       "team": "Uttarakhand",
       "wickets": 6

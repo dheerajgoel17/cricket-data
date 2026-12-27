@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CM.2.4.0.0.8.7.2.6PW.5IT/-/",
+          "5OQ.13.13.1.0.25.29.1.DS/-/",
+          "177.84.48.5.5/-",
+          "4P5.72.39.10.2.89.149.2.6MY.5IT/-/",
+          "DG.25.16.2.1/-",
+          "D9S/-",
+          "62T/-",
+          "5X3/-",
+          "16Y/-",
+          "DGV/-",
+          "MB3/-"
+        ],
+        "bowl": [
+          "8WR.32.24.0.0",
+          "6PW.35.24.0.1",
+          "DS.36.24.0.1",
+          "5IT.49.24.0.0",
+          "284.28.12.0.0",
+          "BQ1.16.6.0.0",
+          "6MY.7.6.0.1"
+        ],
+        "extras": "1.3.7.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "4P5": "Virat Singh",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "8WR": "Sunny Sandhu",
+          "BQ1": "S Mohamed Ali",
+          "CM": "Ishan Kishan",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DS": "T Natarajan",
+          "MB3": "Amit Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 207,
       "team": "Jharkhand",
       "wickets": 3
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6M2.64.42.9.0.84.124.4.8C9/-/",
+          "6LU.27.17.3.1.35.64.2.5X3.DG/-/",
+          "8CP.23.21.2.0.77.116.3.DG/-/",
+          "E6.20.17.2.0/-",
+          "6MY.8.7.0.1.96.135.2.DGV.177/-/",
+          "5IT.1.2.0.0.104.145.2.16Y.5X3/-/",
+          "8WR.11.6.1.1.109.159.2.5X3.62T/-/",
+          "284.10.7.2.0.117.170.2.16Y.177/-/",
+          "BQ1.5.2.1.0/-",
+          "DS/-",
+          "6PW/-"
+        ],
+        "bowl": [
+          "DGV.29.18.0.1",
+          "16Y.51.24.0.2",
+          "5OQ.15.6.0.0",
+          "5X3.29.24.0.2",
+          "DG.23.24.0.1",
+          "62T.28.24.0.0"
+        ],
+        "extras": "1.3.5.1.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "6LU": "Tushar Raheja",
+          "6M2": "B Sai Sudharsan",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "8C9": "Pankaj Kumar",
+          "8CP": "Shivam Singh",
+          "8WR": "Sunny Sandhu",
+          "BQ1": "S Mohamed Ali",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DS": "T Natarajan",
+          "E6": "Narayan Jagadeesan"
+        },
+        "partnerships": []
+      },
       "runs": 179,
       "team": "Tamil Nadu",
       "wickets": 7

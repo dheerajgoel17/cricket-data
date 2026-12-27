@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9ZS.12.12.2.0.22.24.5.62Y/-/",
+          "CSH.5.7.0.0.16.21.2.E3.5UT/-/",
+          "DI1.57.43.4.3.103.150.2.5UZ.5UT/-/",
+          "E2.5.6.1.0.29.29.2.5UT.K29/-/",
+          "KTT.52.32.2.3.97.144.2.E3.K29/-/",
+          "5LE.12.12.2.0.119.175.2.5UZ.E3/-/",
+          "7CX.14.7.1.1/-",
+          "5LI.0.1.0.0.120.175.1.5UZ/-/",
+          "60C/-",
+          "KBE/-",
+          "9ZR/-"
+        ],
+        "bowl": [
+          "E3.26.24.0.2",
+          "K0T.4.6.0.0",
+          "62Y.22.24.0.1",
+          "5UT.49.24.0.1",
+          "5UR.11.12.0.0",
+          "5UZ.37.24.0.3",
+          "K05.16.6.0.0"
+        ],
+        "extras": "5.5.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "60C": "Sibsankar Roy",
+          "62Y": "Harsh Dubey",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "CSH": "Pradyun Saikia",
+          "DI1": "Abdul Ajij Kuraishi",
+          "E2": "Riyan Parag",
+          "E3": "Darshan Nalkande",
+          "K05": "Adhyayan Daga",
+          "K0T": "Varun Bisht",
+          "K29": "Shivam Deshmukh",
+          "KBE": "Bhargab Lahkar",
+          "KTT": "Nihar Deka"
+        },
+        "partnerships": [
+          "9ZS.12.8.CSH.5.7.21.15",
+          "9ZS.0.3.DI1.2.3.3.6",
+          "DI1.0.1.E2.5.6.5.7",
+          "DI1.51.36.KTT.52.32.115.68",
+          "DI1.4.3.5LE.1.3.6.6",
+          "5LE.11.9.7CX.14.7.25.16",
+          "7CX.0.0.5LI.0.1.0.1"
+        ]
+      },
       "runs": 175,
       "team": "Assam",
       "wickets": 7
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "5UR.0.1.0.0.1.0.5.5LI/-/",
+          "9TD.4.3.1.0.9.9.2.7CX.9ZS/-/",
+          "K05.4.5.1.0.6.5.1.5LI/-/",
+          "E8.36.31.5.0.76.88.2.60C.KBE/-/",
+          "5UZ.20.14.4.0.40.50.2.DI1.KBE/-/",
+          "K29.8.11.1.0.56.66.2.9ZR.KBE/-/",
+          "62Y.23.23.1.0.98.105.2.5LI.KTT/-/",
+          "K0T.2.4.0.0.83.93.2.9ZR.DI1/-/",
+          "E3.7.8.0.0.103.113.2.7CX.5V1/-/",
+          "5UT.8.5.0.1/-",
+          "5UP.0.3.0.0.107.117.2.7CX.KTT/-/"
+        ],
+        "bowl": [
+          "5LI.36.24.0.3",
+          "7CX.12.17.0.3",
+          "KBE.20.12.0.0",
+          "DI1.12.12.0.1",
+          "9ZR.20.24.0.2",
+          "60C.16.18.0.1"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LI": "Mukhtar Hussain",
+          "5UP": "Yash Rathod",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "5V1": "Denish Das",
+          "60C": "Sibsankar Roy",
+          "62Y": "Harsh Dubey",
+          "7CX": "Akash Ashish Sengupta",
+          "9TD": "Aman Mokhade",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "DI1": "Abdul Ajij Kuraishi",
+          "E3": "Darshan Nalkande",
+          "E8": "Dhruv Shorey",
+          "K05": "Adhyayan Daga",
+          "K0T": "Varun Bisht",
+          "K29": "Shivam Deshmukh",
+          "KBE": "Bhargab Lahkar",
+          "KTT": "Nihar Deka"
+        },
+        "partnerships": [
+          "5UR.0.1.9TD.0.0.0.1",
+          "9TD.0.0.K05.4.5.5.5",
+          "9TD.4.3.E8.0.0.4.3",
+          "E8.21.17.5UZ.20.14.41.31",
+          "E8.7.5.K29.8.11.16.16",
+          "E8.8.9.62Y.14.11.22.20",
+          "62Y.3.3.K0T.2.4.5.7",
+          "62Y.6.9.E3.6.6.12.15",
+          "E3.1.2.5UT.7.3.8.5",
+          "5UT.1.2.5UP.0.3.4.5"
+        ]
+      },
       "runs": 117,
       "team": "Vidarbha",
       "wickets": 10

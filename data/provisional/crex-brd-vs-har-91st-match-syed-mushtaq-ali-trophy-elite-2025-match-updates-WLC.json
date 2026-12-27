@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GQ9.16.8.4.0.9.18.2.D0P.5KN/-/",
+          "26U.6.6.1.0.19.33.4.CW/-/",
+          "7JM.28.13.4.2.29.52.2.CW.D0P/-/",
+          "M8D.57.44.6.1/-",
+          "MB7.0.2.0.0.33.53.3.5KN/-/",
+          "G2B.41.33.3.2.99.144.1.EO/-/",
+          "5QD.15.11.1.1.117.168.2.139.CW/-/",
+          "M8E.4.2.1.0.119.173.2.139.CY/-/",
+          "8C5.1.1.0.0/-",
+          "7AZ/-",
+          "MCL/-"
+        ],
+        "bowl": [
+          "EO.32.24.0.1",
+          "D0P.41.24.0.1",
+          "139.48.24.0.2",
+          "CW.31.24.0.1",
+          "5KN.19.24.0.1"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "26U": "Ankit Kumar",
+          "5KN": "Ninad Rathva",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": []
+      },
       "runs": 174,
       "team": "Haryana",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "173.4.6.0.0.16.24.1.MCL/-/",
+          "5KQ.24.14.4.1.22.28.2.8C5.M8D/-/",
+          "60N.19.18.3.0.50.65.3.7JM/-/",
+          "139.44.33.4.1.99.132.2.8C5.M8E/-/",
+          "CW.5.11.0.0.68.84.2.7AZ.5QD/-/",
+          "CY.33.19.2.2.101.133.2.8C5.MB7/-/",
+          "5U1.29.13.0.3/-",
+          "5KN.4.6.0.0.112.149.1.8C5/-/",
+          "EO.1.1.0.0/-",
+          "A0H/-",
+          "D0P/-"
+        ],
+        "bowl": [
+          "7AZ.23.18.0.1",
+          "8C5.23.24.0.4",
+          "MCL.32.24.0.1",
+          "5QD.36.18.0.0",
+          "M8E.9.6.0.0",
+          "7JM.21.18.0.1",
+          "G2B.20.12.0.0"
+        ],
+        "extras": "0.2.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5QD": "Sumit Kumar",
+          "5U1": "Bhanu Pania",
+          "60N": "Shivalik Sharma",
+          "7AZ": "Amit Rana",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A0H": "Mahesh Pithiya",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "G2B": "Parth Vats",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": []
+      },
       "runs": 166,
       "team": "Baroda",
       "wickets": 7

@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1DH.34.9.4.3.15.38.2.8CE.274/-/",
+          "EN.3.5.0.0.13.37.2.8CE.C5/-/",
+          "CI.1.6.0.0.23.42.2.EGE.274/-/",
+          "AXL.37.32.3.1.78.121.2.EH4.EGQ/-/",
+          "5KC.38.22.4.2.68.109.2.BB.EH4/-/",
+          "7D0.44.25.3.3/-",
+          "5JX.34.21.2.2/-",
+          "EA/-",
+          "ER/-",
+          "7D1/-",
+          "BYL/-"
+        ],
+        "bowl": [
+          "64L.37.12.0.0",
+          "EGE.56.24.1.1",
+          "8CE.14.18.1.2",
+          "EH4.25.24.0.1",
+          "274.37.24.0.0",
+          "BB.23.18.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DH": "Abhishek Sharma",
+          "274": "Aman Khan",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "64L": "Gaurav Yadav",
+          "7D0": "Salil Arora",
+          "7D1": "Ashwani Kumar",
+          "8CE": "Vijai Raja",
+          "AXL": "Naman Dhir",
+          "BB": "Jayant Yadav",
+          "BYL": "Ayush Goyal",
+          "C5": "Aditya Garhwal",
+          "CI": "Anmolpreet Singh",
+          "EA": "Mayank Markande",
+          "EGE": "Adil Ayub Tunda",
+          "EGQ": "Bhanu Anand",
+          "EH4": "Sidak Singh",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": []
+      },
       "runs": 192,
       "team": "Punjab",
       "wickets": 5
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "EGQ.23.13.1.2.32.40.2.ER.CI/-/",
+          "C5.4.3.1.0.4.5.5.1DH/-/",
+          "EGD.0.3.0.0.10.8.2.BYL.EN/-/",
+          "BB.0.1.0.0.11.8.2.BYL.5KC/-/",
+          "EH0.2.4.0.0.16.11.1.1DH/-/",
+          "274.10.9.1.1.30.40.2.1DH.5KC/-/",
+          "EH4.61.41.6.3.104.132.2.5KC.ER/-/",
+          "5UA.0.1.0.0.33.40.5.ER/-/",
+          "EGE.24.30.1.1.102.132.2.5JX.ER/-/",
+          "64L.5.5.1.0.112.138.1.BYL/-/",
+          "8CE.1.3.0.0/-"
+        ],
+        "bowl": [
+          "1DH.23.24.0.3",
+          "BYL.25.16.0.3",
+          "ER.12.18.1.2",
+          "EA.26.24.0.0",
+          "7D1.17.6.0.0",
+          "AXL.26.12.0.0",
+          "5JX.5.6.0.1",
+          "5KC.2.6.0.1"
+        ],
+        "extras": "0.2.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DH": "Abhishek Sharma",
+          "274": "Aman Khan",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5UA": "Thamaraikannan Parandaman",
+          "64L": "Gaurav Yadav",
+          "7D1": "Ashwani Kumar",
+          "8CE": "Vijai Raja",
+          "AXL": "Naman Dhir",
+          "BB": "Jayant Yadav",
+          "BYL": "Ayush Goyal",
+          "C5": "Aditya Garhwal",
+          "CI": "Anmolpreet Singh",
+          "EA": "Mayank Markande",
+          "EGD": "Ragavan Ramamoorthy",
+          "EGE": "Adil Ayub Tunda",
+          "EGQ": "Bhanu Anand",
+          "EH0": "Jashwanth Shreeram R",
+          "EH4": "Sidak Singh",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": []
+      },
       "runs": 138,
       "team": "Puducherry",
       "wickets": 10

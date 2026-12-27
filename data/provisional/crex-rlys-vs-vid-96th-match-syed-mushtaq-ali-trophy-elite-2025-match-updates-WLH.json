@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5UR.19.17.3.0.25.32.1.7OJ/-/",
+          "K05.55.37.1.4.76.96.2.AE.5SI/-/",
+          "9TD.8.7.1.0.41.61.1.AE/-/",
+          "E8.68.42.4.3/-",
+          "D1A.14.14.1.0.108.151.12/-/",
+          "62Y.0.4.0.0.119.169.2.7OJ.5LD/-/",
+          "5UT.1.1.0.0/-",
+          "5UZ/-",
+          "5UV/-",
+          "E3/-",
+          "K29/-"
+        ],
+        "bowl": [
+          "8DL.44.24.0.0",
+          "7DS.40.24.0.0",
+          "7OJ.38.24.0.2",
+          "AE.17.24.0.2",
+          "CRE.31.24.0.0"
+        ],
+        "extras": "1.1.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LD": "Shubham Chaubey",
+          "5SI": "Ashutosh Sharma",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UV": "Akshay Wadkar",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62Y": "Harsh Dubey",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "8DL": "Kunal Yadav",
+          "9TD": "Aman Mokhade",
+          "AE": "Karn Sharma",
+          "CRE": "Raj Kamal Choudhary",
+          "D1A": "Yash Kadam",
+          "E3": "Darshan Nalkande",
+          "E8": "Dhruv Shorey",
+          "K05": "Adhyayan Daga",
+          "K29": "Shivam Deshmukh"
+        },
+        "partnerships": [
+          "5UR.19.17.K05.13.8.32.25",
+          "K05.20.9.9TD.8.7.29.16",
+          "K05.22.20.E8.13.15.35.35",
+          "E8.40.19.D1A.14.14.56.33",
+          "E8.11.6.62Y.4.5.17.11",
+          "E8.0.0.5UT.1.1.1.1"
+        ]
+      },
       "runs": 172,
       "team": "Vidarbha",
       "wickets": 5
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "7BT.2.2.0.0.2.2.2.62Y.K05/-/",
+          "5KB.29.27.1.1.51.66.2.62Y.5UT/-/",
+          "63K.21.14.3.1.34.51.2.5UZ.5UV/-/",
+          "5SI.32.19.4.1.77.129.1.5UZ/-/",
+          "G35.68.38.3.6/-",
+          "5LD.7.10.0.0.99.146.2.E3.9TD/-/",
+          "AE.10.5.2.0/-",
+          "7OJ/-",
+          "7DS/-",
+          "CRE/-",
+          "8DL/-"
+        ],
+        "bowl": [
+          "62Y.28.24.0.2",
+          "5UZ.34.24.0.2",
+          "5UT.27.18.0.0",
+          "E3.39.19.0.1",
+          "K05.24.12.0.0",
+          "D1A.21.18.0.0"
+        ],
+        "extras": "0.3.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5KB": "Navneet Virk",
+          "5LD": "Shubham Chaubey",
+          "5SI": "Ashutosh Sharma",
+          "5UT": "Nachiket Bhute",
+          "5UV": "Akshay Wadkar",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62Y": "Harsh Dubey",
+          "63K": "Upendra Yadav",
+          "7BT": "Suraj Ajya Ahuja",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "8DL": "Kunal Yadav",
+          "9TD": "Aman Mokhade",
+          "AE": "Karn Sharma",
+          "CRE": "Raj Kamal Choudhary",
+          "D1A": "Yash Kadam",
+          "E3": "Darshan Nalkande",
+          "G35": "Ravi Singh",
+          "K05": "Adhyayan Daga"
+        },
+        "partnerships": [
+          "7BT.6.3.5KB.0.0.6.3",
+          "5KB.24.18.63K.21.14.45.32",
+          "5KB.5.9.5SI.9.8.15.17",
+          "5SI.23.11.G35.40.15.63.26",
+          "G35.8.12.5LD.7.10.17.22",
+          "G35.20.11.AE.10.5.30.16"
+        ]
+      },
       "runs": 176,
       "team": "Railways",
       "wickets": 5

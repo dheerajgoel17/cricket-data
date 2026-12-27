@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "5MW.69.40.8.3.70.99.2.CK.7P0/-/",
+          "5MR.1.5.0.0.11.12.2.ARK.1DO/-/",
+          "5MG.9.8.2.0.33.46.1.8FU/-/",
+          "C5S.23.20.2.0.74.105.2.DE.AV/-/",
+          "C6A.19.14.1.1.99.139.1.8FU/-/",
+          "70.5.7.0.0.88.120.2.DE.1DO/-/",
+          "C6K.12.12.0.1.115.145.2.1DO.CK/-/",
+          "5MM.2.3.0.0.102.141.2.8FU.CWJ/-/",
+          "2C.1.3.0.0.111.145.1.8FU/-/",
+          "5MX.0.3.0.0/-",
+          "5MZ.0.2.0.0.117.145.1.1DO/-/"
+        ],
+        "bowl": [
+          "7OY.30.24.0.0",
+          "ARK.20.18.0.1",
+          "8FU.20.24.1.4",
+          "1DO.22.21.0.2",
+          "DE.39.24.0.2",
+          "CK.11.6.0.1"
+        ],
+        "extras": "0.3.1.0.0",
+        "names": {
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "2C": "Jaydev Unadkat",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5MZ": "Yuvraj Chudasama",
+          "70": "Chirag Jani",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8FU": "Ashok Sharma",
+          "ARK": "Sahil Dhiwan",
+          "AV": "Deepak Hooda",
+          "C5S": "Siddhant Rana",
+          "C6A": "Ruchit Ahir",
+          "C6K": "Luckyraj Vaghela",
+          "CK": "Mahipal Lomror",
+          "CWJ": "Kukna Ajay Singh",
+          "DE": "Rahul Chahar"
+        },
+        "partnerships": []
+      },
       "runs": 145,
       "team": "Saurashtra",
       "wickets": 10
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "C8A.13.15.1.1.23.26.2.5MX.5MZ/-/",
+          "7P0.0.2.0.0.8.11.2.5MX.5MZ/-/",
+          "AV.3.3.0.0.15.24.3.2C/-/",
+          "FSM.18.13.1.1.37.48.2.5MM.5MG/-/",
+          "CK.8.8.1.0.50.57.1.5MM/-/",
+          "7OY.0.2.0.0.39.48.5.5MM/-/",
+          "A0Q.27.27.1.1.91.95.2.70.2C/-/",
+          "1DO.37.32.1.3/-",
+          "ARK.9.10.1.0.109.117.2.5MG.C5S/-/",
+          "8FU.15.7.0.2/-",
+          "DE/-"
+        ],
+        "bowl": [
+          "2C.21.24.0.1",
+          "5MX.41.24.0.2",
+          "5MM.9.24.1.3",
+          "5MZ.25.17.0.0",
+          "70.27.24.0.1",
+          "5MG.12.6.0.1"
+        ],
+        "extras": "4.7.5.0.0",
+        "names": {
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "2C": "Jaydev Unadkat",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MX": "Chetan Sakariya",
+          "5MZ": "Yuvraj Chudasama",
+          "70": "Chirag Jani",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8FU": "Ashok Sharma",
+          "A0Q": "Kunal Singh Rathore",
+          "ARK": "Sahil Dhiwan",
+          "AV": "Deepak Hooda",
+          "C5S": "Siddhant Rana",
+          "C8A": "Bharat Sharma",
+          "CK": "Mahipal Lomror",
+          "DE": "Rahul Chahar",
+          "FSM": "Kartik Sharma"
+        },
+        "partnerships": []
+      },
       "runs": 146,
       "team": "Rajasthan",
       "wickets": 8

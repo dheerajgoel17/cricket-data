@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MAD.21.15.2.2.20.25.5.KC8/-/",
+          "5W7.12.16.0.0.45.49.2.DI1.7CX/-/",
+          "GDI.15.19.1.0.54.59.2.9ZR.E2/-/",
+          "LPZ.16.12.3.0.70.75.2.DI1.E2/-/",
+          "6U.43.32.3.2/-",
+          "A1K.51.28.3.3/-",
+          "63Y/-",
+          "G34/-",
+          "5JE/-",
+          "5JJ/-",
+          "LR8/-"
+        ],
+        "bowl": [
+          "5LI.35.24.0.0",
+          "KC8.26.24.0.1",
+          "9ZR.18.24.0.1",
+          "7CX.52.24.0.0",
+          "DI1.27.18.0.2",
+          "60C.7.6.0.0"
+        ],
+        "extras": "0.6.5.2.0",
+        "names": {
+          "5": "Murali Vijay",
+          "5JE": "Rajesh Mohanty",
+          "5JJ": "Sarbeswar Mohanty",
+          "5LI": "Mukhtar Hussain",
+          "5W7": "Gaurav Choudhary",
+          "60C": "Sibsankar Roy",
+          "63Y": "Prayash Singh",
+          "6U": "Biplap Samantray",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZR": "Avinov Choudhury",
+          "A1K": "Aashirwad Swain",
+          "DI1": "Abdul Ajij Kuraishi",
+          "E2": "Riyan Parag",
+          "G34": "Sambit Baral",
+          "GDI": "Anil Parida",
+          "KC8": "Ayushman Malakar",
+          "LPZ": "Soumya Lenka",
+          "LR8": "Badal Biswal",
+          "MAD": "Aditya Rout"
+        },
+        "partnerships": []
+      },
       "runs": 171,
       "team": "Odisha",
       "wickets": 4
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "CSH.3.9.0.0.13.10.2.5JE.5W7/-/",
+          "9ZS.43.33.2.2.67.70.8.LR8.A1K/-/",
+          "DI1.9.7.0.1.24.21.5.LPZ/-/",
+          "60C.1.4.0.0.38.35.2.5JJ.5W7/-/",
+          "E2.14.19.0.0.75.75.3.63Y/-/",
+          "KTT.1.1.0.0.70.72.4.GDI/-/",
+          "5LE.9.9.0.0/-",
+          "7CX.8.5.0.1.84.86.1.LR8/-/",
+          "KC8.7.5.0.1.91.96.2.6U.LPZ/-/",
+          "5LI.1.2.0.0.94.98.2.6U.G34/-/",
+          "9ZR.0.2.0.0.96.98.5.6U/-/"
+        ],
+        "bowl": [
+          "5JE.10.18.0.1",
+          "LPZ.24.18.0.1",
+          "5JJ.13.12.0.1",
+          "LR8.28.24.0.2",
+          "63Y.21.18.0.1",
+          "6U.2.6.0.3"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "5JE": "Rajesh Mohanty",
+          "5JJ": "Sarbeswar Mohanty",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5W7": "Gaurav Choudhary",
+          "60C": "Sibsankar Roy",
+          "63Y": "Prayash Singh",
+          "6U": "Biplap Samantray",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "A1K": "Aashirwad Swain",
+          "CSH": "Pradyun Saikia",
+          "DI1": "Abdul Ajij Kuraishi",
+          "E2": "Riyan Parag",
+          "G34": "Sambit Baral",
+          "GDI": "Anil Parida",
+          "KC8": "Ayushman Malakar",
+          "KTT": "Nihar Deka",
+          "LPZ": "Soumya Lenka",
+          "LR8": "Badal Biswal"
+        },
+        "partnerships": []
+      },
       "runs": 98,
       "team": "Assam",
       "wickets": 10

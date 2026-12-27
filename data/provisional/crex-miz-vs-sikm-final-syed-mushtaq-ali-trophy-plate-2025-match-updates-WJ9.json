@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9ZO.4.4.1.0.4.4.2.5T3.653/-/",
+          "7C4.4.2.1.0.8.8.2.653.5T3/-/",
+          "M83.21.30.2.0.60.47.1.8D2/-/",
+          "7E8.2.5.0.0.19.12.8.5PZ.5SK/-/",
+          "668.1.5.0.0.25.13.2.653.5PZ/-/",
+          "G29.33.26.0.1.86.82.2.5T3.5W5/-/",
+          "7F3.13.17.1.0.90.87.2.5T3.CS9/-/",
+          "C6.52.18.4.4.120.148.4.5SK/-/",
+          "9ZP.3.7.0.0.102.103.1.653/-/",
+          "5RA.2.6.0.0/-",
+          "CS6/-"
+        ],
+        "bowl": [
+          "5T3.15.24.0.3",
+          "653.22.24.0.3",
+          "5PZ.19.18.0.1",
+          "5SX.17.18.0.0",
+          "8D2.28.24.0.1",
+          "5W5.11.6.0.0",
+          "CVQ.29.6.0.0"
+        ],
+        "extras": "0.7.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5PZ": "Gurinder Singh",
+          "5RA": "Sumit Lama",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "653": "C Kranthi Kumar",
+          "668": "Vikash Kumar",
+          "7C4": "Codanda Ajit Karthik",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "8D2": "Ankur Malik",
+          "9ZO": "Jehu Anderson",
+          "9ZP": "Lalhriatrenga",
+          "C6": "KC Cariappa",
+          "CS6": "TC Vanlalremruata",
+          "CS9": "Pranesh Chettri",
+          "CVQ": "Bijay Prasad",
+          "G29": "Khiangte Vanrotlinga",
+          "M83": "Johan Lalbiakkima"
+        },
+        "partnerships": []
+      },
       "runs": 148,
       "team": "Mizoram",
       "wickets": 9
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EHV.38.40.2.1.74.84.4.5RA/-/",
+          "LZT.14.7.2.0.14.25.2.7F3.7E8/-/",
+          "5SK.19.11.2.0.37.58.4.7C4/-/",
+          "653.2.5.0.0.74.84.3.7F3/-/",
+          "5PZ.33.29.1.1.100.114.2.7C4.7E8/-/",
+          "G23.14.17.0.0/-",
+          "8D2.3.3.0.0.106.122.4.C6/-/",
+          "5T3.2.3.0.0.110.127.2.7C4.7E8/-/",
+          "5SX.6.7.0.0/-",
+          "5W5/-",
+          "CVQ/-"
+        ],
+        "bowl": [
+          "C6.27.24.0.0",
+          "7C4.28.24.0.2",
+          "7F3.31.24.0.2",
+          "CS6.30.24.0.0",
+          "G29.19.24.0.0"
+        ],
+        "extras": "0.3.2.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5PZ": "Gurinder Singh",
+          "5RA": "Sumit Lama",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "653": "C Kranthi Kumar",
+          "7C4": "Codanda Ajit Karthik",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "8D2": "Ankur Malik",
+          "C6": "KC Cariappa",
+          "CS6": "TC Vanlalremruata",
+          "CVQ": "Bijay Prasad",
+          "EHV": "K Sai Satwik",
+          "G23": "Robin Limboo",
+          "G29": "Khiangte Vanrotlinga",
+          "LZT": "Amit Rajera"
+        },
+        "partnerships": []
+      },
       "runs": 138,
       "team": "Sikkim",
       "wickets": 7

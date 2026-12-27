@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EN.50.28.7.2.57.106.2.B2I.CS7/-/",
+          "1DH.62.34.8.3.65.120.2.5ND.64H/-/",
+          "CI.34.23.3.1.97.185.2.64H.5NR/-/",
+          "AXL.54.22.2.6.112.215.2.64H.BUY/-/",
+          "7D0.9.7.1.0.118.231.2.C9A.5V9/-/",
+          "5JX.14.6.0.2.120.233.2.C9A.B2I/-/",
+          "5KC.1.1.0.0/-",
+          "ER/-",
+          "BZ0/-",
+          "EA/-",
+          "7D1/-"
+        ],
+        "bowl": [
+          "5OG.47.24.0.0",
+          "64H.43.24.0.2",
+          "C9A.53.24.0.2",
+          "B2I.36.18.0.1",
+          "5ND.30.18.0.1",
+          "5NR.24.12.0.0"
+        ],
+        "extras": "0.0.8.1.0",
+        "names": {
+          "1DH": "Abhishek Sharma",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5ND": "Ravi Chauhan",
+          "5NR": "Vikas Yadav",
+          "5OG": "Pulkit Narang",
+          "5V9": "Nakul Sharma",
+          "64H": "Abhishek Tiwari",
+          "7D0": "Salil Arora",
+          "7D1": "Ashwani Kumar",
+          "AXL": "Naman Dhir",
+          "B2I": "Mohit Rathee",
+          "BUY": "Harshvardhan",
+          "BZ0": "Vishwanath Pratap Singh",
+          "C9A": "Vishal Gaur",
+          "CI": "Anmolpreet Singh",
+          "CS7": "Vineet Dhankhar",
+          "EA": "Mayank Markande",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": []
+      },
       "runs": 233,
       "team": "Punjab",
       "wickets": 6
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "BUY.1.2.0.0.5.2.2.1DH.5KC/-/",
+          "5ND.33.14.6.1.23.40.2.5KC.7J5/-/",
+          "64A.6.6.1.0.17.22.2.1DH.AXL/-/",
+          "CS7.29.15.2.3.50.80.2.5KC.5JX/-/",
+          "FOV.3.5.0.0.35.67.5.ER/-/",
+          "5V9.29.24.1.2.88.133.2.AXL.1DH/-/",
+          "64H.40.30.0.4.104.147.2.ER.EN/-/",
+          "B2I.1.5.0.0.95.136.1.EA/-/",
+          "5OG.11.10.0.0/-",
+          "5NR.2.6.0.0.113.159.1.7D1/-/",
+          "C9A.0.2.0.0.118.160.4.7D1/-/"
+        ],
+        "bowl": [
+          "1DH.8.12.0.2",
+          "7D1.29.18.0.1",
+          "5KC.29.18.0.2",
+          "5JX.26.16.0.0",
+          "ER.21.18.0.2",
+          "EA.22.24.0.1",
+          "AXL.25.12.0.1"
+        ],
+        "extras": "0.0.4.1.0",
+        "names": {
+          "1DH": "Abhishek Sharma",
+          "4": "Kuthethur Vasudevadas",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5ND": "Ravi Chauhan",
+          "5NR": "Vikas Yadav",
+          "5OG": "Pulkit Narang",
+          "5V9": "Nakul Sharma",
+          "64A": "Mohit Ahlawat",
+          "64H": "Abhishek Tiwari",
+          "7D1": "Ashwani Kumar",
+          "7J5": "Uday Saharan",
+          "AXL": "Naman Dhir",
+          "B2I": "Mohit Rathee",
+          "BUY": "Harshvardhan",
+          "C9A": "Vishal Gaur",
+          "CS7": "Vineet Dhankhar",
+          "EA": "Mayank Markande",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "FOV": "Arun Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 160,
       "team": "Services",
       "wickets": 10

@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EGQ.11.23.1.0.44.34.2.5KX.64S/-/",
+          "C5.10.8.2.0.16.19.1.2K/-/",
+          "EH0.45.34.3.2.88.102.2.2K.5KX/-/",
+          "274.74.40.5.7.110.161.2.2K.64S/-/",
+          "5U9.16.9.0.2.115.170.2.5KX.64S/-/",
+          "BB.3.3.0.0/-",
+          "EH4.4.3.0.0/-",
+          "EGD/-",
+          "8CE/-",
+          "EGE/-",
+          "EHA/-"
+        ],
+        "bowl": [
+          "2K.34.24.0.3",
+          "5KZ.39.24.0.0",
+          "5KW.20.24.0.0",
+          "64S.28.24.0.0",
+          "5KX.53.24.0.2"
+        ],
+        "extras": "0.3.11.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "274": "Aman Khan",
+          "2K": "Mohammed Shami",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "5U9": "Vikneshwaran Marimuthu",
+          "64S": "Pradipta Pramanik",
+          "8CE": "Vijai Raja",
+          "BB": "Jayant Yadav",
+          "C5": "Aditya Garhwal",
+          "EGD": "Ragavan Ramamoorthy",
+          "EGE": "Adil Ayub Tunda",
+          "EGQ": "Bhanu Anand",
+          "EH0": "Jashwanth Shreeram R",
+          "EH4": "Sidak Singh",
+          "EHA": "Mohammed Shafeequddin"
+        },
+        "partnerships": []
+      },
       "runs": 177,
       "team": "Puducherry",
       "wickets": 5
     },
     {
       "balls": 83,
+      "card": {
+        "bat": [
+          "87L.11.9.2.0.24.44.2.EGE.EGQ/-/",
+          "7DD.40.23.7.1.45.70.2.BB.A0Y/-/",
+          "5KI.12.6.2.0.32.58.4.EH0/-/",
+          "E34.7.11.0.0.62.82.2.EH4.274/-/",
+          "64P.5.6.1.0.51.75.8.EH4.EGQ/-/",
+          "7DC.3.5.0.0.58.80.2.BB.EGE/-/",
+          "5KX.8.9.1.0.83.96.2.274.5U9/-/",
+          "64S.2.5.0.0.70.85.2.BB.EH0/-/",
+          "5KW.0.1.0.0.71.85.1.BB/-/",
+          "2K.5.6.1.0.77.90.1.EH4/-/",
+          "5KZ.0.2.0.0/-"
+        ],
+        "bowl": [
+          "BB.28.24.0.4",
+          "EGE.24.18.0.1",
+          "8CE.14.6.0.0",
+          "EHA.15.12.0.0",
+          "EH4.9.18.0.3",
+          "274.5.5.0.1"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "274": "Aman Khan",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "5U9": "Vikneshwaran Marimuthu",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "87L": "Abishek Porel",
+          "8CE": "Vijai Raja",
+          "A0Y": "Parameeswaran Sivaraman",
+          "BB": "Jayant Yadav",
+          "E34": "Yuvraj Keswani",
+          "EGE": "Adil Ayub Tunda",
+          "EGQ": "Bhanu Anand",
+          "EH0": "Jashwanth Shreeram R",
+          "EH4": "Sidak Singh",
+          "EHA": "Mohammed Shafeequddin"
+        },
+        "partnerships": []
+      },
       "runs": 96,
       "team": "Bengal",
       "wickets": 10

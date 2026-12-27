@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DBT.11.11.2.0.28.28.1.5KE/-/",
+          "5S1.19.20.2.0.34.32.2.AX.5K5/-/",
+          "A16.34.30.3.0.88.91.1.5WT/-/",
+          "FGJ.17.14.1.0.68.76.1.5KE/-/",
+          "5Y3.0.1.0.0.69.76.5.5KE/-/",
+          "IFR.11.18.1.0.98.104.2.AX.5KE/-/",
+          "7E3.31.19.1.3/-",
+          "ARM.2.4.0.0.103.107.2.5K5.CX9/-/",
+          "5RZ.1.4.0.0.120.132.4.G7C/-/",
+          "7CC/-",
+          "A44/-"
+        ],
+        "bowl": [
+          "5WT.36.24.0.1",
+          "AX.18.24.0.2",
+          "CX9.34.24.0.0",
+          "5KE.21.24.0.3",
+          "5K5.21.24.0.1"
+        ],
+        "extras": "0.2.3.1.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5RZ": "Amod Yadav",
+          "5S1": "Sakibul Gani",
+          "5WT": "Rakshan Readdi",
+          "5Y3": "Suraj Kashyap",
+          "7CC": "Malay Mritunjay Raj",
+          "7E3": "Bipin Saurabh",
+          "A16": "Piyush Singh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "AX": "Duplicate Chama Milind",
+          "CX9": "Nitin Sai Yadav",
+          "DBT": "Vaibhav Sooryavanshi",
+          "FGJ": "Ayush Loharuka",
+          "G7C": "Aman Rao",
+          "IFR": "Khalid Alam"
+        },
+        "partnerships": []
+      },
       "runs": 132,
       "team": "Bihar",
       "wickets": 8
     },
     {
       "balls": 77,
+      "card": {
+        "bat": [
+          "G7C.17.7.1.2.8.20.1.5RZ/-/",
+          "E0.67.42.11.1/-",
+          "CWK.7.8.1.0.31.57.1.ARM/-/",
+          "5WP.29.15.3.2.59.105.4.7E3/-/",
+          "5JK.9.6.1.0/-",
+          "AX/-",
+          "M8H/-",
+          "5KE/-",
+          "5K5/-",
+          "5WT/-",
+          "CX9/-"
+        ],
+        "bowl": [
+          "7CC.20.6.0.0",
+          "5RZ.22.12.0.1",
+          "A44.14.6.0.0",
+          "5Y3.19.24.0.0",
+          "ARM.28.12.0.1",
+          "DBT.25.11.0.0",
+          "5S1.6.6.0.0"
+        ],
+        "extras": "0.0.4.1.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5RZ": "Amod Yadav",
+          "5S1": "Sakibul Gani",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "5Y3": "Suraj Kashyap",
+          "7CC": "Malay Mritunjay Raj",
+          "7E3": "Bipin Saurabh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "AX": "Duplicate Chama Milind",
+          "CWK": "Nitesh Reddy",
+          "CX9": "Nitin Sai Yadav",
+          "DBT": "Vaibhav Sooryavanshi",
+          "E0": "Tanmay Agarwal",
+          "G7C": "Aman Rao",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "Hyderabad",
       "wickets": 3

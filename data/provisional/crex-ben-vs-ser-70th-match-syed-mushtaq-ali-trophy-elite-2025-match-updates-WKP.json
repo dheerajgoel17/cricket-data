@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "7PE.0.1.0.0.1.0.2.2K.87L/-/",
+          "5ND.26.9.4.1.16.30.2.2K.64P/-/",
+          "64A.38.22.3.3.51.102.2.64S.7DD/-/",
+          "5P4.5.3.1.0.20.35.1.5KW/-/",
+          "CS7.32.20.3.2.58.106.2.5KX.7DC/-/",
+          "FOV.10.12.0.0.72.119.2.5KX.5KZ/-/",
+          "5V9.32.23.2.1.102.162.2.2K.E34/-/",
+          "5OG.14.11.1.0.96.156.3.5KW/-/",
+          "MC9.2.4.0.0.108.164.3.5KW/-/",
+          "B2I.1.4.0.0/-",
+          "C9A.0.1.0.0.110.165.3.2K/-/"
+        ],
+        "bowl": [
+          "2K.13.20.0.4",
+          "5KZ.53.18.0.0",
+          "5KW.27.24.0.3",
+          "64S.38.24.0.1",
+          "5KX.32.24.0.2"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2K": "Mohammed Shami",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "5ND": "Ravi Chauhan",
+          "5OG": "Pulkit Narang",
+          "5P4": "Nitin Tanwar",
+          "5V9": "Nakul Sharma",
+          "64A": "Mohit Ahlawat",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "7PE": "Gaurav Kochar",
+          "87L": "Abishek Porel",
+          "B2I": "Mohit Rathee",
+          "C9A": "Vishal Gaur",
+          "CS7": "Vineet Dhankhar",
+          "E34": "Yuvraj Keswani",
+          "FOV": "Arun Kumar",
+          "MC9": "Sandeep Nishad"
+        },
+        "partnerships": []
+      },
       "runs": 165,
       "team": "Services",
       "wickets": 10
     },
     {
       "balls": 91,
+      "card": {
+        "bat": [
+          "87L.56.29.8.2.57.107.2.C9A.5ND/-/",
+          "7DD.0.1.0.0.7.14.2.B2I.5V9/-/",
+          "5KI.58.37.7.1.81.141.1.B2I/-/",
+          "E34.36.19.3.2/-",
+          "5KW.14.5.0.2/-",
+          "64P/-",
+          "5KX/-",
+          "64S/-",
+          "2K/-",
+          "5KZ/-",
+          "7DC/-"
+        ],
+        "bowl": [
+          "5OG.40.24.0.0",
+          "B2I.38.18.0.2",
+          "5P4.28.18.0.0",
+          "C9A.31.18.0.1",
+          "MC9.24.12.0.0",
+          "CS7.6.1.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "5ND": "Ravi Chauhan",
+          "5OG": "Pulkit Narang",
+          "5P4": "Nitin Tanwar",
+          "5V9": "Nakul Sharma",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "87L": "Abishek Porel",
+          "B2I": "Mohit Rathee",
+          "C9A": "Vishal Gaur",
+          "CS7": "Vineet Dhankhar",
+          "E34": "Yuvraj Keswani",
+          "MC9": "Sandeep Nishad"
+        },
+        "partnerships": []
+      },
       "runs": 167,
       "team": "Bengal",
       "wickets": 3
