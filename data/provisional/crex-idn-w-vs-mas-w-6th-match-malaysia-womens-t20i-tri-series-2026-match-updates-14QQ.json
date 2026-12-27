@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 84,
+      "card": {
+        "bat": [
+          "8RW.0.2.0.0.2.0.1.QEX/14.97-67.31/",
+          "GAS.0.2.0.0.8.4.2.QEE.QEX/0.00-0.00/",
+          "8RR.21.28.2.0/11.54-68.18",
+          "9LM.0.3.0.0.11.5.2.QEE.QEY/5.42-54.93/",
+          "E6I.1.3.0.0.23.12.4.QE3/2.75-33.33/",
+          "OBC.18.26.3.0.56.42.2.QEG.QEE/8.25-58.92/",
+          "OBG.0.2.0.0.58.42.3.QEG/4.88-51.16/",
+          "9LK.0.1.0.0.59.42.2.QEG.QE3/3.52-45.80/",
+          "OH3.2.8.0.0.71.49.5.QEG/0.00-0.00/",
+          "QGD.1.4.0.0.75.50.1.QE3/-/",
+          "QFX.0.7.0.0.84.51.4.B67.CF3/0.00-0.00/",
+          "8RQ/18.89-87.03"
+        ],
+        "bowl": [
+          "QEX.10.12.0.1",
+          "QEE.2.12.0.2",
+          "B67.3.12.0.0",
+          "QEF.9.12.0.0",
+          "QE4.18.6.0.0",
+          "QEG.5.18.1.4",
+          "QE3.4.12.1.1"
+        ],
+        "extras": "0.0.6.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "8RQ": "Mas Elysa",
+          "8RR": "Mahirah Izzati Ismail",
+          "8RW": "Ainna Hamizah Hashim",
+          "9LK": "Aisya Eleesa",
+          "9LM": "Nur Arianna Natsya",
+          "B67": "Lie Qiao",
+          "CF3": "Ni Putri Suwandewi",
+          "E6I": "Suabika Manivannan",
+          "GAS": "Nur Aliya",
+          "OBC": "Nurin Imanina",
+          "OBG": "Nur Qalysha",
+          "OH3": "Aina Umira Amin",
+          "QE3": "Anace Elna Yaung",
+          "QE4": "Putu Sintha Cahayani",
+          "QEE": "Hilva Noor",
+          "QEF": "Ni Komang Sukmayanthi",
+          "QEG": "Intan Berlian",
+          "QEX": "Ni Kadek Dwi Aprilia Putri",
+          "QEY": "Riska Indah Agustina",
+          "QFX": "Tuan Nur Amani",
+          "QGD": "Nur Fatihah Rahman"
+        },
+        "partnerships": [
+          "8RW.0.2.GAS.0.0.0.2",
+          "GAS.0.2.8RR.4.4.4.6",
+          "8RR.0.0.9LM.0.3.1.3",
+          "8RR.6.9.E6I.1.3.7.12",
+          "8RR.6.9.OBC.18.26.30.35",
+          "8RR.0.0.OBG.0.2.0.2",
+          "8RR.0.0.9LK.0.1.0.1",
+          "8RR.4.4.OH3.2.8.7.12",
+          "8RR.0.0.QGD.1.4.1.4",
+          "8RR.1.2.QFX.0.7.1.9"
+        ]
+      },
       "runs": 51,
       "team": "Malaysia Women",
       "wickets": 10
     },
     {
       "balls": 86,
+      "card": {
+        "bat": [
+          "QED.0.1.0.0.1.0.1.9LK/16.00-80.00/",
+          "CEY.1.7.0.0.12.4.8.OH3.GAS/22.05-74.32/",
+          "QEX.2.5.0.0.13.4.5.9LK/15.00-62.50/",
+          "CEU.10.19.0.0.56.31.3.8RR/7.31-61.29/",
+          "QEE.19.32.0.0.73.41.2.9LM.8RR/17.67-67.09/",
+          "QE3.8.15.0.0/3.50-53.85",
+          "B67.3.4.0.0.82.50.1.E6I/4.75-70.37/",
+          "QEF.2.4.0.0/4.00-50.00",
+          "QEG/1.00-50.00",
+          "QE4/-",
+          "QEY/1.00-50.00"
+        ],
+        "bowl": [
+          "9LK.6.18.0.2",
+          "OH3.6.18.0.1",
+          "8RW.8.6.0.0",
+          "OBC.5.6.0.0",
+          "9LM.15.18.0.1",
+          "8RR.9.14.0.1",
+          "E6I.2.6.0.1"
+        ],
+        "extras": "0.1.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "8RR": "Mahirah Izzati Ismail",
+          "8RW": "Ainna Hamizah Hashim",
+          "9LK": "Aisya Eleesa",
+          "9LM": "Nur Arianna Natsya",
+          "B67": "Lie Qiao",
+          "CEU": "Kisi Kasse",
+          "CEY": "Kadek Winda Prastini",
+          "E6I": "Suabika Manivannan",
+          "GAS": "Nur Aliya",
+          "OBC": "Nurin Imanina",
+          "OH3": "Aina Umira Amin",
+          "QE3": "Anace Elna Yaung",
+          "QE4": "Putu Sintha Cahayani",
+          "QED": "Ni Putu Elyn Novita Dewi",
+          "QEE": "Hilva Noor",
+          "QEF": "Ni Komang Sukmayanthi",
+          "QEG": "Intan Berlian",
+          "QEX": "Ni Kadek Dwi Aprilia Putri",
+          "QEY": "Riska Indah Agustina"
+        },
+        "partnerships": [
+          "QED.0.1.CEY.0.0.0.1",
+          "CEY.1.7.QEX.2.4.4.11",
+          "QEX.0.1.CEU.0.0.0.1",
+          "CEU.10.19.QEE.13.24.27.43",
+          "QEE.6.8.QE3.4.9.10.17",
+          "QE3.4.6.B67.3.4.9.10",
+          "QE3.0.0.QEF.2.4.2.4"
+        ]
+      },
       "runs": 52,
       "team": "Indonesia Women",
       "wickets": 6

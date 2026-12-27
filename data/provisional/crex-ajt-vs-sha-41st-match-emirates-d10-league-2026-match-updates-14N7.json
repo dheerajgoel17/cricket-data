@@ -5,12 +5,115 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "AFG.0.1.0.0.1.0.2.CDD.QBZ/-/",
+          "3EM.67.27.7.5.45.101.2.QBZ.QBX/-/",
+          "GDB.59.26.5.5/-",
+          "QCG.16.6.0.2/-",
+          "AFJ/-",
+          "D7P/-",
+          "CDG/-",
+          "QC2/-",
+          "7R7/-",
+          "QC3/-",
+          "QES/-"
+        ],
+        "bowl": [
+          "CDD.20.12.0.1",
+          "7R2.16.6.0.0",
+          "QEV.37.12.0.0",
+          "QBZ.22.12.0.1",
+          "3E3.22.6.0.0",
+          "CEF.20.6.0.0",
+          "QEU.11.6.0.0"
+        ],
+        "extras": "1.0.6.0.0",
+        "names": {
+          "3E3": "Maroof Merchant",
+          "3EM": "Lovepreet Singh",
+          "7R2": "Faisal Altaf",
+          "7R7": "Essam Muti Ur Rab",
+          "AFG": "Shahrukh Amin",
+          "AFJ": "Ali Iqbal",
+          "CDD": "Nabeel Aziz",
+          "CDG": "Aryaman Sharma",
+          "CEF": "Mohammed Irshad",
+          "D7P": "Muhammed Aniq",
+          "GDB": "Muhammad Aftab",
+          "QBX": "Kamran Khan",
+          "QBZ": "Sami Noor",
+          "QC2": "Edhit Chaturvedy",
+          "QC3": "Naseem Mehsud",
+          "QCG": "Alam Khan Sahar",
+          "QES": "Nobab Shakib",
+          "QEU": "Ayan Poya Cara",
+          "QEV": "Muhammad Shan Murtaza"
+        },
+        "partnerships": [
+          "AFG.0.1.3EM.0.0.0.1",
+          "3EM.67.27.GDB.30.17.101.44",
+          "GDB.29.9.QCG.16.6.48.15"
+        ]
+      },
       "runs": 149,
       "team": "Ajman",
       "wickets": 2
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "3DN.24.15.4.0.29.42.4.AFG.3EM/-/",
+          "ADQ.10.11.1.0.21.33.2.QES.AFG/-/",
+          "QBX.10.9.1.0.50.110.4.QC3/-/",
+          "CEF.70.24.4.6/-",
+          "AON.4.4.0.0/-",
+          "QEU/-",
+          "7R2/-",
+          "3E3/-",
+          "QEV/-",
+          "CDD/-",
+          "QBZ/-"
+        ],
+        "bowl": [
+          "QC3.47.18.0.0",
+          "GDB.4.6.0.0",
+          "AFJ.21.12.0.0",
+          "QES.10.6.0.1",
+          "D7P.19.12.0.0",
+          "CDG.25.6.0.0"
+        ],
+        "extras": "0.0.5.3.0",
+        "names": {
+          "3DN": "Hamdan Tahir",
+          "3E3": "Maroof Merchant",
+          "3EM": "Lovepreet Singh",
+          "4": "Kuthethur Vasudevadas",
+          "7R2": "Faisal Altaf",
+          "ADQ": "Abdul Raheem",
+          "AFG": "Shahrukh Amin",
+          "AFJ": "Ali Iqbal",
+          "AON": "Noorulhadi Muslimyar",
+          "CDD": "Nabeel Aziz",
+          "CDG": "Aryaman Sharma",
+          "CEF": "Mohammed Irshad",
+          "D7P": "Muhammed Aniq",
+          "GDB": "Muhammad Aftab",
+          "QBX": "Kamran Khan",
+          "QBZ": "Sami Noor",
+          "QC3": "Naseem Mehsud",
+          "QES": "Nobab Shakib",
+          "QEU": "Ayan Poya Cara",
+          "QEV": "Muhammad Shan Murtaza"
+        },
+        "partnerships": [
+          "3DN.20.11.ADQ.10.11.33.22",
+          "3DN.4.4.QBX.4.5.9.9",
+          "QBX.6.4.CEF.59.17.68.21",
+          "CEF.11.7.AON.4.4.16.11"
+        ]
+      },
       "runs": 126,
       "team": "Sharjah",
       "wickets": 3

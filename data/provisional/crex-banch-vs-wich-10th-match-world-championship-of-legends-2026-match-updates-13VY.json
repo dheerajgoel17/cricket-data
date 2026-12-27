@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G6.3.12.0.0.26.30.2.LJ.103/-/",
+          "1KL.96.56.9.5.100.174.2.103.ML/-/",
+          "NZ.36.22.1.3.72.119.2.N.LB/-/",
+          "FJ.43.21.3.3.117.214.2.LJ.ML/-/",
+          "Y1.13.10.0.1/-",
+          "1JS.1.1.0.0/-",
+          "1KQ/-",
+          "IU/-",
+          "IF/-",
+          "GU/-",
+          "1JW/-"
+        ],
+        "bowl": [
+          "8P.36.18.0.0",
+          "LB.28.24.0.0",
+          "LJ.33.18.0.2",
+          "1M4.17.12.0.0",
+          "N.41.24.0.1",
+          "103.55.24.0.1"
+        ],
+        "extras": "4.4.16.2.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "1JS": "Nasir Hossain",
+          "1JW": "Enamul Haque jnr",
+          "1KL": "Rony Talukdar",
+          "1KQ": "Jahurul Islam",
+          "1M4": "Sulieman Benn",
+          "2": "Ganapathi Vignesh",
+          "8P": "Fidel Edwards",
+          "FJ": "Mohammad Mahmudullah",
+          "G6": "Imrul Kayes",
+          "GU": "Abu Jayed",
+          "IF": "Rubel Hossain",
+          "IU": "Kamrul Islam Rabbi",
+          "LB": "Sheldon Cottrell",
+          "LJ": "Rayad Emrit",
+          "ML": "Chadwick Walton",
+          "N": "Dwayne Bravo",
+          "NZ": "Fazle Mahmud",
+          "Y1": "Ziaur Rahman"
+        },
+        "partnerships": [
+          "G6.3.12.1KL.24.14.30.26",
+          "1KL.42.24.NZ.36.22.89.46",
+          "1KL.30.18.FJ.15.11.55.29",
+          "FJ.28.10.Y1.11.7.40.17",
+          "Y1.2.3.1JS.1.1.4.4"
+        ]
+      },
       "runs": 218,
       "team": "Bangladesh Champions",
       "wickets": 4
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "6H.56.25.6.4.49.105.2.IU.NZ/-/",
+          "8R.20.11.1.2.28.67.2.IU.FJ/-/",
+          "ML.90.43.5.8/-",
+          "103.20.15.0.2.74.148.2.1JW.NZ/-/",
+          "10O.14.11.0.2.95.185.2.IU.1KT/-/",
+          "BT.4.4.0.0.100.190.2.1JW.FJ/-/",
+          "N.5.6.0.0/-",
+          "LJ/-",
+          "LB/-",
+          "8P/-",
+          "1M4/-"
+        ],
+        "bowl": [
+          "IF.41.18.0.0",
+          "GU.52.24.0.0",
+          "IU.31.24.0.3",
+          "Y1.37.18.0.0",
+          "1JS.13.6.0.0",
+          "1JW.38.24.1.2",
+          "FJ.6.1.0.0"
+        ],
+        "extras": "1.2.9.0.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "10O": "Jermaine Blackwood",
+          "1JS": "Nasir Hossain",
+          "1JW": "Enamul Haque jnr",
+          "1KT": "Arafat Sunny",
+          "1M4": "Sulieman Benn",
+          "2": "Ganapathi Vignesh",
+          "6H": "Chris Gayle",
+          "8P": "Fidel Edwards",
+          "8R": "Lendl Simmons",
+          "BT": "Carlos Brathwaite",
+          "FJ": "Mohammad Mahmudullah",
+          "GU": "Abu Jayed",
+          "IF": "Rubel Hossain",
+          "IU": "Kamrul Islam Rabbi",
+          "LB": "Sheldon Cottrell",
+          "LJ": "Rayad Emrit",
+          "ML": "Chadwick Walton",
+          "N": "Dwayne Bravo",
+          "NZ": "Fazle Mahmud",
+          "Y1": "Ziaur Rahman"
+        },
+        "partnerships": [
+          "6H.44.17.8R.20.11.67.28",
+          "6H.12.8.ML.23.13.38.21",
+          "ML.22.10.103.20.15.43.25",
+          "ML.21.10.10O.14.11.37.21",
+          "ML.1.1.BT.4.4.5.5",
+          "ML.23.9.N.5.6.31.15"
+        ]
+      },
       "runs": 221,
       "team": "West Indies Champions",
       "wickets": 5

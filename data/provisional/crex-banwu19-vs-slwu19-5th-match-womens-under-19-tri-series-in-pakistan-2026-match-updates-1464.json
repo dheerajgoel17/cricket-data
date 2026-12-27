@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QDK.50.36.7.0.80.96.1.GBA/13.00-81.25/",
+          "QDJ.1.3.0.0.7.12.2.O0N.GB7/0.50-11.11/",
+          "CTL.15.15.2.0.32.44.2.O03.GBB/11.00-68.75/",
+          "QDO.16.16.2.0.63.80.8.O0M.GB4/3.00-75.00/",
+          "GJS.11.11.0.1.82.97.1.GBA/14.57-103.03/",
+          "GCU.16.11.0.1/23.00-105.92",
+          "GCS.1.5.0.0.87.103.4.O03/26.00-74.29/",
+          "QDL.5.19.0.0.113.121.8.O0N.GB4/7.50-93.75/",
+          "QDQ.0.2.0.0.116.122.4.O03/0.00-0.00/",
+          "QDS.1.2.0.0/6.00-300.00",
+          "QDR/0.00-0.00"
+        ],
+        "bowl": [
+          "GBA.18.24.1.2",
+          "O0N.14.18.0.2",
+          "GB7.18.12.0.0",
+          "O03.31.24.0.1",
+          "GB6.25.24.0.0",
+          "O0M.18.18.0.1"
+        ],
+        "extras": "2.0.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "CTL": "Nishita Akter Nishi",
+          "GB4": "Sanjana Kavindi",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "GJS": "Sadia Islam",
+          "O03": "Danodya Sewmini",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "QDJ": "Mymuna Naher",
+          "QDK": "Achena Jannat",
+          "QDL": "Kumari Srabonirani",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim",
+          "QDS": "Oddrita Nowshin"
+        },
+        "partnerships": [
+          "QDK.11.4.QDJ.1.3.12.7",
+          "QDK.17.10.CTL.15.15.32.25",
+          "QDK.17.15.QDO.16.16.36.31",
+          "QDK.5.7.GJS.11.10.16.17",
+          "GJS.0.1.GCU.1.1.1.2",
+          "GCU.0.0.GCS.1.5.6.5",
+          "GCU.12.7.QDL.5.19.18.26",
+          "GCU.1.1.QDQ.0.2.1.3",
+          "GCU.2.2.QDS.1.2.4.4"
+        ]
+      },
       "runs": 126,
       "team": "Bangladesh U19-Women",
       "wickets": 8
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "GB4.90.59.13.2/18.81-101.01",
+          "GB5.0.5.0.0.14.14.1.GCS/21.22-88.43/",
+          "O0M.12.19.1.0.49.56.5.QDQ/23.40-81.25/",
+          "GBB.0.2.0.0.51.56.2.QDQ.GCS/13.50-74.18/",
+          "O03.19.27.1.0.108.116.1.QDR/11.83-74.74/",
+          "DQ4.1.3.0.0/6.50-71.23",
+          "GB6/4.67-29.17",
+          "B5R/19.47-104.29",
+          "GB7/8.09-82.41",
+          "O0N/3.50-70.00",
+          "GBA/7.00-43.75"
+        ],
+        "bowl": [
+          "GCS.15.24.0.1",
+          "CTL.30.24.0.0",
+          "QDS.18.6.0.0",
+          "QDL.15.13.0.0",
+          "QDQ.21.24.0.2",
+          "QDR.25.24.0.1"
+        ],
+        "extras": "4.0.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "B5R": "Manudi Nanayakkara",
+          "CTL": "Nishita Akter Nishi",
+          "DQ4": "Shashini Gimhani",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCS": "Farjana Easmin",
+          "O03": "Danodya Sewmini",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "QDL": "Kumari Srabonirani",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim",
+          "QDS": "Oddrita Nowshin"
+        },
+        "partnerships": [
+          "GB4.13.9.GB5.0.5.14.14",
+          "GB4.30.16.O0M.12.19.42.35",
+          "GB4.0.0.GBB.0.2.0.2",
+          "GB4.40.30.O03.19.27.60.57",
+          "GB4.7.4.DQ4.1.3.12.7"
+        ]
+      },
       "runs": 128,
       "team": "Sri Lanka U19-Women",
       "wickets": 4

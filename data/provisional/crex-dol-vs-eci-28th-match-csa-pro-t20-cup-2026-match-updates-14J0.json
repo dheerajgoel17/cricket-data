@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "75H.0.1.0.0.1.1.2.DCQ.1FF/-/",
+          "8IP.2.9.0.0.16.11.2.DCQ.1G5/-/",
+          "NA6.0.1.0.0.2.2.2.DCQ.M32/-/",
+          "758.15.24.1.0.50.28.2.COV.DCQ/-/",
+          "76L.23.27.0.1.76.51.2.1G5.CFU/-/",
+          "5HF.11.18.0.0.90.76.2.1G5.1FS/-/",
+          "1EX.54.24.3.4/-",
+          "AT0.1.4.0.0.102.79.1.1FF/-/",
+          "2OU.18.12.2.0/-",
+          "1F1/-",
+          "74L/-"
+        ],
+        "bowl": [
+          "DCQ.22.24.0.3",
+          "1FS.28.24.0.0",
+          "COV.14.18.0.1",
+          "1FF.17.24.0.1",
+          "14L.18.12.0.0",
+          "1G5.29.18.0.2"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1EX": "Ayabulela Gqamane",
+          "1F1": "Sithembile Langa",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "2OU": "Thando Ntini",
+          "5HF": "Mncedisi Malika",
+          "74L": "Kgaudisa Molefe",
+          "758": "Jason Niemand",
+          "75H": "Jerome Bossr",
+          "76L": "Michael Copeland",
+          "8IP": "Nathan Roux",
+          "AT0": "Jan Hendrick Coetzer",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "M32": "Gomolemo Phiri",
+          "NA6": "Christiaan du Toit"
+        },
+        "partnerships": [
+          "75H.0.1.8IP.0.0.1.1",
+          "8IP.0.0.NA6.0.1.1.1",
+          "8IP.2.9.758.7.5.9.14",
+          "758.8.19.76L.9.15.17.34",
+          "76L.14.12.5HF.9.14.23.26",
+          "5HF.2.4.1EX.21.10.25.14",
+          "1EX.2.2.76E.1.4.3.6",
+          "1EX.31.12.2OU.18.12.49.24"
+        ]
+      },
       "runs": 128,
       "team": "Eastern Cape Iinyathi",
       "wickets": 7
     },
     {
       "balls": 92,
+      "card": {
+        "bat": [
+          "CFU.5.9.0.0.19.25.2.AT0.8IP/-/",
+          "14L.0.2.0.0.6.2.3.1F1/-/",
+          "1F2.67.37.8.3.67.102.2.74L.76L/-/",
+          "1G5.41.31.2.2/-",
+          "73H.12.15.1.0/-",
+          "HVE/-",
+          "M32/-",
+          "1FF/-",
+          "DCQ/-",
+          "COV/-",
+          "1FS/-"
+        ],
+        "bowl": [
+          "1F1.26.14.0.1",
+          "2OU.30.12.0.0",
+          "AT0.25.18.0.1",
+          "1EX.24.24.0.0",
+          "74L.24.24.0.1"
+        ],
+        "extras": "0.0.2.2.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1EX": "Ayabulela Gqamane",
+          "1F1": "Sithembile Langa",
+          "1F2": "Grant Roelofsen",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "2OU": "Thando Ntini",
+          "73H": "Hanu Viljoen",
+          "74L": "Kgaudisa Molefe",
+          "76L": "Michael Copeland",
+          "8IP": "Nathan Roux",
+          "AT0": "Jan Hendrick Coetzer",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "HVE": "Sean Murray Gilson",
+          "M32": "Gomolemo Phiri"
+        },
+        "partnerships": [
+          "CFU.1.4.14L.0.2.2.6",
+          "CFU.4.5.1F2.18.9.23.14",
+          "1F2.49.28.1G5.26.21.77.49",
+          "1G5.15.10.73H.12.15.27.25"
+        ]
+      },
       "runs": 129,
       "team": "Dolphins",
       "wickets": 3

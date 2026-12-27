@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5M6.2.3.0.0.8.11.2.76F.766/-/",
+          "73I.49.37.4.1.61.82.1.M33/-/",
+          "882.74.50.8.1/-",
+          "DM1.20.14.1.1.82.113.4.9PP/-/",
+          "73P.1.4.0.0.94.121.2.COW.NAA/-/",
+          "2OV.16.12.0.1/-",
+          "EUI/-",
+          "2PF/-",
+          "5XX/-",
+          "737/-",
+          "2ON/-"
+        ],
+        "bowl": [
+          "76M.31.24.0.0",
+          "76F.40.24.0.1",
+          "76W.17.24.0.0",
+          "COW.35.24.0.1",
+          "M33.40.24.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "882": "Gavin Kaplan",
+          "9PP": "Dewan Marais",
+          "COW": "Martin Khumalo",
+          "DM1": "Lehan Botha",
+          "EUI": "Nathan Jacobs",
+          "M33": "Aryan Gopalan",
+          "NAA": "Brayden Hicks"
+        },
+        "partnerships": [
+          "5M6.2.3.73I.9.5.11.8",
+          "73I.40.32.882.30.21.71.53",
+          "882.11.7.DM1.20.14.31.21",
+          "882.8.8.73P.1.4.9.12",
+          "882.25.14.2OV.16.12.42.26"
+        ]
+      },
       "fow": [
         8,
         61,
@@ -17,6 +69,61 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "NAA.3.6.0.0.10.12.5.2PF/-/",
+          "879.54.47.5.0.101.127.2.2OV.73I/-/",
+          "766.28.25.2.1.62.77.4.73I/-/",
+          "76M.52.32.5.2.120.164.4.73I/-/",
+          "CPS.1.2.0.0.103.128.2.2PF.882/-/",
+          "9PP.13.8.1.1/-",
+          "5HR/-",
+          "M33/-",
+          "76F/-",
+          "76W/-",
+          "COW/-"
+        ],
+        "bowl": [
+          "2ON.33.24.0.0",
+          "2PF.18.24.0.2",
+          "DM1.37.24.0.0",
+          "5XX.26.12.0.0",
+          "2OV.33.24.0.1",
+          "5M6.8.6.0.0",
+          "737.5.6.0.0"
+        ],
+        "extras": "0.4.9.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5HR": "Kabelo Sekhukhune",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "882": "Gavin Kaplan",
+          "9PP": "Dewan Marais",
+          "COW": "Martin Khumalo",
+          "CPS": "Juan Lubbe",
+          "DM1": "Lehan Botha",
+          "M33": "Aryan Gopalan",
+          "NAA": "Brayden Hicks"
+        },
+        "partnerships": [
+          "NAA.3.6.879.6.4.12.10",
+          "879.33.27.766.28.25.65.52",
+          "879.15.16.76M.31.23.50.39",
+          "76M.0.0.CPS.1.2.1.2",
+          "76M.21.9.9PP.13.8.36.17"
+        ]
+      },
       "fow": [
         10,
         62,
@@ -37,12 +144,88 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "76M.9.4.0.1/-",
+          "9PP.1.2.0.0/-",
+          "NAA/-",
+          "879/-",
+          "766/-",
+          "CPS/-",
+          "5HR/-",
+          "M33/-",
+          "76F/-",
+          "76W/-",
+          "COW/-"
+        ],
+        "bowl": [
+          "2PF.11.6.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2PF": "Imran Manack",
+          "5HR": "Kabelo Sekhukhune",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PP": "Dewan Marais",
+          "COW": "Martin Khumalo",
+          "CPS": "Juan Lubbe",
+          "M33": "Aryan Gopalan",
+          "NAA": "Brayden Hicks"
+        },
+        "partnerships": [
+          "76M.9.4.9PP.1.2.11.6"
+        ]
+      },
       "runs": 11,
       "team": "Eastern Storm",
       "wickets": 0
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "5M6.3.3.0.0.3.5.2.76F.9PY/-/",
+          "DM1.1.1.0.0/-",
+          "2OV.10.3.2.0/-",
+          "73I/-",
+          "882/-",
+          "73P/-",
+          "EUI/-",
+          "2PF/-",
+          "5XX/-",
+          "737/-",
+          "2ON/-"
+        ],
+        "bowl": [
+          "76F.15.6.0.1"
+        ],
+        "extras": "0.0.0.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "76F": "Chad Classen",
+          "882": "Gavin Kaplan",
+          "9PY": "Leander Lubbe",
+          "DM1": "Lehan Botha",
+          "EUI": "Nathan Jacobs"
+        },
+        "partnerships": [
+          "5M6.3.3.DM1.1.1.5.4",
+          "DM1.0.0.2OV.10.3.10.3"
+        ]
+      },
       "fow": [
         3
       ],

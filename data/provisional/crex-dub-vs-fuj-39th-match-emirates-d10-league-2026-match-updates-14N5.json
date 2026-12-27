@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "7TG.29.16.4.1.24.39.5.D7S/-/",
+          "NZQ.21.21.1.0/-",
+          "7QR.0.1.0.0.26.40.1.G63/-/",
+          "16L.40.17.2.4.51.91.4.G63/-/",
+          "7TM.4.3.1.0.57.102.2.QC9.D24/-/",
+          "MX9.7.2.0.1/-",
+          "M1Y/-",
+          "LY2/-",
+          "IBW/-",
+          "16R/-",
+          "QCZ/-"
+        ],
+        "bowl": [
+          "QC6.16.6.0.0",
+          "LYN.20.12.0.0",
+          "D4G.3.6.0.0",
+          "D7S.25.12.0.1",
+          "G63.24.12.0.1",
+          "MXA.10.6.0.0",
+          "QC9.9.6.0.1"
+        ],
+        "extras": "2.1.6.0.0",
+        "names": {
+          "16L": "Ansh Tandon",
+          "16R": "Sanchit Sharma",
+          "7QR": "Ammar Badami",
+          "7TG": "Ronak Panoly",
+          "7TM": "Nilansh Keswani",
+          "D24": "Yayin Rai",
+          "D4G": "Sayyed Hamza",
+          "D7S": "Uddish Suri",
+          "G63": "Noorullah Ayobi",
+          "IBW": "Raizal Nadir",
+          "LY2": "Saleh Amin",
+          "LYN": "Naseem Khan",
+          "M1Y": "Baitullah Khan Zadran",
+          "MX9": "Atta Rahman Mangal",
+          "MXA": "Muhammad Umar Faisal",
+          "NZQ": "Aryan Thapar",
+          "QC6": "Aiden Manian",
+          "QC9": "Bilal Elahi",
+          "QCZ": "Shahid Shabbir"
+        },
+        "partnerships": [
+          "7TG.29.16.NZQ.9.8.39.24",
+          "NZQ.0.1.7QR.0.1.1.2",
+          "NZQ.9.8.16L.40.17.51.25",
+          "NZQ.2.3.7TM.4.3.11.6",
+          "NZQ.1.1.MX9.7.2.8.3"
+        ]
+      },
       "runs": 110,
       "team": "Dubai",
       "wickets": 4
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "D4D.26.13.3.1.30.58.2.7TM.LY2/-/",
+          "D24.67.33.5.4.52.103.2.16R.M1Y/-/",
+          "G63.6.4.1.0.44.91.1.QCZ/-/",
+          "D7S.7.5.1.0.57.110.8.7TG.LY2/-/",
+          "QC9.1.1.0.0.54.105.4.NZQ.16R/-/",
+          "QC5.1.1.0.0/-",
+          "FNB.4.1.1.0/-",
+          "QC6/-",
+          "LYN/-",
+          "D4G/-",
+          "QCD/-",
+          "MXA/-"
+        ],
+        "bowl": [
+          "QCZ.15.12.0.1",
+          "IBW.14.6.0.0",
+          "16R.22.12.0.1",
+          "M1Y.29.12.0.0",
+          "7TM.25.12.0.1",
+          "7TG.9.4.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "16R": "Sanchit Sharma",
+          "7TG": "Ronak Panoly",
+          "7TM": "Nilansh Keswani",
+          "8": "Shadab Jakati",
+          "D24": "Yayin Rai",
+          "D4D": "Zainullah Rehmani",
+          "D4G": "Sayyed Hamza",
+          "D7S": "Uddish Suri",
+          "FNB": "Mustafa Hasanali",
+          "G63": "Noorullah Ayobi",
+          "IBW": "Raizal Nadir",
+          "LY2": "Saleh Amin",
+          "LYN": "Naseem Khan",
+          "M1Y": "Baitullah Khan Zadran",
+          "MXA": "Muhammad Umar Faisal",
+          "NZQ": "Aryan Thapar",
+          "QC5": "Agastya Poojary",
+          "QC6": "Aiden Manian",
+          "QC9": "Bilal Elahi",
+          "QCD": "Sayed Ullah",
+          "QCZ": "Shahid Shabbir"
+        },
+        "partnerships": [
+          "D4D.26.13.D24.32.17.58.30",
+          "D24.25.10.NUE.6.4.33.14",
+          "D24.10.6.D7S.2.2.12.8",
+          "D7S.1.1.QC9.1.1.2.2",
+          "D7S.4.2.QC5.1.1.5.3",
+          "QC5.0.0.FNB.4.1.4.1"
+        ]
+      },
       "runs": 114,
       "team": "Fujairah",
       "wickets": 5

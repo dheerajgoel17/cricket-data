@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DPT.54.59.7.0.113.106.2.O0N.GB6/20.00-89.74/",
+          "GAL.26.26.4.0.62.57.2.O0M.GB4/15.75-89.57/",
+          "GAN.14.9.1.1.80.80.4.DQ4.GB4/29.00-141.46/",
+          "GAM.7.13.0.0.100.97.4.GB7/18.92-93.18/",
+          "GAK.0.0.0.0.101.97.4.GB6/10.38-90.22/",
+          "GAQ.5.8.0.0.117.108.2.O03.GB7/9.56-84.31/",
+          "Q4O.2.3.0.0.119.109.4.GBA/2.00-40.00/",
+          "GGS.1.2.0.0.119.109.4.GB5.O03/6.67-66.67/",
+          "GAO.0.0.0.0/0.00-0.00",
+          "PEQ/-",
+          "GAP/19.00-73.08"
+        ],
+        "bowl": [
+          "GBA.16.24.0.0",
+          "O0N.10.24.0.1",
+          "O03.14.12.0.1",
+          "GB6.30.24.0.0",
+          "GB7.9.6.0.0",
+          "O0M.19.18.0.1",
+          "GBB.12.12.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "DPT": "Komal Khan",
+          "DQ4": "Shashini Gimhani",
+          "GAK": "Fizza Fiaz",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GAQ": "Areesha Ansari",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GGS": "Memoona Khalid",
+          "O03": "Danodya Sewmini",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "PEQ": "Barira Saif",
+          "Q4O": "Qamrosh Farhan"
+        },
+        "partnerships": [
+          "DPT.31.36.GAL.26.26.57.62",
+          "DPT.8.9.GAN.14.9.23.18",
+          "DPT.10.7.GAM.7.13.17.20",
+          "DPT.0.0.GAK.0.1.0.1",
+          "DPT.5.7.GAQ.4.6.9.13",
+          "GAQ.1.2.Q4O.1.2.2.4",
+          "Q4O.0.0.GGS.1.2.1.2",
+          "GGS.2.1.GAO.0.0.2.1"
+        ]
+      },
       "runs": 110,
       "team": "Pakistan U19-Women",
       "wickets": 8
     },
     {
       "balls": 92,
+      "card": {
+        "bat": [
+          "GB4.61.46.8.1.89.108.1.GAP/24.44-109.52/",
+          "GB5.43.46.4.0/19.10-86.43",
+          "GBB.0.1.0.0/12.27-73.37",
+          "GBA/7.00-43.75",
+          "GB6/4.67-29.17",
+          "O0N/3.50-70.00",
+          "O03/12.86-73.77",
+          "O0M/21.50-79.14",
+          "GB7/8.09-82.41",
+          "DQ4/6.63-69.74",
+          "O0E/5.50-46.81"
+        ],
+        "bowl": [
+          "PEQ.19.14.0.0",
+          "GAP.18.24.0.1",
+          "GAO.23.24.0.0",
+          "GGS.33.18.0.0",
+          "GAN.17.12.0.0"
+        ],
+        "extras": "1.0.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "DQ4": "Shashini Gimhani",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GGS": "Memoona Khalid",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "PEQ": "Barira Saif"
+        },
+        "partnerships": [
+          "GB4.61.46.GB5.40.44.108.90",
+          "GB5.3.2.GBB.0.1.3.3"
+        ]
+      },
       "runs": 111,
       "team": "Sri Lanka U19-Women",
       "wickets": 1

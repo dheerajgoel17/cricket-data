@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "DRB.4.8.0.0.22.29.2.DR6.QC8/-/",
+          "D33.23.12.2.2.19.28.2.DR6.7QA/-/",
+          "LZ8.8.10.0.0/-",
+          "8VQ.16.13.2.0.38.48.2.QC8.CU1/-/",
+          "J7H.47.14.1.6.56.103.2.7QA.QC8/-/",
+          "QCL.0.1.0.0.57.103.8.7QA.G62/-/",
+          "AAB.3.2.0.0.60.107.2.7QA.CQO/-/",
+          "IBS/-",
+          "30Y/-",
+          "QCH/-",
+          "QCJ/-"
+        ],
+        "bowl": [
+          "QCM.11.12.0.0",
+          "MWJ.31.12.0.0",
+          "DR6.12.12.0.2",
+          "7QA.12.12.0.3",
+          "QC8.35.12.0.1"
+        ],
+        "extras": "4.2.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "30Y": "Muhammad Qasim",
+          "7QA": "Harsh Desai",
+          "8VQ": "Ethan Carl D'Souza",
+          "AAB": "Wahab Hassan",
+          "CQO": "Madhav Manoj Nair",
+          "CU1": "Aditya Singh Chauhan",
+          "D33": "Ahmed Tariq",
+          "DR6": "Ali Asgar Shums",
+          "DRB": "Zainullah Khan",
+          "G62": "Mudit Agarwal",
+          "IBS": "Falak Noor Sadiq",
+          "J7H": "Tahir Zaman",
+          "LZ8": "Asif Taniwal",
+          "MWJ": "Sudais Ur Rehman",
+          "QC8": "Abubakar Sidique",
+          "QCH": "Usama Jameel",
+          "QCJ": "Vicky Ranjan",
+          "QCL": "Mohd Anas KHAN",
+          "QCM": "Hidayat KHAN"
+        },
+        "partnerships": [
+          "DRB.4.7.D33.23.12.28.19",
+          "DRB.0.1.LZ8.1.2.1.3",
+          "LZ8.2.3.8VQ.16.13.19.16",
+          "LZ8.4.4.J7H.47.14.55.18",
+          "LZ8.0.0.QCL.0.1.0.1",
+          "LZ8.1.1.AAB.3.2.4.3"
+        ]
+      },
       "runs": 107,
       "team": "Emirates Blues",
       "wickets": 6
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "7QA.22.11.5.0.12.23.2.IBS.QCL/-/",
+          "MWF.1.2.0.0.13.23.2.QCH.QCL/-/",
+          "CQO.3.3.0.0.20.39.2.QCL.LZ8/-/",
+          "GDM.6.7.0.0.29.48.2.30Y.QCH/-/",
+          "CU1.7.6.0.1.25.47.2.30Y.DRB/-/",
+          "G62.9.7.1.0.40.64.2.30Y.IBS/-/",
+          "QC8.19.10.2.1.51.84.1.QCH/-/",
+          "GDF.7.7.0.1.55.86.2.IBS.J7H/-/",
+          "DR6.5.4.0.0/-",
+          "MWJ.4.3.1.0.59.94.1.IBS/-/",
+          "QCM.0.1.0.0/-"
+        ],
+        "bowl": [
+          "AAB.12.6.0.0",
+          "IBS.18.12.0.3",
+          "QCH.28.12.0.2",
+          "QCL.9.6.0.1",
+          "30Y.7.12.0.3",
+          "QCJ.19.12.0.0"
+        ],
+        "extras": "0.1.9.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "30Y": "Muhammad Qasim",
+          "7QA": "Harsh Desai",
+          "AAB": "Wahab Hassan",
+          "CQO": "Madhav Manoj Nair",
+          "CU1": "Aditya Singh Chauhan",
+          "DR6": "Ali Asgar Shums",
+          "DRB": "Zainullah Khan",
+          "G62": "Mudit Agarwal",
+          "GDF": "Gatin Wadhwa",
+          "GDM": "Punya Bhatia",
+          "IBS": "Falak Noor Sadiq",
+          "J7H": "Tahir Zaman",
+          "LZ8": "Asif Taniwal",
+          "MWF": "Mohammad Shariq Lakdawala",
+          "MWJ": "Sudais Ur Rehman",
+          "QC8": "Abubakar Sidique",
+          "QCH": "Usama Jameel",
+          "QCJ": "Vicky Ranjan",
+          "QCL": "Mohd Anas KHAN",
+          "QCM": "Hidayat KHAN"
+        },
+        "partnerships": [
+          "7QA.22.11.MWF.1.1.23.12",
+          "MWF.0.1.CQO.0.0.0.1",
+          "CQO.3.3.GDM.6.4.16.7",
+          "GDM.0.0.CU1.7.6.8.6",
+          "GDM.0.3.G62.1.1.1.4",
+          "G62.8.6.QC8.7.5.16.11",
+          "QC8.12.5.GDF.7.6.20.11",
+          "GDF.0.1.DR6.2.3.2.4",
+          "DR6.3.1.MWJ.4.3.8.4",
+          "DR6.0.0.QCM.0.1.0.1"
+        ]
+      },
       "runs": 94,
       "team": "Emirates Red",
       "wickets": 9

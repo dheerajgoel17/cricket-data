@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1G3.0.1.0.0.1.0.5.5G3/-/",
+          "NA2.0.2.0.0.5.1.8.5G3.748/-/",
+          "NA5.73.42.5.4.71.94.8.DCF.748/-/",
+          "76B.26.31.2.0.80.107.2.DCF.5I1/-/",
+          "KD.11.13.1.0.105.130.2.74H.5G3/-/",
+          "QE7.26.20.1.1.111.140.3.8IM/-/",
+          "1FC.3.5.0.0/-",
+          "DCS.9.6.0.0/-",
+          "125/-",
+          "880/-",
+          "9PX/-",
+          "14U/-"
+        ],
+        "bowl": [
+          "5G3.12.24.0.2",
+          "744.13.12.0.0",
+          "5XZ.40.12.0.0",
+          "8IM.21.24.0.1",
+          "DCF.26.24.0.2",
+          "5I1.10.6.0.0",
+          "74H.27.18.0.1"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "125": "Dane Piedt",
+          "14U": "Tiaan Van Vuuren",
+          "1FC": "Malusi Siboto",
+          "1G3": "Isaac Dikgale",
+          "5G3": "Malcolm Nofal",
+          "5I1": "Michael Erlank",
+          "5XZ": "Ziyaad Abrahams",
+          "744": "Gareth Dukes",
+          "748": "Cameron Dean Shekleton",
+          "74H": "Bamanye Xenxe",
+          "76B": "George Van Heerden",
+          "880": "Junaid Dawood",
+          "8IM": "Liyema Waqu",
+          "9PX": "Nico Van Zyl",
+          "DCF": "Parth Patel",
+          "DCS": "Ntandoyenkosi Soni",
+          "KD": "Gihahn Cloete",
+          "NA2": "Ruben Maree",
+          "NA5": "Wian Ruthven",
+          "QE7": "Ross Boast"
+        },
+        "partnerships": [
+          "1G3.0.1.NA2.0.0.0.1",
+          "NA2.0.2.NA5.1.2.1.4",
+          "NA5.72.40.76B.19.26.93.66",
+          "76B.7.5.KD.6.4.13.9",
+          "KD.5.9.QE7.18.16.23.25",
+          "QE7.8.4.1FC.1.2.10.6",
+          "1FC.2.3.DCS.9.6.11.9"
+        ]
+      },
       "runs": 151,
       "team": "Knights",
       "wickets": 6
     },
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "15C.38.26.4.0.54.76.2.880.KD/-/",
+          "5G3.0.3.0.0.4.1.1.9PX/-/",
+          "744.82.60.4.4/-",
+          "748.6.5.0.0.76.101.1.1FC/-/",
+          "HVD.21.16.2.0/-",
+          "5I1/-",
+          "74H/-",
+          "1F9/-",
+          "8IM/-",
+          "5XZ/-",
+          "DCF/-"
+        ],
+        "bowl": [
+          "9PX.25.14.0.1",
+          "QE7.25.18.0.0",
+          "125.30.24.0.0",
+          "1FC.27.18.0.1",
+          "880.22.24.0.1",
+          "76B.9.6.0.0",
+          "14U.12.6.0.0"
+        ],
+        "extras": "4.1.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "125": "Dane Piedt",
+          "14U": "Tiaan Van Vuuren",
+          "15C": "Jack Lees",
+          "1F9": "Kagiso Rapulana",
+          "1FC": "Malusi Siboto",
+          "5G3": "Malcolm Nofal",
+          "5I1": "Michael Erlank",
+          "5XZ": "Ziyaad Abrahams",
+          "744": "Gareth Dukes",
+          "748": "Cameron Dean Shekleton",
+          "74H": "Bamanye Xenxe",
+          "76B": "George Van Heerden",
+          "880": "Junaid Dawood",
+          "8IM": "Liyema Waqu",
+          "9PX": "Nico Van Zyl",
+          "DCF": "Parth Patel",
+          "HVD": "Chad Laycock",
+          "KD": "Gihahn Cloete",
+          "QE7": "Ross Boast"
+        },
+        "partnerships": [
+          "15C.1.1.5G3.0.3.1.4",
+          "15C.37.25.744.33.25.75.50",
+          "744.18.17.748.6.5.25.22",
+          "744.31.18.HVD.21.16.54.34"
+        ]
+      },
       "runs": 155,
       "team": "Tuskers",
       "wickets": 3

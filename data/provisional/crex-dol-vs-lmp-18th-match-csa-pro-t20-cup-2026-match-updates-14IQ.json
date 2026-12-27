@@ -5,6 +5,61 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "NA9.2.7.0.0.13.13.1.1FF/-/",
+          "73D.7.8.1.0.17.14.1.1FF/-/",
+          "1FO.22.20.2.1.53.43.2.14L.COV/-/",
+          "885.3.5.0.0.29.20.3.1FF/-/",
+          "9PN.18.28.0.1.80.65.1.COV/-/",
+          "74B.12.17.0.0.99.77.2.HVE.14L/-/",
+          "71O.0.2.0.0.82.65.5.COV/-/",
+          "CEP.1.2.0.0.85.69.1.1FF/-/",
+          "8IF.0.2.0.0.87.69.1.1FF/-/",
+          "HYL.10.16.1.0.118.91.1.1FS/-/",
+          "75I.7.11.0.0/-"
+        ],
+        "bowl": [
+          "1FF.11.24.1.5",
+          "1FS.17.22.0.1",
+          "DCQ.25.18.0.0",
+          "14L.15.24.0.1",
+          "COV.13.18.0.2",
+          "HVE.8.12.0.1"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1FF": "Prenelan Subrayen",
+          "1FO": "Raynard van Tonder",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "71O": "Thomas Mayes",
+          "73D": "Ernest Kemm",
+          "74B": "Liam Peters",
+          "75I": "Don Radebe",
+          "885": "CP Klijnhans",
+          "8IF": "Irvin Modimokoane",
+          "9PN": "Abdullah Bayoumy",
+          "CEP": "Atwell Mokgoloboto",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "HVE": "Sean Murray Gilson",
+          "HYL": "Kyle Adrian Landsberg",
+          "NA9": "Tylor Trenoweth"
+        },
+        "partnerships": [
+          "NA9.2.7.73D.7.6.13.13",
+          "73D.0.2.1FO.1.2.1.4",
+          "1FO.3.7.885.3.5.6.12",
+          "1FO.18.11.9PN.4.13.23.24",
+          "9PN.14.15.74B.8.12.22.27",
+          "74B.0.0.71O.0.2.0.2",
+          "74B.2.1.CEP.0.1.4.2",
+          "74B.2.4.HYL.3.8.8.12",
+          "HYL.7.8.75I.7.11.14.19"
+        ]
+      },
       "fow": [
         13,
         17,
@@ -23,6 +78,55 @@
     },
     {
       "balls": 77,
+      "card": {
+        "bat": [
+          "CFU.52.42.7.1/-",
+          "14L.1.5.0.0.14.5.8.CEP.74B/-/",
+          "1F2.0.1.0.0.15.5.5.CEP/-/",
+          "1G5.2.5.0.0.23.8.2.71O.8IF/-/",
+          "73H.39.24.2.3/-",
+          "HVE/-",
+          "M32/-",
+          "1FF/-",
+          "DCQ/-",
+          "COV/-",
+          "1FS/-"
+        ],
+        "bowl": [
+          "CEP.20.18.0.2",
+          "71O.10.18.0.1",
+          "73D.24.18.0.0",
+          "75I.20.18.0.0",
+          "8IF.20.5.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1F2": "Grant Roelofsen",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "71O": "Thomas Mayes",
+          "73D": "Ernest Kemm",
+          "73H": "Hanu Viljoen",
+          "74B": "Liam Peters",
+          "75I": "Don Radebe",
+          "8IF": "Irvin Modimokoane",
+          "CEP": "Atwell Mokgoloboto",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "HVE": "Sean Murray Gilson",
+          "M32": "Gomolemo Phiri"
+        },
+        "partnerships": [
+          "CFU.3.9.14L.1.5.5.14",
+          "CFU.0.0.1F2.0.1.0.1",
+          "CFU.1.3.1G5.2.5.3.8",
+          "CFU.48.30.73H.39.24.87.54"
+        ]
+      },
       "fow": [
         14,
         15,

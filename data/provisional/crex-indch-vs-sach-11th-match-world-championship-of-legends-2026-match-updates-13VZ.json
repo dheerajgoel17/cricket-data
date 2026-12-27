@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "3H.77.31.6.6.53.99.2.98.4Z/-/",
+          "2Q.19.19.1.1.46.95.2.1FW.4M/-/",
+          "33.0.1.0.0.47.95.2.1FW.6E/-/",
+          "42.50.30.2.5.96.159.2.98.4M/-/",
+          "2M.24.23.0.2.106.178.2.5L.4M/-/",
+          "1B.8.8.1.0.116.188.2.AM.6E/-/",
+          "9V.4.3.1.0.110.183.1.64/-/",
+          "45.2.2.0.0/-",
+          "1F.8.4.2.0.120.196.2.AM.1FW/-/",
+          "22/-",
+          "2R/-"
+        ],
+        "bowl": [
+          "64.28.24.0.1",
+          "AM.51.24.0.2",
+          "5L.53.24.0.1",
+          "98.27.24.0.2",
+          "1FW.35.24.0.2"
+        ],
+        "extras": "0.2.1.1.0",
+        "names": {
+          "1B": "Irfan Pathan",
+          "1F": "Pawan Negi",
+          "1FW": "Shaun von Berg",
+          "2": "Ganapathi Vignesh",
+          "22": "Piyush Chawla",
+          "2M": "Yusuf Pathan",
+          "2Q": "Ambati Rayudu",
+          "2R": "Dhawal Kulkarni",
+          "33": "Yuvraj Singh",
+          "3H": "Robin Uthappa",
+          "42": "Stuart Binny",
+          "45": "Abhimanyu Mithun",
+          "4M": "Colin Ingram",
+          "4Z": "JP Duminy",
+          "5L": "Marchant de Lange",
+          "64": "Wayne Parnell",
+          "6E": "AB de Villiers",
+          "98": "Imran Tahir",
+          "9V": "Rishi Dhawan",
+          "AM": "Hardus Viljoen"
+        },
+        "partnerships": [
+          "3H.75.28.2Q.19.19.95.47",
+          "3H.0.0.33.0.1.0.1",
+          "3H.2.3.42.2.3.4.6",
+          "42.48.27.2M.11.16.60.43",
+          "2M.13.7.1B.5.3.19.10",
+          "1B.1.1.9V.4.3.5.4",
+          "1B.2.4.45.2.2.5.6",
+          "45.0.0.1F.8.4.8.4"
+        ]
+      },
       "runs": 196,
       "team": "India Champions",
       "wickets": 8
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "7A.24.12.2.2.25.46.1.22/-/",
+          "M.20.16.1.1.33.46.1.2R/-/",
+          "6E.0.2.0.0.27.46.2.22.3G/-/",
+          "4Z.66.34.2.7.107.184.2.45.3G/-/",
+          "1M7.14.13.0.1.49.67.2.1F.42/-/",
+          "4M.40.24.3.3.97.168.2.9V.33/-/",
+          "64.12.8.2.0/-",
+          "AM.9.4.0.1/-",
+          "1FW/-",
+          "5L/-",
+          "98/-"
+        ],
+        "bowl": [
+          "2R.46.24.0.1",
+          "45.49.24.0.1",
+          "22.28.24.1.2",
+          "9V.23.18.0.1",
+          "1F.15.11.0.1",
+          "2M.35.12.0.0"
+        ],
+        "extras": "0.2.11.0.0",
+        "names": {
+          "1F": "Pawan Negi",
+          "1FW": "Shaun von Berg",
+          "1M7": "Morne van Wyk",
+          "2": "Ganapathi Vignesh",
+          "22": "Piyush Chawla",
+          "2M": "Yusuf Pathan",
+          "2R": "Dhawal Kulkarni",
+          "33": "Yuvraj Singh",
+          "3G": "Rahul Sharma",
+          "42": "Stuart Binny",
+          "45": "Abhimanyu Mithun",
+          "4M": "Colin Ingram",
+          "4Z": "JP Duminy",
+          "5L": "Marchant de Lange",
+          "64": "Wayne Parnell",
+          "6E": "AB de Villiers",
+          "7A": "Richard Levi",
+          "98": "Imran Tahir",
+          "9V": "Rishi Dhawan",
+          "AM": "Hardus Viljoen",
+          "M": "Faf du Plessis"
+        },
+        "partnerships": [
+          "7A.24.12.M.20.13.46.25",
+          "M.0.0.6E.0.2.0.2",
+          "M.0.3.4Z.0.3.0.6",
+          "4Z.7.3.1M7.14.13.21.16",
+          "4Z.53.24.4M.40.24.101.48",
+          "4Z.6.4.64.10.6.16.10",
+          "64.2.2.AM.9.4.14.6"
+        ]
+      },
       "runs": 198,
       "team": "South Africa Champions",
       "wickets": 6
