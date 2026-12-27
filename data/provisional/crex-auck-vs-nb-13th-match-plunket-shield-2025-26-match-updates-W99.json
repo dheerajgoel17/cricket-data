@@ -5,6 +5,65 @@
   "innings": [
     {
       "balls": 354,
+      "card": {
+        "bat": [
+          "4Y6.5.7.1.0.9.5.2.MX.14F/-/",
+          "4WV.79.142.12.0.276.232.2.149.14F/-/",
+          "M27.1.11.0.0.28.12.2.5FK.149/-/",
+          "CZY.0.1.0.0.29.12.1.5FK/-/",
+          "4WF.27.37.6.0.125.74.2.MX.14F/-/",
+          "D79.74.61.9.3.243.202.2.MX.4KS/-/",
+          "14N.41.43.7.0.333.280.2.DI9.4VI/-/",
+          "5EU.17.17.2.0.308.268.2.DI9.4WX/-/",
+          "147.6.30.0.0/-",
+          "GKF.1.7.0.0.348.282.2.DI9.4VH/-/",
+          "4X8.0.4.0.0.354.283.2.5FK.MX/-/"
+        ],
+        "bowl": [
+          "5FK.50.96.5.3",
+          "MX.68.66.2.3",
+          "DI9.56.84.1.3",
+          "149.81.84.0.1",
+          "8VM.15.24.0.0"
+        ],
+        "extras": "11.2.13.6.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8VM": "Tim Pringle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "M27": "Harrish Kannan",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": [
+          "4Y6.5.7.4WV.0.2.5.9",
+          "4WV.1.8.M27.1.11.7.19",
+          "4WV.0.0.CZY.0.1.0.1",
+          "4WV.33.60.4WF.27.37.62.97",
+          "4WV.39.60.D79.74.61.128.121",
+          "4WV.6.12.14N.20.23.30.35",
+          "14N.19.15.5EU.17.17.36.32",
+          "14N.2.5.147.4.20.12.25",
+          "147.1.8.GKF.1.7.2.15",
+          "147.1.2.4X8.0.4.1.6"
+        ]
+      },
       "fow": [
         9,
         28,
@@ -23,6 +82,65 @@
     },
     {
       "balls": 560,
+      "card": {
+        "bat": [
+          "4KS.67.145.7.0.261.145.2.4X8.14N/-/",
+          "4VI.16.28.3.0.53.37.1.14N/-/",
+          "5EO.58.94.8.0.270.147.5.5EU/-/",
+          "4VH.2.10.0.0.278.148.1.5EU/-/",
+          "4WX.0.1.0.0.274.148.5.4X8/-/",
+          "149.41.67.3.3.427.231.2.147.CZY/-/",
+          "14F.41.85.4.1.440.234.2.147.4WF/-/",
+          "MX.8.28.0.0.483.244.2.GKF.5EU/-/",
+          "8VM.25.77.2.0.560.288.2.4X8.4Y6/-/",
+          "DI9.14.14.1.1.522.268.2.GKF.4X8/-/",
+          "5FK.10.13.2.0/-"
+        ],
+        "bowl": [
+          "4X8.32.104.5.3",
+          "14N.69.102.3.1",
+          "5EU.45.66.1.2",
+          "GKF.114.186.4.2",
+          "147.24.96.3.2",
+          "D79.3.6.0.0"
+        ],
+        "extras": "0.1.3.2.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4WF": "Cam Fletcher",
+          "4WX": "Robert O'Donnell",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5EO": "Bharat Popli",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8VM": "Tim Pringle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": [
+          "4KS.19.27.4VI.16.28.37.55",
+          "4KS.48.118.5EO.57.90.108.208",
+          "5EO.1.4.4VH.1.5.2.9",
+          "4VH.1.3.4WX.0.1.1.4",
+          "4VH.0.2.149.0.2.0.4",
+          "149.41.65.14F.41.84.83.149",
+          "14F.0.1.MX.3.12.3.13",
+          "MX.5.16.8VM.5.27.10.43",
+          "8VM.10.25.DI9.14.14.24.39",
+          "8VM.10.25.5FK.10.13.20.38"
+        ]
+      },
       "fow": [
         53,
         231,
@@ -41,6 +159,64 @@
     },
     {
       "balls": 491,
+      "card": {
+        "bat": [
+          "4Y6.6.5.0.1.5.6.5.5FK/-/",
+          "4WV.4.10.1.0.16.11.2.5FK.4KS/-/",
+          "M27.33.110.3.0.212.87.2.MX.4KS/-/",
+          "CZY.5.16.1.0.55.22.1.MX/-/",
+          "4WF.31.66.1.2.198.85.2.5FK.14F/-/",
+          "147.19.95.2.0.375.154.2.8VM.149/-/",
+          "D79.0.2.0.0.214.87.2.MX.149/-/",
+          "14N.67.120.5.1.476.184.2.149.MX/-/",
+          "5EU.9.60.0.0/-",
+          "GKF.0.3.0.0.479.184.1.149/-/",
+          "4X8.0.7.0.0.491.188.2.149.4WX/-/"
+        ],
+        "bowl": [
+          "5FK.36.96.6.3",
+          "MX.53.126.4.3",
+          "149.16.89.6.3",
+          "DI9.37.72.1.0",
+          "8VM.41.102.5.1",
+          "4KS.0.6.1.0"
+        ],
+        "extras": "2.3.6.3.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8VM": "Tim Pringle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "M27": "Harrish Kannan",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": [
+          "4Y6.6.5.4WV.0.0.0.5",
+          "4WV.4.10.M27.0.1.5.11",
+          "M27.6.23.CZY.5.16.11.39",
+          "M27.26.81.4WF.31.66.63.147",
+          "M27.1.5.147.1.7.2.12",
+          "147.0.0.D79.0.2.0.2",
+          "147.18.88.14N.46.73.67.161",
+          "14N.21.47.5EU.5.55.30.102",
+          "5EU.0.0.GKF.0.3.0.3",
+          "5EU.4.5.4X8.0.7.4.12"
+        ]
+      },
       "fow": [
         5,
         16,
@@ -71,6 +247,57 @@
     },
     {
       "balls": 214,
+      "card": {
+        "bat": [
+          "4VI.63.89.9.0.193.153.2.4X8.4WF/-/",
+          "4KS.6.20.0.0.28.15.2.4X8.CZY/-/",
+          "5EO.13.18.2.0.58.38.1.5EU/-/",
+          "4VH.30.39.4.0.141.103.2.147.4WF/-/",
+          "4WX.44.40.4.3/-",
+          "149.21.8.0.3/-",
+          "14F/-",
+          "MX/-",
+          "8VM/-",
+          "DI9/-",
+          "5FK/-"
+        ],
+        "bowl": [
+          "4X8.41.60.1.2",
+          "14N.30.42.0.0",
+          "5EU.42.42.0.1",
+          "GKF.14.18.0.0",
+          "147.51.52.0.1"
+        ],
+        "extras": "4.2.1.0.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4WF": "Cam Fletcher",
+          "4WX": "Robert O'Donnell",
+          "4X8": "Ben Lister",
+          "5EO": "Bharat Popli",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8VM": "Tim Pringle",
+          "CZY": "Bevon-John Jacobs",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": [
+          "4VI.9.8.4KS.6.20.15.28",
+          "4VI.10.12.5EO.13.18.23.30",
+          "4VI.29.44.4VH.30.39.65.83",
+          "4VI.15.25.4WX.35.27.50.52",
+          "4WX.9.13.149.21.8.31.21"
+        ]
+      },
       "fow": [
         28,
         58,

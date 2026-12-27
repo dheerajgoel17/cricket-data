@@ -5,6 +5,61 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "NCI.17.8.2.1.15.25.2.D0G.GE/-/",
+          "AZ9.6.6.1.0.13.24.2.D0G.CVT/-/",
+          "4QM.96.54.4.7.109.187.3.D0G/-/",
+          "4NA.57.34.6.3.92.170.2.GE.3CE/-/",
+          "BG7.2.4.0.0.101.176.2.D0G.D66/-/",
+          "FPU.16.9.1.1/-",
+          "1DV.4.3.1.0.112.191.2.D0G.D66/-/",
+          "G2W.0.2.0.0/-",
+          "7DV/-",
+          "CYP/-",
+          "AZ8/-"
+        ],
+        "bowl": [
+          "1DU.51.24.0.0",
+          "3CE.31.24.0.0",
+          "D0G.25.24.0.5",
+          "M5D.38.12.0.0",
+          "GE.34.24.0.1",
+          "13R.23.12.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "1DU": "Arshad Iqbal",
+          "1DV": "Usama Mir",
+          "3": "Joginder Sharma",
+          "3CE": "Khalid Usman",
+          "4NA": "Hasan Nawaz",
+          "4QM": "Abdullah Shafique",
+          "7DV": "Mohammad Ali",
+          "AZ8": "Sufyan Moqim",
+          "AZ9": "Mirza Tahir Baig",
+          "BG7": "Ahsan Hafeez Bhatti",
+          "CVT": "Atizaz Habib Khan",
+          "CYP": "Shoaib Akhtar Jnr",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "FPU": "Mohsin Riaz",
+          "G2W": "Ali Afzal",
+          "GE": "Shadab Khan",
+          "M5D": "Razaullah",
+          "NCI": "Khawaja Arham"
+        },
+        "partnerships": [
+          "NCI.17.7.AZ9.6.6.24.13",
+          "NCI.0.1.4QM.1.1.1.2",
+          "4QM.86.43.4NA.57.34.145.77",
+          "4QM.3.5.BG7.2.4.6.9",
+          "4QM.6.5.FPU.5.3.11.8",
+          "FPU.0.0.1DV.4.3.4.3",
+          "FPU.11.6.G2W.0.2.11.8"
+        ]
+      },
       "fow": [
         13,
         15,
@@ -27,6 +82,63 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D66.40.37.4.1.58.67.2.1DV.AZ9/-/",
+          "9N2.1.2.0.0.12.8.2.7DV.BG7/-/",
+          "31Y.1.6.0.0.30.27.2.CYP.4NA/-/",
+          "GE.19.13.2.0.56.66.2.1DV.4NA/-/",
+          "13R.10.10.0.0.91.124.2.1DV.AZ9/-/",
+          "LYI.17.11.0.2.72.87.2.1DV.4NA/-/",
+          "M5D.25.12.2.2.89.124.2.7DV.1DV/-/",
+          "CVT.28.19.1.3.120.171.3.BG7/-/",
+          "D0G.9.5.0.1.100.139.2.CYP.4QM/-/",
+          "3CE.4.5.1.0.107.151.1.BG7/-/",
+          "1DU.0.1.0.0/-"
+        ],
+        "bowl": [
+          "CYP.31.24.0.2",
+          "7DV.23.24.0.2",
+          "BG7.31.24.0.2",
+          "AZ8.37.24.0.0",
+          "1DV.42.24.0.4"
+        ],
+        "extras": "4.3.9.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "1DU": "Arshad Iqbal",
+          "1DV": "Usama Mir",
+          "3": "Joginder Sharma",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "4NA": "Hasan Nawaz",
+          "4QM": "Abdullah Shafique",
+          "7DV": "Mohammad Ali",
+          "9N2": "Shahzaib Khan",
+          "AZ8": "Sufyan Moqim",
+          "AZ9": "Mirza Tahir Baig",
+          "BG7": "Ahsan Hafeez Bhatti",
+          "CVT": "Atizaz Habib Khan",
+          "CYP": "Shoaib Akhtar Jnr",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "GE": "Shadab Khan",
+          "LYI": "Mohammad Mohsin Khan",
+          "M5D": "Razaullah"
+        },
+        "partnerships": [
+          "D66.7.10.9N2.1.2.8.12",
+          "D66.17.12.31Y.1.5.19.17",
+          "D66.16.14.GE.19.13.39.27",
+          "D66.0.1.13R.1.1.1.2",
+          "13R.3.3.LYI.17.11.20.14",
+          "13R.6.5.M5D.25.12.37.17",
+          "13R.0.1.CVT.0.1.0.2",
+          "CVT.6.4.D0G.9.5.15.9",
+          "CVT.7.2.3CE.4.5.12.7",
+          "CVT.15.12.1DU.0.1.20.13"
+        ]
+      },
       "fow": [
         12,
         30,

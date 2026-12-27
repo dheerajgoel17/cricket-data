@@ -5,12 +5,132 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "HVV.4.3.1.0.3.4.2.DCS.KK6/-/",
+          "8NX.21.27.1.1.60.55.2.KK6.DA6/-/",
+          "74C.75.109.7.0.201.151.1.HV1/-/",
+          "8IS.34.51.2.0.169.124.2.9PR.HV4/-/",
+          "8J4.67.52.1.5.278.236.2.9PR.HVQ/-/",
+          "DLV.35.43.3.0.285.248.2.KK6.HVQ/-/",
+          "744.18.8.2.1/-",
+          "5H4.9.5.0.1.290.257.2.9PR.KKB/-/",
+          "74K.5.3.1.0.296.264.2.KK6.HV0/-/",
+          "A3T.1.1.0.0/-",
+          "185/-"
+        ],
+        "bowl": [
+          "DCS.28.24.0.1",
+          "KK6.71.60.0.3",
+          "HV4.19.24.1.0",
+          "M39.53.60.0.0",
+          "HV1.35.60.0.1",
+          "9PR.52.60.0.3",
+          "DA6.18.12.0.0"
+        ],
+        "extras": "0.1.5.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "185": "Samuel Ruwisi",
+          "5H4": "Aubrey Swanepoel",
+          "744": "Gareth Dukes",
+          "74C": "Yassar Cook",
+          "74K": "Jon Henry Hinrichsen",
+          "8IS": "Muhammed Mayet",
+          "8J4": "Benjamin van Niekerk",
+          "8NX": "Musawenkosi Twala",
+          "9PR": "David Teeger",
+          "A3T": "Tetelo Maphaka",
+          "DA6": "Steve Stolk",
+          "DCS": "Ntandoyenkosi Soni",
+          "DLV": "Hermann Rolfes",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV1": "Jason Rowles",
+          "HV4": "Bandile Mbatha",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "HVV": "Zakir Ahmed Kathrada",
+          "KK6": "Jacob Basson",
+          "KKB": "Adnaan Lagadien",
+          "M39": "Morteza Manack"
+        },
+        "partnerships": [
+          "HVV.4.3.8NX.0.0.4.3",
+          "8NX.21.27.74C.29.31.51.58",
+          "74C.33.58.8IS.34.51.69.109",
+          "74C.13.20.8J4.11.13.27.33",
+          "8J4.56.39.DLV.28.38.85.77",
+          "DLV.7.5.744.5.2.12.7",
+          "744.0.0.5H4.9.5.9.5",
+          "744.1.3.74K.5.3.7.6",
+          "744.12.3.A3T.1.1.13.4"
+        ]
+      },
       "runs": 277,
       "team": "Mpumalanga Rhinos",
       "wickets": 8
     },
     {
       "balls": 223,
+      "card": {
+        "bat": [
+          "HV0.23.20.4.0.32.32.2.74K.NAG/-/",
+          "KKB.8.4.2.0.16.20.5.744/-/",
+          "DA6.5.13.1.0.43.43.1.74K/-/",
+          "HV1.6.6.1.0.42.43.5.744/-/",
+          "HWG.69.74.7.1.197.154.2.74K.DLV/-/",
+          "HV4.17.46.1.0.117.73.1.5H4/-/",
+          "9PR.4.6.0.0.147.106.4.744/-/",
+          "HVQ.20.35.0.0.223.170.1.DLV/-/",
+          "M39.7.7.1.0.206.162.1.74K/-/",
+          "KK6.5.11.1.0.221.170.2.74K.HVV/-/",
+          "DCS.0.1.0.0/-"
+        ],
+        "bowl": [
+          "744.20.42.1.2",
+          "8IS.11.6.0.0",
+          "74K.33.48.3.5",
+          "5H4.26.42.0.1",
+          "185.31.30.0.0",
+          "A3T.28.24.0.0",
+          "DLV.20.31.0.1"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "185": "Samuel Ruwisi",
+          "5H4": "Aubrey Swanepoel",
+          "744": "Gareth Dukes",
+          "74K": "Jon Henry Hinrichsen",
+          "8IS": "Muhammed Mayet",
+          "9PR": "David Teeger",
+          "A3T": "Tetelo Maphaka",
+          "DA6": "Steve Stolk",
+          "DCS": "Ntandoyenkosi Soni",
+          "DLV": "Hermann Rolfes",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV1": "Jason Rowles",
+          "HV4": "Bandile Mbatha",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "HVV": "Zakir Ahmed Kathrada",
+          "HWG": "Armaan Manack",
+          "KK6": "Jacob Basson",
+          "KKB": "Adnaan Lagadien",
+          "M39": "Morteza Manack",
+          "NAG": "Bryn Brokensha"
+        },
+        "partnerships": [
+          "HV0.11.12.KKB.8.4.20.16",
+          "HV0.12.8.DA6.0.8.12.16",
+          "DA6.5.4.HV1.6.6.11.10",
+          "DA6.0.1.HWG.0.0.0.1",
+          "HWG.13.28.HV4.17.46.30.74",
+          "HWG.29.24.9PR.4.6.33.30",
+          "HWG.27.22.HVQ.16.28.48.50",
+          "HVQ.1.2.M39.7.7.8.9",
+          "HVQ.3.4.KK6.5.11.8.15",
+          "HVQ.0.1.DCS.0.1.0.2"
+        ]
+      },
       "runs": 170,
       "team": "South Africa Emerging",
       "wickets": 10

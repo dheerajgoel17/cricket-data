@@ -5,6 +5,62 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "FHK.17.17.1.1.21.19.2.KKC.NFO/-/",
+          "9PS.10.13.0.1.39.35.2.COV.8IC/-/",
+          "1F6.31.46.4.0.108.80.3.MO/-/",
+          "KE.45.68.3.1.184.125.4.1FE/-/",
+          "1F4.18.35.0.0.172.116.2.KKC.73H/-/",
+          "1ES.88.68.11.2.285.252.2.NFO.KKC/-/",
+          "5I2.48.44.3.1.297.270.2.COV.1FE/-/",
+          "1EQ.7.5.1.0.292.261.2.KKC.1FE/-/",
+          "1FB.2.3.0.0/-",
+          "762.1.1.0.0/-",
+          "2PH/-"
+        ],
+        "bowl": [
+          "NFO.55.60.0.1",
+          "KKC.61.60.0.3",
+          "COV.43.60.1.2",
+          "MO.34.60.0.1",
+          "98.79.60.0.0"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1F4": "Dominic Hendricks",
+          "1F6": "Wihan Lubbe",
+          "1FB": "Migael Pretorius",
+          "1FE": "Marques Ackerman",
+          "2": "Ganapathi Vignesh",
+          "2PH": "Alfred Mothoa",
+          "5I2": "Ruan de Swardt",
+          "73H": "Hanu Viljoen",
+          "762": "Caleb Seleka",
+          "8IC": "Slade van Staden",
+          "98": "Imran Tahir",
+          "9PS": "Meeka-eel Prince",
+          "COV": "Tristan Luus",
+          "FHK": "Ludwich Schuld",
+          "KE": "Janneman Malan",
+          "KKC": "Buyanda Majola",
+          "MO": "JJ Smuts",
+          "NFO": "Zedan Mahomed"
+        },
+        "partnerships": [
+          "FHK.17.17.9PS.2.4.19.21",
+          "9PS.8.9.1F6.8.9.16.18",
+          "1F6.23.37.KE.21.32.45.69",
+          "KE.17.29.1F4.18.35.36.64",
+          "KE.7.7.1ES.2.5.9.12",
+          "1ES.86.63.5I2.41.38.127.101",
+          "5I2.2.2.1EQ.7.5.9.7",
+          "5I2.5.4.1FB.1.1.9.5",
+          "1FB.1.2.762.1.1.2.3"
+        ]
+      },
       "fow": [
         21,
         39,
@@ -31,6 +87,64 @@
     },
     {
       "balls": 223,
+      "card": {
+        "bat": [
+          "5ZC.26.43.3.0.101.70.2.2PH.KE/-/",
+          "MO.1.7.0.0.14.2.2.1EQ.1F4/-/",
+          "8IC.7.19.1.0.41.17.2.1EQ.1F6/-/",
+          "1FE.12.8.2.0.52.29.2.1EQ.762/-/",
+          "CFU.34.51.4.1.146.91.2.762.2PH/-/",
+          "73H.0.5.0.0.112.74.2.2PH.5I2/-/",
+          "M32.32.42.3.2.219.138.2.762.5HQ/-/",
+          "COV.5.20.1.0.182.110.1.762/-/",
+          "98.4.15.0.0.205.123.2.762.2PH/-/",
+          "NFO.3.10.0.0.223.138.2.1EQ.1F4/-/",
+          "KKC.0.3.0.0/-"
+        ],
+        "bowl": [
+          "1EQ.32.49.0.4",
+          "1FB.16.36.1.0",
+          "2PH.37.48.1.2",
+          "5I2.24.42.1.0",
+          "762.23.48.1.4"
+        ],
+        "extras": "0.6.8.0.0",
+        "names": {
+          "1EQ": "Onke Nyaku",
+          "1F4": "Dominic Hendricks",
+          "1F6": "Wihan Lubbe",
+          "1FB": "Migael Pretorius",
+          "1FE": "Marques Ackerman",
+          "2": "Ganapathi Vignesh",
+          "2PH": "Alfred Mothoa",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "5ZC": "Tshepang Dithole",
+          "73H": "Hanu Viljoen",
+          "762": "Caleb Seleka",
+          "8IC": "Slade van Staden",
+          "98": "Imran Tahir",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "KE": "Janneman Malan",
+          "KKC": "Buyanda Majola",
+          "M32": "Gomolemo Phiri",
+          "MO": "JJ Smuts",
+          "NFO": "Zedan Mahomed"
+        },
+        "partnerships": [
+          "5ZC.0.7.MO.1.7.2.14",
+          "5ZC.5.8.8IC.7.19.15.27",
+          "5ZC.0.3.1FE.12.8.12.11",
+          "5ZC.21.25.CFU.19.24.41.49",
+          "CFU.4.6.73H.0.5.4.11",
+          "CFU.11.21.M32.6.13.17.34",
+          "M32.9.17.COV.9.19.19.36",
+          "M32.7.7.98.4.15.13.22",
+          "M32.10.5.NFO.3.9.15.14",
+          "NFO.0.1.KKC.0.3.0.4"
+        ]
+      },
       "fow": [
         14,
         41,

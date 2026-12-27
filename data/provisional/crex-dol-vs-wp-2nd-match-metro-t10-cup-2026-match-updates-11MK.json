@@ -5,6 +5,57 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "8IL.34.14.0.5.26.52.2.COV.8IC/-/",
+          "M4Q.18.13.1.1.32.62.12.M33/-/",
+          "73Y.17.8.2.1.40.76.1.COV/-/",
+          "733.4.2.1.0.34.66.2.M33.COV/-/",
+          "75N.1.2.0.0.37.75.1.COV/-/",
+          "5HC.7.11.0.0.49.90.1.5I3/-/",
+          "CMH.3.4.0.0.60.96.2.DCQ.M4P/-/",
+          "76A.4.6.0.0/-",
+          "O4I/-",
+          "DGA/-",
+          "74Z/-",
+          "KKB/-",
+          "MLS/-",
+          "O4J/-"
+        ],
+        "bowl": [
+          "5I3.11.12.0.1",
+          "1FS.11.6.0.0",
+          "COV.14.12.0.3",
+          "1FF.8.6.0.0"
+        ],
+        "extras": "4.2.2.0.0",
+        "names": {
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "5HC": "Mihlali Mpongwana",
+          "5I3": "Andile Simelane",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "75N": "Joshua van Heerden",
+          "76A": "Valentine Kitime",
+          "8IC": "Slade van Staden",
+          "8IL": "Daniel Smith",
+          "CMH": "Oliver Whitehead",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "KKB": "Adnaan Lagadien",
+          "M33": "Aryan Gopalan",
+          "M4P": "Blake Simpson",
+          "M4Q": "Kashief Joseph",
+          "MLS": "Michael Kruiskamp",
+          "O4I": "Bongi Mfunelwa",
+          "O4J": "Waco Bassick"
+        },
+        "partnerships": []
+      },
       "fow": [
         26,
         62,
@@ -20,6 +71,56 @@
     },
     {
       "balls": 56,
+      "card": {
+        "bat": [
+          "1FE.4.2.1.0.2.4.2.DGA.733/-/",
+          "8IC.6.4.1.0.10.15.8.74Z.O4I/-/",
+          "5I3.12.9.0.1.22.44.2.CMH.74Z/-/",
+          "M4P.30.12.3.2.35.61.2.MLS.CMH/-/",
+          "CFU.3.6.0.0.32.56.1.MLS/-/",
+          "M32.7.6.1.0.46.74.2.O4J.O4I/-/",
+          "73H.30.11.0.4/-",
+          "1FF.6.6.1.0.54.88.2.CMH.O4I/-/",
+          "DCQ.0.0.0.0/-",
+          "14L/-",
+          "MO/-",
+          "1FS/-",
+          "COV/-"
+        ],
+        "bowl": [
+          "DGA.19.12.0.1",
+          "74Z.18.6.0.1",
+          "CMH.19.12.0.2",
+          "733.17.12.0.0",
+          "MLS.5.6.0.2",
+          "O4J.23.8.0.1"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "5I3": "Andile Simelane",
+          "733": "Kyle Simmonds",
+          "73H": "Hanu Viljoen",
+          "74Z": "Sinalo Gobeni",
+          "8IC": "Slade van Staden",
+          "CFU": "Romashan Pillay",
+          "CMH": "Oliver Whitehead",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "M32": "Gomolemo Phiri",
+          "M4P": "Blake Simpson",
+          "MLS": "Michael Kruiskamp",
+          "MO": "JJ Smuts",
+          "O4I": "Bongi Mfunelwa",
+          "O4J": "Waco Bassick"
+        },
+        "partnerships": []
+      },
       "fow": [
         2,
         10,

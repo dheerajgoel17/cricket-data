@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "M32.6.7.1.0.16.27.2.M38.9PT/-/",
+          "1FE.12.6.1.1.10.14.2.8MV.M7V/-/",
+          "73H.34.16.0.4.41.74.1.751/-/",
+          "M4P.10.6.0.1.29.61.5.751/-/",
+          "O51.2.3.0.0.33.64.2.M7V.HV1/-/",
+          "5I3.0.1.0.0.34.64.2.M7V.9PT/-/",
+          "1FF.22.14.4.0/-",
+          "8IC.5.7.0.0.55.94.2.8MV.M5K/-/",
+          "DCQ.6.1.0.1/-",
+          "COV/-",
+          "M33/-",
+          "1FS/-"
+        ],
+        "bowl": [
+          "KK6.26.12.0.0",
+          "8MV.24.12.0.2",
+          "M38.9.6.0.1",
+          "HV1.29.6.0.0",
+          "751.13.12.0.2",
+          "M7V.7.12.0.2"
+        ],
+        "extras": "0.2.10.1.0",
+        "names": {
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "4": "Kuthethur Vasudevadas",
+          "5I3": "Andile Simelane",
+          "73H": "Hanu Viljoen",
+          "751": "Nqaba Peter",
+          "8IC": "Slade van Staden",
+          "8MV": "Siya Plaatjie",
+          "9PT": "Richard Seletswane",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "HV1": "Jason Rowles",
+          "KK6": "Jacob Basson",
+          "M32": "Gomolemo Phiri",
+          "M33": "Aryan Gopalan",
+          "M38": "Rafeeq Patel",
+          "M4P": "Blake Simpson",
+          "M5K": "Neil Timmers",
+          "M7V": "Zakwan Patel",
+          "O51": "Ross Coetzee"
+        },
+        "partnerships": [
+          "M32.1.4.1FE.12.6.14.10",
+          "M32.5.3.73H.7.3.13.6",
+          "73H.18.7.M4P.10.6.34.13",
+          "73H.1.1.O51.2.3.3.4",
+          "73H.0.0.5I3.0.1.0.1",
+          "73H.8.5.1FF.2.2.10.7",
+          "1FF.13.8.8IC.5.7.20.15",
+          "1FF.7.4.DCQ.6.1.16.5"
+        ]
+      },
       "runs": 110,
       "team": "Dolphins",
       "wickets": 7
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "M5K.16.10.1.1.19.37.2.COV.1FF/-/",
+          "O4Z.0.2.0.0.4.1.2.1FS.1FF/-/",
+          "9PT.37.15.1.4.39.74.2.COV.5I3/-/",
+          "5XY.29.21.2.1.58.105.4.73H/-/",
+          "NA7.20.10.2.1.57.105.2.5I3.73H/-/",
+          "751.1.2.0.0/-",
+          "HV1.0.1.0.0.59.105.4.73H.5I3/-/",
+          "M39.0.0.0.0/-",
+          "8MV/-",
+          "M38/-",
+          "M7V/-",
+          "KK6/-"
+        ],
+        "bowl": [
+          "1FS.18.12.0.1",
+          "O51.20.6.0.0",
+          "DCQ.29.12.0.0",
+          "COV.9.12.0.2",
+          "M33.16.6.0.0",
+          "5I3.14.12.0.1"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "4": "Kuthethur Vasudevadas",
+          "5I3": "Andile Simelane",
+          "5XY": "Mitchell Van Buuren",
+          "73H": "Hanu Viljoen",
+          "751": "Nqaba Peter",
+          "8MV": "Siya Plaatjie",
+          "9PT": "Richard Seletswane",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "HV1": "Jason Rowles",
+          "KK6": "Jacob Basson",
+          "M33": "Aryan Gopalan",
+          "M38": "Rafeeq Patel",
+          "M39": "Morteza Manack",
+          "M5K": "Neil Timmers",
+          "M7V": "Zakwan Patel",
+          "NA7": "Tiaan Brits",
+          "O4Z": "Ruben du Toit",
+          "O51": "Ross Coetzee"
+        },
+        "partnerships": [
+          "M5K.1.2.O4Z.0.2.1.4",
+          "M5K.15.8.9PT.21.7.36.15",
+          "9PT.16.8.5XY.20.12.37.20",
+          "5XY.9.9.NA7.20.10.31.19",
+          "5XY.0.0.751.0.1.0.1",
+          "751.0.0.HV1.0.1.0.1",
+          "751.1.1.M39.0.0.1.1"
+        ]
+      },
       "runs": 106,
       "team": "Lions",
       "wickets": 6

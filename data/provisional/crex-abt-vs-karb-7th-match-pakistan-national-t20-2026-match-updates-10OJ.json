@@ -5,6 +5,60 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "13M.67.36.7.4.68.119.5.GE/-/",
+          "CYE.42.29.2.3.56.88.2.GE.D0G/-/",
+          "9T4.26.23.1.1.107.185.2.1DU.31Y/-/",
+          "L6.39.25.7.0.113.191.1.D0G/-/",
+          "CQD.3.5.0.0/-",
+          "CN9.5.5.0.0/-",
+          "FWS/-",
+          "4QQ/-",
+          "7HA/-",
+          "5XR/-",
+          "9PF/-"
+        ],
+        "bowl": [
+          "1DU.22.24.0.1",
+          "M5D.45.24.0.0",
+          "D0G.34.24.0.1",
+          "GE.32.24.0.2",
+          "CVT.18.6.0.0",
+          "3CE.30.12.0.0",
+          "13R.15.6.0.0"
+        ],
+        "extras": "4.1.11.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13M": "Ahsan Ali",
+          "13R": "Khushdil Shah",
+          "1DU": "Arshad Iqbal",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "4QQ": "Mohammad Taha",
+          "5XR": "Shahnawaz Dahani",
+          "7HA": "Mehran Mumtaz",
+          "9PF": "Wahaj Riaz",
+          "9T4": "Saad Baig",
+          "CN9": "Rameez Aziz",
+          "CQD": "Jahandad Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CYE": "Jahanzaib Sultan",
+          "D0G": "Shahab Khan",
+          "FWS": "Khalil Ahmed",
+          "GE": "Shadab Khan",
+          "L6": "Usman Khan",
+          "M5D": "Razaullah"
+        },
+        "partnerships": [
+          "13M.39.27.CYE.42.29.88.56",
+          "13M.28.9.9T4.3.3.31.12",
+          "9T4.23.20.L6.34.21.66.41",
+          "L6.5.4.CQD.1.2.6.6",
+          "CQD.2.3.CN9.5.5.10.8"
+        ]
+      },
       "fow": [
         56,
         68,
@@ -17,6 +71,55 @@
     },
     {
       "balls": 100,
+      "card": {
+        "bat": [
+          "D66.1.5.0.0.13.18.2.CQD.9PF/-/",
+          "9N2.75.38.11.3.71.133.1.FWS/-/",
+          "31Y.81.42.11.2/-",
+          "13R.38.16.4.2/-",
+          "3CE/-",
+          "CVT/-",
+          "GE/-",
+          "M5D/-",
+          "1DU/-",
+          "D0G/-",
+          "QR6/-"
+        ],
+        "bowl": [
+          "CQD.41.24.0.1",
+          "5XR.51.18.0.0",
+          "FWS.46.22.0.1",
+          "9PF.14.6.0.0",
+          "7HA.29.18.0.0",
+          "CN9.21.12.0.0"
+        ],
+        "extras": "0.1.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13R": "Khushdil Shah",
+          "1DU": "Arshad Iqbal",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "5XR": "Shahnawaz Dahani",
+          "7HA": "Mehran Mumtaz",
+          "9N2": "Shahzaib Khan",
+          "9PF": "Wahaj Riaz",
+          "CN9": "Rameez Aziz",
+          "CQD": "Jahandad Khan",
+          "CVT": "Atizaz Habib Khan",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "FWS": "Khalil Ahmed",
+          "GE": "Shadab Khan",
+          "M5D": "Razaullah",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": [
+          "D66.1.5.9N2.12.8.18.13",
+          "9N2.63.30.31Y.49.29.115.59",
+          "31Y.32.13.13R.38.16.70.29"
+        ]
+      },
       "fow": [
         13,
         133

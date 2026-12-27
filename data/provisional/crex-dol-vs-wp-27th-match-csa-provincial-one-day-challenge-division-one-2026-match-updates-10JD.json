@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "73Y.10.23.1.0.38.13.2.KKC.73H/-/",
+          "74Z.1.10.0.0.24.5.1.MO/-/",
+          "75N.10.17.2.0.59.25.1.MO/-/",
+          "1G7.104.119.7.2.289.235.2.KKC.CFU/-/",
+          "8IL.39.52.2.1.163.110.2.14L.CFU/-/",
+          "9PO.0.1.0.0.164.110.5.14L/-/",
+          "CMH.54.60.5.1.274.209.2.COV.14L/-/",
+          "5HC.8.6.1.0.286.233.2.COV.NQV/-/",
+          "HB2.1.1.0.0/-",
+          "L5.0.1.0.0.290.235.2.KKC.COV/-/",
+          "M37.0.2.0.0.292.235.2.KKC.98/-/"
+        ],
+        "bowl": [
+          "KKC.47.58.1.4",
+          "MO.25.60.2.2",
+          "COV.48.36.0.2",
+          "98.41.60.0.0",
+          "14L.48.60.0.2",
+          "NQV.25.18.0.0"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "5HC": "Mihlali Mpongwana",
+          "73H": "Hanu Viljoen",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "75N": "Joshua van Heerden",
+          "8IL": "Daniel Smith",
+          "98": "Imran Tahir",
+          "9PO": "Juan James",
+          "CFU": "Romashan Pillay",
+          "CMH": "Oliver Whitehead",
+          "COV": "Tristan Luus",
+          "HB2": "Josh Breed",
+          "KKC": "Buyanda Majola",
+          "L5": "Dane Paterson",
+          "M37": "Mbulelo Dube",
+          "MO": "JJ Smuts",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": [
+          "73Y.3.14.74Z.1.10.5.24",
+          "73Y.7.9.75N.1.5.8.14",
+          "75N.9.12.1G7.3.9.12.21",
+          "1G7.42.52.8IL.39.52.85.104",
+          "1G7.0.0.9PO.0.1.0.1",
+          "1G7.44.50.CMH.54.60.99.110",
+          "1G7.14.6.5HC.8.6.24.12",
+          "1G7.1.2.HB2.1.1.2.3",
+          "HB2.0.0.L5.0.1.0.1",
+          "HB2.0.0.M37.0.2.0.2"
+        ]
+      },
       "fow": [
         24,
         38,
@@ -35,6 +93,70 @@
     },
     {
       "balls": 293,
+      "card": {
+        "bat": [
+          "MO.4.8.0.0.14.4.2.L5.CMH/-/",
+          "NQV.0.3.0.0.9.2.5.9PO/-/",
+          "14L.105.121.15.0.232.196.2.HB2.CMH/-/",
+          "1FE.13.12.2.0.43.37.2.9PO.8IL/-/",
+          "CFU.27.27.5.0.105.102.2.74Z.5HC/-/",
+          "5ZC.35.43.4.0.200.179.4.M37/-/",
+          "73H.15.32.1.0.269.215.2.HB2.75N/-/",
+          "M32.7.13.0.0.251.205.2.L5.1G7/-/",
+          "COV.12.17.1.0.280.232.2.HB2.CMH/-/",
+          "98.11.6.2.0/-",
+          "KKC.5.11.1.0/-",
+          "CRZ/-"
+        ],
+        "bowl": [
+          "L5.54.60.1.2",
+          "9PO.48.60.0.2",
+          "M37.18.12.0.0",
+          "74Z.41.60.0.1",
+          "HB2.33.41.0.3",
+          "CMH.21.24.0.0",
+          "5HC.13.18.0.0",
+          "75N.10.18.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1FE": "Marques Ackerman",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "5HC": "Mihlali Mpongwana",
+          "5ZC": "Tshepang Dithole",
+          "73H": "Hanu Viljoen",
+          "74Z": "Sinalo Gobeni",
+          "75N": "Joshua van Heerden",
+          "8IL": "Daniel Smith",
+          "98": "Imran Tahir",
+          "9PO": "Juan James",
+          "CFU": "Romashan Pillay",
+          "CMH": "Oliver Whitehead",
+          "COV": "Tristan Luus",
+          "CRZ": "Mohammad Tahir",
+          "HB2": "Josh Breed",
+          "KKC": "Buyanda Majola",
+          "L5": "Dane Paterson",
+          "M32": "Gomolemo Phiri",
+          "M37": "Mbulelo Dube",
+          "MO": "JJ Smuts",
+          "NQV": "Semal Pillay"
+        },
+        "partnerships": [
+          "MO.2.6.NQV.0.3.2.9",
+          "MO.2.2.14L.0.3.2.5",
+          "14L.20.17.1FE.13.12.33.29",
+          "14L.37.35.CFU.27.27.65.62",
+          "14L.39.52.5ZC.35.43.77.95",
+          "14L.9.14.73H.8.18.17.32",
+          "73H.2.6.M32.7.13.9.19",
+          "73H.5.8.COV.5.10.10.18",
+          "COV.7.7.98.10.4.17.11",
+          "98.1.2.KKC.5.11.7.13"
+        ]
+      },
       "fow": [
         9,
         14,

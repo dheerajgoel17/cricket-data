@@ -5,6 +5,62 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4VD.42.35.6.0.68.102.4.9T5.3CE/-/",
+          "CU6.18.11.2.1.27.38.2.D0G.H6/-/",
+          "7GV.62.31.3.5.79.126.2.D0G.M5D/-/",
+          "722.2.3.0.0.81.127.3.D0G/-/",
+          "9LW.33.19.6.0/-",
+          "API.24.16.1.2.102.163.2.CYJ.LYI/-/",
+          "778.1.2.0.0.108.171.1.D0G/-/",
+          "5ZZ.5.3.1.0/-",
+          "D02/-",
+          "13T/-",
+          "D1F/-"
+        ],
+        "bowl": [
+          "1DU.50.24.0.0",
+          "3CE.36.24.0.0",
+          "D0G.28.24.0.4",
+          "CYJ.37.24.0.1",
+          "13R.28.12.0.0",
+          "GE.14.12.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "13T": "Naseem Shah",
+          "1DU": "Arshad Iqbal",
+          "3CE": "Khalid Usman",
+          "4VD": "Mohammad Akhlaq",
+          "5ZZ": "Ahmed Daniyal",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "7GV": "Imran Dogar",
+          "9LW": "Farhan Yousaf",
+          "9T5": "Afaq Ahmad Khan",
+          "API": "Mohammad Mohsin",
+          "CU6": "Mohammad Faiq",
+          "CYJ": "Fayyaz Khan",
+          "D02": "Mohammad Rameez Jr",
+          "D0G": "Shahab Khan",
+          "D1F": "Ubaid Shah",
+          "GE": "Shadab Khan",
+          "H6": "Fakhar Zaman",
+          "LYI": "Mohammad Mohsin Khan",
+          "M5D": "Razaullah"
+        },
+        "partnerships": [
+          "4VD.19.16.CU6.18.11.38.27",
+          "4VD.23.19.7GV.40.22.64.41",
+          "7GV.22.9.722.2.2.24.11",
+          "722.0.1.9LW.1.1.1.2",
+          "9LW.11.5.API.24.16.36.21",
+          "9LW.6.4.778.1.2.8.6",
+          "9LW.15.9.5ZZ.5.3.23.12"
+        ]
+      },
       "fow": [
         27,
         68,
@@ -19,6 +75,37 @@
     },
     {
       "balls": 0,
+      "card": {
+        "bat": [
+          "9T5/-",
+          "H6/-",
+          "1DU/-",
+          "CYJ/-",
+          "31Y/-",
+          "3CE/-",
+          "13R/-",
+          "GE/-",
+          "D0G/-",
+          "9N2/-",
+          "QR6/-"
+        ],
+        "bowl": [],
+        "extras": "",
+        "names": {
+          "13R": "Khushdil Shah",
+          "1DU": "Arshad Iqbal",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "9N2": "Shahzaib Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "CYJ": "Fayyaz Khan",
+          "D0G": "Shahab Khan",
+          "GE": "Shadab Khan",
+          "H6": "Fakhar Zaman",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "runs": 0,
       "team": "Abbottabad Region",
       "wickets": 0

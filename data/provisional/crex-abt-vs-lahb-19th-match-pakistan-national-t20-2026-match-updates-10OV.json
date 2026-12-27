@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 87,
+      "card": {
+        "bat": [
+          "3H1.11.11.0.0.26.28.2.D0G.M5D/-/",
+          "NM3.10.16.1.0.31.34.2.1DU.3CE/-/",
+          "MAZ.18.8.1.2.36.47.2.1DU.9T5/-/",
+          "CWF.7.10.0.0.54.57.2.M5D.GE/-/",
+          "FS0.1.4.0.0.45.51.2.GE.9T5/-/",
+          "9LT.14.16.1.0.76.78.2.CYJ.3CE/-/",
+          "9P9.0.2.0.0.57.58.2.3CE.9N2/-/",
+          "9I9.10.11.1.0.81.82.1.GE/-/",
+          "CPJ.3.4.0.0.87.86.1.D0G/-/",
+          "LDA.0.2.0.0.83.82.5.GE/-/",
+          "FQB.4.3.0.0/-"
+        ],
+        "bowl": [
+          "1DU.30.18.0.2",
+          "3CE.9.18.1.1",
+          "D0G.11.9.0.2",
+          "CYJ.8.12.0.1",
+          "GE.10.18.0.3",
+          "M5D.12.12.0.1"
+        ],
+        "extras": "0.6.2.0.0",
+        "names": {
+          "1DU": "Arshad Iqbal",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "3H1": "Umar Siddique",
+          "9I9": "Hunain Shah",
+          "9LT": "Ali Razzaq",
+          "9N2": "Shahzaib Khan",
+          "9P9": "Ali Raza Snr",
+          "9T5": "Afaq Ahmad Khan",
+          "CPJ": "Asadullah",
+          "CWF": "Ali Hassan Baloch",
+          "CYJ": "Fayyaz Khan",
+          "D0G": "Shahab Khan",
+          "FQB": "Mohammad Rizwan JNR",
+          "FS0": "Shahrukh Ali",
+          "GE": "Shadab Khan",
+          "LDA": "Mohammad Salman",
+          "M5D": "Razaullah",
+          "MAZ": "Hamza Zahoor",
+          "NM3": "Abdullah Asif"
+        },
+        "partnerships": [
+          "3H1.11.11.NM3.10.15.28.26",
+          "NM3.0.1.MAZ.6.4.6.5",
+          "MAZ.12.4.CWF.1.1.13.5",
+          "CWF.3.5.FS0.1.4.4.9",
+          "CWF.3.4.9LT.2.5.6.9",
+          "9LT.1.1.9P9.0.2.1.3",
+          "9LT.11.10.9I9.9.9.20.19",
+          "9I9.1.2.CPJ.3.3.4.5",
+          "CPJ.0.0.LDA.0.2.0.2",
+          "CPJ.0.1.FQB.4.3.4.4"
+        ]
+      },
       "fow": [
         26,
         31,
@@ -35,6 +93,54 @@
     },
     {
       "balls": 50,
+      "card": {
+        "bat": [
+          "H6.0.2.0.0.2.0.2.LDA.3H1/-/",
+          "9N2.32.19.5.1.35.57.2.CPJ.9P9/-/",
+          "31Y.46.23.2.4/-",
+          "9T5.5.6.0.0/-",
+          "1DU/-",
+          "CYJ/-",
+          "3CE/-",
+          "13R/-",
+          "M5D/-",
+          "GE/-",
+          "D0G/-"
+        ],
+        "bowl": [
+          "LDA.8.12.0.1",
+          "CPJ.28.18.0.1",
+          "9I9.19.6.0.0",
+          "9P9.17.8.0.0",
+          "FQB.12.6.0.0"
+        ],
+        "extras": "0.3.1.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "1DU": "Arshad Iqbal",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3H1": "Umar Siddique",
+          "9I9": "Hunain Shah",
+          "9N2": "Shahzaib Khan",
+          "9P9": "Ali Raza Snr",
+          "9T5": "Afaq Ahmad Khan",
+          "CPJ": "Asadullah",
+          "CYJ": "Fayyaz Khan",
+          "D0G": "Shahab Khan",
+          "FQB": "Mohammad Rizwan JNR",
+          "GE": "Shadab Khan",
+          "H6": "Fakhar Zaman",
+          "LDA": "Mohammad Salman",
+          "M5D": "Razaullah"
+        },
+        "partnerships": [
+          "H6.0.2.9N2.0.0.0.2",
+          "9N2.33.19.31Y.22.14.57.33",
+          "31Y.24.9.9T5.5.6.30.15"
+        ]
+      },
       "fow": [
         2,
         57

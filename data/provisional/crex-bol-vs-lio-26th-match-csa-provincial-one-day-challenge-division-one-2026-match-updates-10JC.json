@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "735.14.35.2.0.51.19.2.1EY.1F2/-/",
+          "HJ.31.42.3.0.109.65.2.737.73I/-/",
+          "JF.27.49.2.0.141.85.1.1G9/-/",
+          "F9.0.3.0.0.112.65.2.737.5HB/-/",
+          "5XY.8.9.2.0.134.82.2.737.882/-/",
+          "9PT.28.56.0.0.245.163.2.737.DP4/-/",
+          "2OM.91.78.4.3/-",
+          "73K.4.3.1.0.249.168.1.1G9/-/",
+          "11X.30.25.4.0/-",
+          "73R/-",
+          "751/-"
+        ],
+        "bowl": [
+          "1EY.48.60.3.1",
+          "2PF.41.60.0.0",
+          "DP4.22.24.0.0",
+          "737.38.60.1.4",
+          "1G9.63.54.0.2",
+          "EUI.30.42.0.0"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "11X": "Bjorn Fortuin",
+          "1EY": "Glenton Stuurman",
+          "1F2": "Grant Roelofsen",
+          "1G9": "Akhona Mnyaka",
+          "2OM": "Delano Potgieter",
+          "2PF": "Imran Manack",
+          "5HB": "Clyde Fortuin",
+          "5XY": "Mitchell Van Buuren",
+          "735": "Joshua Richards",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73K": "Beyers Swanepoel",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "882": "Gavin Kaplan",
+          "9PT": "Richard Seletswane",
+          "DP4": "Jevano Baron",
+          "EUI": "Nathan Jacobs",
+          "F9": "Temba Bavuma",
+          "HJ": "Zubayr Hamza",
+          "JF": "Reeza Hendricks"
+        },
+        "partnerships": [
+          "735.14.35.HJ.4.16.19.51",
+          "HJ.27.26.JF.18.32.46.58",
+          "JF.0.0.F9.0.3.0.3",
+          "JF.8.13.5XY.8.9.17.22",
+          "JF.1.4.9PT.1.3.3.7",
+          "9PT.27.53.2OM.47.51.78.104",
+          "2OM.1.1.73K.4.3.5.4",
+          "2OM.43.26.11X.30.25.74.51"
+        ]
+      },
       "runs": 242,
       "team": "Lions",
       "wickets": 7
     },
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "73I.21.44.2.0.101.72.2.751.5XY/-/",
+          "1F2.7.11.1.0.19.12.5.73R/-/",
+          "882.72.100.5.0.233.165.5.11X/-/",
+          "5HB.9.11.0.0.130.95.1.11X/-/",
+          "73P.55.89.4.0.278.202.2.751.73R/-/",
+          "EUI.0.1.0.0.238.169.4.2OM/-/",
+          "2PF.0.1.0.0.240.170.1.JF/-/",
+          "DP4.1.7.0.0.248.172.5.JF/-/",
+          "1EY.15.10.0.2.264.192.8.JF.5XY/-/",
+          "737.4.14.0.0/-",
+          "1G9.2.5.0.0.292.208.1.73K/-/"
+        ],
+        "bowl": [
+          "73K.26.46.1.1",
+          "73R.39.54.0.1",
+          "2OM.27.42.0.0",
+          "11X.44.60.0.2",
+          "751.27.60.0.2",
+          "JF.33.30.0.3"
+        ],
+        "extras": "4.8.9.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "11X": "Bjorn Fortuin",
+          "1EY": "Glenton Stuurman",
+          "1F2": "Grant Roelofsen",
+          "1G9": "Akhona Mnyaka",
+          "2OM": "Delano Potgieter",
+          "2PF": "Imran Manack",
+          "5HB": "Clyde Fortuin",
+          "5XY": "Mitchell Van Buuren",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73K": "Beyers Swanepoel",
+          "73P": "Jhedli van Briesies",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "882": "Gavin Kaplan",
+          "DP4": "Jevano Baron",
+          "EUI": "Nathan Jacobs",
+          "JF": "Reeza Hendricks"
+        },
+        "partnerships": [
+          "73I.5.8.1F2.7.11.12.19",
+          "73I.16.36.882.33.46.60.82",
+          "882.14.18.5HB.9.11.23.29",
+          "882.25.36.73P.40.68.70.104",
+          "73P.4.4.EUI.0.1.4.5",
+          "73P.1.1.2PF.0.1.1.2",
+          "73P.1.1.DP4.1.7.2.8",
+          "73P.4.6.1EY.15.10.20.16",
+          "73P.5.9.737.0.5.10.14",
+          "737.4.9.1G9.2.5.6.14"
+        ]
+      },
       "runs": 208,
       "team": "Boland",
       "wickets": 10

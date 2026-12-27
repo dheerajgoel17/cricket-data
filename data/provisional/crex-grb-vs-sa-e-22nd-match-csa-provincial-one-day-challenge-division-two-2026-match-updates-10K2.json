@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 128,
+      "card": {
+        "bat": [
+          "HV0.0.3.0.0.3.0.2.FN0.753/-/",
+          "HWG.10.20.0.0.44.12.2.NCK.CGC/-/",
+          "HWJ.0.3.0.0.6.0.2.FN0.15T/-/",
+          "KK9.0.16.0.0.40.12.2.FN0.8MQ/-/",
+          "KKA.45.51.5.1.128.71.2.76G.8MQ/-/",
+          "HV4.1.5.0.0.54.23.1.FN0/-/",
+          "HVQ.0.3.0.0.63.29.2.FN0.EV7/-/",
+          "M39.1.12.0.0.77.31.5.FN0/-/",
+          "KK6.4.5.1.0.85.45.5.FN0/-/",
+          "DCP.1.10.0.0.108.56.2.73N.EV7/-/",
+          "KQ3.0.2.0.0/-"
+        ],
+        "bowl": [
+          "FN0.19.60.2.7",
+          "NCK.39.48.1.1",
+          "73N.12.18.0.1",
+          "76G.0.2.0.1"
+        ],
+        "extras": "0.1.6.2.0",
+        "names": {
+          "15T": "Pheko Moletsane",
+          "73N": "Heath Richards",
+          "753": "Kyle Jacobs",
+          "76G": "Liam Alder",
+          "8MQ": "Ruan Terblanche",
+          "CGC": "Yaseen Valli",
+          "DCP": "Sipho Potsane",
+          "EV7": "Nathan Engelbrecht",
+          "FN0": "Banele Cele",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV4": "Bandile Mbatha",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "HWG": "Armaan Manack",
+          "HWJ": "Muhammed Bulbulia",
+          "KK6": "Jacob Basson",
+          "KK9": "Daniel Bosman",
+          "KKA": "Paul James",
+          "KQ3": "Dayalan Boyce",
+          "M39": "Morteza Manack",
+          "NCK": "Jade Richter"
+        },
+        "partnerships": [
+          "HV0.0.3.HWG.0.0.0.3",
+          "HWG.0.0.HWJ.0.3.0.3",
+          "HWG.10.18.KK9.0.16.12.34",
+          "HWG.0.2.KKA.0.2.0.4",
+          "KKA.8.5.HV4.1.5.11.10",
+          "KKA.6.6.HVQ.0.3.6.9",
+          "KKA.1.2.M39.1.12.2.14",
+          "KKA.5.5.KK6.4.5.14.10",
+          "KKA.10.13.DCP.1.10.11.23",
+          "KKA.15.18.KQ3.0.2.15.20"
+        ]
+      },
       "runs": 71,
       "team": "South Africa Emerging",
       "wickets": 10
     },
     {
       "balls": 76,
+      "card": {
+        "bat": [
+          "CGC.38.48.3.2/-",
+          "8MQ.30.28.5.0/-",
+          "753/-",
+          "76B/-",
+          "15T/-",
+          "73N/-",
+          "EV7/-",
+          "15J/-",
+          "76G/-",
+          "NCK/-",
+          "FN0/-"
+        ],
+        "bowl": [
+          "KK6.14.24.0.0",
+          "KQ3.22.18.0.0",
+          "HV4.15.18.0.0",
+          "M39.21.16.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "15J": "Tyrese Karelse",
+          "15T": "Pheko Moletsane",
+          "73N": "Heath Richards",
+          "753": "Kyle Jacobs",
+          "76B": "George Van Heerden",
+          "76G": "Liam Alder",
+          "8MQ": "Ruan Terblanche",
+          "CGC": "Yaseen Valli",
+          "EV7": "Nathan Engelbrecht",
+          "FN0": "Banele Cele",
+          "HV4": "Bandile Mbatha",
+          "KK6": "Jacob Basson",
+          "KQ3": "Dayalan Boyce",
+          "M39": "Morteza Manack",
+          "NCK": "Jade Richter"
+        },
+        "partnerships": [
+          "CGC.38.48.8MQ.30.28.74.76"
+        ]
+      },
       "runs": 74,
       "team": "Garden Route Badgers",
       "wickets": 0
