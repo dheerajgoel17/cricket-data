@@ -5,6 +5,54 @@
   "innings": [
     {
       "balls": 641,
+      "card": {
+        "bat": [
+          "9OO.41.47.8.0.87.64.1.CYK/-/",
+          "773.24.51.3.0.101.70.2.CYK.APK/-/",
+          "70A.117.210.12.0.498.343.1.CYI/-/",
+          "7MY.114.140.11.1.396.283.2.5XR.CYI/-/",
+          "10Z.34.47.5.0.484.332.2.CYI.FQV/-/",
+          "3LU.13.35.1.0.554.387.5.3CE/-/",
+          "184.35.31.3.2.564.389.2.5XR.87M/-/",
+          "77G.28.47.4.0.631.438.2.CYK.APK/-/",
+          "M23.25.31.2.0.641.448.4.APK/-/",
+          "199.6.6.1.0/-",
+          "9N0/-"
+        ],
+        "bowl": [
+          "CYK.86.138.2.3",
+          "CYI.90.150.4.2",
+          "5XR.110.131.2.2",
+          "3CE.118.168.2.1",
+          "8I8.27.36.1.0",
+          "7EH.12.18.0.0"
+        ],
+        "extras": "0.5.2.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3CE": "Khalid Usman",
+          "3LU": "Nabi Gul",
+          "5XR": "Shahnawaz Dahani",
+          "70A": "Israrullah",
+          "773": "Muhammad Amir Barki",
+          "77G": "Niaz Khan",
+          "7EH": "Mohammad Suleman",
+          "7MY": "Maaz Sadaqat",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N0": "Mohammad Irfan Fazal",
+          "9OO": "Waqar Ahmed",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "FQV": "Zain Ishaq",
+          "M23": "Khalid Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         87,
         101,
@@ -22,6 +70,51 @@
     },
     {
       "balls": 418,
+      "card": {
+        "bat": [
+          "87M.0.6.0.0.6.0.2.77G.9OO/-/",
+          "9N2.5.10.1.0.17.5.2.77G.9OO/-/",
+          "FQV.60.155.3.0.345.155.1.10Z/-/",
+          "7EH.16.36.2.0.102.39.2.77G.184/-/",
+          "FTP.27.56.2.0.188.77.2.199.9OO/-/",
+          "8I8.38.66.2.0.293.141.2.9N0.184/-/",
+          "APK.21.50.4.0.411.175.5.77G/-/",
+          "3CE.2.17.0.0.380.161.2.10Z.184/-/",
+          "CYI.0.6.0.0.392.161.5.10Z/-/",
+          "5XR.4.14.0.0.418.181.1.10Z/-/",
+          "CYK.2.3.0.0/-"
+        ],
+        "bowl": [
+          "77G.56.108.5.4",
+          "199.40.96.1.1",
+          "M23.23.54.1.0",
+          "10Z.21.82.6.4",
+          "9N0.37.78.4.1"
+        ],
+        "extras": "0.4.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3CE": "Khalid Usman",
+          "5XR": "Shahnawaz Dahani",
+          "77G": "Niaz Khan",
+          "7EH": "Mohammad Suleman",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N0": "Mohammad Irfan Fazal",
+          "9N2": "Shahzaib Khan",
+          "9OO": "Waqar Ahmed",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "FQV": "Zain Ishaq",
+          "FTP": "Mohammad Bilal",
+          "M23": "Khalid Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         6,
         17,
@@ -40,6 +133,50 @@
     },
     {
       "balls": 238,
+      "card": {
+        "bat": [
+          "9OO.100.119.12.0/-",
+          "773.35.46.0.0.94.76.2.5XR.APK/-/",
+          "3LU.52.73.5.2/-",
+          "199/-",
+          "184/-",
+          "10Z/-",
+          "70A/-",
+          "M23/-",
+          "7MY/-",
+          "77G/-",
+          "9N0/-"
+        ],
+        "bowl": [
+          "CYK.31.28.0.0",
+          "CYI.41.54.1.0",
+          "5XR.64.72.0.1",
+          "8I8.13.12.0.0",
+          "3CE.43.72.0.0"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Z": "Iftikhar Ahmed",
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3CE": "Khalid Usman",
+          "3LU": "Nabi Gul",
+          "5XR": "Shahnawaz Dahani",
+          "70A": "Israrullah",
+          "773": "Muhammad Amir Barki",
+          "77G": "Niaz Khan",
+          "7MY": "Maaz Sadaqat",
+          "8I8": "Ahmed Khan",
+          "9N0": "Mohammad Irfan Fazal",
+          "9OO": "Waqar Ahmed",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "M23": "Khalid Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         94
       ],
@@ -52,6 +189,54 @@
     },
     {
       "balls": 476,
+      "card": {
+        "bat": [
+          "87M.97.173.12.0.352.177.2.77G.9N0/-/",
+          "9N2.12.22.1.0.46.28.1.199/-/",
+          "FQV.12.31.1.0.102.47.1.77G/-/",
+          "FTP.16.57.1.0.197.93.1.M23/-/",
+          "7EH.19.31.3.0.265.130.4.86X/-/",
+          "8I8.17.45.1.1.365.180.2.77G.86X/-/",
+          "APK.19.52.3.1.448.209.2.9N0.10Z/-/",
+          "3CE.17.47.3.0.459.214.5.9N0/-/",
+          "CYI.0.11.0.0.476.214.1.10Z/-/",
+          "5XR.0.3.0.0.462.214.5.9N0/-/",
+          "CYK.0.6.0.0/-"
+        ],
+        "bowl": [
+          "77G.43.102.5.3",
+          "199.52.96.5.1",
+          "9N0.28.102.8.3",
+          "M23.45.78.1.1",
+          "10Z.22.62.3.1",
+          "70A.8.18.0.0",
+          "9OO.13.18.0.0"
+        ],
+        "extras": "2.1.0.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Z": "Iftikhar Ahmed",
+          "199": "Mohammad Amir Khan",
+          "3CE": "Khalid Usman",
+          "5XR": "Shahnawaz Dahani",
+          "70A": "Israrullah",
+          "77G": "Niaz Khan",
+          "7EH": "Mohammad Suleman",
+          "86X": "Abbas Ali",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N0": "Mohammad Irfan Fazal",
+          "9N2": "Shahzaib Khan",
+          "9OO": "Waqar Ahmed",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "FQV": "Zain Ishaq",
+          "FTP": "Mohammad Bilal",
+          "M23": "Khalid Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         46,
         102,

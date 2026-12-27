@@ -5,6 +5,65 @@
   "innings": [
     {
       "balls": 548,
+      "card": {
+        "bat": [
+          "8II.71.140.8.0.295.187.5.63B/-/",
+          "5HW.0.7.0.0.19.6.2.8C5.FCM/-/",
+          "HJ.66.109.9.1.210.136.2.7O3.CL/-/",
+          "1FE.18.23.2.0.259.170.2.63B.7OY/-/",
+          "5M7.54.87.6.0.433.269.1.63B/-/",
+          "5H5.5.18.1.0.321.197.2.7OY.5P9/-/",
+          "14U.46.75.5.1.476.289.2.7OY.EI/-/",
+          "1FF.1.9.0.0.449.277.1.63B/-/",
+          "1ER.8.56.0.0/-",
+          "LM.6.16.1.0.512.299.5.CH/-/",
+          "1FS.6.18.1.0.548.309.1.7O3/-/"
+        ],
+        "bowl": [
+          "CH.60.90.1.1",
+          "8C5.40.96.3.1",
+          "7O3.45.92.2.2",
+          "7OY.62.120.4.2",
+          "63B.83.138.5.4",
+          "5P9.3.12.0.0"
+        ],
+        "extras": "12.4.2.10.0",
+        "names": {
+          "14U": "Tiaan Van Vuuren",
+          "1ER": "Tshepo Moreki",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "5H5": "Rivaldo Moonsamy",
+          "5HW": "Lesego Senokwane",
+          "5M7": "Rubin Hermann",
+          "5P9": "Ayush Badoni",
+          "63B": "Tanush Kotian",
+          "7O3": "Gurnoor Brar",
+          "7OY": "Manav Suthar",
+          "8C5": "Anshul Kamboj",
+          "8II": "Jordan Hermann",
+          "CH": "Khaleel Ahmed",
+          "CL": "Rishabh Pant",
+          "EI": "Devdutt Padikkal",
+          "FCM": "Ayush Mhatre",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla"
+        },
+        "partnerships": [
+          "8II.6.12.5HW.0.7.6.19",
+          "8II.52.88.HJ.66.109.130.197",
+          "8II.9.28.1FE.18.23.34.51",
+          "8II.4.12.5M7.13.24.17.36",
+          "5M7.1.8.5H5.5.18.10.26",
+          "5M7.40.55.14U.29.59.72.114",
+          "14U.7.7.1FF.1.9.8.16",
+          "14U.10.9.1ER.2.18.12.27",
+          "1ER.2.20.LM.6.16.10.36",
+          "1ER.4.18.1FS.6.18.10.36"
+        ]
+      },
       "fow": [
         19,
         197,
@@ -23,6 +82,65 @@
     },
     {
       "balls": 348,
+      "card": {
+        "bat": [
+          "6M2.32.94.3.0.205.124.2.1ER.5H5/82.67-56.88/",
+          "FCM.65.76.10.0.132.90.2.1FF.8II/-/",
+          "EI.6.22.1.0.175.104.2.1FF.1FS/52.00-52.00/",
+          "5S3.19.35.1.0.247.159.1.1FF/66.00-52.80/",
+          "CL.17.20.2.0.242.157.2.1FS.HJ/-/",
+          "5P9.38.47.5.0.339.229.2.LM.5M7/21.00-60.00/",
+          "63B.13.26.2.0.286.183.2.1FF.5HW/16.00-66.67/",
+          "7OY.4.6.1.0.294.188.2.14U.5H5/20.67-38.27/",
+          "8C5.5.10.1.0.327.224.2.LM.1FS/10.00-111.11/",
+          "7O3.1.9.0.0/7.00-39.62",
+          "CH.4.6.0.0.348.234.2.1FF.LM/0.00-0.00/"
+        ],
+        "bowl": [
+          "1ER.42.60.0.1",
+          "1FS.42.54.1.1",
+          "14U.35.42.0.1",
+          "LM.35.60.2.2",
+          "1FF.61.132.2.5"
+        ],
+        "extras": "13.6.8.3.0",
+        "names": {
+          "14U": "Tiaan Van Vuuren",
+          "1ER": "Tshepo Moreki",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "5H5": "Rivaldo Moonsamy",
+          "5HW": "Lesego Senokwane",
+          "5M7": "Rubin Hermann",
+          "5P9": "Ayush Badoni",
+          "5S3": "Rajat Patidar",
+          "63B": "Tanush Kotian",
+          "6M2": "B Sai Sudharsan",
+          "7O3": "Gurnoor Brar",
+          "7OY": "Manav Suthar",
+          "8C5": "Anshul Kamboj",
+          "8II": "Jordan Hermann",
+          "CH": "Khaleel Ahmed",
+          "CL": "Rishabh Pant",
+          "EI": "Devdutt Padikkal",
+          "FCM": "Ayush Mhatre",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla"
+        },
+        "partnerships": [
+          "6M2.20.59.FCM.65.76.90.135",
+          "6M2.8.21.EI.6.22.14.43",
+          "6M2.4.14.5S3.8.16.20.30",
+          "5S3.10.17.CL.17.20.33.37",
+          "5S3.1.2.5P9.1.3.2.5",
+          "5P9.11.13.63B.13.26.24.39",
+          "5P9.1.2.7OY.4.6.5.8",
+          "5P9.20.23.8C5.5.10.36.33",
+          "5P9.5.6.7O3.0.6.5.12",
+          "7O3.1.3.CH.4.6.5.9"
+        ]
+      },
       "fow": [
         132,
         157,
@@ -41,6 +159,63 @@
     },
     {
       "balls": 289,
+      "card": {
+        "bat": [
+          "8II.12.45.1.0.84.30.2.7O3.7OY/-/",
+          "5HW.37.83.7.0.168.104.2.63B.CL/-/",
+          "HJ.37.30.8.0.141.84.1.7OY/-/",
+          "1FE.5.13.0.0.163.103.1.63B/-/",
+          "5M7.15.18.3.0.196.122.2.8C5.CL/-/",
+          "5H5.6.21.0.0.220.135.1.8C5/-/",
+          "14U.3.8.0.0.209.128.2.8C5.CL/-/",
+          "1FF.15.31.1.1.275.182.1.63B/-/",
+          "1ER.25.24.3.0.262.177.2.63B.6M2/-/",
+          "LM.17.16.3.0/-",
+          "1FS.1.6.0.0.289.199.2.7O3.5P9/-/"
+        ],
+        "bowl": [
+          "CH.26.54.1.0",
+          "8C5.39.72.0.3",
+          "7OY.49.60.0.1",
+          "7O3.40.55.4.2",
+          "63B.26.48.3.4"
+        ],
+        "extras": "11.8.1.6.0",
+        "names": {
+          "14U": "Tiaan Van Vuuren",
+          "1ER": "Tshepo Moreki",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "5H5": "Rivaldo Moonsamy",
+          "5HW": "Lesego Senokwane",
+          "5M7": "Rubin Hermann",
+          "5P9": "Ayush Badoni",
+          "63B": "Tanush Kotian",
+          "6M2": "B Sai Sudharsan",
+          "7O3": "Gurnoor Brar",
+          "7OY": "Manav Suthar",
+          "8C5": "Anshul Kamboj",
+          "8II": "Jordan Hermann",
+          "CH": "Khaleel Ahmed",
+          "CL": "Rishabh Pant",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla"
+        },
+        "partnerships": [
+          "8II.12.45.5HW.9.40.30.85",
+          "5HW.15.29.HJ.37.30.54.59",
+          "5HW.13.10.1FE.5.13.19.23",
+          "5HW.0.4.5M7.1.1.1.5",
+          "5M7.14.17.5H5.2.12.18.29",
+          "5H5.3.5.14U.3.8.6.13",
+          "5H5.1.4.1FF.0.7.7.11",
+          "1FF.15.19.1ER.25.24.42.43",
+          "1FF.0.5.LM.5.8.5.13",
+          "LM.12.8.1FS.1.6.17.14"
+        ]
+      },
       "fow": [
         84,
         128,
@@ -59,6 +234,60 @@
     },
     {
       "balls": 439,
+      "card": {
+        "bat": [
+          "6M2.12.38.2.0.75.32.5.1ER/82.67-56.88/",
+          "FCM.6.9.1.0.17.12.1.1ER/-/",
+          "EI.5.15.1.0.36.19.1.1FS/52.00-52.00/",
+          "5S3.28.87.5.0.222.119.2.14U.5H5/66.00-52.80/",
+          "CL.90.113.11.4.294.172.2.14U.5HW/-/",
+          "5P9.34.47.4.0.317.195.2.14U.1ER/21.00-60.00/",
+          "63B.23.30.2.0.353.215.2.LM.14U/16.00-66.67/",
+          "7OY.20.56.3.0/20.67-38.27",
+          "8C5.37.46.4.2/10.00-111.11",
+          "7O3/7.00-39.62",
+          "CH/0.00-0.00"
+        ],
+        "bowl": [
+          "1ER.33.84.2.2",
+          "1FS.64.72.1.1",
+          "1FF.76.127.8.0",
+          "LM.37.84.3.1",
+          "14U.56.72.2.3"
+        ],
+        "extras": "1.10.9.2.0",
+        "names": {
+          "14U": "Tiaan Van Vuuren",
+          "1ER": "Tshepo Moreki",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "5H5": "Rivaldo Moonsamy",
+          "5HW": "Lesego Senokwane",
+          "5P9": "Ayush Badoni",
+          "5S3": "Rajat Patidar",
+          "63B": "Tanush Kotian",
+          "6M2": "B Sai Sudharsan",
+          "7O3": "Gurnoor Brar",
+          "7OY": "Manav Suthar",
+          "8C5": "Anshul Kamboj",
+          "CH": "Khaleel Ahmed",
+          "CL": "Rishabh Pant",
+          "EI": "Devdutt Padikkal",
+          "FCM": "Ayush Mhatre",
+          "LM": "Lutho Sipamla"
+        },
+        "partnerships": [
+          "6M2.5.9.FCM.6.9.12.18",
+          "6M2.2.4.EI.5.15.7.19",
+          "6M2.5.25.5S3.7.14.13.39",
+          "5S3.21.73.CL.64.75.87.148",
+          "CL.26.38.5P9.20.34.53.72",
+          "5P9.14.13.63B.9.10.23.23",
+          "63B.14.20.7OY.1.16.20.36",
+          "7OY.19.40.8C5.37.46.62.86"
+        ]
+      },
       "fow": [
         17,
         36,

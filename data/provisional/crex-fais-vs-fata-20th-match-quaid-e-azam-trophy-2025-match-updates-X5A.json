@@ -5,18 +5,151 @@
   "innings": [
     {
       "balls": 314,
+      "card": {
+        "bat": [
+          "9MV.16.24.3.0.36.19.1.FTY/-/",
+          "CN3.0.2.0.0.4.1.5.9KS/-/",
+          "7MW.24.43.4.0.95.48.5.AO4/-/",
+          "CN4.10.48.1.0.125.64.2.CQD.2ZW/-/",
+          "8FV.41.75.7.1.250.157.1.FTY/-/",
+          "13R.15.29.1.0.185.107.2.9KS.1CW/-/",
+          "791.56.66.8.1.314.191.2.FTY.2ZW/-/",
+          "CT0.0.7.0.0.269.176.2.1CW.9KS/-/",
+          "1D5.6.11.1.0.297.187.2.CQD.AO4/-/",
+          "1CX.0.1.0.0.298.187.5.CQD/-/",
+          "9T2.0.8.0.0/-"
+        ],
+        "bowl": [
+          "9KS.49.66.0.2",
+          "FTY.56.98.2.3",
+          "CQD.26.78.5.3",
+          "AO4.6.18.1.1",
+          "1CW.36.54.2.1"
+        ],
+        "extras": "17.1.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13R": "Khushdil Shah",
+          "1CW": "Ahmed Safi Abdullah",
+          "1CX": "Akif Javed",
+          "1D5": "Zahid Mahmood",
+          "2ZW": "Taimur Khan",
+          "791": "Rehan Afridi",
+          "7MW": "Haseebullah Khan",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9KS": "Asad Raza",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "AO4": "Hasan Raza",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CQD": "Jahandad Khan",
+          "CT0": "Shahid Aziz",
+          "FTY": "Afaq Afridi"
+        },
+        "partnerships": []
+      },
       "runs": 191,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 593,
+      "card": {
+        "bat": [
+          "AO4.174.247.25.2.464.351.2.1D5.1CX/-/",
+          "B1U.78.151.10.0.329.245.2.CT0.9T2/-/",
+          "B01.67.83.11.0.515.394.5.9T2/-/",
+          "CUJ.48.58.7.1.560.437.2.9T2.9MV/-/",
+          "7MX.0.6.0.0.527.406.2.9T2.9MV/-/",
+          "3YP.8.16.1.0.555.431.2.1CX.9MV/-/",
+          "2ZW.5.10.0.0.571.450.1.9T2/-/",
+          "CQD.5.9.1.0.592.462.2.1CX.7MW/-/",
+          "1CW.2.6.0.0.578.453.2.1CX.CT0/-/",
+          "FTY.5.9.1.0/-",
+          "9KS.0.1.0.0.593.462.1.1CX/-/"
+        ],
+        "bowl": [
+          "CT0.69.114.3.1",
+          "9T2.103.174.4.4",
+          "1CX.70.101.2.4",
+          "1D5.68.72.1.1",
+          "8FV.44.72.3.0",
+          "13R.46.60.0.0"
+        ],
+        "extras": "44.13.5.3.5",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13R": "Khushdil Shah",
+          "1CW": "Ahmed Safi Abdullah",
+          "1CX": "Akif Javed",
+          "1D5": "Zahid Mahmood",
+          "2ZW": "Taimur Khan",
+          "3YP": "Awais Zafar",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9KS": "Asad Raza",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "AO4": "Hasan Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CQD": "Jahandad Khan",
+          "CT0": "Shahid Aziz",
+          "CUJ": "Atiq-ur-Rehman",
+          "FTY": "Afaq Afridi"
+        },
+        "partnerships": []
+      },
       "runs": 462,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 124,
+      "card": {
+        "bat": [
+          "9MV.0.1.0.0.1.0.5.9KS/-/",
+          "CN3.0.2.0.0.8.0.2.FTY.2ZW/-/",
+          "7MW.4.32.1.0.66.26.2.CQD.3YP/-/",
+          "CN4.18.31.4.0.60.26.2.9KS.7MX/-/",
+          "8FV.0.5.0.0.71.26.5.9KS/-/",
+          "13R.8.23.1.0.110.47.2.CQD.2ZW/-/",
+          "791.3.6.0.0.79.31.2.9KS.2ZW/-/",
+          "CT0.3.8.0.0.103.45.2.FTY.2ZW/-/",
+          "1D5.5.6.1.0.118.58.4.FTY/-/",
+          "1CX.6.6.1.0/-",
+          "9T2.0.4.0.0.124.58.1.CQD/-/"
+        ],
+        "bowl": [
+          "9KS.16.48.4.4",
+          "FTY.15.30.1.2",
+          "CQD.18.46.3.3"
+        ],
+        "extras": "5.4.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13R": "Khushdil Shah",
+          "1CX": "Akif Javed",
+          "1D5": "Zahid Mahmood",
+          "2ZW": "Taimur Khan",
+          "3YP": "Awais Zafar",
+          "791": "Rehan Afridi",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9KS": "Asad Raza",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CQD": "Jahandad Khan",
+          "CT0": "Shahid Aziz",
+          "FTY": "Afaq Afridi"
+        },
+        "partnerships": []
+      },
       "runs": 58,
       "team": "FATA Region",
       "wickets": 10

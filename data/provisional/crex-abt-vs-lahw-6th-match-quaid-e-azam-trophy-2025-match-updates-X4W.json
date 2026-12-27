@@ -5,6 +5,53 @@
   "innings": [
     {
       "balls": 656,
+      "card": {
+        "bat": [
+          "9N2.74.161.8.0.311.175.1.D02/-/",
+          "87M.56.99.5.2.199.104.1.D02/-/",
+          "H6.53.109.6.0.420.223.2.D02.3H1/-/",
+          "CXX.6.20.1.0.347.183.3.D02/-/",
+          "7EH.3.8.0.0.358.187.2.D02.LDA/-/",
+          "8I8.30.49.3.1.462.253.1.1TJ/-/",
+          "APK.17.21.1.1.457.252.2.1TJ.ZR/-/",
+          "3CE.78.115.8.3.639.347.3.1TJ/-/",
+          "FQX.5.20.1.0.507.273.2.IT.79B/-/",
+          "CYI.29.57.2.3.656.365.2.D02.79B/-/",
+          "5XR.0.5.0.0/-"
+        ],
+        "bowl": [
+          "IT.36.120.6.1",
+          "LDA.73.132.5.0",
+          "778.69.96.1.0",
+          "D02.144.224.3.6",
+          "1CV.14.36.1.0",
+          "1TJ.23.48.1.3"
+        ],
+        "extras": "4.2.0.8.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "1TJ": "Saad Nasim",
+          "3CE": "Khalid Usman",
+          "3H1": "Umar Siddique",
+          "5XR": "Shahnawaz Dahani",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7EH": "Mohammad Suleman",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "CXX": "Mohammad Arif",
+          "CYI": "Israr Hussain",
+          "D02": "Mohammad Rameez Jr",
+          "FQX": "Mohammad Adil",
+          "H6": "Fakhar Zaman",
+          "IT": "Mohammad Abbas",
+          "LDA": "Mohammad Salman",
+          "ZR": "Abid Ali"
+        },
+        "partnerships": []
+      },
       "fow": [
         199,
         223,
@@ -23,6 +70,55 @@
     },
     {
       "balls": 757,
+      "card": {
+        "bat": [
+          "ZR.41.61.8.0.0.0.5.3CE/-/",
+          "7GY.199.335.23.1.620.390.1.5XR/-/",
+          "3H1.11.15.0.0.144.87.4.7EH/-/",
+          "1CV.77.127.10.0.430.273.2.CYI.APK/-/",
+          "722.48.96.4.2.631.399.2.5XR.7EH/-/",
+          "1TJ.36.39.5.0.703.448.2.CYI.3CE/-/",
+          "79B.20.42.3.0.701.448.5.3CE/-/",
+          "778.14.11.1.1.722.464.5.3CE/-/",
+          "D02.3.14.0.0.734.469.1.3CE/-/",
+          "LDA.25.20.1.2.757.500.2.3CE.APK/-/",
+          "IT.5.10.1.0/-"
+        ],
+        "bowl": [
+          "FQX.97.126.1.0",
+          "5XR.85.132.5.2",
+          "3CE.172.283.5.5",
+          "CYI.86.150.5.2",
+          "H6.19.24.0.0",
+          "8I8.16.12.0.0",
+          "7EH.5.12.0.0",
+          "87M.13.18.0.0"
+        ],
+        "extras": "4.3.1.13.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "1TJ": "Saad Nasim",
+          "3CE": "Khalid Usman",
+          "3H1": "Umar Siddique",
+          "5XR": "Shahnawaz Dahani",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7EH": "Mohammad Suleman",
+          "7GY": "Ali Zaryab Asif",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "D02": "Mohammad Rameez Jr",
+          "FQX": "Mohammad Adil",
+          "H6": "Fakhar Zaman",
+          "IT": "Mohammad Abbas",
+          "LDA": "Mohammad Salman",
+          "ZR": "Abid Ali"
+        },
+        "partnerships": []
+      },
       "fow": [
         0,
         144,
@@ -41,6 +137,50 @@
     },
     {
       "balls": 471,
+      "card": {
+        "bat": [
+          "9N2.0.4.0.0.4.0.2.IT.722/-/",
+          "87M.0.1.0.0.7.0.2.LDA.79B/-/",
+          "CXX.26.57.3.0.125.87.1.IT/-/",
+          "H6.81.99.10.3.192.149.8.D02/-/",
+          "7EH.33.47.3.1.221.169.5.IT/-/",
+          "8I8.104.148.11.3.464.359.2.1TJ.LDA/-/",
+          "APK.1.3.0.0.227.176.1.D02/-/",
+          "3CE.71.72.10.1.396.322.5.1TJ/-/",
+          "FQX.8.13.0.1.422.335.2.D02.79B/-/",
+          "CYI.18.26.0.2.471.377.2.D02.778/-/",
+          "5XR.6.4.0.1/-"
+        ],
+        "bowl": [
+          "IT.43.90.1.3",
+          "LDA.60.78.2.1",
+          "D02.168.183.1.4",
+          "778.31.36.2.0",
+          "1TJ.49.84.0.2"
+        ],
+        "extras": "17.9.0.3.0",
+        "names": {
+          "1TJ": "Saad Nasim",
+          "3CE": "Khalid Usman",
+          "5XR": "Shahnawaz Dahani",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7EH": "Mohammad Suleman",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "CXX": "Mohammad Arif",
+          "CYI": "Israr Hussain",
+          "D02": "Mohammad Rameez Jr",
+          "FQX": "Mohammad Adil",
+          "H6": "Fakhar Zaman",
+          "IT": "Mohammad Abbas",
+          "LDA": "Mohammad Salman"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         7,
@@ -71,6 +211,42 @@
     },
     {
       "balls": 18,
+      "card": {
+        "bat": [
+          "ZR.0.9.0.0/-",
+          "7GY.1.9.0.0/-",
+          "1TJ/-",
+          "79B/-",
+          "778/-",
+          "LDA/-",
+          "IT/-",
+          "1CV/-",
+          "D02/-",
+          "722/-",
+          "3H1/-"
+        ],
+        "bowl": [
+          "CYI.0.12.2.0",
+          "FQX.1.6.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1CV": "Hussain Talat",
+          "1TJ": "Saad Nasim",
+          "3H1": "Umar Siddique",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7GY": "Ali Zaryab Asif",
+          "CYI": "Israr Hussain",
+          "D02": "Mohammad Rameez Jr",
+          "FQX": "Mohammad Adil",
+          "IT": "Mohammad Abbas",
+          "LDA": "Mohammad Salman",
+          "ZR": "Abid Ali"
+        },
+        "partnerships": []
+      },
       "runs": 1,
       "team": "Lahore Region Whites",
       "wickets": 0

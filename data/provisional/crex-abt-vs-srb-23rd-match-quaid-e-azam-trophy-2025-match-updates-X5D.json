@@ -5,6 +5,53 @@
   "innings": [
     {
       "balls": 643,
+      "card": {
+        "bat": [
+          "17Y.19.54.4.0.116.64.3.5XR/-/",
+          "9M1.123.194.13.0.398.256.2.8I8.APK/-/",
+          "4QM.62.103.9.1.293.180.2.CYI.8I8/-/",
+          "CYM.12.26.2.0.336.206.2.5XR.7EH/-/",
+          "FPU.60.108.8.1.564.348.2.CYI.31Y/-/",
+          "FP1.51.88.7.0.568.350.5.5XR/-/",
+          "1DV.1.7.0.0.577.355.5.5XR/-/",
+          "HQ.23.21.3.0.623.381.2.CYI.3CE/-/",
+          "7DV.1.18.0.0.602.369.1.5XR/-/",
+          "784.1.24.0.0.643.385.5.CYI/-/",
+          "ZP.1.8.0.0/-"
+        ],
+        "bowl": [
+          "FQX.73.150.5.0",
+          "CYI.117.181.2.4",
+          "5XR.86.162.6.5",
+          "3CE.42.96.3.0",
+          "8I8.31.36.0.1",
+          "31Y.17.18.0.0"
+        ],
+        "extras": "9.10.4.8.0",
+        "names": {
+          "17Y": "Mohammad Huraira",
+          "1DV": "Usama Mir",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "4QM": "Abdullah Shafique",
+          "5XR": "Shahnawaz Dahani",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7EH": "Mohammad Suleman",
+          "8I8": "Ahmed Khan",
+          "9M1": "Azan Awais",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "CYM": "Aashar Mehmood",
+          "FP1": "Afzal Manzoor",
+          "FPU": "Mohsin Riaz",
+          "FQX": "Mohammad Adil",
+          "HQ": "Hasan Ali",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "fow": [
         116,
         256,
@@ -23,6 +70,49 @@
     },
     {
       "balls": 209,
+      "card": {
+        "bat": [
+          "87M.2.5.0.0.21.9.5.HQ/-/",
+          "9N2.39.100.5.0.174.73.2.ZP.FP1/-/",
+          "FQV.5.9.1.0.43.19.2.HQ.FP1/-/",
+          "31Y.13.44.3.0.130.51.2.ZP.FP1/-/",
+          "7EH.6.13.1.0.156.63.2.7DV.4QM/-/",
+          "8I8.2.9.0.0.181.76.1.ZP/-/",
+          "APK.8.13.1.0.198.87.2.ZP.7DV/-/",
+          "3CE.4.4.1.0.185.80.5.ZP/-/",
+          "FQX.0.3.0.0.192.83.1.7DV/-/",
+          "CYI.4.7.1.0.209.92.2.HQ.784/-/",
+          "5XR.1.4.0.0/-"
+        ],
+        "bowl": [
+          "7DV.27.66.1.2",
+          "HQ.14.53.3.3",
+          "784.23.42.2.0",
+          "ZP.22.48.3.5"
+        ],
+        "extras": "0.6.0.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "4QM": "Abdullah Shafique",
+          "5XR": "Shahnawaz Dahani",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7EH": "Mohammad Suleman",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "FP1": "Afzal Manzoor",
+          "FQV": "Zain Ishaq",
+          "FQX": "Mohammad Adil",
+          "HQ": "Hasan Ali",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         43,
@@ -53,6 +143,52 @@
     },
     {
       "balls": 570,
+      "card": {
+        "bat": [
+          "87M.14.13.3.0.17.16.2.784.1DV/-/",
+          "9N2.131.257.20.1.546.329.2.ZP.FP1/-/",
+          "FQV.8.52.1.0.127.68.2.7DV.1DV/-/",
+          "31Y.5.15.1.0.153.78.2.7DV.HQ/-/",
+          "7EH.22.44.5.0.247.125.2.7DV.HQ/-/",
+          "8I8.39.47.8.0.326.184.5.HQ/-/",
+          "APK.7.16.1.0.360.195.1.1DV/-/",
+          "3CE.83.97.8.5.533.326.5.ZP/-/",
+          "FQX.5.14.0.0.569.324.1.HQ/-/",
+          "CYI.9.14.1.0/-",
+          "5XR.0.1.0.0.570.342.1.HQ/-/"
+        ],
+        "bowl": [
+          "784.88.132.2.1",
+          "HQ.64.156.7.3",
+          "7DV.66.114.2.3",
+          "ZP.34.60.2.2",
+          "1DV.60.102.1.1",
+          "9M1.13.6.0.0"
+        ],
+        "extras": "9.8.2.0.0",
+        "names": {
+          "1DV": "Usama Mir",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "5XR": "Shahnawaz Dahani",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7EH": "Mohammad Suleman",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9M1": "Azan Awais",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "CYI": "Israr Hussain",
+          "FP1": "Afzal Manzoor",
+          "FQV": "Zain Ishaq",
+          "FQX": "Mohammad Adil",
+          "HQ": "Hasan Ali",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "fow": [
         17,
         127,
@@ -71,6 +207,46 @@
     },
     {
       "balls": 57,
+      "card": {
+        "bat": [
+          "17Y.29.36.5.0/-",
+          "9M1.12.21.2.0.56.47.2.5XR.7EH/-/",
+          "CYM.4.1.1.0/-",
+          "FP1/-",
+          "1DV/-",
+          "4QM/-",
+          "784/-",
+          "HQ/-",
+          "FPU/-",
+          "7DV/-",
+          "ZP/-"
+        ],
+        "bowl": [
+          "FQX.25.24.1.0",
+          "5XR.17.27.0.1",
+          "3CE.4.6.0.0"
+        ],
+        "extras": "0.5.0.1.0",
+        "names": {
+          "17Y": "Mohammad Huraira",
+          "1DV": "Usama Mir",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "4QM": "Abdullah Shafique",
+          "5XR": "Shahnawaz Dahani",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7EH": "Mohammad Suleman",
+          "9M1": "Azan Awais",
+          "CYM": "Aashar Mehmood",
+          "FP1": "Afzal Manzoor",
+          "FPU": "Mohsin Riaz",
+          "FQX": "Mohammad Adil",
+          "HQ": "Hasan Ali",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "fow": [
         47
       ],

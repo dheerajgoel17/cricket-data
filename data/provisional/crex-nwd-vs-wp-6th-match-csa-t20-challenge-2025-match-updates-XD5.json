@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FHK.61.40.8.2.82.118.2.BN.1G7/-/",
+          "9PS.9.9.2.0.26.46.2.2PE.1G7/-/",
+          "KE.5.4.1.0.32.53.2.CMH.2PE/-/",
+          "5HE.73.48.9.2.116.181.2.CMH.5HA/-/",
+          "1F6.3.4.0.0.90.127.2.M37.5HA/-/",
+          "CEM.25.13.1.2/-",
+          "1ES.2.2.0.0/-",
+          "5I2/-",
+          "1EQ/-",
+          "762/-",
+          "2PH/-"
+        ],
+        "bowl": [
+          "BN.40.24.0.1",
+          "CMH.41.24.0.2",
+          "9PO.12.6.0.0",
+          "2PE.31.24.0.1",
+          "M37.32.24.0.1",
+          "HB2.23.18.0.0"
+        ],
+        "extras": "1.6.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1G7": "Kyle Verreynne",
+          "2PE": "Mthiwekhaya Nabe",
+          "2PH": "Alfred Mothoa",
+          "5HA": "Edward Moore",
+          "5HE": "Diego Rosier",
+          "5I2": "Ruan de Swardt",
+          "762": "Caleb Seleka",
+          "9PO": "Juan James",
+          "9PS": "Meeka-eel Prince",
+          "BN": "Beuran Hendricks",
+          "CEM": "Dian Forrester",
+          "CMH": "Oliver Whitehead",
+          "FHK": "Ludwich Schuld",
+          "HB2": "Josh Breed",
+          "KE": "Janneman Malan",
+          "M37": "Mbulelo Dube"
+        },
+        "partnerships": [
+          "FHK.33.17.9PS.9.9.46.26",
+          "FHK.2.2.KE.5.4.7.6",
+          "FHK.26.21.5HE.36.29.65.50",
+          "5HE.5.4.1F6.3.4.9.8",
+          "5HE.32.15.CEM.22.11.54.26",
+          "CEM.3.2.1ES.2.2.5.4"
+        ]
+      },
       "runs": 186,
       "team": "North West Dragons",
       "wickets": 5
     },
     {
       "balls": 101,
+      "card": {
+        "bat": [
+          "5HA.2.4.0.0.9.5.1.1EQ/-/",
+          "76A.50.29.1.4.61.134.2.1EQ.2PH/-/",
+          "1G7.0.1.0.0.10.5.2.1EQ.FHK/-/",
+          "8IL.80.26.4.9.59.134.2.1F6.KE/-/",
+          "CMH.5.12.0.0.85.165.2.2PH.762/-/",
+          "9PO.25.16.1.2/-",
+          "9PN.8.5.0.1.91.174.1.5I2/-/",
+          "HB2.11.9.2.0/-",
+          "BN/-",
+          "2PE/-",
+          "M37/-"
+        ],
+        "bowl": [
+          "2PH.34.23.0.1",
+          "1EQ.29.24.0.3",
+          "CEM.28.12.0.0",
+          "5I2.26.12.0.1",
+          "762.55.18.0.0",
+          "1F6.11.12.0.1"
+        ],
+        "extras": "4.1.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EQ": "Onke Nyaku",
+          "1F6": "Wihan Lubbe",
+          "1G7": "Kyle Verreynne",
+          "2PE": "Mthiwekhaya Nabe",
+          "2PH": "Alfred Mothoa",
+          "5HA": "Edward Moore",
+          "5I2": "Ruan de Swardt",
+          "762": "Caleb Seleka",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "9PN": "Abdullah Bayoumy",
+          "9PO": "Juan James",
+          "BN": "Beuran Hendricks",
+          "CEM": "Dian Forrester",
+          "CMH": "Oliver Whitehead",
+          "FHK": "Ludwich Schuld",
+          "HB2": "Josh Breed",
+          "KE": "Janneman Malan",
+          "M37": "Mbulelo Dube"
+        },
+        "partnerships": [
+          "5HA.2.4.76A.3.5.5.9",
+          "76A.0.0.1G7.0.1.0.1",
+          "76A.47.23.8IL.80.26.129.49",
+          "76A.0.1.CMH.0.1.0.2",
+          "CMH.5.11.9PO.22.13.31.24",
+          "9PO.1.1.9PN.8.5.9.6",
+          "9PO.2.2.HB2.11.9.14.11"
+        ]
+      },
       "runs": 188,
       "team": "Western Province",
       "wickets": 6

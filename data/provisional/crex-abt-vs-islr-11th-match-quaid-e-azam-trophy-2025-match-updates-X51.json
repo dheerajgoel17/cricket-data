@@ -5,6 +5,53 @@
   "innings": [
     {
       "balls": 612,
+      "card": {
+        "bat": [
+          "87M.185.260.24.3.568.395.2.FQO.D0I/-/",
+          "9N2.25.35.5.0.82.47.2.FQO.B06/-/",
+          "H6.12.42.2.0.160.84.2.FPY.FQO/-/",
+          "7EH.12.36.1.0.216.115.1.CZL/-/",
+          "FTP.33.51.6.0.311.210.5.CZL/-/",
+          "8I8.55.73.6.3.454.312.1.795/-/",
+          "APK.46.71.9.0.563.391.2.FPY.796/-/",
+          "3CE.31.24.7.0.612.437.5.FPY/-/",
+          "FQX.2.12.0.0.591.413.1.13O/-/",
+          "CYI.4.5.1.0.602.425.1.13O/-/",
+          "CYK.0.4.0.0/-"
+        ],
+        "bowl": [
+          "FQO.119.144.6.2",
+          "FPY.83.132.3.3",
+          "13O.47.96.6.2",
+          "CZL.133.186.5.2",
+          "D0I.11.18.0.0",
+          "795.24.36.1.1"
+        ],
+        "extras": "13.7.11.1.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "795": "Faizan Riaz",
+          "796": "Sarmad Bhatti",
+          "7EH": "Mohammad Suleman",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CZL": "Jawad Ali",
+          "D0I": "Hammad Khan",
+          "FPY": "Mohammad Nadeem",
+          "FQO": "Kaleem Dil",
+          "FQX": "Mohammad Adil",
+          "FTP": "Mohammad Bilal",
+          "H6": "Fakhar Zaman"
+        },
+        "partnerships": []
+      },
       "fow": [
         82,
         160,
@@ -35,6 +82,53 @@
     },
     {
       "balls": 326,
+      "card": {
+        "bat": [
+          "9MH.100.92.12.4.185.151.2.CYK.APK/-/",
+          "7H7.9.15.2.0.26.25.5.CYK/-/",
+          "B1J.19.38.3.0.95.77.2.FQX.87M/-/",
+          "795.18.22.3.0.131.109.1.CYI/-/",
+          "796.0.4.0.0.136.110.4.CYI/-/",
+          "D0I.4.17.0.0.188.151.2.FQX.3CE/-/",
+          "B06.19.29.3.0.252.182.5.CYI/-/",
+          "CZL.13.49.1.0.271.184.2.CYI.8I8/-/",
+          "13O.9.21.1.0/-",
+          "FPY.24.36.5.0.319.217.2.CYI.9N2/-/",
+          "FQO.10.5.1.1.326.228.4.87M/-/"
+        ],
+        "bowl": [
+          "CYK.53.68.1.2",
+          "FQX.54.66.2.2",
+          "CYI.71.96.3.4",
+          "3CE.48.90.2.0",
+          "H6.2.6.0.0"
+        ],
+        "extras": "0.0.1.2.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "795": "Faizan Riaz",
+          "796": "Sarmad Bhatti",
+          "7H7": "Abdul Faseeh",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "B1J": "Raja Hamza Waheed",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CZL": "Jawad Ali",
+          "D0I": "Hammad Khan",
+          "FPY": "Mohammad Nadeem",
+          "FQO": "Kaleem Dil",
+          "FQX": "Mohammad Adil",
+          "H6": "Fakhar Zaman"
+        },
+        "partnerships": []
+      },
       "fow": [
         26,
         95,
@@ -53,6 +147,51 @@
     },
     {
       "balls": 330,
+      "card": {
+        "bat": [
+          "87M.56.80.7.1.182.140.2.FQO.CZL/-/",
+          "9N2.16.38.2.0.89.45.2.CZL.B06/-/",
+          "H6.74.70.10.2.191.148.2.CZL.D0I/-/",
+          "7EH.29.35.2.1.248.204.1.CZL/-/",
+          "3CE.0.1.0.0.199.151.4.CZL/-/",
+          "FTP.54.38.6.3.290.248.2.FPY.13O/-/",
+          "8I8.57.49.6.3/-",
+          "APK.10.6.1.1.304.270.2.FPY.B06/-/",
+          "CYI.6.9.0.1.319.282.4.D0I/-/",
+          "FQX.10.4.1.1.330.314.2.13O.B06/-/",
+          "CYK/-"
+        ],
+        "bowl": [
+          "FQO.50.48.0.1",
+          "FPY.75.90.1.2",
+          "13O.50.60.1.1",
+          "CZL.126.120.3.3",
+          "795.13.12.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "795": "Faizan Riaz",
+          "7EH": "Mohammad Suleman",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CZL": "Jawad Ali",
+          "D0I": "Hammad Khan",
+          "FPY": "Mohammad Nadeem",
+          "FQO": "Kaleem Dil",
+          "FQX": "Mohammad Adil",
+          "FTP": "Mohammad Bilal",
+          "H6": "Fakhar Zaman"
+        },
+        "partnerships": []
+      },
       "fow": [
         89,
         182,
@@ -70,6 +209,57 @@
     },
     {
       "balls": 685,
+      "card": {
+        "bat": [
+          "9MH.81.84.12.2.161.151.1.3CE/-/",
+          "7H7.8.24.1.0.51.27.2.FQX.APK/-/",
+          "B1J.117.118.16.3.282.240.2.CYI.9N2/-/",
+          "D0I.27.51.3.0.272.238.2.CYK.7EH/-/",
+          "796.109.201.13.0.685.453.2.3CE.H6/-/",
+          "795.19.27.2.0.351.279.2.3CE.APK/-/",
+          "B06.0.3.0.0.354.279.5.3CE/-/",
+          "CZL.61.114.8.2.558.408.5.3CE/-/",
+          "13O.10.12.2.0.585.428.1.FQX/-/",
+          "FPY.8.54.1.0.683.453.2.CYI.FTP/-/",
+          "FQO.0.1.0.0/-"
+        ],
+        "bowl": [
+          "CYK.81.120.2.1",
+          "FQX.123.156.2.2",
+          "CYI.82.126.4.2",
+          "3CE.115.235.7.5",
+          "8I8.13.6.0.0",
+          "H6.22.36.0.0",
+          "87M.12.6.0.0"
+        ],
+        "extras": "4.1.4.4.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "795": "Faizan Riaz",
+          "796": "Sarmad Bhatti",
+          "7EH": "Mohammad Suleman",
+          "7H7": "Abdul Faseeh",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "B1J": "Raja Hamza Waheed",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "CZL": "Jawad Ali",
+          "D0I": "Hammad Khan",
+          "FPY": "Mohammad Nadeem",
+          "FQO": "Kaleem Dil",
+          "FQX": "Mohammad Adil",
+          "FTP": "Mohammad Bilal",
+          "H6": "Fakhar Zaman"
+        },
+        "partnerships": []
+      },
       "fow": [
         51,
         161,

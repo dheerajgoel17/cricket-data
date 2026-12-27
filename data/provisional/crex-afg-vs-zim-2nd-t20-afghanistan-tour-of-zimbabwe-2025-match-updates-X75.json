@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "84U.16.15.0.1.28.24.2.MA.8S/31.64-148.09/",
+          "17D.6.9.0.0.21.22.2.11F.EQ7/22.96-127.25/",
+          "8L.3.7.0.0.34.34.2.11F.8S/23.45-122.31/",
+          "FO.37.32.4.0.97.104.3.CE/24.80-134.93/",
+          "N8.10.15.0.0.63.57.2.EQ7.17A/25.13-123.57/",
+          "113.19.12.3.0.82.80.1.8S/16.00-109.09/",
+          "C0Q.13.9.1.0.100.105.2.CE.8S/20.86-131.53/",
+          "6I1.12.8.2.0.113.121.5.CE/11.17-106.35/",
+          "C18.1.3.0.0.104.107.4.17A/26.00-147.17/",
+          "ID.5.5.0.0.117.125.1.EQ7/8.89-93.26/",
+          "OY.2.2.0.0/4.89-118.92"
+        ],
+        "bowl": [
+          "1CG.9.12.0.0",
+          "11F.26.24.0.2",
+          "MA.32.24.0.1",
+          "CE.9.18.0.3",
+          "EQ7.28.21.0.2",
+          "8S.20.18.0.1"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "113": "Tony Munyonga",
+          "11F": "Mujeeb Ur Rahman",
+          "17A": "Sediqullah Atal",
+          "17D": "Dion Myers",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "6I1": "Brad Evans",
+          "84U": "Brian Bennett",
+          "8L": "Brendan Taylor",
+          "8S": "Mohammad Nabi",
+          "C0Q": "Tashinga Musekiwa",
+          "C18": "Tinotenda Maposa",
+          "CE": "Rashid Khan",
+          "EQ7": "Abdullah Ahmadzai",
+          "FO": "Sikandar Raza",
+          "ID": "Wellington Masakadza",
+          "MA": "Fareed Ahmad Malik",
+          "N8": "Ryan Burl",
+          "OY": "Richard Ngarava"
+        },
+        "partnerships": []
+      },
       "runs": 125,
       "team": "Zimbabwe",
       "wickets": 10
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "10U.16.12.2.1.18.24.2.6I1.C18/25.12-132.99/",
+          "10Q.57.51.7.0/28.82-110.42",
+          "17A.8.12.1.0.44.61.2.ID.N8/22.47-114.78/",
+          "2YI.17.20.1.0.87.94.2.6I1.C18/12.75-104.62/",
+          "1CG.25.13.5.0/15.90-118.65",
+          "8S/22.37-136.57",
+          "4E7/47.00-130.56",
+          "CE/15.05-131.73",
+          "11F/11.57-114.08",
+          "MA/16.50-84.62",
+          "EQ7/0.00-0.00"
+        ],
+        "bowl": [
+          "ID.20.24.0.1",
+          "OY.35.24.0.0",
+          "6I1.21.18.0.2",
+          "C18.25.12.0.0",
+          "FO.15.24.0.0",
+          "N8.9.6.0.0"
+        ],
+        "extras": "2.2.2.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "4E7": "Shahidullah Kamal",
+          "6I1": "Brad Evans",
+          "8S": "Mohammad Nabi",
+          "C18": "Tinotenda Maposa",
+          "CE": "Rashid Khan",
+          "EQ7": "Abdullah Ahmadzai",
+          "FO": "Sikandar Raza",
+          "ID": "Wellington Masakadza",
+          "MA": "Fareed Ahmad Malik",
+          "N8": "Ryan Burl",
+          "OY": "Richard Ngarava"
+        },
+        "partnerships": []
+      },
       "runs": 129,
       "team": "Afghanistan",
       "wickets": 3

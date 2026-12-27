@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "10U.11.11.1.1.29.18.2.16K.1KM/37.45-87.01/",
+          "10Q.95.140.3.1.260.188.2.1CP.1KU/49.38-83.20/",
+          "17A.8.13.1.0.52.38.2.1K6.16K/37.78-80.38/",
+          "IM.9.12.1.0.269.190.12/35.31-71.25/",
+          "4EK.4.12.0.0.107.78.1.1CP/33.81-67.43/",
+          "1CG.0.3.0.0.112.79.2.1KU.14K/44.71-97.72/",
+          "8S.22.30.0.1.175.118.2.16K.1CP/27.24-87.49/",
+          "7SO.13.24.0.0.223.154.4.14K/13.67-80.39/",
+          "CE.1.2.0.0.228.157.2.1CP.1K6/19.49-104.85/",
+          "93C.22.18.2.1.268.190.2.1KU.13U/12.33-105.71/",
+          "D5F.0.4.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "16K.35.42.0.2",
+          "B3.38.48.0.0",
+          "1CP.42.60.1.3",
+          "1K6.35.60.0.1",
+          "1KU.37.59.0.2"
+        ],
+        "extras": "2.1.2.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "13U": "Saif Hassan",
+          "14K": "Tanzid Hasan",
+          "16K": "Tanzim Hasan Sakib",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "1K6": "Tanvir Islam",
+          "1KM": "Jaker Ali",
+          "1KU": "Rishad Hossain",
+          "4EK": "Hashmatullah Shahidi",
+          "7SO": "Nangeyalia Kharote",
+          "8": "Shadab Jakati",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "D5F": "Bashir Ahmad",
+          "IM": "Rahmat Shah"
+        },
+        "partnerships": [
+          "10U.11.11.10Q.7.18.18.29",
+          "10Q.11.10.17A.9.13.20.23",
+          "10Q.18.23.IM.9.11.27.34",
+          "10Q.9.9.4EK.4.12.13.21",
+          "10Q.1.2.1CG.0.3.1.5",
+          "10Q.17.33.8S.22.30.39.63",
+          "10Q.21.24.7SO.13.24.36.48",
+          "10Q.2.3.CE.1.2.3.5",
+          "10Q.9.18.93C.20.14.31.32",
+          "93C.2.4.D5F.0.4.2.8",
+          "D5F.0.0.IM.0.1.0.1"
+        ]
+      },
       "runs": 190,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 171,
+      "card": {
+        "bat": [
+          "14K.0.5.0.0.5.0.2.1CG.D5F/21.46-100.18/",
+          "13U.22.23.3.1.41.40.2.1CG.D5F/26.00-70.27/",
+          "13J.7.9.1.0.29.25.4.10Q.10U/32.73-79.17/",
+          "14D.24.34.4.0.98.79.1.CE/35.72-80.04/",
+          "1CP.4.7.0.0.62.50.5.1CG/24.84-76.90/",
+          "1KM.18.43.1.0.144.99.2.7SO.CE/41.78-81.92/",
+          "HA.15.20.2.0.135.99.1.CE/57.33-91.49/",
+          "16K.0.1.0.0.136.99.5.CE/21.57-82.97/",
+          "1KU.5.15.0.0.171.109.8.CE.10U/19.80-141.43/",
+          "1K6.0.8.0.0.160.100.5.CE/7.00-66.67/",
+          "B3.5.6.0.0/7.55-48.97"
+        ],
+        "bowl": [
+          "1CG.27.42.1.3",
+          "D5F.22.12.0.0",
+          "93C.21.24.0.0",
+          "CE.17.51.2.5",
+          "7SO.22.42.2.1"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "13J": "Najmul Hossain Shanto",
+          "13U": "Saif Hassan",
+          "14D": "Towhid Hridoy",
+          "14K": "Tanzid Hasan",
+          "16K": "Tanzim Hasan Sakib",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "1K6": "Tanvir Islam",
+          "1KM": "Jaker Ali",
+          "1KU": "Rishad Hossain",
+          "7SO": "Nangeyalia Kharote",
+          "8": "Shadab Jakati",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "D5F": "Bashir Ahmad",
+          "HA": "Nurul Hasan"
+        },
+        "partnerships": [
+          "14K.0.5.13U.0.0.0.5",
+          "13U.11.15.13J.7.9.25.24",
+          "13U.11.8.14D.4.4.15.12",
+          "14D.6.14.1CP.4.7.10.21",
+          "14D.14.16.1KM.13.20.29.36",
+          "1KM.5.17.HA.15.20.20.37",
+          "1KM.0.0.16K.0.1.0.1",
+          "1KM.0.6.1KU.0.2.0.8",
+          "1KU.1.8.1K6.0.8.1.16",
+          "1KU.4.5.B3.5.6.9.11"
+        ]
+      },
       "runs": 109,
       "team": "Bangladesh",
       "wickets": 10
