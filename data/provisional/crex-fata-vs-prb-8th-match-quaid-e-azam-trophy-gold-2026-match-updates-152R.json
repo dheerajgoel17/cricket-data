@@ -6,24 +6,211 @@
   "innings": [
     {
       "balls": 265,
+      "card": {
+        "bat": [
+          "70A.12.22.1.0.36.17.2.FTY.QLT/-/",
+          "QNG.0.3.0.0.9.0.1.CT0/-/",
+          "3LU.23.47.4.0.122.73.2.IZ.791/-/",
+          "D23.65.91.10.0.211.144.2.FTY.791/-/",
+          "NA.0.8.0.0.131.74.2.3CF.791/-/",
+          "184.11.14.2.0.153.101.2.FTY.9MV/-/",
+          "77G.0.3.0.0.156.101.2.FTY.791/-/",
+          "6HY.82.60.16.1.259.208.8.QLT/-/",
+          "199.1.11.0.0.239.179.2.FTY.IZ/-/",
+          "QLV.15.7.2.1.265.220.1.IZ/-/",
+          "QLW.1.1.0.0/-"
+        ],
+        "bowl": [
+          "IZ.87.91.2.2",
+          "CT0.33.54.3.1",
+          "FTY.66.84.3.5",
+          "3CF.16.30.0.1",
+          "QLT.12.6.0.1"
+        ],
+        "extras": "4.2.2.2.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3CF": "Sameen Gul",
+          "3LU": "Nabi Gul",
+          "5": "Murali Vijay",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "77G": "Niaz Khan",
+          "791": "Rehan Afridi",
+          "9MV": "Mohammad Farooq",
+          "CT0": "Shahid Aziz",
+          "D23": "Najab Khan",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "NA": "Mohammad Rizwan",
+          "QLT": "Fawad Arshad",
+          "QLV": "Muhammad Adnan",
+          "QLW": "Mohammad Wisal",
+          "QNG": "Sahibzada Abdullah"
+        },
+        "partnerships": []
+      },
       "runs": 220,
       "team": "Peshawar Region Blue",
       "wickets": 10
     },
     {
       "balls": 323,
+      "card": {
+        "bat": [
+          "9MV.34.49.6.0.81.73.2.QLV.184/-/",
+          "CN3.4.5.1.0.16.10.2.199.184/-/",
+          "CWM.71.77.11.0.173.133.2.77G.184/-/",
+          "CN4.4.3.1.0.84.77.2.QLV.NA/-/",
+          "8FV.24.67.3.0.228.162.2.77G.184/-/",
+          "QLT.15.20.3.0.213.155.2.77G.184/-/",
+          "791.21.34.4.0.252.181.2.77G.184/-/",
+          "IZ.33.37.3.2.323.230.2.199.184/-/",
+          "CT0.6.11.0.1.269.194.5.6HY/-/",
+          "3CF.10.22.2.0.294.206.8.6HY.184/-/",
+          "FTY.1.2.0.0/-"
+        ],
+        "bowl": [
+          "199.44.71.1.2",
+          "QLW.24.18.0.0",
+          "QLV.46.54.0.2",
+          "77G.76.114.3.4",
+          "6HY.38.66.0.2"
+        ],
+        "extras": "1.1.1.4.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3CF": "Sameen Gul",
+          "5": "Murali Vijay",
+          "6HY": "Sajid Khan",
+          "77G": "Niaz Khan",
+          "791": "Rehan Afridi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CT0": "Shahid Aziz",
+          "CWM": "Salman Khan JNR",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "NA": "Mohammad Rizwan",
+          "QLT": "Fawad Arshad",
+          "QLV": "Muhammad Adnan",
+          "QLW": "Mohammad Wisal"
+        },
+        "partnerships": []
+      },
       "runs": 230,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 480,
+      "card": {
+        "bat": [
+          "70A.0.3.0.0.3.0.1.IZ/-/",
+          "QNG.41.63.7.0.139.89.2.IZ.CWM/-/",
+          "3LU.58.97.7.0.196.125.2.IZ.791/-/",
+          "D23.7.21.1.0.173.112.2.3CF.791/-/",
+          "NA.81.126.12.0.448.312.2.QLT.IZ/-/",
+          "184.56.70.10.0.316.219.2.IZ.791/-/",
+          "77G.58.80.6.1/-",
+          "6HY.17.19.4.0.477.339.2.3CF.M7Z/-/",
+          "QLV.1.1.0.0/-",
+          "199/-",
+          "QLW/-"
+        ],
+        "bowl": [
+          "IZ.98.144.2.4",
+          "3CF.50.82.1.2",
+          "CT0.0.2.0.0",
+          "QLT.62.90.1.1",
+          "FTY.92.132.2.0",
+          "CN4.11.12.0.0",
+          "8FV.7.18.0.0"
+        ],
+        "extras": "4.18.1.0.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3CF": "Sameen Gul",
+          "3LU": "Nabi Gul",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "77G": "Niaz Khan",
+          "791": "Rehan Afridi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "CN4": "Mohammad Wasim Khan",
+          "CT0": "Shahid Aziz",
+          "CWM": "Salman Khan JNR",
+          "D23": "Najab Khan",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "M7Z": "Adnan Khan",
+          "NA": "Mohammad Rizwan",
+          "QLT": "Fawad Arshad",
+          "QLV": "Muhammad Adnan",
+          "QLW": "Mohammad Wisal",
+          "QNG": "Sahibzada Abdullah"
+        },
+        "partnerships": []
+      },
       "runs": 342,
       "team": "Peshawar Region Blue",
       "wickets": 7
     },
     {
       "balls": 444,
+      "card": {
+        "bat": [
+          "9MV.12.34.2.0.65.36.2.199.QLW/-/",
+          "CN3.9.21.2.0.37.15.1.199/-/",
+          "CWM.5.6.1.0.44.20.2.QLW.NA/-/",
+          "QLT.60.102.11.0.233.137.2.6HY.184/-/",
+          "8FV.97.174.15.1.431.216.5.70A/-/",
+          "CN4.28.107.3.0/-",
+          "791.3.5.0.0/-",
+          "FTY/-",
+          "3CF/-",
+          "IZ/-",
+          "CT0/-"
+        ],
+        "bowl": [
+          "199.58.102.4.2",
+          "QLW.56.78.3.1",
+          "QLV.34.48.1.0",
+          "77G.31.78.4.0",
+          "6HY.19.96.8.1",
+          "70A.20.36.1.1",
+          "NA.3.6.0.0"
+        ],
+        "extras": "0.1.2.5.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "3CF": "Sameen Gul",
+          "5": "Murali Vijay",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "77G": "Niaz Khan",
+          "791": "Rehan Afridi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CT0": "Shahid Aziz",
+          "CWM": "Salman Khan JNR",
+          "FTY": "Afaq Afridi",
+          "IZ": "Shaheen Afridi",
+          "NA": "Mohammad Rizwan",
+          "QLT": "Fawad Arshad",
+          "QLV": "Muhammad Adnan",
+          "QLW": "Mohammad Wisal"
+        },
+        "partnerships": []
+      },
       "runs": 222,
       "team": "FATA Region",
       "wickets": 5

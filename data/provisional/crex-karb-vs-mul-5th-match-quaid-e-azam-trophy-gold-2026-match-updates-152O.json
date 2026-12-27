@@ -6,24 +6,207 @@
   "innings": [
     {
       "balls": 372,
+      "card": {
+        "bat": [
+          "FQM.40.41.6.0.78.63.1.18A/-/",
+          "QLU.0.4.0.0.10.4.2.LYJ.798/-/",
+          "725.18.37.1.0.81.63.2.9M5.8I2/-/",
+          "9PC.48.86.8.0.247.149.1.FPP/-/",
+          "CN9.38.103.5.0.287.160.2.FPP.77I/-/",
+          "322.5.11.1.0.270.156.2.18A.8I2/-/",
+          "9P6.26.53.1.0/-",
+          "N51.16.17.0.1.316.177.5.NFR/-/",
+          "36F.10.12.2.0.341.199.2.LYJ.9M5/-/",
+          "QNN.1.6.0.0.358.206.1.NFR/-/",
+          "FRT.2.4.0.0.372.214.2.NFR.8I2/-/"
+        ],
+        "bowl": [
+          "FPP.54.108.5.2",
+          "LYJ.58.96.2.2",
+          "9M5.34.54.1.1",
+          "18A.29.66.2.2",
+          "NFR.31.48.0.3"
+        ],
+        "extras": "0.8.0.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "18A": "Muhammad Shahzad",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "725": "Omair Yousuf",
+          "77I": "Sharoon Siraj",
+          "798": "Imran Rafiq",
+          "8I2": "Waqar Hussain",
+          "9M5": "Mohammad Shan",
+          "9P6": "Afnan Khan",
+          "9PC": "Haroon Arshad",
+          "CN9": "Rameez Aziz",
+          "FPP": "Mohammad Ismail",
+          "FQM": "Abdullah Fazal",
+          "FRT": "Mohammad Hamza Sohail",
+          "LYJ": "Hasan Hafeez",
+          "N51": "Mohammad Raza",
+          "NFR": "Moheer Saeed",
+          "QLU": "Abdul Basit",
+          "QNN": "Asad Umar"
+        },
+        "partnerships": []
+      },
       "runs": 214,
       "team": "Karachi Region Blues",
       "wickets": 10
     },
     {
       "balls": 377,
+      "card": {
+        "bat": [
+          "9M0.0.1.0.0.1.0.5.FRT/-/",
+          "FW.137.196.20.1/-",
+          "7GL.1.8.0.0.9.1.2.QNN.725/-/",
+          "9M5.0.6.0.0.18.2.1.FRT/-/",
+          "8I2.0.3.0.0.32.16.5.QNN/-/",
+          "798.4.2.1.0.34.20.5.QNN/-/",
+          "77I.25.58.5.0.130.75.2.QNN.N51/-/",
+          "18A.0.2.0.0.132.75.1.QNN/-/",
+          "NFR.21.52.2.0.228.135.5.QNN/-/",
+          "FPP.19.46.4.0.359.203.2.N51.9PC/-/",
+          "LYJ.0.6.0.0.377.216.1.9P6/-/"
+        ],
+        "bowl": [
+          "FRT.72.96.0.2",
+          "QNN.45.90.3.6",
+          "N51.32.72.3.1",
+          "36F.48.96.3.0",
+          "9P6.14.23.0.1"
+        ],
+        "extras": "0.5.1.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "18A": "Muhammad Shahzad",
+          "36F": "Abrar Ahmed",
+          "725": "Omair Yousuf",
+          "77I": "Sharoon Siraj",
+          "798": "Imran Rafiq",
+          "7GL": "Yousuf Babar",
+          "8I2": "Waqar Hussain",
+          "9M0": "Uzair Mumtaz",
+          "9M5": "Mohammad Shan",
+          "9P6": "Afnan Khan",
+          "9PC": "Haroon Arshad",
+          "FPP": "Mohammad Ismail",
+          "FRT": "Mohammad Hamza Sohail",
+          "FW": "Imam-ul-Haq",
+          "LYJ": "Hasan Hafeez",
+          "N51": "Mohammad Raza",
+          "NFR": "Moheer Saeed",
+          "QNN": "Asad Umar"
+        },
+        "partnerships": []
+      },
       "runs": 216,
       "team": "Multan Region",
       "wickets": 10
     },
     {
       "balls": 570,
+      "card": {
+        "bat": [
+          "FQM.29.65.4.0.123.81.5.FPP/-/",
+          "QLU.29.37.4.0.72.56.2.18A.798/-/",
+          "725.25.72.2.0.239.136.1.LYJ/-/",
+          "9PC.1.10.0.0.134.86.5.FPP/-/",
+          "CN9.170.223.22.2.551.391.2.NFR.9M0/-/",
+          "322.111.161.19.0/-",
+          "9P6.7.8.1.0/-",
+          "36F/-",
+          "FRT/-",
+          "QNN/-",
+          "N51/-"
+        ],
+        "bowl": [
+          "FPP.112.150.5.2",
+          "LYJ.66.120.2.1",
+          "18A.46.96.1.1",
+          "9M5.94.120.3.0",
+          "NFR.50.72.1.1",
+          "77I.12.12.0.0"
+        ],
+        "extras": "25.2.2.6.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "18A": "Muhammad Shahzad",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "725": "Omair Yousuf",
+          "77I": "Sharoon Siraj",
+          "798": "Imran Rafiq",
+          "9M0": "Uzair Mumtaz",
+          "9M5": "Mohammad Shan",
+          "9P6": "Afnan Khan",
+          "9PC": "Haroon Arshad",
+          "CN9": "Rameez Aziz",
+          "FPP": "Mohammad Ismail",
+          "FQM": "Abdullah Fazal",
+          "FRT": "Mohammad Hamza Sohail",
+          "LYJ": "Hasan Hafeez",
+          "N51": "Mohammad Raza",
+          "NFR": "Moheer Saeed",
+          "QLU": "Abdul Basit",
+          "QNN": "Asad Umar"
+        },
+        "partnerships": []
+      },
       "runs": 407,
       "team": "Karachi Region Blues",
       "wickets": 5
     },
     {
       "balls": 201,
+      "card": {
+        "bat": [
+          "9M0.5.22.0.0.37.12.2.FRT.FQM/-/",
+          "FW.20.36.3.0.95.53.5.N51/-/",
+          "8I2.24.34.5.0.81.39.5.N51/-/",
+          "7GL.3.9.0.0.106.58.1.N51/-/",
+          "798.4.3.1.0.99.58.2.QNN.CN9/-/",
+          "77I.24.29.4.0.142.97.2.N51.9P6/-/",
+          "18A.25.15.2.2.149.107.2.QNN.322/-/",
+          "NFR.16.34.3.0/-",
+          "FPP.2.6.0.0.156.110.5.36F/-/",
+          "9M5.5.13.1.0.200.130.5.36F/-/",
+          "LYJ.0.1.0.0.201.130.1.36F/-/"
+        ],
+        "bowl": [
+          "FRT.15.42.3.1",
+          "QNN.58.72.2.2",
+          "N51.42.60.2.4",
+          "36F.14.27.0.3"
+        ],
+        "extras": "1.0.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "18A": "Muhammad Shahzad",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "77I": "Sharoon Siraj",
+          "798": "Imran Rafiq",
+          "7GL": "Yousuf Babar",
+          "8I2": "Waqar Hussain",
+          "9M0": "Uzair Mumtaz",
+          "9M5": "Mohammad Shan",
+          "9P6": "Afnan Khan",
+          "CN9": "Rameez Aziz",
+          "FPP": "Mohammad Ismail",
+          "FQM": "Abdullah Fazal",
+          "FRT": "Mohammad Hamza Sohail",
+          "FW": "Imam-ul-Haq",
+          "LYJ": "Hasan Hafeez",
+          "N51": "Mohammad Raza",
+          "NFR": "Moheer Saeed",
+          "QNN": "Asad Umar"
+        },
+        "partnerships": []
+      },
       "runs": 130,
       "team": "Multan Region",
       "wickets": 10

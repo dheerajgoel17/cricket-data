@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6R5.0.4.0.0.4.0.1.J8P/-/",
+          "188.30.28.5.0.60.55.1.C20/-/",
+          "5YW.13.22.2.0.46.38.2.C20.1C9/-/",
+          "5Z0.21.37.2.0.113.103.2.1BN.C20/-/",
+          "ABQ.119.104.12.4.285.256.2.6SV.1BJ/-/",
+          "CUF.1.4.0.0.121.107.1.1BN/-/",
+          "6XO.57.78.2.2.259.237.2.6SV.1BN/-/",
+          "CTM.1.9.0.0.287.257.2.6SV.1BJ/-/",
+          "M6I.6.5.1.0.292.264.2.J8P.B8L/-/",
+          "EG.3.6.0.0/-",
+          "IX0.7.4.1.0/-"
+        ],
+        "bowl": [
+          "J8P.56.60.1.2",
+          "1BN.39.54.1.2",
+          "C20.33.30.0.2",
+          "6SV.55.54.0.3",
+          "1BJ.13.24.0.0",
+          "1C9.45.60.0.0",
+          "1HY.28.18.0.0"
+        ],
+        "extras": "0.4.10.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "188": "Kirk McKenzie",
+          "1BJ": "Daniel Lawrence",
+          "1BN": "Adam Finch",
+          "1C9": "Liam Patterson-White",
+          "1HY": "Mason Crane",
+          "5YW": "Keacy Carty",
+          "5Z0": "Alick Athanaze",
+          "6R5": "Mikyle Louis",
+          "6SV": "Rehan Ahmed",
+          "6XO": "Rivaldo Clarke",
+          "ABQ": "Jyd Goolie",
+          "B8L": "Ben McKinney",
+          "C20": "Ekansh Singh",
+          "CTM": "Jediah Blades",
+          "CUF": "Jewel Andrew",
+          "EG": "Oshane Thomas",
+          "IX0": "Micah McKenzie",
+          "J8P": "Naavya Sharma",
+          "M6I": "Vitel Lawes"
+        },
+        "partnerships": [
+          "6R5.0.4.188.0.0.0.4",
+          "188.18.20.5YW.13.22.38.42",
+          "188.12.8.5Z0.1.6.17.14",
+          "5Z0.20.31.ABQ.28.22.48.53",
+          "ABQ.3.4.CUF.1.4.4.8",
+          "ABQ.71.60.6XO.57.78.130.138",
+          "ABQ.18.18.CTM.1.8.19.26",
+          "CTM.0.1.M6I.1.1.1.2",
+          "M6I.5.4.EG.1.2.7.6",
+          "EG.2.4.IX0.7.4.9.8"
+        ]
+      },
       "runs": 273,
       "team": "West Indies A",
       "wickets": 9
     },
     {
       "balls": 267,
+      "card": {
+        "bat": [
+          "JVN.13.22.2.0.33.31.2.CTM.5Z0/-/",
+          "B8L.37.29.5.1.78.75.2.ABQ.IX0/-/",
+          "6SV.37.50.3.0.127.129.2.M6I.5YW/-/",
+          "1BJ.100.93.8.3/-",
+          "6TQ.31.28.5.0.184.194.1.5Z0/-/",
+          "KC4.43.47.2.1/-",
+          "C20/-",
+          "1C9/-",
+          "1BN/-",
+          "1HY/-",
+          "J8P/-"
+        ],
+        "bowl": [
+          "EG.53.42.0.0",
+          "CTM.32.36.0.1",
+          "ABQ.35.36.0.1",
+          "IX0.65.60.0.0",
+          "M6I.44.30.0.1",
+          "5Z0.35.60.0.1",
+          "6XO.6.3.0.0"
+        ],
+        "extras": "0.4.7.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1BJ": "Daniel Lawrence",
+          "1BN": "Adam Finch",
+          "1C9": "Liam Patterson-White",
+          "1HY": "Mason Crane",
+          "5YW": "Keacy Carty",
+          "5Z0": "Alick Athanaze",
+          "6SV": "Rehan Ahmed",
+          "6TQ": "James Rew",
+          "6XO": "Rivaldo Clarke",
+          "ABQ": "Jyd Goolie",
+          "B8L": "Ben McKinney",
+          "C20": "Ekansh Singh",
+          "CTM": "Jediah Blades",
+          "EG": "Oshane Thomas",
+          "IX0": "Micah McKenzie",
+          "J8P": "Naavya Sharma",
+          "JVN": "Thomas Rew",
+          "KC4": "Ben Mayes",
+          "M6I": "Vitel Lawes"
+        },
+        "partnerships": [
+          "JVN.13.22.B8L.17.11.31.33",
+          "B8L.19.18.6SV.22.27.44.45",
+          "6SV.16.23.1BJ.30.27.54.50",
+          "1BJ.34.29.6TQ.31.28.65.57",
+          "1BJ.36.37.KC4.43.47.80.84"
+        ]
+      },
       "runs": 274,
       "team": "England A",
       "wickets": 4

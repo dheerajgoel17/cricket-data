@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QHJ.22.21.5.0.29.33.2.KV7.QN8/26.50-113.57/",
+          "QHU.8.5.2.0.17.18.3.KV7/34.40-76.44/",
+          "QHL.6.8.1.0.35.41.2.NT5.QN2/19.60-81.67/",
+          "QHK.152.133.10.6/43.00-77.62",
+          "G56.17.24.3.0.80.79.1.KWJ/18.40-56.79/",
+          "QJS.21.34.0.2.137.124.1.QNM/5.50-110.00/",
+          "QHM.16.7.0.2.149.144.2.QNM.JOR/10.50-67.74/",
+          "QHR.45.48.6.0.238.223.5.NT5/23.60-83.10/",
+          "QHS.0.3.0.0.244.224.1.QN6/28.50-146.15/",
+          "QIA.8.17.0.0/71.00-114.52",
+          "QMU/4.00-50.00"
+        ],
+        "bowl": [
+          "KV7.66.60.0.2",
+          "NT5.68.54.0.2",
+          "QN6.48.60.0.1",
+          "KWJ.40.42.0.1",
+          "QNM.48.48.0.2",
+          "QN8.31.36.0.0"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "G56": "Farid Hasan Faysal",
+          "JOR": "Deeaz Patro",
+          "KV7": "Nagineswaran Sathnakumaran",
+          "KWJ": "Muhamad Nurhanif Maliki",
+          "NT5": "Muhammad Syahir Asyraf",
+          "QHJ": "Abdullah Al Muhi",
+          "QHK": "Ahsan Al Mumin",
+          "QHL": "Al Amin Hossain Rony",
+          "QHM": "Farhan Sadik",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHU": "SK Zarif Siam",
+          "QIA": "Al Amin Hossen Md",
+          "QJS": "All Rafi",
+          "QMU": "Tafiul Alam Tamim",
+          "QN2": "Alif Haziq",
+          "QN6": "Arryan Iskandar",
+          "QN8": "Dzul Syahmi",
+          "QNM": "Mohamad Aulga Gunawan"
+        },
+        "partnerships": [
+          "QHJ.9.12.QHU.8.5.18.17",
+          "QHJ.13.9.QHL.2.3.15.12",
+          "QHL.4.5.QHK.4.1.8.6",
+          "QHK.19.21.G56.17.24.38.45",
+          "QHK.24.23.QJS.21.34.45.57",
+          "QHK.4.5.QHM.16.7.20.12",
+          "QHK.32.41.QHR.45.48.79.89",
+          "QHK.1.3.QHS.0.3.1.6",
+          "QHK.68.39.QIA.8.17.79.56"
+        ]
+      },
       "runs": 303,
       "team": "Bangladesh U19",
       "wickets": 8
     },
     {
       "balls": 185,
+      "card": {
+        "bat": [
+          "QN0.0.2.0.0.2.0.1.QHS/26.00-83.87/",
+          "QN3.2.7.0.0.22.9.1.QMU/3.00-12.00/",
+          "QN5.20.33.3.0.57.32.1.QMU/3.00-20.00/",
+          "JOR.0.3.0.0.26.10.2.QHS.G56/2.00-44.44/",
+          "KV7.50.81.3.2.183.98.2.QMU.QJS/10.00-58.82/",
+          "QN8.0.2.0.0.59.32.1.QMU/2.00-10.26/",
+          "QN2.13.19.2.0.83.50.1.QJS/2.00-66.67/",
+          "KWJ.2.34.0.0.171.97.2.QMU.QHO/4.00-26.67/",
+          "QN6.0.2.0.0.173.97.1.QMU/6.00-22.22/",
+          "NT5.0.3.0.0/-",
+          "QNM.0.2.0.0.185.98.5.QMU/-/"
+        ],
+        "bowl": [
+          "QHS.21.30.1.2",
+          "QMU.18.47.2.7",
+          "QIA.40.36.0.0",
+          "QJS.10.36.2.1",
+          "QHU.6.18.0.0",
+          "QHM.3.18.2.0"
+        ],
+        "extras": "0.0.8.3.0",
+        "names": {
+          "5": "Murali Vijay",
+          "G56": "Farid Hasan Faysal",
+          "JOR": "Deeaz Patro",
+          "KV7": "Nagineswaran Sathnakumaran",
+          "KWJ": "Muhamad Nurhanif Maliki",
+          "NT5": "Muhammad Syahir Asyraf",
+          "QHM": "Farhan Sadik",
+          "QHO": "Shakil Khan",
+          "QHS": "Rubai Islam Rizon",
+          "QHU": "SK Zarif Siam",
+          "QIA": "Al Amin Hossen Md",
+          "QJS": "All Rafi",
+          "QMU": "Tafiul Alam Tamim",
+          "QN0": "Syamil Aqil",
+          "QN2": "Alif Haziq",
+          "QN3": "Asyraf Mikail",
+          "QN5": "Firash Taqiuddin",
+          "QN6": "Arryan Iskandar",
+          "QN8": "Dzul Syahmi",
+          "QNM": "Mohamad Aulga Gunawan"
+        },
+        "partnerships": [
+          "QN0.0.2.QN3.0.0.0.2",
+          "QN3.2.7.QN5.6.13.9.20",
+          "QN5.1.1.JOR.0.3.1.4",
+          "QN5.13.19.KV7.7.12.22.31",
+          "KV7.0.0.QN8.0.2.0.2",
+          "KV7.3.6.QN2.13.19.18.25",
+          "KV7.39.56.KWJ.2.34.47.90",
+          "KV7.0.0.QN6.0.2.0.2",
+          "KV7.1.7.NT5.0.3.1.10",
+          "NT5.0.0.QNM.0.2.0.2"
+        ]
+      },
       "runs": 98,
       "team": "Malaysia U19",
       "wickets": 10

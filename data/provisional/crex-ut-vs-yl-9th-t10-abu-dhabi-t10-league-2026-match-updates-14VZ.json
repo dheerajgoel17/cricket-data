@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "GB.14.12.3.0.16.23.2.D2D.18X/24.62-174.86/",
+          "1FX.20.13.1.1.31.50.2.18X.10Z/29.73-173.47/",
+          "K2.4.2.1.0.18.27.2.D2D.N0/21.56-190.61/",
+          "1C7.33.18.2.3/25.85-180.65",
+          "N1.33.11.0.5.53.99.2.1CG.1C6/19.96-179.40/",
+          "9P.0.1.0.0.54.99.1.1CG/21.50-192.54/",
+          "D25.7.3.0.1/14.00-100.00",
+          "16L/6.20-147.62",
+          "MV/0.00-0.00",
+          "5XK/4.00-160.00",
+          "21J/28.25-154.79"
+        ],
+        "bowl": [
+          "D2D.20.12.0.2",
+          "1CG.12.12.0.2",
+          "4Q6.11.6.0.0",
+          "CZW.20.12.0.0",
+          "18X.14.6.0.1",
+          "HT.36.12.0.0"
+        ],
+        "extras": "1.1.2.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "16L": "Ansh Tandon",
+          "18X": "Abbas Afridi",
+          "1C6": "Joe Clarke",
+          "1C7": "Tom Moores",
+          "1CG": "Azmatullah Omarzai",
+          "1FX": "Andries Gous",
+          "21J": "Akeal Hosein",
+          "4": "Kuthethur Vasudevadas",
+          "4Q6": "Zeeshan Naseer",
+          "5XK": "Fazalhaq Farooqi",
+          "9P": "Jason Holder",
+          "CZW": "Usman Tariq",
+          "D25": "Khuzaima Bin Tanvir",
+          "D2D": "Awais Ali Shah",
+          "GB": "James Vince",
+          "HT": "Faheem Ashraf",
+          "K2": "Dasun Shanaka",
+          "MV": "David Willey",
+          "N0": "Sahibzada Farhan",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "GB.14.12.1FX.6.4.23.16",
+          "1FX.0.0.K2.4.2.4.2",
+          "1FX.14.9.1C7.8.4.23.13",
+          "1C7.16.11.N1.33.11.49.22",
+          "1C7.0.0.9P.0.1.0.1",
+          "1C7.9.3.D25.7.3.16.6"
+        ]
+      },
       "runs": 115,
       "team": "Yas Lions",
       "wickets": 5
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "N0.13.7.1.1.14.26.2.MV.1FX/12.00-133.33/",
+          "H6.44.23.3.4.38.77.2.21J.D25/42.50-207.32/",
+          "1C6.15.7.1.1.34.75.2.9P.1C7/21.44-174.11/",
+          "1CG.10.11.0.0/26.50-191.57",
+          "10Z.13.10.1.0.54.97.12/24.69-208.44/",
+          "18X.0.2.0.0.58.100.4.GB.21J/8.33-250.00/",
+          "HT.1.1.0.0/10.50-175.00",
+          "YL/14.12-162.16",
+          "D2D/0.00-0.00",
+          "CZW/0.00-0.00",
+          "4Q6/0.00-0.00"
+        ],
+        "bowl": [
+          "5XK.25.12.0.0",
+          "9P.23.12.0.1",
+          "MV.15.12.0.1",
+          "D25.21.6.0.0",
+          "21J.7.12.0.1",
+          "N1.9.6.0.0"
+        ],
+        "extras": "0.2.3.1.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "18X": "Abbas Afridi",
+          "1C6": "Joe Clarke",
+          "1C7": "Tom Moores",
+          "1CG": "Azmatullah Omarzai",
+          "1FX": "Andries Gous",
+          "21J": "Akeal Hosein",
+          "4": "Kuthethur Vasudevadas",
+          "4Q6": "Zeeshan Naseer",
+          "5XK": "Fazalhaq Farooqi",
+          "9P": "Jason Holder",
+          "CZW": "Usman Tariq",
+          "D25": "Khuzaima Bin Tanvir",
+          "D2D": "Awais Ali Shah",
+          "GB": "James Vince",
+          "H6": "Fakhar Zaman",
+          "HT": "Faheem Ashraf",
+          "MV": "David Willey",
+          "N0": "Sahibzada Farhan",
+          "N1": "Karim Janat",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": [
+          "N0.13.7.H6.12.7.26.14",
+          "H6.32.14.1C6.15.7.49.21",
+          "H6.0.2.1CG.2.2.2.4",
+          "1CG.7.8.18X.0.2.23.10",
+          "1CG.1.1.HT.1.1.2.2"
+        ]
+      },
       "runs": 102,
       "team": "United Tigers",
       "wickets": 5

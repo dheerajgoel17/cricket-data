@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "9PE.19.34.1.0.76.45.2.G6K.M8O/57.86-91.94/",
+          "PYO.22.49.3.0.94.57.2.MAT.M8O/48.00-83.72/",
+          "MXN.6.15.0.0.109.64.1.G6K/52.00-129.35/",
+          "9LW.74.95.6.3.246.199.2.QMT.G6K/45.70-91.40/",
+          "9LV.89.73.7.2.287.256.2.QMT.G6K/29.18-57.73/",
+          "PYM.25.23.1.1.293.264.1.G6K/26.00-71.23/",
+          "MAZ.11.7.1.0.297.270.1.JEV/55.00-106.65/",
+          "MB1.2.1.0.0/4.57-51.61",
+          "NDB.5.3.0.0/2.00-33.33",
+          "FUW/-",
+          "MAR/6.00-14.29"
+        ],
+        "bowl": [
+          "QMT.52.60.0.2",
+          "JEV.56.60.0.1",
+          "G6K.58.60.0.3",
+          "MAT.33.48.1.1",
+          "I1N.34.42.0.0",
+          "M8O.23.24.0.0",
+          "QJL.8.6.0.0"
+        ],
+        "extras": "4.7.11.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "FUW": "Mohammad Huzaifa",
+          "G6K": "Bipin Sharma",
+          "I1N": "Darsh Sonar",
+          "JEV": "Abhay Yadav",
+          "M8O": "Rohit Chand",
+          "MAR": "Niqab Shafiq",
+          "MAT": "Sachin Bhatta",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PYM": "Hasnain Abbas Dar",
+          "PYO": "Jahangir Bilal",
+          "QJL": "Suryanshu Koirala",
+          "QMT": "Sushil Rawal"
+        },
+        "partnerships": [
+          "9PE.19.34.PYO.14.42.45.76",
+          "PYO.8.7.MXN.4.11.12.18",
+          "MXN.2.4.9LW.4.11.7.15",
+          "9LW.70.84.9LV.61.53.135.137",
+          "9LV.28.20.PYM.24.21.57.41",
+          "PYM.1.2.MAZ.7.4.8.6",
+          "MAZ.4.3.MB1.2.1.6.4",
+          "MB1.0.0.NDB.5.3.5.3"
+        ]
+      },
       "runs": 275,
       "team": "Pakistan U19",
       "wickets": 7
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "I1K.29.59.5.0.98.60.8.9LV.MAZ/29.13-88.26/",
+          "74S.14.19.2.0.62.48.5.9LV/33.00-46.48/",
+          "QJL.22.50.1.0.160.104.2.PYO.9PE/5.00-83.33/",
+          "M8O.37.54.3.0.213.141.2.NDB.MAZ/-/",
+          "I1N.20.30.2.0.209.137.2.9LV.PYM/19.00-49.74/",
+          "MGM.6.9.1.0.227.146.5.FUW/20.00-68.97/",
+          "JM8.7.14.1.0.243.156.5.9LV/-/",
+          "MAT.0.2.0.0.235.150.2.FUW.PYM/19.00-55.07/",
+          "JEV.23.16.3.1.261.174.2.MB1.9PE/0.00-0.00/",
+          "G6K.1.8.0.0/9.00-23.68",
+          "QMT.0.1.0.0.262.174.1.MB1/1.00-18.18/"
+        ],
+        "bowl": [
+          "MB1.27.34.0.2",
+          "PYM.8.12.0.0",
+          "NDB.23.36.0.1",
+          "MAR.19.42.2.0",
+          "9LV.35.60.1.4",
+          "FUW.40.42.0.2",
+          "PYO.22.36.0.1"
+        ],
+        "extras": "0.0.15.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "74S": "Sohail Kunwar",
+          "9LV": "Ahmed Hussain",
+          "9PE": "Usman Khan JNR",
+          "FUW": "Mohammad Huzaifa",
+          "G6K": "Bipin Sharma",
+          "I1K": "Niraj Kumar Yadav",
+          "I1N": "Darsh Sonar",
+          "JEV": "Abhay Yadav",
+          "JM8": "Roshan Shah",
+          "M8O": "Rohit Chand",
+          "MAR": "Niqab Shafiq",
+          "MAT": "Sachin Bhatta",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MGM": "Aashish Luhar",
+          "NDB": "Rizwanullah",
+          "PYM": "Hasnain Abbas Dar",
+          "PYO": "Jahangir Bilal",
+          "QJL": "Suryanshu Koirala",
+          "QMT": "Sushil Rawal"
+        },
+        "partnerships": [
+          "I1K.22.43.74S.14.19.48.62",
+          "I1K.7.16.QJL.4.20.12.36",
+          "QJL.18.30.M8O.25.32.44.62",
+          "M8O.12.19.I1N.20.30.33.49",
+          "M8O.0.3.MGM.4.1.4.4",
+          "MGM.2.8.JM8.3.6.5.14",
+          "JM8.4.6.MAT.0.2.4.8",
+          "JM8.0.2.JEV.6.6.6.8",
+          "JEV.17.10.G6K.1.8.18.18",
+          "G6K.0.0.QMT.0.1.0.1"
+        ]
+      },
       "runs": 174,
       "team": "Nepal U19",
       "wickets": 10

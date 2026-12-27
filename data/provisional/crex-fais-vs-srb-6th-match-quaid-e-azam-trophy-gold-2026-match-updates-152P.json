@@ -6,24 +6,211 @@
   "innings": [
     {
       "balls": 430,
+      "card": {
+        "bat": [
+          "B1U.91.199.11.0.380.205.4.HQ/-/",
+          "LDO.1.6.0.0.10.2.5.CYP/-/",
+          "B01.0.2.0.0.12.2.1.CYP/-/",
+          "CUJ.46.39.10.0.87.74.2.784.FPT/-/",
+          "7MX.6.23.0.0.126.92.2.784.FP1/-/",
+          "3YP.28.25.4.1.191.134.2.CYO.CYP/-/",
+          "7MO.21.69.3.0.336.190.1.784/-/",
+          "MAY.2.21.0.0.385.205.2.HQ.FP1/-/",
+          "LXU.3.14.0.0.412.216.2.HQ.FPU/-/",
+          "CPQ.13.31.1.1.430.222.2.13P.4QM/-/",
+          "9KS.1.4.0.0/-"
+        ],
+        "bowl": [
+          "HQ.55.102.5.2",
+          "CYP.28.60.3.2",
+          "7DV.37.66.1.0",
+          "784.59.114.3.3",
+          "13P.25.52.3.1",
+          "CYO.13.36.1.1"
+        ],
+        "extras": "4.1.2.3.0",
+        "names": {
+          "13P": "Amad Butt",
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "4QM": "Abdullah Shafique",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7MO": "Ali Shan",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "HQ": "Hasan Ali",
+          "LDO": "Sameer Saqib",
+          "LXU": "Mudasar Zunair",
+          "MAY": "Daniyal Ali Khan"
+        },
+        "partnerships": []
+      },
       "runs": 222,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 427,
+      "card": {
+        "bat": [
+          "17Y.12.33.2.0.60.33.2.9KS.3YP/-/",
+          "FPT.53.96.9.0.206.136.5.CUJ/-/",
+          "FP1.6.16.0.0.94.48.5.LXU/-/",
+          "4QM.112.137.17.2.362.247.5.9KS/-/",
+          "FPU.35.47.6.1.279.196.2.MAY.B1U/-/",
+          "CYO.1.17.0.0.314.206.2.MAY.9KS/-/",
+          "13P.1.8.0.0.333.213.2.CPQ.B1U/-/",
+          "HQ.36.29.2.3.390.277.2.9KS.7MO/-/",
+          "784.7.19.1.0.393.277.2.CPQ.7MO/-/",
+          "7DV.8.14.1.0/-",
+          "CYP.26.21.6.0.427.316.2.CPQ.3YP/-/"
+        ],
+        "bowl": [
+          "CPQ.73.115.2.3",
+          "9KS.86.132.6.3",
+          "MAY.68.72.0.2",
+          "LXU.55.66.0.1",
+          "B1U.9.21.0.0",
+          "CUJ.19.21.0.1"
+        ],
+        "extras": "0.6.3.10.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "4QM": "Abdullah Shafique",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7MO": "Ali Shan",
+          "9KS": "Asad Raza",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "HQ": "Hasan Ali",
+          "LXU": "Mudasar Zunair",
+          "MAY": "Daniyal Ali Khan"
+        },
+        "partnerships": []
+      },
       "runs": 316,
       "team": "Sialkot Region Blue",
       "wickets": 10
     },
     {
       "balls": 579,
+      "card": {
+        "bat": [
+          "B1U.58.178.8.0.361.141.2.HQ.17Y/-/",
+          "LDO.16.70.2.0.140.54.2.7DV.FP1/-/",
+          "B01.51.110.7.1.353.132.5.HQ/-/",
+          "CUJ.31.42.4.0.456.197.1.CYO/-/",
+          "7MX.32.72.1.0.478.208.5.CYO/-/",
+          "3YP.11.17.2.0.501.217.5.CYO/-/",
+          "7MO.28.46.3.0.567.273.1.784/-/",
+          "MAY.24.28.4.0.557.271.5.784/-/",
+          "LXU.5.13.1.0.579.280.2.784.HQ/-/",
+          "CPQ.1.4.0.0.572.274.2.CYP.FP1/-/",
+          "9KS.1.1.0.0/-"
+        ],
+        "bowl": [
+          "HQ.43.114.7.2",
+          "CYP.44.84.1.1",
+          "784.38.99.2.3",
+          "7DV.65.126.3.1",
+          "13P.17.60.2.0",
+          "CYO.58.96.4.3"
+        ],
+        "extras": "8.7.5.2.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7MO": "Ali Shan",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "HQ": "Hasan Ali",
+          "LDO": "Sameer Saqib",
+          "LXU": "Mudasar Zunair",
+          "MAY": "Daniyal Ali Khan"
+        },
+        "partnerships": []
+      },
       "runs": 280,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 129,
+      "card": {
+        "bat": [
+          "17Y.105.59.16.4.108.160.2.9KS.MAY/-/",
+          "FPT.48.53.6.1.109.160.2.CPQ.7MO/-/",
+          "FP1.5.6.1.0.122.169.2.CPQ.3YP/-/",
+          "CYO.4.4.1.0.113.164.2.CPQ.MAY/-/",
+          "13P.10.6.1.1/-",
+          "FPU.8.4.2.0.126.177.2.CPQ.B1U/-/",
+          "4QM.0.0.0.0/-",
+          "784/-",
+          "HQ/-",
+          "7DV/-",
+          "CYP/-"
+        ],
+        "bowl": [
+          "CPQ.63.54.0.4",
+          "9KS.54.36.0.1",
+          "LXU.16.12.0.0",
+          "MAY.50.27.0.0"
+        ],
+        "extras": "4.0.0.3.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "4QM": "Abdullah Shafique",
+          "784": "Athar Mahmood",
+          "7DV": "Mohammad Ali",
+          "7MO": "Ali Shan",
+          "9KS": "Asad Raza",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "HQ": "Hasan Ali",
+          "LXU": "Mudasar Zunair",
+          "MAY": "Daniyal Ali Khan"
+        },
+        "partnerships": []
+      },
       "runs": 187,
       "team": "Sialkot Region Blue",
       "wickets": 5

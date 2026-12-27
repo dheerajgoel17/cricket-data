@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "NQC.10.15.0.0.27.23.1.8P7/23.26-105.49/",
+          "B6G.32.46.1.0.96.78.2.2Y2.8P7/20.02-86.57/",
+          "D6M.14.21.1.0.77.57.1.D54/11.36-79.70/",
+          "B6K.11.7.1.0.86.69.2.8P7.AYT/17.24-80.56/",
+          "8RA.16.15.0.0/16.82-98.43",
+          "B6I.1.2.0.0.102.85.2.8P7.8T9/14.65-82.56/",
+          "B6O.2.2.0.0/5.72-69.04",
+          "D6K/11.10-73.37",
+          "D6Q/17.05-71.46",
+          "D6N/10.44-55.95",
+          "O4Y/0.00-0.00"
+        ],
+        "bowl": [
+          "8T9.12.12.0.0",
+          "2Y2.18.24.0.1",
+          "8P7.20.24.0.3",
+          "2XT.12.18.0.0",
+          "PI2.13.12.0.0",
+          "D54.13.18.0.1"
+        ],
+        "extras": "2.2.2.0.0",
+        "names": {
+          "2XT": "Immaculate Nakisuuyi",
+          "2Y2": "Concy Aweko",
+          "8P7": "Janet Mbabazi",
+          "8RA": "Henriette Ishimwe",
+          "8T9": "Sarah Walaza",
+          "AYT": "Esther Iloku",
+          "B6G": "Gisele Ishimwe",
+          "B6I": "Merveille Uwase",
+          "B6K": "Shakila Niyomuhoza",
+          "B6O": "Belise Murekatete",
+          "D54": "Malisa Ariokot",
+          "D6K": "Alice Ikuzwe",
+          "D6M": "Clarisse Uwase",
+          "D6N": "Rosine Irera",
+          "D6Q": "Marie Bimenyimana",
+          "NQC": "Fanny Utagushimaninde",
+          "O4Y": "Ruth Uwimana",
+          "PI2": "Asumin Akurut"
+        },
+        "partnerships": [
+          "NQC.10.15.B6G.11.12.23.27",
+          "B6G.18.29.D6M.14.21.34.50",
+          "B6G.1.2.B6K.11.7.12.9",
+          "B6G.2.3.8RA.6.7.9.10",
+          "8RA.6.4.B6I.1.2.7.6",
+          "8RA.4.4.B6O.2.2.7.6"
+        ]
+      },
       "runs": 92,
       "team": "Rwanda Women",
       "wickets": 5
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "8P7.9.25.1.0.48.23.5.8RA/17.08-80.50/",
+          "AYP.2.5.0.0.11.3.2.D6N.B6I/16.13-86.78/",
+          "AYO.9.16.1.0.42.21.5.O4Y/16.65-94.33/",
+          "2XY.5.12.0.0.73.37.5.O4Y/22.49-86.83/",
+          "AYT.0.2.0.0.53.24.2.O4Y.8RA/16.60-72.10/",
+          "2XT.10.10.1.0.66.36.2.O4Y.D6K/20.11-86.62/",
+          "D54.21.19.2.0/10.65-71.48",
+          "8OR.13.19.0.0/15.68-68.42",
+          "PI2/10.00-200.00",
+          "2Y2/6.04-68.86",
+          "8T9/2.77-50.70"
+        ],
+        "bowl": [
+          "B6O.5.12.1.0",
+          "D6N.9.24.1.1",
+          "D6Q.19.12.0.0",
+          "O4Y.10.24.0.4",
+          "8RA.18.18.0.1",
+          "D6K.13.18.0.0"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "2XT": "Immaculate Nakisuuyi",
+          "2XY": "Rita Musamali",
+          "2Y2": "Concy Aweko",
+          "5": "Murali Vijay",
+          "8OR": "Kevin Awino",
+          "8P7": "Janet Mbabazi",
+          "8RA": "Henriette Ishimwe",
+          "8T9": "Sarah Walaza",
+          "AYO": "Prosscovia Alako",
+          "AYP": "Stephanie Nampiina",
+          "AYT": "Esther Iloku",
+          "B6I": "Merveille Uwase",
+          "B6O": "Belise Murekatete",
+          "D54": "Malisa Ariokot",
+          "D6K": "Alice Ikuzwe",
+          "D6N": "Rosine Irera",
+          "D6Q": "Marie Bimenyimana",
+          "O4Y": "Ruth Uwimana",
+          "PI2": "Asumin Akurut"
+        },
+        "partnerships": [
+          "8P7.0.6.AYP.2.5.3.11",
+          "8P7.8.15.AYO.9.16.18.31",
+          "8P7.1.4.2XY.1.2.2.6",
+          "2XY.1.3.AYT.0.2.1.5",
+          "2XY.2.3.2XT.10.10.12.13",
+          "2XY.1.4.D54.0.3.1.7",
+          "D54.21.16.8OR.13.19.37.35"
+        ]
+      },
       "runs": 74,
       "team": "Uganda Women",
       "wickets": 6

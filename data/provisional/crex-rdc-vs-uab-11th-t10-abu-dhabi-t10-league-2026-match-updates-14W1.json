@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1HU.8.5.2.0.5.12.8.4XS.1CU/17.55-212.09/",
+          "JR.17.10.2.0.27.56.4.ME/20.27-185.19/",
+          "B57.27.11.3.2.26.56.2.ME.3DX/45.33-224.79/",
+          "5R.23.10.3.1.42.87.2.AO.3DX/15.00-156.13/",
+          "1CR.12.8.2.0.44.91.2.182.EH/21.36-178.03/",
+          "GE.15.7.1.1/21.20-189.29",
+          "5K.10.6.2.0.52.111.2.CO.3DX/4.93-123.33/",
+          "J7H.2.3.0.0.57.120.4.EH.13T/12.00-200.00/",
+          "HH.0.0.0.0/7.00-70.00",
+          "5GC/0.00-0.00",
+          "A5R/0.00-0.00"
+        ],
+        "bowl": [
+          "4XS.14.6.0.1",
+          "13T.21.12.0.0",
+          "CO.22.12.0.1",
+          "AO.23.12.0.1",
+          "ME.11.6.0.1",
+          "182.24.12.0.1"
+        ],
+        "extras": "8.0.1.0.0",
+        "names": {
+          "13T": "Naseem Shah",
+          "182": "Ali Naseer",
+          "1CR": "Romario Shepherd",
+          "1CU": "Philip Salt",
+          "1HU": "Aneurin Donald",
+          "2": "Ganapathi Vignesh",
+          "3DX": "Muhammad Waseem",
+          "4XS": "Maheesh Theekshana",
+          "5GC": "Nuwan Thushara",
+          "5K": "Sunil Narine",
+          "5R": "Kieron Pollard",
+          "A5R": "Muhammad Rohid Khan",
+          "AO": "Chris Jordan",
+          "B57": "Khawaja Nafay",
+          "CO": "Keemo Paul",
+          "EH": "Sherfane Rutherford",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "J7H": "Tahir Zaman",
+          "JR": "Andre Fletcher",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1HU.8.5.JR.0.0.12.5",
+          "JR.17.10.B57.27.11.44.21",
+          "JR.0.0.5R.0.1.0.1",
+          "5R.23.9.1CR.8.6.31.15",
+          "1CR.4.2.GE.0.0.4.2",
+          "GE.5.2.5K.10.6.20.8",
+          "GE.7.2.J7H.2.3.9.5",
+          "GE.3.3.HH.0.0.3.3"
+        ]
+      },
       "runs": 123,
       "team": "UAE Bulls",
       "wickets": 7
     },
     {
       "balls": 55,
+      "card": {
+        "bat": [
+          "1CU.22.10.0.3.18.34.1.GE/28.75-221.15/",
+          "1CQ.10.6.2.0.13.31.5.GE/15.33-165.47/",
+          "B6.2.3.0.0.19.34.2.5GC.JR/29.52-217.10/",
+          "3DX.35.18.5.1/22.06-193.00",
+          "EH.40.13.5.3.44.108.2.GE.B57/27.81-216.43/",
+          "ME.8.5.0.1/26.86-166.37",
+          "CO/28.33-180.85",
+          "182/2.00-50.00",
+          "AO/18.43-195.45",
+          "13T/18.00-180.00",
+          "4XS/8.00-72.73"
+        ],
+        "bowl": [
+          "J7H.11.6.0.0",
+          "A5R.20.6.0.0",
+          "GE.15.12.0.3",
+          "5GC.27.12.0.1",
+          "5K.33.12.0.0",
+          "HH.17.6.0.0",
+          "5R.0.1.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "13T": "Naseem Shah",
+          "182": "Ali Naseer",
+          "1CQ": "Brandon King",
+          "1CU": "Philip Salt",
+          "2": "Ganapathi Vignesh",
+          "3DX": "Muhammad Waseem",
+          "4XS": "Maheesh Theekshana",
+          "5GC": "Nuwan Thushara",
+          "5K": "Sunil Narine",
+          "5R": "Kieron Pollard",
+          "A5R": "Muhammad Rohid Khan",
+          "AO": "Chris Jordan",
+          "B57": "Khawaja Nafay",
+          "B6": "Nicholas Pooran",
+          "CO": "Keemo Paul",
+          "EH": "Sherfane Rutherford",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "J7H": "Tahir Zaman",
+          "JR": "Andre Fletcher",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1CU.21.7.1CQ.10.6.31.13",
+          "1CU.1.3.B6.2.2.3.5",
+          "B6.0.1.3DX.0.0.0.1",
+          "3DX.28.12.EH.40.13.74.25",
+          "3DX.7.6.ME.8.5.16.11"
+        ]
+      },
       "runs": 124,
       "team": "Royal Desert Champions",
       "wickets": 4

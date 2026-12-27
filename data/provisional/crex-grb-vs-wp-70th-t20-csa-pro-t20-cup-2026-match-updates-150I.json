@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "CGC.18.16.3.0.23.20.1.L5/-/",
+          "KE.38.42.3.1.93.78.2.HB2.126/-/",
+          "8IC.0.5.0.0.36.37.2.L5.73Y/-/",
+          "K6.6.8.1.0.48.47.3.74Z/-/",
+          "CJ3.1.3.0.0.56.51.2.1ER.1G7/-/",
+          "KWP.2.5.0.0.64.56.1.126/-/",
+          "76G.7.5.1.0.72.65.2.1ER.74Z/-/",
+          "H42.10.15.1.0.108.90.2.5HC.8IL/-/",
+          "FN0.4.11.0.0.110.91.1.CMH/-/",
+          "CMC.2.3.0.0.117.99.4.74Z/-/",
+          "73G.6.4.1.0/-"
+        ],
+        "bowl": [
+          "126.25.24.0.1",
+          "L5.16.24.1.2",
+          "HB2.19.24.0.1",
+          "74Z.3.6.0.1",
+          "1ER.18.21.0.2",
+          "CMH.9.12.0.1",
+          "5HC.8.6.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "126": "George Linde",
+          "1ER": "Tshepo Moreki",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "5HC": "Mihlali Mpongwana",
+          "73G": "Reagon Rhode",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "76G": "Liam Alder",
+          "8IC": "Slade van Staden",
+          "8IL": "Daniel Smith",
+          "CGC": "Yaseen Valli",
+          "CJ3": "Benjamin Hansen",
+          "CMC": "Liyabona Malife",
+          "CMH": "Oliver Whitehead",
+          "FN0": "Banele Cele",
+          "H42": "Zack Momberg",
+          "HB2": "Josh Breed",
+          "K6": "Andile Phehlukwayo",
+          "KE": "Janneman Malan",
+          "KWP": "Leo Sadler",
+          "L5": "Dane Paterson"
+        },
+        "partnerships": [
+          "CGC.18.16.KE.1.7.20.23",
+          "KE.16.8.8IC.0.5.17.13",
+          "KE.4.4.K6.6.8.10.12",
+          "KE.3.5.CJ3.1.3.4.8",
+          "KE.3.3.KWP.2.5.5.8",
+          "KE.2.3.76G.7.5.9.8",
+          "KE.9.12.H42.4.9.13.21",
+          "H42.6.6.FN0.4.9.12.15",
+          "FN0.0.2.CMC.0.0.1.2",
+          "CMC.2.3.73G.6.4.8.7"
+        ]
+      },
       "runs": 99,
       "team": "Garden Route Badgers",
       "wickets": 10
     },
     {
       "balls": 87,
+      "card": {
+        "bat": [
+          "73Y.3.7.0.0.16.14.2.76G.73G/-/",
+          "M4Q.5.10.1.0.19.14.2.KWP.H42/-/",
+          "1G7.35.34.2.1/-",
+          "8IL.15.12.1.1.38.37.8.73G.CJ3/-/",
+          "126.27.16.2.1.70.86.2.FN0.CGC/-/",
+          "5HC.2.6.0.0.83.96.2.76G.KWP/-/",
+          "CMH.6.2.0.1/-",
+          "HB2/-",
+          "74Z/-",
+          "1ER/-",
+          "L5/-"
+        ],
+        "bowl": [
+          "76G.21.24.1.2",
+          "KWP.18.18.0.1",
+          "FN0.9.12.0.1",
+          "73G.28.21.0.1",
+          "CMC.13.6.0.0",
+          "H42.10.6.0.0"
+        ],
+        "extras": "0.6.6.0.0",
+        "names": {
+          "126": "George Linde",
+          "1ER": "Tshepo Moreki",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "5HC": "Mihlali Mpongwana",
+          "73G": "Reagon Rhode",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "76G": "Liam Alder",
+          "8IL": "Daniel Smith",
+          "CGC": "Yaseen Valli",
+          "CJ3": "Benjamin Hansen",
+          "CMC": "Liyabona Malife",
+          "CMH": "Oliver Whitehead",
+          "FN0": "Banele Cele",
+          "H42": "Zack Momberg",
+          "HB2": "Josh Breed",
+          "KWP": "Leo Sadler",
+          "L5": "Dane Paterson",
+          "M4Q": "Kashief Joseph"
+        },
+        "partnerships": [
+          "73Y.3.7.M4Q.5.9.14.16",
+          "M4Q.0.1.1G7.0.2.0.3",
+          "1G7.3.7.8IL.15.12.23.19",
+          "1G7.22.16.126.27.16.49.32",
+          "1G7.7.7.5HC.2.6.10.13",
+          "1G7.3.2.CMH.6.2.9.4"
+        ]
+      },
       "runs": 105,
       "team": "Western Province",
       "wickets": 5

@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "73I.10.8.2.0.16.19.8.11X.8NA/-/",
+          "8MQ.2.3.0.0.5.8.5.11X/-/",
+          "76D.16.21.1.0.53.55.5.751/-/",
+          "5M6.4.5.0.0.23.24.1.146/-/",
+          "73P.20.26.2.0.77.77.2.751.8MV/-/",
+          "2OV.45.36.2.1.118.132.2.8MV.73R/-/",
+          "2PF.11.11.1.0.102.107.2.73R.751/-/",
+          "1EY.0.1.0.0.104.109.2.8MV.146/-/",
+          "5XX.11.8.2.0/-",
+          "737.1.1.0.0/-",
+          "2ON/-"
+        ],
+        "bowl": [
+          "11X.27.24.0.2",
+          "146.28.24.0.1",
+          "73R.26.24.0.1",
+          "8MV.30.24.0.2",
+          "751.23.24.0.2"
+        ],
+        "extras": "0.0.14.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "11X": "Bjorn Fortuin",
+          "146": "Gerald Coetzee",
+          "1EY": "Glenton Stuurman",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "76D": "Kaden Solomons",
+          "8MQ": "Ruan Terblanche",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen"
+        },
+        "partnerships": [
+          "73I.5.2.8MQ.2.3.8.5",
+          "73I.5.6.76D.6.5.11.11",
+          "76D.1.2.5M6.4.5.5.7",
+          "76D.9.14.73P.15.16.31.30",
+          "73P.5.10.2OV.16.14.22.24",
+          "2OV.17.14.2PF.11.11.30.25",
+          "2OV.1.1.1EY.0.1.2.2",
+          "2OV.11.7.5XX.10.7.23.14",
+          "5XX.1.1.737.1.1.2.2"
+        ]
+      },
       "runs": 134,
       "team": "Boland",
       "wickets": 8
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "9PT.9.12.1.0.18.24.1.1EY/-/",
+          "M5K.6.7.1.0.19.24.1.2PF/-/",
+          "JS.0.4.0.0.24.25.2.2PF.8MQ/-/",
+          "8NA.12.14.0.0.52.49.4.73I/-/",
+          "5XY.60.48.0.3/-",
+          "11X.12.14.0.0.78.72.1.2OV/-/",
+          "M39.25.20.2.0/-",
+          "146/-",
+          "751/-",
+          "73R/-",
+          "8MV/-"
+        ],
+        "bowl": [
+          "1EY.25.24.0.1",
+          "2PF.8.18.0.2",
+          "2ON.26.22.0.0",
+          "5XX.35.24.0.0",
+          "5M6.4.6.0.0",
+          "737.15.12.0.0",
+          "2OV.13.12.0.1"
+        ],
+        "extras": "0.9.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "11X": "Bjorn Fortuin",
+          "146": "Gerald Coetzee",
+          "1EY": "Glenton Stuurman",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "5XY": "Mitchell Van Buuren",
+          "737": "Yves Kamanzi",
+          "73I": "Blayde Capell",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "8MQ": "Ruan Terblanche",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PT": "Richard Seletswane",
+          "JS": "Rassie van der Dussen",
+          "M39": "Morteza Manack",
+          "M5K": "Neil Timmers"
+        },
+        "partnerships": [
+          "9PT.9.12.M5K.6.6.24.18",
+          "M5K.0.1.JS.0.0.0.1",
+          "JS.0.4.8NA.1.1.1.5",
+          "8NA.11.13.5XY.12.15.24.28",
+          "5XY.11.12.11X.12.14.23.26",
+          "5XY.37.21.M39.25.20.63.41"
+        ]
+      },
       "runs": 135,
       "team": "Lions",
       "wickets": 5

@@ -6,12 +6,131 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "I1L.8.12.1.0.23.13.2.72A.472/24.00-102.13/",
+          "4O.1.6.0.0.16.9.1.69N/63.00-150.00/",
+          "20N.27.22.0.1.57.75.2.FO.730/23.00-92.00/",
+          "6Z2.52.30.2.4.95.137.2.FO.122/22.67-136.00/",
+          "4XN.33.20.3.2.85.128.2.72A.17B/34.00-226.67/",
+          "CQD.6.13.0.0.118.172.2.69N.FO/16.50-157.14/",
+          "YT.20.7.0.3.106.159.5.472/20.33-127.08/",
+          "7SJ.9.8.2.0.114.168.1.72A/7.00-72.41/",
+          "4O3.0.2.0.0/19.00-115.15",
+          "72V.8.2.0.1/7.00-175.00",
+          "QNQ/-"
+        ],
+        "bowl": [
+          "69N.25.24.0.2",
+          "72A.14.24.0.3",
+          "FUH.17.12.0.0",
+          "122.39.12.0.0",
+          "FO.19.18.0.2",
+          "72K.17.12.0.0",
+          "472.30.12.0.1",
+          "83.13.6.0.0"
+        ],
+        "extras": "5.1.8.2.0",
+        "names": {
+          "122": "Kushal Malla",
+          "17B": "Kamil Mishara",
+          "2": "Ganapathi Vignesh",
+          "20N": "William Bosisto",
+          "472": "Dan Mousley",
+          "4O": "David Warner",
+          "4O3": "Bhim Sharki",
+          "4XN": "Sahan Arachchige",
+          "69N": "Kamal Singh Airee",
+          "6Z2": "Rashid Khan",
+          "72A": "Rijan Dhakal",
+          "72K": "Mousom Dhakal",
+          "72V": "Santosh Yadav",
+          "730": "Bibek Kumar Yadav",
+          "7SJ": "Mohammad Aadil Alam",
+          "83": "Ravi Bopara",
+          "CQD": "Jahandad Khan",
+          "FO": "Sikandar Raza",
+          "FUH": "Ranjit Kumar",
+          "I1L": "Sahil Patel",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "I1L.8.10.4O.1.6.9.16",
+          "I1L.0.2.20N.4.5.4.7",
+          "20N.23.17.6Z2.34.17.62.34",
+          "6Z2.14.9.4XN.33.20.53.29",
+          "6Z2.4.4.CQD.4.7.9.11",
+          "CQD.2.4.YT.20.7.22.11",
+          "CQD.0.0.7SJ.9.8.9.8",
+          "CQD.0.2.4O3.0.2.4.4",
+          "4O3.0.0.72V.8.2.8.2"
+        ]
+      },
       "runs": 180,
       "team": "Kathmandu Gurkhas",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "17B.28.11.1.3.32.52.2.4XN.7SJ/-/",
+          "7SU.23.21.4.0.30.48.1.72V/16.33-94.23/",
+          "83.55.35.2.3.116.164.2.YT.4O3/57.50-122.34/",
+          "472.29.32.3.0.79.107.2.4XN.72V/31.00-114.81/",
+          "FO.2.3.0.0.86.114.1.QNQ/26.00-144.44/",
+          "122.13.12.1.0.111.153.2.CQD.4O/11.00-84.62/",
+          "730.4.2.1.0.113.157.4.I1L.CQD/17.00-106.25/",
+          "69N.5.4.0.0/4.00-200.00",
+          "72A.1.1.0.0/0.00-0.00",
+          "FUH/0.00-0.00",
+          "72K/0.00-0.00"
+        ],
+        "bowl": [
+          "CQD.37.24.0.1",
+          "YT.43.24.0.1",
+          "72V.19.18.0.1",
+          "4XN.37.24.0.2",
+          "QNQ.16.18.0.1",
+          "6Z2.15.12.0.0"
+        ],
+        "extras": "1.2.6.1.0",
+        "names": {
+          "122": "Kushal Malla",
+          "17B": "Kamil Mishara",
+          "2": "Ganapathi Vignesh",
+          "472": "Dan Mousley",
+          "4O": "David Warner",
+          "4O3": "Bhim Sharki",
+          "4XN": "Sahan Arachchige",
+          "69N": "Kamal Singh Airee",
+          "6Z2": "Rashid Khan",
+          "72A": "Rijan Dhakal",
+          "72K": "Mousom Dhakal",
+          "72V": "Santosh Yadav",
+          "730": "Bibek Kumar Yadav",
+          "7SJ": "Mohammad Aadil Alam",
+          "7SU": "Arjun Saud",
+          "83": "Ravi Bopara",
+          "CQD": "Jahandad Khan",
+          "FO": "Sikandar Raza",
+          "FUH": "Ranjit Kumar",
+          "I1L": "Sahil Patel",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "17B.24.9.7SU.23.21.48.30",
+          "17B.4.2.83.0.0.4.2",
+          "83.24.15.472.29.32.55.47",
+          "83.5.4.FO.2.3.7.7",
+          "83.20.14.122.13.12.39.26",
+          "83.0.0.730.4.2.4.2",
+          "83.6.2.69N.0.1.7.3",
+          "69N.5.3.72A.1.1.6.4"
+        ]
+      },
       "runs": 170,
       "team": "Chitwan Rhinos",
       "wickets": 7

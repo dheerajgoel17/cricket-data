@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "B6.0.1.0.0.1.0.2.D2D.N0/30.28-217.50/",
+          "1CU.2.4.0.0.14.12.1.D2D/29.74-223.06/",
+          "3DX.24.17.4.0.31.43.5.HT/22.00-195.30/",
+          "EH.9.4.2.0.20.26.2.18X.H6/28.54-216.33/",
+          "7NM.11.12.1.0.43.58.2.18X.10Z/13.00-136.84/",
+          "4O2.0.1.0.0.32.43.2.HT.18X/-/",
+          "CO.8.6.1.0.49.62.2.1CG.D2D/38.50-187.80/",
+          "AO.2.3.0.0.47.62.2.18X.10Z/21.17-201.59/",
+          "182.1.2.0.0.60.81.4.N0.1C6/1.00-50.00/",
+          "13T.18.10.2.1/-",
+          "1C3/3.33-71.43"
+        ],
+        "bowl": [
+          "D2D.16.12.0.2",
+          "1CG.13.12.0.1",
+          "18X.10.12.0.3",
+          "CZW.19.12.0.0",
+          "HT.21.12.0.2"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "13T": "Naseem Shah",
+          "182": "Ali Naseer",
+          "18X": "Abbas Afridi",
+          "1C3": "Luke Wood",
+          "1C6": "Joe Clarke",
+          "1CG": "Azmatullah Omarzai",
+          "1CU": "Philip Salt",
+          "2": "Ganapathi Vignesh",
+          "3DX": "Muhammad Waseem",
+          "4O2": "Tajinder Singh",
+          "7NM": "Janith Liyanage",
+          "AO": "Chris Jordan",
+          "B6": "Nicholas Pooran",
+          "CO": "Keemo Paul",
+          "CZW": "Usman Tariq",
+          "D2D": "Awais Ali Shah",
+          "EH": "Sherfane Rutherford",
+          "H6": "Fakhar Zaman",
+          "HT": "Faheem Ashraf",
+          "N0": "Sahibzada Farhan"
+        },
+        "partnerships": [
+          "B6.0.1.1CU.0.0.0.1",
+          "1CU.2.4.3DX.9.9.12.13",
+          "3DX.1.2.EH.9.4.14.6",
+          "3DX.14.6.7NM.3.5.17.11",
+          "7NM.0.0.4O2.0.1.0.1",
+          "7NM.8.7.CO.7.4.15.11",
+          "CO.1.1.AO.2.3.4.4",
+          "CO.0.1.182.0.1.0.2",
+          "182.1.1.13T.18.10.19.11"
+        ]
+      },
       "runs": 81,
       "team": "Royal Desert Champions",
       "wickets": 9
     },
     {
       "balls": 42,
+      "card": {
+        "bat": [
+          "N0.12.9.1.1.14.28.2.CO.AO/-/",
+          "H6.45.21.4.3/20.00-200.00",
+          "1C6.25.12.5.0/19.88-171.89",
+          "YL/14.12-162.16",
+          "10Z/24.69-208.44",
+          "1CG/26.50-191.57",
+          "HT/10.50-175.00",
+          "D2D/0.00-0.00",
+          "18X/8.33-250.00",
+          "CZW/0.00-0.00",
+          "4Q6/0.00-0.00"
+        ],
+        "bowl": [
+          "1C3.24.12.0.0",
+          "13T.27.12.0.0",
+          "CO.23.12.0.1",
+          "182.10.6.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "13T": "Naseem Shah",
+          "182": "Ali Naseer",
+          "18X": "Abbas Afridi",
+          "1C3": "Luke Wood",
+          "1C6": "Joe Clarke",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4Q6": "Zeeshan Naseer",
+          "AO": "Chris Jordan",
+          "CO": "Keemo Paul",
+          "CZW": "Usman Tariq",
+          "D2D": "Awais Ali Shah",
+          "H6": "Fakhar Zaman",
+          "HT": "Faheem Ashraf",
+          "N0": "Sahibzada Farhan",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": [
+          "N0.12.9.H6.16.5.28.14",
+          "H6.29.16.1C6.25.12.56.28"
+        ]
+      },
       "runs": 84,
       "team": "United Tigers",
       "wickets": 1
