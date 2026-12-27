@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "61F.16.10.3.0.13.20.1.36/-/",
+          "5PQ.28.22.4.0.45.75.2.DH.36/-/",
+          "LZZ.72.35.4.6.87.130.1.CCQ/-/",
+          "5SS.5.8.0.0.59.90.2.DH.5M3/-/",
+          "1DE.2.4.0.0.69.106.8.C9N.5M3/-/",
+          "5T2.4.11.0.0.93.132.2.CDV.7JF/-/",
+          "C35.12.10.2.0.105.154.2.36.C9N/-/",
+          "B54.21.14.3.0/-",
+          "5SM.2.4.0.0.112.159.2.DH.154/-/",
+          "CSG.1.2.0.0.117.164.4.DR/-/",
+          "24S.0.0.0.0/-"
+        ],
+        "bowl": [
+          "36.23.24.0.2",
+          "CDV.35.24.0.1",
+          "8DI.26.12.0.0",
+          "DH.24.24.0.3",
+          "CCQ.39.24.0.1",
+          "C9N.19.12.0.1"
+        ],
+        "extras": "5.1.3.0.0",
+        "names": {
+          "154": "Priyam Garg",
+          "1DE": "Lalit Yadav",
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "36": "Bhuvneshwar Kumar",
+          "5M3": "Aryan Juyal",
+          "5PQ": "Arjun Tendulkar",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "61F": "Ishaan Gadekar",
+          "7JF": "Siddarth Yadav",
+          "8DI": "Karan Sharma",
+          "B54": "Vikash Singh",
+          "C35": "Rajashekhar Harikant",
+          "C9N": "Prashant Veer",
+          "CCQ": "Vipraj Nigam",
+          "CDV": "Sunil Kumar",
+          "CSG": "Shubham Tari",
+          "DH": "Shivam Mavi",
+          "DR": "Rinku Singh",
+          "LZZ": "Abhinav Tejrana"
+        },
+        "partnerships": []
+      },
       "runs": 172,
       "team": "Goa",
       "wickets": 9
     },
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "5M3.93.57.11.3/-",
+          "8DI.0.2.0.0.4.1.2.24S.C35/-/",
+          "154.28.14.2.2.36.72.2.5SM.5T2/-/",
+          "135.38.26.4.2.87.150.2.5SM.5SS/-/",
+          "DR.4.5.1.0.93.155.2.24S.5SS/-/",
+          "7JF.3.7.0.0/-",
+          "C9N/-",
+          "CCQ/-",
+          "36/-",
+          "DH/-",
+          "CDV/-"
+        ],
+        "bowl": [
+          "24S.30.24.0.2",
+          "5PQ.29.14.0.0",
+          "CSG.33.12.0.0",
+          "5T2.25.18.0.0",
+          "5SM.19.24.0.2",
+          "B54.17.12.0.0",
+          "1DE.18.6.0.0"
+        ],
+        "extras": "0.2.4.1.0",
+        "names": {
+          "135": "Sameer Rizvi",
+          "154": "Priyam Garg",
+          "1DE": "Lalit Yadav",
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "36": "Bhuvneshwar Kumar",
+          "5M3": "Aryan Juyal",
+          "5PQ": "Arjun Tendulkar",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "7JF": "Siddarth Yadav",
+          "8DI": "Karan Sharma",
+          "B54": "Vikash Singh",
+          "C35": "Rajashekhar Harikant",
+          "C9N": "Prashant Veer",
+          "CCQ": "Vipraj Nigam",
+          "CDV": "Sunil Kumar",
+          "CSG": "Shubham Tari",
+          "DH": "Shivam Mavi",
+          "DR": "Rinku Singh"
+        },
+        "partnerships": []
+      },
       "runs": 173,
       "team": "Uttar Pradesh",
       "wickets": 4

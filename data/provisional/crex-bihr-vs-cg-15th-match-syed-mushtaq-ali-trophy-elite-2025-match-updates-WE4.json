@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DBT.14.4.0.2.4.15.5.A8/-/",
+          "5S1.36.26.6.0.56.87.2.G2M.5PP/-/",
+          "FGJ.25.17.2.2.40.73.2.K0A.618/-/",
+          "M8I.7.12.0.0.64.89.1.7JH/-/",
+          "7E3.36.28.6.0.108.145.2.618.9S/-/",
+          "5WG.2.6.0.0.73.93.1.7JH/-/",
+          "5Y3.20.19.2.0.114.151.2.A8.7JH/-/",
+          "IFR.5.6.0.0/-",
+          "M8J.0.2.0.0/-",
+          "7CC/-",
+          "M8K/-"
+        ],
+        "bowl": [
+          "A8.48.24.0.2",
+          "3X4.24.18.0.0",
+          "7JH.25.24.0.2",
+          "K0A.25.24.0.1",
+          "G2M.10.18.0.1",
+          "618.17.12.0.1"
+        ],
+        "extras": "2.6.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3X4": "Jagjit Singh",
+          "5PP": "Shivam Bhambri",
+          "5S1": "Sakibul Gani",
+          "5WG": "Akash Raj",
+          "5Y3": "Suraj Kashyap",
+          "618": "Raman Bishnoi",
+          "7CC": "Malay Mritunjay Raj",
+          "7E3": "Bipin Saurabh",
+          "7JH": "Raj Angad Bawa",
+          "9S": "Manan Vohra",
+          "A8": "Sandeep Sharma",
+          "DBT": "Vaibhav Sooryavanshi",
+          "FGJ": "Ayush Loharuka",
+          "G2M": "Chiragvir Dhindsa",
+          "IFR": "Khalid Alam",
+          "K0A": "Rahul Singh",
+          "M8I": "Atul Prakash",
+          "M8J": "Bhanu Kumar",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "DBT.14.4.5S1.0.0.15.4",
+          "5S1.29.19.FGJ.25.17.58.36",
+          "5S1.7.7.5WG.7.9.14.16",
+          "5WG.0.3.7E3.2.5.2.8",
+          "5WG.2.7.7E3.2.2.4.9",
+          "7E3.32.21.5Y3.18.15.52.36",
+          "5Y3.2.4.IFR.2.3.6.7",
+          "IFR.3.3.M8J.0.2.6.5"
+        ]
+      },
       "runs": 157,
       "team": "Bihar",
       "wickets": 7
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "9S.50.40.3.2.80.110.2.5Y3.5WG/-/",
+          "CRC.31.21.5.0.42.72.2.5S1.IFR/-/",
+          "5PP.15.15.1.0.71.101.3.5Y3/-/",
+          "7JH.36.22.4.1/-",
+          "618.14.10.1.0.103.144.2.7CC.7E3/-/",
+          "5QF.3.4.0.0/-",
+          "7EI/-",
+          "K0A/-",
+          "G2M/-",
+          "A8/-",
+          "3X4/-"
+        ],
+        "bowl": [
+          "M8K.26.22.0.0",
+          "7CC.29.18.0.1",
+          "IFR.13.6.0.0",
+          "5Y3.23.24.0.2",
+          "5S1.31.24.0.1",
+          "M8J.8.6.0.0",
+          "5WG.24.12.0.0"
+        ],
+        "extras": "0.6.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3X4": "Jagjit Singh",
+          "5PP": "Shivam Bhambri",
+          "5QF": "Gaurav Puri",
+          "5S1": "Sakibul Gani",
+          "5WG": "Akash Raj",
+          "5Y3": "Suraj Kashyap",
+          "618": "Raman Bishnoi",
+          "7CC": "Malay Mritunjay Raj",
+          "7E3": "Bipin Saurabh",
+          "7EI": "Arjit Pannu",
+          "7JH": "Raj Angad Bawa",
+          "9S": "Manan Vohra",
+          "A8": "Sandeep Sharma",
+          "CRC": "Arjun Azad",
+          "G2M": "Chiragvir Dhindsa",
+          "IFR": "Khalid Alam",
+          "K0A": "Rahul Singh",
+          "M8J": "Bhanu Kumar",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "9S.31.21.CRC.31.21.72.42",
+          "9S.14.14.5PP.15.15.29.29",
+          "9S.5.5.7JH.3.4.9.9",
+          "7JH.20.13.618.14.10.34.23",
+          "7JH.13.5.5QF.3.4.16.9"
+        ]
+      },
       "runs": 160,
       "team": "Chandigarh",
       "wickets": 4

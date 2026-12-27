@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G1K.8.18.1.0.32.38.2.1DO.AV/-/",
+          "AD.36.30.6.0.58.61.2.DE.7OY/-/",
+          "63P.9.14.0.0.66.65.2.CK.7P0/-/",
+          "A13.37.19.3.3.86.106.2.8FU.A0Q/-/",
+          "5I8.40.17.3.3.105.148.2.1DO.CK/-/",
+          "9Q.0.3.0.0.89.106.2.8FU.1DO/-/",
+          "CT.16.12.1.1/-",
+          "5IQ.5.6.0.0.118.164.1.1DO/-/",
+          "B70.5.2.1.0/-",
+          "M89/-",
+          "M31/-"
+        ],
+        "bowl": [
+          "7OY.16.18.0.0",
+          "16W.48.24.0.0",
+          "8FU.18.18.0.2",
+          "1DO.34.24.0.3",
+          "DE.21.18.0.1",
+          "AV.24.12.0.0",
+          "CK.2.6.0.1"
+        ],
+        "extras": "0.6.6.1.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "63P": "Bikramkumar Das",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8FU": "Ashok Sharma",
+          "9Q": "Vijay Shankar",
+          "A0Q": "Kunal Singh Rathore",
+          "A13": "Sridam Paul",
+          "AD": "Hanuma Vihari",
+          "AV": "Deepak Hooda",
+          "B70": "Viki Saha",
+          "CK": "Mahipal Lomror",
+          "CT": "Swapnil Singh",
+          "DE": "Rahul Chahar",
+          "G1K": "Samrat Sutradhar",
+          "M31": "Sentu Sarkar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": []
+      },
       "runs": 169,
       "team": "Tripura",
       "wickets": 7
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "C8A.23.19.2.1.41.80.2.B70.9Q/-/",
+          "7P0.50.20.5.4.36.72.2.CT.M31/-/",
+          "CK.18.23.2.0.83.124.2.CT.63P/-/",
+          "AV.8.9.0.0.61.96.2.B70.9Q/-/",
+          "FSM.16.10.1.1.80.121.3.CT/-/",
+          "A0Q.33.18.3.1/-",
+          "7OY.16.14.1.0/-",
+          "DE/-",
+          "8FU/-",
+          "1DO/-",
+          "16W/-"
+        ],
+        "bowl": [
+          "5I8.41.23.0.0",
+          "CT.42.24.0.3",
+          "5IQ.22.18.0.0",
+          "M89.16.6.0.0",
+          "B70.27.24.0.2",
+          "9Q.23.18.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "63P": "Bikramkumar Das",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8FU": "Ashok Sharma",
+          "9Q": "Vijay Shankar",
+          "A0Q": "Kunal Singh Rathore",
+          "AV": "Deepak Hooda",
+          "B70": "Viki Saha",
+          "C8A": "Bharat Sharma",
+          "CK": "Mahipal Lomror",
+          "CT": "Swapnil Singh",
+          "DE": "Rahul Chahar",
+          "FSM": "Kartik Sharma",
+          "M31": "Sentu Sarkar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": []
+      },
       "runs": 171,
       "team": "Rajasthan",
       "wickets": 5

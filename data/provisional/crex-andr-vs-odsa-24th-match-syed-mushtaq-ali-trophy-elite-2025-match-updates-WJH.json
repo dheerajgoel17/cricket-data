@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BX.42.37.4.1.82.126.2.6U.G34/-/",
+          "5N8.39.26.4.2.45.62.2.5JB.G6E/-/",
+          "AU.47.29.2.3.99.157.2.LRG.G6E/-/",
+          "7XM.24.12.2.1.112.178.1.5JE/-/",
+          "8ZN.10.6.2.0.105.169.2.6U.5W7/-/",
+          "8Z0.0.2.0.0.107.169.2.6U.G6E/-/",
+          "5O1.12.9.2.0/-",
+          "DX.0.2.0.0.114.178.2.5JE.5J3/-/",
+          "2WP.0.0.0.0/-",
+          "E6T/-",
+          "C4E/-"
+        ],
+        "bowl": [
+          "5JE.34.24.0.2",
+          "LRG.44.24.0.1",
+          "5JB.36.24.0.1",
+          "6U.20.24.0.3",
+          "5J3.11.6.0.0",
+          "G34.35.18.0.0"
+        ],
+        "extras": "0.4.3.3.0",
+        "names": {
+          "2WP": "Prithvi Raj",
+          "4": "Kuthethur Vasudevadas",
+          "5J3": "Govinda Poddar",
+          "5JB": "Pappu Roy",
+          "5JE": "Rajesh Mohanty",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5W7": "Gaurav Choudhary",
+          "6U": "Biplap Samantray",
+          "7XM": "Shaik Rasheed",
+          "8Z0": "Pyla Avinash",
+          "8ZN": "Panduranga Raju",
+          "AU": "Ricky Bhui",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "G34": "Sambit Baral",
+          "G6E": "Subham Satrujit",
+          "LRG": "Vagesh Sharma"
+        },
+        "partnerships": [
+          "BX.17.20.5N8.39.26.62.46",
+          "BX.25.17.AU.38.20.64.37",
+          "AU.9.9.7XM.21.9.31.18",
+          "7XM.1.1.8ZN.10.6.12.7",
+          "7XM.0.0.8Z0.0.2.0.2",
+          "7XM.2.2.5O1.6.3.8.5",
+          "5O1.0.0.DX.0.2.0.2",
+          "5O1.6.6.2WP.0.0.6.6"
+        ]
+      },
       "runs": 184,
       "team": "Andhra",
       "wickets": 7
     },
     {
       "balls": 104,
+      "card": {
+        "bat": [
+          "AVQ.18.10.3.0.14.21.2.5O1.7XM/-/",
+          "5W7.17.10.3.0.25.48.2.2WP.8ZN/-/",
+          "5IV.16.14.1.1.44.60.1.DX/-/",
+          "6U.5.7.1.0.34.55.1.DX/-/",
+          "5J3.10.13.0.0.67.82.8.DX.BX/-/",
+          "G34.15.17.0.0.81.97.2.2WP.BX/-/",
+          "LRT.24.16.4.0.94.113.5.E6T/-/",
+          "G6E.7.10.0.0.103.118.2.2WP.8ZN/-/",
+          "5JE.3.6.0.0.102.118.2.C4E.BX/-/",
+          "LRG.0.0.0.0/-",
+          "5JB.0.1.0.0.104.118.4.BX/-/"
+        ],
+        "bowl": [
+          "5O1.47.24.0.1",
+          "C4E.29.18.0.1",
+          "2WP.4.14.0.3",
+          "DX.23.24.0.3",
+          "E6T.15.24.0.1"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "2WP": "Prithvi Raj",
+          "4": "Kuthethur Vasudevadas",
+          "5IV": "Subhranshu Senapati",
+          "5J3": "Govinda Poddar",
+          "5JB": "Pappu Roy",
+          "5JE": "Rajesh Mohanty",
+          "5O1": "KV Sasikanth",
+          "5W7": "Gaurav Choudhary",
+          "6U": "Biplap Samantray",
+          "7XM": "Shaik Rasheed",
+          "8ZN": "Panduranga Raju",
+          "AVQ": "Swastik Samal",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "G34": "Sambit Baral",
+          "G6E": "Subham Satrujit",
+          "LRG": "Vagesh Sharma",
+          "LRT": "Sourav Gouda"
+        },
+        "partnerships": [
+          "AVQ.18.10.5W7.2.4.21.14",
+          "5W7.15.6.5IV.12.5.27.11",
+          "5IV.2.2.6U.5.7.7.9",
+          "5IV.2.7.5J3.3.3.5.10",
+          "5J3.7.10.G34.14.13.21.23",
+          "G34.1.4.LRT.14.10.15.14",
+          "LRT.10.6.G6E.5.7.16.13",
+          "G6E.2.2.5JE.3.6.5.8",
+          "G6E.0.1.LRG.0.0.0.1",
+          "LRG.0.0.5JB.0.1.0.1"
+        ]
+      },
       "runs": 118,
       "team": "Odisha",
       "wickets": 10

@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "65B.11.15.1.0.19.14.1.M54/-/",
+          "M8B.22.35.0.0.97.112.2.7PJ.7E4/-/",
+          "61S.1.6.0.0.25.16.5.9ZZ/-/",
+          "M4Y.1.3.0.0.28.17.4.M87/-/",
+          "5UO.5.6.0.0.38.25.2.7E4.5TW/-/",
+          "61P.60.29.3.5.93.102.2.5TW.M54/-/",
+          "AN3.11.6.0.1.103.118.2.9ZZ.M29/-/",
+          "A1B.10.7.0.0.115.139.2.9ZZ.FOU/-/",
+          "614.17.9.2.0/-",
+          "5VI.0.1.0.0.116.139.2.9ZZ.5TW/-/",
+          "M8C.3.2.0.0.119.143.4.7E4/-/"
+        ],
+        "bowl": [
+          "7PJ.28.24.0.1",
+          "M54.15.24.0.1",
+          "9ZZ.20.23.0.4",
+          "7E4.27.18.0.1",
+          "M88.28.18.0.0",
+          "7EN.14.6.0.0",
+          "5TW.11.6.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5TW": "Larry Sangma",
+          "5UO": "Langlonyamba Keishangbam",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "61P": "Kangabam Priyojit Singh",
+          "61S": "Johnson Singh",
+          "65B": "Ulenyai Khwairakpam",
+          "7E4": "Ram Gurung",
+          "7EN": "Heman Phukan",
+          "7PJ": "Akash Choudhary",
+          "9ZZ": "Swarajeet Das",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "FOU": "Arpit Bhatewara",
+          "M29": "Swastic Chettri",
+          "M4Y": "Mohammed Mustaque",
+          "M54": "Aaron Nongrum",
+          "M87": "Abhishek Gupta",
+          "M88": "Agreas Sangma",
+          "M8B": "Ningthoujam Thoiba SIngh",
+          "M8C": "Kiran Laishram"
+        },
+        "partnerships": []
+      },
       "runs": 143,
       "team": "Manipur",
       "wickets": 10
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "7E5.14.10.1.1.15.19.2.5VI.5UO/-/",
+          "FOU.5.9.0.0.21.22.2.A1B.61S/-/",
+          "M87.1.3.0.0.24.23.2.A1B.AN3/-/",
+          "M29.20.27.1.0.80.64.8.614.65B/-/",
+          "5TW.0.1.0.0.26.24.1.5VI/-/",
+          "9ZZ.21.29.1.1.75.62.2.M8C.AN3/-/",
+          "7PJ.20.13.1.1.98.88.2.AN3.M8B/-/",
+          "7E4.24.18.2.1.118.118.2.5VI.AN3/-/",
+          "M88.0.1.0.0.99.88.5.AN3/-/",
+          "7EN.7.3.0.1.106.101.2.A1B.61S/-/",
+          "M54.4.4.0.0/-"
+        ],
+        "bowl": [
+          "5VI.17.22.0.3",
+          "AN3.33.24.0.2",
+          "A1B.19.24.0.3",
+          "614.18.24.0.1",
+          "M8C.31.24.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5TW": "Larry Sangma",
+          "5UO": "Langlonyamba Keishangbam",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "61S": "Johnson Singh",
+          "65B": "Ulenyai Khwairakpam",
+          "7E4": "Ram Gurung",
+          "7E5": "Kishan Lyngdoh",
+          "7EN": "Heman Phukan",
+          "7PJ": "Akash Choudhary",
+          "9ZZ": "Swarajeet Das",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "FOU": "Arpit Bhatewara",
+          "M29": "Swastic Chettri",
+          "M54": "Aaron Nongrum",
+          "M87": "Abhishek Gupta",
+          "M88": "Agreas Sangma",
+          "M8B": "Ningthoujam Thoiba SIngh",
+          "M8C": "Kiran Laishram"
+        },
+        "partnerships": []
+      },
       "runs": 118,
       "team": "Meghalaya",
       "wickets": 10

@@ -6,12 +6,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "173.26.17.2.2.40.73.2.5KX.7DC/-/",
+          "5KQ.8.3.2.0.9.17.4.64S/-/",
+          "60N.32.13.3.3.31.62.2.CTQ.5KI/-/",
+          "CW.39.30.1.2.91.137.2.CTQ.7DC/-/",
+          "CY.4.7.0.0.51.83.2.5KX.7DC/-/",
+          "139.7.10.0.0.70.100.2.1D8.64P/-/",
+          "5U1.53.27.3.4/-",
+          "5KN.5.7.0.0.105.161.2.DT.5KI/-/",
+          "EO.1.3.0.0.109.164.1.2K/-/",
+          "D0P.2.3.0.0/-",
+          "A0H/-"
+        ],
+        "bowl": [
+          "2K.39.24.0.1",
+          "CTQ.24.18.0.2",
+          "5KX.38.24.0.2",
+          "DT.27.18.0.1",
+          "1D8.26.24.0.1",
+          "64S.26.12.0.0"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5KX": "Writtick Chatterjee",
+          "5U1": "Bhanu Pania",
+          "60N": "Shivalik Sharma",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "A0H": "Mahesh Pithiya",
+          "CTQ": "Saksham Chaudhary",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "DT": "Sayan Ghosh",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 181,
       "team": "Baroda",
       "wickets": 8
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "87L.50.24.6.3.37.82.2.5KN.A0H/-/",
+          "7DD.42.21.1.4.60.116.2.CW.CY/-/",
+          "7DC.6.4.1.0.43.91.2.139.5KN/-/",
+          "5KI.16.15.0.1.64.116.2.5KN.173/-/",
+          "64P.27.18.3.1/-",
+          "1D8.38.21.3.2/-",
+          "64S/-",
+          "5KX/-",
+          "CTQ/-",
+          "2K/-",
+          "DT/-"
+        ],
+        "bowl": [
+          "EO.21.12.0.0",
+          "139.26.12.0.1",
+          "D0P.33.18.0.0",
+          "A0H.37.18.0.0",
+          "CW.31.18.0.1",
+          "5KN.33.24.0.2",
+          "173.1.1.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KN": "Ninad Rathva",
+          "5KX": "Writtick Chatterjee",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "87L": "Abishek Porel",
+          "A0H": "Mahesh Pithiya",
+          "CTQ": "Saksham Chaudhary",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "DT": "Sayan Ghosh",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 182,
       "team": "Bengal",
       "wickets": 4

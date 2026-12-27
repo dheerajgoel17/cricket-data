@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EI.15.9.2.1.12.18.2.DH5.CM/-/",
+          "4C.37.28.4.1.71.92.2.5X3.62T/-/",
+          "7K.4.8.1.0.26.38.1.DGV/-/",
+          "96H.32.29.3.1.77.96.2.DG.177/-/",
+          "27U.3.4.0.0.80.98.2.DH5.62T/-/",
+          "27I.4.5.0.0.90.106.2.DG.4P5/-/",
+          "D1.13.15.1.0.103.128.2.16Y.177/-/",
+          "BJ.19.9.3.0/-",
+          "171.16.10.0.2.116.152.2.16Y.177/-/",
+          "24M.1.2.0.0.119.156.2.16Y.CM/-/",
+          "8E4.1.1.0.0/-"
+        ],
+        "bowl": [
+          "DGV.26.24.0.1",
+          "DH5.37.24.0.2",
+          "16Y.39.24.0.3",
+          "5X3.26.18.0.1",
+          "5OQ.14.12.0.0",
+          "DG.13.18.0.2"
+        ],
+        "extras": "0.2.10.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "171": "Vidyadhar Patil",
+          "177": "Kumar Kushagra",
+          "24M": "Vyshak Vijaykumar",
+          "27I": "Krishnan Shrijith",
+          "27U": "Abhinav Manohar",
+          "3": "Joginder Sharma",
+          "4C": "Mayank Agarwal",
+          "4P5": "Virat Singh",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "7K": "Karun Nair",
+          "8E4": "Vidwath Kaverappa",
+          "96H": "Smaran Ravichandran",
+          "BJ": "Shreyas Gopal",
+          "CM": "Ishan Kishan",
+          "D1": "Praveen Dubey",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DH5": "Saurabh Shekhar",
+          "EI": "Devdutt Padikkal"
+        },
+        "partnerships": [
+          "EI.15.9.4C.2.3.18.12",
+          "4C.14.6.7K.4.8.20.14",
+          "4C.21.19.96H.31.26.54.45",
+          "96H.1.3.27U.3.3.4.6",
+          "27U.0.1.27I.2.2.2.3",
+          "27I.2.3.D1.4.7.8.10",
+          "D1.9.8.BJ.12.5.22.13",
+          "BJ.6.3.171.16.10.24.13",
+          "BJ.1.1.24M.1.2.4.3",
+          "BJ.0.0.8E4.1.1.1.1"
+        ]
+      },
       "runs": 157,
       "team": "Karnataka",
       "wickets": 9
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "CM.15.7.2.1.9.19.2.171.27I/-/",
+          "5OQ.4.4.1.0.14.28.2.24M.EI/-/",
+          "177.9.6.2.0.20.38.2.171.27I/-/",
+          "4P5.12.8.1.1.35.60.4.7K/-/",
+          "DG.95.58.9.5/-",
+          "D9S.7.10.0.0.68.90.2.D1.8E4/-/",
+          "8C9.1.3.0.0.75.105.5.BJ/-/",
+          "5X3.3.12.0.0.95.124.1.D1/-/",
+          "16Y.0.6.0.0.107.134.3.171/-/",
+          "DGV.5.4.1.0/-",
+          "DH5/-"
+        ],
+        "bowl": [
+          "8E4.39.22.0.0",
+          "171.45.24.0.3",
+          "24M.29.24.0.1",
+          "BJ.21.24.0.1",
+          "D1.23.24.0.2"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "171": "Vidyadhar Patil",
+          "177": "Kumar Kushagra",
+          "24M": "Vyshak Vijaykumar",
+          "27I": "Krishnan Shrijith",
+          "3": "Joginder Sharma",
+          "4P5": "Virat Singh",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "7K": "Karun Nair",
+          "8C9": "Pankaj Kumar",
+          "8E4": "Vidwath Kaverappa",
+          "BJ": "Shreyas Gopal",
+          "CM": "Ishan Kishan",
+          "D1": "Praveen Dubey",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DH5": "Saurabh Shekhar",
+          "EI": "Devdutt Padikkal"
+        },
+        "partnerships": [
+          "CM.15.7.5OQ.4.2.19.9",
+          "5OQ.0.2.177.4.3.9.5",
+          "177.5.3.4P5.5.3.10.6",
+          "4P5.7.5.DG.15.10.22.15",
+          "DG.22.23.D9S.7.10.30.33",
+          "DG.14.4.8C9.1.3.15.7",
+          "DG.16.8.5X3.3.12.19.20",
+          "DG.10.6.16Y.0.6.10.12",
+          "DG.18.7.DGV.5.4.24.11"
+        ]
+      },
       "runs": 158,
       "team": "Jharkhand",
       "wickets": 8

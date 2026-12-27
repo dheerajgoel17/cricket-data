@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "B6V.8.15.1.0.29.35.2.DT.87L/-/",
+          "5NI.20.10.3.1.22.29.2.CTQ.64S/-/",
+          "7BB.0.2.0.0.24.29.2.CTQ.87L/-/",
+          "G2C.16.14.2.0.60.65.2.7DD.64S/-/",
+          "7OL.11.12.1.0.50.55.1.5KX/-/",
+          "8EX.36.30.3.2.104.122.5.DT/-/",
+          "7BK.10.16.0.0.93.103.5.CTQ/-/",
+          "5OE.9.5.0.0.102.117.2.2K.64S/-/",
+          "4B.1.2.0.0.108.125.4.2K/-/",
+          "16E.2.4.0.0.111.127.2.2K.64S/-/",
+          "5NZ.1.1.0.0/-"
+        ],
+        "bowl": [
+          "2K.31.21.0.2",
+          "CTQ.16.24.0.3",
+          "DT.26.18.0.2",
+          "5KX.15.12.0.1",
+          "7DD.24.24.0.1",
+          "1D8.11.12.0.0"
+        ],
+        "extras": "0.4.9.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "4B": "Harshal Patel",
+          "5KX": "Writtick Chatterjee",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "64S": "Pradipta Pramanik",
+          "7BB": "Umang Kumar",
+          "7BK": "Hemang Patel",
+          "7DD": "Karan Lal",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "87L": "Abishek Porel",
+          "8EX": "Vishal Jayswal",
+          "B6V": "Aarya Desai",
+          "CTQ": "Saksham Chaudhary",
+          "DT": "Sayan Ghosh",
+          "G2C": "Abhishek Desai"
+        },
+        "partnerships": []
+      },
       "runs": 127,
       "team": "Gujarat",
       "wickets": 10
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "87L.14.12.1.0.28.35.4.7BB/-/",
+          "7DD.17.10.2.1.21.31.2.7BK.B6V/-/",
+          "5KI.34.34.3.1.82.102.2.16E.7OL/-/",
+          "7DC.18.12.2.1.52.68.2.4B.5NI/-/",
+          "64P.4.7.0.0.68.87.8.16E.5NI/-/",
+          "1D8.19.17.2.0/-",
+          "5KX.2.8.0.0.95.108.2.7BK.B6V/-/",
+          "64S.5.7.0.0.104.118.2.4B.5OE/-/",
+          "CTQ.8.6.1.0/-",
+          "2K/-",
+          "DT/-"
+        ],
+        "bowl": [
+          "5NZ.26.23.0.0",
+          "7BK.24.24.0.2",
+          "4B.25.24.0.2",
+          "16E.29.24.0.2",
+          "8EX.21.18.0.0"
+        ],
+        "extras": "0.5.4.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "1D8": "Shahbaz Ahmed",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "4B": "Harshal Patel",
+          "5KI": "Abhimanyu Easwaran",
+          "5KX": "Writtick Chatterjee",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7BB": "Umang Kumar",
+          "7BK": "Hemang Patel",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "87L": "Abishek Porel",
+          "8EX": "Vishal Jayswal",
+          "B6V": "Aarya Desai",
+          "CTQ": "Saksham Chaudhary",
+          "DT": "Sayan Ghosh"
+        },
+        "partnerships": []
+      },
       "runs": 130,
       "team": "Bengal",
       "wickets": 7

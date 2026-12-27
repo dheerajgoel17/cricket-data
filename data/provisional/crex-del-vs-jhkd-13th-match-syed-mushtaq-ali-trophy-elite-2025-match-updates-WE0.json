@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "7AR.39.29.2.2.56.83.2.DH5.8C9/-/",
+          "7JE.21.12.4.0.24.31.2.DH5.5X3/-/",
+          "5P9.30.26.3.0.89.111.2.DGV.DG/-/",
+          "C1.1.4.0.0.61.84.3.5OQ/-/",
+          "1DA.4.9.0.0.75.94.2.5OQ.62T/-/",
+          "EL.20.19.2.0.110.127.2.5X3.CM/-/",
+          "7AS.0.2.0.0.92.112.2.16Y.CM/-/",
+          "5PC.0.3.0.0.95.113.2.16Y.5X3/-/",
+          "DCZ.6.6.1.0.108.127.2.16Y.CM/-/",
+          "B2H.1.2.0.0/-",
+          "10.4.4.0.0.116.132.2.DGV.CM/-/"
+        ],
+        "bowl": [
+          "DGV.21.20.0.2",
+          "DH5.28.24.0.2",
+          "16Y.25.24.0.3",
+          "5X3.21.24.0.1",
+          "5OQ.30.18.0.2",
+          "DG.7.6.0.0"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "16Y": "Sushant Mishra",
+          "1DA": "Anuj Rawat",
+          "2": "Ganapathi Vignesh",
+          "5OQ": "Utkarsh Singh",
+          "5P9": "Ayush Badoni",
+          "5PC": "Simarjeet Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "7AR": "Priyansh Arya",
+          "7AS": "Mayank Rawat",
+          "7JE": "Yash Dhull",
+          "8C9": "Pankaj Kumar",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "CM": "Ishan Kishan",
+          "DCZ": "Prince Yadav",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DH5": "Saurabh Shekhar",
+          "EL": "Himmat Singh"
+        },
+        "partnerships": []
+      },
       "runs": 132,
       "team": "Delhi",
       "wickets": 10
     },
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "CM.27.24.3.1.47.74.2.5PC.C1/-/",
+          "5OQ.24.16.5.0.38.61.2.DCZ.B2H/-/",
+          "177.45.31.3.3/-",
+          "4P5.2.5.0.0.61.85.2.B2H.10/-/",
+          "DG.26.13.2.2/-",
+          "D9S/-",
+          "5X3/-",
+          "8C9/-",
+          "DH5/-",
+          "16Y/-",
+          "DGV/-"
+        ],
+        "bowl": [
+          "10.28.18.0.0",
+          "5PC.31.18.0.1",
+          "5P9.17.12.0.0",
+          "DCZ.31.23.0.1",
+          "B2H.24.18.0.1"
+        ],
+        "extras": "0.7.7.0.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5OQ": "Utkarsh Singh",
+          "5P9": "Ayush Badoni",
+          "5PC": "Simarjeet Singh",
+          "5X3": "Bal Krishna",
+          "8C9": "Pankaj Kumar",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "CM": "Ishan Kishan",
+          "D9S": "Robin Minz",
+          "DCZ": "Prince Yadav",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DH5": "Saurabh Shekhar"
+        },
+        "partnerships": []
+      },
       "runs": 138,
       "team": "Jharkhand",
       "wickets": 3

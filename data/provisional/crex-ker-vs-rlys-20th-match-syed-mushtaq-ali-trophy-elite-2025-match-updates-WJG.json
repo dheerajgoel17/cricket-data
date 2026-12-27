@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5V6.24.16.4.1.30.44.1.7E0/-/",
+          "7DS.10.8.2.0.17.25.2.7E0.ACU/-/",
+          "7BT.17.14.2.1.39.55.2.E7.ACU/-/",
+          "7DR.7.8.1.0.52.67.2.ACU.5TG/-/",
+          "5KB.32.29.1.2.110.139.2.E7.72/-/",
+          "G35.25.14.4.1.71.97.5.E7/-/",
+          "5LD.11.12.1.0.91.121.2.ACU.2WK/-/",
+          "AE.14.17.1.0/-",
+          "CRE.1.2.0.0/-",
+          "7OJ/-",
+          "LCQ/-"
+        ],
+        "bowl": [
+          "7E0.32.18.0.2",
+          "5TN.25.24.0.0",
+          "U.27.24.0.0",
+          "E7.27.24.0.3",
+          "7XL.16.12.0.0",
+          "ACU.18.18.0.2"
+        ],
+        "extras": "0.4.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WK": "Vishnu Vinod",
+          "5KB": "Navneet Virk",
+          "5LD": "Shubham Chaubey",
+          "5TG": "Rohan Kunnummal",
+          "5TN": "MD Nidheesh",
+          "5V6": "Shivam Chaudhary",
+          "72": "Sanju Samson",
+          "7BT": "Suraj Ajya Ahuja",
+          "7DR": "Mohammad Saif",
+          "7DS": "Akshat R Pandey",
+          "7E0": "Sharafuddeen N M",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "7XL": "Abdul Basith",
+          "ACU": "Akhil Scaria",
+          "AE": "Karn Sharma",
+          "CRE": "Raj Kamal Choudhary",
+          "E7": "KM Asif",
+          "G35": "Ravi Singh",
+          "LCQ": "Duplicate Rahul Sharma",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Railways",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "72.19.25.2.1.56.43.2.AE.7DR/-/",
+          "5TG.8.14.1.0.29.25.2.7DS.5V6/-/",
+          "ETD.12.15.1.0.53.41.2.5V6.LCQ/-/",
+          "2WK.7.7.1.0.66.53.5.CRE/-/",
+          "7XL.7.10.0.0.76.58.2.5V6.7OJ/-/",
+          "5TH.18.14.0.1.98.85.2.7OJ.7BT/-/",
+          "ACU.16.18.0.1.111.104.2.7OJ.5LD/-/",
+          "7E0.6.2.0.1.100.91.1.7OJ/-/",
+          "U.15.11.2.0/-",
+          "5TN.4.5.0.0/-",
+          "E7/-"
+        ],
+        "bowl": [
+          "7OJ.23.24.0.3",
+          "LCQ.25.24.0.0",
+          "7DS.13.12.0.1",
+          "CRE.15.18.0.1",
+          "5V6.19.24.0.2",
+          "AE.19.18.0.1"
+        ],
+        "extras": "0.3.1.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WK": "Vishnu Vinod",
+          "5LD": "Shubham Chaubey",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TN": "MD Nidheesh",
+          "5V6": "Shivam Chaudhary",
+          "72": "Sanju Samson",
+          "7BT": "Suraj Ajya Ahuja",
+          "7DR": "Mohammad Saif",
+          "7DS": "Akshat R Pandey",
+          "7E0": "Sharafuddeen N M",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "7XL": "Abdul Basith",
+          "ACU": "Akhil Scaria",
+          "AE": "Karn Sharma",
+          "CRE": "Raj Kamal Choudhary",
+          "E7": "KM Asif",
+          "ETD": "Imran Ahammed",
+          "LCQ": "Duplicate Rahul Sharma",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": []
+      },
       "runs": 117,
       "team": "Kerala",
       "wickets": 8

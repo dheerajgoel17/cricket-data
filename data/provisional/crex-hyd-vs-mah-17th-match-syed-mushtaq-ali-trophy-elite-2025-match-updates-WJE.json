@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "E0.12.6.1.1.8.17.2.9U.63G/-/",
+          "G7C.11.10.2.0.26.37.2.5RQ.DZ/-/",
+          "5WP.26.17.4.1.37.52.2.A0E.5RU/-/",
+          "5JK.31.25.1.2.81.124.4.DZ/-/",
+          "A46.19.11.1.2.59.81.5.9U/-/",
+          "5KE.32.17.3.2.89.135.2.7JR.5RQ/-/",
+          "AX.35.20.4.1/-",
+          "M8H.23.13.3.1.119.190.4.5RQ/-/",
+          "5K5.1.1.0.0.120.191.4.A0E/-/",
+          "M8G/-",
+          "5WT/-"
+        ],
+        "bowl": [
+          "BQW.37.18.0.0",
+          "9U.25.24.0.2",
+          "5RQ.39.24.0.1",
+          "7JR.30.24.0.1",
+          "A0E.31.18.0.1",
+          "63G.28.12.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5RU": "Azim Kazi",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "63G": "Prashant Solanki",
+          "7JR": "Vicky Ostwal",
+          "9U": "Jalaj Saxena",
+          "A0E": "Ramakrishna Ghosh",
+          "A46": "Bhavesh Seth",
+          "AX": "Duplicate Chama Milind",
+          "BQW": "Arshin Kulkarni",
+          "DZ": "Rahul Tripathi",
+          "E0": "Tanmay Agarwal",
+          "G7C": "Aman Rao",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 191,
       "team": "Hyderabad",
       "wickets": 8
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "DF.66.36.9.3.73.117.1.5WT/-/",
+          "BQW.89.54.12.2/-",
+          "5RU.8.12.0.0.95.151.1.5K5/-/",
+          "DZ.26.11.3.1/-",
+          "9U/-",
+          "BRS/-",
+          "BV/-",
+          "63G/-",
+          "A0E/-",
+          "5RQ/-",
+          "7JR/-"
+        ],
+        "bowl": [
+          "5WT.39.24.0.1",
+          "AX.40.22.0.0",
+          "5KE.36.24.0.0",
+          "5K5.34.18.0.1",
+          "M8H.13.6.0.0",
+          "M8G.29.18.0.0"
+        ],
+        "extras": "0.1.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5RU": "Azim Kazi",
+          "5WT": "Rakshan Readdi",
+          "63G": "Prashant Solanki",
+          "7JR": "Vicky Ostwal",
+          "9U": "Jalaj Saxena",
+          "A0E": "Ramakrishna Ghosh",
+          "AX": "Duplicate Chama Milind",
+          "BQW": "Arshin Kulkarni",
+          "BRS": "Mandar Bhandari",
+          "BV": "Nikhil Naik",
+          "DF": "Prithvi Shaw",
+          "DZ": "Rahul Tripathi",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 192,
       "team": "Maharashtra",
       "wickets": 2

@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BX.0.2.0.0.2.0.2.5LI.CSH/-/",
+          "5N8.5.4.1.0.8.6.2.5LA.5LE/-/",
+          "7XM.11.10.2.0.18.19.2.5LI.5LE/-/",
+          "8Z0.2.6.0.0.22.19.2.5LA.7CX/-/",
+          "AU.46.35.5.1.112.134.2.7CX.5LE/-/",
+          "DX.16.13.2.0.46.48.1.9ZR/-/",
+          "8ZN.19.20.2.0.73.83.2.60C.5LE/-/",
+          "5O1.19.17.1.1.103.122.3.5LI/-/",
+          "C4E.6.5.0.1.108.128.2.5LI.5LE/-/",
+          "2WP.6.5.1.0/-",
+          "5O2.2.3.0.0/-"
+        ],
+        "bowl": [
+          "5LI.20.24.0.4",
+          "5LA.27.24.0.2",
+          "7CX.33.24.0.1",
+          "7CW.21.12.0.0",
+          "9ZR.23.18.0.1",
+          "60C.18.18.0.1"
+        ],
+        "extras": "1.0.10.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2WP": "Prithvi Raj",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "60C": "Sibsankar Roy",
+          "7CW": "Jitumoni Kalita",
+          "7CX": "Akash Ashish Sengupta",
+          "7XM": "Shaik Rasheed",
+          "8Z0": "Pyla Avinash",
+          "8ZN": "Panduranga Raju",
+          "9ZR": "Avinov Choudhury",
+          "AU": "Ricky Bhui",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "CSH": "Pradyun Saikia",
+          "DX": "Saurabh Kumar"
+        },
+        "partnerships": [
+          "BX.0.2.5N8.0.0.0.2",
+          "5N8.5.4.7XM.1.2.6.6",
+          "7XM.10.8.8Z0.2.2.13.10",
+          "8Z0.0.4.AU.0.0.0.4",
+          "AU.10.11.DX.16.13.29.24",
+          "AU.12.7.8ZN.19.20.35.27",
+          "AU.18.13.5O1.19.17.39.30",
+          "AU.0.0.C4E.6.5.6.5",
+          "AU.6.4.2WP.0.0.6.4",
+          "2WP.6.5.5O2.2.3.9.8"
+        ]
+      },
       "runs": 143,
       "team": "Andhra",
       "wickets": 9
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "CSH.44.43.7.0.98.97.4.BX.5O1/-/",
+          "9ZS.0.2.0.0.6.1.2.5O2.8ZN/-/",
+          "KTT.10.7.2.0.32.45.2.C4E.7XM/-/",
+          "E2.5.10.0.0.45.55.2.C4E.AU/-/",
+          "60C.4.6.0.0.55.62.2.2WP.BX/-/",
+          "7CW.9.17.0.0.81.76.4.5N8/-/",
+          "5LE.5.6.1.0.87.82.2.5O1.C4E/-/",
+          "7CX.4.4.0.0.94.93.2.5O2.AU/-/",
+          "9ZR.11.14.0.1.118.114.1.2WP/-/",
+          "5LI.0.1.0.0.99.97.2.C4E.AU/-/",
+          "5LA.4.9.0.0/-"
+        ],
+        "bowl": [
+          "5O2.25.24.0.2",
+          "5O1.35.24.0.1",
+          "C4E.20.24.0.3",
+          "DX.16.24.0.0",
+          "2WP.12.22.1.2"
+        ],
+        "extras": "2.4.11.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2WP": "Prithvi Raj",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "60C": "Sibsankar Roy",
+          "7CW": "Jitumoni Kalita",
+          "7CX": "Akash Ashish Sengupta",
+          "7XM": "Shaik Rasheed",
+          "8ZN": "Panduranga Raju",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "AU": "Ricky Bhui",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "CSH": "Pradyun Saikia",
+          "DX": "Saurabh Kumar",
+          "E2": "Riyan Parag",
+          "KTT": "Nihar Deka"
+        },
+        "partnerships": [
+          "CSH.1.4.9ZS.0.2.1.6",
+          "CSH.28.19.KTT.10.7.44.26",
+          "CSH.3.3.E2.5.10.10.13",
+          "CSH.2.4.60C.4.6.7.10",
+          "CSH.3.9.7CW.9.17.14.26",
+          "CSH.0.0.5LE.5.6.6.6",
+          "CSH.6.3.7CX.4.4.11.7",
+          "CSH.1.1.9ZR.2.3.4.4",
+          "9ZR.0.0.5LI.0.1.0.1",
+          "9ZR.9.11.5LA.4.9.17.20"
+        ]
+      },
       "runs": 114,
       "team": "Assam",
       "wickets": 10

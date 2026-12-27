@@ -5,12 +5,131 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9ZS.79.49.7.3.96.138.1.DN/-/",
+          "CSH.37.29.3.1.60.95.5.DN/-/",
+          "E2.15.15.2.0.88.134.1.5LM/-/",
+          "KTT.22.14.0.1/-",
+          "5LE.1.2.0.0.102.145.2.5W8.A1Z/-/",
+          "7CX.4.5.0.0.111.160.1.5W8/-/",
+          "60C.3.3.0.0.115.164.12.5LR/-/",
+          "5LI.0.1.0.0.117.165.3.5LR/-/",
+          "9ZR.0.1.0.0.118.165.2.5LR.DN/-/",
+          "KBE.0.1.0.0.119.165.4.5LR/-/",
+          "5LA.0.0.0.0/-"
+        ],
+        "bowl": [
+          "5LR.29.24.0.2",
+          "5W8.26.24.0.2",
+          "5LM.30.24.0.1",
+          "DZW.16.6.0.0",
+          "D5.18.12.0.0",
+          "DN.33.24.0.2",
+          "A1W.12.6.0.0"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5W8": "Sourabh Majumdar",
+          "60C": "Sibsankar Roy",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "A1W": "Gagandeep Singh",
+          "A1Z": "Prateek Yadav",
+          "CSH": "Pradyun Saikia",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "DZW": "Dev Aditya Singh",
+          "E2": "Riyan Parag",
+          "KBE": "Bhargab Lahkar",
+          "KTT": "Nihar Deka"
+        },
+        "partnerships": [
+          "9ZS.53.31.CSH.37.29.95.60",
+          "9ZS.24.13.E2.15.15.39.28",
+          "9ZS.2.5.KTT.2.3.4.8",
+          "KTT.6.4.5LE.1.2.7.6",
+          "KTT.10.4.7CX.4.5.15.9",
+          "KTT.1.1.60C.3.3.4.4",
+          "KTT.0.1.5LI.0.0.1.1",
+          "KTT.1.0.9ZR.0.1.0.1",
+          "KTT.0.0.KBE.0.1.0.1",
+          "KTT.2.1.5LA.0.0.2.1"
+        ]
+      },
       "runs": 167,
       "team": "Assam",
       "wickets": 9
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "A1X.0.2.0.0.2.0.2.5LI.CSH/-/",
+          "5L8.46.42.5.0.97.118.2.5LI.E2/-/",
+          "5L3.30.14.4.2.29.43.2.5LA.60C/-/",
+          "A1Z.2.4.0.0.34.46.2.5LI.DI1/-/",
+          "D5.10.14.0.0.61.79.1.9ZR/-/",
+          "5LM.7.5.1.0.68.88.2.KBE.7CX/-/",
+          "DN.22.18.0.1.101.119.2.5LI.5LE/-/",
+          "A1W.0.2.0.0.99.118.2.5LI.5LE/-/",
+          "DZW.1.2.0.0.103.119.1.KBE/-/",
+          "5W8.0.1.0.0.102.119.2.5LI.9ZR/-/",
+          "5LR.0.0.0.0/-"
+        ],
+        "bowl": [
+          "5LI.20.24.0.6",
+          "5LA.25.18.0.1",
+          "9ZR.25.24.0.1",
+          "7CX.25.18.0.0",
+          "KBE.12.13.0.2",
+          "60C.12.6.0.0"
+        ],
+        "extras": "0.0.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5L3": "Shashank Chandrakar",
+          "5L8": "Amandeep Khare",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5W8": "Sourabh Majumdar",
+          "60C": "Sibsankar Roy",
+          "7CX": "Akash Ashish Sengupta",
+          "9ZR": "Avinov Choudhury",
+          "A1W": "Gagandeep Singh",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "CSH": "Pradyun Saikia",
+          "D5": "Shashank Singh",
+          "DI1": "Abdul Ajij Kuraishi",
+          "DN": "Shubham Agarwal",
+          "DZW": "Dev Aditya Singh",
+          "E2": "Riyan Parag",
+          "KBE": "Bhargab Lahkar"
+        },
+        "partnerships": [
+          "A1X.0.2.5L8.0.0.0.2",
+          "5L8.12.14.5L3.30.14.43.28",
+          "5L8.1.1.A1Z.2.4.3.5",
+          "5L8.23.13.D5.10.14.33.27",
+          "5L8.2.2.5LM.7.5.9.7",
+          "5L8.8.12.DN.22.17.30.29",
+          "DN.0.0.A1W.0.2.0.2",
+          "DN.0.1.DZW.1.1.1.2",
+          "DZW.0.0.5W8.0.1.0.1",
+          "DZW.0.1.5LR.0.0.0.1"
+        ]
+      },
       "runs": 119,
       "team": "Chhattisgarh",
       "wickets": 10

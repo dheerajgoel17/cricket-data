@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5QB.0.1.0.0.1.0.2.8E4.7K/5.00-166.67/",
+          "5MH.9.11.1.0.30.32.2.8E4.27I/14.00-175.00/",
+          "D4.12.10.1.1.16.15.2.8E4.96H/-/",
+          "AYQ.54.36.5.3.99.154.2.24M.27U/2.00-50.00/",
+          "5MQ.88.49.7.5.120.197.4.171/33.00-173.68/",
+          "7SN.27.13.4.1/101.00-138.36",
+          "C4/68.00-200.00",
+          "5N3/-",
+          "62J/-",
+          "5NP/2.00-200.00",
+          "A0D/-"
+        ],
+        "bowl": [
+          "8E4.37.24.0.3",
+          "171.36.24.0.0",
+          "24M.32.24.0.1",
+          "15X.26.12.0.0",
+          "BJ.39.24.0.0",
+          "D1.23.12.0.0"
+        ],
+        "extras": "1.3.3.0.0",
+        "names": {
+          "15X": "Shubhang Hegde",
+          "171": "Vidyadhar Patil",
+          "2": "Ganapathi Vignesh",
+          "24M": "Vyshak Vijaykumar",
+          "27I": "Krishnan Shrijith",
+          "27U": "Abhinav Manohar",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5N3": "Himanshu Bisht",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "7K": "Karun Nair",
+          "7SN": "Shashwat Dangwal",
+          "8E4": "Vidwath Kaverappa",
+          "96H": "Smaran Ravichandran",
+          "A0D": "Rajan Kumar",
+          "AYQ": "Aanjaneya Suryavanshi",
+          "BJ": "Shreyas Gopal",
+          "C4": "Jagadeesha Suchith",
+          "D1": "Praveen Dubey",
+          "D4": "Prashant Chopra"
+        },
+        "partnerships": []
+      },
       "runs": 197,
       "team": "Uttarakhand",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "27I.7.7.1.0.9.11.2.A0D.5MQ/-/",
+          "4C.29.21.2.1.59.99.1.5N3/-/",
+          "7K.4.3.1.0.12.15.1.A0D/-/",
+          "96H.67.41.7.2.80.128.2.5N3.5QB/-/",
+          "27U.10.6.2.0.71.119.2.A0D.D4/-/",
+          "D1.38.24.4.1/-",
+          "15X.29.18.2.1/-",
+          "BJ/-",
+          "8E4/-",
+          "24M/-",
+          "171/-"
+        ],
+        "bowl": [
+          "62J.38.24.0.0",
+          "A0D.24.18.0.3",
+          "C4.28.12.0.0",
+          "5NP.36.24.0.0",
+          "5N3.43.24.0.2",
+          "5MH.23.18.0.0"
+        ],
+        "extras": "0.6.8.0.0",
+        "names": {
+          "15X": "Shubhang Hegde",
+          "171": "Vidyadhar Patil",
+          "2": "Ganapathi Vignesh",
+          "24M": "Vyshak Vijaykumar",
+          "27I": "Krishnan Shrijith",
+          "27U": "Abhinav Manohar",
+          "4C": "Mayank Agarwal",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5N3": "Himanshu Bisht",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "7K": "Karun Nair",
+          "8E4": "Vidwath Kaverappa",
+          "96H": "Smaran Ravichandran",
+          "A0D": "Rajan Kumar",
+          "BJ": "Shreyas Gopal",
+          "C4": "Jagadeesha Suchith",
+          "D1": "Praveen Dubey",
+          "D4": "Prashant Chopra"
+        },
+        "partnerships": []
+      },
       "runs": 198,
       "team": "Karnataka",
       "wickets": 5
