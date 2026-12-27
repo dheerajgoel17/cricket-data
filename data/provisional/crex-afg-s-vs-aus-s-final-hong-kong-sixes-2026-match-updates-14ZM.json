@@ -6,12 +6,78 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "1ZX.44.14.4.4.21.54.2.7SO.N1/-/",
+          "5GH.5.5.1.0.12.36.12/-/",
+          "3M9.23.8.2.2.29.81.2.N1.7SO/-/",
+          "1YS.29.10.3.2/-",
+          "1SA.6.1.0.1.35.111.12/-/",
+          "84A.0.0.0.0/-"
+        ],
+        "bowl": [
+          "N1.27.12.0.1",
+          "ME.25.6.0.0",
+          "4FO.17.6.0.0",
+          "7SO.17.6.0.1",
+          "4EU.24.6.0.0"
+        ],
+        "extras": "0.5.1.2.0",
+        "names": {
+          "1SA": "Chris Green",
+          "1YS": "Alex Ross",
+          "1ZX": "Max Bryant",
+          "2": "Ganapathi Vignesh",
+          "3M9": "Nick Hobson",
+          "4EU": "Sediqullah Pacha",
+          "4FO": "Farmanullah Safi",
+          "5GH": "Jack Wood",
+          "7SO": "Nangeyalia Kharote",
+          "84A": "Patrick Dooley",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "runs": 115,
       "team": "Australia Sixes",
       "wickets": 4
     },
     {
       "balls": 31,
+      "card": {
+        "bat": [
+          "N1.13.5.1.1.6.15.3.84A/-/",
+          "ME.17.6.1.2.10.32.2.1SA.5GH/-/",
+          "4FO.26.7.0.4/-",
+          "178.53.14.2.7/-",
+          "4EU/-",
+          "7SO/-"
+        ],
+        "bowl": [
+          "84A.35.12.0.1",
+          "1SA.30.6.0.1",
+          "1ZX.27.6.0.0",
+          "5GH.22.6.0.0",
+          "1YS.4.1.0.0"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "178": "Imran Mir",
+          "1SA": "Chris Green",
+          "1YS": "Alex Ross",
+          "1ZX": "Max Bryant",
+          "2": "Ganapathi Vignesh",
+          "4EU": "Sediqullah Pacha",
+          "4FO": "Farmanullah Safi",
+          "5GH": "Jack Wood",
+          "7SO": "Nangeyalia Kharote",
+          "84A": "Patrick Dooley",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "runs": 119,
       "team": "Afghanistan Sixes",
       "wickets": 2

@@ -6,12 +6,117 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6WC.21.19.1.2.39.46.2.BXF.18F/-/",
+          "1M.41.37.3.1.67.81.2.12B.J6/-/",
+          "10O.7.6.1.0.51.62.2.3HU.NG/-/",
+          "64.30.27.1.0/-",
+          "7TQ.39.22.2.4.104.142.3.18F/-/",
+          "L0.9.5.2.0.112.153.2.3OS.J6/-/",
+          "9Q.3.4.0.0/-",
+          "6O5/-",
+          "7U9/-",
+          "EBE/-",
+          "LXA/-",
+          "19B/-"
+        ],
+        "bowl": [
+          "NG.10.12.0.0",
+          "3OS.17.24.0.1",
+          "MO.28.18.0.0",
+          "18F.38.24.0.1",
+          "BXF.12.6.0.1",
+          "3HU.14.12.0.1",
+          "12B.39.24.0.1"
+        ],
+        "extras": "0.3.8.0.0",
+        "names": {
+          "10O": "Jermaine Blackwood",
+          "12B": "Rahkeem Cornwall",
+          "18F": "Akhil Kumar",
+          "19B": "Gurjot Gosal",
+          "1M": "Unmukt Chand",
+          "2": "Ganapathi Vignesh",
+          "3HU": "Saad Bin Zafar",
+          "3OS": "Kaleem Sana",
+          "64": "Wayne Parnell",
+          "6O5": "Junaid Siddiqui",
+          "6WC": "Rayyan Pathan",
+          "7TQ": "Khalid Kail",
+          "7U9": "Rafiullah",
+          "9Q": "Vijay Shankar",
+          "BXF": "Zia Shahzad",
+          "EBE": "Jatinderpal Matharu",
+          "J6": "Evin Lewis",
+          "L0": "Fabian Allen",
+          "LXA": "Zahid Shirzad",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "6WC.21.19.1M.18.20.46.39",
+          "1M.9.6.10O.7.6.16.12",
+          "1M.14.11.64.3.5.19.16",
+          "64.21.15.7TQ.39.22.61.37",
+          "64.2.3.L0.9.5.11.8",
+          "64.4.4.9Q.3.4.8.8"
+        ]
+      },
       "runs": 161,
       "team": "Mississauga Skyhawks",
       "wickets": 5
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "12B.18.8.2.1.19.33.2.64.7TQ/-/",
+          "J6.101.53.4.11/-",
+          "MO.40.35.1.2/-",
+          "1CT/-",
+          "1FV/-",
+          "IJD/-",
+          "BXF/-",
+          "NG/-",
+          "3HU/-",
+          "18F/-",
+          "3OS/-"
+        ],
+        "bowl": [
+          "7TQ.25.24.0.0",
+          "LXA.27.12.0.0",
+          "64.16.6.0.1",
+          "6O5.24.12.0.0",
+          "19B.36.18.0.0",
+          "L0.34.24.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "12B": "Rahkeem Cornwall",
+          "18F": "Akhil Kumar",
+          "19B": "Gurjot Gosal",
+          "1CT": "Saif Badar",
+          "1FV": "Obus Pienaar",
+          "2": "Ganapathi Vignesh",
+          "3HU": "Saad Bin Zafar",
+          "3OS": "Kaleem Sana",
+          "64": "Wayne Parnell",
+          "6O5": "Junaid Siddiqui",
+          "7TQ": "Khalid Kail",
+          "BXF": "Zia Shahzad",
+          "IJD": "Ali Nadeem Abbasi",
+          "J6": "Evin Lewis",
+          "L0": "Fabian Allen",
+          "LXA": "Zahid Shirzad",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "12B.18.8.J6.15.11.33.19",
+          "J6.86.42.MO.40.35.129.77"
+        ]
+      },
       "runs": 162,
       "team": "Toronto Kings",
       "wickets": 1

@@ -6,12 +6,116 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "FP5.14.11.1.1.16.21.2.J8P.1A6/-/",
+          "GFP.4.3.1.0.5.6.1.J8P/-/",
+          "CUF.11.7.2.0.28.42.2.B8O.1A6/-/",
+          "5Z0.20.20.1.1.53.56.1.4HB/-/",
+          "6WU.10.22.0.0.78.70.2.4HB.1C9/-/",
+          "2RS.20.33.0.0.115.96.2.1A6.4HB/-/",
+          "AET.10.11.1.0.98.88.1.J8P/-/",
+          "181.2.3.0.0.106.93.2.1A6.B8O/-/",
+          "M6I.1.4.0.0.113.96.1.J8P/-/",
+          "GF0.0.3.0.0.118.98.1.1A6/-/",
+          "GTN.0.1.0.0/-"
+        ],
+        "bowl": [
+          "J8P.19.24.0.4",
+          "B8O.15.12.0.1",
+          "1C9.21.12.0.0",
+          "1A6.11.22.0.3",
+          "4HB.16.24.0.2",
+          "6SV.14.24.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "181": "Joshua James",
+          "1A6": "Scott Currie",
+          "1C9": "Liam Patterson-White",
+          "2": "Ganapathi Vignesh",
+          "2RS": "Shadrack Descarte",
+          "4HB": "Calvin Harrison",
+          "5Z0": "Alick Athanaze",
+          "6SV": "Rehan Ahmed",
+          "6WU": "Karima Gore",
+          "AET": "Quentin Sampson",
+          "B8O": "Eddie Jack",
+          "CUF": "Jewel Andrew",
+          "FP5": "Kamil Pooran",
+          "GF0": "Jakeem Pollard",
+          "GFP": "Zachary Carter",
+          "GTN": "Stewart Thompson",
+          "J8P": "Naavya Sharma",
+          "M6I": "Vitel Lawes"
+        },
+        "partnerships": [
+          "FP5.1.2.GFP.4.3.6.5",
+          "FP5.13.9.CUF.2.2.15.11",
+          "CUF.9.5.5Z0.12.7.21.12",
+          "5Z0.8.13.6WU.5.12.14.25",
+          "6WU.5.10.2RS.8.15.14.25",
+          "2RS.7.9.AET.10.11.18.20",
+          "2RS.3.5.181.2.3.5.8",
+          "2RS.2.3.M6I.1.4.3.7",
+          "2RS.0.1.GF0.0.1.0.2",
+          "GF0.0.2.GTN.0.1.2.3"
+        ]
+      },
       "runs": 98,
       "team": "West Indies A",
       "wickets": 10
     },
     {
       "balls": 61,
+      "card": {
+        "bat": [
+          "B8L.0.2.0.0.2.0.2.GF0.FP5/-/",
+          "JVN.50.24.8.1/-",
+          "6SV.29.24.4.1.36.53.2.181.GF0/-/",
+          "6TQ.9.11.0.0/-",
+          "19M/-",
+          "KC4/-",
+          "1C9/-",
+          "4HB/-",
+          "B8O/-",
+          "1A6/-",
+          "J8P/-"
+        ],
+        "bowl": [
+          "GF0.16.12.0.1",
+          "181.14.12.0.1",
+          "GTN.23.7.0.0",
+          "6WU.26.18.0.0",
+          "M6I.22.12.0.0"
+        ],
+        "extras": "0.0.13.0.0",
+        "names": {
+          "181": "Joshua James",
+          "19M": "Jack Haynes",
+          "1A6": "Scott Currie",
+          "1C9": "Liam Patterson-White",
+          "2": "Ganapathi Vignesh",
+          "4HB": "Calvin Harrison",
+          "6SV": "Rehan Ahmed",
+          "6TQ": "James Rew",
+          "6WU": "Karima Gore",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "FP5": "Kamil Pooran",
+          "GF0": "Jakeem Pollard",
+          "GTN": "Stewart Thompson",
+          "J8P": "Naavya Sharma",
+          "JVN": "Thomas Rew",
+          "KC4": "Ben Mayes",
+          "M6I": "Vitel Lawes"
+        },
+        "partnerships": [
+          "B8L.0.1.JVN.0.0.0.1",
+          "JVN.18.10.6SV.29.24.53.34",
+          "JVN.32.14.6TQ.9.11.48.25"
+        ]
+      },
       "runs": 101,
       "team": "England A",
       "wickets": 2

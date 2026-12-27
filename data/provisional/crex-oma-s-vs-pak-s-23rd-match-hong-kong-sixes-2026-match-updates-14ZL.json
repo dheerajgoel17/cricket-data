@@ -6,12 +6,78 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "B57.7.3.0.1.5.9.2.7VL.XN/-/",
+          "18X.73.16.1.11/-",
+          "CMY.32.7.2.4.26.103.3.7VL/-/",
+          "7MX.0.1.0.0.22.91.2.Q16.7VL/-/",
+          "18A.13.4.0.2.33.136.12/-/",
+          "5ZZ.25.5.0.4/-"
+        ],
+        "bowl": [
+          "7VL.46.12.0.2",
+          "F10.32.6.0.0",
+          "XN.27.6.0.0",
+          "Q16.23.6.0.1",
+          "7TZ.26.6.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "12": "Manpreet Gony",
+          "18A": "Muhammad Shahzad",
+          "18X": "Abbas Afridi",
+          "5ZZ": "Ahmed Daniyal",
+          "7MX": "Irfan Khan Niazi",
+          "7TZ": "Zohaib Amanat",
+          "7VL": "Muzahir Raza",
+          "B57": "Khawaja Nafay",
+          "CMY": "Abdul Samad",
+          "F10": "Shafiq Jan",
+          "Q16": "Usman Ali",
+          "XN": "Aamir Kaleem"
+        },
+        "partnerships": []
+      },
       "runs": 154,
       "team": "Pakistan Sixes",
       "wickets": 4
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "7TZ.61.18.3.8/-",
+          "Q16.67.17.4.8/-",
+          "XN.0.1.0.0.25.99.4.5ZZ/-/",
+          "D20.0.0.0.0.25.99.12/-/",
+          "F10.0.0.0.0.25.99.12/-/",
+          "7VL.0.0.0.0.25.99.12/-/"
+        ],
+        "bowl": [
+          "18X.14.6.0.0",
+          "5ZZ.27.12.0.0",
+          "CMY.32.6.0.0",
+          "18A.24.6.0.0",
+          "7MX.31.6.0.0"
+        ],
+        "extras": "0.8.0.0.0",
+        "names": {
+          "12": "Manpreet Gony",
+          "18A": "Muhammad Shahzad",
+          "18X": "Abbas Afridi",
+          "5ZZ": "Ahmed Daniyal",
+          "7MX": "Irfan Khan Niazi",
+          "7TZ": "Zohaib Amanat",
+          "7VL": "Muzahir Raza",
+          "CMY": "Abdul Samad",
+          "D20": "Sami Hasan",
+          "F10": "Shafiq Jan",
+          "Q16": "Usman Ali",
+          "XN": "Aamir Kaleem"
+        },
+        "partnerships": []
+      },
       "runs": 136,
       "team": "Oman Sixes",
       "wickets": 4

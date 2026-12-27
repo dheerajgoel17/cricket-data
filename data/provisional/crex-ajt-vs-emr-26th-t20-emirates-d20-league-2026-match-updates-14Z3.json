@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QJA.6.5.0.1.5.12.1.MWJ/-/",
+          "AFG.11.12.2.0.44.54.5.7QA/-/",
+          "3EM.3.5.0.0.10.15.2.QC8.G62/-/",
+          "AQV.8.11.2.0.27.35.5.MWJ/-/",
+          "8KL.12.12.0.1.47.55.2.7QA.QJ1/-/",
+          "QCG.40.31.1.4.99.116.2.QJ3.QC8/-/",
+          "AAD.3.5.0.0.52.58.1.DR6/-/",
+          "QJB.25.22.1.0/-",
+          "AFE.13.10.0.1.110.130.2.MWJ.QJ0/-/",
+          "D7P.4.5.0.0.116.135.2.QCN.GDM/-/",
+          "QIW.1.2.0.0.120.142.8.QCN.G62/-/"
+        ],
+        "bowl": [
+          "MWJ.24.24.0.3",
+          "QC8.29.24.0.1",
+          "DR6.18.24.1.1",
+          "7QA.26.18.0.2",
+          "QCN.24.18.0.2",
+          "AIX.10.6.0.0",
+          "QJ3.6.6.0.1"
+        ],
+        "extras": "4.1.11.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3EM": "Lovepreet Singh",
+          "7QA": "Harsh Desai",
+          "8KL": "Sheraz Ahmad Piya",
+          "AAD": "Lahiru Sandaruwan",
+          "AFE": "Abdullah Saleem",
+          "AFG": "Shahrukh Amin",
+          "AIX": "Pratham Mahale",
+          "AQV": "Faisur Rahman",
+          "D7P": "Muhammed Aniq",
+          "DR6": "Ali Asgar Shums",
+          "G62": "Mudit Agarwal",
+          "GDM": "Punya Bhatia",
+          "MWJ": "Sudais Ur Rehman",
+          "QC8": "Abubakar Sidique",
+          "QCG": "Alam Khan Sahar",
+          "QCN": "Huzaifa Chhaya",
+          "QIW": "Rahim Khan Muhammad",
+          "QJ0": "Pranay Susurla",
+          "QJ1": "Ayan PC",
+          "QJ3": "Vedhas Khot",
+          "QJA": "Hasith Fernando",
+          "QJB": "Muhammad Rohaan"
+        },
+        "partnerships": [
+          "QJA.6.5.AFG.0.0.12.5",
+          "AFG.0.0.3EM.3.5.3.5",
+          "AFG.10.6.AQV.8.11.20.17",
+          "AFG.1.6.8KL.12.11.19.17",
+          "8KL.0.0.QCG.1.2.1.2",
+          "QCG.0.0.AAD.3.5.3.5",
+          "QCG.39.29.QJB.17.18.58.47",
+          "QJB.1.1.AFE.13.10.14.11",
+          "QJB.1.1.D7P.4.5.5.6",
+          "QJB.5.2.QIW.1.2.7.4"
+        ]
+      },
       "runs": 142,
       "team": "Ajman",
       "wickets": 10
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "GDM.52.45.4.2.96.115.2.AAD.QJA/-/",
+          "7QA.13.11.2.0.19.28.2.QJB.QJA/-/",
+          "G62.19.18.2.1.50.67.2.8KL.AFE/-/",
+          "QJ3.18.14.3.0.72.92.2.QJB.AAD/-/",
+          "QJ1.26.19.2.1/-",
+          "QC8.3.5.0.0/-",
+          "DR6/-",
+          "QCN/-",
+          "QJ0/-",
+          "AIX/-",
+          "MWJ/-"
+        ],
+        "bowl": [
+          "QIW.47.24.0.0",
+          "QJB.33.24.0.2",
+          "AAD.25.24.0.1",
+          "8KL.15.18.0.1",
+          "D7P.17.22.0.0"
+        ],
+        "extras": "0.1.6.0.5",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "7QA": "Harsh Desai",
+          "8KL": "Sheraz Ahmad Piya",
+          "AAD": "Lahiru Sandaruwan",
+          "AFE": "Abdullah Saleem",
+          "AIX": "Pratham Mahale",
+          "D7P": "Muhammed Aniq",
+          "DR6": "Ali Asgar Shums",
+          "G62": "Mudit Agarwal",
+          "GDM": "Punya Bhatia",
+          "MWJ": "Sudais Ur Rehman",
+          "QC8": "Abubakar Sidique",
+          "QCN": "Huzaifa Chhaya",
+          "QIW": "Rahim Khan Muhammad",
+          "QJ0": "Pranay Susurla",
+          "QJ1": "Ayan PC",
+          "QJ3": "Vedhas Khot",
+          "QJA": "Hasith Fernando",
+          "QJB": "Muhammad Rohaan"
+        },
+        "partnerships": [
+          "GDM.9.8.7QA.13.11.28.19",
+          "GDM.19.13.G62.19.18.39.31",
+          "GDM.7.8.QJ3.18.14.25.22",
+          "GDM.17.16.QJ1.6.8.23.24",
+          "QJ1.20.11.QC8.3.5.23.16"
+        ]
+      },
       "runs": 143,
       "team": "Emirates Red",
       "wickets": 4

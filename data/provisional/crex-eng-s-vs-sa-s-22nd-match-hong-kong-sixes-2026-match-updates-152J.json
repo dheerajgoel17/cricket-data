@@ -6,12 +6,78 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "1BC.9.7.0.1.15.39.2.1EX.752/-/",
+          "46J.12.3.0.2.8.22.1.HV0/-/",
+          "1BG.35.11.4.3.31.88.2.9PN.1EX/-/",
+          "3JJ.8.5.0.1.25.68.1.1EX/-/",
+          "696.20.7.2.2.36.95.1.9PN/-/",
+          "6AL.6.3.0.1.34.95.2.9PN.73N/-/"
+        ],
+        "bowl": [
+          "752.21.6.0.0",
+          "HV0.16.6.0.1",
+          "1EX.33.12.0.2",
+          "73N.18.6.0.0",
+          "9PN.7.6.0.3"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "11": "Kedar Devdhar",
+          "1BC": "John Simpson",
+          "1BG": "Ed Barnard",
+          "1EX": "Ayabulela Gqamane",
+          "3JJ": "Fynn Hudson-Prentice",
+          "46J": "Martin Andersson",
+          "696": "Jack Carson",
+          "6AL": "Nathan Gilchrist",
+          "73N": "Heath Richards",
+          "752": "Alindile Mhletywa",
+          "9PN": "Abdullah Bayoumy",
+          "HV0": "Jorich Van Schalkwyk"
+        },
+        "partnerships": []
+      },
       "runs": 95,
       "team": "England Sixes",
       "wickets": 6
     },
     {
       "balls": 31,
+      "card": {
+        "bat": [
+          "HV0.36.14.2.4/-",
+          "9PN.2.3.0.0.13.21.2.3JJ.1BG/-/",
+          "M4P.55.12.0.9.29.93.11/-/",
+          "1EX.7.2.0.1/-",
+          "752/-",
+          "73N/0.00-0.00"
+        ],
+        "bowl": [
+          "6AL.12.6.0.0",
+          "1BG.16.7.0.0",
+          "3JJ.19.6.0.1",
+          "46J.30.6.0.0",
+          "696.24.6.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "11": "Kedar Devdhar",
+          "1BG": "Ed Barnard",
+          "1EX": "Ayabulela Gqamane",
+          "3JJ": "Fynn Hudson-Prentice",
+          "46J": "Martin Andersson",
+          "696": "Jack Carson",
+          "6AL": "Nathan Gilchrist",
+          "73N": "Heath Richards",
+          "752": "Alindile Mhletywa",
+          "9PN": "Abdullah Bayoumy",
+          "HV0": "Jorich Van Schalkwyk",
+          "M4P": "Blake Simpson"
+        },
+        "partnerships": []
+      },
       "runs": 101,
       "team": "South Africa Sixes",
       "wickets": 1

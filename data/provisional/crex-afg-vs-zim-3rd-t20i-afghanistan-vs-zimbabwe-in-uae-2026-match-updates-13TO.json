@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 87,
+      "card": {
+        "bat": [
+          "84U.2.3.0.0.7.8.2.1CG.10Q/33.29-141.72/",
+          "717.5.4.1.0.6.8.2.5XK.KEV/18.25-115.26/",
+          "FO.2.8.0.0.20.13.2.4G7.10Q/26.30-136.87/",
+          "N8.30.29.5.0.59.56.5.EQ7/25.99-124.44/",
+          "18S.10.17.0.0.63.59.8.174.KEV/17.97-114.02/",
+          "19K.2.3.0.0.66.60.2.174.1CG/18.97-129.48/",
+          "8R4.0.1.0.0.64.59.2.174.10Q/31.00-134.78/",
+          "DB4.9.10.1.0.75.72.1.174/10.75-95.56/",
+          "29Z.1.5.0.0.81.74.2.4G7.1CG/3.42-69.15/",
+          "8TN.6.5.1.0.87.79.5.174/0.00-0.00/",
+          "GV7.0.4.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "5XK.10.12.0.1",
+          "1CG.13.12.0.1",
+          "4G7.14.18.0.2",
+          "CE.7.12.0.0",
+          "174.13.21.0.5",
+          "EQ7.18.12.0.1"
+        ],
+        "extras": "0.4.6.2.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "174": "Noor Ahmad",
+          "18S": "Wessly Madhevere",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "29Z": "Blessing Muzarabani",
+          "4G7": "Abdullah Tarakhail",
+          "5": "Murali Vijay",
+          "5XK": "Fazalhaq Farooqi",
+          "717": "Innocent Kaia",
+          "84U": "Brian Bennett",
+          "8R4": "Tafadzwa Tsiga",
+          "8TN": "Ernest Masuku",
+          "CE": "Rashid Khan",
+          "DB4": "Newman Nyamhuri",
+          "EQ7": "Abdullah Ahmadzai",
+          "FO": "Sikandar Raza",
+          "GV7": "Vincent Masekesa",
+          "KEV": "Noor ul Rahman",
+          "N8": "Ryan Burl"
+        },
+        "partnerships": [
+          "84U.2.2.717.5.4.8.6",
+          "84U.0.1.FO.0.0.0.1",
+          "FO.2.8.N8.2.5.5.13",
+          "N8.29.24.18S.10.15.43.39",
+          "18S.0.2.19K.2.2.3.4",
+          "19K.0.0.8R4.0.1.0.1",
+          "19K.0.1.DB4.1.1.1.2",
+          "DB4.8.9.29Z.1.1.12.10",
+          "29Z.0.4.8TN.2.2.2.6",
+          "8TN.4.3.GV7.0.4.5.7"
+        ]
+      },
       "runs": 79,
       "team": "Zimbabwe",
       "wickets": 10
     },
     {
       "balls": 49,
+      "card": {
+        "bat": [
+          "4IS.14.5.3.0.4.15.2.29Z.FO/10.00-97.56/",
+          "10Q.25.17.4.0/31.87-114.49",
+          "17A.20.14.2.1.28.44.2.8TN.18S/20.81-114.24/",
+          "KEV.0.2.0.0.30.44.5.8TN/11.00-73.33/",
+          "1CG.18.12.0.2/20.88-133.55",
+          "CE/15.48-137.72",
+          "7SB/24.17-145.00",
+          "4G7/-",
+          "174/8.91-105.38",
+          "EQ7/6.50-108.33",
+          "5XK/4.25-43.59"
+        ],
+        "bowl": [
+          "29Z.31.18.0.1",
+          "DB4.23.18.0.0",
+          "8TN.21.12.0.2",
+          "GV7.6.1.0.0"
+        ],
+        "extras": "0.0.3.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "18S": "Wessly Madhevere",
+          "1CG": "Azmatullah Omarzai",
+          "29Z": "Blessing Muzarabani",
+          "4G7": "Abdullah Tarakhail",
+          "4IS": "Mohammad Akram Zazai",
+          "5": "Murali Vijay",
+          "5XK": "Fazalhaq Farooqi",
+          "7SB": "Ijaz Ahmad Ahmadzai",
+          "8TN": "Ernest Masuku",
+          "CE": "Rashid Khan",
+          "DB4": "Newman Nyamhuri",
+          "EQ7": "Abdullah Ahmadzai",
+          "FO": "Sikandar Raza",
+          "GV7": "Vincent Masekesa",
+          "KEV": "Noor ul Rahman"
+        },
+        "partnerships": [
+          "4IS.14.5.10Q.0.0.15.5",
+          "10Q.8.10.17A.20.14.29.24",
+          "10Q.0.0.KEV.0.2.0.2",
+          "10Q.17.7.1CG.18.12.37.19"
+        ]
+      },
       "runs": 81,
       "team": "Afghanistan",
       "wickets": 3

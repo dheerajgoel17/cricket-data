@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "HJ.6.8.1.0.15.8.2.2OO.5HP/-/",
+          "M5K.14.18.1.1.38.44.2.KU.CFT/-/",
+          "JS.37.23.1.4.62.75.5.KU/-/",
+          "8NA.98.49.8.6/-",
+          "5XY.39.22.0.4/-",
+          "9PT/-",
+          "11X/-",
+          "751/-",
+          "73R/-",
+          "8MV/-",
+          "KK6/-"
+        ],
+        "bowl": [
+          "2OO.49.24.0.1",
+          "73K.19.24.0.0",
+          "1EP.66.24.0.0",
+          "KU.37.24.0.2",
+          "D6.20.18.0.0",
+          "5HP.14.6.0.0"
+        ],
+        "extras": "0.1.11.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1EP": "Dayyaan Galiem",
+          "2OO": "Eathan Bosch",
+          "4": "Kuthethur Vasudevadas",
+          "5HP": "Tsepo Ndwandwa",
+          "5XY": "Mitchell Van Buuren",
+          "73K": "Beyers Swanepoel",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PT": "Richard Seletswane",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "HJ": "Zubayr Hamza",
+          "JS": "Rassie van der Dussen",
+          "KK6": "Jacob Basson",
+          "KU": "Junior Dala",
+          "M5K": "Neil Timmers"
+        },
+        "partnerships": [
+          "HJ.6.8.M5K.2.7.8.15",
+          "M5K.12.11.JS.17.12.36.23",
+          "JS.20.11.8NA.9.13.31.24",
+          "8NA.88.36.5XY.39.22.131.58"
+        ]
+      },
       "runs": 206,
       "team": "Lions",
       "wickets": 3
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CFT.29.19.5.0.35.65.2.8MV.73R/-/",
+          "5H5.61.41.6.3.91.131.2.751.JS/-/",
+          "769.4.5.0.0.46.75.2.8MV.8NA/-/",
+          "1EP.16.12.0.1.68.113.2.11X.M5K/-/",
+          "2OT.9.11.1.0.87.130.2.73R.11X/-/",
+          "HVQ.25.19.3.0/-",
+          "73K.0.1.0.0.92.131.5.751/-/",
+          "2OO.25.9.0.3.107.164.4.73R.8NA/-/",
+          "KU.9.3.0.1/-",
+          "5HP/-",
+          "D6/-"
+        ],
+        "bowl": [
+          "KK6.45.24.0.0",
+          "73R.35.24.0.1",
+          "11X.27.24.0.1",
+          "8MV.34.24.0.2",
+          "751.48.24.0.2"
+        ],
+        "extras": "0.2.11.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1EP": "Dayyaan Galiem",
+          "2OO": "Eathan Bosch",
+          "2OT": "Donovan Ferreira",
+          "4": "Kuthethur Vasudevadas",
+          "5H5": "Rivaldo Moonsamy",
+          "5HP": "Tsepo Ndwandwa",
+          "73K": "Beyers Swanepoel",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "769": "Dewald Brevis",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "JS": "Rassie van der Dussen",
+          "KK6": "Jacob Basson",
+          "KU": "Junior Dala",
+          "M5K": "Neil Timmers"
+        },
+        "partnerships": [
+          "CFT.29.19.5H5.30.16.65.35",
+          "5H5.6.6.769.4.5.10.11",
+          "5H5.20.10.1EP.16.12.38.22",
+          "5H5.5.8.2OT.9.11.17.19",
+          "5H5.0.1.HVQ.0.3.1.4",
+          "HVQ.0.0.73K.0.1.0.1",
+          "HVQ.8.6.2OO.25.9.33.15",
+          "HVQ.17.10.KU.9.3.27.13"
+        ]
+      },
       "runs": 191,
       "team": "Titans",
       "wickets": 7

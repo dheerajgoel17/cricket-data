@@ -6,12 +6,80 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "8OE.30.12.3.2.36.135.4.7R8.3DJ/-/",
+          "MW.53.11.4.6.20.86.11/1.00-50.00/",
+          "82T.38.13.1.5/-",
+          "19I/-",
+          "1A1/-",
+          "CMG/-"
+        ],
+        "bowl": [
+          "7R8.47.12.0.0",
+          "3E3.26.6.0.0",
+          "D57.24.6.0.0",
+          "16L.12.6.0.0",
+          "167.22.6.0.0"
+        ],
+        "extras": "4.0.10.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "167": "Muhammad Farazuddin",
+          "16L": "Ansh Tandon",
+          "19I": "Jasper Davidson",
+          "1A1": "Lyle Robertson",
+          "3DJ": "Khalid Shah",
+          "3E3": "Maroof Merchant",
+          "7R8": "Zahid Ali",
+          "82T": "Jack Jarvis",
+          "8OE": "Finlay McCreath",
+          "CMG": "Mackenzie Jones",
+          "D57": "Mohammad Zuhaib Khan",
+          "MW": "Michael Alexander Leask"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Scotland Sixes",
       "wickets": 1
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "3DJ.25.9.1.3.13.35.2.82T.8OE/-/",
+          "16L.26.14.2.2/-",
+          "D57.17.8.3.0.28.67.4.8OE/-/",
+          "167.0.1.0.0.29.67.1.MW/-/",
+          "3E3.17.4.1.2/-",
+          "7R8/-"
+        ],
+        "bowl": [
+          "1A1.23.6.0.0",
+          "19I.28.12.0.0",
+          "82T.13.6.0.1",
+          "CMG.16.6.0.0",
+          "MW.9.6.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "167": "Muhammad Farazuddin",
+          "16L": "Ansh Tandon",
+          "19I": "Jasper Davidson",
+          "1A1": "Lyle Robertson",
+          "3DJ": "Khalid Shah",
+          "3E3": "Maroof Merchant",
+          "7R8": "Zahid Ali",
+          "82T": "Jack Jarvis",
+          "8OE": "Finlay McCreath",
+          "CMG": "Mackenzie Jones",
+          "D57": "Mohammad Zuhaib Khan",
+          "MW": "Michael Alexander Leask"
+        },
+        "partnerships": []
+      },
       "runs": 90,
       "team": "United Arab Emirates Sixes",
       "wickets": 3

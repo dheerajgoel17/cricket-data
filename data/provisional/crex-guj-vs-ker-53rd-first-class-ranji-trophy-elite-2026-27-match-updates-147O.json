@@ -6,18 +6,193 @@
   "innings": [
     {
       "balls": 866,
+      "card": {
+        "bat": [
+          "G2C.42.144.5.0.236.116.2.5TN.5TG/-/",
+          "B6V.95.132.6.3.329.182.2.7XI.2WK/-/",
+          "LRV.9.14.2.0.264.138.2.62V.5TG/-/",
+          "61G.33.37.6.0.322.180.2.9U.5TL/-/",
+          "FH2.1.21.0.0.354.189.8.62P.5TL/-/",
+          "5NI.210.227.17.6/-",
+          "8EX.77.120.6.3.571.368.4.7XI/-/",
+          "5NS.1.13.0.0.591.374.5.62V/-/",
+          "MJL.36.64.5.1.712.452.5.62P/-/",
+          "61I.18.94.2.0.866.534.2.62V.5TL/-/",
+          "5NZ/-"
+        ],
+        "bowl": [
+          "5TN.104.174.3.1",
+          "62V.80.140.4.3",
+          "9U.112.240.2.1",
+          "62P.146.150.2.2",
+          "7XI.83.156.3.1",
+          "CT9.2.6.0.0"
+        ],
+        "extras": "4.3.5.0.0",
+        "names": {
+          "2WK": "Vishnu Vinod",
+          "5": "Murali Vijay",
+          "5NI": "Urvil Patel",
+          "5NS": "Chintan Gaja",
+          "5NZ": "Arzan Nagwaswalla",
+          "5TG": "Rohan Kunnummal",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "61G": "Manan Hingrajia",
+          "61I": "Siddharth Desai",
+          "62P": "Aditya Sarwate",
+          "62V": "NP Basil",
+          "7XI": "Vaisakh Chandran",
+          "8EX": "Vishal Jayswal",
+          "9U": "Jalaj Saxena",
+          "B6V": "Aarya Desai",
+          "CT9": "Varun Nayanar",
+          "FH2": "Jaymeet Patel",
+          "G2C": "Abhishek Desai",
+          "LRV": "Vedant Trivedi",
+          "MJL": "Amit Desai"
+        },
+        "partnerships": [
+          "G2C.42.143.B6V.72.92.115.235",
+          "B6V.12.14.LRV.9.14.22.28",
+          "B6V.9.21.61G.33.37.42.58",
+          "B6V.2.5.FH2.0.2.2.7",
+          "FH2.1.19.5NI.6.6.7.25",
+          "5NI.98.97.8EX.77.120.179.217",
+          "5NI.5.7.5NS.1.13.6.20",
+          "5NI.38.57.MJL.36.64.78.121",
+          "5NI.63.60.61I.18.94.82.154"
+        ]
+      },
       "runs": 534,
       "team": "Gujarat",
       "wickets": 9
     },
     {
       "balls": 530,
+      "card": {
+        "bat": [
+          "HC5.10.30.2.0.46.21.2.5NZ.5NI/-/",
+          "5TG.11.11.2.0.31.16.2.5NZ.5NO/-/",
+          "CT9.17.29.4.0.91.48.2.5NS.61G/-/",
+          "AB.42.78.7.0.196.120.5.61I/-/",
+          "2WK.66.65.9.2.229.154.5.MJL/-/",
+          "5TL.57.146.6.0.523.278.2.5NS.MJL/-/",
+          "62P.58.116.5.0.430.249.2.61I.LRV/-/",
+          "9U.10.40.2.0.513.277.1.5NS/-/",
+          "7XI.1.5.0.0.518.278.1.5NZ/-/",
+          "5TN.0.5.0.0/-",
+          "62V.1.6.0.0.530.279.5.5NZ/-/"
+        ],
+        "bowl": [
+          "5NS.65.108.3.3",
+          "5NZ.59.104.4.4",
+          "MJL.42.78.1.1",
+          "61I.67.144.8.2",
+          "8EX.45.96.1.0"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "2WK": "Vishnu Vinod",
+          "5": "Murali Vijay",
+          "5NI": "Urvil Patel",
+          "5NO": "Priyesh Patel",
+          "5NS": "Chintan Gaja",
+          "5NZ": "Arzan Nagwaswalla",
+          "5TG": "Rohan Kunnummal",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "61G": "Manan Hingrajia",
+          "61I": "Siddharth Desai",
+          "62P": "Aditya Sarwate",
+          "62V": "NP Basil",
+          "7XI": "Vaisakh Chandran",
+          "8EX": "Vishal Jayswal",
+          "9U": "Jalaj Saxena",
+          "AB": "Sachin Baby",
+          "CT9": "Varun Nayanar",
+          "HC5": "Abhishek P Nair",
+          "LRV": "Vedant Trivedi",
+          "MJL": "Amit Desai"
+        },
+        "partnerships": [
+          "HC5.5.20.5TG.11.11.16.31",
+          "HC5.5.10.CT9.0.5.5.15",
+          "CT9.17.24.AB.10.21.27.45",
+          "AB.32.56.2WK.37.51.71.107",
+          "2WK.29.14.5TL.3.17.34.31",
+          "5TL.37.85.62P.58.116.95.201",
+          "5TL.17.43.9U.10.40.28.83",
+          "5TL.0.0.7XI.1.5.1.5",
+          "5TL.0.1.5TN.0.4.0.5",
+          "5TN.0.1.62V.1.6.1.7"
+        ]
+      },
       "runs": 279,
       "team": "Kerala",
       "wickets": 10
     },
     {
       "balls": 527,
+      "card": {
+        "bat": [
+          "HC5.29.61.6.0.98.42.5.5NZ/-/",
+          "5TG.7.22.1.0.53.25.1.5NZ/-/",
+          "AB.52.182.5.1.419.154.5.MJL/-/",
+          "CT9.8.26.2.0.153.63.2.61I.5NI/-/",
+          "2WK.39.88.4.0.338.128.2.8EX.5NI/-/",
+          "5TL.4.7.1.0.357.141.4.5NI.FH2/-/",
+          "62P.24.70.2.1.489.181.5.61I/-/",
+          "9U.11.37.0.1.496.181.2.5NS.5NI/-/",
+          "7XI.9.17.2.0/-",
+          "5TN.0.15.0.0.524.191.2.5NZ.G2C/-/",
+          "62V.0.3.0.0.527.191.5.5NZ/-/"
+        ],
+        "bowl": [
+          "5NS.20.66.5.1",
+          "5NZ.24.71.1.4",
+          "61I.63.174.8.2",
+          "8EX.50.144.8.1",
+          "MJL.25.54.2.1",
+          "61G.2.18.2.0"
+        ],
+        "extras": "0.7.0.1.0",
+        "names": {
+          "2WK": "Vishnu Vinod",
+          "5": "Murali Vijay",
+          "5NI": "Urvil Patel",
+          "5NS": "Chintan Gaja",
+          "5NZ": "Arzan Nagwaswalla",
+          "5TG": "Rohan Kunnummal",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "61G": "Manan Hingrajia",
+          "61I": "Siddharth Desai",
+          "62P": "Aditya Sarwate",
+          "62V": "NP Basil",
+          "7XI": "Vaisakh Chandran",
+          "8EX": "Vishal Jayswal",
+          "9U": "Jalaj Saxena",
+          "AB": "Sachin Baby",
+          "CT9": "Varun Nayanar",
+          "FH2": "Jaymeet Patel",
+          "G2C": "Abhishek Desai",
+          "HC5": "Abhishek P Nair",
+          "MJL": "Amit Desai"
+        },
+        "partnerships": [
+          "HC5.13.31.5TG.7.22.25.53",
+          "HC5.16.30.AB.1.15.17.45",
+          "AB.13.29.CT9.8.26.21.55",
+          "AB.24.97.2WK.39.88.65.185",
+          "AB.9.12.5TL.4.7.13.19",
+          "AB.5.29.62P.8.33.13.62",
+          "62P.16.37.9U.11.33.27.70",
+          "9U.0.4.7XI.0.3.0.7",
+          "7XI.9.14.5TN.0.15.10.29",
+          "7XI.0.0.62V.0.3.0.3"
+        ]
+      },
       "runs": 191,
       "team": "Kerala",
       "wickets": 10
