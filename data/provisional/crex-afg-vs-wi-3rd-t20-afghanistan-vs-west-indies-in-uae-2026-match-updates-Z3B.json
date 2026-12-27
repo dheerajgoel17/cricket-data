@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1CQ.47.35.2.3.91.102.2.CE.DPB/25.48-133.18/",
+          "1KE.17.17.1.1.25.27.1.4E7/23.00-129.66/",
+          "5YW.10.19.0.0.57.62.2.EQ7.DPB/17.50-132.08/",
+          "2XL.12.15.0.0.81.85.2.EQ7.DPB/6.00-120.00/",
+          "B7.13.6.0.2.95.103.1.CE/20.73-128.15/",
+          "AET.3.7.0.0.106.122.2.DPB.17A/16.00-114.29/",
+          "17W.27.11.2.2.118.147.2.DPB.ME/14.38-141.98/",
+          "23B.16.9.3.0/27.50-152.78",
+          "5YJ.2.2.0.0/14.50-134.44",
+          "LL/6.20-81.58",
+          "192/1.00-50.00"
+        ],
+        "bowl": [
+          "11F.22.24.0.0",
+          "DPB.45.24.0.2",
+          "4E7.13.6.0.1",
+          "CE.13.24.0.2",
+          "EQ7.30.24.0.2",
+          "8S.18.12.0.0",
+          "ME.8.6.0.0"
+        ],
+        "extras": "0.2.1.1.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "17A": "Sediqullah Atal",
+          "17W": "Matthew Forde",
+          "192": "Ramon Simmonds",
+          "1CQ": "Brandon King",
+          "1KE": "Johnson Charles",
+          "23B": "Shamar Springer",
+          "2XL": "Justin Greaves",
+          "4E7": "Shahidullah Kamal",
+          "5YJ": "Gudakesh Motie",
+          "5YW": "Keacy Carty",
+          "8S": "Mohammad Nabi",
+          "AET": "Quentin Sampson",
+          "B7": "Shimron Hetmyer",
+          "CE": "Rashid Khan",
+          "DPB": "Ziaur Rahman Sharifi",
+          "EQ7": "Abdullah Ahmadzai",
+          "LL": "Khary Pierre",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1CQ.9.8.1KE.17.17.27.25",
+          "1CQ.25.13.5YW.10.19.35.32",
+          "1CQ.10.9.2XL.12.15.23.24",
+          "1CQ.3.5.B7.13.5.17.10",
+          "B7.0.1.AET.1.3.1.4",
+          "AET.2.4.17W.17.7.19.11",
+          "17W.10.4.23B.15.8.25.12",
+          "23B.1.1.5YJ.2.2.4.3"
+        ]
+      },
       "runs": 151,
       "team": "West Indies",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.73.58.8.1.109.129.2.23B.17W/25.22-134.46/",
+          "10Q.28.27.4.0.61.74.2.17W.23B/32.06-112.79/",
+          "17A.7.11.0.0.85.96.2.23B.1KE/23.86-117.98/",
+          "2YI.4.6.0.0.96.109.2.LL.1CQ/21.95-125.07/",
+          "8S.6.4.0.1.101.116.2.192.23B/22.44-136.56/",
+          "ME.7.9.0.0/20.54-121.58",
+          "CE.0.1.0.0.110.129.2.23B.LL/15.05-131.73/",
+          "4E7.0.1.0.0.111.129.1.23B/34.67-130.00/",
+          "11F.4.3.1.0.116.135.4.B7.192/11.57-114.08/",
+          "EQ7.0.0.0.0/6.00-300.00",
+          "DPB/0.00-0.00"
+        ],
+        "bowl": [
+          "17W.29.18.0.1",
+          "LL.30.24.0.1",
+          "192.26.24.0.1",
+          "23B.20.24.0.4",
+          "2XL.14.6.0.0",
+          "5YJ.17.24.0.0"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17A": "Sediqullah Atal",
+          "17W": "Matthew Forde",
+          "192": "Ramon Simmonds",
+          "1CQ": "Brandon King",
+          "1KE": "Johnson Charles",
+          "23B": "Shamar Springer",
+          "2XL": "Justin Greaves",
+          "2YI": "Darwish Rasooli",
+          "4": "Kuthethur Vasudevadas",
+          "4E7": "Shahidullah Kamal",
+          "5YJ": "Gudakesh Motie",
+          "8S": "Mohammad Nabi",
+          "B7": "Shimron Hetmyer",
+          "CE": "Rashid Khan",
+          "DPB": "Ziaur Rahman Sharifi",
+          "EQ7": "Abdullah Ahmadzai",
+          "LL": "Khary Pierre",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10U.40.34.10Q.28.27.74.61",
+          "10U.15.13.17A.7.11.22.24",
+          "10U.7.5.2YI.4.6.13.11",
+          "10U.1.1.8S.6.4.7.5",
+          "10U.10.5.ME.3.3.13.8",
+          "ME.0.0.CE.0.1.0.1",
+          "ME.0.0.4E7.0.1.0.1",
+          "ME.1.2.11F.4.3.6.5",
+          "ME.3.4.EQ7.0.0.3.4"
+        ]
+      },
       "runs": 138,
       "team": "Afghanistan",
       "wickets": 8

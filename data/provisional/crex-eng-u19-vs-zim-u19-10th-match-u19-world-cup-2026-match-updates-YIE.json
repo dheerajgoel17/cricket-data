@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "DAX.0.3.0.0.3.0.2.KC2.KC5/20.20-68.47/",
+          "KPV.8.26.0.0.61.30.2.L9U.ECY/15.50-76.54/",
+          "KPU.33.63.5.0.131.75.1.C2V/10.50-44.37/",
+          "KPM.36.53.3.1.161.107.5.KC0/27.00-73.64/",
+          "KQ1.30.25.1.3.176.118.1.L8H/17.40-66.92/",
+          "KPZ.45.63.3.0/11.33-54.40",
+          "KPK.14.25.1.0.216.136.8.C2V.JVN/13.83-64.84/",
+          "KPQ.9.10.2.0.234.153.2.KC0.L8H/23.43-66.13/",
+          "KPO.13.25.1.0.280.193.2.L8H.JVN/11.00-51.76/",
+          "KPJ.2.3.0.0.289.196.2.L8H.KC0/15.00-44.38/",
+          "HY6.3.5.0.0/1.86-76.47"
+        ],
+        "bowl": [
+          "KC2.12.36.1.1",
+          "L8H.38.60.0.3",
+          "L9U.28.36.1.1",
+          "ECY.41.48.0.0",
+          "KC0.49.60.0.2",
+          "C2V.33.60.1.2"
+        ],
+        "extras": "0.7.7.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "DAX": "Nathaniel Hlabangana",
+          "ECY": "James Minto",
+          "HY6": "Shelton Mazvitorera",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC2": "Alex French",
+          "KC5": "Joseph Moores",
+          "KPJ": "Benny Zuze",
+          "KPK": "Brandon Senzere",
+          "KPM": "Dhruv Patel",
+          "KPO": "Leeroy Chiwaula",
+          "KPQ": "Michael Blignaut",
+          "KPU": "Kian Blignaut",
+          "KPV": "Kupakwashe Muradzi",
+          "KPZ": "Simbarashe Mudzengerere",
+          "KQ1": "Tatenda Chimugoro",
+          "L8H": "Manny Lumsden",
+          "L9U": "Luke Hands"
+        },
+        "partnerships": [
+          "DAX.0.3.KPV.0.0.0.3",
+          "KPV.8.26.KPU.20.32.30.58",
+          "KPU.13.31.KPM.28.39.45.70",
+          "KPM.8.14.KQ1.23.16.32.30",
+          "KQ1.7.9.KPZ.2.6.11.15",
+          "KPZ.3.15.KPK.14.25.18.40",
+          "KPZ.8.8.KPQ.9.10.17.18",
+          "KPZ.24.22.KPO.13.25.40.47",
+          "KPZ.0.6.KPJ.2.3.3.9",
+          "KPZ.8.6.HY6.3.5.12.11"
+        ]
+      },
       "fow": [
         3,
         61,
@@ -22,6 +80,58 @@
     },
     {
       "balls": 168,
+      "card": {
+        "bat": [
+          "KC1.11.10.0.1.18.22.2.HY6.KPM/40.31-88.22/",
+          "KC5.19.20.1.1.40.42.2.HY6.DAX/22.92-78.42/",
+          "KC4.77.72.3.4/20.42-81.67",
+          "JVN.86.66.7.4/73.50-134.86",
+          "M6Z/42.71-82.83",
+          "KC0/16.45-74.49",
+          "C2V/20.22-65.94",
+          "L9U/8.67-57.78",
+          "ECY/19.33-53.70",
+          "L8H/9.50-59.38",
+          "KC2/9.00-50.00"
+        ],
+        "bowl": [
+          "HY6.54.36.0.2",
+          "KQ1.36.36.0.0",
+          "KPK.21.18.0.0",
+          "KPJ.24.12.0.0",
+          "KPM.28.18.0.0",
+          "KPZ.16.36.1.0",
+          "KPO.26.12.0.0"
+        ],
+        "extras": "0.4.12.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "DAX": "Nathaniel Hlabangana",
+          "ECY": "James Minto",
+          "HY6": "Shelton Mazvitorera",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "KPJ": "Benny Zuze",
+          "KPK": "Brandon Senzere",
+          "KPM": "Dhruv Patel",
+          "KPO": "Leeroy Chiwaula",
+          "KPZ": "Simbarashe Mudzengerere",
+          "KQ1": "Tatenda Chimugoro",
+          "L8H": "Manny Lumsden",
+          "L9U": "Luke Hands",
+          "M6Z": "Caleb Falconer"
+        },
+        "partnerships": [
+          "KC1.11.10.KC5.7.8.22.18",
+          "KC5.12.12.KC4.7.10.20.22",
+          "KC4.70.62.JVN.86.66.167.128"
+        ]
+      },
       "fow": [
         18,
         40

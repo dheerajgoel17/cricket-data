@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 215,
+      "card": {
+        "bat": [
+          "DAX.59.85.7.1.178.94.2.9ML.9LW/18.36-67.79/",
+          "KPV.6.11.1.0.17.9.1.DA7/14.67-70.21/",
+          "KPU.0.7.0.0.30.22.2.DA7.MAZ/13.71-46.83/",
+          "KPM.0.1.0.0.32.23.2.MB1.MB0/29.25-71.78/",
+          "KPZ.1.12.0.0.56.35.1.MB1/18.83-60.11/",
+          "KPO.5.14.0.0.85.54.3.9LV/11.40-51.82/",
+          "KPK.15.39.2.0.148.82.3.DA7/13.86-63.40/",
+          "KPQ.5.16.0.0.193.107.2.FUT.MAZ/21.63-67.05/",
+          "KQ1.9.10.1.0.196.108.2.FUT.MB1/19.50-75.48/",
+          "KPW.7.7.1.0.215.128.1.9ML/1.50-30.00/",
+          "HY6.12.14.1.0/2.29-72.73"
+        ],
+        "bowl": [
+          "DA7.16.48.4.3",
+          "MB1.36.54.0.2",
+          "FUT.14.42.1.2",
+          "9LV.20.24.0.1",
+          "9ML.39.47.0.2"
+        ],
+        "extras": "1.2.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "DA7": "Ali Raza",
+          "DAX": "Nathaniel Hlabangana",
+          "FUT": "Abdul Subhan",
+          "HY6": "Shelton Mazvitorera",
+          "KPK": "Brandon Senzere",
+          "KPM": "Dhruv Patel",
+          "KPO": "Leeroy Chiwaula",
+          "KPQ": "Michael Blignaut",
+          "KPU": "Kian Blignaut",
+          "KPV": "Kupakwashe Muradzi",
+          "KPW": "Panashe Mazai",
+          "KPZ": "Simbarashe Mudzengerere",
+          "KQ1": "Tatenda Chimugoro",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam"
+        },
+        "partnerships": [
+          "DAX.3.6.KPV.6.11.9.17",
+          "DAX.12.6.KPU.0.7.13.13",
+          "DAX.1.1.KPM.0.1.1.2",
+          "DAX.10.12.KPZ.1.12.12.24",
+          "DAX.13.15.KPO.5.14.19.29",
+          "DAX.12.24.KPK.15.39.28.63",
+          "DAX.8.21.KPQ.2.10.12.31",
+          "KPQ.3.6.KQ1.9.9.13.15",
+          "KQ1.0.1.KPW.1.2.1.3",
+          "KPW.6.5.HY6.12.14.20.19"
+        ]
+      },
       "runs": 128,
       "team": "Zimbabwe U19",
       "wickets": 10
     },
     {
       "balls": 158,
+      "card": {
+        "bat": [
+          "MAS.74.75.6.3/56.86-129.22",
+          "CWF.3.8.0.0.21.19.2.KPW.KPV/15.80-50.00/",
+          "9PE.26.23.5.0.65.68.1.KPQ/51.33-87.75/",
+          "9LV.24.53.0.0/30.40-53.90",
+          "9LW/36.60-82.43",
+          "MB0/23.40-76.97",
+          "MAZ/41.50-113.70",
+          "FUT/14.00-43.08",
+          "9ML/6.67-54.05",
+          "MB1/4.00-32.00",
+          "DA7/0.50-25.00"
+        ],
+        "bowl": [
+          "KPZ.20.18.0.0",
+          "KPW.36.60.1.1",
+          "HY6.15.12.0.0",
+          "KQ1.11.6.0.0",
+          "KPQ.38.56.0.1",
+          "KPK.11.6.0.0"
+        ],
+        "extras": "1.0.3.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "CWF": "Ali Hassan Baloch",
+          "DA7": "Ali Raza",
+          "FUT": "Abdul Subhan",
+          "HY6": "Shelton Mazvitorera",
+          "KPK": "Brandon Senzere",
+          "KPQ": "Michael Blignaut",
+          "KPV": "Kupakwashe Muradzi",
+          "KPW": "Panashe Mazai",
+          "KPZ": "Simbarashe Mudzengerere",
+          "KQ1": "Tatenda Chimugoro",
+          "MAS": "Sameer Minhas",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam"
+        },
+        "partnerships": [
+          "MAS.15.14.CWF.3.8.19.22",
+          "MAS.20.21.9PE.26.23.49.44",
+          "MAS.39.40.9LV.24.53.64.93"
+        ]
+      },
       "runs": 132,
       "team": "Pakistan U19",
       "wickets": 2

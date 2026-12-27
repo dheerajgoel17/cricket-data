@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.0.1.0.0.1.0.4.5YJ/25.84-134.83/",
+          "10Q.87.56.8.3/30.55-110.89",
+          "17A.2.4.0.0.14.19.2.18L.1CQ/23.50-117.79/",
+          "2YI.84.59.8.2.120.181.2.17W.B7/16.06-114.23/",
+          "8S/22.38-136.55",
+          "1CG/16.50-120.31",
+          "ME/20.54-121.58",
+          "CE/15.05-131.73",
+          "174/7.78-92.11",
+          "11F/11.57-114.08",
+          "DPB/-"
+        ],
+        "bowl": [
+          "18L.30.24.0.1",
+          "17W.51.24.0.1",
+          "LL.42.24.0.0",
+          "CFG.40.24.0.0",
+          "5YJ.18.24.0.0"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "17W": "Matthew Forde",
+          "18L": "Jayden Seales",
+          "1CG": "Azmatullah Omarzai",
+          "1CQ": "Brandon King",
+          "2YI": "Darwish Rasooli",
+          "5YJ": "Gudakesh Motie",
+          "8S": "Mohammad Nabi",
+          "B7": "Shimron Hetmyer",
+          "CE": "Rashid Khan",
+          "CFG": "Shamar Joseph",
+          "DPB": "Ziaur Rahman Sharifi",
+          "LL": "Khary Pierre",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10U.0.1.10Q.0.0.0.1",
+          "10Q.17.9.17A.2.4.19.13",
+          "10Q.70.47.2YI.84.59.162.106"
+        ]
+      },
       "runs": 181,
       "team": "Afghanistan",
       "wickets": 3
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1CQ.4.4.1.0.4.5.1.11F/25.43-133.65/",
+          "J6.4.11.0.0.29.38.2.DPB.2YI/29.70-154.29/",
+          "1KE.27.16.3.2.32.42.5.11F/23.30-129.23/",
+          "2X9.3.9.0.0.52.50.5.CE/40.00-126.98/",
+          "B7.3.7.0.0.41.47.2.CE.2YI/20.59-126.08/",
+          "AET.30.24.2.2.86.95.2.DPB.10U/-/",
+          "17W.25.21.2.1.106.132.2.174.2YI/14.00-150.00/",
+          "5YJ.28.15.2.2.108.133.1.174/12.77-127.69/",
+          "LL.3.6.0.0.117.140.5.DPB/5.67-70.83/",
+          "CFG.4.5.0.0/28.00-155.56",
+          "18L.3.2.0.0/4.00-100.00"
+        ],
+        "bowl": [
+          "11F.29.24.0.2",
+          "1CG.12.18.0.0",
+          "DPB.36.24.0.3",
+          "CE.19.24.0.2",
+          "8S.2.6.0.0",
+          "174.34.18.0.2",
+          "ME.9.6.0.0"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "17W": "Matthew Forde",
+          "18L": "Jayden Seales",
+          "1CG": "Azmatullah Omarzai",
+          "1CQ": "Brandon King",
+          "1KE": "Johnson Charles",
+          "2X9": "Amir Jangoo",
+          "2YI": "Darwish Rasooli",
+          "5": "Murali Vijay",
+          "5YJ": "Gudakesh Motie",
+          "8S": "Mohammad Nabi",
+          "AET": "Quentin Sampson",
+          "B7": "Shimron Hetmyer",
+          "CE": "Rashid Khan",
+          "CFG": "Shamar Joseph",
+          "DPB": "Ziaur Rahman Sharifi",
+          "J6": "Evin Lewis",
+          "LL": "Khary Pierre",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1CQ.4.4.J6.0.0.5.4",
+          "J6.4.11.1KE.23.14.33.25",
+          "1KE.4.2.2X9.0.1.4.3",
+          "2X9.2.2.B7.3.7.5.9",
+          "2X9.1.6.AET.2.5.3.11",
+          "AET.28.19.17W.17.15.45.34",
+          "17W.8.6.5YJ.28.14.37.20",
+          "5YJ.0.1.LL.1.1.1.2",
+          "LL.2.5.CFG.4.4.7.9",
+          "CFG.0.1.18L.3.2.3.3"
+        ]
+      },
       "runs": 143,
       "team": "West Indies",
       "wickets": 9

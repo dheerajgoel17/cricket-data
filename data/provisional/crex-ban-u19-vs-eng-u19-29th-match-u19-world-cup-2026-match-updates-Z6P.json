@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 229,
+      "card": {
+        "bat": [
+          "G54.6.3.1.0.3.7.2.D55.ECY/23.75-100.53/",
+          "G55.31.36.4.0.67.53.2.C2V.JVN/27.56-84.07/",
+          "G57.20.46.0.0.109.71.2.KC0.KC4/38.50-67.69/",
+          "G5B.10.27.1.0.113.72.1.KC0/46.25-76.13/",
+          "G53.9.18.1.0.142.90.2.L8H.KC1/31.00-83.46/",
+          "KLW.25.34.3.0.194.119.5.ECY/57.67-74.89/",
+          "G59.1.8.0.0.158.105.2.EIQ.JVN/40.00-120.00/",
+          "M4Z.18.32.1.0.229.136.2.L8H.KC1/0.00-0.00/",
+          "KLV.0.7.0.0.202.120.2.D55.KC5/11.00-33.33/",
+          "G5C.5.10.0.0.215.126.2.D55.KC0/3.25-29.55/",
+          "D5R.2.8.0.0/2.20-31.43"
+        ],
+        "bowl": [
+          "D55.28.42.0.3",
+          "EIQ.16.30.0.1",
+          "C2V.40.54.2.1",
+          "ECY.17.42.2.1",
+          "KC0.15.24.0.2",
+          "L8H.18.37.1.2"
+        ],
+        "extras": "1.1.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "D5R": "Iqbal Hossain Emmon",
+          "ECY": "James Minto",
+          "EIQ": "Alex Green",
+          "G53": "Rizan Hossain",
+          "G54": "Zawad Abrar",
+          "G55": "Rifat Beg",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5B": "Kalam Siddiki Aleen",
+          "G5C": "MD Al Fahad",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "KLV": "Shadhin Islam",
+          "KLW": "MD Abdullah",
+          "L8H": "Manny Lumsden",
+          "M4Z": "Shahriar Ahmed"
+        },
+        "partnerships": [
+          "G54.6.3.G55.0.0.7.3",
+          "G55.31.36.G57.12.28.46.64",
+          "G57.8.18.G5B.10.24.18.42",
+          "G5B.0.3.G53.1.1.1.4",
+          "G53.8.17.KLW.10.12.18.29",
+          "KLW.12.8.G59.1.8.15.16",
+          "KLW.3.14.M4Z.9.22.14.36",
+          "M4Z.1.1.KLV.0.7.1.8",
+          "M4Z.1.3.G5C.5.10.6.13",
+          "M4Z.7.6.D5R.2.8.10.14"
+        ]
+      },
       "runs": 136,
       "team": "Bangladesh U19",
       "wickets": 10
     },
     {
       "balls": 145,
+      "card": {
+        "bat": [
+          "KC1.27.29.5.0.54.39.2.G5C.G53/36.00-87.52/",
+          "KC5.1.6.0.0.14.3.2.G5C.KLV/26.53-85.59/",
+          "KC4.34.50.2.1.122.117.2.G59.G55/39.46-104.91/",
+          "JVN.59.50.5.2/80.40-126.02",
+          "M6Z.9.10.1.0/41.38-83.80",
+          "KC0/16.17-76.08",
+          "C2V/21.89-68.17",
+          "D55/23.00-94.85",
+          "ECY/19.33-53.70",
+          "L8H/9.50-59.38",
+          "EIQ/6.33-67.86"
+        ],
+        "bowl": [
+          "G5C.37.42.0.2",
+          "G59.30.37.0.1",
+          "M4Z.18.18.0.0",
+          "D5R.15.18.0.0",
+          "KLV.15.6.0.0",
+          "G57.17.18.0.0",
+          "G54.4.6.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "D5R": "Iqbal Hossain Emmon",
+          "ECY": "James Minto",
+          "EIQ": "Alex Green",
+          "G53": "Rizan Hossain",
+          "G54": "Zawad Abrar",
+          "G55": "Rifat Beg",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5C": "MD Al Fahad",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "KLV": "Shadhin Islam",
+          "L8H": "Manny Lumsden",
+          "M4Z": "Shahriar Ahmed",
+          "M6Z": "Caleb Falconer"
+        },
+        "partnerships": [
+          "KC1.2.8.KC5.1.6.3.14",
+          "KC1.25.21.KC4.10.19.36.40",
+          "KC4.24.31.JVN.48.37.78.68",
+          "JVN.11.13.M6Z.9.10.20.23"
+        ]
+      },
       "runs": 137,
       "team": "England U19",
       "wickets": 3

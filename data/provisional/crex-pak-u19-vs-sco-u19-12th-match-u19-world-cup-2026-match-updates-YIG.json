@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 289,
+      "card": {
+        "bat": [
+          "MOL.4.2.1.0.2.4.1.DA7/-/",
+          "FCT.37.72.3.0.176.115.1.9ML/-/",
+          "MFB.2.4.0.0.6.12.1.DA7/-/",
+          "MFD.21.45.1.0.101.59.2.9ML.MAS/-/",
+          "MFA.12.16.2.0.123.75.5.9ML/-/",
+          "MFF.30.35.3.0.172.115.1.DA7/-/",
+          "MOF.25.36.0.1.275.182.2.MB1.9LV/-/",
+          "MFE.33.56.0.2.256.173.2.DA7.FUT/-/",
+          "MFG.5.17.0.0.282.184.4.MAZ/-/",
+          "MOM.2.4.0.0.289.187.2.FUT.MAS/-/",
+          "MON.1.4.0.0/-"
+        ],
+        "bowl": [
+          "DA7.37.60.0.4",
+          "MB1.29.54.1.1",
+          "FUT.36.55.0.1",
+          "9LV.31.60.0.0",
+          "9ML.46.54.0.3",
+          "MB0.8.6.0.0"
+        ],
+        "extras": "0.0.13.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9ML": "Momin Qamar",
+          "DA7": "Ali Raza",
+          "FCT": "Thomas Knight",
+          "FUT": "Abdul Subhan",
+          "MAS": "Sameer Minhas",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MFA": "Finlay Carter",
+          "MFB": "Max Chaplin",
+          "MFD": "Rory Grant",
+          "MFE": "Finlay Jones",
+          "MFF": "Ollie Jones",
+          "MFG": "Ethan Ramsay",
+          "MOF": "Manu Saraswat",
+          "MOL": "Theo Robinson",
+          "MOM": "Jake Woodhouse",
+          "MON": "Shlok Thaker"
+        },
+        "partnerships": [
+          "MOL.4.2.FCT.0.0.4.2",
+          "FCT.0.0.MFB.2.4.8.4",
+          "FCT.23.50.MFD.21.45.47.95",
+          "FCT.4.6.MFA.12.16.16.22",
+          "FCT.10.14.MFF.30.35.40.49",
+          "FCT.0.2.MOF.0.2.0.4",
+          "MOF.20.26.MFE.33.56.58.82",
+          "MOF.5.8.MFG.3.11.9.19",
+          "MFG.2.6.MOM.0.1.2.7",
+          "MOM.2.3.MON.1.4.3.7"
+        ]
+      },
       "runs": 187,
       "team": "Scotland U19",
       "wickets": 10
     },
     {
       "balls": 259,
+      "card": {
+        "bat": [
+          "CWF.15.33.1.0.58.43.1.MFF/16.00-51.20/",
+          "MAS.28.30.3.0.67.48.5.MFF/61.67-133.09/",
+          "9PE.75.85.5.2.229.159.2.MOF.MFA/46.60-87.59/",
+          "9LV.47.92.3.0.248.185.2.MOF.MON/26.25-55.26/",
+          "9LW.18.11.2.1/33.00-78.20",
+          "MB0.0.9.0.0/23.40-81.82",
+          "MAZ/41.50-113.70",
+          "FUT/14.00-43.08",
+          "9ML/6.67-54.05",
+          "MB1/4.00-32.00",
+          "DA7/0.50-25.00"
+        ],
+        "bowl": [
+          "MON.18.18.0.0",
+          "MFE.37.54.0.0",
+          "MFG.28.42.0.0",
+          "MFF.41.60.0.2",
+          "MOF.46.55.1.2",
+          "MOM.20.30.0.0"
+        ],
+        "extras": "0.0.6.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "CWF": "Ali Hassan Baloch",
+          "DA7": "Ali Raza",
+          "FUT": "Abdul Subhan",
+          "MAS": "Sameer Minhas",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MFA": "Finlay Carter",
+          "MFE": "Finlay Jones",
+          "MFF": "Ollie Jones",
+          "MFG": "Ethan Ramsay",
+          "MOF": "Manu Saraswat",
+          "MOM": "Jake Woodhouse",
+          "MON": "Shlok Thaker"
+        },
+        "partnerships": [
+          "CWF.15.33.MAS.24.25.43.58",
+          "MAS.4.5.9PE.1.4.5.9",
+          "9PE.74.81.9LV.36.81.111.162",
+          "9LV.11.11.9LW.13.9.26.20",
+          "9LW.5.2.MB0.0.9.5.11"
+        ]
+      },
       "runs": 190,
       "team": "Pakistan U19",
       "wickets": 4

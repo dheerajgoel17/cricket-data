@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "CWF.39.68.1.1.149.114.2.FVM.DP6/11.00-43.14/",
+          "MAS.56.49.6.1.94.78.2.FYF.M50/71.00-131.48/",
+          "9PE.43.59.3.1.211.169.2.I1U.M50/70.50-101.44/",
+          "9LV.25.30.3.0.202.166.2.I1U.I1T/31.00-55.36/",
+          "9LW.21.24.3.0.259.209.2.M50.I1T/33.50-81.71/",
+          "MB0.11.14.2.0.233.191.4.FVM.I1T/27.50-98.21/",
+          "MAZ.8.13.0.1.256.209.1.FYE/71.00-131.48/",
+          "MAY.19.22.0.1/5.50-55.00",
+          "9ML.2.6.0.0.268.214.5.D5H/0.00-0.00/",
+          "FUT.7.14.1.0.296.229.2.M50.FYD/-/",
+          "FUX.1.1.0.0/1.00-50.00"
+        ],
+        "bowl": [
+          "M50.48.60.1.2",
+          "D5H.39.60.2.1",
+          "FYE.50.60.0.1",
+          "FYF.19.42.1.1",
+          "FVM.31.30.0.1",
+          "I1U.50.48.0.2"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "CWF": "Ali Hassan Baloch",
+          "D5H": "Wahidullah Zadran",
+          "DP6": "Khalid Ahmadzai",
+          "FUT": "Abdul Subhan",
+          "FUX": "Umar Zaib",
+          "FVM": "Uzairullah Niazai",
+          "FYD": "Abdul Aziz",
+          "FYE": "Nooristani Omarzai",
+          "FYF": "Khatir Stanikzai",
+          "I1T": "Duplicate Mahboob Khan",
+          "I1U": "Zaitullah Shaheen",
+          "M50": "Salam Khan Ahmadzai",
+          "MAS": "Sameer Minhas",
+          "MAY": "Daniyal Ali Khan",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan"
+        },
+        "partnerships": [
+          "CWF.22.45.MAS.56.49.78.94",
+          "CWF.17.22.9PE.17.33.35.55",
+          "CWF.0.0.9LV.0.1.0.1",
+          "9PE.24.22.9LV.25.29.53.51",
+          "9PE.2.4.9LW.1.5.3.9",
+          "9LW.10.8.MB0.11.14.22.22",
+          "9LW.10.10.MAZ.8.13.18.23",
+          "9LW.0.1.MAY.0.2.0.3",
+          "MAY.3.3.9ML.2.6.5.9",
+          "MAY.8.14.FUT.7.14.15.28",
+          "MAY.8.3.FUX.1.1.9.4"
+        ]
+      },
       "runs": 238,
       "team": "Pakistan U19",
       "wickets": 9
     },
     {
       "balls": 182,
+      "card": {
+        "bat": [
+          "KDX.9.10.2.0.12.15.2.FUX.MAZ/60.50-70.35/",
+          "DP6.15.10.1.1.23.26.1.FUX/38.75-90.12/",
+          "M51.20.42.2.0.96.59.4.9LV/37.00-84.09/",
+          "FVM.0.3.0.0.32.26.1.FUX/18.63-75.63/",
+          "DP8.29.56.2.0.151.89.2.FUX.9LV/-/",
+          "FYB.2.5.0.0.110.65.1.9ML/19.67-59.60/",
+          "FYF.18.42.1.1.170.104.3.9LV/11.00-47.83/",
+          "FYE.2.4.0.0.175.104.2.9ML.9PE/34.00-80.95/",
+          "I1U.0.4.0.0.174.104.5.9LV/0.67-22.22/",
+          "D5H.0.0.0.0/14.00-82.35",
+          "M50.1.7.0.0.182.105.5.FUX/2.50-71.43/"
+        ],
+        "bowl": [
+          "FUT.27.42.1.0",
+          "FUX.31.44.0.5",
+          "MAY.14.30.0.0",
+          "9ML.26.48.0.2",
+          "9PE.4.6.0.0",
+          "9LV.2.12.1.2"
+        ],
+        "extras": "0.1.7.1.0",
+        "names": {
+          "5": "Murali Vijay",
+          "9LV": "Ahmed Hussain",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "D5H": "Wahidullah Zadran",
+          "DP6": "Khalid Ahmadzai",
+          "DP8": "Mahboob Khan",
+          "FUT": "Abdul Subhan",
+          "FUX": "Umar Zaib",
+          "FVM": "Uzairullah Niazai",
+          "FYB": "Azizullah Mia Khil",
+          "FYE": "Nooristani Omarzai",
+          "FYF": "Khatir Stanikzai",
+          "I1U": "Zaitullah Shaheen",
+          "KDX": "Osman Sadat",
+          "M50": "Salam Khan Ahmadzai",
+          "M51": "Faisal Shinozada",
+          "MAY": "Daniyal Ali Khan",
+          "MAZ": "Hamza Zahoor"
+        },
+        "partnerships": [
+          "KDX.9.10.DP6.5.2.15.12",
+          "DP6.10.8.M51.1.3.11.11",
+          "M51.0.6.FVM.0.3.0.9",
+          "M51.19.33.I1T.13.31.33.64",
+          "I1T.4.9.FYB.2.5.6.14",
+          "I1T.12.16.FYF.6.25.24.41",
+          "FYF.12.17.FYE.2.3.15.20",
+          "FYE.0.0.I1U.0.4.0.4",
+          "FYE.0.1.D5H.0.0.0.1",
+          "D5H.0.0.M50.1.7.1.7"
+        ]
+      },
       "runs": 105,
       "team": "Afghanistan U19",
       "wickets": 10

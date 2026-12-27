@@ -5,6 +5,62 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4VJ.30.18.6.0.35.67.2.DLR.8A/-/",
+          "4VM.20.10.1.2.25.54.2.5EU.DH2/-/",
+          "4VH.39.22.7.1.63.135.2.5EU.4Y6/-/",
+          "4WX.56.33.6.3.99.170.2.5EU.4WV/-/",
+          "M26.4.9.0.0.79.146.2.DH2.DLR/-/",
+          "14F.3.6.0.0.92.154.2.147.8A/-/",
+          "MX.19.10.2.1/-",
+          "8VM.21.8.3.1.114.204.2.4X8.4WF/-/",
+          "14M.11.5.0.1.120.217.4.5EU.4WF/-/",
+          "DI9/-",
+          "5FK/-"
+        ],
+        "bowl": [
+          "4X8.44.24.0.1",
+          "DH2.42.24.0.1",
+          "DLR.39.24.0.1",
+          "5EU.30.24.0.3",
+          "147.55.24.0.1"
+        ],
+        "extras": "0.7.6.1.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "14F": "Ben Pomare",
+          "14M": "Fergus Lellman",
+          "4VH": "Joe Carter",
+          "4VJ": "Katene Clarke",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5": "Murali Vijay",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8A": "Martin Guptill",
+          "8VM": "Tim Pringle",
+          "DH2": "Angus Olliver",
+          "DI9": "Joshua Brown",
+          "DLR": "Harjot Johal",
+          "M26": "Xavier Bell",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": [
+          "4VJ.29.15.4VM.20.10.54.25",
+          "4VJ.1.3.4VH.11.7.13.10",
+          "4VH.28.15.4WX.38.14.68.29",
+          "4WX.6.7.M26.4.9.11.16",
+          "4WX.5.7.14F.3.6.8.13",
+          "4WX.7.5.MX.5.2.16.7",
+          "MX.13.7.8VM.21.8.34.15",
+          "MX.1.1.14M.11.5.13.6"
+        ]
+      },
       "fow": [
         25,
         35,
@@ -21,6 +77,62 @@
     },
     {
       "balls": 87,
+      "card": {
+        "bat": [
+          "4Y6.9.8.1.0.25.19.1.5FK/-/",
+          "4WV.0.4.0.0.11.11.2.MX.4VJ/-/",
+          "8A.8.13.1.0.24.19.2.MX.5FK/-/",
+          "8Z.22.12.1.2.49.59.1.8VM/-/",
+          "D79.17.15.1.1.59.68.2.DI9.4WX/-/",
+          "4WF.32.20.5.0/-",
+          "5EU.8.7.1.0.77.97.2.4VM.DI9/-/",
+          "DH2.1.2.0.0.79.98.1.MX/-/",
+          "147.0.1.0.0.80.98.2.MX.4VJ/-/",
+          "DLR.2.4.0.0.86.110.1.8VM/-/",
+          "4X8.0.1.0.0.87.110.5.8VM/-/"
+        ],
+        "bowl": [
+          "5FK.12.18.0.1",
+          "MX.26.18.0.4",
+          "8VM.14.21.0.3",
+          "4VM.36.18.0.1",
+          "DI9.19.12.0.1"
+        ],
+        "extras": "0.3.8.0.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "4VJ": "Katene Clarke",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5": "Murali Vijay",
+          "5EU": "Ryan Harrison",
+          "5FK": "Zak Gibson",
+          "8A": "Martin Guptill",
+          "8VM": "Tim Pringle",
+          "8Z": "Colin Munro",
+          "D79": "Lachlan Stackpole",
+          "DH2": "Angus Olliver",
+          "DI9": "Joshua Brown",
+          "DLR": "Harjot Johal",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": [
+          "4Y6.9.7.4WV.0.4.11.11",
+          "4Y6.0.0.8A.8.13.8.13",
+          "4Y6.0.1.8Z.0.0.0.1",
+          "8Z.22.12.D79.15.12.40.24",
+          "D79.2.3.4WF.6.7.9.10",
+          "4WF.21.11.5EU.8.7.29.18",
+          "4WF.0.0.DH2.1.2.1.2",
+          "4WF.0.0.147.0.1.0.1",
+          "4WF.5.2.DLR.2.4.12.6",
+          "4WF.0.0.4X8.0.1.0.1"
+        ]
+      },
       "fow": [
         11,
         24,

@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "KC1.5.13.1.0.16.12.2.MFE.MOF/38.21-88.58/",
+          "KC5.81.65.5.4.145.200.2.MFE.MOM/22.64-79.25/",
+          "KC4.191.117.18.8.272.354.2.MFB.FCT/26.83-86.56/",
+          "JVN.22.35.2.0.195.247.2.MOM.FCT/95.00-133.80/",
+          "M6Z.32.34.3.0.254.331.2.MOM.MFB/42.71-82.83/",
+          "KC0.13.12.0.1.280.364.2.MOM.MFE/16.45-74.49/",
+          "C2V.15.13.2.0/20.22-65.94",
+          "D55.24.11.0.2/17.00-79.07",
+          "L9U/8.67-57.78",
+          "L8H/9.50-59.38",
+          "EIQ/6.33-67.86"
+        ],
+        "bowl": [
+          "MFE.50.48.1.2",
+          "MFF.66.48.0.0",
+          "MOM.88.60.0.3",
+          "MFG.34.24.0.0",
+          "MP5.38.24.0.0",
+          "MOF.69.54.0.0",
+          "MFB.48.42.0.1"
+        ],
+        "extras": "5.6.10.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "EIQ": "Alex Green",
+          "FCT": "Thomas Knight",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "L8H": "Manny Lumsden",
+          "L9U": "Luke Hands",
+          "M6Z": "Caleb Falconer",
+          "MFB": "Max Chaplin",
+          "MFE": "Finlay Jones",
+          "MFF": "Ollie Jones",
+          "MFG": "Ethan Ramsay",
+          "MOF": "Manu Saraswat",
+          "MOM": "Jake Woodhouse",
+          "MP5": "Ram Sharma"
+        },
+        "partnerships": [
+          "KC1.5.13.KC5.3.3.12.16",
+          "KC5.78.62.KC4.101.67.188.129",
+          "KC4.21.15.JVN.22.35.47.50",
+          "KC4.52.25.M6Z.32.34.84.59",
+          "KC4.17.10.KC0.5.8.23.18",
+          "KC0.8.4.C2V.2.4.10.8",
+          "C2V.13.9.D55.24.11.40.20"
+        ]
+      },
       "runs": 404,
       "team": "England U19",
       "wickets": 6
     },
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "MOL.19.37.2.0.66.38.2.L9U.KC0/4.00-200.00/",
+          "FCT.13.30.1.0.67.38.2.EIQ.JVN/37.00-51.39/",
+          "MFD.2.7.0.0.83.46.2.C2V.KC5/21.00-46.67/",
+          "MOF.10.22.2.0.111.52.2.KC0.JVN/25.00-69.44/",
+          "MFB.22.34.2.1.150.85.2.M6Z.L9U/2.00-50.00/",
+          "MFA.34.55.4.0.218.128.5.KC0/12.00-75.00/",
+          "MFF.0.1.0.0.153.86.1.L8H/30.00-85.71/",
+          "MFE.1.5.0.0.158.87.2.M6Z.L9U/33.00-58.93/",
+          "MOM.18.44.3.0.250.144.2.L8H.JVN/2.00-50.00/",
+          "MFG.20.23.4.0/5.00-29.41",
+          "MP5.1.13.0.0.269.152.2.M6Z.JVN/-/"
+        ],
+        "bowl": [
+          "EIQ.18.42.1.1",
+          "D55.11.24.0.0",
+          "L9U.23.30.0.1",
+          "KC0.39.60.1.2",
+          "C2V.25.60.4.1",
+          "M6Z.19.29.0.3",
+          "L8H.17.24.0.2"
+        ],
+        "extras": "0.0.10.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "EIQ": "Alex Green",
+          "FCT": "Thomas Knight",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC5": "Joseph Moores",
+          "L8H": "Manny Lumsden",
+          "L9U": "Luke Hands",
+          "M6Z": "Caleb Falconer",
+          "MFA": "Finlay Carter",
+          "MFB": "Max Chaplin",
+          "MFD": "Rory Grant",
+          "MFE": "Finlay Jones",
+          "MFF": "Ollie Jones",
+          "MFG": "Ethan Ramsay",
+          "MOF": "Manu Saraswat",
+          "MOL": "Theo Robinson",
+          "MOM": "Jake Woodhouse",
+          "MP5": "Ram Sharma"
+        },
+        "partnerships": [
+          "MOL.19.37.FCT.13.29.38.66",
+          "FCT.0.1.MFD.0.0.0.1",
+          "MFD.2.7.MOF.5.9.8.16",
+          "MOF.5.13.MFB.1.15.6.28",
+          "MFB.21.19.MFA.12.20.33.39",
+          "MFA.1.2.MFF.0.1.1.3",
+          "MFA.0.0.MFE.1.5.1.5",
+          "MFA.21.33.MOM.16.28.41.61",
+          "MOM.2.16.MFG.14.16.16.32",
+          "MFG.6.7.MP5.1.13.8.20"
+        ]
+      },
       "runs": 152,
       "team": "Scotland U19",
       "wickets": 10

@@ -5,12 +5,115 @@
   "innings": [
     {
       "balls": 171,
+      "card": {
+        "bat": [
+          "MI9.2.7.0.0.13.11.5.DA7/1.00-14.29/",
+          "MIA.39.27.6.2.47.59.2.MB1.9ML/11.00-169.23/",
+          "D77.15.16.2.1.51.59.2.FUT.MAZ/13.00-61.32/",
+          "DF3.6.12.1.0.69.67.2.DA7.MB1/43.75-104.79/",
+          "MIC.2.8.0.0.73.67.2.FUT.9ML/23.00-48.94/",
+          "MID.0.6.0.0.81.67.2.DA7.MAZ/0.00-0.00/",
+          "M4X.0.2.0.0.75.67.2.FUT.MAZ/18.00-66.67/",
+          "MIF.10.22.1.0.125.84.2.9ML.MB1/37.00-77.08/",
+          "D7J.17.48.1.0.159.105.2.FUT.MAZ/5.00-55.56/",
+          "MIH.13.14.1.0.171.110.4.MAZ.MB2/-/",
+          "MP6.2.9.0.0/-"
+        ],
+        "bowl": [
+          "DA7.36.42.2.3",
+          "MB1.35.42.0.1",
+          "FUT.11.39.3.4",
+          "9ML.21.30.0.1",
+          "9LV.7.18.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9ML": "Momin Qamar",
+          "D77": "Tom Jones",
+          "D7J": "Mason Clarke",
+          "DA7": "Ali Raza",
+          "DF3": "Snehith Reddy",
+          "FUT": "Abdul Subhan",
+          "M4X": "Jaskaran Sandhu",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MB2": "Mohammad Shayan",
+          "MI9": "Marco William Alpe",
+          "MIA": "Hugo Bogue",
+          "MIC": "Jacob Cotter",
+          "MID": "Brandon Matzopoulos",
+          "MIF": "Callum Samson",
+          "MIH": "Hunter Shore",
+          "MP6": "Luke Harrison"
+        },
+        "partnerships": [
+          "MI9.2.7.MIA.8.6.11.13",
+          "MIA.31.21.D77.15.13.48.34",
+          "D77.0.3.DF3.0.1.0.4",
+          "DF3.6.11.MIC.2.7.8.18",
+          "MIC.0.1.MID.0.3.0.4",
+          "MID.0.0.M4X.0.2.0.2",
+          "MID.0.3.MIF.0.3.0.6",
+          "MIF.10.19.D7J.6.25.17.44",
+          "D7J.11.23.MIH.10.11.21.34",
+          "MIH.3.3.MP6.2.9.5.12"
+        ]
+      },
       "runs": 110,
       "team": "New Zealand U19",
       "wickets": 10
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "MAZ.8.11.2.0.17.18.2.D7J.MI9/41.50-113.70/",
+          "MAS.76.59.10.2/67.43-123.24",
+          "9PE.15.24.1.0.85.85.2.MP6.MID/47.71-89.30/",
+          "9LW.11.9.0.1/36.60-82.43",
+          "9LV/35.20-52.54",
+          "MB0/23.40-76.97",
+          "MB2/23.00-68.66",
+          "FUT/14.00-43.08",
+          "9ML/6.67-54.05",
+          "MB1/4.00-32.00",
+          "DA7/0.50-25.00"
+        ],
+        "bowl": [
+          "D7J.34.36.0.1",
+          "MIH.25.30.0.0",
+          "MP6.47.36.0.1",
+          "DF3.6.1.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "D7J": "Mason Clarke",
+          "DA7": "Ali Raza",
+          "DF3": "Snehith Reddy",
+          "FUT": "Abdul Subhan",
+          "MAS": "Sameer Minhas",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MB2": "Mohammad Shayan",
+          "MI9": "Marco William Alpe",
+          "MID": "Brandon Matzopoulos",
+          "MIH": "Hunter Shore",
+          "MP6": "Luke Harrison"
+        },
+        "partnerships": [
+          "MAZ.8.11.MAS.10.6.18.17",
+          "MAS.51.44.9PE.15.24.67.68",
+          "MAS.15.9.9LW.11.9.27.18"
+        ]
+      },
       "runs": 112,
       "team": "Pakistan U19",
       "wickets": 2

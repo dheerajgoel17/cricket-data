@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.1.4.0.0.8.9.2.CFG.LL/25.52-134.75/",
+          "10Q.22.17.4.0.29.37.1.17W/32.25-112.59/",
+          "17A.53.42.2.3.100.152.2.17W.AET/22.48-117.12/",
+          "2YI.68.39.5.3.104.155.2.192.5Z0/19.53-118.91/",
+          "1CG.26.13.1.2/16.50-120.31",
+          "8S.7.5.1.0/22.38-136.55",
+          "ME/20.54-121.58",
+          "CE/15.05-131.73",
+          "174/7.78-92.11",
+          "11F/11.57-114.08",
+          "5XK/5.67-45.95"
+        ],
+        "bowl": [
+          "17W.25.24.0.2",
+          "CFG.35.24.0.1",
+          "192.39.24.0.1",
+          "LL.29.24.0.0",
+          "5YJ.54.24.0.0"
+        ],
+        "extras": "1.6.5.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "17A": "Sediqullah Atal",
+          "17W": "Matthew Forde",
+          "192": "Ramon Simmonds",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "5XK": "Fazalhaq Farooqi",
+          "5YJ": "Gudakesh Motie",
+          "5Z0": "Alick Athanaze",
+          "8S": "Mohammad Nabi",
+          "AET": "Quentin Sampson",
+          "CE": "Rashid Khan",
+          "CFG": "Shamar Joseph",
+          "LL": "Khary Pierre",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10U.1.4.10Q.4.4.9.8",
+          "10Q.18.13.17A.8.8.28.21",
+          "17A.45.34.2YI.68.37.115.71",
+          "2YI.0.2.1CG.2.2.3.4",
+          "1CG.24.11.8S.7.5.34.16"
+        ]
+      },
       "runs": 189,
       "team": "Afghanistan",
       "wickets": 4
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "1CQ.50.41.2.4.91.122.2.11F.2YI/25.12-133.54/",
+          "5Z0.8.12.1.0.17.9.4.10Q/25.08-129.37/",
+          "J6.13.17.2.0.47.38.5.11F/29.28-153.17/",
+          "1KE.0.1.0.0.48.38.1.11F/23.36-129.77/",
+          "B7.46.17.1.6.81.106.2.5XK.10Q/20.27-125.42/",
+          "AET.2.4.0.0.93.123.1.11F/30.00-125.00/",
+          "17W.6.4.1.0.97.129.2.CE.8S/15.57-141.56/",
+          "5YJ.9.6.1.0/13.86-133.79",
+          "LL.11.8.1.1.107.143.2.1CG.2YI/5.00-66.67/",
+          "CFG.0.1.0.0.108.143.2.1CG.CE/32.00-139.13/",
+          "192.1.2.0.0.113.150.2.5XK.10Q/0.00-0.00/"
+        ],
+        "bowl": [
+          "5XK.28.23.0.2",
+          "11F.21.24.0.4",
+          "1CG.20.18.0.2",
+          "CE.19.24.0.1",
+          "174.32.12.0.0",
+          "8S.14.6.0.0",
+          "ME.15.6.0.0"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "17W": "Matthew Forde",
+          "192": "Ramon Simmonds",
+          "1CG": "Azmatullah Omarzai",
+          "1CQ": "Brandon King",
+          "1KE": "Johnson Charles",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "5XK": "Fazalhaq Farooqi",
+          "5YJ": "Gudakesh Motie",
+          "5Z0": "Alick Athanaze",
+          "8S": "Mohammad Nabi",
+          "AET": "Quentin Sampson",
+          "B7": "Shimron Hetmyer",
+          "CE": "Rashid Khan",
+          "CFG": "Shamar Joseph",
+          "J6": "Evin Lewis",
+          "LL": "Khary Pierre",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "1CQ.1.5.5Z0.8.12.9.17",
+          "1CQ.14.13.J6.13.17.29.30",
+          "1CQ.0.0.1KE.0.1.0.1",
+          "1CQ.22.16.B7.46.17.68.33",
+          "1CQ.13.7.AET.2.3.16.10",
+          "AET.0.1.17W.1.1.1.2",
+          "17W.5.3.5YJ.1.1.6.4",
+          "5YJ.2.2.LL.11.8.14.10",
+          "5YJ.0.0.CFG.0.1.0.1",
+          "5YJ.6.3.192.1.2.7.5"
+        ]
+      },
       "runs": 150,
       "team": "West Indies",
       "wickets": 10

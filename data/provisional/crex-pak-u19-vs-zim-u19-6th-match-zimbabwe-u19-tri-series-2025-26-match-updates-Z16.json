@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "CWF.3.6.0.0.25.25.2.HY6.KPQ/20.33-51.26/",
+          "MAS.48.58.7.0.97.88.5.KPO/66.00-126.11/",
+          "9PE.41.53.4.1.128.105.2.KPQ.KQ1/61.33-92.93/",
+          "MB2.1.7.0.0.114.98.5.KPO/-/",
+          "9LV.37.70.1.0.252.195.2.KPW.KPV/28.00-65.12/",
+          "9LW.12.19.2.0.157.123.2.KPU.KPQ/29.33-83.02/",
+          "MB0.34.41.2.2.247.194.2.KPW.KPV/22.00-94.29/",
+          "9ML.0.2.0.0.249.194.1.KPW/1.00-28.57/",
+          "FUT.7.13.0.0/7.00-50.00",
+          "MB1.1.4.0.0.259.198.1.KPW/7.00-33.33/",
+          "MAR.2.11.0.0.279.208.2.HY6.KPU/1.00-11.11/"
+        ],
+        "bowl": [
+          "HY6.29.57.1.2",
+          "KPW.32.48.2.4",
+          "KPJ.31.30.0.0",
+          "KQ1.46.48.0.0",
+          "KPO.25.30.0.2",
+          "KPQ.19.42.1.1",
+          "KPU.24.24.0.1"
+        ],
+        "extras": "1.1.15.5.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "CWF": "Ali Hassan Baloch",
+          "FUT": "Abdul Subhan",
+          "HY6": "Shelton Mazvitorera",
+          "KPJ": "Benny Zuze",
+          "KPO": "Leeroy Chiwaula",
+          "KPQ": "Michael Blignaut",
+          "KPU": "Kian Blignaut",
+          "KPV": "Kupakwashe Muradzi",
+          "KPW": "Panashe Mazai",
+          "KQ1": "Tatenda Chimugoro",
+          "MAR": "Niqab Shafiq",
+          "MAS": "Sameer Minhas",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MB2": "Mohammad Shayan"
+        },
+        "partnerships": [
+          "CWF.21.19.MAS.3.6.25.25",
+          "CWF.27.38.9PE.31.35.63.73",
+          "9PE.0.0.MAS.0.1.0.1",
+          "9PE.9.10.MB2.1.7.10.17",
+          "9PE.1.8.9LV.5.7.7.15",
+          "9LV.5.11.9LW.12.19.18.30",
+          "9LV.27.50.MB0.34.41.71.91",
+          "9LV.0.0.9ML.0.2.0.2",
+          "9LV.0.2.FUT.1.1.1.3",
+          "FUT.1.3.MB1.1.4.3.7",
+          "FUT.5.9.MAR.2.11.10.20"
+        ]
+      },
       "runs": 208,
       "team": "Pakistan U19",
       "wickets": 10

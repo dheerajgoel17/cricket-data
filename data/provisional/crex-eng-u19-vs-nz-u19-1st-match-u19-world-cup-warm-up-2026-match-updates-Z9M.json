@@ -5,12 +5,132 @@
   "innings": [
     {
       "balls": 284,
+      "card": {
+        "bat": [
+          "M5O.27.53.2.0.100.89.2.L8H.L9U/-/",
+          "MIA.34.29.3.2.59.64.1.EIQ/-/",
+          "D77.50.48.3.1.169.163.5.KC0/-/",
+          "DF3.35.37.1.2.166.163.2.EIQ.M6Z/-/",
+          "MI9.4.6.0.0.181.168.1.KC0/-/",
+          "MIC.1.8.0.0.180.168.2.EIQ.KC0/-/",
+          "MID.29.42.2.0.265.230.1.KC2/-/",
+          "M4X.15.15.3.0.209.188.2.KC0.EIQ/-/",
+          "MIF.36.37.1.1/-",
+          "MIB.14.8.2.0.282.263.5.L9U/-/",
+          "MIG.0.1.0.0.284.264.5.D55/-/",
+          "MIH/-",
+          "MP6/-"
+        ],
+        "bowl": [
+          "KC2.42.36.0.1",
+          "D55.13.20.0.1",
+          "EIQ.37.36.0.3",
+          "L9U.33.30.0.1",
+          "C2V.36.60.0.0",
+          "L8H.52.42.0.1",
+          "KC0.45.60.0.3"
+        ],
+        "extras": "0.6.13.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "D77": "Tom Jones",
+          "DF3": "Snehith Reddy",
+          "EIQ": "Alex Green",
+          "KC0": "Ralphie Albert",
+          "KC2": "Alex French",
+          "L8H": "Manny Lumsden",
+          "L9U": "Luke Hands",
+          "M4X": "Jaskaran Sandhu",
+          "M5O": "Aryan Mann",
+          "M6Z": "Caleb Falconer",
+          "MI9": "Marco William Alpe",
+          "MIA": "Hugo Bogue",
+          "MIB": "Harry Burns",
+          "MIC": "Jacob Cotter",
+          "MID": "Brandon Matzopoulos",
+          "MIF": "Callum Samson",
+          "MIG": "Selwin Sanjay",
+          "MIH": "Hunter Shore",
+          "MP6": "Luke Harrison"
+        },
+        "partnerships": [
+          "M5O.15.26.MIA.34.29.64.55",
+          "M5O.8.23.D77.16.18.25.41",
+          "D77.34.29.DF3.35.37.74.66",
+          "D77.0.1.MI9.0.2.0.3",
+          "MI9.4.3.MIC.1.8.5.11",
+          "MI9.0.1.MID.0.0.0.1",
+          "MID.5.13.M4X.15.15.20.28",
+          "MID.24.29.MIF.17.27.42.56",
+          "MIF.18.9.MIB.14.8.33.17",
+          "MIF.1.1.MIG.0.1.1.2"
+        ]
+      },
       "runs": 264,
       "team": "New Zealand U19",
       "wickets": 10
     },
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "KC1.53.47.10.0.80.87.2.M4X.MI9/-/",
+          "KC5.58.74.5.1.179.168.4.MIE/-/",
+          "KC4.4.15.0.0.105.105.2.M4X.MIC/-/",
+          "M6Z.61.57.4.3.198.193.1.MIG/-/",
+          "KC0.52.43.5.1/-",
+          "C2V.19.30.0.1.251.247.4.MIF/-/",
+          "L9U.8.13.1.0/-",
+          "L8H/-",
+          "D55/-",
+          "EIQ/-",
+          "KC2/-"
+        ],
+        "bowl": [
+          "MIH.33.36.0.0",
+          "MIF.44.42.0.0",
+          "MP6.49.48.0.0",
+          "M4X.34.42.0.2",
+          "MIB.42.36.0.0",
+          "MIG.54.60.0.1",
+          "D77.9.12.0.0"
+        ],
+        "extras": "0.1.7.3.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "D77": "Tom Jones",
+          "EIQ": "Alex Green",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "L8H": "Manny Lumsden",
+          "L9U": "Luke Hands",
+          "M4X": "Jaskaran Sandhu",
+          "M6Z": "Caleb Falconer",
+          "MI9": "Marco William Alpe",
+          "MIB": "Harry Burns",
+          "MIC": "Jacob Cotter",
+          "MIE": "Flynn Morey",
+          "MIF": "Callum Samson",
+          "MIG": "Selwin Sanjay",
+          "MIH": "Hunter Shore",
+          "MP6": "Luke Harrison"
+        },
+        "partnerships": [
+          "KC1.53.47.KC5.32.34.87.81",
+          "KC5.11.11.KC4.4.15.18.26",
+          "KC5.15.29.M6Z.46.45.63.74",
+          "M6Z.15.12.KC0.10.7.25.19",
+          "KC0.31.24.C2V.19.30.54.54",
+          "KC0.11.12.L9U.8.13.19.25"
+        ]
+      },
       "runs": 266,
       "team": "England U19",
       "wickets": 5
