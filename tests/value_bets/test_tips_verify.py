@@ -1,11 +1,11 @@
 from value_bets import tips_poll, tips_verify
 
 
-def test_an_explicit_stake_range_is_held_instead_of_choosing_one():
+def test_a_stake_range_is_found_and_no_longer_stops_the_bet():
     text = "If u bet 0.8 unit on Ben stokes\n\nSo invest shai hope on 0.4 or 0.3 unit"
-    assert tips_verify.ambiguous_stake(text) == "ambiguous stake: 0.4 or 0.3 units"
-    assert tips_verify.validate_play({"kind": "prop", "player_name": "Shai Hope"}, text) == "ambiguous stake: 0.4 or 0.3 units"
-    assert tips_verify.ambiguous_stake("2U on Ben Stokes") == ""
+    assert tips_verify.STAKE_RANGE.search(text)[1] == "0.4"
+    assert not tips_verify.STAKE_RANGE.search("2U on Ben Stokes")
+    assert tips_verify.validate_play({"kind": "prop", "player_name": "Shai Hope"}, text) == ""
 
 
 def test_a_team_name_is_never_accepted_as_a_player_prop_subject():

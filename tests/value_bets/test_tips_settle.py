@@ -661,6 +661,15 @@ def test_parlay_books_one_stake_and_reprices_neutral_legs(monkeypatch):
     assert result("lost", None) == ("lost", -2.0)
     assert result("won", None) is None
 
+    # a slip that priced only the whole ticket: full price when every leg wins; a reduced ticket cannot be priced, so the stake comes back
+    def unpriced(*statuses):
+        patch = tips_settle.settle_parlay({**ticket, "legs": [{"odds": None, "test_status": s} for s in statuses]}, [], [])
+        return patch["status"], patch["pnl_u"]
+
+    assert unpriced("won", "won") == ("won", 4.4)
+    assert unpriced("won", "void") == ("void", 0.0)
+    assert unpriced("won", "lost") == ("lost", -2.0)
+
 
 def test_first_innings_top_score_uses_only_first_innings():
     from value_bets.tips_settle import _match_total

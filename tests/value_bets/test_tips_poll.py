@@ -218,7 +218,7 @@ def test_a_post_with_an_explicit_team_total_can_still_carry_the_readers_second_p
         {"market": "team_total_runs", "subject": "AUS W", "stat": "runs", "side_word": "not", "line_text": "336", "price_text": "",
          "action": "back", "number": "", "quote": "AUS W 50 Over Runs\n\n336 Not"}], "note": ""}
     monkeypatch.setattr(tips_read, "enabled", lambda: True)
-    monkeypatch.setattr(tips_read, "read", lambda *a, **k: (answer, None))
+    monkeypatch.setattr(tips_read, "read", lambda *a, **k: answer)
     tips_read._STATE.update(history={}, entries={}, held=[], unverified=0)
     rows = tips_poll._announced_rows(_TC, ext_id="x:2133601226214519070", source="twitter", posted_at="2026-12-17T16:32:27+00:00", text=text)
     assert [(r["pick"]["market"], r["pick"]["side"], r["pick"]["line"], r["units"]) for r in rows] == [

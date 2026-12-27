@@ -4,17 +4,10 @@ from __future__ import annotations
 import re
 from typing import Any
 
-_STAKE_RANGE = re.compile(
+# "0.4 or 0.3 unit": a stake given as a range; the reader takes its first figure
+STAKE_RANGE = re.compile(
     r"(?<![\d.])(\d+(?:\.\d+)?)\s*(?:or|to|/)\s*(\d+(?:\.\d+)?)\s*(?:units?|u|stakes?)\b", re.I
 )
-
-
-def ambiguous_stake(text: str) -> str:
-    """An explicit range ("0.4 or 0.3 unit") is a choice the tipster did not make; hold instead of picking one."""
-    for match in _STAKE_RANGE.finditer(text or ""):
-        if float(match.group(1)) != float(match.group(2)):
-            return f"ambiguous stake: {match.group(1)} or {match.group(2)} units"
-    return ""
 
 
 def _is_fixture_team(name: Any, fixtures: list[dict] | None) -> bool:
@@ -34,13 +27,10 @@ def _is_fixture_team(name: Any, fixtures: list[dict] | None) -> bool:
 
 
 def validate_play(pick: dict, evidence_text: str, fixtures: list[dict] | None = None) -> str:
-    """Return why a proposed play cannot be trusted, or "" when it passes the guardrails.
+    """Return why a proposed play cannot be trusted, or "" when it passes: a team name entered as a player prop.
 
-    The reader has already checked every number against the post/OCR. These checks reject two shapes where a plausible
-    reading still cannot be a bet: a range of explicit stakes, and a team name entered as a player prop.
+    The reader has already checked every number against the post/OCR.
     """
-    if why := ambiguous_stake(evidence_text):
-        return why
     if pick.get("kind") == "prop" and _is_fixture_team(pick.get("player_name"), fixtures):
         return f"player prop subject {pick.get('player_name')!r} is a fixture team, not a player"
     return ""

@@ -220,12 +220,6 @@ def _payload(
         ruled = tips_parse.parse_tip_text(market_text) or {}
         if all(ruled.get(k) == announced_pick.get(k) for k in ("kind", "market", "side")):
             pick = {**announced_pick, "line": ruled["line"], "odds": ruled["odds"]}
-    if not (pick and pick.get("intent") == "tip") and not tips_parse.is_position_update(decision) and not tips_parse.is_profit_shift(decision):
-        from . import tips_ai
-
-        recovered = tips_ai.recover_pick(text) if not (pick and pick.get("intent") == "result_update") else None
-        if recovered:
-            pick = recovered
     intent = (pick or {}).get("intent") or "commentary"
     if tips_parse.is_position_update(decision) or tips_parse.is_profit_shift(decision):
         return {"id": ext_id, "source": source, "tipster_key": tipster.get("tipster_key") or tipster.get("key") or "unknown",
@@ -312,7 +306,7 @@ def drop_receipts(rows: list[dict], parent_rows: list[dict]) -> list[dict]:
 
 def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", photo_url: str = "", thread: str = "",
                     photo_data: dict | None = None, caption: str = "", **kwargs) -> list[dict]:
-    """The rows to send for one post: what the rules read, kept only when two models agree (``tips_read``; off unless enabled)."""
+    """The rows to send for one post: the rules' reading, checked and completed by the reader model (``tips_read``; off unless enabled)."""
     decision = caption.strip() or text  # the caption decides entry/exit; OCR board text must not turn a bet into a CASHOUT
     if not kwargs.get("parent_id") and tips_parse.cashout_odds(decision) is not None and tips_parse.exit_selection(decision):
         # "Green out Stars 1.12" posted without replying to the trade: it closes the tipster's one recent match trade, if there is one.
@@ -335,9 +329,10 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     rows = _board_odds(rows, text, photo_url)
     if rows and tips_parse.reads_verified_wording(decision, str(tipster.get("tipster_key") or tipster.get("key") or "")):
         return rows  # a verified wording the readers do not know: they could only hold it or keep it as text
-    fixtures = _fixtures_for(str(kwargs.get("posted_at") or "")) if tips_read.enabled() else None
+    posted_at = str(kwargs.get("posted_at") or "")
+    fixtures = _fixtures_for(posted_at) if tips_read.enabled() else None
 
-    def rebuild(picks: list[dict]) -> list[dict]:  # the models' plays as rows, each with its own words
+    def rebuild(picks: list[dict]) -> list[dict]:  # the reader's bets as rows, each with its own words
         return [row for i, pick in enumerate(picks) if
                 (row := _payload(tipster, ext_id=f"{ext_id}#{i+1}" if i else ext_id, text=pick.get("line_text") or text,
                                  announced_pick={k: v for k, v in pick.items() if k != "line_text"}, **kwargs))]
@@ -356,7 +351,8 @@ def _announced_rows(tipster: dict, *, ext_id: str, text: str, image: str = "", p
     before = len(tips_read._STATE.get("held") or [])
     out = tips_read.vet(rows, text, str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), ext_id, str(kwargs.get("parent_id") or ""),
                         photo_url, fixtures, _recent_context, None if deterministic else rebuild,
-                        thread=thread, photo_data=photo_data, rules_text=decision, **({"untracked": untracked} if tips_read.gate_enabled() else {}))
+                        thread=thread, photo_data=photo_data, rules_text=decision, posted_at=posted_at,
+                        **({"untracked": untracked} if tips_read.gate_enabled() else {}))
     held = tips_read._STATE.get("held") or []
     if rows and not out and len(held) > before and held[-1].get("id") == ext_id:
         _HOLDS[ext_id] = {"id": ext_id, "tipster_key": str(tipster.get("tipster_key") or tipster.get("key") or "unknown"), "text": text, "image": image,
@@ -541,7 +537,7 @@ _FIXTURES: dict[tuple, list[dict]] = {}
 
 
 def _fixtures_for(posted_at: str) -> list[dict]:
-    """The matches around a post's time (schedule, stored matches, pending scrapes) as sides the models may name; empty when unknown."""
+    """The matches around a post's time (schedule, pending scrapes, stored matches) with gender, format and start, for the reader to choose from."""
     from cricket_data.registry import pending_provisional
     from cricket_data.store import Store
 
@@ -552,18 +548,20 @@ def _fixtures_for(posted_at: str) -> list[dict]:
         return []
     if days not in _FIXTURES:
         store, found = Store(ROOT / "data"), []
-        found.extend(m for m in pending_provisional(store) if m["date"] in days)
-        for month in sorted({d[:7] for d in days}):
-            found.extend(m for m in store.read("matches", month) if m["date"] in days)
         schedule = store.root / "fixtures" / "upcoming.csv"
         if schedule.is_file():
             with schedule.open(encoding="utf-8", newline="") as f:
-                found.extend({"team_a": m["team_a"], "team_b": m["team_b"]} for m in csv.DictReader(f) if m["start_utc"][:10] in days)
+                found.extend({**m, "date": m["start_utc"][:10], "match_type": m.get("format")} for m in csv.DictReader(f) if m["start_utc"][:10] in days)
+        found.extend(m for m in pending_provisional(store) if m["date"] in days)
+        for month in sorted({d[:7] for d in days}):
+            found.extend(m for m in store.read("matches", month) if m["date"] in days)
         seen: dict[tuple, dict] = {}
         for m in found:
             if m.get("team_a") and m.get("team_b"):
-                seen.setdefault((m["team_a"], m["team_b"]), {"a": m["team_a"], "b": m["team_b"]})
-        _FIXTURES[days] = list(seen.values())[:40]
+                seen.setdefault((m["team_a"], m["team_b"], m.get("gender") or "", m["date"]),
+                                {"a": m["team_a"], "b": m["team_b"], "gender": m.get("gender") or "", "type": m.get("match_type") or "",
+                                 "start": m.get("start_utc") or m["date"]})
+        _FIXTURES[days] = list(seen.values())[:120]
     return _FIXTURES[days]
 
 
@@ -1092,10 +1090,6 @@ def run(
     result: dict[str, Any] = {"tipsters": len(tipsters), "collected": len(tips), "sources": sources}
     if new_state.get("held"):
         result["held_posts"] = [{"id": h["id"], "tries": h.get("tries", 1), "why": h.get("why")} for h in new_state["held"]]
-    from . import tips_ai
-
-    if tips_ai.enabled():
-        result["ai_recovery"] = tips_ai.usage()
     if tips_read.enabled():
         result["ai_read"] = tips_read.usage()
         if line := tips_read.status_line():
