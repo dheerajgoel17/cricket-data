@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "CFT.8.8.2.0.12.9.2.73R.1FG/24.64-120.44/",
+          "5H5.24.27.3.1.44.44.2.OO.1FG/25.68-128.08/",
+          "15C.64.43.10.1/9.80-132.43",
+          "1F5.6.6.1.0.52.53.1.751/23.69-129.13/",
+          "1EP.0.3.0.0.60.63.2.739.LM/26.43-138.58/",
+          "5M6.7.5.1.0.73.78.2.751.F9/20.63-118.71/",
+          "97.0.1.0.0.74.78.1.751/31.75-72.16/",
+          "1EN.9.8.1.0.88.98.2.751.73R/24.33-108.31/",
+          "KU.7.5.1.0.95.107.2.73R.LM/13.21-120.13/",
+          "DD.0.2.0.0.103.123.4.1FG.73R/4.00-57.14/",
+          "D6.0.0.0.0/4.71-53.66"
+        ],
+        "bowl": [
+          "LM.18.12.0.0",
+          "73R.25.24.0.2",
+          "11X.21.18.1.0",
+          "OO.31.18.0.1",
+          "751.18.24.0.4",
+          "739.16.12.0.1"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "15C": "Jack Lees",
+          "1EN": "Corbin Bosch",
+          "1EP": "Dayyaan Galiem",
+          "1F5": "Sibonelo Makhanya",
+          "1FG": "Ryan Rickelton",
+          "2": "Ganapathi Vignesh",
+          "5H5": "Rivaldo Moonsamy",
+          "5M6": "Neil Brand",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "97": "David Wiese",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "DD": "Lungi Ngidi",
+          "F9": "Temba Bavuma",
+          "KU": "Junior Dala",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "CFT.8.8.5H5.1.4.9.12",
+          "5H5.23.23.15C.10.9.35.32",
+          "15C.2.2.1F5.6.6.9.8",
+          "15C.9.5.1EP.0.3.10.8",
+          "15C.8.8.5M6.7.5.15.13",
+          "15C.0.0.97.0.1.0.1",
+          "15C.11.6.1EN.9.8.20.14",
+          "15C.2.2.KU.7.5.9.7",
+          "15C.16.6.DD.0.2.16.8",
+          "15C.6.5.D6.0.0.8.5"
+        ]
+      },
       "runs": 131,
       "team": "Titans",
       "wickets": 9
     },
     {
       "balls": 88,
+      "card": {
+        "bat": [
+          "1FG.38.26.0.3.58.88.2.5M6.1EN/27.03-135.77/",
+          "JF.2.4.0.0.6.3.2.97.CFT/33.68-123.36/",
+          "JS.73.45.8.1/36.06-131.20",
+          "F9.19.13.3.0/30.78-126.73",
+          "OO/26.54-129.05",
+          "2OM/22.50-125.44",
+          "739/20.47-125.31",
+          "11X/10.21-109.58",
+          "73R/32.00-74.42",
+          "LM/3.75-60.00",
+          "751/12.00-200.00"
+        ],
+        "bowl": [
+          "97.17.12.0.1",
+          "1EP.37.18.0.0",
+          "DD.11.6.0.0",
+          "KU.15.10.0.0",
+          "1EN.26.12.0.0",
+          "5M6.24.24.0.1",
+          "D6.4.6.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1EN": "Corbin Bosch",
+          "1EP": "Dayyaan Galiem",
+          "1FG": "Ryan Rickelton",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "5M6": "Neil Brand",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "97": "David Wiese",
+          "CFT": "Lhuan-dre Pretorius",
+          "D6": "Tabraiz Shamsi",
+          "DD": "Lungi Ngidi",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "KU": "Junior Dala",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "1FG.1.2.JF.2.4.3.6",
+          "1FG.37.24.JS.47.28.85.52",
+          "JS.26.17.F9.19.13.46.30"
+        ]
+      },
       "runs": 134,
       "team": "Lions",
       "wickets": 2

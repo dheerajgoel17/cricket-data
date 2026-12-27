@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "OA.37.25.4.2.41.49.5.751/24.36-112.25/",
+          "14L.3.6.0.0.14.13.4.739.1FG/24.61-131.45/",
+          "MO.7.9.0.1.36.41.2.11X.JF/27.14-126.36/",
+          "1FE.17.11.1.1.60.74.2.739.OO/25.21-123.86/",
+          "1G5.51.33.5.1.117.160.2.73R.2OM/37.06-126.00/",
+          "K6.10.8.1.1.71.88.1.LM/12.18-115.02/",
+          "5ZC.10.10.1.0.87.103.2.11X.751/10.20-83.61/",
+          "2OO.17.16.0.1.119.161.1.73R/17.38-118.32/",
+          "1FF.0.1.0.0/15.71-122.22",
+          "1FH.0.1.0.0/5.25-105.00",
+          "1FS/1.00-50.00"
+        ],
+        "bowl": [
+          "73R.16.24.1.2",
+          "OO.29.18.0.0",
+          "LM.28.18.0.1",
+          "11X.24.24.0.2",
+          "751.42.24.0.1",
+          "739.19.12.0.1"
+        ],
+        "extras": "2.5.6.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "14L": "Bryce Parsons",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1FG": "Ryan Rickelton",
+          "1FH": "Daryn Dupavillon",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "2OO": "Eathan Bosch",
+          "5ZC": "Tshepang Dithole",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "JF": "Reeza Hendricks",
+          "K6": "Andile Phehlukwayo",
+          "LM": "Lutho Sipamla",
+          "MO": "JJ Smuts",
+          "OA": "Khaya Zondo",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "OA.10.8.14L.3.6.13.14",
+          "OA.20.13.MO.7.9.28.22",
+          "OA.7.4.1FE.1.1.8.5",
+          "1FE.16.10.1G5.8.9.25.19",
+          "1G5.3.3.K6.10.8.14.11",
+          "1G5.5.6.5ZC.10.10.15.16",
+          "1G5.35.15.2OO.17.15.57.30",
+          "2OO.0.1.1FF.0.1.1.2",
+          "1FF.0.0.1FH.0.1.4.1"
+        ]
+      },
       "runs": 165,
       "team": "Dolphins",
       "wickets": 8
     },
     {
       "balls": 106,
+      "card": {
+        "bat": [
+          "JF.73.52.4.3/33.45-123.29",
+          "1FG.18.13.0.2.28.37.2.1FS.5I3/27.35-136.16/",
+          "JS.6.8.0.0.45.66.1.1FH/36.67-131.62/",
+          "F9.7.9.0.0.62.83.2.K6.5ZC/31.06-126.88/",
+          "OO.55.26.2.4/26.54-129.05",
+          "2OM/22.50-125.44",
+          "739/20.47-125.31",
+          "11X/10.21-109.58",
+          "73R/32.00-74.42",
+          "LM/3.75-60.00",
+          "751/12.00-200.00"
+        ],
+        "bowl": [
+          "1FF.10.12.0.0",
+          "2OO.41.24.0.0",
+          "1FS.38.18.0.1",
+          "1FH.40.16.0.1",
+          "MO.25.24.0.0",
+          "K6.14.12.0.1"
+        ],
+        "extras": "0.0.7.2.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1FF": "Prenelan Subrayen",
+          "1FG": "Ryan Rickelton",
+          "1FH": "Daryn Dupavillon",
+          "1FS": "Okuhle Cele",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "2OO": "Eathan Bosch",
+          "5I3": "Andile Simelane",
+          "5ZC": "Tshepang Dithole",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "751": "Nqaba Peter",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "K6": "Andile Phehlukwayo",
+          "LM": "Lutho Sipamla",
+          "MO": "JJ Smuts",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "JF.19.15.1FG.18.13.37.28",
+          "JF.20.10.JS.6.8.29.18",
+          "JF.8.8.F9.7.9.17.17",
+          "JF.26.19.OO.55.26.85.45"
+        ]
+      },
       "runs": 168,
       "team": "Lions",
       "wickets": 3

@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "5HA.19.14.2.1.25.45.2.2OO.1FF/35.71-124.38/",
+          "1EJ.22.15.1.2.34.57.2.1FH.1FE/19.52-120.49/",
+          "14A.15.13.1.0.55.72.2.5I3.1FE/22.30-120.87/",
+          "1G7.8.12.0.0.53.72.2.MO.1FE/22.07-127.35/",
+          "9PO.1.5.0.0.70.81.2.5I3.1G5/16.20-132.79/",
+          "126.0.1.0.0.56.72.3.5I3/19.71-133.51/",
+          "1EQ.4.5.1.0.62.77.2.MO.2OO/10.55-104.50/",
+          "733.3.7.0.0.75.85.8.1FF.1F2/21.29-119.20/",
+          "BN.8.16.0.0.102.96.1.1FF/6.36-67.96/",
+          "DO6.1.7.0.0.86.89.2.1FF.1FE/0.00-0.00/",
+          "2PE.3.7.0.0/1.50-60.00"
+        ],
+        "bowl": [
+          "2OO.14.12.0.1",
+          "1FS.19.12.0.0",
+          "1FF.18.24.0.3",
+          "1FH.13.18.0.1",
+          "MO.11.18.0.2",
+          "5I3.12.18.0.3"
+        ],
+        "extras": "0.9.3.0.0",
+        "names": {
+          "126": "George Linde",
+          "14A": "Jonathan Bird",
+          "1EJ": "Tony de Zorzi",
+          "1EQ": "Onke Nyaku",
+          "1F2": "Grant Roelofsen",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1FH": "Daryn Dupavillon",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HA": "Edward Moore",
+          "5I3": "Andile Simelane",
+          "733": "Kyle Simmonds",
+          "9PO": "Juan James",
+          "BN": "Beuran Hendricks",
+          "DO6": "Wesley Bedja",
+          "MO": "JJ Smuts"
+        },
+        "partnerships": [
+          "5HA.19.14.1EJ.18.11.45.25",
+          "1EJ.4.4.14A.8.5.12.9",
+          "14A.7.7.1G7.8.12.15.19",
+          "14A.0.1.9PO.0.1.0.2",
+          "9PO.0.0.126.0.1.0.1",
+          "9PO.0.1.1EQ.4.5.5.6",
+          "9PO.1.3.733.3.5.4.8",
+          "733.0.2.BN.2.3.4.5",
+          "BN.2.4.DO6.1.7.4.11",
+          "BN.4.9.2PE.3.7.7.16"
+        ]
+      },
       "runs": 96,
       "team": "Western Province",
       "wickets": 10
     },
     {
       "balls": 67,
+      "card": {
+        "bat": [
+          "OA.35.23.3.3.36.57.2.BN.1G7/24.24-110.59/",
+          "1F2.21.19.2.0.51.69.2.DO6.5HA/27.71-122.44/",
+          "MO.16.16.1.0/26.45-126.71",
+          "1FE.17.9.2.0/26.42-125.30",
+          "1G5/31.76-121.08",
+          "5ZC/10.20-83.61",
+          "2OO/16.77-118.48",
+          "5I3/7.13-85.07",
+          "1FF/15.71-122.22",
+          "1FS/1.00-50.00",
+          "1FH/5.25-105.00"
+        ],
+        "bowl": [
+          "733.10.6.0.0",
+          "BN.22.24.0.1",
+          "2PE.24.12.0.0",
+          "DO6.26.18.0.1",
+          "1EQ.13.7.0.0"
+        ],
+        "extras": "0.4.6.0.0",
+        "names": {
+          "1EQ": "Onke Nyaku",
+          "1F2": "Grant Roelofsen",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1FH": "Daryn Dupavillon",
+          "1FS": "Okuhle Cele",
+          "1G5": "Jason Smith",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HA": "Edward Moore",
+          "5I3": "Andile Simelane",
+          "5ZC": "Tshepang Dithole",
+          "733": "Kyle Simmonds",
+          "BN": "Beuran Hendricks",
+          "DO6": "Wesley Bedja",
+          "MO": "JJ Smuts",
+          "OA": "Khaya Zondo"
+        },
+        "partnerships": [
+          "OA.35.23.1F2.14.13.57.36",
+          "1F2.7.6.MO.5.9.12.15",
+          "MO.11.7.1FE.17.9.30.16"
+        ]
+      },
       "runs": 99,
       "team": "Dolphins",
       "wickets": 2

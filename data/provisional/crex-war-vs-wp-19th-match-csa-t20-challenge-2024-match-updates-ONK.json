@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HA.14.17.2.0.38.47.1.DLX/-/",
+          "1G6.9.4.2.0.9.14.2.1F8.YI/18.07-134.81/",
+          "1G7.10.10.2.0.22.28.2.73J.CRD/22.12-128.29/",
+          "1EJ.20.14.3.0.54.62.2.DLX.73Y/19.00-116.67/",
+          "126.46.38.3.1.113.136.2.YI.8II/19.57-135.27/",
+          "1EQ.26.28.3.0.104.116.2.1F8.CRD/11.43-111.11/",
+          "9PN.2.3.0.0.115.136.2.73K.5HV/9.00-114.29/",
+          "64.11.4.1.1/17.81-140.60",
+          "733.2.2.0.0/22.17-124.30",
+          "BN/5.55-63.54",
+          "2PE/3.00-75.00"
+        ],
+        "bowl": [
+          "73K.34.24.0.1",
+          "1F8.25.24.0.2",
+          "73J.22.18.0.1",
+          "YI.43.24.0.1",
+          "DLX.15.24.0.2",
+          "8II.7.6.0.0"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "126": "George Linde",
+          "1EJ": "Tony de Zorzi",
+          "1EQ": "Onke Nyaku",
+          "1F8": "Patrick Kruger",
+          "1G6": "David Bedingham",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HA": "Edward Moore",
+          "5HV": "Andile Mokgakane",
+          "64": "Wayne Parnell",
+          "733": "Kyle Simmonds",
+          "73J": "Renaldo Meyer",
+          "73K": "Beyers Swanepoel",
+          "73Y": "Jiveshan Pillay",
+          "8II": "Jordan Hermann",
+          "9PN": "Abdullah Bayoumy",
+          "BN": "Beuran Hendricks",
+          "CRD": "JP King",
+          "DLX": "Siya Simetu",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": [
+          "5HA.5.5.1G6.9.4.14.9",
+          "5HA.2.3.1G7.10.10.14.13",
+          "5HA.7.9.1EJ.11.7.19.16",
+          "1EJ.9.7.126.6.9.15.16",
+          "126.26.23.1EQ.28.28.54.51",
+          "126.18.7.9PN.2.2.20.9",
+          "9PN.0.1.64.0.1.0.2",
+          "64.11.3.733.2.2.13.5"
+        ]
+      },
       "runs": 149,
       "team": "Western Province",
       "wickets": 7
     },
     {
       "balls": 106,
+      "card": {
+        "bat": [
+          "73Y.11.8.1.0.16.24.5.64/30.79-121.07/",
+          "1DQ.53.42.4.1/31.39-135.46",
+          "5HV.48.34.5.1.66.89.2.126.2PE/19.75-101.28/",
+          "8II.31.23.3.0/27.63-110.22",
+          "YO/16.43-111.11",
+          "1F8/18.29-122.29",
+          "CRD/24.00-184.62",
+          "73K/13.29-166.07",
+          "YI/8.55-100.00",
+          "73J/5.67-89.47",
+          "DLX/2.00-100.00"
+        ],
+        "bowl": [
+          "733.27.24.0.0",
+          "BN.33.18.0.0",
+          "64.24.12.0.1",
+          "126.17.24.0.1",
+          "2PE.20.10.0.0",
+          "9PN.21.12.0.0",
+          "1EQ.7.6.0.0"
+        ],
+        "extras": "0.2.5.1.0",
+        "names": {
+          "126": "George Linde",
+          "1DQ": "Matthew Breetzke",
+          "1EQ": "Onke Nyaku",
+          "1F8": "Patrick Kruger",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HV": "Andile Mokgakane",
+          "64": "Wayne Parnell",
+          "733": "Kyle Simmonds",
+          "73J": "Renaldo Meyer",
+          "73K": "Beyers Swanepoel",
+          "73Y": "Jiveshan Pillay",
+          "8II": "Jordan Hermann",
+          "9PN": "Abdullah Bayoumy",
+          "BN": "Beuran Hendricks",
+          "CRD": "JP King",
+          "DLX": "Siya Simetu",
+          "YI": "Anrich Nortje",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "73Y.11.8.1DQ.13.8.24.16",
+          "1DQ.12.16.5HV.47.34.65.50",
+          "1DQ.28.18.8II.31.23.62.41"
+        ]
+      },
       "runs": 151,
       "team": "Warriors",
       "wickets": 2

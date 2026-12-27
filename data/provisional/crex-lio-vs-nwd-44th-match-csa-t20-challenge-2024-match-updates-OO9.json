@@ -5,12 +5,114 @@
   "innings": [
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "5M7.3.12.0.0.21.12.2.OO.F9/42.08-148.24/",
+          "9PS.1.4.0.0.7.2.2.OO.11X/23.93-120.50/",
+          "1ES.9.14.0.0.37.36.2.LM.5XY/20.92-120.79/",
+          "1F6.22.14.1.2.50.45.2.LM.8NA/22.59-123.74/",
+          "1FO.12.12.1.0.62.54.1.751/27.96-112.61/",
+          "128.6.11.0.0.75.65.2.751.8NA/23.51-112.46/",
+          "5I2.7.8.1.0.72.63.2.739.751/12.75-92.73/",
+          "74H.8.8.0.0.92.75.5.11X/3.33-93.75/",
+          "762.0.1.0.0.76.65.1.751/9.00-78.95/",
+          "1FA.9.20.1.0.110.85.1.73R/19.00-90.48/",
+          "750.4.7.0.0/4.00-133.33"
+        ],
+        "bowl": [
+          "73R.5.14.0.1",
+          "OO.9.12.0.2",
+          "LM.18.18.0.2",
+          "739.11.18.0.1",
+          "11X.19.24.0.1",
+          "751.22.24.0.3"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "128": "Senuran Muthusamy",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1FA": "Kerwin Mungroo",
+          "1FO": "Raynard van Tonder",
+          "5I2": "Ruan de Swardt",
+          "5M7": "Rubin Hermann",
+          "5XY": "Mitchell Van Buuren",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "74H": "Bamanye Xenxe",
+          "750": "Gideon Peters",
+          "751": "Nqaba Peter",
+          "762": "Caleb Seleka",
+          "8NA": "Connor Esterhuizen",
+          "9PS": "Meeka-eel Prince",
+          "F9": "Temba Bavuma",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "5M7.0.3.9PS.1.4.2.7",
+          "5M7.3.9.1ES.4.6.10.15",
+          "1ES.5.8.1F6.19.8.24.16",
+          "1F6.3.6.1FO.6.7.9.13",
+          "1FO.6.5.128.3.7.9.12",
+          "128.2.2.5I2.7.8.9.10",
+          "128.1.2.74H.1.1.2.3",
+          "74H.0.0.762.0.1.0.1",
+          "74H.7.7.1FA.3.9.10.16",
+          "1FA.6.11.750.4.7.10.18"
+        ]
+      },
       "runs": 85,
       "team": "North West Dragons",
       "wickets": 10
     },
     {
       "balls": 56,
+      "card": {
+        "bat": [
+          "HJ.41.28.6.1/30.90-115.07",
+          "8NA.41.28.4.2/14.25-105.56",
+          "1FG/26.87-135.89",
+          "F9/31.85-127.09",
+          "5XY/32.53-131.21",
+          "OO/27.11-130.43",
+          "739/22.31-126.64",
+          "11X/10.31-108.94",
+          "73R/27.00-72.97",
+          "LM/2.50-47.62",
+          "751/11.00-220.00"
+        ],
+        "bowl": [
+          "1FA.16.18.0.0",
+          "750.20.12.0.0",
+          "5I2.16.6.0.0",
+          "74H.19.12.0.0",
+          "762.15.8.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1FA": "Kerwin Mungroo",
+          "1FG": "Ryan Rickelton",
+          "5I2": "Ruan de Swardt",
+          "5XY": "Mitchell Van Buuren",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "74H": "Bamanye Xenxe",
+          "750": "Gideon Peters",
+          "751": "Nqaba Peter",
+          "762": "Caleb Seleka",
+          "8NA": "Connor Esterhuizen",
+          "F9": "Temba Bavuma",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "HJ.41.28.8NA.41.28.86.56"
+        ]
+      },
       "runs": 86,
       "team": "Lions",
       "wickets": 0

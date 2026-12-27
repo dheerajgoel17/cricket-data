@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "73Y.13.7.2.0.11.17.1.OO/28.06-120.05/",
+          "1DQ.2.7.0.0.18.21.2.LM.1FG/33.83-135.33/",
+          "5HV.73.51.3.3/21.50-105.91",
+          "8II.40.32.2.1.82.108.2.11X.1ER/29.47-112.58/",
+          "1F8.10.9.1.0.97.131.2.73R.OO/19.55-128.36/",
+          "YO.22.14.2.0/18.25-115.09",
+          "CRD/24.00-184.62",
+          "73K/13.29-166.07",
+          "742/5.00-50.00",
+          "DLX/2.00-100.00",
+          "2PH/3.75-44.12"
+        ],
+        "bowl": [
+          "LM.24.18.0.1",
+          "OO.28.24.0.1",
+          "73R.32.24.0.1",
+          "1ER.18.12.0.0",
+          "739.21.12.0.0",
+          "11X.28.24.0.1",
+          "JF.15.6.0.0"
+        ],
+        "extras": "4.3.6.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1DQ": "Matthew Breetzke",
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "1FG": "Ryan Rickelton",
+          "2": "Ganapathi Vignesh",
+          "2PH": "Alfred Mothoa",
+          "5HV": "Andile Mokgakane",
+          "739": "Evan Jones",
+          "73K": "Beyers Swanepoel",
+          "73R": "Codi Ethan Yusuf",
+          "73Y": "Jiveshan Pillay",
+          "742": "Nealan van Heerden",
+          "8II": "Jordan Hermann",
+          "CRD": "JP King",
+          "DLX": "Siya Simetu",
+          "JF": "Reeza Hendricks",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "73Y.13.7.1DQ.2.4.17.11",
+          "1DQ.0.3.5HV.4.4.4.7",
+          "5HV.40.31.8II.42.33.87.64",
+          "5HV.9.6.1F8.10.9.23.15",
+          "5HV.17.9.YO.22.14.42.23"
+        ]
+      },
       "runs": 173,
       "team": "Warriors",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "JF.0.1.0.0.1.0.5.73K/33.31-122.27/",
+          "1FG.12.12.2.0.17.16.2.73K.YO/24.00-133.86/",
+          "JS.43.32.2.2.77.98.2.742.CRD/35.92-131.20/",
+          "F9.28.25.2.0.62.69.2.2PH.1DQ/31.88-127.27/",
+          "5XY.10.9.0.1.81.100.2.DLX.8II/33.78-131.60/",
+          "OO.43.20.0.4.114.161.2.2PH.1F8/26.67-128.17/",
+          "739.10.8.0.1.93.114.2.2PH.1F8/21.09-122.11/",
+          "11X.18.12.2.0/9.62-106.84",
+          "73R.1.2.0.0/26.00-74.29",
+          "LM/2.50-47.62",
+          "1ER/8.50-62.96"
+        ],
+        "bowl": [
+          "73K.27.24.0.2",
+          "CRD.6.6.0.0",
+          "DLX.25.24.0.1",
+          "2PH.35.24.0.3",
+          "742.36.24.0.1",
+          "1F8.41.18.0.0"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1DQ": "Matthew Breetzke",
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "1FG": "Ryan Rickelton",
+          "2": "Ganapathi Vignesh",
+          "2PH": "Alfred Mothoa",
+          "5XY": "Mitchell Van Buuren",
+          "739": "Evan Jones",
+          "73K": "Beyers Swanepoel",
+          "73R": "Codi Ethan Yusuf",
+          "742": "Nealan van Heerden",
+          "8II": "Jordan Hermann",
+          "CRD": "JP King",
+          "DLX": "Siya Simetu",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "JF.0.1.1FG.0.0.0.1",
+          "1FG.12.12.JS.3.4.16.16",
+          "JS.21.20.F9.28.25.53.45",
+          "JS.19.7.5XY.10.8.29.15",
+          "5XY.0.1.739.1.2.1.3",
+          "OO.4.3.739.9.6.14.9",
+          "OO.37.13.11X.9.8.47.21",
+          "11X.9.4.73R.1.2.10.6"
+        ]
+      },
       "runs": 171,
       "team": "Lions",
       "wickets": 7

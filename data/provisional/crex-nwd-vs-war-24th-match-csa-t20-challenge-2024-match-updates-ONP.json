@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "73Y.7.10.1.0.25.41.2.5TF.9PS/29.47-121.43/",
+          "1DQ.37.25.3.2.57.69.1.762/33.70-134.78/",
+          "5HV.9.13.2.0.41.53.5.762/22.89-108.42/",
+          "8II.28.21.1.2.76.91.2.1F6.762/29.56-111.56/",
+          "YO.51.30.4.3/16.43-111.11",
+          "1F8.46.21.5.2.118.184.4.1ES/18.29-122.29/",
+          "CRD.0.0.0.0/24.00-184.62",
+          "73K/13.29-166.07",
+          "73J/5.67-89.47",
+          "DLX/2.00-100.00",
+          "2PH/3.75-44.12"
+        ],
+        "bowl": [
+          "1FA.44.18.0.0",
+          "1FB.24.12.0.0",
+          "5TF.39.24.0.1",
+          "128.22.18.0.0",
+          "762.33.24.0.2",
+          "1F6.23.24.0.1"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DQ": "Matthew Breetzke",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "1FB": "Migael Pretorius",
+          "2PH": "Alfred Mothoa",
+          "4": "Kuthethur Vasudevadas",
+          "5HV": "Andile Mokgakane",
+          "5TF": "Duan Jansen",
+          "73J": "Renaldo Meyer",
+          "73K": "Beyers Swanepoel",
+          "73Y": "Jiveshan Pillay",
+          "762": "Caleb Seleka",
+          "8II": "Jordan Hermann",
+          "9PS": "Meeka-eel Prince",
+          "CRD": "JP King",
+          "DLX": "Siya Simetu",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "73Y.7.10.1DQ.29.15.41.25",
+          "1DQ.3.3.5HV.9.13.12.16",
+          "1DQ.5.7.8II.11.10.17.17",
+          "8II.17.11.YO.4.7.21.18",
+          "YO.45.21.1F8.46.21.93.42",
+          "YO.2.2.CRD.0.0.2.2"
+        ]
+      },
       "runs": 186,
       "team": "Warriors",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5M7.10.10.2.0.18.15.2.73K.CRD/49.30-153.58/",
+          "9PS.25.26.1.1.55.63.5.DLX/24.64-126.05/",
+          "1FO.34.32.2.0.79.94.2.73J.8II/25.38-111.97/",
+          "1F6.17.9.0.2.74.90.2.CRD.8II/23.36-122.42/",
+          "1ES.45.25.2.4/19.35-117.11",
+          "128.4.5.0.0.88.101.5.CRD/24.20-111.39/",
+          "5TF.5.3.1.0.92.110.1.73J/21.64-159.73/",
+          "1FB.4.4.0.0.102.130.2.2PH.CRD/12.75-135.64/",
+          "74H.8.3.2.0.106.140.2.73K.1DQ/3.14-81.48/",
+          "762.0.2.0.0.111.148.4.5HV/12.50-59.52/",
+          "1FA.1.1.0.0/16.00-88.89"
+        ],
+        "bowl": [
+          "73K.28.24.0.2",
+          "1F8.21.12.0.0",
+          "DLX.24.24.0.1",
+          "2PH.33.24.0.1",
+          "73J.38.24.0.2",
+          "CRD.13.12.0.2"
+        ],
+        "extras": "4.1.4.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DQ": "Matthew Breetzke",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "1FB": "Migael Pretorius",
+          "1FO": "Raynard van Tonder",
+          "2PH": "Alfred Mothoa",
+          "4": "Kuthethur Vasudevadas",
+          "5HV": "Andile Mokgakane",
+          "5M7": "Rubin Hermann",
+          "5TF": "Duan Jansen",
+          "73J": "Renaldo Meyer",
+          "73K": "Beyers Swanepoel",
+          "74H": "Bamanye Xenxe",
+          "762": "Caleb Seleka",
+          "8II": "Jordan Hermann",
+          "9PS": "Meeka-eel Prince",
+          "CRD": "JP King",
+          "DLX": "Siya Simetu"
+        },
+        "partnerships": [
+          "5M7.10.10.9PS.4.8.15.18",
+          "9PS.21.18.1FO.23.19.48.37",
+          "1FO.9.10.1F6.17.9.27.19",
+          "1FO.2.3.1ES.2.2.4.5",
+          "1ES.3.4.128.4.5.7.9",
+          "1ES.4.1.5TF.5.3.9.4",
+          "1ES.15.6.1FB.4.4.20.10",
+          "1ES.1.1.74H.8.3.10.4",
+          "1ES.8.3.762.0.2.8.5",
+          "1ES.12.8.1FA.1.1.14.9"
+        ]
+      },
       "runs": 162,
       "team": "North West Dragons",
       "wickets": 9

@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CFT.4.7.0.0.23.37.2.73K.1DQ/17.25-125.45/",
+          "DA6.8.7.2.0.10.10.2.73K.8II/13.00-144.44/",
+          "5H5.34.14.4.2.36.55.2.73K.5HV/24.69-115.05/",
+          "1F5.60.48.4.1.113.159.2.73K.8II/20.52-124.22/",
+          "5M6.11.11.0.0.55.72.2.2PH.5HV/18.38-122.56/",
+          "1EP.0.1.0.0.56.72.3.2PH/32.56-136.28/",
+          "1EN.5.8.0.0.70.84.2.742.2PH/24.85-106.95/",
+          "LS.28.18.1.2.111.158.5.73K/10.47-99.00/",
+          "2ON.2.6.0.0.120.168.4.YO/42.00-93.33/",
+          "DD.2.2.0.0/3.20-53.33",
+          "D6/4.71-53.66"
+        ],
+        "bowl": [
+          "DLX.18.24.0.0",
+          "73K.39.24.0.5",
+          "1F8.25.12.0.0",
+          "2PH.27.24.0.2",
+          "CRD.25.12.0.0",
+          "742.30.24.0.1"
+        ],
+        "extras": "3.1.8.2.0",
+        "names": {
+          "1DQ": "Matthew Breetzke",
+          "1EN": "Corbin Bosch",
+          "1EP": "Dayyaan Galiem",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2PH": "Alfred Mothoa",
+          "5H5": "Rivaldo Moonsamy",
+          "5HV": "Andile Mokgakane",
+          "5M6": "Neil Brand",
+          "73K": "Beyers Swanepoel",
+          "742": "Nealan van Heerden",
+          "8II": "Jordan Hermann",
+          "CFT": "Lhuan-dre Pretorius",
+          "CRD": "JP King",
+          "D6": "Tabraiz Shamsi",
+          "DA6": "Steve Stolk",
+          "DD": "Lungi Ngidi",
+          "DLX": "Siya Simetu",
+          "LS": "Aaron Phangiso",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "CFT.2.3.DA6.8.7.10.10",
+          "CFT.2.4.5H5.23.9.27.13",
+          "5H5.11.5.1F5.6.8.18.13",
+          "1F5.4.8.5M6.11.11.17.19",
+          "1F5.0.0.1EP.0.1.0.1",
+          "1F5.7.6.1EN.5.8.12.14",
+          "1F5.43.25.LS.28.18.74.43",
+          "1F5.0.1.2ON.1.1.1.2",
+          "2ON.1.5.DD.2.2.9.7"
+        ]
+      },
       "runs": 168,
       "team": "Titans",
       "wickets": 9
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "73Y.9.10.2.0.15.30.2.2ON.CFT/27.39-119.66/",
+          "1DQ.25.17.1.2.45.61.2.5M6.1EP/35.04-133.74/",
+          "5HV.33.36.2.1.82.102.1.1EN/28.80-113.39/",
+          "8II.32.25.4.0.93.122.2.1EN.5M6/30.06-113.42/",
+          "YO.8.8.1.0.98.127.2.1EP.D6/19.04-116.38/",
+          "1F8.5.7.0.0.107.136.2.1EN.DA6/19.13-127.91/",
+          "73K.22.15.2.0/20.00-184.21",
+          "CRD.1.2.0.0.109.137.2.2ON.1EX/24.00-184.62/",
+          "742.1.1.0.0/5.00-50.00",
+          "DLX/2.00-100.00",
+          "2PH/3.75-44.12"
+        ],
+        "bowl": [
+          "2ON.26.24.0.2",
+          "DD.28.12.0.0",
+          "1EP.23.18.0.1",
+          "LS.11.12.0.0",
+          "5M6.21.18.0.1",
+          "D6.13.12.0.0",
+          "1EN.22.24.0.3"
+        ],
+        "extras": "4.8.7.1.0",
+        "names": {
+          "1DQ": "Matthew Breetzke",
+          "1EN": "Corbin Bosch",
+          "1EP": "Dayyaan Galiem",
+          "1EX": "Ayabulela Gqamane",
+          "1F8": "Patrick Kruger",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2PH": "Alfred Mothoa",
+          "5HV": "Andile Mokgakane",
+          "5M6": "Neil Brand",
+          "73K": "Beyers Swanepoel",
+          "73Y": "Jiveshan Pillay",
+          "742": "Nealan van Heerden",
+          "8II": "Jordan Hermann",
+          "CFT": "Lhuan-dre Pretorius",
+          "CRD": "JP King",
+          "D6": "Tabraiz Shamsi",
+          "DA6": "Steve Stolk",
+          "DD": "Lungi Ngidi",
+          "DLX": "Siya Simetu",
+          "LS": "Aaron Phangiso",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "73Y.9.10.1DQ.14.6.30.16",
+          "1DQ.11.11.5HV.17.19.31.30",
+          "5HV.15.17.8II.21.20.41.37",
+          "8II.11.5.YO.7.6.20.11",
+          "YO.1.2.1F8.3.3.5.5",
+          "1F8.2.4.73K.4.5.9.9",
+          "73K.0.0.CRD.1.2.1.2",
+          "73K.17.10.742.1.1.19.11"
+        ]
+      },
       "runs": 156,
       "team": "Warriors",
       "wickets": 7

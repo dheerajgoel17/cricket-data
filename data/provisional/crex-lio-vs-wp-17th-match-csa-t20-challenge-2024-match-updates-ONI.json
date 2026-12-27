@@ -5,12 +5,101 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HA.1.2.0.0.3.2.4.73R/-/",
+          "1G6.37.22.4.1.41.48.2.73R.11X/18.07-134.81/",
+          "1EJ.5.11.0.0.22.17.5.82M/19.00-116.67/",
+          "1G7.26.33.0.0.107.103.2.LM.73R/22.12-128.29/",
+          "5HC.2.6.0.0.54.54.1.739/10.50-97.22/",
+          "126.0.1.0.0.58.55.2.LM.1FG/19.57-135.27/",
+          "64.9.8.0.0.72.69.5.1FG/17.81-140.60/",
+          "733.13.12.2.0.92.94.2.73R.1FG/22.17-124.30/",
+          "9PN.1.4.0.0.97.97.5.11X/9.00-114.29/",
+          "BN.23.17.2.1/5.55-63.54",
+          "2PE.5.5.0.0/3.00-75.00"
+        ],
+        "bowl": [
+          "11X.22.24.0.1",
+          "82M.27.24.1.1",
+          "739.20.18.0.1",
+          "LM.20.24.0.2",
+          "73R.28.24.0.2",
+          "1FG.8.6.0.1"
+        ],
+        "extras": "0.2.2.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "126": "George Linde",
+          "1EJ": "Tony de Zorzi",
+          "1FG": "Ryan Rickelton",
+          "1G6": "David Bedingham",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HA": "Edward Moore",
+          "5HC": "Mihlali Mpongwana",
+          "64": "Wayne Parnell",
+          "733": "Kyle Simmonds",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "82M": "Kwena Maphaka",
+          "9PN": "Abdullah Bayoumy",
+          "BN": "Beuran Hendricks",
+          "LM": "Lutho Sipamla"
+        },
+        "partnerships": []
+      },
       "runs": 127,
       "team": "Western Province",
       "wickets": 9
     },
     {
       "balls": 42,
+      "card": {
+        "bat": [
+          "JS.14.15.0.1.30.34.2.2PE.1G7/36.23-131.24/",
+          "1FG.22.19.2.0/24.00-133.86",
+          "5XY.0.1.0.0.32.35.2.733.5HA/35.76-131.89/",
+          "JF.12.7.0.1.42.51.2.64.126/33.56-122.60/",
+          "739/18.45-118.71",
+          "F9/32.38-127.43",
+          "OO/25.67-129.96",
+          "82M/1.00-50.00",
+          "11X/9.62-106.84",
+          "73R/26.00-74.29",
+          "LM/2.50-47.62"
+        ],
+        "bowl": [
+          "BN.8.12.0.0",
+          "64.21.12.0.1",
+          "733.13.12.0.1",
+          "2PE.7.6.0.1"
+        ],
+        "extras": "1.1.1.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "126": "George Linde",
+          "1FG": "Ryan Rickelton",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HA": "Edward Moore",
+          "5XY": "Mitchell Van Buuren",
+          "64": "Wayne Parnell",
+          "733": "Kyle Simmonds",
+          "739": "Evan Jones",
+          "73R": "Codi Ethan Yusuf",
+          "82M": "Kwena Maphaka",
+          "BN": "Beuran Hendricks",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": []
+      },
       "runs": 51,
       "team": "Lions",
       "wickets": 3
