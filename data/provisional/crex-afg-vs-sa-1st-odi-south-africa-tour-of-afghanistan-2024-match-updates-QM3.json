@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 201,
+      "card": {
+        "bat": [
+          "JF.9.12.1.0.18.17.1.5XK/29.03-78.73/",
+          "1EJ.11.18.1.0.38.25.2.5XK.4EK/69.00-98.92/",
+          "EY.2.5.0.0.30.24.1.5XK/36.57-98.29/",
+          "5ZT.0.5.0.0.43.29.2.93C.8S/6.00-60.00/",
+          "1G7.10.11.2.0.56.36.5.93C/41.22-84.51/",
+          "1G5.0.5.0.0.48.29.1.93C/-/",
+          "OO.52.84.5.1.194.105.1.5XK/10.25-78.85/",
+          "K6.0.4.0.0.60.36.4.ME/25.85-87.67/",
+          "11X.16.34.2.0.140.75.1.CE/1.00-25.00/",
+          "2OW.1.18.0.0/8.00-20.51",
+          "DD.0.6.0.0.201.106.5.CE/11.38-49.19/"
+        ],
+        "bowl": [
+          "5XK.35.42.1.4",
+          "93C.20.60.2.3",
+          "CE.30.51.2.2",
+          "7SO.16.30.0.0",
+          "1CG.3.18.0.0"
+        ],
+        "extras": "0.2.2.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1CG": "Azmatullah Omarzai",
+          "1EJ": "Tony de Zorzi",
+          "1G5": "Jason Smith",
+          "1G7": "Kyle Verreynne",
+          "2OW": "Nandre Burger",
+          "4EK": "Hashmatullah Shahidi",
+          "5": "Murali Vijay",
+          "5XK": "Fazalhaq Farooqi",
+          "5ZT": "Tristan Stubbs",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "CE": "Rashid Khan",
+          "DD": "Lungi Ngidi",
+          "EY": "Aiden Markram",
+          "JF": "Reeza Hendricks",
+          "K6": "Andile Phehlukwayo",
+          "ME": "Gulbadin Naib",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "JF.9.12.1EJ.6.6.17.18",
+          "1EJ.4.8.EY.2.5.7.13",
+          "1EJ.1.4.5ZT.0.4.1.8",
+          "5ZT.0.1.1G7.4.4.4.5",
+          "1G7.0.0.1G5.0.5.0.5",
+          "1G7.6.7.OO.1.1.7.8",
+          "OO.0.0.K6.0.4.0.4",
+          "OO.21.46.11X.16.34.39.80",
+          "OO.30.37.2OW.0.17.30.54",
+          "2OW.1.1.DD.0.6.1.7"
+        ]
+      },
       "runs": 106,
       "team": "South Africa",
       "wickets": 10
     },
     {
       "balls": 156,
+      "card": {
+        "bat": [
+          "10U.0.3.0.0.3.0.2.DD.1G5/37.62-88.53/",
+          "8C4.16.35.2.0.82.38.1.11X/30.00-62.50/",
+          "IM.8.26.0.0.48.15.5.11X/36.21-71.46/",
+          "4EK.16.29.1.0.108.60.5.EY/34.23-68.60/",
+          "1CG.25.36.0.2/44.94-96.25",
+          "ME.34.27.3.2/19.85-74.88",
+          "8S/27.14-86.63",
+          "CE/19.64-105.28",
+          "93C/5.00-62.50",
+          "5XK/4.20-32.81",
+          "7SO/10.00-125.00"
+        ],
+        "bowl": [
+          "DD.6.24.1.1",
+          "2OW.28.36.0.0",
+          "11X.22.54.0.2",
+          "OO.9.12.0.0",
+          "EY.21.18.0.1",
+          "K6.20.12.0.0"
+        ],
+        "extras": "1.0.7.0.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "11X": "Bjorn Fortuin",
+          "1CG": "Azmatullah Omarzai",
+          "1G5": "Jason Smith",
+          "2OW": "Nandre Burger",
+          "4EK": "Hashmatullah Shahidi",
+          "5": "Murali Vijay",
+          "5XK": "Fazalhaq Farooqi",
+          "7SO": "Nangeyalia Kharote",
+          "8C4": "Riaz Hassan",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "CE": "Rashid Khan",
+          "DD": "Lungi Ngidi",
+          "EY": "Aiden Markram",
+          "IM": "Rahmat Shah",
+          "K6": "Andile Phehlukwayo",
+          "ME": "Gulbadin Naib",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "10U.0.3.8C4.0.0.0.3",
+          "8C4.5.19.IM.8.26.15.45",
+          "8C4.11.16.4EK.11.18.23.34",
+          "4EK.5.11.1CG.12.15.22.26",
+          "1CG.13.21.ME.34.27.47.48"
+        ]
+      },
       "runs": 107,
       "team": "Afghanistan",
       "wickets": 4

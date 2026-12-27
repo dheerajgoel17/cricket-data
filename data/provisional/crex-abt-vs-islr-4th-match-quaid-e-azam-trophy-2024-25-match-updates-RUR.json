@@ -5,6 +5,50 @@
   "innings": [
     {
       "balls": 249,
+      "card": {
+        "bat": [
+          "9MH.10.27.1.0.50.27.5.CYK/-/",
+          "4NA.29.51.5.0.126.62.2.CXV.D22/-/",
+          "CWT.3.16.0.0.80.42.2.3CE.APK/-/",
+          "795.7.16.1.0.99.49.5.CXV/57.46-55.56/",
+          "796.9.11.1.0.112.60.1.CXV/50.16-46.40/",
+          "D0C.14.21.2.0.155.92.1.CYI/-/",
+          "B06.17.16.3.0.160.94.4.CYI/-/",
+          "CWD.2.18.0.0.182.99.2.CXV.D66/-/",
+          "13O.14.44.2.0.243.116.1.CYI/8.40-53.16/",
+          "FOT.4.26.0.0/-",
+          "FPY.1.5.0.0.249.117.2.CXV.3CE/-/"
+        ],
+        "bowl": [
+          "CXV.33.63.2.5",
+          "CYI.48.78.2.2",
+          "CYK.20.54.3.1",
+          "3CE.12.54.2.1"
+        ],
+        "extras": "0.4.1.2.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "4NA": "Hasan Nawaz",
+          "795": "Faizan Riaz",
+          "796": "Sarmad Bhatti",
+          "9MH": "Shamyl Hussain",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "CWD": "Shayan Sheikh",
+          "CWT": "Hammad Siddique",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "D0C": "Arsal Sheikh",
+          "D22": "Mohammad Riazullah",
+          "D66": "Sajjad Ali Hashmi",
+          "FOT": "Nusrat Ullah",
+          "FPY": "Mohammad Nadeem"
+        },
+        "partnerships": []
+      },
       "fow": [
         50,
         62,
@@ -23,6 +67,51 @@
     },
     {
       "balls": 237,
+      "card": {
+        "bat": [
+          "D66.11.17.2.0.54.32.2.13O.796/-/",
+          "9N2.1.15.0.0.21.20.5.FOT/-/",
+          "9T5.3.11.0.0.34.24.2.FOT.B06/-/",
+          "D22.3.13.0.0.55.32.2.FOT.B06/-/",
+          "APK.6.17.1.0.83.45.1.FOT/-/",
+          "3CE.15.46.2.0.133.63.2.CWD.B06/22.25-50.35/",
+          "8I8.8.22.1.0.150.72.2.CWD.D0C/-/",
+          "I1.9.19.0.1.158.73.2.CWD.FPY/9.78-66.17/",
+          "CXV.21.43.3.0.237.100.2.FOT.9MH/-/",
+          "CYK.2.24.0.0.213.90.1.FOT/-/",
+          "CYI.2.12.0.0/-"
+        ],
+        "bowl": [
+          "13O.41.66.2.1",
+          "FOT.14.93.5.6",
+          "FPY.17.30.2.0",
+          "CWD.19.48.2.3"
+        ],
+        "extras": "0.9.8.2.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "796": "Sarmad Bhatti",
+          "8I8": "Ahmed Khan",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "CWD": "Shayan Sheikh",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "D0C": "Arsal Sheikh",
+          "D22": "Mohammad Riazullah",
+          "D66": "Sajjad Ali Hashmi",
+          "FOT": "Nusrat Ullah",
+          "FPY": "Mohammad Nadeem",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         34,
@@ -41,6 +130,52 @@
     },
     {
       "balls": 636,
+      "card": {
+        "bat": [
+          "9MH.17.28.2.0.50.26.2.CYI.APK/-/",
+          "4NA.1.4.0.0.12.8.2.CYI.APK/-/",
+          "CWT.32.79.3.0.163.99.2.CYK.APK/-/",
+          "795.156.179.23.0.454.307.5.CYK/57.46-55.56/",
+          "796.135.219.21.0.559.371.2.8I8.CYI/50.16-46.40/",
+          "D0C.4.12.0.0.483.319.5.CYI/-/",
+          "B06.40.82.4.0/-",
+          "CWD.0.6.0.0.573.377.2.8I8.CYK/-/",
+          "13O.18.32.2.0/8.40-53.16",
+          "FOT/-",
+          "FPY/-"
+        ],
+        "bowl": [
+          "CXV.76.102.0.0",
+          "CYI.104.150.4.3",
+          "CYK.70.90.2.2",
+          "8I8.77.126.0.2",
+          "I1.41.54.0.0",
+          "3CE.46.114.4.0"
+        ],
+        "extras": "3.2.6.5.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "4NA": "Hasan Nawaz",
+          "795": "Faizan Riaz",
+          "796": "Sarmad Bhatti",
+          "8I8": "Ahmed Khan",
+          "9MH": "Shamyl Hussain",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "CWD": "Shayan Sheikh",
+          "CWT": "Hammad Siddique",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "D0C": "Arsal Sheikh",
+          "FOT": "Nusrat Ullah",
+          "FPY": "Mohammad Nadeem",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         12,
         50,
@@ -65,6 +200,54 @@
     },
     {
       "balls": 244,
+      "card": {
+        "bat": [
+          "D66.5.9.1.0.13.6.2.13O.795/-/",
+          "9N2.16.64.2.0.127.53.2.D0C.CWT/-/",
+          "9T5.0.22.0.0.73.25.1.FPY/-/",
+          "D22.3.3.0.0.80.28.2.FOT.B06/-/",
+          "APK.30.53.4.0.172.77.3.CWD/-/",
+          "8I8.4.3.1.0.130.57.2.D0C.795/-/",
+          "3CE.23.41.2.1.222.93.2.13O.CWT/22.25-50.35/",
+          "I1.4.17.0.0.205.87.2.13O.796/9.78-66.17/",
+          "CXV.1.21.0.0.233.94.2.13O.9MH/-/",
+          "CYK.8.7.2.0/-",
+          "CYI.8.5.2.0.244.110.2.13O.B06/-/"
+        ],
+        "bowl": [
+          "13O.21.52.2.5",
+          "FOT.14.42.1.1",
+          "FPY.13.30.1.1",
+          "CWD.32.66.1.1",
+          "D0C.26.54.1.2"
+        ],
+        "extras": "0.4.3.1.0",
+        "names": {
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "795": "Faizan Riaz",
+          "796": "Sarmad Bhatti",
+          "8I8": "Ahmed Khan",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "B06": "Rizwan Ali",
+          "CWD": "Shayan Sheikh",
+          "CWT": "Hammad Siddique",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "CYK": "Aqib Khan",
+          "D0C": "Arsal Sheikh",
+          "D22": "Mohammad Riazullah",
+          "D66": "Sajjad Ali Hashmi",
+          "FOT": "Nusrat Ullah",
+          "FPY": "Mohammad Nadeem",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         13,
         53,

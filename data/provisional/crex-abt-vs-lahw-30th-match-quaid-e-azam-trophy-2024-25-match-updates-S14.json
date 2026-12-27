@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 322,
+      "card": {
+        "bat": [
+          "FQW.42.122.4.0.278.152.5.LDA/41.00-53.25/",
+          "FQV.3.17.0.0.33.11.2.LDA.4VD/22.50-40.18/",
+          "9T5.4.5.1.0.48.21.2.LDA.FTQ/22.00-79.71/",
+          "FTP.12.17.2.0.77.38.2.D1F.5ZZ/-/",
+          "APK.49.62.8.0.200.104.2.D1F.FRX/35.80-71.31/",
+          "8I8.3.11.0.0.217.113.2.4QN.4VD/20.60-44.02/",
+          "CVT.18.42.1.0.310.165.2.5ZZ.4VD/-/",
+          "3CE.0.5.0.0.250.130.5.D1F/28.35-56.64/",
+          "D0G.13.14.2.0.275.151.2.D1F.FTQ/35.00-92.11/",
+          "FQX.10.27.2.0.322.174.2.5ZZ.4QN/35.50-88.75/",
+          "CYK.8.4.2.0/14.00-32.56"
+        ],
+        "bowl": [
+          "4QN.40.96.5.1",
+          "LDA.52.72.2.3",
+          "D1F.53.102.4.4",
+          "5ZZ.15.40.3.2",
+          "1TJ.8.12.0.0"
+        ],
+        "extras": "4.2.2.4.0",
+        "names": {
+          "1TJ": "Saad Nasim",
+          "3CE": "Khalid Usman",
+          "4QN": "Ahmed Bashir",
+          "4VD": "Mohammad Akhlaq",
+          "5": "Murali Vijay",
+          "5ZZ": "Ahmed Daniyal",
+          "8I8": "Ahmed Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "D1F": "Ubaid Shah",
+          "FQV": "Zain Ishaq",
+          "FQW": "Shujah Zaheer",
+          "FQX": "Mohammad Adil",
+          "FRX": "Gauhar Hafeez",
+          "FTP": "Mohammad Bilal",
+          "FTQ": "Abyaz Rizvi",
+          "LDA": "Mohammad Salman"
+        },
+        "partnerships": []
+      },
       "fow": [
         33,
         48,
@@ -35,6 +81,54 @@
     },
     {
       "balls": 312,
+      "card": {
+        "bat": [
+          "FRX.9.15.0.1.26.14.2.D0G.CVT/3.00-25.00/",
+          "CU6.1.16.0.0.35.18.2.CYK.APK/35.00-70.00/",
+          "FPL.43.51.7.0.133.82.5.CYK/31.50-42.57/",
+          "9LR.19.37.3.0.159.98.5.3CE/21.33-54.01/",
+          "FTQ.12.43.1.0.189.117.2.FQX.APK/-/",
+          "D1F.14.12.2.0.159.98.1.D0G/27.00-55.10/",
+          "4VD.1.4.0.0.163.99.2.CYK.8I8/1.00-33.33/",
+          "1TJ.50.45.4.2.274.204.5.3CE/44.50-72.36/",
+          "5ZZ.56.78.5.2.312.227.1.3CE/7.86-40.74/",
+          "4QN.8.11.2.0.293.215.2.D0G.FTP/11.50-48.42/",
+          "LDA.1.4.0.0/-"
+        ],
+        "bowl": [
+          "D0G.70.84.2.3",
+          "CYK.39.72.4.3",
+          "FQX.38.66.0.1",
+          "8I8.29.18.0.0",
+          "3CE.39.66.3.3",
+          "9T5.8.6.0.0"
+        ],
+        "extras": "0.4.5.4.0",
+        "names": {
+          "1TJ": "Saad Nasim",
+          "3CE": "Khalid Usman",
+          "4QN": "Ahmed Bashir",
+          "4VD": "Mohammad Akhlaq",
+          "5": "Murali Vijay",
+          "5ZZ": "Ahmed Daniyal",
+          "8I8": "Ahmed Khan",
+          "9LR": "Obaid Shahid",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CU6": "Mohammad Faiq",
+          "CVT": "Atizaz Habib Khan",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "D1F": "Ubaid Shah",
+          "FPL": "Attyab Ahmed",
+          "FQX": "Mohammad Adil",
+          "FRX": "Gauhar Hafeez",
+          "FTP": "Mohammad Bilal",
+          "FTQ": "Abyaz Rizvi",
+          "LDA": "Mohammad Salman"
+        },
+        "partnerships": []
+      },
       "fow": [
         26,
         35,
@@ -65,6 +159,53 @@
     },
     {
       "balls": 204,
+      "card": {
+        "bat": [
+          "FQV.0.25.0.0.0.9.2.LDA.FTQ/22.50-40.18/",
+          "FQW.9.16.1.0.0.14.2.4QN.FTQ/41.00-53.25/",
+          "9T5.6.15.0.0.0.23.2.D1F.4VD/22.00-79.71/",
+          "FTP.63.69.10.1.0.125.2.1TJ.CU6/-/",
+          "APK.4.5.1.0.0.32.1.LDA/35.80-71.31/",
+          "8I8.0.3.0.0.0.37.2.D1F.FTQ/20.60-44.02/",
+          "3CE.13.37.0.0.0.77.1.D1F/28.35-56.64/",
+          "D0G.8.12.2.0.0.100.2.CU6.FTQ/35.00-92.11/",
+          "FQX.19.13.3.0/35.50-88.75",
+          "CYK.1.10.0.0.0.131.2.LDA.FTQ/14.00-32.56/",
+          "CVT.0.0.0.0.0.131.13/-/"
+        ],
+        "bowl": [
+          "4QN.24.54.1.1",
+          "LDA.22.48.1.3",
+          "D1F.56.72.0.3",
+          "5ZZ.16.18.0.0",
+          "CU6.6.6.0.1",
+          "1TJ.1.6.0.1"
+        ],
+        "extras": "0.6.1.1.0",
+        "names": {
+          "1TJ": "Saad Nasim",
+          "3CE": "Khalid Usman",
+          "4QN": "Ahmed Bashir",
+          "4VD": "Mohammad Akhlaq",
+          "5": "Murali Vijay",
+          "5ZZ": "Ahmed Daniyal",
+          "8I8": "Ahmed Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CU6": "Mohammad Faiq",
+          "CVT": "Atizaz Habib Khan",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "D1F": "Ubaid Shah",
+          "FQV": "Zain Ishaq",
+          "FQW": "Shujah Zaheer",
+          "FQX": "Mohammad Adil",
+          "FTP": "Mohammad Bilal",
+          "FTQ": "Abyaz Rizvi",
+          "LDA": "Mohammad Salman"
+        },
+        "partnerships": []
+      },
       "fow": [
         0,
         0,
@@ -95,6 +236,48 @@
     },
     {
       "balls": 97,
+      "card": {
+        "bat": [
+          "CU6.0.2.0.0.2.0.2.FQX.FTP/35.00-70.00/",
+          "FRX.12.20.2.0.39.26.5.FQX/3.00-25.00/",
+          "FPL.12.18.2.0.30.20.5.FQX/31.50-42.57/",
+          "9LR.19.27.3.0/21.33-54.01",
+          "4VD.27.34.5.0/1.00-33.33",
+          "FTQ/-",
+          "1TJ/44.50-72.36",
+          "5ZZ/7.86-40.74",
+          "4QN/11.50-48.42",
+          "D1F/27.00-55.10",
+          "LDA/-"
+        ],
+        "bowl": [
+          "D0G.7.10.0.0",
+          "CYK.21.32.0.0",
+          "FQX.49.49.0.3",
+          "3CE.1.6.0.0"
+        ],
+        "extras": "0.2.4.4.0",
+        "names": {
+          "1TJ": "Saad Nasim",
+          "3CE": "Khalid Usman",
+          "4QN": "Ahmed Bashir",
+          "4VD": "Mohammad Akhlaq",
+          "5": "Murali Vijay",
+          "5ZZ": "Ahmed Daniyal",
+          "9LR": "Obaid Shahid",
+          "CU6": "Mohammad Faiq",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "D1F": "Ubaid Shah",
+          "FPL": "Attyab Ahmed",
+          "FQX": "Mohammad Adil",
+          "FRX": "Gauhar Hafeez",
+          "FTP": "Mohammad Bilal",
+          "FTQ": "Abyaz Rizvi",
+          "LDA": "Mohammad Salman"
+        },
+        "partnerships": []
+      },
       "fow": [
         2,
         30,

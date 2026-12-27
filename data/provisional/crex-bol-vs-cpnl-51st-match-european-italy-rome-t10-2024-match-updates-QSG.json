@@ -5,6 +5,51 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "C0E.91.29.6.10.52.138.2.EMF.EML/50.80-261.86/",
+          "49S.16.13.1.2.16.19.4.ENT.EMG/11.25-166.67/",
+          "EJU.27.11.1.3/16.75-124.07",
+          "4BJ.14.7.0.2/20.08-155.48",
+          "EJR/20.13-189.41",
+          "EK1/11.33-136.00",
+          "EJW/0.00-0.00",
+          "EJT/4.00-30.77",
+          "EK3/2.00-66.67",
+          "EJY/0.00-0.00",
+          "4AL/0.00-0.00"
+        ],
+        "bowl": [
+          "EMG.13.12.0.0",
+          "EMI.37.12.0.0",
+          "EMF.28.12.0.1",
+          "ENU.32.12.0.0",
+          "EMB.41.12.0.0"
+        ],
+        "extras": "1.3.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "49S": "Ijaz Ahmmad",
+          "4AL": "Safi Badar",
+          "4BJ": "Dane Kirby",
+          "C0E": "Anthony Mosca",
+          "EJR": "Amir Hamza",
+          "EJT": "Adnan Niaz",
+          "EJU": "Ghulam Ahmer",
+          "EJW": "Karthik Raghavan",
+          "EJY": "Raveel Siddiqui",
+          "EK1": "Gabriele Passaretti",
+          "EK3": "Anujaya Bandaranayaka",
+          "EMB": "Muhammad Ishtiaq",
+          "EMF": "Faizan Nazar",
+          "EMG": "Haseeb Khan",
+          "EMI": "Safqan Abdullah",
+          "EML": "Kashan Mazhar",
+          "ENT": "Jawad Ahmed",
+          "ENU": "Yaseen Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         16,
         138
@@ -19,6 +64,55 @@
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "EME.28.12.4.1.17.41.2.EJR.EJU/32.57-168.89/",
+          "EMA.39.18.3.3.44.88.5.EK3/34.67-177.78/",
+          "EMG.4.2.1.0.20.46.2.EJT.C0E/18.83-221.57/",
+          "EMF.0.1.0.0.21.46.2.EJT.EK1/19.86-272.55/",
+          "EMI.7.3.0.1.27.59.2.EJR.C0E/20.00-210.53/",
+          "EMB.6.6.1.0.39.79.8.49S.EK1/12.75-134.21/",
+          "EMN.34.12.1.4/1.00-50.00",
+          "EML.1.3.0.0.48.91.5.EK3/0.00-0.00/",
+          "ENU.1.3.0.0.55.105.2.EJY.C0E/7.00-233.33/",
+          "EMC.1.1.0.0/-",
+          "ENT/-"
+        ],
+        "bowl": [
+          "C0E.14.6.0.0",
+          "4AL.17.6.0.0",
+          "EJR.21.12.0.2",
+          "EJT.22.12.0.2",
+          "49S.20.12.0.1",
+          "EK3.10.6.0.2",
+          "EJY.21.6.0.1"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "49S": "Ijaz Ahmmad",
+          "4AL": "Safi Badar",
+          "C0E": "Anthony Mosca",
+          "EJR": "Amir Hamza",
+          "EJT": "Adnan Niaz",
+          "EJU": "Ghulam Ahmer",
+          "EJY": "Raveel Siddiqui",
+          "EK1": "Gabriele Passaretti",
+          "EK3": "Anujaya Bandaranayaka",
+          "EMA": "Malik Sarfraz",
+          "EMB": "Muhammad Ishtiaq",
+          "EMC": "Safran Ahmed",
+          "EME": "Ankush Kumar",
+          "EMF": "Faizan Nazar",
+          "EMG": "Haseeb Khan",
+          "EMI": "Safqan Abdullah",
+          "EML": "Kashan Mazhar",
+          "EMN": "Akash Deep",
+          "ENT": "Jawad Ahmed",
+          "ENU": "Yaseen Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         17,
         20,

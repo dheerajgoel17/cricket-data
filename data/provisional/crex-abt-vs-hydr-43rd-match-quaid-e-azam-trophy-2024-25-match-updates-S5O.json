@@ -5,6 +5,51 @@
   "innings": [
     {
       "balls": 377,
+      "card": {
+        "bat": [
+          "FQW.4.12.0.0.31.13.1.G2S/33.25-45.55/",
+          "G2O.18.39.3.0.88.58.1.FRC/-/",
+          "CXX.4.3.1.0.34.21.1.G2S/-/",
+          "G2P.0.5.0.0.39.25.5.CZJ/-/",
+          "FTP.102.129.12.0.285.227.1.CZJ/12.00-70.59/",
+          "APK.35.36.7.0.156.115.2.CZJ.CZF/33.14-72.96/",
+          "G2Q.18.19.3.0.192.139.2.G2S.3HC/-/",
+          "3CE.62.76.9.1.351.275.5.CZF/26.36-55.61/",
+          "D0G.28.43.1.1.373.286.2.FRC.CZL/18.67-87.50/",
+          "FQX.6.13.1.0/33.33-83.33",
+          "G2R.4.4.1.0.377.290.2.FRC.FRA/-/"
+        ],
+        "bowl": [
+          "CZJ.50.84.1.3",
+          "G2S.84.102.3.3",
+          "FRC.57.65.0.3",
+          "CZL.90.114.1.0",
+          "CZF.2.12.0.1"
+        ],
+        "extras": "6.1.0.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "3HC": "Gauhar Ali",
+          "APK": "Khayam Khan",
+          "CXX": "Mohammad Arif",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "D0G": "Shahab Khan",
+          "FQW": "Shujah Zaheer",
+          "FQX": "Mohammad Adil",
+          "FRA": "Nauman Khan",
+          "FRC": "Mohammad Waqar",
+          "FTP": "Mohammad Bilal",
+          "G2O": "Gul Rehman",
+          "G2P": "Shujah-ur-Rehman",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "G2S": "Shehryar Baloch"
+        },
+        "partnerships": []
+      },
       "fow": [
         31,
         34,
@@ -23,6 +68,51 @@
     },
     {
       "balls": 483,
+      "card": {
+        "bat": [
+          "FQG.20.29.3.0.47.34.2.G2R.APK/24.13-52.02/",
+          "A7E.30.44.5.0.89.60.1.FQX/72.00-90.00/",
+          "FP4.55.88.6.1.208.152.4.FQX/10.75-43.43/",
+          "FRA.0.3.0.0.103.68.4.G2P/4.00-22.22/",
+          "7MZ.11.22.1.0.167.105.2.G2R.APK/17.71-70.86/",
+          "3HC.86.103.14.0.386.252.1.3CE/17.80-70.36/",
+          "CZF.31.106.3.0.393.254.5.FQX/5.33-23.36/",
+          "CZL.41.50.4.2/10.00-40.54",
+          "CZJ.13.20.0.1.439.290.1.G2Q/11.75-72.31/",
+          "FRC.3.17.0.0.471.305.5.3CE/0.50-9.09/",
+          "G2S.0.6.0.0.483.315.1.3CE/-/"
+        ],
+        "bowl": [
+          "FQX.80.120.1.2",
+          "G2R.79.102.0.2",
+          "G2Q.23.48.2.1",
+          "D0G.49.60.1.0",
+          "3CE.65.153.4.3"
+        ],
+        "extras": "14.5.1.5.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "3HC": "Gauhar Ali",
+          "7MZ": "Rizwan Mehmood",
+          "A7E": "Haris Khan",
+          "APK": "Khayam Khan",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "D0G": "Shahab Khan",
+          "FP4": "Ubaidullah",
+          "FQG": "Mohammad Saddam",
+          "FQX": "Mohammad Adil",
+          "FRA": "Nauman Khan",
+          "FRC": "Mohammad Waqar",
+          "G2P": "Shujah-ur-Rehman",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "G2S": "Shehryar Baloch"
+        },
+        "partnerships": []
+      },
       "fow": [
         47,
         89,
@@ -53,6 +143,55 @@
     },
     {
       "balls": 517,
+      "card": {
+        "bat": [
+          "FQW.20.35.3.0.0.38.5.G2S/33.25-45.55/",
+          "G2O.23.48.4.0.0.59.2.G2S.3HC/-/",
+          "CXX.96.133.12.0.0.147.2.CZJ.3HC/-/",
+          "G2P.24.54.3.0.0.122.1.G2S/-/",
+          "FTP.10.23.1.0.0.227.2.G2S.3HC/12.00-70.59/",
+          "APK.63.94.7.1.0.247.1.FRA/33.14-72.96/",
+          "G2Q.12.21.1.0.0.277.2.CZJ.3HC/-/",
+          "3CE.10.13.1.0.0.277.1.G2S/26.36-55.61/",
+          "D0G.61.54.7.2/18.67-87.50",
+          "FQX.29.41.3.1.0.361.1.CZJ/33.33-83.33/",
+          "G2R.0.3.0.0.0.369.2.CZJ.A7E/-/"
+        ],
+        "bowl": [
+          "CZJ.99.127.0.4",
+          "G2S.90.120.4.5",
+          "FRC.12.30.0.0",
+          "CZF.28.42.0.0",
+          "CZL.73.114.1.0",
+          "FQG.19.36.0.0",
+          "FRA.31.48.0.1"
+        ],
+        "extras": "14.3.2.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "3HC": "Gauhar Ali",
+          "A7E": "Haris Khan",
+          "APK": "Khayam Khan",
+          "CXX": "Mohammad Arif",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "D0G": "Shahab Khan",
+          "FQG": "Mohammad Saddam",
+          "FQW": "Shujah Zaheer",
+          "FQX": "Mohammad Adil",
+          "FRA": "Nauman Khan",
+          "FRC": "Mohammad Waqar",
+          "FTP": "Mohammad Bilal",
+          "G2O": "Gul Rehman",
+          "G2P": "Shujah-ur-Rehman",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "G2S": "Shehryar Baloch"
+        },
+        "partnerships": []
+      },
       "fow": [
         0,
         0,
@@ -83,6 +222,51 @@
     },
     {
       "balls": 166,
+      "card": {
+        "bat": [
+          "FQG.13.28.2.0.49.30.1.G2Q/24.13-52.02/",
+          "A7E.13.38.2.0.73.37.5.G2Q/72.00-90.00/",
+          "FP4.6.11.1.0.72.37.2.FQX.G2P/10.75-43.43/",
+          "CZF.4.20.0.0.130.65.2.G2R.3CE/5.33-23.36/",
+          "7MZ.20.18.3.0.105.60.1.G2R/17.71-70.86/",
+          "3HC.3.18.0.0.127.64.5.G2R/17.80-70.36/",
+          "FRA.1.2.0.0.133.65.1.3CE/4.00-22.22/",
+          "CZL.0.2.0.0.132.65.5.G2R/10.00-40.54/",
+          "CZJ.0.5.0.0.145.70.8.G2Q.APK/11.75-72.31/",
+          "FRC.10.14.2.0/0.50-9.09",
+          "G2S.20.14.3.1.166.95.2.G2R.FQX/-/"
+        ],
+        "bowl": [
+          "D0G.10.18.0.0",
+          "FQX.22.42.0.1",
+          "G2Q.26.48.2.3",
+          "G2R.34.40.0.5",
+          "3CE.2.18.1.1"
+        ],
+        "extras": "0.1.0.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "3HC": "Gauhar Ali",
+          "7MZ": "Rizwan Mehmood",
+          "A7E": "Haris Khan",
+          "APK": "Khayam Khan",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "D0G": "Shahab Khan",
+          "FP4": "Ubaidullah",
+          "FQG": "Mohammad Saddam",
+          "FQX": "Mohammad Adil",
+          "FRA": "Nauman Khan",
+          "FRC": "Mohammad Waqar",
+          "G2P": "Shujah-ur-Rehman",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "G2S": "Shehryar Baloch"
+        },
+        "partnerships": []
+      },
       "fow": [
         49,
         60,

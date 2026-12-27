@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "HJ.6.7.1.0.25.24.2.73K.8MV/32.22-116.88/",
+          "1FY.55.41.2.5.67.99.2.DLX.8MV/10.80-84.38/",
+          "JF.41.26.3.3.85.144.2.DNT.1DQ/33.78-122.72/",
+          "2OM.36.15.5.1.93.152.2.8MV.5XV/22.82-120.50/",
+          "5XY.41.16.2.4/30.90-129.54",
+          "8NA.40.17.1.4/19.60-115.29",
+          "739/24.38-133.11",
+          "1ER/8.50-62.96",
+          "LM/7.00-65.12",
+          "82M/2.00-50.00",
+          "880/4.50-64.29"
+        ],
+        "bowl": [
+          "73K.26.24.0.1",
+          "DNT.38.24.0.1",
+          "DLX.28.12.0.1",
+          "128.25.12.0.0",
+          "8MV.53.24.0.1",
+          "1F8.61.24.0.0"
+        ],
+        "extras": "0.8.10.2.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DQ": "Matthew Breetzke",
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "1FY": "Wandile Makwetu",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "5XV": "Jean du Plessis",
+          "5XY": "Mitchell Van Buuren",
+          "739": "Evan Jones",
+          "73K": "Beyers Swanepoel",
+          "82M": "Kwena Maphaka",
+          "880": "Junaid Dawood",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "DLX": "Siya Simetu",
+          "DNT": "Christopher King",
+          "HJ": "Zubayr Hamza",
+          "JF": "Reeza Hendricks",
+          "LM": "Lutho Sipamla"
+        },
+        "partnerships": []
+      },
       "runs": 239,
       "team": "Lions",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HV.41.47.2.1.104.142.2.880.8NA/25.59-115.69/",
+          "1DQ.1.6.0.0.15.10.1.82M/35.22-135.46/",
+          "CRD.18.17.2.0.46.46.2.880.739/26.17-130.83/",
+          "73K.18.16.3.0.74.78.5.880/20.00-156.25/",
+          "128.10.9.0.1.87.95.2.880.82M/23.86-112.18/",
+          "1F8.34.10.0.5.108.150.2.880.82M/17.41-124.67/",
+          "DNT.10.6.0.1/22.00-122.22",
+          "5XV.18.9.4.0/38.38-137.67",
+          "YO/18.21-115.92",
+          "DLX/6.50-59.09",
+          "8MV/0.00-0.00"
+        ],
+        "bowl": [
+          "82M.29.24.0.1",
+          "1ER.27.24.0.0",
+          "LM.20.18.0.0",
+          "880.30.24.0.5",
+          "739.26.18.0.0",
+          "5XY.27.6.0.0",
+          "2OM.13.6.0.0"
+        ],
+        "extras": "0.5.22.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DQ": "Matthew Breetzke",
+          "1ER": "Tshepo Moreki",
+          "1F8": "Patrick Kruger",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "5XY": "Mitchell Van Buuren",
+          "739": "Evan Jones",
+          "73K": "Beyers Swanepoel",
+          "82M": "Kwena Maphaka",
+          "880": "Junaid Dawood",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "CRD": "JP King",
+          "DLX": "Siya Simetu",
+          "DNT": "Christopher King",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 177,
       "team": "Warriors",
       "wickets": 6

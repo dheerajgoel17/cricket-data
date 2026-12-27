@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 602,
+      "card": {
+        "bat": [
+          "FQV.4.11.0.0.25.8.2.7J0.7MO/-/",
+          "FQW.56.115.10.0.244.115.5.1CW/-/",
+          "9T5.18.28.1.0.73.38.1.1MD/1.50-9.09/",
+          "FQU.4.27.0.0.116.47.1.9MY/-/",
+          "APK.1.8.0.0.133.66.1.CPQ/18.00-51.43/",
+          "8I8.65.136.7.1.400.213.5.CPQ/6.00-48.00/",
+          "3CE.139.166.18.1/21.89-49.62",
+          "FQX.62.68.8.1.513.318.1.7J0/-/",
+          "I1.26.22.5.0.562.380.2.7J0.CMY/9.18-59.76/",
+          "CXV.1.16.0.0.591.401.2.1MD.7MO/11.00-34.38/",
+          "CYI.0.5.0.0.602.405.2.1MD.7MO/10.00-58.82/"
+        ],
+        "bowl": [
+          "7J0.98.126.2.3",
+          "CPQ.100.162.4.2",
+          "1MD.68.134.5.3",
+          "9MY.52.78.3.1",
+          "1CW.54.90.2.1",
+          "CMY.5.12.0.0"
+        ],
+        "extras": "13.15.1.0.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "3CE": "Khalid Usman",
+          "4": "Kuthethur Vasudevadas",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "8I8": "Ahmed Khan",
+          "9MY": "Aimal Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CMY": "Abdul Samad",
+          "CPQ": "Shahzad Gul",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "FQU": "Arsalan Sajid",
+          "FQV": "Zain Ishaq",
+          "FQW": "Shujah Zaheer",
+          "FQX": "Mohammad Adil",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         25,
         73,
@@ -23,6 +69,53 @@
     },
     {
       "balls": 357,
+      "card": {
+        "bat": [
+          "FPN.8.30.1.0.203.85.2.8I8.APK/15.50-46.27/",
+          "CPP.28.78.3.0.168.72.5.8I8/7.25-25.66/",
+          "CUJ.16.33.2.0.104.43.2.FQX.APK/60.00-59.11/",
+          "1MD.11.18.2.0.132.59.2.FQX.9T5/11.67-41.67/",
+          "CMY.11.32.1.0.184.80.2.I1.3CE/12.00-36.09/",
+          "3YP.33.50.5.0.276.132.1.CXV/3.83-40.35/",
+          "7MO.26.45.4.0.296.141.1.FQX/26.39-42.49/",
+          "1CW.43.43.7.1/15.64-66.67",
+          "7J0.4.17.0.0.323.161.1.FQX/11.96-44.79/",
+          "CPQ.4.8.1.0.342.174.5.3CE/6.50-28.89/",
+          "9MY.0.3.0.0.357.189.1.FQX/2.00-28.57/"
+        ],
+        "bowl": [
+          "CXV.25.60.2.1",
+          "CYI.31.66.3.0",
+          "FQX.58.93.5.5",
+          "I1.22.48.2.1",
+          "8I8.20.30.1.2",
+          "3CE.28.60.0.1"
+        ],
+        "extras": "0.5.0.0.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "3CE": "Khalid Usman",
+          "3YP": "Awais Zafar",
+          "4": "Kuthethur Vasudevadas",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "8I8": "Ahmed Khan",
+          "9MY": "Aimal Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CMY": "Abdul Samad",
+          "CPP": "Mohammad Saleem",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "FPN": "Shahid Khan",
+          "FQX": "Mohammad Adil",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         85,
         104,
@@ -41,6 +134,51 @@
     },
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "FQV.3.22.0.0.45.15.2.CPQ.CUJ/-/",
+          "FQW.0.18.0.0.39.5.1.7J0/-/",
+          "9T5.68.58.8.2.135.108.1.1CW/1.50-9.09/",
+          "FQU.0.4.0.0.57.29.1.CPQ/-/",
+          "APK.96.120.15.0.291.203.5.1CW/18.00-51.43/",
+          "8I8.21.58.1.0.261.175.2.CPQ.7MO/6.00-48.00/",
+          "3CE.8.13.1.0.296.203.2.7J0.CMY/21.89-49.62/",
+          "FQX.0.2.0.0.293.203.5.1CW/-/",
+          "CXV.0.1.0.0/11.00-34.38",
+          "CYI/10.00-58.82",
+          "I1/9.18-59.76"
+        ],
+        "bowl": [
+          "7J0.31.62.3.2",
+          "CPQ.58.90.3.3",
+          "1MD.35.36.0.0",
+          "CMY.21.12.0.0",
+          "1CW.52.96.1.3"
+        ],
+        "extras": "1.5.1.0.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "3CE": "Khalid Usman",
+          "4": "Kuthethur Vasudevadas",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "8I8": "Ahmed Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CMY": "Abdul Samad",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "FQU": "Arsalan Sajid",
+          "FQV": "Zain Ishaq",
+          "FQW": "Shujah Zaheer",
+          "FQX": "Mohammad Adil",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         39,
         45,
@@ -67,6 +205,54 @@
     },
     {
       "balls": 612,
+      "card": {
+        "bat": [
+          "FPN.10.29.2.0.52.14.2.CYI.APK/15.50-46.27/",
+          "CPP.16.64.2.0.129.29.5.3CE/7.25-25.66/",
+          "CUJ.55.120.6.0.303.120.2.8I8.FQV/60.00-59.11/",
+          "CMY.53.128.2.2.378.171.2.CYI.FQX/12.00-36.09/",
+          "3YP.61.92.7.0.495.227.2.CYI.3CE/3.83-40.35/",
+          "7MO.58.126.10.0/26.39-42.49",
+          "1MD.7.24.0.0.533.241.5.CYI/11.67-41.67/",
+          "1CW.11.16.1.0.567.263.2.CYI.FQV/15.64-66.67/",
+          "7J0.0.7.0.0.576.269.1.FQX/11.96-44.79/",
+          "CPQ.0.7.0.0.593.269.5.CYI/6.50-28.89/",
+          "9MY.1.2.0.0.612.285.4.FQU/2.00-28.57/"
+        ],
+        "bowl": [
+          "CXV.13.72.7.0",
+          "CYI.69.168.3.6",
+          "FQX.87.132.3.1",
+          "I1.34.72.3.0",
+          "8I8.41.42.1.1",
+          "3CE.37.126.4.1"
+        ],
+        "extras": "1.3.6.3.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "3CE": "Khalid Usman",
+          "3YP": "Awais Zafar",
+          "4": "Kuthethur Vasudevadas",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "8I8": "Ahmed Khan",
+          "9MY": "Aimal Khan",
+          "APK": "Khayam Khan",
+          "CMY": "Abdul Samad",
+          "CPP": "Mohammad Saleem",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "CXV": "Adil Naz",
+          "CYI": "Israr Hussain",
+          "FPN": "Shahid Khan",
+          "FQU": "Arsalan Sajid",
+          "FQV": "Zain Ishaq",
+          "FQX": "Mohammad Adil",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": []
+      },
       "fow": [
         52,
         120,

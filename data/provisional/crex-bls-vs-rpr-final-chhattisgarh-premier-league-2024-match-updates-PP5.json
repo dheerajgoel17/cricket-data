@@ -5,6 +5,67 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A1X.0.3.0.0.3.0.2.CR8.5LU/97.33-169.77/",
+          "E0U.0.6.0.0.15.8.2.CR8.60X/13.00-109.86/",
+          "E0F.40.31.4.3.58.72.1.E09/25.67-138.74/",
+          "E0G.14.8.2.0.31.35.1.5LU/4.67-77.78/",
+          "E0L.21.20.1.1.77.84.2.CR6.60X/22.17-124.30/",
+          "E0I.35.21.2.3.99.121.2.A20.E1C/-/",
+          "A1Z.25.18.1.2.116.152.2.CR8.5L8/37.40-210.11/",
+          "E0O.12.7.1.1.112.145.2.A20.5LU/8.67-86.67/",
+          "E0T.1.5.0.0.120.156.4.E1D.60X/9.33-164.71/",
+          "E0P.1.1.0.0/2.00-33.33",
+          "E0R/0.00-0.00",
+          "E0S/0.00-0.00"
+        ],
+        "bowl": [
+          "CR8.31.24.0.3",
+          "A20.38.24.0.2",
+          "5LU.21.24.0.1",
+          "E09.29.18.0.1",
+          "CR6.30.24.0.1",
+          "E1E.4.6.0.0"
+        ],
+        "extras": "2.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5L8": "Amandeep Khare",
+          "5LU": "Sumit Ruikar",
+          "60X": "Shahbaz Hussain",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "A20": "Mayank Yadav -I",
+          "CR6": "Prashant Sai Painkra",
+          "CR8": "Ashish Chouhan",
+          "E09": "Abhishek Khare",
+          "E0F": "Abhijeet tah",
+          "E0G": "Harsh Sahu",
+          "E0I": "Anurag Mishra",
+          "E0L": "MD Irfan",
+          "E0O": "Varun Singh Bhuie",
+          "E0P": "Jitesh Verma",
+          "E0R": "MD Shahnawaz Hussiain",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E0U": "Shobit Sharma",
+          "E1C": "Daksh Kumar Parakh",
+          "E1D": "Harsh Sharma",
+          "E1E": "Sahban Khan"
+        },
+        "partnerships": [
+          "A1X.0.3.E0U.0.0.0.3",
+          "E0U.0.6.E0F.7.6.8.12",
+          "E0F.10.8.E0G.14.8.27.16",
+          "E0F.23.17.E0L.14.10.37.27",
+          "E0L.7.10.E0I.5.9.12.19",
+          "E0I.30.12.A1Z.7.10.37.22",
+          "A1Z.12.6.E0O.12.7.24.13",
+          "A1Z.6.2.E0T.0.2.7.4",
+          "E0T.1.3.E0P.1.1.4.4"
+        ]
+      },
       "fow": [
         3,
         15,
@@ -33,6 +94,55 @@
     },
     {
       "balls": 97,
+      "card": {
+        "bat": [
+          "60T.65.42.5.2/22.71-117.78",
+          "5L8.19.15.1.1.29.42.1.E0S/37.42-127.02/",
+          "E1C.12.5.3.0.36.55.1.E0L/17.40-127.94/",
+          "E1D.57.36.6.1/30.00-112.50",
+          "E1E/53.33-164.95",
+          "60X/8.00-94.12",
+          "A20/13.00-216.67",
+          "E09/9.00-180.00",
+          "CR8/0.00-0.00",
+          "5LU/13.38-140.79",
+          "CR6/1.00-50.00"
+        ],
+        "bowl": [
+          "E0S.32.18.0.1",
+          "E0R.29.19.0.0",
+          "E0L.24.12.0.1",
+          "E0O.26.24.0.0",
+          "E0P.18.12.0.0",
+          "E0T.28.12.0.0"
+        ],
+        "extras": "0.0.3.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5L8": "Amandeep Khare",
+          "5LU": "Sumit Ruikar",
+          "60T": "Anuj Tiwary",
+          "60X": "Shahbaz Hussain",
+          "A20": "Mayank Yadav -I",
+          "CR6": "Prashant Sai Painkra",
+          "CR8": "Ashish Chouhan",
+          "E09": "Abhishek Khare",
+          "E0L": "MD Irfan",
+          "E0O": "Varun Singh Bhuie",
+          "E0P": "Jitesh Verma",
+          "E0R": "MD Shahnawaz Hussiain",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E1C": "Daksh Kumar Parakh",
+          "E1D": "Harsh Sharma",
+          "E1E": "Sahban Khan"
+        },
+        "partnerships": [
+          "60T.22.15.5L8.19.15.42.30",
+          "60T.1.2.E1C.12.5.13.7",
+          "60T.42.25.E1D.57.36.102.61"
+        ]
+      },
       "fow": [
         29,
         36

@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "14K.22.17.3.1.20.28.2.93C.8S/17.73-98.88/",
+          "G9.35.49.2.2.113.99.5.CE/32.98-96.97/",
+          "13J.76.119.6.1.242.183.2.7SO.8S/33.62-81.06/",
+          "1CP.22.33.0.0.196.152.1.CE/23.08-77.61/",
+          "14D.11.16.1.0.229.174.2.7SO.17A/35.79-84.22/",
+          "FJ.3.9.0.0.245.184.2.7SO.1CG/35.45-76.89/",
+          "1KM.37.27.1.3/-",
+          "1JU.25.24.1.2.286.230.1.93C/22.29-89.14/",
+          "KY.2.6.0.0/7.75-57.87",
+          "B3/7.76-52.24",
+          "16T/7.00-76.36"
+        ],
+        "bowl": [
+          "5XK.69.42.0.0",
+          "93C.35.60.0.2",
+          "8S.49.60.0.0",
+          "ME.10.12.0.0",
+          "1CG.23.18.0.0",
+          "CE.32.60.0.2",
+          "7SO.28.48.0.3"
+        ],
+        "extras": "1.5.13.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13J": "Najmul Hossain Shanto",
+          "14D": "Towhid Hridoy",
+          "14K": "Tanzid Hasan",
+          "16T": "Shoriful Islam",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "1JU": "Nasum Ahmed",
+          "1KM": "Jaker Ali",
+          "5XK": "Fazalhaq Farooqi",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "FJ": "Mohammad Mahmudullah",
+          "G9": "Soumya Sarkar",
+          "KY": "Taskin Ahmed",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "14K.22.17.G9.2.3.28.20",
+          "G9.33.46.13J.34.47.71.93",
+          "13J.26.50.1CP.22.33.53.83",
+          "13J.11.17.14D.11.16.22.33",
+          "13J.5.5.FJ.3.8.9.13",
+          "FJ.0.1.1KM.1.2.1.3",
+          "1KM.18.17.1JU.25.24.46.41",
+          "1KM.18.8.KY.2.6.22.14"
+        ]
+      },
       "runs": 252,
       "team": "Bangladesh",
       "wickets": 7
     },
     {
       "balls": 261,
+      "card": {
+        "bat": [
+          "10U.2.8.0.0.21.18.2.KY.G9/38.74-89.04/",
+          "17A.39.51.5.0.97.70.2.1JU.1CP/21.00-70.00/",
+          "IM.52.76.5.0.179.119.4.1KM.1JU/35.43-71.11/",
+          "4EK.17.40.1.0.174.118.2.B3.16T/33.87-68.12/",
+          "1CG.0.1.0.0.176.119.1.1JU/46.22-99.05/",
+          "ME.26.25.4.1.220.163.2.16T.14D/20.43-75.57/",
+          "8S.17.21.0.1.225.165.1.1CP/27.30-86.77/",
+          "CE.14.16.2.0.258.184.2.B3.FJ/19.59-104.63/",
+          "7SO.4.12.0.0.247.181.8.1CP.1KM/18.50-94.87/",
+          "93C.1.11.0.0.261.184.1.1JU/18.00-150.00/",
+          "5XK.0.0.0.0/3.50-31.82"
+        ],
+        "bowl": [
+          "16T.45.48.0.1",
+          "KY.29.36.1.1",
+          "1CP.37.60.1.2",
+          "B3.37.48.0.2",
+          "1JU.28.51.1.3",
+          "FJ.7.18.0.0"
+        ],
+        "extras": "0.1.11.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10U": "Rahmanullah Gurbaz",
+          "14D": "Towhid Hridoy",
+          "16T": "Shoriful Islam",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "1JU": "Nasum Ahmed",
+          "1KM": "Jaker Ali",
+          "4EK": "Hashmatullah Shahidi",
+          "5XK": "Fazalhaq Farooqi",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "FJ": "Mohammad Mahmudullah",
+          "G9": "Soumya Sarkar",
+          "IM": "Rahmat Shah",
+          "KY": "Taskin Ahmed",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10U.2.8.17A.9.13.18.21",
+          "17A.30.38.IM.22.38.52.76",
+          "IM.29.37.4EK.17.40.48.77",
+          "IM.1.1.1CG.0.1.1.2",
+          "IM.0.0.ME.0.3.0.3",
+          "ME.26.22.8S.16.19.44.41",
+          "8S.1.2.CE.1.3.2.5",
+          "CE.12.10.7SO.4.12.16.22",
+          "CE.1.3.93C.1.8.3.11",
+          "93C.0.3.5XK.0.0.0.3"
+        ]
+      },
       "runs": 184,
       "team": "Afghanistan",
       "wickets": 10

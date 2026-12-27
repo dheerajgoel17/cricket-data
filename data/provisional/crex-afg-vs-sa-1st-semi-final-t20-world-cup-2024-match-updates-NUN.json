@@ -5,12 +5,115 @@
   "innings": [
     {
       "balls": 71,
+      "card": {
+        "bat": [
+          "10U.0.3.0.0.6.4.2.2OR.JF/26.73-135.82/",
+          "10Q.2.5.0.0.19.20.1.B4/29.81-107.61/",
+          "ME.9.8.2.0.15.16.1.2OR/20.18-122.65/",
+          "1CG.10.12.2.0.39.28.2.YI.5ZT/13.41-113.41/",
+          "8S.0.3.0.0.22.20.1.B4/22.55-136.42/",
+          "7SO.2.7.0.0.30.23.2.2OR.92/5.00-41.67/",
+          "N1.8.13.1.0.57.50.5.D6/16.55-117.79/",
+          "CE.8.8.2.0.62.50.1.YI/14.13-128.77/",
+          "174.0.2.0.0.59.50.5.D6/8.20-80.39/",
+          "1CE.2.8.0.0.71.56.5.D6/5.25-73.68/",
+          "5XK.2.2.0.0/3.33-58.82"
+        ],
+        "bowl": [
+          "2OR.16.18.0.3",
+          "HC.6.6.0.0",
+          "B4.14.18.1.2",
+          "YI.7.18.0.2",
+          "D6.6.11.0.3"
+        ],
+        "extras": "6.1.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "174": "Noor Ahmad",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "2OR": "Marco Jansen",
+          "5XK": "Fazalhaq Farooqi",
+          "5ZT": "Tristan Stubbs",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "92": "Quinton de Kock",
+          "B4": "Kagiso Rabada",
+          "CE": "Rashid Khan",
+          "D6": "Tabraiz Shamsi",
+          "HC": "Keshav Maharaj",
+          "JF": "Reeza Hendricks",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": [
+          "10U.0.3.10Q.1.3.4.6",
+          "10Q.1.1.ME.9.8.12.9",
+          "10Q.0.1.1CG.4.3.4.4",
+          "1CG.0.0.8S.0.3.0.3",
+          "1CG.1.1.7SO.2.7.3.8",
+          "1CG.5.8.N1.0.1.5.9",
+          "N1.8.12.CE.8.6.22.18",
+          "CE.0.0.174.0.2.0.2",
+          "CE.0.2.1CE.0.1.0.3",
+          "1CE.2.7.5XK.2.2.6.9"
+        ]
+      },
       "runs": 56,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 53,
+      "card": {
+        "bat": [
+          "92.5.8.1.0.11.5.1.5XK/31.75-138.87/",
+          "JF.29.25.3.1/29.83-129.51",
+          "EY.23.21.4.0/33.72-144.87",
+          "K0/23.24-140.52",
+          "54/33.56-140.71",
+          "5ZT/24.87-126.01",
+          "2OR/12.40-103.33",
+          "HC/12.86-98.90",
+          "B4/19.00-110.14",
+          "YI/2.67-47.06",
+          "D6/2.00-37.04"
+        ],
+        "bowl": [
+          "1CE.15.18.0.0",
+          "5XK.11.12.0.1",
+          "CE.8.6.0.0",
+          "1CG.18.11.0.0",
+          "ME.8.6.0.0"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "2OR": "Marco Jansen",
+          "54": "David Miller",
+          "5XK": "Fazalhaq Farooqi",
+          "5ZT": "Tristan Stubbs",
+          "92": "Quinton de Kock",
+          "B4": "Kagiso Rabada",
+          "CE": "Rashid Khan",
+          "D6": "Tabraiz Shamsi",
+          "EY": "Aiden Markram",
+          "HC": "Keshav Maharaj",
+          "JF": "Reeza Hendricks",
+          "K0": "Heinrich Klaasen",
+          "ME": "Gulbadin Naib",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": [
+          "92.5.8.JF.0.3.5.11",
+          "JF.29.22.EY.23.21.55.43"
+        ]
+      },
       "runs": 60,
       "team": "South Africa",
       "wickets": 1
