@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "173.14.12.3.0.23.38.2.64H.5ND/-/",
+          "GDZ.114.55.10.9.104.192.2.64H.5ND/-/",
+          "5KN.12.6.1.1.32.59.2.B2I.MC9/-/",
+          "60N.16.15.1.0.63.109.5.5ND/-/",
+          "5KQ.25.12.1.2.95.184.1.64H/-/",
+          "5U1.28.15.3.1/-",
+          "5M8.5.6.0.0/-",
+          "A0H/-",
+          "D0P/-",
+          "60M/-",
+          "A0F/-"
+        ],
+        "bowl": [
+          "5OG.16.12.0.0",
+          "MCU.29.18.0.0",
+          "64H.33.24.0.3",
+          "MC9.30.12.0.0",
+          "B2I.34.18.0.1",
+          "5ND.40.24.0.1",
+          "5NR.38.12.0.0"
+        ],
+        "extras": "0.0.5.1.0",
+        "names": {
+          "173": "Shashwat Rawat",
+          "5": "Murali Vijay",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5M8": "Dhruv Bharghav Patel",
+          "5ND": "Ravi Chauhan",
+          "5NR": "Vikas Yadav",
+          "5OG": "Pulkit Narang",
+          "5U1": "Bhanu Pania",
+          "60M": "Chintal Gandhi",
+          "60N": "Shivalik Sharma",
+          "64H": "Abhishek Tiwari",
+          "A0F": "Safvan Patel",
+          "A0H": "Mahesh Pithiya",
+          "B2I": "Mohit Rathee",
+          "D0P": "Raj Limbani",
+          "GDZ": "Amit Passi",
+          "MC9": "Sandeep Nishad",
+          "MCU": "Avinash"
+        },
+        "partnerships": []
+      },
       "runs": 220,
       "team": "Baroda",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BXP.51.29.5.4.50.84.1.A0H/-/",
+          "5ND.51.32.7.1.74.129.2.60M.5KQ/-/",
+          "64A.41.22.3.3.99.172.2.D0P.5KN/-/",
+          "CS7.7.9.0.0.91.156.2.A0F.60N/-/",
+          "5V9.24.13.3.1.109.186.5.D0P/-/",
+          "64H.3.4.0.0.108.186.2.A0F.5M8/-/",
+          "B2I.0.1.0.0.113.187.5.D0P/-/",
+          "MC9.0.2.0.0.111.186.4.173/-/",
+          "5OG.12.4.1.1/-",
+          "5NR.9.4.0.1/-",
+          "MCU/-"
+        ],
+        "bowl": [
+          "A0H.23.12.0.1",
+          "D0P.37.24.0.3",
+          "A0F.37.24.0.2",
+          "60M.29.24.0.1",
+          "5KN.32.18.0.0",
+          "5M8.45.18.0.0"
+        ],
+        "extras": "1.3.5.0.0",
+        "names": {
+          "173": "Shashwat Rawat",
+          "5": "Murali Vijay",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5M8": "Dhruv Bharghav Patel",
+          "5ND": "Ravi Chauhan",
+          "5NR": "Vikas Yadav",
+          "5OG": "Pulkit Narang",
+          "5V9": "Nakul Sharma",
+          "60M": "Chintal Gandhi",
+          "60N": "Shivalik Sharma",
+          "64A": "Mohit Ahlawat",
+          "64H": "Abhishek Tiwari",
+          "A0F": "Safvan Patel",
+          "A0H": "Mahesh Pithiya",
+          "B2I": "Mohit Rathee",
+          "BXP": "Kuwar Pathak",
+          "CS7": "Vineet Dhankhar",
+          "D0P": "Raj Limbani",
+          "MC9": "Sandeep Nishad",
+          "MCU": "Avinash"
+        },
+        "partnerships": []
+      },
       "runs": 207,
       "team": "Services",
       "wickets": 8

@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7AR.32.20.2.3.50.73.2.7OY.AML/-/",
+          "7JE.38.31.3.3.52.74.2.7OY.AML/-/",
+          "C1.21.16.1.1.81.115.2.CK.B82/-/",
+          "5P9.30.23.3.1.99.140.5.8FU/-/",
+          "EOT.33.21.1.2/-",
+          "1DA.0.1.0.0.100.140.5.8FU/-/",
+          "7AS.12.9.0.1/-",
+          "B2H/-",
+          "EOS/-",
+          "DCZ/-",
+          "DL/-"
+        ],
+        "bowl": [
+          "7OY.18.24.0.2",
+          "ARK.42.24.0.0",
+          "8FU.41.24.0.2",
+          "1DO.25.24.0.0",
+          "DE.25.12.0.0",
+          "CK.19.12.0.1"
+        ],
+        "extras": "1.4.3.1.0",
+        "names": {
+          "1DA": "Anuj Rawat",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "5P9": "Ayush Badoni",
+          "7AR": "Priyansh Arya",
+          "7AS": "Mayank Rawat",
+          "7JE": "Yash Dhull",
+          "7OY": "Manav Suthar",
+          "8FU": "Ashok Sharma",
+          "AML": "Karan Lamba",
+          "ARK": "Sahil Dhiwan",
+          "B2H": "Suyash Sharma",
+          "B82": "Mukul Choudhary",
+          "C1": "Nitish Rana",
+          "CK": "Mahipal Lomror",
+          "DCZ": "Prince Yadav",
+          "DE": "Rahul Chahar",
+          "DL": "Navdeep Saini",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya"
+        },
+        "partnerships": []
+      },
       "runs": 175,
       "team": "Delhi",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CK.4.11.0.0.33.38.4.EOT/-/",
+          "7P0.29.19.3.0.28.37.2.DL.5P9/-/",
+          "AV.0.1.0.0.29.37.1.DL/-/",
+          "AML.31.25.3.1.76.98.1.B2H/-/",
+          "A0Q.26.27.3.0.85.107.2.B2H.DL/-/",
+          "B82.62.26.1.7/-",
+          "ARK.2.5.0.0.97.122.2.5P9.DL/-/",
+          "8FU.2.3.0.0.106.140.2.DL.C1/-/",
+          "7OY.2.3.0.0/-",
+          "DE/-",
+          "1DO/-"
+        ],
+        "bowl": [
+          "DL.15.24.0.3",
+          "5P9.55.18.0.1",
+          "EOS.33.24.0.0",
+          "DCZ.30.24.0.0",
+          "B2H.31.24.0.2",
+          "7AS.4.6.0.0"
+        ],
+        "extras": "4.5.10.0.0",
+        "names": {
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "5P9": "Ayush Badoni",
+          "7AS": "Mayank Rawat",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8FU": "Ashok Sharma",
+          "A0Q": "Kunal Singh Rathore",
+          "AML": "Karan Lamba",
+          "ARK": "Sahil Dhiwan",
+          "AV": "Deepak Hooda",
+          "B2H": "Suyash Sharma",
+          "B82": "Mukul Choudhary",
+          "C1": "Nitish Rana",
+          "CK": "Mahipal Lomror",
+          "DCZ": "Prince Yadav",
+          "DE": "Rahul Chahar",
+          "DL": "Navdeep Saini",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya"
+        },
+        "partnerships": []
+      },
       "runs": 177,
       "team": "Rajasthan",
       "wickets": 7

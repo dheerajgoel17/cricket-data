@@ -5,12 +5,102 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9S.52.43.3.3.82.85.2.5S6.63H/-/",
+          "CRC.0.1.0.0.7.10.1.5SH/-/",
+          "5PP.0.4.0.0.11.10.5.5SH/-/",
+          "GYK.4.8.1.0.24.16.2.5SH.DS9/-/",
+          "G2M.19.18.2.0.66.65.2.63H.DS9/-/",
+          "GZ5.33.19.3.2.112.128.2.5SH.DSE/-/",
+          "5QF.18.17.2.0.109.127.2.5SH.5S6/-/",
+          "G6Z.1.3.0.0.114.129.2.5SH.DTG/-/",
+          "3X4.3.5.0.0/-",
+          "K0A.3.2.0.0/-",
+          "A8/-"
+        ],
+        "bowl": [
+          "DS9.43.24.0.0",
+          "5SH.9.24.1.6",
+          "5S8.13.12.0.0",
+          "5S6.13.18.0.1",
+          "DTG.22.18.0.0",
+          "63H.34.24.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "3X4": "Jagjit Singh",
+          "5PP": "Shivam Bhambri",
+          "5QF": "Gaurav Puri",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5SH": "Arshad Khan",
+          "63H": "Rahul Batham",
+          "8": "Shadab Jakati",
+          "9S": "Manan Vohra",
+          "A8": "Sandeep Sharma",
+          "CRC": "Arjun Azad",
+          "DS9": "Tripuresh Singh",
+          "DSE": "Aniket Verma",
+          "DTG": "Shivam Shukla",
+          "G2M": "Chiragvir Dhindsa",
+          "G6Z": "Nikhil Subhash Sharma",
+          "GYK": "Nikhil Thakur",
+          "GZ5": "Sanyam Saini",
+          "K0A": "Rahul Singh"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "Chandigarh",
       "wickets": 8
     },
     {
       "balls": 84,
+      "card": {
+        "bat": [
+          "DSD.6.6.0.1.7.7.2.3X4.G2M/-/",
+          "63H.1.3.0.0.12.10.1.3X4/-/",
+          "AUO.74.40.6.5/-",
+          "39.48.30.6.1.71.115.8.K0A.GYK/-/",
+          "5S8.3.5.0.0/-",
+          "5S3/-",
+          "DSE/-",
+          "DS9/-",
+          "5SH/-",
+          "DTG/-",
+          "5S6/-"
+        ],
+        "bowl": [
+          "A8.10.18.0.0",
+          "3X4.33.18.0.2",
+          "K0A.51.24.0.1",
+          "G6Z.22.12.0.0",
+          "G2M.17.12.0.0"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "39": "Harpreet Singh Bhatia",
+          "3X4": "Jagjit Singh",
+          "5S3": "Rajat Patidar",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5SH": "Arshad Khan",
+          "63H": "Rahul Batham",
+          "8": "Shadab Jakati",
+          "A8": "Sandeep Sharma",
+          "AUO": "Harsh Gawli",
+          "DS9": "Tripuresh Singh",
+          "DSD": "Ankush Singh",
+          "DSE": "Aniket Verma",
+          "DTG": "Shivam Shukla",
+          "G2M": "Chiragvir Dhindsa",
+          "G6Z": "Nikhil Subhash Sharma",
+          "GYK": "Nikhil Thakur",
+          "K0A": "Rahul Singh"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Madhya Pradesh",
       "wickets": 3

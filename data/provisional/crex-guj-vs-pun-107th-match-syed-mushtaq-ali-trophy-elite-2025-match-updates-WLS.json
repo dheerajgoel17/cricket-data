@@ -6,12 +6,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BZ0.1.4.0.0.5.3.2.MAQ.4B/-/",
+          "EN.22.16.2.1.39.34.2.MAQ.7OL/-/",
+          "CI.2.9.0.0.19.17.2.5NZ.7BK/-/",
+          "AXL.61.36.4.3.89.137.2.8EX.5NI/-/",
+          "7D0.30.19.4.0.79.107.2.16E.7BK/-/",
+          "5KC.30.17.1.3.111.162.2.5NZ.MAQ/-/",
+          "5JX.0.1.0.0.90.137.2.8EX.5NI/-/",
+          "63U.9.8.1.0.107.155.4.4B/-/",
+          "ER.24.8.2.2/-",
+          "BYL.1.2.0.0/-",
+          "7D1/-"
+        ],
+        "bowl": [
+          "MAQ.30.24.0.2",
+          "5NZ.21.24.0.2",
+          "16E.36.24.0.1",
+          "8EX.43.24.0.2",
+          "4B.57.24.0.0"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "4B": "Harshal Patel",
+          "5": "Murali Vijay",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "63U": "Gourav Choudhury",
+          "7BK": "Hemang Patel",
+          "7D0": "Salil Arora",
+          "7D1": "Ashwani Kumar",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "AXL": "Naman Dhir",
+          "BYL": "Ayush Goyal",
+          "BZ0": "Vishwanath Pratap Singh",
+          "CI": "Anmolpreet Singh",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "MAQ": "Japagnya Bhatt"
+        },
+        "partnerships": []
+      },
       "runs": 188,
       "team": "Punjab",
       "wickets": 8
     },
     {
       "balls": 97,
+      "card": {
+        "bat": [
+          "FH3.4.11.0.0.22.13.5.7D1/-/",
+          "5NI.0.6.0.0.12.6.2.7D1.5JX/-/",
+          "MAQ.14.13.2.0.39.26.3.63U/-/",
+          "B6V.1.6.0.0.34.23.2.5JX.EN/-/",
+          "7OL.31.23.4.0.85.93.2.5JX.7D1/-/",
+          "7BK.12.8.2.0.53.45.2.63U.BYL/-/",
+          "MCI.1.3.0.0.56.47.2.5KC.5JX/-/",
+          "8EX.0.1.0.0.57.47.5.5KC/-/",
+          "4B.5.3.1.0.62.54.8.ER.EN/-/",
+          "16E.25.15.4.0/-",
+          "5NZ.13.8.1.1.97.113.5.ER/-/"
+        ],
+        "bowl": [
+          "BYL.13.18.0.0",
+          "7D1.7.12.0.2",
+          "63U.29.24.0.2",
+          "5JX.29.18.0.2",
+          "5KC.11.12.0.2",
+          "ER.22.13.0.2"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "4B": "Harshal Patel",
+          "5": "Murali Vijay",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "63U": "Gourav Choudhury",
+          "7BK": "Hemang Patel",
+          "7D1": "Ashwani Kumar",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8EX": "Vishal Jayswal",
+          "B6V": "Aarya Desai",
+          "BYL": "Ayush Goyal",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "FH3": "Rishi Patel",
+          "MAQ": "Japagnya Bhatt",
+          "MCI": "Hiten Mehra"
+        },
+        "partnerships": []
+      },
       "runs": 113,
       "team": "Gujarat",
       "wickets": 10

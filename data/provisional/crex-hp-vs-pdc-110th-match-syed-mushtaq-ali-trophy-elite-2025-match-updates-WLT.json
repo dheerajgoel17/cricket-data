@@ -6,12 +6,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EGQ.56.38.5.2.84.114.2.5IS.EL4/-/",
+          "C5.22.13.2.2.18.25.5.BZ7/-/",
+          "EH0.41.38.2.1.89.120.2.DGM.M86/-/",
+          "274.23.15.0.2.118.169.2.5IL.BZ7/-/",
+          "5U9.25.14.2.1/-",
+          "BB.4.2.1.0/-",
+          "EH4/-",
+          "B2F/-",
+          "8CE/-",
+          "EGE/-",
+          "EHJ/-"
+        ],
+        "bowl": [
+          "BZ7.33.24.0.1",
+          "5IL.39.24.0.1",
+          "5IS.24.24.0.1",
+          "DGM.42.24.0.1",
+          "7DK.18.12.0.0",
+          "G0W.6.6.0.0",
+          "M86.11.6.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "274": "Aman Khan",
+          "5": "Murali Vijay",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5U9": "Vikneshwaran Marimuthu",
+          "7DK": "Akash Vasisht",
+          "8CE": "Vijai Raja",
+          "B2F": "Raghav Goyal",
+          "BB": "Jayant Yadav",
+          "BZ7": "Aryaman Singh",
+          "C5": "Aditya Garhwal",
+          "DGM": "Vipin Sharma",
+          "EGE": "Adil Ayub Tunda",
+          "EGQ": "Bhanu Anand",
+          "EH0": "Jashwanth Shreeram R",
+          "EH4": "Sidak Singh",
+          "EHJ": "Murugaiyan Sivamurugan",
+          "EL4": "Amanpreet Singh",
+          "G0W": "Mridul Surroch",
+          "M86": "Rahul Chauhan"
+        },
+        "partnerships": []
+      },
       "runs": 173,
       "team": "Puducherry",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D0N.12.8.1.1.16.26.2.EGE.C5/-/",
+          "5LT.56.38.6.2.75.111.2.BB.C5/-/",
+          "5IS.22.14.2.1.43.77.2.EH4.EGQ/-/",
+          "A24.1.2.0.0.47.81.2.EH4.EGQ/-/",
+          "7DK.34.26.1.1.101.134.2.EGE.C5/-/",
+          "G0W.3.6.0.0.858.123.5.BB/-/",
+          "EL4.1.4.0.0.95.128.2.B2F.C5/-/",
+          "M86.6.6.0.0.111.146.4.EGQ/-/",
+          "5IL.8.6.1.0.110.146.5.EGE/-/",
+          "BZ7.3.5.0.0/-",
+          "DGM.6.5.1.0/-"
+        ],
+        "bowl": [
+          "EGE.24.24.0.3",
+          "8CE.29.12.0.0",
+          "EH4.33.24.0.2",
+          "274.26.12.0.0",
+          "B2F.24.24.0.1",
+          "BB.18.24.0.2"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "274": "Aman Khan",
+          "5": "Murali Vijay",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5LT": "Ekant Sen",
+          "7DK": "Akash Vasisht",
+          "8CE": "Vijai Raja",
+          "A24": "Pukhraj Mann",
+          "B2F": "Raghav Goyal",
+          "BB": "Jayant Yadav",
+          "BZ7": "Aryaman Singh",
+          "C5": "Aditya Garhwal",
+          "D0N": "Innesh Mahajan",
+          "DGM": "Vipin Sharma",
+          "EGE": "Adil Ayub Tunda",
+          "EGQ": "Bhanu Anand",
+          "EH4": "Sidak Singh",
+          "EL4": "Amanpreet Singh",
+          "G0W": "Mridul Surroch",
+          "M86": "Rahul Chauhan"
+        },
+        "partnerships": []
+      },
       "runs": 155,
       "team": "Himachal Pradesh",
       "wickets": 9

@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IV.1.10.0.0.13.6.2.BG.A23/-/",
+          "63S.31.26.3.1.62.64.2.175.A23/-/",
+          "5J3.19.20.1.1.42.39.2.A23.5PG/-/",
+          "G34.28.19.3.1.99.116.2.5PG.4O1/-/",
+          "A1K.28.23.2.2.97.115.2.5PG.B2/-/",
+          "63Y.19.9.1.2/-",
+          "6U.2.3.0.0.105.119.2.A23.7JC/-/",
+          "LPZ.9.5.2.0.115.146.2.A23.3P/-/",
+          "5JJ.21.5.2.2/-",
+          "5JE/-",
+          "LR8/-"
+        ],
+        "bowl": [
+          "BG.0.12.2.1",
+          "4O1.10.12.0.0",
+          "5PG.42.24.0.2",
+          "63B.26.18.0.0",
+          "A23.46.24.0.3",
+          "5PK.19.12.0.0",
+          "175.24.18.0.1"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5IV": "Subhranshu Senapati",
+          "5J3": "Govinda Poddar",
+          "5JE": "Rajesh Mohanty",
+          "5JJ": "Sarbeswar Mohanty",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "63B": "Tanush Kotian",
+          "63S": "Sandeep Pattnaik",
+          "63Y": "Prayash Singh",
+          "6U": "Biplap Samantray",
+          "7JC": "Angkrish Raghuvanshi",
+          "A1K": "Aashirwad Swain",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "G34": "Sambit Baral",
+          "LPZ": "Soumya Lenka",
+          "LR8": "Badal Biswal"
+        },
+        "partnerships": [
+          "5IV.1.10.63S.5.3.6.13",
+          "63S.11.9.5J3.19.20.33.29",
+          "63S.15.14.G34.8.6.25.20",
+          "G34.20.12.A1K.28.23.51.35",
+          "G34.0.1.63Y.1.1.1.2",
+          "63Y.1.3.6U.2.3.3.6",
+          "63Y.17.5.LPZ.9.5.27.10",
+          "63Y.0.0.5JJ.21.5.21.5"
+        ]
+      },
       "runs": 167,
       "team": "Odisha",
       "wickets": 7
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "B2.28.15.4.1.36.74.2.LR8.LPZ/-/",
+          "3P.95.56.9.3/-",
+          "7JC.38.26.5.0/-",
+          "A23/-",
+          "175/-",
+          "5PG/-",
+          "5PW/-",
+          "63B/-",
+          "5PK/-",
+          "BG/-",
+          "4O1/-"
+        ],
+        "bowl": [
+          "5JE.32.24.0.0",
+          "LPZ.29.12.0.0",
+          "G34.16.6.0.0",
+          "LR8.31.24.0.1",
+          "63Y.11.6.0.0",
+          "5JJ.25.12.0.0",
+          "6U.22.12.0.0"
+        ],
+        "extras": "0.2.4.1.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5JE": "Rajesh Mohanty",
+          "5JJ": "Sarbeswar Mohanty",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "63B": "Tanush Kotian",
+          "63Y": "Prayash Singh",
+          "6U": "Biplap Samantray",
+          "7JC": "Angkrish Raghuvanshi",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "G34": "Sambit Baral",
+          "LPZ": "Soumya Lenka",
+          "LR8": "Badal Biswal"
+        },
+        "partnerships": [
+          "B2.28.15.3P.43.22.74.37",
+          "3P.52.34.7JC.38.26.94.60"
+        ]
+      },
       "runs": 168,
       "team": "Mumbai",
       "wickets": 1

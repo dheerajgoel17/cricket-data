@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5MW.70.39.6.4.78.107.2.6MY.6Q4/-/",
+          "5MR.7.6.1.0.20.30.1.652/-/",
+          "5MG.4.6.1.0.32.54.2.652.8WR/-/",
+          "C5S.1.5.0.0.37.55.2.JKB.E6/-/",
+          "7DZ.2.3.0.0.42.59.2.JKB.E6/-/",
+          "C68.66.42.5.4.113.171.2.8WR.6Q4/-/",
+          "C6A.14.11.0.1.103.141.2.652.6M2/-/",
+          "5MX.6.4.1.0/-",
+          "5MM.7.4.1.0.120.183.4.6Q4/-/",
+          "2C/-",
+          "C5R/-"
+        ],
+        "bowl": [
+          "4PA.37.18.0.0",
+          "8WR.42.24.0.1",
+          "652.30.24.0.3",
+          "JKB.29.24.0.2",
+          "284.34.24.0.0",
+          "6MY.7.6.0.1"
+        ],
+        "extras": "0.4.2.0.0",
+        "names": {
+          "284": "Sai Kishore",
+          "2C": "Jaydev Unadkat",
+          "4": "Kuthethur Vasudevadas",
+          "4PA": "Manimaran Siddharth",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "652": "Ragupathy Silambarasan",
+          "6M2": "B Sai Sudharsan",
+          "6MY": "R Rajkumar",
+          "6Q4": "Amith Sathvik",
+          "7DZ": "Jay Gohil",
+          "8WR": "Sunny Sandhu",
+          "C5R": "Ankur Panwar",
+          "C5S": "Siddhant Rana",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir",
+          "E6": "Narayan Jagadeesan",
+          "JKB": "Esakkimuthu A"
+        },
+        "partnerships": [
+          "5MW.23.14.5MR.7.6.30.20",
+          "5MW.20.6.5MG.4.6.24.12",
+          "5MW.0.0.C5S.1.5.1.5",
+          "5MW.2.2.7DZ.2.3.4.5",
+          "5MW.25.17.C68.18.19.48.36",
+          "C68.19.14.C6A.14.11.34.25",
+          "C68.29.9.5MX.1.1.30.10",
+          "5MX.5.3.5MM.7.4.12.7"
+        ]
+      },
       "runs": 183,
       "team": "Saurashtra",
       "wickets": 8
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "6M2.101.55.10.4/-",
+          "6LU.1.3.0.0.5.3.2.2C.5MG/-/",
+          "8CP.2.7.0.0.18.17.2.2C.5MR/-/",
+          "E6.5.4.1.0.24.29.5.5MX/-/",
+          "8WQ.29.17.2.2.61.95.2.2C.C5R/-/",
+          "284.1.4.0.0.68.102.3.C5R/-/",
+          "6MY.10.11.1.0.92.139.2.C5R.C5S/-/",
+          "8WR.30.9.3.2.105.176.4.5MM/-/",
+          "4PA.2.3.0.0/-",
+          "652/-",
+          "JKB/-"
+        ],
+        "bowl": [
+          "2C.30.24.0.3",
+          "5MX.50.24.0.1",
+          "5MG.27.18.0.0",
+          "C5R.26.22.0.2",
+          "5MM.36.18.0.0",
+          "C68.15.6.0.0"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "284": "Sai Kishore",
+          "2C": "Jaydev Unadkat",
+          "4": "Kuthethur Vasudevadas",
+          "4PA": "Manimaran Siddharth",
+          "5MG": "Prerak Mankad",
+          "5MM": "Parth Bhut",
+          "5MR": "Harvik Desai",
+          "5MX": "Chetan Sakariya",
+          "652": "Ragupathy Silambarasan",
+          "6LU": "Tushar Raheja",
+          "6M2": "B Sai Sudharsan",
+          "6MY": "R Rajkumar",
+          "8CP": "Shivam Singh",
+          "8WQ": "Rithik Easwaran",
+          "8WR": "Sunny Sandhu",
+          "C5R": "Ankur Panwar",
+          "C5S": "Siddhant Rana",
+          "C68": "Sammar Gajjar",
+          "E6": "Narayan Jagadeesan",
+          "JKB": "Esakkimuthu A"
+        },
+        "partnerships": [
+          "6M2.2.2.6LU.1.3.3.5",
+          "6M2.12.6.8CP.2.7.14.13",
+          "6M2.6.3.E6.5.4.12.7",
+          "6M2.35.20.8WQ.29.17.66.37",
+          "6M2.6.3.284.1.4.7.7",
+          "6M2.26.13.6MY.10.11.37.24",
+          "6M2.7.4.8WR.30.9.37.13",
+          "6M2.7.4.4PA.2.3.9.7"
+        ]
+      },
       "runs": 185,
       "team": "Tamil Nadu",
       "wickets": 7

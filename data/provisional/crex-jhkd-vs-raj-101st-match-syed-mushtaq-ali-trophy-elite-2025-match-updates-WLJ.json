@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4P5.69.36.4.5.82.141.2.AV.8FU/-/",
+          "5OQ.8.5.2.0.6.10.2.7OY.AV/-/",
+          "177.55.37.4.3.75.133.2.CWJ.CK/-/",
+          "D9S.58.27.8.2.118.213.2.ARK.AML/-/",
+          "DG.5.8.0.0.102.178.1.8FU/-/",
+          "8C9.13.7.0.1/-",
+          "62T.0.1.0.0/-",
+          "5X3/-",
+          "16Y/-",
+          "DGV/-",
+          "MB3/-"
+        ],
+        "bowl": [
+          "7OY.25.12.0.1",
+          "ARK.44.24.0.1",
+          "8FU.52.24.0.1",
+          "1DO.31.18.0.0",
+          "CWJ.23.18.0.1",
+          "AV.24.18.0.1",
+          "CK.12.6.0.0"
+        ],
+        "extras": "2.2.2.1.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "7OY": "Manav Suthar",
+          "8C9": "Pankaj Kumar",
+          "8FU": "Ashok Sharma",
+          "AML": "Karan Lamba",
+          "ARK": "Sahil Dhiwan",
+          "AV": "Deepak Hooda",
+          "CK": "Mahipal Lomror",
+          "CWJ": "Kukna Ajay Singh",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "MB3": "Amit Kumar"
+        },
+        "partnerships": [
+          "4P5.1.1.5OQ.8.5.10.6",
+          "4P5.67.32.177.55.37.123.69",
+          "4P5.1.3.D9S.7.4.8.7",
+          "D9S.31.12.DG.5.8.37.20",
+          "D9S.20.11.8C9.12.6.35.17",
+          "8C9.1.1.62T.0.1.2.2"
+        ]
+      },
       "runs": 215,
       "team": "Jharkhand",
       "wickets": 5
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "D19.17.11.4.0.11.18.3.DGV/-/",
+          "647.0.2.0.0.16.22.2.16Y.62T/-/",
+          "AV.28.21.3.1.58.82.2.MB3.4P5/-/",
+          "AML.52.37.2.3.80.131.2.62T.D9S/-/",
+          "CK.25.13.1.2.90.143.2.DG.62T/-/",
+          "B82.25.11.2.2.99.167.2.DG.D9S/-/",
+          "CWJ.6.4.1.0.96.154.2.62T.4P5/-/",
+          "8FU.0.1.0.0.102.169.2.DG.4P5/-/",
+          "7OY.7.9.0.0/-",
+          "1DO.3.6.0.0.115.179.2.16Y.62T/-/",
+          "ARK.0.1.0.0.116.179.2.16Y.177/-/"
+        ],
+        "bowl": [
+          "5OQ.30.12.0.0",
+          "DGV.32.22.0.1",
+          "16Y.21.20.0.3",
+          "DG.37.20.0.3",
+          "MB3.14.12.0.1",
+          "5X3.27.18.0.0",
+          "62T.18.12.0.2"
+        ],
+        "extras": "0.0.16.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "647": "Ramnivas Golada",
+          "7OY": "Manav Suthar",
+          "8FU": "Ashok Sharma",
+          "AML": "Karan Lamba",
+          "ARK": "Sahil Dhiwan",
+          "AV": "Deepak Hooda",
+          "B82": "Mukul Choudhary",
+          "CK": "Mahipal Lomror",
+          "CWJ": "Kukna Ajay Singh",
+          "D19": "Ram Mohan Chouhan",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "MB3": "Amit Kumar"
+        },
+        "partnerships": [
+          "D19.17.11.647.0.0.18.11",
+          "647.0.2.AV.4.3.4.5",
+          "AV.24.18.AML.30.24.60.42",
+          "AML.22.13.CK.23.9.49.22",
+          "CK.2.4.B82.8.6.12.10",
+          "B82.5.2.CWJ.6.4.11.6",
+          "B82.12.3.8FU.0.0.13.3",
+          "8FU.0.1.7OY.1.2.2.3",
+          "7OY.6.7.1DO.3.6.10.13",
+          "7OY.0.0.ARK.0.1.0.1"
+        ]
+      },
       "runs": 179,
       "team": "Rajasthan",
       "wickets": 10

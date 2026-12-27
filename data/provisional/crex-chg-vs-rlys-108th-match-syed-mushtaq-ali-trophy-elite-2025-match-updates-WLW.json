@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7BT.47.30.6.1.50.84.2.D5.5L3/-/",
+          "5KB.30.14.3.2.35.66.2.5W8.D5/-/",
+          "972.13.13.1.0.67.119.2.DN.5LR/-/",
+          "G35.21.10.1.2.65.115.2.5V7.5W8/-/",
+          "5SI.5.4.1.0.76.124.2.5LM.A1X/-/",
+          "63K.2.5.0.0.74.123.2.5LM.A1Z/-/",
+          "7DS.21.14.3.0.115.162.2.5LR.5L8/-/",
+          "AE.6.14.0.0.93.133.2.A1Z.A1X/-/",
+          "CRE.12.14.2.0/-",
+          "8DL.6.2.0.1.117.168.2.5LR.5LM/-/",
+          "7OJ.1.1.0.0.120.170.4.5LR/-/"
+        ],
+        "bowl": [
+          "5V7.18.12.0.1",
+          "5LR.33.24.0.2",
+          "5W8.35.18.0.1",
+          "5LM.38.24.0.2",
+          "D5.13.12.0.1",
+          "DN.22.18.0.1",
+          "A1Z.10.12.0.1"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5KB": "Navneet Virk",
+          "5L3": "Shashank Chandrakar",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5SI": "Ashutosh Sharma",
+          "5V7": "Anand Rao",
+          "5W8": "Sourabh Majumdar",
+          "63K": "Upendra Yadav",
+          "7BT": "Suraj Ajya Ahuja",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "8DL": "Kunal Yadav",
+          "972": "Kush Tushar Marathe",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "AE": "Karn Sharma",
+          "CRE": "Raj Kamal Choudhary",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "G35": "Ravi Singh"
+        },
+        "partnerships": []
+      },
       "runs": 170,
       "team": "Railways",
       "wickets": 10
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "A1X.13.14.3.0.23.17.2.8DL.AE/-/",
+          "5L3.4.8.1.0.17.13.2.7DS.63K/-/",
+          "5L8.78.47.10.2/-",
+          "7CI.36.29.2.2.81.104.8.CRE.7BT/-/",
+          "A1Z.17.8.0.2.96.137.2.5SI.7BT/-/",
+          "D5.2.6.0.0.107.143.2.8DL.7BT/-/",
+          "5LM.12.4.1.1/-",
+          "DN/-",
+          "5W8/-",
+          "5V7/-",
+          "5LR/-"
+        ],
+        "bowl": [
+          "7DS.24.24.0.1",
+          "7OJ.17.14.0.0",
+          "8DL.30.19.0.2",
+          "AE.45.24.0.0",
+          "CRE.23.24.0.1",
+          "5SI.27.10.0.1"
+        ],
+        "extras": "0.5.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5L3": "Shashank Chandrakar",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5SI": "Ashutosh Sharma",
+          "5V7": "Anand Rao",
+          "5W8": "Sourabh Majumdar",
+          "63K": "Upendra Yadav",
+          "7BT": "Suraj Ajya Ahuja",
+          "7CI": "Sanjeet Jitendra Desai",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "8DL": "Kunal Yadav",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "AE": "Karn Sharma",
+          "CRE": "Raj Kamal Choudhary",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal"
+        },
+        "partnerships": []
+      },
       "runs": 171,
       "team": "Chhattisgarh",
       "wickets": 5

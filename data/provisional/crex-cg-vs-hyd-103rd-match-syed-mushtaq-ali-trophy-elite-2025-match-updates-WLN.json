@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MCV.3.5.0.0.11.10.2.3X4.G2M/-/",
+          "E0.5.4.1.0.8.9.2.3X4.5PP/-/",
+          "G7C.33.26.2.2.62.85.1.G2M/-/",
+          "5WP.43.31.4.2.73.92.2.G2M.K0A/-/",
+          "5JK.13.18.1.0.106.128.2.3X4.A8/-/",
+          "5KE.27.23.0.2.111.137.2.A8.9S/-/",
+          "M8H.9.8.0.1.120.146.2.A0K.GYK/-/",
+          "AX.6.3.1.0.114.144.2.A8.GYK/-/",
+          "CX9.1.2.0.0/-",
+          "M8G/-",
+          "5WT/-"
+        ],
+        "bowl": [
+          "A8.33.24.0.2",
+          "3X4.36.24.0.3",
+          "A0K.26.24.0.1",
+          "K0A.31.24.0.0",
+          "G2M.18.24.0.2"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "3X4": "Jagjit Singh",
+          "4": "Kuthethur Vasudevadas",
+          "5JK": "Rahul Buddhi",
+          "5KE": "Tanay Thyagarajan",
+          "5PP": "Shivam Bhambri",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "9S": "Manan Vohra",
+          "A0K": "Rohit Dhanda",
+          "A8": "Sandeep Sharma",
+          "AX": "Duplicate Chama Milind",
+          "CX9": "Nitin Sai Yadav",
+          "E0": "Tanmay Agarwal",
+          "G2M": "Chiragvir Dhindsa",
+          "G7C": "Aman Rao",
+          "GYK": "Nikhil Thakur",
+          "K0A": "Rahul Singh",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed",
+          "MCV": "Rishiket Sisodia"
+        },
+        "partnerships": [
+          "MCV.3.4.E0.5.4.9.8",
+          "MCV.0.1.G7C.1.2.1.3",
+          "G7C.32.24.5WP.40.27.75.51",
+          "5WP.3.4.5JK.4.7.7.11",
+          "5JK.9.11.5KE.27.22.36.33",
+          "5KE.0.1.M8H.8.4.9.5",
+          "M8H.0.0.AX.6.3.7.3",
+          "M8H.1.4.CX9.1.2.2.6"
+        ]
+      },
       "runs": 146,
       "team": "Hyderabad",
       "wickets": 8
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "9S.11.13.2.0.32.41.2.5KE.5WT/-/",
+          "CRC.63.48.8.2.89.109.2.AX.CWK/-/",
+          "5PP.42.36.5.0.104.128.2.5WT.M8G/-/",
+          "GZ5.4.8.0.0.107.129.2.5WT.5JK/-/",
+          "5VW.1.3.0.0.109.129.2.AX.G7C/-/",
+          "GYK.1.3.0.0.115.136.4.5WP/-/",
+          "3X4.12.6.1.1/-",
+          "G2M.3.2.0.0/-",
+          "K0A/-",
+          "A0K/-",
+          "A8/-"
+        ],
+        "bowl": [
+          "5WT.36.23.0.2",
+          "5KE.27.24.0.1",
+          "AX.27.24.0.2",
+          "CX9.18.24.0.0",
+          "M8G.26.12.0.0",
+          "M8H.9.12.0.0"
+        ],
+        "extras": "1.3.6.0.0",
+        "names": {
+          "3X4": "Jagjit Singh",
+          "4": "Kuthethur Vasudevadas",
+          "5JK": "Rahul Buddhi",
+          "5KE": "Tanay Thyagarajan",
+          "5PP": "Shivam Bhambri",
+          "5VW": "Amrit Lal Lubana",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "9S": "Manan Vohra",
+          "A0K": "Rohit Dhanda",
+          "A8": "Sandeep Sharma",
+          "AX": "Duplicate Chama Milind",
+          "CRC": "Arjun Azad",
+          "CWK": "Nitesh Reddy",
+          "CX9": "Nitin Sai Yadav",
+          "G2M": "Chiragvir Dhindsa",
+          "G7C": "Aman Rao",
+          "GYK": "Nikhil Thakur",
+          "GZ5": "Sanyam Saini",
+          "K0A": "Rahul Singh",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": [
+          "9S.11.13.CRC.29.19.41.32",
+          "CRC.34.29.5PP.30.28.68.57",
+          "5PP.12.8.GZ5.4.7.19.15",
+          "GZ5.0.1.5VW.1.2.1.3",
+          "5VW.0.1.GYK.0.1.0.2",
+          "GYK.0.0.3X4.0.0.1.0",
+          "3X4.7.2.G2M.3.2.11.4"
+        ]
+      },
       "runs": 147,
       "team": "Chandigarh",
       "wickets": 6

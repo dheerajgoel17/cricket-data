@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7JE.52.37.4.2.70.106.2.C4.F8W/-/",
+          "7AR.11.10.1.0.28.39.2.5NP.5MQ/-/",
+          "C1.51.29.7.2.81.119.2.C4.7SN/-/",
+          "5P9.5.7.0.0.88.123.2.5QB.A0D/-/",
+          "EOT.4.7.0.0.91.125.2.5MH.5NP/-/",
+          "EMQ.8.9.0.0.111.149.2.A0D.5MH/-/",
+          "5JT.21.16.1.1.118.157.2.5NP.5MH/-/",
+          "DL.3.3.0.0/-",
+          "DCZ.4.2.1.0/-",
+          "B2H/-",
+          "EOS/-"
+        ],
+        "bowl": [
+          "62J.23.12.0.0",
+          "A0D.28.24.0.1",
+          "5NP.18.18.0.2",
+          "C4.31.24.0.2",
+          "5QB.25.18.0.1",
+          "5MH.35.24.0.1"
+        ],
+        "extras": "1.1.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5JT": "Harsh Tyagi",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5NP": "Agrim Tiwari",
+          "5P9": "Ayush Badoni",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "7SN": "Shashwat Dangwal",
+          "A0D": "Rajan Kumar",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "C4": "Jagadeesha Suchith",
+          "DCZ": "Prince Yadav",
+          "DL": "Navdeep Saini",
+          "EMQ": "Ayush Doseja",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya",
+          "F8W": "Aarav Mahajan"
+        },
+        "partnerships": []
+      },
       "runs": 162,
       "team": "Delhi",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5MH.4.4.1.0.4.4.2.DL.B2H/14.00-175.00/",
+          "D4.54.50.3.1.116.142.1.DCZ/-/",
+          "5MQ.7.7.1.0.20.24.2.DCZ.5JT/33.00-173.68/",
+          "CDT.5.9.1.0.32.40.1.EOS/25.67-167.39/",
+          "F8W.33.22.0.3.68.91.5.B2H/0.67-11.76/",
+          "5QB.18.13.1.1.94.124.2.EOS.7JE/5.00-166.67/",
+          "C4.3.6.0.0.102.129.2.B2H.EOT/68.00-200.00/",
+          "7SN.11.9.0.1/101.00-138.36",
+          "A0D.1.1.0.0/-",
+          "62J/-",
+          "5NP/2.00-200.00"
+        ],
+        "bowl": [
+          "DL.21.24.0.1",
+          "B2H.27.24.0.2",
+          "DCZ.32.24.0.2",
+          "EOS.22.24.0.2",
+          "5JT.31.18.0.0",
+          "C1.10.6.0.0"
+        ],
+        "extras": "0.1.6.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5JT": "Harsh Tyagi",
+          "5MH": "Avneesh Sudha",
+          "5MQ": "Kunal Chandela",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "7JE": "Yash Dhull",
+          "7SN": "Shashwat Dangwal",
+          "A0D": "Rajan Kumar",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "C4": "Jagadeesha Suchith",
+          "CDT": "Rahul Raj Namala",
+          "D4": "Prashant Chopra",
+          "DCZ": "Prince Yadav",
+          "DL": "Navdeep Saini",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya",
+          "F8W": "Aarav Mahajan"
+        },
+        "partnerships": []
+      },
       "runs": 144,
       "team": "Uttarakhand",
       "wickets": 7

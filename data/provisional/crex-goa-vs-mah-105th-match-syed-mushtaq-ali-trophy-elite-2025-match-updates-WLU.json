@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DF.4.5.1.0.5.4.1.24S/-/",
+          "BQW.14.14.2.0.37.45.2.5T2.5SM/-/",
+          "BRL.6.7.1.0.17.18.2.24S.B54/-/",
+          "630.18.19.3.0.57.61.5.5SM/-/",
+          "DZ.83.44.5.5/-",
+          "BRZ.14.18.1.0.93.111.2.5TC.5T2/-/",
+          "7JR.2.4.0.0.99.116.5.24S/-/",
+          "9U.6.7.0.0.112.137.2.5TC.5SM/-/",
+          "5RQ.0.2.0.0/-",
+          "DTZ/-",
+          "63G/-"
+        ],
+        "bowl": [
+          "24S.20.24.0.3",
+          "CSG.44.24.0.0",
+          "5TC.31.18.0.2",
+          "5T2.26.24.0.1",
+          "5SM.20.24.0.1",
+          "B54.14.6.0.0"
+        ],
+        "extras": "5.1.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5SM": "Deepraj Gaonkar",
+          "5T2": "Darshan Misal",
+          "5TC": "Heramb Parab",
+          "630": "Yash Nahar",
+          "63G": "Prashant Solanki",
+          "7JR": "Vicky Ostwal",
+          "9U": "Jalaj Saxena",
+          "B54": "Vikash Singh",
+          "BQW": "Arshin Kulkarni",
+          "BRL": "Sahil Parakh",
+          "BRZ": "Ranjit Nikam",
+          "CSG": "Shubham Tari",
+          "DF": "Prithvi Shaw",
+          "DTZ": "Tanay Sanghavi",
+          "DZ": "Rahul Tripathi"
+        },
+        "partnerships": []
+      },
       "runs": 161,
       "team": "Maharashtra",
       "wickets": 7
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "7O1.3.5.0.0.11.15.8.9U.BRZ/-/",
+          "5SM.12.12.2.0.26.28.2.DTZ.DZ/-/",
+          "LZZ.10.9.2.0.24.28.2.9U.5RQ/-/",
+          "5SS.1.5.0.0.32.30.5.9U/-/",
+          "1DE.49.38.5.1.106.132.2.DTZ.BQW/-/",
+          "5T2.31.18.2.2.64.68.2.7JR.DZ/-/",
+          "B54.19.16.2.0.100.128.2.7JR.BRL/-/",
+          "C35.0.2.0.0.102.128.2.7JR.BRL/-/",
+          "5TC.3.5.0.0/-",
+          "CSG.1.2.0.0.110.135.1.5RQ/-/",
+          "24S.11.5.1.1.117.146.2.DTZ.BQW/-/"
+        ],
+        "bowl": [
+          "5RQ.26.24.0.1",
+          "9U.22.24.0.3",
+          "DTZ.23.21.0.3",
+          "63G.39.18.0.0",
+          "7JR.27.24.0.3",
+          "BQW.7.6.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "5TC": "Heramb Parab",
+          "63G": "Prashant Solanki",
+          "7JR": "Vicky Ostwal",
+          "7O1": "Kashyap Bakhale",
+          "9U": "Jalaj Saxena",
+          "B54": "Vikash Singh",
+          "BQW": "Arshin Kulkarni",
+          "BRL": "Sahil Parakh",
+          "BRZ": "Ranjit Nikam",
+          "C35": "Rajashekhar Harikant",
+          "CSG": "Shubham Tari",
+          "DTZ": "Tanay Sanghavi",
+          "DZ": "Rahul Tripathi",
+          "LZZ": "Abhinav Tejrana"
+        },
+        "partnerships": []
+      },
       "runs": 146,
       "team": "Goa",
       "wickets": 10

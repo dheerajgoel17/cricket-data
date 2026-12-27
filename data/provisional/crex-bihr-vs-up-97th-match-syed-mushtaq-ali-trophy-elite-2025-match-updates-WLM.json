@@ -6,12 +6,103 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5M3.13.8.3.0.12.16.2.5RZ.FGJ/-/",
+          "5M4.9.11.1.0.24.32.2.A44.5QJ/-/",
+          "8V0.10.16.1.0.41.56.2.5S1.5Y3/-/",
+          "135.22.17.4.0.65.83.2.5QJ.5RZ/-/",
+          "DR.19.25.1.0.87.94.1.5QJ/-/",
+          "7J8.2.5.0.0.74.87.2.5QJ.5RZ/-/",
+          "C9N.40.26.5.1/-",
+          "DH.13.12.1.1/-",
+          "36/-",
+          "15B/-",
+          "CCQ/-"
+        ],
+        "bowl": [
+          "5S1.20.24.0.1",
+          "5RZ.50.24.0.1",
+          "A44.31.24.0.1",
+          "5QJ.12.24.0.3",
+          "5Y3.25.24.0.0"
+        ],
+        "extras": "0.6.10.0.0",
+        "names": {
+          "135": "Sameer Rizvi",
+          "15B": "Kartik Tyagi",
+          "2": "Ganapathi Vignesh",
+          "36": "Bhuvneshwar Kumar",
+          "5M3": "Aryan Juyal",
+          "5M4": "Madhav Kaushik",
+          "5QJ": "Mangal Mahrour",
+          "5RZ": "Amod Yadav",
+          "5S1": "Sakibul Gani",
+          "5Y3": "Suraj Kashyap",
+          "7J8": "Aaradhya Yadav",
+          "8V0": "Prince Yadav",
+          "A44": "Sakib Hussain",
+          "C9N": "Prashant Veer",
+          "CCQ": "Vipraj Nigam",
+          "DH": "Shivam Mavi",
+          "DR": "Rinku Singh",
+          "FGJ": "Ayush Loharuka"
+        },
+        "partnerships": []
+      },
       "runs": 144,
       "team": "Uttar Pradesh",
       "wickets": 6
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "FGJ.36.36.4.1.69.83.2.C9N.36/-/",
+          "A16.57.54.4.1.109.140.2.8V0.15B/-/",
+          "5RT.8.6.1.0.78.94.2.8V0.15B/-/",
+          "5S1.5.4.1.0.87.104.2.8V0.DH/-/",
+          "7E3.26.16.3.1/-",
+          "5Y3.1.4.0.0/-",
+          "5RZ/-",
+          "ARM/-",
+          "5QJ/-",
+          "A44/-",
+          "G93/-"
+        ],
+        "bowl": [
+          "36.3.6.0.0",
+          "DH.23.18.0.0",
+          "C9N.39.24.0.1",
+          "15B.24.18.0.0",
+          "CCQ.25.24.0.0",
+          "8V0.24.24.0.3",
+          "DR.1.2.0.0"
+        ],
+        "extras": "0.6.2.4.0",
+        "names": {
+          "15B": "Kartik Tyagi",
+          "2": "Ganapathi Vignesh",
+          "36": "Bhuvneshwar Kumar",
+          "5QJ": "Mangal Mahrour",
+          "5RT": "Sachin Kumar",
+          "5RZ": "Amod Yadav",
+          "5S1": "Sakibul Gani",
+          "5Y3": "Suraj Kashyap",
+          "7E3": "Bipin Saurabh",
+          "8V0": "Prince Yadav",
+          "A16": "Piyush Singh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "C9N": "Prashant Veer",
+          "CCQ": "Vipraj Nigam",
+          "DH": "Shivam Mavi",
+          "DR": "Rinku Singh",
+          "FGJ": "Ayush Loharuka",
+          "G93": "Kundan Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 145,
       "team": "Bihar",
       "wickets": 4
