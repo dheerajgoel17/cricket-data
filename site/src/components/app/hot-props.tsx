@@ -77,7 +77,7 @@ type HistorySeed = { v: number; build: string; generated_at_utc: string; rows: R
  * year's, vs today's opponent, and the model's edge on the better side (`modelSide`, `engine/props-view.js`): the hit rate of the window shown pulled toward the market's no-vig chance, for the over and for the under.
  * Only those lines are scored (each costs a player file), the files come several at a time, and the rows are in `data` as they finish (`scoring` says more are coming).
  */
-export function useHotRows(archive?: any, teams?: [string, string], day = 0, inns: "all" | "first" | "second" = "all", phase?: HomePhase, live?: any, preferSeeds = false, fixture?: { start?: string; fmt?: string }) {
+export function useHotRows(archive?: any, teams?: [string, string], day = 0, inns: "all" | "first" | "second" = "all", phase?: HomePhase, live?: any, preferSeeds = false, fixture?: { start?: string; fmt?: string; gender?: string }) {
   const { store, rz, matchesReady, names, loadHistory } = useData();
   const qc = useQueryClient();
   const lines = useLinesLive();
@@ -92,8 +92,8 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
   const doc = { data: archive ?? lines.data }; // `archive`: the book doc with an archived match added, for that match's own page
   const seedDoc = canSeed && seed.data?.v === 1 && seed.data.build === store.meta.built_at ? seed.data : null;
   const today = new Date().toDateString();
-  const { start, fmt } = fixture ?? {};
-  const hotScope = useMemo(() => teams ? { teams, archive: !!archive, start, fmt } : { day }, [archive, day, fmt, start, teams]);
+  const { start, fmt, gender } = fixture ?? {};
+  const hotScope = useMemo(() => teams ? { teams, archive: !!archive, start, fmt, gender } : { day }, [archive, day, fmt, gender, start, teams]);
   const scope = JSON.stringify([today, inns, hotScope, phase]);
   const scopedLines = useMemo(() => {
     const all = doc.data?.lines || [];
@@ -528,7 +528,7 @@ export function PropTable(props: { rows: Row[]; win: Win; onWin: (w: Win) => voi
 }
 
 /** "Hot player props" for the selected day's matches (today by default, any of the next 10 days from Filters), in the props.cash lines-table style: stat tabs, then one ranked row per bookmaker line. */
-export function HotProps({ teams, start, fmt, archive, saved, archivedScore, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; archive?: any; saved?: any; archivedScore?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
+export function HotProps({ teams, start, fmt, gender, archive, saved, archivedScore, phase, syncUrl }: { teams?: [string, string]; start?: string; fmt?: string; gender?: string; archive?: any; saved?: any; archivedScore?: any; phase?: HomePhase; syncUrl?: boolean } = {}) {
   // The screener's filters: in the URL on the Props page (a link or a refresh restores the view, and going to a player and back keeps it), plain state elsewhere (home, a fixture's own page).
   const [params, setParams] = useSearchParams();
   const [local, setLocal] = useKept<Screener>(`screener:${teams?.join() ?? ""}`, DEFAULTS);
@@ -547,7 +547,7 @@ export function HotProps({ teams, start, fmt, archive, saved, archivedScore, pha
   const [filtersOpen, setFiltersOpen] = useState(false);
   const feedAds = useFeedAds();
   const { day, stat, win, bars, team } = sc;
-  const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt });
+  const { data: all, isLoading, scoring, otherDay, doc: bookDoc } = useHotRows(archive, teams, Number(day), sc.inns, undefined, undefined, false, { start, fmt, gender });
   const onThis = (r: Row) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: teams![0], b: teams![1], start, fmt }); // this match: the same two sides, a Test on any of its days, not the series' next game
   const live = useLiveDoc();
   const hot = teams && start && fmt ? liveForFixture(live.data, { a: teams[0], b: teams[1], start, fmt })?.status === "live" : (live.data?.matches || []).some((m: any) => m.status === "live");
