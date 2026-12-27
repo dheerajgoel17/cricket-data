@@ -6,24 +6,213 @@
   "innings": [
     {
       "balls": 493,
+      "card": {
+        "bat": [
+          "G1W.16.35.3.0.81.33.2.4X7.674/-/",
+          "7KL.78.111.10.1.218.154.2.674.A3Z/-/",
+          "BGU.21.28.4.0.124.72.5.FQP/-/",
+          "7KM.44.60.6.0.247.168.1.4X7/-/",
+          "CTG.0.4.0.0.222.154.2.674.4X3/-/",
+          "7IS.26.55.4.0.335.200.2.M4V.FQP/-/",
+          "5FY.20.74.0.0.403.229.5.5GE/-/",
+          "MIM.26.48.3.0.423.239.2.674.5GE/-/",
+          "5F3.7.22.0.0.460.250.2.674.5F4/-/",
+          "5EZ.26.43.2.1.493.281.2.4X7.4X3/-/"
+        ],
+        "bowl": [
+          "4X7.63.109.5.3",
+          "M4V.65.78.5.1",
+          "674.66.126.3.4",
+          "FQP.36.72.3.1",
+          "5GE.42.90.3.1",
+          "5F4.5.18.1.0"
+        ],
+        "extras": "0.4.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4X3": "Max Chu",
+          "4X7": "Matthew Bacon",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5F4": "Troy Johnson",
+          "5FY": "Henry Shipley",
+          "5GE": "Ben Lockrose",
+          "674": "Luke Georgeson",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "7KM": "Tim Robinson",
+          "A3Z": "Thorn Parkes",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "FQP": "Toby Hart",
+          "G1W": "Sam Matthew Mycock",
+          "M4V": "Thomas O'Connor",
+          "MIM": "Amogh Paranjpe"
+        },
+        "partnerships": []
+      },
       "runs": 281,
       "team": "Wellington",
       "wickets": 10
     },
     {
       "balls": 552,
+      "card": {
+        "bat": [
+          "A3Y.128.224.14.4.488.248.2.5F3.5EZ/-/",
+          "4Y2.0.2.0.0.3.1.2.5F3.5FY/-/",
+          "A3Z.15.46.2.0.85.44.5.5EZ/-/",
+          "D77.22.40.2.1.156.85.2.CTG.BGU/-/",
+          "4X3.0.6.0.0.171.89.2.MIM.5EZ/-/",
+          "674.12.48.1.0.254.114.2.D7G.G1W/-/",
+          "5F4.0.8.0.0.268.114.2.D7G.5FY/-/",
+          "5GE.55.138.5.0.528.265.2.5F3.7KM/-/",
+          "4X7.1.3.0.0.541.271.2.D7G.BGU/-/",
+          "FQP.0.10.0.0.552.272.1.MIM/-/"
+        ],
+        "bowl": [
+          "5F3.42.114.6.3",
+          "5EZ.52.120.5.1",
+          "D7G.46.96.4.3",
+          "CTG.27.54.2.1",
+          "5FY.34.48.2.0",
+          "MIM.37.60.3.2",
+          "7KL.10.42.3.0",
+          "G1W.9.18.0.0"
+        ],
+        "extras": "4.11.7.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4X3": "Max Chu",
+          "4X7": "Matthew Bacon",
+          "4Y2": "Jack Boyle",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5F4": "Troy Johnson",
+          "5FY": "Henry Shipley",
+          "5GE": "Ben Lockrose",
+          "674": "Luke Georgeson",
+          "7KL": "Nick Greenwood",
+          "7KM": "Tim Robinson",
+          "A3Y": "Jacob Cumming",
+          "A3Z": "Thorn Parkes",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "D77": "Tom Jones",
+          "D7G": "Ryan Tsourgas",
+          "FQP": "Toby Hart",
+          "G1W": "Sam Matthew Mycock",
+          "MIM": "Amogh Paranjpe"
+        },
+        "partnerships": []
+      },
       "runs": 272,
       "team": "Otago",
       "wickets": 10
     },
     {
       "balls": 544,
+      "card": {
+        "bat": [
+          "G1W.14.33.2.0.53.24.1.674/-/",
+          "7KL.10.22.2.0.56.24.2.M4V.A3Y/-/",
+          "5EZ.0.3.0.0.62.24.2.674.4X3/-/",
+          "BGU.38.69.5.0.193.112.1.5GE/-/",
+          "7KM.119.194.14.1.487.245.1.M4V/-/",
+          "CTG.23.67.3.0.319.161.1.M4V/-/",
+          "7IS.13.36.2.0.383.185.2.4X7.4X3/-/",
+          "MIM.4.6.1.0.494.250.2.4X7.M4V/-/",
+          "5F3.8.12.2.0.520.276.1.4X7/-/",
+          "D7G.0.5.0.0.544.295.2.5GE.4Y2/-/"
+        ],
+        "bowl": [
+          "4X7.81.129.0.3",
+          "M4V.80.144.0.3",
+          "674.33.51.0.2",
+          "FQP.34.66.0.0",
+          "5GE.61.148.0.2",
+          "5F4.2.6.0.0"
+        ],
+        "extras": "2.2.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4X3": "Max Chu",
+          "4X7": "Matthew Bacon",
+          "4Y2": "Jack Boyle",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5F4": "Troy Johnson",
+          "5GE": "Ben Lockrose",
+          "674": "Luke Georgeson",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "7KM": "Tim Robinson",
+          "A3Y": "Jacob Cumming",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "D7G": "Ryan Tsourgas",
+          "FQP": "Toby Hart",
+          "G1W": "Sam Matthew Mycock",
+          "M4V": "Thomas O'Connor",
+          "MIM": "Amogh Paranjpe"
+        },
+        "partnerships": []
+      },
       "runs": 295,
       "team": "Wellington",
       "wickets": 10
     },
     {
       "balls": 662,
+      "card": {
+        "bat": [
+          "4Y2.25.68.3.0.141.53.1.5FY/-/",
+          "A3Y.116.239.11.1.483.214.2.5F3.D7G/-/",
+          "A3Z.10.28.1.0.185.72.2.5EZ.7IS/-/",
+          "D77.3.6.0.0.205.92.2.5EZ.MIM/-/",
+          "4X3.57.153.6.0.500.216.2.5FY.7KM/-/",
+          "5F4.50.77.7.0.644.294.2.MIM.7IS/-/",
+          "5GE.10.20.1.0.527.234.5.5FY/-/",
+          "M4V.0.1.0.0.528.234.1.5FY/-/",
+          "674.0.3.0.0.532.235.2.5F3.7KM/-/",
+          "4X7.24.58.3.0/-",
+          "FQP.0.9.0.0.662.301.1.5FY/-/"
+        ],
+        "bowl": [
+          "5F3.46.108.3.2",
+          "5EZ.47.108.3.2",
+          "CTG.21.66.1.0",
+          "MIM.61.114.3.1",
+          "5FY.27.74.3.5",
+          "D7G.35.66.3.0",
+          "7KL.60.126.2.0"
+        ],
+        "extras": "0.4.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4X3": "Max Chu",
+          "4X7": "Matthew Bacon",
+          "4Y2": "Jack Boyle",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5F4": "Troy Johnson",
+          "5FY": "Henry Shipley",
+          "5GE": "Ben Lockrose",
+          "674": "Luke Georgeson",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "7KM": "Tim Robinson",
+          "A3Y": "Jacob Cumming",
+          "A3Z": "Thorn Parkes",
+          "CTG": "Muhammad Abbas",
+          "D77": "Tom Jones",
+          "D7G": "Ryan Tsourgas",
+          "FQP": "Toby Hart",
+          "M4V": "Thomas O'Connor",
+          "MIM": "Amogh Paranjpe"
+        },
+        "partnerships": []
+      },
       "runs": 301,
       "team": "Otago",
       "wickets": 10

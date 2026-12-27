@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5TL.101.57.8.6.110.230.1.BZ7/60.67-182.00/",
+          "5TG.35.16.4.2.34.82.2.5IY.QGL/45.80-163.57/",
+          "72.44.21.5.2.74.159.2.G0W.A24/27.50-192.98/",
+          "2WK.22.11.1.2.88.189.2.G0W.M86/14.60-125.86/",
+          "5TH.26.15.1.2/85.50-150.00",
+          "7XL.24.5.1.3/79.00-183.72",
+          "EG2/8.00-114.29",
+          "7XI/0.00-0.00",
+          "7E0/29.00-152.63",
+          "5TN/7.00-116.67",
+          "E7/0.00-0.00"
+        ],
+        "bowl": [
+          "MJ7.62.24.0.0",
+          "BZ7.44.24.0.1",
+          "QR9.47.12.0.0",
+          "5IY.50.24.0.1",
+          "5LK.31.18.0.0",
+          "G0W.33.18.0.2"
+        ],
+        "extras": "0.1.10.5.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WK": "Vishnu Vinod",
+          "5IY": "Arpit Guleria",
+          "5LK": "Ayush Jamwal",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "72": "Sanju Samson",
+          "7E0": "Sharafuddeen N M",
+          "7XI": "Vaisakh Chandran",
+          "7XL": "Abdul Basith",
+          "A24": "Pukhraj Mann",
+          "BZ7": "Aryaman Singh",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "G0W": "Mridul Surroch",
+          "M86": "Rahul Chauhan",
+          "MJ7": "Rohit Kumar",
+          "QGL": "Vaibhav Kalta",
+          "QR9": "Harshit Sandal"
+        },
+        "partnerships": [
+          "5TL.43.21.5TG.34.16.82.37",
+          "5TL.31.19.72.44.21.77.40",
+          "5TL.4.5.2WK.22.11.30.16",
+          "5TL.23.12.5TH.13.10.41.22",
+          "5TH.13.5.7XL.24.5.38.10"
+        ]
+      },
       "runs": 268,
       "team": "Kerala",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5LK.4.6.1.0.6.4.2.5TN.72/34.75-149.46/",
+          "QQ8.3.3.0.0.10.8.2.E7.7E0/45.67-207.58/",
+          "5LT.39.27.2.3.64.97.2.EG2.5TL/38.33-126.37/",
+          "A24.29.16.2.2.41.58.1.7XI/39.50-161.22/",
+          "7D4.3.4.0.0.48.69.1.7XL/24.00-150.00/",
+          "G0W.29.15.1.3.79.125.2.7XI.7XL/21.00-121.15/",
+          "QGL.57.28.3.4/23.00-124.32",
+          "BZ7.30.21.1.2/3.00-150.00",
+          "MJ7/1.50-75.00",
+          "5IY/0.50-25.00",
+          "QR9/0.00-0.00"
+        ],
+        "bowl": [
+          "5TN.43.24.0.1",
+          "E7.45.24.0.1",
+          "7XI.33.24.0.2",
+          "EG2.36.24.0.1",
+          "7XL.21.12.0.1",
+          "7E0.21.12.0.0"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5IY": "Arpit Guleria",
+          "5LK": "Ayush Jamwal",
+          "5LT": "Ekant Sen",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "72": "Sanju Samson",
+          "7D4": "Nehal Wadhera",
+          "7E0": "Sharafuddeen N M",
+          "7XI": "Vaisakh Chandran",
+          "7XL": "Abdul Basith",
+          "A24": "Pukhraj Mann",
+          "BZ7": "Aryaman Singh",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "G0W": "Mridul Surroch",
+          "MJ7": "Rohit Kumar",
+          "QGL": "Vaibhav Kalta",
+          "QQ8": "Vaibhav Sharma",
+          "QR9": "Harshit Sandal"
+        },
+        "partnerships": [
+          "5LK.4.6.QQ8.0.0.4.6",
+          "QQ8.3.3.5LT.1.1.4.4",
+          "5LT.16.15.A24.29.16.50.31",
+          "5LT.8.3.7D4.3.4.11.7",
+          "5LT.14.8.G0W.14.8.28.16",
+          "G0W.15.7.QGL.13.8.28.15",
+          "QGL.44.20.BZ7.30.21.76.41"
+        ]
+      },
       "runs": 201,
       "team": "Himachal Pradesh",
       "wickets": 6

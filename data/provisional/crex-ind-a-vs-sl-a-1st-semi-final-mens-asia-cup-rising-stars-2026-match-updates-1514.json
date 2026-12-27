@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "DBT.40.27.4.3.48.80.2.7NM.6UP/-/",
+          "1DH.78.63.11.1.131.159.2.4XW.7NM/11.00-84.62/",
+          "15Q.53.66.3.1.193.203.5.7NT/65.33-83.76/",
+          "177.21.27.1.1.177.197.2.179.6UY/-/",
+          "DR.12.21.0.1.217.220.5.7NT/-/",
+          "1D8.54.48.0.4/-",
+          "A23.10.13.0.0.239.235.2.179.7NT/5.00-55.56/",
+          "63B.28.30.2.0.294.308.2.7NM.7NT/-/",
+          "8OH.0.1.0.0.296.309.1.D1V/10.50-150.00/",
+          "62Y.8.4.1.0/-",
+          "5SH/-"
+        ],
+        "bowl": [
+          "7NT.60.60.0.2",
+          "D1V.64.48.0.1",
+          "4XW.47.36.0.1",
+          "7NM.37.30.0.2",
+          "7XV.46.42.0.0",
+          "179.41.60.0.2",
+          "5G5.22.24.0.0"
+        ],
+        "extras": "0.0.13.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "177": "Kumar Kushagra",
+          "179": "Nipun Dhananjaya",
+          "1D8": "Shahbaz Ahmed",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "4XW": "Lahiru Samarakoon",
+          "5G5": "Vijayakanth Viyaskanth",
+          "5SH": "Arshad Khan",
+          "62Y": "Harsh Dubey",
+          "63B": "Tanush Kotian",
+          "6UP": "Lasith Croospulle",
+          "6UY": "Pavan Rathnayake",
+          "7NM": "Janith Liyanage",
+          "7NT": "Ravindu Fernando",
+          "7XV": "Wanuja Sahan",
+          "8OH": "Harshit Rana",
+          "A23": "Suryansh Shedge",
+          "D1V": "Garuka Sanketh",
+          "DBT": "Vaibhav Sooryavanshi",
+          "DR": "Rinku Singh"
+        },
+        "partnerships": [
+          "DBT.40.27.1DH.31.21.80.48",
+          "1DH.47.42.15Q.30.41.79.83",
+          "15Q.17.19.177.21.27.38.46",
+          "15Q.6.6.DR.0.10.6.16",
+          "DR.12.11.1D8.5.13.17.24",
+          "1D8.5.9.A23.10.13.15.22",
+          "1D8.43.25.63B.28.30.73.55",
+          "1D8.1.1.8OH.0.1.1.2",
+          "1D8.0.0.62Y.8.4.8.4"
+        ]
+      },
       "runs": 317,
       "team": "India A",
       "wickets": 8
     },
     {
       "balls": 249,
+      "card": {
+        "bat": [
+          "6UP.116.107.12.3.212.265.2.8OH.DR/-/",
+          "D1N.105.70.10.6.129.174.2.1D8.63B/-/",
+          "4XU.58.56.5.1/-",
+          "6UY.31.16.1.3/-",
+          "179/-",
+          "7NM/-",
+          "7NT/-",
+          "7XV/-",
+          "5G5/-",
+          "4XW/-",
+          "D1V/-"
+        ],
+        "bowl": [
+          "8OH.61.42.0.1",
+          "5SH.46.24.0.0",
+          "63B.48.36.0.0",
+          "A23.23.12.0.0",
+          "62Y.56.60.0.0",
+          "DR.17.12.0.0",
+          "1D8.60.60.0.1",
+          "1DH.4.3.0.0"
+        ],
+        "extras": "1.2.5.0.0",
+        "names": {
+          "179": "Nipun Dhananjaya",
+          "1D8": "Shahbaz Ahmed",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "4XU": "Nishan Madushka",
+          "4XW": "Lahiru Samarakoon",
+          "5G5": "Vijayakanth Viyaskanth",
+          "5SH": "Arshad Khan",
+          "62Y": "Harsh Dubey",
+          "63B": "Tanush Kotian",
+          "6UP": "Lasith Croospulle",
+          "6UY": "Pavan Rathnayake",
+          "7NM": "Janith Liyanage",
+          "7NT": "Ravindu Fernando",
+          "7XV": "Wanuja Sahan",
+          "8OH": "Harshit Rana",
+          "A23": "Suryansh Shedge",
+          "D1N": "Sineth Jayawardena",
+          "D1V": "Garuka Sanketh",
+          "DR": "Rinku Singh"
+        },
+        "partnerships": [
+          "6UP.63.59.D1N.105.70.174.129",
+          "6UP.53.48.4XU.37.35.91.83",
+          "4XU.21.21.6UY.31.16.53.37"
+        ]
+      },
       "runs": 318,
       "team": "Sri Lanka A",
       "wickets": 2

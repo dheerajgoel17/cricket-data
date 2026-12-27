@@ -6,12 +6,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A33.4.3.1.0.2.5.5.MJX/-/",
+          "F0I.41.33.3.3.63.71.1.AQJ/-/",
+          "J80.5.8.0.0.13.13.5.MJX/-/",
+          "LB5.42.37.1.3.103.123.2.7VO.Q1P/-/",
+          "7QO.0.3.0.0.66.71.5.AQJ/-/",
+          "OBV.6.10.1.0.87.89.2.Q16.Q14/-/",
+          "Q1O.13.7.1.1.96.118.2.CJ8.Q16/-/",
+          "8YI.6.7.0.0.120.146.4.Q14.MJX/-/",
+          "7UJ.5.3.1.0.107.129.1.7VO/-/",
+          "CPY.14.10.1.0/-",
+          "F0O/-"
+        ],
+        "bowl": [
+          "MJX.30.24.0.2",
+          "7VO.26.24.0.2",
+          "AQJ.12.24.0.2",
+          "Q16.33.24.0.1",
+          "CJ8.39.24.0.1"
+        ],
+        "extras": "4.2.3.1.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "7QO": "Sami Khan",
+          "7UJ": "Hassnain Ali Shah",
+          "7VO": "Shahbaz Shah",
+          "8YI": "Nagullulri Madhav",
+          "A33": "Hasnain Ul Wahab",
+          "AQJ": "Ali Imran Zaidi",
+          "CJ8": "Sohail Ahmad",
+          "CPY": "Abdul Khaliq Khan",
+          "F0I": "Usman Shah",
+          "F0O": "Sagar Parmar",
+          "J80": "Adarsh Manure",
+          "LB5": "Junaid Ahmad",
+          "MJX": "Rana Muhammad Naeem",
+          "OBV": "Nadeem Muhammad",
+          "Q14": "Maurya Sanket",
+          "Q16": "Usman Ali",
+          "Q1O": "Sabin Raj",
+          "Q1P": "Jabir Khan"
+        },
+        "partnerships": []
+      },
       "runs": 146,
       "team": "Royal Oman Stallions",
       "wickets": 9
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "Q1P.22.16.3.1.25.28.1.F0O/-/",
+          "MJX.2.7.0.0.23.28.1.CPY/-/",
+          "A2U.0.2.0.0.24.28.1.CPY/-/",
+          "Q17.21.26.2.0.85.89.4.7UJ.Q1O/-/",
+          "Q14.36.33.5.0.82.87.4.LB5.7QO/-/",
+          "7X8.6.8.1.0.95.97.5.F0O/-/",
+          "CJ8.7.7.0.1.99.103.3.Q1O/-/",
+          "7WT.20.12.1.1/-",
+          "AQJ.15.10.1.1/-",
+          "7VO/-",
+          "Q16/-"
+        ],
+        "bowl": [
+          "7UJ.33.18.0.0",
+          "F0O.7.24.0.2",
+          "8YI.22.24.0.0",
+          "CPY.26.24.0.2",
+          "OBV.18.12.0.0",
+          "Q1O.28.18.0.1"
+        ],
+        "extras": "1.5.4.1.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "7QO": "Sami Khan",
+          "7UJ": "Hassnain Ali Shah",
+          "7VO": "Shahbaz Shah",
+          "7WT": "Shehbaz Nasar",
+          "7X8": "Azmat Ullah Qazi",
+          "8YI": "Nagullulri Madhav",
+          "A2U": "Lakshmi Narayana Satish",
+          "AQJ": "Ali Imran Zaidi",
+          "CJ8": "Sohail Ahmad",
+          "CPY": "Abdul Khaliq Khan",
+          "F0O": "Sagar Parmar",
+          "LB5": "Junaid Ahmad",
+          "MJX": "Rana Muhammad Naeem",
+          "OBV": "Nadeem Muhammad",
+          "Q14": "Maurya Sanket",
+          "Q16": "Usman Ali",
+          "Q17": "Saad Gazanafar",
+          "Q1O": "Sabin Raj",
+          "Q1P": "Jabir Khan"
+        },
+        "partnerships": []
+      },
       "runs": 140,
       "team": "Mustafa Fragrance Strikers",
       "wickets": 7

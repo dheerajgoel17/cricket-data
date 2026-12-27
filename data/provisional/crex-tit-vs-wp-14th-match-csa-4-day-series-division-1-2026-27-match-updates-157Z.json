@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 333,
+      "card": {
+        "bat": [
+          "73Y.26.43.4.0.98.48.2.LVE.2OO/-/",
+          "74Z.25.66.4.0.119.54.2.KU.DN7/-/",
+          "76A.7.20.1.0.140.71.2.KU.DN7/-/",
+          "8IL.17.24.3.0.171.83.1.LVE/-/",
+          "1G7.23.52.1.0.205.104.1.1EP/-/",
+          "75N.12.17.1.1.196.98.2.LVE.9PM/-/",
+          "733.5.6.0.0.205.104.1.LVE/-/",
+          "HB2.28.50.6.0.282.147.2.1EP.DN7/-/",
+          "DGA.7.16.1.0.307.153.1.5HP/-/",
+          "1ER.0.18.0.0.960.53.11/-/",
+          "L5.9.13.1.0/-",
+          "H3H.6.8.1.0.333.168.2.5HP.1FP/-/"
+        ],
+        "bowl": [
+          "2OO.16.36.1.0",
+          "LVE.43.100.6.4",
+          "1EP.37.86.1.2",
+          "KU.47.54.1.2",
+          "9PM.11.24.1.0",
+          "5HP.13.33.1.2"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1ER": "Tshepo Moreki",
+          "1FP": "Keegan Petersen",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "5HP": "Tsepo Ndwandwa",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "75N": "Joshua van Heerden",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "9PM": "Schalk Engelbrecht",
+          "DGA": "Raeeq Daniels",
+          "DN7": "Keagan Lion-Cachet",
+          "H3H": "Jody Terence Lawrence",
+          "HB2": "Josh Breed",
+          "KU": "Junior Dala",
+          "L5": "Dane Paterson",
+          "LVE": "Janco Smit"
+        },
+        "partnerships": []
+      },
       "runs": 168,
       "team": "Western Province",
       "wickets": 10
     },
     {
       "balls": 162,
+      "card": {
+        "bat": [
+          "5ZC.29.56.4.0.89.72.2.733.L5/-/",
+          "1FP.0.6.0.0.15.1.2.L5.1G7/-/",
+          "5H5.27.63.3.1/-",
+          "3JG.17.23.1.1.136.72.2.L5.75N/-/",
+          "DN7.1.15.0.0.156.79.2.733.8IL/-/",
+          "1EP.0.1.0.0/-",
+          "9PM/-",
+          "2OO/-",
+          "5HP/-",
+          "LVE/-",
+          "KU/-"
+        ],
+        "bowl": [
+          "L5.12.66.4.2",
+          "DGA.21.36.1.0",
+          "H3H.23.30.0.0",
+          "733.20.30.1.2"
+        ],
+        "extras": "3.1.0.2.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1FP": "Keegan Petersen",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "3JG": "Leus du Plooy",
+          "5H5": "Rivaldo Moonsamy",
+          "5HP": "Tsepo Ndwandwa",
+          "5ZC": "Tshepang Dithole",
+          "733": "Kyle Simmonds",
+          "75N": "Joshua van Heerden",
+          "8IL": "Daniel Smith",
+          "9PM": "Schalk Engelbrecht",
+          "DGA": "Raeeq Daniels",
+          "DN7": "Keagan Lion-Cachet",
+          "H3H": "Jody Terence Lawrence",
+          "KU": "Junior Dala",
+          "L5": "Dane Paterson",
+          "LVE": "Janco Smit"
+        },
+        "partnerships": []
+      },
       "runs": 80,
       "team": "Titans",
       "wickets": 4

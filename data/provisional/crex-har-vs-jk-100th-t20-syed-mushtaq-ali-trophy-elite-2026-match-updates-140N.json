@@ -6,12 +6,132 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IK.25.12.2.2.20.35.2.GT4.KBV/30.83-168.18/",
+          "5IA.17.12.2.1.27.47.2.31.M8F/30.00-155.17/",
+          "MC6.7.6.1.0.33.55.2.KBV.5QD/40.75-140.52/",
+          "64T.6.4.1.0.35.56.1.KBV/11.50-100.00/",
+          "4P7.77.45.5.6/57.25-187.70",
+          "MJC.13.15.0.1.59.82.1.KBV/11.25-160.71/",
+          "CPW.8.12.0.0.77.104.2.31.KBV/12.33-127.59/",
+          "CZZ.5.8.0.0.94.125.4.G2B/0.00-0.00/",
+          "5JO.0.1.0.0.95.125.5.BK/0.00-0.00/",
+          "K80.1.6.0.0.119.161.4.G2B/1.50-25.00/",
+          "A1H.0.0.0.0/6.00-50.00"
+        ],
+        "bowl": [
+          "5QD.16.12.0.0",
+          "GT4.33.24.0.1",
+          "31.33.24.0.2",
+          "KBV.10.18.0.3",
+          "7JM.21.12.0.0",
+          "BK.35.24.0.1",
+          "M8E.14.6.0.0"
+        ],
+        "extras": "0.5.2.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31": "Yuzvendra Chahal",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JO": "Umar Nazir Mir",
+          "5QD": "Sumit Kumar",
+          "64T": "Vivrant Sharma",
+          "7JM": "Nishant Sindhu",
+          "A1H": "Sunil Kumar",
+          "BK": "Rahul Tewatia",
+          "CPW": "Lone Nasir Muzaffar",
+          "CZZ": "Vanshaj Sharma",
+          "G2B": "Parth Vats",
+          "GT4": "Anuj Thakral",
+          "K80": "Brijesh Sharma",
+          "KBV": "Kanishk Chouhan",
+          "M8E": "Samant Devender Jakhar",
+          "M8F": "Vivek Naresh Kumar",
+          "MC6": "Kawalpreet Singh",
+          "MJC": "Rydham Sharma"
+        },
+        "partnerships": [
+          "5IK.25.12.5IA.10.8.35.20",
+          "5IA.7.4.MC6.5.3.12.7",
+          "MC6.2.3.64T.6.3.8.6",
+          "64T.0.1.4P7.1.1.1.2",
+          "4P7.11.9.MJC.13.15.26.24",
+          "4P7.11.7.CPW.8.12.22.19",
+          "4P7.15.9.CZZ.5.8.21.17",
+          "4P7.0.0.5JO.0.1.0.1",
+          "4P7.33.18.K80.1.6.36.24",
+          "4P7.6.1.A1H.0.0.6.1"
+        ]
+      },
       "runs": 167,
       "team": "Jammu and Kashmir",
       "wickets": 9
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "M8D.38.18.3.3.42.69.5.CZZ/54.00-133.66/",
+          "7JM.20.19.3.0.30.52.1.CZZ/14.00-112.00/",
+          "M8F.12.10.0.1.53.74.2.CZZ.MC6/4.00-200.00/",
+          "26U.35.28.1.2.105.143.2.K80.GUF/47.00-175.16/",
+          "M8E.0.1.0.0.54.74.2.CZZ.5IA/19.60-148.48/",
+          "G2B.24.21.1.2.85.112.2.CPW.CZZ/0.00-0.00/",
+          "KBV.10.6.0.1.93.123.2.K80.8DS/35.00-218.75/",
+          "BK.20.11.0.2/25.00-127.12",
+          "5QD.3.4.0.0.111.152.2.A1H.MJC/86.00-191.11/",
+          "GT4.1.3.0.0/3.00-50.00",
+          "31/0.00-0.00"
+        ],
+        "bowl": [
+          "A1H.30.24.0.1",
+          "5JO.57.23.0.0",
+          "CZZ.28.24.0.4",
+          "K80.24.24.0.2",
+          "4P7.16.12.0.0",
+          "CPW.15.12.0.1"
+        ],
+        "extras": "1.0.5.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5JO": "Umar Nazir Mir",
+          "5QD": "Sumit Kumar",
+          "7JM": "Nishant Sindhu",
+          "8DS": "Sahil Lotra",
+          "A1H": "Sunil Kumar",
+          "BK": "Rahul Tewatia",
+          "CPW": "Lone Nasir Muzaffar",
+          "CZZ": "Vanshaj Sharma",
+          "G2B": "Parth Vats",
+          "GT4": "Anuj Thakral",
+          "GUF": "Yawer Hassan Khan",
+          "K80": "Brijesh Sharma",
+          "KBV": "Kanishk Chouhan",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "M8F": "Vivek Naresh Kumar",
+          "MC6": "Kawalpreet Singh",
+          "MJC": "Rydham Sharma"
+        },
+        "partnerships": [
+          "M8D.31.12.7JM.20.19.52.31",
+          "M8D.7.6.M8F.10.6.17.12",
+          "M8F.2.4.26U.3.7.5.11",
+          "26U.0.0.M8E.0.1.0.1",
+          "26U.14.10.G2B.24.21.38.31",
+          "26U.1.2.KBV.10.6.11.8",
+          "26U.17.9.BK.2.3.20.12",
+          "BK.2.2.5QD.3.4.9.6",
+          "BK.16.6.GT4.1.3.19.9"
+        ]
+      },
       "runs": 171,
       "team": "Haryana",
       "wickets": 8

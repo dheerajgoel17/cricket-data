@@ -6,24 +6,199 @@
   "innings": [
     {
       "balls": 194,
+      "card": {
+        "bat": [
+          "B1U.11.30.2.0.53.34.5.IZ/-/",
+          "QHW.5.7.0.0.26.15.2.IZ.791/-/",
+          "B01.2.7.0.0.39.19.5.IZ/-/",
+          "CUJ.17.17.2.0.64.41.2.IZ.13R/-/",
+          "7MX.27.18.6.0.93.75.1.JNV/-/",
+          "3YP.2.5.0.0.73.51.1.IZ/-/",
+          "HT.71.73.11.1.180.146.2.JNV.791/-/",
+          "7MU.5.14.0.0.138.122.2.IZ.CT1/-/",
+          "CPQ.2.11.0.0.187.153.2.JNV.CT1/-/",
+          "9KS.8.9.1.0/-",
+          "QQJ.1.3.0.0.194.156.1.IZ/-/"
+        ],
+        "bowl": [
+          "IZ.43.74.2.7",
+          "FTY.45.42.0.0",
+          "JNV.40.54.0.3",
+          "8FV.23.24.0.0"
+        ],
+        "extras": "1.4.0.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "791": "Rehan Afridi",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9KS": "Asad Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CT1": "Kashif Noor",
+          "CUJ": "Atiq-ur-Rehman",
+          "FTY": "Afaq Afridi",
+          "HT": "Faheem Ashraf",
+          "IZ": "Shaheen Afridi",
+          "JNV": "Mohammad Tahir Khan",
+          "QHW": "Malik Abdul Rafay",
+          "QQJ": "Safiullah Khan"
+        },
+        "partnerships": []
+      },
       "runs": 156,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 208,
+      "card": {
+        "bat": [
+          "9MV.90.68.14.1.111.110.5.HT/-/",
+          "9PE.11.27.2.0.69.72.5.CPQ/-/",
+          "CWM.14.32.1.0.146.125.2.QQJ.B01/-/",
+          "CT1.0.1.0.0.112.110.5.HT/-/",
+          "13R.15.28.3.0.165.138.2.9KS.FPN/-/",
+          "8FV.2.5.0.0.157.128.2.QQJ.B01/-/",
+          "791.0.4.0.0.161.128.2.QQJ.B01/-/",
+          "IZ.34.21.3.3.205.174.2.HT.FPN/-/",
+          "M59.4.11.1.0.178.144.2.9KS.7MX/-/",
+          "JNV.2.9.0.0/-",
+          "FTY.2.3.0.0.208.176.2.HT.B01/-/"
+        ],
+        "bowl": [
+          "9KS.71.78.0.2",
+          "QQJ.45.54.1.3",
+          "CPQ.32.42.0.1",
+          "HT.27.34.0.4"
+        ],
+        "extras": "1.0.0.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "2": "Ganapathi Vignesh",
+          "791": "Rehan Afridi",
+          "7MX": "Irfan Khan Niazi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9KS": "Asad Raza",
+          "9MV": "Mohammad Farooq",
+          "9PE": "Usman Khan JNR",
+          "B01": "Asim Ali Nasir",
+          "CPQ": "Shahzad Gul",
+          "CT1": "Kashif Noor",
+          "CWM": "Salman Khan JNR",
+          "FPN": "Shahid Khan",
+          "FTY": "Afaq Afridi",
+          "HT": "Faheem Ashraf",
+          "IZ": "Shaheen Afridi",
+          "JNV": "Mohammad Tahir Khan",
+          "M59": "Hayatullah",
+          "QQJ": "Safiullah Khan"
+        },
+        "partnerships": []
+      },
       "runs": 176,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 250,
+      "card": {
+        "bat": [
+          "B1U.27.41.4.0.70.45.2.FTY.791/-/",
+          "QHW.6.16.1.0.43.14.2.FTY.9PE/-/",
+          "B01.6.22.0.0.152.93.2.JNV.9PE/-/",
+          "CUJ.1.4.0.0.57.22.2.FTY.9PE/-/",
+          "7MX.26.20.4.0.111.76.5.IZ/-/",
+          "7MU.3.16.0.0.94.62.5.FTY/-/",
+          "3YP.51.74.6.1.236.139.1.FTY/-/",
+          "HT.12.30.2.0.200.119.2.FTY.9MV/-/",
+          "CPQ.2.14.0.0.228.134.5.FTY/-/",
+          "9KS.8.7.2.0/-",
+          "QQJ.6.8.1.0.250.154.2.FTY.9PE/-/"
+        ],
+        "bowl": [
+          "IZ.55.96.2.1",
+          "FTY.70.94.0.8",
+          "JNV.16.30.0.1",
+          "M59.10.30.3.0"
+        ],
+        "extras": "1.2.1.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3YP": "Awais Zafar",
+          "791": "Rehan Afridi",
+          "7MU": "Ali Asfand",
+          "7MX": "Irfan Khan Niazi",
+          "9KS": "Asad Raza",
+          "9MV": "Mohammad Farooq",
+          "9PE": "Usman Khan JNR",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "FTY": "Afaq Afridi",
+          "HT": "Faheem Ashraf",
+          "IZ": "Shaheen Afridi",
+          "JNV": "Mohammad Tahir Khan",
+          "M59": "Hayatullah",
+          "QHW": "Malik Abdul Rafay",
+          "QQJ": "Safiullah Khan"
+        },
+        "partnerships": []
+      },
       "runs": 154,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 179,
+      "card": {
+        "bat": [
+          "9MV.62.72.10.1.150.109.2.QQJ.7MX/-/",
+          "9PE.17.27.3.0.52.32.2.HT.QHW/-/",
+          "CWM.9.17.2.0.87.56.5.HT/-/",
+          "CT1.21.45.3.0/-",
+          "13R.24.19.5.0/-",
+          "8FV/-",
+          "791/-",
+          "IZ/-",
+          "M59/-",
+          "JNV/-",
+          "FTY/-"
+        ],
+        "bowl": [
+          "9KS.42.41.0.0",
+          "CPQ.47.60.2.0",
+          "HT.14.30.0.2",
+          "QQJ.31.48.1.1"
+        ],
+        "extras": "0.1.0.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "2": "Ganapathi Vignesh",
+          "791": "Rehan Afridi",
+          "7MX": "Irfan Khan Niazi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9KS": "Asad Raza",
+          "9MV": "Mohammad Farooq",
+          "9PE": "Usman Khan JNR",
+          "CPQ": "Shahzad Gul",
+          "CT1": "Kashif Noor",
+          "CWM": "Salman Khan JNR",
+          "FTY": "Afaq Afridi",
+          "HT": "Faheem Ashraf",
+          "IZ": "Shaheen Afridi",
+          "JNV": "Mohammad Tahir Khan",
+          "M59": "Hayatullah",
+          "QHW": "Malik Abdul Rafay",
+          "QQJ": "Safiullah Khan"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "FATA Region",
       "wickets": 3

@@ -6,18 +6,159 @@
   "innings": [
     {
       "balls": 214,
+      "card": {
+        "bat": [
+          "7GY.7.33.0.0.64.23.2.GN.7N1/-/",
+          "7GV.5.19.1.0.30.10.1.GN/-/",
+          "CU6.0.2.0.0.41.14.2.GN.CN9/-/",
+          "QR0.26.41.2.0.143.86.5.36F/-/",
+          "722.38.68.5.1.177.99.2.36F.4QP/-/",
+          "1CV.1.17.0.0.174.99.5.N51/-/",
+          "HIM.5.11.1.0.190.109.2.36F.FQM/-/",
+          "778.8.14.2.0.209.117.2.GN.7N1/-/",
+          "D02.0.10.0.0.212.119.2.36F.4QP/-/",
+          "D1F.2.1.0.0/-",
+          "600.4.2.1.0.214.123.1.36F/-/"
+        ],
+        "bowl": [
+          "GN.28.66.3.4",
+          "60G.21.54.3.0",
+          "N51.30.48.0.1",
+          "36F.21.46.2.5"
+        ],
+        "extras": "0.23.0.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CV": "Hussain Talat",
+          "36F": "Abrar Ahmed",
+          "4QP": "Saud Shakeel",
+          "600": "Salman Mirza",
+          "60G": "Muhammad Umar",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "7N1": "Ghazi Ghori",
+          "CN9": "Rameez Aziz",
+          "CU6": "Mohammad Faiq",
+          "D02": "Mohammad Rameez Jr",
+          "D1F": "Ubaid Shah",
+          "FQM": "Abdullah Fazal",
+          "GN": "Mir Hamza",
+          "HIM": "Zain Bin Farooq",
+          "N51": "Mohammad Raza",
+          "QR0": "Noman Latif"
+        },
+        "partnerships": []
+      },
       "runs": 123,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 624,
+      "card": {
+        "bat": [
+          "FQM.205.232.27.4.474.389.2.D02.7GV/-/",
+          "4QQ.55.98.8.0.199.132.2.778.7GV/-/",
+          "725.64.88.10.0.367.276.1.D1F/-/",
+          "9PC.0.5.0.0.372.276.1.D1F/-/",
+          "CN9.0.5.0.0.383.282.5.D1F/-/",
+          "7N1.73.77.13.0.567.472.5.600/-/",
+          "4QP.32.52.6.0.551.446.2.778.HIM/-/",
+          "N51.71.39.6.6/-",
+          "60G.41.30.4.2/-",
+          "GN/-",
+          "36F/-"
+        ],
+        "bowl": [
+          "600.123.162.3.1",
+          "778.98.144.4.2",
+          "D1F.130.144.3.3",
+          "CU6.49.48.1.0",
+          "D02.112.102.0.1",
+          "1CV.30.18.0.0",
+          "7GV.3.6.0.0"
+        ],
+        "extras": "13.6.2.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CV": "Hussain Talat",
+          "36F": "Abrar Ahmed",
+          "4QP": "Saud Shakeel",
+          "4QQ": "Mohammad Taha",
+          "600": "Salman Mirza",
+          "60G": "Muhammad Umar",
+          "725": "Omair Yousuf",
+          "778": "Aamir Jamal",
+          "7GV": "Imran Dogar",
+          "7N1": "Ghazi Ghori",
+          "9PC": "Haroon Arshad",
+          "CN9": "Rameez Aziz",
+          "CU6": "Mohammad Faiq",
+          "D02": "Mohammad Rameez Jr",
+          "D1F": "Ubaid Shah",
+          "FQM": "Abdullah Fazal",
+          "GN": "Mir Hamza",
+          "HIM": "Zain Bin Farooq",
+          "N51": "Mohammad Raza"
+        },
+        "partnerships": []
+      },
       "runs": 564,
       "team": "Karachi Region Blues",
       "wickets": 7
     },
     {
       "balls": 436,
+      "card": {
+        "bat": [
+          "7GV.28.25.4.1.47.44.5.36F/-/",
+          "7GY.13.46.2.0.97.56.1.N51/-/",
+          "CU6.43.86.7.0.219.115.2.60G.725/-/",
+          "QR0.1.7.0.0.104.57.2.36F.FQM/-/",
+          "722.46.100.9.0.305.179.8.N51.7N1/-/",
+          "1CV.0.11.0.0.241.124.2.60G.CN9/-/",
+          "HIM.137.110.18.6/-",
+          "778.22.12.3.1.325.206.2.N51.4QQ/-/",
+          "D02.12.4.3.0.329.218.2.N51.GN/-/",
+          "D1F.45.33.6.2.408.335.5.60G/-/",
+          "600.8.9.2.0.436.373.1.36F/-/"
+        ],
+        "bowl": [
+          "GN.80.90.2.0",
+          "60G.54.78.2.3",
+          "36F.141.166.4.3",
+          "N51.84.90.1.4",
+          "4QQ.1.6.0.0",
+          "CN9.3.6.0.0"
+        ],
+        "extras": "4.6.1.7.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CV": "Hussain Talat",
+          "36F": "Abrar Ahmed",
+          "4QQ": "Mohammad Taha",
+          "600": "Salman Mirza",
+          "60G": "Muhammad Umar",
+          "722": "Tayyab Tahir",
+          "725": "Omair Yousuf",
+          "778": "Aamir Jamal",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "7N1": "Ghazi Ghori",
+          "CN9": "Rameez Aziz",
+          "CU6": "Mohammad Faiq",
+          "D02": "Mohammad Rameez Jr",
+          "D1F": "Ubaid Shah",
+          "FQM": "Abdullah Fazal",
+          "GN": "Mir Hamza",
+          "HIM": "Zain Bin Farooq",
+          "N51": "Mohammad Raza",
+          "QR0": "Noman Latif"
+        },
+        "partnerships": []
+      },
       "runs": 373,
       "team": "Lahore Region Whites",
       "wickets": 10

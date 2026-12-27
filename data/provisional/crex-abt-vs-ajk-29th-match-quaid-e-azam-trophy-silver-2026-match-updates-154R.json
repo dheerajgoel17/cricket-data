@@ -6,24 +6,212 @@
   "innings": [
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "AO4.32.59.5.0.98.56.2.3CE.31Y/-/",
+          "G1Q.31.70.2.1.148.68.1.G2R/-/",
+          "FU1.14.40.0.0.199.91.2.QQY.MB2/-/",
+          "N72.8.19.2.0.182.89.2.3CE.QQY/-/",
+          "QPF.2.28.0.0.232.97.2.3CE.31Y/-/",
+          "CZ2.7.39.0.0.274.107.1.CYI/-/",
+          "CYT.2.6.0.0.244.105.2.3CE.QQY/-/",
+          "CZ1.5.9.1.0.256.107.5.3CE/-/",
+          "CZ0.0.1.0.0.256.105.2.3CE.8I8/-/",
+          "CYW.0.5.0.0/-",
+          "N8H.0.2.0.0.276.107.1.CYI/-/"
+        ],
+        "bowl": [
+          "G2R.20.36.2.1",
+          "QR6.6.12.0.0",
+          "D22.20.54.1.0",
+          "CYI.10.24.1.2",
+          "3CE.34.102.3.6",
+          "QQY.13.36.1.1",
+          "31Y.0.12.2.0"
+        ],
+        "extras": "4.0.0.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "8I8": "Ahmed Khan",
+          "AO4": "Hasan Raza",
+          "CYI": "Israr Hussain",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ0": "Usman Yousaf",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "D22": "Mohammad Riazullah",
+          "FU1": "Hammad Islam",
+          "G1Q": "Hasnain Nadeem",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "QPF": "Saad Mumtaz",
+          "QQY": "Junaid Ahmed",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "runs": 107,
       "team": "AJK Region",
       "wickets": 10
     },
     {
       "balls": 239,
+      "card": {
+        "bat": [
+          "CXX.1.5.0.0.9.1.5.N8H/-/",
+          "QQX.0.8.0.0.16.10.2.CYW.G1Q/-/",
+          "MB2.17.25.2.0.56.50.3.CZ0/-/",
+          "31Y.0.2.0.0.18.10.2.CYW.G1Q/-/",
+          "D22.59.73.10.0.158.134.2.CYT.QPF/-/",
+          "QR6.49.46.6.2.156.134.5.CZ0/-/",
+          "8I8.8.18.0.1.201.158.2.CZ1.CZ2/-/",
+          "3CE.26.33.4.0.214.169.5.CZ1/-/",
+          "CYI.10.15.0.1/-",
+          "G2R.2.10.0.0.227.173.5.CZ1/-/",
+          "QQY.0.5.0.0.239.181.5.CZ1/-/"
+        ],
+        "bowl": [
+          "CYW.29.30.1.2",
+          "N8H.14.18.0.1",
+          "CZ0.43.48.0.2",
+          "CZ1.56.71.2.4",
+          "CYT.31.72.0.1"
+        ],
+        "extras": "7.1.0.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "8I8": "Ahmed Khan",
+          "CXX": "Mohammad Arif",
+          "CYI": "Israr Hussain",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ0": "Usman Yousaf",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "D22": "Mohammad Riazullah",
+          "G1Q": "Hasnain Nadeem",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "N8H": "Jawad Imtiaz",
+          "QPF": "Saad Mumtaz",
+          "QQX": "Arsalan Ajmal",
+          "QQY": "Junaid Ahmed",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "runs": 181,
       "team": "Abbottabad Region",
       "wickets": 10
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "AO4.22.27.4.0.47.38.2.CYI.MB2/-/",
+          "G1Q.10.16.2.0.34.25.2.CYI.QQX/-/",
+          "FU1.20.32.4.0.102.70.8.3CE.MB2/-/",
+          "N72.4.4.1.0.52.43.2.G2R.QNT/-/",
+          "QPF.48.90.6.1.229.127.5.3CE/-/",
+          "CZ2.0.4.0.0.107.71.5.G2R/-/",
+          "CYT.11.35.1.0.182.102.1.3CE/-/",
+          "CZ1.11.20.2.0.226.127.2.D22.3CE/-/",
+          "CZ0.21.26.1.1/-",
+          "CYW.6.7.0.0.251.146.1.QQY/-/",
+          "N8H.0.2.0.0.262.154.1.QQY/-/"
+        ],
+        "bowl": [
+          "G2R.38.48.0.2",
+          "CYI.32.54.1.2",
+          "3CE.39.96.2.3",
+          "QR6.4.6.0.0",
+          "QQY.36.52.0.2",
+          "D22.5.6.0.1"
+        ],
+        "extras": "0.0.0.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "AO4": "Hasan Raza",
+          "CYI": "Israr Hussain",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ0": "Usman Yousaf",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "D22": "Mohammad Riazullah",
+          "FU1": "Hammad Islam",
+          "G1Q": "Hasnain Nadeem",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "QNT": "Anees Azam Khan",
+          "QPF": "Saad Mumtaz",
+          "QQX": "Arsalan Ajmal",
+          "QQY": "Junaid Ahmed",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "runs": 154,
       "team": "AJK Region",
       "wickets": 10
     },
     {
       "balls": 65,
+      "card": {
+        "bat": [
+          "CXX.42.25.5.2.45.67.2.CZ0.QPF/-/",
+          "QQX.18.17.3.0.40.59.2.CZ1.FU1/-/",
+          "MB2.17.7.2.1/-",
+          "D22.4.16.0.0/-",
+          "31Y/-",
+          "QR6/-",
+          "CYI/-",
+          "8I8/-",
+          "3CE/-",
+          "G2R/-",
+          "QQY/-"
+        ],
+        "bowl": [
+          "CYW.20.12.0.0",
+          "N8H.4.6.0.0",
+          "CYT.17.12.0.0",
+          "CZ1.36.23.0.1",
+          "CZ0.4.12.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "8I8": "Ahmed Khan",
+          "CXX": "Mohammad Arif",
+          "CYI": "Israr Hussain",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ0": "Usman Yousaf",
+          "CZ1": "Aqib Liaqat",
+          "D22": "Mohammad Riazullah",
+          "FU1": "Hammad Islam",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "N8H": "Jawad Imtiaz",
+          "QPF": "Saad Mumtaz",
+          "QQX": "Arsalan Ajmal",
+          "QQY": "Junaid Ahmed",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "runs": 81,
       "team": "Abbottabad Region",
       "wickets": 2
