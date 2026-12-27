@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 255,
+      "card": {
+        "bat": [
+          "I1K.20.48.3.0.107.51.5.P1P/32.83-100.51/",
+          "QMV.1.7.0.0.16.3.2.P1N.E3N/-/",
+          "QJL.5.6.1.0.27.18.2.P1N.E3N/-/",
+          "MDZ.0.12.0.0.51.27.2.P1N.P1A/-/",
+          "I1N.43.93.1.1.247.127.2.P1L.P1C/12.00-47.37/",
+          "MGM.29.45.4.0.175.94.2.P1G.E3N/-/",
+          "MAT.6.14.1.0.217.115.5.E3N/-/",
+          "JEV.0.10.0.0.228.116.2.P1G.K7G/-/",
+          "JE9.0.2.0.0.232.117.1.E3N/-/",
+          "G6K.2.12.0.0/3.50-15.91",
+          "QMT.0.6.0.0.255.128.1.E3N/-/"
+        ],
+        "bowl": [
+          "P1N.18.60.4.3",
+          "K7G.25.30.0.0",
+          "P1L.11.30.2.1",
+          "P1P.18.30.0.1",
+          "P1A.20.24.0.0",
+          "P1G.25.48.0.2",
+          "E3N.8.33.1.3"
+        ],
+        "extras": "2.1.19.0.0",
+        "names": {
+          "E3N": "Arjun Rajput",
+          "G6K": "Bipin Sharma",
+          "I1K": "Niraj Kumar Yadav",
+          "I1N": "Darsh Sonar",
+          "JE9": "Nitesh Patel",
+          "JEV": "Abhay Yadav",
+          "K7G": "Mohit Ulva",
+          "MAT": "Sachin Bhatta",
+          "MDZ": "Nischal Chettri",
+          "MGM": "Aashish Luhar",
+          "P1A": "Yashbardhan Singh Chauhan",
+          "P1C": "VK Vineeth",
+          "P1G": "Vutkuri Yashveer Goud",
+          "P1L": "Kavya Paresh Patel",
+          "P1N": "Ishan Sood",
+          "P1P": "Manal Chauhan",
+          "QJL": "Suryanshu Koirala",
+          "QMT": "Sushil Rawal",
+          "QMV": "Prashiddha Jaishi"
+        },
+        "partnerships": [
+          "I1K.1.9.QMV.1.7.3.16",
+          "I1K.6.5.QJL.5.6.15.11",
+          "I1K.8.12.MDZ.0.12.9.24",
+          "I1K.5.22.I1N.15.34.24.56",
+          "I1N.9.23.MGM.29.45.43.68",
+          "I1N.8.28.MAT.6.14.21.42",
+          "I1N.1.1.JEV.0.10.1.11",
+          "I1N.1.2.JE9.0.2.1.4",
+          "I1N.9.5.G6K.1.10.10.15",
+          "G6K.1.2.QMT.0.6.1.8"
+        ]
+      },
       "runs": 128,
       "team": "Nepal U19",
       "wickets": 10
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "LUV.53.63.7.0/62.25-92.57",
+          "L1U.70.52.7.4/36.33-103.81",
+          "P1F/37.00-132.14",
+          "E3N/23.60-90.08",
+          "P1N/0.00-0.00",
+          "P1L/0.00-0.00",
+          "P1P/2.00-66.67",
+          "K7G/21.00-116.67",
+          "P1G/49.00-128.95",
+          "P1C/63.00-85.14",
+          "P1A/43.80-116.49"
+        ],
+        "bowl": [
+          "QMT.15.18.1.0",
+          "JE9.14.12.0.0",
+          "G6K.37.30.0.0",
+          "JEV.34.30.0.0",
+          "MAT.25.25.0.0"
+        ],
+        "extras": "4.0.2.0.0",
+        "names": {
+          "E3N": "Arjun Rajput",
+          "G6K": "Bipin Sharma",
+          "JE9": "Nitesh Patel",
+          "JEV": "Abhay Yadav",
+          "K7G": "Mohit Ulva",
+          "L1U": "Aaryavir Sehwag",
+          "LUV": "Lakshya Raichandani",
+          "MAT": "Sachin Bhatta",
+          "P1A": "Yashbardhan Singh Chauhan",
+          "P1C": "VK Vineeth",
+          "P1F": "Anvay Dravid",
+          "P1G": "Vutkuri Yashveer Goud",
+          "P1L": "Kavya Paresh Patel",
+          "P1N": "Ishan Sood",
+          "P1P": "Manal Chauhan",
+          "QMT": "Sushil Rawal"
+        },
+        "partnerships": [
+          "LUV.53.63.L1U.70.52.129.115"
+        ]
+      },
       "runs": 129,
       "team": "India U19",
       "wickets": 0

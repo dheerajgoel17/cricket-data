@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8FM.44.44.3.0.86.85.8.MPS.6RD/20.21-101.29/",
+          "8P5.12.10.1.0.22.26.2.B3G.9FI/11.66-72.03/",
+          "8ON.22.27.1.0.73.74.8.MPS.6RD/13.74-83.95/",
+          "8FN.5.10.0.0.96.89.2.9FI.7HI/17.11-83.96/",
+          "8OK.0.1.0.0.87.85.1.MPS/13.19-77.84/",
+          "8OM.20.18.0.1.120.116.4.GJM.6RD/13.76-81.77/",
+          "8OV.7.6.0.0.111.105.1.B3E/8.31-75.58/",
+          "8OS.0.2.0.0.113.105.2.B3E.7HI/7.76-66.67/",
+          "BKC.2.3.0.0/12.44-74.17",
+          "B1W/5.78-45.22",
+          "8OO/5.86-54.67"
+        ],
+        "bowl": [
+          "7HI.7.12.0.0",
+          "B3G.22.12.0.1",
+          "B3E.22.24.0.2",
+          "9FH.21.24.0.0",
+          "MPS.16.24.0.3",
+          "9FI.28.24.0.1"
+        ],
+        "extras": "0.0.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6RD": "Ella Claridge",
+          "7HI": "Geetika Kodali",
+          "8FM": "Sune Alet Wittmann",
+          "8FN": "Kayleen Green",
+          "8OK": "Jurriene Diergaardt",
+          "8OM": "Wilka Mwatile",
+          "8ON": "Mekelaye Mwatile",
+          "8OO": "Victoria Hamunyela",
+          "8OS": "Edelle van Zyl",
+          "8OV": "Sylvia Shihepo",
+          "8P5": "Merczerly Gorases",
+          "9FH": "Ritu Priya Singh",
+          "9FI": "Taranum Chopra",
+          "B1W": "Eveleen Kejarukua",
+          "B3E": "Aditiba Chudasama",
+          "B3G": "Jivana Aras",
+          "BKC": "Naomi Benjamin",
+          "GJM": "Nikhar Doshi",
+          "MPS": "Sainavi Kambalapalli"
+        },
+        "partnerships": [
+          "8FM.14.12.8P5.12.10.26.22",
+          "8FM.25.24.8ON.22.27.48.51",
+          "8FM.5.8.8FN.4.6.11.14",
+          "8FN.0.0.8OK.0.1.0.1",
+          "8FN.1.4.8OM.2.5.4.9",
+          "8OM.8.9.8OV.7.6.16.15",
+          "8OM.0.0.8OS.0.2.0.2",
+          "8OM.9.4.BKC.2.3.11.7"
+        ]
+      },
       "runs": 116,
       "team": "Namibia Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FG7.16.21.1.0.35.24.5.8OK/24.44-89.46/",
+          "MPS.33.45.1.0.102.87.2.8OO.8FM/14.25-91.94/",
+          "B3F.7.7.1.0.47.35.2.8OV.B1W/15.84-84.66/",
+          "6RD.0.1.0.0.48.35.5.8OV/17.14-116.50/",
+          "GJM.19.18.2.0.82.68.1.8OK/6.00-120.00/",
+          "7HH.1.4.0.0.91.77.2.8OK.8FM/25.40-86.99/",
+          "9FH.12.13.1.0.115.103.4.8OS.8P5/10.53-108.01/",
+          "B3E.7.7.0.0.120.108.2.8OK.8OM/16.19-90.88/",
+          "9FI.0.2.0.0.117.103.2.8OK.8ON/9.20-68.66/",
+          "B3G.5.2.0.0/34.00-77.27",
+          "7HI/6.37-82.31"
+        ],
+        "bowl": [
+          "8OM.18.24.0.0",
+          "B1W.15.24.0.0",
+          "8OK.21.24.0.5",
+          "8OO.19.24.0.1",
+          "8OV.17.12.0.2",
+          "8ON.16.12.0.0"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6RD": "Ella Claridge",
+          "7HH": "Gargi Bhogle",
+          "7HI": "Geetika Kodali",
+          "8FM": "Sune Alet Wittmann",
+          "8OK": "Jurriene Diergaardt",
+          "8OM": "Wilka Mwatile",
+          "8ON": "Mekelaye Mwatile",
+          "8OO": "Victoria Hamunyela",
+          "8OS": "Edelle van Zyl",
+          "8OV": "Sylvia Shihepo",
+          "8P5": "Merczerly Gorases",
+          "9FH": "Ritu Priya Singh",
+          "9FI": "Taranum Chopra",
+          "B1W": "Eveleen Kejarukua",
+          "B3E": "Aditiba Chudasama",
+          "B3F": "Isani Vaghela",
+          "B3G": "Jivana Aras",
+          "FG7": "Chetna Reddy Pagydyala",
+          "GJM": "Nikhar Doshi",
+          "MPS": "Sainavi Kambalapalli"
+        },
+        "partnerships": [
+          "FG7.16.21.MPS.6.14.24.35",
+          "MPS.3.5.B3F.7.7.11.12",
+          "MPS.0.0.6RD.0.1.0.1",
+          "MPS.12.16.GJM.19.18.33.34",
+          "MPS.6.5.7HH.1.4.9.9",
+          "MPS.6.5.9FH.4.6.10.11",
+          "9FH.8.7.B3E.7.6.16.13",
+          "B3E.0.0.9FI.0.2.0.2",
+          "B3E.0.1.B3G.5.2.5.3"
+        ]
+      },
       "runs": 108,
       "team": "United States Women",
       "wickets": 9

@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 135,
+      "card": {
+        "bat": [
+          "QN0.1.12.0.0.23.3.2.QH9.QHC/51.00-102.00/",
+          "QN3.2.20.0.0.39.7.1.QHH/4.00-13.33/",
+          "QN5.0.4.0.0.33.3.1.QH9/6.00-23.08/",
+          "JOR.4.7.1.0.51.12.1.QHH/0.00-0.00/",
+          "QN2.0.1.0.0.40.7.1.QHH/4.00-80.00/",
+          "KV7.20.33.3.0.95.32.2.QKW.QH9/0.00-0.00/",
+          "QN7.0.3.0.0.54.12.5.QHH/2.00-40.00/",
+          "QN8.0.10.0.0.75.20.4.QHE/4.00-13.79/",
+          "QN6.6.23.0.0.135.42.2.QHH.QI2/0.00-0.00/",
+          "QN4.2.14.0.0.114.39.2.QHH.QI2/1.00-50.00/",
+          "QNC.0.8.0.0/-"
+        ],
+        "bowl": [
+          "QHH.7.57.5.6",
+          "QH9.10.24.1.2",
+          "QKW.18.30.0.1",
+          "O9R.6.12.1.0",
+          "D0T.1.12.1.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "D0T": "Sohail Khan",
+          "JOR": "Deeaz Patro",
+          "KV7": "Nagineswaran Sathnakumaran",
+          "O9R": "Sami Mubarez",
+          "QH9": "Amir Hamza",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QI2": "Faridullah Ihsas",
+          "QKW": "Bilal Sulimankhil",
+          "QN0": "Syamil Aqil",
+          "QN2": "Alif Haziq",
+          "QN3": "Asyraf Mikail",
+          "QN4": "Nur Iman",
+          "QN5": "Firash Taqiuddin",
+          "QN6": "Arryan Iskandar",
+          "QN7": "Aiyadh Iskandar",
+          "QN8": "Dzul Syahmi",
+          "QNC": "Harith Naufal"
+        },
+        "partnerships": [
+          "QN0.1.12.QN3.2.11.3.23",
+          "QN3.0.6.QN5.0.4.0.10",
+          "QN3.0.3.JOR.4.3.4.6",
+          "JOR.0.0.QN2.0.1.0.1",
+          "JOR.0.4.KV7.5.7.5.11",
+          "KV7.0.0.QN7.0.3.0.3",
+          "KV7.7.11.QN8.0.10.8.21",
+          "KV7.8.15.QN6.2.5.12.20",
+          "QN6.3.5.QN4.2.14.7.19",
+          "QN6.1.13.QNC.0.8.3.21"
+        ]
+      },
       "runs": 42,
       "team": "Malaysia U19",
       "wickets": 10
     },
     {
       "balls": 18,
+      "card": {
+        "bat": [
+          "QI1.15.7.1.1/32.00-83.90",
+          "QI2.26.11.3.1/32.86-92.37",
+          "QH9/28.75-153.33",
+          "QHC/27.00-73.30",
+          "QHH/13.00-86.67",
+          "O9R/10.00-40.00",
+          "QIT/67.50-87.95",
+          "D0T/10.80-52.43",
+          "QHA/42.29-89.97",
+          "QHE/93.80-145.20",
+          "QKW/0.00-0.00"
+        ],
+        "bowl": [
+          "KV7.26.12.0.0",
+          "QN8.21.6.0.0"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "D0T": "Sohail Khan",
+          "KV7": "Nagineswaran Sathnakumaran",
+          "O9R": "Sami Mubarez",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas",
+          "QIT": "Faisal Rahimi",
+          "QKW": "Bilal Sulimankhil",
+          "QN8": "Dzul Syahmi"
+        },
+        "partnerships": [
+          "QI1.15.7.QI2.26.11.47.18"
+        ]
+      },
       "runs": 47,
       "team": "Afghanistan U19",
       "wickets": 0

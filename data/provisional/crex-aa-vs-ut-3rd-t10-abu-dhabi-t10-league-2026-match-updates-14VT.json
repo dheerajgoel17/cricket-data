@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "H6.20.8.5.0.9.21.2.1JM.1BR/-/",
+          "1C6.29.20.2.2.42.83.1.IK/20.50-176.07/",
+          "YL.3.5.0.0.22.39.2.DB.4U/15.00-166.67/",
+          "10Z.19.8.1.2.39.76.2.IK.1IL/26.18-207.19/",
+          "1CG.29.9.0.4/13.67-149.09",
+          "HT.12.4.1.1.47.97.2.1MB.CD/-/",
+          "18X.20.6.0.3.58.138.2.1MB.CD/1.00-100.00/",
+          "M0.1.1.0.0/20.30-191.51",
+          "D2D/-",
+          "CZW/0.00-0.00",
+          "4Q6/0.00-0.00"
+        ],
+        "bowl": [
+          "4U.41.12.0.0",
+          "1JM.24.12.0.1",
+          "IK.19.12.0.2",
+          "DB.23.12.0.1",
+          "1MB.32.12.0.2"
+        ],
+        "extras": "0.1.5.1.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "18X": "Abbas Afridi",
+          "1BR": "Paul Walter",
+          "1C6": "Joe Clarke",
+          "1CG": "Azmatullah Omarzai",
+          "1IL": "Tom Kohler-Cadmore",
+          "1JM": "Richard Gleeson",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "4Q6": "Zeeshan Naseer",
+          "4U": "Andre Russell",
+          "CD": "Sam Billings",
+          "CZW": "Usman Tariq",
+          "D2D": "Awais Ali Shah",
+          "DB": "Liam Livingstone",
+          "H6": "Fakhar Zaman",
+          "HT": "Faheem Ashraf",
+          "IK": "Alzarri Joseph",
+          "M0": "Odean Smith",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": [
+          "H6.20.8.1C6.1.1.21.9",
+          "1C6.11.9.YL.3.5.18.14",
+          "1C6.17.9.10Z.19.8.37.17",
+          "1C6.0.1.1CG.7.2.7.3",
+          "1CG.1.1.HT.12.4.14.5",
+          "1CG.20.5.18X.20.6.41.11",
+          "1CG.1.1.M0.1.1.2.2"
+        ]
+      },
       "runs": 140,
       "team": "United Tigers",
       "wickets": 6
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1IL.0.2.0.0.2.0.2.1CG.KEV/40.63-201.36/",
+          "1BR.0.2.0.0.14.30.2.18X.KEV/-/",
+          "DB.27.11.3.2.16.31.1.18X/23.57-195.65/",
+          "4U.14.11.2.0.39.68.3.HT/22.41-182.59/",
+          "B8.1.2.0.0.20.34.2.CZW.M0/29.71-207.27/",
+          "CD.0.1.0.0.21.34.1.CZW/33.00-126.92/",
+          "162.31.17.4.1.54.82.2.HT.KEV/13.67-117.14/",
+          "IK.2.5.0.0.47.76.2.M0.4Q6/-/",
+          "1MB.2.4.0.0/0.00-0.00",
+          "1JM.4.3.1.0.58.87.2.1CG.M0/1.00-14.29/",
+          "91U.2.2.0.0/-"
+        ],
+        "bowl": [
+          "1CG.17.12.0.2",
+          "4Q6.19.6.0.0",
+          "18X.27.12.0.2",
+          "CZW.10.12.0.2",
+          "HT.10.12.0.2",
+          "M0.6.6.0.1"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "18X": "Abbas Afridi",
+          "1BR": "Paul Walter",
+          "1CG": "Azmatullah Omarzai",
+          "1IL": "Tom Kohler-Cadmore",
+          "1JM": "Richard Gleeson",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "4Q6": "Zeeshan Naseer",
+          "4U": "Andre Russell",
+          "91U": "Ibrahim Masood",
+          "B8": "Moeen Ali",
+          "CD": "Sam Billings",
+          "CZW": "Usman Tariq",
+          "DB": "Liam Livingstone",
+          "HT": "Faheem Ashraf",
+          "IK": "Alzarri Joseph",
+          "KEV": "Noor ul Rahman",
+          "M0": "Odean Smith"
+        },
+        "partnerships": [
+          "1IL.0.2.1BR.0.0.0.2",
+          "1BR.0.2.DB.27.10.30.12",
+          "DB.0.1.4U.1.1.1.2",
+          "4U.2.2.B8.1.2.3.4",
+          "4U.0.0.CD.0.1.0.1",
+          "4U.11.8.162.21.10.34.18",
+          "162.5.3.IK.2.5.8.8",
+          "162.5.4.1MB.1.3.6.7",
+          "1MB.1.1.1JM.4.3.5.4",
+          "1MB.0.0.91U.2.2.2.2"
+        ]
+      },
       "runs": 89,
       "team": "Arabian Aces",
       "wickets": 9

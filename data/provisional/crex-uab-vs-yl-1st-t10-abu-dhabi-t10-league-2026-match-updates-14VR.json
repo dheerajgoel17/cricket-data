@@ -6,12 +6,114 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "GB.32.19.3.1.43.73.2.18O.J7H/25.13-175.29/",
+          "1FX.19.17.1.1.34.52.2.A5R.1CR/31.05-177.94/",
+          "K2.23.10.3.1.49.91.2.1CR.1HU/18.71-179.45/",
+          "N1.27.9.2.2/18.38-175.00",
+          "9P.14.5.0.2/17.50-177.97",
+          "1C7/25.85-180.65",
+          "16L/4.75-111.76",
+          "MV/-",
+          "5XK/4.00-160.00",
+          "21J/28.25-154.79",
+          "D25/14.00-100.00"
+        ],
+        "bowl": [
+          "HH.29.12.0.0",
+          "A5R.14.12.0.1",
+          "5K.20.12.0.0",
+          "GE.8.6.0.0",
+          "18O.31.12.0.1",
+          "1CR.14.6.0.1"
+        ],
+        "extras": "0.4.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "16L": "Ansh Tandon",
+          "18O": "Mohammad Wasim Jnr",
+          "1C7": "Tom Moores",
+          "1CR": "Romario Shepherd",
+          "1FX": "Andries Gous",
+          "1HU": "Aneurin Donald",
+          "21J": "Akeal Hosein",
+          "5K": "Sunil Narine",
+          "5XK": "Fazalhaq Farooqi",
+          "9P": "Jason Holder",
+          "A5R": "Muhammad Rohid Khan",
+          "D25": "Khuzaima Bin Tanvir",
+          "GB": "James Vince",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "J7H": "Tahir Zaman",
+          "K2": "Dasun Shanaka",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "GB.31.17.1FX.19.17.52.34",
+          "GB.1.2.K2.20.7.21.9",
+          "K2.3.3.N1.15.3.18.6",
+          "N1.12.6.9P.14.5.29.11"
+        ]
+      },
       "runs": 120,
       "team": "Yas Lions",
       "wickets": 3
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "1HU.10.5.2.0.13.28.1.MV/19.63-212.16/",
+          "JR.68.34.8.3.57.120.1.N1/19.15-184.94/",
+          "B57.35.17.2.3.45.104.2.N1.9P/44.50-243.84/",
+          "GE.3.3.0.0/23.00-204.44",
+          "1CR.0.1.0.0/22.80-191.60",
+          "5R/14.15-152.70",
+          "5K/5.14-126.32",
+          "J7H/-",
+          "HH/7.00-70.00",
+          "18O/-",
+          "A5R/0.00-0.00"
+        ],
+        "bowl": [
+          "21J.14.6.0.0",
+          "5XK.34.12.0.0",
+          "MV.23.12.0.1",
+          "9P.26.12.0.0",
+          "D25.14.6.0.0",
+          "N1.10.10.0.2"
+        ],
+        "extras": "0.0.3.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "18O": "Mohammad Wasim Jnr",
+          "1CR": "Romario Shepherd",
+          "1HU": "Aneurin Donald",
+          "21J": "Akeal Hosein",
+          "5K": "Sunil Narine",
+          "5R": "Kieron Pollard",
+          "5XK": "Fazalhaq Farooqi",
+          "9P": "Jason Holder",
+          "A5R": "Muhammad Rohid Khan",
+          "B57": "Khawaja Nafay",
+          "D25": "Khuzaima Bin Tanvir",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "J7H": "Tahir Zaman",
+          "JR": "Andre Fletcher",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "1HU.10.5.JR.18.8.28.13",
+          "JR.38.17.B57.35.17.76.34",
+          "JR.12.9.GE.3.3.16.12",
+          "GE.0.0.1CR.0.1.1.1"
+        ]
+      },
       "runs": 121,
       "team": "UAE Bulls",
       "wickets": 3

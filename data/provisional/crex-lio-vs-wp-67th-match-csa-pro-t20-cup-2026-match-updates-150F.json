@@ -6,6 +6,65 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "73Y.12.13.2.0.15.15.2.146.JS/-/",
+          "M4Q.55.39.2.3.101.143.2.73R.M39/-/",
+          "1G7.46.22.6.2.52.88.1.751/-/",
+          "126.8.5.0.1.59.98.2.M39.73R/-/",
+          "8IL.2.8.0.0.72.111.2.M39.751/-/",
+          "76A.7.10.0.0.93.135.2.11X.M5K/-/",
+          "CMH.3.5.0.0.104.145.2.146.8NA/-/",
+          "HB2.16.11.1.1.118.174.2.146.8NA/-/",
+          "74Z.13.7.1.0.119.177.4.751.8NA/-/",
+          "1ER.0.0.0.0/-",
+          "L5.0.1.0.0/-"
+        ],
+        "bowl": [
+          "146.24.24.0.3",
+          "73R.48.24.0.1",
+          "11X.31.24.0.1",
+          "8MV.23.6.0.0",
+          "751.18.24.0.1",
+          "M39.31.18.0.2"
+        ],
+        "extras": "2.1.12.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "126": "George Linde",
+          "146": "Gerald Coetzee",
+          "1ER": "Tshepo Moreki",
+          "1G7": "Kyle Verreynne",
+          "2": "Ganapathi Vignesh",
+          "73R": "Codi Ethan Yusuf",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "751": "Nqaba Peter",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "CMH": "Oliver Whitehead",
+          "HB2": "Josh Breed",
+          "JS": "Rassie van der Dussen",
+          "L5": "Dane Paterson",
+          "M39": "Morteza Manack",
+          "M4Q": "Kashief Joseph",
+          "M5K": "Neil Timmers"
+        },
+        "partnerships": [
+          "73Y.12.13.M4Q.2.2.15.15",
+          "M4Q.24.16.1G7.46.22.73.38",
+          "M4Q.1.1.126.8.5.10.6",
+          "M4Q.9.5.8IL.2.8.13.13",
+          "M4Q.17.11.76A.7.10.24.21",
+          "M4Q.2.4.CMH.3.4.8.8",
+          "CMH.0.1.HB2.2.2.2.3",
+          "HB2.14.9.74Z.12.6.29.15",
+          "74Z.1.1.1ER.0.0.3.1",
+          "1ER.0.0.L5.0.1.1.1"
+        ]
+      },
       "fow": [
         15,
         52,
@@ -23,6 +82,61 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9PT.72.47.6.3.112.154.2.1ER.L5/-/",
+          "M5K.23.21.1.1.39.55.4.L5.8IL/-/",
+          "JS.8.10.0.0.58.74.2.HB2.73Y/-/",
+          "8NA.18.9.1.2.71.96.2.HB2.74Z/-/",
+          "5XY.8.10.0.0.86.111.2.74Z.HB2/-/",
+          "M39.22.14.1.2.110.153.1.1ER/-/",
+          "146.11.7.0.1/-",
+          "11X.2.2.0.0/-",
+          "751/-",
+          "73R/-",
+          "8MV/-"
+        ],
+        "bowl": [
+          "74Z.18.24.0.1",
+          "L5.27.18.0.0",
+          "1ER.45.24.0.2",
+          "HB2.31.24.0.2",
+          "126.22.12.0.0",
+          "CMH.24.18.0.0"
+        ],
+        "extras": "1.1.3.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "126": "George Linde",
+          "146": "Gerald Coetzee",
+          "1ER": "Tshepo Moreki",
+          "2": "Ganapathi Vignesh",
+          "5XY": "Mitchell Van Buuren",
+          "73R": "Codi Ethan Yusuf",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "751": "Nqaba Peter",
+          "8IL": "Daniel Smith",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PT": "Richard Seletswane",
+          "CMH": "Oliver Whitehead",
+          "HB2": "Josh Breed",
+          "JS": "Rassie van der Dussen",
+          "L5": "Dane Paterson",
+          "M39": "Morteza Manack",
+          "M5K": "Neil Timmers"
+        },
+        "partnerships": [
+          "9PT.31.18.M5K.23.21.55.39",
+          "9PT.11.9.JS.8.10.19.19",
+          "9PT.4.4.8NA.18.9.22.13",
+          "9PT.7.5.5XY.8.10.15.15",
+          "9PT.19.10.M39.22.14.42.24",
+          "9PT.0.1.146.1.1.1.2",
+          "146.10.6.11X.2.2.15.8"
+        ]
+      },
       "fow": [
         39,
         58,

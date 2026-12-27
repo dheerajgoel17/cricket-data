@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QCB.1.12.0.0.14.6.2.DA7.MAZ/-/",
+          "FNC.13.15.2.0.44.32.2.MAR.MAZ/7.00-53.85/",
+          "MCS.16.21.3.0.52.36.2.DA7.9PE/-/",
+          "D24.47.74.7.0.203.127.2.NDB.MAZ/56.00-100.90/",
+          "D4D.28.44.2.1.131.98.1.PYM/-/",
+          "MWI.6.7.1.0.152.106.2.PYM.MAZ/-/",
+          "D7S.14.43.0.0.232.152.2.MB1.MAZ/2.00-13.33/",
+          "G63.70.55.3.6.300.224.2.NDB.MAZ/-/",
+          "IBW.5.4.1.0.242.160.2.MB1.MXN/-/",
+          "IFZ.12.24.0.0.292.222.2.MB1.MXN/20.00-83.33/",
+          "LYN.0.2.0.0/-"
+        ],
+        "bowl": [
+          "DA7.38.60.1.2",
+          "MB1.37.60.0.3",
+          "MAR.24.42.0.1",
+          "NDB.55.54.0.2",
+          "9LV.46.48.0.0",
+          "PYM.22.36.2.2"
+        ],
+        "extras": "1.1.9.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9PE": "Usman Khan JNR",
+          "D24": "Yayin Rai",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "DA7": "Ali Raza",
+          "FNC": "Ayaan Misbah",
+          "G63": "Noorullah Ayobi",
+          "IBW": "Raizal Nadir",
+          "IFZ": "Muhammad Ahmed",
+          "LYN": "Naseem Khan",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MCS": "Ahmed Khudadad",
+          "MWI": "Mohamed Nafees Jahuffa",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PYM": "Hasnain Abbas Dar",
+          "QCB": "Omar Tauqir"
+        },
+        "partnerships": [
+          "QCB.1.12.FNC.5.2.6.14",
+          "FNC.8.13.MCS.16.17.26.30",
+          "MCS.0.4.D24.4.4.4.8",
+          "D24.28.36.D4D.28.44.62.80",
+          "D24.2.14.MWI.6.7.8.21",
+          "D24.13.20.D7S.8.31.21.51",
+          "D7S.6.12.NUE.18.17.25.29",
+          "NUE.3.6.IBW.5.4.8.10",
+          "NUE.47.26.IFZ.12.24.62.50",
+          "NUE.2.6.LYN.0.2.2.8"
+        ]
+      },
       "runs": 224,
       "team": "United Arab Emirates U19",
       "wickets": 10
     },
     {
       "balls": 225,
+      "card": {
+        "bat": [
+          "9PE.139.120.21.1/50.38-88.75",
+          "PYO.60.87.6.0.174.153.2.MCS.QMQ/79.00-97.53/",
+          "MXN.20.19.1.1/55.00-141.94",
+          "9LV/31.30-59.17",
+          "DA7/0.50-11.11",
+          "MAZ/40.71-112.65",
+          "PYM/22.00-83.54",
+          "MB1/4.67-57.14",
+          "9LW/50.56-91.73",
+          "MAR/4.00-15.38",
+          "NDB/2.00-33.33"
+        ],
+        "bowl": [
+          "LYN.43.36.0.0",
+          "G63.29.30.0.0",
+          "IBW.18.18.0.0",
+          "D4D.19.18.0.0",
+          "D7S.51.48.0.0",
+          "MCS.36.51.0.1",
+          "FNC.29.24.0.0"
+        ],
+        "extras": "0.0.5.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "DA7": "Ali Raza",
+          "FNC": "Ayaan Misbah",
+          "G63": "Noorullah Ayobi",
+          "IBW": "Raizal Nadir",
+          "LYN": "Naseem Khan",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB1": "Mohammad Sayyam",
+          "MCS": "Ahmed Khudadad",
+          "MXN": "Abdul Qadir",
+          "NDB": "Rizwanullah",
+          "PYM": "Hasnain Abbas Dar",
+          "PYO": "Jahangir Bilal",
+          "QMQ": "Bilal Khan"
+        },
+        "partnerships": [
+          "9PE.89.87.PYO.60.87.153.174",
+          "9PE.50.33.MXN.20.19.72.52"
+        ]
+      },
       "runs": 225,
       "team": "Pakistan U19",
       "wickets": 1

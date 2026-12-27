@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4WS.2.7.0.0.29.36.2.SM.SH/10.20-113.33/",
+          "PU.49.32.10.0.47.64.2.W8.PK/21.27-108.52/",
+          "37Q.52.42.5.1/21.93-105.75",
+          "T8.7.8.0.0.62.79.1.36M/20.18-105.78/",
+          "T7.73.31.6.4/30.60-132.04",
+          "3EV/14.00-116.00",
+          "389/16.87-109.39",
+          "1H0/20.09-127.38",
+          "PP/19.96-111.61",
+          "B3S/5.50-91.67",
+          "TN/8.10-110.96"
+        ],
+        "bowl": [
+          "RT.36.24.0.0",
+          "W8.21.12.0.1",
+          "B3T.12.12.0.0",
+          "SM.43.24.0.1",
+          "SH.42.24.0.0",
+          "3LB.11.6.0.0",
+          "36M.22.18.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "3LB": "Madeline Penna",
+          "4WS": "Olivia Porter",
+          "B3S": "Milly Illingworth",
+          "B3T": "Eleanor Larosa",
+          "PK": "Laura Wolvaardt",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "RT": "Megan Schutt",
+          "SH": "Sophie Ecclestone",
+          "SM": "Amanda-Jade Wellington",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "4WS.2.7.PU.30.22.36.29",
+          "PU.19.10.37Q.9.8.28.18",
+          "37Q.8.7.T8.7.8.15.15",
+          "37Q.35.27.T7.73.31.109.58"
+        ]
+      },
       "runs": 188,
       "team": "Melbourne Renegades Women",
       "wickets": 3
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9Q7.27.24.2.1.51.67.4.389.37Q/14.64-101.90/",
+          "6F8.54.38.7.0.73.94.1.B3S/18.56-110.84/",
+          "PK.2.4.0.0.59.76.2.T7.T8/27.24-113.00/",
+          "36M.8.11.1.0.78.97.2.B3S.T7/21.96-106.74/",
+          "3LB.12.13.1.0.113.140.2.B3S.37Q/31.00-118.21/",
+          "32L.16.12.2.1.98.123.2.TN.T8/20.35-106.25/",
+          "SM.0.2.0.0.100.123.1.TN/13.02-132.22/",
+          "SH.20.13.3.0.120.152.2.PU.1H0/16.00-136.17/",
+          "B3T.6.3.1.0/3.00-75.00",
+          "RT/12.14-110.39",
+          "W8/18.00-163.64"
+        ],
+        "bowl": [
+          "T8.31.18.0.0",
+          "TN.16.24.1.2",
+          "B3S.29.18.0.3",
+          "3EV.9.6.0.0",
+          "T7.27.24.0.1",
+          "PU.21.18.0.1",
+          "PP.19.12.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "2": "Ganapathi Vignesh",
+          "32L": "Bridget Patterson",
+          "36M": "Tahlia McGrath",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "3LB": "Madeline Penna",
+          "6F8": "Maia Bouchier",
+          "9Q7": "Emma de Broughe",
+          "B3S": "Milly Illingworth",
+          "B3T": "Eleanor Larosa",
+          "PK": "Laura Wolvaardt",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "RT": "Megan Schutt",
+          "SH": "Sophie Ecclestone",
+          "SM": "Amanda-Jade Wellington",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "9Q7.27.24.6F8.35.27.67.51",
+          "6F8.7.4.PK.2.4.9.8",
+          "6F8.12.7.36M.6.7.18.14",
+          "36M.2.4.3LB.1.1.3.5",
+          "3LB.8.8.32L.16.12.26.20",
+          "3LB.0.0.SM.0.2.0.2",
+          "3LB.3.4.SH.14.9.17.13",
+          "SH.6.4.B3T.6.3.12.7"
+        ]
+      },
       "runs": 152,
       "team": "Adelaide Strikers Women",
       "wickets": 8
