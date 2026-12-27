@@ -6,12 +6,117 @@
   "innings": [
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "NQ.5.8.1.0.11.11.2.CQD.6Z2/17.00-212.50/",
+          "72Y.6.10.1.0.27.20.2.69O.CQD/47.00-162.07/",
+          "JE0.0.3.0.0.15.12.2.YT.4O3/33.33-120.48/",
+          "8PE.10.14.1.0.47.29.1.4XN/13.00-130.00/",
+          "5Y.22.31.1.0.98.74.1.72V/22.50-115.38/",
+          "726.0.1.0.0.48.29.2.4XN.CQD/0.00-0.00/",
+          "ET.0.2.0.0.51.30.2.72V.20N/17.00-106.25/",
+          "4U.3.5.0.0.58.35.2.6ZF.CQD/70.50-198.59/",
+          "FUG.26.27.3.1.102.79.5.72V/0.00-0.00/",
+          "CN.3.5.0.0/0.00-0.00",
+          "FVA.2.5.0.0.111.83.3.CQD/0.00-0.00/"
+        ],
+        "bowl": [
+          "YT.17.24.0.1",
+          "CQD.19.21.0.2",
+          "69O.13.24.0.1",
+          "4XN.7.12.0.2",
+          "72V.11.18.0.3",
+          "6ZF.15.12.0.1"
+        ],
+        "extras": "1.0.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "20N": "William Bosisto",
+          "4O3": "Bhim Sharki",
+          "4U": "Andre Russell",
+          "4XN": "Sahan Arachchige",
+          "5Y": "Angelo Mathews",
+          "69O": "Shahab Alam",
+          "6Z2": "Rashid Khan",
+          "6ZF": "Dev Shah",
+          "726": "Narayan Joshi",
+          "72V": "Santosh Yadav",
+          "72Y": "Lokesh Bahadur Bam",
+          "8PE": "Basir Ahmad",
+          "CN": "Sandeep Lamichhane",
+          "CQD": "Jahandad Khan",
+          "ET": "Shubham Ranjane",
+          "FUG": "Rupesh Singh",
+          "FVA": "Aprajit Poudel",
+          "JE0": "Imran Sheikh",
+          "NQ": "Shehan Jayasuriya",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "NQ.5.8.72Y.5.3.11.11",
+          "72Y.1.1.JE0.0.3.1.4",
+          "72Y.0.6.8PE.7.6.8.12",
+          "8PE.3.8.5Y.5.12.9.20",
+          "5Y.0.0.726.0.1.0.1",
+          "5Y.1.1.ET.0.2.1.3",
+          "5Y.2.2.4U.3.5.5.7",
+          "5Y.14.16.FUG.22.24.39.40",
+          "FUG.4.3.CN.1.1.5.4",
+          "CN.2.4.FVA.2.5.4.9"
+        ]
+      },
       "runs": 83,
       "team": "Biratnagar Kings",
       "wickets": 10
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "I1L.10.11.2.0.15.17.1.FVA/-/",
+          "4O.44.24.2.3/16.00-160.00",
+          "20N.23.24.3.0/-",
+          "6Z2/33.50-142.55",
+          "4O3/19.00-115.15",
+          "4XN/-",
+          "CQD/27.00-150.00",
+          "YT/26.00-136.84",
+          "72V/5.00-166.67",
+          "69O/4.00-66.67",
+          "6ZF/0.00-0.00"
+        ],
+        "bowl": [
+          "4U.14.6.0.0",
+          "NQ.19.24.0.0",
+          "FVA.16.12.0.1",
+          "CN.20.12.0.0",
+          "JE0.14.4.0.0"
+        ],
+        "extras": "2.1.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "20N": "William Bosisto",
+          "4O": "David Warner",
+          "4O3": "Bhim Sharki",
+          "4U": "Andre Russell",
+          "4XN": "Sahan Arachchige",
+          "69O": "Shahab Alam",
+          "6Z2": "Rashid Khan",
+          "6ZF": "Dev Shah",
+          "72V": "Santosh Yadav",
+          "CN": "Sandeep Lamichhane",
+          "CQD": "Jahandad Khan",
+          "FVA": "Aprajit Poudel",
+          "I1L": "Sahil Patel",
+          "JE0": "Imran Sheikh",
+          "NQ": "Shehan Jayasuriya",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "I1L.10.11.4O.6.5.17.16",
+          "4O.38.19.20N.23.24.69.43"
+        ]
+      },
       "runs": 86,
       "team": "Kathmandu Gurkhas",
       "wickets": 1

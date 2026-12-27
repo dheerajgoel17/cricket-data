@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PV.80.55.8.1/46.52-126.42",
+          "386.10.15.1.0.36.51.8.374.3EH/25.06-105.15/",
+          "PG.42.39.3.1.102.136.12/35.15-126.88/",
+          "8SD.30.10.2.3.117.176.2.36N.4WO/20.30-149.26/",
+          "36C.1.1.0.0/12.97-96.02",
+          "32O/13.53-96.74",
+          "101/1.00-16.67",
+          "B1Z/13.75-103.77",
+          "38G/15.19-108.51",
+          "3EX/6.00-84.91",
+          "77V/13.84-94.95"
+        ],
+        "bowl": [
+          "36L.25.24.0.0",
+          "6FG.43.24.0.0",
+          "36N.34.24.0.1",
+          "374.18.18.0.1",
+          "1GY.28.18.0.0",
+          "4WO.24.12.0.0"
+        ],
+        "extras": "4.7.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "101": "Fatima Sana",
+          "1GY": "Nadine de Klerk",
+          "32O": "Chloe Piparo",
+          "36C": "Mikayla Hinkley",
+          "36L": "Samantha Bates",
+          "36N": "Hannah Darlington",
+          "374": "Jemma Barsby",
+          "386": "Katie Mack",
+          "38G": "Alana King",
+          "3EH": "Tahlia Wilson",
+          "3EX": "Lilly Mills",
+          "4WO": "Georgia Voll",
+          "6FG": "Lauren Bell",
+          "77V": "Amy Louise Edgar",
+          "8SD": "Freya Kemp",
+          "B1Z": "Chloe Ainsworth",
+          "PG": "Sophie Devine",
+          "PV": "Beth Mooney"
+        },
+        "partnerships": [
+          "PV.29.21.386.10.15.51.36",
+          "PV.45.32.8SD.30.10.125.42",
+          "PV.6.2.36C.1.1.7.3"
+        ]
+      },
       "runs": 183,
       "team": "Perth Scorchers Women",
       "wickets": 3
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "4WO.0.1.0.0.1.0.1.B1Z/21.73-117.44/",
+          "3EQ.34.19.5.1.53.86.2.B1Z.77V/26.11-120.82/",
+          "4WP.22.16.4.0.26.41.5.PG/19.50-97.81/",
+          "PI.27.26.2.1.76.101.8.PG.PV/31.24-116.96/",
+          "1GY.2.4.0.0.58.89.5.101/17.33-123.81/",
+          "3EH.25.19.4.0.101.153.2.77V.36C/21.02-98.35/",
+          "36Z.29.12.3.2.94.144.1.38G/16.61-161.48/",
+          "374.9.9.1.0.113.166.2.38G.8SD/9.95-94.54/",
+          "36N.5.6.0.0.111.165.1.38G/9.82-101.85/",
+          "6FG.1.1.0.0/4.00-200.00",
+          "36L.0.1.0.0.114.166.1.38G/4.38-46.67/"
+        ],
+        "bowl": [
+          "B1Z.24.24.0.2",
+          "101.15.12.0.1",
+          "3EX.33.18.0.0",
+          "PG.31.18.0.2",
+          "77V.22.18.0.1",
+          "38G.35.24.0.4"
+        ],
+        "extras": "5.1.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "101": "Fatima Sana",
+          "1GY": "Nadine de Klerk",
+          "36C": "Mikayla Hinkley",
+          "36L": "Samantha Bates",
+          "36N": "Hannah Darlington",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "38G": "Alana King",
+          "3EH": "Tahlia Wilson",
+          "3EQ": "Phoebe Litchfield",
+          "3EX": "Lilly Mills",
+          "4WO": "Georgia Voll",
+          "4WP": "Anika Learoyd",
+          "6FG": "Lauren Bell",
+          "77V": "Amy Louise Edgar",
+          "8SD": "Freya Kemp",
+          "B1Z": "Chloe Ainsworth",
+          "PG": "Sophie Devine",
+          "PI": "Heather Knight",
+          "PV": "Beth Mooney"
+        },
+        "partnerships": [
+          "4WO.0.1.3EQ.0.0.0.1",
+          "3EQ.14.9.4WP.22.16.41.25",
+          "3EQ.20.10.PI.23.17.45.27",
+          "PI.1.1.1GY.2.4.3.5",
+          "PI.3.8.3EH.7.10.12.18",
+          "3EH.13.6.36Z.29.12.43.18",
+          "3EH.5.3.374.2.4.9.7",
+          "374.7.4.36N.5.6.12.10",
+          "374.0.1.6FG.1.1.1.2",
+          "6FG.0.0.36L.0.1.0.1"
+        ]
+      },
       "runs": 166,
       "team": "Sydney Thunder Women",
       "wickets": 10

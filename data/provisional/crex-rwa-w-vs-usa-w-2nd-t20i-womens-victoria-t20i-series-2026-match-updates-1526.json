@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "NQC.15.22.2.0.39.39.2.MPS.B3I/25.93-111.46/",
+          "B6G.16.14.3.0.31.37.2.9FI.6RD/20.26-87.21/",
+          "D6M.17.27.1.0.96.78.1.B3E/11.25-80.60/",
+          "B6I.8.17.0.0.58.50.1.9FI/14.92-83.49/",
+          "B6K.11.20.0.0.102.82.4.MPS.6RD/18.57-81.59/",
+          "8RA.0.1.0.0.99.79.2.9FH.9FI/17.14-99.36/",
+          "B6O.1.4.0.0.104.82.8.B3E.6RD/6.00-69.68/",
+          "D6K.16.11.0.0/11.00-73.06",
+          "D6Q.0.3.0.0.107.82.2.B3E.7HH/17.25-72.03/",
+          "D6N.0.2.0.0/9.89-55.97",
+          "O4Y/0.00-0.00"
+        ],
+        "bowl": [
+          "GJL.17.18.0.0",
+          "FG6.11.6.0.0",
+          "B3E.20.24.1.3",
+          "9FH.25.24.0.1",
+          "9FI.10.24.1.2",
+          "MPS.15.24.0.1"
+        ],
+        "extras": "1.1.13.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6RD": "Ella Claridge",
+          "7HH": "Gargi Bhogle",
+          "8RA": "Henriette Ishimwe",
+          "9FH": "Ritu Priya Singh",
+          "9FI": "Taranum Chopra",
+          "B3E": "Aditiba Chudasama",
+          "B3I": "Pooja Ganesh",
+          "B6G": "Gisele Ishimwe",
+          "B6I": "Merveille Uwase",
+          "B6K": "Shakila Niyomuhoza",
+          "B6O": "Belise Murekatete",
+          "D6K": "Alice Ikuzwe",
+          "D6M": "Clarisse Uwase",
+          "D6N": "Rosine Irera",
+          "D6Q": "Marie Bimenyimana",
+          "FG6": "Lekha Shetty",
+          "GJL": "Maahi Madhavan",
+          "MPS": "Sainavi Kambalapalli",
+          "NQC": "Fanny Utagushimaninde",
+          "O4Y": "Ruth Uwimana"
+        },
+        "partnerships": [
+          "NQC.14.17.B6G.16.14.37.31",
+          "NQC.1.5.D6M.1.3.2.8",
+          "D6M.1.3.B6I.8.17.11.20",
+          "D6M.17.22.B6K.9.17.28.39",
+          "B6K.1.2.8RA.0.1.1.3",
+          "B6K.1.1.B6O.1.2.3.3",
+          "B6O.0.2.D6K.0.0.0.2",
+          "D6K.0.0.D6Q.0.3.0.3",
+          "D6K.16.11.D6N.0.2.18.13"
+        ]
+      },
       "runs": 100,
       "team": "Rwanda Women",
       "wickets": 8
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "MPS.3.13.0.0.20.10.1.D6N/15.86-100.00/",
+          "FG7.1.4.0.0.13.6.5.B6O/25.42-89.84/",
+          "B3F.18.26.1.0.74.40.2.O4Y.D6M/15.77-85.38/",
+          "6RD.1.3.0.0.25.13.5.D6Q/18.38-117.73/",
+          "B3I.0.3.0.0.28.13.5.D6Q/15.89-101.42/",
+          "7HH.7.19.0.0.65.35.1.O4Y/26.37-88.67/",
+          "9FH.1.4.0.0.69.36.1.D6K/10.84-109.09/",
+          "B3E.11.14.0.0.94.58.4.NQC/16.53-91.51/",
+          "9FI.16.15.0.0.116.86.1.D6K/7.50-57.69/",
+          "GJL.15.8.1.0.103.76.3.D6K/9.00-75.00/",
+          "FG6.4.9.0.0/7.00-48.28"
+        ],
+        "bowl": [
+          "B6O.20.18.0.1",
+          "D6N.13.24.0.1",
+          "D6Q.9.18.1.2",
+          "8RA.9.12.0.0",
+          "O4Y.18.24.0.2",
+          "D6K.14.20.0.3"
+        ],
+        "extras": "1.2.4.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6RD": "Ella Claridge",
+          "7HH": "Gargi Bhogle",
+          "8RA": "Henriette Ishimwe",
+          "9FH": "Ritu Priya Singh",
+          "9FI": "Taranum Chopra",
+          "B3E": "Aditiba Chudasama",
+          "B3F": "Isani Vaghela",
+          "B3I": "Pooja Ganesh",
+          "B6O": "Belise Murekatete",
+          "D6K": "Alice Ikuzwe",
+          "D6M": "Clarisse Uwase",
+          "D6N": "Rosine Irera",
+          "D6Q": "Marie Bimenyimana",
+          "FG6": "Lekha Shetty",
+          "FG7": "Chetna Reddy Pagydyala",
+          "GJL": "Maahi Madhavan",
+          "MPS": "Sainavi Kambalapalli",
+          "NQC": "Fanny Utagushimaninde",
+          "O4Y": "Ruth Uwimana"
+        },
+        "partnerships": [
+          "MPS.2.9.FG7.1.4.6.13",
+          "MPS.1.4.B3F.1.4.4.8",
+          "B3F.2.2.6RD.1.3.3.5",
+          "B3F.0.0.B3I.0.3.0.3",
+          "B3F.14.18.7HH.7.19.22.37",
+          "B3F.0.0.9FH.1.4.1.4",
+          "B3F.1.2.B3E.3.3.4.5",
+          "B3E.8.11.9FI.10.9.18.20",
+          "9FI.2.2.GJL.15.8.17.10",
+          "9FI.4.4.FG6.4.9.10.13"
+        ]
+      },
       "runs": 86,
       "team": "United States Women",
       "wickets": 10

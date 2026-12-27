@@ -6,6 +6,56 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "879.87.61.9.2/-",
+          "5HR.33.30.2.1.58.82.8.14L.73H/-/",
+          "76M.16.17.2.0.100.135.2.1G5.COV/-/",
+          "9PP.9.12.1.0/-",
+          "NAA/-",
+          "766/-",
+          "M33/-",
+          "QL2/-",
+          "9PJ/-",
+          "QHZ/-",
+          "76W/-"
+        ],
+        "bowl": [
+          "1FF.31.24.0.0",
+          "DCQ.33.24.0.0",
+          "1G0.23.24.0.0",
+          "COV.36.24.0.0",
+          "1G5.20.12.0.1",
+          "14L.13.12.0.1"
+        ],
+        "extras": "1.5.11.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "5HR": "Kabelo Sekhukhune",
+          "73H": "Hanu Viljoen",
+          "766": "Christopher Britz",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PJ": "Amaan Khan",
+          "9PP": "Dewan Marais",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "M33": "Aryan Gopalan",
+          "NAA": "Brayden Hicks",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "879.42.28.5HR.33.30.82.58",
+          "879.32.25.76M.16.17.53.42",
+          "879.13.8.9PP.9.12.27.20"
+        ]
+      },
       "fow": [
         58,
         135
@@ -20,6 +70,59 @@
     },
     {
       "balls": 97,
+      "card": {
+        "bat": [
+          "14L.15.12.1.1.21.25.2.QL2.879/-/",
+          "NC5.28.27.2.1.62.74.2.QHZ.9PP/-/",
+          "1G5.3.5.0.0.28.32.2.9PJ.766/-/",
+          "HVE.0.3.0.0.32.33.1.QL2/-/",
+          "73H.46.32.2.3.94.115.2.76W.9PJ/-/",
+          "M32.14.17.0.1/-",
+          "5I3.2.2.0.0/-",
+          "1FF/-",
+          "COV/-",
+          "DCQ/-",
+          "1G0/-"
+        ],
+        "bowl": [
+          "76W.27.24.0.1",
+          "9PJ.11.13.0.1",
+          "QHZ.45.24.0.1",
+          "QL2.12.12.0.2",
+          "M33.17.24.0.0"
+        ],
+        "extras": "0.6.3.1.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "2": "Ganapathi Vignesh",
+          "5I3": "Andile Simelane",
+          "73H": "Hanu Viljoen",
+          "766": "Christopher Britz",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PJ": "Amaan Khan",
+          "9PP": "Dewan Marais",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "HVE": "Sean Murray Gilson",
+          "M32": "Gomolemo Phiri",
+          "M33": "Aryan Gopalan",
+          "NC5": "Ntando Zuma",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "14L.15.12.NC5.9.9.25.21",
+          "NC5.4.2.1G5.3.5.7.7",
+          "NC5.1.1.HVE.0.3.1.4",
+          "NC5.14.15.73H.20.16.41.31",
+          "73H.26.16.M32.14.16.41.32",
+          "M32.0.1.5I3.2.2.3.3"
+        ]
+      },
       "fow": [
         21,
         28,

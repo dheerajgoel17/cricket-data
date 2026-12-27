@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8FM.11.8.1.1.13.22.2.8T9.2XY/20.30-101.15/",
+          "8P5.11.4.2.0.11.22.1.2Y2/11.67-71.08/",
+          "8ON.2.4.0.0.24.28.2.2Y2.8T9/14.02-84.14/",
+          "8FN.4.9.0.0.25.28.1.D54/17.27-84.18/",
+          "8OK.5.7.0.0.40.36.5.D54/13.30-77.87/",
+          "8OS.5.21.0.0.68.50.2.8P7.AYP/7.82-68.27/",
+          "8OM.6.11.0.0.56.47.2.2XT.2XY/13.86-82.01/",
+          "BKC.20.33.0.0/10.22-77.97",
+          "8OO.1.3.0.0.76.57.1.D54/6.67-55.56/",
+          "B1W.3.17.0.0.109.67.4.8P7/6.13-50.00/",
+          "CJ0.0.4.0.0/6.00-37.50"
+        ],
+        "bowl": [
+          "8T9.20.24.1.1",
+          "2Y2.20.24.0.2",
+          "D54.9.24.0.3",
+          "8P7.9.18.0.1",
+          "2XT.7.18.0.1",
+          "PI2.7.12.0.0"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2XT": "Immaculate Nakisuuyi",
+          "2XY": "Rita Musamali",
+          "2Y2": "Concy Aweko",
+          "8FM": "Sune Alet Wittmann",
+          "8FN": "Kayleen Green",
+          "8OK": "Jurriene Diergaardt",
+          "8OM": "Wilka Mwatile",
+          "8ON": "Mekelaye Mwatile",
+          "8OO": "Victoria Hamunyela",
+          "8OS": "Edelle van Zyl",
+          "8P5": "Merczerly Gorases",
+          "8P7": "Janet Mbabazi",
+          "8T9": "Sarah Walaza",
+          "AYP": "Stephanie Nampiina",
+          "B1W": "Eveleen Kejarukua",
+          "BKC": "Naomi Benjamin",
+          "CJ0": "Saima Tuhadeleni",
+          "D54": "Malisa Ariokot",
+          "PI2": "Asumin Akurut"
+        },
+        "partnerships": [
+          "8FM.11.7.8P5.11.4.22.11",
+          "8FM.0.1.8ON.0.1.0.2",
+          "8ON.2.3.8FN.4.8.6.11",
+          "8FN.0.1.8OK.0.0.0.1",
+          "8OK.5.7.8OS.1.8.8.15",
+          "8OS.3.6.8OM.6.11.11.17",
+          "8OS.1.7.BKC.2.5.3.12",
+          "BKC.6.5.8OO.1.3.7.8",
+          "BKC.6.16.B1W.3.17.10.33",
+          "BKC.6.7.CJ0.0.4.6.11"
+        ]
+      },
       "runs": 73,
       "team": "Namibia Women",
       "wickets": 9
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "8P7.0.2.0.0.2.0.1.8OM/17.56-81.05/",
+          "AYP.6.8.1.0.16.13.2.8OM.8P5/16.17-87.83/",
+          "AYO.2.4.0.0.10.7.2.8OM.8OK/17.04-94.46/",
+          "2XY.42.55.4.0/21.70-87.00",
+          "AYT.1.12.0.0.33.18.2.B1W.8OM/16.66-72.94/",
+          "2XT.3.12.0.0.65.36.3.8ON/20.65-87.09/",
+          "8OR.7.19.0.0.106.64.2.B1W.CJ0/16.00-68.88/",
+          "D54.6.7.1.0/10.67-71.64",
+          "PI2/10.00-200.00",
+          "2Y2/6.04-68.86",
+          "8T9/2.75-52.38"
+        ],
+        "bowl": [
+          "8OM.9.24.0.3",
+          "CJ0.17.18.0.0",
+          "B1W.12.24.0.2",
+          "8OK.16.21.0.0",
+          "8ON.13.24.1.1",
+          "8OO.6.6.0.0"
+        ],
+        "extras": "1.0.4.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2XT": "Immaculate Nakisuuyi",
+          "2XY": "Rita Musamali",
+          "2Y2": "Concy Aweko",
+          "8OK": "Jurriene Diergaardt",
+          "8OM": "Wilka Mwatile",
+          "8ON": "Mekelaye Mwatile",
+          "8OO": "Victoria Hamunyela",
+          "8OR": "Kevin Awino",
+          "8P5": "Merczerly Gorases",
+          "8P7": "Janet Mbabazi",
+          "8T9": "Sarah Walaza",
+          "AYO": "Prosscovia Alako",
+          "AYP": "Stephanie Nampiina",
+          "AYT": "Esther Iloku",
+          "B1W": "Eveleen Kejarukua",
+          "CJ0": "Saima Tuhadeleni",
+          "D54": "Malisa Ariokot",
+          "PI2": "Asumin Akurut"
+        },
+        "partnerships": [
+          "8P7.0.2.AYP.0.0.0.2",
+          "AYP.2.4.AYO.2.5.7.9",
+          "AYP.4.4.2XY.1.3.6.7",
+          "2XY.4.5.AYT.1.12.5.17",
+          "2XY.14.21.2XT.3.12.18.33",
+          "2XY.19.22.8OR.7.19.28.41",
+          "2XY.4.4.D54.6.7.10.11"
+        ]
+      },
       "runs": 74,
       "team": "Uganda Women",
       "wickets": 6

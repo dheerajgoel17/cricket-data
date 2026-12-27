@@ -6,18 +6,191 @@
   "innings": [
     {
       "balls": 807,
+      "card": {
+        "bat": [
+          "717.34.51.5.0.100.60.2.12A.170/62.40-60.70/",
+          "3G1.42.113.3.0.209.125.1.4GA/33.56-53.38/",
+          "8L.131.168.14.4.409.262.2.4EK.DPB/35.59-55.58/",
+          "84U.128.206.11.0.697.437.2.12A.4G0/31.56-72.91/",
+          "P4.4.16.0.0.441.271.5.4G0/33.75-49.40/",
+          "E73.9.15.1.0.475.287.2.4G0.YG/-/",
+          "18S.54.70.9.0.608.383.2.DPB.YG/22.93-53.23/",
+          "8R4.44.81.5.1.745.472.5.12A/13.80-36.32/",
+          "KT.34.51.4.0/16.36-32.59",
+          "DB4.8.25.0.0.793.498.5.4GA/6.88-43.31/",
+          "29Z.5.11.1.0.807.504.1.4GA/12.00-51.80/"
+        ],
+        "bowl": [
+          "4GA.82.165.6.3",
+          "DPB.79.120.3.1",
+          "4G0.170.276.7.2",
+          "12A.120.162.2.3",
+          "4E7.11.12.0.0",
+          "4EK.31.72.2.1"
+        ],
+        "extras": "8.3.0.0.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "170": "Rahmanullah Zarma Khan",
+          "18S": "Wessly Madhevere",
+          "2": "Ganapathi Vignesh",
+          "29Z": "Blessing Muzarabani",
+          "3G1": "Ben Curran",
+          "4E7": "Shahidullah Kamal",
+          "4EK": "Hashmatullah Shahidi",
+          "4G0": "Zia-ur-Rehman",
+          "4GA": "Mohammad Saleem Safi",
+          "717": "Innocent Kaia",
+          "84U": "Brian Bennett",
+          "8L": "Brendan Taylor",
+          "8R4": "Tafadzwa Tsiga",
+          "DB4": "Newman Nyamhuri",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E73": "Antum Amir Naqvi",
+          "KT": "Graeme Cremer",
+          "P4": "Craig Ervine",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "717.34.51.3G1.25.49.60.100",
+          "3G1.17.64.8L.43.45.65.109",
+          "8L.88.123.84U.49.77.137.200",
+          "84U.5.16.P4.4.16.9.32",
+          "84U.7.19.E73.9.15.16.34",
+          "84U.37.63.18S.54.70.96.133",
+          "84U.30.31.8R4.24.58.54.89",
+          "8R4.20.23.KT.15.25.35.48",
+          "KT.18.23.DB4.8.25.26.48",
+          "KT.1.3.29Z.5.11.6.14"
+        ]
+      },
       "runs": 504,
       "team": "Zimbabwe",
       "wickets": 10
     },
     {
       "balls": 1018,
+      "card": {
+        "bat": [
+          "17A.105.213.6.3.395.220.2.KT.8R4/38.00-39.92/",
+          "65G.2.14.0.0.32.14.2.DB4.8R4/14.08-50.55/",
+          "170.113.188.12.1.452.251.4.18S/-/",
+          "IM.173.347.14.3.1010.502.8.KT.8R4/49.96-51.88/",
+          "4EK.6.14.0.1.494.275.2.DB4.84U/39.62-47.33/",
+          "4E7.0.6.0.0.506.275.2.DB4.8R4/20.40-56.35/",
+          "YG.40.83.5.0.648.340.2.KT.3G1/18.80-35.07/",
+          "12A.27.39.5.0.738.395.2.DB4.8R4/18.80-55.62/",
+          "4G0.15.99.2.0.975.487.2.29Z.8R4/6.00-35.29/",
+          "4GA.9.14.2.0.1018.514.1.DB4/0.40-11.11/",
+          "DPB.7.3.0.1/2.00-33.33"
+        ],
+        "bowl": [
+          "29Z.93.210.9.1",
+          "DB4.82.184.6.5",
+          "18S.38.90.2.0",
+          "KT.177.330.5.3",
+          "E73.92.174.0.0",
+          "84U.18.30.0.0"
+        ],
+        "extras": "4.10.1.2.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "170": "Rahmanullah Zarma Khan",
+          "17A": "Sediqullah Atal",
+          "18S": "Wessly Madhevere",
+          "2": "Ganapathi Vignesh",
+          "29Z": "Blessing Muzarabani",
+          "3G1": "Ben Curran",
+          "4E7": "Shahidullah Kamal",
+          "4EK": "Hashmatullah Shahidi",
+          "4G0": "Zia-ur-Rehman",
+          "4GA": "Mohammad Saleem Safi",
+          "65G": "Abdul Malik",
+          "84U": "Brian Bennett",
+          "8R4": "Tafadzwa Tsiga",
+          "DB4": "Newman Nyamhuri",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E73": "Antum Amir Naqvi",
+          "IM": "Rahmat Shah",
+          "KT": "Graeme Cremer",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "17A.12.18.65G.2.14.14.32",
+          "17A.93.195.170.105.169.206.364",
+          "170.8.19.IM.23.38.31.57",
+          "IM.14.28.4EK.6.14.24.42",
+          "IM.0.6.4E7.0.6.0.12",
+          "IM.24.59.YG.40.83.65.142",
+          "IM.27.51.12A.27.39.55.90",
+          "IM.74.139.4G0.15.99.92.238",
+          "IM.11.26.4GA.4.9.15.35",
+          "4GA.5.5.DPB.7.3.12.8"
+        ]
+      },
       "runs": 514,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 733,
+      "card": {
+        "bat": [
+          "717.1.14.0.0.22.7.5.4G0/62.40-60.70/",
+          "3G1.12.22.1.0.70.38.2.4G0.4E7/33.56-53.38/",
+          "8L.82.88.11.2.159.120.4.4G0.YG/35.59-55.58/",
+          "84U.58.86.6.0.255.175.1.4GA/31.56-72.91/",
+          "P4.206.279.23.2/33.75-49.40",
+          "E73.61.136.2.0.508.315.2.65G.4E7/-/",
+          "18S.100.108.2.3/22.93-53.23",
+          "8R4/13.80-36.32",
+          "KT/16.36-32.59",
+          "DB4/6.88-43.31",
+          "29Z/12.00-51.80"
+        ],
+        "bowl": [
+          "DPB.41.84.5.0",
+          "4G0.173.300.4.2",
+          "4GA.62.96.1.1",
+          "12A.32.30.0.0",
+          "4EK.64.72.0.0",
+          "65G.65.67.0.1",
+          "4E7.57.60.1.0",
+          "17A.27.24.0.0"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "17A": "Sediqullah Atal",
+          "18S": "Wessly Madhevere",
+          "2": "Ganapathi Vignesh",
+          "29Z": "Blessing Muzarabani",
+          "3G1": "Ben Curran",
+          "4E7": "Shahidullah Kamal",
+          "4EK": "Hashmatullah Shahidi",
+          "4G0": "Zia-ur-Rehman",
+          "4GA": "Mohammad Saleem Safi",
+          "65G": "Abdul Malik",
+          "717": "Innocent Kaia",
+          "84U": "Brian Bennett",
+          "8L": "Brendan Taylor",
+          "8R4": "Tafadzwa Tsiga",
+          "DB4": "Newman Nyamhuri",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E73": "Antum Amir Naqvi",
+          "KT": "Graeme Cremer",
+          "P4": "Craig Ervine",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "717.1.14.3G1.6.8.7.22",
+          "3G1.6.14.8L.25.34.31.48",
+          "8L.57.54.84U.25.35.82.89",
+          "84U.33.51.P4.22.45.55.96",
+          "P4.79.117.E73.61.136.140.253",
+          "P4.105.117.18S.100.108.208.225"
+        ]
+      },
       "runs": 523,
       "team": "Zimbabwe",
       "wickets": 5

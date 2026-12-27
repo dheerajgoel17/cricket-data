@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 294,
+      "card": {
+        "bat": [
+          "QI1.15.28.2.0.66.58.1.QMU/34.83-87.45/",
+          "QI2.15.13.3.0.24.19.2.QMY.G56/35.83-91.10/",
+          "QHA.4.7.0.0.40.38.5.QMU/48.67-90.68/",
+          "QHC.16.19.3.0.67.58.2.QHS.G56/29.20-72.28/",
+          "QIT.83.97.8.1.278.220.1.QMU/62.33-89.05/",
+          "QHE.37.43.4.2.139.117.2.QHR.QHK/108.00-154.29/",
+          "D0T.17.36.1.0.199.159.2.QHR.QMW/9.25-55.22/",
+          "QH9.16.14.1.1.232.196.2.QJS.QHU/33.00-162.30/",
+          "O9R.10.25.0.0/0.00-0.00",
+          "QHH.7.9.1.0.291.231.1.QMU/6.00-100.00/",
+          "OBT.0.3.0.0.294.231.4.G56/3.50-140.00/"
+        ],
+        "bowl": [
+          "QHS.49.54.1.1",
+          "QMY.56.60.0.1",
+          "QMU.41.60.0.4",
+          "QJS.32.60.1.1",
+          "QHU.8.6.0.0",
+          "QHR.45.54.0.2"
+        ],
+        "extras": "0.0.11.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "D0T": "Sohail Khan",
+          "G56": "Farid Hasan Faysal",
+          "O9R": "Sami Mubarez",
+          "OBT": "Lutfullah Mohammadi",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QHK": "Ahsan Al Mumin",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHU": "SK Zarif Siam",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas",
+          "QIT": "Faisal Rahimi",
+          "QJS": "All Rafi",
+          "QMU": "Tafiul Alam Tamim",
+          "QMW": "Rakibul Hossan",
+          "QMY": "Sheikh Atiqur Rahman"
+        },
+        "partnerships": [
+          "QI1.3.11.QI2.10.11.19.22",
+          "QI1.9.9.QHA.4.7.19.16",
+          "QI1.3.8.QHC.16.18.20.26",
+          "QHC.0.1.QIT.0.0.0.1",
+          "QIT.21.29.QHE.37.43.59.72",
+          "QIT.25.24.D0T.17.36.42.60",
+          "QIT.21.19.QH9.16.14.37.33",
+          "QIT.16.25.O9R.7.21.24.46",
+          "O9R.3.4.QHH.7.9.11.13",
+          "O9R.0.0.OBT.0.3.0.3"
+        ]
+      },
       "runs": 231,
       "team": "Afghanistan U19",
       "wickets": 10
     },
     {
       "balls": 155,
+      "card": {
+        "bat": [
+          "QHJ.6.5.1.0.10.7.5.QH9/30.75-111.82/",
+          "QHU.41.58.6.0.138.98.5.D0T/24.00-85.71/",
+          "QHL.6.8.1.0.28.21.5.QHH/26.33-79.80/",
+          "QHK.0.2.0.0.30.21.2.QHH.QHC/44.33-75.14/",
+          "G56.1.3.0.0.43.27.1.QH9/20.75-58.04/",
+          "QJS.0.1.0.0.44.27.5.QH9/11.00-122.22/",
+          "QMW.7.11.1.0.61.41.2.QHH.QHC/-/",
+          "QHR.33.47.4.1.130.96.1.O9R/23.33-82.35/",
+          "QHS.21.14.3.1.155.118.1.O9R/36.00-171.43/",
+          "QMY.0.2.0.0.142.99.5.O9R/-/",
+          "QMU.0.4.0.0/-"
+        ],
+        "bowl": [
+          "QHH.29.36.0.3",
+          "QH9.23.36.0.3",
+          "D0T.34.42.0.1",
+          "OBT.21.24.0.0",
+          "O9R.11.17.0.3"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "D0T": "Sohail Khan",
+          "G56": "Farid Hasan Faysal",
+          "O9R": "Sami Mubarez",
+          "OBT": "Lutfullah Mohammadi",
+          "QH9": "Amir Hamza",
+          "QHC": "Noman Salarzai",
+          "QHH": "Noor Niazi",
+          "QHJ": "Abdullah Al Muhi",
+          "QHK": "Ahsan Al Mumin",
+          "QHL": "Al Amin Hossain Rony",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHU": "SK Zarif Siam",
+          "QJS": "All Rafi",
+          "QMU": "Tafiul Alam Tamim",
+          "QMW": "Rakibul Hossan",
+          "QMY": "Sheikh Atiqur Rahman"
+        },
+        "partnerships": [
+          "QHJ.6.5.QHU.1.5.7.10",
+          "QHU.7.10.QHL.6.8.14.18",
+          "QHU.0.0.QHK.0.2.0.2",
+          "QHU.4.10.G56.1.3.6.13",
+          "QHU.0.0.QJS.0.1.0.1",
+          "QHU.6.6.QMW.7.11.14.17",
+          "QHU.22.22.QHR.33.47.55.69",
+          "QHU.1.5.QHS.1.3.2.8",
+          "QHS.1.2.QMY.0.2.1.4",
+          "QHS.19.9.QMU.0.4.19.13"
+        ]
+      },
       "runs": 118,
       "team": "Bangladesh U19",
       "wickets": 10

@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "MR8.14.13.2.1.25.30.1.MYK/-/",
+          "7KL.45.43.7.1.93.100.1.4VM/-/",
+          "BGU.15.21.2.0.53.59.4.4WX.M5O/-/",
+          "14H.51.59.8.0.173.164.2.AZ3.4VI/-/",
+          "CTG.84.78.8.2.271.284.2.MYK.M5O/-/",
+          "D7I.71.62.5.4.276.296.2.MYK.4WX/-/",
+          "7IS.27.9.3.2.288.327.1.MYK/-/",
+          "1T8.26.13.2.1/-",
+          "8B.5.3.0.0/-",
+          "5F3/-",
+          "FOK/-"
+        ],
+        "bowl": [
+          "4VM.54.48.0.1",
+          "MAH.58.60.1.0",
+          "MYK.91.54.0.4",
+          "AZ3.72.60.0.1",
+          "DF3.50.60.0.0",
+          "4VI.26.18.0.0"
+        ],
+        "extras": "0.3.12.1.0",
+        "names": {
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "2": "Ganapathi Vignesh",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WX": "Robert O'Donnell",
+          "5F3": "James Hartshorn",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "8B": "Adam Milne",
+          "AZ3": "Josh Brown",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "D7I": "Oscar Jackson",
+          "DF3": "Snehith Reddy",
+          "FOK": "Yahya Zeb",
+          "M5O": "Aryan Mann",
+          "MAH": "James Naylor",
+          "MR8": "Samuel Morgan",
+          "MYK": "Cooper Rowell"
+        },
+        "partnerships": [
+          "MR8.14.13.7KL.8.12.30.25",
+          "7KL.13.7.BGU.15.21.29.28",
+          "7KL.24.24.14H.16.17.41.41",
+          "14H.35.42.CTG.26.38.64.80",
+          "CTG.58.40.D7I.62.58.120.98",
+          "D7I.9.4.7IS.1.1.12.5",
+          "7IS.26.8.1T8.5.4.31.12",
+          "1T8.21.9.8B.5.3.27.12"
+        ]
+      },
       "runs": 354,
       "team": "Wellington",
       "wickets": 7
     },
     {
       "balls": 211,
+      "card": {
+        "bat": [
+          "4VI.3.16.0.0.30.12.2.5F3.7IS/-/",
+          "3QQ.9.15.2.0.31.12.2.8B.7IS/-/",
+          "4VH.9.17.1.0.61.28.2.1T8.MR8/-/",
+          "4WX.0.8.0.0.48.18.2.8B.7IS/-/",
+          "4VM.32.30.6.0.113.84.2.FOK.8B/-/",
+          "M26.48.64.4.1.181.131.5.1T8/-/",
+          "DF3.30.43.2.1.207.152.2.1T8.D7I/-/",
+          "M5O.9.10.0.1.202.148.2.8B.7KL/-/",
+          "AZ3.4.5.0.0.211.152.2.14H.BGU/-/",
+          "MAH.0.3.0.0.210.152.1.1T8/-/",
+          "MYK.0.0.0.0/-"
+        ],
+        "bowl": [
+          "5F3.23.42.1.1",
+          "8B.32.48.1.3",
+          "1T8.31.42.0.4",
+          "FOK.28.36.0.1",
+          "14H.35.43.1.1"
+        ],
+        "extras": "0.3.5.0.0",
+        "names": {
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "2": "Ganapathi Vignesh",
+          "3QQ": "Nick Kelly",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WX": "Robert O'Donnell",
+          "5F3": "James Hartshorn",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "8B": "Adam Milne",
+          "AZ3": "Josh Brown",
+          "BGU": "Gareth Severin",
+          "D7I": "Oscar Jackson",
+          "DF3": "Snehith Reddy",
+          "FOK": "Yahya Zeb",
+          "M26": "Xavier Bell",
+          "M5O": "Aryan Mann",
+          "MAH": "James Naylor",
+          "MR8": "Samuel Morgan",
+          "MYK": "Cooper Rowell"
+        },
+        "partnerships": [
+          "4VI.3.16.3QQ.9.14.12.30",
+          "3QQ.0.1.4VH.0.0.0.1",
+          "4VH.6.9.4WX.0.8.6.17",
+          "4VH.3.8.4VM.5.5.10.13",
+          "4VM.27.25.M26.25.27.56.52",
+          "M26.23.37.DF3.23.31.47.68",
+          "DF3.7.11.M5O.9.10.17.21",
+          "DF3.0.1.AZ3.4.4.4.5",
+          "AZ3.0.0.MAH.0.3.0.3",
+          "AZ3.0.1.MYK.0.0.0.1"
+        ]
+      },
       "runs": 152,
       "team": "Northern Brave",
       "wickets": 10
