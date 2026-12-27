@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T03:35:06Z",
+ "generated_at_utc": "2026-12-27T04:35:31Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -168,27 +168,27 @@
    "bat_first": false
   },
   {
-   "alert_id": "2026-12-27-sydney-thunder-v-melbourne-renegades|team_total_runs|Melbourne Renegades|0|under",
+   "alert_id": "2026-12-27-sydney-thunder-v-melbourne-renegades|overs_12_bf|Melbourne Renegades|0|under",
    "fixture_id": "2026-12-27-sydney-thunder-v-melbourne-renegades",
    "match": "Sydney Thunder vs Melbourne Renegades",
    "format": "T20",
    "series": "BBL 2026-27",
    "start_utc": "2026-12-27T08:15:00Z",
    "start_ist": "2026-12-27 13:45 IST",
-   "key": "team_total_runs",
+   "key": "overs_12_bf",
    "team": "Melbourne Renegades",
    "inn": 0,
    "side": "under",
-   "line": 172.5,
-   "best_odds": 1.85,
-   "best_source": "Dafabet",
-   "hits": 16,
+   "line": 98.5,
+   "best_odds": 1.95,
+   "best_source": "bc.game",
+   "hits": 15,
    "played": 20,
    "window": 20,
-   "chance": 0.7,
-   "edge": 0.295,
-   "edge_pct": 29.5,
-   "bat_first": false
+   "chance": 0.6557,
+   "edge": 0.2787,
+   "edge_pct": 27.9,
+   "bat_first": true
   },
   {
    "alert_id": "2026-12-29-south-africa-women-v-india-women|match_fours||0|under",
@@ -208,8 +208,8 @@
    "hits": 26,
    "played": 38,
    "window": 20,
-   "chance": 0.6421,
-   "edge": 0.2392,
+   "chance": 0.6418,
+   "edge": 0.2386,
    "edge_pct": 23.9,
    "bat_first": false
   },
@@ -323,9 +323,9 @@
    "hits": 26,
    "played": 38,
    "window": 20,
-   "chance": 0.6484,
-   "edge": 0.1735,
-   "edge_pct": 17.4,
+   "chance": 0.6481,
+   "edge": 0.173,
+   "edge_pct": 17.3,
    "bat_first": false
   },
   {
