@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "15K.29.20.6.0.36.52.5.CX9/-/",
+          "3P.9.9.1.0.22.31.8.5KE.5WP/-/",
+          "B2.5.4.1.0.27.36.2.AX.5WP/-/",
+          "7JC.4.11.1.0.45.54.2.M8H.5WP/-/",
+          "175.3.5.0.0.57.67.2.5KE.5WP/-/",
+          "5PW.29.26.2.1.93.112.3.AX/-/",
+          "A23.28.22.0.2.100.118.3.E1/-/",
+          "5PG.12.8.2.0/-",
+          "BG.0.1.0.0.101.118.5.E1/-/",
+          "63B.2.5.0.0.109.130.1.E1/-/",
+          "4O1.1.2.0.0.113.131.4.CX9/-/"
+        ],
+        "bowl": [
+          "E1.17.23.0.3",
+          "AX.36.24.0.2",
+          "5KE.27.24.0.2",
+          "CX9.26.18.0.1",
+          "5K5.11.18.1.0",
+          "M8H.7.6.0.1"
+        ],
+        "extras": "0.7.2.0.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5PG": "Sairaj Patil",
+          "5PW": "Hardik Tamore",
+          "5WP": "Pragnay Reddy",
+          "63B": "Tanush Kotian",
+          "7JC": "Angkrish Raghuvanshi",
+          "A23": "Suryansh Shedge",
+          "AX": "Duplicate Chama Milind",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "CX9": "Nitin Sai Yadav",
+          "E1": "Mohammed Siraj",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": [
+          "15K.17.13.3P.9.9.31.22",
+          "15K.0.1.B2.5.4.5.5",
+          "15K.12.6.7JC.4.3.16.9",
+          "7JC.0.8.175.1.1.2.9",
+          "175.2.4.5PW.11.8.13.12",
+          "5PW.18.18.A23.27.18.45.36",
+          "A23.1.4.5PG.3.3.6.7",
+          "5PG.0.0.BG.0.1.0.1",
+          "5PG.9.3.63B.2.5.12.8",
+          "5PG.0.2.4O1.1.2.1.4"
+        ]
+      },
       "runs": 131,
       "team": "Mumbai",
       "wickets": 10
     },
     {
       "balls": 71,
+      "card": {
+        "bat": [
+          "G7C.52.29.5.3/-",
+          "E0.75.40.7.4.68.127.2.4O1.63B/-/",
+          "5WP.1.2.0.0/-",
+          "5JK/-",
+          "M8H/-",
+          "5KE/-",
+          "5JU/-",
+          "CX9/-",
+          "E1/-",
+          "5K5/-",
+          "AX/-"
+        ],
+        "bowl": [
+          "BG.24.6.0.0",
+          "175.37.18.0.0",
+          "4O1.16.11.0.1",
+          "63B.28.18.0.0",
+          "5PG.19.12.0.0",
+          "A23.8.6.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "4O1": "Tushar Deshpande",
+          "5JK": "Rahul Buddhi",
+          "5JU": "Mickil Jaiswal",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5PG": "Sairaj Patil",
+          "5WP": "Pragnay Reddy",
+          "63B": "Tanush Kotian",
+          "A23": "Suryansh Shedge",
+          "AX": "Duplicate Chama Milind",
+          "BG": "Shardul Thakur",
+          "CX9": "Nitin Sai Yadav",
+          "E0": "Tanmay Agarwal",
+          "E1": "Mohammed Siraj",
+          "G7C": "Aman Rao",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": [
+          "G7C.48.28.E0.75.40.127.68",
+          "G7C.4.1.5WP.1.2.5.3"
+        ]
+      },
       "runs": 132,
       "team": "Hyderabad",
       "wickets": 1

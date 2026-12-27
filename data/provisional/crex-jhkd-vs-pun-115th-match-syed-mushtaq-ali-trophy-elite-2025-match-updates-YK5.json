@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7JB.13.8.3.0.20.28.2.16Y.DG/-/",
+          "EN.10.10.2.0.16.24.2.DGV.4P5/-/",
+          "CI.23.18.1.2.48.62.5.62T/-/",
+          "AXL.27.22.3.0.73.106.2.5X3.D9S/-/",
+          "7D0.125.45.9.11/-",
+          "5KC.10.9.1.0.100.163.2.5X3.DG/-/",
+          "5JX.8.6.0.1.108.183.2.16Y.8C9/-/",
+          "63U.10.2.1.1/-",
+          "BYL/-",
+          "ER/-",
+          "7D1/-"
+        ],
+        "bowl": [
+          "DGV.46.24.0.1",
+          "16Y.47.24.0.2",
+          "62T.30.24.0.1",
+          "5X3.66.24.0.2",
+          "DG.25.18.0.0",
+          "MB3.16.6.0.0"
+        ],
+        "extras": "0.5.4.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "63U": "Gourav Choudhury",
+          "7D0": "Salil Arora",
+          "7D1": "Ashwani Kumar",
+          "7JB": "Harnoor Singh",
+          "8C9": "Pankaj Kumar",
+          "AXL": "Naman Dhir",
+          "BYL": "Ayush Goyal",
+          "CI": "Anmolpreet Singh",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "MB3": "Amit Kumar"
+        },
+        "partnerships": [
+          "7JB.13.6.EN.10.10.24.16",
+          "7JB.0.2.CI.4.2.4.4",
+          "CI.19.16.AXL.14.12.34.28",
+          "AXL.13.10.7D0.31.15.44.25",
+          "7D0.46.18.5KC.10.9.57.27",
+          "7D0.6.2.5JX.8.6.20.8",
+          "7D0.42.10.63U.10.2.52.12"
+        ]
+      },
       "runs": 235,
       "team": "Punjab",
       "wickets": 6
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "CM.47.23.8.1.42.88.2.5JX.63U/-/",
+          "4P5.18.7.1.2.13.28.2.BYL.5KC/-/",
+          "177.86.42.8.4/-",
+          "D9S.2.3.0.0.50.100.2.ER.EN/-/",
+          "DG.37.17.4.2.79.166.2.5KC.63U/-/",
+          "8C9.39.18.1.4/-",
+          "62T/-",
+          "5X3/-",
+          "16Y/-",
+          "MB3/-",
+          "DGV/-"
+        ],
+        "bowl": [
+          "BYL.45.19.0.1",
+          "7D1.55.24.0.0",
+          "5JX.37.18.0.1",
+          "63U.14.6.0.0",
+          "5KC.40.24.0.1",
+          "ER.45.18.0.1"
+        ],
+        "extras": "0.1.6.1.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "63U": "Gourav Choudhury",
+          "7D1": "Ashwani Kumar",
+          "8C9": "Pankaj Kumar",
+          "BYL": "Ayush Goyal",
+          "CM": "Ishan Kishan",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "MB3": "Amit Kumar"
+        },
+        "partnerships": [
+          "CM.9.6.4P5.18.7.28.13",
+          "CM.38.17.177.20.12.60.29",
+          "177.10.5.D9S.2.3.12.8",
+          "177.26.12.DG.37.17.66.29",
+          "177.30.13.8C9.39.18.71.31"
+        ]
+      },
       "runs": 237,
       "team": "Jharkhand",
       "wickets": 4

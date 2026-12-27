@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GQ9.30.23.2.2.46.81.2.5KE.5WP/-/",
+          "26U.57.27.1.6.54.94.1.M8H/-/",
+          "7JM.7.9.0.0.62.102.2.5K5.5KE/-/",
+          "MB7.22.10.1.2.72.124.2.5KE.5JU/-/",
+          "M8D.11.7.0.1.80.135.2.5WT.5JU/-/",
+          "M8E.60.22.1.8.112.216.2.E1.5WP/-/",
+          "G2B.45.19.4.3.119.240.1.5K5/-/",
+          "5QD.2.2.0.0/-",
+          "8C5.6.1.0.1/-",
+          "MCL/-",
+          "7AZ/-"
+        ],
+        "bowl": [
+          "E1.37.24.0.1",
+          "5WT.51.24.0.1",
+          "5KE.43.24.0.2",
+          "CX9.36.18.0.0",
+          "5K5.66.24.0.2",
+          "M8H.12.6.0.1"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "26U": "Ankit Kumar",
+          "5JU": "Mickil Jaiswal",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5QD": "Sumit Kumar",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "7AZ": "Amit Rana",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "CX9": "Nitin Sai Yadav",
+          "E1": "Mohammed Siraj",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "M8H": "Mohammad Arfaz Ahmed",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": [
+          "GQ9.30.23.26U.48.23.81.46",
+          "26U.9.4.7JM.3.4.13.8",
+          "7JM.4.5.MB7.3.3.8.8",
+          "MB7.19.7.M8D.3.3.22.10",
+          "M8D.8.4.M8E.3.4.11.8",
+          "M8E.57.18.G2B.23.14.81.32",
+          "G2B.22.5.5QD.2.2.24.7",
+          "5QD.0.0.8C5.6.1.6.1"
+        ]
+      },
       "runs": 246,
       "team": "Haryana",
       "wickets": 7
     },
     {
       "balls": 97,
+      "card": {
+        "bat": [
+          "G7C.13.9.2.0.15.16.2.8C5.5QD/-/",
+          "E0.3.5.0.0.11.12.2.MCL.M8D/-/",
+          "5WP.19.10.1.2.36.58.5.MCL/-/",
+          "5JK.37.24.2.2.67.93.1.7AZ/-/",
+          "5JU.7.7.1.0.47.68.2.7AZ.M8D/-/",
+          "5KE.16.15.2.0.75.103.2.M8E.5QD/-/",
+          "M8H.6.2.0.1.69.99.2.7AZ.8HX/-/",
+          "5K5.8.10.0.1.91.118.2.M8E.M8D/-/",
+          "CX9.0.3.0.0.78.103.4.26U/-/",
+          "E1.5.10.0.0.97.122.1.8C5/-/",
+          "5WT.2.2.0.0/-"
+        ],
+        "bowl": [
+          "8C5.16.19.0.2",
+          "MCL.35.18.0.2",
+          "5QD.28.18.0.0",
+          "G2B.8.6.0.0",
+          "7AZ.14.18.0.3",
+          "M8E.16.18.0.2"
+        ],
+        "extras": "0.5.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "26U": "Ankit Kumar",
+          "5JK": "Rahul Buddhi",
+          "5JU": "Mickil Jaiswal",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5QD": "Sumit Kumar",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "7AZ": "Amit Rana",
+          "8C5": "Anshul Kamboj",
+          "8HX": "Yuvraj Yogender Singh",
+          "CX9": "Nitin Sai Yadav",
+          "E0": "Tanmay Agarwal",
+          "E1": "Mohammed Siraj",
+          "G2B": "Parth Vats",
+          "G7C": "Aman Rao",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "M8H": "Mohammad Arfaz Ahmed",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": [
+          "G7C.9.6.E0.3.5.12.11",
+          "G7C.4.3.5WP.0.1.4.4",
+          "5WP.19.9.5JK.23.12.42.21",
+          "5JK.3.4.5JU.7.7.10.11",
+          "5JK.11.8.5KE.14.12.25.20",
+          "5KE.0.0.M8H.6.2.6.2",
+          "5KE.2.3.5K5.0.3.4.6",
+          "5K5.0.0.CX9.0.3.0.3",
+          "5K5.8.7.E1.3.6.15.13",
+          "E1.2.4.5WT.2.2.4.6"
+        ]
+      },
       "runs": 122,
       "team": "Hyderabad",
       "wickets": 10

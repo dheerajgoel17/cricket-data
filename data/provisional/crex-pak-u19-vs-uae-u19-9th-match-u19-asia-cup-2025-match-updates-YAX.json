@@ -5,12 +5,131 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "MAS.44.63.5.0.123.84.2.IEH.LY2/-/",
+          "9PE.21.22.3.0.55.40.2.LYN.D24/-/",
+          "CWF.2.10.0.0.70.45.2.LYN.D24/-/",
+          "9LV.65.91.4.0.277.212.2.D4D.D24/-/",
+          "9LW.20.25.3.0.174.124.5.AHN/-/",
+          "MB0.23.26.2.1.213.160.2.D7S.FNC/-/",
+          "MAZ.42.51.4.0.297.233.2.AHN.DR6/-/",
+          "9ML.4.6.0.0.288.219.2.AHN.CQS/-/",
+          "FUT.11.6.0.1.300.241.4.LY2.DR6/-/",
+          "DA7.0.1.0.0/-",
+          "MB1/-"
+        ],
+        "bowl": [
+          "AHN.52.60.0.3",
+          "LYN.27.42.0.2",
+          "DR6.42.36.0.0",
+          "IEH.50.54.0.1",
+          "D7S.37.60.1.1",
+          "D4D.32.48.0.1"
+        ],
+        "extras": "1.0.7.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "AHN": "Yug Sharma",
+          "CQS": "Prithvi Madhu",
+          "CWF": "Ali Hassan Baloch",
+          "D24": "Yayin Rai",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "DA7": "Ali Raza",
+          "DR6": "Ali Asgar Shums",
+          "FNC": "Ayaan Misbah",
+          "FUT": "Abdul Subhan",
+          "IEH": "Bazil Asim",
+          "LY2": "Saleh Amin",
+          "LYN": "Naseem Khan",
+          "MAS": "Sameer Minhas",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam"
+        },
+        "partnerships": [
+          "MAS.19.33.9PE.21.22.40.55",
+          "MAS.2.5.CWF.2.10.5.15",
+          "MAS.23.25.9LV.15.28.39.53",
+          "9LV.18.25.9LW.21.26.40.51",
+          "9LV.12.13.MB0.23.26.36.39",
+          "9LV.20.24.MAZ.30.40.52.64",
+          "MAZ.3.5.9ML.4.6.7.11",
+          "MAZ.9.6.FUT.4.4.14.10",
+          "FUT.7.2.DA7.0.1.8.3"
+        ]
+      },
       "runs": 241,
       "team": "Pakistan U19",
       "wickets": 9
     },
     {
       "balls": 227,
+      "card": {
+        "bat": [
+          "D24.13.21.2.0.43.42.2.FUT.CWF/-/",
+          "FNC.77.74.12.0.142.108.4.MAS/-/",
+          "D4D.0.9.0.0.59.50.2.FUT.9PE/-/",
+          "CQS.27.63.1.0.184.146.2.MB1.FUT/-/",
+          "CQP.12.11.0.1.177.142.2.9ML.MAS/-/",
+          "D7S.8.9.1.0.189.150.4.MAZ.9ML/-/",
+          "LY2.4.9.1.0.203.156.1.FUT/-/",
+          "IEH.5.11.0.0/-",
+          "AHN.3.11.0.0.218.164.8.9LV.MAZ/-/",
+          "DR6.6.7.1.0.225.171.4.CWF.MAZ/-/",
+          "LYN.0.2.0.0.227.171.1.FUT/-/"
+        ],
+        "bowl": [
+          "DA7.30.42.0.0",
+          "MB1.34.42.0.1",
+          "FUT.31.47.1.4",
+          "9ML.35.42.0.1",
+          "9LV.23.42.0.1",
+          "MB0.15.12.0.0"
+        ],
+        "extras": "0.3.13.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "9LV": "Ahmed Hussain",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "AHN": "Yug Sharma",
+          "CQP": "Rayan Khan",
+          "CQS": "Prithvi Madhu",
+          "CWF": "Ali Hassan Baloch",
+          "D24": "Yayin Rai",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "DA7": "Ali Raza",
+          "DR6": "Ali Asgar Shums",
+          "FNC": "Ayaan Misbah",
+          "FUT": "Abdul Subhan",
+          "IEH": "Bazil Asim",
+          "LY2": "Saleh Amin",
+          "LYN": "Naseem Khan",
+          "MAS": "Sameer Minhas",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam"
+        },
+        "partnerships": [
+          "D24.13.21.FNC.27.22.42.43",
+          "FNC.8.7.D4D.0.9.8.16",
+          "FNC.42.45.CQS.12.38.58.83",
+          "CQS.15.24.CQP.12.11.34.35",
+          "CQS.0.1.D7S.4.6.4.7",
+          "D7S.4.3.LY2.0.2.4.5",
+          "LY2.4.7.IEH.2.7.6.14",
+          "IEH.3.4.AHN.4.11.8.15",
+          "IEH.0.0.DR6.6.7.7.7",
+          "IEH.0.0.LYN.0.2.0.2"
+        ]
+      },
       "runs": 171,
       "team": "United Arab Emirates U19",
       "wickets": 10

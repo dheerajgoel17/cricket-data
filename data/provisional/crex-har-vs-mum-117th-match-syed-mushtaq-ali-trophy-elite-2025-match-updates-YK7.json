@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GQ9.26.23.5.0.39.61.2.5PG.15K/-/",
+          "26U.89.42.10.6.88.171.2.5PG.A23/-/",
+          "7JM.63.38.4.3/-",
+          "M8E.31.14.2.3.113.214.12/-/",
+          "5QD.16.4.4.0/-",
+          "M8D/-",
+          "G2B/-",
+          "MB7/-",
+          "8C5/-",
+          "MCL/-",
+          "7AZ/-"
+        ],
+        "bowl": [
+          "BG.37.24.0.0",
+          "4O1.52.24.0.0",
+          "5PG.44.24.0.2",
+          "A23.26.12.0.0",
+          "5PK.29.18.0.0",
+          "175.46.18.0.0"
+        ],
+        "extras": "0.0.8.1.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "4O1": "Tushar Deshpande",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A23": "Suryansh Shedge",
+          "BG": "Shardul Thakur",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": [
+          "GQ9.26.23.26U.32.17.61.40",
+          "26U.57.25.7JM.49.24.110.49",
+          "7JM.11.11.M8E.31.14.43.25",
+          "7JM.3.3.5QD.16.4.20.7"
+        ]
+      },
       "runs": 234,
       "team": "Haryana",
       "wickets": 3
     },
     {
       "balls": 105,
+      "card": {
+        "bat": [
+          "15K.101.50.16.1.103.228.2.M8E.8C5/-/",
+          "3P.21.10.2.1.19.53.2.MCL.7JM/-/",
+          "B2.64.25.9.3.56.141.2.7AZ.GQ9/-/",
+          "7JC.7.5.1.0.69.174.2.8C5.G2B/-/",
+          "A23.13.10.1.0.88.198.2.M8E.MB7/-/",
+          "BG.2.3.0.0.96.213.2.5QD.8C5/-/",
+          "5PG.8.3.0.1/-",
+          "175.10.2.1.1/-",
+          "5PW/-",
+          "5PK/-",
+          "4O1/-"
+        ],
+        "bowl": [
+          "8C5.63.24.0.1",
+          "MCL.56.18.0.1",
+          "5QD.37.24.0.1",
+          "M8E.42.21.0.2",
+          "7AZ.22.12.0.1",
+          "G2B.17.6.0.0"
+        ],
+        "extras": "0.1.8.3.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7JC": "Angkrish Raghuvanshi",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": [
+          "15K.28.10.3P.21.10.53.20",
+          "15K.22.13.B2.64.25.88.38",
+          "15K.25.9.7JC.7.5.33.14",
+          "15K.10.9.A23.13.10.24.19",
+          "15K.13.5.BG.2.3.15.8",
+          "15K.3.4.5PG.8.3.15.7",
+          "5PG.0.0.175.10.2.10.2"
+        ]
+      },
       "runs": 238,
       "team": "Mumbai",
       "wickets": 6

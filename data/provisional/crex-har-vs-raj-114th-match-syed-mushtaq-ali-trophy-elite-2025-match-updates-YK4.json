@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A0Q.4.4.1.0.4.4.2.8C5.M8E/-/",
+          "7P0.33.27.2.2.63.68.2.M8E.26U/-/",
+          "AV.0.3.0.0.9.5.4.MCL/-/",
+          "AML.1.5.0.0.19.11.2.MCL.G2B/-/",
+          "7OY.15.11.1.1.35.29.2.MCL.5QD/-/",
+          "CK.37.39.1.0/-",
+          "B82.12.11.1.0.82.91.2.7AZ.7JM/-/",
+          "ARK.6.8.0.0.98.104.1.8C5/-/",
+          "DE.20.12.0.2.120.132.4.7AZ.M8D/-/",
+          "8FU/-",
+          "16W/-"
+        ],
+        "bowl": [
+          "8C5.24.24.0.2",
+          "MCL.24.24.0.2",
+          "5QD.27.24.0.0",
+          "7AZ.29.24.0.1",
+          "M8E.28.24.0.1"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "16W": "Akash Singh",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7JM": "Nishant Sindhu",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8C5": "Anshul Kamboj",
+          "8FU": "Ashok Sharma",
+          "A0Q": "Kunal Singh Rathore",
+          "AML": "Karan Lamba",
+          "ARK": "Sahil Dhiwan",
+          "AV": "Deepak Hooda",
+          "B82": "Mukul Choudhary",
+          "CK": "Mahipal Lomror",
+          "DE": "Rahul Chahar",
+          "G2B": "Parth Vats",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": [
+          "A0Q.4.4.7P0.0.0.4.4",
+          "7P0.1.2.AV.0.3.1.5",
+          "7P0.5.5.AML.1.5.6.10",
+          "7P0.3.5.7OY.15.11.18.16",
+          "7P0.24.15.CK.11.13.39.28",
+          "CK.11.8.B82.12.11.23.19",
+          "CK.7.8.ARK.6.8.13.16",
+          "CK.8.10.DE.20.12.28.22"
+        ]
+      },
       "runs": 132,
       "team": "Rajasthan",
       "wickets": 8
     },
     {
       "balls": 98,
+      "card": {
+        "bat": [
+          "GQ9.27.12.3.2.20.37.1.16W/-/",
+          "26U.60.41.8.1.93.129.2.8FU.AV/-/",
+          "M8D.15.16.1.0.52.89.2.DE.CK/-/",
+          "G2B.27.29.1.1/-",
+          "MB7.0.3.0.0/-",
+          "7JM/-",
+          "5QD/-",
+          "M8E/-",
+          "8C5/-",
+          "MCL/-",
+          "7AZ/-"
+        ],
+        "bowl": [
+          "7OY.37.24.0.0",
+          "16W.27.18.0.1",
+          "8FU.39.24.0.1",
+          "DE.17.24.0.1",
+          "ARK.13.8.0.0"
+        ],
+        "extras": "0.0.1.3.0",
+        "names": {
+          "16W": "Akash Singh",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7JM": "Nishant Sindhu",
+          "7OY": "Manav Suthar",
+          "8C5": "Anshul Kamboj",
+          "8FU": "Ashok Sharma",
+          "ARK": "Sahil Dhiwan",
+          "AV": "Deepak Hooda",
+          "CK": "Mahipal Lomror",
+          "DE": "Rahul Chahar",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": [
+          "GQ9.27.12.26U.10.8.37.20",
+          "26U.34.18.M8D.15.16.52.34",
+          "26U.16.15.G2B.24.26.40.41",
+          "G2B.3.3.MB7.0.3.4.6"
+        ]
+      },
       "runs": 133,
       "team": "Haryana",
       "wickets": 3

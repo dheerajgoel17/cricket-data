@@ -6,12 +6,111 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GQ9.20.12.2.1.26.46.2.5KW.5KX/-/",
+          "26U.46.30.5.2.60.92.2.DT.5KI/-/",
+          "7JM.48.31.1.4.82.136.2.64S.E34/-/",
+          "M8D.31.22.2.1.119.191.2.2K.5KX/-/",
+          "M8E.16.9.2.1.95.156.2.64S.ALO/-/",
+          "5QD.13.7.2.0.103.170.2.2K.1D8/-/",
+          "MB7.1.2.0.0.108.176.2.2K.7DD/-/",
+          "MCL.4.2.1.0.111.181.2.5KW.87L/-/",
+          "8C5.5.4.0.0/-",
+          "DFO.0.1.0.0.120.191.1.2K/-/",
+          "G2B/-"
+        ],
+        "bowl": [
+          "2K.30.24.0.4",
+          "5KW.32.24.0.2",
+          "DT.46.24.0.1",
+          "1D8.32.24.0.0",
+          "5KX.17.6.0.0",
+          "7DD.14.6.0.0",
+          "64S.20.12.0.2"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1D8": "Shahbaz Ahmed",
+          "26U": "Ankit Kumar",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5QD": "Sumit Kumar",
+          "64S": "Pradipta Pramanik",
+          "7DD": "Karan Lal",
+          "7JM": "Nishant Sindhu",
+          "87L": "Abishek Porel",
+          "8C5": "Anshul Kamboj",
+          "ALO": "Shreyan Swarup Chakraborty",
+          "DFO": "Arpit Rana",
+          "DT": "Sayan Ghosh",
+          "E34": "Yuvraj Keswani",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": []
+      },
       "runs": 191,
       "team": "Haryana",
       "wickets": 9
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "87L.47.24.4.3.45.71.2.5QD.M8E/-/",
+          "7DD.6.4.0.1.9.20.2.MCL.26U/-/",
+          "5KI.11.9.2.0.24.44.2.MCL.M8D/-/",
+          "5KX.44.33.4.1.92.145.4.5QD/-/",
+          "E34.25.14.2.2.72.123.2.M8E.7JM/-/",
+          "1D8.3.4.0.0.83.131.3.5QD/-/",
+          "64P.12.9.2.0.102.154.5.8C5/-/",
+          "64S.5.9.0.0.111.161.2.8C5.5QD/-/",
+          "5KW.5.7.0.0.115.162.4.26U/-/",
+          "2K.5.6.1.0.120.167.1.M8E/-/",
+          "DT.1.1.0.0/-"
+        ],
+        "bowl": [
+          "8C5.42.24.0.2",
+          "MCL.18.24.0.2",
+          "5QD.25.24.0.2",
+          "DFO.24.18.0.0",
+          "M8E.32.18.0.2",
+          "MB7.25.12.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1D8": "Shahbaz Ahmed",
+          "26U": "Ankit Kumar",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5QD": "Sumit Kumar",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DD": "Karan Lal",
+          "7JM": "Nishant Sindhu",
+          "87L": "Abishek Porel",
+          "8C5": "Anshul Kamboj",
+          "DFO": "Arpit Rana",
+          "DT": "Sayan Ghosh",
+          "E34": "Yuvraj Keswani",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach",
+          "MCL": "Ishant Bhardwaj"
+        },
+        "partnerships": []
+      },
       "runs": 167,
       "team": "Bengal",
       "wickets": 10

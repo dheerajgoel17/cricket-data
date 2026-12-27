@@ -6,12 +6,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D19.4.7.0.0.8.5.3.4O1/-/",
+          "647.48.29.3.3.63.108.2.5PK.7JC/-/",
+          "AV.51.31.4.3.69.112.2.5PG.A23/-/",
+          "CK.39.24.0.4.113.201.2.BG.B2/-/",
+          "B82.54.28.4.3/-",
+          "A0Q.5.3.1.0/-",
+          "CBQ/-",
+          "7OY/-",
+          "8FU/-",
+          "DE/-",
+          "CWJ/32.00-160.00"
+        ],
+        "bowl": [
+          "BG.43.24.0.1",
+          "4O1.54.24.0.1",
+          "5PG.31.24.0.1",
+          "5PK.33.24.0.1",
+          "175.35.18.0.0",
+          "A23.19.6.0.0"
+        ],
+        "extras": "0.1.12.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "175": "Atharva Ankolekar",
+          "4O1": "Tushar Deshpande",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "647": "Ramnivas Golada",
+          "7JC": "Angkrish Raghuvanshi",
+          "7OY": "Manav Suthar",
+          "8FU": "Ashok Sharma",
+          "A0Q": "Kunal Singh Rathore",
+          "A23": "Suryansh Shedge",
+          "AV": "Deepak Hooda",
+          "B2": "Sarfaraz Khan",
+          "B82": "Mukul Choudhary",
+          "BG": "Shardul Thakur",
+          "CBQ": "Hemant Kumar",
+          "CK": "Mahipal Lomror",
+          "CWJ": "Kukna Ajay Singh",
+          "D19": "Ram Mohan Chouhan",
+          "DE": "Rahul Chahar"
+        },
+        "partnerships": [
+          "D19.4.7.647.1.1.5.8",
+          "647.47.28.AV.49.28.103.56",
+          "AV.2.3.CK.2.3.4.6",
+          "CK.37.21.B82.45.24.89.45",
+          "B82.9.4.A0Q.5.3.15.7"
+        ]
+      },
       "runs": 216,
       "team": "Rajasthan",
       "wickets": 4
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "15K.15.16.3.0.24.41.3.8FU/-/",
+          "3P.72.41.7.3/-",
+          "B2.73.22.6.7.62.152.2.7OY.CBD/-/",
+          "7JC.0.2.0.0.64.152.2.7OY.8FU/-/",
+          "5PG.4.8.0.0.75.161.2.7OY.CBD/-/",
+          "A23.10.8.0.1.84.172.2.CWJ.B82/-/",
+          "BG.2.3.0.0.91.178.2.CWJ.8FU/-/",
+          "175.26.9.1.3.105.212.1.8FU/-/",
+          "5PK.4.3.1.0/-",
+          "4O1/-",
+          "5PW/-"
+        ],
+        "bowl": [
+          "CBQ.45.19.0.0",
+          "8FU.48.24.0.2",
+          "CWJ.39.24.0.2",
+          "DE.58.18.0.0",
+          "7OY.23.24.0.3"
+        ],
+        "extras": "0.4.4.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15K": "Yashasvi Jaiswal",
+          "175": "Atharva Ankolekar",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "7JC": "Angkrish Raghuvanshi",
+          "7OY": "Manav Suthar",
+          "8FU": "Ashok Sharma",
+          "A23": "Suryansh Shedge",
+          "B2": "Sarfaraz Khan",
+          "B82": "Mukul Choudhary",
+          "BG": "Shardul Thakur",
+          "CBD": "Ajay Kookna",
+          "CBQ": "Hemant Kumar",
+          "CWJ": "Kukna Ajay Singh",
+          "DE": "Rahul Chahar"
+        },
+        "partnerships": [
+          "15K.15.16.3P.19.10.41.26",
+          "3P.36.17.B2.73.22.111.39",
+          "3P.0.0.7JC.0.2.0.2",
+          "3P.3.3.5PG.4.8.9.11",
+          "3P.1.1.A23.10.8.11.9",
+          "3P.4.4.BG.2.3.6.7",
+          "3P.8.5.175.26.9.34.14",
+          "3P.1.1.5PK.4.3.5.4"
+        ]
+      },
       "runs": 217,
       "team": "Mumbai",
       "wickets": 7

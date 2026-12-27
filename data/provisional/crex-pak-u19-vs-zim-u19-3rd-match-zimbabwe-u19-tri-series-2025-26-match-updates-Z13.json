@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "CWF.8.15.2.0.33.40.2.KPN.KPM/14.00-38.89/",
+          "MAS.142.106.17.4.201.239.2.KPJ.KQ1/0.00-0.00/",
+          "9PE.121.112.12.2.275.322.2.KPN.KPY/20.00-74.07/",
+          "MB0.54.53.3.2.297.352.2.KPW.KPY/1.00-33.33/",
+          "MAY.3.7.0.0.284.326.3.KPN/8.00-61.54/",
+          "9LW.2.4.0.0.293.343.2.KPM.KPK/65.00-83.33/",
+          "MAZ.3.3.0.0/68.00-133.33",
+          "9ML.0.1.0.0.298.352.2.KPW.KPY/-/",
+          "FUX.1.1.0.0/0.00-0.00",
+          "9LV/31.00-55.36",
+          "MAR/1.00-11.11"
+        ],
+        "bowl": [
+          "KPW.51.48.1.2",
+          "KPN.53.54.0.3",
+          "KPJ.71.60.0.1",
+          "KPQ.54.42.0.0",
+          "KPK.34.24.0.0",
+          "KPM.59.48.0.1",
+          "KPO.32.24.0.0"
+        ],
+        "extras": "0.0.18.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9ML": "Momin Qamar",
+          "9PE": "Usman Khan JNR",
+          "CWF": "Ali Hassan Baloch",
+          "FUX": "Umar Zaib",
+          "KPJ": "Benny Zuze",
+          "KPK": "Brandon Senzere",
+          "KPM": "Dhruv Patel",
+          "KPN": "Kirby Madaramete",
+          "KPO": "Leeroy Chiwaula",
+          "KPQ": "Michael Blignaut",
+          "KPW": "Panashe Mazai",
+          "KPY": "Samuel Muyambo",
+          "KQ1": "Tatenda Chimugoro",
+          "MAR": "Niqab Shafiq",
+          "MAS": "Sameer Minhas",
+          "MAY": "Daniyal Ali Khan",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan"
+        },
+        "partnerships": [
+          "CWF.8.15.MAS.23.18.40.33",
+          "MAS.119.88.9PE.78.82.199.170",
+          "9PE.43.30.MB0.36.44.83.74",
+          "MB0.1.2.MAY.3.7.4.9",
+          "MB0.15.5.9LW.2.4.17.9",
+          "MB0.2.2.MAZ.2.2.9.4",
+          "MAZ.0.0.9ML.0.1.0.1",
+          "MAZ.1.1.FUX.1.1.2.2"
+        ]
+      },
       "runs": 354,
       "team": "Pakistan U19",
       "wickets": 7

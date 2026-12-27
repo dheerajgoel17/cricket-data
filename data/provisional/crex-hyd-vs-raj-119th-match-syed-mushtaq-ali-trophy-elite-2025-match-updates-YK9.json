@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "C8A.7.13.1.0.20.17.8.5KE.5WP/-/",
+          "7P0.4.3.1.0.10.10.2.AX.E0/-/",
+          "AV.6.4.0.1.25.19.4.M8H/-/",
+          "CK.48.35.1.4.98.137.1.E1/-/",
+          "A0Q.27.16.3.2.45.54.8.5KE.5WP/-/",
+          "B82.20.11.2.1.67.85.2.5KE.G7C/-/",
+          "1DO.29.27.2.1.115.167.2.AX.E0/-/",
+          "DE.1.2.0.0.101.140.2.E1.5KE/-/",
+          "7OY.13.5.0.2/-",
+          "8FU.10.4.1.1.119.177.2.AX.5KE/-/",
+          "16W.1.1.0.0/-"
+        ],
+        "bowl": [
+          "E1.23.24.0.2",
+          "AX.25.18.0.3",
+          "5KE.38.24.0.3",
+          "5WT.29.18.0.0",
+          "CX9.34.18.0.0",
+          "M8H.25.18.0.0"
+        ],
+        "extras": "0.4.7.1.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "5KE": "Tanay Thyagarajan",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8FU": "Ashok Sharma",
+          "A0Q": "Kunal Singh Rathore",
+          "AV": "Deepak Hooda",
+          "AX": "Duplicate Chama Milind",
+          "B82": "Mukul Choudhary",
+          "C8A": "Bharat Sharma",
+          "CK": "Mahipal Lomror",
+          "CX9": "Nitin Sai Yadav",
+          "DE": "Rahul Chahar",
+          "E0": "Tanmay Agarwal",
+          "E1": "Mohammed Siraj",
+          "G7C": "Aman Rao",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": [
+          "C8A.6.7.7P0.4.3.10.10",
+          "C8A.1.6.AV.6.4.7.10",
+          "AV.0.0.CK.1.5.2.5",
+          "CK.8.4.A0Q.27.16.35.20",
+          "CK.10.10.B82.20.11.31.21",
+          "CK.29.15.1DO.19.17.52.32",
+          "1DO.1.1.DE.1.2.3.3",
+          "1DO.9.9.7OY.13.5.27.14",
+          "7OY.0.0.8FU.10.4.10.4",
+          "7OY.0.0.16W.1.1.1.1"
+        ]
+      },
       "runs": 178,
       "team": "Rajasthan",
       "wickets": 9
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "G7C.14.8.2.1.14.20.2.1DO.7OY/-/",
+          "E0.73.41.8.4.102.178.2.7OY.8FU/-/",
+          "5WP.18.8.1.2.29.51.2.1DO.CK/-/",
+          "5JK.55.36.6.2.86.146.2.7OY.8FU/-/",
+          "5JU.13.11.1.1/-",
+          "5KE.0.0.0.0/-",
+          "AX/-",
+          "M8H/-",
+          "E1/-",
+          "CX9/-",
+          "5WT/-"
+        ],
+        "bowl": [
+          "16W.33.18.0.0",
+          "8FU.27.19.0.0",
+          "1DO.35.18.0.2",
+          "AV.28.24.0.0",
+          "DE.35.12.0.0",
+          "7OY.20.12.0.2"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "5JK": "Rahul Buddhi",
+          "5JU": "Mickil Jaiswal",
+          "5KE": "Tanay Thyagarajan",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "7OY": "Manav Suthar",
+          "8FU": "Ashok Sharma",
+          "AV": "Deepak Hooda",
+          "AX": "Duplicate Chama Milind",
+          "CK": "Mahipal Lomror",
+          "CX9": "Nitin Sai Yadav",
+          "DE": "Rahul Chahar",
+          "E0": "Tanmay Agarwal",
+          "E1": "Mohammed Siraj",
+          "G7C": "Aman Rao",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": [
+          "G7C.14.7.E0.6.6.20.13",
+          "E0.12.7.5WP.18.8.31.15",
+          "E0.36.22.5JK.55.36.95.58",
+          "E0.19.6.5JU.12.10.32.16",
+          "5JU.1.1.5KE.0.0.1.1"
+        ]
+      },
       "runs": 179,
       "team": "Hyderabad",
       "wickets": 4

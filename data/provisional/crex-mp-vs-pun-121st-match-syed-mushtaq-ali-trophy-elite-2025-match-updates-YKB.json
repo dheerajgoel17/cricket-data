@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AUO.7.10.1.0.13.11.2.7O3.EN/-/",
+          "5S8.70.43.8.2.101.167.2.5JX.7O3/-/",
+          "39.27.15.6.0.39.60.2.8DQ.CI/-/",
+          "5S3.20.11.2.1.59.93.2.5JX.EN/-/",
+          "5S5.5.9.0.0.75.104.2.5VO.AXL/-/",
+          "DSE.31.16.0.3.105.172.2.7O3.EN/-/",
+          "63H.6.3.0.1/-",
+          "DSI.28.12.4.1.116.209.2.7O3.AXL/-/",
+          "DS9.11.4.1.1.118.223.4.EN/-/",
+          "5S6.2.2.0.0/-",
+          "DTG/-"
+        ],
+        "bowl": [
+          "7O3.45.24.0.3",
+          "BYL.55.24.0.0",
+          "8DQ.36.18.0.1",
+          "5JX.38.24.0.2",
+          "5VO.24.18.0.1",
+          "5KC.25.12.0.0"
+        ],
+        "extras": "0.2.11.5.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "39": "Harpreet Singh Bhatia",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5S3": "Rajat Patidar",
+          "5S5": "Rishabh Chauhan",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5VO": "Raghu Sharma",
+          "63H": "Rahul Batham",
+          "7O3": "Gurnoor Brar",
+          "8DQ": "Jassinder Singh",
+          "AUO": "Harsh Gawli",
+          "AXL": "Naman Dhir",
+          "BYL": "Ayush Goyal",
+          "CI": "Anmolpreet Singh",
+          "DS9": "Tripuresh Singh",
+          "DSE": "Aniket Verma",
+          "DSI": "Mangesh Yadav",
+          "DTG": "Shivam Shukla",
+          "EN": "Prabhsimran Singh"
+        },
+        "partnerships": [
+          "AUO.7.10.5S8.3.3.11.13",
+          "5S8.18.11.39.27.15.49.26",
+          "5S8.11.9.5S3.20.11.33.20",
+          "5S8.4.7.5S5.5.9.11.16",
+          "5S8.34.13.DSE.27.13.63.26",
+          "DSE.4.3.63H.0.1.5.4",
+          "63H.6.2.DSI.28.12.37.14",
+          "63H.0.0.DS9.11.4.14.4",
+          "63H.0.0.5S6.2.2.2.2"
+        ]
+      },
       "runs": 225,
       "team": "Madhya Pradesh",
       "wickets": 8
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "7JB.64.36.5.3.81.158.2.DTG.5S3/-/",
+          "EN.9.4.2.0.10.16.2.DSI.39/-/",
+          "CI.38.14.4.3.27.66.2.DSI.5S3/-/",
+          "AXL.7.6.1.0.39.85.4.DSI.AUO/-/",
+          "7D0.50.29.1.5.93.183.2.5S6.5S3/-/",
+          "5JX.35.21.3.2/-",
+          "5KC.5.2.1.0.98.189.4.5S6/-/",
+          "BYL.1.3.0.0.104.194.2.DTG.5S6/-/",
+          "7O3.7.3.0.1.108.203.2.DTG.DS9/-/",
+          "8DQ.0.0.0.0/-",
+          "5VO/-"
+        ],
+        "bowl": [
+          "DS9.57.24.0.0",
+          "DSI.38.18.0.2",
+          "DTG.39.19.0.3",
+          "5S8.12.6.0.0",
+          "63H.45.24.0.0",
+          "5S6.34.24.0.1"
+        ],
+        "extras": "0.1.6.3.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "39": "Harpreet Singh Bhatia",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5S3": "Rajat Patidar",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5VO": "Raghu Sharma",
+          "63H": "Rahul Batham",
+          "7D0": "Salil Arora",
+          "7JB": "Harnoor Singh",
+          "7O3": "Gurnoor Brar",
+          "8DQ": "Jassinder Singh",
+          "AUO": "Harsh Gawli",
+          "AXL": "Naman Dhir",
+          "BYL": "Ayush Goyal",
+          "CI": "Anmolpreet Singh",
+          "DS9": "Tripuresh Singh",
+          "DSI": "Mangesh Yadav",
+          "DTG": "Shivam Shukla",
+          "EN": "Prabhsimran Singh"
+        },
+        "partnerships": [
+          "7JB.7.6.EN.9.4.16.10",
+          "7JB.9.4.CI.38.14.50.18",
+          "7JB.12.6.AXL.7.6.19.12",
+          "7JB.36.20.7D0.36.22.73.42",
+          "7D0.14.7.5JX.8.6.25.13",
+          "5JX.1.3.5KC.5.2.6.5",
+          "5JX.4.3.BYL.1.3.5.6",
+          "5JX.1.1.7O3.7.3.9.4",
+          "5JX.21.8.8DQ.0.0.23.8"
+        ]
+      },
       "runs": 226,
       "team": "Punjab",
       "wickets": 8

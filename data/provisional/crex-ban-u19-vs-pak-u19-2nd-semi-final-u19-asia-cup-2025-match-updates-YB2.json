@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 159,
+      "card": {
+        "bat": [
+          "G54.9.13.0.1.31.24.2.MB1.MAS/-/",
+          "G55.14.16.1.1.28.24.2.DA7.9LW/-/",
+          "G57.20.26.1.1.73.55.2.FUT.MAZ/-/",
+          "G5B.8.23.0.0.78.59.1.FUT/-/",
+          "KLW.5.9.0.0.85.65.1.FUT/-/",
+          "D5N.9.5.2.0.94.73.2.9LV.MB1/-/",
+          "G56.7.23.0.0.128.93.2.MB0.MB1/-/",
+          "G59.33.37.1.1.159.121.4.MAZ.9LW/-/",
+          "M2F.2.5.0.0.138.105.2.FUT.MAY/-/",
+          "G5D.0.2.0.0.141.106.1.MB0/-/",
+          "D5R.1.4.0.0/-"
+        ],
+        "bowl": [
+          "DA7.22.36.0.1",
+          "MB1.19.30.1.1",
+          "MAY.33.27.0.0",
+          "FUT.20.36.1.4",
+          "9LV.17.18.0.1",
+          "MB0.10.12.0.2"
+        ],
+        "extras": "0.0.9.4.0",
+        "names": {
+          "5": "Murali Vijay",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5R": "Iqbal Hossain Emmon",
+          "DA7": "Ali Raza",
+          "FUT": "Abdul Subhan",
+          "G54": "Zawad Abrar",
+          "G55": "Rifat Beg",
+          "G56": "Farid Hasan Faysal",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5B": "Kalam Siddiki Aleen",
+          "G5D": "Saad Islam Rajin",
+          "KLW": "MD Abdullah",
+          "M2F": "Md Sobuj",
+          "MAS": "Sameer Minhas",
+          "MAY": "Daniyal Ali Khan",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam"
+        },
+        "partnerships": [
+          "G54.9.12.G55.14.16.24.28",
+          "G54.0.1.G57.0.2.0.3",
+          "G57.20.24.G5B.6.19.31.43",
+          "G5B.2.4.KLW.1.2.4.6",
+          "KLW.4.7.D5N.1.1.6.8",
+          "D5N.8.4.G56.0.5.8.9",
+          "G56.7.18.G59.12.17.20.35",
+          "G59.8.5.M2F.2.5.12.10",
+          "G59.1.1.G5D.0.2.1.3",
+          "G59.12.14.D5R.1.4.15.18"
+        ]
+      },
       "runs": 121,
       "team": "Bangladesh U19",
       "wickets": 10
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "MAS.69.57.6.2/-",
+          "MAZ.0.2.0.0.6.1.2.D5R.G56/-/",
+          "9PE.27.26.2.2.63.86.5.G59/-/",
+          "9LV.11.14.0.0/-",
+          "9LW/-",
+          "MAY/-",
+          "MB0/-",
+          "MB2/-",
+          "FUT/-",
+          "DA7/-",
+          "MB1/-"
+        ],
+        "bowl": [
+          "D5R.27.33.1.1",
+          "G5D.29.12.0.0",
+          "M2F.22.12.0.0",
+          "G59.17.18.0.1",
+          "D5N.9.6.0.0",
+          "G57.14.18.0.0"
+        ],
+        "extras": "5.0.11.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5R": "Iqbal Hossain Emmon",
+          "DA7": "Ali Raza",
+          "FUT": "Abdul Subhan",
+          "G56": "Farid Hasan Faysal",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5D": "Saad Islam Rajin",
+          "M2F": "Md Sobuj",
+          "MAS": "Sameer Minhas",
+          "MAY": "Daniyal Ali Khan",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MB2": "Mohammad Shayan"
+        },
+        "partnerships": [
+          "MAS.1.4.MAZ.0.2.1.6",
+          "MAS.48.31.9PE.27.26.85.57",
+          "MAS.20.22.9LV.11.14.37.36"
+        ]
+      },
       "runs": 123,
       "team": "Pakistan U19",
       "wickets": 2

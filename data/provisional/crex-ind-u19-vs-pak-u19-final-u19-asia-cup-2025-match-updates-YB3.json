@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "MAZ.18.14.1.2.21.31.2.KBX.FCM/-/",
+          "MAS.172.113.17.9.257.302.2.K72.KBV/-/",
+          "9PE.35.45.3.1.100.123.2.KBW.LSX/-/",
+          "9LV.56.72.2.1.225.260.2.KBW.FCM/-/",
+          "9LW.19.18.2.1.270.319.1.K72/-/",
+          "MB0.0.3.0.0.262.307.2.KBV.BZD/-/",
+          "MB2.7.6.1.0.271.319.2.KBX.JYV/-/",
+          "FUT.2.4.0.0.280.327.2.K72.KBX/-/",
+          "MAR.12.17.1.0/-",
+          "MB1.13.8.0.1/-",
+          "DA7/-"
+        ],
+        "bowl": [
+          "LSX.50.30.0.0",
+          "KBX.62.60.0.2",
+          "K72.83.60.0.3",
+          "KBV.72.60.0.1",
+          "KBW.44.60.0.2",
+          "FCM.35.30.0.0"
+        ],
+        "extras": "0.1.12.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "BZD": "Vihaan Malhotra",
+          "DA7": "Ali Raza",
+          "FCM": "Ayush Mhatre",
+          "FUT": "Abdul Subhan",
+          "JYV": "Abhigyan Kundu",
+          "K72": "Deepesh Devendran",
+          "KBV": "Kanishk Chouhan",
+          "KBW": "Khilan Patel",
+          "KBX": "Henil Patel",
+          "LSX": "Kishan Kumar Singh",
+          "MAR": "Niqab Shafiq",
+          "MAS": "Sameer Minhas",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MB2": "Mohammad Shayan"
+        },
+        "partnerships": [
+          "MAZ.18.14.MAS.11.7.31.21",
+          "MAS.53.34.9PE.35.45.92.79",
+          "MAS.75.53.9LV.56.72.137.125",
+          "MAS.33.19.9LW.9.13.42.32",
+          "9LW.5.2.MB0.0.3.5.5",
+          "9LW.5.3.MB2.7.5.12.8",
+          "MB2.0.1.FUT.0.0.0.1",
+          "FUT.2.4.MAR.6.5.8.9",
+          "MAR.6.12.MB1.13.8.20.20"
+        ]
+      },
       "runs": 347,
       "team": "Pakistan U19",
       "wickets": 8
     },
     {
       "balls": 158,
+      "card": {
+        "bat": [
+          "DBT.26.10.1.3.25.49.2.DA7.MAZ/-/",
+          "FCM.2.7.0.0.14.32.2.DA7.9LW/-/",
+          "M9B.16.9.4.0.24.49.2.MB1.MB2/-/",
+          "BZD.7.13.1.0.42.59.1.FUT/-/",
+          "LRV.9.14.1.0.58.68.2.MB1.MAR/-/",
+          "JYV.13.20.0.1.75.82.2.FUT.MAR/-/",
+          "KBV.9.23.1.0.101.94.2.DA7.9LW/-/",
+          "KBW.19.23.0.2.130.115.2.MB0.MB1/-/",
+          "KBX.6.19.0.0.140.120.2.MB0.9PE/-/",
+          "K72.36.16.6.2.158.156.2.DA7.9LV/-/",
+          "LSX.3.6.0.0/-"
+        ],
+        "bowl": [
+          "DA7.42.38.0.4",
+          "MB1.38.30.1.2",
+          "FUT.29.48.1.2",
+          "MAR.32.30.1.0",
+          "MB0.12.12.0.2"
+        ],
+        "extras": "1.2.5.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LV": "Ahmed Hussain",
+          "9LW": "Farhan Yousaf",
+          "9PE": "Usman Khan JNR",
+          "BZD": "Vihaan Malhotra",
+          "DA7": "Ali Raza",
+          "DBT": "Vaibhav Sooryavanshi",
+          "FCM": "Ayush Mhatre",
+          "FUT": "Abdul Subhan",
+          "JYV": "Abhigyan Kundu",
+          "K72": "Deepesh Devendran",
+          "KBV": "Kanishk Chouhan",
+          "KBW": "Khilan Patel",
+          "KBX": "Henil Patel",
+          "LRV": "Vedant Trivedi",
+          "LSX": "Kishan Kumar Singh",
+          "M9B": "Aaron George",
+          "MAR": "Niqab Shafiq",
+          "MAZ": "Hamza Zahoor",
+          "MB0": "Huzaifa Ahsan",
+          "MB1": "Mohammad Sayyam",
+          "MB2": "Mohammad Shayan"
+        },
+        "partnerships": [
+          "DBT.25.8.FCM.2.7.32.15",
+          "DBT.1.1.M9B.16.9.17.10",
+          "DBT.0.1.BZD.0.0.0.1",
+          "BZD.7.13.LRV.2.4.10.17",
+          "LRV.7.10.JYV.1.7.9.17",
+          "JYV.12.13.KBV.2.4.14.17",
+          "KBV.7.19.KBW.4.7.12.26",
+          "KBW.15.16.KBX.5.13.21.29",
+          "KBX.1.6.K72.4.4.5.10",
+          "K72.32.12.LSX.3.6.36.18"
+        ]
+      },
       "runs": 156,
       "team": "India U19",
       "wickets": 10

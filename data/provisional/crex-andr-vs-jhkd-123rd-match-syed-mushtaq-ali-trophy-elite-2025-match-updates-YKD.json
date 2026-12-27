@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BX.35.19.4.1.58.106.2.5X3.D9S/-/",
+          "5N8.30.18.4.1.31.61.2.DGV.CM/-/",
+          "8XQ.13.7.1.1.40.76.2.62T.8C9/-/",
+          "7OV.45.22.6.2.76.135.5.DG/-/",
+          "AU.19.19.2.0.90.153.3.DG/-/",
+          "E76.8.9.1.0.96.163.2.62T.D9S/-/",
+          "8Z0.20.12.0.2.116.199.2.16Y.62T/-/",
+          "DX.16.12.2.0/-",
+          "7RQ.1.3.0.0/-",
+          "C4E/-",
+          "2WP/-"
+        ],
+        "bowl": [
+          "DGV.30.18.0.1",
+          "DH5.34.18.0.0",
+          "16Y.38.24.0.1",
+          "62T.35.18.0.2",
+          "5X3.33.18.0.1",
+          "DG.30.24.0.2"
+        ],
+        "extras": "1.2.12.1.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "2WP": "Prithvi Raj",
+          "4": "Kuthethur Vasudevadas",
+          "5N8": "Ashwin Hebbar",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "7OV": "Nitish Kumar Reddy",
+          "7RQ": "Tripurana Vijay",
+          "8C9": "Pankaj Kumar",
+          "8XQ": "M Hemanth Reddy",
+          "8Z0": "Pyla Avinash",
+          "AU": "Ricky Bhui",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "CM": "Ishan Kishan",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DH5": "Saurabh Shekhar",
+          "DX": "Saurabh Kumar",
+          "E76": "SDNV Prasad"
+        },
+        "partnerships": [
+          "BX.30.13.5N8.30.18.61.31",
+          "BX.2.2.8XQ.13.7.15.9",
+          "BX.3.4.7OV.27.14.30.18",
+          "7OV.18.8.AU.10.10.29.18",
+          "AU.9.9.E76.7.6.18.15",
+          "E76.1.3.8Z0.9.3.10.6",
+          "8Z0.11.9.DX.15.11.36.20",
+          "DX.1.1.7RQ.1.3.4.4"
+        ]
+      },
       "runs": 203,
       "team": "Andhra",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CM.35.18.5.2.41.88.2.C4E.8XQ/-/",
+          "4P5.77.40.4.7.78.149.2.7RQ.E76/-/",
+          "177.17.10.1.1.58.119.3.7OV/-/",
+          "D9S.25.17.2.1.90.164.2.7OV.8XQ/-/",
+          "DG.3.6.0.0.91.165.2.DX.7RQ/-/",
+          "8C9.5.8.0.0.105.175.2.2WP.BX/-/",
+          "62T.6.8.1.0.114.185.1.DX/-/",
+          "5X3.14.12.1.1/-",
+          "DGV.1.1.0.0.117.188.4.BX/-/",
+          "16Y.0.0.0.0/-",
+          "DH5/-"
+        ],
+        "bowl": [
+          "7OV.32.24.0.2",
+          "C4E.37.24.0.1",
+          "2WP.37.24.0.1",
+          "7RQ.50.24.0.1",
+          "DX.21.18.0.2",
+          "8XQ.10.6.0.0"
+        ],
+        "extras": "1.6.4.0.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2WP": "Prithvi Raj",
+          "4": "Kuthethur Vasudevadas",
+          "4P5": "Virat Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "7OV": "Nitish Kumar Reddy",
+          "7RQ": "Tripurana Vijay",
+          "8C9": "Pankaj Kumar",
+          "8XQ": "M Hemanth Reddy",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "CM": "Ishan Kishan",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DH5": "Saurabh Shekhar",
+          "DX": "Saurabh Kumar",
+          "E76": "SDNV Prasad"
+        },
+        "partnerships": [
+          "CM.35.18.4P5.51.23.88.41",
+          "4P5.14.7.177.17.10.31.17",
+          "4P5.12.10.D9S.13.10.30.20",
+          "D9S.12.7.DG.3.5.15.12",
+          "DG.0.1.8C9.0.0.1.1",
+          "8C9.5.8.62T.2.6.10.14",
+          "62T.4.2.5X3.6.7.10.9",
+          "5X3.2.2.DGV.1.1.3.3",
+          "5X3.6.3.16Y.0.0.6.3"
+        ]
+      },
       "runs": 194,
       "team": "Jharkhand",
       "wickets": 8

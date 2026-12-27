@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7JB.42.30.4.1.56.80.1.7OV/-/",
+          "EN.20.16.1.2.29.41.4.DX/-/",
+          "CI.47.27.3.3.90.135.2.2WP.8XQ/-/",
+          "AXL.3.6.0.0.65.89.2.DX.7OV/-/",
+          "7D0.42.22.0.5/-",
+          "5JX.43.18.5.2.116.191.2.C4E.7OV/-/",
+          "5KC.1.1.0.0/-",
+          "BYL/-",
+          "7O3/-",
+          "ER/-",
+          "7D1/-"
+        ],
+        "bowl": [
+          "7OV.39.24.0.1",
+          "C4E.45.24.0.1",
+          "DX.24.24.0.1",
+          "2WP.53.24.0.1",
+          "E6T.23.12.0.0",
+          "8XQ.21.12.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2WP": "Prithvi Raj",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "7D0": "Salil Arora",
+          "7D1": "Ashwani Kumar",
+          "7JB": "Harnoor Singh",
+          "7O3": "Gurnoor Brar",
+          "7OV": "Nitish Kumar Reddy",
+          "8XQ": "M Hemanth Reddy",
+          "AXL": "Naman Dhir",
+          "BYL": "Ayush Goyal",
+          "C4E": "Satyanarayana Raju",
+          "CI": "Anmolpreet Singh",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": [
+          "7JB.19.13.EN.20.16.41.29",
+          "7JB.23.17.CI.16.10.39.27",
+          "CI.6.3.AXL.3.6.9.9",
+          "CI.25.14.7D0.20.11.46.25",
+          "7D0.10.8.5JX.43.18.56.26",
+          "7D0.12.3.5KC.1.1.14.4"
+        ]
+      },
       "runs": 205,
       "team": "Punjab",
       "wickets": 5
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "BX.1.3.0.0.5.7.2.7O3.EN/-/",
+          "5N8.4.2.1.0.3.6.5.7O3/-/",
+          "8XQ.109.53.11.7/-",
+          "7OV.0.2.0.0.10.12.2.BYL.7JB/-/",
+          "AU.15.15.1.1.28.35.2.7O3.5KC/-/",
+          "8Z0.13.13.2.0.49.56.1.ER/-/",
+          "E76.53.35.2.4/-",
+          "E6T/-",
+          "DX/-",
+          "C4E/-",
+          "2WP/-"
+        ],
+        "bowl": [
+          "7O3.23.24.0.3",
+          "BYL.37.18.0.1",
+          "7D1.47.24.0.0",
+          "ER.28.23.0.1",
+          "AXL.19.6.0.0",
+          "5JX.37.18.0.0",
+          "5KC.18.6.0.0"
+        ],
+        "extras": "1.1.10.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2WP": "Prithvi Raj",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5N8": "Ashwin Hebbar",
+          "7D1": "Ashwani Kumar",
+          "7JB": "Harnoor Singh",
+          "7O3": "Gurnoor Brar",
+          "7OV": "Nitish Kumar Reddy",
+          "8XQ": "M Hemanth Reddy",
+          "8Z0": "Pyla Avinash",
+          "AU": "Ricky Bhui",
+          "AXL": "Naman Dhir",
+          "BX": "KS Bharat",
+          "BYL": "Ayush Goyal",
+          "C4E": "Satyanarayana Raju",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "E76": "SDNV Prasad",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": [
+          "BX.1.2.5N8.4.2.6.4",
+          "BX.0.1.8XQ.1.1.1.2",
+          "8XQ.5.3.7OV.0.2.5.5",
+          "8XQ.6.5.AU.15.15.23.20",
+          "8XQ.6.8.8Z0.13.13.21.21",
+          "8XQ.91.36.E76.53.35.155.71"
+        ]
+      },
       "runs": 211,
       "team": "Andhra",
       "wickets": 5
