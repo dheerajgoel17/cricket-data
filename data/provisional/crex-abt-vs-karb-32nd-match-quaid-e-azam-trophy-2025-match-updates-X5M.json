@@ -5,6 +5,51 @@
   "innings": [
     {
       "balls": 480,
+      "card": {
+        "bat": [
+          "9T4.21.36.3.0.78.50.2.3CE.G2Q/-/",
+          "725.15.31.1.0.56.36.1.G2R/-/",
+          "FN.43.48.6.0.157.97.2.3CE.8I8/-/",
+          "4QP.31.67.3.0.212.133.2.D0G.APK/-/",
+          "L6.14.26.2.0.206.129.5.3CE/-/",
+          "CN9.23.55.2.0.312.175.2.G2Q.31Y/-/",
+          "3EL.89.152.7.2/-",
+          "1JT.5.7.1.0.330.192.2.D0G.8I8/-/",
+          "CYC.5.10.0.0.348.206.2.G2Q.G2R/-/",
+          "1XF.0.24.0.0.406.218.5.31Y/-/",
+          "CZS.1.24.0.0.480.258.5.31Y/-/"
+        ],
+        "bowl": [
+          "D0G.40.72.0.2",
+          "G2R.56.54.1.1",
+          "3CE.83.192.2.3",
+          "G2Q.57.138.4.2",
+          "31Y.12.24.1.2"
+        ],
+        "extras": "8.2.1.0.0",
+        "names": {
+          "1JT": "Kashif Bhatti",
+          "1XF": "Mohammad Asghar",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3EL": "Danish Aziz",
+          "4QP": "Saud Shakeel",
+          "725": "Omair Yousuf",
+          "8I8": "Ahmed Khan",
+          "9T4": "Saad Baig",
+          "APK": "Khayam Khan",
+          "CN9": "Rameez Aziz",
+          "CYC": "Saqib Khan",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "D0G": "Shahab Khan",
+          "FN": "Shan Masood",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "L6": "Usman Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         56,
         78,
@@ -23,6 +68,52 @@
     },
     {
       "balls": 355,
+      "card": {
+        "bat": [
+          "FQV.11.14.2.0.23.13.1.CYC/-/",
+          "9N2.37.82.5.0.164.78.4.CZS/-/",
+          "M42.0.3.0.0.32.13.5.CYC/-/",
+          "31Y.0.3.0.0.35.13.5.CYC/-/",
+          "7EH.26.54.2.1.141.66.2.CYC.1XF/-/",
+          "8I8.19.33.3.0.217.121.5.1JT/-/",
+          "APK.59.105.7.0.355.191.2.CYC.CZS/-/",
+          "3CE.17.30.3.0.281.149.2.1JT.9T4/-/",
+          "D0G.9.20.1.0.319.168.5.CYC/-/",
+          "G2Q.10.12.2.0.347.184.2.CYC.1XF/-/",
+          "G2R.0.2.0.0/-"
+        ],
+        "bowl": [
+          "1JT.60.114.3.2",
+          "CYC.34.91.3.7",
+          "CZS.36.54.3.0",
+          "1XF.50.78.0.0",
+          "CN9.5.12.0.0",
+          "3EL.6.6.0.0"
+        ],
+        "extras": "0.0.0.3.0",
+        "names": {
+          "1JT": "Kashif Bhatti",
+          "1XF": "Mohammad Asghar",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3EL": "Danish Aziz",
+          "7EH": "Mohammad Suleman",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "9T4": "Saad Baig",
+          "APK": "Khayam Khan",
+          "CN9": "Rameez Aziz",
+          "CYC": "Saqib Khan",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "D0G": "Shahab Khan",
+          "FQV": "Zain Ishaq",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "M42": "Umair Badshah"
+        },
+        "partnerships": []
+      },
       "fow": [
         23,
         32,
@@ -41,6 +132,51 @@
     },
     {
       "balls": 492,
+      "card": {
+        "bat": [
+          "9T4.19.36.2.0.88.68.1.G2Q/-/",
+          "725.4.15.0.0.28.9.5.G2R/-/",
+          "FN.250.234.28.6/-",
+          "4QP.33.69.4.1.222.166.2.G2Q.FQV/-/",
+          "L6.27.31.4.0.274.211.1.3CE/-/",
+          "CN9.78.81.7.0.438.392.2.31Y.M42/-/",
+          "3EL.24.26.2.0/-",
+          "1JT/-",
+          "CYC/-",
+          "1XF/-",
+          "CZS/-"
+        ],
+        "bowl": [
+          "G2R.78.84.1.1",
+          "3CE.113.168.2.1",
+          "D0G.51.48.0.0",
+          "G2Q.144.126.0.2",
+          "31Y.49.66.1.1"
+        ],
+        "extras": "12.4.0.0.0",
+        "names": {
+          "1JT": "Kashif Bhatti",
+          "1XF": "Mohammad Asghar",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3EL": "Danish Aziz",
+          "4QP": "Saud Shakeel",
+          "725": "Omair Yousuf",
+          "9T4": "Saad Baig",
+          "CN9": "Rameez Aziz",
+          "CYC": "Saqib Khan",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "D0G": "Shahab Khan",
+          "FN": "Shan Masood",
+          "FQV": "Zain Ishaq",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "L6": "Usman Khan",
+          "M42": "Umair Badshah"
+        },
+        "partnerships": []
+      },
       "fow": [
         28,
         88,
@@ -61,6 +197,53 @@
     },
     {
       "balls": 557,
+      "card": {
+        "bat": [
+          "FQV.37.73.5.0.132.83.2.1JT.CZS/-/",
+          "9N2.10.16.2.0.37.15.1.CYC/-/",
+          "M42.34.39.6.0.120.80.5.1JT/-/",
+          "31Y.48.110.5.1.325.151.8.1JT.9T4/-/",
+          "7EH.14.42.2.0.239.135.2.1XF.1JT/-/",
+          "8I8.88.174.7.4.557.325.2.CYC.3EL/-/",
+          "APK.0.1.0.0.326.151.1.1JT/-/",
+          "3CE.27.43.3.1.434.233.5.CZS/-/",
+          "D0G.56.59.10.1.551.325.2.1JT.FN/-/",
+          "G2Q.0.1.0.0.552.325.5.1JT/-/",
+          "G2R.0.0.0.0/-"
+        ],
+        "bowl": [
+          "CYC.82.119.3.2",
+          "1JT.98.234.13.6",
+          "1XF.77.120.4.1",
+          "CZS.33.54.3.1",
+          "3EL.14.18.0.0",
+          "CN9.11.12.0.0"
+        ],
+        "extras": "5.5.0.1.0",
+        "names": {
+          "1JT": "Kashif Bhatti",
+          "1XF": "Mohammad Asghar",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3EL": "Danish Aziz",
+          "7EH": "Mohammad Suleman",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "9T4": "Saad Baig",
+          "APK": "Khayam Khan",
+          "CN9": "Rameez Aziz",
+          "CYC": "Saqib Khan",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "D0G": "Shahab Khan",
+          "FN": "Shan Masood",
+          "FQV": "Zain Ishaq",
+          "G2Q": "Mehrooz Rasheed",
+          "G2R": "Aftab Ahmad",
+          "M42": "Umair Badshah"
+        },
+        "partnerships": []
+      },
       "fow": [
         37,
         120,

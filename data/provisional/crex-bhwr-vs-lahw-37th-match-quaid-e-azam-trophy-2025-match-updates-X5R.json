@@ -5,24 +5,197 @@
   "innings": [
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "HIK.15.26.3.0.43.23.2.3FS.722/-/",
+          "FQ2.1.16.0.0.41.23.5.IT/-/",
+          "CX5.12.59.1.0.158.73.2.778.M5E/-/",
+          "2Z5.37.68.5.0.182.80.5.778/-/",
+          "B20.0.12.0.0.179.80.5.18M/-/",
+          "322.12.55.1.0.295.140.5.3FS/-/",
+          "6C7.21.14.4.0.217.106.2.778.M5E/-/",
+          "M75.21.29.4.0.264.129.5.3FS/-/",
+          "M1H.1.8.0.0.278.134.3.IT/-/",
+          "M74.0.3.0.0.283.135.2.3FS.M5E/-/",
+          "M73.4.5.1.0/-"
+        ],
+        "bowl": [
+          "IT.18.54.2.2",
+          "778.26.72.6.3",
+          "3FS.51.103.4.4",
+          "9T8.21.48.1.0",
+          "18M.8.18.1.1"
+        ],
+        "extras": "14.2.0.0.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "2Z5": "Saad Khan",
+          "322": "Saifullah Bangash",
+          "3FS": "Noman Ali",
+          "5": "Murali Vijay",
+          "6C7": "Muhammad Imran Randhawa",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "9T8": "Haseeb-ur-Rehman",
+          "B20": "Mohammad Umair",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "HIK": "Mohammad Sudais",
+          "IT": "Mohammad Abbas",
+          "M1H": "Mohammad Junaid",
+          "M5E": "Khawaja Mohammad Abdullah",
+          "M73": "Muhammad Salman Hassan",
+          "M74": "Muhammad Younis",
+          "M75": "Rana Burhan Basharat"
+        },
+        "partnerships": []
+      },
       "runs": 140,
       "team": "Bahawalpur Region",
       "wickets": 10
     },
     {
       "balls": 260,
+      "card": {
+        "bat": [
+          "7GY.39.74.7.0.156.107.5.M74/-/",
+          "M72.8.13.1.0.26.16.5.6C7/-/",
+          "FPL.5.11.1.0.40.23.2.6C7.B20/-/",
+          "722.2.6.0.0.57.40.2.M73.6C7/-/",
+          "1CV.58.79.8.0.192.132.5.M1H/-/",
+          "18M.0.1.0.0.161.108.5.B20/-/",
+          "M5E.11.10.1.1.188.129.2.M1H.6C7/-/",
+          "9T8.5.13.0.0.215.147.1.M1H/-/",
+          "778.8.14.1.0.219.147.3.B20/-/",
+          "3FS.22.13.1.0.260.181.5.M74/-/",
+          "IT.9.29.1.0/-"
+        ],
+        "bowl": [
+          "6C7.36.54.1.2",
+          "M73.24.36.0.1",
+          "M74.52.68.1.2",
+          "B20.34.78.2.2",
+          "M1H.25.24.1.3"
+        ],
+        "extras": "3.7.1.3.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "1CV": "Hussain Talat",
+          "3FS": "Noman Ali",
+          "5": "Murali Vijay",
+          "6C7": "Muhammad Imran Randhawa",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "7GY": "Ali Zaryab Asif",
+          "9T8": "Haseeb-ur-Rehman",
+          "B20": "Mohammad Umair",
+          "FPL": "Attyab Ahmed",
+          "IT": "Mohammad Abbas",
+          "M1H": "Mohammad Junaid",
+          "M5E": "Khawaja Mohammad Abdullah",
+          "M72": "Mohib Haider Bhatti",
+          "M73": "Muhammad Salman Hassan",
+          "M74": "Muhammad Younis"
+        },
+        "partnerships": []
+      },
       "runs": 181,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 289,
+      "card": {
+        "bat": [
+          "HIK.0.9.0.0.11.5.2.3FS.778/-/",
+          "M75.6.24.1.0.52.17.5.IT/-/",
+          "CX5.40.99.4.0.232.118.5.9T8/-/",
+          "2Z5.1.5.0.0.62.19.2.IT.9LR/-/",
+          "322.35.59.3.0.172.87.5.IT/-/",
+          "6C7.44.49.2.0.246.154.1.9T8/-/",
+          "B20.9.13.0.1.262.162.5.3FS/-/",
+          "FQ2.8.18.1.0.289.176.5.778/-/",
+          "M73.1.6.0.0.280.175.1.778/-/",
+          "M1H.9.4.2.0.280.175.2.778.IT/-/",
+          "M74.0.4.0.0/-"
+        ],
+        "bowl": [
+          "IT.8.72.8.3",
+          "3FS.54.114.3.2",
+          "9T8.44.36.1.2",
+          "778.27.49.1.3",
+          "18M.21.18.0.0"
+        ],
+        "extras": "18.4.0.1.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "2Z5": "Saad Khan",
+          "322": "Saifullah Bangash",
+          "3FS": "Noman Ali",
+          "5": "Murali Vijay",
+          "6C7": "Muhammad Imran Randhawa",
+          "778": "Aamir Jamal",
+          "9LR": "Obaid Shahid",
+          "9T8": "Haseeb-ur-Rehman",
+          "B20": "Mohammad Umair",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "HIK": "Mohammad Sudais",
+          "IT": "Mohammad Abbas",
+          "M1H": "Mohammad Junaid",
+          "M73": "Muhammad Salman Hassan",
+          "M74": "Muhammad Younis",
+          "M75": "Rana Burhan Basharat"
+        },
+        "partnerships": []
+      },
       "runs": 176,
       "team": "Bahawalpur Region",
       "wickets": 10
     },
     {
       "balls": 261,
+      "card": {
+        "bat": [
+          "7GY.4.26.0.0.43.13.5.B20/-/",
+          "M72.10.22.1.0.71.32.5.B20/-/",
+          "M5E.14.13.2.0.57.27.5.B20/-/",
+          "FPL.4.16.0.0.82.39.5.B20/-/",
+          "722.32.58.3.0.182.89.5.M75/-/",
+          "1CV.49.90.3.1/-",
+          "18M.17.37.1.0/-",
+          "9T8/-",
+          "778/-",
+          "IT/-",
+          "3FS/-"
+        ],
+        "bowl": [
+          "6C7.9.18.0.0",
+          "B20.46.114.4.4",
+          "M1H.50.87.2.0",
+          "M75.26.42.0.1"
+        ],
+        "extras": "1.4.0.1.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "1CV": "Hussain Talat",
+          "3FS": "Noman Ali",
+          "5": "Murali Vijay",
+          "6C7": "Muhammad Imran Randhawa",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "7GY": "Ali Zaryab Asif",
+          "9T8": "Haseeb-ur-Rehman",
+          "B20": "Mohammad Umair",
+          "FPL": "Attyab Ahmed",
+          "IT": "Mohammad Abbas",
+          "M1H": "Mohammad Junaid",
+          "M5E": "Khawaja Mohammad Abdullah",
+          "M72": "Mohib Haider Bhatti",
+          "M75": "Rana Burhan Basharat"
+        },
+        "partnerships": []
+      },
       "runs": 136,
       "team": "Lahore Region Whites",
       "wickets": 5

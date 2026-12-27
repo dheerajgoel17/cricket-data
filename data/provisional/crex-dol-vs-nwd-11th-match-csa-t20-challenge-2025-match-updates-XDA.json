@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "5ZC.0.3.0.0.3.0.1.1EQ/-/",
+          "OA.43.33.5.1.78.130.8.1F6.9PS/-/",
+          "MO.17.13.3.0.31.35.1.762/-/",
+          "3JG.60.31.6.3.80.132.2.762.KE/-/",
+          "2OO.4.5.0.0.93.144.2.CEM.FHK/-/",
+          "M32.1.3.0.0.87.137.2.2PH.FHK/-/",
+          "5I3.8.8.0.0.101.152.2.2PH.1F6/-/",
+          "DCQ.5.4.1.0.97.149.1.2PH/-/",
+          "COV.1.1.0.0.101.153.4.9PS/-/",
+          "CFU.0.0.0.0/-",
+          "YI.2.1.0.0/-"
+        ],
+        "bowl": [
+          "1EQ.27.18.1.1",
+          "2PH.26.24.0.3",
+          "CEM.29.18.0.1",
+          "762.23.24.0.2",
+          "14G.18.6.0.0",
+          "1F6.20.12.0.1"
+        ],
+        "extras": "9.3.2.0.0",
+        "names": {
+          "14G": "Achille Cloete",
+          "1EQ": "Onke Nyaku",
+          "1F6": "Wihan Lubbe",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "2PH": "Alfred Mothoa",
+          "3JG": "Leus du Plooy",
+          "5I3": "Andile Simelane",
+          "5ZC": "Tshepang Dithole",
+          "762": "Caleb Seleka",
+          "9PS": "Meeka-eel Prince",
+          "CEM": "Dian Forrester",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "FHK": "Ludwich Schuld",
+          "KE": "Janneman Malan",
+          "M32": "Gomolemo Phiri",
+          "MO": "JJ Smuts",
+          "OA": "Khaya Zondo",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": [
+          "5ZC.0.3.OA.0.0.0.3",
+          "OA.18.15.MO.17.13.35.28",
+          "OA.25.18.3JG.58.29.95.47",
+          "3JG.2.2.2OO.0.0.2.2",
+          "2OO.4.4.M32.1.3.5.7",
+          "2OO.0.1.5I3.6.5.7.6",
+          "5I3.0.0.DCQ.5.4.5.4",
+          "5I3.2.3.COV.1.1.3.4",
+          "COV.0.0.CFU.0.0.1.0",
+          "CFU.0.0.YI.2.1.2.1"
+        ]
+      },
       "runs": 155,
       "team": "Dolphins",
       "wickets": 9
     },
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "FHK.0.1.0.0.1.0.1.2OO/-/",
+          "9PS.25.26.3.0.51.57.2.COV.MO/-/",
+          "1F6.7.9.1.0.17.27.2.2OO.3JG/-/",
+          "KE.6.7.1.0.28.39.1.COV/-/",
+          "5HE.26.21.2.0.74.102.1.2OO/-/",
+          "1ES.28.11.1.3.79.106.2.YI.3JG/-/",
+          "CEM.0.1.0.0.75.102.2.2OO.5I3/-/",
+          "1EQ.4.4.0.0.81.107.2.YI.M32/-/",
+          "762.2.7.0.0.93.114.2.YI.M32/-/",
+          "14G.7.8.1.0/-",
+          "2PH.8.7.2.0.102.124.2.COV.5I3/-/"
+        ],
+        "bowl": [
+          "2OO.27.18.0.4",
+          "YI.18.24.0.3",
+          "COV.20.24.0.3",
+          "MO.11.12.0.0",
+          "5I3.25.12.0.0",
+          "DCQ.21.12.0.0"
+        ],
+        "extras": "0.2.9.0.0",
+        "names": {
+          "14G": "Achille Cloete",
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "2": "Ganapathi Vignesh",
+          "2OO": "Eathan Bosch",
+          "2PH": "Alfred Mothoa",
+          "3JG": "Leus du Plooy",
+          "5HE": "Diego Rosier",
+          "5I3": "Andile Simelane",
+          "762": "Caleb Seleka",
+          "9PS": "Meeka-eel Prince",
+          "CEM": "Dian Forrester",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "FHK": "Ludwich Schuld",
+          "KE": "Janneman Malan",
+          "M32": "Gomolemo Phiri",
+          "MO": "JJ Smuts",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": [
+          "FHK.0.1.9PS.0.0.0.1",
+          "9PS.12.7.1F6.7.9.27.16",
+          "9PS.6.4.KE.6.7.12.11",
+          "9PS.7.15.5HE.10.8.18.23",
+          "5HE.16.13.1ES.28.10.45.23",
+          "1ES.0.0.CEM.0.1.0.1",
+          "1ES.0.1.1EQ.4.3.4.4",
+          "1EQ.0.1.762.1.1.1.2",
+          "762.1.6.14G.6.6.7.12",
+          "14G.1.2.2PH.8.7.10.9"
+        ]
+      },
       "runs": 124,
       "team": "North West Dragons",
       "wickets": 10

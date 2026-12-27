@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "K6.43.29.5.2.54.70.4.762/-/",
+          "1FP.11.9.1.0.19.22.5.2PH/-/",
+          "1EP.35.27.4.1.75.105.2.5I2.5HE/-/",
+          "K0.53.31.3.3.110.173.2.1EQ.9PS/-/",
+          "2OT.22.10.0.3.90.134.2.1EQ.1F6/-/",
+          "1F5.0.0.0.0.92.137.4.FHK/-/",
+          "DN7.15.9.3.0/-",
+          "5TF.7.5.0.0/-",
+          "4R/-",
+          "2ON/-",
+          "DD/-"
+        ],
+        "bowl": [
+          "1EQ.33.24.0.2",
+          "1F6.15.12.0.0",
+          "5HQ.36.18.0.0",
+          "2PH.34.24.0.1",
+          "5I2.40.24.0.1",
+          "762.36.18.0.0"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1EQ": "Onke Nyaku",
+          "1F5": "Sibonelo Makhanya",
+          "1F6": "Wihan Lubbe",
+          "1FP": "Keegan Petersen",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OT": "Donovan Ferreira",
+          "2PH": "Alfred Mothoa",
+          "4R": "Roelof van der Merwe",
+          "5HE": "Diego Rosier",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "5TF": "Duan Jansen",
+          "762": "Caleb Seleka",
+          "9PS": "Meeka-eel Prince",
+          "DD": "Lungi Ngidi",
+          "DN7": "Keagan Lion-Cachet",
+          "FHK": "Ludwich Schuld",
+          "K0": "Heinrich Klaasen",
+          "K6": "Andile Phehlukwayo"
+        },
+        "partnerships": [
+          "K6.11.10.1FP.11.9.22.19",
+          "K6.32.19.1EP.15.16.48.35",
+          "K0.3.5.2OT.22.10.64.15",
+          "K0.2.2.1F5.0.0.2.2",
+          "K0.34.14.DN7.2.4.36.18",
+          "DN7.13.5.5TF.7.5.23.10"
+        ]
+      },
       "runs": 196,
       "team": "Titans",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FHK.39.22.2.3.39.54.1.2OT/-/",
+          "KE.2.4.0.0.7.4.2.DD.5TF/-/",
+          "9PS.3.4.0.0.12.8.2.DD.K0/-/",
+          "5HE.0.1.0.0.18.19.2.5TF.K0/-/",
+          "1F6.46.32.3.2.86.131.2.1EP.2OT/-/",
+          "1ES.65.40.6.2.118.188.2.2ON.5TF/-/",
+          "5I2.25.16.3.0/-",
+          "1EQ.0.1.0.0/-",
+          "5HQ/-",
+          "762/-",
+          "2PH/-"
+        ],
+        "bowl": [
+          "4R.4.6.0.0",
+          "DD.38.24.0.2",
+          "5TF.40.24.0.1",
+          "2ON.40.24.0.1",
+          "2OT.30.18.0.1",
+          "1EP.33.24.0.1"
+        ],
+        "extras": "0.4.5.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2OT": "Donovan Ferreira",
+          "2PH": "Alfred Mothoa",
+          "4R": "Roelof van der Merwe",
+          "5HE": "Diego Rosier",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "5TF": "Duan Jansen",
+          "762": "Caleb Seleka",
+          "9PS": "Meeka-eel Prince",
+          "DD": "Lungi Ngidi",
+          "FHK": "Ludwich Schuld",
+          "K0": "Heinrich Klaasen",
+          "KE": "Janneman Malan"
+        },
+        "partnerships": [
+          "FHK.2.3.KE.2.4.4.7",
+          "FHK.1.1.9PS.3.4.4.5",
+          "FHK.11.5.5HE.0.1.11.6",
+          "FHK.25.13.1F6.10.8.35.21",
+          "1F6.36.24.1ES.41.23.77.47",
+          "1ES.24.17.5I2.25.15.57.32",
+          "5I2.0.1.1EQ.0.1.1.2"
+        ]
+      },
       "runs": 189,
       "team": "North West Dragons",
       "wickets": 6

@@ -5,6 +5,55 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "CFT.123.98.9.6.227.242.2.EF.15Q/-/",
+          "5H5.107.130.13.2.223.241.5.EF/-/",
+          "5M7.11.19.0.0.267.268.2.8OH.15Q/-/",
+          "YO.1.7.0.0.234.243.2.8OH.CH/-/",
+          "1FE.16.20.1.0.276.282.2.CH.EN/-/",
+          "2OM.20.14.3.0.292.311.2.CH.8OH/-/",
+          "CEM.30.15.3.1/-",
+          "11X.2.2.0.0/-",
+          "LM/-",
+          "751/-",
+          "1ER/-"
+        ],
+        "bowl": [
+          "CH.82.60.0.2",
+          "EF.52.60.0.2",
+          "7JM.26.18.0.0",
+          "8OH.47.60.1.2",
+          "7OY.33.24.0.0",
+          "15Q.22.24.0.0",
+          "5P9.43.42.0.0",
+          "1DH.16.12.0.0"
+        ],
+        "extras": "0.4.6.5.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "15Q": "Tilak Varma",
+          "1DH": "Abhishek Sharma",
+          "1ER": "Tshepo Moreki",
+          "1FE": "Marques Ackerman",
+          "2OM": "Delano Potgieter",
+          "5H5": "Rivaldo Moonsamy",
+          "5M7": "Rubin Hermann",
+          "5P9": "Ayush Badoni",
+          "751": "Nqaba Peter",
+          "7JM": "Nishant Sindhu",
+          "7OY": "Manav Suthar",
+          "8OH": "Harshit Rana",
+          "CEM": "Dian Forrester",
+          "CFT": "Lhuan-dre Pretorius",
+          "CH": "Khaleel Ahmed",
+          "EF": "Prasidh Krishna",
+          "EN": "Prabhsimran Singh",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "fow": [
         223,
         227,
@@ -27,6 +76,54 @@
     },
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "ES.25.30.3.0.68.57.1.11X/-/",
+          "1DH.11.8.0.1.22.31.2.1ER.8II/11.00-84.62/",
+          "15Q.11.23.2.0.55.46.1.1ER/48.50-75.78/",
+          "E2.17.20.1.0.102.82.2.2OM.1FE/62.33-123.84/",
+          "CM.53.67.3.2.200.170.2.751.CFT/-/",
+          "5P9.66.66.8.0.227.201.2.751.YO/35.50-151.06/",
+          "7JM.10.15.1.0.230.201.1.11X/7.00-73.68/",
+          "8OH.0.1.0.0.228.201.2.751.8II/10.50-150.00/",
+          "7OY.23.33.2.0.295.252.1.1ER/-/",
+          "EF.23.28.3.1.276.240.2.751.8II/-/",
+          "CH.1.4.0.0/-"
+        ],
+        "bowl": [
+          "LM.43.60.1.0",
+          "1ER.58.55.0.3",
+          "2OM.23.30.0.1",
+          "11X.48.60.0.2",
+          "CEM.28.30.0.0",
+          "751.48.60.0.4"
+        ],
+        "extras": "0.4.8.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "15Q": "Tilak Varma",
+          "1DH": "Abhishek Sharma",
+          "1ER": "Tshepo Moreki",
+          "1FE": "Marques Ackerman",
+          "2OM": "Delano Potgieter",
+          "5P9": "Ayush Badoni",
+          "751": "Nqaba Peter",
+          "7JM": "Nishant Sindhu",
+          "7OY": "Manav Suthar",
+          "8II": "Jordan Hermann",
+          "8OH": "Harshit Rana",
+          "CEM": "Dian Forrester",
+          "CFT": "Lhuan-dre Pretorius",
+          "CH": "Khaleel Ahmed",
+          "CM": "Ishan Kishan",
+          "E2": "Riyan Parag",
+          "EF": "Prasidh Krishna",
+          "ES": "Ruturaj Gaikwad",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "fow": [
         22,
         55,

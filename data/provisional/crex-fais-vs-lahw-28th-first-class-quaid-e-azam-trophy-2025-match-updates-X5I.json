@@ -5,24 +5,202 @@
   "innings": [
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "3H1.27.40.4.1.71.43.2.FTY.7MO/-/",
+          "7GY.21.56.3.0.130.74.1.FTY/-/",
+          "79B.1.8.0.0.85.44.2.7J0.CUJ/-/",
+          "9LR.43.72.7.0.219.127.2.7J0.7MO/-/",
+          "722.20.35.0.1.201.119.2.FTY.B1U/-/",
+          "18M.31.40.6.0.277.171.2.9KS.7MO/-/",
+          "1TJ.0.5.0.0.236.128.2.FTY.7MO/-/",
+          "778.5.10.0.0.255.147.5.7J0/-/",
+          "40G.19.19.4.0.288.179.1.FTY/-/",
+          "M2M.0.7.0.0.290.179.2.9KS.1MD/-/",
+          "4QN.0.0.0.0/-"
+        ],
+        "bowl": [
+          "7J0.45.96.8.3",
+          "9KS.34.62.4.2",
+          "AO4.10.6.0.0",
+          "FTY.63.96.2.5",
+          "B1U.11.18.0.0",
+          "1MD.6.12.0.0"
+        ],
+        "extras": "4.6.0.2.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "1MD": "Muhammad Faizan",
+          "1TJ": "Saad Nasim",
+          "3H1": "Umar Siddique",
+          "40G": "Duplicate Nisar Ahmed",
+          "4QN": "Ahmed Bashir",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7GY": "Ali Zaryab Asif",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "9KS": "Asad Raza",
+          "9LR": "Obaid Shahid",
+          "AO4": "Hasan Raza",
+          "B1U": "Faham ul Haq",
+          "CUJ": "Atiq-ur-Rehman",
+          "FTY": "Afaq Afridi",
+          "M2M": "Abu Bakar"
+        },
+        "partnerships": []
+      },
       "runs": 179,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 239,
+      "card": {
+        "bat": [
+          "AO4.13.42.2.0.69.30.2.40G.79B/-/",
+          "B1U.0.7.0.0.16.5.5.4QN/-/",
+          "B01.7.24.1.0.60.29.2.40G.79B/-/",
+          "CUJ.13.39.1.0.142.69.5.40G/-/",
+          "3YP.26.40.6.0.149.69.2.778.79B/-/",
+          "1MD.5.9.1.0.158.74.3.778/-/",
+          "2ZW.22.46.1.2/-",
+          "7MO.9.18.1.0.191.87.2.40G.1TJ/-/",
+          "7J0.2.5.0.0.205.92.2.778.M2M/-/",
+          "FTY.0.4.0.0.209.92.2.778.79B/-/",
+          "9KS.2.10.0.0.239.115.4.3H1/-/"
+        ],
+        "bowl": [
+          "4QN.24.54.3.1",
+          "40G.42.95.4.4",
+          "778.31.72.5.4",
+          "M2M.12.18.0.0"
+        ],
+        "extras": "0.6.5.5.0",
+        "names": {
+          "1MD": "Muhammad Faizan",
+          "1TJ": "Saad Nasim",
+          "2ZW": "Taimur Khan",
+          "3H1": "Umar Siddique",
+          "3YP": "Awais Zafar",
+          "40G": "Duplicate Nisar Ahmed",
+          "4QN": "Ahmed Bashir",
+          "5": "Murali Vijay",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "9KS": "Asad Raza",
+          "AO4": "Hasan Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CUJ": "Atiq-ur-Rehman",
+          "FTY": "Afaq Afridi",
+          "M2M": "Abu Bakar"
+        },
+        "partnerships": []
+      },
       "runs": 115,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 125,
+      "card": {
+        "bat": [
+          "3H1.4.5.1.0.5.4.2.7J0.2ZW/-/",
+          "7GY.0.2.0.0.8.4.2.9KS.B1U/-/",
+          "79B.1.7.0.0.25.6.5.7J0/-/",
+          "9LR.1.11.0.0.24.6.2.9KS.7MO/-/",
+          "1TJ.33.31.5.0.102.71.2.7J0.1MD/-/",
+          "40G.2.8.0.0.39.12.2.7J0.AO4/-/",
+          "722.0.4.0.0.46.17.2.9KS.7MO/-/",
+          "18M.25.29.4.0.94.65.2.FTY.AO4/-/",
+          "778.6.18.1.0.119.79.2.FTY.1MD/-/",
+          "M2M.3.9.0.0.125.81.2.7J0.1MD/-/",
+          "4QN.0.1.0.0/-"
+        ],
+        "bowl": [
+          "7J0.40.65.3.5",
+          "9KS.14.30.0.3",
+          "FTY.21.30.0.2"
+        ],
+        "extras": "4.2.0.0.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "1MD": "Muhammad Faizan",
+          "1TJ": "Saad Nasim",
+          "2ZW": "Taimur Khan",
+          "3H1": "Umar Siddique",
+          "40G": "Duplicate Nisar Ahmed",
+          "4QN": "Ahmed Bashir",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7GY": "Ali Zaryab Asif",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "9KS": "Asad Raza",
+          "9LR": "Obaid Shahid",
+          "AO4": "Hasan Raza",
+          "B1U": "Faham ul Haq",
+          "FTY": "Afaq Afridi",
+          "M2M": "Abu Bakar"
+        },
+        "partnerships": []
+      },
       "runs": 81,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 157,
+      "card": {
+        "bat": [
+          "AO4.16.34.2.0.91.78.2.778.79B/-/",
+          "B1U.42.49.8.0.80.58.2.778.18M/-/",
+          "1MD.20.14.4.0.109.82.2.40G.18M/-/",
+          "B01.14.23.2.1.130.110.5.4QN/-/",
+          "2ZW.14.11.2.0.133.110.5.40G/-/",
+          "CUJ.0.1.0.0.131.110.2.4QN.M2M/-/",
+          "3YP.16.12.2.1/-",
+          "7MO.20.13.2.1/-",
+          "9KS/-",
+          "7J0/-",
+          "FTY/-"
+        ],
+        "bowl": [
+          "4QN.45.49.0.2",
+          "40G.46.48.0.2",
+          "778.33.48.0.2",
+          "M2M.19.12.0.0"
+        ],
+        "extras": "1.2.1.0.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "1MD": "Muhammad Faizan",
+          "2ZW": "Taimur Khan",
+          "3YP": "Awais Zafar",
+          "40G": "Duplicate Nisar Ahmed",
+          "4QN": "Ahmed Bashir",
+          "5": "Murali Vijay",
+          "778": "Aamir Jamal",
+          "79B": "Junaid Ali",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "9KS": "Asad Raza",
+          "AO4": "Hasan Raza",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CUJ": "Atiq-ur-Rehman",
+          "FTY": "Afaq Afridi",
+          "M2M": "Abu Bakar"
+        },
+        "partnerships": []
+      },
       "runs": 146,
       "team": "Faisalabad Region",
       "wickets": 6

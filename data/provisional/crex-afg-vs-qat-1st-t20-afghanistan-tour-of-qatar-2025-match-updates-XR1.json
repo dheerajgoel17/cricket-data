@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4F3.4.2.1.0.2.4.1.CEG/2.67-53.33/",
+          "178.5.9.1.0.19.21.2.AUT.KLY/-/",
+          "2YI.66.37.6.4.86.97.1.FUP/13.00-102.79/",
+          "7SB.6.19.0.0.52.56.2.FUP.LXW/-/",
+          "163.22.28.1.0.117.143.1.AWS/13.67-113.89/",
+          "4FO.12.10.0.1.100.113.2.AWS.KLY/-/",
+          "7SO.23.12.2.2/3.50-36.84",
+          "12A.0.1.0.0.118.143.2.AWS.DNY/8.25-113.79/",
+          "93C.0.1.0.0.119.143.8.AWS.6PG/3.50-87.50/",
+          "EQ7.6.1.0.1/0.00-0.00",
+          "4FC/-"
+        ],
+        "bowl": [
+          "CEG.38.18.0.1",
+          "LXV.17.12.0.0",
+          "FUP.18.24.0.2",
+          "AUT.22.12.1.1",
+          "AWS.29.24.0.4",
+          "KLY.11.12.0.0",
+          "GAJ.13.18.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "163": "Mohammad Ishaq",
+          "178": "Imran Mir",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "4F3": "Zubaid Akbari",
+          "4FC": "Bilal Sami",
+          "4FO": "Farmanullah Safi",
+          "6PG": "Imal Liyanage",
+          "7SB": "Ijaz Ahmad Ahmadzai",
+          "7SO": "Nangeyalia Kharote",
+          "93C": "Allah Mohammad Ghazanfar",
+          "AUT": "Muhammad Ikramullah",
+          "AWS": "Owais Ahmed",
+          "CEG": "Mirza Mohammed Baig",
+          "DNY": "Shahzaib Jamil Ahmed",
+          "EQ7": "Abdullah Ahmadzai",
+          "FUP": "Mujeeb Ur Rehman",
+          "GAJ": "Muhammad Asim",
+          "KLY": "Daniel Archer",
+          "LXV": "Shariq Munir",
+          "LXW": "Zubair Ali"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Afghanistan",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LXW.0.5.0.0.5.0.2.93C.178/48.50-114.79/",
+          "LXV.6.3.0.1.9.7.2.4FC.178/20.00-126.58/",
+          "6PG.11.11.0.1.31.26.6.EQ7/26.52-118.13/",
+          "CLO.17.22.2.0.46.40.2.EQ7.93C/26.33-113.18/",
+          "GAJ.19.17.1.0.76.74.1.12A/53.00-145.87/",
+          "CEG.26.21.2.1.84.86.2.4FO.EQ7/18.80-123.68/",
+          "DNY.3.4.0.0.81.79.2.4FO.EQ7/22.56-132.72/",
+          "AUT.15.23.0.1/17.19-114.60",
+          "KLY.17.14.0.1/8.17-98.00",
+          "FUP/11.88-94.06",
+          "AWS/1.00-25.00"
+        ],
+        "bowl": [
+          "93C.9.24.1.1",
+          "4FC.31.24.0.1",
+          "4F3.13.12.0.0",
+          "EQ7.26.24.0.2",
+          "12A.20.18.0.1",
+          "4FO.19.18.0.2"
+        ],
+        "extras": "1.5.4.0.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "178": "Imran Mir",
+          "2": "Ganapathi Vignesh",
+          "4F3": "Zubaid Akbari",
+          "4FC": "Bilal Sami",
+          "4FO": "Farmanullah Safi",
+          "6PG": "Imal Liyanage",
+          "93C": "Allah Mohammad Ghazanfar",
+          "AUT": "Muhammad Ikramullah",
+          "AWS": "Owais Ahmed",
+          "CEG": "Mirza Mohammed Baig",
+          "CLO": "Mohammad Ahnaff",
+          "DNY": "Shahzaib Jamil Ahmed",
+          "EQ7": "Abdullah Ahmadzai",
+          "FUP": "Mujeeb Ur Rehman",
+          "GAJ": "Muhammad Asim",
+          "KLY": "Daniel Archer",
+          "LXV": "Shariq Munir",
+          "LXW": "Zubair Ali"
+        },
+        "partnerships": []
+      },
       "runs": 124,
       "team": "Qatar",
       "wickets": 7

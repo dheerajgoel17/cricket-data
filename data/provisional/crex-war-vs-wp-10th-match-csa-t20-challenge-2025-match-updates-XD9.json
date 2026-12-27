@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HA.2.4.0.0.13.16.2.1FA.5XV/-/",
+          "76A.27.16.4.1.26.32.2.1FA.76I/-/",
+          "75N.0.3.0.0.22.30.4.A7Q/-/",
+          "8IL.14.18.0.0.59.65.2.DO6.5XV/-/",
+          "CMH.18.17.0.1.57.64.2.DO6.1F8/-/",
+          "9PO.32.21.1.2.101.116.2.1FA.CMI/-/",
+          "HB2.5.10.0.0.73.76.2.5HJ.DO6/-/",
+          "DGA.17.16.1.0.108.120.2.DO6.5HJ/-/",
+          "76J.0.2.0.0.105.119.1.DO6/-/",
+          "L5.12.6.0.1/-",
+          "2PE.2.7.0.0/-"
+        ],
+        "bowl": [
+          "1FA.26.24.0.3",
+          "82L.36.24.0.0",
+          "76I.24.24.0.0",
+          "DO6.22.24.0.4",
+          "5HJ.24.24.0.1"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HA": "Edward Moore",
+          "5HJ": "Thomas Kaber",
+          "5XV": "Jean du Plessis",
+          "75N": "Joshua van Heerden",
+          "76A": "Valentine Kitime",
+          "76I": "Aphiwe Mnyanda",
+          "76J": "Asakhe Tshaka",
+          "82L": "Matthew Boast",
+          "8IL": "Daniel Smith",
+          "9PO": "Juan James",
+          "A7Q": "Muhammad Manack",
+          "CMH": "Oliver Whitehead",
+          "CMI": "Modiri Litheko",
+          "DGA": "Raeeq Daniels",
+          "DO6": "Wesley Bedja",
+          "HB2": "Josh Breed",
+          "L5": "Dane Paterson"
+        },
+        "partnerships": [
+          "5HA.2.4.76A.14.9.16.13",
+          "76A.13.6.75N.0.3.14.9",
+          "76A.0.1.8IL.1.3.2.4",
+          "8IL.13.14.CMH.18.17.32.31",
+          "8IL.0.1.9PO.1.1.1.2",
+          "9PO.6.4.HB2.5.10.11.14",
+          "9PO.25.16.DGA.14.12.40.28",
+          "DGA.3.2.76J.0.2.3.4",
+          "DGA.0.2.L5.1.1.1.3",
+          "L5.11.5.2PE.2.7.14.12"
+        ]
+      },
       "runs": 134,
       "team": "Western Province",
       "wickets": 9
     },
     {
       "balls": 93,
+      "card": {
+        "bat": [
+          "CMI.10.7.2.0.9.11.2.DGA.HB2/-/",
+          "A7Q.43.30.7.1.69.102.2.2PE.CMH/-/",
+          "HF3.61.43.7.1.88.131.1.HB2/-/",
+          "CRD.19.10.0.2/-",
+          "1F8.0.2.0.0.90.131.2.HB2.8IL/-/",
+          "5XV.1.1.0.0/-",
+          "5HJ/-",
+          "76I/-",
+          "82L/-",
+          "DO6/-",
+          "1FA/-"
+        ],
+        "bowl": [
+          "L5.31.18.0.0",
+          "DGA.23.12.0.1",
+          "2PE.25.18.0.1",
+          "76J.22.15.0.0",
+          "HB2.26.24.0.2",
+          "CMH.7.6.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "2": "Ganapathi Vignesh",
+          "2PE": "Mthiwekhaya Nabe",
+          "5HJ": "Thomas Kaber",
+          "5XV": "Jean du Plessis",
+          "76I": "Aphiwe Mnyanda",
+          "76J": "Asakhe Tshaka",
+          "82L": "Matthew Boast",
+          "8IL": "Daniel Smith",
+          "A7Q": "Muhammad Manack",
+          "CMH": "Oliver Whitehead",
+          "CMI": "Modiri Litheko",
+          "CRD": "JP King",
+          "DGA": "Raeeq Daniels",
+          "DO6": "Wesley Bedja",
+          "HB2": "Josh Breed",
+          "HF3": "Matthew de Villiers",
+          "L5": "Dane Paterson"
+        },
+        "partnerships": [
+          "CMI.10.7.A7Q.1.2.11.9",
+          "A7Q.42.28.HF3.48.32.91.60",
+          "HF3.13.11.CRD.16.8.29.19",
+          "CRD.0.0.1F8.0.2.0.2",
+          "CRD.3.2.5XV.1.1.4.3"
+        ]
+      },
       "runs": 135,
       "team": "Warriors",
       "wickets": 4

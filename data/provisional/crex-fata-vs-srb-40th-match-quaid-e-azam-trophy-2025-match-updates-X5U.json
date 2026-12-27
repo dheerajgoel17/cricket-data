@@ -5,24 +5,205 @@
   "innings": [
     {
       "balls": 203,
+      "card": {
+        "bat": [
+          "9MV.9.29.2.0.50.20.2.7DV.17Y/-/",
+          "CN3.19.30.4.0.69.32.2.ZP.FP1/-/",
+          "CWM.0.5.0.0.61.28.2.7DV.1DV/-/",
+          "13R.37.67.5.0.188.106.5.1DV/-/",
+          "8FV.18.24.1.1.118.64.2.7HA.4QM/-/",
+          "791.20.30.2.1.179.104.1.1DV/-/",
+          "D21.0.4.0.0.186.106.5.CYO/-/",
+          "4QL.0.6.0.0.198.106.2.CYO.FP1/-/",
+          "M59.4.7.1.0.201.110.2.1DV.FP1/-/",
+          "BFE.0.0.0.0/-",
+          "9T2.0.2.0.0.203.110.2.1DV.FP1/-/"
+        ],
+        "bowl": [
+          "7DV.16.48.3.2",
+          "ZP.35.48.1.1",
+          "CYO.14.54.2.2",
+          "7HA.32.30.1.1",
+          "1DV.11.23.1.4"
+        ],
+        "extras": "0.2.0.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "17Y": "Mohammad Huraira",
+          "1DV": "Usama Mir",
+          "2": "Ganapathi Vignesh",
+          "4QL": "Asif Afridi",
+          "4QM": "Abdullah Shafique",
+          "791": "Rehan Afridi",
+          "7DV": "Mohammad Ali",
+          "7HA": "Mehran Mumtaz",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "CWM": "Salman Khan JNR",
+          "CYO": "Hamza Nazar",
+          "D21": "Khubaib Khalil",
+          "FP1": "Afzal Manzoor",
+          "M59": "Hayatullah",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "runs": 110,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 304,
+      "card": {
+        "bat": [
+          "17Y.28.45.4.0.92.70.8.4QL.791/-/",
+          "9M1.29.24.4.0.51.52.2.M59.791/-/",
+          "4QM.11.22.2.0.84.69.2.4QL.CN3/-/",
+          "71V.27.62.2.0.205.138.1.BFE/-/",
+          "FPU.33.62.5.0.225.146.5.4QL/-/",
+          "CYO.16.30.2.0.257.165.2.M59.D21/-/",
+          "FP1.10.15.2.0.252.165.5.4QL/-/",
+          "7HA.0.1.0.0.259.165.1.4QL/-/",
+          "1DV.0.2.0.0.265.165.2.M59.CN3/-/",
+          "7DV.13.25.3.0.304.186.5.13R/-/",
+          "ZP.8.19.0.0/-"
+        ],
+        "bowl": [
+          "BFE.48.42.0.1",
+          "9T2.4.6.0.0",
+          "M59.69.84.2.3",
+          "4QL.48.144.5.5",
+          "13R.14.28.0.1"
+        ],
+        "extras": "0.3.5.3.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "17Y": "Mohammad Huraira",
+          "1DV": "Usama Mir",
+          "2": "Ganapathi Vignesh",
+          "4QL": "Asif Afridi",
+          "4QM": "Abdullah Shafique",
+          "71V": "Ayaz Tasawar",
+          "791": "Rehan Afridi",
+          "7DV": "Mohammad Ali",
+          "7HA": "Mehran Mumtaz",
+          "9M1": "Azan Awais",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "CYO": "Hamza Nazar",
+          "D21": "Khubaib Khalil",
+          "FP1": "Afzal Manzoor",
+          "FPU": "Mohsin Riaz",
+          "M59": "Hayatullah",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "runs": 186,
       "team": "Sialkot Region Blue",
       "wickets": 10
     },
     {
       "balls": 364,
+      "card": {
+        "bat": [
+          "9MV.34.39.3.0.80.62.5.CYO/-/",
+          "CN3.23.33.4.0.67.57.1.CYO/-/",
+          "CWM.52.91.7.0.243.170.2.1DV.FP1/-/",
+          "13R.30.47.5.0.173.125.1.1DV/-/",
+          "8FV.5.4.1.0.191.142.2.7HA.4QM/-/",
+          "791.30.65.2.0.311.200.2.7HA.71V/-/",
+          "D21.13.21.0.1.281.186.5.1DV/-/",
+          "4QL.16.36.2.0.363.226.8.1DV.FP1/-/",
+          "M59.4.23.0.0.356.222.5.CYO/-/",
+          "BFE.4.4.1.0/-",
+          "9T2.0.1.0.0.364.226.1.1DV/-/"
+        ],
+        "bowl": [
+          "7HA.48.96.1.2",
+          "1DV.56.106.3.5",
+          "ZP.23.24.0.0",
+          "7DV.41.48.1.0",
+          "CYO.44.90.3.3"
+        ],
+        "extras": "8.6.1.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "1DV": "Usama Mir",
+          "2": "Ganapathi Vignesh",
+          "4QL": "Asif Afridi",
+          "4QM": "Abdullah Shafique",
+          "71V": "Ayaz Tasawar",
+          "791": "Rehan Afridi",
+          "7DV": "Mohammad Ali",
+          "7HA": "Mehran Mumtaz",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "CWM": "Salman Khan JNR",
+          "CYO": "Hamza Nazar",
+          "D21": "Khubaib Khalil",
+          "FP1": "Afzal Manzoor",
+          "M59": "Hayatullah",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "runs": 226,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 172,
+      "card": {
+        "bat": [
+          "17Y.3.7.0.0.7.3.1.4QL/-/",
+          "9M1.37.66.5.0.138.110.5.M59/-/",
+          "4QM.95.85.14.4/-",
+          "71V.4.5.1.0.151.123.2.4QL.BFE/-/",
+          "FPU.8.10.0.1/-",
+          "7DV/-",
+          "ZP/-",
+          "FP1/-",
+          "7HA/-",
+          "1DV/-",
+          "CYO/-"
+        ],
+        "bowl": [
+          "9T2.14.18.0.0",
+          "4QL.39.84.2.2",
+          "M59.68.46.0.1",
+          "13R.14.12.0.0",
+          "BFE.13.12.0.0"
+        ],
+        "extras": "1.2.0.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "17Y": "Mohammad Huraira",
+          "1DV": "Usama Mir",
+          "2": "Ganapathi Vignesh",
+          "4QL": "Asif Afridi",
+          "4QM": "Abdullah Shafique",
+          "71V": "Ayaz Tasawar",
+          "7DV": "Mohammad Ali",
+          "7HA": "Mehran Mumtaz",
+          "9M1": "Azan Awais",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CYO": "Hamza Nazar",
+          "FP1": "Afzal Manzoor",
+          "FPU": "Mohsin Riaz",
+          "M59": "Hayatullah",
+          "ZP": "Mohammad Hasnain"
+        },
+        "partnerships": []
+      },
       "runs": 151,
       "team": "Sialkot Region Blue",
       "wickets": 3

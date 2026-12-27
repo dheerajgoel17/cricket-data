@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5ZC.22.16.4.0.27.34.2.M37.9PN/-/",
+          "MO.10.19.1.0.40.43.2.M37.8IL/-/",
+          "14L.12.12.1.0.56.61.2.M37.76A/-/",
+          "3JG.31.25.3.0.99.102.2.HB2.8IL/-/",
+          "2OO.0.2.0.0.58.63.2.M37.8IL/-/",
+          "M32.14.19.0.0.86.88.1.126/-/",
+          "5I3.28.18.0.2/-",
+          "CFU.2.4.0.0.109.120.2.HB2.5HA/-/",
+          "DCQ.10.6.0.1/-",
+          "YI/-",
+          "M33/-"
+        ],
+        "bowl": [
+          "126.18.24.0.1",
+          "DGA.8.12.0.0",
+          "2PE.27.18.0.0",
+          "M37.26.24.0.4",
+          "HB2.32.24.0.2",
+          "9PN.25.18.0.0"
+        ],
+        "extras": "1.1.6.1.0",
+        "names": {
+          "126": "George Linde",
+          "14L": "Bryce Parsons",
+          "2OO": "Eathan Bosch",
+          "2PE": "Mthiwekhaya Nabe",
+          "3JG": "Leus du Plooy",
+          "5HA": "Edward Moore",
+          "5I3": "Andile Simelane",
+          "5ZC": "Tshepang Dithole",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "9PN": "Abdullah Bayoumy",
+          "CFU": "Romashan Pillay",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "HB2": "Josh Breed",
+          "M32": "Gomolemo Phiri",
+          "M33": "Aryan Gopalan",
+          "M37": "Mbulelo Dube",
+          "MO": "JJ Smuts",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": [
+          "5ZC.22.16.MO.7.11.34.27",
+          "MO.3.8.14L.6.5.9.13",
+          "14L.6.7.3JG.12.9.18.16",
+          "3JG.0.0.2OO.0.2.2.2",
+          "3JG.11.9.M32.14.19.25.28",
+          "3JG.8.7.5I3.5.7.14.14",
+          "5I3.16.6.CFU.2.4.18.10",
+          "5I3.7.5.DCQ.10.6.18.11"
+        ]
+      },
       "runs": 138,
       "team": "Dolphins",
       "wickets": 7
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "76A.4.4.0.0.4.6.2.2OO.14L/-/",
+          "5HA.23.20.2.1.47.66.2.MO.5I3/-/",
+          "75N.43.36.4.1.91.114.5.14L/-/",
+          "8IL.2.6.0.0.56.72.2.MO.5ZC/-/",
+          "126.28.17.3.1.80.105.3.14L/-/",
+          "73Y.20.15.3.0/-",
+          "9PN.10.11.0.0/-",
+          "HB2/-",
+          "M37/-",
+          "2PE/-",
+          "DGA/-"
+        ],
+        "bowl": [
+          "2OO.37.24.0.1",
+          "YI.19.19.0.0",
+          "DCQ.29.18.0.0",
+          "MO.11.18.0.2",
+          "5I3.17.6.0.0",
+          "M33.11.6.0.0",
+          "14L.14.18.0.2"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "126": "George Linde",
+          "14L": "Bryce Parsons",
+          "2OO": "Eathan Bosch",
+          "2PE": "Mthiwekhaya Nabe",
+          "5": "Murali Vijay",
+          "5HA": "Edward Moore",
+          "5I3": "Andile Simelane",
+          "5ZC": "Tshepang Dithole",
+          "73Y": "Jiveshan Pillay",
+          "75N": "Joshua van Heerden",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "9PN": "Abdullah Bayoumy",
+          "DCQ": "Nqobani Mokoena",
+          "DGA": "Raeeq Daniels",
+          "HB2": "Josh Breed",
+          "M33": "Aryan Gopalan",
+          "M37": "Mbulelo Dube",
+          "MO": "JJ Smuts",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": [
+          "76A.4.4.5HA.0.0.6.4",
+          "5HA.23.20.75N.35.23.60.43",
+          "75N.3.3.8IL.2.6.6.9",
+          "75N.4.7.126.28.17.33.24",
+          "75N.1.3.73Y.8.8.9.11",
+          "73Y.12.7.9PN.10.11.25.18"
+        ]
+      },
       "runs": 139,
       "team": "Western Province",
       "wickets": 5

@@ -5,24 +5,199 @@
   "innings": [
     {
       "balls": 189,
+      "card": {
+        "bat": [
+          "AO4.17.26.2.1.41.24.2.3CE.FTP/-/",
+          "B1U.21.45.2.0.104.48.2.CY0.9N2/-/",
+          "B01.4.27.0.0.90.40.2.3CE.9N2/-/",
+          "CUJ.16.21.2.0.131.67.2.31Y.7EH/-/",
+          "3YP.1.3.0.0.109.51.2.3CE.APK/-/",
+          "CPO.2.3.0.0.112.53.8.3CE.APK/-/",
+          "7MO.7.20.1.0.148.73.2.3CE.D0G/-/",
+          "1MD.5.13.0.0.164.81.2.31Y.7EH/-/",
+          "1CW.0.3.0.0.159.75.2.3CE.7EH/-/",
+          "7MU.13.16.2.0/-",
+          "CQD.31.12.0.4.189.121.2.3CE.CY0/-/"
+        ],
+        "bowl": [
+          "D0G.0.6.1.0",
+          "G2Q.30.42.1.0",
+          "3CE.42.87.1.7",
+          "CY0.14.24.1.1",
+          "31Y.31.30.0.2"
+        ],
+        "extras": "4.0.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3YP": "Awais Zafar",
+          "7EH": "Mohammad Suleman",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "9N2": "Shahzaib Khan",
+          "AO4": "Hasan Raza",
+          "APK": "Khayam Khan",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPO": "Raees Ahmed",
+          "CQD": "Jahandad Khan",
+          "CUJ": "Atiq-ur-Rehman",
+          "CY0": "Mansoor Ali",
+          "D0G": "Shahab Khan",
+          "FTP": "Mohammad Bilal",
+          "G2Q": "Mehrooz Rasheed"
+        },
+        "partnerships": []
+      },
       "runs": 121,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 237,
+      "card": {
+        "bat": [
+          "APK.0.7.0.0.11.1.2.AO4.B01/-/",
+          "9N2.53.117.6.1.231.120.2.AO4.7MU/-/",
+          "31Y.6.12.0.0.36.19.5.AO4/-/",
+          "7EH.8.11.0.1.74.36.2.1CW.AO4/-/",
+          "M42.3.16.0.0.104.52.8.AO4.3YP/-/",
+          "8I8.31.49.4.1.192.106.2.7MU.AO4/-/",
+          "FTP.0.6.0.0.204.106.2.7MU.AO4/-/",
+          "3CE.5.9.1.0.224.116.2.7MU.1CW/-/",
+          "D0G.4.3.1.0.227.120.2.7MU.3YP/-/",
+          "G2Q.1.2.0.0/-",
+          "CY0.2.5.0.0.237.123.2.7MU.1CW/-/"
+        ],
+        "bowl": [
+          "1CW.46.66.2.1",
+          "AO4.36.114.6.4",
+          "7MU.31.57.2.5"
+        ],
+        "extras": "9.1.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CW": "Ahmed Safi Abdullah",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3YP": "Awais Zafar",
+          "7EH": "Mohammad Suleman",
+          "7MU": "Ali Asfand",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "AO4": "Hasan Raza",
+          "APK": "Khayam Khan",
+          "B01": "Asim Ali Nasir",
+          "CY0": "Mansoor Ali",
+          "D0G": "Shahab Khan",
+          "FTP": "Mohammad Bilal",
+          "G2Q": "Mehrooz Rasheed",
+          "M42": "Umair Badshah"
+        },
+        "partnerships": []
+      },
       "runs": 123,
       "team": "Abbottabad Region",
       "wickets": 10
     },
     {
       "balls": 504,
+      "card": {
+        "bat": [
+          "B1U.45.112.4.0.236.121.2.G2Q.31Y/-/",
+          "B01.14.21.2.0.35.16.2.3CE.31Y/-/",
+          "CUJ.10.24.1.0.66.29.1.31Y/-/",
+          "7MU.65.115.9.0.350.191.2.3CE.31Y/-/",
+          "AO4.0.6.0.0.248.127.2.G2Q.31Y/-/",
+          "3YP.83.116.10.3.448.252.5.3CE/-/",
+          "CPO.47.83.7.0/-",
+          "7MO.4.19.0.0.485.266.2.3CE.APK/-/",
+          "1MD.0.2.0.0.492.277.5.CY0/-/",
+          "CQD.0.3.0.0.497.278.2.3CE.CY0/-/",
+          "1CW.0.3.0.0.504.279.1.CY0/-/"
+        ],
+        "bowl": [
+          "G2Q.48.96.3.2",
+          "3CE.92.192.7.5",
+          "31Y.46.108.3.1",
+          "CY0.79.102.0.2",
+          "D0G.3.6.0.0"
+        ],
+        "extras": "6.5.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3YP": "Awais Zafar",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "AO4": "Hasan Raza",
+          "APK": "Khayam Khan",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPO": "Raees Ahmed",
+          "CQD": "Jahandad Khan",
+          "CUJ": "Atiq-ur-Rehman",
+          "CY0": "Mansoor Ali",
+          "D0G": "Shahab Khan",
+          "G2Q": "Mehrooz Rasheed"
+        },
+        "partnerships": []
+      },
       "runs": 279,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 246,
+      "card": {
+        "bat": [
+          "APK.10.19.2.0.38.12.2.AO4.CUJ/-/",
+          "9N2.39.111.4.0.230.89.5.7MU/-/",
+          "M42.2.17.0.0.64.18.8.AO4.7MO/-/",
+          "31Y.17.42.1.0.147.44.5.AO4/-/",
+          "7EH.1.6.0.0.157.48.2.AO4.CUJ/-/",
+          "8I8.1.13.0.0.177.51.8.1CW.7MO/-/",
+          "FTP.0.1.0.0.178.51.2.1CW.7MO/-/",
+          "3CE.1.4.0.0.190.57.2.1CW.7MO/-/",
+          "D0G.23.23.3.1/-",
+          "G2Q.0.1.0.0.231.89.1.7MU/-/",
+          "CY0.0.9.0.0.246.99.1.7MU/-/"
+        ],
+        "bowl": [
+          "CQD.6.18.1.0",
+          "AO4.40.114.6.4",
+          "1CW.41.90.4.3",
+          "7MU.7.24.1.3"
+        ],
+        "extras": "4.1.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CW": "Ahmed Safi Abdullah",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "7EH": "Mohammad Suleman",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "AO4": "Hasan Raza",
+          "APK": "Khayam Khan",
+          "CQD": "Jahandad Khan",
+          "CUJ": "Atiq-ur-Rehman",
+          "CY0": "Mansoor Ali",
+          "D0G": "Shahab Khan",
+          "FTP": "Mohammad Bilal",
+          "G2Q": "Mehrooz Rasheed",
+          "M42": "Umair Badshah"
+        },
+        "partnerships": []
+      },
       "runs": 99,
       "team": "Abbottabad Region",
       "wickets": 10
