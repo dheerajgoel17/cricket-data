@@ -5,6 +5,67 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4WV.14.24.2.0.48.20.2.7NY.14C/23.81-75.38/",
+          "4W4.0.4.0.0.5.1.1.4WG/31.48-109.86/",
+          "8FQ.1.10.0.0.24.8.1.7NY/23.73-75.87/",
+          "4WF.18.42.2.0.99.57.2.5F1.EW/40.10-77.64/",
+          "CZY.12.12.3.0.83.45.1.4X5/28.33-102.72/",
+          "12X.32.32.3.1.155.115.2.AP.ARH/34.67-106.22/",
+          "14N.48.49.6.0.202.148.2.AP.5GN/19.80-76.15/",
+          "D79.58.64.3.3/23.00-98.92",
+          "147.14.23.1.0.236.174.1.AP/21.00-74.62/",
+          "5FC.36.34.5.0.287.238.2.7NY.4WD/20.88-112.84/",
+          "4XA.7.6.0.0.300.250.4.5GN/14.22-64.32/"
+        ],
+        "bowl": [
+          "4WG.34.54.0.1",
+          "7NY.40.60.1.3",
+          "4X5.58.60.0.1",
+          "5F1.37.42.2.1",
+          "AP.53.60.0.3",
+          "MK.27.24.0.0"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "12X": "Jimmy Neesham",
+          "147": "Adithya Ashok",
+          "14C": "Rhys Mariu",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4W4": "Finn Allen",
+          "4WD": "Cole McConchie",
+          "4WF": "Cam Fletcher",
+          "4WG": "Fraser Sheat",
+          "4WV": "Sean Solia",
+          "4X5": "Michael Rae",
+          "4XA": "Danru Ferns",
+          "5F1": "Angus McKenzie",
+          "5FC": "Louis Delport",
+          "5GN": "Mitchell Hay",
+          "7NY": "Zak Foulkes",
+          "8FQ": "Jock McKenzie",
+          "AP": "Ish Sodhi",
+          "ARH": "Matthew Boyle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "EW": "Henry Nicholls",
+          "MK": "Michael Rippon"
+        },
+        "partnerships": [
+          "4WV.1.1.4W4.0.4.1.5",
+          "4WV.6.9.8FQ.1.10.7.19",
+          "4WV.7.14.4WF.2.10.12.24",
+          "4WF.12.23.CZY.12.12.25.35",
+          "4WF.4.9.12X.8.7.12.16",
+          "12X.24.25.14N.34.31.58.56",
+          "14N.14.18.D79.19.29.33.47",
+          "D79.10.11.147.14.23.26.34",
+          "D79.26.17.5FC.36.34.64.51",
+          "D79.3.7.4XA.7.6.12.13"
+        ]
+      },
       "fow": [
         5,
         24,
@@ -35,6 +96,61 @@
     },
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "14C.24.36.3.1.50.39.2.8FQ.4WF/27.64-82.61/",
+          "EW.52.69.7.0.156.127.8.5FC.4WF/34.92-84.39/",
+          "ARH.41.43.3.2.135.117.2.147.CZY/22.72-83.30/",
+          "5GN.86.76.4.6/20.54-75.04",
+          "4WD.12.19.1.0.203.163.2.14N.4XA/30.24-81.58/",
+          "MK.28.36.3.0/38.47-75.83",
+          "7NY/19.43-75.77",
+          "AP/23.50-60.65",
+          "5F1/17.29-82.82",
+          "4WG/22.00-75.86",
+          "4X5/16.00-123.08"
+        ],
+        "bowl": [
+          "8FQ.37.36.2.0",
+          "14N.46.48.1.1",
+          "12X.26.18.0.1",
+          "4XA.56.48.1.0",
+          "147.41.60.0.1",
+          "5FC.33.60.0.1",
+          "D79.12.6.0.0"
+        ],
+        "extras": "0.3.5.3.0",
+        "names": {
+          "12X": "Jimmy Neesham",
+          "147": "Adithya Ashok",
+          "14C": "Rhys Mariu",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4WD": "Cole McConchie",
+          "4WF": "Cam Fletcher",
+          "4WG": "Fraser Sheat",
+          "4X5": "Michael Rae",
+          "4XA": "Danru Ferns",
+          "5F1": "Angus McKenzie",
+          "5FC": "Louis Delport",
+          "5GN": "Mitchell Hay",
+          "7NY": "Zak Foulkes",
+          "8FQ": "Jock McKenzie",
+          "AP": "Ish Sodhi",
+          "ARH": "Matthew Boyle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "EW": "Henry Nicholls",
+          "MK": "Michael Rippon"
+        },
+        "partnerships": [
+          "14C.24.36.EW.14.14.39.50",
+          "EW.32.44.ARH.41.43.78.87",
+          "EW.6.10.5GN.4.11.10.21",
+          "5GN.24.28.4WD.12.19.36.47",
+          "5GN.58.37.MK.28.36.91.73"
+        ]
+      },
       "fow": [
         50,
         135,

@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FTU.0.1.0.0.1.0.2.1DU.APK/23.00-111.29/",
+          "CU6.4.4.1.0.15.14.4.APK/132.33-196.53/",
+          "4VD.59.49.7.1.97.96.8.3CE.APK/23.83-134.39/",
+          "HIM.6.6.1.0.33.45.1.3CE/-/",
+          "API.14.22.0.0.71.72.2.I1.8I8/26.50-120.45/",
+          "HIL.19.24.0.0/-",
+          "CU5.25.14.3.1/3.00-100.00",
+          "D02/13.25-80.30",
+          "D1F/11.50-191.67",
+          "5ZZ/8.60-104.88",
+          "4A3/4.00-66.67"
+        ],
+        "bowl": [
+          "1DU.35.24.0.1",
+          "D0G.41.24.0.0",
+          "3CE.15.24.0.2",
+          "31Y.17.24.0.0",
+          "I1.20.24.0.1"
+        ],
+        "extras": "1.1.1.0.0",
+        "names": {
+          "1DU": "Arshad Iqbal",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "4A3": "Duplicate Mohammad Salman",
+          "4VD": "Mohammad Akhlaq",
+          "5ZZ": "Ahmed Daniyal",
+          "8I8": "Ahmed Khan",
+          "API": "Mohammad Mohsin",
+          "APK": "Khayam Khan",
+          "CU5": "Kamran Afzal",
+          "CU6": "Mohammad Faiq",
+          "D02": "Mohammad Rameez Jr",
+          "D0G": "Shahab Khan",
+          "D1F": "Ubaid Shah",
+          "FTU": "Mohammad Saleem",
+          "HIL": "Mohammad Azeem Dar",
+          "HIM": "Zain Bin Farooq",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "FTU.0.1.CU6.0.0.0.1",
+          "CU6.4.4.4VD.10.10.14.14",
+          "4VD.25.12.HIM.6.6.31.18",
+          "4VD.12.16.API.14.22.27.38",
+          "4VD.12.11.HIL.11.15.24.26",
+          "HIL.8.9.CU5.25.14.34.23"
+        ]
+      },
       "fow": [
         1,
         15,
@@ -25,6 +77,59 @@
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "D66.9.8.2.0.10.12.2.4A3.4VD/19.56-131.34/",
+          "9N2.28.33.2.2.63.66.8.CU6.4VD/22.92-109.16/",
+          "31Y.58.41.6.2/28.39-126.90",
+          "APK.1.3.0.0.68.73.1.CU5/65.00-132.65/",
+          "9T5.31.21.2.2.102.122.2.D1F.FTU/13.27-122.69/",
+          "8I8.1.1.0.0/13.86-98.98",
+          "I1/5.25-112.50",
+          "3CE/29.00-124.88",
+          "CVT/26.20-123.58",
+          "D0G/17.43-146.99",
+          "1DU/3.83-82.14"
+        ],
+        "bowl": [
+          "D1F.25.18.0.1",
+          "4A3.14.12.0.1",
+          "CU5.22.24.0.1",
+          "5ZZ.23.11.0.0",
+          "D02.17.24.0.0",
+          "CU6.30.18.0.1"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1DU": "Arshad Iqbal",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "4A3": "Duplicate Mohammad Salman",
+          "4VD": "Mohammad Akhlaq",
+          "5ZZ": "Ahmed Daniyal",
+          "8I8": "Ahmed Khan",
+          "9N2": "Shahzaib Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CU5": "Kamran Afzal",
+          "CU6": "Mohammad Faiq",
+          "CVT": "Atizaz Habib Khan",
+          "D02": "Mohammad Rameez Jr",
+          "D0G": "Shahab Khan",
+          "D1F": "Ubaid Shah",
+          "D66": "Sajjad Ali Hashmi",
+          "FTU": "Mohammad Saleem",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "D66.9.8.9N2.2.2.12.10",
+          "9N2.26.31.31Y.28.22.54.53",
+          "31Y.6.2.APK.1.3.7.5",
+          "31Y.16.13.9T5.31.21.49.34",
+          "31Y.8.4.8I8.1.1.9.5"
+        ]
+      },
       "fow": [
         10,
         63,

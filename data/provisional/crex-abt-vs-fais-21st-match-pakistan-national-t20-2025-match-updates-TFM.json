@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "1MD.43.30.4.3.53.64.1.31Y/24.37-145.90/",
+          "9K4.0.1.0.0.7.11.1.D0G/15.50-101.09/",
+          "3YP.9.8.2.0.19.28.8.3CE.APK/43.25-131.06/",
+          "CPO.3.8.0.0.38.45.5.31Y/73.00-148.98/",
+          "G2G.15.17.1.0.87.97.2.CVT.9N2/9.00-90.00/",
+          "JW.16.10.0.2.65.82.2.31Y.D0G/22.27-148.14/",
+          "7MO.20.19.1.1.101.115.2.CVT.8I8/7.50-78.95/",
+          "1CW.10.16.1.0/11.50-104.55",
+          "CPQ.5.3.1.0.109.121.8.3CE.APK/6.00-60.00/",
+          "9ML.6.5.1.0.115.129.2.D0G.3CE/0.50-33.33/",
+          "7J0.1.1.0.0.118.134.4.CVT.D0G/19.00-146.15/"
+        ],
+        "bowl": [
+          "CYJ.24.12.0.0",
+          "D0G.22.22.0.2",
+          "3CE.21.24.0.2",
+          "31Y.26.24.0.3",
+          "I1.25.24.0.0",
+          "CVT.16.12.0.2"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3YP": "Awais Zafar",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "8I8": "Ahmed Khan",
+          "9K4": "Taimoor Sultan",
+          "9ML": "Momin Qamar",
+          "9N2": "Shahzaib Khan",
+          "APK": "Khayam Khan",
+          "CPO": "Raees Ahmed",
+          "CPQ": "Shahzad Gul",
+          "CVT": "Atizaz Habib Khan",
+          "CYJ": "Fayyaz Khan",
+          "D0G": "Shahab Khan",
+          "G2G": "Mohammad Kashif",
+          "I1": "Yasir Shah",
+          "JW": "Asif Ali"
+        },
+        "partnerships": [
+          "1MD.8.6.9K4.0.1.11.7",
+          "1MD.7.4.3YP.9.8.17.12",
+          "1MD.14.6.3YP.5.3.5.9",
+          "1MD.14.11.CPO.3.8.17.19",
+          "1MD.14.9.G2G.5.6.19.15",
+          "G2G.2.2.JW.16.10.18.12",
+          "G2G.8.9.7MO.7.13.15.22",
+          "7MO.13.6.1CW.4.8.18.14",
+          "1CW.1.5.CPQ.5.3.6.8",
+          "1CW.1.1.9ML.6.5.8.6",
+          "1CW.4.2.7J0.1.1.5.3"
+        ]
+      },
       "fow": [
         7,
         19,
@@ -23,6 +83,55 @@
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "D66.1.8.0.0.11.3.1.CPQ/21.88-138.89/",
+          "9N2.0.1.0.0.3.1.1.7J0/24.83-109.56/",
+          "31Y.63.44.7.2/27.28-126.32",
+          "APK.64.46.11.0/1.00-33.33",
+          "9T5/13.27-122.69",
+          "CVT/26.20-123.58",
+          "8I8/13.86-98.98",
+          "3CE/29.00-124.88",
+          "I1/5.25-112.50",
+          "D0G/17.43-146.99",
+          "CYJ/16.00-145.45"
+        ],
+        "bowl": [
+          "7J0.24.21.0.1",
+          "CPQ.28.24.1.1",
+          "1CW.30.24.0.0",
+          "9ML.32.18.0.0",
+          "1MD.9.6.0.0",
+          "3YP.8.6.0.0"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1CW": "Ahmed Safi Abdullah",
+          "1MD": "Muhammad Faizan",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3YP": "Awais Zafar",
+          "7J0": "Khurram Shahzad",
+          "8I8": "Ahmed Khan",
+          "9ML": "Momin Qamar",
+          "9N2": "Shahzaib Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CPQ": "Shahzad Gul",
+          "CVT": "Atizaz Habib Khan",
+          "CYJ": "Fayyaz Khan",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "D66.1.2.9N2.0.1.1.3",
+          "D66.0.6.31Y.1.2.2.8",
+          "31Y.62.42.APK.64.46.132.88"
+        ]
+      },
       "fow": [
         3,
         11

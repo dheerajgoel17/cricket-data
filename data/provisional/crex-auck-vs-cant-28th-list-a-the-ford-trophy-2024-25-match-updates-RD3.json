@@ -5,6 +5,60 @@
   "innings": [
     {
       "balls": 144,
+      "card": {
+        "bat": [
+          "14C.63.41.5.3.78.101.3.D9M/24.10-73.70/",
+          "G1U.26.26.2.0.56.73.1.5FC/33.25-92.36/",
+          "ARH.4.6.1.0.63.78.2.D9M.4XA/23.82-83.51/",
+          "5GN.9.13.0.0.92.119.2.8FQ.12X/21.04-75.16/",
+          "4WD.42.22.1.4.118.163.2.8FQ.12X/29.82-79.30/",
+          "MK.14.13.1.0.124.169.2.12X.CZY/39.83-75.39/",
+          "7NY.19.14.1.0/18.07-73.33",
+          "5F1.23.10.1.1/15.94-78.55",
+          "AP/23.50-60.65",
+          "4WG/22.00-75.86",
+          "4X5/16.00-123.08"
+        ],
+        "bowl": [
+          "4X8.23.24.0.0",
+          "4XA.55.30.0.0",
+          "12X.46.30.0.1",
+          "8FQ.37.30.0.2",
+          "5FC.15.12.0.1",
+          "D9M.26.18.0.2"
+        ],
+        "extras": "0.5.1.1.0",
+        "names": {
+          "12X": "Jimmy Neesham",
+          "14C": "Rhys Mariu",
+          "4": "Kuthethur Vasudevadas",
+          "4WD": "Cole McConchie",
+          "4WG": "Fraser Sheat",
+          "4X5": "Michael Rae",
+          "4X8": "Ben Lister",
+          "4XA": "Danru Ferns",
+          "5F1": "Angus McKenzie",
+          "5FC": "Louis Delport",
+          "5GN": "Mitchell Hay",
+          "7NY": "Zak Foulkes",
+          "8FQ": "Jock McKenzie",
+          "AP": "Ish Sodhi",
+          "ARH": "Matthew Boyle",
+          "CZY": "Bevon-John Jacobs",
+          "D9M": "Nikith Sarenda Parera",
+          "G1U": "Scott Janett",
+          "MK": "Michael Rippon"
+        },
+        "partnerships": [
+          "14C.41.30.G1U.26.26.73.56",
+          "14C.1.1.ARH.4.6.5.7",
+          "14C.21.10.5GN.2.5.23.15",
+          "5GN.7.8.4WD.11.6.18.14",
+          "4WD.31.16.MK.12.11.44.27",
+          "MK.2.2.7NY.4.4.6.6",
+          "7NY.15.10.5F1.23.10.38.20"
+        ]
+      },
       "fow": [
         56,
         63,
@@ -19,6 +73,62 @@
     },
     {
       "balls": 144,
+      "card": {
+        "bat": [
+          "4WV.39.38.2.1.94.133.2.MK.ARH/23.28-73.76/",
+          "4W4.48.32.4.3.56.79.2.AP.G1U/31.48-109.15/",
+          "8FQ.36.20.1.4.86.128.1.4X5/24.11-71.38/",
+          "4WF.43.31.4.0/39.79-75.98",
+          "CZY.22.16.2.1.132.187.4.4WD.5GN/26.70-107.23/",
+          "12X.8.7.0.0/33.69-104.96",
+          "5ET/32.52-74.50",
+          "5FC/20.88-112.84",
+          "4XA/13.56-63.87",
+          "D9M/5.67-80.95",
+          "4X8/6.00-41.86"
+        ],
+        "bowl": [
+          "4WG.48.30.0.0",
+          "7NY.40.30.0.0",
+          "4X5.36.30.0.1",
+          "AP.33.30.0.1",
+          "5F1.11.6.0.0",
+          "4WD.28.12.0.0",
+          "MK.7.6.0.1"
+        ],
+        "extras": "0.3.7.0.0",
+        "names": {
+          "12X": "Jimmy Neesham",
+          "4": "Kuthethur Vasudevadas",
+          "4W4": "Finn Allen",
+          "4WD": "Cole McConchie",
+          "4WF": "Cam Fletcher",
+          "4WG": "Fraser Sheat",
+          "4WV": "Sean Solia",
+          "4X5": "Michael Rae",
+          "4X8": "Ben Lister",
+          "4XA": "Danru Ferns",
+          "5ET": "William O'Donnell",
+          "5F1": "Angus McKenzie",
+          "5FC": "Louis Delport",
+          "5GN": "Mitchell Hay",
+          "7NY": "Zak Foulkes",
+          "8FQ": "Jock McKenzie",
+          "AP": "Ish Sodhi",
+          "ARH": "Matthew Boyle",
+          "CZY": "Bevon-John Jacobs",
+          "D9M": "Nikith Sarenda Parera",
+          "G1U": "Scott Janett",
+          "MK": "Michael Rippon"
+        },
+        "partnerships": [
+          "4WV.24.24.4W4.48.32.79.56",
+          "4WV.14.12.8FQ.36.20.49.32",
+          "4WV.1.2.4WF.2.4.5.6",
+          "4WF.31.21.CZY.22.16.54.37",
+          "4WF.10.6.12X.8.7.19.13"
+        ]
+      },
       "fow": [
         56,
         86,

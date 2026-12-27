@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "4WV.13.21.2.0.43.36.2.4VM.1IO/24.70-74.25/",
+          "D79.22.23.3.0.49.36.2.149.JX/10.00-58.82/",
+          "8FQ.0.2.0.0.45.36.2.4VM.JX/23.86-70.76/",
+          "5ET.0.2.0.0.47.36.2.4VM.JX/34.90-73.89/",
+          "4WF.66.118.7.0.290.230.4.4VI.4VJ/36.61-78.08/",
+          "CZY.45.44.3.3.130.102.2.1IO.4VI/24.13-107.22/",
+          "12X.51.39.6.2.204.176.2.14M.AZ3/33.78-104.66/",
+          "D9M.1.4.0.0.218.179.8.5HI.JX/8.00-94.12/",
+          "4XA.8.18.1.0.248.193.1.1IO/14.25-65.90/",
+          "5FC.15.21.1.0.292.230.2.149.4KS/20.71-116.94/",
+          "DH2.0.0.0.0/14.00-133.33"
+        ],
+        "bowl": [
+          "149.33.58.1.2",
+          "1IO.65.60.0.2",
+          "4VM.46.54.1.3",
+          "AZ3.30.48.0.0",
+          "5HI.46.60.1.1",
+          "14M.7.12.0.1"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "12X": "Jimmy Neesham",
+          "149": "Kristian Clarke",
+          "14M": "Fergus Lellman",
+          "1IO": "Matthew Fisher",
+          "4KS": "Jeet Raval",
+          "4VI": "Henry Cooper",
+          "4VJ": "Katene Clarke",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4XA": "Danru Ferns",
+          "5ET": "William O'Donnell",
+          "5FC": "Louis Delport",
+          "5HI": "Frederick Walker",
+          "8FQ": "Jock McKenzie",
+          "AZ3": "Josh Brown",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "D9M": "Nikith Sarenda Parera",
+          "DH2": "Angus Olliver",
+          "JX": "Tim Seifert"
+        },
+        "partnerships": [
+          "4WV.13.21.D79.22.22.36.43",
+          "D79.0.0.8FQ.0.2.0.2",
+          "D79.0.0.5ET.0.2.0.2",
+          "D79.0.1.4WF.0.1.0.2",
+          "4WF.17.37.CZY.45.44.66.81",
+          "4WF.21.35.12X.51.39.74.74",
+          "4WF.2.10.D9M.1.4.3.14",
+          "4WF.5.12.4XA.8.18.14.30",
+          "4WF.20.23.5FC.15.19.37.42",
+          "5FC.0.2.DH2.0.0.0.2"
+        ]
+      },
       "fow": [
         43,
         45,
@@ -23,6 +83,65 @@
     },
     {
       "balls": 254,
+      "card": {
+        "bat": [
+          "14M.9.15.2.0.23.11.2.4XA.4WF/25.00-80.21/",
+          "4VH.0.5.0.0.15.7.2.DH2.4XA/46.17-84.71/",
+          "JX.0.1.0.0.16.7.2.DH2.CZY/28.62-87.83/",
+          "4WX.7.18.1.0.43.21.2.4XA.D79/45.57-75.59/",
+          "4VI.24.42.3.0.121.65.1.5FC/36.04-76.97/",
+          "4KS.36.69.3.1.182.116.2.12X.D9M/39.81-85.75/",
+          "4VM.61.54.6.3.254.159.1.8FQ/52.06-105.44/",
+          "AZ3.12.32.1.0.217.130.2.12X.8FQ/13.83-97.65/",
+          "149.1.5.0.0.228.143.5.D9M/11.07-69.82/",
+          "5HI.2.10.0.0.249.159.2.D9M.8FQ/7.17-71.67/",
+          "1IO.0.3.0.0/12.67-62.30"
+        ],
+        "bowl": [
+          "DH2.26.36.2.2",
+          "4XA.32.42.0.2",
+          "5FC.30.42.0.1",
+          "12X.23.48.1.2",
+          "8FQ.17.44.1.1",
+          "D9M.29.42.0.2"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "12X": "Jimmy Neesham",
+          "149": "Kristian Clarke",
+          "14M": "Fergus Lellman",
+          "1IO": "Matthew Fisher",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WX": "Robert O'Donnell",
+          "4XA": "Danru Ferns",
+          "5FC": "Louis Delport",
+          "5HI": "Frederick Walker",
+          "8FQ": "Jock McKenzie",
+          "AZ3": "Josh Brown",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "D9M": "Nikith Sarenda Parera",
+          "DH2": "Angus Olliver",
+          "JX": "Tim Seifert"
+        },
+        "partnerships": [
+          "14M.5.10.4VH.0.5.7.15",
+          "14M.0.0.JX.0.1.0.1",
+          "14M.4.5.4WX.0.2.4.7",
+          "4WX.7.16.4VI.2.4.10.20",
+          "4VI.22.38.4KS.18.40.44.78",
+          "4KS.18.29.4VM.33.32.51.61",
+          "4VM.2.3.AZ3.12.32.14.35",
+          "4VM.12.6.149.1.5.13.11",
+          "4VM.14.11.5HI.2.10.16.21",
+          "4VM.0.2.1IO.0.3.0.5"
+        ]
+      },
       "fow": [
         15,
         16,

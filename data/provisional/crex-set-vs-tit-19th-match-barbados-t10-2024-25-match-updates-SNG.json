@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "6R6.16.8.0.2.14.20.2.BHB.DBB/20.83-204.92/",
+          "GFP.0.1.0.0.5.9.2.BHB.GF7/24.50-188.46/",
+          "87A.22.16.1.2.44.66.2.GF6.BHB/75.00-187.50/",
+          "3HS.6.6.0.1.22.29.2.FQH.GF6/29.50-190.32/",
+          "FN7.9.10.0.0.38.59.2.GF5.FQH/26.00-200.00/",
+          "GGQ.16.13.1.0.58.82.2.GF6.GF5/22.00-157.14/",
+          "GFQ.4.5.0.0.57.82.11/0.00-0.00/",
+          "GGN.4.1.1.0/0.00-0.00",
+          "GKE.1.1.0.0/-",
+          "ABM/0.00-0.00",
+          "GFS/0.00-0.00"
+        ],
+        "bowl": [
+          "BHB.17.12.0.2",
+          "FQH.11.12.0.1",
+          "GF5.18.12.0.1",
+          "GF7.15.6.0.0",
+          "GF6.15.12.0.2",
+          "NC.7.6.0.0"
+        ],
+        "extras": "2.2.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3HS": "Nicholas Kirton",
+          "6R6": "Kadeem Alleyne",
+          "87A": "Kevin Wickham",
+          "ABM": "Camarie Boyce",
+          "BHB": "Jerome Jones",
+          "DBB": "Nathan Sealy",
+          "FN7": "Demetrius Richards",
+          "FQH": "Matthew Jones",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "GF7": "Steffaun Griffith",
+          "GFP": "Zachary Carter",
+          "GFQ": "Latrell Greenidge",
+          "GFS": "Jaden Lorde",
+          "GGN": "Shakkae Marshall",
+          "GGQ": "Marlon Welcome Goodman",
+          "GKE": "Gavin Moriah",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         5,
         14,
@@ -20,6 +66,53 @@
     },
     {
       "balls": 55,
+      "card": {
+        "bat": [
+          "GF3.52.28.4.4/39.40-175.89",
+          "GF1.35.27.3.2.54.86.2.GGQ.3HS/0.00-0.00/",
+          "FQH.0.0.0.0/0.00-0.00",
+          "NC/25.17-178.70",
+          "BHB/25.00-151.52",
+          "16H/12.33-129.82",
+          "GF2/23.00-135.29",
+          "GF7/0.00-0.00",
+          "GF5/0.00-0.00",
+          "GF6/-",
+          "DBB/35.00-205.88"
+        ],
+        "bowl": [
+          "87A.10.12.0.0",
+          "GFS.14.6.0.0",
+          "GKE.14.6.0.0",
+          "GFP.13.12.0.0",
+          "GGQ.21.12.0.1",
+          "ABM.10.6.0.0",
+          "3HS.6.1.0.0"
+        ],
+        "extras": "2.2.1.0.0",
+        "names": {
+          "16H": "Nyeem Young",
+          "2": "Ganapathi Vignesh",
+          "3HS": "Nicholas Kirton",
+          "87A": "Kevin Wickham",
+          "ABM": "Camarie Boyce",
+          "BHB": "Jerome Jones",
+          "DBB": "Nathan Sealy",
+          "FQH": "Matthew Jones",
+          "GF1": "Tennyson Roach",
+          "GF2": "Carlos Maynard",
+          "GF3": "Shian Brathwaite",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "GF7": "Steffaun Griffith",
+          "GFP": "Zachary Carter",
+          "GFS": "Jaden Lorde",
+          "GGQ": "Marlon Welcome Goodman",
+          "GKE": "Gavin Moriah",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         86
       ],

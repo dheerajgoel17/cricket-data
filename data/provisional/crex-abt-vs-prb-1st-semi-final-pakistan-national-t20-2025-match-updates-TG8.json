@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "N0.148.72.10.12.115.223.2.D0G.9T5/38.93-146.00/",
+          "9OO.34.27.3.1.67.116.2.I1.31Y/25.20-116.67/",
+          "7MY.31.17.4.1.113.221.2.8I8.CVT/29.46-129.83/",
+          "10Z.2.1.0.0/29.81-125.95",
+          "773.20.5.2.2/23.06-141.92",
+          "70A/21.31-136.40",
+          "9MM/18.60-104.49",
+          "199/7.75-103.33",
+          "6JP/4.56-107.89",
+          "HTP/0.00-0.00",
+          "CZW/5.50-81.48"
+        ],
+        "bowl": [
+          "1DU.37.18.0.0",
+          "D0G.56.24.0.1",
+          "3CE.57.24.0.0",
+          "31Y.28.12.0.0",
+          "I1.29.24.0.1",
+          "8I8.36.18.0.1"
+        ],
+        "extras": "0.0.6.2.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "199": "Mohammad Amir Khan",
+          "1DU": "Arshad Iqbal",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "6JP": "Mohammad Imran Jnr",
+          "70A": "Israrullah",
+          "773": "Muhammad Amir Barki",
+          "7MY": "Maaz Sadaqat",
+          "8I8": "Ahmed Khan",
+          "9MM": "Muhammad Zulkifal",
+          "9OO": "Waqar Ahmed",
+          "9T5": "Afaq Ahmad Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CZW": "Usman Tariq",
+          "D0G": "Shahab Khan",
+          "HTP": "Nizar Ali",
+          "I1": "Yasir Shah",
+          "N0": "Sahibzada Farhan"
+        },
+        "partnerships": [
+          "N0.76.41.9OO.34.27.116.68",
+          "N0.72.30.7MY.31.17.105.47",
+          "N0.0.1.10Z.2.1.2.2",
+          "10Z.0.0.773.20.5.20.5"
+        ]
+      },
       "fow": [
         67,
         221,
@@ -16,6 +68,64 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9N2.53.43.6.2.93.139.8.CZW.9MM/23.29-106.54/",
+          "D66.37.22.6.1.41.74.2.70A.HTP/18.50-130.28/",
+          "31Y.2.3.0.0.45.77.2.10Z.7MY/29.40-127.36/",
+          "9T5.14.6.1.1.54.94.2.70A.1EC/14.75-126.43/",
+          "CVT.5.10.0.0.70.110.1.CZW/26.20-123.58/",
+          "8I8.2.4.0.0.80.118.8.10Z.9MM/14.00-98.99/",
+          "APK.13.6.0.2.89.133.2.6JP.10Z/33.00-126.92/",
+          "3CE.17.10.3.0.116.185.2.6JP.10Z/29.00-124.88/",
+          "D0G.32.17.4.2/17.43-146.99",
+          "1DU.1.2.0.0/3.83-82.14",
+          "I1/5.25-112.50"
+        ],
+        "bowl": [
+          "HTP.25.18.0.0",
+          "199.50.24.0.0",
+          "6JP.22.24.0.2",
+          "CZW.37.24.0.2",
+          "70A.20.12.0.2",
+          "10Z.31.18.0.2"
+        ],
+        "extras": "0.2.6.3.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "199": "Mohammad Amir Khan",
+          "1DU": "Arshad Iqbal",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "6JP": "Mohammad Imran Jnr",
+          "70A": "Israrullah",
+          "7MY": "Maaz Sadaqat",
+          "8I8": "Ahmed Khan",
+          "9MM": "Muhammad Zulkifal",
+          "9N2": "Shahzaib Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "APK": "Khayam Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CZW": "Usman Tariq",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "HTP": "Nizar Ali",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "9N2.31.22.D66.37.22.74.44",
+          "9N2.1.1.31Y.2.3.3.4",
+          "9N2.3.3.9T5.14.6.17.9",
+          "9N2.9.6.CVT.5.10.16.16",
+          "9N2.6.6.8I8.2.4.8.10",
+          "9N2.2.3.APK.13.6.15.9",
+          "9N2.1.2.3CE.5.2.6.4",
+          "3CE.12.8.D0G.31.15.46.23",
+          "D0G.1.2.1DU.1.2.2.4"
+        ]
+      },
       "fow": [
         41,
         45,

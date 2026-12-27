@@ -5,6 +5,50 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "GF3.42.20.6.1.31.59.2.2X2.GGG/42.50-174.66/",
+          "DBD.10.6.2.0.18.41.1.2X2/9.33-140.00/",
+          "FQH.17.15.2.0.51.98.1.GGI/0.00-0.00/",
+          "NC.1.2.0.0.36.63.5.2X2/28.92-183.60/",
+          "16H.36.14.1.4/15.14-137.66",
+          "DBB.10.4.1.1.58.119.1.AEV/43.50-217.50/",
+          "103.0.1.0.0/8.17-116.67",
+          "GF2/23.00-135.29",
+          "BHB/25.00-151.52",
+          "GF6/0.00-0.00",
+          "GF5/0.00-0.00"
+        ],
+        "bowl": [
+          "AEV.28.12.0.1",
+          "6XP.19.12.0.0",
+          "2X2.17.12.0.3",
+          "GGJ.33.12.0.0",
+          "GGI.21.12.0.1"
+        ],
+        "extras": "4.2.0.2.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "16H": "Nyeem Young",
+          "2": "Ganapathi Vignesh",
+          "2X2": "Kamau Leverock",
+          "6XP": "Giovonte Depeiza",
+          "AEV": "Amari Goodridge",
+          "BHB": "Jerome Jones",
+          "DBB": "Nathan Sealy",
+          "DBD": "Joshua Dorne",
+          "FQH": "Matthew Jones",
+          "GF2": "Carlos Maynard",
+          "GF3": "Shian Brathwaite",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "GGG": "Akeem Springer",
+          "GGI": "Deswin Currency",
+          "GGJ": "Dre Springer",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         18,
         31,
@@ -18,6 +62,51 @@
     },
     {
       "balls": 55,
+      "card": {
+        "bat": [
+          "GGC.18.8.4.0.11.23.2.FQH.BHB/17.20-134.38/",
+          "GGG.19.15.3.0.31.57.1.GF6/46.40-171.85/",
+          "6XP.41.17.1.5/17.71-169.86",
+          "GGD.1.2.0.0.34.60.2.GF6.NC/19.00-126.67/",
+          "AEV.11.4.1.1.38.71.2.GF5.GF6/34.00-161.90/",
+          "GGM.3.3.0.0.44.82.2.NC.BHB/0.00-0.00/",
+          "87.28.7.2.3/20.13-126.77",
+          "GGH/0.50-16.67",
+          "2X2/8.25-126.92",
+          "GGI/0.00-0.00",
+          "GGJ/0.00-0.00"
+        ],
+        "bowl": [
+          "103.38.12.0.0",
+          "FQH.23.12.0.1",
+          "BHB.12.6.0.0",
+          "GF5.25.12.0.1",
+          "GF6.14.7.0.2",
+          "NC.17.6.0.1"
+        ],
+        "extras": "0.0.7.1.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "2": "Ganapathi Vignesh",
+          "2X2": "Kamau Leverock",
+          "6XP": "Giovonte Depeiza",
+          "87": "Dwayne Smith",
+          "AEV": "Amari Goodridge",
+          "BHB": "Jerome Jones",
+          "FQH": "Matthew Jones",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "GGC": "Jason Greene",
+          "GGD": "Larry Babb",
+          "GGG": "Akeem Springer",
+          "GGH": "Mario Albert",
+          "GGI": "Deswin Currency",
+          "GGJ": "Dre Springer",
+          "GGM": "Jadan Jones",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         11,
         57,

@@ -5,6 +5,61 @@
   "innings": [
     {
       "balls": 186,
+      "card": {
+        "bat": [
+          "4WV.1.3.0.0.8.11.2.5EZ.1T8/24.21-73.92/",
+          "4W4.45.39.3.3.82.78.2.CTG.1T8/31.25-109.01/",
+          "8FQ.50.66.6.0.125.118.2.4W9.KN/20.88-70.17/",
+          "12X.7.7.0.1.95.88.2.CTG.BGU/33.95-104.97/",
+          "4WF.31.33.2.0/38.16-75.36",
+          "CZY.29.25.1.2.165.163.2.CTG.KN/26.44-106.25/",
+          "5ET.15.10.2.0.183.187.2.8B.BGU/33.32-73.74/",
+          "5FC.7.3.0.1/20.00-110.34",
+          "4XA/13.56-63.87",
+          "DH2/14.00-133.33",
+          "4X8/6.00-41.86"
+        ],
+        "bowl": [
+          "8B.38.36.0.1",
+          "5EZ.25.30.0.1",
+          "1T8.31.24.0.0",
+          "4W9.41.42.0.1",
+          "CTG.34.36.0.3",
+          "14H.21.18.0.0"
+        ],
+        "extras": "0.4.5.0.0",
+        "names": {
+          "12X": "Jimmy Neesham",
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "3": "Joginder Sharma",
+          "4W4": "Finn Allen",
+          "4W9": "Peter Younghusband",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4X8": "Ben Lister",
+          "4XA": "Danru Ferns",
+          "5ET": "William O'Donnell",
+          "5EZ": "Liam Dudding",
+          "5FC": "Louis Delport",
+          "8B": "Adam Milne",
+          "8FQ": "Jock McKenzie",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "CZY": "Bevon-John Jacobs",
+          "DH2": "Angus Olliver",
+          "KN": "Tom Blundell"
+        },
+        "partnerships": [
+          "4WV.1.3.4W4.10.5.11.8",
+          "4W4.35.34.8FQ.26.40.67.74",
+          "8FQ.3.6.12X.7.7.10.13",
+          "8FQ.21.20.4WF.9.10.30.30",
+          "4WF.14.15.CZY.29.25.45.40",
+          "4WF.8.8.5ET.15.10.24.18",
+          "4WF.0.0.5FC.7.3.7.3"
+        ]
+      },
       "fow": [
         8,
         82,
@@ -27,6 +82,57 @@
     },
     {
       "balls": 185,
+      "card": {
+        "bat": [
+          "14H.84.86.5.1/37.14-105.26",
+          "7KM.9.6.2.0.8.14.1.4X8/24.33-77.66/",
+          "BGU.39.49.3.1.98.95.8.5FC.4WF/17.11-58.56/",
+          "CTG.50.38.4.3.166.174.3.12X/27.27-79.79/",
+          "3QQ.9.7.0.1/29.52-79.90",
+          "KN/28.17-83.31",
+          "7IS/14.50-80.06",
+          "1T8/24.85-95.45",
+          "4W9/22.90-68.56",
+          "8B/16.10-101.32",
+          "5EZ/6.50-33.33"
+        ],
+        "bowl": [
+          "DH2.23.18.0.0",
+          "4X8.31.30.0.1",
+          "4XA.35.29.0.0",
+          "12X.36.30.0.1",
+          "8FQ.37.36.0.0",
+          "5FC.34.42.0.1"
+        ],
+        "extras": "0.2.4.1.0",
+        "names": {
+          "12X": "Jimmy Neesham",
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "3": "Joginder Sharma",
+          "3QQ": "Nick Kelly",
+          "4W9": "Peter Younghusband",
+          "4WF": "Cam Fletcher",
+          "4X8": "Ben Lister",
+          "4XA": "Danru Ferns",
+          "5EZ": "Liam Dudding",
+          "5FC": "Louis Delport",
+          "7IS": "Callum McLachlan",
+          "7KM": "Tim Robinson",
+          "8B": "Adam Milne",
+          "8FQ": "Jock McKenzie",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "DH2": "Angus Olliver",
+          "KN": "Tom Blundell"
+        },
+        "partnerships": [
+          "14H.5.2.7KM.9.6.14.8",
+          "14H.39.42.BGU.39.49.81.91",
+          "14H.28.30.CTG.50.38.79.68",
+          "14H.12.12.3QQ.9.7.24.19"
+        ]
+      },
       "fow": [
         8,
         98,

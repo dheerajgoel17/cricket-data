@@ -5,6 +5,53 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "GEM.24.13.2.2.32.59.2.NC.DBB/20.40-178.95/",
+          "104.20.8.1.2.16.39.2.GF6.DBD/16.00-137.42/",
+          "GEP.21.15.1.2.40.70.2.GF5.GF2/10.33-121.57/",
+          "GEK.3.5.0.0.47.76.4.GF2.GF3/14.50-119.18/",
+          "CU2.17.11.2.0/19.75-197.50",
+          "GEQ.19.6.0.3.56.105.1.GF6/12.29-128.36/",
+          "GES.3.2.0.0/8.80-110.00",
+          "GER/-",
+          "3HQ/0.00-0.00",
+          "192/1.00-33.33",
+          "GEO/0.50-20.00"
+        ],
+        "bowl": [
+          "BHB.45.12.0.0",
+          "FQH.29.12.0.0",
+          "GF6.11.12.0.2",
+          "GF5.9.12.0.1",
+          "NC.16.12.0.1"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "104": "Jonathan Carter",
+          "192": "Ramon Simmonds",
+          "3HQ": "Preston McSween",
+          "BHB": "Jerome Jones",
+          "CU2": "Kemar Smith",
+          "DBB": "Nathan Sealy",
+          "DBD": "Joshua Dorne",
+          "FQH": "Matthew Jones",
+          "GEK": "Marradon Bend",
+          "GEM": "Raymond Kellman",
+          "GEO": "Sadrian Ward",
+          "GEP": "Yvan Grant",
+          "GEQ": "Zidan Harewood",
+          "GER": "Andre Marshall",
+          "GES": "Zion Brathwaite",
+          "GF2": "Carlos Maynard",
+          "GF3": "Shian Brathwaite",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         16,
         32,
@@ -18,6 +65,53 @@
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "GF3.6.6.1.0.13.11.2.192.3HQ/49.80-177.86/",
+          "GF1.0.4.0.0.9.9.2.GER.GEK/17.50-125.00/",
+          "FQH.0.2.0.0.11.11.2.GER.104/0.00-0.00/",
+          "NC.45.20.6.2/25.17-178.70",
+          "16H.32.20.3.2.51.91.1.192/12.33-129.82/",
+          "DBB.17.6.2.1/35.00-205.88",
+          "DBD/9.33-140.00",
+          "GF2/23.00-135.29",
+          "BHB/25.00-151.52",
+          "GF5/0.00-0.00",
+          "GF6/0.00-0.00"
+        ],
+        "bowl": [
+          "3HQ.19.12.0.0",
+          "GER.10.12.0.2",
+          "192.24.12.0.2",
+          "GES.14.6.0.0",
+          "CU2.13.6.0.0",
+          "GEO.29.10.0.0"
+        ],
+        "extras": "0.4.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "104": "Jonathan Carter",
+          "16H": "Nyeem Young",
+          "192": "Ramon Simmonds",
+          "3HQ": "Preston McSween",
+          "BHB": "Jerome Jones",
+          "CU2": "Kemar Smith",
+          "DBB": "Nathan Sealy",
+          "DBD": "Joshua Dorne",
+          "FQH": "Matthew Jones",
+          "GEK": "Marradon Bend",
+          "GEO": "Sadrian Ward",
+          "GER": "Andre Marshall",
+          "GES": "Zion Brathwaite",
+          "GF1": "Tennyson Roach",
+          "GF2": "Carlos Maynard",
+          "GF3": "Shian Brathwaite",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         9,
         11,

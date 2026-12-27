@@ -5,6 +5,67 @@
   "innings": [
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "4Y6.78.70.13.0.118.122.2.DH2.4XA/26.93-75.66/",
+          "B7M.13.10.2.0.24.31.2.4XA.CZY/56.00-87.50/",
+          "5GF.5.11.1.0.56.60.2.4XA.5FC/27.86-91.08/",
+          "5GI.100.105.11.1.296.268.2.4XA.DLR/18.32-63.46/",
+          "4WA.12.15.2.0.139.141.2.DLR.8MA/46.81-81.51/",
+          "4X3.25.33.3.0.203.189.1.D79/24.12-82.49/",
+          "5EP.5.10.0.0.221.203.2.D9M.4XA/26.29-106.98/",
+          "5GE.1.4.0.0.227.206.2.5FC.4WF/15.53-87.42/",
+          "5G8.0.4.0.0.232.207.2.D9M.4XA/20.00-132.08/",
+          "4X7.20.25.1.0.271.239.2.4XA.4WF/8.86-82.67/",
+          "7U.0.9.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "DH2.35.36.0.1",
+          "4XA.45.50.1.4",
+          "8FQ.47.36.0.0",
+          "DLR.46.36.0.1",
+          "5FC.35.60.1.1",
+          "D9M.37.54.0.2",
+          "D79.20.24.1.1"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4WA": "Leo Carter",
+          "4WF": "Cam Fletcher",
+          "4X3": "Max Chu",
+          "4X7": "Matthew Bacon",
+          "4XA": "Danru Ferns",
+          "4Y6": "Dale Phillips",
+          "5EP": "Jake Gibson",
+          "5FC": "Louis Delport",
+          "5G8": "Andrew Hazeldine",
+          "5GE": "Ben Lockrose",
+          "5GF": "Llew Johnson",
+          "5GI": "Dean Foxcroft",
+          "7U": "Michael Clarke",
+          "8FQ": "Jock McKenzie",
+          "8MA": "Michael Sclanders",
+          "B7M": "Jamal Todd",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "D9M": "Nikith Sarenda Parera",
+          "DH2": "Angus Olliver",
+          "DLR": "Harjot Johal"
+        },
+        "partnerships": [
+          "4Y6.17.14.B7M.13.10.31.24",
+          "4Y6.23.21.5GF.5.11.29.32",
+          "4Y6.38.35.5GI.22.27.62.62",
+          "5GI.4.6.4WA.12.15.19.21",
+          "5GI.23.31.4X3.25.33.48.64",
+          "5GI.8.8.5EP.5.10.14.18",
+          "5GI.2.2.5GE.1.4.3.6",
+          "5GI.1.1.5G8.0.4.1.5",
+          "5GI.11.14.4X7.20.25.32.39",
+          "5GI.29.16.7U.0.9.29.25"
+        ]
+      },
       "fow": [
         24,
         56,
@@ -35,6 +96,66 @@
     },
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "4WV.55.61.6.1.136.111.2.5GE.4Y6/23.32-72.87/",
+          "D79.12.25.1.0.56.46.2.5G8.B7M/8.00-88.89/",
+          "8FQ.51.74.6.0.174.130.2.5GE.5GF/19.33-71.60/",
+          "8MA.2.3.0.0.142.114.8.4Y6.4X3/45.17-76.99/",
+          "4WF.55.74.4.0.296.262.2.5EP.4Y6/35.53-78.44/",
+          "CZY.63.45.2.6.264.232.2.5GI.4WA/18.57-96.30/",
+          "DLR.12.14.0.0/31.00-77.50",
+          "5FC.4.2.1.0.298.267.2.5EP.5GF/23.50-115.57/",
+          "4XA.4.1.1.0/13.75-63.95",
+          "D9M/8.00-94.12",
+          "DH2/14.00-133.33"
+        ],
+        "bowl": [
+          "7U.24.18.0.0",
+          "5G8.49.54.1.1",
+          "4X7.40.48.0.0",
+          "5GI.46.60.0.1",
+          "5EP.48.41.0.2",
+          "5GE.53.60.0.2",
+          "4Y6.8.18.0.1"
+        ],
+        "extras": "1.2.10.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4WA": "Leo Carter",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4X3": "Max Chu",
+          "4X7": "Matthew Bacon",
+          "4XA": "Danru Ferns",
+          "4Y6": "Dale Phillips",
+          "5EP": "Jake Gibson",
+          "5FC": "Louis Delport",
+          "5G8": "Andrew Hazeldine",
+          "5GE": "Ben Lockrose",
+          "5GF": "Llew Johnson",
+          "5GI": "Dean Foxcroft",
+          "7U": "Michael Clarke",
+          "8FQ": "Jock McKenzie",
+          "8MA": "Michael Sclanders",
+          "B7M": "Jamal Todd",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "D9M": "Nikith Sarenda Parera",
+          "DH2": "Angus Olliver",
+          "DLR": "Harjot Johal"
+        },
+        "partnerships": [
+          "4WV.29.31.D79.12.25.46.56",
+          "4WV.26.30.8FQ.38.50.65.80",
+          "8FQ.1.3.8MA.2.3.3.6",
+          "8FQ.12.21.4WF.4.11.16.32",
+          "4WF.35.45.CZY.63.45.102.90",
+          "4WF.16.18.DLR.12.14.30.32",
+          "DLR.0.0.5FC.4.2.5.2",
+          "DLR.0.0.4XA.4.1.4.1"
+        ]
+      },
       "fow": [
         56,
         136,

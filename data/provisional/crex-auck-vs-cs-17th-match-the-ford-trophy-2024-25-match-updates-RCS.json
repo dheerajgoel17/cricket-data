@@ -5,6 +5,70 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4WV.69.84.7.1.169.160.2.4Y3.4VU/21.14-71.61/",
+          "D79.8.9.2.0.18.13.2.4Y3.4VU/-/",
+          "8FQ.22.22.5.0.73.69.2.5EX.MF/18.80-67.14/",
+          "8MA.23.30.1.0.129.118.2.M2.4VU/49.60-77.02/",
+          "4WF.80.76.8.0.300.285.2.4Y3.4Y2/32.75-75.50/",
+          "14V.10.19.1.0.199.177.1.5EY/-/",
+          "DLR.31.40.3.1.266.236.2.4W0.AL2/-/",
+          "D9M.7.8.1.0.278.246.2.4W0.MF/9.00-100.00/",
+          "4XA.11.4.1.1.286.266.3.4Y3/14.14-58.93/",
+          "DH2.7.7.0.1.298.284.2.4Y3.AL2/21.00-150.00/",
+          "5FC.1.1.0.0/23.33-115.70",
+          "7MJ/4.00-100.00"
+        ],
+        "bowl": [
+          "4Y3.57.60.1.5",
+          "M2.60.54.0.1",
+          "4W0.56.60.0.2",
+          "5EX.25.24.0.1",
+          "5EY.49.60.0.1",
+          "B14.14.12.0.0",
+          "4VV.23.30.0.0"
+        ],
+        "extras": "0.1.15.0.0",
+        "names": {
+          "14V": "Quinn Sunde",
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4XA": "Danru Ferns",
+          "4Y2": "Jack Boyle",
+          "4Y3": "Brett Randell",
+          "5EX": "Josh Clarkson",
+          "5EY": "Jayden Lennox",
+          "5FC": "Louis Delport",
+          "7MJ": "Matt Gibson",
+          "8FQ": "Jock McKenzie",
+          "8MA": "Michael Sclanders",
+          "AL2": "Curtis Heaphy",
+          "B14": "William Clark",
+          "D79": "Lachlan Stackpole",
+          "D9M": "Nikith Sarenda Parera",
+          "DH2": "Angus Olliver",
+          "DLR": "Harjot Johal",
+          "M2": "Blair Tickner",
+          "MF": "Tom Bruce"
+        },
+        "partnerships": [
+          "4WV.2.9.D79.8.9.13.18",
+          "4WV.30.33.8FQ.22.22.56.55",
+          "4WV.26.26.8MA.23.30.49.56",
+          "4WV.11.16.4WF.25.24.42.40",
+          "4WF.7.11.14V.10.19.17.30",
+          "4WF.26.27.DLR.31.40.59.67",
+          "4WF.3.4.D9M.7.8.10.12",
+          "4WF.8.4.4XA.11.4.20.8",
+          "4WF.11.5.DH2.7.7.18.12",
+          "4WF.0.1.5FC.1.1.1.2"
+        ]
+      },
       "fow": [
         18,
         73,
@@ -23,6 +87,59 @@
     },
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "4VV.1.10.0.0.27.25.3.DH2/48.48-76.85/",
+          "4VU.45.56.8.0.98.86.1.8FQ/23.41-83.88/",
+          "4Y2.4.5.1.0.36.31.5.4XA/26.95-68.93/",
+          "MF.139.124.11.3.280.269.2.8FQ.D9M/34.19-102.43/",
+          "AL2.85.91.7.0/50.27-63.78",
+          "5EX.6.3.1.0/24.76-93.79",
+          "B14/39.70-94.30",
+          "4Y3/11.00-70.00",
+          "M2/15.50-66.52",
+          "5EY/10.25-70.69",
+          "4W0/4.00-38.46",
+          "B7P/14.00-82.35"
+        ],
+        "bowl": [
+          "DH2.47.54.2.1",
+          "4XA.63.60.0.1",
+          "5FC.68.60.0.0",
+          "8FQ.46.54.0.2",
+          "D9M.43.42.0.0",
+          "DLR.18.18.0.0"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4XA": "Danru Ferns",
+          "4Y2": "Jack Boyle",
+          "4Y3": "Brett Randell",
+          "5EX": "Josh Clarkson",
+          "5EY": "Jayden Lennox",
+          "5FC": "Louis Delport",
+          "8FQ": "Jock McKenzie",
+          "AL2": "Curtis Heaphy",
+          "B14": "William Clark",
+          "B7P": "Angus Schaw",
+          "D9M": "Nikith Sarenda Parera",
+          "DH2": "Angus Olliver",
+          "DLR": "Harjot Johal",
+          "M2": "Blair Tickner",
+          "MF": "Tom Bruce"
+        },
+        "partnerships": [
+          "4VV.1.10.4VU.23.17.25.27",
+          "4VU.1.5.4Y2.4.5.6.10",
+          "4VU.21.34.MF.32.28.55.62",
+          "MF.107.96.AL2.74.86.183.182",
+          "AL2.11.5.5EX.6.3.17.8"
+        ]
+      },
       "fow": [
         27,
         36,

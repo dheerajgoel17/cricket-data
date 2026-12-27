@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "3EH.68.82.5.0.187.146.2.X0.6EB/42.28-78.58/",
+          "4WO.18.19.1.1.51.47.2.VP.6EB/46.32-81.11/",
+          "37Q.9.17.2.0.76.65.5.VP/43.51-87.79/",
+          "4WP.23.36.3.0.128.98.2.143.6DO/32.20-71.19/",
+          "37H.22.34.1.0.186.146.1.VP/36.87-79.36/",
+          "389.24.31.2.0.260.201.2.6CW.3MB/33.22-74.44/",
+          "4WK.35.53.2.0.277.217.2.6CW.8SU/29.74-70.81/",
+          "3EV.7.8.0.0.279.218.2.6CW.6DO/35.43-74.91/",
+          "4WQ.16.9.1.1/22.90-94.24",
+          "36N.26.14.3.1/18.08-72.98",
+          "Y4/16.33-87.50"
+        ],
+        "bowl": [
+          "6CW.51.54.0.3",
+          "X0.35.48.1.1",
+          "VP.47.60.3.3",
+          "8O3.29.24.0.0",
+          "143.53.60.0.1",
+          "8SU.44.54.0.0"
+        ],
+        "extras": "0.2.8.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "36N": "Hannah Darlington",
+          "37H": "Charli Knott",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EH": "Tahlia Wilson",
+          "3EV": "Tess Flintoff",
+          "3MB": "Hollie Armitage",
+          "4WK": "Ella Hayward",
+          "4WO": "Georgia Voll",
+          "4WP": "Anika Learoyd",
+          "4WQ": "Amy Smith",
+          "6CW": "Isabelle Wong",
+          "6DO": "Alice Capsey",
+          "6EB": "Grace Scrivens",
+          "8O3": "Alexa Stonehouse",
+          "8SU": "Jodi Grewcock",
+          "VP": "Kirstie Gordon",
+          "X0": "Mahika Gaur",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "3EH.25.33.4WO.18.19.47.52",
+          "3EH.9.8.37Q.9.17.18.25",
+          "3EH.10.16.4WP.23.36.33.52",
+          "3EH.24.24.37H.22.34.48.58",
+          "3EH.0.1.389.0.0.0.1",
+          "389.24.31.4WK.26.43.55.74",
+          "4WK.9.10.3EV.7.7.16.17",
+          "3EV.0.1.4WQ.1.1.1.2",
+          "4WQ.15.8.36N.26.14.43.22"
+        ]
+      },
       "runs": 261,
       "team": "Australia A Women",
       "wickets": 8
     },
     {
       "balls": 201,
+      "card": {
+        "bat": [
+          "6EB.45.62.6.0.103.80.2.4WQ.4WO/38.76-69.21/",
+          "8SJ.9.22.1.0.48.35.1.36N/29.74-69.22/",
+          "3MB.20.26.3.0.113.87.1.4WK/37.50-83.83/",
+          "6DO.0.1.0.0.104.80.3.4WQ/23.53-74.49/",
+          "8SU.2.6.0.0.116.87.2.4WQ.36N/29.13-66.14/",
+          "6E7.4.4.1.0.124.94.2.3EV.389/36.14-103.79/",
+          "143.18.26.2.0.164.119.2.37H.4WK/16.48-92.20/",
+          "6CW.11.31.1.0/10.90-74.35",
+          "VP.10.20.1.0.189.135.5.37H/18.33-56.53/",
+          "X0.0.5.0.0.200.135.1.37H/6.83-47.67/",
+          "8O3.0.1.0.0.201.136.1.37H/14.74-61.80/"
+        ],
+        "bowl": [
+          "Y4.29.42.0.0",
+          "3EV.31.36.0.1",
+          "36N.25.42.1.1",
+          "4WK.23.30.0.1",
+          "4WQ.13.18.0.3",
+          "37H.14.33.0.4"
+        ],
+        "extras": "0.1.13.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "36N": "Hannah Darlington",
+          "37H": "Charli Knott",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "3MB": "Hollie Armitage",
+          "4WK": "Ella Hayward",
+          "4WO": "Georgia Voll",
+          "4WQ": "Amy Smith",
+          "6CW": "Isabelle Wong",
+          "6DO": "Alice Capsey",
+          "6E7": "Bess Heath",
+          "6EB": "Grace Scrivens",
+          "8O3": "Alexa Stonehouse",
+          "8SJ": "Seren Anna Smale",
+          "8SU": "Jodi Grewcock",
+          "VP": "Kirstie Gordon",
+          "X0": "Mahika Gaur",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "6EB.21.27.8SJ.9.22.35.49",
+          "6EB.23.35.3MB.18.20.45.55",
+          "3MB.0.0.6DO.0.1.0.1",
+          "3MB.2.6.8SU.2.4.7.10",
+          "8SU.0.2.6E7.0.1.0.3",
+          "6E7.4.3.143.2.5.7.8",
+          "143.16.21.6CW.7.20.25.41",
+          "6CW.4.5.VP.10.20.16.25",
+          "6CW.0.6.X0.0.5.0.11",
+          "6CW.0.0.8O3.0.1.1.1"
+        ]
+      },
       "runs": 136,
       "team": "England A Women",
       "wickets": 10

@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "6EB.14.13.2.0.26.22.2.Y4.3LB/22.96-101.95/",
+          "8SJ.14.24.1.0.50.47.1.364/27.88-109.85/",
+          "8SU.22.18.3.0.65.62.2.364.4WL/16.75-108.94/",
+          "3MB.24.21.2.0/34.05-113.22",
+          "6E7.2.5.0.0.73.71.1.36N/21.96-123.17/",
+          "143.11.9.0.1/12.43-115.32",
+          "6V0/21.56-137.59",
+          "6CW/9.71-116.20",
+          "8SN/7.00-70.00",
+          "6D1/5.25-56.76",
+          "8O3/5.50-53.66"
+        ],
+        "bowl": [
+          "Y4.8.18.0.1",
+          "3EV.15.12.0.0",
+          "37H.17.18.0.0",
+          "36N.24.17.0.1",
+          "364.7.12.0.2",
+          "4WL.17.12.0.0"
+        ],
+        "extras": "0.0.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "143": "Mady Villiers",
+          "364": "Heather Graham",
+          "36N": "Hannah Darlington",
+          "37H": "Charli Knott",
+          "3EV": "Tess Flintoff",
+          "3LB": "Madeline Penna",
+          "3MB": "Hollie Armitage",
+          "4WL": "Sophie Day",
+          "6CW": "Isabelle Wong",
+          "6D1": "Georgia Davis",
+          "6E7": "Bess Heath",
+          "6EB": "Grace Scrivens",
+          "6V0": "Emma Jones",
+          "8O3": "Alexa Stonehouse",
+          "8SJ": "Seren Anna Smale",
+          "8SN": "Ryana MacDonald-Gay",
+          "8SU": "Jodi Grewcock",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "6EB.14.13.8SJ.8.13.22.26",
+          "8SJ.6.11.8SU.19.13.25.24",
+          "8SU.3.5.3MB.12.10.15.15",
+          "3MB.6.4.6E7.2.5.9.9",
+          "3MB.6.7.143.11.9.17.16"
+        ]
+      },
       "runs": 88,
       "team": "England A Women",
       "wickets": 4

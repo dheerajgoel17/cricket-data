@@ -5,6 +5,53 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "BIX.4.6.1.0.6.4.2.GGY.NC/29.13-165.25/",
+          "GFI.1.2.0.0.14.12.5.GGY/23.25-138.81/",
+          "GIP.2.4.0.0.11.10.1.103/13.80-168.29/",
+          "21A.10.6.2.0.25.45.2.GF5.BHB/21.38-185.87/",
+          "GFD.38.24.5.1/0.50-16.67",
+          "GFF.33.19.3.1/16.00-117.07",
+          "GF9/0.00-0.00",
+          "GGW/21.00-123.53",
+          "GF8/6.00-200.00",
+          "ABO/2.00-200.00",
+          "GFG/3.00-60.00"
+        ],
+        "bowl": [
+          "GGY.19.12.0.2",
+          "103.15.12.0.1",
+          "GF7.19.6.0.0",
+          "GF5.14.12.0.1",
+          "GF6.12.12.0.0",
+          "FQH.21.6.0.0"
+        ],
+        "extras": "0.1.11.1.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "2": "Ganapathi Vignesh",
+          "21A": "Roshon Primus",
+          "ABO": "Jair McAllister",
+          "BHB": "Jerome Jones",
+          "BIX": "Ryshon Williams",
+          "FQH": "Matthew Jones",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "GF7": "Steffaun Griffith",
+          "GF8": "Jamali Lynch",
+          "GF9": "Garry Austin",
+          "GFD": "Shamar Forde",
+          "GFF": "Jayden Roberts",
+          "GFG": "Jatario Prescod",
+          "GFI": "Athelbert Brathwaite",
+          "GGW": "Shaquille Cumberbatch",
+          "GGY": "Damian Davis",
+          "GIP": "Armani Best",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         6,
         11,
@@ -23,6 +70,51 @@
     },
     {
       "balls": 51,
+      "card": {
+        "bat": [
+          "GF3.2.6.0.0.15.17.1.GGW/42.43-178.92/",
+          "103.0.1.0.0.2.2.1.ABO/8.17-113.95/",
+          "GF2.1.5.0.0.7.3.1.GF9/23.00-135.29/",
+          "16H.0.1.0.0.8.3.1.GF9/20.29-156.04/",
+          "NC.63.27.4.5/26.77-182.20",
+          "BHB.6.5.1.0.25.35.2.GGW.GF9/25.00-151.52/",
+          "FQH.24.10.4.1/8.50-85.00",
+          "GF7/0.00-0.00",
+          "GF5/0.00-0.00",
+          "GF6/0.00-0.00",
+          "GGY/0.00-0.00"
+        ],
+        "bowl": [
+          "ABO.23.9.0.1",
+          "GF9.11.12.0.2",
+          "GGW.18.12.0.2",
+          "BIX.15.6.0.0",
+          "GFG.19.6.0.0",
+          "GFF.16.6.0.0"
+        ],
+        "extras": "2.1.2.4.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "16H": "Nyeem Young",
+          "2": "Ganapathi Vignesh",
+          "ABO": "Jair McAllister",
+          "BHB": "Jerome Jones",
+          "BIX": "Ryshon Williams",
+          "FQH": "Matthew Jones",
+          "GF2": "Carlos Maynard",
+          "GF3": "Shian Brathwaite",
+          "GF5": "Kemar Harte",
+          "GF6": "Shamar Marshall",
+          "GF7": "Steffaun Griffith",
+          "GF9": "Garry Austin",
+          "GFF": "Jayden Roberts",
+          "GFG": "Jatario Prescod",
+          "GGW": "Shaquille Cumberbatch",
+          "GGY": "Damian Davis",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         2,
         7,
