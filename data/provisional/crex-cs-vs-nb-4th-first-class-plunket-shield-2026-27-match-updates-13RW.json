@@ -6,24 +6,212 @@
   "innings": [
     {
       "balls": 370,
+      "card": {
+        "bat": [
+          "AL2.16.53.1.0.96.31.1.149/-/",
+          "M7X.0.5.0.0.11.0.2.MX.14F/-/",
+          "4VV.14.40.2.0.98.31.1.DI9/-/",
+          "MF.31.33.5.0.170.83.2.4VM.149/-/",
+          "4VU.9.6.2.0.115.48.2.149.4VM/-/",
+          "5EX.4.33.0.0.167.81.2.MX.MAH/-/",
+          "4Y3.41.67.7.0.308.170.2.MX.CTF/-/",
+          "5EP.38.77.4.0.330.176.2.149.14F/-/",
+          "IS.0.12.0.0.322.172.1.MX/-/",
+          "M77.13.30.2.0.370.194.2.MX.3QQ/-/",
+          "4W0.6.15.1.0/-"
+        ],
+        "bowl": [
+          "149.29.114.9.3",
+          "MX.48.94.3.5",
+          "4VM.32.66.3.1",
+          "DI9.45.48.1.1",
+          "8VM.20.48.1.0"
+        ],
+        "extras": "10.10.1.1.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "3QQ": "Nick Kelly",
+          "4VM": "Brett Hampton",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4Y3": "Brett Randell",
+          "5": "Murali Vijay",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "8VM": "Tim Pringle",
+          "AL2": "Curtis Heaphy",
+          "CTF": "Sandeep Patel",
+          "DI9": "Joshua Brown",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin",
+          "M7X": "Taylor Bettelheim",
+          "MAH": "James Naylor",
+          "MF": "Tom Bruce",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": []
+      },
       "runs": 194,
       "team": "Central Stags",
       "wickets": 10
     },
     {
       "balls": 428,
+      "card": {
+        "bat": [
+          "4VI.4.25.0.0.40.8.2.4Y3.4VU/-/",
+          "CTF.13.37.2.0.95.32.2.M77.IS/-/",
+          "4VH.25.79.2.0.174.73.2.4W0.IS/-/",
+          "3QQ.8.3.0.1.102.43.5.5EX/-/",
+          "4WX.15.31.3.0.175.73.2.4Y3.4VU/-/",
+          "DI9.34.75.4.0.325.136.2.5EP.B7P/-/",
+          "4VM.0.7.0.0.188.73.1.4Y3/-/",
+          "149.29.86.4.0.359.144.2.M77.4VU/-/",
+          "14F.18.54.1.1/-",
+          "MX.0.8.0.0.377.145.2.5EP.4VV/-/",
+          "8VM.2.24.0.0.428.164.2.4Y3.4VU/-/"
+        ],
+        "bowl": [
+          "4Y3.22.86.5.4",
+          "4W0.52.120.4.1",
+          "5EX.37.72.1.1",
+          "M77.21.84.0.2",
+          "5EP.24.66.0.2"
+        ],
+        "extras": "0.8.7.1.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "3QQ": "Nick Kelly",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4WX": "Robert O'Donnell",
+          "4Y3": "Brett Randell",
+          "5": "Murali Vijay",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "8VM": "Tim Pringle",
+          "B7P": "Angus Schaw",
+          "CTF": "Sandeep Patel",
+          "DI9": "Joshua Brown",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": []
+      },
       "runs": 164,
       "team": "Northern Brave",
       "wickets": 10
     },
     {
       "balls": 264,
+      "card": {
+        "bat": [
+          "M7X.4.22.1.0.54.16.1.4VM/-/",
+          "AL2.1.12.0.0.25.1.1.149/-/",
+          "4VV.3.14.0.0.46.12.2.MX.4VI/-/",
+          "MF.53.83.6.0.217.103.5.149/-/",
+          "4VU.16.81.1.0.205.96.2.149.4VI/-/",
+          "5EX.10.30.2.0.256.114.2.MX.4WX/-/",
+          "4Y3.0.4.0.0.221.103.2.149.14F/-/",
+          "5EP.8.15.1.0/-",
+          "IS.0.2.0.0.258.114.2.MX.4WX/-/",
+          "M77.0.4.0.0.263.115.2.DI9.14F/-/",
+          "4W0.0.1.0.0.264.115.1.DI9/-/"
+        ],
+        "bowl": [
+          "149.32.96.4.4",
+          "MX.21.60.2.3",
+          "4VM.29.60.2.1",
+          "DI9.10.42.2.2",
+          "8VM.12.6.0.0"
+        ],
+        "extras": "4.7.5.4.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4WX": "Robert O'Donnell",
+          "4Y3": "Brett Randell",
+          "5": "Murali Vijay",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "8VM": "Tim Pringle",
+          "AL2": "Curtis Heaphy",
+          "DI9": "Joshua Brown",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin",
+          "M7X": "Taylor Bettelheim",
+          "MF": "Tom Bruce",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": []
+      },
       "runs": 115,
       "team": "Central Stags",
       "wickets": 10
     },
     {
       "balls": 277,
+      "card": {
+        "bat": [
+          "CTF.67.132.9.0.273.142.5.IS/-/",
+          "4VI.7.9.1.0.22.8.2.4W0.MF/-/",
+          "4VH.2.6.0.0.34.10.2.4W0.4Y3/-/",
+          "3QQ.8.28.1.0.74.25.2.4Y3.4Y3/-/",
+          "4WX.16.25.3.0.117.48.2.5EX.4VU/-/",
+          "4VM.40.74.5.0/-",
+          "149.5.3.1.0/-",
+          "14F/-",
+          "8VM/-",
+          "MX/-",
+          "DI9/-"
+        ],
+        "bowl": [
+          "4Y3.18.72.7.1",
+          "4W0.45.66.1.2",
+          "5EX.36.54.0.1",
+          "M77.17.24.0.0",
+          "5EP.17.42.3.0",
+          "IS.8.12.0.1",
+          "MF.5.7.0.0"
+        ],
+        "extras": "1.2.1.0.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "3QQ": "Nick Kelly",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4VU": "Dane Cleaver",
+          "4W0": "Raymond Toole",
+          "4WX": "Robert O'Donnell",
+          "4Y3": "Brett Randell",
+          "5": "Murali Vijay",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "8VM": "Tim Pringle",
+          "CTF": "Sandeep Patel",
+          "DI9": "Joshua Brown",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin",
+          "MF": "Tom Bruce",
+          "MX": "Scott Kuggeleijn"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Northern Brave",
       "wickets": 5

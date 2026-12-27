@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "158.9.17.1.0.26.15.1.DA7/-/",
+          "13U.2.5.0.0.14.14.2.DA7.18U/-/",
+          "D1K.103.118.7.3/-",
+          "1K0.42.78.4.0.163.110.2.AZ8.7MY/-/",
+          "M1.5.10.1.0.178.118.1.AZ8/-/",
+          "H2.0.2.0.0.180.118.5.AZ8/-/",
+          "7KX.28.36.2.0.242.170.2.4NA.CMY/-/",
+          "LXJ.0.2.0.0.244.170.2.4NA.18U/-/",
+          "172.10.20.0.0.275.192.2.5ZZ.9MH/-/",
+          "7KP.19.12.1.1/-",
+          "D5R/-"
+        ],
+        "bowl": [
+          "DA7.40.60.1.2",
+          "6C7.42.60.1.0",
+          "AZ8.29.60.0.3",
+          "5ZZ.51.48.0.1",
+          "7MY.25.18.0.0",
+          "CMY.11.18.0.0",
+          "4NA.30.36.0.2"
+        ],
+        "extras": "1.3.10.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "158": "Mahmudul Hasan Joy",
+          "172": "Rakibul Hasan",
+          "18U": "Rohail Nazir",
+          "1K0": "Mahidul Islam Ankon",
+          "2": "Ganapathi Vignesh",
+          "4NA": "Hasan Nawaz",
+          "5ZZ": "Ahmed Daniyal",
+          "6C7": "Muhammad Imran Randhawa",
+          "7KP": "Ripon Mondol",
+          "7KX": "S M Meherob Hasan",
+          "7MY": "Maaz Sadaqat",
+          "9MH": "Shamyl Hussain",
+          "AZ8": "Sufyan Moqim",
+          "CMY": "Abdul Samad",
+          "D1K": "Shahadat Hossain Dipu",
+          "D5R": "Iqbal Hossain Emmon",
+          "DA7": "Ali Raza",
+          "H2": "Sabbir Rahman",
+          "LXJ": "Md Rubel",
+          "M1": "Afif Hossain"
+        },
+        "partnerships": [
+          "158.8.9.13U.2.5.14.14",
+          "158.1.8.D1K.0.4.1.12",
+          "D1K.51.59.1K0.42.78.95.137",
+          "D1K.3.5.M1.5.10.8.15",
+          "D1K.0.0.H2.0.2.0.2",
+          "D1K.23.26.7KX.28.36.52.62",
+          "D1K.0.0.LXJ.0.2.0.2",
+          "D1K.10.11.172.10.20.22.31",
+          "D1K.16.13.7KP.19.12.40.25"
+        ]
+      },
       "runs": 232,
       "team": "Bangladesh A",
       "wickets": 8
     },
     {
       "balls": 272,
+      "card": {
+        "bat": [
+          "9MH.14.16.1.1.22.21.2.7KP.D5J/-/",
+          "7MY.6.5.1.0.19.20.2.7KP.M1/-/",
+          "9N2.50.85.3.1.207.150.2.172.D5J/-/",
+          "4NA.62.91.3.3.186.131.5.LXJ/-/",
+          "CMY.44.33.2.4.263.224.2.172.158/-/",
+          "9LW.46.39.4.2/-",
+          "18U.2.3.0.0/-",
+          "6C7/-",
+          "5ZZ/-",
+          "AZ8/-",
+          "DA7/-"
+        ],
+        "bowl": [
+          "LXJ.33.60.1.1",
+          "7KP.52.54.1.2",
+          "D5R.51.56.0.0",
+          "172.58.60.0.2",
+          "7KX.24.24.0.0",
+          "13U.12.18.0.0"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "13U": "Saif Hassan",
+          "158": "Mahmudul Hasan Joy",
+          "172": "Rakibul Hasan",
+          "18U": "Rohail Nazir",
+          "2": "Ganapathi Vignesh",
+          "4NA": "Hasan Nawaz",
+          "5ZZ": "Ahmed Daniyal",
+          "6C7": "Muhammad Imran Randhawa",
+          "7KP": "Ripon Mondol",
+          "7KX": "S M Meherob Hasan",
+          "7MY": "Maaz Sadaqat",
+          "9LW": "Farhan Yousaf",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "AZ8": "Sufyan Moqim",
+          "CMY": "Abdul Samad",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5R": "Iqbal Hossain Emmon",
+          "DA7": "Ali Raza",
+          "LXJ": "Md Rubel",
+          "M1": "Afif Hossain"
+        },
+        "partnerships": [
+          "9MH.14.14.7MY.6.5.20.19",
+          "9MH.0.2.9N2.1.1.1.3",
+          "9N2.42.73.4NA.62.91.110.164",
+          "9N2.7.11.CMY.11.10.19.21",
+          "CMY.33.23.9LW.39.33.74.56",
+          "9LW.7.6.18U.2.3.9.9"
+        ]
+      },
       "runs": 233,
       "team": "Pakistan A",
       "wickets": 5

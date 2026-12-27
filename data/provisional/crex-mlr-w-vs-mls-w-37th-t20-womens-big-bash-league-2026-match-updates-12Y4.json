@@ -6,12 +6,107 @@
   "innings": [
     {
       "balls": 53,
+      "card": {
+        "bat": [
+          "P7.38.28.8.0/39.95-122.17",
+          "1GF.34.25.6.0/22.82-117.48",
+          "6EH/18.29-133.33",
+          "36D/16.81-106.07",
+          "FHD/8.50-106.25",
+          "77Z/12.68-121.75",
+          "7YV/11.40-83.82",
+          "37D/9.85-117.97",
+          "R2/16.29-103.07",
+          "36P/8.75-79.10",
+          "4WL/9.00-67.16"
+        ],
+        "bowl": [
+          "TN.12.12.0.0",
+          "T8.19.12.0.0",
+          "T7.22.11.0.0",
+          "B3S.17.12.0.0",
+          "PU.5.6.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1GF": "Amy Jones",
+          "36D": "Naomi Stalenberg",
+          "36P": "Maisy Gibson",
+          "37D": "Georgia Prestwidge",
+          "4WL": "Sophie Day",
+          "6EH": "Danielle Gibson",
+          "77Z": "Rhys McKenna",
+          "7YV": "Charlie Dean",
+          "B3S": "Milly Illingworth",
+          "FHD": "Zoe Samuel",
+          "P7": "Meg Lanning",
+          "PU": "Hayley Kristen Matthews",
+          "R2": "Kim Garth",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "P7.38.28.1GF.34.25.75.53"
+        ]
+      },
       "runs": 75,
       "team": "Melbourne Stars Women",
       "wickets": 0
     },
     {
       "balls": 47,
+      "card": {
+        "bat": [
+          "3EV.6.5.1.0.10.17.1.77Z/15.69-117.02/",
+          "PU.18.12.3.0.23.29.2.7YV.77Z/21.06-108.66/",
+          "T7.0.1.0.0.11.17.2.77Z.1GF/31.32-133.79/",
+          "T8.2.4.0.0.21.28.2.7YV.37D/20.88-107.47/",
+          "1H0.56.17.6.4/20.30-128.92",
+          "PP.11.6.2.0.35.66.1.4WL/19.07-111.24/",
+          "389.3.3.0.0/17.02-109.13",
+          "37Q/22.33-106.13",
+          "9QM/17.00-141.67",
+          "B3S/5.83-92.11",
+          "TN/7.45-110.81"
+        ],
+        "bowl": [
+          "R2.37.12.0.0",
+          "77Z.8.6.0.2",
+          "37D.9.6.0.0",
+          "7YV.27.12.0.2",
+          "4WL.21.11.0.1"
+        ],
+        "extras": "0.1.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1GF": "Amy Jones",
+          "1H0": "Chloe Lesleigh Tryon",
+          "37D": "Georgia Prestwidge",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "4WL": "Sophie Day",
+          "77Z": "Rhys McKenna",
+          "7YV": "Charlie Dean",
+          "9QM": "Annie Wikman",
+          "B3S": "Milly Illingworth",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "R2": "Kim Garth",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "3EV.6.5.PU.10.5.17.10",
+          "PU.0.0.T7.0.1.0.1",
+          "PU.8.6.T8.2.4.11.10",
+          "PU.0.1.1H0.1.1.1.2",
+          "1H0.21.7.PP.11.6.37.13",
+          "1H0.34.9.389.3.3.37.12"
+        ]
+      },
       "runs": 103,
       "team": "Melbourne Renegades Women",
       "wickets": 5

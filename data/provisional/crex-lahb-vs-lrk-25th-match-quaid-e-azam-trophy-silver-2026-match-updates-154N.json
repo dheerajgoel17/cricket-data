@@ -6,24 +6,197 @@
   "innings": [
     {
       "balls": 153,
+      "card": {
+        "bat": [
+          "327.14.41.2.0.76.31.5.CZS/-/",
+          "CPK.0.2.0.0.4.1.5.CZS/-/",
+          "QQP.3.19.0.0.42.12.1.CZS/-/",
+          "CWF.12.17.2.0.80.37.5.QRY/-/",
+          "FQC.6.3.0.1.85.37.1.CZS/-/",
+          "PYM.0.1.0.0.81.37.5.QRY/-/",
+          "QS8.8.25.2.0.123.60.2.CZS.QM3/-/",
+          "QQO.17.34.1.1.153.75.2.1D5.A74/-/",
+          "QRX.2.7.0.0.134.64.1.CZS/-/",
+          "LDA.0.8.0.0.143.73.1.1D5/-/",
+          "4QN.0.2.0.0/-"
+        ],
+        "bowl": [
+          "CZS.38.78.2.6",
+          "QRY.19.54.4.2",
+          "1D5.11.21.1.2"
+        ],
+        "extras": "5.2.0.6.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1D5": "Zahid Mahmood",
+          "327": "Imran Butt",
+          "4QN": "Ahmed Bashir",
+          "A74": "Muhammad Mustafa",
+          "CPK": "Hashim Ibrahim",
+          "CWF": "Ali Hassan Baloch",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "FQC": "Usman Nadeem",
+          "LDA": "Mohammad Salman",
+          "PYM": "Hasnain Abbas Dar",
+          "QM3": "Muhammad Ibrahim",
+          "QQO": "Usama Tariq",
+          "QQP": "Mohammad Huzaifa Shujaat",
+          "QRX": "Mohsin Irshad",
+          "QRY": "Mohammad Saboor",
+          "QS8": "Sajjad Ali"
+        },
+        "partnerships": []
+      },
       "runs": 75,
       "team": "Lahore Region Blues",
       "wickets": 10
     },
     {
       "balls": 172,
+      "card": {
+        "bat": [
+          "CWW.7.21.1.0.36.13.5.4QN/-/",
+          "CZR.6.8.1.0.17.7.2.LDA.327/-/",
+          "QM3.2.10.0.0.39.15.2.LDA.327/-/",
+          "QOW.43.53.6.0.169.86.2.4QN.QQP/-/",
+          "D0A.0.6.0.0.51.17.5.LDA/-/",
+          "CWZ.1.10.0.0.73.27.2.LDA.QQP/-/",
+          "CWY.2.12.0.0.95.41.2.QQO.QQP/-/",
+          "A74.1.15.0.0.116.49.1.QQO/-/",
+          "1D5.22.36.3.0.168.86.5.LDA/-/",
+          "CZS.0.0.0.0/-",
+          "QRY.0.3.0.0.172.86.2.4QN.FQC/-/"
+        ],
+        "bowl": [
+          "LDA.42.84.3.5",
+          "4QN.18.46.2.3",
+          "QQO.25.36.0.2",
+          "QRX.1.6.0.0"
+        ],
+        "extras": "0.0.0.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1D5": "Zahid Mahmood",
+          "327": "Imran Butt",
+          "4QN": "Ahmed Bashir",
+          "A74": "Muhammad Mustafa",
+          "CWW": "Umar Khalid",
+          "CWY": "Ghulam Raza",
+          "CWZ": "Mohsin Raza",
+          "CZR": "Aqeel Danish",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "D0A": "Sabit Ali",
+          "FQC": "Usman Nadeem",
+          "LDA": "Mohammad Salman",
+          "QM3": "Muhammad Ibrahim",
+          "QOW": "Najaf Ali",
+          "QQO": "Usama Tariq",
+          "QQP": "Mohammad Huzaifa Shujaat",
+          "QRX": "Mohsin Irshad",
+          "QRY": "Mohammad Saboor"
+        },
+        "partnerships": []
+      },
       "runs": 86,
       "team": "Larkana Region",
       "wickets": 10
     },
     {
       "balls": 245,
+      "card": {
+        "bat": [
+          "CPK.7.9.1.0.18.13.2.CZS.A74/-/",
+          "327.28.45.3.0.89.60.2.QRY.CWW/-/",
+          "QQP.0.14.0.0.47.22.5.QRY/-/",
+          "CWF.7.8.1.0.56.30.5.QRY/-/",
+          "FQC.40.51.7.1.160.111.2.QRY.CWY/-/",
+          "PYM.2.17.0.0.119.79.5.QRY/-/",
+          "QS8.18.13.4.0.145.102.2.QRY.CZS/-/",
+          "QQO.34.51.6.0/-",
+          "QRX.8.19.1.0.197.135.1.CZS/-/",
+          "LDA.8.10.0.1.220.151.2.CZS.QRY/-/",
+          "4QN.1.11.0.0.245.161.1.CZS/-/"
+        ],
+        "bowl": [
+          "CZS.73.89.1.4",
+          "QRY.59.90.3.6",
+          "1D5.24.60.2.0",
+          "A74.0.6.1.0"
+        ],
+        "extras": "5.0.0.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1D5": "Zahid Mahmood",
+          "327": "Imran Butt",
+          "4QN": "Ahmed Bashir",
+          "A74": "Muhammad Mustafa",
+          "CPK": "Hashim Ibrahim",
+          "CWF": "Ali Hassan Baloch",
+          "CWW": "Umar Khalid",
+          "CWY": "Ghulam Raza",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "FQC": "Usman Nadeem",
+          "LDA": "Mohammad Salman",
+          "PYM": "Hasnain Abbas Dar",
+          "QQO": "Usama Tariq",
+          "QQP": "Mohammad Huzaifa Shujaat",
+          "QRX": "Mohsin Irshad",
+          "QRY": "Mohammad Saboor",
+          "QS8": "Sajjad Ali"
+        },
+        "partnerships": []
+      },
       "runs": 161,
       "team": "Lahore Region Blues",
       "wickets": 10
     },
     {
       "balls": 182,
+      "card": {
+        "bat": [
+          "CWW.57.73.6.1.138.128.2.QRX.QPE/-/",
+          "CZR.47.27.2.5.52.71.2.QRX.QQO/-/",
+          "QOW.3.9.0.0.74.77.1.QRX/-/",
+          "QM3.30.51.2.0/-",
+          "D0A.6.16.1.0.160.138.2.QRX.CPK/-/",
+          "CZS.4.5.1.0.167.143.2.PYM.4QN/-/",
+          "CWY.1.3.0.0/-",
+          "A74/-",
+          "CWZ/-",
+          "1D5/-",
+          "QRY/-"
+        ],
+        "bowl": [
+          "LDA.31.24.0.0",
+          "4QN.43.48.2.0",
+          "QRX.46.68.0.4",
+          "QQO.12.12.0.0",
+          "PYM.18.30.0.1"
+        ],
+        "extras": "0.1.0.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1D5": "Zahid Mahmood",
+          "4QN": "Ahmed Bashir",
+          "A74": "Muhammad Mustafa",
+          "CPK": "Hashim Ibrahim",
+          "CWW": "Umar Khalid",
+          "CWY": "Ghulam Raza",
+          "CWZ": "Mohsin Raza",
+          "CZR": "Aqeel Danish",
+          "CZS": "Mushtaq Ahmed Kalhoro",
+          "D0A": "Sabit Ali",
+          "LDA": "Mohammad Salman",
+          "PYM": "Hasnain Abbas Dar",
+          "QM3": "Muhammad Ibrahim",
+          "QOW": "Najaf Ali",
+          "QPE": "Sajjad Khan",
+          "QQO": "Usama Tariq",
+          "QRX": "Mohsin Irshad",
+          "QRY": "Mohammad Saboor"
+        },
+        "partnerships": []
+      },
       "runs": 151,
       "team": "Larkana Region",
       "wickets": 5

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-27",
   "date": "2026-11-01",
   "event": "Hong Kong Sixes",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "30",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "8OE",
       "stumpings": "0",
       "team": "Scotland Sixes",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "53",
       "runs_conceded": "9",
       "sixes": "6",
+      "source_player_id": "MW",
       "stumpings": "0",
       "team": "Scotland Sixes",
       "wickets": "1"
@@ -73,6 +76,7 @@
       "runs": "38",
       "runs_conceded": "13",
       "sixes": "5",
+      "source_player_id": "82T",
       "stumpings": "0",
       "team": "Scotland Sixes",
       "wickets": "1"
@@ -92,6 +96,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "19I",
       "stumpings": "0",
       "team": "Scotland Sixes",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "1A1",
       "stumpings": "0",
       "team": "Scotland Sixes",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "CMG",
       "stumpings": "0",
       "team": "Scotland Sixes",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "7R8",
       "stumpings": "0",
       "team": "United Arab Emirates Sixes",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "17",
       "runs_conceded": "26",
       "sixes": "2",
+      "source_player_id": "3E3",
       "stumpings": "0",
       "team": "United Arab Emirates Sixes",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "17",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "D57",
       "stumpings": "0",
       "team": "United Arab Emirates Sixes",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "26",
       "runs_conceded": "12",
       "sixes": "2",
+      "source_player_id": "16L",
       "stumpings": "0",
       "team": "United Arab Emirates Sixes",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "167",
       "stumpings": "0",
       "team": "United Arab Emirates Sixes",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "3DJ",
       "stumpings": "0",
       "team": "United Arab Emirates Sixes",
       "wickets": "0"

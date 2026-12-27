@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-27",
   "date": "2026-11-01",
   "event": "Hong Kong Sixes",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "44",
       "runs_conceded": "31",
       "sixes": "4",
+      "source_player_id": "O2",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "OS",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "14",
       "runs_conceded": "16",
       "sixes": "2",
+      "source_player_id": "OX",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "90G",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "2"
@@ -111,6 +116,7 @@
       "runs": "0",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "11J",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "1"
@@ -130,6 +136,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "ON",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "24",
       "runs_conceded": "15",
       "sixes": "2",
+      "source_player_id": "6UM",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "58",
       "runs_conceded": "17",
       "sixes": "6",
+      "source_player_id": "6UL",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "18R",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -206,6 +216,7 @@
       "runs": "14",
       "runs_conceded": "33",
       "sixes": "1",
+      "source_player_id": "D1P",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "8ZB",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -244,6 +256,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "7NO",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"

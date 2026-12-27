@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-27",
   "date": "2025-12-04",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D0N",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "DHC",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5LT",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "A24",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "17",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "7DK",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "1"
@@ -130,6 +136,7 @@
       "runs": "31",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "G0W",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AW",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "4",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "5IS",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -187,6 +196,7 @@
       "runs": "1",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "5IL",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "1"
@@ -206,6 +216,7 @@
       "runs": "5",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "BZ7",
       "stumpings": "0",
       "team": "Himachal Pradesh",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "DGM",
       "split_from": "5663eaa5",
       "stumpings": "0",
       "team": "Himachal Pradesh",
@@ -245,6 +257,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "7AZ",
       "split_from": "3cc3f44d",
       "stumpings": "0",
       "team": "Haryana",
@@ -265,6 +278,7 @@
       "runs": "0",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "8C5",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "3"
@@ -284,6 +298,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "GT4",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "3"
@@ -303,6 +318,7 @@
       "runs": "0",
       "runs_conceded": "36",
       "sixes": "0",
+      "source_player_id": "5QD",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -322,6 +338,7 @@
       "runs": "12",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "7JM",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "1"
@@ -341,6 +358,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "G2B",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -360,6 +378,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "GQ9",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -379,6 +398,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "26U",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -398,6 +418,7 @@
       "runs": "76",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "M8D",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -417,6 +438,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MB7",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"
@@ -436,6 +458,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "M8E",
       "stumpings": "0",
       "team": "Haryana",
       "wickets": "0"

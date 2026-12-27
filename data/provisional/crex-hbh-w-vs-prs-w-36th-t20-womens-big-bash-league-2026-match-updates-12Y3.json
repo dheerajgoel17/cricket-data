@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PV.7.6.1.0.12.13.2.SB.1HN/45.94-126.44/",
+          "BM1.21.16.4.0.28.35.2.1MC.VL/16.00-99.22/",
+          "32O.7.7.1.0.31.35.2.BEB.W4/14.60-99.43/",
+          "PG.20.26.2.0.83.105.2.W4.1MC/34.36-126.89/",
+          "36C.1.3.0.0.34.38.5.BEB/13.86-100.66/",
+          "8SD.58.38.8.1.105.137.2.3C8.38N/23.47-157.71/",
+          "B1Z.24.18.2.1/12.00-102.13",
+          "35X.13.7.2.0/9.23-93.75",
+          "FGA/46.00-127.78",
+          "3EX/7.13-83.82",
+          "77V/14.00-94.33"
+        ],
+        "bowl": [
+          "38N.36.18.0.0",
+          "SB.26.18.0.1",
+          "3C8.20.18.0.1",
+          "W4.38.24.0.1",
+          "1MC.25.24.0.1",
+          "BEB.19.18.0.2"
+        ],
+        "extras": "2.1.12.1.0",
+        "names": {
+          "1HN": "Maddy Green",
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "32O": "Chloe Piparo",
+          "35X": "Taneale Peschel",
+          "36C": "Mikayla Hinkley",
+          "38N": "Lauren Smith",
+          "3C8": "Hayley Silver-Holmes",
+          "3EX": "Lilly Mills",
+          "77V": "Amy Louise Edgar",
+          "8SD": "Freya Kemp",
+          "B1Z": "Chloe Ainsworth",
+          "BEB": "Isabella Malgioglio",
+          "BM1": "Ines McKeon",
+          "FGA": "Ruby Strange",
+          "PG": "Sophie Devine",
+          "PV": "Beth Mooney",
+          "SB": "Nicola Carey",
+          "VL": "Chinelle Henry",
+          "W4": "Linsey Smith"
+        },
+        "partnerships": [
+          "PV.7.6.BM1.6.6.13.12",
+          "BM1.15.10.32O.7.6.22.16",
+          "32O.0.1.PG.0.2.0.3",
+          "PG.1.1.36C.1.3.3.4",
+          "PG.19.23.8SD.38.26.67.49",
+          "8SD.20.12.B1Z.7.10.32.22",
+          "B1Z.17.8.35X.13.7.30.15"
+        ]
+      },
       "runs": 167,
       "team": "Perth Scorchers Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PB.4.4.1.0.8.7.2.PG.FGA/29.14-133.05/",
+          "B7Q.2.8.0.0.16.7.2.B1Z.36C/6.90-76.67/",
+          "36G.14.19.2.0.46.43.2.77V.PG/14.58-97.19/",
+          "SB.54.39.7.0.96.112.1.35X/21.34-106.70/",
+          "1HN.40.31.3.2.104.127.1.3EX/20.70-107.53/",
+          "VL.4.6.0.0.109.129.2.35X.FGA/15.20-125.97/",
+          "3C8.4.7.0.0/9.47-84.02",
+          "38N.14.6.1.1/12.79-98.41",
+          "1MC/14.55-100.17",
+          "BEB/2.50-71.43",
+          "W4/3.88-60.78"
+        ],
+        "bowl": [
+          "B1Z.18.24.0.1",
+          "PG.23.18.0.1",
+          "FGA.24.18.0.0",
+          "3EX.30.24.0.1",
+          "77V.22.12.0.1",
+          "35X.24.24.0.2"
+        ],
+        "extras": "4.5.5.0.0",
+        "names": {
+          "1HN": "Maddy Green",
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "35X": "Taneale Peschel",
+          "36C": "Mikayla Hinkley",
+          "36G": "Rachel Trenaman",
+          "38N": "Lauren Smith",
+          "3C8": "Hayley Silver-Holmes",
+          "3EX": "Lilly Mills",
+          "77V": "Amy Louise Edgar",
+          "B1Z": "Chloe Ainsworth",
+          "B7Q": "Kate Maree Pelle",
+          "BEB": "Isabella Malgioglio",
+          "FGA": "Ruby Strange",
+          "PB": "Lizelle Lee",
+          "PG": "Sophie Devine",
+          "SB": "Nicola Carey",
+          "VL": "Chinelle Henry",
+          "W4": "Linsey Smith"
+        },
+        "partnerships": [
+          "PB.4.4.B7Q.2.4.7.8",
+          "B7Q.0.4.36G.0.4.0.8",
+          "36G.14.15.SB.14.15.36.30",
+          "SB.40.24.1HN.29.26.69.50",
+          "1HN.11.5.VL.3.3.15.8",
+          "VL.1.3.3C8.1.2.2.5",
+          "3C8.3.5.38N.14.6.21.11"
+        ]
+      },
       "runs": 150,
       "team": "Hobart Hurricanes Women",
       "wickets": 6

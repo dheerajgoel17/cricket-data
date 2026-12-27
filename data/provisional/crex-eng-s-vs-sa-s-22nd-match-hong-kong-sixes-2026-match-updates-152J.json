@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-27",
   "date": "2026-11-01",
   "event": "Hong Kong Sixes",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1BC",
       "stumpings": "0",
       "team": "England Sixes",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "12",
       "runs_conceded": "30",
       "sixes": "2",
+      "source_player_id": "46J",
       "stumpings": "0",
       "team": "England Sixes",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "35",
       "runs_conceded": "16",
       "sixes": "3",
+      "source_player_id": "1BG",
       "stumpings": "0",
       "team": "England Sixes",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "8",
       "runs_conceded": "19",
       "sixes": "1",
+      "source_player_id": "3JJ",
       "stumpings": "0",
       "team": "England Sixes",
       "wickets": "1"
@@ -111,6 +116,7 @@
       "runs": "20",
       "runs_conceded": "24",
       "sixes": "2",
+      "source_player_id": "696",
       "stumpings": "0",
       "team": "England Sixes",
       "wickets": "0"
@@ -130,6 +136,7 @@
       "runs": "6",
       "runs_conceded": "12",
       "sixes": "1",
+      "source_player_id": "6AL",
       "stumpings": "0",
       "team": "England Sixes",
       "wickets": "0"
@@ -149,6 +156,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "752",
       "stumpings": "0",
       "team": "South Africa Sixes",
       "wickets": "0"
@@ -168,6 +176,7 @@
       "runs": "36",
       "runs_conceded": "16",
       "sixes": "4",
+      "source_player_id": "HV0",
       "stumpings": "0",
       "team": "South Africa Sixes",
       "wickets": "1"
@@ -187,6 +196,7 @@
       "runs": "7",
       "runs_conceded": "33",
       "sixes": "1",
+      "source_player_id": "1EX",
       "stumpings": "0",
       "team": "South Africa Sixes",
       "wickets": "2"
@@ -206,6 +216,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "73N",
       "stumpings": "0",
       "team": "South Africa Sixes",
       "wickets": "0"
@@ -225,6 +236,7 @@
       "runs": "2",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "9PN",
       "stumpings": "0",
       "team": "South Africa Sixes",
       "wickets": "3"
@@ -244,6 +256,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "9",
+      "source_player_id": "M4P",
       "stumpings": "0",
       "team": "South Africa Sixes",
       "wickets": "0"

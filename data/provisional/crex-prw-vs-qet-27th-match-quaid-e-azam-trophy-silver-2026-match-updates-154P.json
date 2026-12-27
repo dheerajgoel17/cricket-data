@@ -6,24 +6,207 @@
   "innings": [
     {
       "balls": 173,
+      "card": {
+        "bat": [
+          "CY3.20.18.4.0.33.25.2.9MF.1EC/-/",
+          "FQJ.0.1.0.0.3.3.2.1EB.9LV/-/",
+          "32I.2.3.0.0.6.5.5.1EB/-/",
+          "17Q.15.48.1.0.106.55.2.LYK.1EC/-/",
+          "7MW.1.2.0.0.36.27.2.9MF.BFF/-/",
+          "QP5.17.41.2.0.121.55.2.QMF.9OO/-/",
+          "71X.1.12.0.0.129.57.2.QMF.1EB/-/",
+          "QY4.9.16.1.0.173.92.5.QMF/-/",
+          "771.13.20.0.1.173.92.4.9LV/-/",
+          "QSA.2.8.0.0.164.84.1.QMF/-/",
+          "FWS.8.4.0.1/-"
+        ],
+        "bowl": [
+          "1EB.23.53.3.2",
+          "9MF.25.30.1.2",
+          "QMF.29.54.3.4",
+          "LYK.11.36.1.1"
+        ],
+        "extras": "2.2.0.0.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "32I": "Bismillah Khan",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "7MW": "Haseebullah Khan",
+          "9LV": "Ahmed Hussain",
+          "9MF": "Shoaib Afridi",
+          "9OO": "Waqar Ahmed",
+          "BFF": "Abubakar Khan",
+          "CY3": "Salahuddin",
+          "FQJ": "Hazrat Wali",
+          "FWS": "Khalil Ahmed",
+          "LYK": "Muhammed Abuzar",
+          "QMF": "Haris Khan",
+          "QP5": "Abdul Ghafar",
+          "QSA": "Mohammad Ghaus",
+          "QY4": "Syed Zainullah"
+        },
+        "partnerships": []
+      },
       "runs": 92,
       "team": "Quetta Region",
       "wickets": 10
     },
     {
       "balls": 424,
+      "card": {
+        "bat": [
+          "773.5.16.1.0.29.23.5.771/-/",
+          "LYI.15.18.2.0.32.27.2.QSA.CY3/-/",
+          "9OO.7.34.0.0.94.47.2.QSA.7MW/-/",
+          "938.4.15.1.0.58.36.2.QSA.7MW/-/",
+          "BH8.11.22.2.0.109.63.1.FWS/-/",
+          "1EC.21.51.3.0.178.96.2.QY4.17Q/-/",
+          "9LV.65.147.5.0.396.222.5.FWS/-/",
+          "QMF.38.48.3.1.288.179.2.17Q.771/-/",
+          "1EB.39.68.2.3.410.240.2.QY4.7MW/-/",
+          "9MF.5.6.0.0/-",
+          "LYK.1.9.0.0.424.246.8.QY4.7MW/-/"
+        ],
+        "bowl": [
+          "771.40.102.4.1",
+          "QSA.42.84.1.3",
+          "FWS.54.108.3.2",
+          "71X.26.42.2.0",
+          "QY4.36.58.2.3",
+          "17Q.23.30.0.1"
+        ],
+        "extras": "3.22.0.10.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "773": "Muhammad Amir Barki",
+          "7MW": "Haseebullah Khan",
+          "938": "Sajjad Ibrahim",
+          "9LV": "Ahmed Hussain",
+          "9MF": "Shoaib Afridi",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "CY3": "Salahuddin",
+          "FWS": "Khalil Ahmed",
+          "LYI": "Mohammad Mohsin Khan",
+          "LYK": "Muhammed Abuzar",
+          "QMF": "Haris Khan",
+          "QSA": "Mohammad Ghaus",
+          "QY4": "Syed Zainullah"
+        },
+        "partnerships": []
+      },
       "runs": 246,
       "team": "Peshawar Region Whites",
       "wickets": 10
     },
     {
       "balls": 546,
+      "card": {
+        "bat": [
+          "32I.17.31.2.0.83.36.5.LYK/-/",
+          "CY3.5.10.1.0.19.8.1.9MF/-/",
+          "FQJ.25.87.4.0.168.81.2.9MF.QMF/-/",
+          "17Q.63.98.7.2.289.159.2.9LV.QMF/-/",
+          "7MW.134.200.14.4.542.294.2.LYK.QMG/-/",
+          "QP5.13.23.1.0.318.175.5.9LV/-/",
+          "71X.12.53.0.0.421.209.5.1EB/-/",
+          "QY4.0.11.0.0.449.223.1.1EB/-/",
+          "771.0.3.0.0.458.227.1.1EB/-/",
+          "QSA.5.27.1.0/-",
+          "FWS.0.4.0.0.546.294.1.LYK/-/"
+        ],
+        "bowl": [
+          "1EB.79.138.5.3",
+          "9MF.45.84.4.2",
+          "1EC.23.66.2.0",
+          "QMF.31.78.2.0",
+          "LYK.36.90.2.3",
+          "9LV.61.90.1.2"
+        ],
+        "extras": "15.4.0.1.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "32I": "Bismillah Khan",
+          "71X": "Mohammad Ibrahim Snr",
+          "771": "Najeebullah Achakzai",
+          "7MW": "Haseebullah Khan",
+          "9LV": "Ahmed Hussain",
+          "9MF": "Shoaib Afridi",
+          "CY3": "Salahuddin",
+          "FQJ": "Hazrat Wali",
+          "FWS": "Khalil Ahmed",
+          "LYK": "Muhammed Abuzar",
+          "QMF": "Haris Khan",
+          "QMG": "Adil Khan",
+          "QP5": "Abdul Ghafar",
+          "QSA": "Mohammad Ghaus",
+          "QY4": "Syed Zainullah"
+        },
+        "partnerships": []
+      },
       "runs": 294,
       "team": "Quetta Region",
       "wickets": 10
     },
     {
       "balls": 140,
+      "card": {
+        "bat": [
+          "773.24.33.2.1.60.50.1.QSA/-/",
+          "LYI.11.16.2.0.35.25.2.QSA.7MW/-/",
+          "9OO.47.49.4.1/-",
+          "938.36.32.6.1.111.103.2.QY4.CY3/-/",
+          "BH8.16.14.0.2/-",
+          "1EC/-",
+          "9LV/-",
+          "1EB/-",
+          "9MF/-",
+          "QMF/-",
+          "LYK/-"
+        ],
+        "bowl": [
+          "771.12.24.0.0",
+          "QSA.59.54.0.2",
+          "FWS.28.30.0.0",
+          "QY4.22.18.0.1",
+          "17Q.17.14.0.0"
+        ],
+        "extras": "4.0.0.4.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "1EB": "Mohammad Ilyas",
+          "1EC": "Adil Amin",
+          "2": "Ganapathi Vignesh",
+          "771": "Najeebullah Achakzai",
+          "773": "Muhammad Amir Barki",
+          "7MW": "Haseebullah Khan",
+          "938": "Sajjad Ibrahim",
+          "9LV": "Ahmed Hussain",
+          "9MF": "Shoaib Afridi",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "CY3": "Salahuddin",
+          "FWS": "Khalil Ahmed",
+          "LYI": "Mohammad Mohsin Khan",
+          "LYK": "Muhammed Abuzar",
+          "QMF": "Haris Khan",
+          "QSA": "Mohammad Ghaus",
+          "QY4": "Syed Zainullah"
+        },
+        "partnerships": []
+      },
       "runs": 142,
       "team": "Peshawar Region Whites",
       "wickets": 3

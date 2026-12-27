@@ -6,24 +6,200 @@
   "innings": [
     {
       "balls": 455,
+      "card": {
+        "bat": [
+          "14C.13.17.2.0.33.19.2.14N.4Y6/-/",
+          "G1U.17.32.4.0.75.45.2.FUS.MM/-/",
+          "4WD.9.22.0.0.68.45.1.14N/-/",
+          "ARH.0.2.0.0.70.45.2.14N.5EU/-/",
+          "4WA.119.191.12.5.436.276.2.5EU.4WV/-/",
+          "5GN.0.2.0.0.77.45.1.FUS/-/",
+          "FEF.0.4.0.0.83.46.5.14N/-/",
+          "4WG.30.55.5.0.215.116.2.14N.4WF/-/",
+          "4X6.55.102.6.1.417.261.5.G1S/-/",
+          "150.0.9.0.0.455.289.2.G1S.CZY/-/"
+        ],
+        "bowl": [
+          "DH2.47.96.2.0",
+          "14N.52.102.1.5",
+          "FUS.61.84.1.2",
+          "5EU.42.72.0.1",
+          "G1S.70.101.0.2"
+        ],
+        "extras": "9.8.10.0.0",
+        "names": {
+          "14C": "Rhys Mariu",
+          "14N": "Simon Keene",
+          "150": "William O'Rourke",
+          "2": "Ganapathi Vignesh",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "4WF": "Cam Fletcher",
+          "4WG": "Fraser Sheat",
+          "4WV": "Sean Solia",
+          "4X6": "Travis Muller",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5GN": "Mitchell Hay",
+          "ARH": "Matthew Boyle",
+          "CZY": "Bevon-John Jacobs",
+          "DH2": "Angus Olliver",
+          "FEF": "Lachie Harper",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "G1U": "Scott Janett",
+          "MM": "Max O'Dowd"
+        },
+        "partnerships": []
+      },
       "runs": 289,
       "team": "Canterbury",
       "wickets": 10
     },
     {
       "balls": 301,
+      "card": {
+        "bat": [
+          "4Y6.2.18.0.0.36.2.2.4WG.5GN/-/",
+          "4WV.0.5.0.0.5.0.2.150.4X5/-/",
+          "D7H.11.35.1.0.74.14.2.4X5.5GN/-/",
+          "CZY.51.101.9.0.223.89.5.4X6/-/",
+          "MM.0.12.0.0.98.23.2.4X5.5GN/-/",
+          "FUS.2.11.0.0.127.31.3.4WG.4WG/-/",
+          "4WF.1.14.0.0.149.36.2.150.4WG/-/",
+          "14N.27.38.5.0.252.100.1.4WG/-/",
+          "5EU.13.41.2.0.288.119.2.4WG.5GN/-/",
+          "G1S.9.22.1.0.301.127.3.4X5.4X5/-/"
+        ],
+        "bowl": [
+          "150.27.78.3.2",
+          "4WG.39.102.3.4",
+          "4X5.19.49.2.3",
+          "4X6.35.48.0.1",
+          "FEF.6.24.0.0"
+        ],
+        "extras": "0.1.3.2.0",
+        "names": {
+          "14N": "Simon Keene",
+          "150": "William O'Rourke",
+          "2": "Ganapathi Vignesh",
+          "4WF": "Cam Fletcher",
+          "4WG": "Fraser Sheat",
+          "4WV": "Sean Solia",
+          "4X5": "Michael Rae",
+          "4X6": "Travis Muller",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5GN": "Mitchell Hay",
+          "CZY": "Bevon-John Jacobs",
+          "D7H": "Luke Watson",
+          "FEF": "Lachie Harper",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "MM": "Max O'Dowd"
+        },
+        "partnerships": []
+      },
       "runs": 127,
       "team": "Auckland",
       "wickets": 10
     },
     {
       "balls": 513,
+      "card": {
+        "bat": [
+          "4Y6.0.10.0.0.27.15.2.150.4WD/-/",
+          "4WV.26.48.4.0.82.45.2.FEF.4WG/-/",
+          "D7H.0.11.0.0.50.23.1.4X5/-/",
+          "CZY.34.30.6.0.120.68.2.4X6.5GN/-/",
+          "MM.3.10.0.0.105.57.2.4X6.5GN/-/",
+          "14N.0.6.0.0.129.70.1.4X6/-/",
+          "5EU.24.138.1.0.398.180.2.4X5.4WA/-/",
+          "G1S.18.59.1.0.505.214.2.150.ARH/-/",
+          "DH2.0.5.0.0.510.214.2.150.G1U/-/",
+          "FUS.0.2.0.0.513.215.2.4WG.5GN/-/"
+        ],
+        "bowl": [
+          "150.24.66.0.3",
+          "4WG.15.75.0.1",
+          "FEF.37.90.0.1",
+          "4X5.41.78.0.2",
+          "4X6.40.84.0.3",
+          "4WD.47.114.0.0",
+          "ARH.2.6.0.0"
+        ],
+        "extras": "0.9.3.0.0",
+        "names": {
+          "14N": "Simon Keene",
+          "150": "William O'Rourke",
+          "2": "Ganapathi Vignesh",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "4WG": "Fraser Sheat",
+          "4WV": "Sean Solia",
+          "4X5": "Michael Rae",
+          "4X6": "Travis Muller",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5GN": "Mitchell Hay",
+          "ARH": "Matthew Boyle",
+          "CZY": "Bevon-John Jacobs",
+          "D7H": "Luke Watson",
+          "DH2": "Angus Olliver",
+          "FEF": "Lachie Harper",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "G1U": "Scott Janett",
+          "MM": "Max O'Dowd"
+        },
+        "partnerships": []
+      },
       "runs": 215,
       "team": "Auckland",
       "wickets": 10
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "14C.17.27.2.1.36.23.2.G1S.5EU/-/",
+          "G1U.15.33.2.0.89.51.2.DH2.5EU/-/",
+          "4WD.16.30.2.0/-",
+          "ARH.1.1.0.0/-",
+          "4WA/-",
+          "5GN/-",
+          "FEF/-",
+          "4WG/-",
+          "4X6/-",
+          "4X5/-",
+          "150/-"
+        ],
+        "bowl": [
+          "14N.7.30.2.0",
+          "G1S.38.42.0.1",
+          "DH2.5.18.2.1"
+        ],
+        "extras": "0.4.0.1.0",
+        "names": {
+          "14C": "Rhys Mariu",
+          "14N": "Simon Keene",
+          "150": "William O'Rourke",
+          "2": "Ganapathi Vignesh",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "4WG": "Fraser Sheat",
+          "4X5": "Michael Rae",
+          "4X6": "Travis Muller",
+          "5EU": "Ryan Harrison",
+          "5GN": "Mitchell Hay",
+          "ARH": "Matthew Boyle",
+          "DH2": "Angus Olliver",
+          "FEF": "Lachie Harper",
+          "G1S": "Siddhesh Dixit",
+          "G1U": "Scott Janett"
+        },
+        "partnerships": []
+      },
       "runs": 54,
       "team": "Canterbury",
       "wickets": 2

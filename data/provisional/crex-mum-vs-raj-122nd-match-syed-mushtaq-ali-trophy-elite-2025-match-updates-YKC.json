@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-27",
   "date": "2025-12-16",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -35,6 +36,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D19",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -54,6 +56,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "647",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -73,6 +76,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "AV",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -92,6 +96,7 @@
       "runs": "39",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "CK",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -111,6 +116,7 @@
       "runs": "54",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "B82",
       "split_from": "18e6906e",
       "stumpings": "0",
       "team": "Rajasthan",
@@ -131,6 +137,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "A0Q",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -150,6 +157,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "CBQ",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -169,6 +177,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "7OY",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "3"
@@ -188,6 +197,7 @@
       "runs": "0",
       "runs_conceded": "39",
       "sixes": "0",
+      "source_player_id": "CBD",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "2"
@@ -207,6 +217,7 @@
       "runs": "0",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "8FU",
       "split_from": "163b7ef5",
       "stumpings": "0",
       "team": "Rajasthan",
@@ -227,6 +238,7 @@
       "runs": "0",
       "runs_conceded": "58",
       "sixes": "0",
+      "source_player_id": "DE",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -246,6 +258,7 @@
       "runs": "2",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "BG",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "1"
@@ -265,6 +278,7 @@
       "runs": "0",
       "runs_conceded": "54",
       "sixes": "0",
+      "source_player_id": "4O1",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "1"
@@ -284,6 +298,7 @@
       "runs": "4",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "5PG",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "1"
@@ -303,6 +318,7 @@
       "runs": "4",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "5PK",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "1"
@@ -322,6 +338,7 @@
       "runs": "26",
       "runs_conceded": "35",
       "sixes": "3",
+      "source_player_id": "175",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "0"
@@ -341,6 +358,7 @@
       "runs": "10",
       "runs_conceded": "19",
       "sixes": "1",
+      "source_player_id": "A23",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "0"
@@ -360,6 +378,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "15K",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "0"
@@ -379,6 +398,7 @@
       "runs": "72",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "3P",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "0"
@@ -398,6 +418,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "7",
+      "source_player_id": "B2",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "0"
@@ -417,6 +438,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7JC",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "0"
@@ -436,6 +458,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5PW",
       "stumpings": "0",
       "team": "Mumbai",
       "wickets": "0"

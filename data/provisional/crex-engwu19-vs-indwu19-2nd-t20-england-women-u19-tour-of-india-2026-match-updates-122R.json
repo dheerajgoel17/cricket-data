@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "M6C.87.49.12.4.97.171.1.JQP/29.00-161.11/",
+          "GBH.18.13.2.1.26.40.2.JQ9.JQP/6.40-72.73/",
+          "OM6.10.9.0.1.45.67.8.O0F.PGB/27.67-100.00/",
+          "GBG.0.1.0.0.46.67.3.O0F/41.20-131.21/",
+          "QQK.81.41.8.6.120.230.4.O0F/52.00-148.57/",
+          "QL1.15.7.1.1.113.216.1.JQ9/7.00-350.00/",
+          "P20.6.1.0.1/22.00-115.79",
+          "KA3/0.00-0.00",
+          "EQF/34.50-132.69",
+          "LC4/5.00-166.67",
+          "P23/0.00-0.00"
+        ],
+        "bowl": [
+          "I19.37.24.0.0",
+          "JQ9.45.24.0.2",
+          "JQP.49.18.0.1",
+          "HXY.36.18.0.0",
+          "NZX.35.18.0.0",
+          "O0F.12.12.0.2",
+          "PCY.11.6.0.0"
+        ],
+        "extras": "0.5.7.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "EQF": "Nidhi Mahto",
+          "GBG": "Bhavika Ahire",
+          "GBH": "Ishawari Awasare",
+          "HXY": "Genevieve Jeer",
+          "I19": "Lucy Kate Randle-Bissell",
+          "JQ9": "Maria Andrews",
+          "JQP": "Bryony Gillgrass",
+          "KA3": "Anaadi Tagde",
+          "LC4": "Purva Siwach",
+          "M6C": "Deeya Yadav",
+          "NZX": "Vinali Weerappuli",
+          "O0F": "Shristi Patil",
+          "OM6": "Ira Jadhav",
+          "P20": "Kumari Palak",
+          "P23": "Maniar Maitri",
+          "PCY": "Amelie Bishop",
+          "PGB": "Skye Thomas",
+          "QL1": "Uma Kashvi",
+          "QQK": "Achsah Parmar"
+        },
+        "partnerships": [
+          "M6C.15.13.GBH.18.13.40.26",
+          "M6C.15.10.OM6.10.9.27.19",
+          "M6C.0.0.GBG.0.1.0.1",
+          "M6C.57.26.QQK.45.25.104.51",
+          "QQK.28.10.QL1.15.7.45.17",
+          "QQK.8.6.P20.6.1.14.7"
+        ]
+      },
       "runs": 230,
       "team": "India U19-Women",
       "wickets": 6
     },
     {
       "balls": 93,
+      "card": {
+        "bat": [
+          "JQP.18.7.4.0.12.24.2.LC4.EQF/3.75-60.00/",
+          "OA7.58.40.7.3.66.98.8.P23.GBG/5.00-100.00/",
+          "O0F.0.1.0.0.18.29.5.KA3/17.00-119.30/",
+          "OA6.14.11.3.0.42.69.2.EQF.P23/-/",
+          "KBO.14.13.2.0.73.106.1.LC4/6.00-60.00/",
+          "PCY.0.1.0.0.74.106.4.P20/0.00-0.00/",
+          "HXY.6.7.1.0.87.118.2.QL1.P23/25.25-127.85/",
+          "PGB.5.6.0.0.85.117.4.GBH/26.00-113.04/",
+          "I19.1.2.0.0.90.119.2.QL1.P23/-/",
+          "JQ9.6.4.1.0/1.00-50.00",
+          "NZX.0.1.0.0.93.124.2.P23.QQK/3.00-75.00/"
+        ],
+        "bowl": [
+          "KA3.23.12.0.1",
+          "LC4.26.18.0.2",
+          "P23.18.15.0.2",
+          "QL1.11.12.0.2",
+          "EQF.20.12.0.1",
+          "P20.16.12.0.0",
+          "QQK.10.12.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "EQF": "Nidhi Mahto",
+          "GBG": "Bhavika Ahire",
+          "GBH": "Ishawari Awasare",
+          "HXY": "Genevieve Jeer",
+          "I19": "Lucy Kate Randle-Bissell",
+          "JQ9": "Maria Andrews",
+          "JQP": "Bryony Gillgrass",
+          "KA3": "Anaadi Tagde",
+          "KBO": "Flora Davies",
+          "LC4": "Purva Siwach",
+          "NZX": "Vinali Weerappuli",
+          "O0F": "Shristi Patil",
+          "OA6": "Ava Clive",
+          "OA7": "Faith Teekasingh",
+          "P20": "Kumari Palak",
+          "P23": "Maniar Maitri",
+          "PCY": "Amelie Bishop",
+          "PGB": "Skye Thomas",
+          "QL1": "Uma Kashvi",
+          "QQK": "Achsah Parmar"
+        },
+        "partnerships": [
+          "JQP.18.7.OA7.5.5.24.12",
+          "OA7.5.5.O0F.0.1.5.6",
+          "OA7.26.13.OA6.14.11.40.24",
+          "OA7.22.17.KBO.7.7.29.24",
+          "KBO.7.6.PCY.0.1.8.7",
+          "PCY.0.0.HXY.0.1.0.1",
+          "HXY.6.5.PGB.5.6.11.11",
+          "HXY.0.1.I19.1.1.1.2",
+          "I19.0.1.JQ9.1.2.1.3",
+          "JQ9.5.2.NZX.0.1.5.3"
+        ]
+      },
       "runs": 124,
       "team": "England U19-Women",
       "wickets": 10

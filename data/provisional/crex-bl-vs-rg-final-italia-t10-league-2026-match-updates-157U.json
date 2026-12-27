@@ -6,12 +6,96 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "EBI.39.23.3.2.51.104.1.3FG/-/",
+          "FGR.0.1.0.0.21.42.5.6TX/-/",
+          "1C0.18.16.2.0.55.111.1.1DR/0.00-0.00/",
+          "4GG.25.12.0.3.18.39.1.3FG/-/",
+          "QQB/-",
+          "ICJ/-",
+          "HH/-",
+          "39H/-",
+          "QS7/-"
+        ],
+        "bowl": [
+          "L0M.26.12.0.0",
+          "1DR.16.12.0.1",
+          "6TX.15.12.0.1",
+          "3FG.20.12.0.2",
+          "4JA.27.12.0.0"
+        ],
+        "extras": "9.6.10.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1DR": "Ali Khan",
+          "2": "Ganapathi Vignesh",
+          "39H": "Rakibul Hasan",
+          "3FG": "Daniel Douthwaite",
+          "4GG": "Mohammad Alam",
+          "4JA": "Aryan Dutt",
+          "6TX": "Luc Benkenstein",
+          "EBI": "Yuvraj Samra",
+          "FGR": "Dara Shikoh",
+          "HH": "Mohammad Amir",
+          "ICJ": "Musharraf Muzaffar",
+          "L0M": "Bilal Muhammad",
+          "QQB": "Vishal Dilshan",
+          "QS7": "Arvind Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 119,
       "team": "Brescia Lions",
       "wickets": 4
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "6TX.0.1.0.0.1.0.1.HH/-/",
+          "4IM.70.25.1.9.46.83.2.1C0.EBI/-/",
+          "3FG.0.2.0.0.3.0.1.HH/-/",
+          "EOQ.0.1.0.0.4.0.1.HH/-/",
+          "4JA.3.6.0.0.18.22.1.39H/-/",
+          "QS6.1.3.0.0.23.25.3.1C0.1C0/-/",
+          "1DR.0.1.0.0.24.25.1.1C0/-/",
+          "EJR.6.13.0.0.56.84.1.ICJ/-/",
+          "L0M.0.2.0.0.48.83.1.1C0/-/",
+          "QQC.0.2.0.0/-",
+          "KY6.0.2.0.0.58.84.2.ICJ.498/-/"
+        ],
+        "bowl": [
+          "HH.1.12.1.3",
+          "1HR.12.12.0.0",
+          "39H.36.12.0.1",
+          "1C0.20.12.0.4",
+          "ICJ.14.10.0.2"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1DR": "Ali Khan",
+          "1HR": "James Fuller",
+          "2": "Ganapathi Vignesh",
+          "39H": "Rakibul Hasan",
+          "3FG": "Daniel Douthwaite",
+          "498": "Crishan Kalugamage",
+          "4IM": "Will Smeed",
+          "4JA": "Aryan Dutt",
+          "6TX": "Luc Benkenstein",
+          "EBI": "Yuvraj Samra",
+          "EJR": "Amir Hamza",
+          "EOQ": "Amandeep Singh",
+          "HH": "Mohammad Amir",
+          "ICJ": "Musharraf Muzaffar",
+          "KY6": "Navjot Sidhu",
+          "L0M": "Bilal Muhammad",
+          "QQC": "Kishan Eranga",
+          "QS6": "Sandesh Jayasekera"
+        },
+        "partnerships": []
+      },
       "runs": 84,
       "team": "Rome Gladiators",
       "wickets": 10

@@ -6,12 +6,129 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "XN.21.21.0.2.42.54.2.7VO.7X8/-/",
+          "71T.35.29.5.0.55.64.8.Q16.7X8/-/",
+          "7UZ.10.15.1.0.77.84.4.A2E/-/",
+          "7TV.14.16.0.0.84.88.1.A2U/-/",
+          "XV.0.1.0.0.78.84.5.AQJ/-/",
+          "LB7.2.4.0.0.86.88.5.AQJ/-/",
+          "A2V.23.11.2.1/-",
+          "F3G.0.2.0.0.88.88.5.AQJ/-/",
+          "B77.47.20.1.6.116.148.2.7VO.Q14/-/",
+          "BGZ.1.1.0.0/-",
+          "7UL/-"
+        ],
+        "bowl": [
+          "MJX.23.18.0.0",
+          "7VO.38.18.0.2",
+          "AQJ.9.24.1.3",
+          "Q16.40.24.0.1",
+          "CJ8.8.12.0.0",
+          "A2U.42.24.0.1"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "71T": "Pruthvikumar Machhi",
+          "7TV": "Vinayak Shukla",
+          "7UL": "Hemal Tandel",
+          "7UZ": "Hammad Mirza",
+          "7VO": "Shahbaz Shah",
+          "7X8": "Azmat Ullah Qazi",
+          "A2E": "Mainuddin Monir",
+          "A2U": "Lakshmi Narayana Satish",
+          "A2V": "Aryan Bisht",
+          "AQJ": "Ali Imran Zaidi",
+          "B77": "Jan Shafiq",
+          "BGZ": "Abid Ullah",
+          "CJ8": "Sohail Ahmad",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "MJX": "Rana Muhammad Naeem",
+          "Q14": "Maurya Sanket",
+          "Q16": "Usman Ali",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "XN.21.21.71T.27.21.54.42",
+          "71T.8.8.7UZ.2.5.10.13",
+          "7UZ.8.10.7TV.12.12.20.22",
+          "7TV.0.0.XV.0.1.0.1",
+          "7TV.2.4.LB7.2.2.4.6",
+          "LB7.0.2.A2V.0.0.0.2",
+          "A2V.0.0.F3G.0.2.0.2",
+          "A2V.11.8.B77.47.20.60.28",
+          "A2V.12.3.BGZ.1.1.13.4"
+        ]
+      },
       "runs": 161,
       "team": "Majees Titans",
       "wickets": 8
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "Q1P.34.27.2.3.42.46.2.F3G.A2V/-/",
+          "A2E.3.8.0.0.24.30.1.XN/-/",
+          "A2U.14.18.1.0.65.57.3.F3G/-/",
+          "CJ8.1.3.0.0.50.50.1.F3G/-/",
+          "Q14.18.20.1.0.92.89.2.A2V.LB7/-/",
+          "7X8.11.13.0.1.87.81.2.XV.B77/-/",
+          "MJX.6.3.0.1.90.87.2.XV.XN/-/",
+          "7WT.9.7.2.0.107.116.2.B77.LB7/-/",
+          "AQJ.18.7.2.1.101.108.2.XV.A2V/-/",
+          "7VO.1.5.0.0/-",
+          "Q16.0.3.0.0.114.117.5.XN/-/"
+        ],
+        "bowl": [
+          "BGZ.16.12.0.0",
+          "7UL.10.6.0.0",
+          "XN.15.24.0.2",
+          "F3G.11.24.0.3",
+          "XV.37.24.0.3",
+          "A2V.18.18.0.1",
+          "B77.8.6.0.1"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "7UL": "Hemal Tandel",
+          "7VO": "Shahbaz Shah",
+          "7WT": "Shehbaz Nasar",
+          "7X8": "Azmat Ullah Qazi",
+          "A2E": "Mainuddin Monir",
+          "A2U": "Lakshmi Narayana Satish",
+          "A2V": "Aryan Bisht",
+          "AQJ": "Ali Imran Zaidi",
+          "B77": "Jan Shafiq",
+          "BGZ": "Abid Ullah",
+          "CJ8": "Sohail Ahmad",
+          "F3G": "Syed Amir Shah",
+          "LB7": "Adnan Khan",
+          "MJX": "Rana Muhammad Naeem",
+          "Q14": "Maurya Sanket",
+          "Q16": "Usman Ali",
+          "Q1P": "Jabir Khan",
+          "XN": "Aamir Kaleem",
+          "XV": "Wasim Ali"
+        },
+        "partnerships": [
+          "Q1P.27.16.A2E.3.8.30.24",
+          "Q1P.7.11.A2U.8.7.16.18",
+          "A2U.3.5.CJ8.1.3.4.8",
+          "A2U.3.6.Q14.3.9.7.15",
+          "Q14.13.9.7X8.11.13.24.22",
+          "Q14.0.0.MJX.6.3.6.3",
+          "Q14.2.2.7WT.0.0.2.2",
+          "7WT.1.2.AQJ.18.7.19.9",
+          "7WT.8.5.7VO.0.1.8.6",
+          "7VO.1.4.Q16.0.3.1.7"
+        ]
+      },
       "runs": 117,
       "team": "Mustafa Fragrance Strikers",
       "wickets": 10
