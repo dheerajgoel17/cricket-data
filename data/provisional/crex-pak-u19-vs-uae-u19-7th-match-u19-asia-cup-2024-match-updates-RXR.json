@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "9PE.41.60.6.0.117.94.5.D7S/60.00-63.83/",
+          "9N2.132.136.11.6.276.277.2.G63.7Q4/65.40-87.67/",
+          "D22.106.91.9.3.300.314.2.G63.8VQ/34.67-92.86/",
+          "B1U.20.13.1.1/4.00-57.14",
+          "9PC/3.00-50.00",
+          "9LW/0.00-0.00",
+          "9T4/45.00-102.27",
+          "FUV/-",
+          "FUT/0.00-0.00",
+          "DA7/0.00-0.00",
+          "9PD/5.00-125.00"
+        ],
+        "bowl": [
+          "G6V.46.36.0.0",
+          "G63.68.42.0.2",
+          "BOB.20.24.1.0",
+          "7TJ.60.60.0.0",
+          "D7S.52.60.0.1",
+          "7Q4.15.24.0.0",
+          "D24.35.30.0.0",
+          "DR6.10.23.0.0",
+          "8VQ.1.1.0.0"
+        ],
+        "extras": "1.6.8.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "7Q4": "Aryan Saxena",
+          "7TJ": "Aayan Afzal Khan",
+          "8VQ": "Ethan Carl D'Souza",
+          "9LW": "Farhan Yousaf",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9PD": "Naveed Ahmed Khan",
+          "9PE": "Usman Khan JNR",
+          "9T4": "Saad Baig",
+          "B1U": "Faham ul Haq",
+          "BOB": "Akshat Rai",
+          "D22": "Mohammad Riazullah",
+          "D24": "Yayin Rai",
+          "D7S": "Uddish Suri",
+          "DA7": "Ali Raza",
+          "DR6": "Ali Asgar Shums",
+          "FUT": "Abdul Subhan",
+          "FUV": "Mohammad Ahmed",
+          "G63": "Noorullah Ayobi",
+          "G6V": "Abdullah Tarique"
+        },
+        "partnerships": [
+          "9PE.41.60.9N2.47.57.94.117",
+          "9N2.85.79.D22.90.80.183.159",
+          "D22.16.11.B1U.20.13.37.24"
+        ]
+      },
       "runs": 314,
       "team": "Pakistan U19",
       "wickets": 3
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "D24.18.16.3.0.43.30.2.FUV.9N2/20.00-81.63/",
+          "7Q4.24.35.5.0.53.44.2.FUT.9PC/150.00-125.00/",
+          "BOB.5.15.0.0.73.57.1.FUT/18.40-47.18/",
+          "8VQ.84.102.11.0.247.204.2.FUV.9T4/14.43-60.48/",
+          "CQP.50.66.1.3.218.170.2.FUT.9PC/1.00-14.29/",
+          "G63.1.3.0.0.230.184.2.FUT.B1U/0.00-0.00/",
+          "7TJ.15.9.3.0.244.202.2.FUT.9PE/37.64-94.61/",
+          "D7S.29.28.3.0/1.00-100.00",
+          "G6V.1.4.0.0.255.209.5.FUT/-/",
+          "G62.9.22.0.0/0.00-0.00",
+          "DR6/0.00-0.00"
+        ],
+        "bowl": [
+          "DA7.37.48.0.0",
+          "FUV.45.60.0.2",
+          "FUT.57.60.0.6",
+          "9PD.51.60.1.0",
+          "B1U.20.36.0.0",
+          "9PC.27.30.0.0",
+          "9N2.7.6.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "7Q4": "Aryan Saxena",
+          "7TJ": "Aayan Afzal Khan",
+          "8VQ": "Ethan Carl D'Souza",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9PD": "Naveed Ahmed Khan",
+          "9PE": "Usman Khan JNR",
+          "9T4": "Saad Baig",
+          "B1U": "Faham ul Haq",
+          "BOB": "Akshat Rai",
+          "CQP": "Rayan Khan",
+          "D24": "Yayin Rai",
+          "D7S": "Uddish Suri",
+          "DA7": "Ali Raza",
+          "DR6": "Ali Asgar Shums",
+          "FUT": "Abdul Subhan",
+          "FUV": "Mohammad Ahmed",
+          "G62": "Mudit Agarwal",
+          "G63": "Noorullah Ayobi",
+          "G6V": "Abdullah Tarique"
+        },
+        "partnerships": [
+          "D24.18.16.7Q4.11.27.30.43",
+          "7Q4.13.8.BOB.1.2.14.10",
+          "BOB.4.13.8VQ.9.7.13.20",
+          "8VQ.58.79.CQP.50.66.113.145",
+          "8VQ.13.9.G63.1.3.14.12",
+          "8VQ.3.5.7TJ.15.9.18.14",
+          "8VQ.1.2.D7S.1.1.2.3",
+          "D7S.4.4.G6V.1.4.5.8",
+          "D7S.24.23.G62.9.22.36.45"
+        ]
+      },
       "runs": 245,
       "team": "United Arab Emirates U19",
       "wickets": 8

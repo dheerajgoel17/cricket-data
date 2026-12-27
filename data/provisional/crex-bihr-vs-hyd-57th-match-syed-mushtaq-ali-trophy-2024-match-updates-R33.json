@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7E3.6.7.1.0.9.7.2.AX.5WT/37.42-137.79/",
+          "5S1.15.11.3.0.35.39.2.AX.5JK/27.77-121.71/",
+          "FGJ.9.7.2.0.16.17.2.5K0.15Q/19.00-126.67/",
+          "A18.8.11.1.0.37.39.1.CX9/17.71-125.25/",
+          "7CD.22.27.1.1.97.101.2.5K5.5JU/11.75-81.03/",
+          "CT3.14.22.1.0.76.75.2.5K0.7CY/13.00-67.24/",
+          "5RT.16.15.1.0.102.105.2.5K5.5WT/18.92-111.82/",
+          "ARM.5.5.0.0/31.00-49.21",
+          "A44.3.12.0.0.117.115.2.5K0.5WT/13.00-185.71/",
+          "G6A.0.1.0.0.117.115.1.5K0/-/",
+          "CSB.2.2.0.0/1.00-16.67"
+        ],
+        "bowl": [
+          "5K0.26.24.0.4",
+          "AX.16.24.0.2",
+          "5WT.14.12.0.0",
+          "CX9.14.18.0.1",
+          "7CY.11.12.0.0",
+          "15Q.9.6.0.0",
+          "5K5.14.24.0.2"
+        ],
+        "extras": "5.9.4.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "2": "Ganapathi Vignesh",
+          "5JK": "Rahul Buddhi",
+          "5JU": "Mickil Jaiswal",
+          "5K0": "Ravi Teja",
+          "5K5": "Ajay Dev Goud",
+          "5RT": "Sachin Kumar",
+          "5S1": "Sakibul Gani",
+          "5WT": "Rakshan Readdi",
+          "7CD": "Kumar Rajnish",
+          "7CY": "Rohit Rayudu",
+          "7E3": "Bipin Saurabh",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "AX": "Duplicate Chama Milind",
+          "CSB": "Nawaz Khan",
+          "CT3": "Sharman Nigrodh",
+          "CX9": "Nitin Sai Yadav",
+          "FGJ": "Ayush Loharuka",
+          "G6A": "Danish Choudhary"
+        },
+        "partnerships": []
+      },
       "runs": 118,
       "team": "Bihar",
       "wickets": 9
     },
     {
       "balls": 75,
+      "card": {
+        "bat": [
+          "E0.8.11.1.0.21.29.2.CSB.FGJ/31.73-131.16/",
+          "7CY.56.33.7.1/19.38-131.36",
+          "15Q.51.31.1.4/50.16-143.81",
+          "5KA/5.00-76.92",
+          "5JK/28.37-125.35",
+          "5JU/23.86-138.02",
+          "5K0/7.88-96.40",
+          "AX/9.80-113.95",
+          "5WT/2.00-40.00",
+          "5K5/0.00-0.00",
+          "CX9/-"
+        ],
+        "bowl": [
+          "G6A.13.6.0.0",
+          "CSB.24.18.0.1",
+          "A44.15.12.0.0",
+          "5S1.17.12.0.0",
+          "ARM.26.18.0.0",
+          "5RT.13.6.0.0",
+          "7CD.11.3.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "2": "Ganapathi Vignesh",
+          "5JK": "Rahul Buddhi",
+          "5JU": "Mickil Jaiswal",
+          "5K0": "Ravi Teja",
+          "5K5": "Ajay Dev Goud",
+          "5KA": "Prateek Reddy",
+          "5RT": "Sachin Kumar",
+          "5S1": "Sakibul Gani",
+          "5WT": "Rakshan Readdi",
+          "7CD": "Kumar Rajnish",
+          "7CY": "Rohit Rayudu",
+          "A44": "Sakib Hussain",
+          "ARM": "Himanshu Singh",
+          "AX": "Duplicate Chama Milind",
+          "CSB": "Nawaz Khan",
+          "CX9": "Nitin Sai Yadav",
+          "E0": "Tanmay Agarwal",
+          "FGJ": "Ayush Loharuka",
+          "G6A": "Danish Choudhary"
+        },
+        "partnerships": []
+      },
       "runs": 119,
       "team": "Hyderabad",
       "wickets": 1

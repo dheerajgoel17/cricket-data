@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5QB.22.23.4.0.37.39.2.5W9.24C/52.19-168.01/",
+          "5MH.9.11.1.0.29.28.8.5W9.24C/34.80-140.51/",
+          "230.42.35.1.2.104.116.2.5IQ.63P/22.71-131.40/",
+          "F89.16.20.1.0.75.77.2.5W9.5I8/40.00-160.00/",
+          "BV1.0.1.0.0.76.77.2.5W9.1Y/10.80-128.57/",
+          "2P.20.12.3.0.96.110.2.5IQ.5IU/28.39-139.23/",
+          "5NL.11.7.2.0.112.128.2.5I8.24C/18.73-144.06/",
+          "CT.18.9.3.0/21.54-124.44",
+          "A0D.2.2.0.0/14.00-169.70",
+          "62J/2.50-55.56",
+          "5NP/1.50-75.00"
+        ],
+        "bowl": [
+          "5I8.25.24.0.1",
+          "5IQ.32.24.0.2",
+          "5IE.27.12.0.0",
+          "5W9.19.24.0.4",
+          "1Y.13.18.0.0",
+          "63O.33.18.0.0"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "230": "Ravikumar Samarth",
+          "24C": "Srinivas Sharath",
+          "2P": "Aditya Tare",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5MH": "Avneesh Sudha",
+          "5NL": "Vijay Sharma",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "5W9": "Parvez Sultan",
+          "62J": "Akash Madhwal",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "A0D": "Rajan Kumar",
+          "BV1": "Prashant Chauhan",
+          "CT": "Swapnil Singh",
+          "F89": "Sanskar Rawat"
+        },
+        "partnerships": [
+          "5QB.17.18.5MH.9.11.28.29",
+          "5QB.5.5.230.6.3.11.8",
+          "230.22.18.F89.16.20.38.38",
+          "230.0.0.BV1.0.1.0.1",
+          "230.11.8.2P.20.12.33.20",
+          "230.3.6.5NL.2.2.6.8",
+          "5NL.9.5.CT.3.3.12.8",
+          "CT.15.6.A0D.2.2.22.8"
+        ]
+      },
       "runs": 150,
       "team": "Uttarakhand",
       "wickets": 7
     },
     {
       "balls": 86,
+      "card": {
+        "bat": [
+          "G1K.0.3.0.0.3.0.1.62J/19.33-134.88/",
+          "A13.68.38.3.5/19.13-131.90",
+          "63P.79.43.9.2.81.141.2.62J.F89/29.50-114.69/",
+          "1Y.2.2.0.0/30.32-132.31",
+          "24C/22.00-106.45",
+          "5I8/21.21-140.42",
+          "5IQ/9.50-135.71",
+          "5IU/25.47-137.89",
+          "63O/0.00-0.00",
+          "5W9/10.00-90.91",
+          "5IE/32.00-133.33"
+        ],
+        "bowl": [
+          "62J.34.24.0.2",
+          "A0D.18.12.0.0",
+          "5MH.28.12.0.0",
+          "5NP.22.8.0.0",
+          "CT.18.12.0.0",
+          "BV1.15.6.0.0",
+          "5QB.15.12.0.0"
+        ],
+        "extras": "0.4.1.0.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5MH": "Avneesh Sudha",
+          "5NP": "Agrim Tiwari",
+          "5QB": "Yuvraj Chaudhary",
+          "5W9": "Parvez Sultan",
+          "62J": "Akash Madhwal",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "A0D": "Rajan Kumar",
+          "A13": "Sridam Paul",
+          "BV1": "Prashant Chauhan",
+          "CT": "Swapnil Singh",
+          "F89": "Sanskar Rawat",
+          "G1K": "Samrat Sutradhar"
+        },
+        "partnerships": [
+          "G1K.0.3.A13.0.0.0.3",
+          "A13.58.35.63P.79.43.141.78",
+          "A13.10.3.1Y.2.2.13.5"
+        ]
+      },
       "runs": 154,
       "team": "Tripura",
       "wickets": 2

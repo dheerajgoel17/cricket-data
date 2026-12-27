@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5M3.75.40.12.2.80.161.2.5OA.5OA/45.92-138.19/",
+          "5M4.5.8.1.0.17.21.2.5XP.G0U/42.91-132.77/",
+          "154.81.43.9.4.97.186.2.G6Q.G6R/24.32-124.08/",
+          "C1.3.4.0.0.91.177.1.5OA/33.17-140.27/",
+          "135.36.18.3.2/45.47-157.87",
+          "DR.26.9.1.3/46.92-152.14",
+          "657/3.29-85.19",
+          "CCQ/28.50-139.88",
+          "36/29.17-140.00",
+          "CAH/9.75-118.18",
+          "DH/13.60-136.00"
+        ],
+        "bowl": [
+          "5XP.25.18.0.1",
+          "G4M.44.18.0.0",
+          "G6P.38.18.0.0",
+          "G6S.38.18.0.0",
+          "G6Q.61.24.0.1",
+          "5OA.35.24.0.2"
+        ],
+        "extras": "0.1.13.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "135": "Sameer Rizvi",
+          "154": "Priyam Garg",
+          "36": "Bhuvneshwar Kumar",
+          "5M3": "Aryan Juyal",
+          "5M4": "Madhav Kaushik",
+          "5OA": "Nabam Tempol",
+          "5XP": "Nabam Tagam Abo",
+          "657": "Aaqib Khan",
+          "C1": "Nitish Rana",
+          "CAH": "Vineet Panwar",
+          "CCQ": "Vipraj Nigam",
+          "DH": "Shivam Mavi",
+          "DR": "Rinku Singh",
+          "G0U": "DP Licha Jhon",
+          "G4M": "Toko Techir",
+          "G6P": "Deepak Singh",
+          "G6Q": "Lalit Kumar",
+          "G6R": "Madhur Tiwari",
+          "G6S": "Alish"
+        },
+        "partnerships": []
+      },
       "runs": 242,
       "team": "Uttar Pradesh",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5O7.0.5.0.0.5.0.2.36.C9L/15.44-78.78/",
+          "A06.0.4.0.0.10.2.2.657.C9L/1.67-27.78/",
+          "5VC.4.17.1.0.34.11.4.135/13.33-85.71/",
+          "G6R.7.14.0.0.47.22.2.CCQ.C1/-/",
+          "G0U.38.40.3.0/17.00-85.00",
+          "5OA.25.30.3.0.100.63.1.CAH/7.44-56.78/",
+          "G6Q.6.10.0.0/-",
+          "G4M/1.00-25.00",
+          "G6P/-",
+          "5XP/1.00-16.67",
+          "G6S/-"
+        ],
+        "bowl": [
+          "36.1.12.1.1",
+          "657.13.24.0.1",
+          "DH.18.24.0.0",
+          "CCQ.19.24.0.1",
+          "CAH.21.24.0.1",
+          "C1.10.12.0.0"
+        ],
+        "extras": "4.0.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "135": "Sameer Rizvi",
+          "36": "Bhuvneshwar Kumar",
+          "5O7": "Techi Doria",
+          "5OA": "Nabam Tempol",
+          "5VC": "Nazeeb Saiyed",
+          "5XP": "Nabam Tagam Abo",
+          "657": "Aaqib Khan",
+          "A06": "Nabam Hachang",
+          "C1": "Nitish Rana",
+          "C9L": "Aditya Sharma",
+          "CAH": "Vineet Panwar",
+          "CCQ": "Vipraj Nigam",
+          "DH": "Shivam Mavi",
+          "G0U": "DP Licha Jhon",
+          "G4M": "Toko Techir",
+          "G6P": "Deepak Singh",
+          "G6Q": "Lalit Kumar",
+          "G6R": "Madhur Tiwari",
+          "G6S": "Alish"
+        },
+        "partnerships": []
+      },
       "runs": 86,
       "team": "Arunachal Pradesh",
       "wickets": 5

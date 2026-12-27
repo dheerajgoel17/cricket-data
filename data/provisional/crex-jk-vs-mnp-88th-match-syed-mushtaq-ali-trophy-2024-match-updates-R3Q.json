@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "65B.0.1.0.0.1.0.1.EO/10.80-60.67/",
+          "61P.27.38.2.0.89.83.1.5K7/28.47-98.57/",
+          "7B0.2.4.0.0.5.2.1.EO/0.00-0.00/",
+          "61S.39.36.6.0.66.64.2.5JG.64T/16.06-93.83/",
+          "AN3.8.8.1.0.83.81.2.8DS.5JG/13.75-105.77/",
+          "A1B.3.8.0.0.97.86.1.EO/7.60-106.54/",
+          "5UD.7.7.1.0.105.94.2.60B.5IK/10.89-105.38/",
+          "5UL.1.2.0.0.103.93.2.60B.64T/14.05-119.92/",
+          "614.6.7.0.0/8.57-75.95",
+          "5UK.9.9.1.0/14.00-87.50",
+          "5VI/4.00-57.14"
+        ],
+        "bowl": [
+          "EO.30.24.0.3",
+          "60B.16.24.0.2",
+          "5K7.20.24.0.1",
+          "CPW.11.12.0.0",
+          "5JG.21.18.0.1",
+          "8DS.9.18.0.1"
+        ],
+        "extras": "0.3.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5UD": "Ahmed Shah",
+          "5UK": "Ajay Lamabam Singh",
+          "5UL": "Rex Rajkumar Singh",
+          "5VI": "Bishworjit Konthoujam",
+          "60B": "Auqib Nabi",
+          "614": "L Kishan Singha",
+          "61P": "Kangabam Priyojit Singh",
+          "61S": "Johnson Singh",
+          "64T": "Vivrant Sharma",
+          "65B": "Ulenyai Khwairakpam",
+          "7B0": "Sanatombaroy Laiphangbam",
+          "8DS": "Sahil Lotra",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "CPW": "Lone Nasir Muzaffar",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 110,
       "team": "Manipur",
       "wickets": 8
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "5IK.26.20.5.0.42.44.2.5VI.614/27.67-121.35/",
+          "5IA.3.8.0.0.20.16.2.AN3.7B0/28.06-134.31/",
+          "5K7.9.5.2.0.28.29.2.5VI.614/10.67-205.13/",
+          "64T.22.20.3.0.69.64.2.614.61P/18.38-120.49/",
+          "4P7.1.6.0.0.52.50.2.5VI.5UD/39.25-157.39/",
+          "8DU.0.4.0.0.57.51.1.614/0.00-0.00/",
+          "8DS.6.12.0.0.81.67.2.614.5UL/6.00-128.57/",
+          "CPW.14.18.0.1.112.104.2.5VI.AN3/2.00-66.67/",
+          "5JG.29.22.1.2/8.33-93.46",
+          "60B.1.3.0.0/11.83-136.54",
+          "EO/14.00-155.56"
+        ],
+        "bowl": [
+          "5UL.21.22.0.0",
+          "AN3.33.24.0.1",
+          "5VI.18.24.1.4",
+          "A1B.6.6.0.0",
+          "614.10.18.0.3",
+          "5UK.25.24.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5UD": "Ahmed Shah",
+          "5UK": "Ajay Lamabam Singh",
+          "5UL": "Rex Rajkumar Singh",
+          "5VI": "Bishworjit Konthoujam",
+          "60B": "Auqib Nabi",
+          "614": "L Kishan Singha",
+          "61P": "Kangabam Priyojit Singh",
+          "64T": "Vivrant Sharma",
+          "7B0": "Sanatombaroy Laiphangbam",
+          "8DS": "Sahil Lotra",
+          "8DU": "Shivansh Sharma",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "CPW": "Lone Nasir Muzaffar",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 113,
       "team": "Jammu and Kashmir",
       "wickets": 8

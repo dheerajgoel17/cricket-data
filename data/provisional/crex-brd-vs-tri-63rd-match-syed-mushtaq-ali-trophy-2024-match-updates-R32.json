@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G1K.1.2.0.0.5.4.6.16W/28.50-139.02/",
+          "A13.7.6.1.0.9.8.2.CW.139/20.86-132.73/",
+          "1Y.50.40.3.1.103.93.2.5L4.5KN/30.18-132.39/",
+          "G4I.4.11.0.0.24.16.1.CW/16.00-114.29/",
+          "5V3.14.10.2.0.47.52.4.A0H/13.25-101.92/",
+          "24C.2.4.0.0.53.59.1.A0H/32.00-110.34/",
+          "5I8.6.8.1.0.64.67.4.5U1/22.06-142.29/",
+          "5IU.3.14.0.0.88.80.2.16W.60N/26.72-142.73/",
+          "5IQ.2.6.0.0.100.93.1.16W/17.00-212.50/",
+          "5W9.11.13.1.0/4.50-100.00",
+          "5IE.5.6.0.0/27.00-150.00"
+        ],
+        "bowl": [
+          "16W.19.24.0.3",
+          "CW.22.24.0.2",
+          "5KN.25.24.0.0",
+          "139.8.6.0.0",
+          "A0H.12.18.0.1",
+          "5L4.22.24.0.1"
+        ],
+        "extras": "1.0.3.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "16W": "Akash Singh",
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5KN": "Ninad Rathva",
+          "5L4": "Lukman Meriwala",
+          "5U1": "Bhanu Pania",
+          "5V3": "Sankar Paul",
+          "5W9": "Parvez Sultan",
+          "60N": "Shivalik Sharma",
+          "A0H": "Mahesh Pithiya",
+          "A13": "Sridam Paul",
+          "CW": "Krunal Pandya",
+          "G1K": "Samrat Sutradhar",
+          "G4I": "Riaz Uddain"
+        },
+        "partnerships": [
+          "G1K.1.2.A13.3.3.4.5",
+          "A13.4.3.1Y.0.1.4.4",
+          "1Y.4.4.G4I.4.11.8.15",
+          "1Y.21.13.5V3.14.10.36.23",
+          "1Y.5.2.24C.2.4.7.6",
+          "1Y.2.3.5I8.6.8.8.11",
+          "1Y.10.10.5IU.3.14.13.24",
+          "1Y.8.6.5IQ.2.6.13.12",
+          "1Y.0.1.5W9.0.2.0.3",
+          "5W9.11.11.5IE.5.6.16.17"
+        ]
+      },
       "runs": 109,
       "team": "Tripura",
       "wickets": 9
     },
     {
       "balls": 68,
+      "card": {
+        "bat": [
+          "60L.37.24.3.2/23.13-130.28",
+          "5KN.17.15.3.0.22.25.2.5IQ.G1K/17.52-120.66/",
+          "60N.6.5.1.0.33.39.2.5W9.5V3/22.00-135.62/",
+          "C3.47.23.3.5.65.103.2.5I8.5V3/93.00-204.40/",
+          "5U1.6.1.0.1/19.94-121.69",
+          "CW/25.62-134.68",
+          "5KQ/28.27-118.93",
+          "139/22.90-130.86",
+          "A0H/0.00-0.00",
+          "5L4/9.00-47.37",
+          "16W/10.50-84.00"
+        ],
+        "bowl": [
+          "5I8.21.18.0.1",
+          "5IQ.19.12.0.1",
+          "5IE.22.18.0.0",
+          "5W9.53.20.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "16W": "Akash Singh",
+          "2": "Ganapathi Vignesh",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5L4": "Lukman Meriwala",
+          "5U1": "Bhanu Pania",
+          "5V3": "Sankar Paul",
+          "5W9": "Parvez Sultan",
+          "60L": "Mitesh Girishbhai Patel",
+          "60N": "Shivalik Sharma",
+          "A0H": "Mahesh Pithiya",
+          "C3": "Hardik Pandya",
+          "CW": "Krunal Pandya",
+          "G1K": "Samrat Sutradhar"
+        },
+        "partnerships": [
+          "60L.7.7.5KN.17.15.25.22",
+          "60L.8.6.60N.6.5.14.11",
+          "60L.16.9.C3.47.23.64.32",
+          "60L.6.2.5U1.6.1.12.3"
+        ]
+      },
       "runs": 115,
       "team": "Baroda",
       "wickets": 3

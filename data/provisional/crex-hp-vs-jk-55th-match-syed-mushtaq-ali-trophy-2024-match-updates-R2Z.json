@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IK.29.27.2.2.57.68.4.5IY/27.57-122.54/",
+          "5IA.4.3.1.0.8.6.2.5IL.D4/29.47-134.32/",
+          "20.17.16.3.0.38.41.1.5IY/24.94-115.85/",
+          "64T.39.25.2.3.94.127.1.5IS/17.00-116.44/",
+          "4P7.22.14.2.1.81.106.2.5IL.CSI/40.40-157.40/",
+          "7EW.2.4.0.0.87.113.2.CSI.7P7/8.00-61.54/",
+          "5K7.29.13.1.3.105.145.2.5LK.5IL/9.36-201.54/",
+          "5JG.1.5.0.0.107.146.2.5LK.5IS/9.00-97.06/",
+          "60B.14.9.1.1/9.50-132.56",
+          "D0.6.5.1.0/4.75-95.00",
+          "EO/14.00-155.56"
+        ],
+        "bowl": [
+          "9V.35.24.0.0",
+          "5IL.20.24.0.2",
+          "5IS.34.24.0.1",
+          "5IY.28.24.0.1",
+          "5LK.25.12.0.2",
+          "CSI.25.12.0.1"
+        ],
+        "extras": "1.5.3.1.0",
+        "names": {
+          "20": "Paras Dogra",
+          "4": "Kuthethur Vasudevadas",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5LK": "Ayush Jamwal",
+          "60B": "Auqib Nabi",
+          "64T": "Vivrant Sharma",
+          "7EW": "Irfan-ul-Haq",
+          "7P7": "Sumeet Verma",
+          "9V": "Rishi Dhawan",
+          "CSI": "Mukul Negi",
+          "D0": "Murugan Ashwin",
+          "D4": "Prashant Chopra",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 173,
       "team": "Jammu and Kashmir",
       "wickets": 8
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "7T3.57.47.5.0.95.136.2.60B.20/-/",
+          "D4.0.1.0.0.2.1.5.EO/35.13-116.93/",
+          "7DM.10.13.1.0.25.29.2.5K7.20/19.75-105.33/",
+          "5IS.65.38.8.1.112.164.1.60B/13.43-114.63/",
+          "7P7.8.6.1.0.103.149.5.60B/22.79-183.33/",
+          "9V.9.5.0.1.106.154.2.EO.64T/35.00-136.81/",
+          "CSI.2.2.0.0.113.165.4.20/9.00-117.39/",
+          "5LK.9.4.0.1/18.00-144.00",
+          "7DK.4.1.1.0/33.07-153.31",
+          "5IY/0.00-0.00",
+          "5IL/9.00-78.26"
+        ],
+        "bowl": [
+          "EO.33.24.0.2",
+          "60B.28.24.0.3",
+          "5K7.34.21.0.1",
+          "5JG.29.18.0.0",
+          "D0.16.12.0.0",
+          "7EW.21.12.0.0",
+          "64T.12.6.0.0"
+        ],
+        "extras": "2.2.9.0.0",
+        "names": {
+          "20": "Paras Dogra",
+          "4": "Kuthethur Vasudevadas",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5LK": "Ayush Jamwal",
+          "60B": "Auqib Nabi",
+          "64T": "Vivrant Sharma",
+          "7DK": "Akash Vasisht",
+          "7DM": "Shubham Arora",
+          "7EW": "Irfan-ul-Haq",
+          "7P7": "Sumeet Verma",
+          "7T3": "Ankit Kalsi",
+          "9V": "Rishi Dhawan",
+          "CSI": "Mukul Negi",
+          "D0": "Murugan Ashwin",
+          "D4": "Prashant Chopra",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 177,
       "team": "Himachal Pradesh",
       "wickets": 7

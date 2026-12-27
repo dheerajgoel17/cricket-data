@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CM.20.13.3.1.16.22.3.CSI/36.44-135.54/",
+          "5OQ.23.21.3.0.65.85.2.5IY.5IL/27.00-133.00/",
+          "4P5.27.22.4.0.50.74.2.5IY.7DM/41.70-147.61/",
+          "177.2.2.0.0.52.76.1.5IY/18.08-131.52/",
+          "8C9.46.34.3.3/35.86-147.65",
+          "D9S.7.5.1.0.73.100.2.5IY.9V/72.00-288.00/",
+          "DG.1.2.0.0.78.106.5.5IY/22.00-161.47/",
+          "5X3.39.21.3.3/11.25-104.65",
+          "G17/0.00-0.00",
+          "B54/1.00-25.00",
+          "5OW/2.00-66.67"
+        ],
+        "bowl": [
+          "9V.33.18.0.0",
+          "5IL.33.24.0.0",
+          "CSI.19.12.0.1",
+          "5IH.35.18.0.0",
+          "5IY.19.24.0.5",
+          "5IS.34.24.0.0"
+        ],
+        "extras": "1.3.8.0.0",
+        "names": {
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5IH": "Kanwar Abhinay Singh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5OQ": "Utkarsh Singh",
+          "5OW": "Vivekanand Tiwari",
+          "5X3": "Bal Krishna",
+          "7DM": "Shubham Arora",
+          "8C9": "Pankaj Kumar",
+          "9V": "Rishi Dhawan",
+          "B54": "Vikash Singh",
+          "CM": "Ishan Kishan",
+          "CSI": "Mukul Negi",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "G17": "Ravi Kumar Yadav"
+        },
+        "partnerships": []
+      },
       "runs": 177,
       "team": "Jharkhand",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7DM.28.33.1.1.70.67.2.5X3.4P5/17.00-121.43/",
+          "5LT.0.1.0.0.4.6.1.B54/27.85-138.17/",
+          "AW.0.2.0.0.6.6.2.B54.177/19.78-112.81/",
+          "7P7.0.1.0.0.10.7.5.5OW/24.54-184.39/",
+          "CSI.11.10.2.0.31.23.2.5OW.5OQ/8.00-123.08/",
+          "9V.10.9.1.0.47.39.5.DG/37.27-137.58/",
+          "7DK.30.24.1.2.87.88.2.5X3.D9S/33.31-155.76/",
+          "5IS.37.26.3.2/8.14-101.79",
+          "5IL.11.11.0.1.105.115.2.B54.DG/7.00-58.33/",
+          "5IH.4.2.1.0.107.119.2.B54.177/1.00-50.00/",
+          "5IY.0.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "B54.30.24.0.4",
+          "5OW.28.24.0.2",
+          "5X3.21.24.0.2",
+          "5OQ.23.24.0.0",
+          "DG.33.24.0.1"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5IH": "Kanwar Abhinay Singh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5LT": "Ekant Sen",
+          "5OQ": "Utkarsh Singh",
+          "5OW": "Vivekanand Tiwari",
+          "5X3": "Bal Krishna",
+          "7DK": "Akash Vasisht",
+          "7DM": "Shubham Arora",
+          "7P7": "Sumeet Verma",
+          "9V": "Rishi Dhawan",
+          "AW": "Ankush Bains",
+          "B54": "Vikash Singh",
+          "CSI": "Mukul Negi",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Himachal Pradesh",
       "wickets": 9

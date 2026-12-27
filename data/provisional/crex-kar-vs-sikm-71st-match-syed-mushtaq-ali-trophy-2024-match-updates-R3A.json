@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "5SY.1.8.0.0.9.4.2.171.4C/12.40-74.70/",
+          "ERI.1.3.0.0.12.5.2.171.BJ/14.29-86.21/",
+          "5SK.18.20.2.0.47.34.2.BJ.4C/14.57-87.47/",
+          "CS9.17.27.0.0.69.52.5.BJ/5.71-51.95/",
+          "5T3.10.12.1.0.71.53.2.BJ.5I5/7.39-72.34/",
+          "G24.13.18.1.0.108.82.1.171/8.50-100.00/",
+          "8D2.1.6.0.0.79.56.2.BJ.27U/19.50-104.54/",
+          "5SX.0.1.0.0.80.56.5.BJ/6.50-46.80/",
+          "7L.13.15.1.0.109.82.2.24M.27I/9.00-150.00/",
+          "CXG.0.0.0.0/0.00-0.00",
+          "5W5.0.1.0.0.110.82.1.24M/3.33-62.50/"
+        ],
+        "bowl": [
+          "C33.12.18.0.0",
+          "171.10.18.0.3",
+          "24M.14.20.0.2",
+          "5I5.18.12.0.0",
+          "BJ.13.24.0.5",
+          "15X.12.18.0.0"
+        ],
+        "extras": "0.3.4.1.0",
+        "names": {
+          "15X": "Shubhang Hegde",
+          "171": "Vidyadhar Patil",
+          "2": "Ganapathi Vignesh",
+          "24M": "Vyshak Vijaykumar",
+          "27I": "Krishnan Shrijith",
+          "27U": "Abhinav Manohar",
+          "4C": "Mayank Agarwal",
+          "5I5": "Manoj Bhandage",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "7L": "Ronit More",
+          "8D2": "Ankur Malik",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "CS9": "Pranesh Chettri",
+          "CXG": "Bhim Luitel",
+          "ERI": "Parth Palawat",
+          "G24": "Roshan Kumar"
+        },
+        "partnerships": [
+          "5SY.1.8.ERI.1.1.4.9",
+          "ERI.0.2.5SK.1.1.1.3",
+          "5SK.17.19.CS9.10.18.29.37",
+          "CS9.7.9.5T3.10.11.18.20",
+          "5T3.0.1.G24.1.1.1.2",
+          "G24.0.3.8D2.1.6.3.9",
+          "G24.0.0.5SX.0.1.0.1",
+          "G24.12.14.7L.13.14.26.28",
+          "7L.0.1.CXG.0.0.0.1",
+          "CXG.0.0.5W5.0.1.0.1"
+        ]
+      },
       "runs": 82,
       "team": "Sikkim",
       "wickets": 10
     },
     {
       "balls": 34,
+      "card": {
+        "bat": [
+          "3D.30.13.2.2/34.53-115.55",
+          "4C.0.1.0.0.2.1.1.5T3/26.44-135.12/",
+          "27I.37.13.4.3.24.64.2.5W5.G24/33.22-132.30/",
+          "96H.19.7.1.2/23.67-169.05",
+          "27U/54.67-161.31",
+          "BJ/26.86-128.77",
+          "15X/42.00-203.23",
+          "5I5/30.38-159.87",
+          "24M/3.50-91.30",
+          "C33/8.00-200.00",
+          "171/1.00-100.00"
+        ],
+        "bowl": [
+          "5T3.30.12.0.1",
+          "5W5.34.12.0.1",
+          "8D2.15.6.0.0",
+          "CXG.7.4.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "15X": "Shubhang Hegde",
+          "171": "Vidyadhar Patil",
+          "2": "Ganapathi Vignesh",
+          "24M": "Vyshak Vijaykumar",
+          "27I": "Krishnan Shrijith",
+          "27U": "Abhinav Manohar",
+          "3D": "Manish Pandey",
+          "4C": "Mayank Agarwal",
+          "5I5": "Manoj Bhandage",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "8D2": "Ankur Malik",
+          "96H": "Smaran Ravichandran",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "CXG": "Bhim Luitel",
+          "G24": "Roshan Kumar"
+        },
+        "partnerships": [
+          "3D.1.1.4C.0.1.1.2",
+          "3D.26.9.27I.37.13.63.22",
+          "3D.3.3.96H.19.7.22.10"
+        ]
+      },
       "runs": 86,
       "team": "Karnataka",
       "wickets": 2

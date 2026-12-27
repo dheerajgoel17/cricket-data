@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CSK.1.3.0.0.13.6.2.5LL.9ZP/10.11-68.42/",
+          "FOU.5.6.0.0.8.6.1.C6/27.20-107.09/",
+          "FFJ.2.7.0.0.27.14.4.5LL/12.60-82.89/",
+          "G6O.1.3.0.0.17.8.2.5LL.9ZO/11.00-110.00/",
+          "BZQ.68.55.4.2.117.109.4.9ZO.G29/5.80-78.38/",
+          "9ZZ.1.4.0.0.34.17.2.C6.G29/12.67-99.13/",
+          "5TW.11.21.0.0.80.59.2.5RG.C6/17.00-104.62/",
+          "5VG.6.15.0.0.107.84.1.G29/11.79-81.68/",
+          "5TS.9.6.0.1/11.88-81.90",
+          "7OR.0.0.0.0/0.00-0.00",
+          "7EN/4.00-33.33"
+        ],
+        "bowl": [
+          "5LL.18.24.0.2",
+          "C6.7.24.0.2",
+          "G29.26.24.0.1",
+          "5RG.24.24.0.1",
+          "7E8.15.18.0.0",
+          "65R.17.6.0.0"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LL": "Mohit Jangra",
+          "5RG": "Bobby Zothansanga",
+          "5TS": "Akash Kumar Choudhary",
+          "5TW": "Larry Sangma",
+          "5VG": "Anish Charak",
+          "65R": "Jonathan Lalrinchhana",
+          "7E8": "Joseph Lalthankhuma",
+          "7EN": "Heman Phukan",
+          "7OR": "Aryan Pabitra Bora",
+          "9ZO": "Jehu Anderson",
+          "9ZP": "Lalhriatrenga",
+          "9ZZ": "Swarajeet Das",
+          "BZQ": "Jaskirat Singh",
+          "C6": "KC Cariappa",
+          "CSK": "Arien Bonchang Sangma",
+          "FFJ": "Roshan Warbah",
+          "FOU": "Arpit Bhatewara",
+          "G29": "Khiangte Vanrotlinga",
+          "G6O": "Roberth Sangma"
+        },
+        "partnerships": [
+          "CSK.1.2.FOU.5.6.6.8",
+          "CSK.0.1.FFJ.0.4.0.5",
+          "FFJ.1.1.G6O.1.3.2.4",
+          "FFJ.1.2.BZQ.5.8.6.10",
+          "BZQ.2.3.9ZZ.1.4.3.7",
+          "BZQ.26.25.5TW.11.21.42.46",
+          "BZQ.18.12.5VG.6.15.25.27",
+          "BZQ.17.7.5TS.7.3.25.10",
+          "5TS.2.3.7OR.0.0.2.3"
+        ]
+      },
       "runs": 111,
       "team": "Meghalaya",
       "wickets": 8
     },
     {
       "balls": 104,
+      "card": {
+        "bat": [
+          "9ZO.4.7.1.0.8.5.5.5VG/15.58-83.86/",
+          "CS4.56.47.6.0/30.67-139.92",
+          "9ZQ.0.1.0.0.9.5.1.5VG/7.08-57.05/",
+          "5LL.17.17.1.1.51.52.2.BZQ.5TS/43.25-134.63/",
+          "7E8.26.28.2.1.96.99.2.5VG.7EN/11.56-74.29/",
+          "C6.7.4.0.1/10.33-125.25",
+          "5RG/3.00-36.36",
+          "G29/8.00-66.67",
+          "668/4.79-84.81",
+          "9ZP/18.50-72.55",
+          "65R/-"
+        ],
+        "bowl": [
+          "5TS.15.14.0.0",
+          "5VG.31.24.0.3",
+          "7EN.20.24.0.0",
+          "7OR.24.24.0.0",
+          "BZQ.22.18.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LL": "Mohit Jangra",
+          "5RG": "Bobby Zothansanga",
+          "5TS": "Akash Kumar Choudhary",
+          "5VG": "Anish Charak",
+          "65R": "Jonathan Lalrinchhana",
+          "668": "Vikash Kumar",
+          "7E8": "Joseph Lalthankhuma",
+          "7EN": "Heman Phukan",
+          "7OR": "Aryan Pabitra Bora",
+          "9ZO": "Jehu Anderson",
+          "9ZP": "Lalhriatrenga",
+          "9ZQ": "F Lalmuanzuala",
+          "BZQ": "Jaskirat Singh",
+          "C6": "KC Cariappa",
+          "CS4": "Agni Chopra",
+          "G29": "Khiangte Vanrotlinga"
+        },
+        "partnerships": [
+          "9ZO.4.7.CS4.1.1.5.8",
+          "CS4.0.0.9ZQ.0.1.0.1",
+          "CS4.30.25.5LL.17.17.47.42",
+          "CS4.19.17.7E8.26.28.47.45",
+          "CS4.6.4.C6.7.4.13.8"
+        ]
+      },
       "runs": 112,
       "team": "Mizoram",
       "wickets": 4

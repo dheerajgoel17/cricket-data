@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5PJ.15.15.0.1.36.41.2.CAH.C7N/28.00-122.73/",
+          "4B.2.6.0.0.14.10.2.36.DR/17.42-138.41/",
+          "26U.23.21.4.0.46.50.2.DH.36/24.44-145.13/",
+          "7JM.7.6.1.0.49.52.2.CCQ.36/24.13-126.57/",
+          "FGI.19.17.3.0.74.77.2.CCQ.135/2.00-33.33/",
+          "5PM.6.9.0.0.72.75.2.CAH.135/19.63-126.61/",
+          "BK.19.19.2.0.112.123.1.36/30.50-149.82/",
+          "5QD.26.20.2.1.114.124.2.36.135/21.75-135.94/",
+          "8C5.8.5.1.0/13.33-105.26",
+          "A3.0.1.0.0.119.131.2.CAH.C1/8.30-104.40/",
+          "31.2.1.0.0/1.67-45.45"
+        ],
+        "bowl": [
+          "36.28.24.0.3",
+          "1DG.21.24.0.0",
+          "DH.22.24.1.1",
+          "CAH.33.24.0.3",
+          "CCQ.27.24.0.2"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "135": "Sameer Rizvi",
+          "1DG": "Mohsin Khan",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "36": "Bhuvneshwar Kumar",
+          "4B": "Harshal Patel",
+          "5PJ": "Himanshu Rana",
+          "5PM": "Rohit Parmod Sharma",
+          "5QD": "Sumit Kumar",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A3": "Mohit Sharma",
+          "BK": "Rahul Tewatia",
+          "C1": "Nitish Rana",
+          "C7N": "Swastik Chikara",
+          "CAH": "Vineet Panwar",
+          "CCQ": "Vipraj Nigam",
+          "DH": "Shivam Mavi",
+          "DR": "Rinku Singh",
+          "FGI": "Dheeru Singh"
+        },
+        "partnerships": []
+      },
       "runs": 133,
       "team": "Haryana",
       "wickets": 9
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "5M4.50.36.5.3.64.72.2.31.5QD/42.57-132.44/",
+          "5M3.16.13.2.1.24.28.2.8C5.5PM/48.42-138.66/",
+          "C7N.3.8.0.0.39.39.1.7JM/50.25-175.70/",
+          "C1.2.4.0.0.52.57.2.7JM.A3/33.97-140.66/",
+          "DR.30.23.0.3/45.72-152.81",
+          "135.2.2.0.0.67.74.4.4B/46.97-158.00/",
+          "CCQ.25.19.2.1.103.130.2.4B.8C5/29.00-140.97/",
+          "DH.3.2.0.0/13.30-135.71",
+          "1DG/6.44-82.86",
+          "CAH/9.75-118.18",
+          "36/29.17-140.00"
+        ],
+        "bowl": [
+          "A3.21.12.0.0",
+          "8C5.16.18.0.1",
+          "7JM.30.24.0.2",
+          "4B.27.17.0.1",
+          "31.22.18.0.1",
+          "5QD.17.18.0.0"
+        ],
+        "extras": "1.0.2.0.0",
+        "names": {
+          "135": "Sameer Rizvi",
+          "1DG": "Mohsin Khan",
+          "2": "Ganapathi Vignesh",
+          "31": "Yuzvendra Chahal",
+          "36": "Bhuvneshwar Kumar",
+          "4B": "Harshal Patel",
+          "5M3": "Aryan Juyal",
+          "5M4": "Madhav Kaushik",
+          "5PM": "Rohit Parmod Sharma",
+          "5QD": "Sumit Kumar",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "A3": "Mohit Sharma",
+          "C1": "Nitish Rana",
+          "C7N": "Swastik Chikara",
+          "CAH": "Vineet Panwar",
+          "CCQ": "Vipraj Nigam",
+          "DH": "Shivam Mavi",
+          "DR": "Rinku Singh"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "Uttar Pradesh",
       "wickets": 6

@@ -5,12 +5,99 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A06.4.6.1.0.6.5.1.B54/1.67-27.78/",
+          "5O7.13.12.2.0.31.29.2.5OQ.CM/15.44-78.78/",
+          "FFO.9.13.2.0.30.29.1.DG/1.00-25.00/",
+          "EQ.5.8.1.0.53.37.2.G17.CM/3.00-42.86/",
+          "G0U.1.10.0.0.41.30.1.DG/17.00-85.00/",
+          "655.5.8.0.0.66.53.8.G17.177/6.63-81.54/",
+          "G31.12.12.0.1.69.53.1.DG/0.50-16.67/",
+          "5XP.0.3.0.0.75.53.1.G17/1.00-16.67/",
+          "AXV.12.9.0.2.84.66.8.DG.177/0.00-0.00/",
+          "CRI.12.24.1.0/0.00-0.00",
+          "G6D.14.15.2.0.120.93.4.CM/-/"
+        ],
+        "bowl": [
+          "B54.14.18.0.1",
+          "5OW.17.12.0.0",
+          "DG.17.24.2.4",
+          "5OQ.17.24.0.1",
+          "G17.12.24.0.3",
+          "CM.2.6.0.0",
+          "5X3.13.12.0.0"
+        ],
+        "extras": "1.0.5.0.0",
+        "names": {
+          "177": "Kumar Kushagra",
+          "5O7": "Techi Doria",
+          "5OQ": "Utkarsh Singh",
+          "5OW": "Vivekanand Tiwari",
+          "5X3": "Bal Krishna",
+          "5XP": "Nabam Tagam Abo",
+          "655": "Techi Sonam",
+          "A06": "Nabam Hachang",
+          "AXV": "TNR Mohith",
+          "B54": "Vikash Singh",
+          "CM": "Ishan Kishan",
+          "CRI": "Tana Teti",
+          "DG": "Anukul Roy",
+          "EQ": "Agnivesh Ayachi",
+          "FFO": "Aditya Verma",
+          "G0U": "DP Licha Jhon",
+          "G17": "Ravi Kumar Yadav",
+          "G31": "Vivek Ranjan",
+          "G6D": "Akshay Saroj Jain"
+        },
+        "partnerships": []
+      },
       "runs": 93,
       "team": "Arunachal Pradesh",
       "wickets": 10
     },
     {
       "balls": 27,
+      "card": {
+        "bat": [
+          "CM.77.23.5.9/34.80-136.47",
+          "5OQ.13.6.2.0/26.64-130.80",
+          "4P5/41.00-146.68",
+          "B54/1.00-25.00",
+          "177/16.85-131.14",
+          "DG/20.76-160.45",
+          "D9S/39.50-263.33",
+          "8C9/42.43-145.59",
+          "5X3/21.00-131.25",
+          "5OW/2.00-66.67",
+          "G17/0.00-0.00"
+        ],
+        "bowl": [
+          "5XP.27.12.0.0",
+          "EQ.20.1.0.0",
+          "G6D.36.11.0.0",
+          "AXV.11.3.0.0"
+        ],
+        "extras": "0.0.2.2.0",
+        "names": {
+          "177": "Kumar Kushagra",
+          "4P5": "Virat Singh",
+          "5OQ": "Utkarsh Singh",
+          "5OW": "Vivekanand Tiwari",
+          "5X3": "Bal Krishna",
+          "5XP": "Nabam Tagam Abo",
+          "8C9": "Pankaj Kumar",
+          "AXV": "TNR Mohith",
+          "B54": "Vikash Singh",
+          "CM": "Ishan Kishan",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "EQ": "Agnivesh Ayachi",
+          "G17": "Ravi Kumar Yadav",
+          "G6D": "Akshay Saroj Jain"
+        },
+        "partnerships": []
+      },
       "runs": 94,
       "team": "Jharkhand",
       "wickets": 0

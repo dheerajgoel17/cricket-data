@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "24B.42.39.7.0.74.79.3.63F/13.00-100.00/",
+          "G25.3.4.0.0.18.22.4.7JC/38.00-88.37/",
+          "5QY.3.9.0.0.40.41.2.63F.5PK/12.14-66.67/",
+          "24I.24.25.4.0.78.80.1.63F/23.63-102.16/",
+          "5QT.7.8.1.0.92.92.2.BG.DF/12.27-76.35/",
+          "5RB.4.8.1.0.94.93.2.BG.63B/35.40-113.95/",
+          "5RK.2.6.0.0.104.98.2.BG.B1/7.33-146.67/",
+          "C4.2.7.0.0.109.101.2.63B.3P/13.11-124.21/",
+          "5R9.1.1.0.0.113.104.2.63B.B1/8.09-87.25/",
+          "5VZ.1.1.0.0/2.00-62.50",
+          "FFU.3.5.0.0.118.107.4.BG/0.00-0.00/"
+        ],
+        "bowl": [
+          "BG.12.24.0.3",
+          "A6.25.16.0.0",
+          "5PK.26.24.0.0",
+          "63F.10.24.0.3",
+          "A23.9.6.0.0",
+          "63B.16.24.0.2"
+        ],
+        "extras": "4.5.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "3P": "Ajinkya Rahane",
+          "5PK": "Shams Mulani",
+          "5QT": "Hokaito Zhimomi",
+          "5QY": "Sedezhalie Rupero",
+          "5R9": "Imliwati Lemtur",
+          "5RB": "Chetan Bist",
+          "5RK": "Nagaho Chishi",
+          "5VZ": "Khrievitso Kense",
+          "63B": "Tanush Kotian",
+          "63F": "Mohit Avasthi",
+          "7JC": "Angkrish Raghuvanshi",
+          "A23": "Suryansh Shedge",
+          "A6": "Royston Dias",
+          "B1": "Shreyas Iyer",
+          "BG": "Shardul Thakur",
+          "C4": "Jagadeesha Suchith",
+          "DF": "Prithvi Shaw",
+          "FFU": "Dip Jugan Borah",
+          "G25": "Shamphri Terang"
+        },
+        "partnerships": []
+      },
       "runs": 107,
       "team": "Nagaland",
       "wickets": 10
     },
     {
       "balls": 73,
+      "card": {
+        "bat": [
+          "DF.40.29.3.3.56.77.1.5R9/25.88-151.39/",
+          "7JC.41.31.5.1/20.11-119.87",
+          "5PK.6.4.1.0.62.84.2.5RK.5RB/13.92-124.63/",
+          "A23.12.3.0.2.65.96.2.5RK.5RB/5.00-90.91/",
+          "5PW.9.6.0.1/19.40-116.87",
+          "B1/50.75-167.08",
+          "3P/33.62-132.46",
+          "BG/8.45-112.05",
+          "63B/15.75-110.53",
+          "63F/1.00-50.00",
+          "A6/5.00-100.00"
+        ],
+        "bowl": [
+          "5R9.28.24.0.1",
+          "C4.27.24.0.0",
+          "5VZ.30.18.0.0",
+          "5RK.17.6.0.2",
+          "FFU.6.1.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3P": "Ajinkya Rahane",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "5R9": "Imliwati Lemtur",
+          "5RB": "Chetan Bist",
+          "5RK": "Nagaho Chishi",
+          "5VZ": "Khrievitso Kense",
+          "63B": "Tanush Kotian",
+          "63F": "Mohit Avasthi",
+          "7JC": "Angkrish Raghuvanshi",
+          "A23": "Suryansh Shedge",
+          "A6": "Royston Dias",
+          "B1": "Shreyas Iyer",
+          "BG": "Shardul Thakur",
+          "C4": "Jagadeesha Suchith",
+          "DF": "Prithvi Shaw",
+          "FFU": "Dip Jugan Borah"
+        },
+        "partnerships": []
+      },
       "runs": 108,
       "team": "Mumbai",
       "wickets": 3

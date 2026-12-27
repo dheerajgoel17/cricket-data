@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "CS9.23.21.0.2.49.40.1.5W9/7.44-51.94/",
+          "5SY.0.3.0.0.6.1.2.5I8.63P/13.06-74.75/",
+          "5SK.3.9.0.0.21.10.1.5IE/15.04-87.04/",
+          "ERI.13.18.2.0.56.44.4.A13/13.00-86.03/",
+          "656.4.8.0.0.61.45.2.5W9.5IU/6.13-59.04/",
+          "5T3.2.9.0.0.77.50.2.5W9.5IU/7.20-72.29/",
+          "8D2.0.2.0.0.63.45.2.5W9.A13/18.93-103.23/",
+          "G24.18.25.0.1.117.91.4.24C/11.33-89.47/",
+          "CXI.0.3.0.0.84.52.1.5IE/0.00-0.00/",
+          "5SX.21.17.2.1.111.87.2.5I8.5IU/6.16-46.61/",
+          "5W5.2.2.0.0/2.50-58.82"
+        ],
+        "bowl": [
+          "5I8.20.24.0.2",
+          "5IQ.16.15.0.0",
+          "5IE.16.24.0.2",
+          "5W9.13.24.0.4",
+          "63O.13.24.0.0",
+          "1Y.11.6.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1Y": "Mandeep Singh",
+          "24C": "Srinivas Sharath",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5SY": "Nilesh Lamichaney",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "5W9": "Parvez Sultan",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "656": "Anwesh Sharma",
+          "8D2": "Ankur Malik",
+          "A13": "Sridam Paul",
+          "CS9": "Pranesh Chettri",
+          "CXI": "Saurav Prasad",
+          "ERI": "Parth Palawat",
+          "G24": "Roshan Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 91,
       "team": "Sikkim",
       "wickets": 10
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "63P.42.28.6.0/32.11-120.55",
+          "A13.12.6.1.1.16.29.4.CXI/27.63-143.51/",
+          "5L6.32.23.5.0.54.86.1.8D2/33.67-121.69/",
+          "1Y.3.3.0.0/30.33-132.29",
+          "5I8/21.21-140.42",
+          "5IQ/9.50-135.71",
+          "5IU/25.47-137.89",
+          "24C/22.00-106.45",
+          "63O/0.00-0.00",
+          "5IE/32.00-133.33",
+          "5W9/10.00-90.91"
+        ],
+        "bowl": [
+          "5T3.22.12.0.0",
+          "5SX.22.18.0.0",
+          "8D2.16.12.0.1",
+          "5W5.20.12.0.0",
+          "G24.11.6.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1Y": "Mandeep Singh",
+          "24C": "Srinivas Sharath",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5L6": "Jiwanjot Singh",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5W5": "Md Saptulla",
+          "5W9": "Parvez Sultan",
+          "63O": "Chiranjit Paul",
+          "63P": "Bikramkumar Das",
+          "8D2": "Ankur Malik",
+          "A13": "Sridam Paul",
+          "CXI": "Saurav Prasad",
+          "G24": "Roshan Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 92,
       "team": "Tripura",
       "wickets": 2
