@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DBE.4.3.0.0.10.22.4.5P4/-/",
+          "8E0.29.18.3.1.33.39.4.5LL/-/",
+          "D2X.0.1.0.0.15.24.2.5OG.64A/-/",
+          "A0Y.18.22.2.0.73.74.8.5OG.64A/-/",
+          "FH1.8.8.1.0.43.49.2.CS7.5NR/-/",
+          "274.14.18.0.1.67.72.2.5LL.B2I/-/",
+          "BB.17.20.0.1/-",
+          "EH4.4.10.0.0.89.82.2.5OG.CS7/-/",
+          "5SA.4.7.0.0.98.88.3.B2I/-/",
+          "EGE.7.10.0.0.117.105.1.5LL/-/",
+          "64L.4.3.1.0/-"
+        ],
+        "bowl": [
+          "5LL.22.24.0.2",
+          "FFZ.23.18.0.0",
+          "5OG.19.24.0.3",
+          "5NR.22.24.0.0",
+          "B2I.16.24.0.1",
+          "CS7.7.6.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "274": "Aman Khan",
+          "5LL": "Mohit Jangra",
+          "5NR": "Vikas Yadav",
+          "5OG": "Pulkit Narang",
+          "5P4": "Nitin Tanwar",
+          "5SA": "Punit Datey",
+          "64A": "Mohit Ahlawat",
+          "64L": "Gaurav Yadav",
+          "8E0": "Ajay Rohera",
+          "A0Y": "Parameeswaran Sivaraman",
+          "B2I": "Mohit Rathee",
+          "BB": "Jayant Yadav",
+          "CS7": "Vineet Dhankhar",
+          "D2X": "Akash Pugazhendi",
+          "DBE": "Vedant Bhardwaj",
+          "EGE": "Adil Ayub Tunda",
+          "EH4": "Sidak Singh",
+          "FFZ": "Jayant Goyat",
+          "FH1": "Anand Bais"
+        },
+        "partnerships": []
+      },
       "runs": 109,
       "team": "Puducherry",
       "wickets": 9
     },
     {
       "balls": 84,
+      "card": {
+        "bat": [
+          "7PE.23.16.2.1.33.40.2.BB.5SA/-/",
+          "5P4.14.14.2.0.27.36.2.EH4.DBE/-/",
+          "64A.46.26.3.4/-",
+          "5O0.7.11.0.0.58.76.2.D2X.8E0/-/",
+          "CS7.17.16.1.1/-",
+          "5V9/-",
+          "FFZ/-",
+          "5LL/-",
+          "B2I/-",
+          "5OG/-",
+          "5NR/-"
+        ],
+        "bowl": [
+          "64L.16.12.0.0",
+          "DBE.13.6.0.0",
+          "BB.29.24.0.1",
+          "EH4.22.24.0.1",
+          "5SA.24.12.0.0",
+          "D2X.7.6.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5LL": "Mohit Jangra",
+          "5NR": "Vikas Yadav",
+          "5O0": "Vikas Hathwala",
+          "5OG": "Pulkit Narang",
+          "5P4": "Nitin Tanwar",
+          "5SA": "Punit Datey",
+          "5V9": "Nakul Sharma",
+          "64A": "Mohit Ahlawat",
+          "64L": "Gaurav Yadav",
+          "7PE": "Gaurav Kochar",
+          "8E0": "Ajay Rohera",
+          "B2I": "Mohit Rathee",
+          "BB": "Jayant Yadav",
+          "CS7": "Vineet Dhankhar",
+          "D2X": "Akash Pugazhendi",
+          "DBE": "Vedant Bhardwaj",
+          "EH4": "Sidak Singh",
+          "FFZ": "Jayant Goyat"
+        },
+        "partnerships": []
+      },
       "runs": 112,
       "team": "Services",
       "wickets": 3

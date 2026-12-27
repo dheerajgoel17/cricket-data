@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D0N.50.41.4.2.75.94.5.A0H/-/",
+          "AW.7.7.1.0.17.18.2.EO.CW/-/",
+          "5LT.23.11.2.2.36.50.2.139.60N/-/",
+          "A24.5.9.0.0.60.80.4.60N/-/",
+          "G0W.3.3.0.0.65.85.2.A0H.D0P/-/",
+          "654.27.24.0.1.107.131.2.D0P.EO/-/",
+          "5IS.17.19.0.0.120.142.4.D0P/-/",
+          "5IL.5.6.0.0.118.141.2.D0P.5KN/-/",
+          "BZ7.1.1.0.0/-",
+          "5IY/-",
+          "FH0/-"
+        ],
+        "bowl": [
+          "EO.29.24.0.1",
+          "D0P.29.24.0.2",
+          "139.22.18.0.1",
+          "A0H.23.24.0.2",
+          "CW.31.24.0.0",
+          "5KN.7.6.0.0"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "139": "Atit Sheth",
+          "2": "Ganapathi Vignesh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5KN": "Ninad Rathva",
+          "5LT": "Ekant Sen",
+          "60N": "Shivalik Sharma",
+          "654": "Nikhil Gangta",
+          "A0H": "Mahesh Pithiya",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "BZ7": "Aryaman Singh",
+          "CW": "Krunal Pandya",
+          "D0N": "Innesh Mahajan",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "FH0": "Divesh Sharma",
+          "G0W": "Mridul Surroch"
+        },
+        "partnerships": []
+      },
       "runs": 142,
       "team": "Himachal Pradesh",
       "wickets": 8
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "173.47.41.4.0/-",
+          "5KQ.20.14.4.0.36.52.1.FH0/-/",
+          "60N.7.6.1.0.46.64.3.G0W/-/",
+          "139.4.9.0.0.57.70.2.G0W.5IS/-/",
+          "CY.41.19.3.4.82.118.2.5IL.A24/-/",
+          "CW.15.13.1.1.100.138.2.FH0.AW/-/",
+          "5U1.1.1.0.0/-",
+          "5KN/-",
+          "A0H/-",
+          "EO/-",
+          "D0P/-"
+        ],
+        "bowl": [
+          "5IL.32.18.0.1",
+          "5IY.25.19.0.0",
+          "FH0.23.18.0.2",
+          "5IS.16.12.0.0",
+          "G0W.20.24.0.2",
+          "BZ7.22.12.0.0"
+        ],
+        "extras": "0.6.3.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "2": "Ganapathi Vignesh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5U1": "Bhanu Pania",
+          "60N": "Shivalik Sharma",
+          "A0H": "Mahesh Pithiya",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "BZ7": "Aryaman Singh",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "EO": "Rasikh Salam",
+          "FH0": "Divesh Sharma",
+          "G0W": "Mridul Surroch"
+        },
+        "partnerships": []
+      },
       "runs": 144,
       "team": "Baroda",
       "wickets": 5

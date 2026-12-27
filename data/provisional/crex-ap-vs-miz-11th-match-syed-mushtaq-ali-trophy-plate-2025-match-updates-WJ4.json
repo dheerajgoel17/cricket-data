@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9ZO.17.7.3.0.12.33.2.5OS.5P3/-/",
+          "7C4.33.20.4.1.41.67.2.MAX.5P3/-/",
+          "M83.23.16.4.1.45.75.2.AXV.LGO/-/",
+          "7E8.34.23.3.0.91.137.4.5ON/-/",
+          "668.6.10.0.0.59.85.2.AXV.5P3/-/",
+          "9ZP.13.9.3.0.70.102.2.AXV.CRP/-/",
+          "7F3.3.3.0.0.75.107.1.5P3/-/",
+          "C6.0.1.0.0.76.107.5.5P3/-/",
+          "G29.42.19.4.2.113.178.2.5P3.LGO/-/",
+          "5RA.12.12.1.0/-",
+          "CS6.0.1.0.0/-"
+        ],
+        "bowl": [
+          "5ON.40.24.0.0",
+          "5OS.30.18.0.1",
+          "MAX.33.24.0.1",
+          "AXV.32.24.0.3",
+          "MAW.8.6.0.0",
+          "5P3.42.24.0.3"
+        ],
+        "extras": "0.1.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5ON": "Yab Niya",
+          "5OS": "Karkir Taye",
+          "5P3": "Techi Neri",
+          "5RA": "Sumit Lama",
+          "668": "Vikash Kumar",
+          "7C4": "Codanda Ajit Karthik",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "9ZO": "Jehu Anderson",
+          "9ZP": "Lalhriatrenga",
+          "AXV": "TNR Mohith",
+          "C6": "KC Cariappa",
+          "CRP": "Licha Jhon",
+          "CS6": "TC Vanlalremruata",
+          "G29": "Khiangte Vanrotlinga",
+          "LGO": "Chera Mapu",
+          "M83": "Johan Lalbiakkima",
+          "MAW": "Yash Arora",
+          "MAX": "Harish Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 186,
       "team": "Mizoram",
       "wickets": 9
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LHH.10.6.1.1.6.10.5.C6/-/",
+          "MAW.25.33.1.0.78.85.8.CS6.9ZO/-/",
+          "5P3.10.10.2.0.21.24.5.7F3/-/",
+          "CRP.22.14.1.2.46.54.2.5RA.B73/-/",
+          "FFO.10.10.1.0.64.71.3.7F3/-/",
+          "LGO.6.7.0.0.81.87.2.G29.9ZO/-/",
+          "5OS.21.21.1.1.116.123.1.C6/-/",
+          "MAX.15.17.1.0/-",
+          "MAV.2.2.0.0/-",
+          "AXV/-",
+          "5ON/-"
+        ],
+        "bowl": [
+          "C6.27.24.0.2",
+          "7C4.10.12.0.0",
+          "CS6.30.24.0.1",
+          "7F3.19.24.0.2",
+          "5RA.14.12.0.1",
+          "G29.24.24.0.1"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5ON": "Yab Niya",
+          "5OS": "Karkir Taye",
+          "5P3": "Techi Neri",
+          "5RA": "Sumit Lama",
+          "7C4": "Codanda Ajit Karthik",
+          "7F3": "B Lalnunfela",
+          "9ZO": "Jehu Anderson",
+          "AXV": "TNR Mohith",
+          "B73": "Vanlalhruailuanga",
+          "C6": "KC Cariappa",
+          "CRP": "Licha Jhon",
+          "CS6": "TC Vanlalremruata",
+          "FFO": "Aditya Verma",
+          "G29": "Khiangte Vanrotlinga",
+          "LGO": "Chera Mapu",
+          "LHH": "Dado Tachung",
+          "MAV": "Satyam Maurya",
+          "MAW": "Yash Arora",
+          "MAX": "Harish Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 128,
       "team": "Arunachal Pradesh",
       "wickets": 7

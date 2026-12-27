@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DF.9.6.2.0.11.13.2.3X4.A8/-/",
+          "BQW.47.41.5.1.80.81.2.5XA.G2M/-/",
+          "BRS.1.2.0.0.13.14.1.A8/-/",
+          "DZ.12.16.2.0.52.52.2.G6Z.GYK/-/",
+          "5RU.7.13.0.0.75.79.2.K0A.A8/-/",
+          "BV.24.22.2.0.119.138.4.G6Z/-/",
+          "7JR.28.16.2.2.112.126.5.A8/-/",
+          "A0E.3.3.0.0/-",
+          "5RQ.0.1.0.0/-",
+          "63G/-",
+          "9U/-"
+        ],
+        "bowl": [
+          "A8.18.24.1.2",
+          "3X4.25.24.0.1",
+          "G6Z.23.18.0.1",
+          "K0A.29.24.0.1",
+          "G2M.13.12.0.0",
+          "5XA.27.18.0.1"
+        ],
+        "extras": "1.3.4.0.0",
+        "names": {
+          "3X4": "Jagjit Singh",
+          "4": "Kuthethur Vasudevadas",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5RU": "Azim Kazi",
+          "5XA": "Bhagmender Lather",
+          "63G": "Prashant Solanki",
+          "7JR": "Vicky Ostwal",
+          "9U": "Jalaj Saxena",
+          "A0E": "Ramakrishna Ghosh",
+          "A8": "Sandeep Sharma",
+          "BQW": "Arshin Kulkarni",
+          "BRS": "Mandar Bhandari",
+          "BV": "Nikhil Naik",
+          "DF": "Prithvi Shaw",
+          "DZ": "Rahul Tripathi",
+          "G2M": "Chiragvir Dhindsa",
+          "G6Z": "Nikhil Subhash Sharma",
+          "GYK": "Nikhil Thakur",
+          "K0A": "Rahul Singh"
+        },
+        "partnerships": []
+      },
       "runs": 139,
       "team": "Maharashtra",
       "wickets": 7
     },
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "9S.72.48.9.2/-",
+          "GDS.9.6.2.0.9.10.5.9U/-/",
+          "5PP.1.7.0.0.23.24.2.5RQ.7JR/-/",
+          "CRC.2.6.0.0.38.43.8.7JR.BV/-/",
+          "GYK.36.30.5.1.85.98.2.63G.BQW/-/",
+          "5XA.13.16.0.1.111.132.4.DF/-/",
+          "G6Z.5.5.1.0/-",
+          "G2M/-",
+          "3X4/-",
+          "K0A/-",
+          "A8/-"
+        ],
+        "bowl": [
+          "5RQ.25.24.1.1",
+          "9U.27.24.0.1",
+          "7JR.26.24.0.1",
+          "63G.22.24.0.1",
+          "5RU.8.6.0.0",
+          "A0E.21.12.0.0",
+          "BQW.10.4.0.0"
+        ],
+        "extras": "0.3.1.0.0",
+        "names": {
+          "3X4": "Jagjit Singh",
+          "4": "Kuthethur Vasudevadas",
+          "5PP": "Shivam Bhambri",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5RU": "Azim Kazi",
+          "5XA": "Bhagmender Lather",
+          "63G": "Prashant Solanki",
+          "7JR": "Vicky Ostwal",
+          "9S": "Manan Vohra",
+          "9U": "Jalaj Saxena",
+          "A0E": "Ramakrishna Ghosh",
+          "A8": "Sandeep Sharma",
+          "BQW": "Arshin Kulkarni",
+          "BV": "Nikhil Naik",
+          "CRC": "Arjun Azad",
+          "DF": "Prithvi Shaw",
+          "G2M": "Chiragvir Dhindsa",
+          "G6Z": "Nikhil Subhash Sharma",
+          "GDS": "Nehal Pajni",
+          "GYK": "Nikhil Thakur",
+          "K0A": "Rahul Singh"
+        },
+        "partnerships": []
+      },
       "runs": 142,
       "team": "Chandigarh",
       "wickets": 5

@@ -5,12 +5,131 @@
   "innings": [
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "M6D.36.46.4.0.92.77.1.C2V/24.50-56.32/",
+          "M6H.39.85.4.0.162.116.5.KC0/13.50-49.09/",
+          "M6N.0.4.0.0.101.77.4.KC5/23.33-93.33/",
+          "DBD.4.9.0.0.119.85.1.C2V/35.50-80.87/",
+          "MA4.31.26.2.2.170.130.2.M6Z.KC0/1.00-20.00/",
+          "M6O.14.22.1.0.207.160.2.KC0.KC5/39.20-119.51/",
+          "M6L.15.19.1.0.215.164.1.KC2/42.33-72.57/",
+          "M6M.2.4.0.0.212.163.2.KC2.KC5/28.00-90.32/",
+          "M6J.31.46.4.0.296.213.2.KC2.KC0/4.00-44.44/",
+          "IX0.13.28.0.0.281.204.5.L9U/0.00-0.00/",
+          "DC1.2.8.0.0/3.00-75.00"
+        ],
+        "bowl": [
+          "KC2.21.50.0.3",
+          "M7F.37.48.1.0",
+          "C2V.37.60.0.2",
+          "L9U.59.60.0.1",
+          "KC0.35.60.1.2",
+          "M6Z.18.18.0.1"
+        ],
+        "extras": "0.6.18.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "DBD": "Joshua Dorne",
+          "DC1": "Deshawn James",
+          "IX0": "Micah McKenzie",
+          "KC0": "Ralphie Albert",
+          "KC2": "Alex French",
+          "KC5": "Joseph Moores",
+          "L9U": "Luke Hands",
+          "M6D": "Tyriek Bryan",
+          "M6H": "Earsinho Fontaine",
+          "M6J": "Aadian Racha",
+          "M6L": "Matthew Miller",
+          "M6M": "Isra-el Morton",
+          "M6N": "Kunal Tilokani",
+          "M6O": "Johnathan Van Lange",
+          "M6Z": "Caleb Falconer",
+          "M7F": "Jay Singh",
+          "MA4": "Shamar Apple"
+        },
+        "partnerships": [
+          "M6D.36.46.M6H.28.47.77.93",
+          "M6H.0.5.M6N.0.4.0.9",
+          "M6H.4.9.DBD.4.9.8.18",
+          "M6H.7.24.MA4.20.20.31.44",
+          "MA4.11.6.M6O.1.2.14.8",
+          "M6O.13.20.M6L.14.17.30.37",
+          "M6L.1.1.M6M.2.4.3.5",
+          "M6L.0.1.M6J.1.2.1.3",
+          "M6J.24.38.IX0.13.28.40.66",
+          "M6J.6.6.DC1.2.8.9.14"
+        ]
+      },
       "runs": 213,
       "team": "West Indies U19",
       "wickets": 10
     },
     {
       "balls": 265,
+      "card": {
+        "bat": [
+          "KC1.27.43.1.0.111.70.2.IX0.DBD/42.18-90.45/",
+          "KBJ.0.3.0.0.8.2.2.M6J.DC1/28.22-84.67/",
+          "KC4.0.4.0.0.12.3.2.M6J.MA4/22.50-83.03/",
+          "KP2.8.15.0.1.40.21.2.DC1.M6D/12.33-72.55/",
+          "M6Z.52.69.5.0.170.107.5.IX0/36.20-82.65/",
+          "C2V.6.17.0.0.137.86.2.IX0.M6H/23.00-69.70/",
+          "KC5.37.60.0.0.256.154.2.M6J.M6H/23.09-83.55/",
+          "KC0.10.20.0.0.210.126.2.IX0.M6N/16.22-78.49/",
+          "L9U.6.23.0.0.251.150.2.DBD.M6D/10.00-90.91/",
+          "M7F.1.8.0.0/1.00-50.00",
+          "KC2.0.3.0.0.265.154.2.M6J.DC1/9.00-60.00/"
+        ],
+        "bowl": [
+          "DC1.23.42.0.1",
+          "M6J.21.37.0.4",
+          "M6O.18.18.0.0",
+          "M6L.21.36.0.0",
+          "M6M.17.36.0.0",
+          "IX0.38.60.0.4",
+          "DBD.13.36.1.1"
+        ],
+        "extras": "3.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "DBD": "Joshua Dorne",
+          "DC1": "Deshawn James",
+          "IX0": "Micah McKenzie",
+          "KBJ": "Isaac Mohammed",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "KP2": "Will Bennison",
+          "L9U": "Luke Hands",
+          "M6D": "Tyriek Bryan",
+          "M6H": "Earsinho Fontaine",
+          "M6J": "Aadian Racha",
+          "M6L": "Matthew Miller",
+          "M6M": "Isra-el Morton",
+          "M6N": "Kunal Tilokani",
+          "M6O": "Johnathan Van Lange",
+          "M6Z": "Caleb Falconer",
+          "M7F": "Jay Singh",
+          "MA4": "Shamar Apple"
+        },
+        "partnerships": [
+          "KC1.2.5.KBJ.0.3.2.8",
+          "KC1.0.0.KC4.0.4.1.4",
+          "KC1.9.13.KP2.8.15.18.28",
+          "KC1.16.25.M6Z.33.46.49.71",
+          "M6Z.10.9.C2V.6.17.16.26",
+          "M6Z.9.14.KC5.12.19.21.33",
+          "KC5.8.20.KC0.10.20.19.40",
+          "KC5.16.18.L9U.6.23.24.41",
+          "KC5.1.3.M7F.1.2.4.5",
+          "M7F.0.6.KC2.0.3.0.9"
+        ]
+      },
       "runs": 154,
       "team": "England U19",
       "wickets": 10

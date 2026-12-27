@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "63P.28.24.5.0.39.52.1.B2H/-/",
+          "AD.19.11.3.0.27.37.1.B2H/-/",
+          "A13.29.20.0.3.76.98.2.EOS.1DA/-/",
+          "9Q.6.9.1.0.51.66.2.EOS.1DA/-/",
+          "CT.21.20.1.0.88.111.1.5P9/-/",
+          "5I8.25.18.1.1/-",
+          "M31.18.18.2.0/-",
+          "659/-",
+          "M89/-",
+          "7C3/-",
+          "B70/-"
+        ],
+        "bowl": [
+          "ENI.31.18.0.0",
+          "DCZ.15.18.0.0",
+          "EOS.34.24.0.2",
+          "B2H.16.24.0.2",
+          "5P9.41.24.0.1",
+          "C1.10.12.0.0"
+        ],
+        "extras": "5.5.1.0.0",
+        "names": {
+          "1DA": "Anuj Rawat",
+          "5I8": "Manisankar Murasingh",
+          "5P9": "Ayush Badoni",
+          "63P": "Bikramkumar Das",
+          "659": "Amit Ali",
+          "7C3": "Saruk Hossain",
+          "9Q": "Vijay Shankar",
+          "A13": "Sridam Paul",
+          "AD": "Hanuma Vihari",
+          "B2H": "Suyash Sharma",
+          "B70": "Viki Saha",
+          "C1": "Nitish Rana",
+          "CT": "Swapnil Singh",
+          "DCZ": "Prince Yadav",
+          "ENI": "Money Grewal",
+          "EOS": "Digvesh Singh Rathi",
+          "M31": "Sentu Sarkar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": [
+          "63P.14.16.AD.19.11.37.27",
+          "63P.14.8.A13.1.4.15.12",
+          "A13.8.3.9Q.6.9.14.12",
+          "A13.20.13.CT.10.12.32.25",
+          "CT.11.8.5I8.2.4.13.12",
+          "5I8.23.14.M31.18.18.46.32"
+        ]
+      },
       "runs": 157,
       "team": "Tripura",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7AR.8.10.1.0.15.17.2.5I8.M89/-/",
+          "7JE.25.19.2.1.45.51.2.CT.A13/-/",
+          "C1.45.40.5.0.99.117.8.B70.M31/-/",
+          "5P9.14.13.1.0.65.74.5.B70/-/",
+          "EL.1.3.0.0.71.77.1.659/-/",
+          "EOT.23.20.1.1.113.138.2.5I8.A13/-/",
+          "1DA.16.11.2.0.116.140.2.M89.AD/-/",
+          "DCZ.1.2.0.0.118.144.4.9Q/-/",
+          "ENI.1.1.0.0/-",
+          "EOS.1.2.0.0/-",
+          "B2H/-"
+        ],
+        "bowl": [
+          "5I8.19.24.0.2",
+          "7C3.30.18.0.0",
+          "B70.29.24.0.2",
+          "CT.29.24.0.1",
+          "659.18.12.0.1",
+          "9Q.12.12.0.0",
+          "M89.7.6.0.1"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "1DA": "Anuj Rawat",
+          "4": "Kuthethur Vasudevadas",
+          "5I8": "Manisankar Murasingh",
+          "5P9": "Ayush Badoni",
+          "659": "Amit Ali",
+          "7AR": "Priyansh Arya",
+          "7C3": "Saruk Hossain",
+          "7JE": "Yash Dhull",
+          "9Q": "Vijay Shankar",
+          "A13": "Sridam Paul",
+          "AD": "Hanuma Vihari",
+          "B2H": "Suyash Sharma",
+          "B70": "Viki Saha",
+          "C1": "Nitish Rana",
+          "CT": "Swapnil Singh",
+          "DCZ": "Prince Yadav",
+          "EL": "Himmat Singh",
+          "ENI": "Money Grewal",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya",
+          "M31": "Sentu Sarkar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": [
+          "7AR.8.10.7JE.7.5.17.15",
+          "7JE.18.14.C1.13.17.34.31",
+          "C1.6.7.5P9.14.13.23.20",
+          "C1.2.3.EL.1.3.3.6",
+          "C1.24.13.EOT.16.15.40.28",
+          "EOT.7.5.1DA.14.9.21.14",
+          "1DA.2.2.DCZ.0.1.2.3",
+          "DCZ.1.1.ENI.1.1.4.2",
+          "ENI.0.0.EOS.1.2.1.2"
+        ]
+      },
       "runs": 145,
       "team": "Delhi",
       "wickets": 8

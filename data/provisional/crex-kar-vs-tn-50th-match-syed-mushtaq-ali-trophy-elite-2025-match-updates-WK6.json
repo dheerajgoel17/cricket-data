@@ -6,12 +6,110 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "24Z.53.23.4.4.49.108.2.5IT.6Q4/-/",
+          "4C.24.15.4.0.33.69.2.DS.E6/-/",
+          "EI.102.46.10.6/-",
+          "7K.4.7.0.0.64.130.5.5IT/-/",
+          "96H.46.29.3.3/-",
+          "D1/-",
+          "BJ/-",
+          "15X/-",
+          "24M/-",
+          "8E4/-",
+          "171/-"
+        ],
+        "bowl": [
+          "6PW.46.24.0.0",
+          "5IT.34.24.0.2",
+          "6MY.24.12.0.0",
+          "EK.47.24.0.0",
+          "DS.54.24.0.1",
+          "3VF.17.6.0.0",
+          "284.20.6.0.0"
+        ],
+        "extras": "0.3.13.0.0",
+        "names": {
+          "15X": "Shubhang Hegde",
+          "171": "Vidyadhar Patil",
+          "2": "Ganapathi Vignesh",
+          "24M": "Vyshak Vijaykumar",
+          "24Z": "Sharath BR",
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "4C": "Mayank Agarwal",
+          "5IT": "Ramsingh Sonu Yadav",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "7K": "Karun Nair",
+          "8E4": "Vidwath Kaverappa",
+          "96H": "Smaran Ravichandran",
+          "BJ": "Shreyas Gopal",
+          "D1": "Praveen Dubey",
+          "DS": "T Natarajan",
+          "E6": "Narayan Jagadeesan",
+          "EI": "Devdutt Padikkal",
+          "EK": "Varun Chakaravarthy"
+        },
+        "partnerships": []
+      },
       "runs": 245,
       "team": "Karnataka",
       "wickets": 3
     },
     {
       "balls": 86,
+      "card": {
+        "bat": [
+          "6Q4.15.11.1.1.15.30.8.BJ.24Z/-/",
+          "6LU.29.18.4.1.44.65.2.24M.7K/-/",
+          "6M2.8.9.1.0.33.52.1.24M/-/",
+          "E6.21.16.0.1.65.92.2.BJ.EI/-/",
+          "6MY.16.10.0.2.63.91.2.BJ.D1/-/",
+          "3VF.2.5.0.0.71.94.8.15X.24Z/-/",
+          "284.2.5.0.0.76.99.3.D1/-/",
+          "5IT.3.3.0.0.79.99.2.15X.C33/-/",
+          "EK.0.1.0.0.77.99.2.D1.C33/-/",
+          "6PW.0.5.0.0/-",
+          "DS.1.3.0.0.86.100.2.D1.EI/-/"
+        ],
+        "bowl": [
+          "8E4.20.12.0.0",
+          "171.18.12.0.0",
+          "BJ.21.18.0.3",
+          "24M.7.12.0.2",
+          "D1.15.14.0.3",
+          "15X.19.18.0.2"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "15X": "Shubhang Hegde",
+          "171": "Vidyadhar Patil",
+          "2": "Ganapathi Vignesh",
+          "24M": "Vyshak Vijaykumar",
+          "24Z": "Sharath BR",
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "5IT": "Ramsingh Sonu Yadav",
+          "6LU": "Tushar Raheja",
+          "6M2": "B Sai Sudharsan",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "7K": "Karun Nair",
+          "8E4": "Vidwath Kaverappa",
+          "BJ": "Shreyas Gopal",
+          "C33": "Manvanth Kumar",
+          "D1": "Praveen Dubey",
+          "DS": "T Natarajan",
+          "E6": "Narayan Jagadeesan",
+          "EI": "Devdutt Padikkal",
+          "EK": "Varun Chakaravarthy"
+        },
+        "partnerships": []
+      },
       "runs": 100,
       "team": "Tamil Nadu",
       "wickets": 10

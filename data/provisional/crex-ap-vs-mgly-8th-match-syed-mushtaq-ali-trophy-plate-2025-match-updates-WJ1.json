@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G2K.12.13.3.0.24.17.1.M54/-/",
+          "LHH.17.22.3.0.54.39.1.M88/-/",
+          "5P3.32.42.2.0.97.80.2.7PJ.9ZZ/-/",
+          "AF.12.17.0.0.91.75.2.M88.7E4/-/",
+          "5OA.3.4.0.0.102.88.4.7E4/-/",
+          "GXW.20.11.3.0.113.109.3.9ZZ/-/",
+          "M8A.5.3.1.0.111.106.2.9ZZ.M6Q/-/",
+          "LII.6.5.1.0/-",
+          "5OS.3.3.0.0/-",
+          "AXV/-",
+          "5ON/-"
+        ],
+        "bowl": [
+          "7PJ.21.24.0.1",
+          "M54.15.24.0.1",
+          "7E4.11.12.0.0",
+          "M88.24.24.0.2",
+          "9ZZ.19.18.0.2",
+          "MAG.24.18.0.0"
+        ],
+        "extras": "1.3.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5OA": "Nabam Tempol",
+          "5ON": "Yab Niya",
+          "5OS": "Karkir Taye",
+          "5P3": "Techi Neri",
+          "7E4": "Ram Gurung",
+          "7PJ": "Akash Choudhary",
+          "9ZZ": "Swarajeet Das",
+          "AF": "Thalaivan Sargunam",
+          "AXV": "TNR Mohith",
+          "G2K": "Kara Hakap",
+          "GXW": "Amarjeet Sharma",
+          "LHH": "Dado Tachung",
+          "LII": "Tai Magung",
+          "M54": "Aaron Nongrum",
+          "M6Q": "Kush Agarwal",
+          "M88": "Agreas Sangma",
+          "M8A": "Farman Khan",
+          "MAG": "Badonnam Mylliemngap"
+        },
+        "partnerships": []
+      },
       "runs": 118,
       "team": "Arunachal Pradesh",
       "wickets": 7
     },
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "7E5.57.42.6.2/-",
+          "FOU.41.28.8.0.51.62.2.AXV.G2K/-/",
+          "MAF.4.6.1.0.63.78.1.5P3/-/",
+          "M6Q.3.6.0.0.73.84.4.LII/-/",
+          "5TW.8.6.1.0.86.111.2.AXV.5OA/-/",
+          "7PJ.7.2.0.1/-",
+          "7E4/-",
+          "9ZZ/-",
+          "M88/-",
+          "M54/-",
+          "MAG/-"
+        ],
+        "bowl": [
+          "5ON.14.12.0.0",
+          "5OS.26.18.0.0",
+          "AXV.27.24.0.2",
+          "GXW.18.12.0.0",
+          "5P3.21.12.0.1",
+          "5OA.16.12.0.0"
+        ],
+        "extras": "1.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5OA": "Nabam Tempol",
+          "5ON": "Yab Niya",
+          "5OS": "Karkir Taye",
+          "5P3": "Techi Neri",
+          "5TW": "Larry Sangma",
+          "7E4": "Ram Gurung",
+          "7E5": "Kishan Lyngdoh",
+          "7PJ": "Akash Choudhary",
+          "9ZZ": "Swarajeet Das",
+          "AXV": "TNR Mohith",
+          "FOU": "Arpit Bhatewara",
+          "G2K": "Kara Hakap",
+          "GXW": "Amarjeet Sharma",
+          "LII": "Tai Magung",
+          "M54": "Aaron Nongrum",
+          "M6Q": "Kush Agarwal",
+          "M88": "Agreas Sangma",
+          "MAF": "Sengsrang K Sangma",
+          "MAG": "Badonnam Mylliemngap"
+        },
+        "partnerships": []
+      },
       "runs": 123,
       "team": "Meghalaya",
       "wickets": 4

@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D0N.15.14.2.0.32.50.2.1D8.E34/-/",
+          "AW.2.7.0.0.16.16.2.2K.5KI/-/",
+          "5LT.89.50.9.5.119.204.2.5KZ.64S/-/",
+          "A24.79.36.3.8.94.176.2.1D8.7DD/-/",
+          "G0W.4.7.0.0.107.189.2.1D8.64S/-/",
+          "654.4.5.0.0/-",
+          "7DK.4.1.1.0/-",
+          "BZ7/-",
+          "5IL/-",
+          "5IY/-",
+          "FH0/-"
+        ],
+        "bowl": [
+          "2K.31.24.0.1",
+          "5KZ.41.24.0.1",
+          "5KW.35.12.0.0",
+          "1D8.36.24.0.3",
+          "5KX.40.24.0.0",
+          "64S.24.12.0.0"
+        ],
+        "extras": "0.1.10.0.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "2K": "Mohammed Shami",
+          "5": "Murali Vijay",
+          "5IL": "Vaibhav Arora",
+          "5IY": "Arpit Guleria",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "5LT": "Ekant Sen",
+          "64S": "Pradipta Pramanik",
+          "654": "Nikhil Gangta",
+          "7DD": "Karan Lal",
+          "7DK": "Akash Vasisht",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "BZ7": "Aryaman Singh",
+          "D0N": "Innesh Mahajan",
+          "E34": "Yuvraj Keswani",
+          "FH0": "Divesh Sharma",
+          "G0W": "Mridul Surroch"
+        },
+        "partnerships": []
+      },
       "runs": 208,
       "team": "Himachal Pradesh",
       "wickets": 5
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "87L.41.26.7.1.46.105.2.G0W.7DK/-/",
+          "7DD.113.50.8.10.105.191.5.7DK/-/",
+          "5KI.5.8.0.0.59.117.2.G0W.D0N/-/",
+          "E34.10.14.0.0.90.161.4.FH0/-/",
+          "1D8.0.1.0.0.92.162.2.5IY.5IS/-/",
+          "64P.18.8.0.2/-",
+          "5KW.17.5.4.0/-",
+          "5KX/-",
+          "64S/-",
+          "2K/-",
+          "5KZ/-"
+        ],
+        "bowl": [
+          "5IL.58.22.0.0",
+          "5IY.32.12.0.1",
+          "BZ7.40.24.0.0",
+          "FH0.39.18.0.0",
+          "G0W.24.24.0.2",
+          "7DK.18.12.0.1"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "2K": "Mohammed Shami",
+          "5": "Murali Vijay",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7DD": "Karan Lal",
+          "7DK": "Akash Vasisht",
+          "87L": "Abishek Porel",
+          "BZ7": "Aryaman Singh",
+          "D0N": "Innesh Mahajan",
+          "E34": "Yuvraj Keswani",
+          "FH0": "Divesh Sharma",
+          "G0W": "Mridul Surroch"
+        },
+        "partnerships": []
+      },
       "runs": 212,
       "team": "Bengal",
       "wickets": 5

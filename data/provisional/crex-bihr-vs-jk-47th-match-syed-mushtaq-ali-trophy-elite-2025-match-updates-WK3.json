@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5IK.64.40.7.3.71.102.1.5Y3/-/",
+          "64T.0.1.0.0.4.5.2.A44.5QJ/-/",
+          "GUF.27.22.3.1.48.72.5.5S1/-/",
+          "AM6.3.6.0.0.61.83.2.IFR.6V/-/",
+          "4P7.16.11.2.0.92.131.2.M8K.5Y3/-/",
+          "7PH.27.21.3.0.111.156.2.A44.FGJ/-/",
+          "5JG.3.3.0.0.100.143.4.A44/-/",
+          "5K7.9.5.0.1.107.154.2.5S1.A44/-/",
+          "60B.5.8.0.0/-",
+          "D0.0.4.0.0.120.159.2.M8K.FGJ/-/",
+          "60D/-"
+        ],
+        "bowl": [
+          "A44.30.24.0.2",
+          "M8K.21.24.0.2",
+          "5Y3.37.18.0.1",
+          "IFR.19.18.0.1",
+          "A18.9.6.0.0",
+          "5S1.31.24.0.2",
+          "DBT.12.6.0.0"
+        ],
+        "extras": "0.0.4.1.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "4P7": "Abdul Samad",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5QJ": "Mangal Mahrour",
+          "5S1": "Sakibul Gani",
+          "5Y3": "Suraj Kashyap",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "64T": "Vivrant Sharma",
+          "6V": "Veer Pratap Singh",
+          "7PH": "Kanhaiya Wadhawan",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "AM6": "Musaif Ajaz",
+          "D0": "Murugan Ashwin",
+          "DBT": "Vaibhav Sooryavanshi",
+          "FGJ": "Ayush Loharuka",
+          "GUF": "Yawer Hassan Khan",
+          "IFR": "Khalid Alam",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "5IK.5.3.64T.0.1.5.4",
+          "5IK.36.23.GUF.27.22.67.45",
+          "5IK.8.7.AM6.3.6.11.13",
+          "5IK.15.7.4P7.3.3.19.10",
+          "4P7.13.8.7PH.16.13.29.21",
+          "7PH.9.5.5JG.3.3.12.8",
+          "7PH.2.2.5K7.9.5.11.7",
+          "7PH.0.1.60B.2.3.2.4",
+          "60B.3.5.D0.0.4.3.9"
+        ]
+      },
       "runs": 159,
       "team": "Jammu and Kashmir",
       "wickets": 9
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5QJ.0.5.0.0.5.0.3.60B/-/",
+          "DBT.5.7.1.0.13.6.1.60B/-/",
+          "5S1.2.10.0.0.32.17.2.60D.7PH/-/",
+          "FGJ.0.4.0.0.17.6.2.60B.D0/-/",
+          "5WG.28.32.3.0.91.88.2.5K7.64T/-/",
+          "7E3.19.6.3.1.41.44.2.D0.GUF/-/",
+          "A18.19.20.1.1.75.76.2.D0.5JG/-/",
+          "5Y3.21.14.3.0.113.118.3.60B/-/",
+          "IFR.2.8.0.0.103.103.2.5K7.7PH/-/",
+          "A44.11.10.2.0/-",
+          "M8K.6.6.1.0/-"
+        ],
+        "bowl": [
+          "60B.16.24.2.4",
+          "5K7.20.24.0.2",
+          "60D.50.24.0.1",
+          "D0.23.24.0.2",
+          "5JG.16.24.0.0"
+        ],
+        "extras": "0.0.10.2.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5QJ": "Mangal Mahrour",
+          "5S1": "Sakibul Gani",
+          "5WG": "Akash Raj",
+          "5Y3": "Suraj Kashyap",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "64T": "Vivrant Sharma",
+          "7E3": "Bipin Saurabh",
+          "7PH": "Kanhaiya Wadhawan",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "D0": "Murugan Ashwin",
+          "DBT": "Vaibhav Sooryavanshi",
+          "FGJ": "Ayush Loharuka",
+          "GUF": "Yawer Hassan Khan",
+          "IFR": "Khalid Alam",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "5QJ.0.5.DBT.0.0.0.5",
+          "DBT.5.7.5S1.0.1.6.8",
+          "5S1.0.0.FGJ.0.4.0.4",
+          "5S1.2.9.5WG.8.6.11.15",
+          "5WG.2.3.7E3.19.6.27.9",
+          "5WG.13.15.A18.19.20.32.35",
+          "5WG.5.8.5Y3.7.7.12.15",
+          "5Y3.10.5.IFR.2.8.15.13",
+          "5Y3.4.2.A44.10.9.15.11",
+          "A44.1.1.M8K.6.6.7.7"
+        ]
+      },
       "runs": 125,
       "team": "Bihar",
       "wickets": 9

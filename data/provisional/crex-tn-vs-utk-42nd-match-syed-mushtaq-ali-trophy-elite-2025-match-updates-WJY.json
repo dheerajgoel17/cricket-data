@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "F89.1.3.0.0.7.3.1.5IT/1.00-25.00/",
+          "5QB.74.53.6.3.101.143.4.EK/5.00-166.67/",
+          "5MQ.47.32.6.1.72.105.2.EK.6PW/33.00-173.68/",
+          "AYQ.18.19.0.0.115.156.12/2.00-50.00/",
+          "7SN.5.8.1.0.114.155.2.6PW.6MY/101.00-138.36/",
+          "25U.5.2.1.0/25.00-151.52",
+          "C4.2.2.0.0.119.163.1.DS/68.00-200.00/",
+          "EQ.1.1.0.0/-",
+          "5N3/-",
+          "62J/-",
+          "A0D/-"
+        ],
+        "bowl": [
+          "6PW.34.24.0.1",
+          "5IT.29.24.0.1",
+          "4PA.26.12.0.0",
+          "DS.31.24.0.1",
+          "EK.28.24.0.1",
+          "6MY.15.12.0.0"
+        ],
+        "extras": "0.1.10.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "25U": "Dikshanshu Negi",
+          "4PA": "Manimaran Siddharth",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5MQ": "Kunal Chandela",
+          "5N3": "Himanshu Bisht",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "7SN": "Shashwat Dangwal",
+          "A0D": "Rajan Kumar",
+          "AYQ": "Aanjaneya Suryavanshi",
+          "C4": "Jagadeesha Suchith",
+          "DS": "T Natarajan",
+          "EK": "Varun Chakaravarthy",
+          "EQ": "Agnivesh Ayachi",
+          "F89": "Sanskar Rawat"
+        },
+        "partnerships": []
+      },
       "runs": 164,
       "team": "Uttarakhand",
       "wickets": 6
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "6Q4.24.17.4.0.32.42.2.5QB.C4/-/",
+          "6LU.0.2.0.0.3.2.2.62J.5MQ/-/",
+          "6M2.1.3.0.0.7.7.5.A0D/-/",
+          "E6.20.15.3.0.47.57.2.5QB.F89/-/",
+          "6MY.93.43.6.8/-",
+          "3VF.7.9.0.0.74.116.2.EQ.7SN/-/",
+          "5IT.17.14.2.0/-",
+          "DS/-",
+          "6PW/-",
+          "EK/-",
+          "4PA/-"
+        ],
+        "bowl": [
+          "62J.41.18.0.1",
+          "A0D.24.24.0.1",
+          "C4.36.19.0.0",
+          "5QB.21.18.0.2",
+          "5N3.20.6.0.0",
+          "EQ.26.18.0.1"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "3VF": "Shahrukh Khan",
+          "4PA": "Manimaran Siddharth",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5MQ": "Kunal Chandela",
+          "5N3": "Himanshu Bisht",
+          "5QB": "Yuvraj Chaudhary",
+          "62J": "Akash Madhwal",
+          "6LU": "Tushar Raheja",
+          "6M2": "B Sai Sudharsan",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "7SN": "Shashwat Dangwal",
+          "A0D": "Rajan Kumar",
+          "C4": "Jagadeesha Suchith",
+          "DS": "T Natarajan",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy",
+          "EQ": "Agnivesh Ayachi",
+          "F89": "Sanskar Rawat"
+        },
+        "partnerships": []
+      },
       "runs": 168,
       "team": "Tamil Nadu",
       "wickets": 5

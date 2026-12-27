@@ -6,12 +6,109 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7PE.18.19.1.1.33.37.2.GT4.M8E/-/",
+          "5P4.0.3.0.0.4.1.2.8C5.GQ9/-/",
+          "64A.17.10.3.0.29.37.2.5QD.M8E/-/",
+          "CS7.36.24.2.2.88.113.2.G2B.8C5/-/",
+          "5O0.0.1.0.0.34.37.2.GT4.26U/-/",
+          "5V9.57.47.1.3.116.145.2.M8E.26U/-/",
+          "5LL.11.11.1.0.112.141.12/-/",
+          "FFZ.2.2.0.0/-",
+          "B2I.11.3.1.1/-",
+          "5NR/-",
+          "5OG/-"
+        ],
+        "bowl": [
+          "8C5.26.24.0.1",
+          "GT4.23.24.0.2",
+          "5QD.37.24.0.1",
+          "B5N.23.12.0.0",
+          "M8E.26.12.0.1",
+          "7JM.16.18.0.0",
+          "G2B.5.6.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5LL": "Mohit Jangra",
+          "5NR": "Vikas Yadav",
+          "5O0": "Vikas Hathwala",
+          "5OG": "Pulkit Narang",
+          "5P4": "Nitin Tanwar",
+          "5QD": "Sumit Kumar",
+          "5V9": "Nakul Sharma",
+          "64A": "Mohit Ahlawat",
+          "7JM": "Nishant Sindhu",
+          "7PE": "Gaurav Kochar",
+          "8C5": "Anshul Kamboj",
+          "B2I": "Mohit Rathee",
+          "B5N": "Bhuwan Rohilla",
+          "CS7": "Vineet Dhankhar",
+          "FFZ": "Jayant Goyat",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "GT4": "Anuj Thakral",
+          "M8E": "Samant Devender Jakhar"
+        },
+        "partnerships": []
+      },
       "runs": 157,
       "team": "Services",
       "wickets": 7
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "GQ9.14.6.1.1.12.19.2.5LL.5O0/-/",
+          "26U.78.53.8.2/-",
+          "7JM.1.3.0.0.22.31.3.5P4/-/",
+          "M8D.25.19.4.0.58.81.2.5NR.5P4/-/",
+          "G2B.21.20.2.0.94.125.2.CS7.5OG/-/",
+          "MB7.20.13.2.1/-",
+          "M8E/-",
+          "5QD/-",
+          "GT4/-",
+          "8C5/-",
+          "B5N/-"
+        ],
+        "bowl": [
+          "5OG.17.12.0.0",
+          "5LL.35.18.0.1",
+          "5P4.9.6.0.1",
+          "B2I.32.24.0.0",
+          "5NR.29.24.0.1",
+          "FFZ.20.12.0.0",
+          "CS7.18.18.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "5LL": "Mohit Jangra",
+          "5NR": "Vikas Yadav",
+          "5O0": "Vikas Hathwala",
+          "5OG": "Pulkit Narang",
+          "5P4": "Nitin Tanwar",
+          "5QD": "Sumit Kumar",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "B2I": "Mohit Rathee",
+          "B5N": "Bhuwan Rohilla",
+          "CS7": "Vineet Dhankhar",
+          "FFZ": "Jayant Goyat",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "GT4": "Anuj Thakral",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar",
+          "MB7": "Ashish Siwach"
+        },
+        "partnerships": []
+      },
       "runs": 160,
       "team": "Haryana",
       "wickets": 4

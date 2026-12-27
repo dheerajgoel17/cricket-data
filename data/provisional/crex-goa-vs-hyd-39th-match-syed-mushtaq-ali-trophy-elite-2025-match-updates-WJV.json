@@ -6,12 +6,115 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5PQ.7.13.1.0.38.33.2.5KE.M8H/-/",
+          "61F.1.8.0.0.10.3.2.5WT.M8H/-/",
+          "LZZ.21.14.3.1.34.31.3.5K5/-/",
+          "5SM.23.20.2.0.69.67.1.5KE/-/",
+          "1DE.85.48.10.3/-",
+          "5T2.18.17.2.0/-",
+          "C35/-",
+          "7O0/-",
+          "5SS/-",
+          "B54/-",
+          "24S/-"
+        ],
+        "bowl": [
+          "AX.24.24.0.0",
+          "5WT.30.24.0.1",
+          "5K5.52.24.0.1",
+          "5KE.20.24.0.2",
+          "M8H.11.12.0.0",
+          "M8G.21.12.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5PQ": "Arjun Tendulkar",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "5WT": "Rakshan Readdi",
+          "61F": "Ishaan Gadekar",
+          "7O0": "Mohit Redkar",
+          "AX": "Duplicate Chama Milind",
+          "B54": "Vikash Singh",
+          "C35": "Rajashekhar Harikant",
+          "LZZ": "Abhinav Tejrana",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": [
+          "5PQ.1.2.61F.1.8.3.10",
+          "5PQ.6.10.LZZ.21.14.28.24",
+          "5PQ.0.1.5SM.2.3.2.4",
+          "5SM.21.17.1DE.13.14.34.31",
+          "1DE.72.34.5T2.18.17.93.51"
+        ]
+      },
       "runs": 160,
       "team": "Goa",
       "wickets": 4
     },
     {
       "balls": 84,
+      "card": {
+        "bat": [
+          "E0.19.9.0.3.16.35.2.5SM.LZZ/-/",
+          "G7C.40.22.3.3.45.106.2.5T2.24S/-/",
+          "5WP.67.34.4.5/-",
+          "5JK.18.13.3.0.63.129.2.B54.C35/-/",
+          "CWK.10.9.1.0/-",
+          "5KE/-",
+          "5K5/-",
+          "AX/-",
+          "5WT/-",
+          "M8H/-",
+          "M8G/-"
+        ],
+        "bowl": [
+          "24S.30.12.0.0",
+          "5PQ.13.12.0.0",
+          "5SM.26.12.0.1",
+          "7O0.29.6.0.0",
+          "5T2.41.24.0.1",
+          "B54.22.18.0.1"
+        ],
+        "extras": "4.1.4.3.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5PQ": "Arjun Tendulkar",
+          "5SM": "Deepraj Gaonkar",
+          "5T2": "Darshan Misal",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "7O0": "Mohit Redkar",
+          "AX": "Duplicate Chama Milind",
+          "B54": "Vikash Singh",
+          "C35": "Rajashekhar Harikant",
+          "CWK": "Nitesh Reddy",
+          "E0": "Tanmay Agarwal",
+          "G7C": "Aman Rao",
+          "LZZ": "Abhinav Tejrana",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": [
+          "E0.19.9.G7C.11.8.35.17",
+          "G7C.29.14.5WP.36.17.70.31",
+          "5WP.5.5.5JK.18.13.23.18",
+          "5WP.26.12.CWK.10.9.37.21"
+        ]
+      },
       "runs": 166,
       "team": "Hyderabad",
       "wickets": 3

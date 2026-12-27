@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "GQ9.3.4.0.0.13.12.5.5NZ/-/",
+          "26U.9.7.1.0.11.12.2.7BK.4B/-/",
+          "M8D.51.43.5.1.116.141.1.4B/-/",
+          "7JM.19.8.3.1.22.31.2.7BK.5OE/-/",
+          "G2B.4.7.1.0.32.39.2.4B.5NI/-/",
+          "M8E.28.26.1.2.79.94.1.8EX/-/",
+          "5QD.9.12.1.0.106.130.4.4B/-/",
+          "8C5.5.3.1.0.109.136.1.5NZ/-/",
+          "GT4.1.2.0.0.112.138.1.5NZ/-/",
+          "7AZ.2.3.0.0/-",
+          "31.0.1.0.0.117.142.2.4B.8EX/-/"
+        ],
+        "bowl": [
+          "5NZ.16.24.0.3",
+          "7BK.42.24.0.2",
+          "4B.26.21.0.3",
+          "16E.32.24.0.0",
+          "8EX.25.24.0.1"
+        ],
+        "extras": "0.1.10.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7BK": "Hemang Patel",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "8EX": "Vishal Jayswal",
+          "G2B": "Parth Vats",
+          "GQ9": "Arsh Ranga",
+          "GT4": "Anuj Thakral",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar"
+        },
+        "partnerships": []
+      },
       "runs": 142,
       "team": "Haryana",
       "wickets": 10
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B6V.7.10.1.0.16.17.2.8C5.31/-/",
+          "5NI.8.8.0.1.21.22.2.GT4.M8D/-/",
+          "4B.4.5.0.0.26.24.2.5QD.G2B/-/",
+          "G2C.9.22.0.0.70.68.2.7AZ.M8E/-/",
+          "7OL.81.52.9.2/-",
+          "8EX.23.19.0.2.108.124.5.8C5/-/",
+          "5OE.2.3.0.0.115.132.2.5QD.31/-/",
+          "7BK.2.2.0.0/-",
+          "16E/-",
+          "5NZ/-",
+          "7BB/-"
+        ],
+        "bowl": [
+          "8C5.25.24.0.2",
+          "GT4.21.24.0.1",
+          "5QD.31.24.0.2",
+          "7AZ.26.24.0.1",
+          "M8E.16.6.0.0",
+          "31.23.18.0.0"
+        ],
+        "extras": "0.1.5.1.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "5QD": "Sumit Kumar",
+          "7AZ": "Amit Rana",
+          "7BB": "Umang Kumar",
+          "7BK": "Hemang Patel",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "8C5": "Anshul Kamboj",
+          "8EX": "Vishal Jayswal",
+          "B6V": "Aarya Desai",
+          "G2B": "Parth Vats",
+          "G2C": "Abhishek Desai",
+          "GT4": "Anuj Thakral",
+          "M8D": "Yashvardhan Dalal",
+          "M8E": "Samant Devender Jakhar"
+        },
+        "partnerships": []
+      },
       "runs": 143,
       "team": "Gujarat",
       "wickets": 6

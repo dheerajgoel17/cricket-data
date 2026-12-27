@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7E3.4.4.1.0.4.5.1.5RQ/-/",
+          "DBT.108.61.7.7/-",
+          "A16.7.9.1.0.26.31.2.BQW.DYK/-/",
+          "5WG.26.30.3.0.81.101.3.7JR/-/",
+          "FGJ.25.17.1.1/-",
+          "5S1/-",
+          "A18/-",
+          "5Y3/-",
+          "IFR/-",
+          "A44/-",
+          "M8K/-"
+        ],
+        "bowl": [
+          "5RQ.35.24.0.1",
+          "9U.32.24.0.0",
+          "BQW.39.24.0.1",
+          "7JR.26.24.0.1",
+          "63G.18.12.0.0",
+          "DXY.25.12.0.0"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5S1": "Sakibul Gani",
+          "5WG": "Akash Raj",
+          "5Y3": "Suraj Kashyap",
+          "63G": "Prashant Solanki",
+          "7E3": "Bipin Saurabh",
+          "7JR": "Vicky Ostwal",
+          "9U": "Jalaj Saxena",
+          "A16": "Piyush Singh",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "BQW": "Arshin Kulkarni",
+          "DBT": "Vaibhav Sooryavanshi",
+          "DXY": "Yogesh Dongare",
+          "DYK": "Niraj Joshi",
+          "FGJ": "Ayush Loharuka",
+          "IFR": "Khalid Alam",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "7E3.4.4.DBT.0.0.5.4",
+          "DBT.19.13.A16.7.9.26.22",
+          "DBT.40.25.5WG.26.30.70.55",
+          "DBT.49.23.FGJ.25.17.75.40"
+        ]
+      },
       "runs": 176,
       "team": "Bihar",
       "wickets": 3
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "DF.66.30.11.1.56.88.2.IFR.5S1/-/",
+          "BQW.1.4.0.0.8.11.5.M8K/-/",
+          "BRS.4.11.0.0.39.68.1.5Y3/-/",
+          "DYK.30.24.0.3.85.135.2.A44.A18/-/",
+          "BRZ.27.16.2.1.84.135.2.5S1.A44/-/",
+          "BV.22.13.3.0.106.167.2.5S1.5Y3/-/",
+          "DXY.14.11.2.0.111.173.2.M8K.5Y3/-/",
+          "7JR.3.3.0.0/-",
+          "9U.8.3.0.1/-",
+          "63G/-",
+          "5RQ/-"
+        ],
+        "bowl": [
+          "A44.40.19.0.1",
+          "M8K.22.24.1.2",
+          "5Y3.35.24.0.1",
+          "5S1.50.24.0.2",
+          "IFR.34.24.0.1"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5RQ": "Rajvardhan Hangargekar",
+          "5S1": "Sakibul Gani",
+          "5Y3": "Suraj Kashyap",
+          "63G": "Prashant Solanki",
+          "7JR": "Vicky Ostwal",
+          "9U": "Jalaj Saxena",
+          "A18": "Raghuvendra Pratap Singh",
+          "A44": "Sakib Hussain",
+          "BQW": "Arshin Kulkarni",
+          "BRS": "Mandar Bhandari",
+          "BRZ": "Ranjit Nikam",
+          "BV": "Nikhil Naik",
+          "DF": "Prithvi Shaw",
+          "DXY": "Yogesh Dongare",
+          "DYK": "Niraj Joshi",
+          "IFR": "Khalid Alam",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "DF.9.4.BQW.1.4.11.8",
+          "DF.51.20.BRS.4.11.57.31",
+          "DF.6.6.DYK.14.11.20.17",
+          "DYK.16.12.BRZ.27.16.47.28",
+          "DYK.0.1.BV.0.0.0.1",
+          "BV.22.13.DXY.10.8.32.21",
+          "DXY.4.3.7JR.2.2.6.5",
+          "7JR.1.1.9U.8.3.9.4"
+        ]
+      },
       "runs": 182,
       "team": "Maharashtra",
       "wickets": 7

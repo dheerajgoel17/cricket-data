@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DSD.3.7.0.0.15.6.2.5PQ.5TC/-/",
+          "DRL.0.4.0.0.5.1.2.5PQ.5SS/-/",
+          "AUO.2.6.0.0.20.10.2.5TC.24S/-/",
+          "39.80.52.8.2/-",
+          "5S3.29.26.2.1.76.83.2.24S.5PQ/-/",
+          "5S8.6.13.0.0.100.112.2.5PQ.61F/-/",
+          "DSE.34.13.1.4.120.170.2.5TC.5SS/-/",
+          "5S6/-",
+          "63H/-",
+          "DTG/-",
+          "DS9/-"
+        ],
+        "bowl": [
+          "5PQ.36.24.0.3",
+          "24S.22.24.0.1",
+          "5TC.27.18.0.2",
+          "5SM.30.24.0.0",
+          "5T2.23.12.0.0",
+          "1DE.24.18.0.0"
+        ],
+        "extras": "1.7.7.1.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "39": "Harpreet Singh Bhatia",
+          "5PQ": "Arjun Tendulkar",
+          "5S3": "Rajat Patidar",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "5TC": "Heramb Parab",
+          "61F": "Ishaan Gadekar",
+          "63H": "Rahul Batham",
+          "AUO": "Harsh Gawli",
+          "DRL": "Shivang Kumar",
+          "DS9": "Tripuresh Singh",
+          "DSD": "Ankush Singh",
+          "DSE": "Aniket Verma",
+          "DTG": "Shivam Shukla"
+        },
+        "partnerships": []
+      },
       "runs": 170,
       "team": "Madhya Pradesh",
       "wickets": 6
     },
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "61F.5.7.1.0.11.11.2.5S8.39/-/",
+          "5PQ.16.10.3.0.18.25.2.DS9.5S6/-/",
+          "LZZ.55.33.3.4.84.114.2.63H.DTG/-/",
+          "5SS.75.50.6.3/-",
+          "1DE.12.11.0.0/-",
+          "5T2/-",
+          "5SM/-",
+          "5TC/-",
+          "24S/-",
+          "C35/-",
+          "B54/-"
+        ],
+        "bowl": [
+          "DS9.27.18.0.1",
+          "5S8.35.18.0.1",
+          "63H.34.21.0.1",
+          "DTG.19.18.0.0",
+          "5S6.24.24.0.0",
+          "DRL.26.12.0.0"
+        ],
+        "extras": "4.2.2.0.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "39": "Harpreet Singh Bhatia",
+          "5PQ": "Arjun Tendulkar",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "5TC": "Heramb Parab",
+          "61F": "Ishaan Gadekar",
+          "63H": "Rahul Batham",
+          "B54": "Vikash Singh",
+          "C35": "Rajashekhar Harikant",
+          "DRL": "Shivang Kumar",
+          "DS9": "Tripuresh Singh",
+          "DTG": "Shivam Shukla",
+          "LZZ": "Abhinav Tejrana"
+        },
+        "partnerships": []
+      },
       "runs": 171,
       "team": "Goa",
       "wickets": 3

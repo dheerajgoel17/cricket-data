@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CM.93.50.11.3.100.167.2.2C.C6A/-/",
+          "5OQ.3.5.0.0.7.4.2.5MX.2C/-/",
+          "4P5.20.14.2.1.30.40.2.5MX.5MV/-/",
+          "D9S.28.18.1.2.65.107.1.5MV/-/",
+          "DG.27.18.2.1.110.185.2.C6L.5MX/-/",
+          "8C9.2.4.0.0.107.172.2.70.C6L/-/",
+          "62T.7.3.0.1.115.196.2.5MX.5MW/-/",
+          "5X3.16.6.0.2/-",
+          "DGV.0.1.0.0.119.205.4.5MW/-/",
+          "16Y.4.1.1.0/-",
+          "MB3/-"
+        ],
+        "bowl": [
+          "2C.30.24.0.1",
+          "5MX.42.24.0.3",
+          "70.29.24.0.1",
+          "5MV.34.18.0.1",
+          "5MG.18.6.0.0",
+          "C6L.36.18.0.1",
+          "C6K.19.6.0.0"
+        ],
+        "extras": "1.0.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "16Y": "Sushant Mishra",
+          "2C": "Jaydev Unadkat",
+          "4P5": "Virat Singh",
+          "5MG": "Prerak Mankad",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "70": "Chirag Jani",
+          "8C9": "Pankaj Kumar",
+          "C6A": "Ruchit Ahir",
+          "C6K": "Luckyraj Vaghela",
+          "C6L": "Parswaraj Rana",
+          "CM": "Ishan Kishan",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "MB3": "Amit Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 209,
       "team": "Jharkhand",
       "wickets": 8
     },
     {
       "balls": 91,
+      "card": {
+        "bat": [
+          "5MR.0.6.0.0.6.1.2.DGV.5OQ/-/",
+          "7DZ.0.1.0.0.7.1.5.16Y/-/",
+          "5MG.39.19.6.2.40.58.2.5X3.5OQ/-/",
+          "5MW.7.8.1.0.31.49.5.DG/-/",
+          "C6L.0.1.0.0.32.49.2.DG.DGV/-/",
+          "C6A.20.14.0.2.55.85.2.MB3.DG/-/",
+          "70.16.12.0.1.70.111.2.MB3.DG/-/",
+          "C6K.20.12.0.2.75.113.2.DG.MB3/-/",
+          "5MV.5.8.0.0.91.125.1.5OQ/-/",
+          "2C.8.10.0.1.90.125.2.16Y.4P5/-/",
+          "5MX.0.0.0.0/-"
+        ],
+        "bowl": [
+          "DGV.11.12.0.1",
+          "16Y.30.18.0.2",
+          "DG.25.24.0.3",
+          "5X3.21.12.0.1",
+          "MB3.36.24.0.2",
+          "5OQ.0.1.0.1"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "16Y": "Sushant Mishra",
+          "2C": "Jaydev Unadkat",
+          "4P5": "Virat Singh",
+          "5MG": "Prerak Mankad",
+          "5MR": "Harvik Desai",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5OQ": "Utkarsh Singh",
+          "5X3": "Bal Krishna",
+          "70": "Chirag Jani",
+          "7DZ": "Jay Gohil",
+          "C6A": "Ruchit Ahir",
+          "C6K": "Luckyraj Vaghela",
+          "C6L": "Parswaraj Rana",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "MB3": "Amit Kumar"
+        },
+        "partnerships": []
+      },
       "runs": 125,
       "team": "Saurashtra",
       "wickets": 10

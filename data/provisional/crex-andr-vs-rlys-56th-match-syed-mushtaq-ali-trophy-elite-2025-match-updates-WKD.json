@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5V6.32.31.4.1.65.67.2.DX.5O1/-/",
+          "5KB.5.5.1.0.8.11.2.C4E.7XM/-/",
+          "7DR.1.3.0.0.14.12.2.5O1.7XM/-/",
+          "7DS.13.9.1.1.27.29.2.5O1.E76/-/",
+          "63K.55.44.8.1.114.165.2.2WP.5O1/-/",
+          "G35.49.23.3.5.115.165.2.C4E.E76/-/",
+          "5SI.0.1.0.0.117.166.2.C4E.7XM/-/",
+          "AE.1.3.0.0/-",
+          "CRE.1.1.0.0/-",
+          "7OJ/-",
+          "LCQ/-"
+        ],
+        "bowl": [
+          "5O1.33.24.0.2",
+          "C4E.30.24.0.3",
+          "2WP.34.24.0.1",
+          "DX.33.24.0.1",
+          "E6T.35.24.0.0"
+        ],
+        "extras": "1.1.8.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WP": "Prithvi Raj",
+          "5KB": "Navneet Virk",
+          "5O1": "KV Sasikanth",
+          "5SI": "Ashutosh Sharma",
+          "5V6": "Shivam Chaudhary",
+          "63K": "Upendra Yadav",
+          "7DR": "Mohammad Saif",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "7XM": "Shaik Rasheed",
+          "AE": "Karn Sharma",
+          "C4E": "Satyanarayana Raju",
+          "CRE": "Raj Kamal Choudhary",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "E76": "SDNV Prasad",
+          "G35": "Ravi Singh",
+          "LCQ": "Duplicate Rahul Sharma"
+        },
+        "partnerships": [
+          "5V6.5.3.5KB.5.5.11.8",
+          "5V6.0.3.7DR.1.3.1.6",
+          "5V6.3.4.7DS.13.9.17.13",
+          "5V6.24.21.63K.11.17.38.38",
+          "63K.44.27.G35.49.22.98.49",
+          "G35.0.1.5SI.0.0.0.1",
+          "5SI.0.1.AE.1.1.1.2",
+          "AE.0.2.CRE.1.1.1.3"
+        ]
+      },
       "runs": 167,
       "team": "Railways",
       "wickets": 7
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "BX.15.8.3.0.15.26.2.7DS.63K/-/",
+          "5N8.78.45.4.5.105.150.2.LCQ.AE/-/",
+          "7XM.3.5.0.0.21.35.2.LCQ.G35/-/",
+          "AU.2.8.0.0.30.45.2.7OJ.AE/-/",
+          "8ZN.25.25.0.2.77.104.5.CRE/-/",
+          "E76.39.23.3.2/-",
+          "5O1.2.3.0.0/-",
+          "DX/-",
+          "C4E/-",
+          "E6T/-",
+          "2WP/-"
+        ],
+        "bowl": [
+          "7OJ.33.24.0.1",
+          "LCQ.34.24.0.2",
+          "7DS.23.12.0.1",
+          "CRE.27.21.0.1",
+          "AE.28.18.0.0",
+          "5V6.21.18.0.0"
+        ],
+        "extras": "0.7.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WP": "Prithvi Raj",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5V6": "Shivam Chaudhary",
+          "63K": "Upendra Yadav",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "7XM": "Shaik Rasheed",
+          "8ZN": "Panduranga Raju",
+          "AE": "Karn Sharma",
+          "AU": "Ricky Bhui",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "CRE": "Raj Kamal Choudhary",
+          "DX": "Saurabh Kumar",
+          "E6T": "Bailapudi Yeswanth",
+          "E76": "SDNV Prasad",
+          "G35": "Ravi Singh",
+          "LCQ": "Duplicate Rahul Sharma"
+        },
+        "partnerships": [
+          "BX.15.8.5N8.11.7.26.15",
+          "5N8.6.1.7XM.3.5.9.6",
+          "5N8.1.1.AU.2.8.10.9",
+          "5N8.32.22.8ZN.25.25.59.47",
+          "5N8.28.14.E76.18.14.46.28",
+          "E76.21.9.5O1.2.3.23.12"
+        ]
+      },
       "runs": 173,
       "team": "Andhra",
       "wickets": 5
