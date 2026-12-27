@@ -298,6 +298,31 @@ test("the report feed asks for created_at and keeps the corrected sheet row over
   }
 });
 
+test("the tipster totals and curve count a corrected sheet row, not its stale copy", async () => {
+  const base = { tipster_key: "edgegod", source: "sheet", kind: "prop", market: "", team: "", player_name: "Mark Chapman", stat: "points",
+    match_key: "Sydney Thunder vs Adelaide Strikers", side: "over", line: 25.5, inn: 0, action: "back", units: 1, status: "won",
+    posted_at: "2026-12-16T12:00:00Z", text: "SYT vs ADS\nMark Chapman 26 yes @ 2 · 1u" };
+  const stale = { ...base, id: "a-stale", odds: 2, pnl_u: 1, created_at: "2026-12-16T05:00:20.444081+00:00" };
+  const corrected = { ...base, id: "b-new", odds: 1.83, pnl_u: 0.83, text: "SYT vs ADS\nMark Chapman 26 yes @ 1.83 · 1u",
+    created_at: "2026-12-16T09:57:21.413025+00:00" };
+  const lost = { ...base, id: "c-lost", match_key: "Perth Scorchers vs Hobart Hurricanes", status: "lost", odds: 1.9, pnl_u: -1,
+    text: "PRS vs HBH\nMark Chapman 26 yes @ 1.9 · 1u", posted_at: "2026-12-17T12:00:00Z", created_at: "2026-12-17T05:00:00+00:00" };
+  const original = global.fetch;
+  global.fetch = async (url) => {
+    const u = String(url);
+    if (!u.includes("limit=2000")) return { ok: true, json: async () => [] };
+    const keys = new URL(u).searchParams.get("select").split(",");  // only the selected columns come back, newest post first
+    return { ok: true, json: async () => [lost, stale, corrected].map((row) => Object.fromEntries(keys.filter((k) => k in row).map((k) => [k, row[k]]))) };
+  };
+  try {
+    const feed = await loadTips({}, { base: "https://example.invalid", key: "k" });
+    assert.deepEqual(feed.tipsters.map((t) => [t.tipster_key, t.won, t.lost, t.pnl_u]), [["edgegod", 1, 1, -0.17]]);  // 0.83 - 1
+    assert.deepEqual(feed.curve, [0.83, -1]);
+  } finally {
+    global.fetch = original;
+  }
+});
+
 test("a verified loss removal is carried on its open entry; an unreviewed one is not", async () => {
   const original = global.fetch;
   const pick = { id: "tg:c:1", tipster_key: "t", kind: "fancy", market: "match_winner", team: "Otago", action: "lay", side: "under",
