@@ -68,7 +68,7 @@ export const ROUTES = {
 /** Nested paths that must stay out of search (not first-segment ROUTES). */
 export const NOINDEX_PREFIXES = ["/admin/"];
 
-/** `/privacy-policy`, `/terms-of-use`, `/docs` and `/contact`, linked by `LegalNav`. Not in ROUTES, so they are not listed in the sitemap or the crawler nav, and stay `noindex`. */
+/** `/privacy-policy`, `/terms-of-use`, `/docs` and `/contact`, linked by `SiteFooter`. Not in ROUTES, so they are not listed in the sitemap or the crawler nav, and stay `noindex`. */
 export const UNLISTED = {
   "privacy-policy": { title: "Privacy policy", description: "What Fancy.cash stores on your device, the cookies it uses, and the anonymous analytics it may collect." },
   "terms-of-use": { title: "Terms of use", description: "Rules for using Fancy.cash: a free cricket stats and data site. It takes no wagers." },

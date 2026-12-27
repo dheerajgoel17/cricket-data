@@ -2197,7 +2197,8 @@
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/table.tsx",
       "site/src/components/app/page.tsx",
-      "site/src/components/app/logo.tsx"
+      "site/src/components/app/logo.tsx",
+      "site/src/components/app/site-footer.tsx"
     ]
   },
   {
@@ -2658,15 +2659,6 @@
     "dependencies": [
       "site/src/components/ui/card.tsx"
     ]
-  },
-  {
-    "path": "site/src/components/app/legal-nav.tsx",
-    "platform": "web",
-    "route": false,
-    "exports": [
-      "LegalNav"
-    ],
-    "dependencies": []
   },
   {
     "path": "site/src/components/app/line-ladder.tsx",
@@ -3234,6 +3226,17 @@
     ]
   },
   {
+    "path": "site/src/components/app/site-footer.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "SiteFooter"
+    ],
+    "dependencies": [
+      "site/src/components/app/logo.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/skeletons.tsx",
     "platform": "web",
     "route": false,
@@ -3511,7 +3514,7 @@
       "site/src/components/app/sponsor-banner.tsx",
       "site/src/components/app/line-ticker.tsx",
       "site/src/components/layout/IosTabBar.tsx",
-      "site/src/components/app/legal-nav.tsx",
+      "site/src/components/app/site-footer.tsx",
       "site/src/components/layout/AppSidebar.tsx"
     ]
   },
@@ -4028,6 +4031,7 @@
       "site/src/components/app/chip.tsx",
       "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/ground-mark.tsx",
+      "site/src/components/app/site-footer.tsx",
       "site/src/components/app/insight-cards.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/fancy-filters.tsx",
@@ -4148,7 +4152,6 @@
       "TermsPage"
     ],
     "dependencies": [
-      "site/src/components/app/legal-nav.tsx",
       "site/src/components/app/page.tsx"
     ]
   },
@@ -4277,8 +4280,7 @@
       "site/src/components/app/forms.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/badges.tsx",
-      "site/src/components/app/forms.tsx",
-      "site/src/components/app/legal-nav.tsx"
+      "site/src/components/app/forms.tsx"
     ]
   },
   {

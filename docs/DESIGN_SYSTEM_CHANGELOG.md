@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-27 — web: one site footer on every page
+
+- `SiteFooter` (new, `components/app/site-footer.tsx`, columns `FOOTER_NAV` in `layout/nav.ts`) replaces `LegalNav` (removed) and the blog's own footer. It sits under every product page except admin and the sign-in return, not only Home, About and the legal pages; the blog passes its own columns. It also links the player, team, competition, umpire and trend directories. The legal pages' closing line moved into it. Referenced: brand-beside-columns footers in Marked's Explore (Navneet, Kartik Bansal). No new token; web only.
+
 ## 2026-12-26 — web and app: tip card as a timeline
 
 - `TipCard` (`components/app/tip-card.tsx`, `mobile/src/ui/tip-card.tsx`): the Type / Stake / Odds / Result line (and the app's perforated tear) is replaced by result tiles for an open tip and a history timeline; web cards fill their grid row. Figures come from `tipPayoffs` / `tipSteps` (`engine/tip-label.js`). No new token; catalogue sample added.

@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { LegalNav } from "@/components/app/legal-nav";
 import { setTitle } from "@/lib/title";
-import { Crumbs, Muted, PageTitle } from "@/components/app/page";
+import { Crumbs, PageTitle } from "@/components/app/page";
 
 const UPDATED = "23 December 2026";
 
-function LegalDoc({ title, sub, path, crumbs, dated = true, updated = UPDATED, children }: { title: string; sub: string; path: string; crumbs: string; dated?: boolean; updated?: string; children: ReactNode }) {
+function LegalDoc({ title, sub, crumbs, dated = true, updated = UPDATED, children }: { title: string; sub: string; crumbs: string; dated?: boolean; updated?: string; children: ReactNode }) {
   setTitle(title);
   return (
     <div className="flex flex-col gap-stack">
@@ -14,15 +13,13 @@ function LegalDoc({ title, sub, path, crumbs, dated = true, updated = UPDATED, c
       <PageTitle sub={sub}>{title}</PageTitle>
       {dated && <p className="text-footnote text-muted-foreground">Last updated {updated}.</p>}
       <div className="flex flex-col gap-stack text-callout text-muted-foreground [&_h2]:text-body [&_h2]:font-label [&_h2]:text-foreground [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-tight">{children}</div>
-      <LegalNav current={path} />
-      <Muted>Fancy.cash is a free cricket stats and data site. It takes no wagers. Some pages carry paid sponsor banners, marked “Sponsored”.</Muted>
     </div>
   );
 }
 
 export function PrivacyPage() {
   return (
-    <LegalDoc title="Privacy policy" sub="What an account stores, what stays on your device, and what anonymous counts we keep." path="/privacy-policy" crumbs="Privacy" updated="26 December 2026">
+    <LegalDoc title="Privacy policy" sub="What an account stores, what stays on your device, and what anonymous counts we keep." crumbs="Privacy" updated="26 December 2026">
       <h2>Who we are</h2>
       <p>Fancy.cash is a free cricket stats and data website: hit rates, form, grounds and listed market prices shown as context next to that history. You can browse without signing in. A free optional account (email and password, or Google) is used only so Saved items can sync. This page describes what is stored so the site can run, and the anonymous counts used to see which pages are used.</p>
 
@@ -73,7 +70,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <LegalDoc title="Terms of use" sub="Fancy.cash is free cricket stats and data. It is not a betting service." path="/terms-of-use" crumbs="Terms">
+    <LegalDoc title="Terms of use" sub="Fancy.cash is free cricket stats and data. It is not a betting service." crumbs="Terms">
       <h2>The service</h2>
       <p>Fancy.cash publishes cricket statistics from open ball-by-ball data and provisional scorecards: hit rates, form, partnerships, grounds and match markets. Where a book has listed a decimal price, that figure is shown as market data next to the history, so you can see what was priced. The site is informational. It is not a bookmaker, exchange or broker, and you cannot stake money here.</p>
 
@@ -109,7 +106,7 @@ export function TermsPage() {
 
 export function ContactPage() {
   return (
-    <LegalDoc title="Contact" sub="One inbox for corrections, privacy requests and anything else about the site." path="/contact" crumbs="Contact" dated={false}>
+    <LegalDoc title="Contact" sub="One inbox for corrections, privacy requests and anything else about the site." crumbs="Contact" dated={false}>
       <h2>Email</h2>
       <p>Write to <a href="mailto:tech@fancy.cash" className="text-primary underline underline-offset-2">tech@fancy.cash</a>.</p>
 
@@ -126,7 +123,7 @@ export function ContactPage() {
 
 export function DisclaimerPage() {
   return (
-    <LegalDoc title="Docs" sub="A cricket stats and data site. We take no wagers." path="/docs" crumbs="Docs">
+    <LegalDoc title="Docs" sub="A cricket stats and data site. We take no wagers." crumbs="Docs">
       <h2>What this site is</h2>
       <p>Fancy.cash is a free cricket statistics site. The numbers come from ball-by-ball data and scorecards: how often a player has cleared a line, form, grounds, partnerships and match markets. Where books have published a decimal price, we show that price as data next to the history, with the book’s mark so you can see the source.</p>
 

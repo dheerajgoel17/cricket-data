@@ -368,10 +368,9 @@ html, body, #root {
   background: var(--background);
   color: var(--foreground);
 }
-.journal-header, .journal-footer { background: var(--card); color: var(--foreground); }
+.journal-header { background: var(--card); color: var(--foreground); }
 .journal-header { border-top: 3px solid var(--primary); border-bottom: 1px solid var(--hairline); }
 .journal-brand-divider { width: 1px; height: 24px; background: var(--hairline); }
-.journal-footer { border-top: 1px solid var(--hairline); }
 .journal-shell { display: block; }
 .journal-main { min-width: 0; }
 .journal-index { display: flex; flex-direction: column; gap: 2rem; }
@@ -440,7 +439,6 @@ html, body, #root {
 .journal-site-nav { gap: clamp(1rem, 2.5vw, 2rem); min-height: 3.25rem; overflow-x: auto; white-space: nowrap; }
 .journal-site-nav a { color: var(--foreground); font-size: .875rem; font-weight: 600; }
 .journal-site-nav a:hover { color: var(--primary); }
-.journal-footer { background: var(--card); }
 .journal-index { gap: 1.35rem; }
 .journal-intro { padding: .15rem 0 0; }
 .journal-intro h1 { margin: 0; font-size: clamp(1.55rem, 2.3vw, 2rem); }

@@ -317,7 +317,8 @@ A new status = a new tone (or surface) here, with the web + app twins, the `/des
 | Page atmosphere | `HeroWash` | `PageAtmosphere` + `EntityHeroWash` — twin |
 | Forms | `LiveForm` / Field | Accordion + ChoiceChip / sheets |
 | Metric / StatTile | `Metric` / `StatTile` | `Metric` in `data-table` |
-| Contact | `/contact` (legal layout; linked by `LegalNav`, not in the menus) | removed |
+| Contact | `/contact` (legal layout; linked by `SiteFooter`, not in the menus) | removed |
+| Page footer | `SiteFooter` (every page but admin and sign-in return; columns in `FOOTER_NAV`) | — (web-only) |
 | Legal / Tools / Odds / Glossary | web-only | **Web-only on purpose** (no twins yet) |
 | Ask LLM UI | removed (`/ask` → `/`) | — |
 | ResultView | `/pair`, team markets | — (web-only) |

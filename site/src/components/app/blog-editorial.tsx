@@ -6,12 +6,24 @@ import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Crumbs } from "@/components/app/page";
 import { Logo } from "@/components/app/logo";
+import { SiteFooter } from "@/components/app/site-footer";
+import type { FooterColumn } from "@/components/layout/nav";
 import { BLOG_POSTS } from "@/lib/blog";
 import { blogIndexHref, blogStoryHref, productHref } from "@/lib/blog-host";
 import { REPORT_LIVE } from "@cricket/engine/tip-report.js";
 
+/** The blog's footer columns: its own pages, then the product site's (full loads, so they work from the `blog.` host too). */
+function blogFooter(): FooterColumn[] {
+  const own = (label: string, to: string) => ({ label, to });
+  const product = (label: string, path: string) => ({ label, to: productHref(path), full: true });
+  return [
+    { title: "Blog", links: [own("Blog home", blogIndexHref()), own("Weekly report", blogStoryHref(REPORT_LIVE.week)), own("Monthly report", blogStoryHref(REPORT_LIVE.month))] },
+    { title: "Fancy.cash", links: [product("Fixtures", "/"), product("Player props", "/props"), product("Live tipster feed", "/tips"), product("Stats explained", "/glossary"), product("How the numbers work", "/about")] },
+    { title: "Help & legal", links: [product("Contact", "/contact"), product("Privacy policy", "/privacy-policy"), product("Terms of use", "/terms-of-use"), product("Docs", "/docs")] },
+  ];
+}
+
 export function BlogLayout({ children }: { children: ReactNode }) {
-  const product = (path: string, label: string) => <a href={productHref(path)} className="text-callout text-muted-foreground transition-colors hover:text-foreground">{label}</a>;
   return <div className="journal flex min-h-svh flex-col pb-[var(--phone-ad-h,0px)] lg:pb-0">
     <a href="#blog-main" className="sr-only z-[70] focus:not-sr-only focus:fixed focus:left-gutter focus:top-snug focus:rounded-lg focus:bg-card focus:p-snug">Skip to content</a>
     <header className="journal-header" style={{ paddingTop: "env(safe-area-inset-top)" }}>
@@ -33,20 +45,7 @@ export function BlogLayout({ children }: { children: ReactNode }) {
     <main id="blog-main" tabIndex={-1} className="journal-shell mx-auto w-full max-w-7xl flex-1 px-gutter pb-section pt-section">
       <div className="journal-main">{children}</div>
     </main>
-    <footer className="journal-footer">
-      <div className="mx-auto grid max-w-7xl gap-stack px-gutter py-section md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="flex flex-col gap-snug">
-          <span><span className="sr-only">fancy.cash</span><Logo className="h-8" /></span>
-          <p className="max-w-md text-callout text-muted-foreground">Cricket reports, published calls and match context. Market data only, never betting advice. Please play responsibly.</p>
-        </div>
-        <nav aria-label="Blog" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Blog</h2>
-          <Link to={blogIndexHref()} className="text-callout text-muted-foreground hover:text-foreground">Blog home</Link>
-          <Link to={blogStoryHref(REPORT_LIVE.week)} className="text-callout text-muted-foreground hover:text-foreground">Weekly report</Link>
-          <Link to={blogStoryHref(REPORT_LIVE.month)} className="text-callout text-muted-foreground hover:text-foreground">Monthly report</Link></nav>
-        <nav aria-label="Fancy.cash" className="flex flex-col gap-snug"><h2 className="label-cap text-footnote text-muted-foreground">Fancy.cash</h2>
-          {product("/", "Fixtures")}{product("/props", "Player props")}{product("/tips", "Live tipster feed")}{product("/glossary", "Stats explained")}{product("/about", "How the numbers work")}{product("/privacy-policy", "Privacy")}{product("/terms-of-use", "Terms")}{product("/contact", "Contact")}</nav>
-      </div>
-    </footer>
+    <SiteFooter className="mx-auto max-w-7xl" about="Cricket reports, published calls and match context. Market data only, never betting advice. Please play responsibly." columns={blogFooter()} />
     <SponsorStrip always />
   </div>;
 }
