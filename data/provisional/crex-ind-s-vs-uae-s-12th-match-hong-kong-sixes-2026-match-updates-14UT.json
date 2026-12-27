@@ -5,12 +5,74 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "C1.6.2.0.1.2.6.3.7R8/-/",
+          "DZ.24.7.1.3.17.43.2.7R8.167/-/",
+          "BK.1.2.0.0.5.8.5.7R8/-/",
+          "D5.1.3.0.0.8.14.2.3DK.167/-/",
+          "CW.15.8.2.1.23.53.2.167.16L/-/",
+          "DS.38.14.3.4.36.94.4.16L/-/"
+        ],
+        "bowl": [
+          "7R8.32.12.0.3",
+          "3DK.11.6.0.1",
+          "167.15.6.0.1",
+          "D57.23.6.0.0",
+          "16L.13.6.0.0"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "167": "Muhammad Farazuddin",
+          "16L": "Ansh Tandon",
+          "3DK": "Muhammad Farooq",
+          "7R8": "Zahid Ali",
+          "BK": "Rahul Tewatia",
+          "C1": "Nitish Rana",
+          "CW": "Krunal Pandya",
+          "D5": "Shashank Singh",
+          "D57": "Mohammad Zuhaib Khan",
+          "DS": "T Natarajan",
+          "DZ": "Rahul Tripathi"
+        },
+        "partnerships": []
+      },
       "runs": 94,
       "team": "India Sixes",
       "wickets": 6
     },
     {
       "balls": 26,
+      "card": {
+        "bat": [
+          "3DJ.52.14.3.6/-",
+          "16L.39.12.2.5/-",
+          "D57/-",
+          "3DK/-",
+          "167/-",
+          "7R8/-"
+        ],
+        "bowl": [
+          "DS.43.12.0.0",
+          "D5.17.6.0.0",
+          "C1.24.6.0.0",
+          "CW.12.2.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "167": "Muhammad Farazuddin",
+          "16L": "Ansh Tandon",
+          "3DJ": "Khalid Shah",
+          "3DK": "Muhammad Farooq",
+          "7R8": "Zahid Ali",
+          "C1": "Nitish Rana",
+          "CW": "Krunal Pandya",
+          "D5": "Shashank Singh",
+          "D57": "Mohammad Zuhaib Khan",
+          "DS": "T Natarajan"
+        },
+        "partnerships": []
+      },
       "runs": 97,
       "team": "United Arab Emirates Sixes",
       "wickets": 0

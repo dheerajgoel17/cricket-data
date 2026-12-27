@@ -5,12 +5,79 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "DF2.60.14.2.8/-",
+          "H2.7.6.0.1.17.52.2.1EX.752/-/",
+          "N7.28.10.2.3/-",
+          "16F.26.6.0.4.35.123.4.HV0.DA6/-/",
+          "D5J/-",
+          "D5M/-"
+        ],
+        "bowl": [
+          "752.19.6.0.0",
+          "HV0.27.6.0.0",
+          "1EX.28.12.0.1",
+          "M4P.36.6.0.0",
+          "9PN.15.6.0.0"
+        ],
+        "extras": "0.4.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "16F": "Mrittunjoy Chowdhury",
+          "1EX": "Ayabulela Gqamane",
+          "752": "Alindile Mhletywa",
+          "9PN": "Abdullah Bayoumy",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5M": "Ahrar Amin",
+          "DA6": "Steve Stolk",
+          "DF2": "Habibur Rahman Sohan",
+          "H2": "Sabbir Rahman",
+          "HV0": "Jorich Van Schalkwyk",
+          "M4P": "Blake Simpson",
+          "N7": "Abu Hider"
+        },
+        "partnerships": []
+      },
       "runs": 129,
       "team": "Bangladesh Sixes",
       "wickets": 2
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "HV0.77.20.3.10/-",
+          "9PN.0.1.0.0.5.20.2.D5J.D5M/-/",
+          "DA6.0.1.0.0.6.20.3.D5J/-/",
+          "M4P.17.5.1.2.13.44.2.N7.D5J/-/",
+          "752.3.2.0.0.22.78.12/-/",
+          "1EX.30.7.0.5.30.109.1.N7/-/"
+        ],
+        "bowl": [
+          "D5J.20.6.0.2",
+          "16F.24.6.0.0",
+          "N7.41.12.0.2",
+          "DF2.24.6.0.0",
+          "D5M.23.6.0.0"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "16F": "Mrittunjoy Chowdhury",
+          "1EX": "Ayabulela Gqamane",
+          "752": "Alindile Mhletywa",
+          "9PN": "Abdullah Bayoumy",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5M": "Ahrar Amin",
+          "DA6": "Steve Stolk",
+          "DF2": "Habibur Rahman Sohan",
+          "HV0": "Jorich Van Schalkwyk",
+          "M4P": "Blake Simpson",
+          "N7": "Abu Hider"
+        },
+        "partnerships": []
+      },
       "runs": 132,
       "team": "South Africa Sixes",
       "wickets": 5

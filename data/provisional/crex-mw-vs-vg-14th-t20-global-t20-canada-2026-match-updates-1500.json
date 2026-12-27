@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MA4.11.12.2.0.20.18.2.FDI.4M/-/",
+          "JR.45.27.3.3.51.63.2.QKA.8OG/-/",
+          "9M8.44.36.1.3.95.123.2.1JS.QKA/-/",
+          "20N.18.18.0.0.86.107.6.QKA/-/",
+          "7YQ.39.16.1.5.118.169.1.FDI/-/",
+          "QDU.6.5.1.0.109.160.2.8OG.QKA/-/",
+          "2XE.0.2.0.0.111.160.4.8OG/-/",
+          "AMK.2.2.0.0/-",
+          "9V.0.1.0.0.119.169.8.FDI.21L/-/",
+          "EBF.2.1.0.0/-",
+          "IJE/-",
+          "21W/-"
+        ],
+        "bowl": [
+          "8OG.37.24.0.1",
+          "FDI.14.24.1.3",
+          "I3.51.24.0.0",
+          "QKB.13.6.0.0",
+          "QKA.29.24.0.2",
+          "1JS.25.18.0.1"
+        ],
+        "extras": "2.0.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1JS": "Nasir Hossain",
+          "20N": "William Bosisto",
+          "21L": "Kennar Lewis",
+          "21W": "Kristopher Ramsaran",
+          "2XE": "Dominic Drakes",
+          "4M": "Colin Ingram",
+          "7YQ": "Ali Sheikh",
+          "8OG": "Bradley James Currie",
+          "9M8": "Matthew Tromp",
+          "9V": "Rishi Dhawan",
+          "AMK": "Harsh Thaker",
+          "EBF": "Dilraj Deol",
+          "FDI": "Shivam Sharma",
+          "I3": "Malinda Pushpakumara",
+          "IJE": "Sukhjinder Singh",
+          "JR": "Andre Fletcher",
+          "MA4": "Shamar Apple",
+          "QDU": "Aryan Sidhu",
+          "QKA": "Arun Nag Sai",
+          "QKB": "Rana Salman"
+        },
+        "partnerships": [
+          "MA4.11.12.JR.6.8.18.20",
+          "JR.39.19.9M8.5.12.45.31",
+          "9M8.24.17.20N.18.18.44.35",
+          "9M8.15.7.7YQ.1.2.16.9",
+          "7YQ.31.9.QDU.6.5.37.14",
+          "7YQ.0.0.2XE.0.2.0.2",
+          "7YQ.7.5.AMK.2.2.9.7",
+          "AMK.0.0.9V.0.1.0.1",
+          "AMK.0.0.EBF.2.1.2.1"
+        ]
+      },
       "runs": 171,
       "team": "Montreal Warriors",
       "wickets": 8
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "21L.2.13.0.0.18.11.2.2XE.9M8/-/",
+          "JE.31.29.3.1.58.53.3.AMK/-/",
+          "EOI.1.2.0.0.24.14.2.9V.JR/-/",
+          "1KL.16.16.0.1.62.53.2.IJE.7YQ/-/",
+          "4M.3.7.0.0.75.62.1.IJE/-/",
+          "1J5.3.4.0.0.67.56.1.AMK/-/",
+          "1JS.13.13.0.1.95.83.4.MA4/-/",
+          "FDI.28.19.0.3/-",
+          "I3.0.2.0.0.100.91.3.IJE/-/",
+          "QKB.0.2.0.0.102.91.1.IJE/-/",
+          "QKA.0.5.0.0.112.101.1.7YQ/-/"
+        ],
+        "bowl": [
+          "2XE.13.18.0.1",
+          "AMK.17.24.0.2",
+          "9V.7.12.0.1",
+          "21W.25.18.0.0",
+          "7YQ.22.16.0.1",
+          "IJE.16.24.0.4"
+        ],
+        "extras": "1.0.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1J5": "Tom Abell",
+          "1JS": "Nasir Hossain",
+          "1KL": "Rony Talukdar",
+          "21L": "Kennar Lewis",
+          "21W": "Kristopher Ramsaran",
+          "2XE": "Dominic Drakes",
+          "4M": "Colin Ingram",
+          "7YQ": "Ali Sheikh",
+          "9M8": "Matthew Tromp",
+          "9V": "Rishi Dhawan",
+          "AMK": "Harsh Thaker",
+          "EOI": "Zen Malik",
+          "FDI": "Shivam Sharma",
+          "I3": "Malinda Pushpakumara",
+          "IJE": "Sukhjinder Singh",
+          "JE": "Hazratullah Zazai",
+          "JR": "Andre Fletcher",
+          "MA4": "Shamar Apple",
+          "QKA": "Arun Nag Sai",
+          "QKB": "Rana Salman"
+        },
+        "partnerships": [
+          "21L.2.13.JE.6.5.11.18",
+          "JE.2.4.EOI.1.2.3.6",
+          "JE.23.20.1KL.16.14.39.34",
+          "1KL.0.2.4M.0.2.0.4",
+          "4M.0.1.1J5.3.4.3.5",
+          "4M.3.4.1JS.3.4.6.8",
+          "1JS.10.9.FDI.11.11.21.20",
+          "FDI.8.3.I3.0.2.8.5",
+          "FDI.0.0.QKB.0.2.0.2",
+          "FDI.8.5.QKA.0.5.10.10"
+        ]
+      },
       "runs": 101,
       "team": "Vancouver Guardians",
       "wickets": 10

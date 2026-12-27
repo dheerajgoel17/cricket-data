@@ -5,12 +5,114 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PU.7.9.1.0.17.15.2.B1Z.8SD/20.99-108.00/",
+          "37Q.6.9.1.0.25.16.1.B1Z/22.06-105.81/",
+          "T8.1.3.0.0.20.16.2.101.8SD/20.58-105.81/",
+          "3EV.2.8.0.0.31.20.5.38G/14.43-118.13/",
+          "389.48.49.4.0.119.135.1.101/15.78-111.03/",
+          "T7.62.39.8.1.114.129.2.PG.101/30.13-130.56/",
+          "PP.5.3.0.0/19.58-111.14",
+          "1H0.1.1.0.0/20.44-127.39",
+          "9QM/9.00-128.57",
+          "B3S/5.50-91.67",
+          "TN/8.10-110.96"
+        ],
+        "bowl": [
+          "B1Z.22.24.0.2",
+          "101.27.24.1.2",
+          "38G.35.24.0.1",
+          "PG.21.18.0.1",
+          "77V.18.18.0.0",
+          "3EX.12.12.0.0"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "101": "Fatima Sana",
+          "1H0": "Chloe Lesleigh Tryon",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "38G": "Alana King",
+          "3EV": "Tess Flintoff",
+          "3EX": "Lilly Mills",
+          "77V": "Amy Louise Edgar",
+          "8SD": "Freya Kemp",
+          "9QM": "Annie Wikman",
+          "B1Z": "Chloe Ainsworth",
+          "B3S": "Milly Illingworth",
+          "PG": "Sophie Devine",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "PU.7.9.37Q.6.8.15.17",
+          "37Q.0.0.T8.1.3.1.3",
+          "37Q.0.1.3EV.0.4.0.5",
+          "3EV.2.4.389.2.2.4.6",
+          "389.45.45.T7.62.39.109.84",
+          "389.1.2.PP.5.3.6.5",
+          "PP.0.0.1H0.1.1.1.1"
+        ]
+      },
       "runs": 136,
       "team": "Melbourne Renegades Women",
       "wickets": 6
     },
     {
       "balls": 81,
+      "card": {
+        "bat": [
+          "386.9.11.1.0.16.14.1.TN/25.31-105.45/",
+          "PV.58.40.9.0/46.28-126.29",
+          "PG.47.32.4.3/34.96-126.85",
+          "8SD/21.44-147.33",
+          "36C/13.24-96.18",
+          "32O/13.71-97.04",
+          "101/-",
+          "B1Z/13.54-104.92",
+          "38G/15.13-109.26",
+          "3EX/5.13-85.56",
+          "77V/13.78-95.27"
+        ],
+        "bowl": [
+          "TN.29.24.0.1",
+          "B3S.23.12.0.0",
+          "T8.27.18.0.0",
+          "T7.19.9.0.0",
+          "PU.10.6.0.0",
+          "PP.23.12.0.0"
+        ],
+        "extras": "0.7.15.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "101": "Fatima Sana",
+          "32O": "Chloe Piparo",
+          "36C": "Mikayla Hinkley",
+          "386": "Katie Mack",
+          "38G": "Alana King",
+          "3EX": "Lilly Mills",
+          "77V": "Amy Louise Edgar",
+          "8SD": "Freya Kemp",
+          "B1Z": "Chloe Ainsworth",
+          "B3S": "Milly Illingworth",
+          "PG": "Sophie Devine",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "PV": "Beth Mooney",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "386.9.11.PV.2.5.14.16",
+          "PV.56.35.PG.47.32.124.67"
+        ]
+      },
       "runs": 138,
       "team": "Perth Scorchers Women",
       "wickets": 1

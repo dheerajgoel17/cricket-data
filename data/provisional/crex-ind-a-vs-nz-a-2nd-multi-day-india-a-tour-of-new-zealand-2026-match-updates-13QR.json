@@ -5,18 +5,188 @@
   "innings": [
     {
       "balls": 616,
+      "card": {
+        "bat": [
+          "15K.0.4.0.0.4.0.5.4WG/-/",
+          "6M2.41.63.3.0.163.91.2.5F2.5GN/82.67-56.88/",
+          "EI.80.140.12.0.230.137.1.4WG/52.00-52.00/",
+          "5UP.13.22.2.0.226.131.2.4Y3.5GN/91.00-59.48/",
+          "16J.105.171.11.3.558.297.2.4Y3.14C/65.67-74.06/",
+          "96H.0.1.0.0.231.137.5.4WG/-/",
+          "LQ.8.40.0.0.319.160.5.4WG/-/",
+          "7OY.22.46.3.0.416.222.2.5EY.5GN/20.67-38.27/",
+          "5KW.68.116.10.2.616.346.2.149.5GI/14.00-140.00/",
+          "E1.0.12.0.0.600.334.1.5F2/1.00-50.00/",
+          "5KZ.5.2.0.0/-"
+        ],
+        "bowl": [
+          "4WG.63.144.7.4",
+          "4Y3.66.126.5.2",
+          "149.55.106.3.1",
+          "5F2.113.138.0.2",
+          "5EY.33.84.5.1",
+          "5GI.14.18.0.0"
+        ],
+        "extras": "0.2.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "15K": "Yashasvi Jaiswal",
+          "16J": "Dhruv Jurel",
+          "4WG": "Fraser Sheat",
+          "4Y3": "Brett Randell",
+          "5EY": "Jayden Lennox",
+          "5F2": "Jarrod McKay",
+          "5GI": "Dean Foxcroft",
+          "5GN": "Mitchell Hay",
+          "5KW": "Akash Deep",
+          "5KZ": "Mukesh Kumar",
+          "5UP": "Yash Rathod",
+          "6M2": "B Sai Sudharsan",
+          "7OY": "Manav Suthar",
+          "96H": "Smaran Ravichandran",
+          "E1": "Mohammed Siraj",
+          "EI": "Devdutt Padikkal",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "15K.0.4.6M2.0.0.0.4",
+          "6M2.41.63.EI.49.97.91.160",
+          "EI.27.41.5UP.13.22.40.63",
+          "EI.4.2.16J.2.2.6.4",
+          "16J.0.0.96H.0.1.0.1",
+          "16J.15.48.LQ.8.40.23.88",
+          "16J.39.51.7OY.22.46.62.97",
+          "16J.49.70.5KW.25.72.75.142",
+          "5KW.36.30.E1.0.12.37.42",
+          "5KW.7.14.5KZ.5.2.12.16"
+        ]
+      },
       "runs": 346,
       "team": "India A",
       "wickets": 10
     },
     {
       "balls": 797,
+      "card": {
+        "bat": [
+          "14C.4.17.1.0.29.4.2.E1.16J/-/",
+          "AL2.4.21.1.0.46.12.2.5KZ.15K/-/",
+          "7KM.3.9.0.0.48.13.5.5KZ/-/",
+          "ARH.110.152.14.1.379.221.2.E1.EI/-/",
+          "5GI.93.226.9.0.490.270.5.E1/-/",
+          "5GN.31.73.3.1.497.270.2.5KZ.16J/-/",
+          "149.41.68.6.0.609.338.2.5KZ.96H/-/",
+          "4Y3.5.13.1.0.527.291.1.E1/-/",
+          "4WG.40.51.5.1.648.369.2.5KZ.EI/-/",
+          "5EY.32.97.4.0/-",
+          "5F2.33.75.2.0.797.424.1.LQ/-/"
+        ],
+        "bowl": [
+          "E1.118.210.8.4",
+          "5KZ.87.174.9.5",
+          "LQ.81.179.3.1",
+          "5KW.59.138.6.0",
+          "7OY.56.96.4.0"
+        ],
+        "extras": "9.14.0.5.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "15K": "Yashasvi Jaiswal",
+          "16J": "Dhruv Jurel",
+          "4WG": "Fraser Sheat",
+          "4Y3": "Brett Randell",
+          "5EY": "Jayden Lennox",
+          "5F2": "Jarrod McKay",
+          "5GI": "Dean Foxcroft",
+          "5GN": "Mitchell Hay",
+          "5KW": "Akash Deep",
+          "5KZ": "Mukesh Kumar",
+          "7KM": "Tim Robinson",
+          "7OY": "Manav Suthar",
+          "96H": "Smaran Ravichandran",
+          "AL2": "Curtis Heaphy",
+          "ARH": "Matthew Boyle",
+          "E1": "Mohammed Siraj",
+          "EI": "Devdutt Padikkal",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "14C.4.17.AL2.0.12.4.29",
+          "AL2.4.9.7KM.3.8.8.17",
+          "7KM.0.1.ARH.0.1.1.2",
+          "ARH.110.151.5GI.80.183.208.334",
+          "5GI.13.43.5GN.31.68.49.111",
+          "5GN.0.5.149.0.2.0.7",
+          "149.16.17.4Y3.5.13.21.30",
+          "149.25.49.4WG.20.35.47.84",
+          "4WG.20.16.5EY.10.23.31.39",
+          "5EY.22.74.5F2.33.75.55.149"
+        ]
+      },
       "runs": 424,
       "team": "New Zealand A",
       "wickets": 10
     },
     {
       "balls": 316,
+      "card": {
+        "bat": [
+          "15K.155.162.15.5/-",
+          "6M2.11.34.2.0.72.32.2.5F2.7KM/82.67-56.88/",
+          "EI.0.1.0.0.74.35.1.4Y3/52.00-52.00/",
+          "5UP.100.122.8.0/91.00-59.48",
+          "16J/65.67-74.06",
+          "96H/-",
+          "LQ/-",
+          "7OY/20.67-38.27",
+          "5KW/14.00-140.00",
+          "E1/1.00-50.00",
+          "5KZ/-"
+        ],
+        "bowl": [
+          "4WG.19.24.0.0",
+          "4Y3.62.84.2.1",
+          "149.52.60.2.0",
+          "5F2.35.48.1.1",
+          "5GI.67.54.0.0",
+          "ARH.27.36.0.0",
+          "AL2.7.6.0.0",
+          "14C.6.4.0.0"
+        ],
+        "extras": "5.2.6.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "149": "Kristian Clarke",
+          "14C": "Rhys Mariu",
+          "15K": "Yashasvi Jaiswal",
+          "16J": "Dhruv Jurel",
+          "4WG": "Fraser Sheat",
+          "4Y3": "Brett Randell",
+          "5F2": "Jarrod McKay",
+          "5GI": "Dean Foxcroft",
+          "5KW": "Akash Deep",
+          "5KZ": "Mukesh Kumar",
+          "5UP": "Yash Rathod",
+          "6M2": "B Sai Sudharsan",
+          "7KM": "Tim Robinson",
+          "7OY": "Manav Suthar",
+          "96H": "Smaran Ravichandran",
+          "AL2": "Curtis Heaphy",
+          "ARH": "Matthew Boyle",
+          "E1": "Mohammed Siraj",
+          "EI": "Devdutt Padikkal",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "15K.20.38.6M2.11.34.32.72",
+          "15K.3.1.EI.0.1.3.2",
+          "15K.132.123.5UP.100.122.247.245"
+        ]
+      },
       "runs": 282,
       "team": "India A",
       "wickets": 2

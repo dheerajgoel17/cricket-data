@@ -6,12 +6,77 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "N1.37.9.3.4.19.85.2.19I.K7/-/",
+          "ME.51.16.3.6/-",
+          "4FO.1.3.0.0.32.116.12/-/",
+          "4EU.27.9.2.3/-",
+          "178.0.0.0.0.32.116.12/-/",
+          "7SO.0.0.0.0.32.116.12/-/"
+        ],
+        "bowl": [
+          "K7.34.6.0.0",
+          "MW.30.6.0.0",
+          "82T.20.6.0.0",
+          "19I.18.12.0.1",
+          "1A1.19.6.0.0"
+        ],
+        "extras": "0.0.4.1.0",
+        "names": {
+          "178": "Imran Mir",
+          "19I": "Jasper Davidson",
+          "1A1": "Lyle Robertson",
+          "4EU": "Sediqullah Pacha",
+          "4FO": "Farmanullah Safi",
+          "7SO": "Nangeyalia Kharote",
+          "82T": "Jack Jarvis",
+          "K7": "Safyaan Sharif",
+          "ME": "Gulbadin Naib",
+          "MW": "Michael Alexander Leask",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "runs": 121,
       "team": "Afghanistan Sixes",
       "wickets": 4
     },
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "8OE.7.3.0.1.4.9.2.N1.7SO/-/",
+          "MW.17.7.1.2.12.26.1.ME/1.00-50.00/",
+          "82T.54.17.2.7.33.86.11/-/",
+          "K7.2.3.0.0.24.61.12/-/",
+          "19I.3.3.0.0/-",
+          "1A1.14.3.2.1/-"
+        ],
+        "bowl": [
+          "N1.16.12.0.1",
+          "ME.17.6.0.1",
+          "4FO.10.6.0.0",
+          "7SO.25.6.0.0",
+          "178.32.6.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "11": "Kedar Devdhar",
+          "178": "Imran Mir",
+          "19I": "Jasper Davidson",
+          "1A1": "Lyle Robertson",
+          "4FO": "Farmanullah Safi",
+          "7SO": "Nangeyalia Kharote",
+          "82T": "Jack Jarvis",
+          "8OE": "Finlay McCreath",
+          "K7": "Safyaan Sharif",
+          "ME": "Gulbadin Naib",
+          "MW": "Michael Alexander Leask",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "runs": 100,
       "team": "Scotland Sixes",
       "wickets": 3

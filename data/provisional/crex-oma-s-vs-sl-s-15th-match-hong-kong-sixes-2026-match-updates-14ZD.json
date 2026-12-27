@@ -5,12 +5,77 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "D1P.37.12.2.4.20.50.1.XN/-/",
+          "6UM.0.2.0.0.3.1.2.7VL.F10/-/",
+          "8ZB.28.10.2.3.29.76.2.7VL.7TZ/-/",
+          "7NO.17.8.0.2.36.92.4.D20.7TZ/-/",
+          "6UL.4.2.1.0.33.87.2.7TZ.XN/-/",
+          "18R.4.2.1.0/-"
+        ],
+        "bowl": [
+          "7VL.27.12.0.2",
+          "F10.21.6.0.0",
+          "Q16.15.6.0.0",
+          "XN.17.6.0.1",
+          "7TZ.11.6.0.1"
+        ],
+        "extras": "1.0.1.0.0",
+        "names": {
+          "18R": "Chamindu Wijesinghe",
+          "2": "Ganapathi Vignesh",
+          "6UL": "Muditha Lakshan",
+          "6UM": "Sangeeth Cooray",
+          "7NO": "Sachitha Jayathilake",
+          "7TZ": "Zohaib Amanat",
+          "7VL": "Muzahir Raza",
+          "8ZB": "Movin Subasingha",
+          "D1P": "Vishen Halambage",
+          "D20": "Sami Hasan",
+          "F10": "Shafiq Jan",
+          "Q16": "Usman Ali",
+          "XN": "Aamir Kaleem"
+        },
+        "partnerships": []
+      },
       "runs": 92,
       "team": "Sri Lanka Sixes",
       "wickets": 5
     },
     {
       "balls": 28,
+      "card": {
+        "bat": [
+          "7TZ.43.13.2.5/-",
+          "Q16.46.14.0.7.26.86.2.6UL.18R/-/",
+          "XN.1.1.0.0/-",
+          "D20/-",
+          "7VL/-",
+          "F10/-"
+        ],
+        "bowl": [
+          "6UM.19.6.0.0",
+          "18R.50.12.0.0",
+          "8ZB.16.6.0.0",
+          "6UL.8.4.0.1"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "18R": "Chamindu Wijesinghe",
+          "2": "Ganapathi Vignesh",
+          "6UL": "Muditha Lakshan",
+          "6UM": "Sangeeth Cooray",
+          "7TZ": "Zohaib Amanat",
+          "7VL": "Muzahir Raza",
+          "8ZB": "Movin Subasingha",
+          "D20": "Sami Hasan",
+          "F10": "Shafiq Jan",
+          "Q16": "Usman Ali",
+          "XN": "Aamir Kaleem"
+        },
+        "partnerships": []
+      },
       "runs": 93,
       "team": "Oman Sixes",
       "wickets": 1

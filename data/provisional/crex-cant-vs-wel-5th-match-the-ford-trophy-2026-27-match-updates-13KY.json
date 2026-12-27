@@ -5,6 +5,62 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "EW.119.121.10.2.248.255.1.FOK/-/",
+          "4WC.64.64.10.0.134.143.1.FOK/-/",
+          "G1U.2.7.0.0.145.149.2.FOK.7IS/-/",
+          "F0.24.19.1.1.180.186.1.7KL/-/",
+          "4WA.91.66.8.3/-",
+          "4WD.8.7.1.0.260.268.2.FOK.BGU/-/",
+          "CZX.26.18.2.1/-",
+          "13F/-",
+          "FEF/-",
+          "5F1/-",
+          "DH1/-"
+        ],
+        "bowl": [
+          "5F3.67.48.0.0",
+          "5EZ.38.42.1.0",
+          "1T8.77.60.0.0",
+          "FOK.63.54.1.4",
+          "D7I.26.18.0.0",
+          "7KL.61.60.0.1",
+          "14H.15.18.0.0"
+        ],
+        "extras": "0.3.11.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13F": "Kyle Jamieson",
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "4WA": "Leo Carter",
+          "4WC": "Chad Bowes",
+          "4WD": "Cole McConchie",
+          "5EZ": "Liam Dudding",
+          "5F1": "Angus McKenzie",
+          "5F3": "James Hartshorn",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "BGU": "Gareth Severin",
+          "CZX": "Cameron Paul",
+          "D7I": "Oscar Jackson",
+          "DH1": "Raunaq Kapur",
+          "EW": "Henry Nicholls",
+          "F0": "Tom Latham",
+          "FEF": "Lachie Harper",
+          "FOK": "Yahya Zeb",
+          "G1U": "Scott Janett"
+        },
+        "partnerships": [
+          "EW.72.72.4WC.64.64.143.136",
+          "EW.2.4.G1U.2.7.6.11",
+          "EW.13.16.F0.24.19.37.35",
+          "EW.32.29.4WA.35.39.69.68",
+          "4WA.4.5.4WD.8.7.13.12",
+          "4WA.52.22.CZX.26.18.82.40"
+        ]
+      },
       "fow": [
         134,
         145,
@@ -25,6 +81,65 @@
     },
     {
       "balls": 194,
+      "card": {
+        "bat": [
+          "MR8.28.32.3.2.65.39.2.CZX.CZX/-/",
+          "7KL.1.2.0.0.7.2.5.5F1/-/",
+          "BGU.55.80.2.2.166.127.5.FEF/-/",
+          "14H.7.6.1.0.76.53.2.CZX.D7E/-/",
+          "CTG.9.11.1.0.98.73.2.CZX.G1U/-/",
+          "D7I.3.13.0.0.122.85.1.DH1/-/",
+          "7IS.8.12.1.0.149.111.2.DH1.4WA/-/",
+          "1T8.21.19.1.0/-",
+          "5F3.0.5.0.0.172.128.5.DH1/-/",
+          "5EZ.0.6.0.0.179.129.1.FEF/-/",
+          "FOK.3.8.0.0.194.141.1.4WD/-/"
+        ],
+        "bowl": [
+          "13F.34.42.0.0",
+          "5F1.24.42.0.1",
+          "FEF.30.42.0.2",
+          "CZX.25.30.0.3",
+          "DH1.19.30.0.3",
+          "4WD.5.8.0.1"
+        ],
+        "extras": "0.4.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13F": "Kyle Jamieson",
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "5EZ": "Liam Dudding",
+          "5F1": "Angus McKenzie",
+          "5F3": "James Hartshorn",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "CZX": "Cameron Paul",
+          "D7E": "Matt Rowe",
+          "D7I": "Oscar Jackson",
+          "DH1": "Raunaq Kapur",
+          "FEF": "Lachie Harper",
+          "FOK": "Yahya Zeb",
+          "G1U": "Scott Janett",
+          "MR8": "Samuel Morgan"
+        },
+        "partnerships": [
+          "MR8.1.5.7KL.1.2.2.7",
+          "MR8.27.27.BGU.9.31.37.58",
+          "BGU.7.5.14H.7.6.14.11",
+          "BGU.11.11.CTG.9.11.20.22",
+          "BGU.7.11.D7I.3.13.12.24",
+          "BGU.18.15.7IS.8.12.26.27",
+          "BGU.3.7.1T8.12.10.16.17",
+          "1T8.1.1.5F3.0.5.1.6",
+          "1T8.1.1.5EZ.0.6.1.7",
+          "1T8.7.7.FOK.3.8.12.15"
+        ]
+      },
       "fow": [
         7,
         65,

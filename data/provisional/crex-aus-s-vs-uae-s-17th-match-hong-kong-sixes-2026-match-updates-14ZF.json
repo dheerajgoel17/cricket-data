@@ -6,12 +6,79 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "5GH.15.6.2.1.18.62.2.D57.16L/-/",
+          "1ZX.60.15.5.6/-",
+          "3M9.53.11.4.6.34.133.11/-/",
+          "1YS.11.4.0.1/-",
+          "1SA.0.0.0.0.34.133.12/-/",
+          "84A.0.0.0.0.34.133.12/-/"
+        ],
+        "bowl": [
+          "7R8.36.12.0.0",
+          "3DK.25.6.0.0",
+          "D57.19.6.0.1",
+          "16L.33.6.0.0",
+          "167.26.6.0.0"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "167": "Muhammad Farazuddin",
+          "16L": "Ansh Tandon",
+          "1SA": "Chris Green",
+          "1YS": "Alex Ross",
+          "1ZX": "Max Bryant",
+          "2": "Ganapathi Vignesh",
+          "3DK": "Muhammad Farooq",
+          "3M9": "Nick Hobson",
+          "5GH": "Jack Wood",
+          "7R8": "Zahid Ali",
+          "84A": "Patrick Dooley",
+          "D57": "Mohammad Zuhaib Khan"
+        },
+        "partnerships": []
+      },
       "runs": 141,
       "team": "Australia Sixes",
       "wickets": 3
     },
     {
       "balls": 33,
+      "card": {
+        "bat": [
+          "3DJ.38.12.3.4.16.45.2.1YS.5GH/-/",
+          "16L.1.2.0.0.13.40.2.1YS.5GH/-/",
+          "D57.16.8.2.1.33.88.2.1SA.3M9/-/",
+          "167.13.4.0.2.20.58.2.5GH.1SA/-/",
+          "7R8.9.5.0.1.29.79.2.1ZX.5GH/-/",
+          "3DK.6.2.0.1.32.87.2.1SA.1ZX/-/"
+        ],
+        "bowl": [
+          "1SA.26.9.0.2",
+          "84A.16.6.0.0",
+          "1YS.11.6.0.2",
+          "5GH.16.6.0.1",
+          "1ZX.17.6.0.1"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "167": "Muhammad Farazuddin",
+          "16L": "Ansh Tandon",
+          "1SA": "Chris Green",
+          "1YS": "Alex Ross",
+          "1ZX": "Max Bryant",
+          "2": "Ganapathi Vignesh",
+          "3DJ": "Khalid Shah",
+          "3DK": "Muhammad Farooq",
+          "3M9": "Nick Hobson",
+          "5GH": "Jack Wood",
+          "7R8": "Zahid Ali",
+          "84A": "Patrick Dooley",
+          "D57": "Mohammad Zuhaib Khan"
+        },
+        "partnerships": []
+      },
       "runs": 88,
       "team": "United Arab Emirates Sixes",
       "wickets": 6

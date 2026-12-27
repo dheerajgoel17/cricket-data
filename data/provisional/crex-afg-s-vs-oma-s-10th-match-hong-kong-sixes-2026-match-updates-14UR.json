@@ -6,12 +6,78 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "7TZ.14.5.2.1.5.14.2.N1.ME/-/",
+          "XN.10.7.0.1/-",
+          "D20.21.7.2.2.12.36.2.ME.7SO/-/",
+          "Q16.71.17.1.10/-",
+          "7VL.1.1.0.0.30.101.12/-/",
+          "F10.0.0.0.0.30.101.12/-/"
+        ],
+        "bowl": [
+          "N1.15.6.0.1",
+          "ME.45.12.0.1",
+          "4FO.20.6.0.0",
+          "178.21.6.0.0",
+          "7SO.19.6.0.0"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "178": "Imran Mir",
+          "2": "Ganapathi Vignesh",
+          "4FO": "Farmanullah Safi",
+          "7SO": "Nangeyalia Kharote",
+          "7TZ": "Zohaib Amanat",
+          "7VL": "Muzahir Raza",
+          "D20": "Sami Hasan",
+          "F10": "Shafiq Jan",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat",
+          "Q16": "Usman Ali",
+          "XN": "Aamir Kaleem"
+        },
+        "partnerships": []
+      },
       "runs": 120,
       "team": "Oman Sixes",
       "wickets": 4
     },
     {
       "balls": 32,
+      "card": {
+        "bat": [
+          "N1.17.6.1.2.10.32.2.7VL.F10/-/",
+          "ME.21.7.0.3.19.61.2.XN.7VL/-/",
+          "4FO.37.11.3.4/-",
+          "4EU.45.10.2.6/-",
+          "178/-",
+          "7SO/-"
+        ],
+        "bowl": [
+          "F10.49.12.0.0",
+          "7VL.17.6.0.1",
+          "Q16.23.6.0.0",
+          "XN.22.6.0.1",
+          "7TZ.12.2.0.0"
+        ],
+        "extras": "0.2.1.2.0",
+        "names": {
+          "178": "Imran Mir",
+          "2": "Ganapathi Vignesh",
+          "4EU": "Sediqullah Pacha",
+          "4FO": "Farmanullah Safi",
+          "7SO": "Nangeyalia Kharote",
+          "7TZ": "Zohaib Amanat",
+          "7VL": "Muzahir Raza",
+          "F10": "Shafiq Jan",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat",
+          "Q16": "Usman Ali",
+          "XN": "Aamir Kaleem"
+        },
+        "partnerships": []
+      },
       "runs": 125,
       "team": "Afghanistan Sixes",
       "wickets": 2

@@ -5,12 +5,75 @@
   "innings": [
     {
       "balls": 36,
+      "card": {
+        "bat": [
+          "O2.12.6.3.0.6.13.2.5ZZ.CMY/-/",
+          "OS.37.15.4.3/-",
+          "OX.38.10.1.5.31.90.2.7MX.CMY/-/",
+          "90G.0.2.0.0.33.90.1.7MX/-/",
+          "11J.16.3.1.2/-",
+          "NK/-"
+        ],
+        "bowl": [
+          "5ZZ.33.12.0.1",
+          "18A.25.6.0.0",
+          "18X.18.6.0.0",
+          "CMY.12.6.0.0",
+          "7MX.16.6.0.2"
+        ],
+        "extras": "1.1.1.0.0",
+        "names": {
+          "11J": "Nasrulla Rana",
+          "18A": "Muhammad Shahzad",
+          "18X": "Abbas Afridi",
+          "5ZZ": "Ahmed Daniyal",
+          "7MX": "Irfan Khan Niazi",
+          "90G": "Yasim Murtaza",
+          "CMY": "Abdul Samad",
+          "NK": "Ehsan Khan",
+          "O2": "Babar Hayat",
+          "OS": "Anshuman Rath",
+          "OX": "Nizakat Khan"
+        },
+        "partnerships": []
+      },
       "runs": 106,
       "team": "Hong Kong Sixes",
       "wickets": 3
     },
     {
       "balls": 27,
+      "card": {
+        "bat": [
+          "B57.34.10.2.4/-",
+          "18X.55.13.3.7.22.90.11/-/",
+          "CMY.17.4.1.2/-",
+          "7MX/-",
+          "18A/-",
+          "5ZZ/-"
+        ],
+        "bowl": [
+          "11J.24.6.0.0",
+          "NK.30.6.0.0",
+          "90G.33.9.0.0",
+          "OX.19.6.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "11": "Kedar Devdhar",
+          "11J": "Nasrulla Rana",
+          "18A": "Muhammad Shahzad",
+          "18X": "Abbas Afridi",
+          "5ZZ": "Ahmed Daniyal",
+          "7MX": "Irfan Khan Niazi",
+          "90G": "Yasim Murtaza",
+          "B57": "Khawaja Nafay",
+          "CMY": "Abdul Samad",
+          "NK": "Ehsan Khan",
+          "OX": "Nizakat Khan"
+        },
+        "partnerships": []
+      },
       "runs": 107,
       "team": "Pakistan Sixes",
       "wickets": 0

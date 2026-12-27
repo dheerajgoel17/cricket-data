@@ -6,12 +6,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QJ6.42.33.2.3.65.70.1.7TE/-/",
+          "QCW.28.36.2.0.70.72.2.M1Y.QCD/-/",
+          "A7R.7.6.1.0.86.92.8.15W.8LM/-/",
+          "GDG.13.14.0.1.93.94.2.M1Y.QCO/-/",
+          "CQP.7.9.0.0.102.102.2.QJC.QIZ/-/",
+          "QDE.3.6.0.0.104.102.2.15W.QCO/-/",
+          "NUD.20.6.0.3.113.125.2.QJC.CCA/-/",
+          "QD2.3.4.0.0/-",
+          "GDP.4.6.0.0.120.132.4.8LM.CCA/-/",
+          "QJ7/-",
+          "QK8/-"
+        ],
+        "bowl": [
+          "7TG.25.24.0.0",
+          "7TE.24.24.0.1",
+          "15W.14.24.0.2",
+          "M1Y.28.24.0.2",
+          "CCA.17.12.0.0",
+          "QJC.22.12.0.2"
+        ],
+        "extras": "2.0.3.0.0",
+        "names": {
+          "15W": "Aryan Lakra",
+          "2": "Ganapathi Vignesh",
+          "7TE": "Dhruv Parashar",
+          "7TG": "Ronak Panoly",
+          "8LM": "Yash Jaikumar Sabnani",
+          "A7R": "Nasir Faraz",
+          "CCA": "Sawai Choudhary",
+          "CQP": "Rayan Khan",
+          "GDG": "Syed Haider Wasi Shah",
+          "GDP": "Siyam Khan",
+          "M1Y": "Baitullah Khan Zadran",
+          "NUD": "Ahmad Ali Khilji",
+          "QCD": "Sayed Ullah",
+          "QCO": "Jaimeek Shah",
+          "QCW": "Muhammad Fawad",
+          "QD2": "Muditha Disanayaka",
+          "QDE": "Prashan Silva",
+          "QIZ": "Shashank Mantra",
+          "QJ6": "MD Aftab",
+          "QJ7": "Gagan Boodagoda",
+          "QJC": "Yarav Mehta",
+          "QK8": "Nadeera Ishan"
+        },
+        "partnerships": [
+          "QJ6.42.33.QCW.26.32.70.65",
+          "QCW.2.4.A7R.0.1.2.5",
+          "A7R.7.5.GDG.13.11.20.16",
+          "GDG.0.3.CQP.2.4.2.7",
+          "CQP.5.5.QDE.3.4.8.9",
+          "QDE.0.2.NUD.0.0.0.2",
+          "NUD.20.6.QD2.2.3.23.9",
+          "QD2.1.1.GDP.4.6.7.7"
+        ]
+      },
       "runs": 132,
       "team": "Abu Dhabi",
       "wickets": 8
     },
     {
       "balls": 76,
+      "card": {
+        "bat": [
+          "7TG.60.26.9.2.36.74.2.GDP.QJ7/-/",
+          "QCO.26.26.2.0/-",
+          "QCD.36.19.1.4.70.128.3.NUD/-/",
+          "15W.0.3.0.0.74.130.2.GDP.QK8/-/",
+          "8LM.4.2.1.0/-",
+          "7Q4/-",
+          "M1Y/-",
+          "7TE/-",
+          "CCA/-",
+          "QIZ/-",
+          "QJC/-"
+        ],
+        "bowl": [
+          "NUD.39.24.0.1",
+          "QK8.28.12.0.0",
+          "GDP.24.22.0.2",
+          "QJ7.16.12.0.0",
+          "QJ6.27.6.0.0"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "15W": "Aryan Lakra",
+          "2": "Ganapathi Vignesh",
+          "7Q4": "Aryan Saxena",
+          "7TE": "Dhruv Parashar",
+          "7TG": "Ronak Panoly",
+          "8LM": "Yash Jaikumar Sabnani",
+          "CCA": "Sawai Choudhary",
+          "GDP": "Siyam Khan",
+          "M1Y": "Baitullah Khan Zadran",
+          "NUD": "Ahmad Ali Khilji",
+          "QCD": "Sayed Ullah",
+          "QCO": "Jaimeek Shah",
+          "QIZ": "Shashank Mantra",
+          "QJ6": "MD Aftab",
+          "QJ7": "Gagan Boodagoda",
+          "QJC": "Yarav Mehta",
+          "QK8": "Nadeera Ishan"
+        },
+        "partnerships": [
+          "7TG.60.26.QCO.9.10.74.36",
+          "QCO.16.15.QCD.36.19.54.34",
+          "QCO.1.1.15W.0.3.2.4",
+          "QCO.0.0.8LM.4.2.4.2"
+        ]
+      },
       "runs": 134,
       "team": "Dubai",
       "wickets": 3
