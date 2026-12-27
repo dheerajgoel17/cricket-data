@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AF5.41.39.5.0.78.75.2.384.FHD/-/",
+          "B8A.26.28.3.0.57.57.2.384.4WL/-/",
+          "CQ6.40.36.4.0.116.126.2.4WL.FGC/-/",
+          "GEI.14.14.1.0/-",
+          "9Q2.1.2.0.0.119.128.2.4WL.FHD/-/",
+          "QGW.1.1.0.0/-",
+          "QGY/-",
+          "NNN/-",
+          "77P/-",
+          "W8/-",
+          "GK7/-"
+        ],
+        "bowl": [
+          "4WL.25.24.0.2",
+          "FH5.11.12.0.0",
+          "FHD.31.18.0.0",
+          "36P.23.24.0.0",
+          "384.24.24.0.2",
+          "FGC.13.18.0.0"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "36P": "Maisy Gibson",
+          "384": "Carly Leeson",
+          "4WL": "Sophie Day",
+          "77P": "Angelina Genford",
+          "9Q2": "Caitlin Mair",
+          "AF5": "Paris Bowdler",
+          "B8A": "Shivani Mehta",
+          "CQ6": "Grace Lyons",
+          "FGC": "Samara Dulvin",
+          "FH5": "Bronte Leishman",
+          "FHD": "Zoe Samuel",
+          "GEI": "Rachel Carroll",
+          "GK7": "Amy Hunter",
+          "NNN": "Stella Wilde",
+          "QGW": "Brie Dillon",
+          "QGY": "Amber Smith",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "AF5.28.29.B8A.26.28.57.57",
+          "AF5.13.10.CQ6.4.11.18.21",
+          "CQ6.36.25.GEI.13.13.51.38",
+          "GEI.1.1.9Q2.1.2.2.3",
+          "GEI.0.0.QGW.1.1.1.1"
+        ]
+      },
       "runs": 129,
       "team": "ACT Meteors Women",
       "wickets": 4
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "77Z.23.19.4.0.35.44.2.NNN.CQ6/-/",
+          "P7.0.5.0.0.10.5.2.W8.B8A/-/",
+          "FGC.5.3.1.0.14.10.2.77P.AF5/-/",
+          "FHF.13.18.1.0.51.67.4.9Q2.QGW/-/",
+          "36D.34.33.3.0.95.119.2.QGY.B8A/-/",
+          "384.23.26.2.0/-",
+          "FHD.2.6.0.0.105.123.2.NNN.B8A/-/",
+          "M22.5.6.1.0/-",
+          "36P/-",
+          "FH5/-",
+          "4WL/-"
+        ],
+        "bowl": [
+          "GK7.22.24.0.0",
+          "W8.7.24.0.1",
+          "77P.28.12.0.1",
+          "QGY.22.18.0.1",
+          "NNN.23.19.0.2",
+          "B8A.17.12.0.0",
+          "QGW.10.6.0.0"
+        ],
+        "extras": "2.1.23.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "36D": "Naomi Stalenberg",
+          "36P": "Maisy Gibson",
+          "384": "Carly Leeson",
+          "4WL": "Sophie Day",
+          "77P": "Angelina Genford",
+          "77Z": "Rhys McKenna",
+          "9Q2": "Caitlin Mair",
+          "AF5": "Paris Bowdler",
+          "B8A": "Shivani Mehta",
+          "CQ6": "Grace Lyons",
+          "FGC": "Samara Dulvin",
+          "FH5": "Bronte Leishman",
+          "FHD": "Zoe Samuel",
+          "FHF": "Indigo Noble",
+          "GK7": "Amy Hunter",
+          "M22": "Charli Mclennan",
+          "NNN": "Stella Wilde",
+          "P7": "Meg Lanning",
+          "QGW": "Brie Dillon",
+          "QGY": "Amber Smith",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "77Z.3.5.P7.0.5.5.10",
+          "77Z.0.1.FGC.5.3.5.4",
+          "77Z.20.13.FHF.2.8.34.21",
+          "FHF.11.10.36D.3.6.23.16",
+          "36D.31.27.384.18.18.52.45",
+          "384.2.4.FHD.2.6.4.10",
+          "384.3.4.M22.5.6.9.10"
+        ]
+      },
       "runs": 132,
       "team": "Melbourne Stars Women",
       "wickets": 6

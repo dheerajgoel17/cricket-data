@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8P3.42.44.6.0.90.82.1.VW/21.48-99.70/",
+          "DFI.0.4.0.0.6.7.5.GCW/16.42-94.43/",
+          "UB.16.26.1.0.62.60.3.GCY/28.01-84.27/",
+          "W2.43.33.4.2/25.06-100.13",
+          "6CC.9.11.1.0.118.113.8.M90.141/8.58-96.13/",
+          "8P2.0.1.0.0.119.113.8.M90.141/14.00-134.40/",
+          "U8.1.1.0.0/24.35-104.05",
+          "WK/22.50-91.71",
+          "5YF/3.83-71.88",
+          "B48/8.00-160.00",
+          "FHU/8.33-96.15"
+        ],
+        "bowl": [
+          "GCW.16.12.0.1",
+          "M90.11.24.0.2",
+          "13Z.20.18.0.0",
+          "PM.22.24.0.0",
+          "VW.30.18.0.1",
+          "GCY.14.24.0.1"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "141": "Richa Ghosh",
+          "2": "Ganapathi Vignesh",
+          "5YF": "Francisca Chipare",
+          "6CC": "Nyasha Gwanzura",
+          "8P2": "Michelle Mavunga",
+          "8P3": "Kelis Ndhlovu",
+          "B48": "Olinder Chare",
+          "DFI": "Beloved Biza",
+          "FHU": "Tendai Makusha",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "M90": "Nandani Sharma",
+          "PM": "Deepti Sharma",
+          "U8": "Chipo Mugeri-Tiripano",
+          "UB": "Modester Mupachikwa",
+          "VW": "Arundhati Reddy",
+          "W2": "Sharne Mayers",
+          "WK": "Josephine Nkomo"
+        },
+        "partnerships": [
+          "8P3.6.2.DFI.0.4.7.6",
+          "8P3.36.30.UB.16.26.53.56",
+          "8P3.0.12.W2.21.16.22.28",
+          "W2.22.17.6CC.9.11.31.28",
+          "W2.0.0.8P2.0.1.0.1",
+          "W2.0.0.U8.1.1.1.1"
+        ]
+      },
       "runs": 114,
       "team": "Zimbabwe Women",
       "wickets": 5
     },
     {
       "balls": 94,
+      "card": {
+        "bat": [
+          "P5.9.6.2.0.7.14.2.6CC.FHU/31.00-127.48/",
+          "13Z.4.2.1.0.19.19.3.6CC/30.23-140.95/",
+          "KAG.4.3.1.0.10.18.2.6CC.8P3/24.00-102.86/",
+          "PN.1.4.0.0.14.19.2.8P2.6CC/29.97-110.70/",
+          "GBD.39.35.6.0/-",
+          "PM.49.37.8.0.82.101.2.B48.W2/22.14-107.14/",
+          "141.7.5.0.1.89.110.2.DFI.6CC/26.76-144.93/",
+          "VW.2.2.0.0/8.76-94.30",
+          "GCY/7.50-100.00",
+          "M90/1.00-25.00",
+          "GCW/16.00-152.38"
+        ],
+        "bowl": [
+          "FHU.19.10.0.0",
+          "6CC.18.18.0.3",
+          "8P2.19.18.1.1",
+          "5YF.10.6.0.0",
+          "B48.23.18.0.1",
+          "DFI.27.24.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "141": "Richa Ghosh",
+          "2": "Ganapathi Vignesh",
+          "5YF": "Francisca Chipare",
+          "6CC": "Nyasha Gwanzura",
+          "8P2": "Michelle Mavunga",
+          "8P3": "Kelis Ndhlovu",
+          "B48": "Olinder Chare",
+          "DFI": "Beloved Biza",
+          "FHU": "Tendai Makusha",
+          "GBD": "Niki Prasad",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "KAG": "Anushka Sharma",
+          "M90": "Nandani Sharma",
+          "P5": "Smriti Mandhana",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "VW": "Arundhati Reddy",
+          "W2": "Sharne Mayers"
+        },
+        "partnerships": [
+          "P5.9.6.13Z.4.1.14.7",
+          "13Z.0.0.KAG.4.3.4.3",
+          "13Z.0.0.PN.1.4.1.4",
+          "13Z.0.1.GBD.0.4.0.5",
+          "GBD.33.26.PM.49.37.82.63",
+          "GBD.2.2.141.7.5.9.7",
+          "GBD.4.3.VW.2.2.6.5"
+        ]
+      },
       "runs": 116,
       "team": "India Women",
       "wickets": 6

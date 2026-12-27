@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 105,
+      "card": {
+        "bat": [
+          "B8A.47.46.4.0/-",
+          "AF5.7.8.1.0.10.8.5.B3U/-/",
+          "CQ6.0.1.0.0.11.8.1.B3U/-/",
+          "GEI.1.6.0.0.22.10.2.B3U.M1V/-/",
+          "9Q2.3.9.0.0.42.19.2.142.M1V/-/",
+          "B89.7.10.1.0.56.31.3.37F/-/",
+          "QGY.0.5.0.0.63.36.1.FG9/-/",
+          "NNN.2.5.0.0.73.48.1.M1V/-/",
+          "77P.1.6.0.0.84.53.2.QCP.37F/-/",
+          "W8.1.5.0.0.94.69.1.M1V/-/",
+          "GK7.0.5.0.0.105.83.1.B3U/-/"
+        ],
+        "bowl": [
+          "FE3.21.18.0.0",
+          "B3U.6.15.2.4",
+          "142.6.12.0.1",
+          "QCP.9.18.0.1",
+          "EYL.16.12.0.0",
+          "37F.6.12.1.1",
+          "FG9.10.6.0.1",
+          "M1V.8.12.0.2"
+        ],
+        "extras": "0.1.12.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "142": "Sarah Glenn",
+          "37F": "Grace Harris",
+          "77P": "Angelina Genford",
+          "9Q2": "Caitlin Mair",
+          "AF5": "Paris Bowdler",
+          "B3U": "Sianna Ginger",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "CQ6": "Grace Lyons",
+          "EYL": "Bonnie Berry",
+          "FE3": "Lily Bassingthwaighte",
+          "FG9": "Lucinda Bourke",
+          "GEI": "Rachel Carroll",
+          "GK7": "Amy Hunter",
+          "M1V": "Clodagh Ryall",
+          "NNN": "Stella Wilde",
+          "QCP": "Catherine White",
+          "QGY": "Amber Smith",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "B8A.1.2.AF5.7.8.8.10",
+          "B8A.0.0.CQ6.0.1.0.1",
+          "B8A.1.5.GEI.1.6.2.11",
+          "B8A.6.11.9Q2.3.9.9.20",
+          "B8A.4.5.B89.7.10.12.15",
+          "B8A.5.2.QGY.0.5.5.7",
+          "B8A.6.5.NNN.2.5.12.10",
+          "B8A.3.5.77P.1.6.5.11",
+          "B8A.11.5.W8.1.5.16.10",
+          "B8A.10.6.GK7.0.5.14.11"
+        ]
+      },
       "runs": 83,
       "team": "ACT Meteors Women",
       "wickets": 10
     },
     {
       "balls": 85,
+      "card": {
+        "bat": [
+          "37F.18.10.4.0.12.19.1.W8/-/",
+          "375.17.24.3.0.43.48.3.B8A/-/",
+          "B3U.15.16.1.0.53.56.5.QGY/-/",
+          "EYM.20.18.2.0/-",
+          "142.0.4.0.0.64.62.1.B8A/-/",
+          "FG9.10.13.1.0/-",
+          "37X/-",
+          "FE3/-",
+          "EYL/-",
+          "QCP/-",
+          "M1V/-"
+        ],
+        "bowl": [
+          "B89.16.6.0.0",
+          "W8.15.24.0.1",
+          "GK7.8.12.0.0",
+          "77P.17.12.0.0",
+          "NNN.9.6.0.0",
+          "B8A.14.13.0.2",
+          "QGY.5.12.0.1"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "142": "Sarah Glenn",
+          "375": "Annie O'Neil",
+          "37F": "Grace Harris",
+          "37X": "Georgia Redmayne",
+          "77P": "Angelina Genford",
+          "B3U": "Sianna Ginger",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "EYL": "Bonnie Berry",
+          "EYM": "Mikayla Wrigley",
+          "FE3": "Lily Bassingthwaighte",
+          "FG9": "Lucinda Bourke",
+          "GK7": "Amy Hunter",
+          "M1V": "Clodagh Ryall",
+          "NNN": "Stella Wilde",
+          "QCP": "Catherine White",
+          "QGY": "Amber Smith",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "37F.18.10.375.1.2.19.12",
+          "375.16.22.B3U.11.9.29.31",
+          "B3U.4.7.EYM.4.3.8.10",
+          "EYM.4.7.142.0.4.6.11",
+          "EYM.12.8.FG9.10.13.24.21"
+        ]
+      },
       "runs": 86,
       "team": "Brisbane Heat Women",
       "wickets": 4

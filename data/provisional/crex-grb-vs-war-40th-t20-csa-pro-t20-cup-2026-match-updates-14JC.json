@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 98,
+      "card": {
+        "bat": [
+          "KE.19.27.1.0.63.48.2.5HJ.HF3/-/",
+          "Q7G.2.3.0.0.11.7.4.HF3/-/",
+          "8IC.8.11.1.0.27.15.2.5HV.1F5/-/",
+          "15T.11.11.2.0.45.34.2.87Z.1F5/-/",
+          "K6.11.16.1.0.86.55.1.DO6/-/",
+          "CJ3.2.4.0.0.69.51.2.1FA.5XV/-/",
+          "76G.0.2.0.0.71.51.1.1FA/-/",
+          "NCK.0.3.0.0.75.52.2.5HJ.1F8/-/",
+          "H42.10.15.0.1.98.68.2.5HJ.87Z/-/",
+          "8IQ.5.6.0.0.96.62.2.87Z.5HV/-/",
+          "73G.0.0.0.0/-"
+        ],
+        "bowl": [
+          "1F8.15.12.0.0",
+          "1FA.7.24.0.2",
+          "DO6.17.18.0.1",
+          "5HV.10.12.0.1",
+          "87Z.9.18.0.2",
+          "5HJ.10.14.0.3"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15T": "Pheko Moletsane",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "5HJ": "Thomas Kaber",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "73G": "Reagon Rhode",
+          "76G": "Liam Alder",
+          "87Z": "Jason Raubenheimer",
+          "8IC": "Slade van Staden",
+          "8IQ": "Nhlakanipho Mpungose",
+          "CJ3": "Benjamin Hansen",
+          "DO6": "Wesley Bedja",
+          "H42": "Zack Momberg",
+          "HF3": "Matthew de Villiers",
+          "K6": "Andile Phehlukwayo",
+          "KE": "Janneman Malan",
+          "NCK": "Jade Richter",
+          "Q7G": "Modise Maloka"
+        },
+        "partnerships": [
+          "KE.5.8.Q7G.2.3.7.11",
+          "KE.0.5.8IC.8.11.8.16",
+          "KE.8.7.15T.11.11.19.18",
+          "KE.6.7.K6.8.11.14.18",
+          "K6.1.2.CJ3.2.4.3.6",
+          "K6.0.0.76G.0.2.0.2",
+          "K6.1.1.NCK.0.3.1.4",
+          "K6.1.2.H42.2.9.3.11",
+          "H42.2.4.8IQ.5.6.7.10",
+          "H42.6.2.73G.0.0.6.2"
+        ]
+      },
       "runs": 68,
       "team": "Garden Route Badgers",
       "wickets": 10
     },
     {
       "balls": 57,
+      "card": {
+        "bat": [
+          "8II.5.6.1.0.14.7.1.15T/-/",
+          "5HV.13.25.0.0/-",
+          "HF3.50.26.8.2/-",
+          "5XV/-",
+          "CRD/-",
+          "1F8/-",
+          "1F5/-",
+          "5HJ/-",
+          "DO6/-",
+          "1FA/-",
+          "87Z/-"
+        ],
+        "bowl": [
+          "NCK.7.6.0.0",
+          "H42.9.9.1.0",
+          "15T.10.12.0.1",
+          "76G.19.12.0.0",
+          "73G.19.12.0.0",
+          "8IQ.5.6.0.0"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "15T": "Pheko Moletsane",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "5HJ": "Thomas Kaber",
+          "5HV": "Andile Mokgakane",
+          "5XV": "Jean du Plessis",
+          "73G": "Reagon Rhode",
+          "76G": "Liam Alder",
+          "87Z": "Jason Raubenheimer",
+          "8II": "Jordan Hermann",
+          "8IQ": "Nhlakanipho Mpungose",
+          "CRD": "JP King",
+          "DO6": "Wesley Bedja",
+          "H42": "Zack Momberg",
+          "HF3": "Matthew de Villiers",
+          "NCK": "Jade Richter"
+        },
+        "partnerships": [
+          "8II.5.6.5HV.1.8.7.14",
+          "5HV.12.17.HF3.50.26.63.43"
+        ]
+      },
       "runs": 70,
       "team": "Warriors",
       "wickets": 1

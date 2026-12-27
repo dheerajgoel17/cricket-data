@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HR.38.23.7.1.39.63.5.8LL/-/",
+          "879.8.9.1.0.23.37.8.2P2.KD/-/",
+          "766.9.13.1.0.52.80.1.8LL/-/",
+          "76M.95.45.5.8.118.184.2.1FC.14U/-/",
+          "9PP.9.14.0.0.88.131.2.1FC.14U/-/",
+          "9PY.6.11.0.0.113.180.2.14U.CQZ/-/",
+          "M33.2.3.0.0/-",
+          "9PJ.2.2.0.0/-",
+          "76F/-",
+          "76W/-",
+          "QHZ/-"
+        ],
+        "bowl": [
+          "14U.19.18.0.1",
+          "CQZ.24.18.0.0",
+          "2P2.13.6.0.1",
+          "8LL.42.24.0.2",
+          "1FC.34.24.0.2",
+          "125.28.18.0.0",
+          "880.14.12.0.0"
+        ],
+        "extras": "4.8.5.0.0",
+        "names": {
+          "125": "Dane Piedt",
+          "14U": "Tiaan Van Vuuren",
+          "1FC": "Malusi Siboto",
+          "2": "Ganapathi Vignesh",
+          "2P2": "Jacques Snyman",
+          "5HR": "Kabelo Sekhukhune",
+          "766": "Christopher Britz",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "880": "Junaid Dawood",
+          "8LL": "Mbongiseni Mhlanga",
+          "9PJ": "Amaan Khan",
+          "9PP": "Dewan Marais",
+          "9PY": "Leander Lubbe",
+          "CQZ": "Emmanuel Motswiri",
+          "KD": "Gihahn Cloete",
+          "M33": "Aryan Gopalan",
+          "QHZ": "Thabiso Lekhoana"
+        },
+        "partnerships": [
+          "5HR.24.14.879.8.9.37.23",
+          "5HR.14.9.766.5.7.26.16",
+          "766.4.6.76M.13.7.17.13",
+          "76M.41.22.9PP.9.14.51.36",
+          "76M.40.14.9PY.5.9.49.23",
+          "76M.1.2.M33.2.3.4.5",
+          "M33.0.0.9PJ.2.2.2.2"
+        ]
+      },
       "runs": 186,
       "team": "Eastern Storm",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "14A.58.37.3.3.86.116.8.76M.879/-/",
+          "2P2.3.5.0.0.9.12.2.76F.879/-/",
+          "NA5.8.7.0.1.22.38.2.QHZ.5HR/-/",
+          "5ZU.9.8.2.0.35.51.4.76F/-/",
+          "KD.8.18.0.0.61.82.2.76M.76W/-/",
+          "CQZ.0.1.0.0.62.82.3.76M/-/",
+          "14U.0.1.0.0.63.82.3.76M/-/",
+          "1FC.36.29.4.0.114.159.2.9PJ.879/-/",
+          "125.22.14.2.0/-",
+          "8LL.0.1.0.0/-",
+          "880/-"
+        ],
+        "bowl": [
+          "76W.23.12.0.0",
+          "76F.31.24.0.1",
+          "9PJ.34.24.0.1",
+          "QHZ.33.18.0.1",
+          "76M.16.24.0.4",
+          "9PY.24.18.0.0"
+        ],
+        "extras": "1.6.16.1.0",
+        "names": {
+          "125": "Dane Piedt",
+          "14A": "Jonathan Bird",
+          "14U": "Tiaan Van Vuuren",
+          "1FC": "Malusi Siboto",
+          "2": "Ganapathi Vignesh",
+          "2P2": "Jacques Snyman",
+          "5HR": "Kabelo Sekhukhune",
+          "5ZU": "Ruan Haasbroek",
+          "76F": "Chad Classen",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "880": "Junaid Dawood",
+          "8LL": "Mbongiseni Mhlanga",
+          "9PJ": "Amaan Khan",
+          "9PY": "Leander Lubbe",
+          "CQZ": "Emmanuel Motswiri",
+          "KD": "Gihahn Cloete",
+          "NA5": "Wian Ruthven",
+          "QHZ": "Thabiso Lekhoana"
+        },
+        "partnerships": [
+          "14A.9.4.2P2.3.5.12.9",
+          "14A.11.6.NA5.8.7.26.13",
+          "14A.2.5.5ZU.9.8.13.13",
+          "14A.16.9.KD.8.18.31.27",
+          "14A.0.0.CQZ.0.1.0.1",
+          "14A.0.0.14U.0.1.0.1",
+          "14A.20.13.1FC.8.10.34.23",
+          "1FC.28.19.125.13.9.43.28",
+          "125.9.5.8LL.0.1.9.6"
+        ]
+      },
       "runs": 168,
       "team": "Knights",
       "wickets": 8

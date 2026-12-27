@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9Q7.18.12.4.0.15.23.2.3EY.144/-/",
+          "M1M.5.8.1.0.23.27.2.37T.9LP/-/",
+          "4WR.18.26.1.0.95.117.1.FHG/-/",
+          "3LB.70.54.10.1.110.127.2.37T.FHG/-/",
+          "32L.1.4.0.0.99.118.1.3EY/-/",
+          "789.0.2.0.0.101.118.1.3EY/-/",
+          "SM.15.9.2.0/-",
+          "788.5.6.0.0/-",
+          "B3R/-",
+          "BEB/-",
+          "FCQ/-"
+        ],
+        "bowl": [
+          "3EY.25.24.0.3",
+          "37T.34.24.0.2",
+          "38P.10.12.0.0",
+          "B8B.28.18.0.0",
+          "36H.25.18.0.0",
+          "FHG.20.24.0.1"
+        ],
+        "extras": "0.1.9.1.0",
+        "names": {
+          "144": "Erin Burns",
+          "2": "Ganapathi Vignesh",
+          "32L": "Bridget Patterson",
+          "36H": "Sarah Coyte",
+          "37T": "Maitlan Brown",
+          "38P": "Stella Campbell",
+          "3EY": "Courtney Grace Sippel",
+          "3LB": "Madeline Penna",
+          "4WR": "Kate Peterson",
+          "788": "Ella Wilson",
+          "789": "Ellie Johnston",
+          "9LP": "Elsa Hunter",
+          "9Q7": "Emma de Broughe",
+          "B3R": "Maggie Clark",
+          "B8B": "Frankie Nicklin",
+          "BEB": "Isabella Malgioglio",
+          "FCQ": "Emmerson Filsell",
+          "FHG": "Juliette Morton",
+          "M1M": "Elizabeth Worthley",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "9Q7.18.12.M1M.1.3.23.15",
+          "M1M.4.5.4WR.0.3.4.8",
+          "4WR.18.23.3LB.66.49.90.72",
+          "3LB.0.0.32L.1.4.1.4",
+          "3LB.0.0.789.0.2.0.2",
+          "3LB.4.5.SM.5.4.9.9",
+          "SM.10.5.788.5.6.16.11"
+        ]
+      },
       "runs": 143,
       "team": "Adelaide Strikers Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "786.35.47.2.0.84.75.8.3LB.32L/-/",
+          "FHH.6.4.1.0.11.9.4.FCQ/-/",
+          "144.10.10.1.0.31.29.1.B3R/-/",
+          "36H.5.7.1.0.42.34.5.SM/-/",
+          "3EY.16.19.1.0.85.75.3.BEB/-/",
+          "37T.12.9.1.0.101.92.1.SM/-/",
+          "B8B.6.10.0.0.111.102.2.788.789/-/",
+          "9LP.3.4.0.0.105.95.2.B3R.3LB/-/",
+          "QGP.5.3.1.0.108.100.4.9Q7.32L/-/",
+          "38P.1.3.0.0/-",
+          "FHG.2.6.0.0/-"
+        ],
+        "bowl": [
+          "788.22.24.0.1",
+          "3LB.13.24.0.1",
+          "FCQ.18.12.0.0",
+          "BEB.14.18.0.1",
+          "B3R.17.24.0.2",
+          "SM.20.18.0.2"
+        ],
+        "extras": "0.1.1.2.0",
+        "names": {
+          "144": "Erin Burns",
+          "2": "Ganapathi Vignesh",
+          "32L": "Bridget Patterson",
+          "36H": "Sarah Coyte",
+          "37T": "Maitlan Brown",
+          "38P": "Stella Campbell",
+          "3EY": "Courtney Grace Sippel",
+          "3LB": "Madeline Penna",
+          "786": "Claire Moore",
+          "788": "Ella Wilson",
+          "789": "Ellie Johnston",
+          "9LP": "Elsa Hunter",
+          "9Q7": "Emma de Broughe",
+          "B3R": "Maggie Clark",
+          "B8B": "Frankie Nicklin",
+          "BEB": "Isabella Malgioglio",
+          "FCQ": "Emmerson Filsell",
+          "FHG": "Juliette Morton",
+          "FHH": "Lauren Kua",
+          "QGP": "Hayley Zauch",
+          "SM": "Amanda-Jade Wellington"
+        },
+        "partnerships": [
+          "786.3.7.FHH.6.4.9.11",
+          "786.10.10.144.10.10.20.20",
+          "786.0.4.36H.5.7.5.11",
+          "786.22.26.3EY.16.18.41.44",
+          "3EY.0.1.37T.0.0.0.1",
+          "37T.13.9.B8B.4.7.17.16",
+          "B8B.0.0.9LP.3.4.3.4",
+          "B8B.0.0.QGP.5.3.5.3",
+          "B8B.0.0.38P.0.1.2.1",
+          "B8B.1.3.FHG.2.6.3.9",
+          "38P.-1.0.FHG.0.0.0.0"
+        ]
+      },
       "runs": 105,
       "team": "Sydney Sixers Women",
       "wickets": 9

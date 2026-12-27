@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "37Q.27.24.4.0.55.62.2.M1S.36Z/-/",
+          "9HJ.12.9.2.0.17.25.3.36L/-/",
+          "4WS.7.10.0.0.37.45.2.M1S.A26/-/",
+          "9QM.11.12.1.0.53.60.1.A26/-/",
+          "A25.12.9.1.0.69.80.2.374.4WP/-/",
+          "B3S.2.5.0.0.66.78.2.M1W.36L/-/",
+          "QH1.4.7.0.0.82.89.2.M1S.374/-/",
+          "QH2.4.6.0.0.79.88.2.M1S.38E/-/",
+          "QH6.21.21.1.0/-",
+          "CTU.5.13.0.0.111.113.1.36L/-/",
+          "NZT.3.5.0.0/-"
+        ],
+        "bowl": [
+          "36L.20.24.0.2",
+          "38E.27.18.0.0",
+          "374.29.24.0.1",
+          "A26.17.24.0.1",
+          "M1S.11.24.0.4",
+          "M1W.9.6.0.1"
+        ],
+        "extras": "1.7.4.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "36L": "Samantha Bates",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "37Q": "Courtney Webb",
+          "38E": "Nicola Hancock",
+          "4WP": "Anika Learoyd",
+          "4WS": "Olivia Porter",
+          "9HJ": "Sophie Reid",
+          "9QM": "Annie Wikman",
+          "A25": "Olivia Henry",
+          "A26": "Hasrat Gill",
+          "B3S": "Milly Illingworth",
+          "CTU": "Sara Kennedy",
+          "M1S": "Alexandra Mavros",
+          "M1W": "Emily Powell",
+          "NZT": "Ava Drury",
+          "QH1": "Lucy Wilson",
+          "QH2": "Tarah Staines",
+          "QH6": "Annabell Glossop"
+        },
+        "partnerships": [
+          "37Q.11.9.9HJ.12.9.25.18",
+          "37Q.13.10.4WS.7.10.20.20",
+          "37Q.3.4.9QM.11.12.15.16",
+          "37Q.0.1.A25.2.1.2.2",
+          "A25.9.6.B3S.2.5.16.11",
+          "A25.1.2.QH1.1.1.2.3",
+          "QH1.3.4.QH2.4.6.8.10",
+          "QH1.0.2.QH6.1.1.1.3",
+          "QH6.17.16.CTU.5.13.24.29",
+          "QH6.3.4.NZT.3.5.7.9"
+        ]
+      },
       "runs": 121,
       "team": "Melbourne Renegades Women",
       "wickets": 9
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "3EH.0.3.0.0.7.9.2.B3S.9HJ/-/",
+          "4WP.38.26.3.1.52.61.2.QH6.37Q/-/",
+          "M1W.16.25.0.0.54.62.2.QH6.QH1/-/",
+          "PI.33.33.5.0/-",
+          "36Z.8.13.1.0.87.96.2.CTU.QH1/-/",
+          "FGG.9.9.1.0.103.110.1.NZT/-/",
+          "M1S.3.5.0.0/-",
+          "374/-",
+          "A26/-",
+          "38E/-",
+          "36L/-"
+        ],
+        "bowl": [
+          "CTU.18.18.0.1",
+          "B3S.11.24.0.1",
+          "4WS.16.12.0.0",
+          "QH2.21.18.0.0",
+          "QH1.18.17.0.0",
+          "QH6.19.12.0.2",
+          "NZT.13.12.0.1"
+        ],
+        "extras": "0.6.8.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "36L": "Samantha Bates",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "37Q": "Courtney Webb",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "4WP": "Anika Learoyd",
+          "4WS": "Olivia Porter",
+          "9HJ": "Sophie Reid",
+          "A26": "Hasrat Gill",
+          "B3S": "Milly Illingworth",
+          "CTU": "Sara Kennedy",
+          "FGG": "Lucy Finn",
+          "M1S": "Alexandra Mavros",
+          "M1W": "Emily Powell",
+          "NZT": "Ava Drury",
+          "PI": "Heather Knight",
+          "QH1": "Lucy Wilson",
+          "QH2": "Tarah Staines",
+          "QH6": "Annabell Glossop"
+        },
+        "partnerships": [
+          "3EH.0.3.4WP.6.4.9.7",
+          "4WP.32.22.M1W.16.24.52.46",
+          "M1W.0.1.PI.1.1.1.2",
+          "PI.20.20.36Z.8.13.34.33",
+          "PI.3.7.FGG.9.9.14.16",
+          "PI.9.5.M1S.3.5.12.10"
+        ]
+      },
       "runs": 122,
       "team": "Sydney Thunder Women",
       "wickets": 5

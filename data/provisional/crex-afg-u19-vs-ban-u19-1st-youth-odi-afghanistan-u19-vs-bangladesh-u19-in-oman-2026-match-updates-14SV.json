@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QHJ.0.2.0.0.2.0.2.4FT.FVI/-/",
+          "QHU.50.53.5.0.116.94.5.OBT/-/",
+          "QHL.26.46.4.0.77.68.2.KMO.QHE/-/",
+          "QHR.10.24.0.0.141.103.2.OBT.QI2/-/",
+          "G56.12.26.1.0.157.111.4.QI2.QH9/15.00-71.43/",
+          "QHQ.79.78.6.1/-",
+          "QHK.54.70.4.0.288.228.5.4FT/-/",
+          "QHO.0.1.0.0.292.237.4.QHE/-/",
+          "QHP.0.1.0.0.297.243.1.4FT/-/",
+          "QHS.3.2.0.0/-",
+          "QHT/-"
+        ],
+        "bowl": [
+          "4FT.57.60.1.3",
+          "QHH.35.42.0.0",
+          "KMO.45.60.0.1",
+          "QH9.71.54.0.0",
+          "OBT.25.60.0.2",
+          "QI1.12.24.1.0"
+        ],
+        "extras": "0.5.8.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4FT": "Imran Mohammadi",
+          "FVI": "Hamza Khan Alikhil",
+          "G56": "Farid Hasan Faysal",
+          "KMO": "Sohail Khan Zurmati",
+          "OBT": "Lutfullah Mohammadi",
+          "QH9": "Amir Hamza",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QHJ": "Abdullah Al Muhi",
+          "QHK": "Ahsan Al Mumin",
+          "QHL": "Al Amin Hossain Rony",
+          "QHO": "Shakil Khan",
+          "QHP": "Meherab Hasan Sizan",
+          "QHQ": "Rakibul Hasan Rusafi",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHT": "Atikur Rahman Akash",
+          "QHU": "SK Zarif Siam",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas"
+        },
+        "partnerships": [
+          "QHJ.0.2.QHU.0.0.0.2",
+          "QHU.32.29.QHL.26.46.68.75",
+          "QHU.18.24.QHR.8.15.26.39",
+          "QHR.2.9.G56.7.16.9.25",
+          "G56.5.10.QHQ.3.6.8.16",
+          "QHQ.57.64.QHK.54.70.117.134",
+          "QHQ.9.3.QHO.0.1.9.4",
+          "QHQ.6.4.QHP.0.1.6.5",
+          "QHQ.4.1.QHS.3.2.7.3"
+        ]
+      },
       "runs": 250,
       "team": "Bangladesh U19",
       "wickets": 8
     },
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "QI1.15.24.2.0.43.30.2.QHS.QHL/-/",
+          "QI2.27.47.2.1.123.94.4.QHQ/-/",
+          "QHA.24.31.3.1.91.70.1.QHO/-/",
+          "QHC.25.43.2.0.153.107.2.QHU.QHP/-/",
+          "FVI.51.71.1.1.282.214.2.QHS.G56/-/",
+          "QHE.12.19.2.0.194.132.2.QHS.QHL/-/",
+          "QH9.16.24.2.0.234.168.2.QHT.QHJ/-/",
+          "KMO.21.23.0.0.279.211.2.QHS.QHL/-/",
+          "4FT.6.5.0.0.290.217.1.QHS/-/",
+          "OBT.0.1.0.0.284.215.1.QHT/-/",
+          "QHH.0.4.0.0/-"
+        ],
+        "bowl": [
+          "QHT.32.48.0.2",
+          "QHS.37.50.0.5",
+          "QHP.17.18.0.0",
+          "QHO.56.60.0.1",
+          "QHR.31.54.0.0",
+          "QHU.27.48.0.1",
+          "QHQ.15.12.0.0"
+        ],
+        "extras": "0.2.16.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "4FT": "Imran Mohammadi",
+          "FVI": "Hamza Khan Alikhil",
+          "G56": "Farid Hasan Faysal",
+          "KMO": "Sohail Khan Zurmati",
+          "OBT": "Lutfullah Mohammadi",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QHJ": "Abdullah Al Muhi",
+          "QHL": "Al Amin Hossain Rony",
+          "QHO": "Shakil Khan",
+          "QHP": "Meherab Hasan Sizan",
+          "QHQ": "Rakibul Hasan Rusafi",
+          "QHR": "Robiul Hasan Anik",
+          "QHS": "Rubai Islam Rizon",
+          "QHT": "Atikur Rahman Akash",
+          "QHU": "SK Zarif Siam",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas"
+        },
+        "partnerships": [
+          "QI1.15.24.QI2.8.19.30.43",
+          "QI2.13.17.QHA.24.31.40.48",
+          "QI2.6.11.QHC.16.23.24.34",
+          "QHC.9.20.FVI.4.10.13.30",
+          "FVI.11.22.QHE.12.19.25.41",
+          "FVI.17.16.QH9.16.24.36.40",
+          "FVI.19.22.KMO.21.23.43.45",
+          "FVI.0.1.4FT.3.2.3.3",
+          "4FT.3.3.QHH.0.4.3.7"
+        ]
+      },
       "runs": 217,
       "team": "Afghanistan U19",
       "wickets": 10

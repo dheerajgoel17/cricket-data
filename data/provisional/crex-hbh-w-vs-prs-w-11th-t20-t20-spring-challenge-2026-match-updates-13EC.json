@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "386.70.41.12.0.73.116.5.77Q/-/",
+          "BM1.10.6.2.0.13.21.5.1MC/-/",
+          "36C.26.19.3.1.50.75.2.4WK.K1C/-/",
+          "32O.19.19.1.0.98.139.1.K1C/-/",
+          "FEP.3.3.0.0.81.126.4.K1C/-/",
+          "FGA.2.4.0.0.87.131.2.K1C.1MC/-/",
+          "35X.0.2.0.0.89.131.2.K1C.364/-/",
+          "3EX.2.5.0.0.100.140.1.K1C/-/",
+          "NZR.14.10.2.0/-",
+          "77V.12.11.1.0/-",
+          "CLM/-"
+        ],
+        "bowl": [
+          "M25.22.12.0.0",
+          "364.35.18.0.0",
+          "1MC.36.24.0.1",
+          "K1C.19.24.0.4",
+          "4WK.23.24.0.1",
+          "77Q.28.18.0.1"
+        ],
+        "extras": "2.1.5.0.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "32O": "Chloe Piparo",
+          "35X": "Taneale Peschel",
+          "364": "Heather Graham",
+          "36C": "Mikayla Hinkley",
+          "386": "Katie Mack",
+          "3EX": "Lilly Mills",
+          "4WK": "Ella Hayward",
+          "77Q": "Ruth Johnston",
+          "77V": "Amy Louise Edgar",
+          "BM1": "Ines McKeon",
+          "CLM": "Shay Manolini",
+          "FEP": "Rebecca McGrath",
+          "FGA": "Ruby Strange",
+          "K1C": "Ayaka Stafford",
+          "M25": "Ira Aery",
+          "NZR": "Alyssa Dermody"
+        },
+        "partnerships": [
+          "386.10.7.BM1.10.6.21.13",
+          "386.28.18.36C.26.19.54.37",
+          "386.32.16.32O.6.7.41.23",
+          "32O.7.5.FEP.3.3.10.8",
+          "32O.3.2.FGA.2.4.5.6",
+          "32O.0.0.35X.0.2.0.2",
+          "32O.3.5.3EX.2.4.8.9",
+          "3EX.0.1.NZR.1.1.1.2",
+          "NZR.13.9.77V.12.11.26.20"
+        ]
+      },
       "runs": 166,
       "team": "Perth Scorchers Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B7Q.43.32.4.1.63.70.2.77V.36C/-/",
+          "HY7.1.7.0.0.15.17.2.77V.CLM/-/",
+          "36G.17.15.2.0.46.54.1.FEP/-/",
+          "364.7.10.0.0.66.72.2.77V.36C/-/",
+          "36Y.19.19.2.0.105.112.2.FGA.77V/-/",
+          "4WK.26.28.2.0/-",
+          "77Q.17.9.3.0/-",
+          "1MC/-",
+          "78P/-",
+          "K1C/-",
+          "M25/-"
+        ],
+        "bowl": [
+          "35X.22.12.0.0",
+          "FGA.29.24.0.1",
+          "77V.20.24.0.3",
+          "CLM.26.24.0.0",
+          "3EX.26.24.0.0",
+          "FEP.12.12.0.1"
+        ],
+        "extras": "1.0.5.0.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "35X": "Taneale Peschel",
+          "364": "Heather Graham",
+          "36C": "Mikayla Hinkley",
+          "36G": "Rachel Trenaman",
+          "36Y": "Tabatha Saville",
+          "3EX": "Lilly Mills",
+          "4WK": "Ella Hayward",
+          "77Q": "Ruth Johnston",
+          "77V": "Amy Louise Edgar",
+          "78P": "Ava Curtis",
+          "B7Q": "Kate Maree Pelle",
+          "CLM": "Shay Manolini",
+          "FEP": "Rebecca McGrath",
+          "FGA": "Ruby Strange",
+          "HY7": "Mia Barwick",
+          "K1C": "Ayaka Stafford",
+          "M25": "Ira Aery"
+        },
+        "partnerships": [
+          "B7Q.14.8.HY7.1.7.17.15",
+          "B7Q.20.16.36G.17.15.37.31",
+          "B7Q.9.8.364.7.9.16.17",
+          "364.0.1.36Y.1.2.2.3",
+          "36Y.18.17.4WK.19.22.40.39",
+          "4WK.7.6.77Q.17.9.24.15"
+        ]
+      },
       "runs": 136,
       "team": "Hobart Hurricanes Women",
       "wickets": 5

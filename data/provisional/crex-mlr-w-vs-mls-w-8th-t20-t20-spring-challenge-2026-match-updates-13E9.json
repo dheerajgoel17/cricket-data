@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9QM.5.10.0.0.23.26.2.4WL.384/-/",
+          "37Q.82.53.14.0.107.159.2.FHD.37D/-/",
+          "9HJ.44.34.5.2.80.108.1.FHD/-/",
+          "3EV.30.18.5.0.120.180.2.4WL.77Z/-/",
+          "4WS.5.6.0.0/-",
+          "389/-",
+          "B3S/-",
+          "QH2/-",
+          "QH1/-",
+          "QH6/-",
+          "CTU/-"
+        ],
+        "bowl": [
+          "4WL.25.24.0.2",
+          "77Z.30.18.0.0",
+          "QH4.32.18.0.0",
+          "FHD.41.24.0.2",
+          "37D.27.18.0.0",
+          "36P.21.18.0.0"
+        ],
+        "extras": "0.4.9.1.0",
+        "names": {
+          "36P": "Maisy Gibson",
+          "37D": "Georgia Prestwidge",
+          "37Q": "Courtney Webb",
+          "384": "Carly Leeson",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "4WL": "Sophie Day",
+          "4WS": "Olivia Porter",
+          "77Z": "Rhys McKenna",
+          "9HJ": "Sophie Reid",
+          "9QM": "Annie Wikman",
+          "B3S": "Milly Illingworth",
+          "CTU": "Sara Kennedy",
+          "FHD": "Zoe Samuel",
+          "QH1": "Lucy Wilson",
+          "QH2": "Tarah Staines",
+          "QH4": "Aanliya Cheeran",
+          "QH6": "Annabell Glossop"
+        },
+        "partnerships": [
+          "9QM.5.10.37Q.20.13.26.23",
+          "37Q.29.24.9HJ.44.34.82.58",
+          "37Q.33.16.3EV.18.11.51.27",
+          "3EV.12.7.4WS.6.6.21.13"
+        ]
+      },
       "runs": 180,
       "team": "Melbourne Renegades Women",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "77Z.55.45.6.1.95.141.2.QH2.4WS/-/",
+          "P7.52.34.7.1.67.94.2.QH6.QH1/-/",
+          "384.27.17.3.1.97.141.2.3EV.B3S/-/",
+          "FHF.7.5.1.0.109.160.3.3EV/-/",
+          "36D.0.2.0.0.99.141.2.3EV.B3S/-/",
+          "37D.0.1.0.0.100.141.2.3EV.QH2/-/",
+          "FHD.28.13.3.1/-",
+          "36P.2.3.0.0/-",
+          "M22/-",
+          "QH4/-",
+          "4WL/-"
+        ],
+        "bowl": [
+          "CTU.22.12.0.0",
+          "B3S.34.18.0.0",
+          "3EV.32.24.0.4",
+          "QH2.29.18.0.1",
+          "QH1.38.24.0.0",
+          "QH6.11.12.0.1",
+          "4WS.12.12.0.0"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "36D": "Naomi Stalenberg",
+          "36P": "Maisy Gibson",
+          "37D": "Georgia Prestwidge",
+          "384": "Carly Leeson",
+          "3EV": "Tess Flintoff",
+          "4WL": "Sophie Day",
+          "4WS": "Olivia Porter",
+          "77Z": "Rhys McKenna",
+          "B3S": "Milly Illingworth",
+          "CTU": "Sara Kennedy",
+          "FHD": "Zoe Samuel",
+          "FHF": "Indigo Noble",
+          "M22": "Charli Mclennan",
+          "P7": "Meg Lanning",
+          "QH1": "Lucy Wilson",
+          "QH2": "Tarah Staines",
+          "QH4": "Aanliya Cheeran",
+          "QH6": "Annabell Glossop"
+        },
+        "partnerships": [
+          "77Z.35.33.P7.52.34.94.67",
+          "77Z.20.12.384.27.16.47.28",
+          "384.0.1.FHF.0.1.0.2",
+          "FHF.0.0.36D.0.2.0.2",
+          "FHF.0.0.37D.0.1.0.1",
+          "FHF.7.4.FHD.12.5.19.9",
+          "FHD.16.8.36P.2.3.19.11"
+        ]
+      },
       "runs": 179,
       "team": "Melbourne Stars Women",
       "wickets": 6

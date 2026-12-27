@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "J8.0.2.0.0.2.0.2.LB.10O/-/",
+          "4O.0.3.0.0.6.1.1.LB/-/",
+          "FR.86.52.8.2.112.164.2.LB.ML/-/",
+          "9B.12.7.1.1.17.17.5.LB/-/",
+          "5Z.10.10.1.0.36.38.2.1M4.BT/-/",
+          "1VA.49.33.6.1.98.148.2.BT.8R/-/",
+          "94.0.2.0.0.100.149.1.BT/-/",
+          "90.5.9.0.0/-",
+          "F.3.3.0.0/-",
+          "1S0/-",
+          "1D3/-"
+        ],
+        "bowl": [
+          "LB.20.24.0.4",
+          "103.37.24.0.0",
+          "OI.39.24.0.0",
+          "1M4.26.18.0.1",
+          "262.19.6.0.0",
+          "BT.29.24.0.2"
+        ],
+        "extras": "2.0.4.1.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "10O": "Jermaine Blackwood",
+          "1D3": "Fawad Ahmed",
+          "1M4": "Sulieman Benn",
+          "1S0": "Michael Beer",
+          "1VA": "Jonathan Wells",
+          "2": "Ganapathi Vignesh",
+          "262": "Dave Mohammed",
+          "4O": "David Warner",
+          "5Z": "Callum Ferguson",
+          "8R": "Lendl Simmons",
+          "90": "Kane Richardson",
+          "94": "Nathan Coulter-Nile",
+          "9B": "Ben Dunk",
+          "BT": "Carlos Brathwaite",
+          "F": "Ben Hilfenhaus",
+          "FR": "Joe Burns",
+          "J8": "D'Arcy Short",
+          "LB": "Sheldon Cottrell",
+          "ML": "Chadwick Walton",
+          "OI": "Nikita Miller"
+        },
+        "partnerships": [
+          "J8.0.2.4O.0.0.0.2",
+          "4O.0.3.FR.1.1.1.4",
+          "FR.4.4.9B.12.7.16.11",
+          "FR.11.9.5Z.10.10.21.19",
+          "FR.57.30.1VA.49.33.110.63",
+          "FR.0.0.94.0.2.1.2",
+          "FR.13.8.90.2.4.15.12",
+          "90.3.5.F.3.3.8.8"
+        ]
+      },
       "runs": 172,
       "team": "Australia Champions",
       "wickets": 7
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "10O.11.19.1.0.42.45.2.1D3.90/-/",
+          "8R.22.18.4.0.34.33.2.94.90/-/",
+          "ML.87.42.2.10/-",
+          "1LT.41.27.3.3.99.141.2.90.94/-/",
+          "BT.0.1.0.0.100.141.5.90/-/",
+          "103.0.3.0.0.103.142.2.94.4O/-/",
+          "N.7.4.1.0/-",
+          "262/-",
+          "LB/-",
+          "1M4/-",
+          "OI/-"
+        ],
+        "bowl": [
+          "F.29.18.0.0",
+          "90.41.24.1.2",
+          "1S0.22.18.0.0",
+          "94.19.18.0.2",
+          "1D3.38.24.0.1",
+          "J8.21.12.0.0"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "10O": "Jermaine Blackwood",
+          "1D3": "Fawad Ahmed",
+          "1LT": "Shivnarine Chanderpaul",
+          "1M4": "Sulieman Benn",
+          "1S0": "Michael Beer",
+          "2": "Ganapathi Vignesh",
+          "262": "Dave Mohammed",
+          "4O": "David Warner",
+          "8R": "Lendl Simmons",
+          "90": "Kane Richardson",
+          "94": "Nathan Coulter-Nile",
+          "BT": "Carlos Brathwaite",
+          "F": "Ben Hilfenhaus",
+          "J8": "D'Arcy Short",
+          "LB": "Sheldon Cottrell",
+          "ML": "Chadwick Walton",
+          "N": "Dwayne Bravo",
+          "OI": "Nikita Miller"
+        },
+        "partnerships": [
+          "10O.10.16.8R.22.18.33.34",
+          "10O.1.3.ML.11.5.12.8",
+          "ML.53.30.1LT.41.27.96.57",
+          "ML.0.0.BT.0.1.0.1",
+          "ML.0.0.103.0.3.1.3",
+          "ML.23.7.N.7.4.31.11"
+        ]
+      },
       "runs": 173,
       "team": "West Indies Champions",
       "wickets": 5

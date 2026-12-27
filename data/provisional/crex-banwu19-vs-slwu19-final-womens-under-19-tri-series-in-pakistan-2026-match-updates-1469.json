@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GB4.64.44.7.2.76.104.2.CTL.GCS/27.67-115.55/",
+          "GB5.23.15.5.0.30.49.2.QDM.QDQ/22.17-89.86/",
+          "O0M.22.25.2.0.96.122.2.QDR.QDM/23.14-83.51/",
+          "O0E.28.23.2.1/6.40-49.23",
+          "DQ4.0.3.0.0.100.123.2.GCS.GCU/6.89-72.09/",
+          "O03.15.11.2.0.117.152.4.GCU/12.86-73.77/",
+          "GB7.1.1.0.0.120.158.4.CTL/8.09-82.41/",
+          "GBA/7.00-43.75",
+          "GB6/4.67-29.17",
+          "O0N/3.50-70.00",
+          "GBB/14.64-74.88"
+        ],
+        "bowl": [
+          "GCS.32.24.0.1",
+          "CTL.41.24.0.1",
+          "QDM.34.24.0.1",
+          "QDR.35.24.0.1",
+          "QDQ.15.24.0.0"
+        ],
+        "extras": "0.1.2.2.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CTL": "Nishita Akter Nishi",
+          "DQ4": "Shashini Gimhani",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "O03": "Danodya Sewmini",
+          "O0E": "Umayangana Peiris",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "QDM": "Jannatul Ferdousi",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim"
+        },
+        "partnerships": [
+          "GB4.24.15.GB5.23.15.49.30",
+          "GB4.40.29.O0M.14.17.55.46",
+          "O0M.8.8.O0E.10.12.18.20",
+          "O0E.1.1.DQ4.0.3.1.4",
+          "O0E.12.8.O03.15.11.29.19",
+          "O0E.3.2.GB7.1.1.6.3"
+        ]
+      },
       "runs": 158,
       "team": "Sri Lanka U19-Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QDJ.0.2.0.0.2.0.2.O0N.DQ4/7.60-61.29/",
+          "QDK.0.7.0.0.12.4.1.O03/14.83-102.30/",
+          "CTL.32.33.2.0.79.87.4.GBA/11.36-74.40/",
+          "QDO.6.7.1.0.28.21.5.GBA/14.25-83.82/",
+          "GJS.59.36.3.5.92.109.5.GBA/15.70-110.56/",
+          "GCU.35.22.1.3.119.150.2.O0N.DQ4/26.00-106.12/",
+          "GCS.11.10.1.0.112.137.4.O03/13.75-67.90/",
+          "QDN.3.2.0.0/3.50-33.33",
+          "QDM.4.1.1.0/2.00-33.33",
+          "QDR/1.00-20.00",
+          "QDQ/1.67-33.33"
+        ],
+        "bowl": [
+          "O0N.32.24.0.2",
+          "O03.23.24.0.1",
+          "GBA.17.24.0.2",
+          "GB6.17.12.0.0",
+          "O0M.31.18.0.0",
+          "GBB.20.12.0.0",
+          "GB7.11.6.0.0"
+        ],
+        "extras": "1.2.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CTL": "Nishita Akter Nishi",
+          "DQ4": "Shashini Gimhani",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "GJS": "Sadia Islam",
+          "O03": "Danodya Sewmini",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "QDJ": "Mymuna Naher",
+          "QDK": "Achena Jannat",
+          "QDM": "Jannatul Ferdousi",
+          "QDN": "Bibi Ayesha",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim"
+        },
+        "partnerships": [
+          "QDJ.0.2.QDK.0.0.0.2",
+          "QDK.0.7.CTL.2.3.4.10",
+          "CTL.11.9.QDO.6.7.17.16",
+          "CTL.19.21.GJS.46.30.66.51",
+          "GJS.13.6.GCU.9.7.22.13",
+          "GCU.16.10.GCS.11.10.28.20",
+          "GCU.10.5.QDN.3.2.13.7",
+          "QDN.0.0.QDM.4.1.4.1"
+        ]
+      },
       "runs": 154,
       "team": "Bangladesh U19-Women",
       "wickets": 7

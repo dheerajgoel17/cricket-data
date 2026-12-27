@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "37H.31.20.6.0.38.52.1.QD/-/",
+          "36G.10.10.2.0.20.24.2.7Z0.VO/-/",
+          "4WP.29.21.3.1/-",
+          "389.7.9.0.0/-",
+          "FGE/-",
+          "B1Z/-",
+          "M20/-",
+          "B8B/-",
+          "A26/-",
+          "FGG/-",
+          "9Q4/-",
+          "TN/-"
+        ],
+        "bowl": [
+          "13X.14.12.0.0",
+          "7Z0.21.18.0.1",
+          "7M6.23.12.0.0",
+          "VO.11.6.0.0",
+          "QD.8.12.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13X": "Jess Kerr",
+          "36G": "Rachel Trenaman",
+          "37H": "Charli Knott",
+          "389": "Nicole Faltum",
+          "4WP": "Anika Learoyd",
+          "7M6": "Nensi Patel",
+          "7Z0": "Bree Illing",
+          "9Q4": "Lucy Hamilton",
+          "A26": "Hasrat Gill",
+          "B1Z": "Chloe Ainsworth",
+          "B8B": "Frankie Nicklin",
+          "FGE": "Caoimhe Bray",
+          "FGG": "Lucy Finn",
+          "M20": "Filippa SueSee",
+          "QD": "Melie Kerr",
+          "TN": "Tayla Vlaeminck",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "37H.14.10.36G.10.10.24.20",
+          "37H.17.10.4WP.11.8.28.18",
+          "4WP.18.13.389.7.9.25.22"
+        ]
+      },
       "runs": 77,
       "team": "Australia Governor XI",
       "wickets": 2
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "7KA.17.17.2.0.37.31.2.FGG.TN/-/",
+          "B2O.6.9.1.0.16.14.2.B1Z.389/-/",
+          "QD.6.10.0.0.31.25.2.A26.37H/-/",
+          "1HN.15.9.1.1/-",
+          "7Y8.0.2.0.0.39.31.1.FGG/-/",
+          "13X.0.2.0.0.41.32.1.FGG/-/",
+          "7L6.4.2.1.0.44.37.1.B1Z/-/",
+          "7L2.31.13.6.0/-",
+          "5Z4/-",
+          "6WZ/-",
+          "VO/-",
+          "7Z0/-",
+          "7M6/-"
+        ],
+        "bowl": [
+          "TN.25.12.0.0",
+          "9Q4.29.12.0.0",
+          "B1Z.10.12.0.2",
+          "B8B.4.6.0.0",
+          "M20.6.6.0.0",
+          "A26.6.6.0.1",
+          "FGG.5.6.0.3"
+        ],
+        "extras": "0.0.2.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13X": "Jess Kerr",
+          "1HN": "Maddy Green",
+          "37H": "Charli Knott",
+          "389": "Nicole Faltum",
+          "5Z4": "Brooke Halliday",
+          "6WZ": "Molly Penfold",
+          "7KA": "Georgia Plimmer",
+          "7L2": "Bella James",
+          "7L6": "Polly Inglis",
+          "7M6": "Nensi Patel",
+          "7Y8": "Izzy Sharp",
+          "7Z0": "Bree Illing",
+          "9Q4": "Lucy Hamilton",
+          "A26": "Hasrat Gill",
+          "B1Z": "Chloe Ainsworth",
+          "B2O": "Flora Devonshire",
+          "B8B": "Frankie Nicklin",
+          "FGG": "Lucy Finn",
+          "M20": "Filippa SueSee",
+          "QD": "Melie Kerr",
+          "TN": "Tayla Vlaeminck",
+          "VO": "Rosemary Mair"
+        },
+        "partnerships": [
+          "7KA.7.8.B2O.6.9.14.17",
+          "7KA.5.5.QD.6.10.11.15",
+          "7KA.5.4.1HN.1.2.6.6",
+          "1HN.0.0.7Y8.0.2.0.2",
+          "1HN.0.0.13X.0.2.1.2",
+          "1HN.1.1.7L6.4.2.5.3",
+          "1HN.13.6.7L2.31.13.48.19"
+        ]
+      },
       "runs": 85,
       "team": "New Zealand Women",
       "wickets": 6
