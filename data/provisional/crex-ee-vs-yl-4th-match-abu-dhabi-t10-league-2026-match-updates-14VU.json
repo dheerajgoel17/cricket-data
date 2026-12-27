@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "214.20.9.1.2.10.22.2.21J.GB/29.00-172.62/",
+          "8K.3.3.0.0.14.30.2.9P.K2/17.96-161.22/",
+          "B7.65.30.4.4/21.40-165.89",
+          "D8.14.13.1.0.44.71.2.D25.GB/31.87-207.01/",
+          "FD.1.2.0.0.48.77.2.D25.9P/24.25-176.36/",
+          "1SA.3.3.0.0/10.67-145.45",
+          "BX/0.00-0.00",
+          "D7/1.00-50.00",
+          "9M/21.00-140.00",
+          "AM/0.00-0.00",
+          "CJ4/0.00-0.00"
+        ],
+        "bowl": [
+          "5XK.16.12.0.0",
+          "21J.16.6.0.1",
+          "9P.18.12.0.1",
+          "MV.18.12.0.0",
+          "D25.28.12.0.2",
+          "N1.18.6.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "214": "Kyle Mayers",
+          "21J": "Akeal Hosein",
+          "5XK": "Fazalhaq Farooqi",
+          "8K": "Alex Hales",
+          "9M": "Trent Boult",
+          "9P": "Jason Holder",
+          "AM": "Hardus Viljoen",
+          "B7": "Shimron Hetmyer",
+          "BX": "KS Bharat",
+          "CJ4": "Haider Razzaq",
+          "D25": "Khuzaima Bin Tanvir",
+          "D7": "Tymal Mills",
+          "D8": "Rovman Powell",
+          "FD": "Kusal Perera",
+          "GB": "James Vince",
+          "K2": "Dasun Shanaka",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "214.20.9.8K.1.1.22.10",
+          "8K.2.2.B7.6.2.8.4",
+          "B7.22.17.D8.14.13.41.30",
+          "B7.5.2.FD.1.2.6.4",
+          "B7.32.9.1SA.3.3.38.12"
+        ]
+      },
       "fow": [
         10,
         14,
@@ -24,6 +77,57 @@
     },
     {
       "balls": 52,
+      "card": {
+        "bat": [
+          "GB.5.3.1.0.5.7.1.9M/25.40-174.93/",
+          "1FX.14.11.2.0.23.43.2.CJ4.B7/30.48-174.86/",
+          "16L.12.4.0.2.16.33.2.AM.D8/4.75-111.76/",
+          "K2.60.25.4.6.49.107.2.CJ4.AM/19.00-182.69/",
+          "N1.11.6.2.0/19.50-179.31",
+          "9P.10.3.1.1/19.83-185.94",
+          "1C7/25.85-180.65",
+          "MV/0.00-0.00",
+          "D25/14.00-100.00",
+          "21J/28.25-154.79",
+          "5XK/4.00-160.00"
+        ],
+        "bowl": [
+          "9M.30.12.0.1",
+          "1SA.17.6.0.0",
+          "AM.12.12.0.1",
+          "CJ4.23.10.0.2",
+          "D7.33.12.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "16L": "Ansh Tandon",
+          "1C7": "Tom Moores",
+          "1FX": "Andries Gous",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "21J": "Akeal Hosein",
+          "5XK": "Fazalhaq Farooqi",
+          "9M": "Trent Boult",
+          "9P": "Jason Holder",
+          "AM": "Hardus Viljoen",
+          "B7": "Shimron Hetmyer",
+          "CJ4": "Haider Razzaq",
+          "D25": "Khuzaima Bin Tanvir",
+          "D7": "Tymal Mills",
+          "D8": "Rovman Powell",
+          "GB": "James Vince",
+          "K2": "Dasun Shanaka",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "GB.5.3.1FX.0.2.7.5",
+          "1FX.13.7.16L.12.4.26.11",
+          "1FX.1.2.K2.9.5.10.7",
+          "K2.51.20.N1.11.6.64.26",
+          "N1.0.0.9P.10.3.10.3"
+        ]
+      },
       "fow": [
         5,
         16,

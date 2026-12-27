@@ -6,6 +6,49 @@
   "innings": [
     {
       "balls": 105,
+      "card": {
+        "bat": [
+          "FQQ.2.19.0.0.25.7.1.1DU/-/",
+          "HK1.14.81.3.0.53.21.1.1DU/-/",
+          "FQ8.3.19.0.0.56.21.2.CYI.M5D/-/",
+          "7RV.0.1.0.0.54.21.5.1DU/-/",
+          "CZ7.0.2.0.0.73.23.2.1DU.CXX/-/",
+          "QM5.2.28.0.0.96.29.2.CYI.MB2/-/",
+          "77E.6.12.0.0.98.29.2.1DU.QNT/-/",
+          "CZ9.0.1.0.0.101.30.2.1DU.QNT/-/",
+          "CZA.1.3.0.0.103.30.2.CYI.MB2/-/",
+          "N6A.0.1.0.0/-",
+          "FQA.0.2.0.0.105.30.1.CYI/-/"
+        ],
+        "bowl": [
+          "1DU.16.54.1.6",
+          "G2R.7.18.1.0",
+          "CYI.7.33.1.4"
+        ],
+        "extras": "0.0.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DU": "Arshad Iqbal",
+          "77E": "Mohammad Shahid",
+          "7RV": "Taimur Ali",
+          "CXX": "Mohammad Arif",
+          "CYI": "Israr Hussain",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "FQ8": "Dawood Khan",
+          "FQA": "Abu Huraira",
+          "FQQ": "Aqib Junaid",
+          "G2R": "Aftab Ahmad",
+          "HK1": "Mohammad Uzair",
+          "M5D": "Razaullah",
+          "MB2": "Mohammad Shayan",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QNT": "Anees Azam Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         21,
@@ -24,6 +67,54 @@
     },
     {
       "balls": 535,
+      "card": {
+        "bat": [
+          "FQV.6.11.0.0.22.13.1.N6A/-/",
+          "QNT.37.40.5.0.96.78.2.N6A.HK1/-/",
+          "CXX.25.32.3.0.70.59.2.N6A.QM5/-/",
+          "D22.178.231.18.3/-",
+          "QR6.58.71.6.1.247.185.2.77E.CZA/-/",
+          "8I8.11.27.0.0.308.239.2.CZA.N6A/-/",
+          "CYI.0.6.0.0.320.239.2.CZA.CZ9/-/",
+          "MB2.12.30.2.0.380.261.5.CZ9/-/",
+          "3CE.55.68.6.2.486.353.2.N6A.77E/-/",
+          "1DU.2.17.0.0.527.396.1.CZ9/-/",
+          "G2R.0.2.0.0.535.402.2.N6A.CZ7/-/"
+        ],
+        "bowl": [
+          "CZA.84.126.2.2",
+          "N6A.109.145.2.5",
+          "77E.69.84.1.1",
+          "CZ9.76.120.2.2",
+          "FQA.49.56.1.0",
+          "7RV.7.4.0.0"
+        ],
+        "extras": "4.4.10.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DU": "Arshad Iqbal",
+          "3CE": "Khalid Usman",
+          "77E": "Mohammad Shahid",
+          "7RV": "Taimur Ali",
+          "8I8": "Ahmed Khan",
+          "CXX": "Mohammad Arif",
+          "CYI": "Israr Hussain",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "D22": "Mohammad Riazullah",
+          "FQA": "Abu Huraira",
+          "FQV": "Zain Ishaq",
+          "G2R": "Aftab Ahmad",
+          "HK1": "Mohammad Uzair",
+          "MB2": "Mohammad Shayan",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali",
+          "QNT": "Anees Azam Khan",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         22,
         70,
@@ -42,6 +133,48 @@
     },
     {
       "balls": 136,
+      "card": {
+        "bat": [
+          "FQQ.5.11.0.0.12.9.1.G2R/-/",
+          "HK1.4.24.0.0.45.13.2.G2R.MB2/-/",
+          "FQ8.15.38.0.0.97.37.2.CYI.MB2/-/",
+          "7RV.3.14.0.0.78.30.1.CYI/-/",
+          "CZ7.2.3.0.0.83.33.2.1DU.MB2/-/",
+          "QM5.0.8.0.0.95.37.2.1DU.FQV/-/",
+          "77E.25.23.3.0.136.68.1.CYI/-/",
+          "CZ9.0.3.0.0.100.37.2.CYI.LYI/-/",
+          "CZA.0.3.0.0.105.40.2.1DU.MB2/-/",
+          "N6A.0.6.0.0.120.55.4.G2R/-/",
+          "FQA.1.5.0.0/-"
+        ],
+        "bowl": [
+          "1DU.25.60.3.3",
+          "G2R.12.36.1.2",
+          "CYI.21.40.1.4"
+        ],
+        "extras": "4.6.1.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DU": "Arshad Iqbal",
+          "77E": "Mohammad Shahid",
+          "7RV": "Taimur Ali",
+          "CYI": "Israr Hussain",
+          "CZ7": "Mohammad Deen",
+          "CZ9": "Fahad Hussain",
+          "CZA": "Saleem Mal",
+          "FQ8": "Dawood Khan",
+          "FQA": "Abu Huraira",
+          "FQQ": "Aqib Junaid",
+          "FQV": "Zain Ishaq",
+          "G2R": "Aftab Ahmad",
+          "HK1": "Mohammad Uzair",
+          "LYI": "Mohammad Mohsin Khan",
+          "MB2": "Mohammad Shayan",
+          "N6A": "Farhan Ullah",
+          "QM5": "Shahbaz Ali"
+        },
+        "partnerships": []
+      },
       "fow": [
         12,
         30,

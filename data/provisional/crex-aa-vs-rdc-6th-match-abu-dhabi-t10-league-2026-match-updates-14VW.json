@@ -6,6 +6,59 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1CU.55.26.6.2.60.112.2.IK.CD/28.77-223.95/",
+          "3DX.0.1.0.0.2.1.2.1BR.4U/22.67-195.81/",
+          "B6.17.8.4.0.12.22.2.1JM.162/30.63-217.57/",
+          "EH.0.2.0.0.15.24.2.G2I.IK/29.68-217.60/",
+          "7NM.20.14.3.0.37.58.1.1MB/6.00-120.00/",
+          "CO.0.1.0.0.38.58.2.1MB.1JM/77.00-192.50/",
+          "AO.14.9.1.1/18.83-209.26",
+          "182/1.00-50.00",
+          "4XS/8.00-72.73",
+          "IY/0.00-0.00",
+          "1C3/3.33-71.43"
+        ],
+        "bowl": [
+          "1BR.22.12.0.1",
+          "1JM.41.12.0.1",
+          "G2I.7.12.0.1",
+          "IK.25.12.0.1",
+          "1MB.14.12.0.2"
+        ],
+        "extras": "1.2.2.1.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "182": "Ali Naseer",
+          "1BR": "Paul Walter",
+          "1C3": "Luke Wood",
+          "1CU": "Philip Salt",
+          "1JM": "Richard Gleeson",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "3DX": "Muhammad Waseem",
+          "4U": "Andre Russell",
+          "4XS": "Maheesh Theekshana",
+          "7NM": "Janith Liyanage",
+          "AO": "Chris Jordan",
+          "B6": "Nicholas Pooran",
+          "CD": "Sam Billings",
+          "CO": "Keemo Paul",
+          "EH": "Sherfane Rutherford",
+          "G2I": "Muhammad Arfan",
+          "IK": "Alzarri Joseph",
+          "IY": "Dushmantha Chameera"
+        },
+        "partnerships": [
+          "1CU.1.1.3DX.0.1.1.2",
+          "1CU.4.2.B6.17.8.21.10",
+          "1CU.1.1.EH.0.2.2.3",
+          "1CU.12.8.7NM.20.14.34.22",
+          "1CU.0.0.CO.0.1.0.1",
+          "1CU.37.14.AO.14.10.54.24"
+        ]
+      },
       "fow": [
         2,
         12,
@@ -28,6 +81,54 @@
     },
     {
       "balls": 54,
+      "card": {
+        "bat": [
+          "1BR.62.26.5.5/0.00-0.00",
+          "1IL.42.27.5.1.49.103.2.1C3.AO/39.63-200.87/",
+          "DB.5.2.1.0/23.73-197.73",
+          "B8/28.56-206.36",
+          "4U/22.04-180.43",
+          "CD/16.50-122.22",
+          "162/16.14-129.89",
+          "1JM/2.50-50.00",
+          "IK/2.00-40.00",
+          "1MB/2.00-50.00",
+          "G2I/10.00-166.67"
+        ],
+        "bowl": [
+          "1C3.24.12.0.1",
+          "IY.16.6.0.0",
+          "4XS.22.12.0.0",
+          "AO.19.6.0.0",
+          "182.23.12.0.0",
+          "CO.9.6.0.0"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "182": "Ali Naseer",
+          "1BR": "Paul Walter",
+          "1C3": "Luke Wood",
+          "1IL": "Tom Kohler-Cadmore",
+          "1JM": "Richard Gleeson",
+          "1MB": "Salman Irshad",
+          "2": "Ganapathi Vignesh",
+          "4U": "Andre Russell",
+          "4XS": "Maheesh Theekshana",
+          "AO": "Chris Jordan",
+          "B8": "Moeen Ali",
+          "CD": "Sam Billings",
+          "CO": "Keemo Paul",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "IK": "Alzarri Joseph",
+          "IY": "Dushmantha Chameera"
+        },
+        "partnerships": [
+          "1BR.56.23.1IL.42.27.103.50",
+          "1BR.6.3.DB.5.2.11.5"
+        ]
+      },
       "fow": [
         103
       ],

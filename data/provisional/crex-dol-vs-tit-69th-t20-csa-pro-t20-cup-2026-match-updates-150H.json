@@ -6,6 +6,44 @@
   "innings": [
     {
       "balls": 18,
+      "card": {
+        "bat": [
+          "NC5.13.8.1.1/-",
+          "14L.15.10.1.1/-",
+          "1G5/-",
+          "73H/-",
+          "M32/-",
+          "5I3/-",
+          "1FT/-",
+          "1FF/-",
+          "COV/-",
+          "DCQ/-",
+          "1FS/-"
+        ],
+        "bowl": [
+          "2OO.16.12.0.0",
+          "5TF.12.6.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "14L": "Bryce Parsons",
+          "1FF": "Prenelan Subrayen",
+          "1FS": "Okuhle Cele",
+          "1FT": "Keith Dudgeon",
+          "1G5": "Jason Smith",
+          "2OO": "Eathan Bosch",
+          "5I3": "Andile Simelane",
+          "5TF": "Duan Jansen",
+          "73H": "Hanu Viljoen",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena",
+          "M32": "Gomolemo Phiri",
+          "NC5": "Ntando Zuma"
+        },
+        "partnerships": [
+          "NC5.13.8.14L.15.10.28.18"
+        ]
+      },
       "runs": 28,
       "team": "Dolphins",
       "wickets": 0

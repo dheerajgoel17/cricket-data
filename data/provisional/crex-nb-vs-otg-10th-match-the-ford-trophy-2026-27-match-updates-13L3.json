@@ -6,6 +6,68 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "A3Y.1.5.0.0.6.2.2.149.M26/-/",
+          "4Y2.25.53.3.0.94.51.2.DF3.14F/-/",
+          "A3Z.42.63.3.0.146.92.2.MAH.4WX/-/",
+          "674.7.11.0.0.114.65.2.4VI.4WX/-/",
+          "D77.65.75.4.0.259.202.2.4VI.AZ3/-/",
+          "B7M.77.66.8.0.284.236.2.4VI.M26/-/",
+          "5F4.9.11.0.0.280.231.2.AZ3.3QQ/-/",
+          "5GE.13.7.0.1.296.255.2.4VI.AZ3/-/",
+          "D7B.5.4.0.0.291.245.2.AZ3.4VM/-/",
+          "M4V.4.5.0.0/-",
+          "4X7.1.1.0.0/-"
+        ],
+        "bowl": [
+          "149.30.42.0.1",
+          "MAH.35.42.1.1",
+          "4VM.30.36.0.0",
+          "AZ3.54.54.0.2",
+          "DF3.35.48.0.1",
+          "4VI.50.60.0.4",
+          "8MA.22.18.0.0"
+        ],
+        "extras": "0.2.6.1.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "3QQ": "Nick Kelly",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WX": "Robert O'Donnell",
+          "4X7": "Matthew Bacon",
+          "4Y2": "Jack Boyle",
+          "5F4": "Troy Johnson",
+          "5GE": "Ben Lockrose",
+          "674": "Luke Georgeson",
+          "8": "Shadab Jakati",
+          "8MA": "Michael Sclanders",
+          "A3Y": "Jacob Cumming",
+          "A3Z": "Thorn Parkes",
+          "AZ3": "Josh Brown",
+          "B7M": "Jamal Todd",
+          "D77": "Tom Jones",
+          "D7B": "Zac Cumming",
+          "DF3": "Snehith Reddy",
+          "M26": "Xavier Bell",
+          "M4V": "Thomas O'Connor",
+          "MAH": "James Naylor"
+        },
+        "partnerships": [
+          "A3Y.1.5.4Y2.1.1.2.6",
+          "4Y2.24.52.A3Z.22.36.49.88",
+          "A3Z.6.9.674.7.11.14.20",
+          "A3Z.14.18.D77.13.14.27.32",
+          "D77.52.61.B7M.56.53.110.114",
+          "B7M.18.9.5F4.9.11.29.20",
+          "B7M.3.3.5GE.1.1.5.4",
+          "5GE.4.3.D7B.5.4.9.7",
+          "5GE.8.3.M4V.2.2.10.5",
+          "M4V.2.3.4X7.1.1.3.4"
+        ]
+      },
       "fow": [
         6,
         94,
@@ -34,6 +96,62 @@
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4VI.45.69.4.0.129.88.8.5GE.A3Z/-/",
+          "8MA.71.100.4.1.230.170.5.674/-/",
+          "4VH.22.30.1.0.174.119.2.D7B.A3Y/-/",
+          "4WX.52.50.5.1.271.227.2.5GE.D7B/-/",
+          "4VM.6.13.0.0.254.193.2.4X7.5F4/-/",
+          "M26.41.21.2.2/-",
+          "149.2.5.0.0.276.230.1.5GE/-/",
+          "DF3.2.4.0.0.287.246.8.5GE.A3Z/-/",
+          "14F.6.8.0.0/-",
+          "AZ3/-",
+          "MAH/-"
+        ],
+        "bowl": [
+          "M4V.49.60.0.0",
+          "4X7.64.60.0.1",
+          "674.35.60.1.1",
+          "D7B.40.42.0.1",
+          "5GE.50.60.0.4",
+          "5F4.16.18.0.0"
+        ],
+        "extras": "2.3.7.0.0",
+        "names": {
+          "149": "Kristian Clarke",
+          "14F": "Ben Pomare",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WX": "Robert O'Donnell",
+          "4X7": "Matthew Bacon",
+          "5F4": "Troy Johnson",
+          "5GE": "Ben Lockrose",
+          "674": "Luke Georgeson",
+          "8": "Shadab Jakati",
+          "8MA": "Michael Sclanders",
+          "A3Y": "Jacob Cumming",
+          "A3Z": "Thorn Parkes",
+          "AZ3": "Josh Brown",
+          "D7B": "Zac Cumming",
+          "DF3": "Snehith Reddy",
+          "M26": "Xavier Bell",
+          "M4V": "Thomas O'Connor",
+          "MAH": "James Naylor"
+        },
+        "partnerships": [
+          "4VI.45.69.8MA.38.60.88.129",
+          "8MA.9.15.4VH.22.30.31.45",
+          "8MA.24.25.4WX.27.31.51.56",
+          "4WX.11.11.4VM.6.13.23.24",
+          "4WX.14.8.M26.20.9.34.17",
+          "M26.0.0.149.2.5.3.5",
+          "M26.14.7.DF3.2.4.16.11",
+          "M26.7.5.14F.6.8.13.13"
+        ]
+      },
       "fow": [
         129,
         174,

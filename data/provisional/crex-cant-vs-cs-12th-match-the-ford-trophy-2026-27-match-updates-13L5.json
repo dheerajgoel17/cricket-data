@@ -6,6 +6,63 @@
   "innings": [
     {
       "balls": 248,
+      "card": {
+        "bat": [
+          "4VV.17.33.1.1.64.29.2.5F1.5GN/-/",
+          "M7X.1.1.0.0.11.1.4.G1U/-/",
+          "GI6.6.21.1.0.50.24.2.5F1.5GN/-/",
+          "MF.6.13.0.0.79.35.2.D7E.5GN/-/",
+          "4VU.13.33.0.0.129.64.2.D7E.5GN/-/",
+          "5EX.14.22.3.0.107.53.2.D7E.MIF/-/",
+          "5EP.4.20.0.0.165.78.2.MIF.QMH/-/",
+          "B7P.35.59.1.0.248.129.2.4X5.5F1/-/",
+          "IS.9.12.0.0.184.89.5.DH1/-/",
+          "M77.15.28.1.0.230.121.1.DH1/-/",
+          "4W0.0.6.0.0/-"
+        ],
+        "bowl": [
+          "5F1.22.48.2.2",
+          "MIF.35.60.0.1",
+          "4X5.28.50.0.1",
+          "D7E.17.36.0.3",
+          "DH1.23.54.1.2"
+        ],
+        "extras": "0.4.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4X5": "Michael Rae",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "5F1": "Angus McKenzie",
+          "5GN": "Mitchell Hay",
+          "B7P": "Angus Schaw",
+          "D7E": "Matt Rowe",
+          "DH1": "Raunaq Kapur",
+          "G1U": "Scott Janett",
+          "GI6": "Sam Cassidy",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin",
+          "M7X": "Taylor Bettelheim",
+          "MF": "Tom Bruce",
+          "MIF": "Callum Samson",
+          "QMH": "Eathan Adam Holman"
+        },
+        "partnerships": [
+          "4VV.0.10.M7X.1.1.1.11",
+          "4VV.15.18.GI6.6.21.23.39",
+          "4VV.2.5.MF.3.9.5.14",
+          "MF.3.4.4VU.3.11.6.15",
+          "4VU.2.6.5EX.14.22.18.28",
+          "4VU.8.16.5EP.1.6.11.22",
+          "5EP.3.14.B7P.9.22.14.36",
+          "B7P.2.7.IS.9.12.11.19",
+          "B7P.16.18.M77.15.28.32.46",
+          "B7P.8.12.4W0.0.6.8.18"
+        ]
+      },
       "fow": [
         11,
         50,
@@ -24,6 +81,63 @@
     },
     {
       "balls": 200,
+      "card": {
+        "bat": [
+          "4WC.10.24.2.0.44.24.2.5EX.4VV/-/",
+          "G1U.8.11.1.0.31.18.2.5EX.4VU/-/",
+          "7ML.10.17.2.0.57.41.1.5EX/-/",
+          "5GN.28.32.1.1.101.73.2.5EP.5EX/-/",
+          "QMH.17.35.1.0.135.91.2.5EX.M77/-/",
+          "8XC.13.33.0.0.166.105.2.IS.GI6/-/",
+          "D7E.5.12.0.0.150.101.2.5EX.4W0/-/",
+          "5F1.17.27.2.0/-",
+          "DH1.0.1.0.0.167.105.2.IS.MF/-/",
+          "MIF.8.12.0.0/-",
+          "4X5/-"
+        ],
+        "bowl": [
+          "4W0.32.42.1.0",
+          "5EX.30.60.2.5",
+          "M77.17.18.0.0",
+          "5EP.25.42.1.1",
+          "IS.21.38.0.2"
+        ],
+        "extras": "2.3.5.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4W0": "Raymond Toole",
+          "4WC": "Chad Bowes",
+          "4X5": "Michael Rae",
+          "5EP": "Jake Gibson",
+          "5EX": "Josh Clarkson",
+          "5F1": "Angus McKenzie",
+          "5GN": "Mitchell Hay",
+          "7ML": "Harry Chamberlain",
+          "8XC": "Jesse Frew",
+          "D7E": "Matt Rowe",
+          "DH1": "Raunaq Kapur",
+          "G1U": "Scott Janett",
+          "GI6": "Sam Cassidy",
+          "IS": "Ajaz Patel",
+          "M77": "Oscar Mabin",
+          "MF": "Tom Bruce",
+          "MIF": "Callum Samson",
+          "QMH": "Eathan Adam Holman"
+        },
+        "partnerships": [
+          "4WC.9.20.G1U.8.11.18.31",
+          "4WC.1.4.7ML.4.10.6.14",
+          "7ML.6.7.5GN.6.8.17.15",
+          "5GN.22.24.QMH.8.21.32.45",
+          "QMH.9.14.8XC.7.20.18.34",
+          "8XC.3.3.D7E.5.12.10.15",
+          "8XC.3.10.5F1.1.6.4.16",
+          "5F1.0.0.DH1.0.1.0.1",
+          "5F1.16.21.MIF.8.12.25.33"
+        ]
+      },
       "fow": [
         31,
         44,

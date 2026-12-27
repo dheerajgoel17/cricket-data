@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 246,
+      "card": {
+        "bat": [
+          "I1K.16.20.3.0.28.18.5.LYN/31.00-88.93/",
+          "74S.33.71.3.0.155.103.2.G63.MCS/-/",
+          "QMV.0.1.0.0.29.18.5.LYN/1.00-14.29/",
+          "MDZ.9.14.2.0.56.36.2.G63.D4D/0.00-0.00/",
+          "I1N.16.22.2.1.91.58.2.FNC.D7S/19.75-46.75/",
+          "MGM.11.13.2.0.117.74.2.FNC.D24/29.00-64.44/",
+          "MAT.32.55.3.0.231.143.1.LYN/6.00-42.86/",
+          "QMX.9.19.0.0.201.128.5.FNC/-/",
+          "G6K.9.20.1.0/4.50-16.07",
+          "JE9.5.10.1.0.242.150.2.LYN.MCS/0.00-0.00/",
+          "QMT.2.5.0.0.246.153.2.LYN.IFZ/0.00-0.00/"
+        ],
+        "bowl": [
+          "LYN.43.48.1.5",
+          "G63.29.54.1.2",
+          "FNC.22.60.2.3",
+          "MCS.12.24.1.0",
+          "D7S.24.30.0.0",
+          "MXA.17.24.0.0",
+          "D4D.4.6.0.0"
+        ],
+        "extras": "1.1.5.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "74S": "Sohail Kunwar",
+          "D24": "Yayin Rai",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "FNC": "Ayaan Misbah",
+          "G63": "Noorullah Ayobi",
+          "G6K": "Bipin Sharma",
+          "I1K": "Niraj Kumar Yadav",
+          "I1N": "Darsh Sonar",
+          "IFZ": "Muhammad Ahmed",
+          "JE9": "Nitesh Patel",
+          "LYN": "Naseem Khan",
+          "MAT": "Sachin Bhatta",
+          "MCS": "Ahmed Khudadad",
+          "MDZ": "Nischal Chettri",
+          "MGM": "Aashish Luhar",
+          "MXA": "Muhammad Umar Faisal",
+          "QMT": "Sushil Rawal",
+          "QMV": "Prashiddha Jaishi",
+          "QMX": "Subham Khanal"
+        },
+        "partnerships": [
+          "I1K.16.20.74S.2.8.18.28",
+          "74S.0.0.QMV.0.1.0.1",
+          "74S.8.14.MDZ.9.14.18.28",
+          "74S.3.15.I1N.16.22.22.37",
+          "74S.5.13.MGM.11.13.16.26",
+          "74S.15.21.MAT.12.17.29.38",
+          "MAT.14.27.QMX.9.19.25.46",
+          "MAT.6.11.G6K.8.19.15.30",
+          "G6K.1.1.JE9.5.10.7.11",
+          "G6K.0.0.QMT.2.5.3.5"
+        ]
+      },
       "runs": 153,
       "team": "Nepal U19",
       "wickets": 10
     },
     {
       "balls": 208,
+      "card": {
+        "bat": [
+          "QCB.11.30.0.1.54.41.2.G6K.MDZ/1.00-8.33/",
+          "FNC.75.104.11.0/9.00-65.85",
+          "MCS.24.42.3.0.144.102.2.QMT.MGM/16.00-76.19/",
+          "D24.32.25.3.2.197.148.1.JE9/53.00-85.95/",
+          "MWI.8.8.0.1/6.00-85.71",
+          "IFZ/16.00-66.67",
+          "LYN/0.00-0.00",
+          "D7S/16.00-27.59",
+          "MXA/-",
+          "D4D/28.00-63.64",
+          "G63/-"
+        ],
+        "bowl": [
+          "QMT.36.48.1.1",
+          "JE9.32.34.1.1",
+          "G6K.24.36.1.1",
+          "QMX.37.48.0.0",
+          "MAT.25.42.1.0"
+        ],
+        "extras": "4.0.3.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "D24": "Yayin Rai",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "FNC": "Ayaan Misbah",
+          "G63": "Noorullah Ayobi",
+          "G6K": "Bipin Sharma",
+          "IFZ": "Muhammad Ahmed",
+          "JE9": "Nitesh Patel",
+          "LYN": "Naseem Khan",
+          "MAT": "Sachin Bhatta",
+          "MCS": "Ahmed Khudadad",
+          "MDZ": "Nischal Chettri",
+          "MGM": "Aashish Luhar",
+          "MWI": "Mohamed Nafees Jahuffa",
+          "MXA": "Muhammad Umar Faisal",
+          "QCB": "Omar Tauqir",
+          "QMT": "Sushil Rawal",
+          "QMX": "Subham Khanal"
+        },
+        "partnerships": [
+          "QCB.11.30.FNC.23.25.41.55",
+          "FNC.37.48.MCS.24.42.61.90",
+          "FNC.13.28.D24.32.25.46.53",
+          "FNC.2.3.MWI.8.8.10.11"
+        ]
+      },
       "runs": 158,
       "team": "United Arab Emirates U19",
       "wickets": 3

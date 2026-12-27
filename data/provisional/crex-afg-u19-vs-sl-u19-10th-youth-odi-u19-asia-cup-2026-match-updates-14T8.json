@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "QI1.55.64.7.0.116.93.5.MDT/34.14-87.23/",
+          "QI2.10.14.1.0.33.22.5.PDH/36.57-98.46/",
+          "QHA.107.111.13.1.266.235.2.MDY.PDD/42.29-89.97/",
+          "QHC.12.25.0.0.162.124.2.G5V.MDT/27.00-73.30/",
+          "QIT.33.43.2.1.246.210.5.MDY/67.50-87.95/",
+          "QHE.32.19.3.2.284.259.2.MDU.QMZ/93.80-145.20/",
+          "QH9.2.3.0.0.271.244.2.MDU.MKH/28.75-153.33/",
+          "D0T.0.1.0.0.272.244.2.MDU.QLA/10.80-52.43/",
+          "QIS.16.15.1.0/5.00-125.00",
+          "QH7.5.5.0.0.295.270.4.QMZ/0.00-0.00/",
+          "QHH.0.1.0.0.299.275.4.QLA.MDU/13.00-86.67/"
+        ],
+        "bowl": [
+          "MDU.44.59.1.3",
+          "PDH.53.54.0.1",
+          "G5V.41.60.0.1",
+          "QLD.43.36.0.0",
+          "MDY.60.54.0.2",
+          "MDT.17.24.0.1",
+          "QMZ.16.12.0.0"
+        ],
+        "extras": "1.0.0.2.0",
+        "names": {
+          "D0T": "Sohail Khan",
+          "G5V": "Viran Chamuditha",
+          "MDT": "Kithma Withanapathirana",
+          "MDU": "Sethmika Seneviratne",
+          "MDY": "Vigneshwaran Akash",
+          "MKH": "Senuja Wekunagoda",
+          "PDD": "Rehan Peiris",
+          "PDH": "Gimhan Mendis",
+          "QH7": "Abdullah Hamdard",
+          "QH9": "Amir Hamza",
+          "QHA": "Subhan Ali",
+          "QHC": "Noman Salarzai",
+          "QHE": "Taher Sarwary",
+          "QHH": "Noor Niazi",
+          "QI1": "Abidullah Nadarjan",
+          "QI2": "Faridullah Ihsas",
+          "QIS": "Mohammad Ali Barakzai",
+          "QIT": "Faisal Rahimi",
+          "QLA": "Lithma Perera",
+          "QLD": "Kaushika Kumarasinghe",
+          "QMZ": "Gimhan Rasanjana"
+        },
+        "partnerships": [
+          "QI1.12.19.QI2.10.14.22.33",
+          "QI1.43.45.QHA.28.38.71.83",
+          "QHA.19.21.QHC.12.25.31.46",
+          "QHA.50.43.QIT.33.43.86.86",
+          "QHA.10.9.QHE.15.11.25.20",
+          "QHE.7.2.QH9.2.3.9.5",
+          "QHE.0.0.D0T.0.1.0.1",
+          "QHE.10.6.QIS.5.6.15.12",
+          "QIS.6.6.QH7.5.5.11.11",
+          "QIS.5.3.QHH.0.1.5.4"
+        ]
+      },
       "runs": 275,
       "team": "Afghanistan U19",
       "wickets": 10
     },
     {
       "balls": 205,
+      "card": {
+        "bat": [
+          "PDD.12.19.3.0.28.15.3.QHH/38.50-80.21/",
+          "QLA.0.6.0.0.16.5.2.QHH.QIT/19.00-73.08/",
+          "MKH.0.1.0.0.17.5.2.QHH.QHC/70.67-83.79/",
+          "MDT.58.48.8.2.125.108.2.QIS.QH7/27.00-105.88/",
+          "QMZ.6.6.1.0.39.41.2.QHH.QHC/16.00-59.26/",
+          "QL9.9.30.0.0.104.94.2.D0T.QIS/13.00-61.90/",
+          "G5V.17.24.1.1.140.122.5.QH9/46.00-113.38/",
+          "QLD.8.8.0.1.144.126.1.QH9/9.00-128.57/",
+          "MDU.23.34.3.0.192.159.1.D0T/7.33-55.00/",
+          "PDH.16.25.3.0.205.169.8.QIS.QHC/13.00-92.86/",
+          "MDY.0.5.0.0/3.00-18.75"
+        ],
+        "bowl": [
+          "QHH.35.54.2.4",
+          "QH9.42.30.0.2",
+          "QH7.23.30.0.0",
+          "D0T.42.36.0.2",
+          "QIS.24.55.1.2"
+        ],
+        "extras": "0.3.16.1.0",
+        "names": {
+          "8": "Shadab Jakati",
+          "D0T": "Sohail Khan",
+          "G5V": "Viran Chamuditha",
+          "MDT": "Kithma Withanapathirana",
+          "MDU": "Sethmika Seneviratne",
+          "MDY": "Vigneshwaran Akash",
+          "MKH": "Senuja Wekunagoda",
+          "PDD": "Rehan Peiris",
+          "PDH": "Gimhan Mendis",
+          "QH7": "Abdullah Hamdard",
+          "QH9": "Amir Hamza",
+          "QHC": "Noman Salarzai",
+          "QHH": "Noor Niazi",
+          "QIS": "Mohammad Ali Barakzai",
+          "QIT": "Faisal Rahimi",
+          "QL9": "Chaniru Senaratne",
+          "QLA": "Lithma Perera",
+          "QLD": "Kaushika Kumarasinghe",
+          "QMZ": "Gimhan Rasanjana"
+        },
+        "partnerships": [
+          "PDD.4.10.QLA.0.6.5.16",
+          "PDD.0.0.MKH.0.1.0.1",
+          "PDD.8.9.MDT.1.2.10.11",
+          "MDT.20.5.QMZ.6.6.26.11",
+          "MDT.33.35.QL9.9.30.53.65",
+          "MDT.4.6.G5V.10.15.14.21",
+          "G5V.7.9.QLD.7.6.14.15",
+          "QLD.1.2.MDU.2.3.4.5",
+          "MDU.21.31.PDH.6.17.33.48",
+          "PDH.10.8.MDY.0.5.10.13"
+        ]
+      },
       "runs": 169,
       "team": "Sri Lanka U19",
       "wickets": 10

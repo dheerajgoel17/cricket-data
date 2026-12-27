@@ -6,6 +6,66 @@
   "innings": [
     {
       "balls": 267,
+      "card": {
+        "bat": [
+          "MR8.5.13.1.0.25.21.3.DH2/-/",
+          "7KL.26.23.4.1.52.47.2.DH2.FUS/-/",
+          "BGU.8.24.0.0.69.61.2.FUS.D7H/-/",
+          "14H.7.9.1.0.62.59.2.DH2.D79/-/",
+          "CTG.11.14.1.0.101.75.2.4WV.5EU/-/",
+          "D7I.31.56.4.0.176.147.2.G1S.QKZ/-/",
+          "7IS.55.59.6.1.214.186.2.G1S.D7H/-/",
+          "1T8.23.27.3.0.240.197.1.G1S/-/",
+          "5FY.13.26.0.0.267.205.2.FUS.5EU/-/",
+          "5F3.0.1.0.0.242.198.1.DH2/-/",
+          "5EZ.3.16.0.0/-"
+        ],
+        "bowl": [
+          "DH2.42.60.1.4",
+          "QKZ.19.24.0.0",
+          "FUS.30.57.1.2",
+          "4WV.50.42.0.1",
+          "M4X.17.24.0.0",
+          "5EU.18.12.0.0",
+          "G1S.26.48.1.3"
+        ],
+        "extras": "0.3.19.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "4WV": "Sean Solia",
+          "5EU": "Ryan Harrison",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5FY": "Henry Shipley",
+          "7IS": "Callum McLachlan",
+          "7KL": "Nick Greenwood",
+          "BGU": "Gareth Severin",
+          "CTG": "Muhammad Abbas",
+          "D79": "Lachlan Stackpole",
+          "D7H": "Luke Watson",
+          "D7I": "Oscar Jackson",
+          "DH2": "Angus Olliver",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "M4X": "Jaskaran Sandhu",
+          "MR8": "Samuel Morgan",
+          "QKZ": "Harry Cullen Hieatt"
+        },
+        "partnerships": [
+          "MR8.5.13.7KL.11.12.21.25",
+          "7KL.15.11.BGU.4.16.26.27",
+          "BGU.3.2.14H.7.9.12.11",
+          "BGU.1.6.CTG.1.1.2.7",
+          "CTG.10.13.D7I.4.19.14.32",
+          "D7I.27.37.7IS.36.38.72.75",
+          "7IS.19.21.1T8.20.17.39.38",
+          "1T8.3.10.5FY.8.16.11.26",
+          "5FY.1.1.5F3.0.1.1.2",
+          "5FY.4.9.5EZ.3.16.7.25"
+        ]
+      },
       "fow": [
         25,
         52,
@@ -36,6 +96,64 @@
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "4WV.35.21.5.2.28.39.2.5EZ.7IS/-/",
+          "D7H.8.26.0.0.66.56.2.5FY.14H/-/",
+          "4WF.28.35.1.1.94.92.5.1T8/-/",
+          "CZY.7.3.0.1.74.67.4.5FY/-/",
+          "D79.16.13.2.1.100.96.2.5FY.1T8/-/",
+          "5EU.22.35.4.0.174.144.1.14H/-/",
+          "M4X.1.9.0.0.119.104.1.1T8/-/",
+          "G1S.39.64.4.0.237.169.2.5EZ.7IS/-/",
+          "DH2.1.5.0.0.192.153.4.CTG/-/",
+          "FUS.9.36.0.0/-",
+          "QKZ.3.15.0.0.262.177.1.5EZ/-/"
+        ],
+        "bowl": [
+          "5EZ.28.46.1.3",
+          "5F3.42.42.0.0",
+          "5FY.33.48.0.2",
+          "1T8.36.48.1.2",
+          "D7I.16.30.0.0",
+          "14H.18.48.0.1"
+        ],
+        "extras": "0.4.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "14H": "Jesse Tashkoff",
+          "1T8": "Logan van Beek",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "5EU": "Ryan Harrison",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "5FY": "Henry Shipley",
+          "7IS": "Callum McLachlan",
+          "CTG": "Muhammad Abbas",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "D7H": "Luke Watson",
+          "D7I": "Oscar Jackson",
+          "DH2": "Angus Olliver",
+          "FUS": "Samrath Singh",
+          "G1S": "Siddhesh Dixit",
+          "M4X": "Jaskaran Sandhu",
+          "QKZ": "Harry Cullen Hieatt"
+        },
+        "partnerships": [
+          "4WV.35.21.D7H.3.7.39.28",
+          "D7H.5.19.4WF.12.19.17.38",
+          "4WF.4.5.CZY.7.3.11.8",
+          "4WF.12.11.D79.12.9.25.20",
+          "D79.4.4.5EU.0.2.4.6",
+          "5EU.6.10.M4X.1.9.8.19",
+          "5EU.16.23.G1S.22.32.40.55",
+          "G1S.6.13.DH2.1.5.9.18",
+          "G1S.11.19.FUS.4.26.16.45",
+          "FUS.5.10.QKZ.3.15.8.25"
+        ]
+      },
       "fow": [
         28,
         66,

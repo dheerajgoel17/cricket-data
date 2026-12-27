@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8II.33.28.1.2.64.100.2.M33.766/-/",
+          "1F5.74.42.5.6.81.121.1.76W/-/",
+          "CRD.25.18.2.1.92.136.2.QHZ.879/-/",
+          "5ZT.48.19.2.5/-",
+          "1F8.11.8.2.0.106.162.1.QL2/-/",
+          "5HV.13.5.0.1/-",
+          "BN/-",
+          "DO6/-",
+          "1FA/-",
+          "5HJ/-",
+          "128/-"
+        ],
+        "bowl": [
+          "76W.26.24.1.1",
+          "9PJ.54.24.0.0",
+          "QHZ.35.18.0.1",
+          "QL2.54.24.0.1",
+          "76M.13.12.0.0",
+          "M33.23.18.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "5HJ": "Thomas Kaber",
+          "5HV": "Andile Mokgakane",
+          "5ZT": "Tristan Stubbs",
+          "766": "Christopher Britz",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "8II": "Jordan Hermann",
+          "9PJ": "Amaan Khan",
+          "BN": "Beuran Hendricks",
+          "CRD": "JP King",
+          "DO6": "Wesley Bedja",
+          "M33": "Aryan Gopalan",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "8II.33.28.1F5.66.36.100.64",
+          "1F5.8.6.CRD.12.11.21.17",
+          "CRD.13.7.5ZT.2.4.15.11",
+          "5ZT.15.6.1F8.11.8.26.14",
+          "5ZT.31.9.5HV.13.5.44.14"
+        ]
+      },
       "fow": [
         64,
         121,
@@ -18,6 +70,62 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5HR.6.9.1.0.26.47.2.128.1F5/-/",
+          "879.56.32.6.3.56.89.5.5HJ/-/",
+          "NAA.22.12.3.1.46.80.2.5HJ.1F8/-/",
+          "766.63.36.4.4.119.182.3.5HV/-/",
+          "76M.4.11.0.0.78.111.1.DO6/-/",
+          "9PP.6.6.0.0.93.133.1.DO6/-/",
+          "M33.18.13.2.0.117.181.2.5HV.1F5/-/",
+          "QL2.1.1.0.0/-",
+          "9PJ.4.1.1.0/-",
+          "76W/-",
+          "QHZ/-"
+        ],
+        "bowl": [
+          "BN.26.24.0.0",
+          "1FA.46.18.0.0",
+          "128.25.18.0.1",
+          "DO6.41.24.0.2",
+          "5HJ.20.18.0.2",
+          "5HV.27.18.0.2"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "3": "Joginder Sharma",
+          "5HJ": "Thomas Kaber",
+          "5HR": "Kabelo Sekhukhune",
+          "5HV": "Andile Mokgakane",
+          "766": "Christopher Britz",
+          "76M": "Jurie Snyman",
+          "76W": "Tumelo Simelane",
+          "879": "Ronan Hermann",
+          "9PJ": "Amaan Khan",
+          "9PP": "Dewan Marais",
+          "BN": "Beuran Hendricks",
+          "DO6": "Wesley Bedja",
+          "M33": "Aryan Gopalan",
+          "NAA": "Brayden Hicks",
+          "QHZ": "Thabiso Lekhoana",
+          "QL2": "Tiaan Kuhn"
+        },
+        "partnerships": [
+          "5HR.6.9.879.40.18.47.27",
+          "879.11.8.NAA.22.12.33.20",
+          "879.5.6.766.4.4.9.10",
+          "766.15.11.76M.4.11.22.22",
+          "766.15.9.9PP.6.6.22.15",
+          "766.29.11.M33.18.13.48.24",
+          "766.0.1.QL2.1.1.1.2",
+          "QL2.0.0.9PJ.4.1.4.1"
+        ]
+      },
       "fow": [
         26,
         46,
