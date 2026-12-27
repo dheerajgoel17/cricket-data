@@ -1,4 +1,61 @@
 {
- "generated_at_ist": "2026-12-27 06:00 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-27 07:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Melbourne Renegades|Sydney Thunder|2026-12-27",
+   "match": "Sydney Thunder vs Melbourne Renegades",
+   "start_utc": "2026-12-27T08:15:00Z",
+   "start_ist": "2026-12-27 13:45 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_runs",
+   "market": "1st innings - Bracewell, Michael total",
+   "team_scope": "",
+   "selection": "Michael Bracewell under 16.5",
+   "player_matched_as": "Michael Bracewell",
+   "player_id": "e38bce7a",
+   "player_team": "Melbourne Renegades",
+   "stat": "runs",
+   "inn": 0,
+   "line": 16.5,
+   "side": "under",
+   "best_odds": 1.9,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.9,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": null,
+   "implied_prob": 0.5263,
+   "fair_odds": 1.797,
+   "fair_prob": 0.5565,
+   "model_prob": 0.6255,
+   "market_prob": 0.5,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0573,
+   "edge_pct": 5.73,
+   "kelly_quarter_stake_pct": 1.59,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 63% vs market 50% for under 16.5 runs; form 17.3 runs/inn recency-weighted T20 (n_eff 50.6; last 5: 11, 17, 63, 65, 10), bats in 76% of games played; context adj: opposition strength +7%",
+   "notes": "3 market source(s) for fair price; model 0.626 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 50.6,
+    "expected": 17.54,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.763,
+    "venue_matched": "sydney showground stadium sydney",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": null,
+   "weather": null,
+   "alert_id": "6463accfeffc700b",
+   "alert_key": "male|Melbourne Renegades|Sydney Thunder|2026-12-27|batter_runs||Michael Bracewell under 16.5|16.5|under",
+   "alerted_at_ist": "2026-12-27 07:05 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
