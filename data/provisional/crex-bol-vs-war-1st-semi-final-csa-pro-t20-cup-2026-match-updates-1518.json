@@ -6,12 +6,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5M6.25.19.4.0.24.32.2.82L.5ZT/-/",
+          "73I.33.24.5.0.74.95.2.1FA.1F8/-/",
+          "882.10.14.1.0.46.54.2.82L.8II/-/",
+          "M0L.48.33.6.1.118.157.2.BN.1F8/-/",
+          "73P.22.21.1.1.105.130.1.82L/-/",
+          "2OV.13.6.0.2.116.156.2.BN.82L/-/",
+          "2PF.1.1.0.0/-",
+          "1EY.3.2.0.0.120.160.4.5ZT.HF3/-/",
+          "2ON/-",
+          "1G9/-",
+          "5XX/-"
+        ],
+        "bowl": [
+          "1FA.33.24.0.1",
+          "BN.35.24.0.2",
+          "5ZT.20.12.0.0",
+          "82L.24.24.0.3",
+          "128.23.24.0.0",
+          "5HV.24.12.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1EY": "Glenton Stuurman",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "1G9": "Akhona Mnyaka",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5HV": "Andile Mokgakane",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "5ZT": "Tristan Stubbs",
+          "73I": "Blayde Capell",
+          "73P": "Jhedli van Briesies",
+          "82L": "Matthew Boast",
+          "882": "Gavin Kaplan",
+          "8II": "Jordan Hermann",
+          "BN": "Beuran Hendricks",
+          "HF3": "Matthew de Villiers",
+          "M0L": "Gysbert Wege"
+        },
+        "partnerships": [
+          "5M6.25.19.73I.6.5.32.24",
+          "73I.12.8.882.10.14.22.22",
+          "73I.15.11.M0L.24.17.41.28",
+          "M0L.13.10.73P.22.21.35.31",
+          "M0L.11.5.2OV.13.6.26.11",
+          "M0L.0.1.2PF.1.1.1.2",
+          "2PF.0.0.1EY.3.2.3.2"
+        ]
+      },
       "runs": 160,
       "team": "Boland",
       "wickets": 7
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "8II.82.53.7.3/-",
+          "1F5.0.2.0.0.5.9.5.1EY/-/",
+          "CRD.24.15.4.0.36.64.8.2PF.73I/-/",
+          "5ZT.44.40.1.2/-",
+          "1F8/-",
+          "HF3/-",
+          "5HV/-",
+          "BN/-",
+          "1FA/-",
+          "82L/-",
+          "128/-"
+        ],
+        "bowl": [
+          "1EY.28.24.0.1",
+          "2PF.30.24.0.1",
+          "2ON.32.18.0.0",
+          "1G9.21.7.0.0",
+          "5XX.13.6.0.0",
+          "5M6.13.12.0.0",
+          "2OV.19.18.0.0"
+        ],
+        "extras": "2.5.5.1.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1EY": "Glenton Stuurman",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "1FA": "Kerwin Mungroo",
+          "1G9": "Akhona Mnyaka",
+          "2ON": "Lizaad Williams",
+          "2OV": "Ferisco Adams",
+          "2PF": "Imran Manack",
+          "5HV": "Andile Mokgakane",
+          "5M6": "Neil Brand",
+          "5XX": "Siyabonga Mahima",
+          "5ZT": "Tristan Stubbs",
+          "73I": "Blayde Capell",
+          "8": "Shadab Jakati",
+          "82L": "Matthew Boast",
+          "8II": "Jordan Hermann",
+          "BN": "Beuran Hendricks",
+          "CRD": "JP King",
+          "HF3": "Matthew de Villiers"
+        },
+        "partnerships": [
+          "8II.5.3.1F5.0.2.9.5",
+          "8II.29.16.CRD.24.15.54.31",
+          "8II.48.34.5ZT.44.40.99.74"
+        ]
+      },
       "runs": 163,
       "team": "Warriors",
       "wickets": 2

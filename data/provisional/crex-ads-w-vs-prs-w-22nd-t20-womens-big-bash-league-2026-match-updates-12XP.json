@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9Q7.51.40.8.0.67.89.1.38G/17.62-104.57/",
+          "6F8.9.7.2.0.12.13.2.101.32O/20.03-114.15/",
+          "PK.83.45.7.4/26.94-112.70",
+          "36M.2.5.0.0.73.92.1.B1Z/21.77-106.54/",
+          "3LB.44.19.6.2.109.168.2.PG.101/30.14-117.77/",
+          "789.9.5.1.0/13.53-127.78",
+          "SM/12.81-131.48",
+          "B3T/9.00-128.57",
+          "788/0.00-0.00",
+          "RT/12.14-110.39",
+          "W8/18.00-163.64"
+        ],
+        "bowl": [
+          "B1Z.23.24.0.1",
+          "101.29.18.0.1",
+          "PG.34.24.0.1",
+          "38G.41.24.0.1",
+          "3EX.42.18.0.0",
+          "77V.32.12.0.0"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "101": "Fatima Sana",
+          "2": "Ganapathi Vignesh",
+          "32O": "Chloe Piparo",
+          "36M": "Tahlia McGrath",
+          "38G": "Alana King",
+          "3EX": "Lilly Mills",
+          "3LB": "Madeline Penna",
+          "6F8": "Maia Bouchier",
+          "77V": "Amy Louise Edgar",
+          "788": "Ella Wilson",
+          "789": "Ellie Johnston",
+          "9Q7": "Emma de Broughe",
+          "B1Z": "Chloe Ainsworth",
+          "B3T": "Eleanor Larosa",
+          "PG": "Sophie Devine",
+          "PK": "Laura Wolvaardt",
+          "RT": "Megan Schutt",
+          "SM": "Amanda-Jade Wellington",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "9Q7.2.5.6F8.9.7.13.12",
+          "9Q7.49.35.PK.26.20.76.55",
+          "PK.1.1.36M.2.5.3.6",
+          "PK.32.17.3LB.44.19.76.36",
+          "PK.24.7.789.9.5.34.12"
+        ]
+      },
       "runs": 202,
       "team": "Adelaide Strikers Women",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PV.7.9.1.0.20.24.2.W8.6F8/47.02-126.60/",
+          "386.14.15.2.0.31.33.1.W8/24.80-105.00/",
+          "PG.0.2.0.0.22.24.2.W8.PK/35.38-127.27/",
+          "8SD.28.15.0.3.54.69.2.36M.789/18.85-155.06/",
+          "36C.41.30.5.0.87.117.2.RT.3LB/13.88-98.58/",
+          "32O.10.11.1.0.78.106.2.788.6F8/14.03-97.05/",
+          "38G.12.9.2.0.93.127.1.W8/15.19-108.51/",
+          "B1Z.7.8.0.0.111.143.2.W8.788/15.00-107.78/",
+          "101.10.10.1.0.107.141.3.SM/0.50-12.50/",
+          "3EX.4.7.0.0/6.00-84.91",
+          "77V.3.4.0.0/13.84-94.95"
+        ],
+        "bowl": [
+          "RT.32.24.0.1",
+          "788.27.24.0.1",
+          "W8.11.24.0.5",
+          "B3T.19.12.0.0",
+          "SM.31.24.0.1",
+          "36M.22.12.0.1"
+        ],
+        "extras": "1.8.6.0.0",
+        "names": {
+          "101": "Fatima Sana",
+          "2": "Ganapathi Vignesh",
+          "32O": "Chloe Piparo",
+          "36C": "Mikayla Hinkley",
+          "36M": "Tahlia McGrath",
+          "386": "Katie Mack",
+          "38G": "Alana King",
+          "3EX": "Lilly Mills",
+          "3LB": "Madeline Penna",
+          "6F8": "Maia Bouchier",
+          "77V": "Amy Louise Edgar",
+          "788": "Ella Wilson",
+          "789": "Ellie Johnston",
+          "8SD": "Freya Kemp",
+          "B1Z": "Chloe Ainsworth",
+          "B3T": "Eleanor Larosa",
+          "PG": "Sophie Devine",
+          "PK": "Laura Wolvaardt",
+          "PV": "Beth Mooney",
+          "RT": "Megan Schutt",
+          "SM": "Amanda-Jade Wellington",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "PV.7.9.386.12.11.24.20",
+          "386.0.0.PG.0.2.0.2",
+          "386.2.4.8SD.7.5.9.9",
+          "8SD.21.10.36C.12.13.36.23",
+          "36C.23.13.32O.10.11.37.24",
+          "36C.6.4.38G.4.5.11.9",
+          "38G.8.4.B1Z.2.2.10.6",
+          "B1Z.4.4.101.10.10.14.14",
+          "B1Z.1.2.3EX.1.2.2.4",
+          "3EX.3.5.77V.3.4.8.9"
+        ]
+      },
       "runs": 151,
       "team": "Perth Scorchers Women",
       "wickets": 9

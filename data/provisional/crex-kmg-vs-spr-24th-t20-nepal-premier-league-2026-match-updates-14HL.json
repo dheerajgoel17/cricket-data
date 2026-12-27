@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MX.6.4.0.1.4.7.2.CQD.4O3/23.50-276.47/",
+          "YU.1.4.0.0.15.8.5.CQD/12.20-124.49/",
+          "9MN.0.4.0.0.9.8.2.72V.6Z2/24.80-167.57/",
+          "11B.0.2.0.0.11.8.1.72V/19.00-105.56/",
+          "4NY.60.55.5.2.114.116.2.CQD.4O3/18.00-109.76/",
+          "10Y.16.25.1.0.77.62.4.4O3.I1L/19.67-84.29/",
+          "4XH.26.23.3.0/49.00-122.50",
+          "L0.2.3.0.0/-",
+          "72T/19.00-57.58",
+          "D73/-",
+          "D10/0.00-0.00"
+        ],
+        "bowl": [
+          "CQD.22.24.1.3",
+          "72V.16.18.0.2",
+          "YT.21.24.0.0",
+          "QNQ.21.24.0.0",
+          "907.19.18.0.0",
+          "4XN.21.12.0.0"
+        ],
+        "extras": "5.0.9.0.0",
+        "names": {
+          "10Y": "Aarif Sheikh",
+          "11B": "Ishan Pandey",
+          "2": "Ganapathi Vignesh",
+          "4NY": "Dipendra Singh Airee",
+          "4O3": "Bhim Sharki",
+          "4XH": "Tharindu Ratnayake",
+          "4XN": "Sahan Arachchige",
+          "6Z2": "Rashid Khan",
+          "72T": "Anil Kharel",
+          "72V": "Santosh Yadav",
+          "907": "Dushan Hemantha",
+          "9MN": "Brandon McMullen",
+          "CQD": "Jahandad Khan",
+          "D10": "Hemant Dhami",
+          "D73": "Dipak Bohra",
+          "I1L": "Sahil Patel",
+          "L0": "Fabian Allen",
+          "MX": "Scott Kuggeleijn",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC",
+          "YU": "Binod Bhandari"
+        },
+        "partnerships": [
+          "MX.6.4.YU.0.0.7.4",
+          "YU.1.1.9MN.0.4.1.5",
+          "YU.0.0.11B.0.2.0.2",
+          "YU.0.3.4NY.0.1.0.4",
+          "4NY.34.37.10Y.16.25.54.62",
+          "4NY.26.17.4XH.21.20.54.37",
+          "4XH.5.3.L0.2.3.9.6"
+        ]
+      },
       "runs": 125,
       "team": "Sudurpaschim Royals",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1ZM.11.7.1.1.10.12.4.L0/1.00-33.33/",
+          "4O3.0.1.0.0.4.6.2.MX.10Y/19.00-108.57/",
+          "7SJ.8.24.0.0.56.48.2.L0.72T/7.50-81.08/",
+          "72V.10.19.1.0.49.41.2.72T.MX/15.00-250.00/",
+          "4XN.0.2.0.0.51.44.2.72T.YU/67.00-191.43/",
+          "6Z2.35.31.5.0/30.00-150.00",
+          "907.21.18.1.1.86.82.4.L0.YU/-/",
+          "YT.8.12.0.0.108.104.2.D10.10Y/20.25-147.27/",
+          "CQD.5.7.0.0/13.00-114.71",
+          "I1L/18.67-94.92",
+          "QNQ/0.00-0.00"
+        ],
+        "bowl": [
+          "MX.15.24.0.1",
+          "D10.25.24.0.1",
+          "4XH.20.24.0.0",
+          "72T.18.24.0.2",
+          "L0.32.24.0.1"
+        ],
+        "extras": "4.4.11.1.0",
+        "names": {
+          "10Y": "Aarif Sheikh",
+          "1ZM": "Sam Heazlett",
+          "2": "Ganapathi Vignesh",
+          "4O3": "Bhim Sharki",
+          "4XH": "Tharindu Ratnayake",
+          "4XN": "Sahan Arachchige",
+          "6Z2": "Rashid Khan",
+          "72T": "Anil Kharel",
+          "72V": "Santosh Yadav",
+          "7SJ": "Mohammad Aadil Alam",
+          "907": "Dushan Hemantha",
+          "CQD": "Jahandad Khan",
+          "D10": "Hemant Dhami",
+          "I1L": "Sahil Patel",
+          "L0": "Fabian Allen",
+          "MX": "Scott Kuggeleijn",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC",
+          "YU": "Binod Bhandari"
+        },
+        "partnerships": [
+          "1ZM.5.3.4O3.0.1.6.4",
+          "1ZM.6.4.7SJ.0.2.6.6",
+          "7SJ.8.20.72V.10.19.29.39",
+          "7SJ.0.0.4XN.0.2.3.2",
+          "7SJ.0.2.6Z2.4.3.4.5",
+          "6Z2.11.11.907.21.18.34.29",
+          "6Z2.13.11.YT.8.12.22.23",
+          "6Z2.7.6.CQD.5.7.14.13"
+        ]
+      },
       "runs": 118,
       "team": "Kathmandu Gurkhas",
       "wickets": 7

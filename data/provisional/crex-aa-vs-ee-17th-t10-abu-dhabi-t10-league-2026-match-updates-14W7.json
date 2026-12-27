@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1BR.19.7.3.1.7.19.2.1SA.9M/53.33-231.88/",
+          "1IL.6.8.0.0.28.38.3.97/38.50-198.83/",
+          "CD.0.2.0.0.10.21.5.1SA/13.75-130.95/",
+          "162.9.12.0.0.30.39.3.97/15.00-137.76/",
+          "DB.55.15.2.7/22.13-192.39",
+          "4U.36.16.3.3/23.28-185.94",
+          "B8/27.11-200.55",
+          "NG/15.50-153.90",
+          "189/-",
+          "IK/6.00-60.00",
+          "G2I/16.00-177.78"
+        ],
+        "bowl": [
+          "9M.35.12.0.0",
+          "1SA.9.12.0.2",
+          "AM.25.12.0.0",
+          "97.21.12.0.2",
+          "YJ.38.12.0.0"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "189": "Amshi de Silva",
+          "1BR": "Paul Walter",
+          "1IL": "Tom Kohler-Cadmore",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "4U": "Andre Russell",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "AM": "Hardus Viljoen",
+          "B8": "Moeen Ali",
+          "CD": "Sam Billings",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "IK": "Alzarri Joseph",
+          "NG": "Dwaine Pretorius",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "1BR.19.7.1IL.0.0.19.7",
+          "1IL.0.1.CD.0.2.2.3",
+          "1IL.6.7.162.9.11.17.18",
+          "162.0.1.DB.1.1.1.2",
+          "DB.54.14.4U.36.16.92.30"
+        ]
+      },
       "runs": 131,
       "team": "Arabian Aces",
       "wickets": 4
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "214.0.1.0.0.1.0.1.189/27.07-175.46/",
+          "8K.10.3.1.1.5.16.2.189.DB/19.06-164.17/",
+          "B7.8.6.1.0.15.30.2.189.IK/29.31-185.85/",
+          "D8.5.4.1.0.13.29.2.189.162/31.39-203.32/",
+          "97.11.10.1.0.39.75.1.IK/33.80-215.74/",
+          "1SA.33.16.3.2.42.81.2.IK.B8/7.40-127.59/",
+          "BX.5.4.1.0.44.81.2.G2I.1BR/5.00-166.67/",
+          "AM.6.6.0.0/1.00-100.00",
+          "CJ4.6.5.1.0.52.93.2.NG.1IL/0.00-0.00/",
+          "9M.0.5.0.0/21.00-140.00",
+          "YJ/0.00-0.00"
+        ],
+        "bowl": [
+          "189.18.12.0.4",
+          "IK.21.12.0.2",
+          "DB.11.6.0.0",
+          "4U.9.6.0.0",
+          "NG.25.12.0.1",
+          "G2I.10.12.0.1"
+        ],
+        "extras": "0.0.10.0.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "189": "Amshi de Silva",
+          "1BR": "Paul Walter",
+          "1IL": "Tom Kohler-Cadmore",
+          "1SA": "Chris Green",
+          "2": "Ganapathi Vignesh",
+          "214": "Kyle Mayers",
+          "4U": "Andre Russell",
+          "8K": "Alex Hales",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "AM": "Hardus Viljoen",
+          "B7": "Shimron Hetmyer",
+          "B8": "Moeen Ali",
+          "BX": "KS Bharat",
+          "CJ4": "Haider Razzaq",
+          "D8": "Rovman Powell",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "IK": "Alzarri Joseph",
+          "NG": "Dwaine Pretorius",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "214.0.1.8K.0.0.0.1",
+          "8K.10.3.B7.1.1.16.4",
+          "B7.7.4.D8.5.4.13.8",
+          "B7.0.1.97.1.1.1.2",
+          "97.10.9.1SA.33.15.45.24",
+          "1SA.0.1.BX.5.2.6.3",
+          "BX.0.2.AM.0.0.0.2",
+          "AM.5.3.CJ4.6.5.12.8",
+          "AM.1.3.9M.0.5.1.8"
+        ]
+      },
       "runs": 94,
       "team": "Emirates Eagles",
       "wickets": 8

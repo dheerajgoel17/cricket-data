@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B59.62.55.3.0.115.104.1.SS/27.90-103.32/",
+          "2Y5.0.3.0.0.5.3.1.MHU/17.50-110.89/",
+          "TV.2.6.0.0.15.8.4.H8L/30.65-112.16/",
+          "TU.4.8.1.0.29.21.2.1GX.MHU/33.92-110.32/",
+          "GJ1.1.10.0.0.48.26.8.SS.8W7/21.67-114.04/",
+          "WG.9.12.0.0.69.49.1.H8L/14.33-94.99/",
+          "6AW.16.14.1.0.101.86.1.1GX/13.32-103.66/",
+          "VP.5.5.0.0.109.98.1.T6/14.50-116.00/",
+          "DOY.7.5.0.0/10.14-68.27",
+          "VR.1.2.0.0/1.63-23.64",
+          "VC/3.35-50.53"
+        ],
+        "bowl": [
+          "MHU.15.24.0.1",
+          "H8L.33.24.0.1",
+          "1GX.18.24.0.2",
+          "SS.15.24.0.2",
+          "T6.30.24.0.1"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "1GX": "Sathya Sandeepani",
+          "2Y5": "Katherine Fraser",
+          "6AW": "Megan McColl",
+          "8": "Shadab Jakati",
+          "8W7": "Kaushini Nuthyangana",
+          "B59": "Darcey Carter",
+          "DOY": "Chloe Abel",
+          "GJ1": "Pippa Sproul",
+          "H8L": "Chethana Vimukthi",
+          "MHU": "Nimasha Meepage",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "VC": "Abtaha Maqsood",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey",
+          "WG": "Priyanaz Chatterji"
+        },
+        "partnerships": [
+          "B59.3.2.2Y5.0.3.3.5",
+          "B59.3.4.TV.2.6.5.10",
+          "B59.8.6.TU.4.8.13.14",
+          "B59.4.9.GJ1.1.10.5.19",
+          "B59.13.9.WG.9.12.23.21",
+          "B59.19.18.6AW.16.14.37.32",
+          "B59.7.3.VP.5.5.12.8",
+          "B59.5.4.DOY.1.2.6.6",
+          "DOY.6.3.VR.1.2.7.5"
+        ]
+      },
       "runs": 111,
       "team": "Scotland Women",
       "wickets": 8
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "8W6.49.41.3.1.108.109.8.2Y5.TV/18.53-89.91/",
+          "QZ.0.1.0.0.2.3.5.TU/14.60-87.05/",
+          "7GF.16.23.1.0.37.43.2.VC.TV/23.55-109.51/",
+          "UH.24.26.2.0.77.77.2.DOY.VP/27.12-101.96/",
+          "T6.2.5.0.0.86.83.2.VC.TV/15.23-107.84/",
+          "1GQ.0.2.0.0.88.83.5.VC/20.03-102.35/",
+          "8W7.16.11.0.1/13.25-110.42",
+          "1GX.0.0.0.0/0.00-0.00",
+          "SS/5.00-58.25",
+          "H8L/0.00-0.00",
+          "MHU/1.00-50.00"
+        ],
+        "bowl": [
+          "TU.26.19.0.1",
+          "VR.12.6.0.0",
+          "VP.27.24.0.0",
+          "2Y5.22.24.0.1",
+          "VC.18.24.0.3",
+          "DOY.8.12.0.1"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "1GQ": "Nilakshi de Silva",
+          "1GX": "Sathya Sandeepani",
+          "2Y5": "Katherine Fraser",
+          "7GF": "Imesha Dulani",
+          "8": "Shadab Jakati",
+          "8W6": "Vishmi Gunaratne",
+          "8W7": "Kaushini Nuthyangana",
+          "DOY": "Chloe Abel",
+          "H8L": "Chethana Vimukthi",
+          "MHU": "Nimasha Meepage",
+          "QZ": "Hasini Perera",
+          "SS": "Sugandika Kumari",
+          "T6": "Kavisha Dilhari",
+          "TU": "Kathryn Bryce",
+          "TV": "Sarah Jennifer Bryce",
+          "UH": "Harshitha Madavi Samarawickrama",
+          "VC": "Abtaha Maqsood",
+          "VP": "Kirstie Gordon",
+          "VR": "Hannah Rainey"
+        },
+        "partnerships": [
+          "8W6.3.1.QZ.0.1.3.2",
+          "8W6.18.12.7GF.16.23.40.35",
+          "8W6.9.14.UH.24.26.34.40",
+          "8W6.3.4.T6.2.5.6.9",
+          "8W6.0.0.1GQ.0.2.0.2",
+          "8W6.16.10.8W7.10.10.26.20",
+          "8W7.6.1.1GX.0.0.6.1"
+        ]
+      },
       "runs": 115,
       "team": "Sri Lanka Women",
       "wickets": 6

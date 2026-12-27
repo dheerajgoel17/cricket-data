@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7AR.58.29.5.4.64.120.2.64T.5K7/-/",
+          "EN7.5.5.1.0.8.14.2.5K7.60D/-/",
+          "7JE.21.10.1.1.26.62.1.5K7/-/",
+          "5P9.37.27.2.3.72.132.2.60D.K80/-/",
+          "EOT.46.24.2.4.112.221.5.K80/-/",
+          "EL.63.26.6.5/-",
+          "8OH.4.2.1.0.114.225.2.K80.4P7/-/",
+          "EOS.0.0.0.0/-",
+          "10/-",
+          "7RU/-",
+          "B2H/-"
+        ],
+        "bowl": [
+          "A1H.37.18.0.0",
+          "5K7.37.24.0.2",
+          "K80.59.24.0.2",
+          "60D.53.24.0.1",
+          "5JG.27.18.0.0",
+          "64T.26.12.0.1"
+        ],
+        "extras": "0.4.2.3.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "4P7": "Abdul Samad",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5P9": "Ayush Badoni",
+          "60D": "Umran Malik",
+          "64T": "Vivrant Sharma",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "7RU": "Mayank Yadav",
+          "8OH": "Harshit Rana",
+          "A1H": "Sunil Kumar",
+          "B2H": "Suyash Sharma",
+          "EL": "Himmat Singh",
+          "EN7": "Sarthak Ranjan",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya",
+          "K80": "Brijesh Sharma"
+        },
+        "partnerships": [
+          "7AR.5.3.EN7.5.5.14.8",
+          "7AR.26.9.7JE.21.10.48.19",
+          "7AR.27.17.5P9.30.22.58.39",
+          "5P9.7.5.EOT.5.3.12.8",
+          "EOT.41.21.EL.45.20.89.41",
+          "EL.0.0.8OH.4.2.4.2",
+          "EL.18.6.EOS.0.0.18.6"
+        ]
+      },
       "runs": 243,
       "team": "Delhi",
       "wickets": 6
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "5IK.23.15.1.3.12.27.2.8OH.EN7/-/",
+          "5IA.7.6.1.0.26.51.1.7RU/-/",
+          "GUF.70.61.9.3.115.140.2.7AR.EOS/-/",
+          "64T.0.4.0.0.30.52.2.7RU.EN7/-/",
+          "4P7.9.4.2.0.38.67.2.7RU.8OH/-/",
+          "MJC.1.2.0.0.41.69.2.7RU.EN7/-/",
+          "5JG.2.3.0.0.47.72.8.B2H.EOT/-/",
+          "5K7.2.7.0.0.59.82.1.B2H/-/",
+          "K80.3.7.0.0.71.88.1.7RU/-/",
+          "A1H.5.10.1.0/-",
+          "60D.0.0.0.0.115.140.13/-/"
+        ],
+        "bowl": [
+          "10.13.12.0.0",
+          "8OH.47.24.0.1",
+          "B2H.26.24.0.2",
+          "7RU.14.18.0.5",
+          "EOS.18.24.0.0",
+          "5P9.16.12.0.0",
+          "7AR.0.1.0.1"
+        ],
+        "extras": "2.4.8.4.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "13": "Shikhar Dhawan",
+          "4P7": "Abdul Samad",
+          "5IA": "Shubham Khajuria",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5K7": "Yudhvir Singh",
+          "5P9": "Ayush Badoni",
+          "60D": "Umran Malik",
+          "64T": "Vivrant Sharma",
+          "7AR": "Priyansh Arya",
+          "7RU": "Mayank Yadav",
+          "8OH": "Harshit Rana",
+          "A1H": "Sunil Kumar",
+          "B2H": "Suyash Sharma",
+          "EN7": "Sarthak Ranjan",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya",
+          "GUF": "Yawer Hassan Khan",
+          "K80": "Brijesh Sharma",
+          "MJC": "Rydham Sharma"
+        },
+        "partnerships": [
+          "5IK.23.15.5IA.0.0.27.15",
+          "5IA.7.6.GUF.12.8.24.14",
+          "GUF.0.0.64T.0.4.1.4",
+          "GUF.5.4.4P7.9.4.15.8",
+          "GUF.1.1.MJC.1.2.2.3",
+          "GUF.1.3.5JG.2.3.3.6",
+          "GUF.4.5.5K7.2.7.10.12",
+          "GUF.3.5.K80.3.7.6.12",
+          "GUF.44.35.A1H.5.10.52.45"
+        ]
+      },
       "runs": 140,
       "team": "Jammu and Kashmir",
       "wickets": 10

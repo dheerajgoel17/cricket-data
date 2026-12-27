@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1IL.0.1.0.0.1.0.1.A5R/39.40-199.06/",
+          "1BR.6.5.1.0.11.12.1.HH/77.00-240.63/",
+          "DB.4.8.0.0.21.17.2.J7H.B57/22.91-196.64/",
+          "162.0.1.0.0.12.12.5.HH/16.88-139.18/",
+          "B8.3.8.0.0.28.27.2.1CR.B57/28.04-204.20/",
+          "CD.10.8.0.1.33.29.1.J7H/15.00-132.35/",
+          "4U.46.18.5.3.59.90.2.1CR.5K/22.33-181.69/",
+          "NG.12.10.0.1.57.89.2.1CR.1HU/15.77-156.49/",
+          "G2I.1.1.0.0/15.00-187.50",
+          "IK.2.1.0.0/4.00-44.44",
+          "1JM/2.50-50.00"
+        ],
+        "bowl": [
+          "A5R.6.12.0.1",
+          "HH.23.12.0.2",
+          "J7H.3.12.0.2",
+          "1CR.21.12.0.3",
+          "5GC.35.12.0.0"
+        ],
+        "extras": "0.4.3.1.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "1BR": "Paul Walter",
+          "1CR": "Romario Shepherd",
+          "1HU": "Aneurin Donald",
+          "1IL": "Tom Kohler-Cadmore",
+          "1JM": "Richard Gleeson",
+          "2": "Ganapathi Vignesh",
+          "4U": "Andre Russell",
+          "5GC": "Nuwan Thushara",
+          "5K": "Sunil Narine",
+          "A5R": "Muhammad Rohid Khan",
+          "B57": "Khawaja Nafay",
+          "B8": "Moeen Ali",
+          "CD": "Sam Billings",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "HH": "Mohammad Amir",
+          "IK": "Alzarri Joseph",
+          "J7H": "Tahir Zaman",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "1IL.0.1.1BR.0.0.0.1",
+          "1BR.6.5.DB.2.5.12.10",
+          "DB.0.0.162.0.1.0.1",
+          "DB.2.3.B8.3.6.5.9",
+          "B8.0.2.CD.10.5.10.7",
+          "CD.0.3.4U.2.2.2.5",
+          "4U.44.15.NG.12.10.60.25",
+          "4U.0.1.G2I.1.1.1.2",
+          "G2I.0.0.IK.2.1.2.1"
+        ]
+      },
       "runs": 92,
       "team": "Arabian Aces",
       "wickets": 8
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1HU.5.7.0.0.13.12.2.4U.G2I/16.75-209.38/",
+          "JR.19.15.2.0.26.28.2.G2I.DB/20.18-184.82/",
+          "B57.3.5.0.0.24.24.2.NG.4U/42.71-226.52/",
+          "5R.27.11.0.4.50.78.2.4U.DB/15.28-158.78/",
+          "1CR.2.5.0.0.35.37.2.NG.G2I/20.58-176.43/",
+          "GE.22.14.1.2.59.83.2.G2I.CD/24.20-192.06/",
+          "5K.0.1.0.0.51.78.2.4U.1IL/5.25-127.27/",
+          "J7H.2.2.0.0/14.00-155.56",
+          "HH.1.1.0.0/7.00-70.00",
+          "5GC/0.00-0.00",
+          "A5R/0.00-0.00"
+        ],
+        "bowl": [
+          "1JM.21.12.0.0",
+          "IK.24.12.0.0",
+          "4U.12.12.0.3",
+          "NG.11.12.0.2",
+          "G2I.16.12.0.2"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "1CR": "Romario Shepherd",
+          "1HU": "Aneurin Donald",
+          "1IL": "Tom Kohler-Cadmore",
+          "1JM": "Richard Gleeson",
+          "2": "Ganapathi Vignesh",
+          "4U": "Andre Russell",
+          "5GC": "Nuwan Thushara",
+          "5K": "Sunil Narine",
+          "5R": "Kieron Pollard",
+          "A5R": "Muhammad Rohid Khan",
+          "B57": "Khawaja Nafay",
+          "CD": "Sam Billings",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "IK": "Alzarri Joseph",
+          "J7H": "Tahir Zaman",
+          "JR": "Andre Fletcher",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "1HU.5.7.JR.7.6.12.13",
+          "JR.8.7.B57.3.5.12.12",
+          "JR.4.2.5R.0.0.4.2",
+          "5R.7.4.1CR.2.5.9.9",
+          "5R.20.7.GE.20.8.41.15",
+          "GE.0.0.5K.0.1.0.1",
+          "GE.2.6.J7H.2.2.5.8",
+          "J7H.0.0.HH.1.1.1.1"
+        ]
+      },
       "runs": 84,
       "team": "UAE Bulls",
       "wickets": 7

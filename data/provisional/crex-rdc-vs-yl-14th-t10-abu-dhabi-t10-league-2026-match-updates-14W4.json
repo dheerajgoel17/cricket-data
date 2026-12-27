@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1CU.24.12.1.2.21.46.2.21J.D25/28.52-221.12/",
+          "1CQ.66.28.6.5.52.122.2.9P.1C7/15.00-165.52/",
+          "B6.26.11.0.4.41.97.2.MV.1FX/28.85-216.27/",
+          "EH.3.5.0.0/28.25-219.72",
+          "3DX.0.2.0.0.55.124.4.1FX.D25/23.09-193.30/",
+          "ME.9.2.0.1/28.00-166.10",
+          "CO/28.33-180.85",
+          "182/2.00-50.00",
+          "AO/18.43-195.45",
+          "4XS/8.00-72.73",
+          "13T/18.00-180.00"
+        ],
+        "bowl": [
+          "5XK.22.12.0.0",
+          "21J.29.12.0.1",
+          "MV.33.12.0.1",
+          "9P.18.12.0.1",
+          "N1.15.6.0.0",
+          "D25.14.6.0.0"
+        ],
+        "extras": "0.5.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13T": "Naseem Shah",
+          "182": "Ali Naseer",
+          "1C7": "Tom Moores",
+          "1CQ": "Brandon King",
+          "1CU": "Philip Salt",
+          "1FX": "Andries Gous",
+          "21J": "Akeal Hosein",
+          "3DX": "Muhammad Waseem",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "9P": "Jason Holder",
+          "AO": "Chris Jordan",
+          "B6": "Nicholas Pooran",
+          "CO": "Keemo Paul",
+          "D25": "Khuzaima Bin Tanvir",
+          "EH": "Sherfane Rutherford",
+          "ME": "Gulbadin Naib",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "1CU.24.12.1CQ.21.9.46.21",
+          "1CQ.20.9.B6.26.11.51.20",
+          "1CQ.25.10.EH.0.1.25.11",
+          "EH.1.1.3DX.0.2.2.3",
+          "EH.2.3.ME.9.2.12.5"
+        ]
+      },
       "runs": 136,
       "team": "Royal Desert Champions",
       "wickets": 4
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "GB.8.8.1.0.10.11.2.13T.AO/23.86-173.06/",
+          "1FX.0.1.0.0.6.8.3.4XS/28.75-172.50/",
+          "16L.1.2.0.0.12.12.2.13T.EH/6.20-147.62/",
+          "K2.9.10.1.0.25.24.2.182.CO/22.76-193.50/",
+          "1C7.40.21.3.3/28.86-183.64",
+          "N1.32.13.1.4.48.72.2.13T.1CU/19.77-182.92/",
+          "9P.0.1.0.0.50.73.1.AO/18.75-200.00/",
+          "MV.3.4.0.0/0.00-0.00",
+          "5XK/4.00-160.00",
+          "21J/28.25-154.79",
+          "D25/21.00-123.53"
+        ],
+        "bowl": [
+          "4XS.13.12.0.1",
+          "13T.17.12.0.3",
+          "AO.17.12.0.1",
+          "182.25.12.0.1",
+          "CO.9.6.0.0",
+          "ME.15.6.0.0"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13T": "Naseem Shah",
+          "16L": "Ansh Tandon",
+          "182": "Ali Naseer",
+          "1C7": "Tom Moores",
+          "1CU": "Philip Salt",
+          "1FX": "Andries Gous",
+          "21J": "Akeal Hosein",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "9P": "Jason Holder",
+          "AO": "Chris Jordan",
+          "CO": "Keemo Paul",
+          "D25": "Khuzaima Bin Tanvir",
+          "EH": "Sherfane Rutherford",
+          "GB": "James Vince",
+          "K2": "Dasun Shanaka",
+          "ME": "Gulbadin Naib",
+          "MV": "David Willey",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "GB.7.5.1FX.0.1.8.6",
+          "GB.1.3.16L.1.1.3.4",
+          "16L.0.1.K2.1.1.1.2",
+          "K2.8.9.1C7.4.4.12.13",
+          "1C7.14.10.N1.32.13.48.23",
+          "1C7.1.1.9P.0.1.1.2",
+          "1C7.21.6.MV.3.4.24.10"
+        ]
+      },
       "runs": 97,
       "team": "Yas Lions",
       "wickets": 6

@@ -6,12 +6,116 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8TX.37.32.2.2.51.63.2.1HK.1HD/8.93-78.82/",
+          "AVL.42.35.2.3.80.93.2.1HL.1H9/23.15-112.11/",
+          "SN.37.27.3.1/20.91-100.00",
+          "R8.59.26.10.1/16.89-108.67",
+          "8TW/15.81-105.18",
+          "AVE/13.83-121.17",
+          "8TV/10.94-103.68",
+          "DEB/8.00-66.67",
+          "S5/4.67-54.26",
+          "88Q/0.67-16.67",
+          "DDW/0.00-0.00"
+        ],
+        "bowl": [
+          "1HD.56.24.0.0",
+          "1HA.28.24.0.0",
+          "6V7.34.24.0.0",
+          "1HK.34.24.0.1",
+          "1HL.28.24.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1H9": "Natthakan Chantham",
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "6V7": "Sunida Chaturongrattana",
+          "88Q": "Waheeda Akhtar",
+          "8TV": "Tuba Hassan",
+          "8TW": "Gull Feroza",
+          "8TX": "Sadaf Shamas",
+          "AVE": "Eyman Fatima",
+          "AVL": "Shawaal Zulfiqar",
+          "DDW": "Momina Riasat",
+          "DEB": "Tasmia Rubab",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "SN": "Muneeba Ali"
+        },
+        "partnerships": [
+          "8TX.37.32.AVL.25.19.63.51",
+          "AVL.17.16.SN.13.13.30.29",
+          "SN.24.14.R8.59.26.87.40"
+        ]
+      },
       "runs": 180,
       "team": "Pakistan Women",
       "wickets": 2
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1H9.43.24.7.1.52.90.1.8TV/31.29-99.37/",
+          "1HD.33.22.2.2.43.74.2.DEB.S5/11.57-83.38/",
+          "1HH.10.6.2.0.53.91.4.SN/29.80-91.59/",
+          "1H7.23.27.1.0.104.141.1.S5/23.44-81.82/",
+          "QOH.20.23.0.0.101.139.2.DDW.8TX/0.00-0.00/",
+          "1HE.8.8.0.0/13.90-89.38",
+          "6V6.5.6.0.0.116.154.1.DEB/11.42-73.49/",
+          "1HK.2.2.0.0.118.156.1.DEB/4.43-76.88/",
+          "1HL.0.2.0.0.120.156.1.DEB/6.60-60.00/",
+          "1HA/13.50-72.13",
+          "6V7/8.23-62.94"
+        ],
+        "bowl": [
+          "88Q.24.12.0.0",
+          "DEB.18.18.0.4",
+          "DDW.25.24.0.1",
+          "S5.29.24.0.1",
+          "8TV.34.18.0.1",
+          "R8.24.24.0.0"
+        ],
+        "extras": "0.2.10.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1H7": "Naruemol Chaiwai",
+          "1H9": "Natthakan Chantham",
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HE": "Chanida Sutthiruang",
+          "1HH": "Nannapat Koncharoenkai",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "6V6": "Aphisara Suwanchonrathi",
+          "6V7": "Sunida Chaturongrattana",
+          "88Q": "Waheeda Akhtar",
+          "8TV": "Tuba Hassan",
+          "8TX": "Sadaf Shamas",
+          "DDW": "Momina Riasat",
+          "DEB": "Tasmia Rubab",
+          "QOH": "Sarnsiree Plant",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "SN": "Muneeba Ali"
+        },
+        "partnerships": [
+          "1H9.37.21.1HD.33.22.74.43",
+          "1H9.6.3.1HH.10.6.16.9",
+          "1HH.0.0.1H7.1.1.1.1",
+          "1H7.22.25.QOH.20.23.48.48",
+          "1H7.0.1.1HE.2.2.2.3",
+          "1HE.6.6.6V6.5.6.13.12",
+          "1HE.0.0.1HK.2.2.2.2",
+          "1HE.0.0.1HL.0.2.0.2"
+        ]
+      },
       "runs": 156,
       "team": "Thailand Women",
       "wickets": 8

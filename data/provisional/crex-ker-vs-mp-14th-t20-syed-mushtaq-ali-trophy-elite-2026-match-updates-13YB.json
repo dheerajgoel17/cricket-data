@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "72.4.3.1.0.3.4.1.AZ/-/",
+          "5TL.10.10.0.1.31.30.2.DS9.5S6/-/",
+          "ETD.1.5.0.0.10.7.2.DS9.63H/-/",
+          "5TH.69.53.5.2.112.130.2.DS9.AZ/-/",
+          "ACU.32.35.2.1.92.97.2.DRL.8DV/-/",
+          "2WK.6.8.0.0.115.133.2.AZ.DSD/-/",
+          "EY3.2.4.0.0/-",
+          "EG2.2.2.0.0/-",
+          "ETT/-",
+          "5TN/-",
+          "E7/-"
+        ],
+        "bowl": [
+          "AZ.29.24.0.2",
+          "DS9.28.18.0.3",
+          "DTG.22.18.0.0",
+          "5S6.17.24.0.0",
+          "DRL.18.18.0.1",
+          "63H.16.18.0.0"
+        ],
+        "extras": "1.7.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2WK": "Vishnu Vinod",
+          "5S6": "Kumar Kartikeya",
+          "5TH": "Salman Nizar",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "63H": "Rahul Batham",
+          "72": "Sanju Samson",
+          "8DV": "Akshat Raghuwanshi",
+          "ACU": "Akhil Scaria",
+          "AZ": "Avesh Khan",
+          "DRL": "Shivang Kumar",
+          "DS9": "Tripuresh Singh",
+          "DSD": "Ankush Singh",
+          "DTG": "Shivam Shukla",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "ETD": "Imran Ahammed",
+          "ETT": "Biju Narayanan",
+          "EY3": "Nikhil M"
+        },
+        "partnerships": [
+          "72.4.3.5TL.0.0.4.3",
+          "5TL.2.2.ETD.1.5.3.7",
+          "5TL.8.8.5TH.11.13.23.21",
+          "5TH.32.26.ACU.32.35.67.61",
+          "5TH.26.14.2WK.5.6.33.20",
+          "2WK.1.2.EY3.0.1.3.3",
+          "EY3.2.3.EG2.2.2.5.5"
+        ]
+      },
       "runs": 138,
       "team": "Kerala",
       "wickets": 6
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "DSD.5.5.1.0.6.6.3.5TN/-/",
+          "8DV.45.28.4.2.55.80.1.ETT/-/",
+          "DRL.15.11.0.1.33.57.2.EG2.ETD/-/",
+          "DRM.26.18.0.2.67.95.2.E7.72/-/",
+          "5S3.36.29.2.1/-",
+          "DSE.3.5.0.0.77.103.2.EG2.5TL/-/",
+          "63H.10.16.0.0/-",
+          "DTG/-",
+          "DS9/-",
+          "AZ/-",
+          "5S6/-"
+        ],
+        "bowl": [
+          "5TN.23.18.0.1",
+          "E7.26.18.0.1",
+          "ETT.28.22.0.1",
+          "EG2.23.24.0.2",
+          "EY3.30.24.0.0",
+          "ACU.11.6.0.0"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5S3": "Rajat Patidar",
+          "5S6": "Kumar Kartikeya",
+          "5TL": "Mohammed Azharuddeen",
+          "5TN": "MD Nidheesh",
+          "63H": "Rahul Batham",
+          "72": "Sanju Samson",
+          "8DV": "Akshat Raghuwanshi",
+          "ACU": "Akhil Scaria",
+          "AZ": "Avesh Khan",
+          "DRL": "Shivang Kumar",
+          "DRM": "Apurve Dwivedi",
+          "DS9": "Tripuresh Singh",
+          "DSD": "Ankush Singh",
+          "DSE": "Aniket Verma",
+          "DTG": "Shivam Shukla",
+          "E7": "KM Asif",
+          "EG2": "Karthik B Nair",
+          "ETD": "Imran Ahammed",
+          "ETT": "Biju Narayanan",
+          "EY3": "Nikhil M"
+        },
+        "partnerships": [
+          "DSD.5.5.8DV.1.1.6.6",
+          "8DV.36.16.DRL.15.11.51.27",
+          "8DV.8.11.DRM.15.11.23.22",
+          "DRM.11.7.5S3.4.5.15.12",
+          "5S3.3.5.DSE.3.5.8.10",
+          "5S3.29.19.63H.10.16.39.35"
+        ]
+      },
       "runs": 142,
       "team": "Madhya Pradesh",
       "wickets": 5
