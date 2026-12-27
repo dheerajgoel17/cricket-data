@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DBE.5.6.1.0.8.5.2.D0P.5U1/-/",
+          "8E0.0.2.0.0.6.5.1.EO/-/",
+          "D2X.20.9.2.2.24.30.2.D0P.CY/-/",
+          "A0Y.1.1.0.0.12.10.4.D0P/-/",
+          "BB.34.35.4.0.81.30.3.5KN/-/",
+          "274.72.40.7.4.107.151.4.CY/-/",
+          "93Q.17.17.0.1.113.159.2.D0P.CY/-/",
+          "EH4.11.7.1.0.118.165.2.139.CY/-/",
+          "B2F.2.3.0.0.120.166.1.139/-/",
+          "EGE.1.1.0.0/-",
+          "64L/-"
+        ],
+        "bowl": [
+          "EO.26.24.0.1",
+          "D0P.35.24.0.3",
+          "139.28.24.0.2",
+          "CW.41.24.0.0",
+          "5KN.36.24.0.1"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "139": "Atit Sheth",
+          "274": "Aman Khan",
+          "5KN": "Ninad Rathva",
+          "5U1": "Bhanu Pania",
+          "64L": "Gaurav Yadav",
+          "8E0": "Ajay Rohera",
+          "93Q": "Krishna Dutt Pandey",
+          "A0Y": "Parameeswaran Sivaraman",
+          "B2F": "Raghav Goyal",
+          "BB": "Jayant Yadav",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "D2X": "Akash Pugazhendi",
+          "DBE": "Vedant Bhardwaj",
+          "EGE": "Adil Ayub Tunda",
+          "EH4": "Sidak Singh",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 166,
       "team": "Puducherry",
       "wickets": 9
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "173.8.10.1.0.20.19.2.EGE.274/-/",
+          "5KQ.0.2.0.0.8.6.2.EGE.D2X/-/",
+          "60N.56.45.8.0.105.133.2.274.93Q/-/",
+          "CW.4.5.0.0.26.25.2.64L.EH4/-/",
+          "139.37.23.1.2.73.25.2.EH4.274/-/",
+          "CY.5.5.0.0.81.108.4.A0Y/-/",
+          "5U1.1.6.0.0.92.114.2.BB.8E0/-/",
+          "5KN.10.8.2.0.101.125.2.64L.93Q/-/",
+          "A0H.15.6.2.1.113.149.1.EGE/-/",
+          "EO.1.2.0.0.109.138.1.EGE/-/",
+          "D0P.7.2.0.0/-"
+        ],
+        "bowl": [
+          "64L.33.24.0.2",
+          "EGE.30.23.0.4",
+          "BB.28.24.0.1",
+          "EH4.18.24.0.1",
+          "274.22.12.0.1",
+          "B2F.16.6.0.0"
+        ],
+        "extras": "1.1.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "139": "Atit Sheth",
+          "173": "Shashwat Rawat",
+          "274": "Aman Khan",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5U1": "Bhanu Pania",
+          "60N": "Shivalik Sharma",
+          "64L": "Gaurav Yadav",
+          "8E0": "Ajay Rohera",
+          "93Q": "Krishna Dutt Pandey",
+          "A0H": "Mahesh Pithiya",
+          "A0Y": "Parameeswaran Sivaraman",
+          "B2F": "Raghav Goyal",
+          "BB": "Jayant Yadav",
+          "CW": "Krunal Pandya",
+          "CY": "Jitesh Sharma",
+          "D0P": "Raj Limbani",
+          "D2X": "Akash Pugazhendi",
+          "EGE": "Adil Ayub Tunda",
+          "EH4": "Sidak Singh",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Baroda",
       "wickets": 10

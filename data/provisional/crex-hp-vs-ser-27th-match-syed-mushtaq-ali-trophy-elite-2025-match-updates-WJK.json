@@ -6,12 +6,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D0N.6.3.0.1.3.6.2.5OG.CS7/-/",
+          "AW.3.5.0.0.16.15.2.5NR.C9A/-/",
+          "5LT.49.34.5.2.67.89.2.B2I.64A/-/",
+          "A24.27.23.1.2.60.84.2.C9A.5LL/-/",
+          "G0W.75.35.6.5/-",
+          "654.20.14.0.2.110.170.4.B2I/-/",
+          "M86.1.2.0.0.115.184.2.C9A.CS7/-/",
+          "5IS.13.4.1.1/-",
+          "BZ7/-",
+          "5IL/-",
+          "5IY/-"
+        ],
+        "bowl": [
+          "5OG.24.24.0.1",
+          "B2I.31.24.0.1",
+          "5NR.26.24.0.1",
+          "64H.32.12.0.0",
+          "5LL.36.12.0.0",
+          "C9A.31.18.0.2",
+          "CS7.17.6.0.0"
+        ],
+        "extras": "1.1.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5LL": "Mohit Jangra",
+          "5LT": "Ekant Sen",
+          "5NR": "Vikas Yadav",
+          "5OG": "Pulkit Narang",
+          "64A": "Mohit Ahlawat",
+          "64H": "Abhishek Tiwari",
+          "654": "Nikhil Gangta",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "B2I": "Mohit Rathee",
+          "BZ7": "Aryaman Singh",
+          "C9A": "Vishal Gaur",
+          "CS7": "Vineet Dhankhar",
+          "D0N": "Innesh Mahajan",
+          "G0W": "Mridul Surroch",
+          "M86": "Rahul Chauhan"
+        },
+        "partnerships": []
+      },
       "runs": 199,
       "team": "Himachal Pradesh",
       "wickets": 6
     },
     {
       "balls": 101,
+      "card": {
+        "bat": [
+          "7PE.19.13.3.1.20.23.2.BZ7.5IL/-/",
+          "64H.0.3.0.0.14.15.2.5IL.A24/-/",
+          "B2I.0.3.0.0.17.15.2.5IL.AW/-/",
+          "64A.7.7.1.0.32.32.2.5IY.5IL/-/",
+          "CS7.32.19.2.2.55.73.2.5IY.G0W/-/",
+          "5O0.17.13.3.0.61.77.2.M86.AW/-/",
+          "5V9.7.11.0.0.73.90.2.M86.G0W/-/",
+          "5LL.22.12.1.2.92.113.2.BZ7.A24/-/",
+          "5OG.2.3.0.0.80.99.2.5IL.D0N/-/",
+          "5NR.7.10.1.0/-",
+          "C9A.2.7.0.0.101.116.1.5IY/-/"
+        ],
+        "bowl": [
+          "G0W.28.12.0.0",
+          "BZ7.19.24.0.2",
+          "5IL.16.18.0.3",
+          "5IY.12.17.0.3",
+          "5IS.27.18.0.0",
+          "M86.14.12.0.2"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5LL": "Mohit Jangra",
+          "5NR": "Vikas Yadav",
+          "5O0": "Vikas Hathwala",
+          "5OG": "Pulkit Narang",
+          "5V9": "Nakul Sharma",
+          "64A": "Mohit Ahlawat",
+          "64H": "Abhishek Tiwari",
+          "7PE": "Gaurav Kochar",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "B2I": "Mohit Rathee",
+          "BZ7": "Aryaman Singh",
+          "C9A": "Vishal Gaur",
+          "CS7": "Vineet Dhankhar",
+          "D0N": "Innesh Mahajan",
+          "G0W": "Mridul Surroch",
+          "M86": "Rahul Chauhan"
+        },
+        "partnerships": []
+      },
       "runs": 116,
       "team": "Services",
       "wickets": 10

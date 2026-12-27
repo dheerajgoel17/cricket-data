@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MAD.17.21.2.1.29.29.2.E3.E8/-/",
+          "63S.6.6.1.0.19.18.4.E8/-/",
+          "5IV.3.5.0.0.38.42.1.62Y/-/",
+          "G34.46.38.6.0.109.137.2.E3.62Y/-/",
+          "G6E.19.13.3.0.58.69.2.5UT.5UR/-/",
+          "6U.12.6.1.1.68.83.2.K05.5UR/-/",
+          "63Y.40.26.2.3/-",
+          "LRT.8.6.1.0/-",
+          "5JE/-",
+          "5JB/-",
+          "LPZ/-"
+        ],
+        "bowl": [
+          "G0V.8.12.1.0",
+          "E3.48.24.0.2",
+          "5UT.32.24.0.1",
+          "5UZ.24.24.0.0",
+          "62Y.26.24.0.1",
+          "K0T.8.6.0.0",
+          "K05.12.6.0.1"
+        ],
+        "extras": "1.1.6.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5IV": "Subhranshu Senapati",
+          "5JB": "Pappu Roy",
+          "5JE": "Rajesh Mohanty",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62Y": "Harsh Dubey",
+          "63S": "Sandeep Pattnaik",
+          "63Y": "Prayash Singh",
+          "6U": "Biplap Samantray",
+          "E3": "Darshan Nalkande",
+          "E8": "Dhruv Shorey",
+          "G0V": "Parth Rekhade",
+          "G34": "Sambit Baral",
+          "G6E": "Subham Satrujit",
+          "K05": "Adhyayan Daga",
+          "K0T": "Varun Bisht",
+          "LPZ": "Soumya Lenka",
+          "LRT": "Sourav Gouda",
+          "MAD": "Aditya Rout"
+        },
+        "partnerships": []
+      },
       "runs": 160,
       "team": "Odisha",
       "wickets": 6
     },
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "5UR.16.9.2.1.14.24.2.5JE.63S/-/",
+          "9TD.73.40.5.5/-",
+          "K05.0.1.0.0.15.24.2.5JE.G6E/-/",
+          "E8.69.39.6.3/-",
+          "62Y/-",
+          "5UZ/-",
+          "G0V/-",
+          "K0T/-",
+          "E3/-",
+          "K29/-",
+          "5UT/-"
+        ],
+        "bowl": [
+          "5JE.32.18.0.2",
+          "LPZ.22.12.0.0",
+          "5JB.49.23.0.0",
+          "63Y.30.18.0.0",
+          "6U.18.12.0.0",
+          "G34.9.6.0.0"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5JB": "Pappu Roy",
+          "5JE": "Rajesh Mohanty",
+          "5UR": "Atharva Taide",
+          "5UT": "Nachiket Bhute",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62Y": "Harsh Dubey",
+          "63S": "Sandeep Pattnaik",
+          "63Y": "Prayash Singh",
+          "6U": "Biplap Samantray",
+          "9TD": "Aman Mokhade",
+          "E3": "Darshan Nalkande",
+          "E8": "Dhruv Shorey",
+          "G0V": "Parth Rekhade",
+          "G34": "Sambit Baral",
+          "G6E": "Subham Satrujit",
+          "K05": "Adhyayan Daga",
+          "K0T": "Varun Bisht",
+          "K29": "Shivam Deshmukh",
+          "LPZ": "Soumya Lenka"
+        },
+        "partnerships": []
+      },
       "runs": 163,
       "team": "Vidarbha",
       "wickets": 2

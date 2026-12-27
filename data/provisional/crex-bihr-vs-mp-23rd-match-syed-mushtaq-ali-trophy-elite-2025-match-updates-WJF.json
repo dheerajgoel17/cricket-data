@@ -6,12 +6,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DSD.25.17.4.1.26.40.2.M8K.5S1/-/",
+          "DS8.8.5.2.0.9.14.4.M8K/-/",
+          "AUO.50.44.3.2.92.109.2.5Y3.5S1/-/",
+          "39.0.4.0.0.30.41.2.M8K.FGJ/-/",
+          "DSE.1.2.0.0.33.43.4.5WG.5S1/-/",
+          "5S8.55.34.1.4/-",
+          "63H.12.5.1.1.104.133.2.M8K.7E3/-/",
+          "DRL.12.7.1.0.118.167.2.M8K.CSB/-/",
+          "DS9.7.2.0.1.120.174.4.FGJ.CSB/-/",
+          "DTG/-",
+          "5S6/-"
+        ],
+        "bowl": [
+          "CSB.36.18.0.0",
+          "M8K.39.24.0.4",
+          "5Y3.26.24.0.1",
+          "5S1.23.24.0.0",
+          "IFR.21.18.0.0",
+          "M8J.27.12.0.0"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "39": "Harpreet Singh Bhatia",
+          "5S1": "Sakibul Gani",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5WG": "Akash Raj",
+          "5Y3": "Suraj Kashyap",
+          "63H": "Rahul Batham",
+          "7E3": "Bipin Saurabh",
+          "AUO": "Harsh Gawli",
+          "CSB": "Nawaz Khan",
+          "DRL": "Shivang Kumar",
+          "DS8": "Abhishek Pathak",
+          "DS9": "Tripuresh Singh",
+          "DSD": "Ankush Singh",
+          "DSE": "Aniket Verma",
+          "DTG": "Shivam Shukla",
+          "FGJ": "Ayush Loharuka",
+          "IFR": "Khalid Alam",
+          "M8J": "Bhanu Kumar",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "DSD.4.4.DS8.8.5.14.9",
+          "DSD.21.13.AUO.5.4.26.17",
+          "AUO.0.0.39.0.4.1.4",
+          "AUO.1.1.DSE.1.2.2.3",
+          "AUO.44.39.5S8.21.20.66.59",
+          "5S8.12.7.63H.12.5.24.12",
+          "5S8.22.7.DRL.12.7.34.14",
+          "5S8.0.0.DS9.7.2.7.2"
+        ]
+      },
       "runs": 174,
       "team": "Madhya Pradesh",
       "wickets": 8
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "5S1.12.5.3.0.5.12.2.5S8.39/-/",
+          "DBT.13.9.1.1.21.32.2.DTG.39/-/",
+          "FGJ.12.10.2.0.26.38.2.DS9.39/-/",
+          "7E3.32.24.3.2.68.87.2.DRL.39/-/",
+          "A16.17.21.1.0.70.88.2.DRL.DS9/-/",
+          "5WG.14.16.0.1.97.106.2.DTG.5S6/-/",
+          "5Y3.3.7.0.0.83.96.1.DRL/-/",
+          "IFR.3.6.0.0.100.108.4.5S8.DTG/-/",
+          "M8J.2.4.0.0.105.111.2.DS9.63H/-/",
+          "M8K.3.8.0.0.116.112.2.63H.AUO/-/",
+          "CSB.0.6.0.0/-"
+        ],
+        "bowl": [
+          "5S8.32.18.0.1",
+          "DS9.11.18.0.2",
+          "DTG.20.24.0.2",
+          "63H.10.8.0.1",
+          "DRL.25.24.0.3",
+          "5S6.14.24.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "39": "Harpreet Singh Bhatia",
+          "5S1": "Sakibul Gani",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5WG": "Akash Raj",
+          "5Y3": "Suraj Kashyap",
+          "63H": "Rahul Batham",
+          "7E3": "Bipin Saurabh",
+          "A16": "Piyush Singh",
+          "AUO": "Harsh Gawli",
+          "CSB": "Nawaz Khan",
+          "DBT": "Vaibhav Sooryavanshi",
+          "DRL": "Shivang Kumar",
+          "DS9": "Tripuresh Singh",
+          "DTG": "Shivam Shukla",
+          "FGJ": "Ayush Loharuka",
+          "IFR": "Khalid Alam",
+          "M8J": "Bhanu Kumar",
+          "M8K": "Mohammed Izhar"
+        },
+        "partnerships": [
+          "5S1.12.5.DBT.0.0.12.5",
+          "DBT.13.9.FGJ.7.7.20.16",
+          "FGJ.5.3.7E3.1.2.6.5",
+          "7E3.31.22.A16.17.20.49.42",
+          "A16.0.1.5WG.1.1.1.2",
+          "5WG.5.6.5Y3.3.7.8.13",
+          "5WG.8.9.IFR.2.5.10.14",
+          "IFR.1.1.M8J.1.2.2.3",
+          "M8J.1.2.M8K.2.3.3.5",
+          "M8K.1.5.CSB.0.6.1.11"
+        ]
+      },
       "runs": 112,
       "team": "Bihar",
       "wickets": 10

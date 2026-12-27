@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BX.30.25.3.1.55.64.5.5PK/-/",
+          "5N8.2.4.0.0.8.8.2.4O1.3P/-/",
+          "7XM.4.4.1.0.12.12.2.4O1.5PW/-/",
+          "DX.10.8.2.0.31.30.1.4O1/-/",
+          "AU.48.40.4.2.104.129.2.5PG.3P/-/",
+          "8ZN.0.1.0.0.56.64.4.FCM/-/",
+          "E76.44.32.2.3/-",
+          "5O1.5.3.1.0.108.136.2.5PG.175/-/",
+          "C4E.7.4.1.0/-",
+          "5O2/-",
+          "2WP/-"
+        ],
+        "bowl": [
+          "BG.27.18.0.0",
+          "4O1.25.24.0.3",
+          "EJ.21.12.0.0",
+          "175.17.24.0.0",
+          "5PK.24.24.0.1",
+          "5PG.24.12.0.2",
+          "A23.18.6.0.0"
+        ],
+        "extras": "0.3.5.1.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2WP": "Prithvi Raj",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5N8": "Ashwin Hebbar",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "7XM": "Shaik Rasheed",
+          "8ZN": "Panduranga Raju",
+          "A23": "Suryansh Shedge",
+          "AU": "Ricky Bhui",
+          "BG": "Shardul Thakur",
+          "BX": "KS Bharat",
+          "C4E": "Satyanarayana Raju",
+          "DX": "Saurabh Kumar",
+          "E76": "SDNV Prasad",
+          "EJ": "Shivam Dube",
+          "FCM": "Ayush Mhatre"
+        },
+        "partnerships": [
+          "BX.6.4.5N8.2.4.8.8",
+          "BX.0.0.7XM.4.4.4.4",
+          "BX.8.11.DX.10.8.18.19",
+          "BX.16.10.AU.16.15.34.25",
+          "AU.0.0.8ZN.0.1.0.1",
+          "AU.32.25.E76.29.23.65.48",
+          "E76.1.1.5O1.5.3.7.4",
+          "E76.14.8.C4E.7.4.23.12"
+        ]
+      },
       "runs": 159,
       "team": "Andhra",
       "wickets": 7
     },
     {
       "balls": 92,
+      "card": {
+        "bat": [
+          "FCM.104.59.5.9/-",
+          "3P.18.12.0.2.34.57.2.2WP.AU/-/",
+          "2Y.31.21.1.2/-",
+          "BG/-",
+          "EJ/-",
+          "4O1/-",
+          "5PK/-",
+          "175/-",
+          "A23/-",
+          "5PW/-",
+          "5PG/-"
+        ],
+        "bowl": [
+          "5O2.45.18.0.0",
+          "C4E.37.12.0.0",
+          "2WP.25.24.0.1",
+          "DX.24.24.0.0",
+          "5O1.27.14.0.0"
+        ],
+        "extras": "4.0.5.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2WP": "Prithvi Raj",
+          "2Y": "Suryakumar Yadav",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5O1": "KV Sasikanth",
+          "5O2": "Cheepurapalli Stephen",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "A23": "Suryansh Shedge",
+          "AU": "Ricky Bhui",
+          "BG": "Shardul Thakur",
+          "C4E": "Satyanarayana Raju",
+          "DX": "Saurabh Kumar",
+          "EJ": "Shivam Dube",
+          "FCM": "Ayush Mhatre"
+        },
+        "partnerships": [
+          "FCM.32.22.3P.18.12.57.34",
+          "FCM.72.37.2Y.31.21.105.58"
+        ]
+      },
       "runs": 162,
       "team": "Mumbai",
       "wickets": 1

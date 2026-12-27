@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "C8A.38.19.3.3.51.89.2.D1.96H/-/",
+          "7P0.7.6.1.0.8.8.2.171.EI/-/",
+          "AV.43.28.6.1.56.93.2.24M.171/-/",
+          "FSM.46.31.3.4.106.171.2.171.24M/-/",
+          "CK.48.30.7.0/-",
+          "A0Q.6.4.1.0.114.192.2.24M.D1/-/",
+          "7OY.5.3.1.0/-",
+          "DE/-",
+          "8FU/-",
+          "1DO/-",
+          "16W/-"
+        ],
+        "bowl": [
+          "8E4.38.24.0.0",
+          "171.41.24.0.2",
+          "24M.39.24.0.2",
+          "BJ.45.24.0.0",
+          "D1.36.24.0.1"
+        ],
+        "extras": "1.1.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "16W": "Akash Singh",
+          "171": "Vidyadhar Patil",
+          "1DO": "Kamlesh Nagarkoti",
+          "24M": "Vyshak Vijaykumar",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8E4": "Vidwath Kaverappa",
+          "8FU": "Ashok Sharma",
+          "96H": "Smaran Ravichandran",
+          "A0Q": "Kunal Singh Rathore",
+          "AV": "Deepak Hooda",
+          "BJ": "Shreyas Gopal",
+          "C8A": "Bharat Sharma",
+          "CK": "Mahipal Lomror",
+          "D1": "Praveen Dubey",
+          "DE": "Rahul Chahar",
+          "EI": "Devdutt Padikkal",
+          "FSM": "Kartik Sharma"
+        },
+        "partnerships": [
+          "C8A.1.2.7P0.7.6.8.8",
+          "C8A.37.17.AV.43.26.81.43",
+          "AV.0.2.FSM.4.3.4.5",
+          "FSM.42.28.CK.32.23.78.51",
+          "CK.13.4.A0Q.6.4.21.8",
+          "CK.3.3.7OY.5.3.9.6"
+        ]
+      },
       "runs": 201,
       "team": "Rajasthan",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EI.32.23.6.0.41.51.2.DE.8FU/-/",
+          "4C.6.8.1.0.15.16.2.8FU.1DO/-/",
+          "27I.2.5.0.0.23.19.2.16W.7P0/-/",
+          "7K.51.32.6.1.90.133.2.8FU.DE/-/",
+          "96H.48.31.2.2/-",
+          "27U.6.4.1.0.98.144.5.1DO/-/",
+          "D1.6.3.1.0.101.150.2.1DO.C8A/-/",
+          "BJ.4.3.1.0.105.155.2.8FU.A0Q/-/",
+          "171.27.8.2.3.113.184.1.1DO/-/",
+          "24M.9.3.0.1/-",
+          "8E4/-"
+        ],
+        "bowl": [
+          "7OY.33.24.0.0",
+          "16W.33.24.0.1",
+          "8FU.43.24.0.3",
+          "DE.26.18.0.1",
+          "1DO.52.24.0.3",
+          "7P0.12.6.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "16W": "Akash Singh",
+          "171": "Vidyadhar Patil",
+          "1DO": "Kamlesh Nagarkoti",
+          "24M": "Vyshak Vijaykumar",
+          "27I": "Krishnan Shrijith",
+          "27U": "Abhinav Manohar",
+          "4C": "Mayank Agarwal",
+          "7K": "Karun Nair",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8E4": "Vidwath Kaverappa",
+          "8FU": "Ashok Sharma",
+          "96H": "Smaran Ravichandran",
+          "A0Q": "Kunal Singh Rathore",
+          "BJ": "Shreyas Gopal",
+          "C8A": "Bharat Sharma",
+          "D1": "Praveen Dubey",
+          "DE": "Rahul Chahar",
+          "EI": "Devdutt Padikkal"
+        },
+        "partnerships": [
+          "EI.8.7.4C.6.8.16.15",
+          "EI.1.3.27I.2.5.3.8",
+          "EI.23.13.7K.7.5.32.18",
+          "7K.44.27.96H.37.22.82.49",
+          "96H.4.4.27U.6.4.11.8",
+          "96H.0.0.D1.6.3.6.3",
+          "96H.1.1.BJ.4.3.5.4",
+          "96H.0.0.171.27.8.29.8",
+          "96H.6.4.24M.9.3.16.7"
+        ]
+      },
       "runs": 200,
       "team": "Karnataka",
       "wickets": 8

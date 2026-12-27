@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7AR.10.10.2.0.18.26.2.70.5MV/-/",
+          "7JE.47.30.7.1.61.94.2.5MV.C6A/-/",
+          "C1.76.41.3.7.103.169.2.2C.5MW/-/",
+          "5P9.33.25.1.2.110.177.2.C6L.5MW/-/",
+          "1DA.17.8.0.2/-",
+          "EL.18.6.3.1/-",
+          "EOT/-",
+          "B2H/-",
+          "5PC/-",
+          "DCZ/-",
+          "EOS/-"
+        ],
+        "bowl": [
+          "2C.22.24.0.1",
+          "5MX.49.24.0.0",
+          "70.44.18.0.1",
+          "5MV.30.18.0.1",
+          "5MG.25.12.0.0",
+          "C6K.12.6.0.0",
+          "C6L.22.18.0.1"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "12": "Manpreet Gony",
+          "1DA": "Anuj Rawat",
+          "2C": "Jaydev Unadkat",
+          "5MG": "Prerak Mankad",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5P9": "Ayush Badoni",
+          "5PC": "Simarjeet Singh",
+          "70": "Chirag Jani",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "C6A": "Ruchit Ahir",
+          "C6K": "Luckyraj Vaghela",
+          "C6L": "Parswaraj Rana",
+          "DCZ": "Prince Yadav",
+          "EL": "Himmat Singh",
+          "EOS": "Digvesh Singh Rathi",
+          "EOT": "Tejasvi Dahiya"
+        },
+        "partnerships": [
+          "7AR.10.10.7JE.14.8.26.18",
+          "7JE.33.22.C1.34.21.68.43",
+          "C1.42.20.5P9.32.22.75.42",
+          "5P9.1.3.1DA.7.4.8.7",
+          "1DA.10.4.EL.18.6.30.10"
+        ]
+      },
       "runs": 207,
       "team": "Delhi",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5MW.14.14.1.0.41.66.2.EOS.EL/-/",
+          "5MR.32.19.5.1.27.45.2.B2H.C1/-/",
+          "5MG.50.28.3.3.79.117.1.B2H/-/",
+          "7DZ.9.10.0.1.57.94.5.B2H/-/",
+          "C6L.24.23.1.1.104.156.12/-/",
+          "C6A.39.21.3.2/-",
+          "C6K.23.7.2.2/-",
+          "5MV/-",
+          "2C/-",
+          "70/-",
+          "5MX/-"
+        ],
+        "bowl": [
+          "EOS.31.24.0.1",
+          "DCZ.45.24.0.0",
+          "B2H.20.24.0.3",
+          "5PC.67.24.0.0",
+          "5P9.33.24.0.0"
+        ],
+        "extras": "0.1.3.2.0",
+        "names": {
+          "12": "Manpreet Gony",
+          "2C": "Jaydev Unadkat",
+          "5MG": "Prerak Mankad",
+          "5MR": "Harvik Desai",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "5P9": "Ayush Badoni",
+          "5PC": "Simarjeet Singh",
+          "70": "Chirag Jani",
+          "7DZ": "Jay Gohil",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "C6A": "Ruchit Ahir",
+          "C6K": "Luckyraj Vaghela",
+          "C6L": "Parswaraj Rana",
+          "DCZ": "Prince Yadav",
+          "EL": "Himmat Singh",
+          "EOS": "Digvesh Singh Rathi"
+        },
+        "partnerships": [
+          "5MW.10.9.5MR.32.19.45.28",
+          "5MW.4.5.5MG.17.9.21.14",
+          "5MG.18.7.7DZ.9.10.28.17",
+          "5MG.15.12.C6L.8.10.23.22",
+          "C6L.16.13.C6A.21.12.39.25",
+          "C6A.18.9.C6K.23.7.41.16"
+        ]
+      },
       "runs": 197,
       "team": "Saurashtra",
       "wickets": 5

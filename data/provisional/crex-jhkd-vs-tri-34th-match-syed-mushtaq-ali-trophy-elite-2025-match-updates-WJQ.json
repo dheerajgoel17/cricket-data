@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "63P.42.29.6.1.59.83.2.DG.CM/-/",
+          "AD.6.4.1.0.11.13.2.DH5.CM/-/",
+          "A13.2.3.0.0.15.16.2.4P5.177/-/",
+          "M31.7.8.1.0.30.41.2.5OQ.8C9/-/",
+          "9Q.59.41.8.1.114.171.2.4P5.5X3/-/",
+          "CT.7.11.0.0.79.110.2.DG.62T/-/",
+          "5I8.42.41.0.5.116.177.2.5X3.62T/-/",
+          "B70.1.1.0.0/-",
+          "5V3.4.3.0.0/-",
+          "5IQ/-",
+          "M89/-"
+        ],
+        "bowl": [
+          "4P5.40.24.0.2",
+          "DH5.38.24.0.1",
+          "5OQ.8.6.0.1",
+          "16Y.31.24.0.0",
+          "DG.29.24.0.2",
+          "5X3.34.18.0.1"
+        ],
+        "extras": "0.2.9.1.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "5OQ": "Utkarsh Singh",
+          "5V3": "Sankar Paul",
+          "5X3": "Bal Krishna",
+          "62T": "Rajandeep Singh",
+          "63P": "Bikramkumar Das",
+          "8C9": "Pankaj Kumar",
+          "9Q": "Vijay Shankar",
+          "A13": "Sridam Paul",
+          "AD": "Hanuma Vihari",
+          "B70": "Viki Saha",
+          "CM": "Ishan Kishan",
+          "CT": "Swapnil Singh",
+          "DG": "Anukul Roy",
+          "DH5": "Saurabh Shekhar",
+          "M31": "Sentu Sarkar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": []
+      },
       "runs": 182,
       "team": "Tripura",
       "wickets": 7
     },
     {
       "balls": 105,
+      "card": {
+        "bat": [
+          "CM.113.50.10.8/-",
+          "5OQ.5.6.1.0.9.6.2.B70.5IQ/-/",
+          "177.6.11.1.0.26.32.2.5IQ.B70/-/",
+          "4P5.53.40.4.1/-",
+          "D9S/-",
+          "DG/-",
+          "8C9/-",
+          "5X3/-",
+          "16Y/-",
+          "DGV/-",
+          "DH5/-"
+        ],
+        "bowl": [
+          "5I8.22.24.0.0",
+          "B70.47.24.0.1",
+          "5IQ.37.18.0.1",
+          "M89.32.21.0.0",
+          "5V3.33.12.0.0",
+          "CT.14.6.0.0"
+        ],
+        "extras": "0.0.6.2.0",
+        "names": {
+          "16Y": "Sushant Mishra",
+          "177": "Kumar Kushagra",
+          "2": "Ganapathi Vignesh",
+          "4P5": "Virat Singh",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "5OQ": "Utkarsh Singh",
+          "5V3": "Sankar Paul",
+          "5X3": "Bal Krishna",
+          "8C9": "Pankaj Kumar",
+          "B70": "Viki Saha",
+          "CM": "Ishan Kishan",
+          "CT": "Swapnil Singh",
+          "D9S": "Robin Minz",
+          "DG": "Anukul Roy",
+          "DGV": "Vikas Kumar",
+          "DH5": "Saurabh Shekhar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": []
+      },
       "runs": 185,
       "team": "Jharkhand",
       "wickets": 2

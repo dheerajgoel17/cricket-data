@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5RM.74.40.10.2.86.152.2.LI7.LGE/-/",
+          "24B.26.19.4.0.28.41.2.5OA.AF/-/",
+          "M85.35.20.0.3.75.137.3.LI7/-/",
+          "24I.15.15.1.0.98.163.2.5OA.LGE/-/",
+          "5RB.36.17.3.2/-",
+          "61Y.17.9.0.1/-",
+          "5R9/-",
+          "7L/-",
+          "M84/-",
+          "FFU/-",
+          "620/-"
+        ],
+        "bowl": [
+          "GJW.55.24.0.0",
+          "M9D.30.18.0.0",
+          "5OA.30.24.0.2",
+          "AXV.23.12.0.0",
+          "5P3.41.24.0.0",
+          "LI7.32.18.0.2"
+        ],
+        "extras": "1.2.8.0.0",
+        "names": {
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "5OA": "Nabam Tempol",
+          "5P3": "Techi Neri",
+          "5R9": "Imliwati Lemtur",
+          "5RB": "Chetan Bist",
+          "5RM": "Joshua Ozukum",
+          "61Y": "Hem Chetri",
+          "620": "Akavi Yeptho",
+          "7L": "Ronit More",
+          "AF": "Thalaivan Sargunam",
+          "AXV": "TNR Mohith",
+          "FFU": "Dip Jugan Borah",
+          "GJW": "Mibom Mosu",
+          "LGE": "Techi Sania",
+          "LI7": "Likha Sonia",
+          "M84": "Saurav Kumar",
+          "M85": "Nchumbemo Humtsoe",
+          "M9D": "Gandhi Ayush"
+        },
+        "partnerships": []
+      },
       "runs": 214,
       "team": "Nagaland",
       "wickets": 4
     },
     {
       "balls": 101,
+      "card": {
+        "bat": [
+          "5OP.25.16.3.1.29.38.2.7L.5RB/-/",
+          "G2K.37.37.2.2.72.80.1.620/-/",
+          "M00.0.3.0.0.32.39.2.24I.24B/-/",
+          "5P3.12.18.1.0.74.80.2.5R9.61Y/-/",
+          "AF.0.0.0.0.76.80.4.5RM/-/",
+          "LGE.1.7.0.0.90.92.3.24I/-/",
+          "5OA.7.5.1.0.81.87.2.620.5RM/-/",
+          "LI7.6.10.0.0/-",
+          "GJW.0.1.0.0.92.93.5.620/-/",
+          "AXV.1.2.0.0.99.97.5.24I/-/",
+          "M9D.0.2.0.0.101.97.5.24I/-/"
+        ],
+        "bowl": [
+          "M84.25.12.0.0",
+          "FFU.10.12.0.0",
+          "7L.17.12.0.1",
+          "24I.10.23.0.4",
+          "5R9.11.18.0.1",
+          "620.20.24.0.3"
+        ],
+        "extras": "0.4.4.0.0",
+        "names": {
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "5": "Murali Vijay",
+          "5OA": "Nabam Tempol",
+          "5OP": "Neelam Obi",
+          "5P3": "Techi Neri",
+          "5R9": "Imliwati Lemtur",
+          "5RB": "Chetan Bist",
+          "5RM": "Joshua Ozukum",
+          "61Y": "Hem Chetri",
+          "620": "Akavi Yeptho",
+          "7L": "Ronit More",
+          "AF": "Thalaivan Sargunam",
+          "AXV": "TNR Mohith",
+          "FFU": "Dip Jugan Borah",
+          "G2K": "Kara Hakap",
+          "GJW": "Mibom Mosu",
+          "LGE": "Techi Sania",
+          "LI7": "Likha Sonia",
+          "M00": "Jainath Mansingh",
+          "M84": "Saurav Kumar",
+          "M9D": "Gandhi Ayush"
+        },
+        "partnerships": []
+      },
       "runs": 97,
       "team": "Arunachal Pradesh",
       "wickets": 10

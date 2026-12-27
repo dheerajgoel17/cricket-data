@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "A1X.0.1.0.0.1.1.2.7E0.G3U/-/",
+          "5L8.41.37.5.0.84.98.3.U/-/",
+          "5L3.17.20.2.0.38.46.3.E7/-/",
+          "D5.0.1.0.0.39.46.5.E7/-/",
+          "7CI.35.23.1.3.81.97.3.U/-/",
+          "5LM.1.4.0.0.86.98.8.G3U.72/-/",
+          "A1Z.4.5.0.0.98.107.1.G3U/-/",
+          "5V7.3.10.0.0.105.113.2.7XL.U/-/",
+          "DN.6.6.0.0.109.116.5.E7/-/",
+          "5W8.3.7.0.0/-",
+          "5LR.1.5.0.0.119.120.2.5TN.E7/-/"
+        ],
+        "bowl": [
+          "7E0.15.18.0.1",
+          "5TN.20.17.0.1",
+          "U.27.24.0.2",
+          "E7.16.18.0.3",
+          "G3U.29.24.0.2",
+          "7XL.13.18.0.1"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5L3": "Shashank Chandrakar",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5TN": "MD Nidheesh",
+          "5V7": "Anand Rao",
+          "5W8": "Sourabh Majumdar",
+          "72": "Sanju Samson",
+          "7CI": "Sanjeet Jitendra Desai",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "E7": "KM Asif",
+          "G3U": "Vignesh Puthur",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "A1X.0.1.5L8.0.0.1.1",
+          "5L8.27.17.5L3.17.20.45.37",
+          "5L8.0.0.D5.0.1.0.1",
+          "5L8.14.19.7CI.35.23.51.42",
+          "5L8.0.1.5LM.1.2.1.3",
+          "5LM.0.2.A1Z.0.0.0.2",
+          "A1Z.4.5.5V7.2.7.9.12",
+          "5V7.1.3.DN.5.4.6.7",
+          "DN.1.2.5W8.1.2.3.4",
+          "5W8.2.5.5LR.1.5.4.10"
+        ]
+      },
       "runs": 120,
       "team": "Chhattisgarh",
       "wickets": 10
     },
     {
       "balls": 64,
+      "card": {
+        "bat": [
+          "72.43.15.2.5.26.72.2.5LR.5V7/-/",
+          "5TG.33.17.3.2.36.84.1.DN/-/",
+          "5TH.16.18.0.1/-",
+          "2WK.22.14.0.2/-",
+          "7XL/-",
+          "ETD/-",
+          "U/-",
+          "E7/-",
+          "5TN/-",
+          "7E0/-",
+          "G3U/-"
+        ],
+        "bowl": [
+          "5LR.26.18.0.1",
+          "5LM.38.18.0.0",
+          "5W8.23.6.0.0",
+          "DN.30.18.0.1",
+          "5V7.4.4.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2WK": "Vishnu Vinod",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5TG": "Rohan Kunnummal",
+          "5TH": "Salman Nizar",
+          "5TN": "MD Nidheesh",
+          "5V7": "Anand Rao",
+          "5W8": "Sourabh Majumdar",
+          "72": "Sanju Samson",
+          "7E0": "Sharafuddeen N M",
+          "7XL": "Abdul Basith",
+          "DN": "Shubham Agarwal",
+          "E7": "KM Asif",
+          "ETD": "Imran Ahammed",
+          "G3U": "Vignesh Puthur",
+          "U": "Ankit Sharma"
+        },
+        "partnerships": [
+          "72.43.15.5TG.23.11.72.26",
+          "5TG.10.6.5TH.2.4.12.10",
+          "5TH.14.14.2WK.22.14.37.28"
+        ]
+      },
       "runs": 121,
       "team": "Kerala",
       "wickets": 2

@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1DH.148.52.8.16.103.267.2.5KW.5KX/-/",
+          "EN.70.35.8.4.75.205.2.64S.5KW/-/",
+          "CI.11.6.1.1.82.223.5.5KW/-/",
+          "5JX.39.15.2.4.116.299.2.CTQ.64S/-/",
+          "5KC.22.9.2.2.114.293.2.2K.64S/-/",
+          "AXL.7.2.0.1/-",
+          "7D4.2.2.0.0/-",
+          "7O3/-",
+          "EA/-",
+          "ER/-",
+          "7D1/-"
+        ],
+        "bowl": [
+          "2K.61.24.0.1",
+          "CTQ.59.18.0.1",
+          "5KX.43.18.0.0",
+          "5KW.55.24.0.2",
+          "7DD.21.6.0.0",
+          "1D8.27.12.0.0",
+          "64S.41.18.0.1"
+        ],
+        "extras": "0.3.7.1.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "64S": "Pradipta Pramanik",
+          "7D1": "Ashwani Kumar",
+          "7D4": "Nehal Wadhera",
+          "7DD": "Karan Lal",
+          "7O3": "Gurnoor Brar",
+          "AXL": "Naman Dhir",
+          "CI": "Anmolpreet Singh",
+          "CTQ": "Saksham Chaudhary",
+          "EA": "Mayank Markande",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": []
+      },
       "runs": 310,
       "team": "Punjab",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "87L.6.4.1.0.8.7.2.7O3.EN/-/",
+          "7DD.1.3.0.0.5.3.2.1DH.AXL/-/",
+          "5KI.130.66.13.8/-",
+          "1D8.0.2.0.0.10.7.2.7O3.EA/-/",
+          "64P.4.9.0.0.30.46.1.ER/-/",
+          "7DC.1.2.0.0.44.71.2.ER.1DH/-/",
+          "5KX.1.2.0.0.47.73.2.ER.7D4/-/",
+          "CTQ.2.5.0.0.57.89.2.ER.CI/-/",
+          "64S.9.14.0.0.84.115.2.7D4.CI/-/",
+          "5KW.31.7.0.5.93.152.2.7D4.ER/-/",
+          "2K.6.7.0.0/-"
+        ],
+        "bowl": [
+          "1DH.50.18.0.1",
+          "7O3.40.24.0.2",
+          "ER.23.24.0.4",
+          "7D1.30.24.0.0",
+          "AXL.13.6.0.0",
+          "EA.20.12.0.0",
+          "7D4.19.12.0.2"
+        ],
+        "extras": "0.3.3.1.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "2K": "Mohammed Shami",
+          "5KI": "Abhimanyu Easwaran",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "7D1": "Ashwani Kumar",
+          "7D4": "Nehal Wadhera",
+          "7DC": "Shakir Habib Gandhi",
+          "7DD": "Karan Lal",
+          "7O3": "Gurnoor Brar",
+          "87L": "Abishek Porel",
+          "AXL": "Naman Dhir",
+          "CI": "Anmolpreet Singh",
+          "CTQ": "Saksham Chaudhary",
+          "EA": "Mayank Markande",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar"
+        },
+        "partnerships": []
+      },
       "runs": 198,
       "team": "Bengal",
       "wickets": 9

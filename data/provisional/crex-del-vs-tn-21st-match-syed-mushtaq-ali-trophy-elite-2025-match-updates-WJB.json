@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6Q4.54.40.8.1.72.115.2.DCZ.5P9/-/",
+          "6LU.72.41.7.3.87.144.2.B2H.7JE/-/",
+          "6M2.13.10.0.0.93.150.2.10.C1/-/",
+          "3VF.6.5.1.0.98.157.2.5PC.5JT/-/",
+          "E6.13.9.1.1.112.182.2.5PC.5JT/-/",
+          "5IT.5.5.1.0.106.166.2.DCZ.EL/-/",
+          "6MY.9.5.0.1.120.198.1.DCZ/-/",
+          "EK.13.5.0.2/-",
+          "284/-",
+          "DS/-",
+          "6PW/-"
+        ],
+        "bowl": [
+          "10.22.12.0.1",
+          "5PC.52.24.0.2",
+          "DCZ.43.24.0.3",
+          "B2H.25.24.0.1",
+          "5P9.18.12.0.0",
+          "C1.35.24.0.0"
+        ],
+        "extras": "0.3.10.0.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5JT": "Harsh Tyagi",
+          "5P9": "Ayush Badoni",
+          "5PC": "Simarjeet Singh",
+          "6LU": "Tushar Raheja",
+          "6M2": "B Sai Sudharsan",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "7JE": "Yash Dhull",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "DCZ": "Prince Yadav",
+          "DS": "T Natarajan",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy",
+          "EL": "Himmat Singh"
+        },
+        "partnerships": [
+          "6Q4.54.40.6LU.52.32.115.72",
+          "6LU.20.9.6M2.8.6.29.15",
+          "6M2.5.4.3VF.1.2.6.6",
+          "3VF.5.3.E6.1.2.7.5",
+          "E6.2.3.5IT.5.5.9.8",
+          "E6.10.4.6MY.6.2.16.6",
+          "6MY.3.3.EK.13.5.16.8"
+        ]
+      },
       "runs": 198,
       "team": "Tamil Nadu",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7JE.71.46.4.4.103.171.2.DS.6Q4/-/",
+          "7AR.35.15.6.1.31.52.2.5IT.6PW/-/",
+          "C1.34.26.3.1.72.110.2.284.6PW/-/",
+          "5P9.41.23.5.1.114.187.2.5IT.3VF/-/",
+          "1DA.8.6.1.0/-",
+          "EL.11.4.0.1/-",
+          "EOT/-",
+          "B2H/-",
+          "10/-",
+          "5PC/-",
+          "DCZ/-"
+        ],
+        "bowl": [
+          "6PW.48.24.0.0",
+          "5IT.29.24.0.2",
+          "EK.47.24.0.0",
+          "DS.27.24.0.1",
+          "284.39.18.0.1",
+          "6MY.12.6.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "10": "Ishant Sharma",
+          "1DA": "Anuj Rawat",
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "5IT": "Ramsingh Sonu Yadav",
+          "5P9": "Ayush Badoni",
+          "5PC": "Simarjeet Singh",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "B2H": "Suyash Sharma",
+          "C1": "Nitish Rana",
+          "DCZ": "Prince Yadav",
+          "DS": "T Natarajan",
+          "EK": "Varun Chakaravarthy",
+          "EL": "Himmat Singh",
+          "EOT": "Tejasvi Dahiya"
+        },
+        "partnerships": [
+          "7JE.17.16.7AR.35.15.52.31",
+          "7JE.23.15.C1.34.26.58.41",
+          "7JE.31.15.5P9.30.16.61.31",
+          "5P9.11.7.1DA.3.4.16.11",
+          "1DA.5.2.EL.11.4.16.6"
+        ]
+      },
       "runs": 203,
       "team": "Delhi",
       "wickets": 4

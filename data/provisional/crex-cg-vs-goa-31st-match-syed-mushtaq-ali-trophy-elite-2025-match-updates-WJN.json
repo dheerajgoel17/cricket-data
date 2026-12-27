@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "61F.13.9.2.0.11.13.5.3X4/-/",
+          "5PQ.14.9.3.0.22.32.4.3X4/-/",
+          "LZZ.4.8.1.0.32.35.2.A8.5PP/-/",
+          "5SS.0.1.0.0.25.33.2.3X4.7EI/-/",
+          "1DE.82.49.6.4/-",
+          "5SM.28.21.5.0.68.85.2.K0A.A8/-/",
+          "5T2.18.17.2.0.98.119.2.A8.G2M/-/",
+          "B54.8.6.1.0/-",
+          "24S/-",
+          "7O0/-",
+          "C35/-"
+        ],
+        "bowl": [
+          "A8.39.24.0.2",
+          "3X4.33.24.0.2",
+          "7JH.43.24.0.0",
+          "G2M.23.18.0.0",
+          "K0A.29.24.0.1",
+          "618.6.6.0.0"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "1DE": "Lalit Yadav",
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "3X4": "Jagjit Singh",
+          "5PP": "Shivam Bhambri",
+          "5PQ": "Arjun Tendulkar",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "618": "Raman Bishnoi",
+          "61F": "Ishaan Gadekar",
+          "7EI": "Arjit Pannu",
+          "7JH": "Raj Angad Bawa",
+          "7O0": "Mohit Redkar",
+          "A8": "Sandeep Sharma",
+          "B54": "Vikash Singh",
+          "C35": "Rajashekhar Harikant",
+          "G2M": "Chiragvir Dhindsa",
+          "K0A": "Rahul Singh",
+          "LZZ": "Abhinav Tejrana"
+        },
+        "partnerships": [
+          "61F.13.9.5PQ.0.2.13.11",
+          "5PQ.14.7.LZZ.4.4.19.11",
+          "LZZ.0.2.5SS.0.1.1.3",
+          "LZZ.0.2.1DE.2.5.2.7",
+          "1DE.20.15.5SM.28.21.50.36",
+          "1DE.14.13.5T2.18.17.34.30",
+          "1DE.46.16.B54.8.6.54.22"
+        ]
+      },
       "runs": 173,
       "team": "Goa",
       "wickets": 6
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "9S.0.1.0.0.1.0.2.24S.5T2/-/",
+          "CRC.7.7.0.1.19.10.5.5PQ/-/",
+          "5PP.1.5.0.0.11.9.1.5PQ/-/",
+          "7EI.0.6.0.0.18.10.2.24S.5SS/-/",
+          "618.9.10.0.0.43.35.2.5T2.B54/-/",
+          "G2M.19.21.0.1.64.63.2.5SM.B54/-/",
+          "7JH.29.23.3.1.88.100.2.5T2.5SM/-/",
+          "5QF.11.6.1.1.74.77.2.5T2.5SM/-/",
+          "3X4.20.13.2.1.93.103.1.5PQ/-/",
+          "K0A.7.9.0.0/-",
+          "A8.11.13.1.0.114.121.2.24S.LZZ/-/"
+        ],
+        "bowl": [
+          "24S.12.24.1.3",
+          "5PQ.17.24.0.3",
+          "5T2.23.24.0.3",
+          "5SM.23.24.0.1",
+          "7O0.27.12.0.0",
+          "5SS.17.6.0.0"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24S": "Vasuki Koushik",
+          "3X4": "Jagjit Singh",
+          "5PP": "Shivam Bhambri",
+          "5PQ": "Arjun Tendulkar",
+          "5QF": "Gaurav Puri",
+          "5SM": "Deepraj Gaonkar",
+          "5SS": "Suyash Prabhudessai",
+          "5T2": "Darshan Misal",
+          "618": "Raman Bishnoi",
+          "7EI": "Arjit Pannu",
+          "7JH": "Raj Angad Bawa",
+          "7O0": "Mohit Redkar",
+          "9S": "Manan Vohra",
+          "A8": "Sandeep Sharma",
+          "B54": "Vikash Singh",
+          "CRC": "Arjun Azad",
+          "G2M": "Chiragvir Dhindsa",
+          "K0A": "Rahul Singh",
+          "LZZ": "Abhinav Tejrana"
+        },
+        "partnerships": [
+          "9S.0.1.CRC.0.0.0.1",
+          "CRC.7.5.5PP.1.5.9.10",
+          "CRC.0.1.7EI.0.6.1.7",
+          "CRC.0.1.618.0.0.0.1",
+          "618.9.10.G2M.14.14.25.24",
+          "G2M.5.7.7JH.23.14.28.21",
+          "7JH.3.4.5QF.11.6.14.10",
+          "7JH.3.5.3X4.20.9.23.14",
+          "3X4.0.4.K0A.1.1.3.5",
+          "K0A.6.8.A8.11.13.18.21"
+        ]
+      },
       "runs": 121,
       "team": "Chandigarh",
       "wickets": 10
