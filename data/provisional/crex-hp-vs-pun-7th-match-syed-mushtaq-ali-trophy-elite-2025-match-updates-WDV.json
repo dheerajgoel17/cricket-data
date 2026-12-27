@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D0N.33.21.5.1.39.63.2.5KC.EN/-/",
+          "AW.9.7.2.0.11.14.2.7O3.EN/-/",
+          "A24.15.14.2.0.46.72.2.5JX.7O3/-/",
+          "5LT.14.14.2.0.62.88.2.ER.CI/-/",
+          "654.35.32.3.0/-",
+          "G0W.0.2.0.0.64.88.4.EA/-/",
+          "5IS.11.12.2.0.85.108.2.ER.EA/-/",
+          "M86.11.13.1.0.107.134.2.7O3.5JX/-/",
+          "5IL.2.2.0.0.110.137.2.7D1.1DH/-/",
+          "BZ7.5.4.0.0/-",
+          "5IY/-"
+        ],
+        "bowl": [
+          "1DH.21.12.0.0",
+          "7O3.32.24.0.2",
+          "7D1.28.18.0.1",
+          "5KC.15.12.0.1",
+          "5JX.14.12.0.1",
+          "ER.14.24.1.2",
+          "EA.21.18.0.0"
+        ],
+        "extras": "0.2.9.1.0",
+        "names": {
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "5LT": "Ekant Sen",
+          "654": "Nikhil Gangta",
+          "7D1": "Ashwani Kumar",
+          "7O3": "Gurnoor Brar",
+          "A24": "Pukhraj Mann",
+          "AW": "Ankush Bains",
+          "BZ7": "Aryaman Singh",
+          "CI": "Anmolpreet Singh",
+          "D0N": "Innesh Mahajan",
+          "EA": "Mayank Markande",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "G0W": "Mridul Surroch",
+          "M86": "Rahul Chauhan"
+        },
+        "partnerships": []
+      },
       "runs": 147,
       "team": "Himachal Pradesh",
       "wickets": 8
     },
     {
       "balls": 83,
+      "card": {
+        "bat": [
+          "1DH.4.3.1.0.3.4.2.5IS.BZ7/-/",
+          "EN.13.10.1.1.21.33.1.5IL/-/",
+          "CI.43.27.3.2.59.102.2.G0W.5IS/-/",
+          "7D0.36.15.3.3.53.96.2.5IS.A24/-/",
+          "7D4.10.10.0.0/-",
+          "5KC.23.11.3.1.75.130.2.5IL.654/-/",
+          "5JX.22.7.2.2/-",
+          "7D1/-",
+          "7O3/-",
+          "ER/-",
+          "EA/-"
+        ],
+        "bowl": [
+          "5IS.48.23.0.2",
+          "5IL.23.18.0.2",
+          "5IY.18.12.0.0",
+          "BZ7.21.12.0.0",
+          "M86.20.6.0.0",
+          "G0W.23.12.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5JX": "Ramandeep Singh",
+          "5KC": "Sanvir Singh",
+          "654": "Nikhil Gangta",
+          "7D0": "Salil Arora",
+          "7D1": "Ashwani Kumar",
+          "7D4": "Nehal Wadhera",
+          "7O3": "Gurnoor Brar",
+          "A24": "Pukhraj Mann",
+          "BZ7": "Aryaman Singh",
+          "CI": "Anmolpreet Singh",
+          "EA": "Mayank Markande",
+          "EN": "Prabhsimran Singh",
+          "ER": "Harpreet Brar",
+          "G0W": "Mridul Surroch",
+          "M86": "Rahul Chauhan"
+        },
+        "partnerships": []
+      },
       "runs": 153,
       "team": "Punjab",
       "wickets": 5

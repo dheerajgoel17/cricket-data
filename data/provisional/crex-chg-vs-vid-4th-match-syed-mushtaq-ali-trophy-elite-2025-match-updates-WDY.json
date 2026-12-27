@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A1X.31.25.3.2.34.48.2.5UZ.5UR/-/",
+          "5L8.6.4.1.0.24.39.2.D1A.62Y/-/",
+          "5L3.16.13.2.0.47.69.1.62Y/-/",
+          "D5.34.22.1.3.81.105.2.62Y.1L/-/",
+          "A1Z.19.23.1.1.92.116.2.1L.62Y/-/",
+          "5LM.7.9.0.0.100.122.2.E3.D1A/-/",
+          "A1W.5.6.0.0.103.124.5.5UZ/-/",
+          "DN.3.4.0.0.112.128.2.E3.9TD/-/",
+          "DZW.1.3.0.0.107.126.2.5UZ.D1A/-/",
+          "5W8.2.6.0.0/-",
+          "5LR.2.5.0.0/-"
+        ],
+        "bowl": [
+          "1L.25.18.0.1",
+          "E3.26.24.0.2",
+          "D1A.34.24.0.1",
+          "5UZ.25.24.0.3",
+          "G0V.8.6.0.0",
+          "62Y.13.24.0.2"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1L": "Umesh Yadav",
+          "5L3": "Shashank Chandrakar",
+          "5L8": "Amandeep Khare",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5UR": "Atharva Taide",
+          "5UZ": "Yash Ravisingh Thakur",
+          "5W8": "Sourabh Majumdar",
+          "62Y": "Harsh Dubey",
+          "9TD": "Aman Mokhade",
+          "A1W": "Gagandeep Singh",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "D1A": "Yash Kadam",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "DZW": "Dev Aditya Singh",
+          "E3": "Darshan Nalkande",
+          "G0V": "Parth Rekhade"
+        },
+        "partnerships": []
+      },
       "runs": 133,
       "team": "Chhattisgarh",
       "wickets": 9
     },
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "5UR.13.12.2.0.23.22.2.5W8.A1W/-/",
+          "9TD.2.9.0.0.17.14.2.5LR.5L3/-/",
+          "5UP.9.8.2.0.30.26.2.5LR.D5/-/",
+          "G0V.0.3.0.0.32.26.2.5W8.A1X/-/",
+          "D1A.8.14.0.0.59.53.2.5LM.A1W/-/",
+          "K29.16.14.2.0.65.55.2.DN.D5/-/",
+          "K0T.1.4.0.0.63.54.8.DN.5L3/-/",
+          "62Y.26.22.3.0.107.97.2.DZW.D5/-/",
+          "E3.21.24.2.0.113.105.2.5W8.5LR/-/",
+          "1L.3.3.0.0/-",
+          "5UZ.0.2.0.0.115.106.1.DZW/-/"
+        ],
+        "bowl": [
+          "5LR.10.18.0.2",
+          "5W8.23.18.0.3",
+          "DZW.16.19.0.2",
+          "D5.17.12.0.0",
+          "5LM.23.24.0.1",
+          "DN.13.18.0.2"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1L": "Umesh Yadav",
+          "5L3": "Shashank Chandrakar",
+          "5LM": "Ajay Jadav Mandal",
+          "5LR": "Ravi Kiran",
+          "5UP": "Yash Rathod",
+          "5UR": "Atharva Taide",
+          "5UZ": "Yash Ravisingh Thakur",
+          "5W8": "Sourabh Majumdar",
+          "62Y": "Harsh Dubey",
+          "9TD": "Aman Mokhade",
+          "A1W": "Gagandeep Singh",
+          "A1X": "Aayush Pandey",
+          "D1A": "Yash Kadam",
+          "D5": "Shashank Singh",
+          "DN": "Shubham Agarwal",
+          "DZW": "Dev Aditya Singh",
+          "E3": "Darshan Nalkande",
+          "G0V": "Parth Rekhade",
+          "K0T": "Varun Bisht",
+          "K29": "Shivam Deshmukh"
+        },
+        "partnerships": []
+      },
       "runs": 106,
       "team": "Vidarbha",
       "wickets": 10

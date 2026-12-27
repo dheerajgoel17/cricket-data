@@ -5,12 +5,115 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5V6.11.23.0.1.38.19.2.5PG.A23/-/",
+          "7BT.1.4.0.0.14.3.2.BG.2Y/-/",
+          "7DR.48.37.7.1.96.113.2.EJ.4O1/-/",
+          "G35.26.19.2.2.68.64.2.175.A23/-/",
+          "5SI.61.30.7.3.120.158.2.4O1.FCM/-/",
+          "5LD.10.7.1.0/-",
+          "AE/-",
+          "7OJ/-",
+          "LCQ/-",
+          "7DS/-",
+          "CRE/-"
+        ],
+        "bowl": [
+          "BG.15.24.1.1",
+          "4O1.34.24.1.1",
+          "EJ.11.18.0.1",
+          "5PG.16.12.0.1",
+          "5PK.28.18.0.0",
+          "A23.15.6.0.0",
+          "175.39.18.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2Y": "Suryakumar Yadav",
+          "4O1": "Tushar Deshpande",
+          "5LD": "Shubham Chaubey",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5SI": "Ashutosh Sharma",
+          "5V6": "Shivam Chaudhary",
+          "7BT": "Suraj Ajya Ahuja",
+          "7DR": "Mohammad Saif",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "A23": "Suryansh Shedge",
+          "AE": "Karn Sharma",
+          "BG": "Shardul Thakur",
+          "CRE": "Raj Kamal Choudhary",
+          "EJ": "Shivam Dube",
+          "FCM": "Ayush Mhatre",
+          "G35": "Ravi Singh",
+          "LCQ": "Duplicate Rahul Sharma"
+        },
+        "partnerships": [
+          "5V6.2.10.7BT.1.4.3.14",
+          "5V6.9.13.7DR.6.11.16.24",
+          "7DR.19.11.G35.26.19.45.30",
+          "7DR.23.15.5SI.26.13.49.28",
+          "5SI.35.17.5LD.10.7.45.24"
+        ]
+      },
       "runs": 158,
       "team": "Railways",
       "wickets": 5
     },
     {
       "balls": 95,
+      "card": {
+        "bat": [
+          "FCM.18.15.1.2.35.62.2.LCQ.G35/-/",
+          "3P.62.34.4.5.66.112.6.AE/-/",
+          "2Y.47.30.5.2.92.153.5.LCQ/-/",
+          "5PW.23.15.3.0/-",
+          "EJ.5.2.1.0/-",
+          "4O1/-",
+          "5PK/-",
+          "BG/-",
+          "175/-",
+          "A23/-",
+          "5PG/-"
+        ],
+        "bowl": [
+          "7OJ.23.18.0.0",
+          "LCQ.43.23.0.2",
+          "7DS.17.6.0.0",
+          "CRE.32.24.0.0",
+          "AE.44.24.0.1"
+        ],
+        "extras": "0.0.3.1.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2Y": "Suryakumar Yadav",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "5": "Murali Vijay",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "7DS": "Akshat R Pandey",
+          "7OJ": "Atal Bihari Vipin Rai",
+          "A23": "Suryansh Shedge",
+          "AE": "Karn Sharma",
+          "BG": "Shardul Thakur",
+          "CRE": "Raj Kamal Choudhary",
+          "EJ": "Shivam Dube",
+          "FCM": "Ayush Mhatre",
+          "G35": "Ravi Singh",
+          "LCQ": "Duplicate Rahul Sharma"
+        },
+        "partnerships": [
+          "FCM.18.15.3P.41.21.62.36",
+          "3P.21.13.2Y.29.18.50.31",
+          "2Y.18.12.5PW.22.14.41.26",
+          "5PW.1.1.EJ.5.2.6.3"
+        ]
+      },
       "runs": 159,
       "team": "Mumbai",
       "wickets": 3

@@ -5,24 +5,210 @@
   "innings": [
     {
       "balls": 512,
+      "card": {
+        "bat": [
+          "AO4.53.132.8.0.262.173.4.M44/-/",
+          "B1U.5.11.1.0.28.9.2.H5B.2Z5/-/",
+          "2ZW.4.5.1.0.38.14.5.H5B/-/",
+          "CUJ.6.10.1.0.55.23.2.6C7.HIK/-/",
+          "7MU.0.4.0.0.59.23.5.6C7/-/",
+          "3YP.148.177.15.7.419.285.8.B20.322/-/",
+          "CPO.53.91.6.1.421.285.2.HIK.B20/-/",
+          "7MO.7.41.0.0.501.299.2.6C7.322/-/",
+          "1CW.7.24.0.0.470.295.5.HIK/-/",
+          "7J0.6.22.1.0.512.312.2.6C7.CX5/-/",
+          "FTY.7.5.1.0/-"
+        ],
+        "bowl": [
+          "H5B.61.108.2.2",
+          "6C7.57.110.3.4",
+          "B20.55.102.2.1",
+          "M1H.31.36.0.0",
+          "M75.74.84.0.0",
+          "HIK.29.72.2.2"
+        ],
+        "extras": "5.0.1.10.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "2Z5": "Saad Khan",
+          "2ZW": "Taimur Khan",
+          "322": "Saifullah Bangash",
+          "3YP": "Awais Zafar",
+          "4": "Kuthethur Vasudevadas",
+          "6C7": "Muhammad Imran Randhawa",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "AO4": "Hasan Raza",
+          "B1U": "Faham ul Haq",
+          "B20": "Mohammad Umair",
+          "CPO": "Raees Ahmed",
+          "CUJ": "Atiq-ur-Rehman",
+          "CX5": "Mohammad Ammar",
+          "FTY": "Afaq Afridi",
+          "H5B": "Mohammad Azab",
+          "HIK": "Mohammad Sudais",
+          "M1H": "Mohammad Junaid",
+          "M44": "Mohammad Akram",
+          "M75": "Rana Burhan Basharat"
+        },
+        "partnerships": []
+      },
       "runs": 312,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 495,
+      "card": {
+        "bat": [
+          "HIK.21.28.4.0.40.30.1.7J0/-/",
+          "FRY.26.68.4.0.161.73.5.1CW/-/",
+          "CX5.66.214.4.1.464.184.2.AO4.7MO/-/",
+          "2Z5.0.5.0.0.172.73.5.1CW/-/",
+          "322.26.73.3.0.304.126.8.1CW.7MO/-/",
+          "B20.5.15.1.0.337.136.1.1CW/-/",
+          "6C7.27.38.0.3.408.175.2.AO4.7MU/-/",
+          "FQ2.5.8.1.0.432.183.2.AO4.2ZW/-/",
+          "M75.1.15.0.0.461.184.2.1CW.7MO/-/",
+          "H5B.1.20.0.0.495.188.1.7J0/-/",
+          "M1H.3.12.0.0/-"
+        ],
+        "bowl": [
+          "7J0.33.63.2.2",
+          "FTY.28.48.1.0",
+          "AO4.53.144.5.3",
+          "1CW.36.186.17.5",
+          "7MU.32.54.1.0"
+        ],
+        "extras": "4.2.0.1.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "2Z5": "Saad Khan",
+          "2ZW": "Taimur Khan",
+          "322": "Saifullah Bangash",
+          "4": "Kuthethur Vasudevadas",
+          "6C7": "Muhammad Imran Randhawa",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "AO4": "Hasan Raza",
+          "B20": "Mohammad Umair",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "FRY": "Mohammad Alamgir",
+          "FTY": "Afaq Afridi",
+          "H5B": "Mohammad Azab",
+          "HIK": "Mohammad Sudais",
+          "M1H": "Mohammad Junaid",
+          "M75": "Rana Burhan Basharat"
+        },
+        "partnerships": []
+      },
       "runs": 188,
       "team": "Bahawalpur Region",
       "wickets": 10
     },
     {
       "balls": 320,
+      "card": {
+        "bat": [
+          "AO4.48.62.5.0.121.90.2.M1H.FRY/-/",
+          "B1U.8.12.1.0.30.34.2.H5B.2Z5/-/",
+          "2ZW.4.8.1.0.46.41.2.6C7.322/-/",
+          "CUJ.26.42.3.0.126.95.2.M1H.HIK/-/",
+          "3YP.0.1.0.0.122.90.3.M1H/-/",
+          "CPO.28.44.5.0.207.132.2.M1H.2Z5/-/",
+          "7MO.23.80.2.0.293.157.8.M1H.322/-/",
+          "7MU.20.59.2.0.320.185.1.B20/-/",
+          "1CW.11.6.1.1.306.173.2.M1H.HIK/-/",
+          "7J0.9.5.1.0.316.185.2.M1H.B20/-/",
+          "FTY.0.2.0.0/-"
+        ],
+        "bowl": [
+          "H5B.26.36.0.1",
+          "6C7.42.54.0.1",
+          "M1H.58.126.4.7",
+          "B20.43.86.2.1",
+          "HIK.12.18.0.0"
+        ],
+        "extras": "0.4.3.1.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "2Z5": "Saad Khan",
+          "2ZW": "Taimur Khan",
+          "322": "Saifullah Bangash",
+          "3YP": "Awais Zafar",
+          "4": "Kuthethur Vasudevadas",
+          "6C7": "Muhammad Imran Randhawa",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "AO4": "Hasan Raza",
+          "B1U": "Faham ul Haq",
+          "B20": "Mohammad Umair",
+          "CPO": "Raees Ahmed",
+          "CUJ": "Atiq-ur-Rehman",
+          "FRY": "Mohammad Alamgir",
+          "FTY": "Afaq Afridi",
+          "H5B": "Mohammad Azab",
+          "HIK": "Mohammad Sudais",
+          "M1H": "Mohammad Junaid"
+        },
+        "partnerships": []
+      },
       "runs": 185,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 511,
+      "card": {
+        "bat": [
+          "HIK.53.69.7.1.142.113.4.7MO/-/",
+          "FRY.69.86.8.4.168.124.8.7MU.7MO/-/",
+          "M75.0.15.0.0.170.124.1.7J0/-/",
+          "CX5.10.37.2.0.242.142.2.1CW.CPO/-/",
+          "2Z5.1.16.0.0.200.128.2.FTY.1CW/-/",
+          "322.76.136.9.1/-",
+          "FQ2.92.141.10.2.489.299.4.3YP/-/",
+          "B20.5.13.1.0/-",
+          "H5B/-",
+          "6C7/-",
+          "M1H/-"
+        ],
+        "bowl": [
+          "7J0.31.97.6.1",
+          "1CW.105.168.4.1",
+          "AO4.48.48.0.0",
+          "7MU.73.102.2.1",
+          "FTY.51.96.1.1"
+        ],
+        "extras": "1.2.0.2.0",
+        "names": {
+          "1CW": "Ahmed Safi Abdullah",
+          "2Z5": "Saad Khan",
+          "322": "Saifullah Bangash",
+          "3YP": "Awais Zafar",
+          "4": "Kuthethur Vasudevadas",
+          "6C7": "Muhammad Imran Randhawa",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "7MU": "Ali Asfand",
+          "AO4": "Hasan Raza",
+          "B20": "Mohammad Umair",
+          "CPO": "Raees Ahmed",
+          "CX5": "Mohammad Ammar",
+          "FQ2": "Mohammad Sheharyar",
+          "FRY": "Mohammad Alamgir",
+          "FTY": "Afaq Afridi",
+          "H5B": "Mohammad Azab",
+          "HIK": "Mohammad Sudais",
+          "M1H": "Mohammad Junaid",
+          "M75": "Rana Burhan Basharat"
+        },
+        "partnerships": []
+      },
       "runs": 311,
       "team": "Bahawalpur Region",
       "wickets": 6

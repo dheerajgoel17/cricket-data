@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7PE.60.37.7.2.84.113.2.16E.5NI/-/",
+          "BUY.11.15.1.0.26.29.2.7BK.B6V/-/",
+          "64H.0.1.0.0.27.29.2.7BK.4B/-/",
+          "64A.19.11.4.0.43.59.2.8EX.5NI/-/",
+          "CS7.4.7.0.0.53.65.4.16E/-/",
+          "FOV.29.22.3.1.97.135.1.5NZ/-/",
+          "5V9.13.7.1.1.104.157.2.4B.8EX/-/",
+          "FFZ.20.7.1.1.111.167.2.5NZ.7OL/-/",
+          "5OG.12.9.2.0/-",
+          "B2I.4.3.1.0.116.176.4.5NI/-/",
+          "C9A.1.1.0.0/-"
+        ],
+        "bowl": [
+          "5NZ.38.24.0.2",
+          "4B.35.24.0.1",
+          "7BK.21.12.0.2",
+          "16E.34.24.0.1",
+          "8EX.28.18.0.1",
+          "M82.23.18.0.0"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "4B": "Harshal Patel",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OG": "Pulkit Narang",
+          "5V9": "Nakul Sharma",
+          "64A": "Mohit Ahlawat",
+          "64H": "Abhishek Tiwari",
+          "7BK": "Hemang Patel",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "7PE": "Gaurav Kochar",
+          "8EX": "Vishal Jayswal",
+          "B2I": "Mohit Rathee",
+          "B6V": "Aarya Desai",
+          "BUY": "Harshvardhan",
+          "C9A": "Vishal Gaur",
+          "CS7": "Vineet Dhankhar",
+          "FFZ": "Jayant Goyat",
+          "FOV": "Arun Kumar",
+          "M82": "Yash Chainroop Doshi"
+        },
+        "partnerships": [
+          "7PE.0.0.BUY.0.0.0.0"
+        ]
+      },
       "runs": 182,
       "team": "Services",
       "wickets": 9
     },
     {
       "balls": 75,
+      "card": {
+        "bat": [
+          "B6V.60.35.6.3.70.174.2.B2I.BUY/-/",
+          "5NI.119.37.12.10/-",
+          "5OE.0.1.0.0.71.174.2.B2I.7PE/-/",
+          "7OL.2.2.0.0/-",
+          "G2C/-",
+          "7BK/-",
+          "4B/-",
+          "8EX/-",
+          "16E/-",
+          "M82/-",
+          "5NZ/-"
+        ],
+        "bowl": [
+          "64H.42.21.0.0",
+          "FFZ.43.12.0.0",
+          "B2I.39.18.0.2",
+          "C9A.36.12.0.0",
+          "5OG.22.12.0.0"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "4B": "Harshal Patel",
+          "5NI": "Urvil Patel",
+          "5NZ": "Arzan Nagwaswalla",
+          "5OE": "Ripal Patel",
+          "5OG": "Pulkit Narang",
+          "64H": "Abhishek Tiwari",
+          "7BK": "Hemang Patel",
+          "7OL": "Saurav Dilipsingh Chauhan",
+          "7PE": "Gaurav Kochar",
+          "8EX": "Vishal Jayswal",
+          "B2I": "Mohit Rathee",
+          "B6V": "Aarya Desai",
+          "BUY": "Harshvardhan",
+          "C9A": "Vishal Gaur",
+          "FFZ": "Jayant Goyat",
+          "G2C": "Abhishek Desai",
+          "M82": "Yash Chainroop Doshi"
+        },
+        "partnerships": []
+      },
       "runs": 183,
       "team": "Gujarat",
       "wickets": 2

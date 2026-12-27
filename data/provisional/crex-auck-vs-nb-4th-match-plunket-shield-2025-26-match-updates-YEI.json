@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 595,
+      "card": {
+        "bat": [
+          "4Y6.40.77.6.0.166.85.2.149.4KS/-/",
+          "4WV.1.6.0.0.13.6.2.149.DI9/-/",
+          "M27.24.65.5.0.117.66.2.149.M5O/-/",
+          "CZY.26.66.4.0.238.116.5.MAH/-/",
+          "4WF.26.58.3.0.303.178.1.8VM/-/",
+          "D79.36.35.3.3.291.173.1.4VM/-/",
+          "14N.9.12.1.0.331.191.1.8VM/-/",
+          "8FQ.16.38.3.0.362.205.2.DI9.M5O/-/",
+          "5EU.54.112.6.0/-",
+          "147.38.123.6.0.577.302.2.DI9.MAH/-/",
+          "GKF.4.17.0.0.595.307.2.149.4VH/-/"
+        ],
+        "bowl": [
+          "149.53.133.6.4",
+          "MAH.56.126.4.1",
+          "4VM.85.114.2.1",
+          "DI9.55.120.3.2",
+          "8VM.39.102.6.2"
+        ],
+        "extras": "17.2.0.14.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "8FQ": "Jock McKenzie",
+          "8VM": "Tim Pringle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "M27": "Harrish Kannan",
+          "M5O": "Aryan Mann",
+          "MAH": "James Naylor"
+        },
+        "partnerships": []
+      },
       "fow": [
         13,
         117,
@@ -23,6 +69,53 @@
     },
     {
       "balls": 362,
+      "card": {
+        "bat": [
+          "4VI.43.100.4.0.213.101.3.GKF/-/",
+          "4KS.12.36.2.0.77.37.2.14N.4Y6/-/",
+          "8C.17.22.2.0.108.61.2.GKF.8FQ/-/",
+          "5EO.8.22.1.0.142.76.2.GKF.4Y6/-/",
+          "4VH.38.113.2.0.362.152.2.147.D79/-/",
+          "4VM.8.14.0.0.241.118.2.147.4WF/-/",
+          "149.12.28.1.0.308.141.2.GKF.14N/-/",
+          "M5O.0.4.0.0.312.141.8.GKF.4WF/-/",
+          "8VM.0.7.0.0.331.142.2.GKF.4WV/-/",
+          "DI9.3.16.0.0.352.147.5.147/-/",
+          "MAH.0.4.0.0/-"
+        ],
+        "bowl": [
+          "8FQ.32.42.1.0",
+          "14N.17.66.4.1",
+          "5EU.21.24.0.0",
+          "GKF.51.132.4.6",
+          "147.31.98.4.3"
+        ],
+        "extras": "0.0.7.4.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4Y6": "Dale Phillips",
+          "5EO": "Bharat Popli",
+          "5EU": "Ryan Harrison",
+          "8C": "Kane Williamson",
+          "8FQ": "Jock McKenzie",
+          "8VM": "Tim Pringle",
+          "D79": "Lachlan Stackpole",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "M5O": "Aryan Mann",
+          "MAH": "James Naylor"
+        },
+        "partnerships": []
+      },
       "fow": [
         77,
         101,
@@ -41,6 +134,56 @@
     },
     {
       "balls": 550,
+      "card": {
+        "bat": [
+          "4Y6.107.177.8.2.344.203.3.4VI/-/",
+          "4WV.20.45.4.0.83.55.2.8VM.5EO/-/",
+          "M27.78.178.6.1.448.275.2.8VM.4WX/-/",
+          "CZY.66.70.3.4.482.302.2.8VM.4VH/-/",
+          "4WF.24.49.0.1/-",
+          "D79.26.22.0.3.522.332.1.8VM/-/",
+          "14N.13.16.0.1/-",
+          "8FQ/-",
+          "5EU/-",
+          "147/-",
+          "GKF/-"
+        ],
+        "bowl": [
+          "149.42.72.2.0",
+          "MAH.48.72.0.0",
+          "8VM.136.180.2.4",
+          "DI9.27.66.4.0",
+          "4VM.34.30.0.0",
+          "4KS.19.34.2.0",
+          "4VI.38.96.1.1"
+        ],
+        "extras": "3.7.3.7.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4Y6": "Dale Phillips",
+          "5EO": "Bharat Popli",
+          "5EU": "Ryan Harrison",
+          "8FQ": "Jock McKenzie",
+          "8VM": "Tim Pringle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "M27": "Harrish Kannan",
+          "MAH": "James Naylor"
+        },
+        "partnerships": []
+      },
       "fow": [
         83,
         275,
@@ -54,6 +197,52 @@
     },
     {
       "balls": 798,
+      "card": {
+        "bat": [
+          "4KS.129.252.11.1.495.272.2.8FQ.14N/-/",
+          "4VI.206.388.20.1/-",
+          "8C.3.5.0.0.502.275.1.GKF/-/",
+          "5EO.6.16.0.0.531.288.1.14N/-/",
+          "4VH.26.58.0.0.657.365.5.GKF/-/",
+          "4VM.0.1.0.0.658.365.8.GKF.4WF/-/",
+          "M5O.5.13.0.0.680.373.2.GKF.4Y6/-/",
+          "149.32.68.4.0/-",
+          "8VM/-",
+          "DI9/-",
+          "MAH/-"
+        ],
+        "bowl": [
+          "8FQ.58.108.2.1",
+          "14N.46.108.5.1",
+          "GKF.124.306.9.4",
+          "147.150.234.4.0",
+          "4Y6.5.6.0.0",
+          "5EU.30.36.0.0"
+        ],
+        "extras": "10.6.3.3.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "149": "Kristian Clarke",
+          "14N": "Simon Keene",
+          "2": "Ganapathi Vignesh",
+          "4KS": "Jeet Raval",
+          "4VH": "Joe Carter",
+          "4VI": "Henry Cooper",
+          "4VM": "Brett Hampton",
+          "4WF": "Cam Fletcher",
+          "4Y6": "Dale Phillips",
+          "5EO": "Bharat Popli",
+          "5EU": "Ryan Harrison",
+          "8C": "Kane Williamson",
+          "8FQ": "Jock McKenzie",
+          "8VM": "Tim Pringle",
+          "DI9": "Joshua Brown",
+          "GKF": "Rohit Gulati",
+          "M5O": "Aryan Mann",
+          "MAH": "James Naylor"
+        },
+        "partnerships": []
+      },
       "fow": [
         272,
         275,

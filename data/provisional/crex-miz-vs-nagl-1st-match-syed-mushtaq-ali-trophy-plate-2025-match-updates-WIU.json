@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9ZO.41.23.8.0.39.59.2.24I.24B/-/",
+          "M83.4.5.0.0.16.27.2.7L.5RK/-/",
+          "E06.36.27.3.1.86.132.2.5RK.7L/-/",
+          "7C4.2.3.0.0.43.62.2.5R9.61Y/-/",
+          "7E8.33.18.2.2.73.117.1.5R9/-/",
+          "C6.48.23.3.4.108.172.2.5R9.7L/-/",
+          "9ZQ.11.12.1.0/-",
+          "G29.19.9.4.0/-",
+          "7F3/-",
+          "5RA/-",
+          "CS6/-"
+        ],
+        "bowl": [
+          "5RK.47.24.0.1",
+          "M84.27.24.0.0",
+          "7L.38.24.0.1",
+          "5R9.47.24.0.3",
+          "24I.26.18.0.1",
+          "M85.11.6.0.0"
+        ],
+        "extras": "1.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "5R9": "Imliwati Lemtur",
+          "5RA": "Sumit Lama",
+          "5RK": "Nagaho Chishi",
+          "61Y": "Hem Chetri",
+          "7C4": "Codanda Ajit Karthik",
+          "7E8": "Joseph Lalthankhuma",
+          "7F3": "B Lalnunfela",
+          "7L": "Ronit More",
+          "9ZO": "Jehu Anderson",
+          "9ZQ": "F Lalmuanzuala",
+          "C6": "KC Cariappa",
+          "CS6": "TC Vanlalremruata",
+          "E06": "Sahil Sharma",
+          "G29": "Khiangte Vanrotlinga",
+          "M83": "Johan Lalbiakkima",
+          "M84": "Saurav Kumar",
+          "M85": "Nchumbemo Humtsoe"
+        },
+        "partnerships": []
+      },
       "runs": 198,
       "team": "Mizoram",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5RM.6.6.0.1.11.15.3.5RA/-/",
+          "5QY.34.26.4.0.67.106.2.CS6.C6/-/",
+          "24I.30.13.5.1.29.58.2.G29.E06/-/",
+          "61Y.29.24.3.1.70.107.2.CS6.M83/-/",
+          "5RB.31.17.3.1.101.156.2.7C4.5RA/-/",
+          "24B.14.9.2.0.86.134.2.G29.7F3/-/",
+          "M85.2.4.0.0.94.145.1.C6/-/",
+          "5R9.0.1.0.0.95.145.1.C6/-/",
+          "5RK.9.10.1.0/-",
+          "7L.18.11.1.2.120.182.2.C6.E06/-/",
+          "M84/-"
+        ],
+        "bowl": [
+          "G29.42.24.0.2",
+          "5RA.26.12.0.1",
+          "C6.29.24.0.3",
+          "CS6.38.24.0.2",
+          "7C4.29.24.0.1",
+          "7F3.17.12.0.0"
+        ],
+        "extras": "0.1.7.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "24B": "Dega Nischal",
+          "24I": "Rongsen Jonathan",
+          "5QY": "Sedezhalie Rupero",
+          "5R9": "Imliwati Lemtur",
+          "5RA": "Sumit Lama",
+          "5RB": "Chetan Bist",
+          "5RK": "Nagaho Chishi",
+          "5RM": "Joshua Ozukum",
+          "61Y": "Hem Chetri",
+          "7C4": "Codanda Ajit Karthik",
+          "7F3": "B Lalnunfela",
+          "7L": "Ronit More",
+          "C6": "KC Cariappa",
+          "CS6": "TC Vanlalremruata",
+          "E06": "Sahil Sharma",
+          "G29": "Khiangte Vanrotlinga",
+          "M83": "Johan Lalbiakkima",
+          "M84": "Saurav Kumar",
+          "M85": "Nchumbemo Humtsoe"
+        },
+        "partnerships": []
+      },
       "runs": 182,
       "team": "Nagaland",
       "wickets": 9

@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "DHU.1.5.0.0.6.2.2.2C.5MG/-/",
+          "AD.31.34.5.0.85.88.2.70.5MW/-/",
+          "63P.0.4.0.0.12.3.3.5MX/-/",
+          "A13.0.3.0.0.16.4.2.2C.5MX/-/",
+          "M31.11.9.1.1.30.25.2.2C.5MX/-/",
+          "9Q.6.9.1.0.51.41.2.5MV.5MX/-/",
+          "5I8.56.32.2.5.112.117.2.70.5MW/-/",
+          "CT.0.1.0.0.86.88.2.70.5MR/-/",
+          "5IQ.1.5.0.0.91.89.3.5MX/-/",
+          "659.9.13.1.0.117.123.2.5MV.5MG/-/",
+          "M89.2.2.0.0/-"
+        ],
+        "bowl": [
+          "2C.19.24.0.3",
+          "5MX.25.24.0.2",
+          "70.19.24.0.3",
+          "5MV.21.21.0.2",
+          "C68.6.6.0.0",
+          "GJY.32.18.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2C": "Jaydev Unadkat",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "5MG": "Prerak Mankad",
+          "5MR": "Harvik Desai",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "63P": "Bikramkumar Das",
+          "659": "Amit Ali",
+          "70": "Chirag Jani",
+          "9Q": "Vijay Shankar",
+          "A13": "Sridam Paul",
+          "AD": "Hanuma Vihari",
+          "C68": "Sammar Gajjar",
+          "CT": "Swapnil Singh",
+          "DHU": "Babul Dey",
+          "GJY": "Krains Fuletra",
+          "M31": "Sentu Sarkar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": []
+      },
       "runs": 123,
       "team": "Tripura",
       "wickets": 10
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "5MW.28.24.2.1.57.68.2.CT.659/-/",
+          "5MR.19.14.3.0.30.42.2.5IQ.63P/-/",
+          "5MG.12.9.1.1.43.57.1.CT/-/",
+          "7DZ.5.7.0.0.52.64.2.5IQ.M31/-/",
+          "C68.4.9.0.0.66.73.2.M89.M31/-/",
+          "70.17.13.1.1.83.93.2.659.9Q/-/",
+          "C6A.29.15.2.2/-",
+          "5MV.8.5.1.0/-",
+          "2C/-",
+          "5MX/-",
+          "GJY/-"
+        ],
+        "bowl": [
+          "5I8.20.18.0.0",
+          "M89.39.24.0.1",
+          "CT.12.18.0.2",
+          "5IQ.23.18.0.2",
+          "659.30.18.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "2C": "Jaydev Unadkat",
+          "5I8": "Manisankar Murasingh",
+          "5IQ": "Saurabh Das",
+          "5MG": "Prerak Mankad",
+          "5MR": "Harvik Desai",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5MX": "Chetan Sakariya",
+          "63P": "Bikramkumar Das",
+          "659": "Amit Ali",
+          "70": "Chirag Jani",
+          "7DZ": "Jay Gohil",
+          "9Q": "Vijay Shankar",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir",
+          "CT": "Swapnil Singh",
+          "GJY": "Krains Fuletra",
+          "M31": "Sentu Sarkar",
+          "M89": "Indrajit Pradip Debnath"
+        },
+        "partnerships": []
+      },
       "runs": 124,
       "team": "Saurashtra",
       "wickets": 6

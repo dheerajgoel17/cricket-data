@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DSD.13.9.2.0.16.28.3.5WT/-/",
+          "DS8.5.4.1.0.11.18.2.AX.5JK/-/",
+          "AUO.21.20.3.0.47.62.2.M8H.5WP/-/",
+          "39.8.7.1.0.27.46.2.AX.5WT/-/",
+          "DSE.5.6.0.0.45.61.2.M8H.AX/-/",
+          "5S8.11.16.0.0.76.84.2.M8G.G7C/-/",
+          "63H.19.25.0.0.108.126.2.5K5.5KE/-/",
+          "DRL.45.28.5.1.119.143.1.AX/-/",
+          "5SH.1.2.0.0.113.131.1.5WT/-/",
+          "DS9.5.2.1.0/-",
+          "DTG.1.1.0.0/-"
+        ],
+        "bowl": [
+          "5WT.26.18.0.2",
+          "AX.34.24.0.3",
+          "5KE.23.24.0.0",
+          "5K5.23.18.0.1",
+          "M8H.6.12.0.2",
+          "M8G.22.24.0.1"
+        ],
+        "extras": "4.6.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "39": "Harpreet Singh Bhatia",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5S8": "Venkatesh Iyer",
+          "5SH": "Arshad Khan",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "63H": "Rahul Batham",
+          "AUO": "Harsh Gawli",
+          "AX": "Duplicate Chama Milind",
+          "DRL": "Shivang Kumar",
+          "DS8": "Abhishek Pathak",
+          "DS9": "Tripuresh Singh",
+          "DSD": "Ankush Singh",
+          "DSE": "Aniket Verma",
+          "DTG": "Shivam Shukla",
+          "G7C": "Aman Rao",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 144,
       "team": "Madhya Pradesh",
       "wickets": 9
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "E0.14.6.1.1.7.15.2.DS9.DS8/-/",
+          "G7C.16.13.2.0.27.41.4.5SH/-/",
+          "5WP.9.6.0.1.21.35.1.DTG/-/",
+          "5JK.59.46.8.1/-",
+          "5KE.18.19.1.0.76.100.4.DS8/-/",
+          "A46.9.6.0.1.92.120.1.DS9/-/",
+          "M8H.18.13.2.1/-",
+          "AX/-",
+          "5K5/-",
+          "5WT/-",
+          "M8G/-"
+        ],
+        "bowl": [
+          "5S8.15.6.0.0",
+          "DS9.25.24.0.2",
+          "5SH.38.18.0.0",
+          "DTG.22.24.0.1",
+          "DRL.24.19.0.0",
+          "63H.20.18.0.0"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "5JK": "Rahul Buddhi",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5S8": "Venkatesh Iyer",
+          "5SH": "Arshad Khan",
+          "5WP": "Pragnay Reddy",
+          "5WT": "Rakshan Readdi",
+          "63H": "Rahul Batham",
+          "A46": "Bhavesh Seth",
+          "AX": "Duplicate Chama Milind",
+          "DRL": "Shivang Kumar",
+          "DS8": "Abhishek Pathak",
+          "DS9": "Tripuresh Singh",
+          "DTG": "Shivam Shukla",
+          "E0": "Tanmay Agarwal",
+          "G7C": "Aman Rao",
+          "M8G": "Ashish Srivastav",
+          "M8H": "Mohammad Arfaz Ahmed"
+        },
+        "partnerships": []
+      },
       "runs": 145,
       "team": "Hyderabad",
       "wickets": 5

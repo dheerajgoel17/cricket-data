@@ -5,24 +5,204 @@
   "innings": [
     {
       "balls": 322,
+      "card": {
+        "bat": [
+          "M72.28.61.3.0.118.67.2.M59.9MV/-/",
+          "7GY.26.45.3.0.94.54.5.M59/-/",
+          "7GV.6.17.1.0.125.67.5.4QL/-/",
+          "722.5.13.1.0.137.72.5.4QL/-/",
+          "1CV.30.52.2.0.267.167.2.9T2.9MV/-/",
+          "18M.54.67.6.2.247.153.2.M59.BFE/-/",
+          "M5E.0.2.0.0.249.153.1.M59/-/",
+          "778.32.31.5.0.319.203.2.M59.CWM/-/",
+          "3FS.4.7.0.0.284.178.5.M59/-/",
+          "IT.9.26.2.0/-",
+          "D02.0.3.0.0.322.205.1.M59/-/"
+        ],
+        "bowl": [
+          "9T2.43.72.2.1",
+          "BFE.20.48.0.0",
+          "4QL.55.78.1.2",
+          "M59.78.124.2.7"
+        ],
+        "extras": "5.4.0.2.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "1CV": "Hussain Talat",
+          "3FS": "Noman Ali",
+          "4QL": "Asif Afridi",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CWM": "Salman Khan JNR",
+          "D02": "Mohammad Rameez Jr",
+          "IT": "Mohammad Abbas",
+          "M59": "Hayatullah",
+          "M5E": "Khawaja Mohammad Abdullah",
+          "M72": "Mohib Haider Bhatti"
+        },
+        "partnerships": []
+      },
       "runs": 205,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 383,
+      "card": {
+        "bat": [
+          "9MV.28.45.3.1.90.64.1.D02/-/",
+          "CN3.15.27.2.0.67.40.2.3FS.IT/-/",
+          "CWM.104.149.12.2.375.229.2.778.7GY/-/",
+          "M59.2.19.0.0.130.81.5.3FS/-/",
+          "BFE.5.9.1.0.142.87.5.3FS/-/",
+          "13R.0.1.0.0.143.87.1.3FS/-/",
+          "8FV.46.52.4.4.238.149.5.3FS/-/",
+          "M7Z.2.16.0.0.268.160.2.778.M5E/-/",
+          "791.13.23.1.0.313.190.2.IT.M5E/-/",
+          "4QL.16.39.2.1.383.239.1.18M/-/",
+          "9T2.0.3.0.0/-"
+        ],
+        "bowl": [
+          "IT.50.84.3.1",
+          "778.38.78.3.2",
+          "3FS.52.138.5.5",
+          "D02.81.78.1.1",
+          "18M.10.5.0.1"
+        ],
+        "extras": "5.3.0.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "18M": "Qasim Akram",
+          "3FS": "Noman Ali",
+          "4QL": "Asif Afridi",
+          "5": "Murali Vijay",
+          "778": "Aamir Jamal",
+          "791": "Rehan Afridi",
+          "7GY": "Ali Zaryab Asif",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "CWM": "Salman Khan JNR",
+          "D02": "Mohammad Rameez Jr",
+          "IT": "Mohammad Abbas",
+          "M59": "Hayatullah",
+          "M5E": "Khawaja Mohammad Abdullah",
+          "M7Z": "Adnan Khan"
+        },
+        "partnerships": []
+      },
       "runs": 239,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 324,
+      "card": {
+        "bat": [
+          "M72.24.59.2.0.97.56.2.4QL.13R/-/",
+          "7GY.54.90.6.0.206.127.2.4QL.9MV/-/",
+          "7GV.44.58.4.3.208.128.5.4QL/-/",
+          "722.1.8.0.0.221.129.5.4QL/-/",
+          "D02.7.27.1.0.266.148.4.4QL/-/",
+          "3FS.11.24.1.1.264.146.5.M59/-/",
+          "1CV.1.6.0.0.273.149.5.M59/-/",
+          "18M.0.3.0.0.289.169.2.4QL.13R/-/",
+          "M5E.49.28.10.0.320.201.2.13R.8FV/-/",
+          "778.9.20.0.1.324.208.2.13R.CN3/-/",
+          "IT.1.1.0.0/-"
+        ],
+        "bowl": [
+          "9T2.16.36.2.0",
+          "BFE.18.28.0.0",
+          "8FV.0.2.0.0",
+          "4QL.67.120.5.5",
+          "M59.68.90.2.2",
+          "13R.32.48.1.2"
+        ],
+        "extras": "0.7.0.0.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "18M": "Qasim Akram",
+          "1CV": "Hussain Talat",
+          "3FS": "Noman Ali",
+          "4QL": "Asif Afridi",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "D02": "Mohammad Rameez Jr",
+          "IT": "Mohammad Abbas",
+          "M59": "Hayatullah",
+          "M5E": "Khawaja Mohammad Abdullah",
+          "M72": "Mohib Haider Bhatti"
+        },
+        "partnerships": []
+      },
       "runs": 208,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 301,
+      "card": {
+        "bat": [
+          "9MV.6.23.1.0.52.17.2.IT.M5E/-/",
+          "CN3.5.25.0.0.39.8.5.IT/-/",
+          "CWM.10.31.1.0.104.42.2.3FS.7GV/-/",
+          "13R.13.12.3.0.74.32.2.IT.M5E/-/",
+          "8FV.6.11.0.0.104.42.3.778/-/",
+          "M7Z.21.44.3.0.174.80.2.IT.9LR/-/",
+          "791.45.101.4.0.301.141.5.D02/-/",
+          "4QL.0.1.0.0.181.80.2.IT.M5E/-/",
+          "M59.24.27.4.0.220.114.5.D02/-/",
+          "BFE.9.10.2.0.246.128.2.D02.722/-/",
+          "9T2.0.18.0.0/-"
+        ],
+        "bowl": [
+          "IT.31.72.1.5",
+          "3FS.59.132.4.1",
+          "778.31.48.2.1",
+          "D02.20.49.1.3"
+        ],
+        "extras": "0.0.0.2.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "3FS": "Noman Ali",
+          "4QL": "Asif Afridi",
+          "5": "Murali Vijay",
+          "722": "Tayyab Tahir",
+          "778": "Aamir Jamal",
+          "791": "Rehan Afridi",
+          "7GV": "Imran Dogar",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9LR": "Obaid Shahid",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "BFE": "Siraj Uddin",
+          "CN3": "Mohammad Usman",
+          "CWM": "Salman Khan JNR",
+          "D02": "Mohammad Rameez Jr",
+          "IT": "Mohammad Abbas",
+          "M59": "Hayatullah",
+          "M5E": "Khawaja Mohammad Abdullah",
+          "M7Z": "Adnan Khan"
+        },
+        "partnerships": []
+      },
       "runs": 141,
       "team": "FATA Region",
       "wickets": 10

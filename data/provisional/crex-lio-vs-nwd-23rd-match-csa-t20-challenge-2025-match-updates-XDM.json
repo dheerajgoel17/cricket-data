@@ -5,6 +5,60 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FHK.21.14.3.1.17.23.2.739.73K/-/",
+          "1FO.11.7.1.1.22.33.1.73K/-/",
+          "KE.56.43.3.4.115.172.2.739.8NA/-/",
+          "1F6.10.13.1.0.46.49.2.M38.9PT/-/",
+          "5HE.16.15.0.1.75.92.2.8MV.M38/-/",
+          "1ES.6.5.1.0.83.109.2.M38.8NA/-/",
+          "5I2.45.20.3.3/-",
+          "1EQ.8.4.1.0/-",
+          "5HQ/-",
+          "762/-",
+          "2PH/-"
+        ],
+        "bowl": [
+          "8MV.33.24.0.1",
+          "73K.55.24.0.1",
+          "739.25.24.0.2",
+          "M38.26.24.0.2",
+          "M39.21.18.0.0",
+          "JF.18.6.0.0"
+        ],
+        "extras": "0.3.4.1.0",
+        "names": {
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1FO": "Raynard van Tonder",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "739": "Evan Jones",
+          "73K": "Beyers Swanepoel",
+          "762": "Caleb Seleka",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PT": "Richard Seletswane",
+          "FHK": "Ludwich Schuld",
+          "JF": "Reeza Hendricks",
+          "KE": "Janneman Malan",
+          "M38": "Rafeeq Patel",
+          "M39": "Morteza Manack"
+        },
+        "partnerships": [
+          "FHK.21.14.1FO.1.3.23.17",
+          "1FO.10.4.KE.0.1.10.5",
+          "KE.5.11.1F6.10.13.16.24",
+          "KE.23.14.5HE.16.15.43.29",
+          "KE.11.3.1ES.6.5.17.8",
+          "KE.17.14.5I2.48.19.63.33",
+          "5I2.-3.1.1EQ.8.4.9.5"
+        ]
+      },
       "fow": [
         17,
         22,
@@ -27,6 +81,60 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "JS.66.45.4.3.101.126.4.KE/-/",
+          "JF.23.19.3.0.35.46.2.5HQ.1FO/-/",
+          "9PT.15.18.0.1.65.83.2.2PH.KE/-/",
+          "73K.8.10.1.0.85.102.1.5HQ/-/",
+          "8NA.0.1.0.0.86.102.1.5HQ/-/",
+          "5XY.10.9.0.1.119.181.2.5I2.1F6/-/",
+          "739.54.18.2.5/-",
+          "1FY.0.1.0.0.120.181.2.5I2.1FO/-/",
+          "M39/-",
+          "8MV/-",
+          "M38/-"
+        ],
+        "bowl": [
+          "5I2.35.24.0.2",
+          "1EQ.48.18.0.0",
+          "2PH.46.24.0.1",
+          "5HQ.12.24.0.3",
+          "762.17.12.0.0",
+          "1F6.21.18.0.0"
+        ],
+        "extras": "0.2.2.1.0",
+        "names": {
+          "1EQ": "Onke Nyaku",
+          "1F6": "Wihan Lubbe",
+          "1FO": "Raynard van Tonder",
+          "1FY": "Wandile Makwetu",
+          "2PH": "Alfred Mothoa",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "5XY": "Mitchell Van Buuren",
+          "739": "Evan Jones",
+          "73K": "Beyers Swanepoel",
+          "762": "Caleb Seleka",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PT": "Richard Seletswane",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "KE": "Janneman Malan",
+          "M38": "Rafeeq Patel",
+          "M39": "Morteza Manack"
+        },
+        "partnerships": [
+          "JS.22.15.JF.23.19.46.34",
+          "JS.22.12.9PT.15.18.37.30",
+          "JS.10.10.73K.8.10.19.20",
+          "JS.0.0.8NA.0.1.0.1",
+          "JS.12.7.5XY.10.8.24.15",
+          "5XY.0.1.739.54.18.55.19",
+          "739.0.0.1FY.0.1.0.1"
+        ]
+      },
       "fow": [
         35,
         65,
@@ -42,6 +150,45 @@
     },
     {
       "balls": 5,
+      "card": {
+        "bat": [
+          "739.0.2.0.0.2.0.2.5I2.1F6/-/",
+          "JS.6.2.0.1.5.7.2.5I2.2PH/-/",
+          "8NA.1.1.0.0/-",
+          "JF/-",
+          "9PT/-",
+          "5XY/-",
+          "1FY/-",
+          "73K/-",
+          "M39/-",
+          "8MV/-",
+          "M38/-"
+        ],
+        "bowl": [
+          "5I2.7.5.0.2"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1F6": "Wihan Lubbe",
+          "1FY": "Wandile Makwetu",
+          "2PH": "Alfred Mothoa",
+          "5I2": "Ruan de Swardt",
+          "5XY": "Mitchell Van Buuren",
+          "739": "Evan Jones",
+          "73K": "Beyers Swanepoel",
+          "8MV": "Siya Plaatjie",
+          "8NA": "Connor Esterhuizen",
+          "9PT": "Richard Seletswane",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "M38": "Rafeeq Patel",
+          "M39": "Morteza Manack"
+        },
+        "partnerships": [
+          "739.0.2.JS.0.0.0.2",
+          "JS.6.2.8NA.1.1.7.3"
+        ]
+      },
       "fow": [
         2,
         7
@@ -56,6 +203,42 @@
     },
     {
       "balls": 5,
+      "card": {
+        "bat": [
+          "1ES.7.3.1.0/-",
+          "1F6.1.2.0.0/-",
+          "FHK/-",
+          "KE/-",
+          "1FO/-",
+          "5HE/-",
+          "5I2/-",
+          "1EQ/-",
+          "5HQ/-",
+          "762/-",
+          "2PH/-"
+        ],
+        "bowl": [
+          "739.8.5.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1EQ": "Onke Nyaku",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1FO": "Raynard van Tonder",
+          "2PH": "Alfred Mothoa",
+          "5HE": "Diego Rosier",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "739": "Evan Jones",
+          "762": "Caleb Seleka",
+          "FHK": "Ludwich Schuld",
+          "KE": "Janneman Malan"
+        },
+        "partnerships": [
+          "1ES.7.3.1F6.1.2.8.5"
+        ]
+      },
       "runs": 8,
       "team": "North West Dragons",
       "wickets": 0

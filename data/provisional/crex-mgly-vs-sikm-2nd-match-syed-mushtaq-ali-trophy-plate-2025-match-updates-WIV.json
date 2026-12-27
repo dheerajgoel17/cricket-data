@@ -6,12 +6,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7E5.115.67.12.6.119.190.6.653/-/",
+          "FOU.63.41.5.4.93.157.2.5W5.CVQ/-/",
+          "7PJ.0.1.0.0.94.157.2.5W5.LZT/-/",
+          "5TW.6.8.0.0.111.172.2.5W5.8D2/-/",
+          "M87.0.1.0.0.112.172.2.5W5.LZT/-/",
+          "9ZZ.1.1.0.0.115.175.4.5W5/-/",
+          "M29.0.0.0.0.120.190.4.653/-/",
+          "7E4.0.1.0.0/-",
+          "7EN/-",
+          "M88/-",
+          "M54/-"
+        ],
+        "bowl": [
+          "5T3.28.24.0.0",
+          "653.37.24.0.1",
+          "CVQ.16.6.0.0",
+          "5PZ.26.24.0.0",
+          "5W5.18.18.0.4",
+          "8D2.33.12.0.0",
+          "5SX.31.12.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5PZ": "Gurinder Singh",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5TW": "Larry Sangma",
+          "5W5": "Md Saptulla",
+          "653": "C Kranthi Kumar",
+          "7E4": "Ram Gurung",
+          "7E5": "Kishan Lyngdoh",
+          "7EN": "Heman Phukan",
+          "7PJ": "Akash Choudhary",
+          "8D2": "Ankur Malik",
+          "9ZZ": "Swarajeet Das",
+          "CVQ": "Bijay Prasad",
+          "FOU": "Arpit Bhatewara",
+          "LZT": "Amit Rajera",
+          "M29": "Swastic Chettri",
+          "M54": "Aaron Nongrum",
+          "M87": "Abhishek Gupta",
+          "M88": "Agreas Sangma"
+        },
+        "partnerships": []
+      },
       "runs": 190,
       "team": "Meghalaya",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LZT.36.35.3.2.69.90.1.7E4/-/",
+          "EHV.23.23.4.0.42.54.2.7EN.7E4/-/",
+          "653.66.34.7.3/-",
+          "5PZ.12.11.1.0.95.130.1.9ZZ/-/",
+          "G23.35.18.4.2.119.179.4.7EN/-/",
+          "8D2.0.0.0.0/-",
+          "5SX/-",
+          "5SK/-",
+          "5T3/-",
+          "CVQ/-",
+          "5W5/-"
+        ],
+        "bowl": [
+          "7PJ.35.24.0.0",
+          "M54.23.12.0.0",
+          "9ZZ.25.24.0.1",
+          "7EN.22.12.0.1",
+          "7E4.31.24.0.1",
+          "M88.27.18.0.0",
+          "5TW.13.6.0.0"
+        ],
+        "extras": "0.5.3.1.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "5PZ": "Gurinder Singh",
+          "5SK": "Ashish Thapa",
+          "5SX": "Lee Yong Lepcha",
+          "5T3": "Palzor Tamang",
+          "5TW": "Larry Sangma",
+          "5W5": "Md Saptulla",
+          "653": "C Kranthi Kumar",
+          "7E4": "Ram Gurung",
+          "7EN": "Heman Phukan",
+          "7PJ": "Akash Choudhary",
+          "8D2": "Ankur Malik",
+          "9ZZ": "Swarajeet Das",
+          "CVQ": "Bijay Prasad",
+          "EHV": "K Sai Satwik",
+          "G23": "Robin Limboo",
+          "LZT": "Amit Rajera",
+          "M54": "Aaron Nongrum",
+          "M88": "Agreas Sangma"
+        },
+        "partnerships": []
+      },
       "runs": 181,
       "team": "Sikkim",
       "wickets": 4

@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6Q4.21.12.3.1.28.46.2.8FU.CK/-/",
+          "6LU.18.9.2.1.16.30.2.8FU.C8A/-/",
+          "8CP.10.11.2.0.38.65.2.7OY.1DO/-/",
+          "E6.29.19.2.2.63.88.2.1DO.C8A/-/",
+          "284.5.8.0.0.53.75.1.7OY/-/",
+          "3VF.3.5.0.0.65.89.4.7OY/-/",
+          "6MY.17.19.3.0.95.121.2.8FU.A0Q/-/",
+          "5IT.43.25.2.3/-",
+          "EK.11.12.1.0.115.151.4.16W/-/",
+          "6PW.0.0.0.0/-",
+          "DS/-"
+        ],
+        "bowl": [
+          "7OY.22.24.0.2",
+          "16W.42.24.0.0",
+          "8FU.40.24.0.3",
+          "1DO.33.24.0.1",
+          "DE.27.24.0.0"
+        ],
+        "extras": "1.4.7.0.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "3VF": "Shahrukh Khan",
+          "5IT": "Ramsingh Sonu Yadav",
+          "6LU": "Tushar Raheja",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "6Q4": "Amith Sathvik",
+          "7OY": "Manav Suthar",
+          "8CP": "Shivam Singh",
+          "8FU": "Ashok Sharma",
+          "A0Q": "Kunal Singh Rathore",
+          "C8A": "Bharat Sharma",
+          "CK": "Mahipal Lomror",
+          "DE": "Rahul Chahar",
+          "DS": "T Natarajan",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy"
+        },
+        "partnerships": []
+      },
       "runs": 169,
       "team": "Tamil Nadu",
       "wickets": 8
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "C8A.3.6.0.0.18.24.2.6PW.6LU/-/",
+          "7P0.32.22.4.2.35.50.2.DS.EK/-/",
+          "AV.76.36.6.6/-",
+          "CK.17.15.1.1.68.110.2.EK.6MY/-/",
+          "FSM.35.17.1.4.95.159.2.DS.E6/-/",
+          "A0Q.4.3.0.0/-",
+          "7OY/-",
+          "DE/-",
+          "8FU/-",
+          "1DO/-",
+          "16W/-"
+        ],
+        "bowl": [
+          "6PW.38.21.0.1",
+          "5IT.6.6.0.0",
+          "EK.34.24.0.1",
+          "284.46.18.0.0",
+          "DS.16.18.0.2",
+          "6MY.29.12.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "16W": "Akash Singh",
+          "1DO": "Kamlesh Nagarkoti",
+          "2": "Ganapathi Vignesh",
+          "284": "Sai Kishore",
+          "5IT": "Ramsingh Sonu Yadav",
+          "6LU": "Tushar Raheja",
+          "6MY": "R Rajkumar",
+          "6PW": "Gurjapneet Singh",
+          "7OY": "Manav Suthar",
+          "7P0": "Shubham Shankar Garhwal",
+          "8FU": "Ashok Sharma",
+          "A0Q": "Kunal Singh Rathore",
+          "AV": "Deepak Hooda",
+          "C8A": "Bharat Sharma",
+          "CK": "Mahipal Lomror",
+          "DE": "Rahul Chahar",
+          "DS": "T Natarajan",
+          "E6": "Narayan Jagadeesan",
+          "EK": "Varun Chakaravarthy",
+          "FSM": "Kartik Sharma"
+        },
+        "partnerships": []
+      },
       "runs": 170,
       "team": "Rajasthan",
       "wickets": 4
