@@ -5,6 +5,63 @@
   "innings": [
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "4QP.17.18.2.0.32.38.2.D0G.31Y/-/",
+          "FQM.6.4.1.0.15.20.1.1DU/-/",
+          "9PC.13.10.3.0.28.36.2.18O.M5D/-/",
+          "FN.16.12.2.0.61.76.2.1DU.D66/-/",
+          "322.6.6.1.0.40.49.1.M5D/-/",
+          "B57.10.14.1.0.65.77.2.1DU.31Y/-/",
+          "3EL.6.14.0.0.92.102.8.GE.D66/-/",
+          "60G.3.4.0.0.75.83.2.M5D.9N2/-/",
+          "CYC.22.22.2.1.111.118.3.GE/-/",
+          "36F.7.6.0.1.100.112.1.D0G/-/",
+          "NDB.0.2.0.0/-"
+        ],
+        "bowl": [
+          "1DU.28.24.0.3",
+          "18O.26.24.0.1",
+          "D0G.18.24.0.2",
+          "M5D.26.18.0.2",
+          "GE.17.21.0.2"
+        ],
+        "extras": "0.3.8.1.0",
+        "names": {
+          "18O": "Mohammad Wasim Jnr",
+          "1DU": "Arshad Iqbal",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "3EL": "Danish Aziz",
+          "4QP": "Saud Shakeel",
+          "60G": "Muhammad Umar",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "B57": "Khawaja Nafay",
+          "CYC": "Saqib Khan",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "FN": "Shan Masood",
+          "FQM": "Abdullah Fazal",
+          "GE": "Shadab Khan",
+          "M5D": "Razaullah",
+          "NDB": "Rizwanullah"
+        },
+        "partnerships": [
+          "4QP.13.12.FQM.6.4.20.16",
+          "4QP.3.3.9PC.13.10.16.13",
+          "4QP.1.3.FN.1.1.2.4",
+          "FN.5.2.322.6.6.11.8",
+          "FN.10.9.B57.10.12.27.21",
+          "B57.0.2.3EL.1.2.1.4",
+          "3EL.3.6.60G.3.4.6.10",
+          "3EL.2.6.CYC.15.11.19.17",
+          "CYC.2.2.36F.7.6.10.8",
+          "CYC.5.9.NDB.0.2.6.11"
+        ]
+      },
       "fow": [
         15,
         28,
@@ -23,6 +80,51 @@
     },
     {
       "balls": 83,
+      "card": {
+        "bat": [
+          "9T5.13.17.1.0.44.62.2.NDB.322/-/",
+          "9N2.54.41.3.4/-",
+          "31Y.45.26.3.3/-",
+          "D66/-",
+          "GE/-",
+          "13R/-",
+          "CVT/-",
+          "1DU/-",
+          "18O/-",
+          "M5D/-",
+          "D0G/-"
+        ],
+        "bowl": [
+          "60G.24.18.0.0",
+          "CYC.37.23.0.0",
+          "NDB.29.18.0.1",
+          "36F.25.24.0.0"
+        ],
+        "extras": "1.4.2.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "18O": "Mohammad Wasim Jnr",
+          "1DU": "Arshad Iqbal",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "60G": "Muhammad Umar",
+          "9N2": "Shahzaib Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CYC": "Saqib Khan",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "GE": "Shadab Khan",
+          "M5D": "Razaullah",
+          "NDB": "Rizwanullah"
+        },
+        "partnerships": [
+          "9T5.13.17.9N2.42.28.62.45",
+          "9N2.12.13.31Y.45.26.58.39"
+        ]
+      },
       "fow": [
         44
       ],

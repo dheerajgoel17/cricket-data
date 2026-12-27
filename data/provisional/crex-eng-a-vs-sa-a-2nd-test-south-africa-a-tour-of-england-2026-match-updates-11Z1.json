@@ -5,24 +5,244 @@
   "innings": [
     {
       "balls": 334,
+      "card": {
+        "bat": [
+          "B8L.8.23.1.0.40.16.2.L5.8II/-/",
+          "90V.16.30.3.0.67.34.5.73R/-/",
+          "472.6.13.1.0.65.30.1.14U/-/",
+          "6SV.4.4.1.0.75.36.2.14U.HJ/-/",
+          "6J1.18.33.3.0.127.75.2.L5.HJ/-/",
+          "KC4.0.2.0.0.77.36.1.14U/-/",
+          "C20.95.139.13.1.334.193.2.73R.5HW/-/",
+          "1C9.17.30.3.0.177.102.1.73R/-/",
+          "B8O.11.41.2.0.273.154.2.14U.YO/-/",
+          "698.4.3.1.0.276.158.1.14U/-/",
+          "J8P.4.18.1.0/-"
+        ],
+        "bowl": [
+          "L5.39.84.5.2",
+          "73R.51.76.3.3",
+          "14U.53.90.3.5",
+          "11X.31.48.0.0",
+          "1FF.13.36.1.0"
+        ],
+        "extras": "4.2.2.2.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "14U": "Tiaan Van Vuuren",
+          "1C9": "Liam Patterson-White",
+          "1FF": "Prenelan Subrayen",
+          "2": "Ganapathi Vignesh",
+          "472": "Dan Mousley",
+          "5HW": "Lesego Senokwane",
+          "698": "Henry Crocombe",
+          "6J1": "Ben Geddes",
+          "6SV": "Rehan Ahmed",
+          "73R": "Codi Ethan Yusuf",
+          "8II": "Jordan Hermann",
+          "90V": "Asa Mark Tribe",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "HJ": "Zubayr Hamza",
+          "J8P": "Naavya Sharma",
+          "KC4": "Ben Mayes",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "B8L.8.23.90V.8.17.16.40",
+          "90V.8.12.472.6.13.14.25",
+          "90V.0.1.6SV.4.1.4.2",
+          "6SV.0.3.6J1.2.5.2.8",
+          "6J1.0.0.KC4.0.2.0.2",
+          "6J1.16.28.C20.21.23.39.51",
+          "C20.9.21.1C9.17.30.27.51",
+          "C20.0.0.B8O.0.0.3.0",
+          "C20.27.40.J8P.4.18.35.58"
+        ]
+      },
       "runs": 193,
       "team": "England A",
       "wickets": 10
     },
     {
       "balls": 374,
+      "card": {
+        "bat": [
+          "1EJ.16.41.2.0.88.45.3.B8O/-/",
+          "5HW.25.55.4.0.101.54.2.B8O.90V/-/",
+          "8II.103.111.17.1.325.223.2.B8O.KC4/-/",
+          "HJ.21.37.4.0.160.98.1.B8O/-/",
+          "1FE.1.8.0.0.180.107.2.698.KC4/-/",
+          "YO.5.7.1.0.197.122.2.J8P.90V/-/",
+          "11X.32.48.5.0.297.193.1.698/-/",
+          "14U.10.13.2.0.310.203.2.698.KC4/-/",
+          "1FF.0.1.0.0.311.203.2.698.KC4/-/",
+          "73R.21.30.5.0/-",
+          "L5.33.26.4.2.374.278.2.6SV.472/-/"
+        ],
+        "bowl": [
+          "J8P.38.66.1.1",
+          "698.65.120.3.4",
+          "B8O.85.90.1.4",
+          "C20.31.36.1.0",
+          "6SV.34.32.0.1",
+          "1C9.18.30.0.0"
+        ],
+        "extras": "5.2.1.3.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "14U": "Tiaan Van Vuuren",
+          "1C9": "Liam Patterson-White",
+          "1EJ": "Tony de Zorzi",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "2": "Ganapathi Vignesh",
+          "472": "Dan Mousley",
+          "5HW": "Lesego Senokwane",
+          "698": "Henry Crocombe",
+          "6SV": "Rehan Ahmed",
+          "73R": "Codi Ethan Yusuf",
+          "8II": "Jordan Hermann",
+          "90V": "Asa Mark Tribe",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "HJ": "Zubayr Hamza",
+          "J8P": "Naavya Sharma",
+          "KC4": "Ben Mayes",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "1EJ.16.40.5HW.25.49.44.89",
+          "5HW.0.6.8II.9.8.10.14",
+          "8II.21.22.HJ.21.37.44.59",
+          "8II.8.12.1FE.1.8.9.20",
+          "8II.10.10.YO.5.7.15.17",
+          "8II.39.52.11X.32.48.71.100",
+          "8II.0.0.14U.10.13.10.13",
+          "8II.0.0.1FF.0.1.0.1",
+          "8II.16.7.L5.4.7.20.14",
+          "73R.17.23.L5.33.26.55.49"
+        ]
+      },
       "runs": 278,
       "team": "South Africa A",
       "wickets": 10
     },
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "B8L.15.26.3.0.45.26.2.14U.1FE/-/",
+          "90V.25.40.5.0.91.61.2.L5.YO/-/",
+          "472.16.19.3.0.81.56.2.L5.1FF/-/",
+          "6SV.44.80.5.1.254.143.2.14U.11X/-/",
+          "6J1.4.16.1.0.131.77.2.14U.HJ/-/",
+          "KC4.11.24.2.0.172.100.2.11X.HJ/-/",
+          "C20.30.62.5.0.277.156.2.14U.YO/-/",
+          "1C9.9.15.1.0.286.158.2.L5.1FE/-/",
+          "B8O.0.8.0.0.291.158.2.14U.YO/-/",
+          "698.0.2.0.0/-",
+          "J8P.0.1.0.0.292.158.5.14U/-/"
+        ],
+        "bowl": [
+          "L5.50.96.3.3",
+          "14U.52.88.3.6",
+          "73R.20.30.0.0",
+          "11X.23.54.2.1",
+          "1FF.10.24.0.0"
+        ],
+        "extras": "1.2.0.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "14U": "Tiaan Van Vuuren",
+          "1C9": "Liam Patterson-White",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "2": "Ganapathi Vignesh",
+          "472": "Dan Mousley",
+          "698": "Henry Crocombe",
+          "6J1": "Ben Geddes",
+          "6SV": "Rehan Ahmed",
+          "73R": "Codi Ethan Yusuf",
+          "90V": "Asa Mark Tribe",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "HJ": "Zubayr Hamza",
+          "J8P": "Naavya Sharma",
+          "KC4": "Ben Mayes",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "B8L.15.26.90V.10.20.26.46",
+          "90V.14.17.472.16.19.30.36",
+          "90V.1.3.6SV.4.7.5.10",
+          "6SV.12.24.6J1.4.16.16.40",
+          "6SV.11.17.KC4.11.24.23.41",
+          "6SV.17.32.C20.24.50.43.82",
+          "C20.6.12.1C9.7.11.13.23",
+          "1C9.2.4.B8O.0.5.2.9",
+          "B8O.0.3.698.0.2.0.5",
+          "698.0.0.J8P.0.1.0.1"
+        ]
+      },
       "runs": 158,
       "team": "England A",
       "wickets": 10
     },
     {
       "balls": 104,
+      "card": {
+        "bat": [
+          "5HW.8.16.2.0.30.20.2.J8P.1C9/-/",
+          "1EJ.0.4.0.0.10.0.5.B8O/-/",
+          "8II.32.43.6.0/-",
+          "HJ.28.41.1.2/-",
+          "1FE/-",
+          "YO/-",
+          "11X/-",
+          "14U/-",
+          "1FF/-",
+          "L5/-",
+          "73R/-"
+        ],
+        "bowl": [
+          "J8P.17.30.1.1",
+          "B8O.13.18.1.1",
+          "C20.18.30.1.0",
+          "1C9.19.24.0.0",
+          "90V.4.2.0.0"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "14U": "Tiaan Van Vuuren",
+          "1C9": "Liam Patterson-White",
+          "1EJ": "Tony de Zorzi",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "2": "Ganapathi Vignesh",
+          "5HW": "Lesego Senokwane",
+          "73R": "Codi Ethan Yusuf",
+          "8II": "Jordan Hermann",
+          "90V": "Asa Mark Tribe",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "HJ": "Zubayr Hamza",
+          "J8P": "Naavya Sharma",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "5HW.0.6.1EJ.0.4.0.10",
+          "5HW.8.10.8II.8.10.20.20",
+          "8II.24.33.HJ.28.41.55.74"
+        ]
+      },
       "runs": 75,
       "team": "South Africa A",
       "wickets": 2

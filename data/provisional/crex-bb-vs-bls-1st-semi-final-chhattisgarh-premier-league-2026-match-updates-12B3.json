@@ -5,6 +5,71 @@
   "innings": [
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "5L3.14.11.1.1.13.16.2.E0S.E2R/-/",
+          "60T.2.3.0.0.16.17.2.E0S.E0O/-/",
+          "OX9.19.17.3.0.42.48.1.633/-/",
+          "E11.10.10.2.0.36.42.2.E2R.E0F/-/",
+          "E0X.9.6.1.0.49.57.2.633.E0F/-/",
+          "DZW.14.10.2.0.69.75.2.OJD.E1L/-/",
+          "E13.0.1.0.0.50.57.2.633.A1X/-/",
+          "E16.10.16.1.0.81.88.1.OJD/-/",
+          "E14.29.22.3.1.110.112.2.E0S.E2R/-/",
+          "E1B.1.6.0.0.92.93.4.633.E1L/-/",
+          "5W8.1.8.0.0/-",
+          "P14/-"
+        ],
+        "bowl": [
+          "E0S.19.20.0.3",
+          "E0O.21.18.0.0",
+          "E0T.12.6.0.0",
+          "IX1.10.6.0.0",
+          "E2R.3.6.0.1",
+          "633.17.24.1.3",
+          "OJD.20.18.0.2",
+          "E1V.10.12.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5L3": "Shashank Chandrakar",
+          "5W8": "Sourabh Majumdar",
+          "60T": "Anuj Tiwary",
+          "633": "Mohit Raut",
+          "A1X": "Aayush Pandey",
+          "DZW": "Dev Aditya Singh",
+          "E0F": "Abhijeet tah",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E0X": "Rahul Pradhan",
+          "E11": "Rishi Sharma",
+          "E13": "Vijay Yadav",
+          "E14": "Abdul Anas Khan",
+          "E16": "Utkarsh Tiwari",
+          "E1B": "Naman Dhruw",
+          "E1L": "Pawan Parnate",
+          "E1V": "Vikalp Tiwari",
+          "E2R": "Imtiyaj Khan",
+          "IX1": "Mohammad Irfan",
+          "OJD": "Om Koshle",
+          "OX9": "Ameya Morey",
+          "P14": "Palash Mandal"
+        },
+        "partnerships": [
+          "5L3.14.11.60T.2.2.16.13",
+          "60T.0.1.OX9.1.2.1.3",
+          "OX9.15.10.E11.10.10.25.20",
+          "OX9.3.5.E0X.1.1.6.6",
+          "E0X.8.5.DZW.1.2.9.7",
+          "DZW.0.0.E13.0.1.0.1",
+          "DZW.13.8.E16.5.11.18.19",
+          "E16.5.5.E14.8.7.13.12",
+          "E14.4.5.E1B.1.6.5.11",
+          "E14.17.10.5W8.1.8.19.18"
+        ]
+      },
       "fow": [
         13,
         16,
@@ -35,6 +100,58 @@
     },
     {
       "balls": 94,
+      "card": {
+        "bat": [
+          "A1X.21.15.1.2.26.38.2.E1B.60T/-/",
+          "E0F.22.19.2.0.47.59.2.DZW.60T/-/",
+          "IX1.1.6.0.0.36.44.2.DZW.E14/-/",
+          "E1V.53.34.7.1/-",
+          "E1L.14.20.0.1/-",
+          "633/-",
+          "E2R/-",
+          "E0O/-",
+          "E0S/-",
+          "E0T/-",
+          "A1Z/-"
+        ],
+        "bowl": [
+          "5W8.16.18.0.0",
+          "E1B.17.12.0.1",
+          "P14.28.18.0.0",
+          "DZW.22.18.0.2",
+          "E13.15.12.0.0",
+          "E16.15.16.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5W8": "Sourabh Majumdar",
+          "60T": "Anuj Tiwary",
+          "633": "Mohit Raut",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "DZW": "Dev Aditya Singh",
+          "E0F": "Abhijeet tah",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E13": "Vijay Yadav",
+          "E14": "Abdul Anas Khan",
+          "E16": "Utkarsh Tiwari",
+          "E1B": "Naman Dhruw",
+          "E1L": "Pawan Parnate",
+          "E1V": "Vikalp Tiwari",
+          "E2R": "Imtiyaj Khan",
+          "IX1": "Mohammad Irfan",
+          "P14": "Palash Mandal"
+        },
+        "partnerships": [
+          "A1X.21.15.E0F.17.11.38.26",
+          "E0F.4.4.IX1.1.6.6.10",
+          "E0F.1.4.E1V.14.7.15.11",
+          "E1V.39.27.E1L.14.20.54.47"
+        ]
+      },
       "fow": [
         26,
         36,

@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "76A.0.2.0.0.2.0.5.5TF/-/",
+          "73Y.0.1.0.0.4.1.1.5TF/-/",
+          "75N.21.17.0.2.50.96.2.1EP.DN7/-/",
+          "8IL.15.8.2.1.14.19.2.5TF.1EP/-/",
+          "CMH.0.1.0.0.15.19.2.5TF.O50/-/",
+          "5HC.53.18.4.5.45.92.5.O50/-/",
+          "733.15.6.0.2.60.116.2.O50.DN7/-/",
+          "O4J.8.7.0.0/-",
+          "O4I/-",
+          "DGA/-",
+          "74Z/-",
+          "MLS/-"
+        ],
+        "bowl": [
+          "5TF.10.12.0.4",
+          "KU.15.6.0.0",
+          "9PM.11.6.0.0",
+          "KVF.20.6.0.0",
+          "1EP.14.12.0.1",
+          "LVE.23.6.0.0",
+          "O50.19.12.0.2"
+        ],
+        "extras": "0.4.0.0.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "2": "Ganapathi Vignesh",
+          "5HC": "Mihlali Mpongwana",
+          "5TF": "Duan Jansen",
+          "733": "Kyle Simmonds",
+          "73Y": "Jiveshan Pillay",
+          "74Z": "Sinalo Gobeni",
+          "75N": "Joshua van Heerden",
+          "76A": "Valentine Kitime",
+          "8IL": "Daniel Smith",
+          "9PM": "Schalk Engelbrecht",
+          "CMH": "Oliver Whitehead",
+          "DGA": "Raeeq Daniels",
+          "DN7": "Keagan Lion-Cachet",
+          "KU": "Junior Dala",
+          "KVF": "Marcus Bakker",
+          "LVE": "Janco Smit",
+          "MLS": "Michael Kruiskamp",
+          "O4I": "Bongi Mfunelwa",
+          "O4J": "Waco Bassick",
+          "O50": "Conrad Mouton"
+        },
+        "partnerships": [
+          "76A.0.2.73Y.0.0.0.2",
+          "73Y.0.1.75N.0.1.1.2",
+          "75N.2.2.8IL.15.8.18.10",
+          "75N.0.0.CMH.0.1.0.1",
+          "75N.19.12.5HC.53.18.73.30",
+          "75N.0.2.733.3.3.4.5",
+          "733.12.3.O4J.8.7.20.10"
+        ]
+      },
       "fow": [
         2,
         4,
@@ -29,6 +87,58 @@
     },
     {
       "balls": 42,
+      "card": {
+        "bat": [
+          "NAX.41.19.5.2.36.88.2.733.8IL/-/",
+          "5H5.0.1.0.0.3.1.2.DGA.8IL/-/",
+          "HV0.0.1.0.0.4.1.2.DGA.733/-/",
+          "DN7.5.3.1.0.8.12.5.733/-/",
+          "1EP.70.19.6.7/-",
+          "KVF.0.0.0.0/-",
+          "K6/-",
+          "5TF/-",
+          "9PM/-",
+          "LVE/-",
+          "KU/-",
+          "O50/-"
+        ],
+        "bowl": [
+          "DGA.8.6.0.2",
+          "733.27.12.0.2",
+          "MLS.23.6.0.0",
+          "CMH.20.6.0.0",
+          "O4J.41.12.0.0"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "1EP": "Dayyaan Galiem",
+          "2": "Ganapathi Vignesh",
+          "5H5": "Rivaldo Moonsamy",
+          "5TF": "Duan Jansen",
+          "733": "Kyle Simmonds",
+          "8IL": "Daniel Smith",
+          "9PM": "Schalk Engelbrecht",
+          "CMH": "Oliver Whitehead",
+          "DGA": "Raeeq Daniels",
+          "DN7": "Keagan Lion-Cachet",
+          "HV0": "Jorich Van Schalkwyk",
+          "K6": "Andile Phehlukwayo",
+          "KU": "Junior Dala",
+          "KVF": "Marcus Bakker",
+          "LVE": "Janco Smit",
+          "MLS": "Michael Kruiskamp",
+          "NAX": "Divan de Villiers",
+          "O4J": "Waco Bassick",
+          "O50": "Conrad Mouton"
+        },
+        "partnerships": [
+          "NAX.1.2.5H5.0.1.1.3",
+          "NAX.0.0.HV0.0.1.0.1",
+          "NAX.6.1.DN7.5.3.11.4",
+          "NAX.34.16.1EP.38.13.76.29",
+          "1EP.32.6.KVF.0.0.32.6"
+        ]
+      },
       "fow": [
         3,
         4,

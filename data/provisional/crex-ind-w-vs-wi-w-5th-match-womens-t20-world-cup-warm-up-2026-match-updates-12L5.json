@@ -5,12 +5,133 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "13Z.29.13.5.0.38.71.2.UN.B4R/-/",
+          "P5.39.23.8.0.32.59.2.1GO.6X4/-/",
+          "1GP.7.7.0.0.48.85.2.SC.B4R/-/",
+          "65J.36.26.6.0.89.145.12.SC/-/",
+          "DLW.56.40.6.1/-",
+          "141.0.1.0.0.92.146.2.SC.6V4/-/",
+          "VE.1.2.0.0.95.148.2.SC.B4R/-/",
+          "AOP.2.5.0.0.108.162.2.SC.6X4/-/",
+          "GCW.4.2.1.0.114.173.1.PP/-/",
+          "GCY.2.3.0.0/-",
+          "6VB/-"
+        ],
+        "bowl": [
+          "VL.21.12.0.0",
+          "6X2.13.6.0.0",
+          "B4T.19.12.0.0",
+          "UN.32.18.0.1",
+          "1GO.17.12.0.1",
+          "SC.23.24.0.4",
+          "B4R.14.12.0.0",
+          "6V4.21.12.0.0",
+          "PP.19.12.0.1"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "141": "Richa Ghosh",
+          "1GO": "Aaliyah Alleyne",
+          "1GP": "Jemimah Rodrigues",
+          "2": "Ganapathi Vignesh",
+          "65J": "Yastika Bhatia",
+          "6V4": "Qiana Joseph",
+          "6VB": "Renuka Singh Thakur",
+          "6X2": "Zaida James",
+          "6X4": "Jannillea Glasgow",
+          "AOP": "Shreyanka Patil",
+          "B4R": "Ashmini Munisar",
+          "B4T": "Jahzara Claxton",
+          "DLW": "Bharti Fulmali",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "P5": "Smriti Mandhana",
+          "PP": "Deandra Dottin",
+          "SC": "Afy Fletcher",
+          "UN": "Karishma Ramharack",
+          "VE": "Radha Yadav",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "13Z.19.9.P5.39.23.59.32",
+          "13Z.10.4.1GP.2.2.12.6",
+          "1GP.5.5.65J.9.5.14.10",
+          "65J.27.21.DLW.33.21.60.42",
+          "DLW.1.1.141.0.1.1.2",
+          "DLW.1.1.VE.1.2.2.3",
+          "DLW.10.9.AOP.2.5.14.14",
+          "DLW.7.4.GCW.4.2.11.6",
+          "DLW.4.4.GCY.2.3.6.7"
+        ]
+      },
       "runs": 179,
       "team": "India Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PP.49.44.8.0.79.97.5.VE/-/",
+          "QM.25.22.4.0.54.63.12/-/",
+          "6V4.5.4.1.0.62.75.1.AOP/-/",
+          "B4T.6.4.1.0.66.81.2.AOP.DLW/-/",
+          "1GO.13.7.1.1.82.102.2.VE.65J/-/",
+          "VL.1.2.0.0.84.103.2.VE.GCY/-/",
+          "6X4.19.18.2.0.112.144.2.AOP.DLW/-/",
+          "6X2.1.2.0.0.95.113.1.AOP/-/",
+          "8UR.19.11.1.1/-",
+          "SC.7.6.0.0/-",
+          "B4R/-",
+          "UN/-"
+        ],
+        "bowl": [
+          "13Z.9.12.0.0",
+          "6VB.30.24.0.0",
+          "GCW.43.24.0.0",
+          "GCY.9.12.0.0",
+          "VE.25.24.0.3",
+          "AOP.36.24.0.4"
+        ],
+        "extras": "1.0.7.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "1GO": "Aaliyah Alleyne",
+          "2": "Ganapathi Vignesh",
+          "65J": "Yastika Bhatia",
+          "6V4": "Qiana Joseph",
+          "6VB": "Renuka Singh Thakur",
+          "6X2": "Zaida James",
+          "6X4": "Jannillea Glasgow",
+          "8UR": "Shawnisha Hector",
+          "AOP": "Shreyanka Patil",
+          "B4R": "Ashmini Munisar",
+          "B4T": "Jahzara Claxton",
+          "DLW": "Bharti Fulmali",
+          "GCW": "Kranti Gaud",
+          "GCY": "Shree Charani",
+          "PP": "Deandra Dottin",
+          "QM": "Shemaine Campbelle",
+          "SC": "Afy Fletcher",
+          "UN": "Karishma Ramharack",
+          "VE": "Radha Yadav",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": [
+          "PP.35.32.QM.25.22.63.54",
+          "PP.7.4.6V4.5.4.12.8",
+          "PP.0.0.B4T.6.4.6.4",
+          "PP.7.8.1GO.9.5.16.13",
+          "1GO.4.2.VL.1.1.5.3",
+          "VL.0.1.6X4.1.1.1.2",
+          "6X4.9.9.6X2.1.2.10.11",
+          "6X4.9.8.8UR.17.9.31.17",
+          "8UR.2.2.SC.7.6.9.8"
+        ]
+      },
       "runs": 153,
       "team": "West Indies Women",
       "wickets": 8

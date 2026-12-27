@@ -5,12 +5,114 @@
   "innings": [
     {
       "balls": 283,
+      "card": {
+        "bat": [
+          "KC1.13.19.2.0.36.23.2.DCQ.8NA/-/",
+          "90V.16.29.2.0.55.36.2.DCQ.5M7/-/",
+          "19S.5.12.1.0.65.38.2.82M.8NA/-/",
+          "6JL.0.2.0.0.57.36.1.DCQ/-/",
+          "KC4.26.50.2.0.137.86.2.1FF.1G5/-/",
+          "M6Z.45.57.3.1.200.141.5.11X/-/",
+          "C20.27.34.2.1.216.152.5.11X/-/",
+          "1HY.22.45.1.0.272.186.1.751/-/",
+          "6CJ.25.28.2.0.283.198.2.DCQ.8NA/-/",
+          "B8O.0.1.0.0.273.186.2.751.1G5/-/",
+          "31V.4.6.0.0/-"
+        ],
+        "bowl": [
+          "11X.30.60.3.2",
+          "DCQ.40.49.0.4",
+          "82M.33.54.1.1",
+          "751.41.60.1.2",
+          "1FF.47.60.0.1"
+        ],
+        "extras": "0.7.8.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "19S": "Jordan Cox",
+          "1FF": "Prenelan Subrayen",
+          "1G5": "Jason Smith",
+          "1HY": "Mason Crane",
+          "31V": "Saqib Mahmood",
+          "5M7": "Rubin Hermann",
+          "6CJ": "Matthew Potts",
+          "6JL": "James Coles",
+          "751": "Nqaba Peter",
+          "82M": "Kwena Maphaka",
+          "8NA": "Connor Esterhuizen",
+          "90V": "Asa Mark Tribe",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "DCQ": "Nqobani Mokoena",
+          "KC1": "Ben Dawkins",
+          "KC4": "Ben Mayes",
+          "M6Z": "Caleb Falconer"
+        },
+        "partnerships": [
+          "KC1.13.19.90V.10.17.23.36",
+          "90V.6.12.19S.5.7.13.19",
+          "19S.0.0.6JL.0.2.0.2",
+          "19S.0.5.KC4.2.3.2.8",
+          "KC4.24.47.M6Z.22.25.48.72",
+          "M6Z.23.32.C20.25.31.55.63",
+          "C20.3.3.1HY.8.13.11.16",
+          "1HY.14.32.6CJ.19.24.34.56",
+          "6CJ.0.0.B8O.0.1.0.1",
+          "6CJ.6.4.31V.5.6.12.10"
+        ]
+      },
       "runs": 198,
       "team": "England A",
       "wickets": 10
     },
     {
       "balls": 183,
+      "card": {
+        "bat": [
+          "CFT.116.114.10.7/-",
+          "5M7.83.69.7.5/-",
+          "1G5/-",
+          "YO/-",
+          "8NA/-",
+          "CEM/-",
+          "11X/-",
+          "1FF/-",
+          "751/-",
+          "DCQ/-",
+          "82M/-"
+        ],
+        "bowl": [
+          "31V.31.42.1.0",
+          "6CJ.31.42.1.0",
+          "6JL.33.15.0.0",
+          "B8O.26.36.0.0",
+          "1HY.53.30.0.0",
+          "C20.25.18.0.0"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1FF": "Prenelan Subrayen",
+          "1G5": "Jason Smith",
+          "1HY": "Mason Crane",
+          "31V": "Saqib Mahmood",
+          "5M7": "Rubin Hermann",
+          "6CJ": "Matthew Potts",
+          "6JL": "James Coles",
+          "751": "Nqaba Peter",
+          "82M": "Kwena Maphaka",
+          "8NA": "Connor Esterhuizen",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "CEM": "Dian Forrester",
+          "CFT": "Lhuan-dre Pretorius",
+          "DCQ": "Nqobani Mokoena",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "CFT.116.114.5M7.83.69.201.183"
+        ]
+      },
       "runs": 201,
       "team": "South Africa A",
       "wickets": 0

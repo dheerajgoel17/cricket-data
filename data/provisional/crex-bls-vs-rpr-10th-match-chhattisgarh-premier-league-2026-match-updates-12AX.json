@@ -5,6 +5,68 @@
   "innings": [
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "7YW.0.3.0.0.3.0.2.E0S.E1L/-/",
+          "5L8.56.45.7.0.89.103.2.633.E1L/-/",
+          "AXT.12.13.1.0.24.20.2.E0O.E1V/-/",
+          "E1D.0.2.0.0.30.33.2.E0S.E1L/-/",
+          "A1Y.0.0.0.0.31.33.4.E1V.E1L/-/",
+          "E2J.34.31.3.0.101.112.8.633.E1L/-/",
+          "E1F.4.6.0.0.99.111.2.633.A1Z/-/",
+          "IVF.8.3.0.1.108.127.4.A1Z/-/",
+          "A20.9.8.0.1.116.135.2.E0T.E1L/-/",
+          "CR8.5.3.1.0.113.133.2.E0S.A1Z/-/",
+          "CR7.1.2.0.0/-",
+          "E02/-"
+        ],
+        "bowl": [
+          "E0S.28.24.0.3",
+          "E2R.9.6.0.0",
+          "E0O.27.24.0.1",
+          "E1V.30.24.0.0",
+          "OJD.16.12.0.0",
+          "633.22.24.0.3",
+          "E0T.0.2.0.1"
+        ],
+        "extras": "1.2.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5L8": "Amandeep Khare",
+          "633": "Mohit Raut",
+          "7YW": "Amit Kumar Yadav",
+          "A1Y": "Shaban Khan",
+          "A1Z": "Prateek Yadav",
+          "A20": "Mayank Yadav -I",
+          "AXT": "Mayank Verma",
+          "CR7": "Jivesh Butte",
+          "CR8": "Ashish Chouhan",
+          "E02": "Gaurav Chaturvedi",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E1D": "Harsh Sharma",
+          "E1F": "Vaibhav Sahu",
+          "E1L": "Pawan Parnate",
+          "E1V": "Vikalp Tiwari",
+          "E2J": "Shashwat Sharda",
+          "E2R": "Imtiyaj Khan",
+          "IVF": "Faiz khan",
+          "OJD": "Om Koshle"
+        },
+        "partnerships": [
+          "7YW.0.3.5L8.0.0.0.3",
+          "5L8.5.8.AXT.12.13.20.21",
+          "5L8.12.4.E1D.0.2.13.6",
+          "5L8.0.1.A1Y.0.0.0.1",
+          "5L8.39.32.E2J.30.26.70.58",
+          "E2J.4.4.E1F.4.6.8.10",
+          "E2J.0.1.IVF.1.1.1.2",
+          "IVF.7.2.A20.8.5.15.7",
+          "A20.1.2.CR8.5.3.6.5",
+          "A20.0.1.CR7.1.2.2.3"
+        ]
+      },
       "fow": [
         3,
         24,
@@ -23,6 +85,59 @@
     },
     {
       "balls": 96,
+      "card": {
+        "bat": [
+          "E0F.4.2.1.0.2.4.2.CR8.CR7/-/",
+          "A1X.1.2.0.0.14.19.2.CR8.A1Y/-/",
+          "E1L.32.24.4.1.45.62.2.IVF.CR7/-/",
+          "E1V.62.39.9.1.92.132.1.IVF/-/",
+          "A1Z.31.26.1.2.94.133.2.IVF.E1F/-/",
+          "IX1.1.1.0.0/-",
+          "633.3.2.0.0/-",
+          "E2R/-",
+          "E0T/-",
+          "E0O/-",
+          "E0S/-"
+        ],
+        "bowl": [
+          "CR8.20.12.0.2",
+          "CR7.31.24.0.0",
+          "A20.17.12.0.0",
+          "E02.19.12.0.0",
+          "IVF.16.12.0.3",
+          "A1Y.33.24.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "633": "Mohit Raut",
+          "A1X": "Aayush Pandey",
+          "A1Y": "Shaban Khan",
+          "A1Z": "Prateek Yadav",
+          "A20": "Mayank Yadav -I",
+          "CR7": "Jivesh Butte",
+          "CR8": "Ashish Chouhan",
+          "E02": "Gaurav Chaturvedi",
+          "E0F": "Abhijeet tah",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E1F": "Vaibhav Sahu",
+          "E1L": "Pawan Parnate",
+          "E1V": "Vikalp Tiwari",
+          "E2R": "Imtiyaj Khan",
+          "IVF": "Faiz khan",
+          "IX1": "Mohammad Irfan"
+        },
+        "partnerships": [
+          "E0F.4.2.A1X.0.0.4.2",
+          "A1X.1.2.E1L.14.10.15.12",
+          "E1L.18.14.E1V.24.17.43.31",
+          "E1V.38.23.A1Z.31.25.70.48",
+          "A1Z.0.1.IX1.1.1.1.2",
+          "IX1.0.0.633.3.2.3.2"
+        ]
+      },
       "fow": [
         2,
         14,

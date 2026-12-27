@@ -5,6 +5,63 @@
   "innings": [
     {
       "balls": 762,
+      "card": {
+        "bat": [
+          "15K.24.32.5.0.72.41.2.4GA.GI/49.24-66.04/",
+          "AK.100.165.11.0.362.247.2.DPB.10U/35.87-51.90/",
+          "6M2.81.104.13.0.256.180.2.4GA.GI/27.45-38.72/",
+          "O5.126.177.15.1.575.416.2.4GA.GI/41.81-61.50/",
+          "CL.81.121.6.3.616.456.2.4EK.1CG/42.91-74.24/",
+          "16J.19.20.4.0.611.452.1.4GA/35.31-55.77/",
+          "LQ.52.68.5.1/42.14-45.85",
+          "7OY.28.41.2.2.701.510.2.4GA.GI/-/",
+          "E1.22.12.4.1.724.540.1.4GA/4.40-34.00/",
+          "75.9.26.1.0/11.84-25.25",
+          "EF/2.00-15.38"
+        ],
+        "bowl": [
+          "DPB.91.144.2.1",
+          "1CG.67.132.5.0",
+          "4GA.140.162.3.6",
+          "7SO.115.138.0.0",
+          "65G.43.42.0.0",
+          "4EK.91.144.1.1"
+        ],
+        "extras": "4.13.1.4.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "13": "Shikhar Dhawan",
+          "15K": "Yashasvi Jaiswal",
+          "16J": "Dhruv Jurel",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4GA": "Mohammad Saleem Safi",
+          "65G": "Abdul Malik",
+          "6M2": "B Sai Sudharsan",
+          "75": "Kuldeep Yadav",
+          "7OY": "Manav Suthar",
+          "7SO": "Nangeyalia Kharote",
+          "AK": "KL Rahul",
+          "CL": "Rishabh Pant",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E1": "Mohammed Siraj",
+          "EF": "Prasidh Krishna",
+          "GI": "Afsar Zazai",
+          "LQ": "Washington Sundar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "15K.24.32.AK.16.40.41.72",
+          "AK.56.81.6M2.81.104.139.185",
+          "AK.28.44.O5.39.62.67.106",
+          "O5.87.115.CL.69.101.169.216",
+          "CL.12.16.16J.19.20.36.36",
+          "CL.0.4.LQ.4.1.4.5",
+          "LQ.26.44.7OY.28.41.54.85",
+          "LQ.7.11.E1.22.12.30.23",
+          "LQ.15.12.75.9.26.24.38"
+        ]
+      },
       "fow": [
         72,
         256,
@@ -31,6 +88,61 @@
     },
     {
       "balls": 352,
+      "card": {
+        "bat": [
+          "65G.16.18.3.0.34.28.2.7OY.E1/10.56-53.07/",
+          "17A.17.27.3.0.52.40.1.EF/3.00-50.00/",
+          "10U.12.40.1.1.116.62.2.7OY.6M2/24.25-56.73/",
+          "IM.60.135.9.1.344.143.1.7OY/46.19-53.30/",
+          "4EK.20.48.4.0.194.98.5.EF/45.35-47.33/",
+          "GI.3.26.0.0.239.113.3.7OY/26.21-51.62/",
+          "1CG.0.10.0.0.266.118.1.EF/0.00-0.00/",
+          "KV.11.32.2.0.331.142.2.7OY.CL/4.50-45.00/",
+          "7SO.4.12.0.0/-",
+          "4GA.0.3.0.0.347.143.5.7OY/1.00-18.18/",
+          "DPB.6.3.0.1.352.152.2.LQ.CL/0.00-0.00/"
+        ],
+        "bowl": [
+          "E1.29.54.2.0",
+          "EF.37.66.2.3",
+          "7OY.33.132.10.6",
+          "75.32.60.1.0",
+          "LQ.21.40.1.1"
+        ],
+        "extras": "0.0.1.2.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4GA": "Mohammad Saleem Safi",
+          "65G": "Abdul Malik",
+          "6M2": "B Sai Sudharsan",
+          "75": "Kuldeep Yadav",
+          "7OY": "Manav Suthar",
+          "7SO": "Nangeyalia Kharote",
+          "CL": "Rishabh Pant",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E1": "Mohammed Siraj",
+          "EF": "Prasidh Krishna",
+          "GI": "Afsar Zazai",
+          "IM": "Rahmat Shah",
+          "KV": "Sharafuddin Ashraf",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "65G.16.18.17A.11.17.28.35",
+          "17A.6.10.10U.6.8.12.18",
+          "10U.6.32.IM.16.32.22.64",
+          "IM.15.30.4EK.20.48.36.78",
+          "IM.12.19.GI.3.26.15.45",
+          "IM.5.17.1CG.0.10.5.27",
+          "IM.12.34.KV.11.32.24.66",
+          "IM.0.3.7SO.1.10.1.13",
+          "7SO.0.0.4GA.0.3.0.3",
+          "7SO.3.2.DPB.6.3.9.5"
+        ]
+      },
       "fow": [
         34,
         52,
@@ -49,6 +161,62 @@
     },
     {
       "balls": 215,
+      "card": {
+        "bat": [
+          "17A.42.80.5.1.174.98.2.LQ.EF/3.00-50.00/",
+          "65G.8.40.0.0.79.42.5.E1/10.56-53.07/",
+          "10U.24.24.3.1.115.74.2.75.EF/24.25-56.73/",
+          "IM.13.16.0.1.138.87.2.LQ.7OY/46.19-53.30/",
+          "4EK.5.10.1.0.159.93.2.LQ.O5/45.35-47.33/",
+          "GI.8.19.1.0.191.106.5.7OY/26.21-51.62/",
+          "1CG.4.5.0.0.193.106.2.LQ.75/0.00-0.00/",
+          "7SO.6.11.0.1.214.112.2.75.7OY/-/",
+          "DPB.0.11.0.0/0.00-0.00",
+          "4GA.0.1.0.0.215.112.2.75.6M2/1.00-18.18/",
+          "KV.0.0.0.0.215.112.13.75/4.50-45.00/"
+        ],
+        "bowl": [
+          "7OY.29.60.2.1",
+          "EF.6.18.0.0",
+          "75.30.47.1.3",
+          "E1.11.24.1.1",
+          "LQ.36.66.4.4"
+        ],
+        "extras": "0.0.0.2.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "13": "Shikhar Dhawan",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4GA": "Mohammad Saleem Safi",
+          "65G": "Abdul Malik",
+          "6M2": "B Sai Sudharsan",
+          "75": "Kuldeep Yadav",
+          "7OY": "Manav Suthar",
+          "7SO": "Nangeyalia Kharote",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E1": "Mohammed Siraj",
+          "EF": "Prasidh Krishna",
+          "GI": "Afsar Zazai",
+          "IM": "Rahmat Shah",
+          "KV": "Sharafuddin Ashraf",
+          "LQ": "Washington Sundar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "17A.34.39.65G.8.40.42.79",
+          "17A.6.14.10U.24.24.32.38",
+          "17A.0.7.IM.13.16.13.23",
+          "17A.1.11.4EK.5.10.6.21",
+          "17A.1.9.GI.4.6.5.15",
+          "GI.4.13.1CG.4.4.8.17",
+          "1CG.0.1.7SO.0.1.0.2",
+          "7SO.6.10.DPB.0.11.6.21",
+          "DPB.0.0.4GA.0.1.0.1",
+          "DPB.0.0.KV.0.1.0.1"
+        ]
+      },
       "fow": [
         74,
         79,

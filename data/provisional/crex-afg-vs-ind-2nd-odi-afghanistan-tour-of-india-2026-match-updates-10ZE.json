@@ -5,12 +5,131 @@
   "innings": [
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "15K.4.9.1.0.12.9.2.4GA.7SO/57.00-86.80/",
+          "2X.48.39.6.2.79.96.1.CE/48.71-92.76/",
+          "O5.154.110.22.2.255.360.2.7SO.2YI/57.30-99.64/",
+          "CM.125.79.14.7.219.320.2.7SO.YG/42.04-103.42/",
+          "B1.26.24.1.1.267.371.2.7SO.10Q/45.98-98.48/",
+          "AK.0.1.0.0.256.360.2.7SO.10Q/51.50-91.03/",
+          "LQ.19.19.1.0.293.396.2.CE.10U/20.67-82.30/",
+          "7O3.3.7.0.0.282.387.2.CE.10Q/0.00-0.00/",
+          "E5.3.4.0.0.288.392.2.93C.CE/7.00-107.69/",
+          "75.3.3.0.0/9.64-51.58",
+          "DCZ.5.5.0.0.299.402.4.10U.4FC/-/"
+        ],
+        "bowl": [
+          "93C.69.60.1.1",
+          "4GA.75.48.0.1",
+          "4FC.90.53.0.0",
+          "7SO.76.60.0.4",
+          "CE.48.48.0.3",
+          "4EK.36.30.0.0"
+        ],
+        "extras": "0.8.3.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "15K": "Yashasvi Jaiswal",
+          "2": "Ganapathi Vignesh",
+          "2X": "Rohit Sharma",
+          "2YI": "Darwish Rasooli",
+          "4EK": "Hashmatullah Shahidi",
+          "4FC": "Bilal Sami",
+          "4GA": "Mohammad Saleem Safi",
+          "75": "Kuldeep Yadav",
+          "7O3": "Gurnoor Brar",
+          "7SO": "Nangeyalia Kharote",
+          "93C": "Allah Mohammad Ghazanfar",
+          "AK": "KL Rahul",
+          "B1": "Shreyas Iyer",
+          "CE": "Rashid Khan",
+          "CM": "Ishan Kishan",
+          "DCZ": "Prince Yadav",
+          "E5": "Arshdeep Singh",
+          "LQ": "Washington Sundar",
+          "O5": "Shubman Gill",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "15K.4.9.2X.4.3.9.12",
+          "2X.44.36.O5.42.31.87.67",
+          "O5.92.62.CM.125.79.224.141",
+          "O5.20.17.B1.19.19.40.36",
+          "B1.0.0.AK.0.1.0.1",
+          "B1.7.5.LQ.4.6.11.11",
+          "LQ.11.8.7O3.3.7.16.15",
+          "LQ.2.2.E5.3.4.5.6",
+          "LQ.2.3.75.2.2.4.5",
+          "75.1.1.DCZ.5.5.6.6"
+        ]
+      },
       "runs": 402,
       "team": "India",
       "wickets": 10
     },
     {
       "balls": 267,
+      "card": {
+        "bat": [
+          "10U.41.33.7.1.45.52.2.7O3.AK/38.27-89.84/",
+          "10Q.21.31.3.0.79.71.2.E5.DCZ/50.54-82.27/",
+          "17A.42.50.5.1.139.128.5.LQ/31.42-77.73/",
+          "IM.79.89.8.0.267.232.2.DCZ.7O3/34.80-71.21/",
+          "2YI.6.6.1.0.147.136.12/-/",
+          "4EK.4.2.1.0.149.140.1.7O3/32.91-67.38/",
+          "7SO.6.11.0.0.181.170.1.DCZ/12.80-73.56/",
+          "CE.12.12.2.0.198.188.2.E5.2X/18.95-104.55/",
+          "93C.1.2.0.0.205.190.2.E5.B1/9.83-105.36/",
+          "4GA.9.19.2.0.240.220.1.7O3/1.00-100.00/",
+          "4FC.3.14.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "E5.45.54.0.3",
+          "DCZ.57.45.0.2",
+          "7O3.60.60.0.3",
+          "75.42.60.0.0",
+          "LQ.24.42.0.1",
+          "15K.3.6.0.0"
+        ],
+        "extras": "0.1.5.2.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "15K": "Yashasvi Jaiswal",
+          "17A": "Sediqullah Atal",
+          "2": "Ganapathi Vignesh",
+          "2X": "Rohit Sharma",
+          "2YI": "Darwish Rasooli",
+          "4EK": "Hashmatullah Shahidi",
+          "4FC": "Bilal Sami",
+          "4GA": "Mohammad Saleem Safi",
+          "75": "Kuldeep Yadav",
+          "7O3": "Gurnoor Brar",
+          "7SO": "Nangeyalia Kharote",
+          "93C": "Allah Mohammad Ghazanfar",
+          "AK": "KL Rahul",
+          "B1": "Shreyas Iyer",
+          "CE": "Rashid Khan",
+          "DCZ": "Prince Yadav",
+          "E5": "Arshdeep Singh",
+          "IM": "Rahmat Shah",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "10U.41.33.10Q.10.13.52.46",
+          "10Q.11.18.17A.8.16.19.34",
+          "17A.34.34.IM.23.26.57.60",
+          "IM.1.2.2YI.6.6.8.8",
+          "IM.0.0.4EK.4.2.4.2",
+          "IM.24.21.7SO.6.11.30.32",
+          "IM.4.5.CE.12.12.18.17",
+          "IM.1.5.93C.1.2.2.7",
+          "IM.20.16.4GA.9.19.30.35",
+          "IM.6.14.4FC.3.14.12.28"
+        ]
+      },
       "runs": 232,
       "team": "Afghanistan",
       "wickets": 10

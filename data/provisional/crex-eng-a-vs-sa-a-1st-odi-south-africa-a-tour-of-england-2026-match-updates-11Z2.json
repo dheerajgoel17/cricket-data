@@ -5,12 +5,100 @@
   "innings": [
     {
       "balls": 157,
+      "card": {
+        "bat": [
+          "6TQ.6.14.1.0.27.13.1.146/-/",
+          "B8L.7.18.1.0.33.20.2.82M.8NA/-/",
+          "19S.20.8.3.1.51.50.2.146.8NA/-/",
+          "90V.4.7.0.0.44.42.2.82M.1G0/-/",
+          "6SV.5.14.1.0.71.68.2.1G0.5M7/-/",
+          "6JL.42.58.5.0.157.119.2.11X.751/-/",
+          "KC4.2.10.0.0.93.74.2.1G0.751/-/",
+          "1HY.0.2.0.0.94.74.2.1G0.8NA/-/",
+          "6CJ.1.6.0.0.110.79.2.146.1EJ/-/",
+          "698.12.18.3.0.148.110.8.11X.8NA/-/",
+          "DUH.0.2.0.0/-"
+        ],
+        "bowl": [
+          "146.42.48.1.3",
+          "82M.39.48.1.2",
+          "1G0.17.30.1.3",
+          "CEM.10.18.0.0",
+          "11X.4.13.0.2"
+        ],
+        "extras": "0.7.13.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "11X": "Bjorn Fortuin",
+          "146": "Gerald Coetzee",
+          "19S": "Jordan Cox",
+          "1EJ": "Tony de Zorzi",
+          "1G0": "Ottneil Baartman",
+          "1HY": "Mason Crane",
+          "5M7": "Rubin Hermann",
+          "698": "Henry Crocombe",
+          "6CJ": "Matthew Potts",
+          "6JL": "James Coles",
+          "6SV": "Rehan Ahmed",
+          "6TQ": "James Rew",
+          "751": "Nqaba Peter",
+          "82M": "Kwena Maphaka",
+          "8NA": "Connor Esterhuizen",
+          "90V": "Asa Mark Tribe",
+          "B8L": "Ben McKinney",
+          "CEM": "Dian Forrester",
+          "DUH": "Noah Cornwell",
+          "KC4": "Ben Mayes"
+        },
+        "partnerships": []
+      },
       "runs": 119,
       "team": "England A",
       "wickets": 10
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "5M7.57.62.7.2/-",
+          "1EJ.23.27.3.0.62.43.1.698/-/",
+          "1FE.34.28.3.1/-",
+          "1G5/-",
+          "8NA/-",
+          "CEM/-",
+          "11X/-",
+          "146/-",
+          "751/-",
+          "82M/-",
+          "1G0/-"
+        ],
+        "bowl": [
+          "6CJ.24.36.0.0",
+          "DUH.37.42.0.0",
+          "698.32.24.0.1",
+          "6SV.22.15.0.0"
+        ],
+        "extras": "0.5.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "11X": "Bjorn Fortuin",
+          "146": "Gerald Coetzee",
+          "1EJ": "Tony de Zorzi",
+          "1FE": "Marques Ackerman",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "5M7": "Rubin Hermann",
+          "698": "Henry Crocombe",
+          "6CJ": "Matthew Potts",
+          "6SV": "Rehan Ahmed",
+          "751": "Nqaba Peter",
+          "82M": "Kwena Maphaka",
+          "8NA": "Connor Esterhuizen",
+          "CEM": "Dian Forrester",
+          "DUH": "Noah Cornwell"
+        },
+        "partnerships": []
+      },
       "runs": 120,
       "team": "South Africa A",
       "wickets": 1

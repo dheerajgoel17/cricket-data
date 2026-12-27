@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 149,
+      "card": {
+        "bat": [
+          "10U.102.51.8.8.93.142.1.7OV/37.02-87.25/",
+          "10Q.1.4.0.0.11.13.2.7O3.O5/51.92-82.37/",
+          "17A.0.2.0.0.15.16.5.E5/34.27-78.05/",
+          "IM.3.8.0.0.27.26.2.E5.62Y/35.08-71.26/",
+          "4EK.27.30.3.0.99.144.2.62Y.AK/32.99-67.19/",
+          "1CG.26.16.0.3.128.182.8.62Y.CM/42.04-97.42/",
+          "8S.9.14.0.1.123.172.2.7OV.E5/27.66-88.08/",
+          "CE.9.13.2.0.147.193.1.7O3/19.08-104.89/",
+          "93C.0.2.0.0.130.182.2.62Y.O5/11.80-109.26/",
+          "DPB.4.8.1.0.149.194.2.7O3.E5/-/",
+          "4GA.1.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "E5.27.30.0.2",
+          "7O3.27.29.0.3",
+          "EF.35.30.0.0",
+          "62Y.47.30.0.3",
+          "LQ.19.6.0.0",
+          "7OV.31.24.0.2"
+        ],
+        "extras": "1.7.4.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4EK": "Hashmatullah Shahidi",
+          "4GA": "Mohammad Saleem Safi",
+          "62Y": "Harsh Dubey",
+          "7O3": "Gurnoor Brar",
+          "7OV": "Nitish Kumar Reddy",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "AK": "KL Rahul",
+          "CE": "Rashid Khan",
+          "CM": "Ishan Kishan",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E5": "Arshdeep Singh",
+          "EF": "Prasidh Krishna",
+          "IM": "Rahmat Shah",
+          "LQ": "Washington Sundar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "10U.11.7.10Q.1.4.13.11",
+          "10U.3.2.17A.0.2.3.4",
+          "10U.6.4.IM.3.8.10.12",
+          "10U.82.38.4EK.27.28.116.66",
+          "4EK.0.2.1CG.2.4.2.6",
+          "1CG.18.10.8S.9.14.28.24",
+          "1CG.6.2.CE.4.3.10.5",
+          "CE.0.0.93C.0.2.0.2",
+          "CE.5.10.DPB.4.7.11.17",
+          "DPB.0.1.4GA.1.1.1.2"
+        ]
+      },
       "runs": 194,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 137,
+      "card": {
+        "bat": [
+          "2X.16.16.2.1.34.46.4.CE.10U/48.85-92.75/",
+          "O5.84.66.11.2/55.72-99.03",
+          "CM.34.22.3.1.77.116.1.CE/42.41-102.19/",
+          "B1.12.15.1.0.105.142.2.DPB.4GA/46.52-98.58/",
+          "AK.39.19.4.3/50.91-90.44",
+          "LQ/20.67-82.30",
+          "7OV/33.33-101.01",
+          "62Y/-",
+          "7O3/-",
+          "E5/7.00-107.69",
+          "EF/1.00-11.76"
+        ],
+        "bowl": [
+          "1CG.41.23.0.0",
+          "DPB.39.24.0.1",
+          "93C.28.30.0.0",
+          "4GA.23.18.0.0",
+          "CE.37.30.0.1",
+          "8S.26.12.0.0"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2X": "Rohit Sharma",
+          "4GA": "Mohammad Saleem Safi",
+          "62Y": "Harsh Dubey",
+          "7O3": "Gurnoor Brar",
+          "7OV": "Nitish Kumar Reddy",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "AK": "KL Rahul",
+          "B1": "Shreyas Iyer",
+          "CE": "Rashid Khan",
+          "CM": "Ishan Kishan",
+          "DPB": "Ziaur Rahman Sharifi",
+          "E5": "Arshdeep Singh",
+          "EF": "Prasidh Krishna",
+          "LQ": "Washington Sundar",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": [
+          "2X.16.16.O5.22.19.46.35",
+          "O5.35.21.CM.34.22.70.43",
+          "O5.13.13.B1.12.15.26.28",
+          "O5.14.13.AK.39.19.53.32"
+        ]
+      },
       "runs": 195,
       "team": "India",
       "wickets": 3

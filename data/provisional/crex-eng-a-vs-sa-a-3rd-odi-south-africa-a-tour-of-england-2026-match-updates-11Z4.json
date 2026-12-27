@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 189,
+      "card": {
+        "bat": [
+          "CFT.65.57.5.4.104.93.3.6SV/-/",
+          "1EJ.9.18.1.0.36.27.2.698.B8L/-/",
+          "1FE.14.35.0.0.114.102.2.6JL.1HY/-/",
+          "1G5.7.17.0.0.137.111.5.6JL/-/",
+          "YO.2.11.0.0.139.111.2.6SV.B8L/-/",
+          "8NA.3.9.0.0.158.129.2.6JL.JVN/-/",
+          "CEM.22.27.1.1.189.146.2.6SV.KC4/-/",
+          "146.1.3.0.0.165.132.1.6SV/-/",
+          "1FF.5.8.0.0.176.139.2.6SV.1HY/-/",
+          "751.1.2.0.0.179.141.6.6SV/-/",
+          "1G0.0.3.0.0/-"
+        ],
+        "bowl": [
+          "31V.11.18.0.0",
+          "698.23.30.1.1",
+          "B8O.24.30.0.0",
+          "1HY.24.18.0.0",
+          "6SV.34.51.0.6",
+          "6JL.23.42.0.3"
+        ],
+        "extras": "2.5.9.1.0",
+        "names": {
+          "146": "Gerald Coetzee",
+          "1EJ": "Tony de Zorzi",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "1HY": "Mason Crane",
+          "2": "Ganapathi Vignesh",
+          "31V": "Saqib Mahmood",
+          "698": "Henry Crocombe",
+          "6JL": "James Coles",
+          "6SV": "Rehan Ahmed",
+          "751": "Nqaba Peter",
+          "8NA": "Connor Esterhuizen",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "CEM": "Dian Forrester",
+          "CFT": "Lhuan-dre Pretorius",
+          "JVN": "Thomas Rew",
+          "KC4": "Ben Mayes",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "CFT.13.18.1EJ.9.18.27.36",
+          "CFT.52.39.1FE.10.29.66.68",
+          "1FE.4.6.1G5.2.4.9.10",
+          "1G5.5.13.YO.2.10.9.23",
+          "YO.0.1.8NA.0.1.0.2",
+          "8NA.3.8.CEM.15.11.18.19",
+          "CEM.2.4.146.1.3.3.7",
+          "CEM.1.3.1FF.5.8.7.11",
+          "CEM.1.1.751.1.2.2.3",
+          "CEM.3.8.1G0.0.3.5.11"
+        ]
+      },
       "runs": 146,
       "team": "South Africa A",
       "wickets": 10
     },
     {
       "balls": 169,
+      "card": {
+        "bat": [
+          "B8L.16.19.3.0.26.23.1.146/-/",
+          "6TQ.19.32.2.0.79.63.2.1G0.1FF/-/",
+          "6SV.15.14.3.0.49.46.2.146.1FE/-/",
+          "90V.8.22.0.0.99.72.2.751.YO/-/",
+          "6JL.63.56.7.2/-",
+          "KC4.17.26.2.0/-",
+          "JVN/-",
+          "1HY/-",
+          "698/-",
+          "B8O/-",
+          "31V/-"
+        ],
+        "bowl": [
+          "146.35.48.1.2",
+          "1FF.42.42.0.0",
+          "1G0.31.36.0.1",
+          "751.38.43.1.1"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "146": "Gerald Coetzee",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1HY": "Mason Crane",
+          "2": "Ganapathi Vignesh",
+          "31V": "Saqib Mahmood",
+          "698": "Henry Crocombe",
+          "6JL": "James Coles",
+          "6SV": "Rehan Ahmed",
+          "6TQ": "James Rew",
+          "751": "Nqaba Peter",
+          "90V": "Asa Mark Tribe",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "JVN": "Thomas Rew",
+          "KC4": "Ben Mayes",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "B8L.16.19.6TQ.6.7.23.26",
+          "6TQ.5.9.6SV.15.14.23.23",
+          "6TQ.8.16.90V.6.14.17.30",
+          "90V.2.8.6JL.6.12.9.20",
+          "6JL.57.44.KC4.17.26.76.70"
+        ]
+      },
       "runs": 148,
       "team": "England A",
       "wickets": 4

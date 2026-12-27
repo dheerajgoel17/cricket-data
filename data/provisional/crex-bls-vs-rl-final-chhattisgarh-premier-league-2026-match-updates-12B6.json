@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5LF.13.9.2.0.23.41.2.633.E1V/-/",
+          "E0W.32.19.3.2.29.45.3.E0O/-/",
+          "E0K.0.1.0.0.24.41.5.633/-/",
+          "DZV.5.6.0.0.39.55.2.E0T.IX1/-/",
+          "E0Y.25.26.1.0.92.123.2.E0O.E0F/-/",
+          "CSE.41.35.5.0.98.127.2.E0S.E0T/-/",
+          "D0F.22.13.3.0/-",
+          "DN.12.9.1.0.116.154.1.E0T/-/",
+          "7JL.0.1.0.0.117.154.2.E0T.E0S/-/",
+          "OWZ.1.1.0.0/-",
+          "E1A/-",
+          "E03/-"
+        ],
+        "bowl": [
+          "E0S.43.24.0.1",
+          "E0O.27.24.0.2",
+          "633.30.24.0.2",
+          "E1V.16.18.0.0",
+          "E0T.19.18.0.3",
+          "OJD.21.12.0.0"
+        ],
+        "extras": "0.4.5.0.0",
+        "names": {
+          "5LF": "Rishabh Tiwari",
+          "633": "Mohit Raut",
+          "7JL": "Aayush Singh Thakur",
+          "CSE": "Nayan Chavan",
+          "D0F": "Deepak Yadav",
+          "DN": "Shubham Agarwal",
+          "DZV": "Ashish Pandey",
+          "E03": "Praveen Yadav",
+          "E0F": "Abhijeet tah",
+          "E0K": "Shubham Maurya",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E0W": "Sangeet Soni",
+          "E0Y": "Alok Sahu",
+          "E1A": "Raja Kurre",
+          "E1V": "Vikalp Tiwari",
+          "IX1": "Mohammad Irfan",
+          "OJD": "Om Koshle",
+          "OWZ": "Ansh Jaiswal"
+        },
+        "partnerships": [
+          "5LF.13.9.E0W.28.14.41.23",
+          "E0W.0.0.E0K.0.1.0.1",
+          "E0W.4.5.DZV.0.0.4.5",
+          "DZV.5.6.E0Y.4.4.10.10",
+          "E0Y.21.22.CSE.39.31.68.53",
+          "CSE.2.4.D0F.2.2.4.6",
+          "D0F.15.9.DN.12.9.27.18",
+          "D0F.0.0.7JL.0.1.0.1",
+          "D0F.5.2.OWZ.1.1.6.3"
+        ]
+      },
       "fow": [
         23,
         24,
@@ -31,6 +89,55 @@
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "E0F.8.5.2.0.5.9.3.E03/-/",
+          "A1X.33.32.3.0.77.111.4.DZV/-/",
+          "E1L.39.27.3.3.50.73.8.DN.E0Y/-/",
+          "E1V.39.22.5.1/-",
+          "A1Z.30.13.1.3/-",
+          "633/-",
+          "IX1/-",
+          "E2R/-",
+          "E0O/-",
+          "E0S/-",
+          "E0T/-"
+        ],
+        "bowl": [
+          "E03.34.18.0.1",
+          "7JL.39.24.0.0",
+          "DN.20.21.0.1",
+          "E1A.37.18.0.0",
+          "DZV.29.18.0.0"
+        ],
+        "extras": "4.1.10.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "633": "Mohit Raut",
+          "7JL": "Aayush Singh Thakur",
+          "A1X": "Aayush Pandey",
+          "A1Z": "Prateek Yadav",
+          "DN": "Shubham Agarwal",
+          "DZV": "Ashish Pandey",
+          "E03": "Praveen Yadav",
+          "E0F": "Abhijeet tah",
+          "E0O": "Varun Singh Bhuie",
+          "E0S": "Rudra Pratap",
+          "E0T": "Bharat Gondwani",
+          "E0Y": "Alok Sahu",
+          "E1A": "Raja Kurre",
+          "E1L": "Pawan Parnate",
+          "E1V": "Vikalp Tiwari",
+          "E2R": "Imtiyaj Khan",
+          "IX1": "Mohammad Irfan"
+        },
+        "partnerships": [
+          "E0F.8.5.A1X.0.0.9.5",
+          "A1X.20.18.E1L.39.27.64.45",
+          "A1X.17.15.E1V.13.12.38.27",
+          "E1V.22.9.A1Z.30.13.53.22"
+        ]
+      },
       "fow": [
         5,
         50,

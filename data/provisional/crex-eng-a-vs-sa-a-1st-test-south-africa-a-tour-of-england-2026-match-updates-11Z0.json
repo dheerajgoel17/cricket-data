@@ -5,6 +5,63 @@
   "innings": [
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "B8L.4.8.1.0.14.8.2.L5.HJ/-/",
+          "90V.19.56.3.0.102.42.2.1G5.YO/-/",
+          "472.1.10.0.0.29.10.2.L5.1FF/-/",
+          "6J1.6.7.1.0.45.18.2.DCQ.1FF/-/",
+          "CDM.9.24.2.0.105.42.5.1G0/-/",
+          "KC4.21.45.4.0.208.111.2.1G5.5HW/-/",
+          "C20.25.42.5.0.179.83.2.DCQ.YO/-/",
+          "1C9.17.15.4.0.203.111.1.DCQ/-/",
+          "B8O.5.11.1.0.230.124.2.1G5.1FE/-/",
+          "6I6.20.34.5.0.269.157.2.1G5.1FE/-/",
+          "97N.9.17.1.0/-"
+        ],
+        "bowl": [
+          "L5.35.78.5.2",
+          "DCQ.50.72.3.3",
+          "1G5.15.59.5.4",
+          "1G0.42.60.2.1"
+        ],
+        "extras": "9.6.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1C9": "Liam Patterson-White",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "472": "Dan Mousley",
+          "5HW": "Lesego Senokwane",
+          "6I6": "Mitchell Stanley",
+          "6J1": "Ben Geddes",
+          "90V": "Asa Mark Tribe",
+          "97N": "Alfie Ogborne",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "CDM": "Charlie Allison",
+          "DCQ": "Nqobani Mokoena",
+          "HJ": "Zubayr Hamza",
+          "KC4": "Ben Mayes",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "B8L.4.8.90V.4.6.8.14",
+          "90V.0.5.472.1.10.2.15",
+          "90V.1.9.6J1.6.7.8.16",
+          "90V.14.36.CDM.9.21.24.57",
+          "CDM.0.3.KC4.0.0.0.3",
+          "KC4.10.32.C20.25.42.41.74",
+          "KC4.11.9.1C9.17.15.28.24",
+          "KC4.0.4.B8O.0.1.0.5",
+          "B8O.5.10.6I6.8.12.13.22",
+          "6I6.12.22.97N.9.17.33.39"
+        ]
+      },
       "fow": [
         14,
         29,
@@ -23,6 +80,64 @@
     },
     {
       "balls": 353,
+      "card": {
+        "bat": [
+          "5HW.14.33.3.0.66.48.1.B8O/-/",
+          "1EJ.15.12.3.0.23.20.2.6I6.B8L/-/",
+          "8II.6.6.1.0.35.32.5.6I6/-/",
+          "HJ.2.5.0.0.46.38.1.6I6/-/",
+          "1FE.173.136.25.5.327.319.1.472/-/",
+          "1G5.0.5.0.0.76.54.5.B8O/-/",
+          "YO.22.26.4.0.121.104.5.97N/-/",
+          "1FF.29.41.4.0.189.184.2.B8O.KC4/-/",
+          "DCQ.5.30.1.0.244.216.5.97N/-/",
+          "L5.27.40.5.0/-",
+          "1G0.8.19.1.0.353.331.1.472/-/"
+        ],
+        "bowl": [
+          "97N.57.66.1.2",
+          "6I6.77.84.3.3",
+          "B8O.86.102.3.3",
+          "C20.36.48.1.0",
+          "1C9.32.30.0.0",
+          "472.25.23.0.2"
+        ],
+        "extras": "9.9.12.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1C9": "Liam Patterson-White",
+          "1EJ": "Tony de Zorzi",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "472": "Dan Mousley",
+          "5HW": "Lesego Senokwane",
+          "6I6": "Mitchell Stanley",
+          "8II": "Jordan Hermann",
+          "97N": "Alfie Ogborne",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "DCQ": "Nqobani Mokoena",
+          "HJ": "Zubayr Hamza",
+          "KC4": "Ben Mayes",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "5HW.4.11.1EJ.15.12.20.23",
+          "5HW.6.6.8II.6.6.12.12",
+          "5HW.4.6.HJ.2.5.6.11",
+          "5HW.0.10.1FE.4.10.10.20",
+          "1FE.6.5.1G5.0.5.6.10",
+          "1FE.24.19.YO.22.26.50.45",
+          "1FE.45.27.1FF.29.41.80.68",
+          "1FE.20.25.DCQ.5.30.32.55",
+          "1FE.74.50.L5.26.33.103.83",
+          "L5.1.7.1G0.8.19.12.26"
+        ]
+      },
       "fow": [
         23,
         35,
@@ -53,6 +168,66 @@
     },
     {
       "balls": 636,
+      "card": {
+        "bat": [
+          "B8L.32.27.6.0.57.43.2.DCQ.1G5/-/",
+          "90V.135.260.14.1.533.322.5.L5/-/",
+          "472.15.21.3.0.97.70.2.1FF.1G0/-/",
+          "6J1.15.30.2.0.163.101.5.L5/-/",
+          "CDM.7.26.0.0.215.133.4.8II.YO/-/",
+          "KC4.105.194.14.1.575.356.1.1G0/-/",
+          "C20.8.12.1.0.558.344.2.L5.HJ/-/",
+          "1C9.23.32.4.0.632.380.2.DCQ.1FE/-/",
+          "B8O.1.4.0.0.584.358.5.1G0/-/",
+          "6I6.5.29.1.0.636.387.2.DCQ.5M7/-/",
+          "97N.3.2.0.0/-"
+        ],
+        "bowl": [
+          "L5.76.150.10.3",
+          "DCQ.75.120.3.3",
+          "1G0.63.132.5.2",
+          "1FF.100.174.3.1",
+          "1G5.34.54.1.0",
+          "1FE.3.6.0.0"
+        ],
+        "extras": "34.2.1.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1C9": "Liam Patterson-White",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "472": "Dan Mousley",
+          "5M7": "Rubin Hermann",
+          "6I6": "Mitchell Stanley",
+          "6J1": "Ben Geddes",
+          "8II": "Jordan Hermann",
+          "90V": "Asa Mark Tribe",
+          "97N": "Alfie Ogborne",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C20": "Ekansh Singh",
+          "CDM": "Charlie Allison",
+          "DCQ": "Nqobani Mokoena",
+          "HJ": "Zubayr Hamza",
+          "KC4": "Ben Mayes",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "B8L.32.27.90V.11.30.43.57",
+          "90V.11.19.472.15.21.27.40",
+          "90V.16.36.6J1.15.30.31.66",
+          "90V.16.26.CDM.7.26.32.52",
+          "90V.81.149.KC4.93.170.189.319",
+          "KC4.10.13.C20.8.12.22.25",
+          "KC4.2.11.1C9.6.6.12.17",
+          "1C9.1.5.B8O.1.4.2.9",
+          "1C9.16.21.6I6.1.27.22.48",
+          "6I6.4.2.97N.3.2.7.4"
+        ]
+      },
       "fow": [
         57,
         97,
@@ -83,6 +258,54 @@
     },
     {
       "balls": 302,
+      "card": {
+        "bat": [
+          "1EJ.7.22.1.0.54.28.2.6I6.KC4/-/",
+          "5HW.55.115.8.0.230.134.1.B8O/-/",
+          "8II.70.122.12.1/-",
+          "HJ.54.44.8.1/-",
+          "1FE/-",
+          "1G5/-",
+          "YO/-",
+          "1FF/-",
+          "DCQ/-",
+          "L5/-",
+          "1G0/-"
+        ],
+        "bowl": [
+          "6I6.27.66.1.1",
+          "97N.34.48.0.0",
+          "B8O.39.48.3.1",
+          "1C9.71.102.3.0",
+          "472.18.38.0.0"
+        ],
+        "extras": "17.9.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1C9": "Liam Patterson-White",
+          "1EJ": "Tony de Zorzi",
+          "1FE": "Marques Ackerman",
+          "1FF": "Prenelan Subrayen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "472": "Dan Mousley",
+          "5HW": "Lesego Senokwane",
+          "6I6": "Mitchell Stanley",
+          "8II": "Jordan Hermann",
+          "97N": "Alfie Ogborne",
+          "B8O": "Eddie Jack",
+          "DCQ": "Nqobani Mokoena",
+          "HJ": "Zubayr Hamza",
+          "KC4": "Ben Mayes",
+          "L5": "Dane Paterson",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "1EJ.8.22.5HW.13.33.28.55",
+          "5HW.42.82.8II.45.94.106.176",
+          "8II.25.28.HJ.54.44.81.72"
+        ]
+      },
       "fow": [
         54,
         134
