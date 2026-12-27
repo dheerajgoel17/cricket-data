@@ -6,7 +6,7 @@ import { Header } from "./Header";
 import { SponsorFoot, SponsorRail, SponsorStrip } from "@/components/app/sponsor-banner";
 import { LineTicker } from "@/components/app/line-ticker";
 import { IosTabBar } from "./IosTabBar";
-import { LegalNav } from "@/components/app/legal-nav";
+import { SiteFooter } from "@/components/app/site-footer";
 import { AppSidebar } from "./AppSidebar";
 import { useMetaSync } from "@/lib/title";
 import { pageTheme } from "@/lib/page-tint";
@@ -34,6 +34,7 @@ export function Shell() {
   const positions = useRef(new Map<string, number>());
   const currentKey = useRef(key);
   const content = useRef<HTMLDivElement>(null);
+  const footer = !/^\/(admin|auth)\//.test(pathname);
   useMetaSync(pathname);
   useLayoutEffect(() => {
     const previous = history.scrollRestoration;
@@ -88,18 +89,22 @@ export function Shell() {
       </div>
       <div className="flex flex-1">
         <AppSidebar />
-        <SidebarInset id="main" tabIndex={-1} className="min-w-0 overflow-x-clip bg-transparent">
+        {/* The footer sits beside <main>, not in it, so it is the page's own footer landmark; main fills the first screen, so the footer never jumps while a page loads. */}
+        <div className="flex min-w-0 flex-1 flex-col">
+        <SidebarInset id="main" tabIndex={-1} className="min-h-[calc(100svh-var(--header-h))] min-w-0 overflow-x-clip bg-transparent">
           {/* No key={pathname}: remounting the outlet on every route flashed PageSkeleton / rail skeletons even when feeds were cached (Player → Fixture / Home). Scroll restore stays on pathname below. */}
           <div className="group/page flex flex-1">
             <div className="flex min-w-0 flex-1 flex-col">
               <LineTicker />
               <div ref={content} className="relative z-10 mx-auto w-full min-w-0 flex-1 max-w-(--content-max) px-gutter pb-section pt-stack has-[[data-flush]]:pt-0">
-                <Suspense fallback={<PageSkeleton />}><Outlet /><SponsorFoot />{pathname === "/" && <footer className="pt-section"><LegalNav /></footer>}</Suspense>
+                <Suspense fallback={<PageSkeleton />}><Outlet /><SponsorFoot /></Suspense>
               </div>
             </div>
             <SponsorRail />
           </div>
         </SidebarInset>
+        {footer && <SiteFooter />}
+        </div>
       </div>
       <SponsorStrip />
       <IosTabBar />

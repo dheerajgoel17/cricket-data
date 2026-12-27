@@ -65,6 +65,8 @@ function StoryTeaser({ title, category, age, excerpt, byline, cover, href }: { t
 }
 
 function IndexPage() {
+  // The blog is outside Shell, which restores scroll: a footer link from further down must still open at the top, as the stories do.
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, []);
   setTitle("Blog: cricket stories and analysis");
   useShare(BLOG_POSTS[0]?.cover || COVER.week, "Cricket stories and weekly and monthly tipster reports from Fancy.cash.");
   const first = useReport("week", currentKey("week"), true).data?.first || "";

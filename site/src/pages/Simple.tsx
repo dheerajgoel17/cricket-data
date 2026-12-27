@@ -19,7 +19,6 @@ import { PlayerBadge, TeamBadge } from "@/components/app/badges";
 import { FORMATS } from "@cricket/engine/util.js";
 import { umpireDirectory } from "@cricket/engine/umpires.js";
 import { useQ } from "@/components/app/forms";
-import { LegalNav } from "@/components/app/legal-nav";
 import { setTitle } from "@/lib/title";
 void localWhen; void num; void tzName; void TeamBadge;
 
@@ -144,7 +143,6 @@ export function AboutPage() {
         <AccordionItem value="credits"><AccordionTrigger>Credits and how to use the site</AccordionTrigger><AccordionContent><p className="text-callout text-muted-foreground">We count page views and which buttons are used; analytics load without a consent prompt, and set no cookie for visitors in the European Economic Area, the UK or Switzerland (no account needed, no personal data sold). A short-lived site cookie is used only to load the data files; it is not a tracking cookie and is not prompted. Free cricket stats and data. Photos: Wikimedia Commons (free licences, where available). Data: open ball-by-ball data plus provisional scorecards. Decimal prices are market data shown next to history; fair price is 1 ÷ historical hit rate with no margin. Fancy.cash takes no wagers; paid banners are marked “Sponsored”. Book names and logos are trademarks of their owners, shown only to say where a listed price comes from.</p></AccordionContent></AccordionItem>
       </Accordion></div>
       <Muted>See also: <Link className="text-primary" to="/glossary">Cricket stats explained</Link> · <Link className="text-primary" to="/blog">Fancy.cash Blog</Link>.</Muted>
-      <LegalNav current="/about" />
     </div>
   );
 }

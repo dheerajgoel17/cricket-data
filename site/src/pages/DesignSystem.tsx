@@ -27,6 +27,7 @@ import { BookTable } from "@/components/app/book-table";
 import { ActiveChip, Chip, FilterButton, RowEndLink } from "@/components/app/chip";
 import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { GroundMark } from "@/components/app/ground-mark";
+import { SiteFooter } from "@/components/app/site-footer";
 import { InsightCard, RangeRow, RateRows, SplitBar } from "@/components/app/insight-cards";
 import { EmptyState } from "@/components/app/empty-state";
 import { FancyFilters } from "@/components/app/fancy-filters";
@@ -213,6 +214,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
   ],
   data: [
     { id: slugify("PageTitle + Crumbs"), label: "PageTitle" },
+    { id: slugify("SiteFooter"), label: "SiteFooter" },
     { id: slugify("iOS controls"), label: "iOS controls" },
     { id: slugify("StatTile + Panel"), label: "StatTile" },
     { id: slugify("Matchup splits"), label: "Matchup splits" },
@@ -701,6 +703,9 @@ export function DesignSystemPage() {
             <Crumbs items={[["Examples"], ["Example"]]} />
             <PageTitle sub="Supporting line in callout muted.">Example page title</PageTitle>
           </div>
+        </PreviewFrame>
+        <PreviewFrame title="SiteFooter" description="The foot of every page: name and contact, the pages the sidebar and dock do not list (FOOTER_NAV), then what the site is. The blog passes its own columns." source="components/app/site-footer.tsx · components/layout/nav.ts" canvasClassName="items-stretch bg-background p-0 sm:p-0">
+          <div className="w-full"><SiteFooter /></div>
         </PreviewFrame>
         <PreviewFrame title="iOS controls" description="Large Title, filled / tinted / plain buttons (44 pt, press scale), segmented control, filled field, switch, opaque overlay surface. Web surfaces never blur what is behind them." source="components/ui/*" canvasClassName="items-stretch bg-background">
           <div className="grid w-full gap-stack">
