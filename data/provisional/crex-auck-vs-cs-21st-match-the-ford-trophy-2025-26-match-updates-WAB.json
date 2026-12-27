@@ -5,6 +5,68 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4Y6.0.6.0.0.6.0.2.4Y3.IS/-/",
+          "4WV.8.17.1.0.39.15.1.4Y3/-/",
+          "M27.10.37.1.0.77.23.4.1VT/-/",
+          "4WF.16.48.0.0.138.50.4.5GI/-/",
+          "CZY.47.76.1.2.236.113.2.5GI.AL2/-/",
+          "D79.16.25.2.0.185.77.2.5EY.4VV/-/",
+          "5EU.5.12.0.0.207.93.1.IS/-/",
+          "147.17.28.0.0.267.129.2.5EY.5EX/-/",
+          "DLR.10.26.0.0.286.139.2.4Y3.4VU/-/",
+          "GKF.22.21.3.0/-",
+          "4X8.7.4.0.1.300.163.4.4Y3/-/"
+        ],
+        "bowl": [
+          "4Y3.24.60.2.3",
+          "5EX.38.48.0.0",
+          "5EY.27.60.1.2",
+          "M2.9.24.1.0",
+          "IS.30.60.1.1",
+          "B7P.14.24.0.0",
+          "5GI.18.24.0.1"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "1VT": "Will Young",
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4X8": "Ben Lister",
+          "4Y3": "Brett Randell",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5EX": "Josh Clarkson",
+          "5EY": "Jayden Lennox",
+          "5GI": "Dean Foxcroft",
+          "AL2": "Curtis Heaphy",
+          "B7P": "Angus Schaw",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DLR": "Harjot Johal",
+          "GKF": "Rohit Gulati",
+          "IS": "Ajaz Patel",
+          "M2": "Blair Tickner",
+          "M27": "Harrish Kannan"
+        },
+        "partnerships": [
+          "4Y6.0.6.4WV.0.0.0.6",
+          "4WV.8.17.M27.7.16.15.33",
+          "M27.3.21.4WF.4.16.8.37",
+          "4WF.12.31.CZY.14.30.27.61",
+          "CZY.10.22.D79.16.25.27.47",
+          "CZY.11.10.5EU.5.12.16.22",
+          "CZY.12.14.147.8.15.20.29",
+          "147.9.13.DLR.7.18.16.31",
+          "DLR.3.8.GKF.7.11.10.19",
+          "GKF.15.10.4X8.7.4.24.14"
+        ]
+      },
       "fow": [
         6,
         39,
@@ -23,6 +85,60 @@
     },
     {
       "balls": 239,
+      "card": {
+        "bat": [
+          "AL2.4.23.0.0.49.28.4.M27/-/",
+          "4VV.20.38.3.0.65.29.2.5EU.CZY/-/",
+          "1VT.16.32.0.0.132.77.2.GKF.5EU/-/",
+          "5GI.56.79.3.0.229.155.2.DLR.M27/-/",
+          "4VU.47.59.2.1.231.156.2.DLR.CZY/-/",
+          "5EX.6.5.0.0/-",
+          "B7P.2.4.0.0/-",
+          "4Y3/-",
+          "IS/-",
+          "5EY/-",
+          "M2/-"
+        ],
+        "bowl": [
+          "4X8.34.48.0.0",
+          "GKF.20.60.3.1",
+          "DLR.18.24.0.2",
+          "5EU.28.41.0.1",
+          "147.46.48.0.0",
+          "D79.15.18.0.0"
+        ],
+        "extras": "0.3.9.1.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "1VT": "Will Young",
+          "2": "Ganapathi Vignesh",
+          "4VU": "Dane Cleaver",
+          "4VV": "Brad Schmulian",
+          "4X8": "Ben Lister",
+          "4Y3": "Brett Randell",
+          "5EU": "Ryan Harrison",
+          "5EX": "Josh Clarkson",
+          "5EY": "Jayden Lennox",
+          "5GI": "Dean Foxcroft",
+          "AL2": "Curtis Heaphy",
+          "B7P": "Angus Schaw",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DLR": "Harjot Johal",
+          "GKF": "Rohit Gulati",
+          "IS": "Ajaz Patel",
+          "M2": "Blair Tickner",
+          "M27": "Harrish Kannan"
+        },
+        "partnerships": [
+          "AL2.4.23.4VV.19.27.28.50",
+          "4VV.1.11.1VT.0.5.1.16",
+          "1VT.16.27.5GI.27.40.48.67",
+          "5GI.29.39.4VU.47.58.78.97",
+          "4VU.0.1.5EX.1.1.1.2",
+          "5EX.5.4.B7P.2.4.8.8"
+        ]
+      },
       "fow": [
         49,
         65,

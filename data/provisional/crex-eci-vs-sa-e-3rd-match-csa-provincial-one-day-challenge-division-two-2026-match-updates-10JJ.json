@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "HV0.142.143.9.4.297.267.2.76F.NA6/-/",
+          "KKB.28.41.2.1.87.60.2.2OU.8IP/-/",
+          "DA6.8.21.0.0.120.77.8.74L.5HF/-/",
+          "9PR.2.5.0.0.127.81.3.752/-/",
+          "KKA.57.69.2.1.257.209.4.758/-/",
+          "HVQ.9.10.0.0.278.239.1.9PX/-/",
+          "KK8.1.6.0.0.288.246.2.76F.752/-/",
+          "KK6.2.3.0.0/-",
+          "M0Q.2.2.0.0/-",
+          "DCP/-",
+          "HV4/-"
+        ],
+        "bowl": [
+          "9PX.64.60.0.1",
+          "76F.46.60.0.2",
+          "2OU.45.54.0.1",
+          "74L.45.60.0.1",
+          "HUK.33.36.0.0",
+          "752.34.30.0.1"
+        ],
+        "extras": "1.2.15.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2OU": "Thando Ntini",
+          "5HF": "Mncedisi Malika",
+          "74L": "Kgaudisa Molefe",
+          "752": "Alindile Mhletywa",
+          "758": "Jason Niemand",
+          "76F": "Chad Classen",
+          "8IP": "Nathan Roux",
+          "9PR": "David Teeger",
+          "9PX": "Nico Van Zyl",
+          "DA6": "Steve Stolk",
+          "DCP": "Sipho Potsane",
+          "HUK": "Lihle SIzani",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV4": "Bandile Mbatha",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KK6": "Jacob Basson",
+          "KK8": "Corne Botha",
+          "KKA": "Paul James",
+          "KKB": "Adnaan Lagadien",
+          "M0Q": "Ryall Julies",
+          "NA6": "Christiaan du Toit"
+        },
+        "partnerships": []
+      },
       "runs": 270,
       "team": "South Africa Emerging",
       "wickets": 7
     },
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "8IP.29.34.5.0.71.55.2.HV4.KKB/-/",
+          "NA5.0.3.0.0.15.7.2.KK6.HV4/-/",
+          "HUK.15.29.1.0.61.51.1.M0Q/-/",
+          "758.24.50.0.1.169.109.2.DCP.9PR/-/",
+          "5HF.0.1.0.0.72.55.2.HV4.HVQ/-/",
+          "NA6.21.38.2.0.138.86.5.DCP/-/",
+          "752.14.24.0.0.187.121.5.KK8/-/",
+          "2OU.49.53.4.1.276.187.1.HV4/-/",
+          "76F.1.4.0.0.194.122.2.DCP.9PR/-/",
+          "9PX.4.13.0.0.213.131.5.HV4/-/",
+          "74L.14.29.1.0/-"
+        ],
+        "bowl": [
+          "KK6.36.60.0.1",
+          "M0Q.32.54.2.1",
+          "KK8.37.36.0.1",
+          "HV4.30.54.1.4",
+          "DCP.37.60.0.3",
+          "HV0.10.12.0.0"
+        ],
+        "extras": "0.5.9.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2OU": "Thando Ntini",
+          "5HF": "Mncedisi Malika",
+          "74L": "Kgaudisa Molefe",
+          "752": "Alindile Mhletywa",
+          "758": "Jason Niemand",
+          "76F": "Chad Classen",
+          "8IP": "Nathan Roux",
+          "9PR": "David Teeger",
+          "9PX": "Nico Van Zyl",
+          "DCP": "Sipho Potsane",
+          "HUK": "Lihle SIzani",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV4": "Bandile Mbatha",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KK6": "Jacob Basson",
+          "KK8": "Corne Botha",
+          "KKB": "Adnaan Lagadien",
+          "M0Q": "Ryall Julies",
+          "NA5": "Wian Ruthven",
+          "NA6": "Christiaan du Toit"
+        },
+        "partnerships": []
+      },
       "runs": 187,
       "team": "Eastern Cape Iinyathi",
       "wickets": 10

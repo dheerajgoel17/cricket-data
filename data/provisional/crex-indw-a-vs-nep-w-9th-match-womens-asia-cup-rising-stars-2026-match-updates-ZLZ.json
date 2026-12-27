@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "ZB.11.21.2.0.28.23.8.BEK.LVC/-/",
+          "BND.22.16.4.0.44.38.5.BEE/-/",
+          "C5A.10.14.1.0.69.61.1.BEE/-/",
+          "ECD.12.9.2.0.56.56.2.BEE.VE/-/",
+          "ZE.0.2.0.0.58.56.2.BEE.KAG/-/",
+          "8RZ.1.5.0.0.65.59.3.BEK/-/",
+          "ZD.1.3.0.0.73.61.2.BEK.LVC/-/",
+          "6UD.1.13.0.0.93.65.5.VE/-/",
+          "8S3.12.17.2.0/-",
+          "GCE.0.2.0.0.95.65.2.VE.BEI/-/",
+          "GW4.0.6.0.0.108.78.4.F9K/-/"
+        ],
+        "bowl": [
+          "D6T.4.12.1.0",
+          "BEI.18.12.0.0",
+          "BEK.8.24.0.3",
+          "VE.17.18.1.2",
+          "BEE.12.24.0.4",
+          "F9K.13.18.0.0"
+        ],
+        "extras": "6.0.2.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6UD": "Rubina Chhetry",
+          "8RZ": "Kabita Kunwar",
+          "8S3": "Kabita Joshi",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "BND": "Samjhana Khadka",
+          "C5A": "Puja Mahato",
+          "D6T": "Saima Thakor",
+          "ECD": "Rubi Poddar",
+          "F9K": "Prema Rawat",
+          "GCE": "Anu Kadayat",
+          "GW4": "Manisha Upadhayay",
+          "KAG": "Anushka Sharma",
+          "LVC": "Madiwala Mamatha",
+          "VE": "Radha Yadav",
+          "ZB": "Bindu Rawal",
+          "ZD": "Roma Thapa",
+          "ZE": "Sita Rana Magar"
+        },
+        "partnerships": [
+          "ZB.11.21.BND.11.7.23.28",
+          "BND.11.9.C5A.1.7.14.16",
+          "C5A.6.3.ECD.11.9.18.12",
+          "C5A.0.0.ZE.0.2.0.2",
+          "C5A.2.2.8RZ.1.5.3.7",
+          "C5A.1.2.ZD.1.2.2.4",
+          "ZD.0.1.6UD.0.3.0.4",
+          "6UD.1.10.8S3.3.10.4.20",
+          "8S3.0.0.GCE.0.2.0.2",
+          "8S3.9.7.GW4.0.6.13.13"
+        ]
+      },
       "runs": 78,
       "team": "Nepal Women",
       "wickets": 10
     },
     {
       "balls": 47,
+      "card": {
+        "bat": [
+          "M6C.2.5.0.0.5.2.2.GW4.C5A/-/",
+          "D6U.39.18.9.0/-",
+          "KAG.10.10.2.0.19.19.2.GCE.6UD/-/",
+          "FNP.18.13.3.0.44.73.1.ZE/-/",
+          "VE.1.1.0.0/-",
+          "LVC/-",
+          "BEE/-",
+          "F9K/-",
+          "BEK/-",
+          "D6T/-",
+          "BEI/-"
+        ],
+        "bowl": [
+          "GW4.28.18.0.1",
+          "GCE.38.18.0.1",
+          "8RZ.7.6.0.0",
+          "ZE.9.5.0.1"
+        ],
+        "extras": "0.0.12.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6UD": "Rubina Chhetry",
+          "8RZ": "Kabita Kunwar",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "C5A": "Puja Mahato",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "F9K": "Prema Rawat",
+          "FNP": "Tejal Hasabnis",
+          "GCE": "Anu Kadayat",
+          "GW4": "Manisha Upadhayay",
+          "KAG": "Anushka Sharma",
+          "LVC": "Madiwala Mamatha",
+          "M6C": "Deeya Yadav",
+          "VE": "Radha Yadav",
+          "ZE": "Sita Rana Magar"
+        },
+        "partnerships": [
+          "M6C.2.5.D6U.0.0.2.5",
+          "D6U.9.4.KAG.10.10.21.14",
+          "D6U.22.12.FNP.18.13.50.25",
+          "D6U.8.2.VE.1.1.9.3"
+        ]
+      },
       "runs": 82,
       "team": "India A Women",
       "wickets": 3

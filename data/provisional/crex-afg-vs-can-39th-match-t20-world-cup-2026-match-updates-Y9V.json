@@ -6,12 +6,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.30.20.5.0.33.47.2.85.EBI/26.19-135.50/",
+          "10Q.95.56.7.5/31.61-112.88",
+          "ME.1.2.0.0.36.49.5.85/20.96-123.01/",
+          "17A.44.32.2.2.95.144.2.85.9HD/22.19-116.10/",
+          "1CG.13.7.0.1.109.175.2.9HD.AMK/18.07-125.39/",
+          "2YI.4.4.0.0/21.29-124.33",
+          "8S/22.25-136.38",
+          "CE/14.81-132.34",
+          "11F/9.44-113.33",
+          "DPB/0.00-0.00",
+          "EQ7/6.00-300.00"
+        ],
+        "bowl": [
+          "3OS.23.18.0.0",
+          "9HD.41.24.0.1",
+          "C1C.18.18.0.0",
+          "85.52.24.0.3",
+          "3HU.35.18.0.0",
+          "7BA.24.18.0.0"
+        ],
+        "extras": "6.1.5.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "3HU": "Saad Bin Zafar",
+          "3OS": "Kaleem Sana",
+          "7BA": "Ansh Patel",
+          "85": "Jaskaran Singh Buttar",
+          "8S": "Mohammad Nabi",
+          "9HD": "Dilon Heyliger",
+          "AMK": "Harsh Thaker",
+          "C1C": "Dilpreet Bajwa",
+          "CE": "Rashid Khan",
+          "DPB": "Ziaur Rahman Sharifi",
+          "EBI": "Yuvraj Samra",
+          "EQ7": "Abdullah Ahmadzai",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10U.30.20.10Q.13.13.47.33",
+          "10Q.1.1.ME.1.2.2.3",
+          "10Q.50.28.17A.44.32.95.60",
+          "10Q.14.7.1CG.13.7.31.14",
+          "10Q.17.7.2YI.4.4.25.11"
+        ]
+      },
       "runs": 200,
       "team": "Afghanistan",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EBI.17.14.3.0.32.33.2.8S.1CG/37.93-161.19/",
+          "C1C.13.7.0.2.14.25.1.11F/26.12-127.22/",
+          "2WU.0.5.0.0.23.30.2.1CG.2YI/32.63-129.21/",
+          "AMK.30.24.3.1.91.101.2.8S.11F/25.55-122.98/",
+          "3HS.10.12.2.0.44.43.2.8S.10Q/24.32-123.20/",
+          "AMP.2.6.0.0.54.48.2.CE.DPB/22.12-106.82/",
+          "3HU.28.26.3.1.101.105.1.CE/25.21-121.88/",
+          "9HD.3.8.0.0.103.105.2.8S.EQ7/26.13-164.02/",
+          "85.7.13.0.1/22.60-179.37",
+          "7BA.2.5.0.0/0.00-0.00",
+          "3OS/12.75-94.44"
+        ],
+        "bowl": [
+          "11F.23.24.0.1",
+          "1CG.18.12.0.1",
+          "8S.7.24.0.4",
+          "EQ7.22.18.0.0",
+          "CE.19.24.0.2",
+          "DPB.24.18.0.0"
+        ],
+        "extras": "0.5.1.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2WU": "Navneet Dhaliwal",
+          "2YI": "Darwish Rasooli",
+          "3HS": "Nicholas Kirton",
+          "3HU": "Saad Bin Zafar",
+          "3OS": "Kaleem Sana",
+          "7BA": "Ansh Patel",
+          "85": "Jaskaran Singh Buttar",
+          "8S": "Mohammad Nabi",
+          "9HD": "Dilon Heyliger",
+          "AMK": "Harsh Thaker",
+          "AMP": "Shreyas Movva",
+          "C1C": "Dilpreet Bajwa",
+          "CE": "Rashid Khan",
+          "DPB": "Ziaur Rahman Sharifi",
+          "EBI": "Yuvraj Samra",
+          "EQ7": "Abdullah Ahmadzai"
+        },
+        "partnerships": [
+          "EBI.12.7.C1C.13.7.25.14",
+          "EBI.5.4.2WU.0.5.5.9",
+          "EBI.0.3.AMK.2.6.3.9",
+          "AMK.0.0.3HS.10.12.10.12",
+          "AMK.3.4.AMP.2.6.5.10",
+          "AMK.25.14.3HU.27.23.53.37",
+          "3HU.1.3.9HD.3.7.4.10",
+          "9HD.0.1.85.0.1.0.2",
+          "85.7.12.7BA.2.5.13.17"
+        ]
+      },
       "runs": 118,
       "team": "Canada",
       "wickets": 8

@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "GB4.31.35.5.0.62.71.8.F9K.LVC/-/",
+          "YN.14.9.3.0.25.36.2.BEE.LVC/-/",
+          "SZ.6.7.1.0.33.43.1.BEK/-/",
+          "1GX.15.15.2.0.74.80.2.F9K.D6T/-/",
+          "DQ4.22.17.1.1.91.100.2.BEE.D6T/-/",
+          "RX.7.12.0.0.101.110.8.VE.LVC/-/",
+          "MXL.3.5.0.0.99.109.2.VE.KAG/-/",
+          "7GG.6.6.1.0/-",
+          "X3.1.3.0.0.104.111.1.D6T/-/",
+          "N7O.1.8.0.0.117.118.2.VE.F9K/-/",
+          "MXM.0.1.0.0.118.118.1.VE/-/"
+        ],
+        "bowl": [
+          "D6T.30.24.0.1",
+          "BEI.14.6.0.0",
+          "BEK.21.18.0.1",
+          "BEE.21.24.0.2",
+          "VE.19.22.0.4",
+          "F9K.9.24.1.2"
+        ],
+        "extras": "4.0.8.0.0",
+        "names": {
+          "1GX": "Sathya Sandeepani",
+          "4": "Kuthethur Vasudevadas",
+          "7GG": "Sachini Nisansala",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "DQ4": "Shashini Gimhani",
+          "F9K": "Prema Rawat",
+          "GB4": "Sanjana Kavindi",
+          "KAG": "Anushka Sharma",
+          "LVC": "Madiwala Mamatha",
+          "MXL": "Shayani Shashikala",
+          "MXM": "Yasanthi Nimanthika",
+          "N7O": "Lihini Apsara",
+          "RX": "Ama Kanchana",
+          "SZ": "Anushka Sanjeewani",
+          "VE": "Radha Yadav",
+          "X3": "Malsha Shehani",
+          "YN": "Hansima Karunaratne"
+        },
+        "partnerships": [
+          "GB4.15.16.YN.14.9.36.25",
+          "GB4.1.1.SZ.6.7.7.8",
+          "GB4.15.18.1GX.13.11.28.29",
+          "1GX.2.4.DQ4.7.8.9.12",
+          "DQ4.15.9.RX.5.8.20.17",
+          "RX.2.3.MXL.3.5.9.8",
+          "RX.0.1.7GG.1.1.1.2",
+          "7GG.0.0.X3.1.3.1.3",
+          "7GG.5.5.N7O.1.8.7.13",
+          "7GG.0.0.MXM.0.1.0.1"
+        ]
+      },
       "runs": 118,
       "team": "Sri Lanka A Women",
       "wickets": 10
     },
     {
       "balls": 81,
+      "card": {
+        "bat": [
+          "FA4.13.16.3.0.26.30.1.MXM/-/",
+          "D6U.42.20.8.0.50.78.4.DQ4/-/",
+          "KAG.27.18.5.0.56.84.2.DQ4.N7O/-/",
+          "FNP.3.6.0.0.68.99.2.DQ4.1GX/-/",
+          "VE.31.18.7.0/-",
+          "BEK.2.2.0.0.77.113.4.DQ4.SZ/-/",
+          "LVC.0.1.0.0/-",
+          "BEE/-",
+          "F9K/-",
+          "D6T/-",
+          "BEI/-"
+        ],
+        "bowl": [
+          "1GX.17.12.1.0",
+          "RX.16.12.0.0",
+          "X3.14.12.0.0",
+          "MXM.17.9.0.1",
+          "7GG.21.18.0.0",
+          "DQ4.33.18.0.2"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1GX": "Sathya Sandeepani",
+          "4": "Kuthethur Vasudevadas",
+          "7GG": "Sachini Nisansala",
+          "BEE": "Tanuja Kanwar",
+          "BEI": "Jintimani Kalita",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "DQ4": "Shashini Gimhani",
+          "F9K": "Prema Rawat",
+          "FA4": "Nandini Kashyap",
+          "FNP": "Tejal Hasabnis",
+          "KAG": "Anushka Sharma",
+          "LVC": "Madiwala Mamatha",
+          "MXM": "Yasanthi Nimanthika",
+          "N7O": "Lihini Apsara",
+          "RX": "Ama Kanchana",
+          "SZ": "Anushka Sanjeewani",
+          "VE": "Radha Yadav",
+          "X3": "Malsha Shehani"
+        },
+        "partnerships": [
+          "FA4.13.16.D6U.16.10.30.26",
+          "D6U.26.10.KAG.22.14.48.24",
+          "KAG.5.4.FNP.1.2.6.6",
+          "FNP.2.4.VE.13.8.15.12",
+          "VE.12.7.BEK.2.2.14.9",
+          "VE.6.3.LVC.0.1.6.4"
+        ]
+      },
       "runs": 119,
       "team": "India A Women",
       "wickets": 5

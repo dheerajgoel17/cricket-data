@@ -5,6 +5,59 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "EW.122.118.14.1.200.224.1.147/-/",
+          "14C.44.57.4.0.132.132.2.DLR.4X8/-/",
+          "F0.104.75.13.2.297.377.2.5EU.4WF/-/",
+          "ARH.48.32.5.2.265.322.2.147.DLR/-/",
+          "5GN.7.6.1.0.274.335.2.DLR.5EU/-/",
+          "4WD.28.18.2.1/-",
+          "FEF.1.1.0.0/-",
+          "4WA/-",
+          "4WG/-",
+          "4X5/-",
+          "MHX/-"
+        ],
+        "bowl": [
+          "4X8.53.54.0.0",
+          "DH2.68.54.0.0",
+          "DLR.70.60.0.2",
+          "5EU.88.60.0.1",
+          "147.76.60.0.2",
+          "4Y6.16.12.0.0"
+        ],
+        "extras": "0.13.10.7.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "14C": "Rhys Mariu",
+          "2": "Ganapathi Vignesh",
+          "4WA": "Leo Carter",
+          "4WD": "Cole McConchie",
+          "4WF": "Cam Fletcher",
+          "4WG": "Fraser Sheat",
+          "4X5": "Michael Rae",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5GN": "Mitchell Hay",
+          "ARH": "Matthew Boyle",
+          "DH2": "Angus Olliver",
+          "DLR": "Harjot Johal",
+          "EW": "Henry Nicholls",
+          "F0": "Tom Latham",
+          "FEF": "Lachie Harper",
+          "MHX": "Callum Cameron"
+        },
+        "partnerships": [
+          "EW.79.77.14C.44.57.132.134",
+          "EW.43.41.F0.44.28.92.69",
+          "F0.44.33.ARH.48.32.98.65",
+          "F0.6.3.5GN.7.6.13.9",
+          "F0.10.11.4WD.22.16.42.27",
+          "4WD.6.2.FEF.1.1.7.3"
+        ]
+      },
       "fow": [
         132,
         200,
@@ -25,6 +78,64 @@
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "4Y6.9.9.2.0.26.16.2.4WG.4X5/-/",
+          "4WV.48.52.6.1.97.99.2.4WD.EW/-/",
+          "M27.12.26.2.0.77.72.2.MHX.4WD/-/",
+          "4WF.18.10.1.2.96.99.2.FEF.5GN/-/",
+          "CZY.12.5.1.1.105.113.2.FEF.F0/-/",
+          "D79.2.3.0.0.102.103.2.4WD.EW/-/",
+          "5EU.5.4.1.0.117.124.2.FEF.4X5/-/",
+          "147.0.1.0.0.106.113.2.FEF.ARH/-/",
+          "DH2.2.3.0.0.111.116.2.4WD.5GN/-/",
+          "DLR.0.1.0.0.112.116.2.4WD.MHX/-/",
+          "4X8.4.3.0.0/-"
+        ],
+        "bowl": [
+          "4WG.37.30.0.1",
+          "4X5.17.36.1.0",
+          "MHX.20.18.0.1",
+          "4WD.15.18.0.4",
+          "FEF.31.15.0.4"
+        ],
+        "extras": "0.4.8.0.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "2": "Ganapathi Vignesh",
+          "4WD": "Cole McConchie",
+          "4WF": "Cam Fletcher",
+          "4WG": "Fraser Sheat",
+          "4WV": "Sean Solia",
+          "4X5": "Michael Rae",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5GN": "Mitchell Hay",
+          "ARH": "Matthew Boyle",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DH2": "Angus Olliver",
+          "DLR": "Harjot Johal",
+          "EW": "Henry Nicholls",
+          "F0": "Tom Latham",
+          "FEF": "Lachie Harper",
+          "M27": "Harrish Kannan",
+          "MHX": "Callum Cameron"
+        },
+        "partnerships": [
+          "4Y6.9.9.4WV.3.17.16.26",
+          "4WV.37.25.M27.12.26.56.51",
+          "4WV.8.9.4WF.18.10.27.19",
+          "4WV.0.1.CZY.0.0.0.1",
+          "CZY.2.2.D79.2.3.4.5",
+          "CZY.10.3.5EU.0.0.10.3",
+          "5EU.0.0.147.0.1.0.1",
+          "5EU.1.2.DH2.2.3.3.5",
+          "5EU.0.0.DLR.0.1.0.1",
+          "5EU.4.2.4X8.4.3.8.5"
+        ]
+      },
       "fow": [
         26,
         77,

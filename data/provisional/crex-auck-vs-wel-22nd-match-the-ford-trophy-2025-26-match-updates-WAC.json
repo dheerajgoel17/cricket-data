@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4Y6.40.49.6.0.108.85.2.7KL.5F3/-/",
+          "4WV.42.62.5.1.115.88.2.7KL.14H/-/",
+          "M27.12.34.1.0.161.106.3.4W9/-/",
+          "4WF.1.7.0.0.131.90.2.7KL.CTG/-/",
+          "CZY.38.45.0.2.236.174.5.KN/-/",
+          "D79.27.31.3.0.220.163.3.14H/-/",
+          "5EU.20.29.2.0.289.220.2.14H.KN/-/",
+          "147.12.18.1.0.268.196.2.14H.7KM/-/",
+          "DLR.18.20.1.1/-",
+          "GKF.17.7.0.2/-",
+          "4X8/-"
+        ],
+        "bowl": [
+          "4X2.27.30.0.0",
+          "5EZ.17.18.0.0",
+          "CTG.19.24.0.0",
+          "5F3.19.24.0.0",
+          "7KL.24.60.3.3",
+          "4W9.50.60.1.1",
+          "14H.59.54.0.3",
+          "KN.18.30.0.1"
+        ],
+        "extras": "0.7.4.2.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "14H": "Jesse Tashkoff",
+          "2": "Ganapathi Vignesh",
+          "4W9": "Peter Younghusband",
+          "4WF": "Cam Fletcher",
+          "4WV": "Sean Solia",
+          "4X2": "Nathan Smith",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "7KL": "Nick Greenwood",
+          "7KM": "Tim Robinson",
+          "CTG": "Muhammad Abbas",
+          "CZY": "Bevon-John Jacobs",
+          "D79": "Lachlan Stackpole",
+          "DLR": "Harjot Johal",
+          "GKF": "Rohit Gulati",
+          "KN": "Tom Blundell",
+          "M27": "Harrish Kannan"
+        },
+        "partnerships": [
+          "4Y6.40.49.4WV.40.59.85.108",
+          "4WV.2.3.M27.1.4.3.7",
+          "M27.1.9.4WF.1.7.2.16",
+          "M27.10.21.CZY.6.9.16.30",
+          "CZY.28.29.D79.27.31.57.60",
+          "CZY.4.7.5EU.6.10.11.17",
+          "5EU.7.14.147.12.18.22.32",
+          "5EU.7.5.DLR.16.16.24.21",
+          "DLR.2.4.GKF.17.7.20.11"
+        ]
+      },
       "fow": [
         108,
         115,
@@ -21,6 +81,63 @@
     },
     {
       "balls": 263,
+      "card": {
+        "bat": [
+          "14H.12.20.1.0.43.57.1.DLR/-/",
+          "7KL.14.12.3.0.27.20.1.4X8/-/",
+          "D7I.57.27.10.1.76.99.1.147/-/",
+          "7KM.17.33.1.0.101.110.8.147.4WF/-/",
+          "3QQ.34.62.1.0.205.175.2.147.4WF/-/",
+          "CTG.53.80.4.0/-",
+          "KN.49.31.5.3/-",
+          "4X2/-",
+          "4W9/-",
+          "5F3/-",
+          "5EZ/-"
+        ],
+        "bowl": [
+          "4X8.44.24.0.1",
+          "GKF.32.60.1.0",
+          "DLR.25.18.0.1",
+          "5EU.21.12.0.0",
+          "147.50.60.0.3",
+          "D79.27.30.0.0",
+          "M27.22.29.0.0",
+          "4Y6.21.30.0.0"
+        ],
+        "extras": "0.1.4.2.0",
+        "names": {
+          "147": "Adithya Ashok",
+          "14H": "Jesse Tashkoff",
+          "2": "Ganapathi Vignesh",
+          "3QQ": "Nick Kelly",
+          "4W9": "Peter Younghusband",
+          "4WF": "Cam Fletcher",
+          "4X2": "Nathan Smith",
+          "4X8": "Ben Lister",
+          "4Y6": "Dale Phillips",
+          "5EU": "Ryan Harrison",
+          "5EZ": "Liam Dudding",
+          "5F3": "James Hartshorn",
+          "7KL": "Nick Greenwood",
+          "7KM": "Tim Robinson",
+          "CTG": "Muhammad Abbas",
+          "D79": "Lachlan Stackpole",
+          "D7I": "Oscar Jackson",
+          "DLR": "Harjot Johal",
+          "GKF": "Rohit Gulati",
+          "KN": "Tom Blundell",
+          "M27": "Harrish Kannan"
+        },
+        "partnerships": [
+          "14H.5.15.7KL.14.12.20.27",
+          "14H.7.5.D7I.29.12.37.17",
+          "D7I.28.15.7KM.11.18.42.33",
+          "7KM.6.15.3QQ.5.10.11.25",
+          "3QQ.29.52.CTG.34.53.65.105",
+          "CTG.19.27.KN.49.31.68.58"
+        ]
+      },
       "fow": [
         27,
         43,

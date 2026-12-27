@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.27.22.2.1.36.44.1.DC/25.80-134.15/",
+          "10Q.10.12.1.0.31.35.2.DC.MP/31.98-112.62/",
+          "ME.63.35.3.4.104.156.2.4W3.JX/20.69-121.10/",
+          "17A.29.24.2.0.87.123.2.4X4.JX/23.13-116.67/",
+          "2YI.20.13.1.1.109.164.2.AS.MP/21.10-124.09/",
+          "1CG.14.7.0.2.120.182.4.12X.DC/17.12-122.07/",
+          "8S.10.7.0.1/22.29-136.59",
+          "CE/14.68-131.44",
+          "5XK/5.67-45.95",
+          "11F/10.63-114.86",
+          "DPB/0.00-0.00"
+        ],
+        "bowl": [
+          "AS.27.24.0.1",
+          "4X4.30.18.0.1",
+          "DC.40.24.0.2",
+          "12X.33.18.0.0",
+          "BR.23.24.0.0",
+          "MP.12.6.0.0",
+          "4W3.14.6.0.1"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "12X": "Jimmy Neesham",
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2YI": "Darwish Rasooli",
+          "4W3": "Rachin Ravindra",
+          "4X4": "Jacob Duffy",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "AS": "Matt Henry",
+          "BR": "Mitchell Santner",
+          "CE": "Rashid Khan",
+          "DC": "Lockie Ferguson",
+          "DPB": "Ziaur Rahman Sharifi",
+          "JX": "Tim Seifert",
+          "ME": "Gulbadin Naib",
+          "MP": "Glenn Phillips"
+        },
+        "partnerships": [
+          "10U.22.19.10Q.10.12.35.31",
+          "10U.5.3.ME.4.2.9.5",
+          "ME.46.27.17A.29.24.79.51",
+          "ME.13.6.2YI.19.11.33.17",
+          "2YI.1.2.1CG.7.3.8.5",
+          "1CG.7.4.8S.10.7.18.11"
+        ]
+      },
       "runs": 182,
       "team": "Afghanistan",
       "wickets": 6
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "JX.65.42.7.3.77.124.2.8S.1CG/29.59-143.50/",
+          "4W4.1.2.0.0.9.14.1.11F/26.25-165.45/",
+          "4W3.0.1.0.0.10.14.1.11F/19.69-135.48/",
+          "MP.42.25.7.1.56.88.1.CE/31.42-141.56/",
+          "JV.28.17.2.1.94.155.2.1CG.CE/26.40-135.06/",
+          "K5.25.14.1.1/27.26-141.32",
+          "BR.17.8.2.1/19.45-130.37",
+          "12X/20.20-149.63",
+          "AS/5.29-92.50",
+          "DC/3.56-80.00",
+          "4X4/9.25-102.78"
+        ],
+        "bowl": [
+          "5XK.25.12.0.0",
+          "11F.31.24.0.2",
+          "1CG.40.23.0.1",
+          "CE.36.24.0.1",
+          "DPB.33.18.0.0",
+          "8S.18.6.0.1"
+        ],
+        "extras": "0.0.3.2.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "12X": "Jimmy Neesham",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4W3": "Rachin Ravindra",
+          "4W4": "Finn Allen",
+          "4X4": "Jacob Duffy",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "AS": "Matt Henry",
+          "BR": "Mitchell Santner",
+          "CE": "Rashid Khan",
+          "DC": "Lockie Ferguson",
+          "DPB": "Ziaur Rahman Sharifi",
+          "JV": "Mark Chapman",
+          "JX": "Tim Seifert",
+          "K5": "Daryl Mitchell",
+          "MP": "Glenn Phillips"
+        },
+        "partnerships": [
+          "JX.13.7.4W4.1.2.14.9",
+          "JX.0.0.4W3.0.1.0.1",
+          "JX.28.22.MP.42.25.74.47",
+          "JX.24.13.JV.12.8.36.21",
+          "JV.16.9.K5.14.9.31.18",
+          "K5.11.5.BR.17.8.28.13"
+        ]
+      },
       "runs": 183,
       "team": "New Zealand",
       "wickets": 5

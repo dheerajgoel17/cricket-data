@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "KC1.1.9.0.0.11.3.2.LS9.HMO/35.82-86.02/",
+          "KC5.25.33.1.1.74.57.5.I3X/24.65-82.00/",
+          "KC4.24.33.3.0.84.60.1.I62/40.00-98.52/",
+          "JVN.110.107.14.1.254.236.4.LS4/78.17-121.50/",
+          "M6Z.40.53.4.0.216.195.2.MNN.HMO/43.00-83.59/",
+          "KC0.15.13.2.0.243.226.8.MNN.LSB/16.00-74.82/",
+          "C2V.28.26.1.1/25.11-72.44",
+          "D55.15.22.1.0.291.266.2.I62.LSB/19.00-93.14/",
+          "ECY.2.4.0.0/20.00-54.05",
+          "L8H/9.50-59.38",
+          "KC2/9.00-50.00"
+        ],
+        "bowl": [
+          "LS7.41.42.0.0",
+          "LS9.43.42.1.1",
+          "I3X.61.60.0.1",
+          "I62.31.48.0.2",
+          "MNN.49.60.0.2",
+          "LS5.49.48.0.0"
+        ],
+        "extras": "0.3.14.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "ECY": "James Minto",
+          "HMO": "Oliver Peake",
+          "I3X": "Aryan J Sharma",
+          "I62": "Hayden Schiller",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC4": "Ben Mayes",
+          "KC5": "Joseph Moores",
+          "L8H": "Manny Lumsden",
+          "LS4": "Steven Hogan",
+          "LS5": "Will Malajczuk",
+          "LS7": "Charles Lachmund",
+          "LS9": "William Byrom",
+          "LSB": "Alex Lee Young",
+          "M6Z": "Caleb Falconer",
+          "MNN": "Naden Cooray"
+        },
+        "partnerships": [
+          "KC1.1.9.KC5.0.2.3.11",
+          "KC5.25.31.KC4.24.32.54.63",
+          "KC4.0.1.JVN.2.9.3.10",
+          "JVN.89.79.M6Z.40.53.135.132",
+          "JVN.14.14.KC0.15.13.31.27",
+          "JVN.5.5.C2V.5.6.10.11",
+          "C2V.15.15.D55.15.22.30.37",
+          "C2V.8.5.ECY.2.4.11.9"
+        ]
+      },
       "runs": 277,
       "team": "England U19",
       "wickets": 7
     },
     {
       "balls": 285,
+      "card": {
+        "bat": [
+          "LS5.15.12.1.1.34.32.5.KC2/30.29-148.25/",
+          "MNM.47.83.3.1.147.109.8.KC0.JVN/114.00-70.15/",
+          "LS4.3.23.0.0.75.47.2.ECY.KC1/38.14-76.72/",
+          "HMO.100.88.10.1.285.250.2.ECY.D55/67.00-85.35/",
+          "LSB.3.9.0.0.165.116.2.L8H.KC5/27.00-79.41/",
+          "LSC.12.17.2.0.190.134.2.L8H.KC1/53.67-127.78/",
+          "I3X.34.23.6.0.226.180.2.C2V.KC5/13.25-77.94/",
+          "I62.15.13.1.0.244.201.2.D55.KC0/8.00-72.73/",
+          "MNN.3.7.0.0.253.207.2.KC0.KC1/0.00-0.00/",
+          "LS7.2.6.0.0.277.246.1.D55/6.00-66.67/",
+          "LS9.1.4.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "D55.33.42.1.2",
+          "KC2.36.36.0.1",
+          "ECY.30.39.0.2",
+          "L8H.55.54.2.2",
+          "KC0.45.54.0.2",
+          "C2V.45.60.0.1"
+        ],
+        "extras": "0.6.9.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "C2V": "Farhan Ahmed",
+          "D55": "Sebastian Morgan",
+          "ECY": "James Minto",
+          "HMO": "Oliver Peake",
+          "I3X": "Aryan J Sharma",
+          "I62": "Hayden Schiller",
+          "JVN": "Thomas Rew",
+          "KC0": "Ralphie Albert",
+          "KC1": "Ben Dawkins",
+          "KC2": "Alex French",
+          "KC5": "Joseph Moores",
+          "L8H": "Manny Lumsden",
+          "LS4": "Steven Hogan",
+          "LS5": "Will Malajczuk",
+          "LS7": "Charles Lachmund",
+          "LS9": "William Byrom",
+          "LSB": "Alex Lee Young",
+          "LSC": "Jayden Draper",
+          "MNM": "Nitesh Samuel",
+          "MNN": "Naden Cooray"
+        },
+        "partnerships": [
+          "LS5.15.12.MNM.10.22.32.34",
+          "MNM.10.18.LS4.3.23.15.41",
+          "MNM.27.43.HMO.33.29.62.72",
+          "HMO.4.9.LSB.3.9.7.18",
+          "HMO.6.8.LSC.12.17.18.25",
+          "HMO.11.13.I3X.34.23.46.36",
+          "HMO.6.5.I62.15.13.21.18",
+          "HMO.3.2.MNN.3.7.6.9",
+          "HMO.36.18.LS7.2.6.39.24",
+          "HMO.1.4.LS9.1.4.4.8"
+        ]
+      },
       "runs": 250,
       "team": "Australia U19",
       "wickets": 10

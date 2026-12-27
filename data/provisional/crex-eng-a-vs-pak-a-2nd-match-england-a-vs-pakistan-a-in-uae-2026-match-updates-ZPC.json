@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4IM.0.1.0.0.1.0.2.CT0.9T4/-/",
+          "B8L.38.25.6.0.40.61.2.AZ8.4NA/-/",
+          "19S.34.30.4.1.71.102.2.9MG.CT0/-/",
+          "90V.6.10.0.0.59.85.2.9MG.CT0/-/",
+          "6JL.48.30.4.2/-",
+          "472.19.17.1.0.99.146.2.CT0.5ZZ/-/",
+          "1C7.16.11.1.0/-",
+          "1A6/-",
+          "1B7/-",
+          "6SZ/-",
+          "6R7/-"
+        ],
+        "bowl": [
+          "CT0.26.24.0.2",
+          "1CX.38.18.0.0",
+          "5ZZ.39.24.0.0",
+          "9ME.15.18.0.0",
+          "AZ8.21.18.0.1",
+          "9MG.38.18.0.2"
+        ],
+        "extras": "5.1.12.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "19S": "Jordan Cox",
+          "1A6": "Scott Currie",
+          "1B7": "Nathan Sowter",
+          "1C7": "Tom Moores",
+          "1CX": "Akif Javed",
+          "472": "Dan Mousley",
+          "4IM": "Will Smeed",
+          "4NA": "Hasan Nawaz",
+          "5ZZ": "Ahmed Daniyal",
+          "6JL": "James Coles",
+          "6R7": "Sam Cook",
+          "6SZ": "Sonny Baker",
+          "90V": "Asa Mark Tribe",
+          "9ME": "Arafat Minhas",
+          "9MG": "Saad Masood",
+          "9T4": "Saad Baig",
+          "AZ8": "Sufyan Moqim",
+          "B8L": "Ben McKinney",
+          "CT0": "Shahid Aziz"
+        },
+        "partnerships": [
+          "4IM.0.1.B8L.0.0.0.1",
+          "B8L.38.25.19S.12.16.61.41",
+          "19S.13.9.90V.6.10.24.19",
+          "19S.9.5.6JL.8.7.17.12",
+          "6JL.23.12.472.19.17.44.29",
+          "6JL.17.11.1C7.16.11.37.22"
+        ]
+      },
       "runs": 183,
       "team": "England A",
       "wickets": 5
     },
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "9MH.20.15.1.2.26.41.2.1A6.6JL/-/",
+          "7MY.32.25.2.2.54.70.1.472/-/",
+          "9T4.20.18.0.1.68.78.4.19S/-/",
+          "CMY.0.1.0.0.56.72.5.6JL/-/",
+          "4NA.20.24.1.0.100.126.2.6SZ.1B7/-/",
+          "9ME.0.2.0.0.70.78.2.6JL.19S/-/",
+          "9MG.30.17.2.2.104.134.2.6JL.472/-/",
+          "CT0.15.7.1.1.112.149.2.1A6.472/-/",
+          "5ZZ.3.3.0.0.108.139.2.6JL.6R7/-/",
+          "AZ8.0.1.0.0.117.151.1.6SZ/-/",
+          "1CX.2.4.0.0/-"
+        ],
+        "bowl": [
+          "6R7.22.12.0.0",
+          "6SZ.24.21.0.2",
+          "1A6.30.18.0.2",
+          "472.31.24.0.1",
+          "90V.3.6.0.0",
+          "1B7.19.12.0.0",
+          "6JL.18.24.0.4"
+        ],
+        "extras": "0.4.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "19S": "Jordan Cox",
+          "1A6": "Scott Currie",
+          "1B7": "Nathan Sowter",
+          "1CX": "Akif Javed",
+          "472": "Dan Mousley",
+          "4NA": "Hasan Nawaz",
+          "5ZZ": "Ahmed Daniyal",
+          "6JL": "James Coles",
+          "6R7": "Sam Cook",
+          "6SZ": "Sonny Baker",
+          "7MY": "Maaz Sadaqat",
+          "90V": "Asa Mark Tribe",
+          "9ME": "Arafat Minhas",
+          "9MG": "Saad Masood",
+          "9MH": "Shamyl Hussain",
+          "9T4": "Saad Baig",
+          "AZ8": "Sufyan Moqim",
+          "CMY": "Abdul Samad",
+          "CT0": "Shahid Aziz"
+        },
+        "partnerships": [
+          "9MH.20.15.7MY.18.11.41.26",
+          "7MY.14.14.9T4.15.14.29.28",
+          "9T4.1.1.CMY.0.1.2.2",
+          "9T4.4.3.4NA.2.9.6.12",
+          "4NA.0.0.9ME.0.2.0.2",
+          "4NA.18.15.9MG.30.15.48.30",
+          "9MG.0.2.CT0.6.2.8.4",
+          "CT0.1.1.5ZZ.3.3.5.4",
+          "CT0.8.4.AZ8.0.0.10.4",
+          "AZ8.0.1.1CX.2.4.2.5"
+        ]
+      },
       "runs": 151,
       "team": "Pakistan A",
       "wickets": 10

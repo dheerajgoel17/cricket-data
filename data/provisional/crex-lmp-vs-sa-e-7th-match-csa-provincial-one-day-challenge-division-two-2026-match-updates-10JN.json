@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "HV0.31.44.2.1.81.85.2.75I.5HO/-/",
+          "KKB.123.122.13.4.263.233.2.75I.8IF/-/",
+          "DA6.0.2.0.0.83.88.1.75I/-/",
+          "9PR.19.27.0.1.149.140.2.ATH.NA9/-/",
+          "KKA.4.14.0.0.172.156.2.CEP.5HO/-/",
+          "HVQ.20.39.3.0.231.196.4.H1P.755/-/",
+          "NAX.35.31.2.1.286.260.2.75I.ATH/-/",
+          "HV4.12.16.0.0/-",
+          "DCP.1.4.0.0.296.269.1.75I/-/",
+          "KQ3.3.2.0.0/-",
+          "M0Q/-"
+        ],
+        "bowl": [
+          "CQZ.27.30.0.0",
+          "CEP.49.48.0.1",
+          "8IF.29.42.1.0",
+          "H1P.42.36.0.0",
+          "75I.52.60.0.5",
+          "ATH.26.42.0.1",
+          "NA9.5.6.0.0",
+          "755.39.36.0.0"
+        ],
+        "extras": "1.3.20.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5HO": "Sizwe Masondo",
+          "755": "Ludwig Kaestner",
+          "75I": "Don Radebe",
+          "8IF": "Irvin Modimokoane",
+          "9PR": "David Teeger",
+          "ATH": "Keenan Vieira",
+          "CEP": "Atwell Mokgoloboto",
+          "CQZ": "Emmanuel Motswiri",
+          "DA6": "Steve Stolk",
+          "DCP": "Sipho Potsane",
+          "H1P": "Lesego Kokohlabana",
+          "HV0": "Jorich Van Schalkwyk",
+          "HV4": "Bandile Mbatha",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KKA": "Paul James",
+          "KKB": "Adnaan Lagadien",
+          "KQ3": "Dayalan Boyce",
+          "M0Q": "Ryall Julies",
+          "NA9": "Tylor Trenoweth",
+          "NAX": "Divan de Villiers"
+        },
+        "partnerships": [
+          "HV0.31.44.KKB.42.38.85.82",
+          "KKB.0.0.DA6.0.2.3.2",
+          "KKB.32.39.9PR.19.27.52.66",
+          "KKB.12.9.KKA.4.14.16.23",
+          "KKB.13.20.HVQ.20.39.40.59",
+          "KKB.24.16.NAX.13.16.37.32",
+          "NAX.22.15.HV4.4.8.27.23",
+          "HV4.7.6.DCP.1.4.9.10",
+          "HV4.1.2.KQ3.3.2.4.4"
+        ]
+      },
       "runs": 273,
       "team": "South Africa Emerging",
       "wickets": 8
     },
     {
       "balls": 298,
+      "card": {
+        "bat": [
+          "NA9.52.53.7.1.115.102.2.DCP.KKA/-/",
+          "NA7.15.21.2.0.31.22.2.KQ3.HVQ/-/",
+          "755.142.135.13.2.294.267.2.HV4.M0Q/-/",
+          "CQZ.57.88.4.0/-",
+          "CEO.4.1.1.0/-",
+          "5HO/-",
+          "CEP/-",
+          "ATH/-",
+          "75I/-",
+          "H1P/-",
+          "8IF/-"
+        ],
+        "bowl": [
+          "M0Q.39.42.0.0",
+          "KQ3.41.42.1.1",
+          "HV4.33.48.1.1",
+          "NAX.40.24.0.0",
+          "9PR.38.60.1.0",
+          "DCP.39.48.2.1",
+          "DA6.44.34.0.0"
+        ],
+        "extras": "0.2.3.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "5HO": "Sizwe Masondo",
+          "755": "Ludwig Kaestner",
+          "75I": "Don Radebe",
+          "8IF": "Irvin Modimokoane",
+          "9PR": "David Teeger",
+          "ATH": "Keenan Vieira",
+          "CEO": "Christoffel Klijnhans",
+          "CEP": "Atwell Mokgoloboto",
+          "CQZ": "Emmanuel Motswiri",
+          "DA6": "Steve Stolk",
+          "DCP": "Sipho Potsane",
+          "H1P": "Lesego Kokohlabana",
+          "HV4": "Bandile Mbatha",
+          "HVQ": "Lethabo Phahlamohlaka",
+          "KKA": "Paul James",
+          "KQ3": "Dayalan Boyce",
+          "M0Q": "Ryall Julies",
+          "NA7": "Tiaan Brits",
+          "NA9": "Tylor Trenoweth",
+          "NAX": "Divan de Villiers"
+        },
+        "partnerships": [
+          "NA9.6.10.NA7.15.21.22.31",
+          "NA9.46.43.755.32.41.80.84",
+          "755.110.94.CQZ.52.84.165.178",
+          "CQZ.5.4.CEO.4.1.9.5"
+        ]
+      },
       "runs": 276,
       "team": "Limpopo Impalas",
       "wickets": 3

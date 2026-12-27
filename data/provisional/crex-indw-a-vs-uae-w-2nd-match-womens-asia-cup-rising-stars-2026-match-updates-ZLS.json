@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "AP7.3.3.0.0.7.3.1.WZ/-/",
+          "D6U.16.13.3.0.32.26.2.WZ.8FS/-/",
+          "FNP.1.3.0.0.12.9.2.WZ.8FS/-/",
+          "KAG.47.45.7.0.98.93.1.J0K/-/",
+          "VE.7.10.0.0.52.47.2.UQ.WZ/-/",
+          "BEK.8.9.1.0.70.66.2.V2.8QG/-/",
+          "LVC.1.4.0.0.79.70.2.V2.EYR/-/",
+          "BEE.34.25.5.0.120.130.2.8QG.8QH/-/",
+          "F9K.4.7.0.0.115.119.8.8QG.8FS/-/",
+          "D6T.3.1.0.0/-",
+          "M90/-"
+        ],
+        "bowl": [
+          "8QH.9.12.0.0",
+          "WZ.40.24.0.3",
+          "UQ.18.24.0.1",
+          "V2.13.18.0.2",
+          "8QG.30.24.0.2",
+          "UY.14.12.0.0",
+          "J0K.4.6.0.1"
+        ],
+        "extras": "2.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "8FS": "Theertha Satish",
+          "8QG": "Esha Rohit Oza",
+          "8QH": "Indhuja Nandakumar",
+          "AP7": "Humaira Kazi",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "D6T": "Saima Thakor",
+          "D6U": "Dinesh Vrinda",
+          "EYR": "Keziah Miriam Sabin",
+          "F9K": "Prema Rawat",
+          "FNP": "Tejal Hasabnis",
+          "J0K": "Athige Silva",
+          "KAG": "Anushka Sharma",
+          "LVC": "Madiwala Mamatha",
+          "M90": "Nandani Sharma",
+          "UQ": "Suraksha Kotte",
+          "UY": "Heena Hotchandani",
+          "V2": "Vaishnave Mahesh",
+          "VE": "Radha Yadav",
+          "WZ": "Samaira Dharnidharka"
+        },
+        "partnerships": [
+          "AP7.3.3.D6U.0.4.3.7",
+          "D6U.5.2.FNP.1.3.6.5",
+          "D6U.11.7.KAG.6.13.17.20",
+          "KAG.14.10.VE.7.10.21.20",
+          "KAG.11.9.BEK.8.9.19.18",
+          "KAG.3.5.LVC.1.4.4.9",
+          "KAG.13.8.BEE.7.11.23.19",
+          "BEE.21.10.F9K.4.7.26.17",
+          "BEE.6.4.D6T.3.1.11.5"
+        ]
+      },
       "runs": 130,
       "team": "India A Women",
       "wickets": 9
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "8QG.72.61.8.2/-",
+          "8FS.10.16.1.0.44.40.2.F9K.VE/-/",
+          "WZ.34.31.3.1.103.111.2.BEE.VE/-/",
+          "9G2.6.7.1.0.115.127.2.VE.BEE/-/",
+          "UY.4.1.1.0/-",
+          "EYR/-",
+          "CIZ/-",
+          "V2/-",
+          "8QH/-",
+          "J0K/-",
+          "UQ/-"
+        ],
+        "bowl": [
+          "D6T.20.18.0.0",
+          "M90.11.12.0.0",
+          "BEK.16.12.0.0",
+          "VE.22.20.0.1",
+          "F9K.27.24.0.1",
+          "BEE.22.24.0.1",
+          "AP7.12.6.0.0"
+        ],
+        "extras": "1.0.4.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "8FS": "Theertha Satish",
+          "8QG": "Esha Rohit Oza",
+          "8QH": "Indhuja Nandakumar",
+          "9G2": "Rinitha Rajith",
+          "AP7": "Humaira Kazi",
+          "BEE": "Tanuja Kanwar",
+          "BEK": "Minnu Mani",
+          "CIZ": "Al Maseera Jahangir",
+          "D6T": "Saima Thakor",
+          "EYR": "Keziah Miriam Sabin",
+          "F9K": "Prema Rawat",
+          "J0K": "Athige Silva",
+          "M90": "Nandani Sharma",
+          "UQ": "Suraksha Kotte",
+          "UY": "Heena Hotchandani",
+          "V2": "Vaishnave Mahesh",
+          "VE": "Radha Yadav",
+          "WZ": "Samaira Dharnidharka"
+        },
+        "partnerships": [
+          "8QG.29.28.8FS.10.16.40.44",
+          "8QG.33.28.WZ.34.31.71.59",
+          "8QG.10.5.9G2.6.7.16.12",
+          "8QG.0.0.UY.4.1.4.1"
+        ]
+      },
       "runs": 131,
       "team": "UAE Women",
       "wickets": 3
