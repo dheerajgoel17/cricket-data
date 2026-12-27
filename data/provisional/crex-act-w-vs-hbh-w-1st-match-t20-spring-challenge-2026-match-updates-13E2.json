@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B7Q.61.55.4.2.111.120.2.W8.CQ6/-/",
+          "4WK.20.23.2.0.52.49.1.B8A/-/",
+          "36G.16.17.2.0.84.84.2.W8.B89/-/",
+          "364.12.12.1.0.105.112.2.QGY.B8A/-/",
+          "36Y.6.5.1.0.113.121.5.W8/-/",
+          "4WQ.1.1.0.0.116.123.4.B8A/-/",
+          "77Q.3.5.0.0.119.125.2.B89.AF5/-/",
+          "3C8.1.1.0.0/-",
+          "HY7.2.1.0.0/-",
+          "1MC/-",
+          "M25/-"
+        ],
+        "bowl": [
+          "B89.23.24.0.1",
+          "GK7.29.18.0.0",
+          "W8.23.24.0.3",
+          "B8A.10.12.0.1",
+          "NNN.18.12.0.0",
+          "QGY.13.18.1.1",
+          "77P.10.12.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "364": "Heather Graham",
+          "36G": "Rachel Trenaman",
+          "36Y": "Tabatha Saville",
+          "3C8": "Hayley Silver-Holmes",
+          "4WK": "Ella Hayward",
+          "4WQ": "Amy Smith",
+          "77P": "Angelina Genford",
+          "77Q": "Ruth Johnston",
+          "AF5": "Paris Bowdler",
+          "B7Q": "Kate Maree Pelle",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "CQ6": "Grace Lyons",
+          "GK7": "Amy Hunter",
+          "HY7": "Mia Barwick",
+          "M25": "Ira Aery",
+          "NNN": "Stella Wilde",
+          "QGY": "Amber Smith",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "B7Q.25.29.4WK.20.23.49.52",
+          "B7Q.19.15.36G.16.17.35.32",
+          "B7Q.15.9.364.12.12.28.21",
+          "B7Q.2.2.36Y.6.4.8.6",
+          "36Y.0.1.4WQ.1.1.1.2",
+          "4WQ.0.0.77Q.2.3.2.3",
+          "77Q.1.2.3C8.1.1.2.3",
+          "3C8.0.0.HY7.2.1.2.1"
+        ]
+      },
       "runs": 127,
       "team": "Hobart Hurricanes Women",
       "wickets": 7
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "AF5.7.3.1.0.4.9.2.3C8.1MC/-/",
+          "B8A.0.1.0.0.3.7.2.3C8.36G/-/",
+          "CQ6.24.29.3.0.68.66.5.364/-/",
+          "GEI.14.21.1.0.50.50.1.4WQ/-/",
+          "9Q2.7.10.1.0.63.58.2.3C8.36G/-/",
+          "QGY.18.18.1.0.103.89.1.4WK/-/",
+          "NNN.1.7.0.0.81.72.8.4WQ.B7Q/-/",
+          "77P.0.2.0.0.83.72.5.4WQ/-/",
+          "W8.16.16.0.0/-",
+          "GK7.3.4.0.0.108.95.8.4WK.B7Q/-/",
+          "B89.1.2.0.0.113.100.2.M25.4WQ/-/"
+        ],
+        "bowl": [
+          "3C8.30.18.0.3",
+          "1MC.21.24.0.0",
+          "M25.10.11.0.1",
+          "4WK.14.18.0.2",
+          "364.13.18.0.1",
+          "4WQ.10.24.0.3"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "1MC": "Molly Strano",
+          "2": "Ganapathi Vignesh",
+          "364": "Heather Graham",
+          "36G": "Rachel Trenaman",
+          "3C8": "Hayley Silver-Holmes",
+          "4WK": "Ella Hayward",
+          "4WQ": "Amy Smith",
+          "77P": "Angelina Genford",
+          "9Q2": "Caitlin Mair",
+          "AF5": "Paris Bowdler",
+          "B7Q": "Kate Maree Pelle",
+          "B89": "Zoe Cooke",
+          "B8A": "Shivani Mehta",
+          "CQ6": "Grace Lyons",
+          "GEI": "Rachel Carroll",
+          "GK7": "Amy Hunter",
+          "M25": "Ira Aery",
+          "NNN": "Stella Wilde",
+          "QGY": "Amber Smith",
+          "W8": "Anesu Mushangwe"
+        },
+        "partnerships": [
+          "AF5.7.2.B8A.0.0.7.2",
+          "AF5.0.1.CQ6.0.0.2.1",
+          "CQ6.23.25.GEI.14.21.41.46",
+          "CQ6.1.3.9Q2.7.10.8.13",
+          "CQ6.0.1.QGY.6.4.8.5",
+          "QGY.4.6.NNN.2.7.6.13",
+          "QGY.0.0.77P.0.2.0.2",
+          "QGY.8.8.W8.8.12.17.20",
+          "W8.4.1.GK7.3.4.6.5",
+          "W8.4.3.B89.1.2.5.5"
+        ]
+      },
       "runs": 100,
       "team": "ACT Meteors Women",
       "wickets": 10

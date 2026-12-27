@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 90,
+      "card": {
+        "bat": [
+          "77Z.2.6.0.0.12.7.1.36L/-/",
+          "P7.12.14.1.0.38.34.3.374/-/",
+          "384.12.10.2.0.24.26.2.36L.38E/-/",
+          "FHF.20.22.2.0.61.60.8.374.3EH/-/",
+          "36D.4.7.0.0.51.47.1.A26/-/",
+          "37D.7.6.1.0.71.67.4.36N/-/",
+          "FHD.0.1.0.0.62.60.3.374/-/",
+          "QH3.8.13.1.0.84.76.2.36L.38E/-/",
+          "QH4.4.7.0.0.85.76.1.374/-/",
+          "36P.1.2.0.0/-",
+          "4WL.1.3.0.0.90.78.2.374.4WP/-/"
+        ],
+        "bowl": [
+          "38E.20.18.0.0",
+          "36L.14.18.0.3",
+          "A26.11.12.0.1",
+          "36N.15.18.0.0",
+          "374.10.18.0.5",
+          "FGG.6.6.0.0"
+        ],
+        "extras": "0.2.4.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "36D": "Naomi Stalenberg",
+          "36L": "Samantha Bates",
+          "36N": "Hannah Darlington",
+          "36P": "Maisy Gibson",
+          "374": "Jemma Barsby",
+          "37D": "Georgia Prestwidge",
+          "384": "Carly Leeson",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "4WL": "Sophie Day",
+          "4WP": "Anika Learoyd",
+          "77Z": "Rhys McKenna",
+          "A26": "Hasrat Gill",
+          "FGG": "Lucy Finn",
+          "FHD": "Zoe Samuel",
+          "FHF": "Indigo Noble",
+          "P7": "Meg Lanning",
+          "QH3": "Aarna Patel",
+          "QH4": "Aanliya Cheeran"
+        },
+        "partnerships": [
+          "77Z.2.6.P7.4.6.7.12",
+          "P7.6.3.384.12.10.19.13",
+          "P7.2.5.FHF.5.9.8.14",
+          "FHF.8.6.36D.4.7.13.13",
+          "FHF.7.7.37D.6.3.13.10",
+          "37D.0.0.FHD.0.1.0.1",
+          "37D.1.3.QH3.6.6.7.9",
+          "QH3.2.7.QH4.4.6.9.13",
+          "QH4.0.1.36P.0.0.0.1",
+          "36P.1.2.4WL.1.3.2.5"
+        ]
+      },
       "runs": 78,
       "team": "Melbourne Stars Women",
       "wickets": 10
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "3EH.31.16.4.1.17.35.2.4WL.37D/-/",
+          "4WP.28.23.3.0.52.71.2.QH4.77Z/-/",
+          "M1W.9.14.0.0/-",
+          "36Z.6.5.1.0.58.78.2.77Z.37D/-/",
+          "FGG.0.0.0.0/-",
+          "36N/-",
+          "374/-",
+          "A26/-",
+          "M1P/-",
+          "38E/-",
+          "36L/-"
+        ],
+        "bowl": [
+          "77Z.18.16.0.1",
+          "37D.18.6.0.0",
+          "4WL.13.12.0.1",
+          "36P.15.12.0.0",
+          "FHD.9.6.0.0",
+          "QH4.6.6.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "36L": "Samantha Bates",
+          "36N": "Hannah Darlington",
+          "36P": "Maisy Gibson",
+          "36Z": "Laura Harris",
+          "374": "Jemma Barsby",
+          "37D": "Georgia Prestwidge",
+          "38E": "Nicola Hancock",
+          "3EH": "Tahlia Wilson",
+          "4WL": "Sophie Day",
+          "4WP": "Anika Learoyd",
+          "77Z": "Rhys McKenna",
+          "A26": "Hasrat Gill",
+          "FGG": "Lucy Finn",
+          "FHD": "Zoe Samuel",
+          "M1P": "Tara French",
+          "M1W": "Emily Powell",
+          "QH4": "Aanliya Cheeran"
+        },
+        "partnerships": [
+          "3EH.31.16.4WP.1.1.35.17",
+          "4WP.27.22.M1W.8.13.36.35",
+          "M1W.1.1.36Z.6.5.7.6",
+          "M1W.0.0.FGG.0.0.1.0"
+        ]
+      },
       "runs": 79,
       "team": "Sydney Thunder Women",
       "wickets": 3

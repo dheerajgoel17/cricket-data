@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DPT.12.17.2.0.27.20.2.O06.GB7/21.44-90.26/",
+          "GAL.14.15.2.0.40.41.1.O06/17.93-95.44/",
+          "GAM.9.7.2.0.38.40.4.O0E/16.87-91.01/",
+          "PEK.20.25.1.0.90.77.3.GBB/14.86-68.42/",
+          "GAK.9.14.1.0.66.57.2.O0M.GBA/8.40-88.42/",
+          "PEJ.6.11.0.0.86.72.1.GBB/-/",
+          "GAN.24.18.0.2/22.00-138.95",
+          "QH5.3.5.0.0.100.95.1.GBB/-/",
+          "PFN.1.5.0.0.112.99.1.GBA/1.00-25.00/",
+          "GAO.1.3.0.0/13.00-81.25",
+          "GAP/21.00-61.76"
+        ],
+        "bowl": [
+          "GBA.9.24.0.1",
+          "O0N.20.24.0.0",
+          "O06.20.18.0.2",
+          "GB6.17.12.0.0",
+          "GB7.12.18.0.0",
+          "O0M.8.12.0.1",
+          "GBB.14.12.0.3"
+        ],
+        "extras": "4.1.1.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "DPT": "Komal Khan",
+          "GAK": "Fizza Fiaz",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "O06": "Yeshali Jithara",
+          "O0E": "Umayangana Peiris",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "PEJ": "Alzoha Hammad",
+          "PEK": "Aqsa Habib",
+          "PFN": "Mah Noor",
+          "QH5": "Afsheen Khan"
+        },
+        "partnerships": [
+          "DPT.12.17.GAL.8.10.20.27",
+          "GAL.6.4.GAM.9.7.20.11",
+          "GAL.0.1.PEK.1.1.1.2",
+          "PEK.7.12.GAK.9.14.16.26",
+          "PEK.8.9.PEJ.6.11.15.20",
+          "PEK.4.3.GAN.1.1.5.4",
+          "GAN.15.5.QH5.3.5.18.10",
+          "GAN.3.7.PFN.1.5.4.12",
+          "GAN.5.5.GAO.1.3.6.8"
+        ]
+      },
       "runs": 105,
       "team": "Pakistan U19-Women",
       "wickets": 8
     },
     {
       "balls": 81,
+      "card": {
+        "bat": [
+          "GB4.46.28.5.2.60.88.5.GAO/26.59-112.16/",
+          "GB5.10.11.2.0.23.24.2.PFN.GAM/23.40-87.64/",
+          "O0M.16.9.4.0.35.47.4.GAM.GAN/21.50-79.14/",
+          "GBB.16.22.0.0/12.27-72.97",
+          "DQ4.9.10.1.0.80.105.4.GAN/6.63-69.74/",
+          "O0E.1.1.0.0/5.50-46.81",
+          "GBA/7.00-43.75",
+          "GB6/4.67-29.17",
+          "O0N/3.50-70.00",
+          "GB7/8.09-82.41",
+          "O06/-"
+        ],
+        "bowl": [
+          "GAP.19.18.0.0",
+          "PFN.24.18.0.1",
+          "GAN.9.6.0.0",
+          "QH5.17.21.0.0",
+          "GAO.28.12.0.1",
+          "PEJ.5.6.0.0"
+        ],
+        "extras": "0.4.4.0.0",
+        "names": {
+          "4": "Kuthethur Vasudevadas",
+          "DQ4": "Shashini Gimhani",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GB4": "Sanjana Kavindi",
+          "GB5": "Vimoksha Balasuriya",
+          "GB6": "Aseni Thalagune",
+          "GB7": "Pramudi Methsara",
+          "GBA": "Chamudi Praboda",
+          "GBB": "Limansa Thilakaratne",
+          "O06": "Yeshali Jithara",
+          "O0E": "Umayangana Peiris",
+          "O0M": "Nethmi Upeksha",
+          "O0N": "Chamodhi Herath",
+          "PEJ": "Alzoha Hammad",
+          "PFN": "Mah Noor",
+          "QH5": "Afsheen Khan"
+        },
+        "partnerships": [
+          "GB4.12.12.GB5.10.11.24.23",
+          "GB4.6.3.O0M.16.9.23.12",
+          "GB4.28.13.GBB.9.12.41.25",
+          "GBB.7.10.DQ4.9.10.17.20",
+          "GBB.0.0.O0E.1.1.1.1"
+        ]
+      },
       "runs": 106,
       "team": "Sri Lanka U19-Women",
       "wickets": 4

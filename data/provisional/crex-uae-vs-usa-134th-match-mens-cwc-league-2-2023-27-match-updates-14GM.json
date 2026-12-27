@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "8VN.1.4.0.0.8.1.2.ET.4UH/32.00-94.43/",
+          "CJG.12.33.0.0.70.33.2.6WO.4UH/36.10-82.42/",
+          "APN.79.105.7.2.222.174.1.ET/41.36-78.72/",
+          "39.48.53.5.1.173.131.3.2PU/42.50-96.05/",
+          "7RD.20.17.2.0.200.160.2.6WT.4UH/35.85-79.76/",
+          "3DW.6.9.0.0.218.173.1.ET/25.26-74.28/",
+          "CQ.2.13.0.0.233.177.2.ET.4UH/18.50-73.63/",
+          "D2Y.12.13.1.0.263.202.2.3HE.4UH/17.00-73.91/",
+          "D2D.24.26.3.0/-",
+          "D25.0.3.0.0.267.203.2.6WT.BD/13.33-96.39/",
+          "G2I.1.5.0.0.279.213.5.6WT/9.00-300.00/"
+        ],
+        "bowl": [
+          "6WT.23.57.1.3",
+          "ET.39.60.2.4",
+          "3HE.49.48.0.1",
+          "6WO.21.30.0.1",
+          "BD.14.12.0.0",
+          "2PU.48.48.0.1",
+          "NQ.18.24.0.0"
+        ],
+        "extras": "0.1.5.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2PU": "Hassan Khan",
+          "39": "Harpreet Singh Bhatia",
+          "3DW": "Basil Hameed",
+          "3HE": "Jasdeep Singh",
+          "4UH": "Smit Patel",
+          "6WO": "Nosthush Kenjige",
+          "6WT": "Saurabh Netravalkar",
+          "7RD": "Rahul Chopra",
+          "8VN": "Tanish Suri",
+          "APN": "Muhammad Shahdad",
+          "BD": "Milind Kumar",
+          "CJG": "Adeeb Usmani",
+          "CQ": "Akshdeep Nath",
+          "D25": "Khuzaima Bin Tanvir",
+          "D2D": "Awais Ali Shah",
+          "D2Y": "Sohaib Khan",
+          "ET": "Shubham Ranjane",
+          "G2I": "Muhammad Arfan",
+          "NQ": "Shehan Jayasuriya"
+        },
+        "partnerships": [
+          "8VN.1.4.CJG.0.4.1.8",
+          "CJG.12.29.APN.16.35.32.64",
+          "APN.47.50.39.48.53.98.103",
+          "APN.9.10.7RD.20.17.29.27",
+          "APN.7.9.3DW.6.9.13.18",
+          "APN.0.1.CQ.1.3.1.4",
+          "CQ.1.10.D2Y.2.1.3.11",
+          "D2Y.10.12.D2D.14.18.25.30",
+          "D2D.1.1.D25.0.3.1.4",
+          "D2D.9.7.G2I.1.5.10.12"
+        ]
+      },
       "runs": 213,
       "team": "United Arab Emirates",
       "wickets": 10
     },
     {
       "balls": 232,
+      "card": {
+        "bat": [
+          "4UH.25.45.2.0.98.75.2.D25.CJG/34.46-80.75/",
+          "6WQ.0.2.0.0.8.0.1.G2I/35.28-81.96/",
+          "NQ.83.95.8.1.214.189.1.G2I/31.59-81.24/",
+          "70S.28.36.1.1.165.140.1.3DW/22.81-97.86/",
+          "BD.27.23.2.2.199.184.1.G2I/67.40-100.82/",
+          "ET.14.21.0.1/36.14-86.64",
+          "2PU.15.10.1.1/-",
+          "6WO/17.04-69.22",
+          "8US/40.13-82.31",
+          "6WT/9.88-59.15",
+          "3HE/12.32-71.46"
+        ],
+        "bowl": [
+          "D25.42.60.1.1",
+          "G2I.38.60.0.3",
+          "D2D.54.34.0.0",
+          "3DW.28.24.0.1",
+          "CQ.24.42.0.0",
+          "APN.11.6.0.0",
+          "D2Y.8.6.0.0"
+        ],
+        "extras": "4.5.13.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "2PU": "Hassan Khan",
+          "3DW": "Basil Hameed",
+          "3HE": "Jasdeep Singh",
+          "4UH": "Smit Patel",
+          "6WO": "Nosthush Kenjige",
+          "6WQ": "Monank Patel",
+          "6WT": "Saurabh Netravalkar",
+          "70S": "Sanjay Krishnamurthi",
+          "8US": "Saiteja Reddy Mukkamalla",
+          "APN": "Muhammad Shahdad",
+          "BD": "Milind Kumar",
+          "CJG": "Adeeb Usmani",
+          "CQ": "Akshdeep Nath",
+          "D25": "Khuzaima Bin Tanvir",
+          "D2D": "Awais Ali Shah",
+          "D2Y": "Sohaib Khan",
+          "ET": "Shubham Ranjane",
+          "G2I": "Muhammad Arfan",
+          "NQ": "Shehan Jayasuriya"
+        },
+        "partnerships": [
+          "4UH.0.6.6WQ.0.2.0.8",
+          "4UH.25.39.NQ.37.51.75.90",
+          "NQ.31.31.70S.28.36.65.67",
+          "NQ.14.11.BD.27.23.44.34",
+          "NQ.1.2.ET.4.13.5.15",
+          "ET.10.8.2PU.15.10.25.18"
+        ]
+      },
       "runs": 214,
       "team": "United States",
       "wickets": 5

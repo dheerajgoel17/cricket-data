@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CFT.80.53.11.2.104.220.2.9PY.766/-/",
+          "YO.35.22.5.1.51.85.1.M33/-/",
+          "769.83.26.2.11.89.188.2.76F.Q7H/-/",
+          "2OT.38.16.3.3/-",
+          "3JG.6.6.0.1.119.254.2.9PJ.76F/-/",
+          "5H5.6.1.0.1/-",
+          "1EP/-",
+          "73K/-",
+          "76I/-",
+          "D6/-",
+          "DCM/-"
+        ],
+        "bowl": [
+          "76F.53.24.0.1",
+          "76M.34.18.0.0",
+          "9PJ.54.24.0.1",
+          "COW.47.18.0.0",
+          "M33.46.24.0.1",
+          "9PY.25.12.0.1"
+        ],
+        "extras": "0.1.7.4.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EP": "Dayyaan Galiem",
+          "2OT": "Donovan Ferreira",
+          "3JG": "Leus du Plooy",
+          "5H5": "Rivaldo Moonsamy",
+          "73K": "Beyers Swanepoel",
+          "766": "Christopher Britz",
+          "769": "Dewald Brevis",
+          "76F": "Chad Classen",
+          "76I": "Aphiwe Mnyanda",
+          "76M": "Jurie Snyman",
+          "9PJ": "Amaan Khan",
+          "9PY": "Leander Lubbe",
+          "CFT": "Lhuan-dre Pretorius",
+          "COW": "Martin Khumalo",
+          "D6": "Tabraiz Shamsi",
+          "DCM": "Esosa Aihevba",
+          "M33": "Aryan Gopalan",
+          "Q7H": "Sabelo Mabanga",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "CFT.46.30.YO.35.22.85.52",
+          "CFT.16.13.769.83.26.103.39",
+          "CFT.18.10.2OT.12.6.32.16",
+          "2OT.26.10.3JG.6.6.34.16",
+          "2OT.0.0.5H5.6.1.6.1"
+        ]
+      },
       "runs": 260,
       "team": "Titans",
       "wickets": 4
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "879.19.16.2.0.34.57.3.1EP/-/",
+          "5HR.41.26.5.2.55.82.2.2OT.1EP/-/",
+          "766.16.9.3.0.49.80.5.D6/-/",
+          "76M.26.26.1.1.100.132.1.D6/-/",
+          "9PP.15.11.3.0.75.108.2.DCM.YO/-/",
+          "9PY.5.7.1.0.88.119.1.D6/-/",
+          "Q7H.6.9.0.0/-",
+          "M33.10.7.0.1.109.144.1.1EP/-/",
+          "9PJ.11.9.0.0/-",
+          "76F/-",
+          "COW/-"
+        ],
+        "bowl": [
+          "2OT.31.24.0.1",
+          "73K.30.18.0.0",
+          "1EP.21.18.0.2",
+          "DCM.17.12.0.1",
+          "76I.24.18.0.0",
+          "D6.21.24.0.3",
+          "769.9.6.0.0"
+        ],
+        "extras": "2.6.4.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1EP": "Dayyaan Galiem",
+          "2OT": "Donovan Ferreira",
+          "5HR": "Kabelo Sekhukhune",
+          "73K": "Beyers Swanepoel",
+          "766": "Christopher Britz",
+          "769": "Dewald Brevis",
+          "76F": "Chad Classen",
+          "76I": "Aphiwe Mnyanda",
+          "76M": "Jurie Snyman",
+          "879": "Ronan Hermann",
+          "9PJ": "Amaan Khan",
+          "9PP": "Dewan Marais",
+          "9PY": "Leander Lubbe",
+          "COW": "Martin Khumalo",
+          "D6": "Tabraiz Shamsi",
+          "DCM": "Esosa Aihevba",
+          "M33": "Aryan Gopalan",
+          "Q7H": "Sabelo Mabanga",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "879.19.16.5HR.34.18.57.34",
+          "5HR.6.5.766.16.9.23.14",
+          "5HR.1.3.76M.1.4.2.7",
+          "76M.10.9.9PP.15.11.26.20",
+          "76M.5.6.9PY.5.7.11.13",
+          "76M.10.7.Q7H.3.5.13.12",
+          "Q7H.1.2.M33.10.7.12.9",
+          "Q7H.2.2.9PJ.11.9.17.11"
+        ]
+      },
       "runs": 161,
       "team": "Eastern Storm",
       "wickets": 7

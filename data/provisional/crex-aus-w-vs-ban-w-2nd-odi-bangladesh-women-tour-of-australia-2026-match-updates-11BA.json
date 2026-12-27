@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QB.0.13.0.0.21.2.2.RT.PV/26.20-50.69/",
+          "T4.5.20.1.0.42.8.5.R2/9.47-47.08/",
+          "678.0.11.0.0.44.8.1.RT/27.33-58.62/",
+          "QR.74.114.7.0/27.83-55.91",
+          "1H8.118.134.18.0.287.203.1.RT/24.26-67.64/",
+          "B4L.8.7.1.0.297.214.2.RT.T7/15.95-66.05/",
+          "WS.0.1.0.0.298.214.4.RT/18.05-62.76/",
+          "9PL.0.0.0.0/8.80-65.43",
+          "TA/8.50-42.63",
+          "DP1/1.00-33.33",
+          "9GP/7.11-59.81"
+        ],
+        "bowl": [
+          "R2.35.60.2.1",
+          "RT.36.60.1.4",
+          "T7.17.24.0.0",
+          "145.51.60.0.0",
+          "QH.37.42.0.0",
+          "38G.18.30.0.0",
+          "36M.25.24.0.0"
+        ],
+        "extras": "0.1.14.0.0",
+        "names": {
+          "145": "Annabel Sutherland",
+          "1H8": "Sobhana Mostary",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "38G": "Alana King",
+          "678": "Sharmin Akhter",
+          "9GP": "Marufa Akter",
+          "9PL": "Rabeya Khan",
+          "B4L": "Shorna Akter",
+          "DP1": "Habiba Islam Pinky",
+          "PV": "Beth Mooney",
+          "QB": "Fargana Hoque",
+          "QH": "Ashleigh Gardner",
+          "QR": "Nigar Sultana",
+          "R2": "Kim Garth",
+          "RT": "Megan Schutt",
+          "T4": "Sharmin Sultana",
+          "T7": "Georgia Wareham",
+          "TA": "Nahida Akter",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": [
+          "QB.0.13.T4.1.8.2.21",
+          "T4.4.12.678.0.9.6.21",
+          "678.0.2.QR.0.0.0.2",
+          "QR.66.109.1H8.118.134.195.243",
+          "QR.2.3.B4L.8.7.11.10",
+          "QR.0.0.WS.0.1.0.1",
+          "QR.6.2.9PL.0.0.6.2"
+        ]
+      },
       "runs": 220,
       "team": "Bangladesh Women",
       "wickets": 6
     },
     {
       "balls": 169,
+      "card": {
+        "bat": [
+          "4WO.131.97.19.0/47.33-111.81",
+          "3EQ.70.51.11.1.119.162.2.B4L.DP1/45.43-93.29/",
+          "P6.19.22.2.0/47.99-78.47",
+          "PV/49.82-88.77",
+          "145/41.81-93.47",
+          "QH/32.06-110.47",
+          "36M/25.94-88.02",
+          "T7/26.31-114.00",
+          "R2/18.35-73.33",
+          "38G/18.44-99.33",
+          "RT/6.17-60.00"
+        ],
+        "bowl": [
+          "9GP.40.25.0.0",
+          "DP1.51.36.0.0",
+          "TA.36.24.0.0",
+          "9PL.33.30.0.0",
+          "WS.30.30.0.0",
+          "B4L.32.24.0.1"
+        ],
+        "extras": "0.0.1.1.0",
+        "names": {
+          "145": "Annabel Sutherland",
+          "2": "Ganapathi Vignesh",
+          "36M": "Tahlia McGrath",
+          "38G": "Alana King",
+          "3EQ": "Phoebe Litchfield",
+          "4WO": "Georgia Voll",
+          "9GP": "Marufa Akter",
+          "9PL": "Rabeya Khan",
+          "B4L": "Shorna Akter",
+          "DP1": "Habiba Islam Pinky",
+          "P6": "Ellyse Perry",
+          "PV": "Beth Mooney",
+          "QH": "Ashleigh Gardner",
+          "R2": "Kim Garth",
+          "RT": "Megan Schutt",
+          "T7": "Georgia Wareham",
+          "TA": "Nahida Akter",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": [
+          "4WO.90.69.3EQ.69.51.162.120",
+          "4WO.41.28.P6.19.22.60.50"
+        ]
+      },
       "runs": 222,
       "team": "Australia Women",
       "wickets": 1

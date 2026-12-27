@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G6.10.6.0.1.13.30.2.9V.3H/-/",
+          "1KL.40.25.4.2.48.68.1.1F/-/",
+          "NZ.3.5.0.0.24.43.2.22.33/-/",
+          "1KQ.6.5.0.1.30.50.2.9V.A3/-/",
+          "FJ.1.3.0.0.36.57.1.22/-/",
+          "1JS.24.21.2.0.87.111.2.22.3G/-/",
+          "1KT.37.38.3.0.117.139.2.1F.3G/-/",
+          "IU.2.4.0.0.95.116.5.A3/-/",
+          "GU.10.10.0.0.118.139.4.3H.1F/-/",
+          "IF.1.2.0.0/-",
+          "1JW.1.1.0.0/-"
+        ],
+        "bowl": [
+          "A3.30.24.0.1",
+          "45.28.18.0.0",
+          "9V.25.24.0.2",
+          "22.24.24.0.3",
+          "42.12.12.0.0",
+          "1F.22.18.0.2"
+        ],
+        "extras": "0.0.6.0.0",
+        "names": {
+          "1F": "Pawan Negi",
+          "1JS": "Nasir Hossain",
+          "1JW": "Enamul Haque jnr",
+          "1KL": "Rony Talukdar",
+          "1KQ": "Jahurul Islam",
+          "1KT": "Arafat Sunny",
+          "2": "Ganapathi Vignesh",
+          "22": "Piyush Chawla",
+          "33": "Yuvraj Singh",
+          "3G": "Rahul Sharma",
+          "3H": "Robin Uthappa",
+          "42": "Stuart Binny",
+          "45": "Abhimanyu Mithun",
+          "9V": "Rishi Dhawan",
+          "A3": "Mohit Sharma",
+          "FJ": "Mohammad Mahmudullah",
+          "G6": "Imrul Kayes",
+          "GU": "Abu Jayed",
+          "IF": "Rubel Hossain",
+          "IU": "Kamrul Islam Rabbi",
+          "NZ": "Fazle Mahmud"
+        },
+        "partnerships": [
+          "G6.10.6.1KL.15.7.30.13",
+          "1KL.10.6.NZ.3.5.13.11",
+          "1KL.1.1.1KQ.6.5.7.6",
+          "1KL.6.3.FJ.1.3.7.6",
+          "1KL.8.8.1JS.3.4.11.12",
+          "1JS.21.17.1KT.21.22.43.39",
+          "1KT.3.4.IU.2.4.5.8",
+          "1KT.13.12.GU.10.10.23.22",
+          "GU.0.0.IF.0.1.0.1",
+          "IF.1.1.1JW.1.1.2.2"
+        ]
+      },
       "runs": 141,
       "team": "Bangladesh Champions",
       "wickets": 9
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "2Q.3.5.0.0.6.4.2.GU.1KQ/-/",
+          "1B.24.41.1.0.88.88.1.1JW/-/",
+          "42.15.7.2.1.18.24.2.GU.IU/-/",
+          "33.0.4.0.0.33.27.2.IU.1KQ/-/",
+          "3H.15.6.0.2.42.46.5.IF/-/",
+          "2M.4.6.0.0.58.55.1.1JW/-/",
+          "9V.24.18.2.1.86.87.1.1JW/-/",
+          "1F.26.14.1.2/-",
+          "45.0.1.0.0.89.88.2.1JW.G6/-/",
+          "22.24.18.0.2/-",
+          "A3/-"
+        ],
+        "bowl": [
+          "GU.26.24.1.2",
+          "IF.26.24.0.1",
+          "IU.39.24.0.1",
+          "1KT.19.18.0.0",
+          "1JW.12.18.0.4",
+          "1JS.15.12.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1B": "Irfan Pathan",
+          "1F": "Pawan Negi",
+          "1JS": "Nasir Hossain",
+          "1JW": "Enamul Haque jnr",
+          "1KQ": "Jahurul Islam",
+          "1KT": "Arafat Sunny",
+          "2": "Ganapathi Vignesh",
+          "22": "Piyush Chawla",
+          "2M": "Yusuf Pathan",
+          "2Q": "Ambati Rayudu",
+          "33": "Yuvraj Singh",
+          "3H": "Robin Uthappa",
+          "42": "Stuart Binny",
+          "45": "Abhimanyu Mithun",
+          "9V": "Rishi Dhawan",
+          "A3": "Mohit Sharma",
+          "G6": "Imrul Kayes",
+          "GU": "Abu Jayed",
+          "IF": "Rubel Hossain",
+          "IU": "Kamrul Islam Rabbi"
+        },
+        "partnerships": [
+          "2Q.3.5.1B.1.1.4.6",
+          "1B.4.5.42.15.7.20.12",
+          "1B.3.11.33.0.4.3.15",
+          "1B.4.3.3H.15.6.19.9",
+          "1B.5.10.2M.4.6.9.16",
+          "1B.7.10.9V.24.18.32.28",
+          "1B.0.1.1F.1.1.1.2",
+          "1F.0.0.45.0.1.0.1",
+          "1F.25.13.22.24.18.50.31"
+        ]
+      },
       "runs": 138,
       "team": "India Champions",
       "wickets": 8

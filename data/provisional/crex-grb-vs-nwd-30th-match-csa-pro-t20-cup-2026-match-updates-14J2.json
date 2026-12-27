@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FHK.11.11.0.1.25.36.2.KWP.NCK/-/",
+          "1F6.77.57.6.2.115.143.1.KWP/-/",
+          "1ES.1.3.0.0.30.38.3.KWP/-/",
+          "5HE.8.15.0.0.59.68.1.73G/-/",
+          "CEM.36.24.2.2.102.131.2.K6.NCK/-/",
+          "9PS.0.1.0.0.104.132.1.KWP/-/",
+          "5I2.6.5.0.0/-",
+          "5HQ.5.4.1.0/-",
+          "762/-",
+          "1FH/-",
+          "2PH/-"
+        ],
+        "bowl": [
+          "15T.19.18.0.0",
+          "KWP.18.24.0.4",
+          "NCK.25.12.0.0",
+          "76G.16.12.0.0",
+          "73G.22.18.0.1",
+          "K6.30.24.0.1",
+          "8IQ.17.12.0.0"
+        ],
+        "extras": "1.1.3.0.0",
+        "names": {
+          "15T": "Pheko Moletsane",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1FH": "Daryn Dupavillon",
+          "2PH": "Alfred Mothoa",
+          "5": "Murali Vijay",
+          "5HE": "Diego Rosier",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "73G": "Reagon Rhode",
+          "762": "Caleb Seleka",
+          "76G": "Liam Alder",
+          "8IQ": "Nhlakanipho Mpungose",
+          "9PS": "Meeka-eel Prince",
+          "CEM": "Dian Forrester",
+          "FHK": "Ludwich Schuld",
+          "K6": "Andile Phehlukwayo",
+          "KWP": "Leo Sadler",
+          "NCK": "Jade Richter"
+        },
+        "partnerships": [
+          "FHK.11.11.1F6.25.14.36.25",
+          "1F6.1.2.1ES.1.3.2.5",
+          "1F6.20.14.5HE.8.15.30.29",
+          "1F6.24.19.CEM.36.24.63.43",
+          "1F6.1.1.9PS.0.1.1.2",
+          "1F6.6.7.5I2.5.4.11.11",
+          "5I2.1.1.5HQ.5.4.6.5"
+        ]
+      },
       "runs": 149,
       "team": "North West Dragons",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EV7.1.6.0.0.9.5.1.5I2/-/",
+          "KE.67.48.4.1/-",
+          "8IC.34.38.1.0.82.87.2.5HQ.5HE/-/",
+          "K6.5.6.0.0.91.99.2.2PH.5HE/-/",
+          "KWP.24.16.2.0.113.134.5.2PH/-/",
+          "76G.16.7.2.0/-",
+          "15T/-",
+          "CJ3/-",
+          "NCK/-",
+          "8IQ/-",
+          "73G/-"
+        ],
+        "bowl": [
+          "5HQ.23.24.0.1",
+          "5I2.43.24.0.1",
+          "1FH.30.24.0.0",
+          "762.23.18.0.0",
+          "2PH.22.24.0.2",
+          "1F6.8.6.0.0"
+        ],
+        "extras": "0.1.1.1.0",
+        "names": {
+          "15T": "Pheko Moletsane",
+          "1F6": "Wihan Lubbe",
+          "1FH": "Daryn Dupavillon",
+          "2PH": "Alfred Mothoa",
+          "5": "Murali Vijay",
+          "5HE": "Diego Rosier",
+          "5HQ": "Jade de Klerk",
+          "5I2": "Ruan de Swardt",
+          "73G": "Reagon Rhode",
+          "762": "Caleb Seleka",
+          "76G": "Liam Alder",
+          "8IC": "Slade van Staden",
+          "8IQ": "Nhlakanipho Mpungose",
+          "CJ3": "Benjamin Hansen",
+          "EV7": "Nathan Engelbrecht",
+          "K6": "Andile Phehlukwayo",
+          "KE": "Janneman Malan",
+          "KWP": "Leo Sadler",
+          "NCK": "Jade Richter"
+        },
+        "partnerships": [
+          "EV7.1.6.KE.4.3.5.9",
+          "KE.48.35.8IC.34.38.82.73",
+          "KE.7.3.K6.5.6.12.9",
+          "KE.8.7.KWP.24.16.35.23",
+          "KE.0.0.76G.16.7.16.7"
+        ]
+      },
       "runs": 150,
       "team": "Garden Route Badgers",
       "wickets": 4

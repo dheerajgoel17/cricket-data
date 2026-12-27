@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "D4D.30.24.3.0/-",
+          "D24.98.36.6.9/-",
+          "QC5/-",
+          "QC7/-",
+          "QC9/-",
+          "FNB/-",
+          "LYN/-",
+          "NUE/-",
+          "QCD/-",
+          "D7S/-",
+          "MXA/-"
+        ],
+        "bowl": [
+          "7TE.10.12.0.0",
+          "16R.20.12.0.0",
+          "M1Y.16.12.0.0",
+          "D2K.26.12.0.0",
+          "7TM.24.6.0.0",
+          "162.35.6.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "16R": "Sanchit Sharma",
+          "7TE": "Dhruv Parashar",
+          "7TM": "Nilansh Keswani",
+          "D24": "Yayin Rai",
+          "D2K": "Said Nazeer Afridi",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "FNB": "Mustafa Hasanali",
+          "LYN": "Naseem Khan",
+          "M1Y": "Baitullah Khan Zadran",
+          "MXA": "Muhammad Umar Faisal",
+          "NUE": "Duplicate Noorullah Ayobi",
+          "QC5": "Agastya Poojary",
+          "QC7": "Jordan Alvares",
+          "QC9": "Bilal Elahi",
+          "QCD": "Sayed Ullah"
+        },
+        "partnerships": [
+          "D4D.30.24.D24.98.36.131.60"
+        ]
+      },
       "runs": 131,
       "team": "Fujairah",
       "wickets": 0
     },
     {
       "balls": 56,
+      "card": {
+        "bat": [
+          "162.22.9.2.2.13.28.2.NUE.D4D/-/",
+          "7TG.1.2.0.0.7.18.2.LYN.FNB/-/",
+          "16L.57.23.1.7/-",
+          "3D3.17.13.0.1.40.81.2.D4D.QC9/-/",
+          "7Q4.24.11.2.2/-",
+          "M1Y/-",
+          "8LM/-",
+          "7TE/-",
+          "7TM/-",
+          "D2K/-",
+          "16R/-"
+        ],
+        "bowl": [
+          "QC7.18.6.0.0",
+          "LYN.27.12.0.1",
+          "NUE.19.12.0.1",
+          "D7S.38.12.0.0",
+          "QC9.10.6.0.0",
+          "D4D.16.8.0.1"
+        ],
+        "extras": "4.1.5.2.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "16L": "Ansh Tandon",
+          "16R": "Sanchit Sharma",
+          "2": "Ganapathi Vignesh",
+          "3D3": "Adhitya Shetty",
+          "7Q4": "Aryan Saxena",
+          "7TE": "Dhruv Parashar",
+          "7TG": "Ronak Panoly",
+          "7TM": "Nilansh Keswani",
+          "8LM": "Yash Jaikumar Sabnani",
+          "D2K": "Said Nazeer Afridi",
+          "D4D": "Zainullah Rehmani",
+          "D7S": "Uddish Suri",
+          "FNB": "Mustafa Hasanali",
+          "LYN": "Naseem Khan",
+          "M1Y": "Baitullah Khan Zadran",
+          "NUE": "Duplicate Noorullah Ayobi",
+          "QC7": "Jordan Alvares",
+          "QC9": "Bilal Elahi"
+        },
+        "partnerships": [
+          "162.15.5.7TG.1.2.18.7",
+          "162.7.4.16L.1.3.10.7",
+          "16L.31.14.3D3.17.13.53.27",
+          "16L.25.6.7Q4.24.11.52.17"
+        ]
+      },
       "runs": 133,
       "team": "Dubai",
       "wickets": 3

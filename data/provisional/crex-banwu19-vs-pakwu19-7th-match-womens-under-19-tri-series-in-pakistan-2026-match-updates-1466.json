@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "QDJ.13.24.2.0.36.28.2.GAO.PFO/0.67-16.67/",
+          "QDK.0.2.0.0.9.3.2.GAP.GAK/22.25-105.95/",
+          "CTL.20.20.1.0.61.58.4.GAN.DPT/11.44-72.03/",
+          "QDO.32.40.3.0.108.112.12.GAN/9.50-95.00/",
+          "GJS.44.28.3.2.120.136.2.GAN.PEK/14.13-102.73/",
+          "GCU.14.7.3.0/25.29-108.59",
+          "QDR/0.00-0.00",
+          "QDN/3.50-33.33",
+          "GCS/17.67-70.67",
+          "QDM/-",
+          "QDQ/0.00-0.00"
+        ],
+        "bowl": [
+          "GAN.27.24.0.1",
+          "GAP.23.24.0.1",
+          "GAO.20.24.0.1",
+          "PFO.34.24.0.0",
+          "PEK.14.12.0.0",
+          "PES.14.12.0.0"
+        ],
+        "extras": "0.4.8.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CTL": "Nishita Akter Nishi",
+          "DPT": "Komal Khan",
+          "GAK": "Fizza Fiaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GCS": "Farjana Easmin",
+          "GCU": "Sadia Akter",
+          "GJS": "Sadia Islam",
+          "PEK": "Aqsa Habib",
+          "PES": "Zainab Khanum",
+          "PFO": "Maham Nazakat",
+          "QDJ": "Mymuna Naher",
+          "QDK": "Achena Jannat",
+          "QDM": "Jannatul Ferdousi",
+          "QDN": "Bibi Ayesha",
+          "QDO": "Shirina Khatun",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim"
+        },
+        "partnerships": [
+          "QDJ.1.7.QDK.0.2.3.9",
+          "QDJ.12.17.CTL.8.10.25.27",
+          "CTL.12.10.QDO.17.16.30.26",
+          "QDO.15.24.GJS.38.23.54.47",
+          "GJS.6.5.GCU.14.7.24.12"
+        ]
+      },
       "runs": 136,
       "team": "Bangladesh U19-Women",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GAL.36.26.2.2.76.74.4.GCS/16.54-90.72/",
+          "DPT.9.9.2.0.16.21.1.GCS/22.27-90.03/",
+          "DDS.12.17.2.0.39.43.5.QDQ/4.00-66.67/",
+          "GAK.1.3.0.0.45.48.2.CTL.GCS/9.22-90.22/",
+          "GAM.0.1.0.0.46.48.5.CTL/18.07-91.34/",
+          "PEK.23.32.1.0.114.101.1.QDM/13.50-67.50/",
+          "GAN.2.4.0.0.82.78.1.QDR/26.00-142.86/",
+          "GAO.13.16.2.0.105.98.1.GCS/0.00-0.00/",
+          "GAP.2.8.0.0/19.00-73.08",
+          "PFO.1.3.0.0.119.104.2.GCS.QDK/3.00-42.86/",
+          "PES.0.1.0.0/-"
+        ],
+        "bowl": [
+          "GCS.19.24.0.3",
+          "QDR.14.24.0.1",
+          "QDM.27.24.0.1",
+          "QDQ.20.24.0.1",
+          "CTL.21.24.0.2"
+        ],
+        "extras": "2.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "CTL": "Nishita Akter Nishi",
+          "DDS": "Raahima Syed",
+          "DPT": "Komal Khan",
+          "GAK": "Fizza Fiaz",
+          "GAL": "Ravail Farhan",
+          "GAM": "Zoofishan Ayyaz",
+          "GAN": "Shahar Bano",
+          "GAO": "Rozina Akram",
+          "GAP": "Mahnoor Zaib",
+          "GCS": "Farjana Easmin",
+          "PEK": "Aqsa Habib",
+          "PES": "Zainab Khanum",
+          "PFO": "Maham Nazakat",
+          "QDK": "Achena Jannat",
+          "QDM": "Jannatul Ferdousi",
+          "QDQ": "Tithi Das Aporna",
+          "QDR": "Afrin Akter Mim"
+        },
+        "partnerships": [
+          "GAL.10.7.DPT.9.9.21.16",
+          "GAL.9.6.DDS.12.17.22.23",
+          "GAL.4.3.GAK.1.3.5.6",
+          "GAL.0.0.GAM.0.1.0.1",
+          "GAL.13.10.PEK.13.20.27.30",
+          "PEK.2.2.GAN.2.4.3.6",
+          "PEK.7.7.GAO.13.16.20.23",
+          "PEK.1.3.GAP.0.7.3.10",
+          "GAP.2.1.PFO.1.3.3.4",
+          "GAP.0.0.PES.0.1.0.1"
+        ]
+      },
       "runs": 104,
       "team": "Pakistan U19-Women",
       "wickets": 9

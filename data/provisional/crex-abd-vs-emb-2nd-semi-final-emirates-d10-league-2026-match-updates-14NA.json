@@ -5,12 +5,114 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "7TK.48.25.7.2.40.73.1.QD2/-/",
+          "LZ8.8.4.0.1.9.20.1.QCX/-/",
+          "D2O.4.5.0.0.21.34.2.QD2.CQP/-/",
+          "8VQ.6.5.1.0.37.68.2.QD2.QCW/-/",
+          "J7H.21.16.1.2/-",
+          "AAB.14.6.1.1/-",
+          "IBS/-",
+          "QCL/-",
+          "30Y/-",
+          "QCH/-",
+          "QCJ/-"
+        ],
+        "bowl": [
+          "J7J.21.12.0.0",
+          "QCX.31.12.0.1",
+          "NUD.22.12.0.0",
+          "QD2.8.12.0.3",
+          "16Q.27.12.0.0"
+        ],
+        "extras": "2.3.7.1.0",
+        "names": {
+          "16Q": "Vriitya Aravind",
+          "30Y": "Muhammad Qasim",
+          "5": "Murali Vijay",
+          "7TK": "Aryansh Sharma",
+          "8VQ": "Ethan Carl D'Souza",
+          "AAB": "Wahab Hassan",
+          "CQP": "Rayan Khan",
+          "D2O": "Aftab Alam Shah",
+          "IBS": "Falak Noor Sadiq",
+          "J7H": "Tahir Zaman",
+          "J7J": "Mohammad Umar",
+          "LZ8": "Asif Taniwal",
+          "NUD": "Ahmad Ali Khilji",
+          "QCH": "Usama Jameel",
+          "QCJ": "Vicky Ranjan",
+          "QCL": "Mohd Anas KHAN",
+          "QCW": "Muhammad Fawad",
+          "QCX": "Wali Muhammad",
+          "QD2": "Muditha Disanayaka"
+        },
+        "partnerships": [
+          "7TK.8.5.LZ8.8.4.19.9",
+          "7TK.10.7.D2O.4.5.15.12",
+          "7TK.26.11.8VQ.6.5.34.16",
+          "7TK.4.2.J7H.1.1.5.3",
+          "J7H.20.15.AAB.14.6.41.21"
+        ]
+      },
       "runs": 114,
       "team": "Emirates Blues",
       "wickets": 4
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "16Q.41.19.7.1.32.60.1.QCJ/-/",
+          "D27.8.6.0.0.18.39.1.30Y/-/",
+          "CQP.8.8.1.0.34.61.2.QCJ.J7H/-/",
+          "A7R.15.8.1.1.49.92.2.J7H.QCL/-/",
+          "3DA.18.10.1.1/-",
+          "A98.5.3.1.0.53.98.5.J7H/-/",
+          "QCW.8.6.1.0/-",
+          "NUD/-",
+          "QD2/-",
+          "J7J/-",
+          "QCX/-"
+        ],
+        "bowl": [
+          "IBS.27.12.0.0",
+          "J7H.26.12.0.2",
+          "30Y.17.12.0.1",
+          "QCH.25.12.0.0",
+          "QCJ.12.12.0.2"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "16Q": "Vriitya Aravind",
+          "30Y": "Muhammad Qasim",
+          "3DA": "Syed Haider Shah",
+          "5": "Murali Vijay",
+          "A7R": "Nasir Faraz",
+          "A98": "Salman Ali Khan",
+          "CQP": "Rayan Khan",
+          "D27": "Luqman Faisal",
+          "IBS": "Falak Noor Sadiq",
+          "J7H": "Tahir Zaman",
+          "J7J": "Mohammad Umar",
+          "NUD": "Ahmad Ali Khilji",
+          "QCH": "Usama Jameel",
+          "QCJ": "Vicky Ranjan",
+          "QCL": "Mohd Anas KHAN",
+          "QCW": "Muhammad Fawad",
+          "QCX": "Wali Muhammad",
+          "QD2": "Muditha Disanayaka"
+        },
+        "partnerships": [
+          "16Q.29.12.D27.8.6.39.18",
+          "16Q.12.7.CQP.8.7.21.14",
+          "CQP.0.1.A7R.1.1.1.2",
+          "A7R.14.7.3DA.16.8.31.15",
+          "3DA.1.1.A98.5.3.6.4",
+          "3DA.1.1.QCW.8.6.9.7"
+        ]
+      },
       "runs": 107,
       "team": "Abu Dhabi",
       "wickets": 5
