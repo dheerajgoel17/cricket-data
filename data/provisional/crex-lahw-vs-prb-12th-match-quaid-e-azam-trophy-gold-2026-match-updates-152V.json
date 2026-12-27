@@ -6,24 +6,205 @@
   "innings": [
     {
       "balls": 177,
+      "card": {
+        "bat": [
+          "7GY.6.13.1.0.32.17.2.77G.184/-/",
+          "7GV.15.28.3.0.52.29.3.QLV/-/",
+          "CU6.9.16.1.0.63.30.1.QLV/-/",
+          "4VD.0.4.0.0.58.30.2.77G.70A/-/",
+          "722.16.23.3.0.93.54.5.199/-/",
+          "API.9.14.1.0.103.57.2.199.3LU/-/",
+          "HIM.33.30.3.2.166.106.2.77G.184/-/",
+          "3FS.7.21.1.0.137.80.2.77G.QNG/-/",
+          "9I9.14.23.1.1.172.112.2.199.184/-/",
+          "QLR.0.5.0.0.177.116.3.77G/-/",
+          "QLS.4.2.1.0/-"
+        ],
+        "bowl": [
+          "199.42.66.3.3",
+          "77G.43.63.0.5",
+          "QLV.25.42.1.2",
+          "6HY.5.6.0.0"
+        ],
+        "extras": "0.1.0.2.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "3LU": "Nabi Gul",
+          "4VD": "Mohammad Akhlaq",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "722": "Tayyab Tahir",
+          "77G": "Niaz Khan",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "9I9": "Hunain Shah",
+          "API": "Mohammad Mohsin",
+          "CU6": "Mohammad Faiq",
+          "HIM": "Zain Bin Farooq",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLV": "Muhammad Adnan",
+          "QNG": "Sahibzada Abdullah"
+        },
+        "partnerships": []
+      },
       "runs": 116,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 211,
+      "card": {
+        "bat": [
+          "QNG.27.27.5.0.53.47.1.QLR/-/",
+          "70A.20.41.2.0.91.76.5.9I9/-/",
+          "3LU.36.66.7.0.188.123.4.9I9/-/",
+          "D23.1.6.0.0.97.77.5.QLR/-/",
+          "NA.0.2.0.0.99.77.2.QLR.9I9/-/",
+          "184.5.14.1.0.119.82.2.9I9.HIM/-/",
+          "QP2.4.7.1.0.135.87.2.QLR.HIM/-/",
+          "77G.21.30.3.0.197.129.2.3FS.7GY/-/",
+          "6HY.14.16.2.0.211.138.2.QLR.HIM/-/",
+          "QLV.0.3.0.0.202.131.5.QLR/-/",
+          "199.0.3.0.0/-"
+        ],
+        "bowl": [
+          "9I9.34.72.2.2",
+          "QLS.38.48.1.0",
+          "QLR.44.67.1.6",
+          "3FS.16.24.1.1"
+        ],
+        "extras": "1.5.0.4.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "3LU": "Nabi Gul",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "77G": "Niaz Khan",
+          "7GY": "Ali Zaryab Asif",
+          "9I9": "Hunain Shah",
+          "D23": "Najab Khan",
+          "HIM": "Zain Bin Farooq",
+          "NA": "Mohammad Rizwan",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLV": "Muhammad Adnan",
+          "QNG": "Sahibzada Abdullah",
+          "QP2": "Muhammad Haleem"
+        },
+        "partnerships": []
+      },
       "runs": 138,
       "team": "Peshawar Region Blue",
       "wickets": 10
     },
     {
       "balls": 335,
+      "card": {
+        "bat": [
+          "7GV.4.16.1.0.33.9.2.199.3LU/-/",
+          "CU6.39.54.4.1.94.66.5.199/-/",
+          "7GY.24.35.3.0.193.116.2.77G.184/-/",
+          "4VD.46.98.6.0.299.187.2.199.D23/-/",
+          "722.27.40.4.0.193.116.1.77G/-/",
+          "API.2.3.0.0.196.118.1.77G/-/",
+          "HIM.37.49.5.1.292.185.4.QLV.QP2/-/",
+          "3FS.0.2.0.0.294.185.1.QLV/-/",
+          "9I9.15.19.1.1.335.212.2.199.NA/-/",
+          "QLR.11.12.2.0.317.210.3.77G/-/",
+          "QLS.0.8.0.0/-"
+        ],
+        "bowl": [
+          "77G.79.108.3.4",
+          "199.51.119.3.4",
+          "QLV.58.72.0.1",
+          "6HY.18.36.0.0"
+        ],
+        "extras": "5.1.0.1.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "3LU": "Nabi Gul",
+          "4VD": "Mohammad Akhlaq",
+          "6HY": "Sajid Khan",
+          "722": "Tayyab Tahir",
+          "77G": "Niaz Khan",
+          "7GV": "Imran Dogar",
+          "7GY": "Ali Zaryab Asif",
+          "9I9": "Hunain Shah",
+          "API": "Mohammad Mohsin",
+          "CU6": "Mohammad Faiq",
+          "D23": "Najab Khan",
+          "HIM": "Zain Bin Farooq",
+          "NA": "Mohammad Rizwan",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLV": "Muhammad Adnan",
+          "QP2": "Muhammad Haleem"
+        },
+        "partnerships": []
+      },
       "runs": 212,
       "team": "Lahore Region Whites",
       "wickets": 10
     },
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "QNG.48.91.6.0.174.121.2.QLR.HIM/-/",
+          "70A.73.110.9.0.232.159.2.CU6.4VD/-/",
+          "3LU.0.4.0.0.188.130.2.3FS.HIM/-/",
+          "D23.18.28.3.0.232.159.2.3FS.HIM/-/",
+          "QP2.10.27.1.0/-",
+          "NA.24.32.5.0/-",
+          "184/-",
+          "QLV/-",
+          "199/-",
+          "77G/-",
+          "6HY/-"
+        ],
+        "bowl": [
+          "9I9.40.66.0.0",
+          "QLS.39.60.1.0",
+          "QLR.59.84.1.1",
+          "3FS.33.66.2.2",
+          "CU6.0.12.2.1",
+          "7GV.4.2.0.0"
+        ],
+        "extras": "11.5.0.2.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "199": "Mohammad Amir Khan",
+          "2": "Ganapathi Vignesh",
+          "3FS": "Noman Ali",
+          "3LU": "Nabi Gul",
+          "4VD": "Mohammad Akhlaq",
+          "6HY": "Sajid Khan",
+          "70A": "Israrullah",
+          "77G": "Niaz Khan",
+          "7GV": "Imran Dogar",
+          "9I9": "Hunain Shah",
+          "CU6": "Mohammad Faiq",
+          "D23": "Najab Khan",
+          "HIM": "Zain Bin Farooq",
+          "NA": "Mohammad Rizwan",
+          "QLR": "Hammad Aziz",
+          "QLS": "Zulqarnain Wazir",
+          "QLV": "Muhammad Adnan",
+          "QNG": "Sahibzada Abdullah",
+          "QP2": "Muhammad Haleem"
+        },
+        "partnerships": []
+      },
       "runs": 191,
       "team": "Peshawar Region Blue",
       "wickets": 4

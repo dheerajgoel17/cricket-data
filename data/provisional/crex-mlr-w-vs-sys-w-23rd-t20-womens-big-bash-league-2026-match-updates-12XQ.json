@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "UD.49.45.8.0.95.115.2.PP.T8/23.00-117.73/",
+          "P6.3.10.0.0.20.11.3.T8/49.86-111.80/",
+          "QD.22.17.1.1.55.62.8.T7.389/23.25-117.10/",
+          "QH.55.31.5.4.106.136.1.T7/22.87-123.96/",
+          "6DO.3.5.0.0.108.137.1.T7/19.68-119.28/",
+          "144.7.7.0.0.120.152.4.389.TN/18.52-114.08/",
+          "FGF.7.6.1.0/4.00-61.54",
+          "Y4/8.08-88.99",
+          "36H/13.41-113.63",
+          "3EY/9.50-82.60",
+          "B8B/0.00-0.00"
+        ],
+        "bowl": [
+          "TN.33.24.0.0",
+          "T8.28.24.0.1",
+          "B3S.40.18.0.0",
+          "T7.19.24.0.3",
+          "PU.9.6.0.0",
+          "PP.21.24.0.1"
+        ],
+        "extras": "1.1.3.1.0",
+        "names": {
+          "144": "Erin Burns",
+          "2": "Ganapathi Vignesh",
+          "36H": "Sarah Coyte",
+          "389": "Nicole Faltum",
+          "3EY": "Courtney Grace Sippel",
+          "6DO": "Alice Capsey",
+          "B3S": "Milly Illingworth",
+          "B8B": "Frankie Nicklin",
+          "FGF": "Eva Ragg",
+          "P6": "Ellyse Perry",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "QD": "Melie Kerr",
+          "QH": "Ashleigh Gardner",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck",
+          "UD": "Sophia Dunkley",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "UD.6.10.P6.3.10.11.20",
+          "UD.28.19.QD.22.17.51.36",
+          "UD.15.16.QH.37.24.53.40",
+          "QH.18.7.6DO.3.4.21.11",
+          "6DO.0.1.144.1.1.1.2",
+          "144.6.6.FGF.7.6.15.12"
+        ]
+      },
       "runs": 152,
       "team": "Sydney Sixers Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "4WS.29.21.5.0.43.43.2.QH.3EY/9.58-105.50/",
+          "PU.3.9.0.0.19.22.3.QH/21.36-109.17/",
+          "PP.7.10.1.0.37.37.2.36H.QD/19.66-111.80/",
+          "37Q.3.4.0.0.47.44.2.QH.36H/22.43-106.07/",
+          "T7.8.14.1.0.67.61.2.B8B.P6/32.05-134.91/",
+          "T8.38.25.7.0.93.108.8.QD.6DO/20.01-105.45/",
+          "1H0.43.23.3.3.118.151.2.QH.144/19.64-127.01/",
+          "3EV.8.7.1.0.108.136.2.QD.3EY/15.00-118.11/",
+          "389.7.6.1.0/16.97-109.06",
+          "B3S.1.1.0.0/5.67-91.89",
+          "TN/7.45-110.81"
+        ],
+        "bowl": [
+          "Y4.33.24.0.0",
+          "P6.6.6.0.0",
+          "QH.33.24.0.4",
+          "QD.25.24.0.2",
+          "3EY.17.12.0.0",
+          "36H.30.24.0.1",
+          "B8B.3.6.0.1"
+        ],
+        "extras": "8.1.0.0.0",
+        "names": {
+          "144": "Erin Burns",
+          "1H0": "Chloe Lesleigh Tryon",
+          "2": "Ganapathi Vignesh",
+          "36H": "Sarah Coyte",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "3EY": "Courtney Grace Sippel",
+          "4WS": "Olivia Porter",
+          "6DO": "Alice Capsey",
+          "B3S": "Milly Illingworth",
+          "B8B": "Frankie Nicklin",
+          "P6": "Ellyse Perry",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "QD": "Melie Kerr",
+          "QH": "Ashleigh Gardner",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck",
+          "Y4": "Lauren Cheatle"
+        },
+        "partnerships": [
+          "4WS.18.10.PU.3.9.22.19",
+          "4WS.8.8.PP.7.10.15.18",
+          "4WS.3.3.37Q.3.3.6.6",
+          "37Q.0.1.T7.1.3.1.4",
+          "T7.7.11.T8.6.9.17.20",
+          "T8.32.16.1H0.11.10.47.26",
+          "1H0.20.8.3EV.8.7.28.15",
+          "1H0.12.5.389.3.5.15.10",
+          "389.4.1.B3S.1.1.5.2"
+        ]
+      },
       "runs": 156,
       "team": "Melbourne Renegades Women",
       "wickets": 8

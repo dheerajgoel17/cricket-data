@@ -6,6 +6,49 @@
   "innings": [
     {
       "balls": 237,
+      "card": {
+        "bat": [
+          "FQG.44.73.3.1.146.84.5.QR6/-/",
+          "QM8.6.25.0.0.56.20.1.G2R/-/",
+          "A7E.3.10.0.0.82.38.2.G2R.MB2/-/",
+          "2Z5.45.73.5.0.210.109.2.QR6.QNT/-/",
+          "7MZ.0.2.0.0.148.84.2.QR6.MB2/-/",
+          "CZF.1.10.0.0.181.94.2.QR6.MB2/-/",
+          "QM6.3.11.0.0.200.107.2.G2R.QNT/-/",
+          "CZL.11.24.0.0.236.121.2.CYI.QNT/-/",
+          "CZJ.0.2.0.0.218.113.2.QR6.MB2/-/",
+          "QNS.3.6.0.0/-",
+          "QM7.0.1.0.0.237.121.1.CYI/-/"
+        ],
+        "bowl": [
+          "1DU.34.66.2.0",
+          "G2R.25.84.4.3",
+          "CYI.35.39.0.2",
+          "QR6.22.48.3.5"
+        ],
+        "extras": "1.4.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DU": "Arshad Iqbal",
+          "2Z5": "Saad Khan",
+          "7MZ": "Rizwan Mehmood",
+          "A7E": "Haris Khan",
+          "CYI": "Israr Hussain",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "FQG": "Mohammad Saddam",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "QM6": "Nabeel Ahmed",
+          "QM7": "Ayaz Khan",
+          "QM8": "Zain ul Abdin",
+          "QNS": "Muhammad Umair",
+          "QNT": "Anees Azam Khan",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         56,
         82,
@@ -36,6 +79,52 @@
     },
     {
       "balls": 444,
+      "card": {
+        "bat": [
+          "QNT.48.57.8.0.104.78.2.CZL.QM7/-/",
+          "CXX.7.11.0.0.21.18.5.QM7/-/",
+          "MB2.20.39.1.0.114.84.2.QM7.QM6/-/",
+          "31Y.36.52.4.0.222.137.2.QM7.7MZ/-/",
+          "D22.11.25.1.0.158.116.2.QM7.QNS/-/",
+          "CYI.3.26.0.0.201.131.2.QNS.FQG/-/",
+          "QR6.63.101.5.2.398.251.5.QM7/-/",
+          "8I8.64.106.6.2/-",
+          "3CE.6.20.0.0.431.268.2.CZL.CZJ/-/",
+          "1DU.1.4.0.0.440.274.3.CZL/-/",
+          "G2R.0.4.0.0.444.274.8.CZL.QM6/-/"
+        ],
+        "bowl": [
+          "CZJ.77.102.1.0",
+          "QM7.75.144.5.5",
+          "QNS.38.84.5.1",
+          "CZL.59.108.2.4",
+          "2Z5.11.6.0.0"
+        ],
+        "extras": "10.4.0.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DU": "Arshad Iqbal",
+          "2Z5": "Saad Khan",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "7MZ": "Rizwan Mehmood",
+          "8I8": "Ahmed Khan",
+          "CXX": "Mohammad Arif",
+          "CYI": "Israr Hussain",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "D22": "Mohammad Riazullah",
+          "FQG": "Mohammad Saddam",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "QM6": "Nabeel Ahmed",
+          "QM7": "Ayaz Khan",
+          "QNS": "Muhammad Umair",
+          "QNT": "Anees Azam Khan",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         104,
@@ -66,6 +155,50 @@
     },
     {
       "balls": 176,
+      "card": {
+        "bat": [
+          "QM8.3.12.0.0.34.5.4.CYI/-/",
+          "FQG.2.15.0.0.23.5.5.G2R/-/",
+          "A7E.3.18.0.0.56.15.2.G2R.MB2/-/",
+          "2Z5.20.31.4.0.120.67.2.CYI.MB2/-/",
+          "7MZ.39.53.4.1.145.95.2.G2R.MB2/-/",
+          "CZF.32.23.5.1.156.107.2.1DU.MB2/-/",
+          "QM6.1.2.0.0.148.97.5.G2R/-/",
+          "QNS.0.1.0.0.149.97.5.G2R/-/",
+          "CZL.3.13.0.0.175.120.2.1DU.MB2/-/",
+          "CZJ.9.7.2.0/-",
+          "QM7.0.1.0.0.176.120.1.1DU/-/"
+        ],
+        "bowl": [
+          "1DU.43.74.2.3",
+          "G2R.28.48.1.5",
+          "QR6.1.6.0.0",
+          "CYI.41.42.0.1",
+          "3CE.0.6.1.0"
+        ],
+        "extras": "4.3.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DU": "Arshad Iqbal",
+          "2Z5": "Saad Khan",
+          "3CE": "Khalid Usman",
+          "7MZ": "Rizwan Mehmood",
+          "A7E": "Haris Khan",
+          "CYI": "Israr Hussain",
+          "CZF": "Daniyal Hussain Rajput",
+          "CZJ": "Mustafa Nasir",
+          "CZL": "Jawad Ali",
+          "FQG": "Mohammad Saddam",
+          "G2R": "Aftab Ahmad",
+          "MB2": "Mohammad Shayan",
+          "QM6": "Nabeel Ahmed",
+          "QM7": "Ayaz Khan",
+          "QM8": "Zain ul Abdin",
+          "QNS": "Muhammad Umair",
+          "QR6": "Mohammad Mohsin Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         23,
         34,

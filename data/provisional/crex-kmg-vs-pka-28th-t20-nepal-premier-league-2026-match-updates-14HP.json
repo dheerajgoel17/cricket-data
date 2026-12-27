@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EBI.89.55.8.5.113.208.2.YT.4O3/68.33-188.07/",
+          "731.5.6.1.0.14.17.2.CQD.4UH/15.33-93.88/",
+          "69M.99.51.8.8.110.203.2.YT.4UH/22.67-127.10/",
+          "IC.19.7.1.2/16.50-143.48",
+          "4XO.2.2.0.0/16.50-106.45",
+          "QJN/0.00-0.00",
+          "M7A/10.50-77.78",
+          "6Z9/33.00-82.50",
+          "FU9/3.50-43.75",
+          "4XI/0.00-0.00",
+          "QJO/15.00-88.24"
+        ],
+        "bowl": [
+          "CQD.47.24.0.1",
+          "YT.34.24.0.2",
+          "4XN.40.18.0.0",
+          "72V.21.12.0.0",
+          "6Z2.55.24.0.0",
+          "QNQ.25.18.0.0"
+        ],
+        "extras": "1.1.7.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "4O3": "Bhim Sharki",
+          "4UH": "Smit Patel",
+          "4XI": "Ramesh Mendis",
+          "4XN": "Sahan Arachchige",
+          "4XO": "Dhananjaya Lakshan",
+          "69M": "Kushal Bhurtel",
+          "6Z2": "Rashid Khan",
+          "6Z9": "Bipin Khatri",
+          "72V": "Santosh Yadav",
+          "731": "Arjun Kumal",
+          "CQD": "Jahandad Khan",
+          "EBI": "Yuvraj Samra",
+          "FU9": "Dinesh Kharel",
+          "IC": "Chamika Karunaratne",
+          "M7A": "Bipin Acharya",
+          "QJN": "Bibek Rana Magar",
+          "QJO": "Sunny BK",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "EBI.6.8.731.5.6.17.14",
+          "EBI.83.46.69M.99.51.186.97",
+          "EBI.0.1.IC.5.2.5.3",
+          "IC.14.5.4XO.2.2.16.7"
+        ]
+      },
       "runs": 224,
       "team": "Pokhara Avengers",
       "wickets": 3
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "4UH.34.23.4.1.48.72.8.FU9.731/11.00-91.67/",
+          "4O3.8.7.1.0.11.12.5.6Z9/12.67-105.56/",
+          "20N.26.22.3.1.55.79.2.FU9.QJO/25.00-106.38/",
+          "4XN.1.6.0.0.68.86.2.FU9.69M/33.50-181.08/",
+          "6Z2.31.20.3.2.92.137.2.6Z9.69M/38.75-139.64/",
+          "CQD.24.12.0.3.88.130.2.4XI.IC/14.67-107.32/",
+          "YT.0.3.0.0.98.139.2.FU9.69M/17.80-132.84/",
+          "72V.0.2.0.0.94.137.2.6Z9.69M/12.50-100.00/",
+          "72R.29.14.0.4.119.169.2.EBI.IC/-/",
+          "6YV.3.6.0.0.110.145.2.QJO.IC/10.00-111.11/",
+          "QNQ.0.4.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "4XO.12.12.0.0",
+          "6Z9.28.24.0.3",
+          "4XI.40.24.0.1",
+          "69M.27.12.0.0",
+          "FU9.18.24.0.4",
+          "IC.14.12.0.0",
+          "QJO.0.6.1.1",
+          "EBI.24.5.0.1"
+        ],
+        "extras": "4.2.7.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "20N": "William Bosisto",
+          "4O3": "Bhim Sharki",
+          "4UH": "Smit Patel",
+          "4XI": "Ramesh Mendis",
+          "4XN": "Sahan Arachchige",
+          "4XO": "Dhananjaya Lakshan",
+          "69M": "Kushal Bhurtel",
+          "6YV": "Sumit Maharjan",
+          "6Z2": "Rashid Khan",
+          "6Z9": "Bipin Khatri",
+          "72R": "Sonu Devkota",
+          "72V": "Santosh Yadav",
+          "731": "Arjun Kumal",
+          "CQD": "Jahandad Khan",
+          "EBI": "Yuvraj Samra",
+          "FU9": "Dinesh Kharel",
+          "IC": "Chamika Karunaratne",
+          "QJO": "Sunny BK",
+          "QNQ": "Ganesh Gautam",
+          "YT": "Karan KC"
+        },
+        "partnerships": [
+          "4UH.2.4.4O3.8.7.12.11",
+          "4UH.32.19.20N.19.18.60.37",
+          "20N.7.4.4XN.0.3.7.7",
+          "4XN.1.3.6Z2.6.10.7.13",
+          "6Z2.19.8.CQD.24.12.44.20",
+          "6Z2.6.2.YT.0.2.7.4",
+          "YT.0.0.72V.0.2.0.2",
+          "YT.0.1.72R.2.3.2.4",
+          "72R.3.6.6YV.3.6.6.12",
+          "72R.24.5.QNQ.0.4.24.9"
+        ]
+      },
       "runs": 169,
       "team": "Kathmandu Gurkhas",
       "wickets": 10

@@ -6,18 +6,160 @@
   "innings": [
     {
       "balls": 509,
+      "card": {
+        "bat": [
+          "9M0.1.13.0.0.18.8.2.7J0.7MO/-/",
+          "FW.34.50.6.0.103.70.1.7N0/-/",
+          "8I2.106.125.15.3.310.231.2.7N0.B1U/-/",
+          "798.0.6.0.0.115.76.2.7N0.CUJ/-/",
+          "77I.120.178.17.1.434.327.2.7N0.7MO/-/",
+          "18A.64.92.9.0.491.350.1.CPQ/-/",
+          "1DT.2.3.0.0.441.330.2.CPQ.B1U/-/",
+          "799.2.8.0.0.462.335.2.7N0.7MX/-/",
+          "FPR.5.19.1.0.493.350.2.7J0.7MO/-/",
+          "FPP.15.13.2.1.509.367.2.7J0.7MX/-/",
+          "9M5.2.4.0.0/-"
+        ],
+        "bowl": [
+          "7J0.86.125.2.3",
+          "CPQ.94.156.0.2",
+          "7N0.95.132.2.5",
+          "1CW.73.90.0.0",
+          "CUJ.9.6.0.0"
+        ],
+        "extras": "0.10.4.2.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "1CW": "Ahmed Safi Abdullah",
+          "1DT": "Aamer Yamin",
+          "5": "Murali Vijay",
+          "77I": "Sharoon Siraj",
+          "798": "Imran Rafiq",
+          "799": "Ali Usman",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "7MX": "Irfan Khan Niazi",
+          "7N0": "Mohammad Zeeshan",
+          "8I2": "Waqar Hussain",
+          "9M0": "Uzair Mumtaz",
+          "9M5": "Mohammad Shan",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "FPP": "Mohammad Ismail",
+          "FPR": "Waseem Akram Jnr",
+          "FW": "Imam-ul-Haq"
+        },
+        "partnerships": []
+      },
       "runs": 367,
       "team": "Multan Region",
       "wickets": 10
     },
     {
       "balls": 152,
+      "card": {
+        "bat": [
+          "B1U.11.30.2.0.56.18.1.FPP/-/",
+          "LDO.0.2.0.0.6.5.5.1DT/-/",
+          "B01.0.17.0.0.36.16.5.FPP/-/",
+          "CUJ.8.15.2.0.64.33.2.1DT.7GL/-/",
+          "7MX.54.44.8.2.152.135.2.9M5.7GL/-/",
+          "3YP.40.31.8.0.119.100.5.18A/-/",
+          "7MO.0.3.0.0.123.101.1.FPP/-/",
+          "1CW.1.3.0.0.134.108.2.FPP.8I2/-/",
+          "7J0.4.3.1.0.137.112.2.FPP.8I2/-/",
+          "7N0.5.8.1.0.150.128.1.799/-/",
+          "CPQ.0.0.0.0/-"
+        ],
+        "bowl": [
+          "1DT.19.36.2.2",
+          "FPP.26.54.0.5",
+          "9M5.29.20.0.1",
+          "FPR.18.12.0.0",
+          "799.8.12.1.1",
+          "18A.29.18.0.1"
+        ],
+        "extras": "4.2.2.4.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "1CW": "Ahmed Safi Abdullah",
+          "1DT": "Aamer Yamin",
+          "3YP": "Awais Zafar",
+          "5": "Murali Vijay",
+          "799": "Ali Usman",
+          "7GL": "Yousuf Babar",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "7MX": "Irfan Khan Niazi",
+          "7N0": "Mohammad Zeeshan",
+          "8I2": "Waqar Hussain",
+          "9M5": "Mohammad Shan",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "FPP": "Mohammad Ismail",
+          "FPR": "Waseem Akram Jnr",
+          "LDO": "Sameer Saqib"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Faisalabad Region",
       "wickets": 10
     },
     {
       "balls": 452,
+      "card": {
+        "bat": [
+          "B1U.19.60.3.0.107.48.1.9M5/-/",
+          "LDO.2.9.0.0.16.7.5.1DT/-/",
+          "B01.51.97.7.0.224.122.2.FPP.FPR/-/",
+          "CUJ.10.14.2.0.129.60.2.9M5.8I2/-/",
+          "7MX.34.43.6.0.217.122.2.9M5.FPP/-/",
+          "3YP.6.9.1.0.232.128.2.9M5.798/-/",
+          "7MO.33.97.2.1.414.203.2.9M5.77I/-/",
+          "1CW.43.97.2.1.432.218.2.FPP.FPP/-/",
+          "7J0.13.20.1.0.447.226.2.9M5.FPP/-/",
+          "7N0.0.8.0.0/-",
+          "CPQ.1.3.0.0.452.227.5.799/-/"
+        ],
+        "bowl": [
+          "1DT.32.68.2.1",
+          "FPP.53.120.6.2",
+          "FPR.1.4.0.0",
+          "9M5.65.114.2.6",
+          "799.51.122.4.1",
+          "18A.11.6.0.0",
+          "77I.6.18.0.0"
+        ],
+        "extras": "2.6.2.5.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "1CW": "Ahmed Safi Abdullah",
+          "1DT": "Aamer Yamin",
+          "3YP": "Awais Zafar",
+          "5": "Murali Vijay",
+          "77I": "Sharoon Siraj",
+          "798": "Imran Rafiq",
+          "799": "Ali Usman",
+          "7J0": "Khurram Shahzad",
+          "7MO": "Ali Shan",
+          "7MX": "Irfan Khan Niazi",
+          "7N0": "Mohammad Zeeshan",
+          "8I2": "Waqar Hussain",
+          "9M5": "Mohammad Shan",
+          "B01": "Asim Ali Nasir",
+          "B1U": "Faham ul Haq",
+          "CPQ": "Shahzad Gul",
+          "CUJ": "Atiq-ur-Rehman",
+          "FPP": "Mohammad Ismail",
+          "FPR": "Waseem Akram Jnr",
+          "LDO": "Sameer Saqib"
+        },
+        "partnerships": []
+      },
       "runs": 227,
       "team": "Faisalabad Region",
       "wickets": 10

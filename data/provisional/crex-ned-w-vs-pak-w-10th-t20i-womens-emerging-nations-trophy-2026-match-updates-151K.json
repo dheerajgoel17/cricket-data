@@ -6,12 +6,117 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8TX.17.20.3.0.33.33.2.7HY.7I1/10.69-84.65/",
+          "AVL.10.8.2.0.18.13.5.U9/24.05-112.72/",
+          "SN.22.26.1.0.67.64.5.6SR/21.32-100.51/",
+          "R8.2.4.0.0.44.41.2.6SR.VK/18.17-112.82/",
+          "AVE.14.11.1.0.71.69.2.6SR.TT/13.83-121.17/",
+          "8TW.23.21.1.0/15.81-105.18",
+          "8TV.14.13.2.0.90.93.2.WP.6SR/10.94-103.68/",
+          "8UT.8.12.0.0.109.111.5.7HY/10.00-71.43/",
+          "88Q.10.5.1.0/0.67-16.67",
+          "S5/4.67-54.26",
+          "DDW/0.00-0.00"
+        ],
+        "bowl": [
+          "U9.20.24.0.1",
+          "7HY.26.24.0.2",
+          "C3K.24.18.0.0",
+          "WP.28.24.0.1",
+          "6SR.18.18.0.3",
+          "DW7.8.12.0.0"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "6SR": "Frederique Overdijk",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "88Q": "Waheeda Akhtar",
+          "8TV": "Tuba Hassan",
+          "8TW": "Gull Feroza",
+          "8TX": "Sadaf Shamas",
+          "8UT": "Umm-e-Hani",
+          "AVE": "Eyman Fatima",
+          "AVL": "Shawaal Zulfiqar",
+          "C3K": "Carlijn van Koolwijk",
+          "DDW": "Momina Riasat",
+          "DW7": "Sanya Khurana",
+          "R8": "Ayesha Zafar",
+          "S5": "Nashra Sandhu",
+          "SN": "Muneeba Ali",
+          "TT": "Sterre Kalis",
+          "U9": "Heather Siegers",
+          "VK": "Robine Rijke",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "8TX.3.10.AVL.10.8.13.18",
+          "8TX.14.10.SN.6.5.20.15",
+          "SN.6.7.R8.2.4.8.11",
+          "SN.10.14.AVE.10.9.23.23",
+          "AVE.4.2.8TW.1.2.5.4",
+          "8TW.9.6.8TV.14.13.24.19",
+          "8TW.8.7.8UT.8.12.18.19",
+          "8TW.5.6.88Q.10.5.15.11"
+        ]
+      },
       "runs": 126,
       "team": "Pakistan Women",
       "wickets": 7
     },
     {
       "balls": 89,
+      "card": {
+        "bat": [
+          "W1.39.23.8.0.46.83.8.8TV.SN/22.68-97.04/",
+          "U9.39.27.3.2.57.88.3.8TV/20.31-120.40/",
+          "TT.33.26.4.0/35.36-104.35",
+          "98E.8.13.1.0/17.93-94.06",
+          "6SR/9.15-81.91",
+          "7I1/5.50-67.54",
+          "7HY/14.48-92.86",
+          "VK/19.96-100.74",
+          "WP/5.23-66.02",
+          "C3K/5.44-73.13",
+          "DW7/16.46-100.00"
+        ],
+        "bowl": [
+          "88Q.25.12.0.0",
+          "DDW.27.24.0.0",
+          "S5.32.23.0.0",
+          "8UT.25.12.0.0",
+          "8TV.14.18.0.2"
+        ],
+        "extras": "4.0.4.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "6SR": "Frederique Overdijk",
+          "7HY": "Iris Zwilling",
+          "7I1": "Hannah Landheer",
+          "88Q": "Waheeda Akhtar",
+          "8TV": "Tuba Hassan",
+          "8UT": "Umm-e-Hani",
+          "98E": "Phebe Molkenboer",
+          "C3K": "Carlijn van Koolwijk",
+          "DDW": "Momina Riasat",
+          "DW7": "Sanya Khurana",
+          "S5": "Nashra Sandhu",
+          "SN": "Muneeba Ali",
+          "TT": "Sterre Kalis",
+          "U9": "Heather Siegers",
+          "VK": "Robine Rijke",
+          "W1": "Babette de Leede",
+          "WP": "Silver Siegers"
+        },
+        "partnerships": [
+          "W1.39.23.U9.37.23.83.46",
+          "U9.2.4.TT.3.7.5.11",
+          "TT.30.19.98E.8.13.39.32"
+        ]
+      },
       "runs": 127,
       "team": "Netherlands Women",
       "wickets": 2

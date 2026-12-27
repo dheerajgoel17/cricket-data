@@ -6,24 +6,212 @@
   "innings": [
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "QM9.7.6.1.0.11.13.5.720/-/",
+          "NCI.17.26.3.0.49.38.2.N8H.CYT/-/",
+          "AZ9.32.46.6.0.101.75.5.720/-/",
+          "QZ4.13.23.3.0.96.75.2.N8H.G1Q/-/",
+          "34Y.24.28.2.1.182.130.2.CZ1.AO4/-/",
+          "QOX.42.76.6.0.237.158.5.N8H/-/",
+          "QMA.1.5.0.0.187.131.5.CYW/-/",
+          "QME.5.22.0.0.227.151.2.N8H.CZ2/-/",
+          "FPV.4.4.1.0.232.156.2.CZ1.G1Q/-/",
+          "QMB.35.20.6.1/-",
+          "QMD.4.13.1.0.269.199.2.720.G1Q/-/"
+        ],
+        "bowl": [
+          "CYW.36.54.2.1",
+          "720.36.53.0.3",
+          "N8H.70.96.0.4",
+          "CZ1.45.66.1.2"
+        ],
+        "extras": "8.4.3.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "34Y": "Muhammad Tayyab",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "AZ9": "Mirza Tahir Baig",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FPV": "Salman Aslam",
+          "G1Q": "Hasnain Nadeem",
+          "N8H": "Jawad Imtiaz",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QMB": "Inzamam-ul-Haq",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QOX": "Hamad Sarwar",
+          "QZ4": "Rizwan Ahmad"
+        },
+        "partnerships": []
+      },
       "runs": 199,
       "team": "Sialkot Region White",
       "wickets": 10
     },
     {
       "balls": 527,
+      "card": {
+        "bat": [
+          "G1Q.14.25.3.0.52.20.1.FPV/-/",
+          "AO4.18.67.3.0.116.43.2.QMD.876/-/",
+          "FU1.36.146.4.0.0.0.2.NCI.34Y/-/",
+          "N72.11.25.1.0.147.58.1.FPV/-/",
+          "CZ2.100.182.13.0.512.243.1.QMB/-/",
+          "QPF.27.55.4.0.465.218.1.QMB/-/",
+          "CYT.8.10.0.1.482.227.1.NCI/-/",
+          "CZ1.6.7.0.1.496.243.2.NCI.34Y/-/",
+          "CYW.0.1.0.0.497.243.1.NCI/-/",
+          "720.34.20.1.4.527.284.8.QMB.QMA/-/",
+          "N8H.5.2.1.0/-"
+        ],
+        "bowl": [
+          "FPV.48.108.4.2",
+          "QME.39.66.1.0",
+          "QMD.33.78.4.1",
+          "NCI.62.126.6.4",
+          "QMB.75.131.2.3",
+          "QM9.16.18.0.0"
+        ],
+        "extras": "3.8.1.13.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "34Y": "Muhammad Tayyab",
+          "720": "Zaman Khan",
+          "876": "Rizwan Ahmed",
+          "AO4": "Hasan Raza",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FPV": "Salman Aslam",
+          "FU1": "Hammad Islam",
+          "G1Q": "Hasnain Nadeem",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QMB": "Inzamam-ul-Haq",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QPF": "Saad Mumtaz"
+        },
+        "partnerships": []
+      },
       "runs": 284,
       "team": "AJK Region",
       "wickets": 10
     },
     {
       "balls": 402,
+      "card": {
+        "bat": [
+          "NCI.36.54.2.3.0.0.2.CYW.CZ2/-/",
+          "QM9.88.125.15.0.226.161.2.720.AO4/-/",
+          "AZ9.35.48.5.0.229.161.5.CYW/-/",
+          "QZ4.39.63.6.0.355.223.2.CZ1.CZ2/-/",
+          "34Y.13.22.1.0.283.190.5.CZ1/-/",
+          "QOX.3.14.0.0.309.208.5.CZ1/-/",
+          "QMA.21.56.3.0/-",
+          "QME.2.10.0.0.378.232.2.CYW.CZ2/-/",
+          "QMB.1.2.0.0.393.241.1.CZ1/-/",
+          "FPV.1.4.0.0.398.242.1.CYW/-/",
+          "QMD.2.4.0.0.402.244.1.CYW/-/"
+        ],
+        "bowl": [
+          "720.48.72.1.1",
+          "AO4.20.24.0.0",
+          "N8H.60.84.2.0",
+          "CYW.49.90.1.5",
+          "CZ1.63.114.2.4",
+          "CYT.2.18.2.0"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "34Y": "Muhammad Tayyab",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "AZ9": "Mirza Tahir Baig",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FPV": "Salman Aslam",
+          "N8H": "Jawad Imtiaz",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMA": "Raza Shahzaib",
+          "QMB": "Inzamam-ul-Haq",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QOX": "Hamad Sarwar",
+          "QZ4": "Rizwan Ahmad"
+        },
+        "partnerships": []
+      },
       "runs": 244,
       "team": "Sialkot Region White",
       "wickets": 10
     },
     {
       "balls": 212,
+      "card": {
+        "bat": [
+          "AO4.15.23.2.0.90.61.2.NCI.AZ9/-/",
+          "G1Q.84.110.11.1/-",
+          "FU1.15.25.3.0.90.61.2.AZ9.QOX/-/",
+          "N72.39.58.6.0/-",
+          "CZ2/-",
+          "CZ1/-",
+          "CYW/-",
+          "N8H/-",
+          "720/-",
+          "QPF/-",
+          "CYT/-"
+        ],
+        "bowl": [
+          "FPV.22.24.0.0",
+          "QMD.10.18.0.0",
+          "NCI.27.42.0.1",
+          "AZ9.20.42.0.1",
+          "QMB.26.36.0.0",
+          "QOX.7.12.0.0",
+          "QME.24.30.0.0",
+          "QM9.21.8.0.0"
+        ],
+        "extras": "4.0.0.4.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "720": "Zaman Khan",
+          "AO4": "Hasan Raza",
+          "AZ9": "Mirza Tahir Baig",
+          "CYT": "Naveed Malik",
+          "CYW": "Faizan Saleem",
+          "CZ1": "Aqib Liaqat",
+          "CZ2": "Awais Akram Minhas",
+          "FPV": "Salman Aslam",
+          "FU1": "Hammad Islam",
+          "G1Q": "Hasnain Nadeem",
+          "N72": "Umar Hayat",
+          "N8H": "Jawad Imtiaz",
+          "NCI": "Khawaja Arham",
+          "QM9": "Muhammad Husnain Khan",
+          "QMB": "Inzamam-ul-Haq",
+          "QMD": "Abdullah Nawaz",
+          "QME": "Mubashir Aslam",
+          "QOX": "Hamad Sarwar",
+          "QPF": "Saad Mumtaz"
+        },
+        "partnerships": []
+      },
       "runs": 161,
       "team": "AJK Region",
       "wickets": 2

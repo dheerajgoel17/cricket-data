@@ -6,6 +6,58 @@
   "innings": [
     {
       "balls": 502,
+      "card": {
+        "bat": [
+          "87M.40.68.6.1.126.66.2.9MF.LYK/-/",
+          "7H7.13.39.2.0.78.39.2.1EB.773/-/",
+          "3C6.49.61.8.1.199.121.2.6JP.773/-/",
+          "8MS.90.162.12.0.460.293.4.86X/-/",
+          "777.19.34.3.0.265.158.2.9MF.LYK/-/",
+          "2ZW.9.17.0.1.304.195.2.773.QMF/-/",
+          "LU.27.38.3.0.387.247.2.1EB.BFF/-/",
+          "QNR.18.20.2.1.425.273.2.773.BH8/-/",
+          "7HA.31.52.3.0.502.319.2.9MF.773/-/",
+          "7H1.1.10.0.0.491.316.1.9MF/-/",
+          "9MW.2.2.0.0/-"
+        ],
+        "bowl": [
+          "1EB.78.144.5.2",
+          "6JP.76.96.5.1",
+          "773.25.78.1.2",
+          "9MF.53.70.1.4",
+          "QMF.45.78.1.0",
+          "938.10.12.0.0",
+          "9OO.5.12.0.0",
+          "QMG.9.12.0.0"
+        ],
+        "extras": "9.9.1.1.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "2ZW": "Taimur Khan",
+          "3C6": "Nasir Nawaz",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "777": "Mubasir Khan",
+          "7H1": "Kashif Ali",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "86X": "Abbas Ali",
+          "87M": "Yasir Khan",
+          "8MS": "Aqib Shah",
+          "938": "Sajjad Ibrahim",
+          "9MF": "Shoaib Afridi",
+          "9MW": "Mohammad Nabeel",
+          "9OO": "Waqar Ahmed",
+          "BFF": "Abubakar Khan",
+          "BH8": "Abuzar Tariq",
+          "LU": "Mohammad Nawaz",
+          "LYK": "Muhammed Abuzar",
+          "QMF": "Haris Khan",
+          "QMG": "Adil Khan",
+          "QNR": "Badaruddin"
+        },
+        "partnerships": []
+      },
       "fow": [
         78,
         126,
@@ -24,6 +76,53 @@
     },
     {
       "balls": 455,
+      "card": {
+        "bat": [
+          "938.61.55.6.4.96.118.4.3C6/-/",
+          "773.72.61.9.3.124.152.2.9MW.7H7/-/",
+          "9OO.69.112.7.0.343.309.5.777/-/",
+          "LYI.21.19.5.0.157.185.5.777/-/",
+          "BH8.91.123.0.4.388.333.3.QNR/-/",
+          "86X.1.3.0.0.350.314.5.QNR/-/",
+          "QMG.0.7.0.0.358.315.5.777/-/",
+          "QMF.14.30.0.1.420.363.2.777.2ZW/-/",
+          "1EB.18.14.2.1.412.357.2.QNR.3C6/-/",
+          "6JP.22.29.0.2.412.357.5.7H1/-/",
+          "9MF.9.8.1.0/-"
+        ],
+        "bowl": [
+          "7H1.34.59.1.1",
+          "9MW.86.96.1.1",
+          "QNR.64.66.2.3",
+          "7HA.83.90.2.0",
+          "LU.54.54.1.0",
+          "777.63.90.2.4"
+        ],
+        "extras": "4.6.0.6.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "2ZW": "Taimur Khan",
+          "3C6": "Nasir Nawaz",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "777": "Mubasir Khan",
+          "7H1": "Kashif Ali",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "86X": "Abbas Ali",
+          "938": "Sajjad Ibrahim",
+          "9MF": "Shoaib Afridi",
+          "9MW": "Mohammad Nabeel",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "LU": "Mohammad Nawaz",
+          "LYI": "Mohammad Mohsin Khan",
+          "QMF": "Haris Khan",
+          "QMG": "Adil Khan",
+          "QNR": "Badaruddin"
+        },
+        "partnerships": []
+      },
       "fow": [
         96,
         124,
@@ -42,6 +141,48 @@
     },
     {
       "balls": 154,
+      "card": {
+        "bat": [
+          "87M.0.1.0.0.0.0.1.1EB/-/",
+          "7H7.2.13.0.0.31.6.1.9MF/-/",
+          "7H1.1.20.0.0.36.12.1.9MF/-/",
+          "3C6.6.6.1.0.41.14.1.1EB/-/",
+          "8MS.16.35.2.0.111.43.2.6JP.86X/-/",
+          "777.8.21.1.0.81.36.1.9MF/-/",
+          "2ZW.7.24.1.0.125.48.5.6JP/-/",
+          "LU.1.11.0.0.129.52.2.773.86X/-/",
+          "QNR.13.9.0.1/-",
+          "7HA.13.14.1.1.151.78.2.9MF.QMF/-/",
+          "9MW.0.3.0.0.154.78.1.9MF/-/"
+        ],
+        "bowl": [
+          "1EB.12.48.2.2",
+          "9MF.26.64.4.5",
+          "6JP.29.30.0.2",
+          "773.3.12.0.1"
+        ],
+        "extras": "6.2.0.3.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "2ZW": "Taimur Khan",
+          "3C6": "Nasir Nawaz",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "777": "Mubasir Khan",
+          "7H1": "Kashif Ali",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "86X": "Abbas Ali",
+          "87M": "Yasir Khan",
+          "8MS": "Aqib Shah",
+          "9MF": "Shoaib Afridi",
+          "9MW": "Mohammad Nabeel",
+          "LU": "Mohammad Nawaz",
+          "QMF": "Haris Khan",
+          "QNR": "Badaruddin"
+        },
+        "partnerships": []
+      },
       "fow": [
         0,
         31,
@@ -60,6 +201,40 @@
     },
     {
       "balls": 2,
+      "card": {
+        "bat": [
+          "773.1.1.0.0/-",
+          "9OO.4.1.1.0/-",
+          "86X/-",
+          "BH8/-",
+          "QMG/-",
+          "QMF/-",
+          "1EB/-",
+          "6JP/-",
+          "9MF/-",
+          "938/-",
+          "LYI/-"
+        ],
+        "bowl": [
+          "7H1.5.2.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "1EB": "Mohammad Ilyas",
+          "6JP": "Mohammad Imran Jnr",
+          "773": "Muhammad Amir Barki",
+          "7H1": "Kashif Ali",
+          "86X": "Abbas Ali",
+          "938": "Sajjad Ibrahim",
+          "9MF": "Shoaib Afridi",
+          "9OO": "Waqar Ahmed",
+          "BH8": "Abuzar Tariq",
+          "LYI": "Mohammad Mohsin Khan",
+          "QMF": "Haris Khan",
+          "QMG": "Adil Khan"
+        },
+        "partnerships": []
+      },
       "runs": 5,
       "team": "Peshawar Region Whites",
       "wickets": 0

@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G7C.16.12.3.0.16.20.2.BG.B2/-/",
+          "E0.9.8.2.0.30.43.1.HAO/-/",
+          "ALM.35.24.6.1.49.71.2.175.7JC/-/",
+          "FGY.25.16.1.2.69.101.2.HAO.2Y/-/",
+          "5KE.7.7.1.0.60.89.5.HAO/-/",
+          "A46.11.12.0.1.81.112.5.EJ/-/",
+          "MNB.18.14.1.1.100.144.2.5PG.HAO/-/",
+          "BM.22.12.2.1.104.150.5.EJ/-/",
+          "5K5.12.5.1.1.114.164.2.5PG.HAO/-/",
+          "5WT.5.9.0.0.120.172.4.4O1/-/",
+          "P7M.4.3.1.0/-"
+        ],
+        "bowl": [
+          "BG.24.18.0.1",
+          "4O1.36.18.0.0",
+          "HAO.23.24.0.3",
+          "175.22.12.0.1",
+          "EJ.31.24.0.2",
+          "8U6.7.6.0.0",
+          "5PG.27.18.0.2"
+        ],
+        "extras": "1.1.4.2.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2Y": "Suryakumar Yadav",
+          "4O1": "Tushar Deshpande",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5PG": "Sairaj Patil",
+          "5WT": "Rakshan Readdi",
+          "7JC": "Angkrish Raghuvanshi",
+          "8U6": "Musheer Ahmed Khan",
+          "A46": "Bhavesh Seth",
+          "ALM": "Abhirath Reddy",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "BM": "Chama Milind",
+          "E0": "Tanmay Agarwal",
+          "EJ": "Shivam Dube",
+          "FGY": "Kodimela Himateja",
+          "G7C": "Aman Rao",
+          "HAO": "Maxwell Swaminathan",
+          "MNB": "Pranav Varma",
+          "P7M": "Ved Reddy Amishapuram"
+        },
+        "partnerships": [
+          "G7C.16.12.E0.4.4.20.16",
+          "E0.5.4.ALM.17.10.23.14",
+          "ALM.18.14.FGY.8.5.28.19",
+          "FGY.10.6.5KE.7.7.18.13",
+          "FGY.7.5.A46.4.4.12.9",
+          "A46.7.8.MNB.3.4.11.12",
+          "MNB.15.10.BM.17.9.32.19",
+          "BM.5.3.5K5.1.1.6.4",
+          "5K5.11.4.P7M.3.6.14.10",
+          "5WT.5.10.P7M.1.-4.8.6"
+        ]
+      },
       "runs": 172,
       "team": "Hyderabad",
       "wickets": 10
     },
     {
       "balls": 79,
+      "card": {
+        "bat": [
+          "7JC.27.13.3.2.21.41.2.5K5.A46/-/",
+          "5PW.22.16.2.0.47.90.1.MNB/-/",
+          "8U6.51.24.6.3.70.155.2.5K5.5KE/-/",
+          "2Y.60.21.6.5/-",
+          "EJ.13.5.0.2/-",
+          "BG/-",
+          "B2/-",
+          "4O1/-",
+          "175/-",
+          "5PG/-",
+          "HAO/-"
+        ],
+        "bowl": [
+          "5WT.29.18.0.0",
+          "BM.32.13.0.0",
+          "5KE.14.6.0.0",
+          "5K5.41.18.0.2",
+          "P7M.28.12.0.0",
+          "MNB.30.12.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "175": "Atharva Ankolekar",
+          "2": "Ganapathi Vignesh",
+          "2Y": "Suryakumar Yadav",
+          "4O1": "Tushar Deshpande",
+          "5K5": "Ajay Dev Goud",
+          "5KE": "Tanay Thyagarajan",
+          "5PG": "Sairaj Patil",
+          "5PW": "Hardik Tamore",
+          "5WT": "Rakshan Readdi",
+          "7JC": "Angkrish Raghuvanshi",
+          "8U6": "Musheer Ahmed Khan",
+          "A46": "Bhavesh Seth",
+          "B2": "Sarfaraz Khan",
+          "BG": "Shardul Thakur",
+          "BM": "Chama Milind",
+          "EJ": "Shivam Dube",
+          "HAO": "Maxwell Swaminathan",
+          "MNB": "Pranav Varma",
+          "P7M": "Ved Reddy Amishapuram"
+        },
+        "partnerships": [
+          "7JC.27.14.5PW.14.8.41.22",
+          "5PW.8.8.8U6.41.18.49.26",
+          "8U6.10.6.2Y.55.17.65.23",
+          "2Y.5.4.EJ.13.5.19.9"
+        ]
+      },
       "runs": 174,
       "team": "Mumbai",
       "wickets": 3

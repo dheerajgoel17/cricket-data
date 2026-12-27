@@ -6,24 +6,205 @@
   "innings": [
     {
       "balls": 169,
+      "card": {
+        "bat": [
+          "17Y.21.15.4.0.35.41.1.FTY/-/",
+          "FPT.20.21.3.0.37.41.2.3CF.CN4/-/",
+          "QP6.21.17.4.0.72.67.2.FTY.CN3/-/",
+          "4QM.4.13.0.0.59.58.5.FTY/-/",
+          "FPU.7.23.1.0.113.85.5.8FV/-/",
+          "CYO.6.16.1.0.97.76.1.8FV/-/",
+          "13P.37.42.6.1.166.117.3.9T2/-/",
+          "FP1.0.10.0.0.141.100.1.9T2/-/",
+          "HQ.0.4.0.0.147.101.2.FTY.QLT/-/",
+          "784.0.6.0.0.169.117.5.FTY/-/",
+          "CYP.0.2.0.0/-"
+        ],
+        "bowl": [
+          "3CF.40.37.0.1",
+          "FTY.40.61.0.5",
+          "9T2.22.47.2.2",
+          "8FV.14.24.0.2"
+        ],
+        "extras": "1.0.0.0.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "3CF": "Sameen Gul",
+          "4QM": "Abdullah Shafique",
+          "5": "Murali Vijay",
+          "784": "Athar Mahmood",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9T2": "Arshadullah",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "FTY": "Afaq Afridi",
+          "HQ": "Hasan Ali",
+          "QLT": "Fawad Arshad",
+          "QP6": "Muhammad Hamza"
+        },
+        "partnerships": []
+      },
       "runs": 117,
       "team": "Sialkot Region Blue",
       "wickets": 10
     },
     {
       "balls": 212,
+      "card": {
+        "bat": [
+          "9MV.0.2.0.0.2.0.5.HQ/-/",
+          "CT1.13.21.3.0.50.33.2.HQ.17Y/-/",
+          "CWM.0.2.0.0.4.0.2.HQ.FP1/-/",
+          "CN3.15.18.2.0.39.29.2.HQ.FPT/-/",
+          "QLT.3.9.0.0.48.33.1.CYP/-/",
+          "8FV.68.80.8.3/-",
+          "CN4.26.53.3.0.126.76.2.13P.17Y/-/",
+          "791.2.6.0.0.140.95.2.HQ.FP1/-/",
+          "FTY.0.1.0.0.129.77.1.784/-/",
+          "3CF.5.3.1.0.134.92.2.13P.FPT/-/",
+          "9T2.7.23.1.0.212.150.1.CYO/-/"
+        ],
+        "bowl": [
+          "HQ.33.72.0.5",
+          "CYP.26.48.1.1",
+          "784.36.36.0.1",
+          "13P.49.54.1.2",
+          "CYO.1.2.0.1"
+        ],
+        "extras": "5.0.0.6.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "3CF": "Sameen Gul",
+          "5": "Murali Vijay",
+          "784": "Athar Mahmood",
+          "791": "Rehan Afridi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CT1": "Kashif Noor",
+          "CWM": "Salman Khan JNR",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FTY": "Afaq Afridi",
+          "HQ": "Hasan Ali",
+          "QLT": "Fawad Arshad"
+        },
+        "partnerships": []
+      },
       "runs": 150,
       "team": "FATA Region",
       "wickets": 10
     },
     {
       "balls": 586,
+      "card": {
+        "bat": [
+          "17Y.52.93.7.0.200.137.2.FTY.791/-/",
+          "FPT.18.36.3.0.70.38.5.8FV/-/",
+          "QP6.8.21.1.0.103.62.2.8FV.791/-/",
+          "4QM.37.31.7.0.159.109.1.QLT/-/",
+          "FPU.111.181.11.2.560.388.2.9T2.791/-/",
+          "CYO.50.93.10.0.375.260.5.QLT/-/",
+          "13P.32.32.4.2.435.304.2.8FV.CN3/-/",
+          "FP1.46.70.6.0.554.382.2.8FV.9MV/-/",
+          "HQ.6.4.0.1.558.388.2.8FV.QLT/-/",
+          "784.3.10.0.0/-",
+          "CYP.23.17.3.1.586.417.2.9T2.CT1/-/"
+        ],
+        "bowl": [
+          "FTY.126.186.3.1",
+          "9T2.106.160.4.2",
+          "8FV.88.156.3.5",
+          "QLT.59.72.0.2",
+          "CN4.10.12.0.0"
+        ],
+        "extras": "17.11.1.2.0",
+        "names": {
+          "13P": "Amad Butt",
+          "17Y": "Mohammad Huraira",
+          "4QM": "Abdullah Shafique",
+          "5": "Murali Vijay",
+          "784": "Athar Mahmood",
+          "791": "Rehan Afridi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CT1": "Kashif Noor",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "FPT": "Abdul Rehman",
+          "FPU": "Mohsin Riaz",
+          "FTY": "Afaq Afridi",
+          "HQ": "Hasan Ali",
+          "QLT": "Fawad Arshad",
+          "QP6": "Muhammad Hamza"
+        },
+        "partnerships": []
+      },
       "runs": 417,
       "team": "Sialkot Region Blue",
       "wickets": 10
     },
     {
       "balls": 545,
+      "card": {
+        "bat": [
+          "9MV.35.44.5.0.85.71.5.HQ/-/",
+          "CT1.107.202.14.0.414.249.2.CYP.CYO/-/",
+          "CWM.1.7.0.0.97.85.2.HQ.FP1/-/",
+          "9T2.0.1.0.0.98.85.1.HQ/-/",
+          "CN3.22.65.4.0.210.124.2.13P.FP1/-/",
+          "QLT.67.88.7.4.383.235.5.784/-/",
+          "8FV.28.75.4.0.545.304.2.CYP.FP1/-/",
+          "CN4.15.53.2.0.512.276.1.784/-/",
+          "791.10.7.2.0.526.296.5.784/-/",
+          "3CF.0.2.0.0.528.296.2.784.FP1/-/",
+          "FTY.4.6.1.0/-"
+        ],
+        "bowl": [
+          "HQ.49.78.4.3",
+          "CYP.64.125.4.2",
+          "784.76.126.2.4",
+          "13P.54.126.4.1",
+          "CYO.52.90.3.0"
+        ],
+        "extras": "0.9.1.5.0",
+        "names": {
+          "13P": "Amad Butt",
+          "3CF": "Sameen Gul",
+          "5": "Murali Vijay",
+          "784": "Athar Mahmood",
+          "791": "Rehan Afridi",
+          "8FV": "Mohammad Sarwar Afridi",
+          "9MV": "Mohammad Farooq",
+          "9T2": "Arshadullah",
+          "CN3": "Mohammad Usman",
+          "CN4": "Mohammad Wasim Khan",
+          "CT1": "Kashif Noor",
+          "CWM": "Salman Khan JNR",
+          "CYO": "Hamza Nazar",
+          "CYP": "Shoaib Akhtar Jnr",
+          "FP1": "Afzal Manzoor",
+          "FTY": "Afaq Afridi",
+          "HQ": "Hasan Ali",
+          "QLT": "Fawad Arshad"
+        },
+        "partnerships": []
+      },
       "runs": 304,
       "team": "FATA Region",
       "wickets": 10

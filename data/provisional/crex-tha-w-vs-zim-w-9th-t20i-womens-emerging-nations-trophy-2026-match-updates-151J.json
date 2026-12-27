@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8P3.56.49.7.0.103.93.2.1HE.1HK/21.16-98.49/",
+          "DFI.9.8.2.0.14.10.2.1HD.1H7/16.34-91.81/",
+          "W2.2.7.0.0.26.24.5.1HD/26.15-101.95/",
+          "U8.9.17.1.0.65.63.1.1HK/24.49-104.82/",
+          "WK.16.27.0.0/23.77-92.13",
+          "DG7.11.12.2.0.120.110.1.1HA/18.92-113.89/",
+          "6CC/8.21-95.76",
+          "8P2/12.00-133.33",
+          "109/13.19-81.61",
+          "B48/8.00-160.00",
+          "WA/8.40-53.16"
+        ],
+        "bowl": [
+          "1HD.20.24.0.2",
+          "1HA.28.24.0.1",
+          "DOZ.14.6.0.0",
+          "1HK.27.24.0.1",
+          "1HL.11.24.1.0",
+          "1HE.10.18.0.1"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "109": "Chiedza Dhururu",
+          "1H7": "Naruemol Chaiwai",
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HE": "Chanida Sutthiruang",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "2": "Ganapathi Vignesh",
+          "6CC": "Nyasha Gwanzura",
+          "8P2": "Michelle Mavunga",
+          "8P3": "Kelis Ndhlovu",
+          "B48": "Olinder Chare",
+          "DFI": "Beloved Biza",
+          "DG7": "Christine Mutasa",
+          "DOZ": "Chayanisa Phengpaen",
+          "U8": "Chipo Mugeri-Tiripano",
+          "W2": "Sharne Mayers",
+          "WA": "Nomvelo Sibanda",
+          "WK": "Josephine Nkomo"
+        },
+        "partnerships": [
+          "8P3.0.6.DFI.9.8.10.14",
+          "8P3.10.5.W2.2.7.14.12",
+          "8P3.27.22.U8.9.17.39.39",
+          "8P3.19.16.WK.11.22.30.38",
+          "WK.5.5.DG7.11.12.17.17"
+        ]
+      },
       "runs": 110,
       "team": "Zimbabwe Women",
       "wickets": 5
     },
     {
       "balls": 100,
+      "card": {
+        "bat": [
+          "1H9.2.3.0.0.7.6.2.DG7.6CC/31.41-100.03/",
+          "1HD.19.15.2.0.25.24.2.8P2.WK/12.00-85.47/",
+          "1HH.1.6.0.0.22.22.1.DG7/29.60-91.73/",
+          "1H7.6.6.0.0.43.34.1.DG7/23.43-81.85/",
+          "6V6.5.4.1.0.31.31.1.DG7/11.24-73.60/",
+          "QOH.0.3.0.0.34.31.2.DG7.WA/20.00-86.96/",
+          "1HE.0.1.0.0.35.31.1.DG7/13.99-89.44/",
+          "1HL.10.14.1.0.63.53.2.B48.DG7/6.39-59.64/",
+          "1HK.15.28.0.0.89.74.2.B48.DFI/4.38-77.09/",
+          "1HA.14.15.0.0/13.50-72.13",
+          "DOZ.1.6.0.0.100.82.2.B48.WA/4.00-400.00/"
+        ],
+        "bowl": [
+          "WA.14.12.0.0",
+          "DG7.10.24.2.6",
+          "8P2.19.12.0.1",
+          "6CC.7.12.0.0",
+          "B48.11.22.0.3",
+          "DFI.18.18.0.0"
+        ],
+        "extras": "3.0.5.1.0",
+        "names": {
+          "1H7": "Naruemol Chaiwai",
+          "1H9": "Natthakan Chantham",
+          "1HA": "Thipatcha Puttawong",
+          "1HD": "Phannita Maya",
+          "1HE": "Chanida Sutthiruang",
+          "1HH": "Nannapat Koncharoenkai",
+          "1HK": "Onnicha Kamchomphu",
+          "1HL": "Suleeporn Laomi",
+          "2": "Ganapathi Vignesh",
+          "6CC": "Nyasha Gwanzura",
+          "6V6": "Aphisara Suwanchonrathi",
+          "8P2": "Michelle Mavunga",
+          "B48": "Olinder Chare",
+          "DFI": "Beloved Biza",
+          "DG7": "Christine Mutasa",
+          "DOZ": "Chayanisa Phengpaen",
+          "QOH": "Sarnsiree Plant",
+          "WA": "Nomvelo Sibanda",
+          "WK": "Josephine Nkomo"
+        },
+        "partnerships": [
+          "1H9.2.3.1HD.3.4.6.7",
+          "1HD.15.9.1HH.1.6.16.15",
+          "1HD.1.2.1H7.1.1.2.3",
+          "1H7.2.2.6V6.5.4.7.6",
+          "1H7.0.0.QOH.0.3.0.3",
+          "1H7.0.0.1HE.0.1.0.1",
+          "1H7.3.3.1HL.0.5.3.8",
+          "1HL.10.9.1HK.4.12.19.21",
+          "1HK.11.16.1HA.8.10.21.26",
+          "1HA.6.5.DOZ.1.6.8.11"
+        ]
+      },
       "runs": 82,
       "team": "Thailand Women",
       "wickets": 10

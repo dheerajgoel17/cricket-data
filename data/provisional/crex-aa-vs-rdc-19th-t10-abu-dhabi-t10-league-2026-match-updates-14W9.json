@@ -6,12 +6,112 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1IL.9.9.1.0.25.49.2.IY.1FV/37.78-197.67/",
+          "1BR.51.22.3.5.39.83.1.ME/44.75-235.53/",
+          "DB.37.20.4.2.58.122.2.AO.CO/24.42-201.37/",
+          "4U.15.10.2.0/24.72-187.84",
+          "B8.1.1.0.0/27.11-200.55",
+          "CD/11.00-125.00",
+          "162/14.40-130.91",
+          "NG/15.50-153.90",
+          "1JM/2.50-50.00",
+          "IK/6.00-60.00",
+          "G2I/16.00-177.78"
+        ],
+        "bowl": [
+          "4XS.15.12.0.0",
+          "7TJ.18.6.0.0",
+          "AO.27.12.0.1",
+          "IY.17.12.0.1",
+          "CO.20.6.0.0",
+          "ME.25.12.0.1"
+        ],
+        "extras": "0.2.7.2.0",
+        "names": {
+          "162": "Alishan Sharafu",
+          "1BR": "Paul Walter",
+          "1FV": "Obus Pienaar",
+          "1IL": "Tom Kohler-Cadmore",
+          "1JM": "Richard Gleeson",
+          "2": "Ganapathi Vignesh",
+          "4U": "Andre Russell",
+          "4XS": "Maheesh Theekshana",
+          "7TJ": "Aayan Afzal Khan",
+          "AO": "Chris Jordan",
+          "B8": "Moeen Ali",
+          "CD": "Sam Billings",
+          "CO": "Keemo Paul",
+          "DB": "Liam Livingstone",
+          "G2I": "Muhammad Arfan",
+          "IK": "Alzarri Joseph",
+          "IY": "Dushmantha Chameera",
+          "ME": "Gulbadin Naib",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "1IL.9.9.1BR.36.16.49.25",
+          "1BR.15.6.DB.16.9.34.15",
+          "DB.21.11.4U.14.9.39.20",
+          "4U.1.1.B8.1.1.2.2"
+        ]
+      },
       "runs": 124,
       "team": "Arabian Aces",
       "wickets": 3
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "1CQ.5.4.1.0.7.11.3.1JM/17.44-177.40/",
+          "B6.57.31.4.5/29.58-219.69",
+          "3DX.0.1.0.0.8.11.2.1JM.4U/22.16-191.59/",
+          "ME.21.11.1.2.31.46.2.G2I.4U/26.38-170.16/",
+          "EH.21.8.2.2.45.86.2.IK.4U/27.72-217.30/",
+          "CO.5.5.1.0/37.67-201.79",
+          "1FV/2.00-40.00",
+          "7TJ/14.00-135.48",
+          "AO/19.43-191.55",
+          "IY/0.00-0.00",
+          "4XS/8.00-72.73"
+        ],
+        "bowl": [
+          "IK.22.12.0.1",
+          "1JM.11.12.0.2",
+          "NG.21.12.0.0",
+          "4U.37.12.0.0",
+          "G2I.21.12.0.1"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "1CQ": "Brandon King",
+          "1FV": "Obus Pienaar",
+          "1JM": "Richard Gleeson",
+          "2": "Ganapathi Vignesh",
+          "3DX": "Muhammad Waseem",
+          "4U": "Andre Russell",
+          "4XS": "Maheesh Theekshana",
+          "7TJ": "Aayan Afzal Khan",
+          "AO": "Chris Jordan",
+          "B6": "Nicholas Pooran",
+          "CO": "Keemo Paul",
+          "EH": "Sherfane Rutherford",
+          "G2I": "Muhammad Arfan",
+          "IK": "Alzarri Joseph",
+          "IY": "Dushmantha Chameera",
+          "ME": "Gulbadin Naib",
+          "NG": "Dwaine Pretorius"
+        },
+        "partnerships": [
+          "1CQ.5.4.B6.6.3.11.7",
+          "B6.0.0.3DX.0.1.0.1",
+          "B6.13.12.ME.21.11.35.23",
+          "B6.18.6.EH.21.8.40.14",
+          "B6.20.10.CO.5.5.27.15"
+        ]
+      },
       "runs": 113,
       "team": "Royal Desert Champions",
       "wickets": 4

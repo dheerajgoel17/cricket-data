@@ -6,24 +6,210 @@
   "innings": [
     {
       "balls": 513,
+      "card": {
+        "bat": [
+          "FQM.64.83.11.0.155.107.2.CWU.B06/-/",
+          "QLU.16.39.1.0.81.40.5.13O/-/",
+          "725.148.215.20.3.513.378.2.13O.13N/-/",
+          "9PC.4.2.1.0.163.129.2.CWU.B1J/-/",
+          "CN9.13.43.2.0.236.155.5.13N/-/",
+          "QP3.0.1.0.0.237.155.5.13N/-/",
+          "322.0.1.0.0.238.155.5.13N/-/",
+          "N51.117.77.14.7.381.295.1.13N/-/",
+          "GN.13.31.2.0.450.338.2.13N.D0I/-/",
+          "36F.1.4.0.0.462.352.1.13N/-/",
+          "QNN.0.17.0.0/-"
+        ],
+        "bowl": [
+          "QNO.43.114.5.0",
+          "13N.100.108.2.6",
+          "13O.67.105.3.2",
+          "M76.74.48.0.0",
+          "CWU.79.108.2.2",
+          "D0I.13.30.2.0"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "725": "Omair Yousuf",
+          "9PC": "Haroon Arshad",
+          "B06": "Rizwan Ali",
+          "B1J": "Raja Hamza Waheed",
+          "CN9": "Rameez Aziz",
+          "CWU": "Azan Tariq",
+          "D0I": "Hammad Khan",
+          "FQM": "Abdullah Fazal",
+          "GN": "Mir Hamza",
+          "M76": "Mohammad Qaiser",
+          "N51": "Mohammad Raza",
+          "QLU": "Abdul Basit",
+          "QNN": "Asad Umar",
+          "QNO": "Sajid Raza",
+          "QP3": "Umar Farooq"
+        },
+        "partnerships": []
+      },
       "runs": 378,
       "team": "Karachi Region Blues",
       "wickets": 10
     },
     {
       "balls": 516,
+      "card": {
+        "bat": [
+          "B12.8.20.2.0.34.15.5.QNN/-/",
+          "B06.23.42.4.0.88.53.1.36F/-/",
+          "B1J.121.174.12.2.421.260.2.GN.QP3/-/",
+          "B1H.0.1.0.0.89.53.2.36F.QLU/-/",
+          "796.81.150.12.0.349.231.3.QNN/-/",
+          "D0I.21.49.2.0.451.276.1.N51/-/",
+          "CWU.51.54.9.1.516.330.2.36F.322/-/",
+          "13N.4.11.1.0.464.282.1.N51/-/",
+          "QNO.6.12.1.0.506.329.3.GN/-/",
+          "13O.0.5.0.0.512.330.4.QNN/-/",
+          "M76.0.0.0.0/-"
+        ],
+        "bowl": [
+          "GN.66.132.3.2",
+          "QNN.95.132.3.2",
+          "N51.62.66.1.2",
+          "36F.78.168.3.3",
+          "CN9.16.18.0.0"
+        ],
+        "extras": "10.3.0.2.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "796": "Sarmad Bhatti",
+          "B06": "Rizwan Ali",
+          "B12": "Azeem Bari",
+          "B1H": "Sudais Ulfat",
+          "B1J": "Raja Hamza Waheed",
+          "CN9": "Rameez Aziz",
+          "CWU": "Azan Tariq",
+          "D0I": "Hammad Khan",
+          "GN": "Mir Hamza",
+          "M76": "Mohammad Qaiser",
+          "N51": "Mohammad Raza",
+          "QLU": "Abdul Basit",
+          "QNN": "Asad Umar",
+          "QNO": "Sajid Raza",
+          "QP3": "Umar Farooq"
+        },
+        "partnerships": []
+      },
       "runs": 330,
       "team": "Islamabad Region",
       "wickets": 10
     },
     {
       "balls": 360,
+      "card": {
+        "bat": [
+          "FQM.153.148.22.4.279.254.2.D0I.M76/-/",
+          "QLU.21.35.5.0.77.49.1.CWU/-/",
+          "725.104.117.16.0.316.301.1.D0I/-/",
+          "N51.39.30.2.4.335.325.2.13O.B06/-/",
+          "9PC.3.7.0.0.338.325.1.CWU/-/",
+          "CN9.6.11.0.0/-",
+          "QP3.11.12.0.0/-",
+          "322/-",
+          "36F/-",
+          "QNN/-",
+          "GN/-"
+        ],
+        "bowl": [
+          "QNO.13.30.2.0",
+          "13O.51.66.1.1",
+          "D0I.108.102.0.2",
+          "13N.34.24.0.0",
+          "CWU.78.84.2.2",
+          "M76.49.48.0.0",
+          "B1H.4.6.0.0"
+        ],
+        "extras": "1.4.0.0.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "725": "Omair Yousuf",
+          "9PC": "Haroon Arshad",
+          "B06": "Rizwan Ali",
+          "B1H": "Sudais Ulfat",
+          "CN9": "Rameez Aziz",
+          "CWU": "Azan Tariq",
+          "D0I": "Hammad Khan",
+          "FQM": "Abdullah Fazal",
+          "GN": "Mir Hamza",
+          "M76": "Mohammad Qaiser",
+          "N51": "Mohammad Raza",
+          "QLU": "Abdul Basit",
+          "QNN": "Asad Umar",
+          "QNO": "Sajid Raza",
+          "QP3": "Umar Farooq"
+        },
+        "partnerships": []
+      },
       "runs": 342,
       "team": "Karachi Region Blues",
       "wickets": 5
     },
     {
       "balls": 256,
+      "card": {
+        "bat": [
+          "B12.2.9.0.0.15.4.5.GN/-/",
+          "B06.2.8.0.0.20.4.2.QNN.CN9/-/",
+          "B1J.19.27.4.0.66.30.1.GN/-/",
+          "B1H.22.52.3.0.120.70.2.N51.322/-/",
+          "796.20.35.2.0.128.72.2.N51.FQM/-/",
+          "D0I.26.74.5.0.250.122.2.N51.FQM/-/",
+          "CWU.4.2.1.0.130.76.1.N51/-/",
+          "13N.4.3.1.0.137.81.1.36F/-/",
+          "13O.2.12.0.0.170.93.1.36F/-/",
+          "QNO.20.36.4.0.256.134.2.GN.QP3/-/",
+          "M76.4.2.1.0/-"
+        ],
+        "bowl": [
+          "GN.36.58.2.3",
+          "QNN.24.60.2.1",
+          "36F.32.90.5.2",
+          "N51.37.48.0.4"
+        ],
+        "extras": "1.4.0.4.0",
+        "names": {
+          "13N": "Haris Rauf",
+          "13O": "Musa Khan",
+          "2": "Ganapathi Vignesh",
+          "322": "Saifullah Bangash",
+          "36F": "Abrar Ahmed",
+          "796": "Sarmad Bhatti",
+          "B06": "Rizwan Ali",
+          "B12": "Azeem Bari",
+          "B1H": "Sudais Ulfat",
+          "B1J": "Raja Hamza Waheed",
+          "CN9": "Rameez Aziz",
+          "CWU": "Azan Tariq",
+          "D0I": "Hammad Khan",
+          "FQM": "Abdullah Fazal",
+          "GN": "Mir Hamza",
+          "M76": "Mohammad Qaiser",
+          "N51": "Mohammad Raza",
+          "QNN": "Asad Umar",
+          "QNO": "Sajid Raza",
+          "QP3": "Umar Farooq"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "Islamabad Region",
       "wickets": 10

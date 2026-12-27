@@ -6,12 +6,116 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "214.2.3.0.0.3.2.1.J7H/25.27-174.65/",
+          "8K.30.17.3.1.54.106.12/18.78-165.56/",
+          "B7.51.26.5.3.38.72.2.HH.1ZX/27.79-184.36/",
+          "D8.15.9.1.1.60.123.2.GE.J7H/30.76-202.83/",
+          "FD.17.5.1.2/22.57-180.57",
+          "97/32.38-211.43",
+          "1SA/11.67-155.56",
+          "BOV/-",
+          "9M/21.00-105.00",
+          "AM/7.00-100.00",
+          "CJ4/6.00-120.00"
+        ],
+        "bowl": [
+          "J7H.19.12.0.1",
+          "HH.23.12.0.1",
+          "5K.25.12.0.0",
+          "A5R.27.12.0.0",
+          "GE.27.12.0.1"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "1SA": "Chris Green",
+          "1ZX": "Max Bryant",
+          "2": "Ganapathi Vignesh",
+          "214": "Kyle Mayers",
+          "5K": "Sunil Narine",
+          "8K": "Alex Hales",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "A5R": "Muhammad Rohid Khan",
+          "AM": "Hardus Viljoen",
+          "B7": "Shimron Hetmyer",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "D8": "Rovman Powell",
+          "FD": "Kusal Perera",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "J7H": "Tahir Zaman"
+        },
+        "partnerships": [
+          "214.2.3.8K.0.0.2.3",
+          "8K.17.9.B7.51.26.70.35",
+          "D8.15.9.FD.17.5.51.14"
+        ]
+      },
       "runs": 123,
       "team": "Emirates Eagles",
       "wickets": 4
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "JR.42.18.3.4.32.63.1.BOV/19.93-183.22/",
+          "B57.12.8.1.1.21.49.1.1SA/33.56-218.84/",
+          "1ZX.9.10.1.0.42.75.2.97.FD/44.00-220.00/",
+          "5K.7.4.0.1.38.72.1.97/5.28-130.14/",
+          "5R.23.9.2.2.52.99.4.9M/15.90-162.71/",
+          "1CR.3.5.0.0.54.101.12/18.43-170.86/",
+          "GE.1.1.0.0/21.29-183.95",
+          "13R.11.4.2.0.58.113.4.D8.FD/8.00-200.00/",
+          "J7H.0.1.0.0.59.113.2.97.1SA/17.00-141.67/",
+          "HH.1.1.0.0/8.00-72.73",
+          "A5R/0.00-0.00"
+        ],
+        "bowl": [
+          "9M.26.12.0.0",
+          "1SA.17.12.0.1",
+          "AM.29.12.0.0",
+          "BOV.9.6.0.1",
+          "97.17.12.0.3",
+          "CJ4.16.6.0.0"
+        ],
+        "extras": "0.0.4.1.0",
+        "names": {
+          "13R": "Khushdil Shah",
+          "1CR": "Romario Shepherd",
+          "1SA": "Chris Green",
+          "1ZX": "Max Bryant",
+          "2": "Ganapathi Vignesh",
+          "5K": "Sunil Narine",
+          "5R": "Kieron Pollard",
+          "97": "David Wiese",
+          "9M": "Trent Boult",
+          "A5R": "Muhammad Rohid Khan",
+          "AM": "Hardus Viljoen",
+          "B57": "Khawaja Nafay",
+          "BOV": "Hilal Afghan",
+          "CJ4": "Haider Razzaq",
+          "D8": "Rovman Powell",
+          "FD": "Kusal Perera",
+          "GE": "Shadab Khan",
+          "HH": "Mohammad Amir",
+          "J7H": "Tahir Zaman",
+          "JR": "Andre Fletcher"
+        },
+        "partnerships": [
+          "JR.36.13.B57.12.8.49.21",
+          "JR.6.5.1ZX.7.7.14.12",
+          "1ZX.2.2.5K.7.4.9.6",
+          "1ZX.0.1.5R.1.3.3.4",
+          "5R.22.6.1CR.2.4.24.10",
+          "GE.1.1.13R.11.4.14.5",
+          "GE.0.0.J7H.0.1.0.1",
+          "GE.0.0.HH.1.1.1.1"
+        ]
+      },
       "runs": 114,
       "team": "UAE Bulls",
       "wickets": 8
