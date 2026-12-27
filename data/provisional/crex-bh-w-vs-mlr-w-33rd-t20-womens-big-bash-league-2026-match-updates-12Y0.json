@@ -6,12 +6,126 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "37H.15.14.3.0.24.21.1.T8/22.57-127.71/",
+          "37F.0.1.0.0.8.7.1.T8/25.52-132.83/",
+          "37X.13.20.2.0.53.59.2.T7.9QM/25.61-107.25/",
+          "6B2.23.15.2.1.46.52.4.PP/19.58-129.83/",
+          "65J.15.11.2.0.77.93.2.T8.389/28.56-110.78/",
+          "9Q4.21.15.4.0.75.90.2.T8.9QM/8.33-100.00/",
+          "B3U.21.21.0.1.113.132.1.PU/11.22-102.02/",
+          "FG9.17.15.1.0.111.131.2.PU.9QM/8.75-92.11/",
+          "EYM.3.5.0.0/15.50-101.64",
+          "142.3.3.0.0/4.78-102.38",
+          "FE3/3.00-75.00"
+        ],
+        "bowl": [
+          "TN.22.24.0.0",
+          "T8.20.24.0.4",
+          "B3S.27.18.0.0",
+          "T7.26.24.0.1",
+          "PP.13.6.0.0",
+          "PU.28.24.0.2"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "142": "Sarah Glenn",
+          "2": "Ganapathi Vignesh",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "37X": "Georgia Redmayne",
+          "389": "Nicole Faltum",
+          "65J": "Yastika Bhatia",
+          "6B2": "Orla Prendergast",
+          "9Q4": "Lucy Hamilton",
+          "9QM": "Annie Wikman",
+          "B3S": "Milly Illingworth",
+          "B3U": "Sianna Ginger",
+          "EYM": "Mikayla Wrigley",
+          "FE3": "Lily Bassingthwaighte",
+          "FG9": "Lucinda Bourke",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "37H.6.7.37F.0.1.7.8",
+          "37H.9.7.37X.4.9.14.16",
+          "37X.8.7.6B2.23.15.31.22",
+          "37X.1.4.65J.6.3.7.7",
+          "65J.9.7.9Q4.21.15.31.22",
+          "65J.0.1.B3U.3.1.3.2",
+          "B3U.18.19.FG9.17.15.38.34",
+          "B3U.0.1.EYM.1.1.1.2",
+          "EYM.2.4.142.3.3.5.7"
+        ]
+      },
       "runs": 137,
       "team": "Brisbane Heat Women",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "3EV.30.32.2.1.81.93.2.37H.6B2/15.23-118.89/",
+          "PU.10.8.2.0.16.18.3.9Q4/21.18-108.58/",
+          "T8.18.16.1.1.46.52.2.37F.B3U/20.91-107.42/",
+          "T7.29.26.4.0.85.97.1.142/31.37-134.36/",
+          "1H0.19.17.3.0.109.125.2.B3U.65J/20.33-129.32/",
+          "PP.0.1.0.0.86.97.1.142/19.43-111.36/",
+          "389.12.11.2.0.113.128.2.B3U.65J/17.15-109.14/",
+          "37Q.4.4.0.0/22.28-106.14",
+          "9QM.8.5.1.0/9.00-128.57",
+          "B3S/5.83-92.11",
+          "TN/7.45-110.81"
+        ],
+        "bowl": [
+          "FE3.15.12.0.0",
+          "37H.18.18.0.1",
+          "9Q4.36.24.0.1",
+          "142.15.24.0.2",
+          "B3U.13.12.0.2",
+          "37F.25.24.0.1",
+          "6B2.13.6.0.0"
+        ],
+        "extras": "1.2.5.0.0",
+        "names": {
+          "142": "Sarah Glenn",
+          "1H0": "Chloe Lesleigh Tryon",
+          "2": "Ganapathi Vignesh",
+          "37F": "Grace Harris",
+          "37H": "Charli Knott",
+          "37Q": "Courtney Webb",
+          "389": "Nicole Faltum",
+          "3EV": "Tess Flintoff",
+          "65J": "Yastika Bhatia",
+          "6B2": "Orla Prendergast",
+          "9Q4": "Lucy Hamilton",
+          "9QM": "Annie Wikman",
+          "B3S": "Milly Illingworth",
+          "B3U": "Sianna Ginger",
+          "FE3": "Lily Bassingthwaighte",
+          "PP": "Deandra Dottin",
+          "PU": "Hayley Kristen Matthews",
+          "T7": "Georgia Wareham",
+          "T8": "Sophie Molineux",
+          "TN": "Tayla Vlaeminck"
+        },
+        "partnerships": [
+          "3EV.7.8.PU.10.8.18.16",
+          "3EV.13.14.T8.18.16.34.30",
+          "3EV.10.10.T7.29.25.41.35",
+          "T7.0.1.1H0.4.3.4.4",
+          "1H0.0.0.PP.0.1.0.1",
+          "1H0.15.14.389.11.9.28.23",
+          "389.1.2.37Q.2.2.3.4",
+          "37Q.2.2.9QM.8.5.10.7"
+        ]
+      },
       "runs": 138,
       "team": "Melbourne Renegades Women",
       "wickets": 7

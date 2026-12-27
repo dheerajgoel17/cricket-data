@@ -6,12 +6,103 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "H5L.0.4.0.0.7.3.1.1HR/-/",
+          "G0.7.5.0.1.11.14.1.1HR/-/",
+          "4L7.6.7.1.0.18.18.1.39H/-/",
+          "9Q.39.19.2.3/-",
+          "QQ7.0.1.0.0.20.19.2.1C0.EBI/-/",
+          "CPY.17.9.2.1.29.36.8.498.1HR/-/",
+          "QRB.0.1.0.0.30.36.5.498/-/",
+          "9R5.3.7.0.0.42.57.2.39H.EBI/-/",
+          "C6.0.3.0.0.48.66.1.498/-/",
+          "QQN.1.2.0.0.52.69.1.HH/-/",
+          "QQM.0.2.0.0/-"
+        ],
+        "bowl": [
+          "HH.4.12.0.1",
+          "1HR.25.12.0.2",
+          "39H.16.12.0.2",
+          "1C0.15.12.0.1",
+          "498.19.12.0.3"
+        ],
+        "extras": "0.2.6.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1HR": "James Fuller",
+          "2": "Ganapathi Vignesh",
+          "39H": "Rakibul Hasan",
+          "498": "Crishan Kalugamage",
+          "4L7": "James Wharton",
+          "9Q": "Vijay Shankar",
+          "9R5": "Pidusha Fernando",
+          "C6": "KC Cariappa",
+          "CPY": "Abdul Khaliq Khan",
+          "EBI": "Yuvraj Samra",
+          "G0": "Dawid Malan",
+          "H5L": "Syed Zain Abbas",
+          "HH": "Mohammad Amir",
+          "QQ7": "Moiz Naveed",
+          "QQM": "Sahas Arachchige",
+          "QQN": "Shekar Singh",
+          "QRB": "Sravan Konidena"
+        },
+        "partnerships": []
+      },
       "runs": 81,
       "team": "Venice Livewire",
       "wickets": 9
     },
     {
       "balls": 53,
+      "card": {
+        "bat": [
+          "AKJ.14.7.2.1.10.21.1.C6/-/",
+          "EBI.22.17.3.0.40.61.2.4L7.G0/-/",
+          "BLU.1.2.0.0.14.24.1.QQN/-/",
+          "1C0.4.4.1.0.23.35.1.9Q/0.00-0.00/",
+          "1HR.6.2.0.1.26.42.1.QQN/60.00-193.55/",
+          "498.1.2.0.0.31.50.1.C6/-/",
+          "QQB.7.10.0.0.50.69.2.QQM.4L7/-/",
+          "ICN.0.1.0.0.41.61.1.4L7/-/",
+          "39H.2.3.0.0.46.64.2.CPY.9R5/-/",
+          "ICJ.2.2.0.0/-",
+          "HH.6.3.0.1.53.75.2.QQM.4L7/-/"
+        ],
+        "bowl": [
+          "9Q.31.12.0.1",
+          "C6.10.12.0.2",
+          "QQN.11.12.0.2",
+          "4L7.9.6.0.2",
+          "CPY.4.6.0.1",
+          "QQM.9.5.0.2"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "1C0": "Samit Patel",
+          "1HR": "James Fuller",
+          "2": "Ganapathi Vignesh",
+          "39H": "Rakibul Hasan",
+          "498": "Crishan Kalugamage",
+          "4L7": "James Wharton",
+          "9Q": "Vijay Shankar",
+          "9R5": "Pidusha Fernando",
+          "AKJ": "Marcus Campopiano",
+          "BLU": "Zain Ali",
+          "C6": "KC Cariappa",
+          "CPY": "Abdul Khaliq Khan",
+          "EBI": "Yuvraj Samra",
+          "G0": "Dawid Malan",
+          "HH": "Mohammad Amir",
+          "ICJ": "Musharraf Muzaffar",
+          "ICN": "Arslan Muhammad",
+          "QQB": "Vishal Dilshan",
+          "QQM": "Sahas Arachchige",
+          "QQN": "Shekar Singh"
+        },
+        "partnerships": []
+      },
       "runs": 75,
       "team": "Brescia Lions",
       "wickets": 10

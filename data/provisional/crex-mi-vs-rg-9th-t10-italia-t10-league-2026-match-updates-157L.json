@@ -6,12 +6,101 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "JUN.10.11.2.0.17.14.1.6TX/-/",
+          "G7D.0.6.0.0.8.10.1.C0F/-/",
+          "4A5.30.15.0.4.31.52.4.L0M/-/",
+          "20S.24.12.1.3.41.72.5.C0F/-/",
+          "AKI.20.10.1.2/-",
+          "6R6.2.6.0.0.48.85.1.KY6/-/",
+          "IAS/-",
+          "49R/-",
+          "QQ5/-",
+          "9R9/-",
+          "QQ6/-"
+        ],
+        "bowl": [
+          "C0F.12.12.0.2",
+          "3FG.14.12.0.0",
+          "6TX.4.12.0.1",
+          "KY6.19.6.0.1",
+          "EJR.28.6.0.0",
+          "L0M.22.12.0.0"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "20S": "Anderson Phillip",
+          "3FG": "Daniel Douthwaite",
+          "49R": "Sharif SM Raihan",
+          "4A5": "Chowdhury Shoel Ahmed",
+          "6R6": "Kadeem Alleyne",
+          "6TX": "Luc Benkenstein",
+          "9R9": "Ali Hasan",
+          "AKI": "Gian-Piero Meade",
+          "C0F": "Jaspreet Singh",
+          "EJR": "Amir Hamza",
+          "G7D": "Asad Tanveer",
+          "IAS": "Tharidu Heshan",
+          "JUN": "Mohammad Chowdhury",
+          "KY6": "Navjot Sidhu",
+          "L0M": "Bilal Muhammad",
+          "QQ5": "Nikulas Warnakulasuriya",
+          "QQ6": "Asim Munir"
+        },
+        "partnerships": []
+      },
       "runs": 103,
       "team": "Milan Icons",
       "wickets": 5
     },
     {
       "balls": 34,
+      "card": {
+        "bat": [
+          "4IM.75.20.5.8.33.101.2.IAS.G7D/-/",
+          "C0E.23.10.2.2.27.89.1.9R9/-/",
+          "6TX.2.3.0.0/-",
+          "3FG.4.1.1.0/-",
+          "EOQ/-",
+          "QRA/-",
+          "QQC/-",
+          "L0M/-",
+          "EJR/-",
+          "KY6/-",
+          "C0F/-"
+        ],
+        "bowl": [
+          "49R.38.12.0.0",
+          "20S.17.6.0.0",
+          "9R9.10.6.0.1",
+          "4A5.29.6.0.0",
+          "IAS.11.4.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "20S": "Anderson Phillip",
+          "3FG": "Daniel Douthwaite",
+          "49R": "Sharif SM Raihan",
+          "4A5": "Chowdhury Shoel Ahmed",
+          "4IM": "Will Smeed",
+          "6TX": "Luc Benkenstein",
+          "9R9": "Ali Hasan",
+          "C0E": "Anthony Mosca",
+          "C0F": "Jaspreet Singh",
+          "EJR": "Amir Hamza",
+          "EOQ": "Amandeep Singh",
+          "G7D": "Asad Tanveer",
+          "IAS": "Tharidu Heshan",
+          "KY6": "Navjot Sidhu",
+          "L0M": "Bilal Muhammad",
+          "QQC": "Kishan Eranga",
+          "QRA": "Akram Muzammil"
+        },
+        "partnerships": []
+      },
       "runs": 105,
       "team": "Rome Gladiators",
       "wickets": 2

@@ -6,12 +6,101 @@
   "innings": [
     {
       "balls": 88,
+      "card": {
+        "bat": [
+          "XM.16.8.2.1.21.24.2.A2D.F0H/-/",
+          "MJU.7.11.1.0.16.17.5.7UP/-/",
+          "F0G.23.25.2.1.74.77.1.7UP/-/",
+          "ON6.12.11.1.1.33.36.4/-/",
+          "8JQ.8.5.0.1.44.55.4/-/",
+          "GTU.6.12.0.0.65.74.5.A2Z/-/",
+          "B7B.2.5.0.0.79.79.1.LB8/-/",
+          "7VL.1.4.0.0.85.83.1.7UP/-/",
+          "CPG.4.6.1.0.87.84.1.7UP/-/",
+          "GTT.1.1.0.0/-",
+          "7WO.0.1.0.0.88.84.5.7UP/-/"
+        ],
+        "bowl": [
+          "GW3.15.12.0.0",
+          "A2D.19.18.0.1",
+          "7UP.15.22.0.5",
+          "A2Z.22.12.0.1",
+          "LB8.12.24.0.1"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7UP": "Shakeel Ahmed",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "8JQ": "Abdul Rauf Atta Ullah",
+          "A2D": "Faisal Shah",
+          "A2Z": "GL Yashas",
+          "B7B": "Nadeem Khan",
+          "CPG": "Shahzad Rahim",
+          "F0G": "Savindu Parera",
+          "F0H": "Anshuman Alevur",
+          "GTT": "Pasindu Madhawa",
+          "GTU": "Asif Khan",
+          "GW3": "Farman Ullah",
+          "LB8": "Usman Afridi",
+          "MJU": "Sadeep K Hewadewage",
+          "ON6": "Shivansh Kapoor",
+          "XM": "Mehran Khan"
+        },
+        "partnerships": []
+      },
       "runs": 84,
       "team": "IAS Invincibles",
       "wickets": 10
     },
     {
       "balls": 68,
+      "card": {
+        "bat": [
+          "7TZ.59.39.6.3/-",
+          "F0H.15.21.2.0.56.70.1.B7B/-/",
+          "CJK.0.1.0.0.57.70.1.B7B/-/",
+          "D1B.7.7.1.0/-",
+          "C2N/-",
+          "A2D/-",
+          "GW3/-",
+          "Q1A/-",
+          "7UP/-",
+          "LB8/-",
+          "A2Z/-"
+        ],
+        "bowl": [
+          "7WO.17.12.0.0",
+          "CPG.13.12.0.0",
+          "MJU.11.6.0.0",
+          "B7B.11.20.0.2",
+          "7VL.19.12.0.0",
+          "GTT.10.6.0.0"
+        ],
+        "extras": "0.4.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7TZ": "Zohaib Amanat",
+          "7UP": "Shakeel Ahmed",
+          "7VL": "Muzahir Raza",
+          "7WO": "Imran Mohammed",
+          "A2D": "Faisal Shah",
+          "A2Z": "GL Yashas",
+          "B7B": "Nadeem Khan",
+          "C2N": "Aashish Mahesh",
+          "CJK": "Sanju Sanjeev",
+          "CPG": "Shahzad Rahim",
+          "D1B": "Ameer Zeeshan",
+          "F0H": "Anshuman Alevur",
+          "GTT": "Pasindu Madhawa",
+          "GW3": "Farman Ullah",
+          "LB8": "Usman Afridi",
+          "MJU": "Sadeep K Hewadewage",
+          "Q1A": "Kamleshwaran Ambikapathy"
+        },
+        "partnerships": []
+      },
       "runs": 85,
       "team": "Yalla Shabab Giants",
       "wickets": 2

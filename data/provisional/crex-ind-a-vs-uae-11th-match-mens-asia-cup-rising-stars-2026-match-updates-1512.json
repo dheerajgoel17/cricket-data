@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7TK.2.4.0.0.4.2.2.8OH.177/-/",
+          "16L.8.15.1.0.31.20.2.5SH.1DH/-/",
+          "39.130.144.12.4.277.220.1.5SH/-/",
+          "APN.28.46.2.0.132.91.5.62Y/-/",
+          "8VQ.25.37.2.0.205.151.2.1D8.8OH/-/",
+          "D2O.2.7.0.0.214.154.2.5SH.A23/-/",
+          "3DW.36.36.1.1/-",
+          "G2J.0.1.0.0.278.220.2.5SH.15Q/-/",
+          "7R8.7.9.0.0.295.243.2.A23.15Q/-/",
+          "D7S.1.2.0.0/-",
+          "8VZ/-"
+        ],
+        "bowl": [
+          "8OH.63.60.0.1",
+          "5SH.43.60.0.4",
+          "A23.48.60.0.1",
+          "62Y.28.42.0.1",
+          "15Q.21.24.0.0",
+          "DR.22.30.0.0",
+          "1D8.23.24.0.1"
+        ],
+        "extras": "0.1.8.1.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "16L": "Ansh Tandon",
+          "177": "Kumar Kushagra",
+          "1D8": "Shahbaz Ahmed",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "39": "Harpreet Singh Bhatia",
+          "3DW": "Basil Hameed",
+          "5SH": "Arshad Khan",
+          "62Y": "Harsh Dubey",
+          "7R8": "Zahid Ali",
+          "7TK": "Aryansh Sharma",
+          "8OH": "Harshit Rana",
+          "8VQ": "Ethan Carl D'Souza",
+          "8VZ": "Simranjeet Singh Kang",
+          "A23": "Suryansh Shedge",
+          "APN": "Muhammad Shahdad",
+          "D2O": "Aftab Alam Shah",
+          "D7S": "Uddish Suri",
+          "DR": "Rinku Singh",
+          "G2J": "Ibrar Ahmad"
+        },
+        "partnerships": [
+          "7TK.2.4.16L.0.0.2.4",
+          "16L.8.15.39.10.12.18.27",
+          "39.38.55.APN.28.46.71.101",
+          "39.34.37.8VQ.25.37.60.74",
+          "39.1.2.D2O.2.7.3.9",
+          "39.47.38.3DW.17.25.66.63",
+          "3DW.0.0.G2J.0.1.0.1",
+          "3DW.16.8.7R8.7.9.23.17",
+          "3DW.3.3.D7S.1.2.6.5"
+        ]
+      },
       "runs": 249,
       "team": "United Arab Emirates",
       "wickets": 8
     },
     {
       "balls": 86,
+      "card": {
+        "bat": [
+          "DBT.204.53.7.28.77.245.2.3DW.7TK/-/",
+          "1DH.12.5.1.1.21.68.5.G2J/11.00-84.62/",
+          "EN.3.4.0.0.34.108.2.7R8.D2O/53.00-121.37/",
+          "DR.27.19.2.2/-",
+          "177.1.5.0.0/-",
+          "15Q/65.33-83.76",
+          "A23/5.00-55.56",
+          "1D8/-",
+          "62Y/-",
+          "8OH/10.50-150.00",
+          "5SH/-"
+        ],
+        "bowl": [
+          "7R8.52.24.0.1",
+          "G2J.71.18.0.1",
+          "3DW.59.20.0.1",
+          "8VZ.22.12.0.0",
+          "D7S.48.12.0.0"
+        ],
+        "extras": "2.0.5.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "177": "Kumar Kushagra",
+          "1D8": "Shahbaz Ahmed",
+          "1DH": "Abhishek Sharma",
+          "2": "Ganapathi Vignesh",
+          "3DW": "Basil Hameed",
+          "5SH": "Arshad Khan",
+          "62Y": "Harsh Dubey",
+          "7R8": "Zahid Ali",
+          "7TK": "Aryansh Sharma",
+          "8OH": "Harshit Rana",
+          "8VZ": "Simranjeet Singh Kang",
+          "A23": "Suryansh Shedge",
+          "D2O": "Aftab Alam Shah",
+          "D7S": "Uddish Suri",
+          "DBT": "Vaibhav Sooryavanshi",
+          "DR": "Rinku Singh",
+          "EN": "Prabhsimran Singh",
+          "G2J": "Ibrar Ahmad"
+        },
+        "partnerships": [
+          "DBT.54.16.1DH.12.5.68.21",
+          "DBT.35.9.EN.3.4.40.13",
+          "DBT.115.28.DR.19.15.137.43",
+          "DR.8.4.177.1.5.9.9"
+        ]
+      },
       "runs": 254,
       "team": "India A",
       "wickets": 3
