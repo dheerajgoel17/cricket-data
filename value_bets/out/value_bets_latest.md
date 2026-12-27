@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-27 23:00 IST
+# Cricket value bets - 2026-12-28 00:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 10 prices
-- **smarkets**: ok, 272 prices
-- **feedl**: ok, 430 prices, 12 events
+- **smarkets**: ok, 342 prices
+- **feedl**: ok, 514 prices, 14 events
 - **feedg**: ok, 16 prices, 2 events
 - **feedk**: ok, 164 prices, 5 events
-- **feede**: ok, 136 prices, 6 events
+- **feede**: ok, 160 prices, 7 events
 - **feedf**: ok, 130 prices, 6 events
 - **feedj**: ok, 573 prices, 7 events
-- **feedh**: ok, 1092 prices, 36 events
-- **feedi**: ok, 1116 prices, 20 events
+- **feedh**: ok, 1408 prices, 38 events
+- **feedi**: ok, 1387 prices, 22 events
 
-Matches starting in next 168h: **19**, markets priced: **197**, value bets: **8** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **20**, markets priced: **238**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,6 +37,6 @@ Matches starting in next 168h: **19**, markets priced: **197**, value bets: **8*
 - **Hobart Hurricanes vs Melbourne Stars / G9182 batter_fours / Shai Hope under 2.5** - why: Model 65% vs market 50% for under 2.5 fours; form 2.2 fours/inn recency-weighted T20 (n_eff 81.2; last 5: 4, 3, 1, 4, 1), bats in 98% of games played; at Bellerive Oval, Hobart: 5 inns avg 1.8; context adj: venue environment +6%, team H2H context -5%, at this venue -2%. Notes: 2 market source(s) for fair price; model 0.647 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **South Africa (Women) vs India (Women) / To score 50 - Tazmin Brits / Tazmin Brits 50+ no** - why: Model 85% vs market 79% for 50+ runs; form 28.0 runs/inn recency-weighted T20 (n_eff 30.1; last 5: 51, 22, 35, 46, 15), bats in 94% of games played; at JB Marks Oval, Potchefstroom: 2 inns avg 11.5; vs India Women: 1 inns avg 51.0; context adj: opposition strength +2%; weather: rain chance up to 78%, high humidity 88%. Notes: 4 market source(s) for fair price; model 0.853 vs market 0.795; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 78% rain chance, 0.4 mm forecast during the match - shortened match or void props possible
 
-Unmatched team names (add to mappings/teams.csv): Ghani Glass (male), Ghani Value Glass (male), Hyderabad Kingsmen Academy (male), Kelvin Cc (male), Khan Research Laboratories (male), Khan Research Labs (male), Kingsmen Academy (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
+Unmatched team names (add to mappings/teams.csv): Ghani Glass (male), Ghani Value Glass (male), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Kingsmen Academy (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 137.3s. Snapshot: `odds_20261227T173050Z.jsonl.gz`
+Runtime 149.6s. Snapshot: `odds_20261227T183049Z.jsonl.gz`
