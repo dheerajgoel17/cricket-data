@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-27T08:46:55Z",
+ "generated_at_utc": "2026-12-27T08:58:14Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 68.9,
+   "hours_after_end": 69.1,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -62,7 +62,6 @@
   "ap-vs-mgly-7th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XO": "2026-12-19T09:17:56Z",
   "ap-vs-miz-10th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XR": "2026-12-21T09:24:17Z",
   "ap-vs-sikm-14th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XV": "2026-12-24T13:46:37Z",
-  "asm-vs-kar-34th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142F": "2026-12-19T08:51:57Z",
   "asm-vs-tri-52nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142X": "2026-12-21T09:24:17Z",
   "asm-vs-up-67th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143C": "2026-12-24T13:31:11Z",
   "auck-vs-nb-2nd-t20-super-smash-2026-27-match-updates-14TM": "2026-12-27T06:51:00Z",
@@ -70,7 +69,6 @@
   "ban-w-vs-nz-w-2nd-odi-bangladesh-women-tour-of-new-zealand-2026-match-updates-12K9": "2026-12-21T03:50:00Z",
   "ban-w-vs-nz-w-3rd-odi-bangladesh-women-tour-of-new-zealand-2026-match-updates-12KA": "2026-12-23T08:20:43Z",
   "ben-vs-ker-66th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143B": "2026-12-24T13:31:11Z",
-  "ben-vs-odsa-36th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142H": "2026-12-19T08:51:57Z",
   "ben-vs-pdc-51st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142W": "2026-12-21T09:24:17Z",
   "bhr-vs-bhu-final-bhutan-t20i-tri-series-2026-match-updates-15H1": "2026-12-19T11:33:01Z",
   "bihr-vs-mp-59th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1431": "2026-12-21T09:24:17Z",
@@ -140,7 +138,6 @@
   "jk-vs-saur-73rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143F": "2026-12-24T13:46:37Z",
   "kar-vs-ker-49th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142U": "2026-12-21T09:24:17Z",
   "kar-vs-pdc-68th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143D": "2026-12-24T13:31:11Z",
-  "ker-vs-tri-35th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142G": "2026-12-19T08:51:57Z",
   "kuw-vs-nep-27th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156P": "2026-12-21T08:51:14Z",
   "lab-vs-pep-5th-t20-national-t20-cup-silver-2026-match-updates-15NL": "2026-12-19T10:15:32Z",
   "lab-vs-sib-9th-t20-national-t20-cup-silver-2026-match-updates-15NP": "2026-12-20T10:50:56Z",
@@ -168,7 +165,6 @@
   "odsa-vs-tri-65th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143A": "2026-12-24T13:31:11Z",
   "odsa-vs-up-50th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142V": "2026-12-21T09:24:17Z",
   "pak-w-vs-wi-w-3rd-odi-pakistan-women-tour-of-west-indies-2026-match-updates-1587": "2026-12-20T23:52:02Z",
-  "pdc-vs-up-33rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142E": "2026-12-19T08:51:57Z",
   "pem-vs-pep-final-national-t20-cup-silver-2026-match-updates-15QK": "2026-12-26T10:48:29Z",
   "pem-vs-qub-7th-t20-national-t20-cup-silver-2026-match-updates-15NN": "2026-12-19T10:15:32Z",
   "pem-vs-rar-15th-t20-national-t20-cup-silver-2026-match-updates-15NV": "2026-12-21T10:17:46Z",
