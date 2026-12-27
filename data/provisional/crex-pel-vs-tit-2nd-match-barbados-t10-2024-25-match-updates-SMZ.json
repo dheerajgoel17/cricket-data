@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "GF3.53.23.8.2/-",
+          "103.4.7.1.0.14.22.2.BT.2XD/16.00-200.00/",
+          "16H.32.17.1.4.40.69.3.2XA/-/",
+          "NC.5.3.1.0.44.78.2.2XD.5YN/32.50-169.57/",
+          "BHB.20.10.1.2/-",
+          "GF2/-",
+          "FQH/-",
+          "GF4/-",
+          "GF7/-",
+          "GF5/-",
+          "DBB/-"
+        ],
+        "bowl": [
+          "2XA.27.12.0.1",
+          "2XD.16.12.0.1",
+          "BT.2.6.0.1",
+          "GEW.30.12.0.0",
+          "GEY.20.6.0.0",
+          "GEV.29.12.0.0"
+        ],
+        "extras": "1.1.10.0.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "16H": "Nyeem Young",
+          "2XA": "Chemar Holder",
+          "2XD": "Akeem Jordan",
+          "5": "Murali Vijay",
+          "5YN": "Jonathan Drakes",
+          "BHB": "Jerome Jones",
+          "BT": "Carlos Brathwaite",
+          "DBB": "Nathan Sealy",
+          "FQH": "Matthew Jones",
+          "GEV": "Jaden Edmund",
+          "GEW": "Jamar Ifil",
+          "GEY": "Isaiah Folkes",
+          "GF2": "Carlos Maynard",
+          "GF3": "Shian Brathwaite",
+          "GF4": "Ian Boyce",
+          "GF5": "Kemar Harte",
+          "GF7": "Steffaun Griffith",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         14,
         69,
@@ -21,6 +67,53 @@
     },
     {
       "balls": 58,
+      "card": {
+        "bat": [
+          "5YO.0.1.0.0.1.1.2.GF5.NC/-/",
+          "GEX.48.17.6.3.30.73.2.103.NC/-/",
+          "5YN.22.9.2.2.16.44.2.103.GF2/-/",
+          "FPJ.0.1.0.0.17.44.2.103.NC/-/",
+          "BT.1.4.0.0.32.73.2.GF7.16H/11.17-138.14/",
+          "GEW.24.11.4.1/-",
+          "92S.1.3.0.0.37.82.5.16H/-/",
+          "2XD.26.14.1.2/-",
+          "GEV/-",
+          "GEY/-",
+          "2XA/-"
+        ],
+        "bowl": [
+          "GF5.29.12.0.1",
+          "FQH.20.6.0.0",
+          "103.14.12.0.3",
+          "BHB.22.6.0.0",
+          "GF7.19.12.0.1",
+          "16H.24.10.0.1"
+        ],
+        "extras": "0.4.4.2.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "16H": "Nyeem Young",
+          "2XA": "Chemar Holder",
+          "2XD": "Akeem Jordan",
+          "5": "Murali Vijay",
+          "5YN": "Jonathan Drakes",
+          "5YO": "Zachary McCaskie",
+          "92S": "Ravendra Persaud",
+          "BHB": "Jerome Jones",
+          "BT": "Carlos Brathwaite",
+          "FPJ": "Nimar Bolden",
+          "FQH": "Matthew Jones",
+          "GEV": "Jaden Edmund",
+          "GEW": "Jamar Ifil",
+          "GEX": "Kyle Jordan",
+          "GEY": "Isaiah Folkes",
+          "GF2": "Carlos Maynard",
+          "GF5": "Kemar Harte",
+          "GF7": "Steffaun Griffith",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         1,
         16,

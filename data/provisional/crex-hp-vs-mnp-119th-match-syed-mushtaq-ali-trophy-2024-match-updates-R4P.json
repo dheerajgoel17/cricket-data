@@ -6,12 +6,101 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "G4J.9.15.2.0.22.15.2.5IH.G0W/8.50-60.71/",
+          "61P.41.37.4.1.76.67.8.5IS.7P8/28.79-96.47/",
+          "65B.4.6.1.0.41.34.2.5IY.G0W/9.00-60.00/",
+          "61S.3.6.0.0.53.42.2.5IS.5LK/17.50-96.15/",
+          "A1B.23.24.0.2.97.87.1.5IH/7.29-102.48/",
+          "AN3.16.16.1.1.111.115.2.5IH.5IP/13.00-98.73/",
+          "5UL.15.10.2.0.116.123.2.5IY.5LK/13.04-118.11/",
+          "5UD.13.4.3.0/9.91-102.83",
+          "614.3.2.0.0/9.25-78.72",
+          "5VI/5.00-55.56",
+          "G2Z/1.00-100.00"
+        ],
+        "bowl": [
+          "FH0.22.24.0.0",
+          "5IH.31.24.0.3",
+          "5IY.28.24.0.2",
+          "5IP.28.24.0.0",
+          "5IS.20.24.0.2"
+        ],
+        "extras": "4.1.2.0.0",
+        "names": {
+          "5IH": "Kanwar Abhinay Singh",
+          "5IP": "Ankush Bedi",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5LK": "Ayush Jamwal",
+          "5UD": "Ahmed Shah",
+          "5UL": "Rex Rajkumar Singh",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "61P": "Kangabam Priyojit Singh",
+          "61S": "Johnson Singh",
+          "65B": "Ulenyai Khwairakpam",
+          "7P8": "Mani Sharma",
+          "A1B": "Chingakham Bidash",
+          "AN3": "Pheiroijam Jotin Singh",
+          "FH0": "Divesh Sharma",
+          "G0W": "Mridul Surroch",
+          "G2Z": "Rohit Singh",
+          "G4J": "Sougrakpam Singh"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "Manipur",
       "wickets": 7
     },
     {
       "balls": 83,
+      "card": {
+        "bat": [
+          "7DM.72.46.9.2/18.33-101.85",
+          "7T3.5.9.0.0.31.43.2.5VI.61S/32.00-109.09/",
+          "G0W.36.13.5.2.56.92.5.614/7.50-107.14/",
+          "7P8.14.15.1.0/53.00-120.45",
+          "5IH/2.50-125.00",
+          "5IP/17.00-212.50",
+          "7P7/22.24-182.61",
+          "5IY/0.00-0.00",
+          "5IS/17.60-124.82",
+          "9V/32.60-142.15",
+          "FH0/1.00-25.00"
+        ],
+        "bowl": [
+          "5UL.22.24.0.0",
+          "AN3.23.12.0.0",
+          "G2Z.34.18.0.0",
+          "5VI.25.12.0.1",
+          "614.31.17.0.1"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "5IH": "Kanwar Abhinay Singh",
+          "5IP": "Ankush Bedi",
+          "5IS": "Mayank Dagar",
+          "5IY": "Arpit Guleria",
+          "5UL": "Rex Rajkumar Singh",
+          "5VI": "Bishworjit Konthoujam",
+          "614": "L Kishan Singha",
+          "61S": "Johnson Singh",
+          "7DM": "Shubham Arora",
+          "7P7": "Sumeet Verma",
+          "7P8": "Mani Sharma",
+          "7T3": "Ankit Kalsi",
+          "9V": "Rishi Dhawan",
+          "AN3": "Pheiroijam Jotin Singh",
+          "FH0": "Divesh Sharma",
+          "G0W": "Mridul Surroch",
+          "G2Z": "Rohit Singh"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Himachal Pradesh",
       "wickets": 2

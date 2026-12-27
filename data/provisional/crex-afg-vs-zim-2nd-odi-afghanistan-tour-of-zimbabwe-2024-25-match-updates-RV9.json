@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "17A.104.128.8.4.256.228.2.DB4.OY/24.67-74.75/",
+          "65G.84.101.11.1.210.191.1.DB4/9.00-47.37/",
+          "1CG.5.15.0.0.234.210.2.DB4.OY/47.47-98.26/",
+          "IM.1.5.0.0.243.213.2.8R1.84U/35.33-70.93/",
+          "4EK.29.30.4.0/33.23-67.58",
+          "8S.18.16.0.1.293.275.2.8R1.P4/27.48-87.00/",
+          "YG.5.5.0.0.300.286.2.OY.FO/23.69-67.44/",
+          "CE/19.51-104.42",
+          "7SI/10.00-90.91",
+          "93C/12.33-105.71",
+          "5XK/3.50-31.82"
+        ],
+        "bowl": [
+          "OY.49.60.1.1",
+          "8R1.70.60.2.2",
+          "DB4.53.60.0.3",
+          "C18.14.10.0.0",
+          "84U.7.8.0.0",
+          "1W3.35.42.1.0",
+          "FO.42.60.0.0"
+        ],
+        "extras": "6.10.24.0.0",
+        "names": {
+          "17A": "Sediqullah Atal",
+          "1CG": "Azmatullah Omarzai",
+          "1W3": "Sean Williams",
+          "4EK": "Hashmatullah Shahidi",
+          "5XK": "Fazalhaq Farooqi",
+          "65G": "Abdul Malik",
+          "7SI": "Naveed Zadran",
+          "8": "Shadab Jakati",
+          "84U": "Brian Bennett",
+          "8R1": "Trevor Gwandu",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "C18": "Tinotenda Maposa",
+          "CE": "Rashid Khan",
+          "DB4": "Newman Nyamhuri",
+          "FO": "Sikandar Raza",
+          "IM": "Rahmat Shah",
+          "OY": "Richard Ngarava",
+          "P4": "Craig Ervine",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "17A.82.109.65G.84.101.191.210",
+          "17A.9.9.1CG.5.15.19.24",
+          "17A.1.4.IM.1.5.3.9",
+          "17A.12.6.4EK.2.7.15.13",
+          "4EK.25.21.8S.18.16.47.37",
+          "4EK.2.2.YG.5.5.11.7"
+        ]
+      },
       "runs": 286,
       "team": "Afghanistan",
       "wickets": 6
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "3G1.0.6.0.0.6.0.4.4EK/15.00-68.18/",
+          "19K.3.10.0.0.25.4.2.5XK.YG/15.71-68.11/",
+          "17D.1.12.0.0.33.5.2.1CG.17A/17.00-71.16/",
+          "P4.4.11.1.0.42.11.2.5XK.17A/32.88-75.88/",
+          "1W3.16.18.2.0.69.32.1.93C/37.51-86.73/",
+          "FO.19.32.3.0/36.13-86.09",
+          "84U.0.2.0.0.71.32.2.93C.17A/17.75-94.67/",
+          "DB4.1.5.0.0.86.45.1.7SI/0.00-0.00/",
+          "OY.8.8.2.0.100.53.2.7SI.YG/13.06-84.23/",
+          "8R1.0.1.0.0.101.53.5.7SI/4.00-50.00/",
+          "C18.0.2.0.0.107.54.8.93C.YG/-/"
+        ],
+        "bowl": [
+          "5XK.15.36.2.2",
+          "1CG.17.30.0.1",
+          "93C.9.23.2.3",
+          "7SI.13.18.1.3"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "17A": "Sediqullah Atal",
+          "17D": "Dion Myers",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "1W3": "Sean Williams",
+          "3G1": "Ben Curran",
+          "4EK": "Hashmatullah Shahidi",
+          "5XK": "Fazalhaq Farooqi",
+          "7SI": "Naveed Zadran",
+          "8": "Shadab Jakati",
+          "84U": "Brian Bennett",
+          "8R1": "Trevor Gwandu",
+          "93C": "Allah Mohammad Ghazanfar",
+          "C18": "Tinotenda Maposa",
+          "DB4": "Newman Nyamhuri",
+          "FO": "Sikandar Raza",
+          "OY": "Richard Ngarava",
+          "P4": "Craig Ervine",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "3G1.0.6.19K.0.0.0.6",
+          "19K.3.10.17D.1.9.4.19",
+          "17D.0.3.P4.0.5.1.8",
+          "P4.4.6.1W3.2.3.6.9",
+          "1W3.14.15.FO.6.12.21.27",
+          "FO.0.0.84U.0.2.0.2",
+          "FO.12.10.DB4.1.5.13.15",
+          "FO.0.6.OY.8.8.8.14",
+          "FO.0.0.8R1.0.1.0.1",
+          "FO.1.4.C18.0.2.1.6"
+        ]
+      },
       "runs": 54,
       "team": "Zimbabwe",
       "wickets": 10

@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 222,
+      "card": {
+        "bat": [
+          "9PE.0.4.0.0.4.2.2.D71.G59/50.50-65.58/",
+          "9N2.0.3.0.0.15.7.2.D71.G56/72.00-87.20/",
+          "D22.28.65.2.0.149.74.2.D5R.G56/69.00-98.22/",
+          "9T4.18.41.3.0.87.49.2.D5R.D71/36.60-98.39/",
+          "9PD.2.8.0.0.97.53.4.G5B/5.00-125.00/",
+          "9PC.10.30.0.0.161.79.1.G5C/6.00-54.55/",
+          "9LW.32.32.1.3.203.113.2.G5A.D5R/5.00-40.00/",
+          "B1U.8.29.0.0/29.00-84.06",
+          "FUX.1.4.0.0.213.116.4.G54/2.00-200.00/",
+          "FUT.0.1.0.0.217.116.5.D5R/0.00-0.00/",
+          "DA7.0.5.0.0.222.116.1.D5R/0.00-0.00/"
+        ],
+        "bowl": [
+          "D71.23.36.0.2",
+          "G5C.23.48.0.1",
+          "G53.13.48.2.0",
+          "D5R.24.42.1.4",
+          "G59.15.30.0.0",
+          "G57.11.6.0.0",
+          "G5A.7.12.1.1"
+        ],
+        "extras": "0.0.17.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9LW": "Farhan Yousaf",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9PD": "Naveed Ahmed Khan",
+          "9PE": "Usman Khan JNR",
+          "9T4": "Saad Baig",
+          "B1U": "Faham ul Haq",
+          "D22": "Mohammad Riazullah",
+          "D5R": "Iqbal Hossain Emmon",
+          "D71": "Maruf Mridha",
+          "DA7": "Ali Raza",
+          "FUT": "Abdul Subhan",
+          "FUX": "Umar Zaib",
+          "G53": "Rizan Hossain",
+          "G54": "Zawad Abrar",
+          "G56": "Farid Hasan Faysal",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5A": "Debasish Sarkar",
+          "G5B": "Kalam Siddiki Aleen",
+          "G5C": "MD Al Fahad"
+        },
+        "partnerships": [
+          "9PE.0.4.9N2.0.0.2.4",
+          "9N2.0.3.D22.1.8.5.11",
+          "D22.18.31.9T4.18.41.42.72",
+          "D22.1.2.9PD.2.8.4.10",
+          "D22.8.24.9PC.9.28.21.52",
+          "9PC.1.2.9LW.4.10.5.12",
+          "9LW.28.22.B1U.6.20.34.42",
+          "B1U.2.6.FUX.1.4.3.10",
+          "B1U.0.3.FUT.0.1.0.4",
+          "B1U.0.0.DA7.0.5.0.5"
+        ]
+      },
       "runs": 116,
       "team": "Pakistan U19",
       "wickets": 10
     },
     {
       "balls": 133,
+      "card": {
+        "bat": [
+          "G54.17.25.4.0.44.28.2.FUT.9PE/27.67-90.22/",
+          "G5B.0.14.0.0.37.20.2.DA7.B1U/53.67-65.45/",
+          "G57.61.42.7.3/81.50-73.42",
+          "D5L.26.36.4.0.101.85.2.9PD.9N2/6.50-53.42/",
+          "G53.5.17.0.0/1.67-38.46",
+          "G5A/18.50-61.67",
+          "D71/0.00-0.00",
+          "G5C/0.00-0.00",
+          "G56/15.67-69.12",
+          "D5R/23.00-135.29",
+          "G59/14.00-107.69"
+        ],
+        "bowl": [
+          "DA7.40.54.3.1",
+          "FUX.36.30.1.0",
+          "FUT.27.30.0.1",
+          "9PD.13.19.0.1"
+        ],
+        "extras": "4.0.6.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "9N2": "Shahzaib Khan",
+          "9PD": "Naveed Ahmed Khan",
+          "9PE": "Usman Khan JNR",
+          "B1U": "Faham ul Haq",
+          "D5L": "Mohammad Shihab James",
+          "D5R": "Iqbal Hossain Emmon",
+          "D71": "Maruf Mridha",
+          "DA7": "Ali Raza",
+          "FUT": "Abdul Subhan",
+          "FUX": "Umar Zaib",
+          "G53": "Rizan Hossain",
+          "G54": "Zawad Abrar",
+          "G56": "Farid Hasan Faysal",
+          "G57": "Azizul Hakim",
+          "G59": "Samiun Basir Ratul",
+          "G5A": "Debasish Sarkar",
+          "G5B": "Kalam Siddiki Aleen",
+          "G5C": "MD Al Fahad"
+        },
+        "partnerships": [
+          "G54.17.23.G5B.0.14.20.37",
+          "G54.0.2.G57.8.5.8.7",
+          "G57.25.21.D5L.26.36.57.57",
+          "G57.28.16.G53.5.17.35.33"
+        ]
+      },
       "runs": 120,
       "team": "Bangladesh U19",
       "wickets": 3

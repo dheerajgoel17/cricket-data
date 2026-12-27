@@ -5,6 +5,54 @@
   "innings": [
     {
       "balls": 56,
+      "card": {
+        "bat": [
+          "3G1.15.22.1.0.43.41.2.1CG.YG/-/",
+          "19K.6.8.1.0.20.13.1.1CG/16.46-67.94/",
+          "84U.0.1.0.0.21.13.2.1CG.8S/23.67-95.95/",
+          "17D.12.12.1.0.42.41.5.93C/17.63-69.46/",
+          "P4.1.3.0.0/32.87-75.91",
+          "1W3.0.3.0.0.46.41.2.1CG.YG/37.79-86.77/",
+          "FO.1.7.0.0/36.12-86.19",
+          "DB4/-",
+          "29Z/5.32-49.81",
+          "OY/13.06-84.23",
+          "8R1/4.00-50.00"
+        ],
+        "bowl": [
+          "5XK.21.18.0.0",
+          "1CG.18.26.0.4",
+          "93C.5.12.0.1"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "17D": "Dion Myers",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "1W3": "Sean Williams",
+          "2": "Ganapathi Vignesh",
+          "29Z": "Blessing Muzarabani",
+          "3G1": "Ben Curran",
+          "5XK": "Fazalhaq Farooqi",
+          "84U": "Brian Bennett",
+          "8R1": "Trevor Gwandu",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "DB4": "Newman Nyamhuri",
+          "FO": "Sikandar Raza",
+          "OY": "Richard Ngarava",
+          "P4": "Craig Ervine",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "3G1.6.12.19K.6.8.13.20",
+          "3G1.0.0.84U.0.1.0.1",
+          "3G1.9.9.17D.12.12.28.21",
+          "3G1.0.1.P4.0.0.0.1",
+          "P4.0.0.1W3.0.3.0.3",
+          "P4.1.3.FO.1.7.3.10"
+        ]
+      },
       "runs": 44,
       "team": "Zimbabwe",
       "wickets": 5

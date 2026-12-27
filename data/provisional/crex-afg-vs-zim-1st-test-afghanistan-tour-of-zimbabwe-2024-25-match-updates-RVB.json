@@ -5,6 +5,67 @@
   "innings": [
     {
       "balls": 812,
+      "card": {
+        "bat": [
+          "6I3.9.30.1.0.57.43.2.7SI.GI/49.00-49.49/",
+          "3G1.68.74.11.0.153.92.1.93C/-/",
+          "6I2.46.115.4.1.267.170.2.YJ.17A/47.00-22.76/",
+          "1W3.154.174.10.3.543.383.2.7SI.IM/41.07-56.67/",
+          "17D.27.38.3.0.332.220.3.93C/31.33-40.69/",
+          "P4.104.176.10.0.662.465.2.4G0.GI/33.60-49.80/",
+          "84U.110.124.5.4/8.00-28.57",
+          "GJ.0.2.0.0.664.465.1.4G0/11.71-39.81/",
+          "DB4.26.38.2.1.730.506.2.YJ.GI/-/",
+          "29Z.19.34.1.1.787.548.1.1CG/11.78-46.90/",
+          "8R1.3.9.0.0.812.586.2.93C.GI/-/"
+        ],
+        "bowl": [
+          "7SI.109.138.1.2",
+          "1CG.66.114.1.1",
+          "93C.127.182.3.3",
+          "YJ.127.168.0.2",
+          "4G0.101.156.2.2",
+          "65G.23.36.1.0",
+          "4EK.16.18.0.0"
+        ],
+        "extras": "1.16.1.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "17A": "Sediqullah Atal",
+          "17D": "Dion Myers",
+          "1CG": "Azmatullah Omarzai",
+          "1W3": "Sean Williams",
+          "29Z": "Blessing Muzarabani",
+          "3G1": "Ben Curran",
+          "4EK": "Hashmatullah Shahidi",
+          "4G0": "Zia-ur-Rehman",
+          "65G": "Abdul Malik",
+          "6I2": "Takudzwanashe Kaitano",
+          "6I3": "Joylord Gumbie",
+          "7SI": "Naveed Zadran",
+          "84U": "Brian Bennett",
+          "8R1": "Trevor Gwandu",
+          "93C": "Allah Mohammad Ghazanfar",
+          "DB4": "Newman Nyamhuri",
+          "GI": "Afsar Zazai",
+          "GJ": "Brandon Mavuta",
+          "IM": "Rahmat Shah",
+          "P4": "Craig Ervine",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "6I3.9.30.3G1.34.27.43.57",
+          "3G1.34.47.6I2.13.49.49.96",
+          "6I2.33.66.1W3.44.48.78.114",
+          "1W3.22.28.17D.27.38.50.66",
+          "1W3.88.98.P4.66.114.163.212",
+          "P4.38.62.84U.42.57.82.119",
+          "84U.0.0.GJ.0.2.0.2",
+          "84U.15.28.DB4.26.38.41.66",
+          "84U.22.23.29Z.19.34.42.57",
+          "84U.31.16.8R1.3.9.38.25"
+        ]
+      },
       "fow": [
         57,
         153,
@@ -23,6 +84,65 @@
     },
     {
       "balls": 1182,
+      "card": {
+        "bat": [
+          "17A.3.6.0.0.11.3.1.8R1/-/",
+          "65G.23.55.1.0.135.64.2.29Z.3G1/5.50-68.75/",
+          "IM.234.424.23.3.762.428.2.DB4.3G1/32.11-54.68/",
+          "4EK.246.474.21.0.1157.679.5.84U/40.42-45.50/",
+          "GI.113.169.5.3.1103.639.2.1W3.8R0/23.78-46.12/",
+          "4E7.29.42.3.0/0.00-0.00",
+          "1CG.0.1.0.0.1158.679.3.84U/-/",
+          "4G0.5.7.0.0.1174.688.2.1W3.19K/5.75-34.85/",
+          "93C.6.4.0.1.1179.699.2.84U.8R1/-/",
+          "7SI.0.1.0.0.1180.699.1.84U/13.67-35.65/",
+          "YJ.0.2.0.0.1182.699.5.84U/2.00-14.04/"
+        ],
+        "bowl": [
+          "29Z.52.168.7.1",
+          "8R1.142.198.1.1",
+          "DB4.82.138.2.1",
+          "1W3.145.270.1.2",
+          "GJ.152.240.0.0",
+          "84U.95.168.1.5"
+        ],
+        "extras": "12.19.6.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "17A": "Sediqullah Atal",
+          "19K": "Tadiwanashe Marumani",
+          "1CG": "Azmatullah Omarzai",
+          "1W3": "Sean Williams",
+          "29Z": "Blessing Muzarabani",
+          "3G1": "Ben Curran",
+          "4E7": "Shahidullah Kamal",
+          "4EK": "Hashmatullah Shahidi",
+          "4G0": "Zia-ur-Rehman",
+          "65G": "Abdul Malik",
+          "7SI": "Naveed Zadran",
+          "84U": "Brian Bennett",
+          "8R0": "Johnathan Campbell",
+          "8R1": "Trevor Gwandu",
+          "93C": "Allah Mohammad Ghazanfar",
+          "DB4": "Newman Nyamhuri",
+          "GI": "Afsar Zazai",
+          "GJ": "Brandon Mavuta",
+          "IM": "Rahmat Shah",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "17A.3.6.65G.0.5.3.11",
+          "65G.23.50.IM.34.74.61.124",
+          "IM.200.350.4EK.141.280.364.630",
+          "4EK.88.172.GI.113.169.211.341",
+          "4EK.17.22.4E7.23.32.40.54",
+          "4E7.0.0.1CG.0.1.0.1",
+          "4E7.4.9.4G0.5.7.9.16",
+          "4E7.2.1.93C.6.4.11.5",
+          "4E7.0.0.7SI.0.1.0.1",
+          "4E7.0.0.YJ.0.2.0.2"
+        ]
+      },
       "fow": [
         11,
         135,
@@ -53,6 +173,58 @@
     },
     {
       "balls": 204,
+      "card": {
+        "bat": [
+          "6I3.24.58.3.0.118.73.2.YJ.4EK/49.00-49.49/",
+          "3G1.41.61.6.0.122.75.4.4E7.GI/-/",
+          "6I2.5.6.0.0.131.81.5.YJ/47.00-22.76/",
+          "1W3.35.40.4.0/41.07-56.67",
+          "17D.4.13.1.0.149.88.1.93C/31.33-40.69/",
+          "P4.22.26.2.0/33.60-49.80",
+          "84U/8.00-28.57",
+          "GJ/11.71-39.81",
+          "DB4/-",
+          "29Z/11.78-46.90",
+          "8R1/-"
+        ],
+        "bowl": [
+          "7SI.18.36.2.0",
+          "93C.34.36.0.1",
+          "4G0.28.54.0.0",
+          "1CG.8.18.0.0",
+          "YJ.43.60.0.2"
+        ],
+        "extras": "0.11.0.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "17D": "Dion Myers",
+          "1CG": "Azmatullah Omarzai",
+          "1W3": "Sean Williams",
+          "29Z": "Blessing Muzarabani",
+          "3G1": "Ben Curran",
+          "4E7": "Shahidullah Kamal",
+          "4EK": "Hashmatullah Shahidi",
+          "4G0": "Zia-ur-Rehman",
+          "6I2": "Takudzwanashe Kaitano",
+          "6I3": "Joylord Gumbie",
+          "7SI": "Naveed Zadran",
+          "84U": "Brian Bennett",
+          "8R1": "Trevor Gwandu",
+          "93C": "Allah Mohammad Ghazanfar",
+          "DB4": "Newman Nyamhuri",
+          "GI": "Afsar Zazai",
+          "GJ": "Brandon Mavuta",
+          "P4": "Craig Ervine",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "6I3.24.58.3G1.41.60.73.118",
+          "3G1.0.1.6I2.2.3.2.4",
+          "6I2.3.3.1W3.3.6.6.9",
+          "1W3.3.5.17D.4.13.7.18",
+          "1W3.29.29.P4.22.26.54.55"
+        ]
+      },
       "fow": [
         88,
         118,

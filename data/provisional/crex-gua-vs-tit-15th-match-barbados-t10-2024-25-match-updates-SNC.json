@@ -5,6 +5,54 @@
   "innings": [
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "GF3.39.23.3.1.55.89.2.ABO.GFI/47.67-181.01/",
+          "DBD.1.3.0.0.7.14.2.GFG.GFD/13.50-158.82/",
+          "NC.5.9.1.0.20.24.2.BIX.GIP/29.70-186.79/",
+          "103.4.4.0.0.26.29.1.GFB/8.25-143.48/",
+          "16H.0.2.0.0.28.31.2.GFB.GF9/17.25-150.00/",
+          "DBB.33.18.3.2/18.00-180.00",
+          "BHB.0.1.0.0.56.89.1.ABO/38.00-152.00/",
+          "GF2.9.2.0.1/3.00-100.00",
+          "GF5/0.00-0.00",
+          "FQH/0.00-0.00",
+          "GGY/0.00-0.00"
+        ],
+        "bowl": [
+          "GF9.34.12.0.0",
+          "GFG.6.6.0.1",
+          "ABO.15.12.0.2",
+          "BIX.13.12.0.1",
+          "GFB.17.12.0.2",
+          "21A.14.6.0.0"
+        ],
+        "extras": "2.2.6.2.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "16H": "Nyeem Young",
+          "2": "Ganapathi Vignesh",
+          "21A": "Roshon Primus",
+          "ABO": "Jair McAllister",
+          "BHB": "Jerome Jones",
+          "BIX": "Ryshon Williams",
+          "DBB": "Nathan Sealy",
+          "DBD": "Joshua Dorne",
+          "FQH": "Matthew Jones",
+          "GF2": "Carlos Maynard",
+          "GF3": "Shian Brathwaite",
+          "GF5": "Kemar Harte",
+          "GF9": "Garry Austin",
+          "GFB": "Aaron Daley",
+          "GFD": "Shamar Forde",
+          "GFG": "Jatario Prescod",
+          "GFI": "Athelbert Brathwaite",
+          "GGY": "Damian Davis",
+          "GIP": "Armani Best",
+          "NC": "Ashley Nurse"
+        },
+        "partnerships": []
+      },
       "fow": [
         7,
         20,
@@ -27,6 +75,51 @@
     },
     {
       "balls": 60,
+      "card": {
+        "bat": [
+          "BIX.31.23.2.2.47.74.2.DBB.GF5/47.67-181.01/",
+          "GFI.13.10.2.0.15.16.2.103.BHB/17.25-132.69/",
+          "GIP.16.5.1.2.34.57.1.BHB/7.00-77.78/",
+          "21A.4.3.1.0.38.62.2.GF5.BHB/10.33-140.91/",
+          "GFC.20.14.0.2/11.00-91.67",
+          "GFB.9.5.2.0/0.00-0.00",
+          "GF9/0.00-0.00",
+          "GFD/0.50-16.67",
+          "ABO/2.00-200.00",
+          "GFG/3.00-60.00",
+          "GFF/27.00-103.85"
+        ],
+        "bowl": [
+          "GGY.16.12.0.0",
+          "FQH.16.12.0.0",
+          "103.25.12.0.1",
+          "GF5.15.12.0.1",
+          "BHB.13.6.0.1",
+          "DBB.9.6.0.1"
+        ],
+        "extras": "1.3.1.0.0",
+        "names": {
+          "103": "Raymon Reifer",
+          "2": "Ganapathi Vignesh",
+          "21A": "Roshon Primus",
+          "ABO": "Jair McAllister",
+          "BHB": "Jerome Jones",
+          "BIX": "Ryshon Williams",
+          "DBB": "Nathan Sealy",
+          "FQH": "Matthew Jones",
+          "GF5": "Kemar Harte",
+          "GF9": "Garry Austin",
+          "GFB": "Aaron Daley",
+          "GFC": "Tahj Tavernier",
+          "GFD": "Shamar Forde",
+          "GFF": "Jayden Roberts",
+          "GFG": "Jatario Prescod",
+          "GFI": "Athelbert Brathwaite",
+          "GGY": "Damian Davis",
+          "GIP": "Armani Best"
+        },
+        "partnerships": []
+      },
       "fow": [
         15,
         34,

@@ -5,12 +5,100 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "A06.4.5.1.0.5.4.2.EZ1.8V0/1.25-22.73/",
+          "G2K.1.5.0.0.16.9.2.EZ1.EOS/6.67-80.00/",
+          "B55.36.49.5.0.101.76.2.5P9.8V0/2.00-100.00/",
+          "5O7.32.47.4.0.107.76.2.EOS.EZ1/14.85-77.98/",
+          "G76.0.2.0.0.109.76.2.EZ1.EPE/-/",
+          "5OA.0.3.0.0.114.81.1.EZ1/8.36-61.33/",
+          "G74.11.7.2.0/-",
+          "G75.0.1.0.0.116.82.1.DBV/-/",
+          "CRO.1.1.0.0/4.50-50.00",
+          "5XP/2.50-34.48",
+          "G6D/-"
+        ],
+        "bowl": [
+          "EZ1.18.24.1.4",
+          "DBV.16.18.0.1",
+          "DCZ.17.18.0.0",
+          "EOS.11.24.1.1",
+          "7AS.17.18.0.0",
+          "5P9.8.18.0.1"
+        ],
+        "extras": "1.1.2.0.0",
+        "names": {
+          "5O7": "Techi Doria",
+          "5OA": "Nabam Tempol",
+          "5P9": "Ayush Badoni",
+          "5XP": "Nabam Tagam Abo",
+          "7AS": "Mayank Rawat",
+          "8V0": "Prince Yadav",
+          "A06": "Nabam Hachang",
+          "B55": "Siddharth Balodi",
+          "CRO": "Yorjum Sera",
+          "DBV": "Himanshu Chauhan",
+          "DCZ": "Prince Yadav",
+          "EOS": "Digvesh Singh Rathi",
+          "EPE": "Vansh Bedi",
+          "EZ1": "Aayush Singh",
+          "G2K": "Kara Hakap",
+          "G6D": "Akshay Saroj Jain",
+          "G74": "Harshil Doshi",
+          "G75": "Shrey Sharma",
+          "G76": "Yash Thakur"
+        },
+        "partnerships": []
+      },
       "runs": 89,
       "team": "Arunachal Pradesh",
       "wickets": 7
     },
     {
       "balls": 37,
+      "card": {
+        "bat": [
+          "7JE.35.16.5.2/40.75-124.24",
+          "7AR.54.21.6.4/43.92-182.67",
+          "5P9/45.71-169.55",
+          "7AS/61.17-172.30",
+          "EPE/44.20-185.71",
+          "EOS/24.00-120.00",
+          "EZ1/0.00-0.00",
+          "DBV/0.00-0.00",
+          "5OH/26.33-121.54",
+          "DHX/-",
+          "DCZ/-"
+        ],
+        "bowl": [
+          "5XP.6.6.0.0",
+          "CRO.32.13.0.0",
+          "G6D.17.6.0.0",
+          "G75.19.6.0.0",
+          "G74.18.6.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "5OH": "Samarth Seth",
+          "5P9": "Ayush Badoni",
+          "5XP": "Nabam Tagam Abo",
+          "7AR": "Priyansh Arya",
+          "7AS": "Mayank Rawat",
+          "7JE": "Yash Dhull",
+          "CRO": "Yorjum Sera",
+          "DBV": "Himanshu Chauhan",
+          "DCZ": "Prince Yadav",
+          "DHX": "Gagan Vats",
+          "EOS": "Digvesh Singh Rathi",
+          "EPE": "Vansh Bedi",
+          "EZ1": "Aayush Singh",
+          "G6D": "Akshay Saroj Jain",
+          "G74": "Harshil Doshi",
+          "G75": "Shrey Sharma"
+        },
+        "partnerships": []
+      },
       "runs": 92,
       "team": "Delhi",
       "wickets": 0

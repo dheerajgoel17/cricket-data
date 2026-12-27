@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 54,
+      "card": {
+        "bat": [
+          "AVQ.69.26.7.5.51.111.4.5LE/32.43-150.33/",
+          "63U.7.6.1.0.16.29.2.7EZ.5LE/29.43-170.25/",
+          "5J3.1.3.0.0.22.36.2.9ZR.5LE/22.25-113.38/",
+          "G34.1.5.0.0.27.37.2.5LI.9ZS/27.00-207.69/",
+          "63S.31.8.3.3.42.91.2.7EZ.5V1/22.67-117.24/",
+          "65H.0.2.0.0.46.96.8.9ZR.9ZS/19.89-180.81/",
+          "5JE.0.2.0.0/6.25-83.33",
+          "A1K.7.2.0.0.53.119.4.9ZS/10.40-81.25/",
+          "63T.1.1.0.0/4.50-78.26",
+          "DHY/0.00-0.00",
+          "G2V/6.00-200.00"
+        ],
+        "bowl": [
+          "5LI.14.12.0.1",
+          "5LA.36.12.0.0",
+          "7EZ.34.12.0.2",
+          "9ZR.12.12.0.2",
+          "7CX.22.6.0.0"
+        ],
+        "extras": "0.2.0.1.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "5J3": "Govinda Poddar",
+          "5JE": "Rajesh Mohanty",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5V1": "Denish Das",
+          "63S": "Sandeep Pattnaik",
+          "63T": "Debabrata Pradhan",
+          "63U": "Gourav Choudhury",
+          "65H": "Rakesh Pattnaik",
+          "7CX": "Akash Ashish Sengupta",
+          "7EZ": "Roshan Alam",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "A1K": "Aashirwad Swain",
+          "AVQ": "Swastik Samal",
+          "DHY": "Jamala Mohapatra",
+          "G2V": "Pradeep Kumar Pradhan",
+          "G34": "Sambit Baral"
+        },
+        "partnerships": []
+      },
       "runs": 120,
       "team": "Odisha",
       "wickets": 7
     },
     {
       "balls": 49,
+      "card": {
+        "bat": [
+          "DGN.3.7.0.0.10.7.4.5JE/-/",
+          "5V1.1.3.0.0.13.11.2.G2V.DHY/17.69-105.99/",
+          "60C.4.3.1.0.12.11.2.5JE.5J3/33.17-142.14/",
+          "9ZS.3.3.0.0.23.27.2.DHY.G34/27.92-148.89/",
+          "5LE.18.10.2.1.29.35.2.5JE.G34/18.83-113.57/",
+          "9ZW.12.6.1.1.33.45.2.DHY.5J3/19.67-115.69/",
+          "7CX.0.2.0.0.35.46.4.A1K/12.63-142.25/",
+          "5LI.3.5.0.0.49.57.3.G2V/28.00-186.67/",
+          "9ZR.1.6.0.0.43.49.3.5J3/19.00-105.56/",
+          "5LA.7.3.0.1.47.57.1.5J3/4.00-61.54/",
+          "7EZ.0.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "63T.6.12.0.0",
+          "5JE.12.12.0.2",
+          "G2V.12.7.0.2",
+          "DHY.16.12.0.2",
+          "5J3.8.6.0.2"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "3": "Joginder Sharma",
+          "5J3": "Govinda Poddar",
+          "5JE": "Rajesh Mohanty",
+          "5LA": "Mrinmoy Dutta",
+          "5LE": "Saahil Jain",
+          "5LI": "Mukhtar Hussain",
+          "5V1": "Denish Das",
+          "60C": "Sibsankar Roy",
+          "63T": "Debabrata Pradhan",
+          "7CX": "Akash Ashish Sengupta",
+          "7EZ": "Roshan Alam",
+          "9ZR": "Avinov Choudhury",
+          "9ZS": "Sumit Ghadigaonkar",
+          "9ZW": "Nipan Deka",
+          "A1K": "Aashirwad Swain",
+          "DGN": "Parvej Musaraf",
+          "DHY": "Jamala Mohapatra",
+          "G2V": "Pradeep Kumar Pradhan",
+          "G34": "Sambit Baral"
+        },
+        "partnerships": []
+      },
       "runs": 57,
       "team": "Assam",
       "wickets": 10

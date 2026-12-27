@@ -5,12 +5,111 @@
   "innings": [
     {
       "balls": 117,
+      "card": {
+        "bat": [
+          "A13.2.5.0.0.5.2.2.2C.70/25.89-145.63/",
+          "5L6.11.10.1.1.21.22.8.70.5MR/33.25-125.47/",
+          "63P.52.44.3.2.95.117.2.2C.5MG/34.32-122.10/",
+          "1Y.1.3.0.0.26.25.2.5MV.5MR/30.35-132.26/",
+          "24C.0.1.0.0.27.25.8.5MV.5MR/22.00-106.45/",
+          "5IU.2.8.0.0.43.41.2.C68.5MV/25.47-137.89/",
+          "5I8.51.31.3.3.117.136.2.70.7DZ/21.21-140.42/",
+          "5JA.6.5.0.1.101.124.2.5MV.2C/3.60-81.82/",
+          "5IQ.3.6.0.0.111.132.2.C5R.5MV/9.50-135.71/",
+          "5W9.2.3.0.0.115.135.1.70/10.00-90.91/",
+          "5IE.1.1.0.0/32.00-133.33"
+        ],
+        "bowl": [
+          "2C.20.24.0.2",
+          "C5R.24.18.0.1",
+          "70.24.21.0.3",
+          "5MV.19.24.0.3",
+          "C68.28.18.0.1",
+          "5MG.8.6.0.0",
+          "5MW.12.6.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "2C": "Jaydev Unadkat",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5JA": "Abhijit Sarkar",
+          "5L6": "Jiwanjot Singh",
+          "5MG": "Prerak Mankad",
+          "5MR": "Harvik Desai",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5W9": "Parvez Sultan",
+          "63P": "Bikramkumar Das",
+          "70": "Chirag Jani",
+          "7DZ": "Jay Gohil",
+          "A13": "Sridam Paul",
+          "C5R": "Ankur Panwar",
+          "C68": "Sammar Gajjar"
+        },
+        "partnerships": []
+      },
       "runs": 136,
       "team": "Tripura",
       "wickets": 10
     },
     {
       "balls": 81,
+      "card": {
+        "bat": [
+          "5MR.1.5.0.0.6.2.2.5I8.5L6/45.50-153.95/",
+          "A0U.21.9.5.0.20.42.1.5W9/27.26-181.12/",
+          "5MG.46.19.6.3.41.75.2.5IE.24C/30.23-143.17/",
+          "7DZ.2.6.0.0.30.59.2.5IQ.5L6/36.25-148.97/",
+          "C68.24.16.2.1.63.103.2.5W9.A13/23.57-126.92/",
+          "C6A.37.19.0.4/40.60-175.00",
+          "5MW.2.4.0.0.74.117.2.5IE.5JA/27.50-145.08/",
+          "70.5.3.1.0/23.43-123.77",
+          "2C/16.54-130.06",
+          "5MV/5.18-105.56",
+          "C5R/0.00-0.00"
+        ],
+        "bowl": [
+          "5I8.40.15.0.1",
+          "5JA.20.6.0.0",
+          "5W9.16.24.1.2",
+          "5IQ.16.6.0.1",
+          "5IE.14.12.0.2",
+          "1Y.22.12.0.0",
+          "5IU.12.6.0.0"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "1Y": "Mandeep Singh",
+          "2": "Ganapathi Vignesh",
+          "24C": "Srinivas Sharath",
+          "2C": "Jaydev Unadkat",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IQ": "Saurabh Das",
+          "5IU": "Rajat Dey",
+          "5JA": "Abhijit Sarkar",
+          "5L6": "Jiwanjot Singh",
+          "5MG": "Prerak Mankad",
+          "5MR": "Harvik Desai",
+          "5MV": "Dharmendra Jadeja",
+          "5MW": "Vishvaraj Jadeja",
+          "5W9": "Parvez Sultan",
+          "70": "Chirag Jani",
+          "7DZ": "Jay Gohil",
+          "A0U": "Tarang Gohel",
+          "A13": "Sridam Paul",
+          "C5R": "Ankur Panwar",
+          "C68": "Sammar Gajjar",
+          "C6A": "Ruchit Ahir"
+        },
+        "partnerships": []
+      },
       "runs": 141,
       "team": "Saurashtra",
       "wickets": 6
