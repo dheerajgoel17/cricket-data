@@ -1,7 +1,7 @@
 ---
 slug: "hobart-hurricanes-vs-melbourne-stars-t20-preview-2026-12-29"
-title: "Hobart Hurricanes vs Melbourne Stars: BBL preview"
-excerpt: "Hobart Hurricanes host Melbourne Stars at Bellerive Oval, with Nathan Ellis back for the Hurricanes and Sam Harper out for the Stars."
+title: "Hobart Hurricanes v Melbourne Stars: BBL preview"
+excerpt: "Hobart Hurricanes chase a first BBL|16 win as captain Nathan Ellis returns, while Melbourne Stars are without injured wicketkeeper Sam Harper."
 category: "Match preview"
 date: "2026-12-29"
 author: "The Fancy Desk"
@@ -10,45 +10,43 @@ coverText: ["Hobart Hurricanes","Melbourne Stars","T20"]
 coverAlt: "Hobart Hurricanes v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Hobart Hurricanes","Melbourne Stars","BBL 2026-27"]
-keyPoints: ["Nathan Ellis returns to captain the Hurricanes after a side strain","Sam Harper is ruled out for the Stars with a quad injury; Liam Blackford comes in","Hobart have lost four of their last five; Stars have won two of five","Stars have won 5 of the last 8 meetings between the sides"]
+keyPoints: ["Nathan Ellis returns to captain Hobart Hurricanes after a side strain","Sam Harper is out for Melbourne Stars with a quad injury; Liam Blackford comes in","Hobart Hurricanes have one win in their last five; Melbourne Stars have two","Tapmad's preview expects Melbourne Stars to win"]
 previewFixture: "2026-12-29-hobart-hurricanes-v-melbourne-stars"
-previewInputs: "12k1yhm"
-previewUpdated: "2026-12-28T14:20Z"
+previewInputs: "1qusb70"
+previewUpdated: "2026-12-28T15:20Z"
 ---
 
 ## Match overview
 
-Hobart Hurricanes meet Melbourne Stars at Bellerive Oval in Hobart on 29 December, 2026, with the first ball at 7:15pm AEDT.
+Hobart Hurricanes host Melbourne Stars at Bellerive Oval in Hobart, with the home side still seeking a first win of BBL|16 after three defeats. Melbourne Stars arrive off a Boxing Day victory over Perth Scorchers.
 
-Cricket.com.au reports that Hurricanes captain Nathan Ellis is set to return for his first match of the season after recovering from a side strain, while the Stars are without Sam Harper because of a quad injury.
+Cricket.com.au reports that Hobart captain Nathan Ellis is set to return for his first match of the season after a side strain, replacing Iain Carlisle in the squad. Melbourne Stars have replaced the injured Sam Harper with young wicketkeeper Liam Blackford.
 
-*From: cricket.com.au, Melbourne Stars.*
+*From: cricket.com.au, Melbourne Stars, Honeyball, Tapmad, Before You Bet.*
+
+## Venue, pitch and conditions
+
+Tapmad's preview adds that fast bowlers may find early assistance.
+
+*From: Tapmad, Before You Bet.*
 
 ## Form and head-to-head
 
-Hobart Hurricanes have won 1 and lost 4 of their last 5 matches, with their only win in that run coming against the Stars on 21 January 2026.
+Hobart Hurricanes have one win and four losses in their last five matches, including a defeat to Melbourne Stars on 21 January 2026. Melbourne Stars have two wins and three losses in their last five.
 
-Melbourne Stars have won 2 and lost 3 of their last 5, most recently beating Perth Scorchers on 26 December 2026.
+In the last 8 meetings between the sides, Melbourne Stars have won 5 and Hobart Hurricanes 3.
 
-In the last 8 meetings in this format, the Stars have won 5 and the Hurricanes 3.
+## What the previews predict
 
-## Expected XIs
+Tapmad's preview predicts a Melbourne Stars win, pointing to their more encouraging start to BBL|16 and Hobart's struggles for consistency.
 
-Cricket.com.au and Honeyball report that Nathan Ellis has been named in the Hurricanes' 14-player squad in place of Iain Carlisle, and that Liam Blackford replaces the injured Sam Harper in the Stars' squad.
-
-The Stars' squad as listed by the club includes Peter Siddle as captain, Finn Allen, Glenn Maxwell and the Overton twins, Craig and Jamie.
-
-*From: cricket.com.au, Melbourne Stars, Honeyball.*
+*From: Tapmad.*
 
 ## Key players
 
-Cricket.com.au singles out Rishad Hossain, noting the spinner's economy rate at the venue last season and his current economy this season.
+Cricket.com.au highlights Rishad Hossain, noting his economy rate at the venue last season and his second-best economy this season behind Adam Zampa. Cricket.com.au also names Jamie Overton as a player to watch for Melbourne Stars.
 
-Cricket.com.au also highlights Jamie Overton as a player to watch for the Stars, citing his clutch wickets this season.
-
-The Stars' club report credits Finn Allen's 52 runs on debut and the bowling of Peter Siddle and Glenn Maxwell in the win over Perth Scorchers.
-
-*From: cricket.com.au, Melbourne Stars.*
+*From: cricket.com.au, Tapmad, Before You Bet.*
 
 ## Our lines to watch
 
@@ -61,12 +59,12 @@ The Stars' club report credits Finn Allen's 52 runs on debut and the bowling of 
 **Match and team lines**
 
 - **Melbourne Stars: if bats first, 6 overs: under 49.5** at 2.00 (FairWin247 Fancy). Landed in 16 of the last 20; model edge +40%.
+- **Melbourne Stars: if bats first, sixes: under 6.5** at 2.00 (Reddybook Fancy). Landed in 16 of the last 20; model edge +40%.
 - **Melbourne Stars: if bats first, 20 overs: under 175.5** at 2.00 (FairWin247 Fancy). Landed in 16 of the last 20; model edge +40%.
-- **Hobart Hurricanes: fours: under 13.5** at 1.90 (FairWin247 Premium). Landed in 15 of the last 20; model edge +27%.
 
 [See every line for this match](/fixture/2026-12-29-hobart-hurricanes-v-melbourne-stars)
 
-*Prices as of 14:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 15:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
@@ -75,3 +73,5 @@ This preview is our own summary of what these outlets published; team form, head
 - [Hobart Hurricanes v Melbourne Stars: match preview](https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
 - [BBL Squad: Harper sidelined for Hurricanes clash](https://www.melbournestars.com.au/news/4628669/bbl-squad-harper-sidelined-ahead-of-hurricanes-clash?) (Melbourne Stars)
 - [Stars &amp; Hurricanes squads, Harper out, Blackford &amp; Ellis in](https://honeyball.com.au/2026/12/28/stars-hurricanes-squads-harper-out-blackford-ellis-in/) (Honeyball)
+- [Hobart Hurricanes vs Melbourne Stars BBL Preview, XI &amp; Prediction](https://www.tapmad.com/blog/hobart-hurricanes-vs-melbourne-stars-bbl-preview-xi-and-prediction/9586-2-0) (Tapmad)
+- [Big Bash League (BBL16): Hurricanes vs Stars Betting Tips](https://www.beforeyoubet.com.au/big-bash-league-bbl16-hurricanes-vs-stars-betting-tips) (Before You Bet)
