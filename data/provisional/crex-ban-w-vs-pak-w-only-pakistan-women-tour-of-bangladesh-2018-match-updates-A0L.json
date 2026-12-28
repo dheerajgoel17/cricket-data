@@ -5,12 +5,102 @@
   "innings": [
     {
       "balls": 209,
+      "card": {
+        "bat": [
+          "R8.18.36.1.0.87.50.1.RB/17.18-55.93/",
+          "SN.18.39.1.0.72.38.2.RI.RB/20.00-56.58/",
+          "PS.29.46.2.0.161.84.3.RB/28.66-62.23/",
+          "RQ.4.10.0.0.108.61.8.Q5.QR/16.21-47.86/",
+          "R0.3.12.0.0.136.76.2.RB.RC/17.80-61.40/",
+          "1GW.0.2.0.0.138.76.3.RB/20.57-64.53/",
+          "Q2.5.29.0.0.188.93.5.Q5/17.91-43.23/",
+          "TB.5.12.0.0.184.90.2.SL.QB/31.00-91.17/",
+          "SK.2.4.0.0.194.93.2.RB.RI/7.82-47.25/",
+          "S5.0.12.0.0.209.94.1.RB/3.93-23.31/",
+          "SW.1.7.0.0/6.96-62.55"
+        ],
+        "bowl": [
+          "SL.19.30.0.1",
+          "S6.13.18.0.0",
+          "RI.11.24.1.1",
+          "RC.11.24.1.0",
+          "RB.20.59.1.6",
+          "Q5.15.48.3.2",
+          "T3.2.6.0.0"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "1GW": "Omaima Sohail",
+          "PS": "Javeria Khan",
+          "Q2": "Sana Mir",
+          "Q5": "Rumana Ahmed",
+          "QB": "Fargana Hoque",
+          "QR": "Nigar Sultana",
+          "R0": "Nida Dar",
+          "R8": "Ayesha Zafar",
+          "RB": "Khadija Tul Kubra",
+          "RC": "Salma Khatun",
+          "RI": "Lata Mondal",
+          "RQ": "Sidra Amin",
+          "S5": "Nashra Sandhu",
+          "S6": "Panna Ghosh",
+          "SK": "Sidra Nawaz",
+          "SL": "Jahanara Alam",
+          "SN": "Muneeba Ali",
+          "SW": "Diana Baig",
+          "T3": "Fahima Khatun",
+          "TB": "Natalia Pervaiz"
+        },
+        "partnerships": []
+      },
       "runs": 94,
       "team": "Pakistan Women",
       "wickets": 10
     },
     {
       "balls": 174,
+      "card": {
+        "bat": [
+          "RA.0.1.0.0.1.0.5.Q2/18.00-48.52/",
+          "678.3.11.0.0.22.6.4.SW/42.40-65.63/",
+          "QB.48.81.3.0.164.87.5.Q2/26.13-53.27/",
+          "Q5.34.70.2.0.161.87.1.SW/24.89-55.39/",
+          "RI.3.4.0.0/17.64-57.23",
+          "T3.5.7.1.0/5.15-38.73",
+          "QR/21.43-47.32",
+          "RC/13.26-54.80",
+          "SL/6.91-38.78",
+          "S6/8.86-40.92",
+          "RB/5.50-31.20"
+        ],
+        "bowl": [
+          "Q2.20.48.1.2",
+          "TB.12.30.1.0",
+          "S5.20.24.0.0",
+          "SW.18.36.1.1",
+          "R0.25.36.1.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "678": "Sharmin Akhter",
+          "Q2": "Sana Mir",
+          "Q5": "Rumana Ahmed",
+          "QB": "Fargana Hoque",
+          "QR": "Nigar Sultana",
+          "R0": "Nida Dar",
+          "RA": "Ayasha Rahman",
+          "RB": "Khadija Tul Kubra",
+          "RC": "Salma Khatun",
+          "RI": "Lata Mondal",
+          "S5": "Nashra Sandhu",
+          "S6": "Panna Ghosh",
+          "SL": "Jahanara Alam",
+          "SW": "Diana Baig",
+          "T3": "Fahima Khatun",
+          "TB": "Natalia Pervaiz"
+        },
+        "partnerships": []
+      },
       "runs": 95,
       "team": "Bangladesh Women",
       "wickets": 4

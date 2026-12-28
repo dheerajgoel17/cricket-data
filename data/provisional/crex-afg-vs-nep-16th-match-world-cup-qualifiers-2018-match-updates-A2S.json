@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "Z4.23.69.2.0.156.105.5.CE/23.83-75.66/",
+          "YR.7.13.1.0.24.13.5.11F/12.50-71.43/",
+          "Z2.75.82.10.1.173.111.2.8S.JI/39.17-82.17/",
+          "4NY.32.41.3.1.226.149.2.CE.1WX/-/",
+          "42Z.1.13.0.0.196.123.2.8S.KV/-/",
+          "10Y.23.36.3.0.268.179.2.8S.1WX/18.80-53.41/",
+          "Z3.9.15.0.0.269.179.2.8S.KV/36.50-89.02/",
+          "YT.6.8.0.1.291.193.2.L9.8S/5.25-91.30/",
+          "YW.9.15.1.0/3.25-27.66",
+          "CN.0.2.0.0.294.194.2.L9.CE/13.00-74.29/",
+          "124.0.5.0.0.299.194.8.CE.I6/0.00-25.00/"
+        ],
+        "bowl": [
+          "L9.32.48.1.2",
+          "11F.24.60.1.1",
+          "KV.30.30.0.0",
+          "ME.29.42.0.0",
+          "CE.45.59.0.3",
+          "8S.33.60.0.4"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "10Y": "Aarif Sheikh",
+          "11F": "Mujeeb Ur Rahman",
+          "124": "Lalit Rajbanshi",
+          "1WX": "Ihsanullah Janat",
+          "42Z": "Rohit K",
+          "4NY": "Dipendra Singh Airee",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "CN": "Sandeep Lamichhane",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "KV": "Sharafuddin Ashraf",
+          "L9": "Shapoor Zadran",
+          "ME": "Gulbadin Naib",
+          "YR": "Anil Sah",
+          "YT": "Karan KC",
+          "YW": "Basant Regmi",
+          "Z2": "Paras Khadka",
+          "Z3": "Sompal Kami",
+          "Z4": "Gyanendra Malla"
+        },
+        "partnerships": []
+      },
       "runs": 194,
       "team": "Nepal",
       "wickets": 10
     },
     {
       "balls": 232,
+      "card": {
+        "bat": [
+          "CE.21.14.5.0.32.28.2.YT.124/20.57-103.28/",
+          "GM.26.54.1.1.133.93.3.CN/23.84-75.96/",
+          "IM.46.75.5.0.152.111.1.4NY/35.75-70.63/",
+          "8S.34.32.2.1.204.150.2.4NY.Z4/27.22-84.99/",
+          "JH.52.47.4.3/29.36-89.23",
+          "JI.8.10.1.0/29.84-66.57",
+          "GI/17.60-54.21",
+          "ME/21.58-72.91",
+          "KV/9.43-66.00",
+          "11F/8.00-88.89",
+          "L9/7.44-41.88"
+        ],
+        "bowl": [
+          "Z3.17.24.1.0",
+          "YT.25.36.2.1",
+          "YW.43.42.0.0",
+          "CN.52.58.0.1",
+          "124.14.12.0.0",
+          "4NY.25.36.0.2",
+          "Z2.14.24.0.0"
+        ],
+        "extras": "3.2.3.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "124": "Lalit Rajbanshi",
+          "4NY": "Dipendra Singh Airee",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "CN": "Sandeep Lamichhane",
+          "GI": "Afsar Zazai",
+          "GM": "Javed Ahmadi",
+          "IM": "Rahmat Shah",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "KV": "Sharafuddin Ashraf",
+          "L9": "Shapoor Zadran",
+          "ME": "Gulbadin Naib",
+          "YT": "Karan KC",
+          "YW": "Basant Regmi",
+          "Z2": "Paras Khadka",
+          "Z3": "Sompal Kami",
+          "Z4": "Gyanendra Malla"
+        },
+        "partnerships": []
+      },
       "runs": 195,
       "team": "Afghanistan",
       "wickets": 4

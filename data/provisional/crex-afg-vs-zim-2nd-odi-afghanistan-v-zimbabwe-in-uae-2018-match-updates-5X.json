@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "JD.9.10.2.0.16.10.5.11F/20.32-80.18/",
+          "FF.48.54.5.2.102.95.4.JH.I6/27.74-73.21/",
+          "8L.125.121.5.8.272.279.1.CE/35.68-76.48/",
+          "P4.14.30.1.0.162.144.2.CE.I6/31.90-74.85/",
+          "FO.92.74.9.4.293.320.2.ME.1WX/34.00-83.05/",
+          "JC.17.12.2.0/19.06-76.75",
+          "N8.11.5.2.0/20.25-68.07",
+          "KT/14.59-62.21",
+          "OL/7.82-95.56",
+          "J1/6.60-49.11",
+          "29Z/3.80-32.48"
+        ],
+        "bowl": [
+          "11F.47.60.0.1",
+          "NI.96.54.0.0",
+          "ME.85.48.0.1",
+          "CE.36.60.1.2",
+          "8S.33.60.0.0",
+          "IM.34.18.0.0"
+        ],
+        "extras": "0.2.9.6.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "1WX": "Ihsanullah Janat",
+          "29Z": "Blessing Muzarabani",
+          "8L": "Brendan Taylor",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FF": "Hamilton Masakadza",
+          "FO": "Sikandar Raza",
+          "I6": "Mohammad Shahzad",
+          "IM": "Rahmat Shah",
+          "J1": "Tendai Chatara",
+          "JC": "Malcolm Waller",
+          "JD": "Solomon Mire",
+          "JH": "Najibullah Zadran",
+          "KT": "Graeme Cremer",
+          "ME": "Gulbadin Naib",
+          "N8": "Ryan Burl",
+          "NI": "Dawlat Zadran",
+          "OL": "Brian Vitori",
+          "P4": "Craig Ervine"
+        },
+        "partnerships": []
+      },
       "runs": 333,
       "team": "Zimbabwe",
       "wickets": 5
     },
     {
       "balls": 181,
+      "card": {
+        "bat": [
+          "I6.15.20.1.1.26.18.2.OL.29Z/33.70-89.13/",
+          "1WX.2.6.0.0.20.17.2.J1.OL/-/",
+          "IM.43.61.7.0.152.115.2.29Z.FZ/35.75-70.63/",
+          "HL.1.6.0.0.43.29.2.J1.8L/24.67-67.31/",
+          "O3.0.3.0.0.46.29.2.J1.N8/27.08-65.55/",
+          "JH.3.11.0.0.63.36.2.29Z.P4/29.36-89.23/",
+          "8S.31.28.3.2.122.89.1.KT/27.22-84.99/",
+          "ME.0.1.0.0.123.89.5.KT/21.58-72.91/",
+          "CE.8.8.1.0.137.105.2.KT.N8/20.57-103.28/",
+          "NI.47.29.2.6/17.10-77.26",
+          "11F.15.8.2.1.181.179.1.KT/8.00-88.89/"
+        ],
+        "bowl": [
+          "OL.39.42.0.1",
+          "J1.24.48.1.3",
+          "29Z.51.48.0.2",
+          "FO.17.12.0.0",
+          "KT.41.31.0.4"
+        ],
+        "extras": "4.3.7.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "1WX": "Ihsanullah Janat",
+          "29Z": "Blessing Muzarabani",
+          "8L": "Brendan Taylor",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FO": "Sikandar Raza",
+          "FZ": "Peter Moor",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "IM": "Rahmat Shah",
+          "J1": "Tendai Chatara",
+          "JH": "Najibullah Zadran",
+          "KT": "Graeme Cremer",
+          "ME": "Gulbadin Naib",
+          "N8": "Ryan Burl",
+          "NI": "Dawlat Zadran",
+          "O3": "Nasir Jamal",
+          "OL": "Brian Vitori",
+          "P4": "Craig Ervine"
+        },
+        "partnerships": []
+      },
       "runs": 179,
       "team": "Afghanistan",
       "wickets": 10

@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "1DQ.12.19.2.0.36.21.2.IZ.18U/-/",
+          "73Y.14.31.1.0.56.30.1.IZ/-/",
+          "1FO.4.10.0.0.73.36.2.13O.2PU/-/",
+          "DLV.5.18.1.0.90.43.2.13O.18U/-/",
+          "1FY.60.65.4.1.221.135.2.13O.7GY/-/",
+          "5XV.21.44.0.0.164.102.2.2PU.13O/-/",
+          "758.36.64.2.0.289.181.1.1DU/-/",
+          "5HQ.16.28.1.0.271.171.4.IZ/-/",
+          "146.3.3.0.0.279.176.4.GGZ/-/",
+          "1G9.5.11.0.0/-",
+          "74L.4.7.0.0/-"
+        ],
+        "bowl": [
+          "1DU.26.48.0.1",
+          "13O.29.60.0.3",
+          "IZ.30.60.0.2",
+          "2PU.40.60.1.1",
+          "GGZ.47.54.0.0",
+          "4QQ.7.12.0.0",
+          "5XO.7.6.0.0"
+        ],
+        "extras": "1.2.6.0.0",
+        "names": {
+          "13O": "Musa Khan",
+          "146": "Gerald Coetzee",
+          "18U": "Rohail Nazir",
+          "1DQ": "Matthew Breetzke",
+          "1DU": "Arshad Iqbal",
+          "1FO": "Raynard van Tonder",
+          "1FY": "Wandile Makwetu",
+          "1G9": "Akhona Mnyaka",
+          "2PU": "Hassan Khan",
+          "4QQ": "Mohammad Taha",
+          "5": "Murali Vijay",
+          "5HQ": "Jade de Klerk",
+          "5XO": "Muhammad Zaid Alam",
+          "5XV": "Jean du Plessis",
+          "73Y": "Jiveshan Pillay",
+          "74L": "Kgaudisa Molefe",
+          "758": "Jason Niemand",
+          "7GY": "Ali Zaryab Asif",
+          "DLV": "Hermann Rolfes",
+          "GGZ": "Suleman Shafqat",
+          "IZ": "Shaheen Afridi"
+        },
+        "partnerships": []
+      },
       "runs": 189,
       "team": "South Africa U19",
       "wickets": 9
     },
     {
       "balls": 287,
+      "card": {
+        "bat": [
+          "5XO.15.9.1.1.14.19.2.146.DLV/-/",
+          "18U.23.42.1.0.91.63.2.DLV.1FY/-/",
+          "7GQ.9.18.1.0.48.38.2.1G9.146/-/",
+          "7GY.74.111.5.0/-",
+          "2PU.14.20.0.0.128.95.3.758/-/",
+          "4QQ.9.20.1.0.156.111.2.758.1FY/-/",
+          "2Z5.26.62.3.0.273.176.2.74L.73Y/-/",
+          "13O.0.1.0.0.277.180.5.5HQ/-/",
+          "IZ.1.4.0.0/-",
+          "GGZ/-",
+          "1DU/-"
+        ],
+        "bowl": [
+          "146.53.60.0.1",
+          "1G9.21.36.0.1",
+          "DLV.22.42.0.1",
+          "74L.22.35.1.1",
+          "1DQ.7.6.0.0",
+          "5HQ.33.48.1.1",
+          "758.31.60.1.2"
+        ],
+        "extras": "0.1.18.0.0",
+        "names": {
+          "13O": "Musa Khan",
+          "146": "Gerald Coetzee",
+          "18U": "Rohail Nazir",
+          "1DQ": "Matthew Breetzke",
+          "1DU": "Arshad Iqbal",
+          "1FY": "Wandile Makwetu",
+          "1G9": "Akhona Mnyaka",
+          "2PU": "Hassan Khan",
+          "2Z5": "Saad Khan",
+          "4QQ": "Mohammad Taha",
+          "5": "Murali Vijay",
+          "5HQ": "Jade de Klerk",
+          "5XO": "Muhammad Zaid Alam",
+          "73Y": "Jiveshan Pillay",
+          "74L": "Kgaudisa Molefe",
+          "758": "Jason Niemand",
+          "7GQ": "Ammad Alam",
+          "7GY": "Ali Zaryab Asif",
+          "DLV": "Hermann Rolfes",
+          "GGZ": "Suleman Shafqat",
+          "IZ": "Shaheen Afridi"
+        },
+        "partnerships": []
+      },
       "runs": 190,
       "team": "Pakistan U19",
       "wickets": 7

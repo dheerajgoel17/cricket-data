@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "P8.61.45.10.0.85.113.2.675.TC/37.18-75.88/",
+          "QD.232.145.31.2/44.94-81.89",
+          "QY.113.105.10.0.284.408.1.TD/17.69-68.03/",
+          "S2.2.5.0.0.290.411.4.R1/10.17-65.36/",
+          "5Z6.2.2.0.0/-",
+          "PA/40.32-80.76",
+          "T1/17.20-88.65",
+          "1HN/26.06-68.97",
+          "S3/13.42-75.30",
+          "RO/16.41-77.28",
+          "RV/8.92-76.52"
+        ],
+        "bowl": [
+          "SO.66.42.0.0",
+          "TC.34.24.0.0",
+          "TD.84.60.0.1",
+          "675.81.54.0.1",
+          "TJ.48.30.0.0",
+          "R1.62.54.0.0",
+          "T9.55.36.0.0"
+        ],
+        "extras": "5.5.18.2.0",
+        "names": {
+          "1HN": "Maddy Green",
+          "5Z6": "Kate Ebrahim",
+          "675": "Gaby Lewis",
+          "P8": "Amy Satterthwaite",
+          "PA": "Suzie Bates",
+          "QD": "Melie Kerr",
+          "QY": "Leigh Kasperek",
+          "R1": "Laura Delany",
+          "RO": "Anna Peterson",
+          "RV": "Lea Tahuhu",
+          "S2": "Hannah Rowe",
+          "S3": "Bernadine Bezuidenhout",
+          "SO": "Amy Kenealy",
+          "T1": "Jess Watkin",
+          "T9": "Rachel Delaney",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray"
+        },
+        "partnerships": []
+      },
       "runs": 440,
       "team": "New Zealand Women",
       "wickets": 3
     },
     {
       "balls": 264,
+      "card": {
+        "bat": [
+          "SR.43.68.5.0.149.91.1.QD/-/",
+          "T9.7.9.1.0.25.16.1.RV/10.50-38.53/",
+          "675.5.20.1.0.61.39.2.S2.S3/69.00-77.53/",
+          "R1.5.5.1.0.70.44.3.QY/20.40-53.97/",
+          "SI.28.60.3.1.172.101.1.QD/12.31-48.88/",
+          "R2.2.8.0.0.166.101.8.T1.S3/-/",
+          "R9.17.44.1.0/17.50-54.26",
+          "SO.5.10.1.0.185.107.1.QD/-/",
+          "TC.1.11.0.0.207.119.2.S2.PA/3.25-35.13/",
+          "TD.5.22.0.0.251.131.1.QD/7.40-40.21/",
+          "TJ.0.7.0.0.264.135.1.QD/2.00-40.00/"
+        ],
+        "bowl": [
+          "RV.34.48.0.1",
+          "S2.24.54.1.2",
+          "QY.27.42.1.1",
+          "RO.11.18.0.0",
+          "T1.7.24.1.1",
+          "QD.17.42.2.5",
+          "5Z6.9.36.3.0"
+        ],
+        "extras": "4.2.11.0.0",
+        "names": {
+          "5Z6": "Kate Ebrahim",
+          "675": "Gaby Lewis",
+          "PA": "Suzie Bates",
+          "QD": "Melie Kerr",
+          "QY": "Leigh Kasperek",
+          "R1": "Laura Delany",
+          "R2": "Kim Garth",
+          "R9": "Jennifer Gray",
+          "RO": "Anna Peterson",
+          "RV": "Lea Tahuhu",
+          "S2": "Hannah Rowe",
+          "S3": "Bernadine Bezuidenhout",
+          "SI": "Shauna Kavanagh",
+          "SO": "Amy Kenealy",
+          "SR": "Una Raymond-Hoey",
+          "T1": "Jess Watkin",
+          "T9": "Rachel Delaney",
+          "TC": "Louise Little",
+          "TD": "Lara Maritz",
+          "TJ": "Cara Murray"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Ireland Women",
       "wickets": 10

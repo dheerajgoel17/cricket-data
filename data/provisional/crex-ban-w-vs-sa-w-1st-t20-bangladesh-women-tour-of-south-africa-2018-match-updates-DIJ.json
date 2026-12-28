@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PB.46.38.6.1.62.77.1.RB/25.62-110.62/",
+          "PK.30.22.3.0.58.77.8.Q5.S1/26.73-114.62/",
+          "TK.1.5.0.0.74.85.1.RB/8.00-66.66/",
+          "1H0.6.8.1.0.71.84.2.Q5.TA/9.00-50.00/",
+          "PR.1.3.0.0.78.86.5.RB/21.57-99.88/",
+          "Q8.11.16.0.0.109.113.2.RC.T3/16346.29-81141.34/",
+          "Q6.28.23.2.1/21.12-104.97",
+          "10P.2.5.0.0/7.00-74.46",
+          "SP/4.75-88.37",
+          "SA/10.00-60.00",
+          "S0/0.00-0.00"
+        ],
+        "bowl": [
+          "TA.29.24.0.0",
+          "SL.18.12.0.0",
+          "S6.12.12.0.0",
+          "RB.23.24.0.3",
+          "Q5.19.24.0.2",
+          "T3.13.12.0.0",
+          "RC.12.12.0.1"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "10P": "Shabnim Ismail",
+          "1H0": "Chloe Lesleigh Tryon",
+          "PB": "Lizelle Lee",
+          "PK": "Laura Wolvaardt",
+          "PR": "Mignon du Preez",
+          "Q5": "Rumana Ahmed",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "RB": "Khadija Tul Kubra",
+          "RC": "Salma Khatun",
+          "S0": "Raisibe Ntozakhe",
+          "S1": "Shamima Sultana",
+          "S6": "Panna Ghosh",
+          "SA": "Ayabonga Khaka",
+          "SL": "Jahanara Alam",
+          "SP": "Masabata Klaas",
+          "T3": "Fahima Khatun",
+          "TA": "Nahida Akter",
+          "TK": "Stacy Lackay"
+        },
+        "partnerships": []
+      },
       "runs": 127,
       "team": "South Africa Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "S9.8.17.1.0.26.14.2.S0.SP/11.48-74.17/",
+          "S1.5.6.1.0.12.8.2.10P.PK/14.14-86.66/",
+          "Q5.36.41.3.0.94.86.2.10P.PR/14.36-83.00/",
+          "QB.35.37.4.0.107.95.2.SP.SA/18.98-83.02/",
+          "QR.0.2.0.0.96.86.2.10P.PK/23.18-85.54/",
+          "T3.12.13.1.0/10.84-98.90",
+          "S6.8.6.0.0/9.66-66.92",
+          "RC/14.52-84.49",
+          "SL/6.68-72.92",
+          "TA/8.50-54.83",
+          "RB/3.16-52.77"
+        ],
+        "bowl": [
+          "Q8.22.24.0.0",
+          "10P.19.24.1.3",
+          "S0.10.12.0.1",
+          "SA.21.24.0.0",
+          "SP.21.24.0.1",
+          "Q6.13.12.0.0"
+        ],
+        "extras": "4.0.0.2.0",
+        "names": {
+          "10P": "Shabnim Ismail",
+          "PK": "Laura Wolvaardt",
+          "PR": "Mignon du Preez",
+          "Q5": "Rumana Ahmed",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "QB": "Fargana Hoque",
+          "QR": "Nigar Sultana",
+          "RB": "Khadija Tul Kubra",
+          "RC": "Salma Khatun",
+          "S0": "Raisibe Ntozakhe",
+          "S1": "Shamima Sultana",
+          "S6": "Panna Ghosh",
+          "S9": "Sanjida Islam",
+          "SA": "Ayabonga Khaka",
+          "SL": "Jahanara Alam",
+          "SP": "Masabata Klaas",
+          "T3": "Fahima Khatun",
+          "TA": "Nahida Akter"
+        },
+        "partnerships": []
+      },
       "runs": 110,
       "team": "Bangladesh Women",
       "wickets": 5

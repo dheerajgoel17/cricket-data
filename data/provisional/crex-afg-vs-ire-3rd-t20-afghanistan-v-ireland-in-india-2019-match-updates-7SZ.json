@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "JE.31.17.5.1.30.57.2.IL.IE/40.71-155.31",
+          "K3.13.9.2.0.25.46.5.IL/24.37-107.42",
+          "Y2.17.12.2.1.46.67.2.KB.GV/21.50-122.86",
+          "HL.20.20.2.1.73.107.2.XS.HE/20.75-106.99",
+          "8S.81.36.6.7.105.191.2.L1.GV/21.95-145.85",
+          "JH.12.8.1.1.91.143.4.KB/31.48-140.63",
+          "MG.12.7.1.1.110.202.2.IL.HE/16.46-145.29",
+          "CE.7.7.0.0/14.82-125.38",
+          "KV.3.4.0.0/9.33-96.55",
+          "Y0/-",
+          "Y1/13.00-130.00"
+        ],
+        "bowl": [
+          "1CH.5.6.0.0",
+          "IL.53.24.0.3",
+          "L1.38.24.0.1",
+          "LE.45.18.0.0",
+          "HE.16.12.0.0",
+          "KB.26.24.0.1",
+          "XS.21.12.0.1"
+        ],
+        "extras": "0.6.8.0.0",
+        "names": {
+          "1CH": "Simi Singh",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "GV": "Andrew Balbirnie",
+          "HE": "Stuart Robert Thompson",
+          "HL": "Asghar Afghan",
+          "IE": "Paul Stirling",
+          "IL": "Boyd Rankin",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "K3": "Usman Ghani",
+          "KB": "George Dockrell",
+          "KV": "Sharafuddin Ashraf",
+          "L1": "Peter Chase",
+          "LE": "Joshua Little",
+          "MG": "Shafiqullah Shafiq",
+          "XS": "Shane Charles",
+          "Y0": "Sayed Shirzad",
+          "Y1": "Ziaur Rahman",
+          "Y2": "Najeeb Tarakai"
+        },
+        "partnerships": []
+      },
       "runs": 210,
       "team": "Afghanistan",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "IE.10.9.2.0.17.32.2.Y1.HL/29.50-139.28",
+          "FU.74.47.5.3.96.153.2.CE.MG/21.16-136.05",
+          "GV.47.33.7.0.82.128.1.Y1/25.54-129.81",
+          "HE.1.1.0.0.84.129.4.JH/14.91-129.13",
+          "KB.18.10.1.1.103.158.2.CE.8S/13.40-121.27",
+          "XS.2.4.0.0.104.158.8.CE.MG/8.36-110.84",
+          "N3.10.8.1.0/15.31-111.87",
+          "1CH.0.1.0.0.105.158.5.CE/10.89-116.29",
+          "LE.6.5.1.0.116.175.1.CE/4.60-82.14",
+          "IL.2.2.0.0/9.14-86.49",
+          "L1/7.00-53.85"
+        ],
+        "bowl": [
+          "Y1.42.24.0.2",
+          "Y0.42.24.0.0",
+          "KV.39.24.0.0",
+          "8S.28.24.0.0",
+          "CE.27.24.0.5"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "1CH": "Simi Singh",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GV": "Andrew Balbirnie",
+          "HE": "Stuart Robert Thompson",
+          "HL": "Asghar Afghan",
+          "IE": "Paul Stirling",
+          "IL": "Boyd Rankin",
+          "JH": "Najibullah Zadran",
+          "KB": "George Dockrell",
+          "KV": "Sharafuddin Ashraf",
+          "L1": "Peter Chase",
+          "LE": "Joshua Little",
+          "MG": "Shafiqullah Shafiq",
+          "N3": "Stuart Poynter",
+          "XS": "Shane Charles",
+          "Y0": "Sayed Shirzad",
+          "Y1": "Ziaur Rahman"
+        },
+        "partnerships": []
+      },
       "runs": 178,
       "team": "Ireland",
       "wickets": 8

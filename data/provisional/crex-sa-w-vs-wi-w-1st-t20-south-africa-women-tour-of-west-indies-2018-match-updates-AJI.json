@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PU.8.11.1.0.24.22.2.SX.PK/18.91-106.26/",
+          "TZ.38.41.4.0.69.63.1.W7/14.00-140.00/",
+          "PD.9.11.1.0.56.50.1.W7/35.31-1972.08/",
+          "QM.5.12.0.0.88.79.1.TI/7.50-73.17/",
+          "PP.22.19.3.0.96.91.2.SX.TI/26.96-1227.70/",
+          "R4.7.6.1.0.102.98.1.Q8/17.43-95.81/",
+          "Q3.14.10.1.0/14.49-0.00",
+          "QJ.14.10.2.0/16.90-81.91",
+          "SC/6.14-57.33",
+          "RR/7.30-71.56",
+          "RL/13.50-69.23"
+        ],
+        "bowl": [
+          "Q8.25.24.0.1",
+          "SP.28.24.0.0",
+          "SX.24.18.0.2",
+          "TI.12.24.0.1",
+          "PR.16.12.0.0",
+          "W7.18.18.0.2"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "PD": "Stafanie Taylor",
+          "PK": "Laura Wolvaardt",
+          "PP": "Deandra Dottin",
+          "PR": "Mignon du Preez",
+          "PU": "Hayley Kristen Matthews",
+          "Q3": "Merissa Aguilleira",
+          "Q8": "Marizanne Kapp",
+          "QJ": "Kycia Knight",
+          "QM": "Shemaine Campbelle",
+          "R4": "Chedean Nation",
+          "RL": "Shamilia Connell",
+          "RR": "Anisa Mohammed",
+          "SC": "Afy Fletcher",
+          "SP": "Masabata Klaas",
+          "SX": "Zintle Mali",
+          "TI": "Tumi Sekhukhune",
+          "TZ": "Natasha McLean",
+          "W7": "Saarah Smith"
+        },
+        "partnerships": []
+      },
       "runs": 124,
       "team": "West Indies Women",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "PB.1.3.0.0.4.2.2.RL.TZ/25.41-109.66/",
+          "PK.8.7.1.0.23.14.8.PD.Q3/24.16-107.26/",
+          "UK.14.30.0.0.46.31.4.QM.SC/14.00-62.22/",
+          "PR.13.12.2.0.59.49.2.SC.Q3/21.57-99.88/",
+          "1H0.23.16.2.1.80.66.8.SC.Q3/-/",
+          "VV.14.29.0.0.120.107.3.PD/9.33-57.73/",
+          "Q8.30.22.2.1.118.106.1.PD/18.31-95.00/",
+          "W7.0.1.0.0/3.00-33.33",
+          "SP/3.57-92.59",
+          "SX/-",
+          "TI/0.00-0.00"
+        ],
+        "bowl": [
+          "RL.19.24.0.1",
+          "PU.13.12.0.0",
+          "PD.16.24.0.3",
+          "PP.16.12.0.0",
+          "RR.24.24.0.0",
+          "SC.17.24.0.2"
+        ],
+        "extras": "0.2.2.0.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "PB": "Lizelle Lee",
+          "PD": "Stafanie Taylor",
+          "PK": "Laura Wolvaardt",
+          "PP": "Deandra Dottin",
+          "PR": "Mignon du Preez",
+          "PU": "Hayley Kristen Matthews",
+          "Q3": "Merissa Aguilleira",
+          "Q8": "Marizanne Kapp",
+          "QM": "Shemaine Campbelle",
+          "RL": "Shamilia Connell",
+          "RR": "Anisa Mohammed",
+          "SC": "Afy Fletcher",
+          "SP": "Masabata Klaas",
+          "SX": "Zintle Mali",
+          "TI": "Tumi Sekhukhune",
+          "TZ": "Natasha McLean",
+          "UK": "Robyn Searle",
+          "VV": "Faye Tunnicliffe",
+          "W7": "Saarah Smith"
+        },
+        "partnerships": []
+      },
       "runs": 107,
       "team": "South Africa Women",
       "wickets": 7

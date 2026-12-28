@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 286,
+      "card": {
+        "bat": [
+          "XF.29.32.4.1.74.58.1.CN/26.24-74.96/",
+          "O7.1.11.0.0.15.5.1.Z3/20.00-42.55/",
+          "JU.20.17.4.0.46.50.5.Z2/18.70-90.34/",
+          "JG.12.22.1.0.91.72.2.Z2.10Y/35.69-75.76/",
+          "KZ.30.60.1.1.202.140.2.Z3.YR/13.43-38.37/",
+          "MK.51.76.2.0.236.159.2.Z2.4NY/23.67-63.39/",
+          "K9.5.13.0.0.230.157.2.YW.YZ/10.05-55.52/",
+          "10V.18.23.1.0.280.185.5.YT/22.14-77.11/",
+          "LD.0.2.0.0.238.159.1.Z2/6.00-85.71/",
+          "LH.11.27.1.0.286.189.2.Z3.YR/8.50-50.00/",
+          "L2.3.3.0.0/36.00-67.92"
+        ],
+        "bowl": [
+          "Z3.34.52.1.3",
+          "YT.38.42.1.1",
+          "Z2.26.60.0.4",
+          "CN.42.60.0.1",
+          "YW.28.48.0.1",
+          "YZ.15.24.0.0"
+        ],
+        "extras": "5.1.3.0.0",
+        "names": {
+          "10V": "Scott Edwards",
+          "10Y": "Aarif Sheikh",
+          "4NY": "Dipendra Singh Airee",
+          "CN": "Sandeep Lamichhane",
+          "JG": "Wesley Barresi",
+          "JU": "Ben Cooper",
+          "K9": "Pieter Seelaar",
+          "KZ": "Bas de Leede",
+          "L2": "Paul van Meekeren",
+          "LD": "Shane Snater",
+          "LH": "Fred Klaassen",
+          "MK": "Michael Rippon",
+          "O7": "Daniel ter Braak",
+          "XF": "Stephan Myburgh",
+          "YR": "Anil Sah",
+          "YT": "Karan KC",
+          "YW": "Basant Regmi",
+          "YZ": "Shakti Gauchan",
+          "Z2": "Paras Khadka",
+          "Z3": "Sompal Kami"
+        },
+        "partnerships": []
+      },
       "runs": 189,
       "team": "Netherlands",
       "wickets": 10
     },
     {
       "balls": 251,
+      "card": {
+        "bat": [
+          "Z4.51.61.8.0.115.87.5.MK/23.83-75.66/",
+          "YR.21.32.3.0.74.58.2.LH.JG/12.50-71.43/",
+          "Z2.12.21.1.0.110.85.2.K9.MK/39.17-82.17/",
+          "4NY.33.48.2.1.204.122.2.LH.10V/-/",
+          "10Y.0.3.0.0.118.87.2.MK.JG/18.80-53.41/",
+          "Z3.0.9.0.0.135.94.5.K9/36.50-89.02/",
+          "YW.0.9.0.0.157.104.2.K9.LD/3.25-27.66/",
+          "YZ.9.44.0.0/0.00-20.45",
+          "YT.0.3.0.0.213.122.2.LH.10V/5.25-91.30/",
+          "CN.1.6.0.0.219.123.2.MK.KZ/13.00-74.29/",
+          "YY.4.15.0.0.251.134.2.KZ.10V/4.00-26.67/"
+        ],
+        "bowl": [
+          "L2.31.42.0.0",
+          "LH.30.60.1.3",
+          "LD.22.18.0.0",
+          "MK.23.60.3.3",
+          "K9.20.54.1.3",
+          "JG.4.6.0.0",
+          "KZ.3.11.0.1"
+        ],
+        "extras": "0.1.2.0.0",
+        "names": {
+          "10V": "Scott Edwards",
+          "10Y": "Aarif Sheikh",
+          "4NY": "Dipendra Singh Airee",
+          "CN": "Sandeep Lamichhane",
+          "JG": "Wesley Barresi",
+          "K9": "Pieter Seelaar",
+          "KZ": "Bas de Leede",
+          "L2": "Paul van Meekeren",
+          "LD": "Shane Snater",
+          "LH": "Fred Klaassen",
+          "MK": "Michael Rippon",
+          "YR": "Anil Sah",
+          "YT": "Karan KC",
+          "YW": "Basant Regmi",
+          "YY": "Sharad Vesawkar",
+          "YZ": "Shakti Gauchan",
+          "Z2": "Paras Khadka",
+          "Z3": "Sompal Kami",
+          "Z4": "Gyanendra Malla"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "Nepal",
       "wickets": 10
