@@ -5,12 +5,114 @@
   "innings": [
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "1QO.57.40.5.3.56.75.2.8S.1SQ/-/",
+          "1QF.62.85.3.0.217.188.2.NI.I6/-/",
+          "1QL.5.14.1.0.95.91.2.NI.I6/-/",
+          "1QM.17.28.2.0.135.124.1.8S/-/",
+          "1QK.36.43.2.3.205.181.1.NI/-/",
+          "6O8.18.20.3.0.238.208.2.1SP.MJ/-/",
+          "20U.14.19.1.0.256.224.8.8S.I6/-/",
+          "6O5.0.3.0.0.243.209.2.8S.I6/-/",
+          "1QH.4.9.1.0/-",
+          "1QG.3.5.0.0.262.229.2.102.I6/-/",
+          "1QD.0.5.0.0.269.230.4.1WY/-/"
+        ],
+        "bowl": [
+          "102.40.42.0.1",
+          "1SP.48.54.0.1",
+          "NI.49.48.0.3",
+          "8S.31.59.2.4",
+          "1SQ.9.12.0.0",
+          "HL.12.12.0.0",
+          "JI.36.42.0.0"
+        ],
+        "extras": "0.5.7.2.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1QD": "Parth Desai",
+          "1QF": "Hiral Patel",
+          "1QG": "Henry Osinde",
+          "1QH": "Khurram Chohan",
+          "1QK": "Rizwan Cheema",
+          "1QL": "Zubin Surkari",
+          "1QM": "Jimmy Hansra",
+          "1QO": "Ruvindu Gunasekera",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1WY": "Shabir Noori",
+          "20U": "Hamza Tariq",
+          "6O5": "Junaid Siddiqui",
+          "6O8": "Usman Limbada",
+          "8S": "Mohammad Nabi",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "MJ": "Karim Sadiq",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 230,
       "team": "Canada",
       "wickets": 10
     },
     {
       "balls": 247,
+      "card": {
+        "bat": [
+          "YK.1.3.0.0.4.5.2.1QG.1QK/24.81-63.20/",
+          "1WY.94.109.11.2.211.205.2.1QF.1QN/19.10-63.67/",
+          "I6.1.9.0.0.18.7.2.1QK.1QM/33.70-89.13/",
+          "1SQ.34.33.4.2.84.69.2.1QK.20U/-/",
+          "8S.58.59.3.2.201.183.2.1QK.20U/27.22-84.99/",
+          "HL.5.16.0.0.237.207.2.1QF.1QK/24.67-67.31/",
+          "MJ.1.9.0.0.235.206.2.1QF.1QL/22.81-80.64/",
+          "JI.7.8.1.0/29.84-66.57",
+          "NI.0.3.0.0.240.207.5.1QF/17.68-77.26/",
+          "1SP.0.0.0.0/-",
+          "102/6.69-54.87"
+        ],
+        "bowl": [
+          "1QG.5.9.0.1",
+          "6O5.43.54.1.0",
+          "1QK.53.51.0.3",
+          "1QH.28.36.1.0",
+          "1QD.44.54.1.0",
+          "1QF.28.37.1.4",
+          "1QM.5.6.0.0"
+        ],
+        "extras": "5.2.3.2.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1QD": "Parth Desai",
+          "1QF": "Hiral Patel",
+          "1QG": "Henry Osinde",
+          "1QH": "Khurram Chohan",
+          "1QK": "Rizwan Cheema",
+          "1QL": "Zubin Surkari",
+          "1QM": "Jimmy Hansra",
+          "1QN": "Tyson Gordon",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1WY": "Shabir Noori",
+          "20U": "Hamza Tariq",
+          "6O5": "Junaid Siddiqui",
+          "8S": "Mohammad Nabi",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "MJ": "Karim Sadiq",
+          "NI": "Dawlat Zadran",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": [
+          "JI.7.8.1SP.0.0.213.247",
+          "JI.0.0.1SP.0.0.0.0",
+          "JI.0.0.1SP.0.0.0.0"
+        ]
+      },
       "runs": 213,
       "team": "Afghanistan",
       "wickets": 8

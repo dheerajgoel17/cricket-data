@@ -6,12 +6,104 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7K5.13.25.1.0.52.22.2.S7.10D/15.51-0.00/",
+          "8TR.30.62.3.0.127.73.1.PD/15.25-49.19/",
+          "6TH.20.39.2.0.126.73.2.PD.PP/31.38-0.00/",
+          "P9.6.24.0.0.173.89.2.RR.QJ/50.70-82.62/",
+          "PN.50.80.4.0.296.177.2.89G.QM/38.18-73.14/",
+          "6TK.3.10.0.0.200.106.3.PD/16.83-68.59/",
+          "BDY.1.12.0.0.216.113.2.PD.QJ/4.72-36.87/",
+          "QO.34.47.2.0/14.62-12.28",
+          "8M3.1.1.0.0/11.66-55.55",
+          "2X5/8.19-63.47",
+          "89A/10.66-30.86"
+        ],
+        "bowl": [
+          "S7.21.60.1.1",
+          "8H8.43.54.0.0",
+          "89G.36.60.1.1",
+          "PP.16.6.0.0",
+          "PD.21.60.1.4",
+          "RR.41.60.0.1"
+        ],
+        "extras": "0.2.20.0.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "2X5": "Ekta Bisht",
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "7K5": "Sulakshana Naik",
+          "89A": "Gouher Sultana",
+          "89G": "Shanel Daley",
+          "8H8": "Subrina Munroe",
+          "8M3": "Archana Das",
+          "8TR": "Mamatha Kanojia",
+          "BDY": "Diana Pilli David",
+          "P9": "Mithali Raj",
+          "PD": "Stafanie Taylor",
+          "PN": "Harmanpreet Kaur",
+          "PP": "Deandra Dottin",
+          "QJ": "Kycia Knight",
+          "QM": "Shemaine Campbelle",
+          "QO": "Jhulan Goswami",
+          "RR": "Anisa Mohammed",
+          "S7": "Shakera Selman"
+        },
+        "partnerships": []
+      },
       "runs": 180,
       "team": "India Women",
       "wickets": 7
     },
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "PD.23.60.2.0.102.44.1.8M3/43.63-68.63/",
+          "8AP.19.38.2.0.92.43.2.89A.BDY/18.27-0.00/",
+          "89G.3.19.0.0.117.46.2.89A.BDY/19.62-54.52/",
+          "PP.59.67.6.1.262.153.2.2X5.8TR/30.55-79.10/",
+          "Q3.30.56.2.0.226.126.2.QO.6TK/20.61-57.66/",
+          "10D.11.11.2.0.241.147.1.8M3/15.00-62.81/",
+          "QJ.8.23.1.0.282.168.2.6TK.2X5/17.23-53.36/",
+          "QM.14.14.1.0/19.53-56.44",
+          "RR.6.8.0.0/9.28-38.53",
+          "8H8/4.50-20.00",
+          "S7/9.96-35.12"
+        ],
+        "bowl": [
+          "QO.33.56.2.1",
+          "6TK.19.42.2.1",
+          "2X5.43.60.0.1",
+          "8M3.29.60.1.2",
+          "89A.29.48.2.2",
+          "BDY.28.30.0.0"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "2X5": "Ekta Bisht",
+          "6TK": "Amita Sharma",
+          "89A": "Gouher Sultana",
+          "89G": "Shanel Daley",
+          "8AP": "Juliana Nero",
+          "8H8": "Subrina Munroe",
+          "8M3": "Archana Das",
+          "8TR": "Mamatha Kanojia",
+          "BDY": "Diana Pilli David",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "Q3": "Merissa Aguilleira",
+          "QJ": "Kycia Knight",
+          "QM": "Shemaine Campbelle",
+          "QO": "Jhulan Goswami",
+          "RR": "Anisa Mohammed",
+          "S7": "Shakera Selman"
+        },
+        "partnerships": []
+      },
       "runs": 181,
       "team": "West Indies Women",
       "wickets": 7

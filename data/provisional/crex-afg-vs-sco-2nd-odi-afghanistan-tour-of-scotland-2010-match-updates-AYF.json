@@ -6,12 +6,100 @@
   "innings": [
     {
       "balls": 242,
+      "card": {
+        "bat": [
+          "MJ.0.1.0.0.1.0.2.1RQ.7BD/22.81-80.64/",
+          "GM.25.32.2.0.76.45.3.1RS/23.84-75.96/",
+          "I6.11.11.2.0.23.17.1.6O0/33.70-89.13/",
+          "1SQ.6.20.0.0.51.34.3.1RS/-/",
+          "HL.0.5.0.0.61.36.5.1RS/24.67-67.31/",
+          "6NZ.12.56.0.0.183.95.2.78O.7BD/-/",
+          "8S.2.8.0.0.90.49.2.1RS.1RQ/27.22-84.99/",
+          "JI.46.74.5.1.242.120.2.1RS.6O0/29.84-66.57/",
+          "1SP.7.21.1.0.223.116.5.1RU/-/",
+          "102.1.12.0.0.238.120.2.6O0.7BD/6.69-54.87/",
+          "L9.0.2.0.0/7.44-41.88"
+        ],
+        "bowl": [
+          "1RQ.31.42.0.1",
+          "6O0.17.48.1.2",
+          "1RS.9.44.4.5",
+          "78O.16.54.2.1",
+          "1RX.10.12.0.0",
+          "1RU.32.42.0.1"
+        ],
+        "extras": "1.4.5.0.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1RQ": "Gordon Drummond",
+          "1RS": "Josh Davey",
+          "1RU": "Majid Haq",
+          "1RX": "Richard Berrington",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "6NZ": "Noor-ul-Haq",
+          "6O0": "Matthew Parker",
+          "78O": "Ross Lyons",
+          "7BD": "Douglas Lockhart",
+          "8S": "Mohammad Nabi",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "L9": "Shapoor Zadran",
+          "MJ": "Karim Sadiq"
+        },
+        "partnerships": []
+      },
       "runs": 120,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 203,
+      "card": {
+        "bat": [
+          "226.2.12.0.0.23.12.2.1SP.1SQ/35.17-66.65/",
+          "1RR.55.100.4.0/-",
+          "1RZ.0.2.0.0.38.15.2.L9.I6/-/",
+          "1RS.11.36.0.0.100.47.1.102/-/",
+          "1RX.33.43.4.0.188.107.1.JI/36.80-79.31/",
+          "1ZA.9.11.1.0/-",
+          "6O0/-",
+          "7BD/-",
+          "1RU/-",
+          "1RQ/-",
+          "78O/-"
+        ],
+        "bowl": [
+          "L9.13.48.3.1",
+          "1SP.27.48.0.1",
+          "JI.41.60.0.1",
+          "102.26.42.2.1",
+          "1SQ.7.5.0.0"
+        ],
+        "extras": "0.7.3.1.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1RQ": "Gordon Drummond",
+          "1RR": "Fraser Watts",
+          "1RS": "Josh Davey",
+          "1RU": "Majid Haq",
+          "1RX": "Richard Berrington",
+          "1RZ": "Ryan Flannigan",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1ZA": "Moneeb Iqbal",
+          "226": "Gavin Hamilton",
+          "6O0": "Matthew Parker",
+          "78O": "Ross Lyons",
+          "7BD": "Douglas Lockhart",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "L9": "Shapoor Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 121,
       "team": "Scotland",
       "wickets": 4

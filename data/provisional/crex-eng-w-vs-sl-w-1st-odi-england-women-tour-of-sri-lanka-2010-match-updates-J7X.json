@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 298,
+      "card": {
+        "bat": [
+          "32J.4.32.0.0.57.24.4.Y6/38.16-0.00/",
+          "PI.0.3.0.0.9.1.1.BHV/36.25-72.51/",
+          "7KG.73.93.2.0.201.133.2.894.89M/40.20-0.00/",
+          "67L.7.24.1.0.102.47.5.67A/30.04-62.58/",
+          "R3.39.57.3.0.215.143.3.894/19.62-57.19/",
+          "1GB.0.1.0.0.203.136.2.894.QN/22.28-87.96/",
+          "RH.15.25.0.0.249.164.5.894/13.91-64.95/",
+          "RF.8.16.0.0.248.164.4.QW.894/17.19-81.67/",
+          "89R.1.7.0.0.266.175.5.QN/8.71-0.00/",
+          "RG.15.22.0.0/10.56-80.74",
+          "89T.7.22.0.0.298.192.2.Y6.QW/11.00-44.00/"
+        ],
+        "bowl": [
+          "QW.14.42.3.0",
+          "BHV.22.36.0.1",
+          "QN.28.60.0.1",
+          "Y6.39.58.0.1",
+          "67A.13.24.0.1",
+          "88Z.22.18.0.0",
+          "PE.12.12.0.0",
+          "894.38.48.0.4"
+        ],
+        "extras": "4.0.15.4.0",
+        "names": {
+          "1GB": "Fran Wilson",
+          "32J": "Charlotte Edwards",
+          "67A": "Eshani Lokusuriyage",
+          "67L": "Lydia Greenway",
+          "7KG": "Claire Taylor",
+          "88Z": "Suwini de Alwis",
+          "894": "Deepika Rasangika",
+          "89M": "Sandamali Dolawatte",
+          "89R": "Isa Guha",
+          "89T": "Lauren Griffiths",
+          "BHV": "Dharshani Dharmasiri",
+          "PE": "Chamari Athapaththu",
+          "PI": "Heather Knight",
+          "QN": "Shashikala Siriwardene",
+          "QW": "Sripali Weerakkody",
+          "R3": "Jenny Gunn",
+          "RF": "Danielle Hazell",
+          "RG": "Anya Shrubsole",
+          "RH": "Laura Marsh",
+          "Y6": "Chamani Seneviratna"
+        },
+        "partnerships": []
+      },
       "runs": 192,
       "team": "England Women",
       "wickets": 10
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "708.32.69.0.0.99.64.1.RF/15.47-38.85/",
+          "PE.30.49.6.0.99.64.2.RF.R3/31.91-68.89/",
+          "QN.2.19.0.0.131.74.2.RH.1GB/18.44-0.00/",
+          "89M.2.19.0.0.164.86.5.32J/12.31-0.00/",
+          "88Z.0.2.0.0.148.78.5.RF/14.38-49.38/",
+          "67A.32.42.0.0.273.156.2.RH.67L/15.62-75.10/",
+          "QC.26.60.1.0.251.138.1.89R/18.93-48.17/",
+          "Y6.11.13.0.0.269.153.2.32J.89T/14.85-0.00/",
+          "894.11.11.0.0.299.187.2.R3.RG/18.19-67.76/",
+          "QW.19.16.1.1/12.66-57.43",
+          "BHV.0.1.0.0/-"
+        ],
+        "bowl": [
+          "RG.32.42.0.0",
+          "89R.29.42.1.1",
+          "RH.30.60.2.2",
+          "RF.22.60.1.3",
+          "32J.35.48.1.2",
+          "R3.26.48.0.1"
+        ],
+        "extras": "5.8.8.1.0",
+        "names": {
+          "1GB": "Fran Wilson",
+          "32J": "Charlotte Edwards",
+          "67A": "Eshani Lokusuriyage",
+          "67L": "Lydia Greenway",
+          "708": "Chamari Polgampola",
+          "88Z": "Suwini de Alwis",
+          "894": "Deepika Rasangika",
+          "89M": "Sandamali Dolawatte",
+          "89R": "Isa Guha",
+          "89T": "Lauren Griffiths",
+          "BHV": "Dharshani Dharmasiri",
+          "PE": "Chamari Athapaththu",
+          "QC": "Dilani Manodara",
+          "QN": "Shashikala Siriwardene",
+          "QW": "Sripali Weerakkody",
+          "R3": "Jenny Gunn",
+          "RF": "Danielle Hazell",
+          "RG": "Anya Shrubsole",
+          "RH": "Laura Marsh",
+          "Y6": "Chamani Seneviratna"
+        },
+        "partnerships": []
+      },
       "runs": 187,
       "team": "Sri Lanka Women",
       "wickets": 9

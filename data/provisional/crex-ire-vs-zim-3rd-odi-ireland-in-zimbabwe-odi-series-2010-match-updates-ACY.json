@@ -6,12 +6,109 @@
   "innings": [
     {
       "balls": 285,
+      "card": {
+        "bat": [
+          "I4.3.5.0.0.10.5.3.2BQ/30.58-69.14/",
+          "IE.17.29.1.1.58.22.2.2BQ.1OI/39.22-86.58/",
+          "IV.0.1.0.0.11.5.2.2BQ.FF/-/",
+          "FU.2.19.0.0.50.22.2.LA.KT/29.42-88.79/",
+          "1RC.47.80.1.0.209.137.2.KT.JN/-/",
+          "HR.69.88.7.0.243.164.2.KT.LA/23.82-71.92/",
+          "1RE.22.23.3.0.246.166.4.1OJ.1OI/-/",
+          "1RD.23.19.2.0/-",
+          "1RB.7.9.0.0.263.185.2.LA.FF/-/",
+          "1RA.2.8.0.0.279.199.5.2BQ/-/",
+          "KB.0.5.0.0.285.200.2.FF.1ON/17.79-69.91/"
+        ],
+        "bowl": [
+          "LA.28.54.2.2",
+          "2BQ.23.54.4.4",
+          "1OJ.41.60.0.0",
+          "KT.43.60.0.2",
+          "JN.18.12.0.0",
+          "8L.24.24.0.0",
+          "FF.20.21.0.1"
+        ],
+        "extras": "0.3.4.1.0",
+        "names": {
+          "1OI": "Tatenda Taibu",
+          "1OJ": "Prosper Utseya",
+          "1ON": "Charles Coventry",
+          "1RA": "Albert van der Merwe",
+          "1RB": "Nigel Jones",
+          "1RC": "Andrew White",
+          "1RD": "Trent Johnston",
+          "1RE": "John Mooney",
+          "2BQ": "Ed Rainsford",
+          "8L": "Brendan Taylor",
+          "FF": "Hamilton Masakadza",
+          "FU": "Kevin O'Brien",
+          "HR": "Gary Wilson",
+          "I4": "William Porterfield",
+          "IE": "Paul Stirling",
+          "IV": "Niall O'Brien",
+          "JN": "Elton Chigumbura",
+          "KB": "George Dockrell",
+          "KT": "Graeme Cremer",
+          "LA": "Christopher Mpofu"
+        },
+        "partnerships": []
+      },
       "runs": 200,
       "team": "Ireland",
       "wickets": 10
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "FF.0.1.0.0.1.0.2.FU.IE/27.74-73.21/",
+          "8L.27.47.4.0.101.55.2.KB.1RN/35.68-76.48/",
+          "1OI.62.106.3.0.217.125.2.1RD.IE/-/",
+          "1OG.0.1.0.0.102.55.5.KB/-/",
+          "P4.23.39.3.0.180.104.2.1RA.1RB/31.90-74.85/",
+          "1ON.27.47.1.0.257.153.4.HR/-/",
+          "JN.41.32.4.1.293.194.2.1RD.1RE/25.23-80.03/",
+          "1OJ.9.9.1.0.271.170.2.KB.1RC/-/",
+          "KT.6.16.0.0/14.59-62.21",
+          "2BQ.9.3.0.1/-",
+          "LA/5.80-42.16"
+        ],
+        "bowl": [
+          "FU.61.60.1.1",
+          "1RD.36.60.1.2",
+          "1RE.7.18.1.0",
+          "1RA.41.60.1.1",
+          "KB.27.60.1.3",
+          "IE.15.18.0.0",
+          "1RB.18.24.0.0"
+        ],
+        "extras": "0.1.0.1.0",
+        "names": {
+          "1OG": "Vusi Sibanda",
+          "1OI": "Tatenda Taibu",
+          "1OJ": "Prosper Utseya",
+          "1ON": "Charles Coventry",
+          "1RA": "Albert van der Merwe",
+          "1RB": "Nigel Jones",
+          "1RC": "Andrew White",
+          "1RD": "Trent Johnston",
+          "1RE": "John Mooney",
+          "1RN": "Andrew Poynter",
+          "2BQ": "Ed Rainsford",
+          "8L": "Brendan Taylor",
+          "FF": "Hamilton Masakadza",
+          "FU": "Kevin O'Brien",
+          "HR": "Gary Wilson",
+          "IE": "Paul Stirling",
+          "JN": "Elton Chigumbura",
+          "KB": "George Dockrell",
+          "KT": "Graeme Cremer",
+          "LA": "Christopher Mpofu",
+          "P4": "Craig Ervine"
+        },
+        "partnerships": []
+      },
       "runs": 206,
       "team": "Zimbabwe",
       "wickets": 8

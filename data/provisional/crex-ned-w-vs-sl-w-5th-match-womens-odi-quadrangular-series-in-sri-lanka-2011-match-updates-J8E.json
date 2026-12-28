@@ -6,12 +6,103 @@
   "innings": [
     {
       "balls": 228,
+      "card": {
+        "bat": [
+          "6S9.19.26.2.1.49.23.2.708.89M/-/",
+          "6SE.0.0.0.0.5.1.4.QC.SQ/6.13-34.20/",
+          "6SA.6.36.0.0.79.38.2.6YB.PE/15.71-0.00/",
+          "6SD.2.8.0.0.63.31.2.89N.Y6/18.15-44.44/",
+          "8UK.15.30.2.0.122.52.1.89N/15.36-0.00/",
+          "BHX.0.9.0.0.90.39.3.89N/-/",
+          "6SF.3.9.0.0.116.50.2.6YB.QC/10.66-28.13/",
+          "6SG.4.55.0.0.215.65.3.89M/6.72-0.00/",
+          "6VE.3.23.0.0.171.56.2.89N.QC/5.53-28.23/",
+          "6SH.2.26.0.0/5.16-34.44",
+          "6SK.0.7.0.0.228.66.2.89M.QC/0.72-0.00/"
+        ],
+        "bowl": [
+          "SQ.19.24.0.0",
+          "Y6.8.54.2.0",
+          "708.5.6.0.1",
+          "89N.14.60.3.4",
+          "6YB.10.42.2.2",
+          "894.3.18.1.0",
+          "67A.3.12.1.0",
+          "89M.2.12.1.2"
+        ],
+        "extras": "0.2.9.1.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "6S9": "Miranda Veringmeier",
+          "6SA": "Helmien Rambaldo",
+          "6SD": "Esther Lanser",
+          "6SE": "Carlijn de Groot",
+          "6SF": "Denise van Deventer",
+          "6SG": "Esther de Lange",
+          "6SH": "Laura Brouwers",
+          "6SK": "Jolet Hartenhof",
+          "6VE": "Marloes Braat",
+          "6YB": "Maduri Samuddika",
+          "708": "Chamari Polgampola",
+          "894": "Deepika Rasangika",
+          "89M": "Sandamali Dolawatte",
+          "89N": "Sharina Ravikumar",
+          "8UK": "Marijn Nijman",
+          "BHX": "Alarda Mol",
+          "PE": "Chamari Athapaththu",
+          "QC": "Dilani Manodara",
+          "SQ": "Udeshika Prabodhani",
+          "Y6": "Chamani Seneviratna"
+        },
+        "partnerships": []
+      },
       "runs": 66,
       "team": "Netherlands Women",
       "wickets": 10
     },
     {
       "balls": 52,
+      "card": {
+        "bat": [
+          "PE.32.28.6.0.41.46.2.6SG.6SF/31.91-68.89/",
+          "TY.12.13.3.0.36.42.1.6SD/19.24-58.79/",
+          "67A.2.2.0.0/15.62-75.10",
+          "894.24.9.3.2/18.19-67.76",
+          "Y6/14.85-0.00",
+          "89N/6.00-20.22",
+          "708/15.47-38.85",
+          "6YB/10.83-46.59",
+          "QC/18.93-48.17",
+          "SQ/6.93-34.18",
+          "89M/12.31-0.00"
+        ],
+        "bowl": [
+          "6SH.16.18.0.0",
+          "6SK.17.12.0.0",
+          "6SD.28.12.0.1",
+          "6SG.11.10.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "6SD": "Esther Lanser",
+          "6SF": "Denise van Deventer",
+          "6SG": "Esther de Lange",
+          "6SH": "Laura Brouwers",
+          "6SK": "Jolet Hartenhof",
+          "6YB": "Maduri Samuddika",
+          "708": "Chamari Polgampola",
+          "894": "Deepika Rasangika",
+          "89M": "Sandamali Dolawatte",
+          "89N": "Sharina Ravikumar",
+          "PE": "Chamari Athapaththu",
+          "QC": "Dilani Manodara",
+          "SQ": "Udeshika Prabodhani",
+          "TY": "Yasoda Mendis",
+          "Y6": "Chamani Seneviratna"
+        },
+        "partnerships": []
+      },
       "runs": 72,
       "team": "Sri Lanka Women",
       "wickets": 2

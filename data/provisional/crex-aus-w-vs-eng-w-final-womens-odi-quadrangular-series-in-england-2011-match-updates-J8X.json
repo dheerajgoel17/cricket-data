@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "32J.31.51.2.0.0.55.5.38U/38.16-0.00/",
+          "Q9.6.10.1.0.0.9.1.36H/23.68-87.36/",
+          "RH.0.4.0.0.0.19.5.36H/13.91-64.95/",
+          "7KG.30.67.3.0.0.88.2.32K.36H/40.20-0.00/",
+          "67L.58.85.6.1.0.185.5.36H/30.04-62.58/",
+          "PO.43.48.3.0.0.170.1.36H/38.26-82.32/",
+          "6YI.27.18.4.0.0.212.8.38U.3MI/27.94-0.00/",
+          "Q4.7.4.1.0.0.212.4.38U/18.17-75.80/",
+          "PI.12.8.1.0/36.25-72.51",
+          "6YJ.5.5.0.0/13.84-65.93",
+          "89R/8.71-0.00"
+        ],
+        "bowl": [
+          "88X.52.54.1.0",
+          "36H.39.60.0.4",
+          "P7.18.36.0.0",
+          "38U.49.60.0.2",
+          "32K.47.60.0.1",
+          "37M.23.30.0.0"
+        ],
+        "extras": "2.0.9.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "32K": "Shelley Nitschke",
+          "36H": "Sarah Coyte",
+          "37M": "Erin Osborne",
+          "38U": "Lisa Sthalekar",
+          "3MI": "Jodie Fields",
+          "67L": "Lydia Greenway",
+          "6YI": "Arran Brindle",
+          "6YJ": "Holly Colvin",
+          "7KG": "Claire Taylor",
+          "88X": "Clea Smith",
+          "89R": "Isa Guha",
+          "P7": "Meg Lanning",
+          "PI": "Heather Knight",
+          "PO": "Sarah Jane Taylor",
+          "Q4": "Katherine Sciver-Brunt",
+          "Q9": "Danielle Nicole Wyatt-Hodge",
+          "RH": "Laura Marsh"
+        },
+        "partnerships": []
+      },
       "runs": 230,
       "team": "England Women",
       "wickets": 8
     },
     {
       "balls": 284,
+      "card": {
+        "bat": [
+          "32K.15.30.2.0.0.33.1.Q4/34.11-70.70/",
+          "P7.0.3.0.0.0.1.2.Q4.PI/53.51-92.21/",
+          "8AA.0.1.0.0.0.1.2.Q4.PO/25.19-65.25/",
+          "36E.34.44.5.0.0.74.1.89R/36.00-66.22/",
+          "3C9.75.77.8.2.0.159.2.Q4.89R/37.20-84.05/",
+          "38U.3.13.0.0.0.80.2.6YJ.PO/30.65-0.00/",
+          "PX.16.20.1.0.0.118.5.Q9/39.77-77.96/",
+          "3MI.30.62.2.0.0.196.4.32J/28.34-67.51/",
+          "36H.2.12.0.0.0.162.2.Q4.6YI/22.00-68.75/",
+          "37M.15.20.0.0/22.43-78.04",
+          "88X.0.2.0.0.0.196.2.6YI.PO/14.16-72.03/"
+        ],
+        "bowl": [
+          "Q4.18.60.2.5",
+          "89R.44.60.0.1",
+          "RH.54.60.0.0",
+          "6YJ.37.60.0.1",
+          "6YI.29.20.0.1",
+          "Q9.13.24.1.1"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "32K": "Shelley Nitschke",
+          "36E": "Alex Blackwell",
+          "36H": "Sarah Coyte",
+          "37M": "Erin Osborne",
+          "38U": "Lisa Sthalekar",
+          "3C9": "Jess Duffin",
+          "3MI": "Jodie Fields",
+          "6YI": "Arran Brindle",
+          "6YJ": "Holly Colvin",
+          "88X": "Clea Smith",
+          "89R": "Isa Guha",
+          "8AA": "Leah Poulton",
+          "P7": "Meg Lanning",
+          "PI": "Heather Knight",
+          "PO": "Sarah Jane Taylor",
+          "PX": "Rachael Haynes",
+          "Q4": "Katherine Sciver-Brunt",
+          "Q9": "Danielle Nicole Wyatt-Hodge",
+          "RH": "Laura Marsh"
+        },
+        "partnerships": []
+      },
       "runs": 196,
       "team": "Australia Women",
       "wickets": 10

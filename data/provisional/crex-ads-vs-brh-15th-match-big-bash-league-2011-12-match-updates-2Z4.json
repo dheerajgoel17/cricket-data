@@ -5,18 +5,142 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1L6.53.44.7.0.73.91.2.99.1MP/-/",
+          "52.17.13.2.0.31.41.2.1MX.1MN/-/",
+          "5Z.11.13.1.0.60.78.2.1MX.1MN/-/",
+          "1P5.43.27.5.1/-",
+          "1OZ.5.7.0.0.95.124.2.1MW.99/-/",
+          "65.28.16.2.1/-",
+          "1P2/-",
+          "1P9/-",
+          "90/-",
+          "5X/-",
+          "1PA/-"
+        ],
+        "bowl": [
+          "4W.29.24.0.0",
+          "57.12.6.0.0",
+          "1MW.40.24.0.1",
+          "4Y.34.24.0.0",
+          "1MX.31.24.0.2",
+          "99.16.18.0.1"
+        ],
+        "extras": "0.4.5.0.0",
+        "names": {
+          "1L6": "Michael Klinger",
+          "1MN": "Peter Forrest",
+          "1MP": "Chris Hartley",
+          "1MW": "Nathan Hauritz",
+          "1MX": "Alister McDermott",
+          "1OZ": "Cameron Borgas",
+          "1P2": "Aaron O Brien",
+          "1P5": "Tom Cooper",
+          "1P9": "Brendan Drew",
+          "1PA": "James Muirhead",
+          "4W": "Chris Lynn",
+          "4Y": "Daniel Christian",
+          "52": "Daniel Harris",
+          "57": "Ryan Harris",
+          "5X": "Alfonso Thomas",
+          "5Z": "Callum Ferguson",
+          "65": "Johan Botha",
+          "90": "Kane Richardson",
+          "99": "Michael Neser"
+        },
+        "partnerships": []
+      },
       "runs": 166,
       "team": "Adelaide Strikers",
       "wickets": 4
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "1MY.8.10.1.0.20.26.2.90.5Z/-/",
+          "1X3.13.5.0.2.7.17.2.90.1PA/-/",
+          "1MN.1.5.0.0.17.25.2.5X.5Z/-/",
+          "4Y.16.13.2.0.37.46.4.5Z/23.92-136.76/",
+          "4W.19.18.1.1.73.90.2.1P9.65/-/",
+          "99.1.6.0.0.43.47.2.1PA.1OZ/-/",
+          "1MP.11.8.1.0.56.66.2.1PA.1L6/-/",
+          "2A8.35.26.1.1/-",
+          "57.11.9.2.0.88.110.2.1P9.52/-/",
+          "1MW.4.4.0.0.99.126.4.65/-/",
+          "1MX.5.5.0.0.108.135.4.5Z.5X/-/"
+        ],
+        "bowl": [
+          "5X.26.18.0.1",
+          "90.2.12.1.2",
+          "1P9.27.24.0.2",
+          "1P2.27.24.0.0",
+          "1PA.17.12.0.2",
+          "65.30.18.0.0"
+        ],
+        "extras": "2.4.4.1.0",
+        "names": {
+          "1L6": "Michael Klinger",
+          "1MN": "Peter Forrest",
+          "1MP": "Chris Hartley",
+          "1MW": "Nathan Hauritz",
+          "1MX": "Alister McDermott",
+          "1MY": "Andrew Robinson",
+          "1OZ": "Cameron Borgas",
+          "1P2": "Aaron O Brien",
+          "1P9": "Brendan Drew",
+          "1PA": "James Muirhead",
+          "1X3": "Matthew Hayden",
+          "2A8": "Steve Paulsen",
+          "4W": "Chris Lynn",
+          "4Y": "Daniel Christian",
+          "52": "Daniel Harris",
+          "57": "Ryan Harris",
+          "5X": "Alfonso Thomas",
+          "5Z": "Callum Ferguson",
+          "65": "Johan Botha",
+          "90": "Kane Richardson",
+          "99": "Michael Neser"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Brisbane Heat",
       "wickets": 10
     },
     {
       "balls": 0,
+      "card": {
+        "bat": [
+          "1X3/-",
+          "4W/-",
+          "1MY/-",
+          "1MN/-",
+          "1C2/-",
+          "99/-",
+          "1MP/-",
+          "2A8/-",
+          "57/-",
+          "1MW/-",
+          "1MX/-"
+        ],
+        "bowl": [],
+        "extras": "",
+        "names": {
+          "1MN": "Peter Forrest",
+          "1MP": "Chris Hartley",
+          "1MW": "Nathan Hauritz",
+          "1MX": "Alister McDermott",
+          "1MY": "Andrew Robinson",
+          "1X3": "Matthew Hayden",
+          "2A8": "Steve Paulsen",
+          "4W": "Chris Lynn",
+          "57": "Ryan Harris",
+          "99": "Michael Neser"
+        },
+        "partnerships": []
+      },
       "runs": 0,
       "team": "Brisbane Heat",
       "wickets": 0

@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 156,
+      "card": {
+        "bat": [
+          "RH.15.14.3.0.24.27.2.8GV.38C/13.91-64.95/",
+          "32J.137.88.20.0/38.16-0.00",
+          "PO.39.27.6.0.86.125.2.38Q.38C/38.26-82.32/",
+          "Q9.9.12.0.0.115.155.8.8GV.QA/23.68-87.36/",
+          "67L.9.11.0.0.143.202.3.PA/30.04-62.58/",
+          "R3.0.3.0.0.151.215.3.5Z6/19.62-57.19/",
+          "6YI.1.2.0.0.155.218.8.5Z6.QA/27.94-0.00/",
+          "PI.1.1.0.0/36.25-72.51",
+          "PC/40.76-72.67",
+          "RF/17.19-81.67",
+          "RG/10.56-80.74"
+        ],
+        "bowl": [
+          "RV.17.18.0.0",
+          "8GV.43.36.0.2",
+          "5Z6.32.24.0.2",
+          "38Q.46.36.0.1",
+          "PA.39.18.0.1",
+          "89P.41.24.0.0"
+        ],
+        "extras": "0.1.5.2.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "38C": "Sara McGlashan",
+          "38Q": "Morna Nielsen",
+          "5Z6": "Kate Ebrahim",
+          "67L": "Lydia Greenway",
+          "6YI": "Arran Brindle",
+          "89P": "Lucy Doolan",
+          "8GV": "Rachel Candy",
+          "PA": "Suzie Bates",
+          "PC": "Tammy Beaumont",
+          "PI": "Heather Knight",
+          "PO": "Sarah Jane Taylor",
+          "Q9": "Danielle Nicole Wyatt-Hodge",
+          "QA": "Katey Martin",
+          "R3": "Jenny Gunn",
+          "RF": "Danielle Hazell",
+          "RG": "Anya Shrubsole",
+          "RH": "Laura Marsh",
+          "RV": "Lea Tahuhu"
+        },
+        "partnerships": []
+      },
       "runs": 219,
       "team": "England Women",
       "wickets": 6
     },
     {
       "balls": 156,
+      "card": {
+        "bat": [
+          "QA.22.23.3.0.38.44.1.6YI/22.13-69.73/",
+          "89P.23.26.2.0.59.53.2.RF.67L/21.74-72.47/",
+          "PA.3.7.0.0.52.50.4.6YI/41.47-80.83/",
+          "P8.69.56.6.0.149.161.2.RG.32J/38.33-75.44/",
+          "RO.14.14.1.0.93.95.4.RH.PO/16.41-77.28/",
+          "Q7.13.9.1.0.112.114.2.R3.67L/27.22-68.45/",
+          "38C.6.6.0.0.134.145.2.RG.PO/22.36-65.43/",
+          "5Z6.2.2.0.0.138.150.2.RG.6YI/10.64-43.93/",
+          "38Q.4.8.0.0.152.162.1.RH/6.05-49.18/",
+          "8GV.1.1.0.0/6.75-47.36",
+          "RV.2.4.0.0.156.164.1.RH/8.69-76.18/"
+        ],
+        "bowl": [
+          "RG.28.30.0.3",
+          "Q9.30.30.0.0",
+          "RH.36.30.0.2",
+          "6YI.18.24.0.1",
+          "RF.23.18.0.1",
+          "R3.26.24.0.1"
+        ],
+        "extras": "0.3.2.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "38C": "Sara McGlashan",
+          "38Q": "Morna Nielsen",
+          "5Z6": "Kate Ebrahim",
+          "67L": "Lydia Greenway",
+          "6YI": "Arran Brindle",
+          "89P": "Lucy Doolan",
+          "8GV": "Rachel Candy",
+          "P8": "Amy Satterthwaite",
+          "PA": "Suzie Bates",
+          "PO": "Sarah Jane Taylor",
+          "Q7": "Katie Perkins",
+          "Q9": "Danielle Nicole Wyatt-Hodge",
+          "QA": "Katey Martin",
+          "R3": "Jenny Gunn",
+          "RF": "Danielle Hazell",
+          "RG": "Anya Shrubsole",
+          "RH": "Laura Marsh",
+          "RO": "Anna Peterson",
+          "RV": "Lea Tahuhu"
+        },
+        "partnerships": []
+      },
       "runs": 164,
       "team": "New Zealand Women",
       "wickets": 10

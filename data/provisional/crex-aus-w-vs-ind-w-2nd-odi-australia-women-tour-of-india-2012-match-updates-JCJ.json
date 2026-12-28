@@ -5,12 +5,102 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PX.20.40.2.0.67.47.3.89A/39.77-77.96/",
+          "8AA.13.20.2.0.47.26.8.WO.7K5/25.19-65.25/",
+          "P7.128.104.19.1.249.227.2.2X5.PN/53.51-92.21/",
+          "36E.81.105.6.0.283.276.8.7KC.7K5/36.00-66.22/",
+          "38U.0.1.0.0.254.229.2.WO.7K5/30.65-0.00/",
+          "3C9.32.19.3.1.296.294.4.7KC/37.20-84.05/",
+          "3MI.14.10.2.0.300.300.1.7KC/28.34-67.51/",
+          "QP.1.1.0.0/18.87-82.63",
+          "P6/49.79-76.19",
+          "38A/22.00-51.16",
+          "37M/22.43-78.04"
+        ],
+        "bowl": [
+          "QO.53.54.0.0",
+          "WO.55.60.1.2",
+          "8M3.41.60.0.0",
+          "89A.32.36.1.1",
+          "2X5.60.54.0.1",
+          "7KC.56.36.0.2"
+        ],
+        "extras": "0.3.8.0.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "36E": "Alex Blackwell",
+          "37M": "Erin Osborne",
+          "38A": "Julie Hunter",
+          "38U": "Lisa Sthalekar",
+          "3C9": "Jess Duffin",
+          "3MI": "Jodie Fields",
+          "7K5": "Sulakshana Naik",
+          "7KC": "Reema Malhotra",
+          "89A": "Gouher Sultana",
+          "8AA": "Leah Poulton",
+          "8M3": "Archana Das",
+          "P6": "Ellyse Perry",
+          "P7": "Meg Lanning",
+          "PN": "Harmanpreet Kaur",
+          "PX": "Rachael Haynes",
+          "QO": "Jhulan Goswami",
+          "QP": "Jess Jonassen",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 300,
       "team": "Australia Women",
       "wickets": 7
     },
     {
       "balls": 163,
+      "card": {
+        "bat": [
+          "7K5.17.25.3.0.34.23.1.P6/15.51-0.00/",
+          "PY.5.7.1.0.24.18.1.P6/34.83-58.26/",
+          "6TH.2.11.0.0.56.35.1.P6/31.38-0.00/",
+          "P9.30.56.5.1/50.70-82.62",
+          "PN.6.19.1.0.93.48.1.PX/38.18-73.14/",
+          "WO.0.1.0.0.94.48.2.PX.P7/19.61-60.89/",
+          "7KC.1.5.0.0.100.49.2.38U.P6/21.00-51.50/",
+          "QO.0.5.0.0.107.54.2.PX.38U/14.62-12.28/",
+          "8M3.0.2.0.0.115.59.8.QP.3MI/11.66-55.55/",
+          "2X5.3.23.0.0.144.64.1.P6/8.19-63.47/",
+          "89A.1.9.0.0.163.79.2.P6.P7/10.66-30.86/"
+        ],
+        "bowl": [
+          "38A.21.36.1.0",
+          "P6.19.49.3.5",
+          "38U.24.48.1.1",
+          "PX.10.18.0.3",
+          "QP.3.12.0.1"
+        ],
+        "extras": "0.2.12.0.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "38A": "Julie Hunter",
+          "38U": "Lisa Sthalekar",
+          "3MI": "Jodie Fields",
+          "6TH": "Anjum Chopra",
+          "7K5": "Sulakshana Naik",
+          "7KC": "Reema Malhotra",
+          "89A": "Gouher Sultana",
+          "8M3": "Archana Das",
+          "P6": "Ellyse Perry",
+          "P7": "Meg Lanning",
+          "P9": "Mithali Raj",
+          "PN": "Harmanpreet Kaur",
+          "PX": "Rachael Haynes",
+          "PY": "Punam Raut",
+          "QO": "Jhulan Goswami",
+          "QP": "Jess Jonassen",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 79,
       "team": "India Women",
       "wickets": 10

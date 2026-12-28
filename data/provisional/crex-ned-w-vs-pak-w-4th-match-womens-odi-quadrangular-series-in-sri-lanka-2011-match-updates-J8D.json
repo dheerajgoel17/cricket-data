@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6SD.18.39.0.0.70.35.8.67J.6YL/18.15-44.44/",
+          "6S9.1.9.0.0.22.8.2.BDV.8H3/-/",
+          "6SA.17.35.1.0.95.51.8.67J.6YL/15.71-0.00/",
+          "8UK.10.14.1.0.100.53.8.PW.6YL/15.36-0.00/",
+          "BHX.4.9.0.0.114.63.4.BDV/-/",
+          "6SF.10.13.0.0/10.66-28.13",
+          "6SE.0.0.0.0.115.63.4.8H3/6.13-34.20/",
+          "6SG.2.1.0.0/6.72-0.00",
+          "6SK/0.72-0.00",
+          "6SH/5.16-34.44",
+          "6VE/5.53-28.23"
+        ],
+        "bowl": [
+          "6YK.14.18.0.0",
+          "BDV.10.24.0.1",
+          "88P.10.24.0.0",
+          "67J.14.24.0.2",
+          "PW.11.18.0.1",
+          "R0.8.12.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "67J": "Sadia Yousuf",
+          "6S9": "Miranda Veringmeier",
+          "6SA": "Helmien Rambaldo",
+          "6SD": "Esther Lanser",
+          "6SE": "Carlijn de Groot",
+          "6SF": "Denise van Deventer",
+          "6SG": "Esther de Lange",
+          "6SH": "Laura Brouwers",
+          "6SK": "Jolet Hartenhof",
+          "6VE": "Marloes Braat",
+          "6YK": "Qanita Jalil",
+          "6YL": "Batool Fatima",
+          "88P": "Marina Iqbal",
+          "8H3": "Rabiya Shah",
+          "8UK": "Marijn Nijman",
+          "BDV": "Masooma Junaid",
+          "BHX": "Alarda Mol",
+          "PW": "Bismah Maroof",
+          "R0": "Nida Dar"
+        },
+        "partnerships": []
+      },
       "runs": 68,
       "team": "Netherlands Women",
       "wickets": 6

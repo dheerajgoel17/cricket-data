@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 168,
+      "card": {
+        "bat": [
+          "677.10.14.1.0.24.15.4.6SG/-/",
+          "R2.0.2.0.0.5.2.2.6SJ.6SC/17.31-5625.00/",
+          "6YO.4.16.0.0.36.22.2.6SH.6SG/1.28-16.36/",
+          "U7.10.14.2.0.48.34.2.6SG.BHX/15.76-60.29/",
+          "R1.7.17.0.0.73.43.3.6SD/22.28-57.13/",
+          "6S8.1.8.0.0.60.38.3.6SG/4.68-26.22/",
+          "SI.17.37.0.0.145.88.1.6SA/10.84-46.71/",
+          "BDX.8.14.0.0.104.57.2.6SG.6SC/4.00-25.60/",
+          "SO.10.19.1.0.131.79.3.6SH/-/",
+          "679.16.17.1.0.168.113.4.6SA/-/",
+          "6S6.3.11.0.0/6.00-23.37"
+        ],
+        "bowl": [
+          "6SJ.25.30.0.1",
+          "6SH.18.36.0.2",
+          "6SD.19.36.0.1",
+          "6SG.16.36.1.3",
+          "6SA.14.18.0.1",
+          "8UK.17.12.0.0"
+        ],
+        "extras": "2.2.22.1.0",
+        "names": {
+          "677": "Clare Shillington",
+          "679": "Ciara Metcalfe",
+          "6S6": "Laura Cullen",
+          "6S8": "Louise McCarthy",
+          "6SA": "Helmien Rambaldo",
+          "6SC": "Violet Wattenberg",
+          "6SD": "Esther Lanser",
+          "6SG": "Esther de Lange",
+          "6SH": "Laura Brouwers",
+          "6SJ": "Evelien Gerrits",
+          "6YO": "Rebecca Rolfe",
+          "8UK": "Marijn Nijman",
+          "BDX": "Emma Flanagan",
+          "BHX": "Alarda Mol",
+          "R1": "Laura Delany",
+          "R2": "Kim Garth",
+          "SI": "Shauna Kavanagh",
+          "SO": "Amy Kenealy",
+          "U7": "Eimear Richardson"
+        },
+        "partnerships": []
+      },
       "runs": 113,
       "team": "Ireland Women",
       "wickets": 10
     },
     {
       "balls": 165,
+      "card": {
+        "bat": [
+          "6SD.21.35.2.0.63.54.2.679.6S8/18.15-44.44/",
+          "6S9.17.14.3.0.23.21.1.U7/-/",
+          "6SA.1.3.0.0.31.26.2.U7.R2/15.71-0.00/",
+          "8UK.21.22.2.0.87.64.2.679.677/15.36-0.00/",
+          "BHX.3.24.0.0.106.72.4.U7/-/",
+          "6SF.6.13.0.0.110.75.3.679/10.66-28.13/",
+          "6SE.8.13.0.0.137.95.8.679.R2/6.13-34.20/",
+          "6SC.10.12.2.0.129.90.2.R1.SI/9.42-40.96/",
+          "6SG.2.8.0.0.145.96.5.6S6/6.72-0.00/",
+          "6SH.8.9.1.0.165.112.4.SI.R2/5.16-34.44/",
+          "6SJ.3.13.0.0/11.00-20.75"
+        ],
+        "bowl": [
+          "6S8.19.30.0.0",
+          "SO.15.18.0.0",
+          "U7.22.36.1.2",
+          "679.27.36.0.4",
+          "R1.15.36.0.1",
+          "6S6.10.6.0.1",
+          "SI.2.3.0.0"
+        ],
+        "extras": "0.2.9.1.0",
+        "names": {
+          "677": "Clare Shillington",
+          "679": "Ciara Metcalfe",
+          "6S6": "Laura Cullen",
+          "6S8": "Louise McCarthy",
+          "6S9": "Miranda Veringmeier",
+          "6SA": "Helmien Rambaldo",
+          "6SC": "Violet Wattenberg",
+          "6SD": "Esther Lanser",
+          "6SE": "Carlijn de Groot",
+          "6SF": "Denise van Deventer",
+          "6SG": "Esther de Lange",
+          "6SH": "Laura Brouwers",
+          "6SJ": "Evelien Gerrits",
+          "8UK": "Marijn Nijman",
+          "BHX": "Alarda Mol",
+          "R1": "Laura Delany",
+          "R2": "Kim Garth",
+          "SI": "Shauna Kavanagh",
+          "SO": "Amy Kenealy",
+          "U7": "Eimear Richardson"
+        },
+        "partnerships": []
+      },
       "runs": 112,
       "team": "Netherlands Women",
       "wickets": 10
