@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.12.27.1.0.55.22.2.119.K9/59.20-99.33/",
+          "4FX.50.75.3.1.165.108.2.M6.KZ/-/",
+          "IM.48.81.3.2.196.128.2.10K.KZ/36.23-70.49/",
+          "4EK.28.40.1.0.260.191.1.4JA/34.65-65.18/",
+          "JH.71.59.8.3.292.236.2.11L.10V/29.36-89.06/",
+          "1CG.15.15.2.0/2.00-20.00",
+          "CE.13.6.0.1/20.14-102.80",
+          "11F/8.00-88.89",
+          "12A/-",
+          "MA/0.00-0.00",
+          "5XK/-"
+        ],
+        "bowl": [
+          "11L.50.60.0.1",
+          "119.17.48.2.1",
+          "10K.64.60.0.1",
+          "11G.37.42.0.0",
+          "K9.17.12.0.0",
+          "M6.13.18.0.1",
+          "4JA.29.36.0.1",
+          "10X.20.24.0.0"
+        ],
+        "extras": "0.2.7.3.5",
+        "names": {
+          "10K": "Brandon Glover",
+          "10U": "Rahmanullah Gurbaz",
+          "10V": "Scott Edwards",
+          "10X": "Colin Ackermann",
+          "119": "Clayton Floyd",
+          "11F": "Mujeeb Ur Rahman",
+          "11G": "Philippe Boissevain",
+          "11L": "Vivian Kingma",
+          "12A": "Qais Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4FX": "Riaz Hussan",
+          "4JA": "Aryan Dutt",
+          "5XK": "Fazalhaq Farooqi",
+          "CE": "Rashid Khan",
+          "IM": "Rahmat Shah",
+          "JH": "Najibullah Zadran",
+          "K9": "Pieter Seelaar",
+          "KZ": "Bas de Leede",
+          "M6": "Saqib Zulfiqar",
+          "MA": "Fareed Ahmad Malik"
+        },
+        "partnerships": [
+          "10U.12.27.4FX.6.29.22.58",
+          "4FX.44.46.IM.40.64.86.112",
+          "IM.8.17.4EK.6.14.20.32",
+          "4EK.23.25.JH.37.40.64.67",
+          "JH.34.19.1CG.10.13.44.33",
+          "1CG.5.2.CE.13.6.18.8"
+        ]
+      },
       "runs": 254,
       "team": "Afghanistan",
       "wickets": 5
     },
     {
       "balls": 256,
+      "card": {
+        "bat": [
+          "10V.54.74.5.1.134.103.5.12A/34.33-76.67/",
+          "10X.81.96.7.2.207.153.5.CE/7.50-71.43/",
+          "K9.0.5.0.0.141.106.1.MA/11.19-55.29/",
+          "7F7.3.9.0.0.161.123.5.5XK/13.00-56.52/",
+          "KZ.8.22.0.0.202.151.2.11F.JH/15.22-39.03/",
+          "M6.13.28.1.0.254.178.5.12A/9.50-39.86/",
+          "4JA.4.8.0.0.221.159.4.4EK/9.00-45.00/",
+          "119.2.4.0.0.236.168.5.1CG/-/",
+          "11G.1.7.0.0.251.178.8.CE.YG/7.67-62.16/",
+          "11L.0.2.0.0.256.179.5.12A/5.00-50.00/",
+          "10K.1.1.0.0/20.00-58.82"
+        ],
+        "bowl": [
+          "5XK.30.36.1.1",
+          "11F.29.42.0.1",
+          "MA.23.42.0.1",
+          "1CG.23.36.0.1",
+          "12A.32.46.0.3",
+          "CE.37.54.0.2"
+        ],
+        "extras": "0.5.7.0.0",
+        "names": {
+          "10K": "Brandon Glover",
+          "10V": "Scott Edwards",
+          "10X": "Colin Ackermann",
+          "119": "Clayton Floyd",
+          "11F": "Mujeeb Ur Rahman",
+          "11G": "Philippe Boissevain",
+          "11L": "Vivian Kingma",
+          "12A": "Qais Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4JA": "Aryan Dutt",
+          "5XK": "Fazalhaq Farooqi",
+          "7F7": "Boris Gorlee",
+          "CE": "Rashid Khan",
+          "JH": "Najibullah Zadran",
+          "K9": "Pieter Seelaar",
+          "KZ": "Bas de Leede",
+          "M6": "Saqib Zulfiqar",
+          "MA": "Fareed Ahmad Malik",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10V.54.74.10X.44.60.103.137",
+          "10X.3.2.K9.0.5.3.7",
+          "10X.14.11.7F7.3.9.17.20",
+          "10X.19.19.KZ.8.22.28.42",
+          "10X.1.4.M6.1.1.2.5",
+          "M6.1.6.4JA.4.8.6.15",
+          "M6.4.11.119.2.4.9.17",
+          "M6.7.8.11G.1.7.10.15",
+          "M6.0.2.11L.0.1.0.3",
+          "11L.0.1.10K.1.1.1.2"
+        ]
+      },
       "runs": 179,
       "team": "Netherlands",
       "wickets": 10

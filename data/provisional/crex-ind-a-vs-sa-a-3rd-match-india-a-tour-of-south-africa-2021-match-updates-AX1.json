@@ -5,24 +5,204 @@
   "innings": [
     {
       "balls": 569,
+      "card": {
+        "bat": [
+          "1F0.75.180.8.0.383.187.2.DL.EI/26.33-53.02/",
+          "1G4.0.14.0.0.32.11.2.DL.EI/44.42-57.81/",
+          "HJ.16.43.2.0.107.44.2.DX.B2/15.50-34.07/",
+          "1EJ.58.104.8.0.318.155.4.63K/47.67-54.37/",
+          "OA.56.98.8.1.491.238.2.DX.3U/-/",
+          "128.0.3.0.0.392.187.2.DL.63K/-/",
+          "YO.22.68.2.0.521.243.2.3U.63K/38.73-53.96/",
+          "2OR.12.25.2.0/57.50-60.53",
+          "1FB.10.25.1.0.556.262.1.3U/-/",
+          "1FF.2.10.0.0.568.268.5.3U/-/",
+          "LM.0.1.0.0.569.268.5.3U/5.53-25.70/"
+        ],
+        "bowl": [
+          "3U.45.101.4.4",
+          "DL.51.132.7.3",
+          "1DJ.43.66.3.0",
+          "DV.64.138.6.0",
+          "DX.52.132.6.2"
+        ],
+        "extras": "3.10.2.2.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DJ": "Ishan Porel",
+          "1EJ": "Tony de Zorzi",
+          "1F0": "Sarel Erwee",
+          "1FB": "Migael Pretorius",
+          "1FF": "Prenelan Subrayen",
+          "1G4": "Pieter Malan",
+          "2": "Ganapathi Vignesh",
+          "2OR": "Marco Jansen",
+          "3U": "Deepak Chahar",
+          "63K": "Upendra Yadav",
+          "B2": "Sarfaraz Khan",
+          "DL": "Navdeep Saini",
+          "DV": "Krishnappa Gowtham",
+          "DX": "Saurabh Kumar",
+          "EI": "Devdutt Padikkal",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla",
+          "OA": "Khaya Zondo",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 268,
       "team": "South Africa A",
       "wickets": 10
     },
     {
       "balls": 541,
+      "card": {
+        "bat": [
+          "DF.5.12.0.0.24.17.5.LM/36.00-95.58/",
+          "5KI.28.53.5.0.97.55.2.1FB.128/52.67-48.32/",
+          "EI.8.16.1.0.67.46.1.2OR/-/",
+          "AD.63.170.6.1.425.207.5.LM/31.38-42.47/",
+          "B2.14.57.2.0.200.92.8.128.YO/71.00-75.53/",
+          "CM.91.153.12.1.499.243.2.2OR.YO/49.00-69.01/",
+          "3U.10.17.2.0.461.229.2.LM.HJ/18.20-55.52/",
+          "DV.5.22.0.0.491.242.2.2OR.128/0.00-0.00/",
+          "DX.0.3.0.0.497.243.1.LM/29.66-75.65/",
+          "DL.27.22.5.1.541.276.2.LM.YO/1.00-25.00/",
+          "1DJ.5.21.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "2OR.48.120.6.3",
+          "LM.99.133.2.5",
+          "1FB.27.78.5.1",
+          "128.56.144.4.1",
+          "1FF.32.66.2.0"
+        ],
+        "extras": "4.10.1.5.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DJ": "Ishan Porel",
+          "1FB": "Migael Pretorius",
+          "1FF": "Prenelan Subrayen",
+          "2": "Ganapathi Vignesh",
+          "2OR": "Marco Jansen",
+          "3U": "Deepak Chahar",
+          "5KI": "Abhimanyu Easwaran",
+          "AD": "Hanuma Vihari",
+          "B2": "Sarfaraz Khan",
+          "CM": "Ishan Kishan",
+          "DF": "Prithvi Shaw",
+          "DL": "Navdeep Saini",
+          "DV": "Krishnappa Gowtham",
+          "DX": "Saurabh Kumar",
+          "EI": "Devdutt Padikkal",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 276,
       "team": "India A",
       "wickets": 10
     },
     {
       "balls": 516,
+      "card": {
+        "bat": [
+          "1F0.97.215.10.1.409.221.1.DV/26.33-53.02/",
+          "1G4.27.50.4.0.87.43.5.DL/44.42-57.81/",
+          "HJ.125.192.15.0/15.50-34.07",
+          "1EJ.33.31.3.1.473.287.2.DV.CM/47.67-54.37/",
+          "OA.17.28.0.0/-",
+          "YO/38.73-53.96",
+          "128/-",
+          "2OR/57.50-60.53",
+          "1FB/-",
+          "1FF/-",
+          "LM/5.53-25.70"
+        ],
+        "bowl": [
+          "3U.28.48.2.0",
+          "1DJ.35.78.3.0",
+          "DL.49.54.1.1",
+          "DX.64.126.3.0",
+          "DV.81.144.2.2",
+          "B2.47.66.0.0"
+        ],
+        "extras": "0.7.5.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DJ": "Ishan Porel",
+          "1EJ": "Tony de Zorzi",
+          "1F0": "Sarel Erwee",
+          "1FB": "Migael Pretorius",
+          "1FF": "Prenelan Subrayen",
+          "1G4": "Pieter Malan",
+          "2": "Ganapathi Vignesh",
+          "2OR": "Marco Jansen",
+          "3U": "Deepak Chahar",
+          "B2": "Sarfaraz Khan",
+          "CM": "Ishan Kishan",
+          "DL": "Navdeep Saini",
+          "DV": "Krishnappa Gowtham",
+          "DX": "Saurabh Kumar",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla",
+          "OA": "Khaya Zondo",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 311,
       "team": "South Africa A",
       "wickets": 3
     },
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "DF.38.34.8.0.82.75.2.128.1EJ/36.00-95.58/",
+          "5KI.19.25.4.0.38.31.1.LM/52.67-48.32/",
+          "EI.15.28.1.0.90.77.2.1FB.YO/-/",
+          "AD.13.15.3.0/31.38-42.47",
+          "1DJ.0.0.0.0/0.00-0.00",
+          "CM/49.00-69.01",
+          "B2/71.00-75.53",
+          "3U/18.20-55.52",
+          "DV/0.00-0.00",
+          "DX/29.66-75.65",
+          "DL/1.00-25.00"
+        ],
+        "bowl": [
+          "LM.30.30.0.1",
+          "2OR.31.36.0.0",
+          "1FB.16.24.0.1",
+          "128.8.12.0.1"
+        ],
+        "extras": "1.4.0.0.0",
+        "names": {
+          "128": "Senuran Muthusamy",
+          "1DJ": "Ishan Porel",
+          "1EJ": "Tony de Zorzi",
+          "1FB": "Migael Pretorius",
+          "2": "Ganapathi Vignesh",
+          "2OR": "Marco Jansen",
+          "3U": "Deepak Chahar",
+          "5KI": "Abhimanyu Easwaran",
+          "AD": "Hanuma Vihari",
+          "B2": "Sarfaraz Khan",
+          "CM": "Ishan Kishan",
+          "DF": "Prithvi Shaw",
+          "DL": "Navdeep Saini",
+          "DV": "Krishnappa Gowtham",
+          "DX": "Saurabh Kumar",
+          "EI": "Devdutt Padikkal",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 90,
       "team": "India A",
       "wickets": 3

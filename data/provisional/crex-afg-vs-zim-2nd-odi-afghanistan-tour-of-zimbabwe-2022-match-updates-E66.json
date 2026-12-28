@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "GF.0.2.0.0.2.0.5.5XK/20.84-65.87/",
+          "717.63.74.6.1.191.151.2.MA.10U/39.00-50.00/",
+          "P4.32.46.5.0.73.47.5.MA/32.58-75.15/",
+          "18S.15.23.1.0.118.84.5.CE/25.86-84.19/",
+          "FO.40.57.2.1.215.168.2.8S.IM/34.65-84.17/",
+          "17X.1.5.0.0.200.153.5.MA/7.00-41.18/",
+          "N8.51.61.2.1/19.16-71.37",
+          "HP.5.5.1.0.222.176.1.CE/17.95-65.99/",
+          "J1.0.4.0.0.228.177.2.8S.MA/7.00-47.73/",
+          "29Z.9.21.0.0.291.223.1.5XK/3.24-35.95/",
+          "69Q.1.2.0.0.300.228.4.CE.1CG/0.00-0.00/"
+        ],
+        "bowl": [
+          "5XK.34.48.1.2",
+          "11F.24.36.0.0",
+          "MA.56.60.0.3",
+          "1CG.25.42.0.0",
+          "8S.31.54.0.2",
+          "CE.56.60.0.2"
+        ],
+        "extras": "1.1.9.0.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17X": "Milton Shumba",
+          "18S": "Wessly Madhevere",
+          "1CG": "Azmatullah Omarzai",
+          "29Z": "Blessing Muzarabani",
+          "5XK": "Fazalhaq Farooqi",
+          "69Q": "Tanaka Chivanga",
+          "717": "Innocent Kaia",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FO": "Sikandar Raza",
+          "GF": "Regis Chakabva",
+          "HP": "Donald Tiripano",
+          "IM": "Rahmat Shah",
+          "J1": "Tendai Chatara",
+          "MA": "Fareed Ahmad Malik",
+          "N8": "Ryan Burl",
+          "P4": "Craig Ervine"
+        },
+        "partnerships": [
+          "GF.0.2.717.0.0.0.2",
+          "717.14.25.P4.32.46.47.71",
+          "717.21.22.18S.15.23.37.45",
+          "717.28.27.FO.36.46.67.73",
+          "FO.1.4.17X.1.5.2.9",
+          "FO.3.7.N8.12.8.15.15",
+          "N8.2.2.HP.5.6.8.8",
+          "N8.1.1.J1.0.4.1.5",
+          "N8.32.43.29Z.9.21.46.63",
+          "N8.3.7.69Q.1.2.5.9"
+        ]
+      },
       "runs": 228,
       "team": "Zimbabwe",
       "wickets": 10
     },
     {
       "balls": 267,
+      "card": {
+        "bat": [
+          "10U.4.9.1.0.15.17.5.29Z/49.44-89.54/",
+          "10Q.121.141.16.0/8.67-52.00",
+          "IM.87.112.9.0.249.212.2.HP.GF/37.46-70.18/",
+          "4EK.1.5.0.0/34.12-66.22",
+          "JH/31.19-89.23",
+          "8S/27.05-84.92",
+          "1CG/13.00-63.41",
+          "CE/20.91-105.42",
+          "11F/7.38-76.80",
+          "5XK/0.00-0.00",
+          "MA/0.00-0.00"
+        ],
+        "bowl": [
+          "29Z.42.48.0.1",
+          "J1.36.39.0.0",
+          "69Q.34.48.0.0",
+          "N8.31.30.0.0",
+          "FO.24.36.0.0",
+          "HP.32.36.0.1",
+          "17X.15.12.0.0",
+          "18S.11.18.0.0"
+        ],
+        "extras": "2.2.12.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17X": "Milton Shumba",
+          "18S": "Wessly Madhevere",
+          "1CG": "Azmatullah Omarzai",
+          "29Z": "Blessing Muzarabani",
+          "4EK": "Hashmatullah Shahidi",
+          "5XK": "Fazalhaq Farooqi",
+          "69Q": "Tanaka Chivanga",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FO": "Sikandar Raza",
+          "GF": "Regis Chakabva",
+          "HP": "Donald Tiripano",
+          "IM": "Rahmat Shah",
+          "J1": "Tendai Chatara",
+          "JH": "Najibullah Zadran",
+          "MA": "Fareed Ahmad Malik",
+          "N8": "Ryan Burl"
+        },
+        "partnerships": [
+          "10U.4.9.10Q.8.6.17.16",
+          "10Q.98.123.IM.88.111.195.239",
+          "10Q.15.12.4EK.1.5.17.20"
+        ]
+      },
       "runs": 229,
       "team": "Afghanistan",
       "wickets": 2

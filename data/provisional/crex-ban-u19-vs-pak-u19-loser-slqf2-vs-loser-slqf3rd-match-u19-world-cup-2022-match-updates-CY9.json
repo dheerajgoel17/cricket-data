@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "7L0.6.27.1.0.48.12.5.7N3/40.85-79.73/",
+          "82N.25.58.3.0.144.73.4.7N2/49.50-56.25/",
+          "14X.1.7.0.0.63.18.2.7N2.7MX/46.00-87.62/",
+          "7KY.4.5.1.0.69.23.5.7N3/24.40-66.12/",
+          "9M2.100.119.5.4.292.174.2.7N3.7N2/50.25-88.16/",
+          "7KT.5.7.0.0.155.81.8.7HA.7MW/17.63-89.24/",
+          "7KX.14.34.1.0.223.117.5.7HA/32.57-105.56/",
+          "7KO.2.9.0.0.237.122.4.7N3.7MW/10.20-42.86/",
+          "172.0.1.0.0.238.122.2.7HA.7N3/11.40-62.64/",
+          "7KP.7.28.0.0/48.00-80.00",
+          "16K.0.2.0.0.296.175.1.5XM/2.25-40.91/"
+        ],
+        "bowl": [
+          "5XM.27.56.1.1",
+          "18M.31.60.1.0",
+          "7N3.52.60.0.3",
+          "7N2.19.24.1.1",
+          "7HA.16.60.2.3",
+          "86X.13.24.0.0",
+          "7MY.15.12.0.0"
+        ],
+        "extras": "0.2.8.1.0",
+        "names": {
+          "14X": "Prantik Nawrose Nabil",
+          "16K": "Tanzim Hasan Sakib",
+          "172": "Rakibul Hasan",
+          "18M": "Qasim Akram",
+          "3": "Joginder Sharma",
+          "5XM": "Zeeshan Zameer",
+          "7HA": "Mehran Mumtaz",
+          "7KO": "Naimur Rohman Noyon",
+          "7KP": "Ripon Mondol",
+          "7KT": "Md Fahim",
+          "7KX": "S M Meherob Hasan",
+          "7KY": "Aich Mollah",
+          "7L0": "Mahfijul Islam",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "82N": "Iftakher Hossain",
+          "86X": "Abbas Ali",
+          "9M2": "Ariful Islam"
+        },
+        "partnerships": [
+          "7L0.6.24.82N.4.21.12.48",
+          "82N.4.8.14X.1.7.5.15",
+          "82N.0.0.7KY.4.3.5.6",
+          "82N.17.29.7KW.31.47.51.78",
+          "7KW.3.4.7KT.5.7.8.11",
+          "7KW.21.35.7KX.14.33.36.68",
+          "7KW.3.5.7KO.2.9.5.14",
+          "7KW.0.0.172.0.1.0.1",
+          "7KW.42.28.7KP.7.26.52.57",
+          "7KP.0.1.16K.0.3.1.5"
+        ]
+      },
       "runs": 175,
       "team": "Bangladesh U19",
       "wickets": 10
     },
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "18A.36.66.3.1.115.76.2.7KO.7KX/24.75-62.86/",
+          "7MW.79.107.4.4.225.140.2.172.82N/31.14-76.22/",
+          "7MX.24.54.1.0.236.146.4.172/23.86-71.67/",
+          "7H7.22.31.3.0/24.60-68.72",
+          "18M.1.11.0.0.260.159.3.172/19.75-65.56/",
+          "86X.5.10.0.0/16.00-69.57",
+          "7N2/30.00-83.92",
+          "7MY/20.80-57.46",
+          "7HA/8.00-117.65",
+          "5XM/9.25-102.78",
+          "7N3/5.00-35.71"
+        ],
+        "bowl": [
+          "16K.27.33.0.0",
+          "7KP.39.42.0.0",
+          "7KX.25.42.0.0",
+          "7KO.33.60.0.1",
+          "7KY.16.36.0.0",
+          "172.28.60.1.2",
+          "9M2.8.6.0.0"
+        ],
+        "extras": "0.0.9.0.0",
+        "names": {
+          "16K": "Tanzim Hasan Sakib",
+          "172": "Rakibul Hasan",
+          "18A": "Muhammad Shahzad",
+          "18M": "Qasim Akram",
+          "3": "Joginder Sharma",
+          "5XM": "Zeeshan Zameer",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "7KO": "Naimur Rohman Noyon",
+          "7KP": "Ripon Mondol",
+          "7KX": "S M Meherob Hasan",
+          "7KY": "Aich Mollah",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "82N": "Iftakher Hossain",
+          "86X": "Abbas Ali",
+          "9M2": "Ariful Islam"
+        },
+        "partnerships": [
+          "18A.36.66.7MW.39.49.76.116",
+          "7MW.40.58.7MX.23.52.64.111",
+          "7MX.1.2.7H7.5.9.6.11",
+          "7H7.6.13.18M.1.11.13.26"
+        ]
+      },
       "runs": 176,
       "team": "Pakistan U19",
       "wickets": 4

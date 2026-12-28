@@ -5,24 +5,207 @@
   "innings": [
     {
       "balls": 635,
+      "card": {
+        "bat": [
+          "1F0.38.92.6.0.183.81.2.1DJ.5KI/0.00-0.00/",
+          "1G4.0.1.0.0.7.4.5.5NZ/50.20-58.64/",
+          "1FO.34.87.3.0.172.76.2.1DJ.5M2/0.00-0.00/",
+          "HJ.31.80.6.0.334.126.1.DX/-/",
+          "1EJ.2.25.0.0.221.92.2.DL.CM/117.00-62.90/",
+          "YO.32.102.5.0.413.170.2.9R.CM/39.81-54.77/",
+          "126.44.63.3.1.496.223.2.DL.5KI/51.00-63.75/",
+          "2OR.70.123.8.1/17.00-80.95",
+          "LM.3.14.0.0.528.240.2.1DJ.EI/5.54-24.92/",
+          "BN.2.8.0.0.553.249.1.DL/0.00-0.00/",
+          "1EY.27.47.3.0.635.297.4.1DJ/0.00-0.00/"
+        ],
+        "bowl": [
+          "DL.67.132.6.3",
+          "5NZ.60.99.2.1",
+          "1DJ.49.122.3.3",
+          "DX.75.210.10.1",
+          "9R.34.60.1.1",
+          "5KI.1.6.0.0",
+          "B2.5.6.0.0"
+        ],
+        "extras": "2.4.1.7.0",
+        "names": {
+          "126": "George Linde",
+          "1DJ": "Ishan Porel",
+          "1EJ": "Tony de Zorzi",
+          "1EY": "Glenton Stuurman",
+          "1F0": "Sarel Erwee",
+          "1FO": "Raynard van Tonder",
+          "1G4": "Pieter Malan",
+          "2OR": "Marco Jansen",
+          "5KI": "Abhimanyu Easwaran",
+          "5M2": "Priyank Panchal",
+          "5NZ": "Arzan Nagwaswalla",
+          "9R": "Baba Aparajith",
+          "B2": "Sarfaraz Khan",
+          "BN": "Beuran Hendricks",
+          "CM": "Ishan Kishan",
+          "DL": "Navdeep Saini",
+          "DX": "Saurabh Kumar",
+          "EI": "Devdutt Padikkal",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 297,
       "team": "South Africa A",
       "wickets": 10
     },
     {
       "balls": 449,
+      "card": {
+        "bat": [
+          "DF.42.54.6.0.88.69.2.LM.YO/48.00-106.67/",
+          "5M2.24.32.4.0.71.57.2.1EY.1F0/96.00-56.14/",
+          "5KI.0.1.0.0.72.57.5.1EY/103.00-49.28/",
+          "AD.54.164.8.0.383.214.2.2OR.YO/17.86-40.19/",
+          "9R.0.7.0.0.106.76.2.2OR.YO/38.55-42.04/",
+          "CM.49.71.9.0.244.154.2.2OR.1G4/-/",
+          "B2.71.94.8.2/-",
+          "DX.23.21.5.0.420.255.2.1EY.1F0/29.78-75.30/",
+          "DL.1.4.0.0.429.263.1.1EY/0.00-0.00/",
+          "5NZ.0.3.0.0.438.263.4.1FO.126/0.00-0.00/",
+          "1DJ.0.7.0.0.449.276.2.126.1EJ/-/"
+        ],
+        "bowl": [
+          "BN.49.66.1.0",
+          "1EY.48.84.2.4",
+          "LM.74.102.1.1",
+          "2OR.44.90.5.3",
+          "126.58.107.5.1"
+        ],
+        "extras": "0.3.0.9.0",
+        "names": {
+          "126": "George Linde",
+          "1DJ": "Ishan Porel",
+          "1EJ": "Tony de Zorzi",
+          "1EY": "Glenton Stuurman",
+          "1F0": "Sarel Erwee",
+          "1FO": "Raynard van Tonder",
+          "1G4": "Pieter Malan",
+          "2OR": "Marco Jansen",
+          "5KI": "Abhimanyu Easwaran",
+          "5M2": "Priyank Panchal",
+          "5NZ": "Arzan Nagwaswalla",
+          "9R": "Baba Aparajith",
+          "AD": "Hanuma Vihari",
+          "B2": "Sarfaraz Khan",
+          "BN": "Beuran Hendricks",
+          "CM": "Ishan Kishan",
+          "DF": "Prithvi Shaw",
+          "DL": "Navdeep Saini",
+          "DX": "Saurabh Kumar",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 276,
       "team": "India A",
       "wickets": 10
     },
     {
       "balls": 353,
+      "card": {
+        "bat": [
+          "1F0.41.54.6.0.101.69.2.DX.1DJ/0.00-0.00/",
+          "1G4.31.65.5.0.146.98.4.9R.CM/50.20-58.64/",
+          "1FO.33.38.5.0.174.111.5.1DJ/0.00-0.00/",
+          "HJ.0.11.0.0.160.100.2.9R.DX/-/",
+          "1EJ.24.52.4.0.266.147.2.5NZ.1DJ/117.00-62.90/",
+          "YO.0.3.0.0.183.115.2.1DJ.5KI/39.81-54.77/",
+          "126.1.16.0.0.214.123.2.DL.5KI/51.00-63.75/",
+          "2OR.28.46.6.0.302.173.2.1DJ.CM/17.00-80.95/",
+          "1EY.26.45.3.0/0.00-0.00",
+          "LM.8.10.2.0.324.188.2.DL.CM/5.54-24.92/",
+          "BN.10.15.0.0.353.212.2.5NZ.CM/0.00-0.00/"
+        ],
+        "bowl": [
+          "DL.74.126.3.2",
+          "5NZ.45.77.2.2",
+          "1DJ.33.84.7.3",
+          "DX.42.42.0.1",
+          "9R.12.24.1.1"
+        ],
+        "extras": "3.3.2.2.0",
+        "names": {
+          "126": "George Linde",
+          "1DJ": "Ishan Porel",
+          "1EJ": "Tony de Zorzi",
+          "1EY": "Glenton Stuurman",
+          "1F0": "Sarel Erwee",
+          "1FO": "Raynard van Tonder",
+          "1G4": "Pieter Malan",
+          "2OR": "Marco Jansen",
+          "5KI": "Abhimanyu Easwaran",
+          "5NZ": "Arzan Nagwaswalla",
+          "9R": "Baba Aparajith",
+          "BN": "Beuran Hendricks",
+          "CM": "Ishan Kishan",
+          "DL": "Navdeep Saini",
+          "DX": "Saurabh Kumar",
+          "HJ": "Zubayr Hamza",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 212,
       "team": "South Africa A",
       "wickets": 10
     },
     {
       "balls": 249,
+      "card": {
+        "bat": [
+          "DF.18.14.3.0.38.22.1.1EY/48.00-106.67/",
+          "5M2.0.8.0.0.13.11.2.1EY.YO/96.00-56.14/",
+          "5KI.55.117.7.0.249.155.1.1EY/103.00-49.28/",
+          "AD.72.116.12.0/17.86-40.19",
+          "9R/38.55-42.04",
+          "CM/-",
+          "B2/-",
+          "DX/29.78-75.30",
+          "DL/0.00-0.00",
+          "5NZ/0.00-0.00",
+          "1DJ/-"
+        ],
+        "bowl": [
+          "1EY.51.57.2.3",
+          "2OR.24.66.4.0",
+          "LM.22.42.2.0",
+          "BN.33.54.1.0",
+          "126.22.30.0.0"
+        ],
+        "extras": "0.3.1.6.0",
+        "names": {
+          "126": "George Linde",
+          "1DJ": "Ishan Porel",
+          "1EY": "Glenton Stuurman",
+          "2OR": "Marco Jansen",
+          "5KI": "Abhimanyu Easwaran",
+          "5M2": "Priyank Panchal",
+          "5NZ": "Arzan Nagwaswalla",
+          "9R": "Baba Aparajith",
+          "AD": "Hanuma Vihari",
+          "B2": "Sarfaraz Khan",
+          "BN": "Beuran Hendricks",
+          "CM": "Ishan Kishan",
+          "DF": "Prithvi Shaw",
+          "DL": "Navdeep Saini",
+          "DX": "Saurabh Kumar",
+          "LM": "Lutho Sipamla",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 155,
       "team": "India A",
       "wickets": 3

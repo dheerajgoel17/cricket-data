@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.13.8.2.0.15.16.1.11L/60.00-110.43/",
+          "K3.24.57.2.0.111.75.2.11G.10X/27.40-79.04/",
+          "IM.70.102.3.2.216.141.5.10X/35.75-70.63/",
+          "4EK.73.94.4.2.300.222.2.10K.11G/33.00-64.42/",
+          "JH.9.17.1.0.243.161.5.LH/29.36-89.23/",
+          "4E7.1.3.0.0.252.168.3.10K/-/",
+          "ME.16.17.1.0.290.214.2.LH.4JJ/21.58-72.91/",
+          "CE.5.6.1.0.299.222.2.10K.KZ/20.57-103.28/",
+          "KV.0.0.0.0/9.43-66.00",
+          "11F/8.00-88.89",
+          "GT/3.00-15.79"
+        ],
+        "bowl": [
+          "11L.26.36.0.1",
+          "LH.39.60.1.2",
+          "KZ.5.18.0.0",
+          "10K.43.54.0.3",
+          "11G.58.60.0.1",
+          "K9.41.48.1.0",
+          "10X.10.24.0.1"
+        ],
+        "extras": "0.0.7.4.0",
+        "names": {
+          "10K": "Brandon Glover",
+          "10U": "Rahmanullah Gurbaz",
+          "10X": "Colin Ackermann",
+          "11F": "Mujeeb Ur Rahman",
+          "11G": "Philippe Boissevain",
+          "11L": "Vivian Kingma",
+          "4E7": "Shahidullah Kamal",
+          "4EK": "Hashmatullah Shahidi",
+          "4JJ": "Musa Ahmad",
+          "CE": "Rashid Khan",
+          "GT": "Yamin Ahmadzai",
+          "IM": "Rahmat Shah",
+          "JH": "Najibullah Zadran",
+          "K3": "Usman Ghani",
+          "K9": "Pieter Seelaar",
+          "KV": "Sharafuddin Ashraf",
+          "KZ": "Bas de Leede",
+          "LH": "Fred Klaassen",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10U.13.8.K3.1.8.16.16",
+          "K3.23.48.IM.32.50.59.100",
+          "IM.38.52.4EK.25.53.66.109",
+          "4EK.10.10.JH.9.17.20.28",
+          "4EK.6.6.4E7.1.3.7.9",
+          "4EK.29.21.ME.16.17.46.39",
+          "4EK.3.3.CE.5.6.8.9",
+          "4EK.0.1.KV.0.0.0.1"
+        ]
+      },
       "runs": 222,
       "team": "Afghanistan",
       "wickets": 8
     },
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "10V.68.82.8.0.186.121.1.11F/22.14-77.11/",
+          "4JJ.11.28.2.0.47.32.2.GT.4E7/19.00-65.52/",
+          "10X.10.9.2.0.65.50.2.11F.ME/0.00-0.00/",
+          "KZ.9.23.0.0.100.70.5.CE/13.43-38.37/",
+          "K9.32.69.2.0.239.152.1.GT/10.05-55.52/",
+          "7F7.16.32.2.0.251.154.4.10U/-/",
+          "M6.8.15.1.0.265.170.1.CE/9.25-34.26/",
+          "11G.9.16.0.0.279.184.1.CE/13.00-68.42/",
+          "LH.7.8.0.0.288.186.4.JH/8.50-50.00/",
+          "11L.1.6.0.0.287.186.4.CE/9.00-75.00/",
+          "10K.0.0.0.0/20.00-58.82"
+        ],
+        "bowl": [
+          "GT.34.54.1.2",
+          "11F.39.60.1.2",
+          "ME.38.48.0.0",
+          "KV.23.54.1.0",
+          "CE.31.54.0.3",
+          "4E7.16.18.0.0"
+        ],
+        "extras": "0.5.10.0.0",
+        "names": {
+          "10K": "Brandon Glover",
+          "10U": "Rahmanullah Gurbaz",
+          "10V": "Scott Edwards",
+          "10X": "Colin Ackermann",
+          "11F": "Mujeeb Ur Rahman",
+          "11G": "Philippe Boissevain",
+          "11L": "Vivian Kingma",
+          "4E7": "Shahidullah Kamal",
+          "4JJ": "Musa Ahmad",
+          "7F7": "Boris Gorlee",
+          "CE": "Rashid Khan",
+          "GT": "Yamin Ahmadzai",
+          "JH": "Najibullah Zadran",
+          "K9": "Pieter Seelaar",
+          "KV": "Sharafuddin Ashraf",
+          "KZ": "Bas de Leede",
+          "LH": "Fred Klaassen",
+          "M6": "Saqib Zulfiqar",
+          "ME": "Gulbadin Naib"
+        },
+        "partnerships": [
+          "10V.21.19.4JJ.11.28.32.47",
+          "10V.7.9.10X.10.9.18.19",
+          "10V.9.12.KZ.9.22.20.37",
+          "10V.31.42.K9.20.44.51.86",
+          "K9.12.25.7F7.15.28.31.56",
+          "7F7.1.4.M6.1.8.2.12",
+          "M6.7.7.11G.3.7.16.16",
+          "11G.5.7.LH.7.7.14.15",
+          "LH.1.2.11L.1.6.2.8",
+          "LH.0.1.10K.0.0.0.1"
+        ]
+      },
       "runs": 186,
       "team": "Netherlands",
       "wickets": 10

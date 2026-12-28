@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "18A.5.9.1.0.17.8.2.84X.852/35.25-58.26/",
+          "7MW.135.155.10.4.277.272.2.84Y.850/13.25-71.62/",
+          "7H7.27.36.3.1.98.55.3.84Y/0.00-0.00/",
+          "7MX.75.73.6.1.265.244.2.84Y.84V/15.25-58.10/",
+          "18M.20.11.2.1.289.292.2.84Y.84W/18.20-56.88/",
+          "7MY.1.2.0.0.281.278.4.84V/19.33-45.31/",
+          "86X.13.6.2.0.290.292.2.84Y.19E/-/",
+          "7N2.2.3.0.0.299.315.2.84X.19E/99.00-83.90/",
+          "5XM.21.6.0.3/1.00-33.33",
+          "7HA.0.1.0.0.300.315.3.84X/0.00-0.00/",
+          "7N3/2.00-40.00"
+        ],
+        "bowl": [
+          "84X.68.60.0.3",
+          "84U.40.60.3.0",
+          "84Y.58.54.0.5",
+          "84Z.50.60.0.0",
+          "84W.73.54.0.0",
+          "851.19.12.0.0"
+        ],
+        "extras": "6.1.7.2.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "18M": "Qasim Akram",
+          "19E": "Emmanuel Bawa",
+          "5XM": "Zeeshan Zameer",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "84U": "Brian Bennett",
+          "84V": "David Bennet",
+          "84W": "Victor Chirwa",
+          "84X": "Ngcini Dube",
+          "84Y": "Alex Falao",
+          "84Z": "Tendekai Mataranyika",
+          "850": "Tashinga Makoni",
+          "851": "Connor Mitchell",
+          "852": "Steven Saul",
+          "86X": "Abbas Ali"
+        },
+        "partnerships": []
+      },
       "runs": 315,
       "team": "Pakistan U19",
       "wickets": 9
     },
     {
       "balls": 256,
+      "card": {
+        "bat": [
+          "855.26.33.6.0.66.61.2.7N3.7MX/-/",
+          "852.14.13.3.0.37.34.2.5XM.7MW/9.00-64.29/",
+          "19E.5.8.1.0.45.39.2.7N2.7MW/100.00-106.38/",
+          "84V.13.16.2.0.72.67.2.7N2.7MY/58.00-109.43/",
+          "84U.83.88.11.1.242.196.2.7N3.7HA/23.00-164.29/",
+          "851.3.9.0.0.89.79.2.7N3.7MY/35.00-100.00/",
+          "850.1.7.0.0.102.82.1.7N3/0.00-0.00/",
+          "84W.3.10.0.0.129.111.1.5XM/35.00-205.88/",
+          "84Z.26.62.3.0.244.197.2.7N3.7MW/0.00-0.00/",
+          "84X.3.5.0.0.256.200.1.7N3/-/",
+          "84Y.0.7.0.0/-"
+        ],
+        "bowl": [
+          "5XM.32.54.1.2",
+          "7N2.40.42.0.2",
+          "7N3.56.52.1.6",
+          "7HA.38.60.0.0",
+          "18M.23.18.0.0",
+          "7MY.10.30.0.0"
+        ],
+        "extras": "0.1.20.2.0",
+        "names": {
+          "18M": "Qasim Akram",
+          "19E": "Emmanuel Bawa",
+          "5XM": "Zeeshan Zameer",
+          "7HA": "Mehran Mumtaz",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "84U": "Brian Bennett",
+          "84V": "David Bennet",
+          "84W": "Victor Chirwa",
+          "84X": "Ngcini Dube",
+          "84Y": "Alex Falao",
+          "84Z": "Tendekai Mataranyika",
+          "850": "Tashinga Makoni",
+          "851": "Connor Mitchell",
+          "852": "Steven Saul",
+          "855": "Matthew Welch"
+        },
+        "partnerships": []
+      },
       "runs": 200,
       "team": "Zimbabwe U19",
       "wickets": 10

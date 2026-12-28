@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 269,
+      "card": {
+        "bat": [
+          "7Y2.12.33.1.0.61.30.2.7N3.7MX/54.00-94.74/",
+          "7XQ.1.7.0.0.10.3.1.7N2/54.00-83.08/",
+          "7XR.13.20.2.0.59.30.2.7N2.7MW/0.00-0.00/",
+          "7XT.11.22.1.0.92.49.2.5XM.7MW/35.00-94.59/",
+          "7XS.11.25.0.0.127.64.2.5XM.17Q/86.00-119.44/",
+          "7XX.8.21.1.0.125.64.2.7N3.7MW/60.00-105.26/",
+          "7XW.0.3.0.0.130.65.2.5XM.7MX/0.00-0.00/",
+          "7XP.2.4.0.0.140.70.2.5XM.17Q/53.00-151.43/",
+          "7Y1.31.81.0.0/2.00-200.00",
+          "18E.31.33.5.0.216.117.5.7MY/0.00-0.00/",
+          "7Y0.12.22.2.0.269.147.1.7MV/0.00-0.00/"
+        ],
+        "bowl": [
+          "5XM.32.60.1.4",
+          "7N2.26.48.2.2",
+          "7N3.27.54.0.2",
+          "18M.21.42.1.0",
+          "7MV.21.23.0.1",
+          "7MY.18.42.0.1"
+        ],
+        "extras": "1.1.11.2.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "18E": "Matheesha Pathirana",
+          "18M": "Qasim Akram",
+          "2": "Ganapathi Vignesh",
+          "5XM": "Zeeshan Zameer",
+          "7MV": "Arham Nawab",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "7XP": "Dunith Wellalage",
+          "7XQ": "Shevon Daniel",
+          "7XR": "Anjala Bandara",
+          "7XS": "Pawan Pathiraja",
+          "7XT": "Sadisha Rajapaksa",
+          "7XW": "Raveen de Silva",
+          "7XX": "Ranuda Somarathne",
+          "7Y0": "Traveen Mathew",
+          "7Y1": "Yasiru Rodrigo",
+          "7Y2": "Chamindu Wickramasinghe"
+        },
+        "partnerships": []
+      },
       "runs": 147,
       "team": "Sri Lanka U19",
       "wickets": 10
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "17Q.1.9.0.0.31.10.1.7Y0/45.18-85.25/",
+          "7MY.0.4.0.0.10.3.2.7Y0.7XX/14.00-30.43/",
+          "18A.30.75.1.0.156.62.1.7XQ/0.00-0.00/",
+          "7MW.0.1.0.0.32.10.1.7Y0/11.00-57.89/",
+          "18M.19.49.1.0.114.42.2.7XW.7Y2/0.00-0.00/",
+          "7MX.13.32.0.0.181.70.5.7XP/4.00-80.00/",
+          "7N2.36.74.1.0.286.119.5.7XP/0.00-0.00/",
+          "7MZ.6.26.0.0.249.95.3.7Y0/2.00-100.00/",
+          "7MV.11.17.0.0/-",
+          "5XM.2.5.0.0.291.122.2.18E.7Y0/0.00-0.00/",
+          "7N3.2.5.0.0.297.125.2.7XP.18E/0.00-0.00/"
+        ],
+        "bowl": [
+          "7Y1.3.6.0.0",
+          "7Y0.14.60.3.4",
+          "7Y2.20.30.1.0",
+          "7XP.31.57.1.3",
+          "7XT.11.24.0.0",
+          "7XW.23.60.0.1",
+          "7XQ.15.42.1.1",
+          "18E.8.18.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "17Q": "Abdul Wahid Bangalzai",
+          "18A": "Muhammad Shahzad",
+          "18E": "Matheesha Pathirana",
+          "18M": "Qasim Akram",
+          "2": "Ganapathi Vignesh",
+          "5XM": "Zeeshan Zameer",
+          "7MV": "Arham Nawab",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7MZ": "Rizwan Mehmood",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "7XP": "Dunith Wellalage",
+          "7XQ": "Shevon Daniel",
+          "7XT": "Sadisha Rajapaksa",
+          "7XW": "Raveen de Silva",
+          "7XX": "Ranuda Somarathne",
+          "7Y0": "Traveen Mathew",
+          "7Y1": "Yasiru Rodrigo",
+          "7Y2": "Chamindu Wickramasinghe"
+        },
+        "partnerships": []
+      },
       "runs": 125,
       "team": "Pakistan U19",
       "wickets": 10

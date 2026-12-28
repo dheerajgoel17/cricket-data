@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "18A.73.69.7.2.145.134.2.7XW.7XT/26.00-61.42/",
+          "7MW.136.151.9.2.298.363.5.18E/37.13-75.57/",
+          "18M.135.80.13.6/17.67-63.10",
+          "7MX.2.2.0.0.300.365.5.18E/23.88-66.55/",
+          "7H7/29.00-69.05",
+          "86X/17.67-67.09",
+          "7MY/20.80-57.46",
+          "7N2/30.00-83.92",
+          "5XM/9.25-102.78",
+          "7HA/8.00-117.65",
+          "7N3/5.00-35.71"
+        ],
+        "bowl": [
+          "7Y3.74.48.0.0",
+          "7Y0.44.48.0.0",
+          "7Y2.19.12.0.0",
+          "7XQ.44.36.0.0",
+          "7XP.72.60.0.0",
+          "18E.62.48.0.2",
+          "7XT.16.18.0.0",
+          "7XW.33.30.0.1"
+        ],
+        "extras": "1.0.16.2.0",
+        "names": {
+          "18A": "Muhammad Shahzad",
+          "18E": "Matheesha Pathirana",
+          "18M": "Qasim Akram",
+          "5XM": "Zeeshan Zameer",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "7MW": "Haseebullah Khan",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "7XP": "Dunith Wellalage",
+          "7XQ": "Shevon Daniel",
+          "7XT": "Sadisha Rajapaksa",
+          "7XW": "Raveen de Silva",
+          "7Y0": "Traveen Mathew",
+          "7Y2": "Chamindu Wickramasinghe",
+          "7Y3": "Vinuja Ranpul",
+          "86X": "Abbas Ali"
+        },
+        "partnerships": [
+          "18A.73.69.7MW.55.77.134.145",
+          "7MW.81.74.18M.135.80.229.153",
+          "18M.0.0.7MX.2.2.2.2"
+        ]
+      },
       "fow": [
         145,
         363,
@@ -21,6 +73,63 @@
     },
     {
       "balls": 206,
+      "card": {
+        "bat": [
+          "7Y2.0.1.0.0.1.0.2.18M.7MY/21.67-66.33/",
+          "7XS.1.10.0.0.18.7.5.18M/16.14-67.66/",
+          "7XQ.5.6.1.0.14.6.1.18M/14.50-54.04/",
+          "7XT.16.21.1.0.62.41.2.18M.7MX/28.83-70.04/",
+          "7XX.0.7.0.0.28.15.1.18M/31.57-72.70/",
+          "7XP.40.67.5.0.173.105.2.86X.7N3/28.64-77.40/",
+          "7XW.1.9.0.0.72.42.1.7N3/16.25-47.79/",
+          "7XR.2.8.0.0.97.55.4.7N2.18M/15.38-47.67/",
+          "7Y3.53.58.5.2/17.00-94.44",
+          "18E.1.11.0.0.191.114.5.7HA/15.17-96.81/",
+          "7Y0.1.9.0.0.206.127.5.5XM/8.00-43.24/"
+        ],
+        "bowl": [
+          "18M.37.60.0.5",
+          "7N3.31.60.2.1",
+          "5XM.14.26.1.1",
+          "7N2.18.24.0.0",
+          "86X.16.18.0.1",
+          "7HA.9.18.1.1"
+        ],
+        "extras": "1.1.3.2.0",
+        "names": {
+          "18E": "Matheesha Pathirana",
+          "18M": "Qasim Akram",
+          "5XM": "Zeeshan Zameer",
+          "7HA": "Mehran Mumtaz",
+          "7MX": "Irfan Khan Niazi",
+          "7MY": "Maaz Sadaqat",
+          "7N2": "Ahmed Khan",
+          "7N3": "Awais Ali",
+          "7XP": "Dunith Wellalage",
+          "7XQ": "Shevon Daniel",
+          "7XR": "Anjala Bandara",
+          "7XS": "Pawan Pathiraja",
+          "7XT": "Sadisha Rajapaksa",
+          "7XW": "Raveen de Silva",
+          "7XX": "Ranuda Somarathne",
+          "7Y0": "Traveen Mathew",
+          "7Y2": "Chamindu Wickramasinghe",
+          "7Y3": "Vinuja Ranpul",
+          "86X": "Abbas Ali"
+        },
+        "partnerships": [
+          "7Y2.0.1.7XS.0.0.0.1",
+          "7XS.1.7.7XQ.5.6.6.13",
+          "7XS.0.3.7XT.1.1.1.4",
+          "7XT.6.4.7XX.0.7.8.13",
+          "7XT.9.16.7XP.15.18.26.35",
+          "7XP.0.1.7XW.1.9.1.10",
+          "7XP.9.16.7XR.3.9.13.25",
+          "7XP.16.31.7Y3.33.45.50.77",
+          "7Y3.8.7.18E.1.11.9.19",
+          "7Y3.12.6.7Y0.1.9.13.15"
+        ]
+      },
       "fow": [
         1,
         14,
