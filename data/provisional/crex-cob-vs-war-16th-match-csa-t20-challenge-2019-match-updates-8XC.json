@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "KD.24.20.4.0.28.30.2.1G8.1G7/19.00-110.17/",
+          "1DQ.2.3.0.0.7.4.2.G2.1G5/47.50-162.39/",
+          "MO.4.7.0.0.33.32.1.G2/27.12-126.67/",
+          "YO.2.4.0.0.37.42.1.126/16.67-108.70/",
+          "1EO.75.36.7.5.117.188.1.G2/21.80-132.93/",
+          "1EQ.37.22.2.3.76.106.1.1G8/9.33-112.00/",
+          "5HJ.14.7.1.1.88.134.1.1G8/10.50-100.00/",
+          "1DB.4.5.1.0.95.145.5.126/-/",
+          "1DL.22.13.3.1.116.188.2.G2.2OP/21.67-141.30/",
+          "5HQ.0.1.0.0.119.189.2.G2.1GA/0.00-0.00/",
+          "LM.1.1.0.0/2.67-47.06"
+        ],
+        "bowl": [
+          "1GA.47.24.0.0",
+          "G2.23.23.0.5",
+          "1G8.41.24.0.3",
+          "126.38.24.0.2",
+          "5ZP.40.24.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "126": "George Linde",
+          "1DB": "Andrew Birch",
+          "1DL": "Sisanda Magala",
+          "1DQ": "Matthew Breetzke",
+          "1EO": "Marco Marais",
+          "1EQ": "Onke Nyaku",
+          "1G5": "Jason Smith",
+          "1G7": "Kyle Verreynne",
+          "1G8": "Tladi Bokako",
+          "1GA": "Rory Kleinveldt",
+          "2OP": "Aviwe Mgijima",
+          "5HJ": "Thomas Kaber",
+          "5HQ": "Jade de Klerk",
+          "5ZP": "Nkululeko Serame",
+          "G2": "Vernon Philander",
+          "KD": "Gihahn Cloete",
+          "LM": "Lutho Sipamla",
+          "MO": "JJ Smuts",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 189,
       "team": "Warriors",
       "wickets": 10
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "8D.18.14.1.1.25.35.4.5HJ/30.83-126.04/",
+          "KE.12.5.1.1.14.17.2.LM.KD/33.07-134.54/",
+          "1G6.30.16.3.2.40.68.2.MO.LM/19.14-137.67/",
+          "1G5.37.30.3.0.95.146.2.LM.1DL/43.50-128.89/",
+          "1G7.6.6.0.0.47.75.4.MO.YO/25.93-127.37/",
+          "126.42.27.1.2.102.153.1.1DL/17.76-140.95/",
+          "G2.18.11.1.0/-",
+          "2OP.2.6.0.0.111.163.4.1DL/19.33-113.73/",
+          "1GA.9.5.0.1/-",
+          "5ZP/-",
+          "1G8/-"
+        ],
+        "bowl": [
+          "MO.30.24.0.1",
+          "1DB.35.24.0.0",
+          "LM.45.24.0.2",
+          "1DL.24.24.0.1",
+          "5HQ.17.12.0.0",
+          "5HJ.13.6.0.0",
+          "1EQ.13.6.0.0"
+        ],
+        "extras": "0.2.3.0.0",
+        "names": {
+          "126": "George Linde",
+          "1DB": "Andrew Birch",
+          "1DL": "Sisanda Magala",
+          "1EQ": "Onke Nyaku",
+          "1G5": "Jason Smith",
+          "1G6": "David Bedingham",
+          "1G7": "Kyle Verreynne",
+          "1G8": "Tladi Bokako",
+          "1GA": "Rory Kleinveldt",
+          "2OP": "Aviwe Mgijima",
+          "5HJ": "Thomas Kaber",
+          "5HQ": "Jade de Klerk",
+          "5ZP": "Nkululeko Serame",
+          "8D": "Hashim Amla",
+          "G2": "Vernon Philander",
+          "KD": "Gihahn Cloete",
+          "KE": "Janneman Malan",
+          "LM": "Lutho Sipamla",
+          "MO": "JJ Smuts",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 179,
       "team": "Cape Cobras",
       "wickets": 7

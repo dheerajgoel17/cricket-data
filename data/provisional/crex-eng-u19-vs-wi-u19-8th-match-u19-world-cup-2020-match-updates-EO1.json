@@ -5,6 +5,53 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "17K.24.34.5.0.54.47.2.19J.19M/-/",
+          "186.40.57.5.1.110.85.2.1A2.19S/-/",
+          "17T.86.105.6.3/-",
+          "188.12.15.1.1.131.100.2.4LO.19X/-/",
+          "18C.14.32.0.1.190.129.3.4LO/-/",
+          "18H.3.7.0.0.207.138.5.19J/-/",
+          "16H.66.41.5.4.283.239.2.19U.19W/-/",
+          "17W.8.5.0.1.290.250.2.19W.19U/-/",
+          "181.4.4.0.0/-",
+          "17N/-",
+          "18L/-"
+        ],
+        "bowl": [
+          "19U.61.54.1.1",
+          "19Z.41.36.0.0",
+          "19J.46.60.1.2",
+          "19W.48.48.2.1",
+          "1A2.42.42.0.1",
+          "4LO.28.60.0.2"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "16H": "Nyeem Young",
+          "17K": "Kimani Melius",
+          "17N": "Ashmead Nedd",
+          "17T": "Kevlon Anderson",
+          "17W": "Matthew Forde",
+          "181": "Joshua James",
+          "186": "Leonardo Julien",
+          "188": "Kirk McKenzie",
+          "18C": "Antonio Morris",
+          "18H": "Matthew Patrick",
+          "18L": "Jayden Seales",
+          "19J": "Hamidullah Qadri",
+          "19M": "Jack Haynes",
+          "19S": "Jordan Cox",
+          "19U": "George Balderson",
+          "19W": "Kasey Aldridge",
+          "19X": "Tom Clark",
+          "19Z": "Blake Cullen",
+          "1A2": "Joey Evison",
+          "4LO": "Lewis Goldsworthy"
+        },
+        "partnerships": []
+      },
       "fow": [
         54,
         110,
@@ -29,6 +76,51 @@
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "19Q.36.54.5.0.121.69.2.18H.181/-/",
+          "19S.20.41.3.0.81.53.2.17N.17W/-/",
+          "19X.38.53.4.1.175.120.5.17N/-/",
+          "19M.27.36.1.1.198.131.2.16H.17W/-/",
+          "472.4.14.0.0.195.129.2.16H.186/-/",
+          "1A2.1.9.0.0.210.135.2.16H.186/-/",
+          "4LO.3.6.0.0.220.146.3.16H/-/",
+          "19U.10.11.0.1.229.151.2.16H.17W/-/",
+          "19W.21.20.1.1.255.174.3.17W/-/",
+          "19Z.7.14.0.0/-",
+          "19J.4.4.0.0/-"
+        ],
+        "bowl": [
+          "17W.34.30.0.1",
+          "18L.21.60.2.0",
+          "181.15.16.0.0",
+          "16H.45.54.0.5",
+          "17N.35.60.2.2",
+          "18H.28.42.0.1"
+        ],
+        "extras": "0.6.7.0.0",
+        "names": {
+          "16H": "Nyeem Young",
+          "17N": "Ashmead Nedd",
+          "17W": "Matthew Forde",
+          "181": "Joshua James",
+          "186": "Leonardo Julien",
+          "18H": "Matthew Patrick",
+          "18L": "Jayden Seales",
+          "19J": "Hamidullah Qadri",
+          "19M": "Jack Haynes",
+          "19Q": "Ben Charlesworth",
+          "19S": "Jordan Cox",
+          "19U": "George Balderson",
+          "19W": "Kasey Aldridge",
+          "19X": "Tom Clark",
+          "19Z": "Blake Cullen",
+          "1A2": "Joey Evison",
+          "472": "Dan Mousley",
+          "4LO": "Lewis Goldsworthy"
+        },
+        "partnerships": []
+      },
       "fow": [
         81,
         121,

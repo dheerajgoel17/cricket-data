@@ -5,6 +5,49 @@
   "innings": [
     {
       "balls": 143,
+      "card": {
+        "bat": [
+          "19R.0.2.0.0.2.0.1.196/-/",
+          "19F.0.1.0.0.4.1.1.196/-/",
+          "19T.17.18.3.0.37.24.2.196.18U/-/",
+          "19I.9.32.2.0.69.37.2.18O.18G/-/",
+          "19C.20.36.3.0.127.66.2.18O.184/-/",
+          "19L.0.4.0.0.74.38.2.18X.18G/-/",
+          "19P.6.12.1.0.90.51.5.18X/-/",
+          "1A3.2.6.0.0.105.59.1.18O/-/",
+          "1A1.0.2.0.0.107.59.1.18O/-/",
+          "19V.4.21.0.0/-",
+          "19O.6.10.1.0.143.75.1.18O/-/"
+        ],
+        "bowl": [
+          "196.23.54.2.3",
+          "18X.32.36.1.2",
+          "18O.12.47.2.5",
+          "190.5.6.0.0"
+        ],
+        "extras": "0.3.7.1.0",
+        "names": {
+          "184": "Mohammad Haris",
+          "18G": "Irfan Khan",
+          "18O": "Mohammad Wasim Jnr",
+          "18U": "Rohail Nazir",
+          "18X": "Abbas Afridi",
+          "190": "Amir Ali Babar",
+          "196": "Tahir Hussain",
+          "19C": "Syed Shah",
+          "19F": "Ben Davidson",
+          "19I": "Jasper Davidson",
+          "19L": "Liam Naylor",
+          "19O": "Jamie Cairns",
+          "19P": "Kess Sajjad",
+          "19R": "Angus Guy",
+          "19T": "Tomas Mackintosh",
+          "19V": "Charlie Peet",
+          "1A1": "Lyle Robertson",
+          "1A3": "Rory Hanley"
+        },
+        "partnerships": []
+      },
       "fow": [
         2,
         4,
@@ -23,6 +66,50 @@
     },
     {
       "balls": 70,
+      "card": {
+        "bat": [
+          "17L.4.4.1.0.4.4.5.19L/21.00-127.27/",
+          "18A.0.2.0.0.8.4.5.19V/-/",
+          "18U.27.23.2.1.54.51.1.19P/-/",
+          "18G.38.37.6.0/-",
+          "18M.5.5.1.0/-",
+          "18J/-",
+          "18X/-",
+          "184/-",
+          "190/-",
+          "18O/0.00-0.00",
+          "196/-"
+        ],
+        "bowl": [
+          "19L.12.18.0.1",
+          "19V.17.18.0.1",
+          "19P.15.18.0.1",
+          "19O.11.6.0.0",
+          "1A1.15.6.0.0",
+          "19I.6.4.0.0"
+        ],
+        "extras": "0.1.1.1.0",
+        "names": {
+          "17L": "Haider Ali",
+          "184": "Mohammad Haris",
+          "18A": "Muhammad Shahzad",
+          "18G": "Irfan Khan",
+          "18J": "Fahad Munir",
+          "18M": "Qasim Akram",
+          "18O": "Mohammad Wasim Jnr",
+          "18U": "Rohail Nazir",
+          "18X": "Abbas Afridi",
+          "190": "Amir Ali Babar",
+          "196": "Tahir Hussain",
+          "19I": "Jasper Davidson",
+          "19L": "Liam Naylor",
+          "19O": "Jamie Cairns",
+          "19P": "Kess Sajjad",
+          "19V": "Charlie Peet",
+          "1A1": "Lyle Robertson"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         8,

@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "F4.3.13.0.0.19.7.1.LH/-/",
+          "1DM.107.79.11.4.146.167.2.3GW.3JR/-/",
+          "1IY.22.33.1.1.94.85.1.1TT/11.88-77.87/",
+          "1IJ.23.27.0.1.159.176.2.1TT.3GW/51.00-103.73/",
+          "1J5.28.31.2.0.226.249.2.1IR.1IM/-/",
+          "1EG.51.45.6.2.233.251.2.3GW.1IM/23.64-100.83/",
+          "4R.14.17.2.0.261.294.2.3JR.3KU/-/",
+          "HU.66.36.4.4/-",
+          "H0.14.11.2.0.283.330.2.3JR.3KU/6.33-46.34/",
+          "1RS.1.3.0.0.292.344.2.LH.1IZ/23.33-90.91/",
+          "3FK.6.5.0.1/-"
+        ],
+        "bowl": [
+          "3GW.60.60.0.2",
+          "LH.81.60.0.2",
+          "3JR.83.60.0.2",
+          "1TT.50.60.0.2",
+          "1IR.72.60.0.1"
+        ],
+        "extras": "4.8.11.0.0",
+        "names": {
+          "1DM": "Tom Banton",
+          "1EG": "Lewis Gregory",
+          "1IJ": "James Hildreth",
+          "1IM": "Alex Blake",
+          "1IR": "Imran Qayyum",
+          "1IY": "Peter Trego",
+          "1IZ": "Ollie Robinson",
+          "1J5": "Tom Abell",
+          "1RS": "Josh Davey",
+          "1TT": "Darren Stevens",
+          "3FK": "Tim Groenewald",
+          "3GW": "Harry Podmore",
+          "3JR": "Matt Milnes",
+          "3KU": "Adam Rouse",
+          "4R": "Roelof van der Merwe",
+          "F4": "Azhar Ali",
+          "H0": "Dominic Bess",
+          "HU": "Craig Overton",
+          "LH": "Fred Klaassen"
+        },
+        "partnerships": []
+      },
       "runs": 358,
       "team": "Somerset",
       "wickets": 9
     },
     {
       "balls": 162,
+      "card": {
+        "bat": [
+          "1AS.5.16.0.0.37.20.2.1RS.1DM/35.38-72.77/",
+          "1IU.0.1.0.0.7.2.2.HU.1DM/58.60-113.13/",
+          "FY.10.11.1.0.20.14.2.HU.1IJ/75.40-111.54/",
+          "1IZ.7.12.1.0.45.26.3.HU/22.14-74.52/",
+          "1IM.24.33.1.0.100.62.2.3FK.1DM/-/",
+          "3KU.14.33.1.0.111.64.5.3FK/-/",
+          "1TT.7.20.0.0.140.80.4.3FK/16.00-78.43/",
+          "3GW.9.15.2.0.141.80.3.4R/9.67-80.56/",
+          "3JR.5.7.0.0.162.94.2.HU.1RS/24.00-68.57/",
+          "1IR.5.11.0.0.157.89.2.HU.4R/-/",
+          "LH.4.3.0.0/-"
+        ],
+        "bowl": [
+          "1RS.21.36.0.1",
+          "HU.18.42.2.5",
+          "1EG.16.24.0.0",
+          "3FK.16.30.1.2",
+          "4R.12.24.2.1",
+          "1J5.7.6.0.0"
+        ],
+        "extras": "1.3.0.0.0",
+        "names": {
+          "1AS": "Zak Crawley",
+          "1DM": "Tom Banton",
+          "1EG": "Lewis Gregory",
+          "1IJ": "James Hildreth",
+          "1IM": "Alex Blake",
+          "1IR": "Imran Qayyum",
+          "1IU": "Sean Dickson",
+          "1IZ": "Ollie Robinson",
+          "1J5": "Tom Abell",
+          "1RS": "Josh Davey",
+          "1TT": "Darren Stevens",
+          "3FK": "Tim Groenewald",
+          "3GW": "Harry Podmore",
+          "3JR": "Matt Milnes",
+          "3KU": "Adam Rouse",
+          "4R": "Roelof van der Merwe",
+          "FY": "Matt Renshaw",
+          "HU": "Craig Overton",
+          "LH": "Fred Klaassen"
+        },
+        "partnerships": []
+      },
       "runs": 94,
       "team": "Kent",
       "wickets": 10

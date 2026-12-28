@@ -6,6 +6,52 @@
   "innings": [
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "1EK.2.5.0.0.5.3.1.1G0/-/",
+          "1EJ.12.13.2.0.21.25.2.7W.1F8/-/",
+          "GG.36.31.3.0.80.98.2.7W.1G2/-/",
+          "5HE.57.40.5.2.93.118.1.1G0/-/",
+          "1EL.15.9.1.0/-",
+          "8E.7.4.1.0/14.20-87.65",
+          "5M7/-",
+          "1FK/-",
+          "KU/-",
+          "1FW/-",
+          "1EV/-"
+        ],
+        "bowl": [
+          "1G0.27.18.0.2",
+          "146.18.18.0.0",
+          "7W.22.18.0.2",
+          "1G2.20.18.0.0",
+          "1F8.6.6.0.0",
+          "1G1.20.12.0.0",
+          "1FU.18.12.0.0"
+        ],
+        "extras": "0.5.0.2.0",
+        "names": {
+          "146": "Gerald Coetzee",
+          "1EJ": "Tony de Zorzi",
+          "1EK": "Henry Davids",
+          "1EL": "Grant Thomson",
+          "1EV": "Gregory Mahlokwana",
+          "1F8": "Patrick Kruger",
+          "1FK": "Eldred Hawken",
+          "1FU": "Tshepo Ntuli",
+          "1FW": "Shaun von Berg",
+          "1G0": "Ottneil Baartman",
+          "1G1": "Eddie Leie",
+          "1G2": "Shadley van Schalkwyk",
+          "5HE": "Diego Rosier",
+          "5M7": "Rubin Hermann",
+          "7W": "Ryan McLaren",
+          "8E": "Farhaan Behardien",
+          "GG": "Theunis de Bruyn",
+          "KU": "Junior Dala"
+        },
+        "partnerships": []
+      },
       "runs": 136,
       "team": "Titans",
       "wickets": 4

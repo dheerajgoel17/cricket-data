@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "AK.30.53.2.0.86.64.2.8S.JE/-/",
+          "2X.1.10.0.0.26.7.1.11F/48.60-89.02/",
+          "4I.67.63.5.0.183.135.2.8S.IM/-/",
+          "9Q.29.41.2.0.157.122.5.IM/-/",
+          "JO.28.52.3.0.267.192.8.CE.YG/-/",
+          "7Y.52.68.3.1.299.223.2.ME.YK/-/",
+          "2K.1.2.0.0.297.222.1.ME/7.67-82.99/",
+          "C3.7.9.0.0.292.217.2.L8.YG/-/",
+          "75.1.1.0.0/-",
+          "AJ.1.1.0.0/-",
+          "31/-"
+        ],
+        "bowl": [
+          "11F.26.60.0.1",
+          "L8.54.42.1.1",
+          "ME.51.54.0.2",
+          "8S.33.54.0.2",
+          "CE.38.60.0.1",
+          "IM.22.30.0.1"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "2K": "Mohammed Shami",
+          "2X": "Rohit Sharma",
+          "31": "Yuzvendra Chahal",
+          "4I": "Virat Kohli",
+          "75": "Kuldeep Yadav",
+          "7Y": "Kedar Jadhav",
+          "8S": "Mohammad Nabi",
+          "9Q": "Vijay Shankar",
+          "AJ": "Jasprit Bumrah",
+          "AK": "KL Rahul",
+          "C3": "Hardik Pandya",
+          "CE": "Rashid Khan",
+          "IM": "Rahmat Shah",
+          "JE": "Hazratullah Zazai",
+          "JO": "MS Dhoni",
+          "L8": "Aftab Alam",
+          "ME": "Gulbadin Naib",
+          "YG": "Ikram Alikhil",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 224,
       "team": "India",
       "wickets": 8
     },
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "JE.10.24.1.0.39.20.1.2K/-/",
+          "ME.27.42.2.0.101.64.2.C3.9Q/-/",
+          "IM.36.63.3.0.172.106.2.AJ.31/-/",
+          "4EK.21.45.2.0.174.106.3.AJ/32.72-65.58/",
+          "HL.8.19.0.0.210.130.1.31/-/",
+          "8S.52.55.4.1.297.213.2.2K.C3/-/",
+          "JH.21.23.2.0.249.166.2.C3.31/-/",
+          "CE.14.16.1.0.274.190.8.31.JO/-/",
+          "YG.7.10.0.0/-",
+          "L8.0.1.0.0.298.213.1.2K/-/",
+          "11F.0.1.0.0.299.213.1.2K/-/"
+        ],
+        "bowl": [
+          "2K.40.59.1.4",
+          "AJ.39.60.1.2",
+          "31.36.60.0.2",
+          "C3.51.60.1.2",
+          "75.39.60.0.0"
+        ],
+        "extras": "4.4.9.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "2K": "Mohammed Shami",
+          "31": "Yuzvendra Chahal",
+          "4EK": "Hashmatullah Shahidi",
+          "75": "Kuldeep Yadav",
+          "8S": "Mohammad Nabi",
+          "9Q": "Vijay Shankar",
+          "AJ": "Jasprit Bumrah",
+          "C3": "Hardik Pandya",
+          "CE": "Rashid Khan",
+          "HL": "Asghar Afghan",
+          "IM": "Rahmat Shah",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "JO": "MS Dhoni",
+          "L8": "Aftab Alam",
+          "ME": "Gulbadin Naib",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": []
+      },
       "runs": 213,
       "team": "Afghanistan",
       "wickets": 10

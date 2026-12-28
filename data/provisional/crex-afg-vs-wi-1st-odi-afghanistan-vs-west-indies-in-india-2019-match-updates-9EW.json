@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 272,
+      "card": {
+        "bat": [
+          "JE.9.21.1.0.29.11.1.LB/22.56-88.26/",
+          "GM.5.13.1.0.35.15.2.9P.B6/23.84-75.96/",
+          "IM.61.80.6.1.195.152.2.FE.9P/35.75-70.63/",
+          "YG.58.62.6.1.159.126.4.J6.FL/26.00-60.62/",
+          "JH.0.3.0.0.162.126.2.FE.9P/29.36-89.23/",
+          "HL.35.52.1.1.270.194.4.9P/24.67-67.31/",
+          "8S.1.14.0.0.213.158.2.9P.LB/27.22-84.99/",
+          "ME.17.16.3.0.257.191.2.1CS.FE/21.58-72.91/",
+          "CE.0.2.0.0.260.192.2.1CR.FL/20.57-103.28/",
+          "1CE.1.9.0.0.272.194.2.1CR.5R/21.00-72.41/",
+          "E4.0.0.0.0/6.27-87.34"
+        ],
+        "bowl": [
+          "LB.33.42.0.1",
+          "9P.21.60.2.2",
+          "IK.42.30.0.0",
+          "1CR.32.38.0.2",
+          "FE.31.60.0.2",
+          "1CS.33.42.0.1"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "1CE": "Naveen ul Haq",
+          "1CR": "Romario Shepherd",
+          "1CS": "Hayden Walsh",
+          "5R": "Kieron Pollard",
+          "8S": "Mohammad Nabi",
+          "9P": "Jason Holder",
+          "B6": "Nicholas Pooran",
+          "CE": "Rashid Khan",
+          "FE": "Roston Chase",
+          "FL": "Shai Hope",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "IK": "Alzarri Joseph",
+          "IM": "Rahmat Shah",
+          "J6": "Evin Lewis",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "LB": "Sheldon Cottrell",
+          "ME": "Gulbadin Naib",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": []
+      },
       "runs": 194,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "FL.77.133.5.0/52.94-74.91",
+          "J6.7.7.0.0.25.12.5.E4/36.55-83.46/",
+          "B7.3.11.0.0.46.25.2.1CE.YG/36.67-106.88/",
+          "FE.94.115.11.0.263.188.1.E4/26.00-76.58/",
+          "B6.8.13.1.0/49.15-106.73",
+          "5R/26.43-95.32",
+          "9P/25.16-94.45",
+          "LB/12.00-75.00",
+          "1CR/5.00-65.22",
+          "1CS/33.00-86.09",
+          "IK/17.00-79.69"
+        ],
+        "bowl": [
+          "E4.33.60.1.2",
+          "1CE.30.48.1.1",
+          "CE.43.60.0.0",
+          "8S.44.60.0.0",
+          "ME.28.30.0.0",
+          "GM.15.21.0.0"
+        ],
+        "extras": "0.4.4.0.0",
+        "names": {
+          "1CE": "Naveen ul Haq",
+          "1CR": "Romario Shepherd",
+          "1CS": "Hayden Walsh",
+          "5R": "Kieron Pollard",
+          "8S": "Mohammad Nabi",
+          "9P": "Jason Holder",
+          "B6": "Nicholas Pooran",
+          "B7": "Shimron Hetmyer",
+          "CE": "Rashid Khan",
+          "FE": "Roston Chase",
+          "FL": "Shai Hope",
+          "GM": "Javed Ahmadi",
+          "IK": "Alzarri Joseph",
+          "J6": "Evin Lewis",
+          "LB": "Sheldon Cottrell",
+          "ME": "Gulbadin Naib",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": []
+      },
       "runs": 197,
       "team": "West Indies",
       "wickets": 3

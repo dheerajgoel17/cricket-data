@@ -5,6 +5,50 @@
   "innings": [
     {
       "balls": 360,
+      "card": {
+        "bat": [
+          "I4.9.26.2.0.58.41.5.8S/9.67-25.55/",
+          "IE.26.30.6.0.52.37.2.GT.YG/17.33-58.76/",
+          "GV.4.7.1.0.65.41.1.GT/24.33-59.11/",
+          "YE.4.9.1.0.79.55.1.CE/18.25-41.48/",
+          "FU.12.23.2.0.121.59.5.8S/51.60-55.25/",
+          "N3.0.2.0.0.81.55.5.CE/0.50-9.09/",
+          "1VU.3.31.0.0.133.62.2.8S.4EK/10.67-32.99/",
+          "KB.39.100.6.0.360.172.2.GT.YG/32.00-35.75/",
+          "NH.3.26.0.0.177.69.1.YD/4.50-23.38/",
+          "YF.9.31.0.0.235.85.5.YD/41.00-58.57/",
+          "J3.54.75.4.2/27.25-82.58"
+        ],
+        "bowl": [
+          "GT.41.72.2.3",
+          "II.31.48.3.0",
+          "8S.36.84.5.3",
+          "CE.20.72.5.2",
+          "YD.35.84.4.2"
+        ],
+        "extras": "4.5.0.0.0",
+        "names": {
+          "1VU": "Stuart Thompson",
+          "4EK": "Hashmatullah Shahidi",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GT": "Yamin Ahmadzai",
+          "GV": "Andrew Balbirnie",
+          "I4": "William Porterfield",
+          "IE": "Paul Stirling",
+          "II": "Wafadar Momand",
+          "J3": "Tim Murtagh",
+          "KB": "George Dockrell",
+          "N3": "Stuart Poynter",
+          "NH": "Andy McBrine",
+          "YD": "Waqar Salamkheil",
+          "YE": "James McCollum",
+          "YF": "James Cameron-Dow",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": []
+      },
       "fow": [
         52,
         58,
@@ -23,6 +67,52 @@
     },
     {
       "balls": 639,
+      "card": {
+        "bat": [
+          "I6.40.64.6.1.125.68.3.YF/17.25-51.88/",
+          "1WX.7.34.1.0.75.27.5.YF/22.00-43.48/",
+          "IM.98.214.15.0.490.226.1.J3/37.25-53.12/",
+          "4EK.61.154.6.0.431.198.5.NH/-/",
+          "HL.67.92.6.4.628.311.2.1VU.N3/35.57-53.78/",
+          "8S.0.3.0.0.496.227.2.1VU.YF/5.50-48.53/",
+          "YG.7.40.0.0.563.255.1.NH/7.00-17.50/",
+          "CE.10.8.1.1.581.272.5.KB/15.14-79.70/",
+          "GT.2.5.0.0.592.280.5.KB/3.56-35.16/",
+          "II.6.24.1.0.639.314.2.1VU.GV/6.00-36.36/",
+          "YD.1.4.0.0/0.00-25.00"
+        ],
+        "bowl": [
+          "J3.33.132.9.1",
+          "NH.77.162.4.2",
+          "YF.94.108.0.2",
+          "1VU.28.105.5.3",
+          "KB.63.108.4.2",
+          "FU.11.24.1.0"
+        ],
+        "extras": "5.3.4.3.0",
+        "names": {
+          "1VU": "Stuart Thompson",
+          "1WX": "Ihsanullah Janat",
+          "4EK": "Hashmatullah Shahidi",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GT": "Yamin Ahmadzai",
+          "GV": "Andrew Balbirnie",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "II": "Wafadar Momand",
+          "IM": "Rahmat Shah",
+          "J3": "Tim Murtagh",
+          "KB": "George Dockrell",
+          "N3": "Stuart Poynter",
+          "NH": "Andy McBrine",
+          "YD": "Waqar Salamkheil",
+          "YF": "James Cameron-Dow",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": []
+      },
       "fow": [
         75,
         125,
@@ -53,6 +143,51 @@
     },
     {
       "balls": 558,
+      "card": {
+        "bat": [
+          "I4.0.2.0.0.2.0.2.GT.YG/9.67-25.55/",
+          "IE.14.49.2.0.98.33.5.GT/17.33-58.75/",
+          "GV.82.149.11.0.292.137.2.YD.YG/24.33-59.10/",
+          "YE.39.96.5.0.298.141.5.CE/18.25-41.48/",
+          "FU.56.78.7.0.482.229.5.CE/51.60-55.25/",
+          "N3.1.9.0.0.318.150.2.YD.1WX/0.50-9.09/",
+          "1VU.1.12.0.0.335.157.2.CE.1WX/10.66-32.98/",
+          "KB.25.79.2.0.471.220.5.CE/32.00-35.75/",
+          "NH.4.13.1.0.495.230.8.CE.YG/4.50-23.38/",
+          "YF.32.39.5.0/41.00-58.57",
+          "J3.27.32.4.0.558.288.2.GT.IM/27.25-82.58/"
+        ],
+        "bowl": [
+          "GT.52.84.1.3",
+          "8S.58.120.1.0",
+          "CE.82.204.7.5",
+          "YD.66.102.2.2",
+          "II.24.48.0.0"
+        ],
+        "extras": "4.2.1.0.0",
+        "names": {
+          "1VU": "Stuart Thompson",
+          "1WX": "Ihsanullah Janat",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GT": "Yamin Ahmadzai",
+          "GV": "Andrew Balbirnie",
+          "I4": "William Porterfield",
+          "IE": "Paul Stirling",
+          "II": "Wafadar Momand",
+          "IM": "Rahmat Shah",
+          "J3": "Tim Murtagh",
+          "KB": "George Dockrell",
+          "N3": "Stuart Poynter",
+          "NH": "Andy McBrine",
+          "YD": "Waqar Salamkheil",
+          "YE": "James McCollum",
+          "YF": "James Cameron-Dow",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": []
+      },
       "fow": [
         2,
         98,
@@ -83,6 +218,51 @@
     },
     {
       "balls": 287,
+      "card": {
+        "bat": [
+          "I6.2.34.0.0.58.5.2.NH.N3/17.25-51.88/",
+          "1WX.65.129.8.2/22.00-43.48",
+          "IM.76.122.13.0.285.144.8.YF.N3/32.08-55.32/",
+          "8S.1.1.0.0.286.145.4.J3.N3/5.50-48.53/",
+          "4EK.4.1.1.0/58.83-43.96",
+          "HL/44.00-57.07",
+          "YD/0.00-25.00",
+          "II/6.00-36.36",
+          "CE/15.14-79.70",
+          "YG/7.00-17.50",
+          "GT/3.56-35.16"
+        ],
+        "bowl": [
+          "KB.58.132.7.0",
+          "NH.35.78.5.1",
+          "YF.24.35.0.1",
+          "J3.15.30.3.0",
+          "1VU.9.6.0.0",
+          "GV.8.6.0.0"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "1VU": "Stuart Thompson",
+          "1WX": "Ihsanullah Janat",
+          "4EK": "Hashmatullah Shahidi",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "GT": "Yamin Ahmadzai",
+          "GV": "Andrew Balbirnie",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "II": "Wafadar Momand",
+          "IM": "Rahmat Shah",
+          "J3": "Tim Murtagh",
+          "KB": "George Dockrell",
+          "N3": "Stuart Poynter",
+          "NH": "Andy McBrine",
+          "YD": "Waqar Salamkheil",
+          "YF": "James Cameron-Dow",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": []
+      },
       "fow": [
         58,
         144,

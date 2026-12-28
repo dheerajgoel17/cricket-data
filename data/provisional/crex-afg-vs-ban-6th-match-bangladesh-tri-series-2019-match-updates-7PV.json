@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "LY.29.27.2.2.64.80.3.B3/-",
+          "JE.47.35.6.2.57.75.2.M1.B3/40.71-155.31",
+          "HL.0.2.0.0.59.75.2.M1.13J/20.75-106.99",
+          "JH.14.16.0.1.94.109.1.N4/31.48-140.63",
+          "8S.4.6.0.0.76.88.5.5I/21.95-145.85",
+          "ME.1.1.0.0.80.96.4.FJ.F8/17.57-124.24",
+          "MG.23.17.2.1/16.46-145.29",
+          "N1.3.4.0.0.101.114.2.10M.B3/12.92-103.07",
+          "CE.11.13.0.0/14.82-125.38",
+          "1CE/7.00-100.00",
+          "11F/0.00-100.00"
+        ],
+        "bowl": [
+          "N4.23.24.0.1",
+          "10M.24.24.0.1",
+          "5I.24.24.0.1",
+          "FJ.16.6.0.0",
+          "B3.31.18.0.1",
+          "H9.10.6.0.0",
+          "M1.9.18.1.2"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "10M": "Shafiul Islam",
+          "11F": "Mujeeb Ur Rahman",
+          "13J": "Najmul Hossain Shanto",
+          "1CE": "Naveen ul Haq",
+          "5I": "Shakib Al Hasan",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "F8": "Mushfiqur Rahim",
+          "FJ": "Mohammad Mahmudullah",
+          "H9": "Mosaddek Hossain",
+          "HL": "Asghar Afghan",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "M1": "Afif Hossain",
+          "ME": "Gulbadin Naib",
+          "MG": "Shafiqullah Shafiq",
+          "N1": "Karim Janat",
+          "N4": "Mohammad Saifuddin"
+        },
+        "partnerships": []
+      },
       "runs": 138,
       "team": "Afghanistan",
       "wickets": 7
     },
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "31R.4.10.0.0.14.9.2.11F.HL/-",
+          "13J.5.8.0.0.20.12.2.1CE.CE/-",
+          "5I.70.45.8.1/23.74-123.87",
+          "F8.26.25.0.1.64.70.2.N1.MG/19.77-119.23",
+          "FJ.6.8.0.0.82.93.5.CE/23.82-122.45",
+          "H2.1.2.0.0.86.96.2.1CE.LY/24.89-120.82",
+          "M1.2.4.0.0.95.104.1.CE/11.86-131.75",
+          "H9.19.12.1.0/20.33-105.78",
+          "N4/18.00-113.68",
+          "10M/3.67-64.71",
+          "B3/4.30-78.18"
+        ],
+        "bowl": [
+          "11F.19.24.0.1",
+          "1CE.20.24.0.2",
+          "N1.31.18.0.1",
+          "ME.16.12.0.0",
+          "8S.24.18.0.0",
+          "CE.27.18.0.2"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "10M": "Shafiul Islam",
+          "11F": "Mujeeb Ur Rahman",
+          "13J": "Najmul Hossain Shanto",
+          "1CE": "Naveen ul Haq",
+          "31R": "Litton Das",
+          "5I": "Shakib Al Hasan",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "F8": "Mushfiqur Rahim",
+          "FJ": "Mohammad Mahmudullah",
+          "H2": "Sabbir Rahman",
+          "H9": "Mosaddek Hossain",
+          "HL": "Asghar Afghan",
+          "M1": "Afif Hossain",
+          "ME": "Gulbadin Naib",
+          "MG": "Shafiqullah Shafiq",
+          "N1": "Karim Janat",
+          "N4": "Mohammad Saifuddin"
+        },
+        "partnerships": []
+      },
       "runs": 139,
       "team": "Bangladesh",
       "wickets": 6

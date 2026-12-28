@@ -5,12 +5,101 @@
   "innings": [
     {
       "balls": 230,
+      "card": {
+        "bat": [
+          "I6.0.3.0.0.3.1.1.8G/-/",
+          "JE.0.2.0.0.8.5.2.8F.MT/-/",
+          "IM.43.60.6.0.116.75.2.9I.7F/-/",
+          "4EK.18.34.3.0.83.56.8.9I.MT/32.72-65.58/",
+          "8S.7.22.0.0.122.77.4.7F.MT/-/",
+          "ME.31.33.4.1.199.160.2.9J.MT/-/",
+          "JH.51.49.7.2.203.162.2.9J.MT/-/",
+          "CE.27.11.2.3.225.205.5.9I/-/",
+          "NI.4.6.1.0.210.166.2.8F.MT/-/",
+          "11F.13.9.1.1.230.207.1.8F/-/",
+          "102.1.2.0.0/-"
+        ],
+        "bowl": [
+          "8G.31.42.1.1",
+          "8F.40.50.0.3",
+          "94.36.48.1.0",
+          "9J.37.42.1.2",
+          "9I.60.48.0.3"
+        ],
+        "extras": "0.3.8.1.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "11F": "Mujeeb Ur Rahman",
+          "4EK": "Hashmatullah Shahidi",
+          "7F": "Steve Smith",
+          "8F": "Pat Cummins",
+          "8G": "Mitchell Starc",
+          "8S": "Mohammad Nabi",
+          "94": "Nathan Coulter-Nile",
+          "9I": "Adam Zampa",
+          "9J": "Marcus Stoinis",
+          "CE": "Rashid Khan",
+          "I6": "Mohammad Shahzad",
+          "IM": "Rahmat Shah",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "ME": "Gulbadin Naib",
+          "MT": "Alex Carey",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 207,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 209,
+      "card": {
+        "bat": [
+          "4L.66.49.6.4.98.96.2.ME.11F/-/",
+          "4O.89.114.8.0/-",
+          "9G.15.20.1.0.150.156.5.CE/-/",
+          "7F.18.27.1.0.208.205.2.11F.JE/-/",
+          "7Q.4.1.1.0/-",
+          "9J/-",
+          "MT/-",
+          "94/-",
+          "8F/-",
+          "9I/-",
+          "8G/12.38-85.34"
+        ],
+        "bowl": [
+          "11F.45.29.0.1",
+          "102.15.36.2.0",
+          "NI.32.30.0.0",
+          "ME.32.30.0.1",
+          "8S.32.36.0.0",
+          "CE.52.48.0.1"
+        ],
+        "extras": "0.1.14.2.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "11F": "Mujeeb Ur Rahman",
+          "4L": "Aaron Finch",
+          "4O": "David Warner",
+          "7F": "Steve Smith",
+          "7Q": "Glenn Maxwell",
+          "8F": "Pat Cummins",
+          "8G": "Mitchell Starc",
+          "8S": "Mohammad Nabi",
+          "94": "Nathan Coulter-Nile",
+          "9G": "Usman Khawaja",
+          "9I": "Adam Zampa",
+          "9J": "Marcus Stoinis",
+          "CE": "Rashid Khan",
+          "JE": "Hazratullah Zazai",
+          "ME": "Gulbadin Naib",
+          "MT": "Alex Carey",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 209,
       "team": "Australia",
       "wickets": 3

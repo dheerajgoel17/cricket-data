@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 294,
+      "card": {
+        "bat": [
+          "2WV.18.27.1.0.85.99.2.2N4.2M3/-/",
+          "67V.0.1.0.0.7.2.1.3HE/-/",
+          "68J.136.107.11.8.163.178.2.3HE.6WT/-/",
+          "29O.20.34.1.0.168.178.2.3HE.6WT/-/",
+          "6WG.8.14.0.0.200.189.2.3HE.6WT/-/",
+          "29J.23.59.0.0.292.277.2.6WW.6WT/-/",
+          "2X0.4.7.0.0.218.199.4.6WV.6WU/-/",
+          "68G.60.44.3.4.289.275.2.6WW.2N4/-/",
+          "6WH.11.3.1.1/-",
+          "2WZ.0.0.0.0/-",
+          "29S/-"
+        ],
+        "bowl": [
+          "6WT.41.54.0.0",
+          "3HE.51.48.1.4",
+          "2M3.38.30.0.0",
+          "6WU.63.60.0.0",
+          "6WV.39.30.0.0",
+          "2N4.30.60.0.1",
+          "6WW.25.12.0.2"
+        ],
+        "extras": "0.0.5.2.0",
+        "names": {
+          "29J": "Craig Williams",
+          "29O": "Gerhard Erasmus",
+          "29S": "Zhivago Groenewald",
+          "2M3": "Steven Taylor",
+          "2N4": "Timil Patel",
+          "2WV": "Stephan Baard",
+          "2WZ": "Bernard Scholtz",
+          "2X0": "JJ Smit",
+          "3HE": "Jasdeep Singh",
+          "67V": "Karl Birkenstock",
+          "68G": "Jan Frylinck",
+          "68J": "Jean-Pierre Kotze",
+          "6WG": "Zane Green",
+          "6WH": "Pikky Ya France",
+          "6WT": "Saurabh Netravalkar",
+          "6WU": "Karima Gore",
+          "6WV": "Elmore Hutchinson",
+          "6WW": "Nisarg Patel"
+        },
+        "partnerships": []
+      },
       "runs": 287,
       "team": "Namibia",
       "wickets": 8
     },
     {
       "balls": 222,
+      "card": {
+        "bat": [
+          "6WR.18.24.2.0.50.39.1.29S/39.12-97.20/",
+          "2AI.5.7.0.0.15.14.2.68G.29S/-/",
+          "2M3.27.48.2.0.128.86.1.6WH/-/",
+          "6WQ.0.5.0.0.57.42.1.6WH/-/",
+          "6WM.44.77.2.0.218.141.2.29S.2X0/-/",
+          "6WU.22.35.2.0.177.120.1.2X0/-/",
+          "6WV.1.4.0.0.181.121.5.29S/-/",
+          "6WW.3.14.0.0.209.130.2.2WZ.29J/-/",
+          "6WT.4.6.0.0.221.142.8.29S.6WG/-/",
+          "2N4.1.1.0.0/-",
+          "3HE.0.1.0.0.222.142.1.29S/-/"
+        ],
+        "bowl": [
+          "68G.11.24.2.1",
+          "29J.30.30.0.0",
+          "6WH.31.54.1.2",
+          "29S.20.48.1.5",
+          "2WZ.20.42.1.1",
+          "2X0.20.24.0.1"
+        ],
+        "extras": "0.10.7.0.0",
+        "names": {
+          "29J": "Craig Williams",
+          "29S": "Zhivago Groenewald",
+          "2AI": "Xavier Marshall",
+          "2M3": "Steven Taylor",
+          "2N4": "Timil Patel",
+          "2WZ": "Bernard Scholtz",
+          "2X0": "JJ Smit",
+          "3HE": "Jasdeep Singh",
+          "68G": "Jan Frylinck",
+          "6WG": "Zane Green",
+          "6WH": "Pikky Ya France",
+          "6WM": "Aaron Jones",
+          "6WQ": "Monank Patel",
+          "6WR": "Jaskaran Malhotra",
+          "6WT": "Saurabh Netravalkar",
+          "6WU": "Karima Gore",
+          "6WV": "Elmore Hutchinson",
+          "6WW": "Nisarg Patel"
+        },
+        "partnerships": []
+      },
       "runs": 142,
       "team": "United States",
       "wickets": 10
