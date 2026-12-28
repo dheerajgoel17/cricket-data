@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "GM.10.18.1.0.26.12.2.J3.J3/-/",
+          "1WX.10.15.0.1.47.22.2.IL.FU/-/",
+          "IM.50.75.3.1.181.130.2.IL.IV/-/",
+          "O3.53.63.2.1.161.127.2.J3.HR/-/",
+          "HL.2.22.0.0.198.132.1.IL/-/",
+          "8S.0.4.0.0.185.130.4.KB.IL/-/",
+          "ME.17.27.2.1.254.175.2.J3.IE/-/",
+          "CE.48.49.4.1.300.238.2.FU.KB/-/",
+          "MG.36.23.3.3.291.230.2.IL.FU/-/",
+          "NI.1.4.0.0/-",
+          "11F/-"
+        ],
+        "bowl": [
+          "J3.28.60.2.3",
+          "KB.57.54.0.0",
+          "IL.44.60.1.4",
+          "FU.50.60.1.1",
+          "1CH.36.30.0.0",
+          "IE.17.36.0.0"
+        ],
+        "extras": "0.6.5.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "1CH": "Simi Singh",
+          "1WX": "Ihsanullah Janat",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "HR": "Gary Wilson",
+          "IE": "Paul Stirling",
+          "IL": "Boyd Rankin",
+          "IM": "Rahmat Shah",
+          "IV": "Niall O'Brien",
+          "J3": "Tim Murtagh",
+          "KB": "George Dockrell",
+          "ME": "Gulbadin Naib",
+          "MG": "Shafiqullah Shafiq",
+          "NI": "Dawlat Zadran",
+          "O3": "Nasir Jamal"
+        },
+        "partnerships": []
+      },
       "runs": 238,
       "team": "Afghanistan",
       "wickets": 9
     },
     {
       "balls": 190,
+      "card": {
+        "bat": [
+          "I4.35.63.4.0.137.66.2.8S.ME/-/",
+          "IE.5.13.1.0.21.6.5.11F/-/",
+          "GV.0.5.0.0.32.6.1.11F/-/",
+          "IV.4.7.0.0.42.15.2.NI.GM/-/",
+          "HR.3.11.0.0.69.21.1.11F/-/",
+          "FU.3.8.0.0.81.30.1.11F/-/",
+          "1CH.5.16.0.0.107.46.5.CE/-/",
+          "N3.27.42.2.0/-",
+          "KB.10.12.1.0.157.82.2.NI.MG/-/",
+          "IL.1.8.0.0.177.92.2.CE.1WX/-/",
+          "J3.0.5.0.0.190.100.2.CE.IM/-/"
+        ],
+        "bowl": [
+          "NI.13.36.3.2",
+          "11F.24.60.2.4",
+          "ME.11.18.0.0",
+          "8S.14.30.0.1",
+          "CE.28.40.0.3",
+          "GM.7.6.0.0"
+        ],
+        "extras": "2.1.4.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "1CH": "Simi Singh",
+          "1WX": "Ihsanullah Janat",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GM": "Javed Ahmadi",
+          "GV": "Andrew Balbirnie",
+          "HR": "Gary Wilson",
+          "I4": "William Porterfield",
+          "IE": "Paul Stirling",
+          "IL": "Boyd Rankin",
+          "IM": "Rahmat Shah",
+          "IV": "Niall O'Brien",
+          "J3": "Tim Murtagh",
+          "KB": "George Dockrell",
+          "ME": "Gulbadin Naib",
+          "MG": "Shafiqullah Shafiq",
+          "N3": "Stuart Poynter",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 100,
       "team": "Ireland",
       "wickets": 10

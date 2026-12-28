@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "JZ.29.19.4.1.33.58.2.NI.N1/20.93-121.33/",
+          "4EQ.13.5.3.0.7.17.5.MA/-/",
+          "J7.52.52.7.0.117.142.1.NI/33.48-126.10/",
+          "N2.20.21.2.0.80.101.2.NI.I6/18.90-114.28/",
+          "K4.3.4.0.0.87.108.8.CE.I6/24.94-111.13/",
+          "JT.5.10.0.0.106.129.1.CE/24.08-114.52/",
+          "1U8.7.7.1.0.115.137.2.NI.JI/18.06-111.98/",
+          "KQ.3.2.0.0/12.20-82.99",
+          "MU.1.1.0.0/13.23-118.62",
+          "L7/0.00-50.00",
+          "LV/2.75-52.38"
+        ],
+        "bowl": [
+          "NI.44.24.0.4",
+          "MA.31.24.0.1",
+          "N1.25.18.0.0",
+          "8S.22.24.0.0",
+          "ME.10.6.0.0",
+          "CE.12.24.0.2"
+        ],
+        "extras": "1.1.10.1.0",
+        "names": {
+          "1U8": "Amjad Javed",
+          "4EQ": "Mohammad Shahzad",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "I6": "Mohammad Shahzad",
+          "J7": "Shaiman Anwar",
+          "JI": "Samiullah Shinwari",
+          "JT": "Muhammad Usman",
+          "JZ": "Rohan Mustafa",
+          "K4": "Rameez Shahzad",
+          "KQ": "Ahmed Raza",
+          "L7": "Imran Haider",
+          "LV": "Zahoor Khan",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "MU": "Mohammad Naveed",
+          "N1": "Karim Janat",
+          "N2": "Ghulam Shabber",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": [
+          "JZ.29.19.4EQ.13.5.146.120",
+          "JZ.0.0.J7.52.52.0.0",
+          "J7.0.0.N2.20.21.0.0",
+          "J7.0.0.K4.3.4.0.0",
+          "J7.0.0.1UT.5.10.0.0",
+          "J7.0.0.1U8.7.7.0.0",
+          "J7.0.0.KQ.3.2.0.0",
+          "KQ.0.0.MU.1.1.0.0"
+        ]
+      },
       "runs": 146,
       "team": "United Arab Emirates",
       "wickets": 7
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "I6.15.12.3.0.12.15.1.KQ/29.38-132.81/",
+          "Y2.0.2.0.0.14.16.2.1U8.LV/20.92-118.78/",
+          "HL.30.24.3.1.61.68.1.KQ/21.94-110.83/",
+          "JI.42.44.2.2.100.114.2.4EQ.N2/20.79-114.94/",
+          "8S.11.8.1.0.79.84.8.L7.N2/21.07-140.03/",
+          "N1.22.18.1.1/16.45-110.37",
+          "JH.11.5.0.1/31.18-141.96",
+          "CE/14.26-127.63",
+          "ME/19.22-120.83",
+          "NI/7.55-161.90",
+          "MA/1.00-20.00"
+        ],
+        "bowl": [
+          "MU.34.18.0.0",
+          "KQ.18.24.0.2",
+          "1U8.10.12.0.1",
+          "L7.16.24.0.1",
+          "4EQ.41.23.0.1",
+          "LV.21.12.0.0"
+        ],
+        "extras": "0.7.9.0.0",
+        "names": {
+          "1U8": "Amjad Javed",
+          "4EQ": "Mohammad Shahzad",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "KQ": "Ahmed Raza",
+          "L7": "Imran Haider",
+          "LV": "Zahoor Khan",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "MU": "Mohammad Naveed",
+          "N1": "Karim Janat",
+          "N2": "Ghulam Shabber",
+          "NI": "Dawlat Zadran",
+          "Y2": "Najeeb Tarakai"
+        },
+        "partnerships": [
+          "I6.15.12.Y2.0.2.147.113",
+          "Y2.0.0.HL.30.24.0.0",
+          "HL.0.0.JI.42.44.0.0",
+          "JI.0.0.8S.11.8.0.0",
+          "JI.0.0.N1.22.18.0.0",
+          "N1.0.0.JH.11.5.0.0",
+          "N1.0.0.JH.11.5.0.0"
+        ]
+      },
       "runs": 147,
       "team": "Afghanistan",
       "wickets": 5

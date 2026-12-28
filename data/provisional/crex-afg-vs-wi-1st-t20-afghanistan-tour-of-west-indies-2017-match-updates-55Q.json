@@ -6,12 +6,100 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "K3.8.13.1.0.25.26.4.BP.ML/26.24-111.09/",
+          "ME.12.8.3.0.20.21.1.8O/17.31-124.57/",
+          "HL.5.8.1.0.29.26.3.LG/21.59-109.66/",
+          "N1.8.11.1.0.53.42.2.BT.ML/16.75-113.08/",
+          "JI.7.20.0.0.67.46.5.5K/20.79-114.94/",
+          "8S.2.6.0.0.65.46.2.BT.BP/21.66-146.25/",
+          "CE.33.27.2.2.113.94.2.BP.5K/13.77-128.78/",
+          "MG.0.3.0.0.70.46.3.5K/16.45-144.48/",
+          "JH.4.5.0.0.82.58.2.5K.ML/34.36-144.83/",
+          "1SR.21.17.1.1.120.110.2.LG.ML/10.00-105.26/",
+          "L9.1.2.0.0/3.86-41.54"
+        ],
+        "bowl": [
+          "BP.38.24.0.1",
+          "8O.19.24.0.1",
+          "LG.19.24.1.2",
+          "5K.11.24.0.3",
+          "BT.16.24.0.2"
+        ],
+        "extras": "4.3.2.0.0",
+        "names": {
+          "1SR": "Amir Hamza",
+          "5K": "Sunil Narine",
+          "8O": "Samuel Badree",
+          "8S": "Mohammad Nabi",
+          "BP": "Jerome Taylor",
+          "BT": "Carlos Brathwaite",
+          "CE": "Rashid Khan",
+          "HL": "Asghar Afghan",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "K3": "Usman Ghani",
+          "L9": "Shapoor Zadran",
+          "LG": "Kesrick Williams",
+          "ME": "Gulbadin Naib",
+          "MG": "Shafiqullah Shafiq",
+          "ML": "Chadwick Walton",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "runs": 110,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "ML.22.15.5.0.21.33.2.L9.K3/13.24-110.84/",
+          "J6.26.16.1.3.44.63.2.N1.JI/30.91-155.75/",
+          "7G.35.36.2.2.85.99.1.L9/29.29-116.23/",
+          "8R.6.3.0.1.54.82.1.CE/26.85-123.85/",
+          "ND.18.25.2.0/18.00-87.38",
+          "D8.2.4.0.0/18.11-120.70",
+          "BT/14.76-113.14",
+          "5K/10.33-112.32",
+          "BP/13.11-128.26",
+          "8O/7.17-66.15",
+          "LG/6.33-111.76"
+        ],
+        "bowl": [
+          "L9.30.21.0.2",
+          "8S.23.18.0.0",
+          "1SR.24.24.0.0",
+          "CE.14.24.0.1",
+          "N1.12.6.0.1",
+          "JI.10.6.0.0"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "1SR": "Amir Hamza",
+          "5K": "Sunil Narine",
+          "7G": "Marlon Samuels",
+          "8O": "Samuel Badree",
+          "8R": "Lendl Simmons",
+          "8S": "Mohammad Nabi",
+          "BP": "Jerome Taylor",
+          "BT": "Carlos Brathwaite",
+          "CE": "Rashid Khan",
+          "D8": "Rovman Powell",
+          "J6": "Evin Lewis",
+          "JI": "Samiullah Shinwari",
+          "K3": "Usman Ghani",
+          "L9": "Shapoor Zadran",
+          "LG": "Kesrick Williams",
+          "ML": "Chadwick Walton",
+          "N1": "Karim Janat",
+          "ND": "Jason Mohammed"
+        },
+        "partnerships": []
+      },
       "runs": 114,
       "team": "West Indies",
       "wickets": 4

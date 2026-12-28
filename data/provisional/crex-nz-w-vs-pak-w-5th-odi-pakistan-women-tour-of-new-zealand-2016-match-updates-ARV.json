@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 299,
+      "card": {
+        "bat": [
+          "R8.50.68.8.0.144.101.5.QD/17.80-56.54/",
+          "PT.31.59.3.0.119.84.2.P8.35Z/23.54-63.58/",
+          "PS.50.68.7.0.229.162.2.35Z.QD/28.93-63.10/",
+          "PW.22.33.1.0.221.157.2.35Z.QD/27.97-56.83/",
+          "VX.12.18.1.0.260.188.8.QD.QA/8.92-48.26/",
+          "R0.15.17.1.0.266.192.1.35Z/17.23-61.10/",
+          "67H.10.9.1.0.280.201.2.35Z.P8/-/",
+          "SK.13.16.1.0.299.220.2.QD.6ZM/7.53-47.98/",
+          "Q2.5.9.0.0.293.212.2.35Z.QD/17.91-43.23/",
+          "67J.0.1.0.0.295.216.2.QD.RV/-/",
+          "SJ.1.1.0.0/1.63-17.57"
+        ],
+        "bowl": [
+          "RV.38.54.1.0",
+          "38Q.26.30.0.0",
+          "RM.30.36.0.0",
+          "P8.31.48.0.1",
+          "PG.18.24.0.0",
+          "QD.42.59.0.4",
+          "35Z.31.48.0.5"
+        ],
+        "extras": "0.4.7.0.0",
+        "names": {
+          "35Z": "Thamsyn Newton",
+          "38Q": "Morna Nielsen",
+          "67H": "Asmavia Iqbal",
+          "67J": "Sadia Yousuf",
+          "6ZM": "Liz Perry",
+          "P8": "Amy Satterthwaite",
+          "PG": "Sophie Devine",
+          "PS": "Javeria Khan",
+          "PT": "Nahida Khan",
+          "PW": "Bismah Maroof",
+          "Q2": "Sana Mir",
+          "QA": "Katey Martin",
+          "QD": "Melie Kerr",
+          "R0": "Nida Dar",
+          "R8": "Ayesha Zafar",
+          "RM": "Holly Huddleston",
+          "RV": "Lea Tahuhu",
+          "SJ": "Anam Amin",
+          "SK": "Sidra Nawaz",
+          "VX": "Iram Javed"
+        },
+        "partnerships": []
+      },
       "runs": 220,
       "team": "Pakistan Women",
       "wickets": 10
     },
     {
       "balls": 231,
+      "card": {
+        "bat": [
+          "P8.123.99.18.0.196.194.3.67J/38.00-78.35/",
+          "6ZL.9.14.1.0.56.73.2.67J.SK/-/",
+          "PG.16.19.1.0.83.101.2.R0.PW/31.39-82.02/",
+          "6ZM.12.20.1.0.117.123.5.R0/-/",
+          "Q7.23.38.2.0.185.186.2.67J.67H/27.22-68.45/",
+          "35Z.19.23.1.1/-",
+          "QA.8.18.1.0/21.77-67.88",
+          "RM/6.00-40.00",
+          "QD/23.63-63.64",
+          "RV/8.96-70.70",
+          "38Q/-"
+        ],
+        "bowl": [
+          "67H.21.18.0.0",
+          "Q2.39.45.1.0",
+          "SJ.36.24.0.0",
+          "VX.24.18.0.0",
+          "67J.49.60.1.3",
+          "R0.37.60.0.2",
+          "PW.10.6.0.0"
+        ],
+        "extras": "0.7.6.0.0",
+        "names": {
+          "35Z": "Thamsyn Newton",
+          "38Q": "Morna Nielsen",
+          "67H": "Asmavia Iqbal",
+          "67J": "Sadia Yousuf",
+          "6ZL": "Sam Curtis",
+          "6ZM": "Liz Perry",
+          "P8": "Amy Satterthwaite",
+          "PG": "Sophie Devine",
+          "PW": "Bismah Maroof",
+          "Q2": "Sana Mir",
+          "Q7": "Katie Perkins",
+          "QA": "Katey Martin",
+          "QD": "Melie Kerr",
+          "R0": "Nida Dar",
+          "RM": "Holly Huddleston",
+          "RV": "Lea Tahuhu",
+          "SJ": "Anam Amin",
+          "SK": "Sidra Nawaz",
+          "VX": "Iram Javed"
+        },
+        "partnerships": []
+      },
       "runs": 223,
       "team": "New Zealand Women",
       "wickets": 5

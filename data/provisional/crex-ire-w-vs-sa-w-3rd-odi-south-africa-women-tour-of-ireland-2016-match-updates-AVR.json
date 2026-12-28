@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PK.105.125.14.0.232.192.1.6S8/44.44-65.10/",
+          "Q0.95.130.9.0.299.258.4.QE/16.25-64.36/",
+          "PR.22.13.5.0.248.218.4.R6/32.79-66.64/",
+          "1H0.4.6.0.0.259.225.8.679.R6/6.50-41.94/",
+          "VF.19.20.2.0.291.254.1.VG/19.27-58.40/",
+          "Q6.1.4.0.0.296.257.2.679.SR/21.74-60.19/",
+          "QQ.0.2.0.0/23.76-60.21",
+          "67K.2.1.0.0/-",
+          "6V1/-",
+          "SA/5.11-43.50",
+          "VS/-"
+        ],
+        "bowl": [
+          "6S8.55.54.0.1",
+          "675.28.24.0.0",
+          "R2.32.30.1.0",
+          "VG.43.54.1.1",
+          "679.37.60.1.2",
+          "QE.46.60.0.0",
+          "SR.17.18.0.0"
+        ],
+        "extras": "1.1.9.1.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "675": "Gaby Lewis",
+          "679": "Ciara Metcalfe",
+          "67K": "Dinesha Devnarain",
+          "6S8": "Louise McCarthy",
+          "6V1": "Odine Kirsten",
+          "PK": "Laura Wolvaardt",
+          "PR": "Mignon du Preez",
+          "Q0": "Trisha Chetty",
+          "Q6": "Sune Luus",
+          "QE": "Isobel Joyce",
+          "QQ": "Andrie Steyn",
+          "R2": "Kim Garth",
+          "R6": "Mary Waldron",
+          "SA": "Ayabonga Khaka",
+          "SR": "Una Raymond-Hoey",
+          "VF": "Lara Goodall",
+          "VG": "Lucy O'Reilly",
+          "VS": "Moseline Daniels"
+        },
+        "partnerships": []
+      },
       "runs": 260,
       "team": "South Africa Women",
       "wickets": 6
     },
     {
       "balls": 270,
+      "card": {
+        "bat": [
+          "677.25.18.5.0.30.38.1.6V1/-/",
+          "SR.25.53.2.0.109.75.3.Q6/-/",
+          "67P.9.20.1.0.71.58.1.SA/-/",
+          "675.2.11.0.0.85.61.2.Q6.1H0/-/",
+          "QE.57.61.8.0.220.160.2.SA.PR/17.15-0.00/",
+          "R2.51.81.4.0/-",
+          "R1.1.1.0.0.221.161.4.VF/14.76-41.95/",
+          "R6.11.19.1.0.258.191.8.Q6.Q0/12.25-0.00/",
+          "VG.0.0.0.0.261.191.4.Q0/4.40-35.77/",
+          "6S8.0.3.0.0.266.193.2.Q6.1H0/-/",
+          "679.0.4.0.0.270.193.2.Q6.VF/-/"
+        ],
+        "bowl": [
+          "6V1.43.54.2.1",
+          "VS.43.42.0.0",
+          "SA.31.54.1.2",
+          "Q6.32.60.1.5",
+          "1H0.19.30.0.0",
+          "67K.13.18.0.0",
+          "PR.9.12.0.0"
+        ],
+        "extras": "3.0.8.1.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "675": "Gaby Lewis",
+          "677": "Clare Shillington",
+          "679": "Ciara Metcalfe",
+          "67K": "Dinesha Devnarain",
+          "67P": "Cath Dalton",
+          "6S8": "Louise McCarthy",
+          "6V1": "Odine Kirsten",
+          "PR": "Mignon du Preez",
+          "Q0": "Trisha Chetty",
+          "Q6": "Sune Luus",
+          "QE": "Isobel Joyce",
+          "R1": "Laura Delany",
+          "R2": "Kim Garth",
+          "R6": "Mary Waldron",
+          "SA": "Ayabonga Khaka",
+          "SR": "Una Raymond-Hoey",
+          "VF": "Lara Goodall",
+          "VG": "Lucy O'Reilly",
+          "VS": "Moseline Daniels"
+        },
+        "partnerships": []
+      },
       "runs": 193,
       "team": "Ireland Women",
       "wickets": 10

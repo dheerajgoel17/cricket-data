@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 224,
+      "card": {
+        "bat": [
+          "I6.84.91.8.2.176.143.2.XP.JM/33.70-89.13/",
+          "YK.6.20.1.0.42.31.2.LK.K7/24.32-63.20/",
+          "GM.16.33.2.0.111.84.2.NM.1TP/23.84-75.96/",
+          "IM.26.31.1.0.170.131.2.K7.P3/35.75-70.63/",
+          "HL.5.10.0.0.200.156.2.LK.1RX/24.67-67.31/",
+          "JH.11.25.0.0.217.171.2.NM.1TP/29.36-89.23/",
+          "8S.14.14.1.0/27.22-84.99",
+          "1SP.0.1.0.0/-",
+          "L9/7.44-41.88",
+          "CE/20.57-103.28",
+          "NI/17.10-77.26"
+        ],
+        "bowl": [
+          "NM.31.48.0.2",
+          "K7.38.44.1.1",
+          "LK.34.42.0.2",
+          "XP.34.36.0.1",
+          "1TP.16.36.1.0",
+          "MW.17.18.0.0"
+        ],
+        "extras": "0.8.7.1.0",
+        "names": {
+          "1RX": "Richard Berrington",
+          "1SP": "Mirwais Ashraf",
+          "1TP": "Con de Lange",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "IM": "Rahmat Shah",
+          "JH": "Najibullah Zadran",
+          "JM": "Matthew Henry Cross",
+          "K7": "Safyaan Sharif",
+          "L9": "Shapoor Zadran",
+          "LK": "Alasdair Evans",
+          "MW": "Michael Alexander Leask",
+          "NI": "Dawlat Zadran",
+          "NM": "Bradley Wheal",
+          "P3": "Craig Wallace",
+          "XP": "Ruaidhri Smith",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 178,
       "team": "Afghanistan",
       "wickets": 6
     },
     {
       "balls": 223,
+      "card": {
+        "bat": [
+          "JA.0.2.0.0.2.0.2.NI.YK/43.80-86.22/",
+          "P3.33.15.3.3.39.59.3.CE/20.96-91.63/",
+          "JM.24.21.2.2.34.58.2.8S.JH/24.17-73.96/",
+          "1RW.13.17.1.0.76.86.2.L9.CE/-/",
+          "1RX.19.38.2.0.105.101.5.8S/-/",
+          "1TP.20.39.0.0.163.132.2.1SP.GM/-/",
+          "MW.3.7.0.0.116.105.8.8S.I6/21.55-108.47/",
+          "K7.3.4.0.0.124.100.1.L9/17.18-74.11/",
+          "XP.10.6.1.1.137.122.2.NI.CE/10.00-166.67/",
+          "LK.3.13.0.0.161.132.5.CE/10.00-63.69/",
+          "NM.0.1.0.0/4.00-51.61"
+        ],
+        "bowl": [
+          "NI.34.30.0.2",
+          "L9.30.30.0.2",
+          "8S.26.30.0.3",
+          "CE.19.36.1.2",
+          "1SP.13.25.0.1",
+          "GM.7.12.0.0"
+        ],
+        "extras": "1.2.1.0.0",
+        "names": {
+          "1RW": "Preston Mommsen",
+          "1RX": "Richard Berrington",
+          "1SP": "Mirwais Ashraf",
+          "1TP": "Con de Lange",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "GM": "Javed Ahmadi",
+          "I6": "Mohammad Shahzad",
+          "JA": "Kyle Coetzer",
+          "JH": "Najibullah Zadran",
+          "JM": "Matthew Henry Cross",
+          "K7": "Safyaan Sharif",
+          "L9": "Shapoor Zadran",
+          "LK": "Alasdair Evans",
+          "MW": "Michael Alexander Leask",
+          "NI": "Dawlat Zadran",
+          "NM": "Bradley Wheal",
+          "P3": "Craig Wallace",
+          "XP": "Ruaidhri Smith",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 132,
       "team": "Scotland",
       "wickets": 10

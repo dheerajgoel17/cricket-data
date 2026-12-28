@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "I6.66.79.8.1.138.114.2.FU.KB/33.70-89.13/",
+          "GM.29.43.3.0.95.76.1.FU/23.84-75.96/",
+          "IM.14.26.0.0.152.124.5.L1/35.75-70.63/",
+          "JI.24.35.2.0.233.195.1.KB/29.84-66.57/",
+          "HL.0.7.0.0.161.125.2.FU.KB/24.67-67.31/",
+          "JH.59.61.6.2.260.211.2.KJ.IE/29.36-89.23/",
+          "8S.5.10.0.0.255.209.5.FU/27.22-84.99/",
+          "NI.7.9.1.0.283.238.2.KJ.N3/17.68-77.26/",
+          "1SP.12.12.2.0.276.228.2.KJ.NH/-/",
+          "CE.18.11.2.1.296.250.2.KJ.NH/20.57-103.28/",
+          "L9.2.6.0.0/7.44-41.88"
+        ],
+        "bowl": [
+          "J3.28.48.0.0",
+          "L1.42.60.0.1",
+          "KJ.59.56.0.4",
+          "KB.52.60.0.1",
+          "FU.45.60.1.4",
+          "NH.20.12.0.0"
+        ],
+        "extras": "0.4.7.3.0",
+        "names": {
+          "1SP": "Mirwais Ashraf",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "IE": "Paul Stirling",
+          "IM": "Rahmat Shah",
+          "J3": "Tim Murtagh",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "KB": "George Dockrell",
+          "KJ": "Barry McCarthy",
+          "L1": "Peter Chase",
+          "L9": "Shapoor Zadran",
+          "N3": "Stuart Poynter",
+          "NH": "Andy McBrine",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 250,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "I4.25.44.3.0.85.71.1.8S/30.58-69.14/",
+          "HS.62.87.6.0.159.114.2.1SP.I6/38.00-72.23/",
+          "1W4.26.51.2.0.206.160.2.CE.I6/-/",
+          "N3.0.3.0.0.162.114.5.1SP/13.21-66.55/",
+          "FU.35.27.1.3.218.169.2.CE.1SP/29.42-88.79/",
+          "IE.16.21.1.0.249.189.2.8S.CE/38.99-86.57/",
+          "NH.12.21.1.0.261.195.5.CE/16.19-71.52/",
+          "KB.6.13.0.0.274.200.2.8S.CE/17.72-69.38/",
+          "KJ.3.10.0.0.278.203.1.NI/8.10-56.84/",
+          "J3.7.11.0.0.290.211.2.NI.ME/7.83-63.30/",
+          "L1.1.3.0.0/3.50-62.50"
+        ],
+        "bowl": [
+          "8S.45.54.0.3",
+          "NI.29.56.1.2",
+          "L9.48.36.0.0",
+          "1SP.40.60.0.2",
+          "CE.28.60.0.3",
+          "GM.15.24.0.0"
+        ],
+        "extras": "0.6.11.1.0",
+        "names": {
+          "1SP": "Mirwais Ashraf",
+          "1W4": "John Anderson",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GM": "Javed Ahmadi",
+          "HS": "Ed Joyce",
+          "I4": "William Porterfield",
+          "I6": "Mohammad Shahzad",
+          "IE": "Paul Stirling",
+          "J3": "Tim Murtagh",
+          "KB": "George Dockrell",
+          "KJ": "Barry McCarthy",
+          "L1": "Peter Chase",
+          "L9": "Shapoor Zadran",
+          "ME": "Gulbadin Naib",
+          "N3": "Stuart Poynter",
+          "NH": "Andy McBrine",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 211,
       "team": "Ireland",
       "wickets": 10

@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PB.87.71.6.7.136.122.2.TA.S6/38.50-84.97/",
+          "QQ.68.123.2.0.258.201.8.RC.QR/24.68-60.86/",
+          "PR.62.87.5.0/32.47-66.79",
+          "1H0.4.7.0.0.275.214.2.RC.Q5/23.17-95.21/",
+          "Q8.20.13.3.0/29.00-70.06",
+          "PH/36.25-66.09",
+          "Q6/22.87-60.44",
+          "SA/4.95-43.88",
+          "WC/-",
+          "67R/-",
+          "VF/18.04-57.09"
+        ],
+        "bowl": [
+          "S6.33.48.0.0",
+          "SL.45.54.0.0",
+          "WS.36.36.0.0",
+          "TA.45.60.1.1",
+          "Q5.32.48.0.0",
+          "RB.26.30.0.0",
+          "RC.30.24.0.2"
+        ],
+        "extras": "1.3.5.1.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "67R": "Marcia Letsoalo",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "PR": "Mignon du Preez",
+          "Q5": "Rumana Ahmed",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "QQ": "Andrie Steyn",
+          "QR": "Nigar Sultana",
+          "RB": "Khadija Tul Kubra",
+          "RC": "Salma Khatun",
+          "S6": "Panna Ghosh",
+          "SA": "Ayabonga Khaka",
+          "SL": "Jahanara Alam",
+          "TA": "Nahida Akter",
+          "VF": "Lara Goodall",
+          "WC": "Yolani Fourie",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": []
+      },
       "runs": 251,
       "team": "South Africa Women",
       "wickets": 3
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "678.2.9.0.0.11.5.2.SA.Q6/42.40-65.63/",
+          "S9.8.33.0.0.68.27.2.PH.VF/11.60-42.85/",
+          "QB.12.53.2.0.117.40.8.Q6.PB/26.13-53.27/",
+          "Q5.37.80.3.1.243.108.2.PH.PB/24.89-55.39/",
+          "RC.11.14.2.0.140.56.2.Q6.PB/13.26-54.80/",
+          "QR.59.90.7.1/21.43-47.32",
+          "WS.1.3.0.0.248.111.2.Q6.PH/17.46-58.66/",
+          "SL.15.20.2.0/6.91-38.78",
+          "S6/8.86-40.92",
+          "RB/5.50-31.20",
+          "TA/2.27-22.12"
+        ],
+        "bowl": [
+          "Q8.10.36.3.0",
+          "SA.37.54.1.1",
+          "PH.23.54.1.2",
+          "67R.17.60.3.0",
+          "Q6.52.60.0.3",
+          "WC.19.36.1.0"
+        ],
+        "extras": "2.5.11.2.0",
+        "names": {
+          "678": "Sharmin Akhter",
+          "67R": "Marcia Letsoalo",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "Q5": "Rumana Ahmed",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "QB": "Fargana Hoque",
+          "QR": "Nigar Sultana",
+          "RB": "Khadija Tul Kubra",
+          "RC": "Salma Khatun",
+          "S6": "Panna Ghosh",
+          "S9": "Sanjida Islam",
+          "SA": "Ayabonga Khaka",
+          "SL": "Jahanara Alam",
+          "TA": "Nahida Akter",
+          "VF": "Lara Goodall",
+          "WC": "Yolani Fourie",
+          "WS": "Ritu Moni"
+        },
+        "partnerships": []
+      },
       "runs": 165,
       "team": "Bangladesh Women",
       "wickets": 6

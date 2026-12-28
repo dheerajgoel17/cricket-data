@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1OD.7.8.0.0.11.9.2.4X8.4WX/-/",
+          "11A.51.47.0.3.99.112.2.4X8.3KN/39.11-159.28/",
+          "5G1.22.23.1.1.51.55.8.5FJ.4WZ/-/",
+          "1XH.2.3.0.0.55.58.1.29D/-/",
+          "5FM.19.17.1.0.96.110.2.CG.3KN/-/",
+          "5F0.2.4.0.0.103.114.5.4WV/-/",
+          "1TU.6.6.0.0/-",
+          "HV.12.6.1.1.110.127.1.4X8/-/",
+          "4X4.13.6.2.0/-",
+          "5FN/-",
+          "5GE/-"
+        ],
+        "bowl": [
+          "1Y2.20.24.0.0",
+          "4X8.25.24.0.3",
+          "CG.38.24.0.1",
+          "29D.25.18.0.1",
+          "5FJ.22.24.0.1",
+          "4WV.9.6.0.1"
+        ],
+        "extras": "1.7.5.0.0",
+        "names": {
+          "11A": "Hamish Rutherford",
+          "1OD": "Rob Nicol",
+          "1TU": "Mark Craig",
+          "1XH": "Neil Broom",
+          "1Y2": "Ronnie Hira",
+          "29D": "Tarun Nethula",
+          "3KN": "Craig Cachopa",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4WZ": "Ben Horne",
+          "4X4": "Jacob Duffy",
+          "4X8": "Ben Lister",
+          "5F0": "Josh Finnie",
+          "5FJ": "Teja Nidamanuru",
+          "5FM": "Derek de Boorder",
+          "5FN": "Warren Barnes",
+          "5G1": "Shawn Hicks",
+          "5GE": "Ben Lockrose",
+          "CG": "Sam Curran",
+          "HV": "Neil Wagner"
+        },
+        "partnerships": []
+      },
       "runs": 147,
       "team": "Otago",
       "wickets": 7
     },
     {
       "balls": 108,
+      "card": {
+        "bat": [
+          "4WZ.1.4.0.0.5.2.2.5GE.5G1/-/",
+          "4WV.34.24.4.1.57.70.3.1OD/-/",
+          "JV.20.16.3.0.33.45.1.5FN/-/",
+          "3KN.52.35.5.2/-",
+          "4WX.38.29.3.1/-",
+          "5FI/-",
+          "4X8/-",
+          "CG/-",
+          "1Y2/-",
+          "5FJ/-",
+          "29D/-"
+        ],
+        "bowl": [
+          "5GE.23.24.0.1",
+          "1TU.46.24.0.0",
+          "HV.13.12.0.0",
+          "5FN.26.17.0.1",
+          "4X4.10.6.0.0",
+          "1OD.29.24.0.1"
+        ],
+        "extras": "0.3.1.1.0",
+        "names": {
+          "1OD": "Rob Nicol",
+          "1TU": "Mark Craig",
+          "1Y2": "Ronnie Hira",
+          "29D": "Tarun Nethula",
+          "3KN": "Craig Cachopa",
+          "4WV": "Sean Solia",
+          "4WX": "Robert O'Donnell",
+          "4WZ": "Ben Horne",
+          "4X4": "Jacob Duffy",
+          "4X8": "Ben Lister",
+          "5FI": "Michael Barry",
+          "5FJ": "Teja Nidamanuru",
+          "5FN": "Warren Barnes",
+          "5G1": "Shawn Hicks",
+          "5GE": "Ben Lockrose",
+          "CG": "Sam Curran",
+          "HV": "Neil Wagner",
+          "JV": "Mark Chapman"
+        },
+        "partnerships": []
+      },
       "runs": 150,
       "team": "Auckland",
       "wickets": 3

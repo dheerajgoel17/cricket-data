@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 266,
+      "card": {
+        "bat": [
+          "O0.0.4.0.0.4.1.2.LK.JM/-/",
+          "1X5.0.6.0.0.16.7.2.LK.JP/-/",
+          "NS.1.3.0.0.8.2.2.K7.1RX/-/",
+          "OK.40.78.2.0.169.84.2.LK.JM/-/",
+          "NT.0.3.0.0.23.8.5.K7/-/",
+          "NL.0.7.0.0.36.10.2.K7.JM/-/",
+          "OD.34.64.3.0.158.79.2.MW.1TP/-/",
+          "OJ.12.32.1.0.217.113.5.KM/-/",
+          "OP.31.42.0.0/-",
+          "YQ.3.12.0.0.233.119.2.K7.JM/-/",
+          "OM.16.17.0.1.882.44.5.KM/-/"
+        ],
+        "bowl": [
+          "LK.23.48.1.3",
+          "K7.38.48.1.4",
+          "1RX.14.18.0.0",
+          "KM.17.50.0.2",
+          "MW.28.54.0.1",
+          "1TP.26.48.0.0"
+        ],
+        "extras": "0.1.7.2.0",
+        "names": {
+          "1RX": "Richard Berrington",
+          "1TP": "Con de Lange",
+          "1X5": "Dogodo Bau",
+          "JM": "Matthew Henry Cross",
+          "JP": "Calum MacLeod",
+          "K7": "Safyaan Sharif",
+          "KM": "Mark Watt",
+          "LK": "Alasdair Evans",
+          "MW": "Michael Alexander Leask",
+          "NL": "Mahuru Dai",
+          "NS": "Lega Siaka",
+          "NT": "Sese Bau",
+          "O0": "Tony Ura",
+          "OD": "Kiplin Doriga",
+          "OJ": "Norman Vanua",
+          "OK": "Assad Vala",
+          "OM": "Alei Nao",
+          "OP": "Chad Soper",
+          "YQ": "Nosaina Pokana"
+        },
+        "partnerships": []
+      },
       "runs": 147,
       "team": "Papua New Guinea",
       "wickets": 10
     },
     {
       "balls": 229,
+      "card": {
+        "bat": [
+          "JM.1.12.0.0.33.33.2.OP.OM/-/",
+          "JA.29.38.4.1.63.51.1.OM/-/",
+          "JP.60.92.4.0/-",
+          "1RX.3.14.0.0.93.66.8.NL.1X5/-/",
+          "1TP.17.32.0.0.151.102.2.NL.1X5/-/",
+          "JK.17.45.1.0/-",
+          "LK/-",
+          "P3/-",
+          "KM/-",
+          "K7/-",
+          "MW/-"
+        ],
+        "bowl": [
+          "OJ.29.28.0.0",
+          "OP.25.43.2.1",
+          "YQ.25.26.0.0",
+          "OM.17.42.0.1",
+          "NL.35.60.0.2",
+          "OK.14.30.0.0"
+        ],
+        "extras": "0.3.14.4.0",
+        "names": {
+          "1RX": "Richard Berrington",
+          "1TP": "Con de Lange",
+          "1X5": "Dogodo Bau",
+          "JA": "Kyle Coetzer",
+          "JK": "George Munsey",
+          "JM": "Matthew Henry Cross",
+          "JP": "Calum MacLeod",
+          "K7": "Safyaan Sharif",
+          "KM": "Mark Watt",
+          "LK": "Alasdair Evans",
+          "MW": "Michael Alexander Leask",
+          "NL": "Mahuru Dai",
+          "OJ": "Norman Vanua",
+          "OK": "Assad Vala",
+          "OM": "Alei Nao",
+          "OP": "Chad Soper",
+          "P3": "Craig Wallace",
+          "YQ": "Nosaina Pokana"
+        },
+        "partnerships": []
+      },
       "runs": 148,
       "team": "Scotland",
       "wickets": 4

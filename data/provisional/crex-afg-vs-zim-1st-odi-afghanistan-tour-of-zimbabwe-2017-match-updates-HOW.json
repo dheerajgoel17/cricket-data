@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "I6.8.9.2.0.10.10.2.OY.LA/33.70-89.13/",
+          "YK.39.71.4.0.149.97.5.KT/24.81-63.20/",
+          "IM.31.56.3.0.123.77.2.KT.MR/37.85-70.27/",
+          "HL.50.57.1.2.239.158.2.FO.MR/24.48-66.76/",
+          "4EK.21.44.1.0.234.156.4.LA/32.72-65.58/",
+          "8S.6.12.0.0.254.167.2.LA.JD/27.37-84.75/",
+          "JH.11.18.0.0.279.192.2.LA.N8/30.82-88.98/",
+          "ME.1.3.0.0.259.169.3.KT/21.02-73.19/",
+          "CE.32.18.3.2.296.215.2.J1.FO/21.02-105.69/",
+          "NI.2.6.0.0.286.195.2.J1.FZ/17.68-77.26/",
+          "1SR.0.2.0.0/3.29-24.47"
+        ],
+        "bowl": [
+          "J1.17.38.1.2",
+          "OY.39.42.0.1",
+          "LA.45.60.0.2",
+          "JD.29.36.0.0",
+          "KT.46.60.0.3",
+          "FO.37.60.0.1"
+        ],
+        "extras": "0.2.12.0.0",
+        "names": {
+          "1SR": "Amir Hamza",
+          "4EK": "Hashmatullah Shahidi",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FO": "Sikandar Raza",
+          "FZ": "Peter Moor",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "IM": "Rahmat Shah",
+          "J1": "Tendai Chatara",
+          "JD": "Solomon Mire",
+          "JH": "Najibullah Zadran",
+          "KT": "Graeme Cremer",
+          "LA": "Christopher Mpofu",
+          "ME": "Gulbadin Naib",
+          "MR": "Tarisai Musakanda",
+          "N8": "Ryan Burl",
+          "NI": "Dawlat Zadran",
+          "OY": "Richard Ngarava",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": [
+          "I6.8.9.YK.39.71.215.296",
+          "YK.0.0.IM.31.56.0.0",
+          "YK.0.0.HL.50.57.0.0",
+          "HL.0.0.H7.21.44.0.0",
+          "HL.0.0.8S.6.12.0.0",
+          "8S.0.0.JH.11.18.0.0",
+          "JH.0.0.ME.1.3.0.0",
+          "JH.0.0.CE.32.18.0.0",
+          "CE.0.0.NI.2.6.0.0",
+          "CE.0.0.1SR.0.2.0.0"
+        ]
+      },
       "runs": 215,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 164,
+      "card": {
+        "bat": [
+          "FZ.18.20.4.0.33.21.2.8S.NI/20.70-67.59/",
+          "JD.2.11.0.0.26.15.5.1SR/20.32-80.18/",
+          "P4.38.56.2.0/32.21-74.95",
+          "FO.12.30.2.0.87.44.2.ME.8S/36.56-84.26/",
+          "N8.28.46.3.0.163.99.5.CE/20.68-70.92/",
+          "MR.0.1.0.0/20.53-79.59",
+          "JC/19.06-76.75",
+          "KT/14.59-62.21",
+          "OY/11.78-71.14",
+          "LA/5.80-42.16",
+          "J1/6.55-46.68"
+        ],
+        "bowl": [
+          "1SR.17.30.0.1",
+          "NI.18.24.0.0",
+          "8S.26.42.0.1",
+          "ME.12.36.2.1",
+          "CE.17.26.0.1",
+          "4EK.8.6.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1SR": "Amir Hamza",
+          "4EK": "Hashmatullah Shahidi",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FO": "Sikandar Raza",
+          "FZ": "Peter Moor",
+          "J1": "Tendai Chatara",
+          "JC": "Malcolm Waller",
+          "JD": "Solomon Mire",
+          "KT": "Graeme Cremer",
+          "LA": "Christopher Mpofu",
+          "ME": "Gulbadin Naib",
+          "MR": "Tarisai Musakanda",
+          "N8": "Ryan Burl",
+          "NI": "Dawlat Zadran",
+          "OY": "Richard Ngarava",
+          "P4": "Craig Ervine"
+        },
+        "partnerships": [
+          "FZ.18.20.JD.2.11.99.164",
+          "FZ.0.0.P4.38.56.0.0",
+          "P4.0.0.FO.12.30.0.0",
+          "P4.0.0.N8.0.0.0.0",
+          "P4.0.0.MR.0.1.0.0",
+          "P4.0.0.MR.0.1.0.0"
+        ]
+      },
       "runs": 99,
       "team": "Zimbabwe",
       "wickets": 4
