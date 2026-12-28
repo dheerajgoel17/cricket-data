@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-28T12:08:24Z",
+ "generated_at_utc": "2026-12-28T12:21:48Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 96.3,
+   "hours_after_end": 96.5,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -32,6 +32,7 @@
   "acm-vs-ser-1st-t20-d3-t20-trophy-2026-27-match-updates-15MQ": "2026-12-23T17:24:02Z",
   "acm-vs-wal-7th-t20-d3-t20-trophy-2026-27-match-updates-15MW": "2026-12-28T10:18:19Z",
   "adkr-vs-gg-final-international-league-t20-2026-match-updates-14SO": "2026-12-20T18:53:10Z",
+  "ads-vs-brh-15th-t20-big-bash-league-2026-27-match-updates-130F": "2026-12-28T12:21:48Z",
   "ads-vs-syt-10th-t20-big-bash-league-2026-27-match-updates-130A": "2026-12-23T11:52:39Z",
   "ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": "2026-12-27T02:21:45Z",
   "ajj-vs-lab-25th-t20-national-t20-cup-silver-2026-match-updates-15O5": "2026-12-24T10:01:49Z",
