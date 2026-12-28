@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-28T14:35:28Z",
+ "generated_at_utc": "2026-12-28T15:36:48Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -87,7 +87,7 @@
    "team": "Melbourne Stars",
    "inn": 0,
    "side": "under",
-   "line": 175.5,
+   "line": 174.5,
    "best_odds": 2,
    "best_source": "FairWin247 Fancy",
    "hits": 16,
