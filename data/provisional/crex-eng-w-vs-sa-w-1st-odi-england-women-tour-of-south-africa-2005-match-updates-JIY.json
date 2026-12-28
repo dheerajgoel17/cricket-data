@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "8BW.4.33.0.0.67.32.2.Q4.88O/23.69-0.00/",
+          "89S.23.47.2.0.96.58.3.88N/28.96-60.61/",
+          "8AQ.25.47.1.0.139.87.3.88N/38.54-73.80/",
+          "8AC.19.22.0.0.155.94.2.88N.6YI/20.62-62.72/",
+          "89K.18.30.0.0.205.119.5.8BU/18.12-51.37/",
+          "89X.13.32.1.0.217.126.2.8BU.6YI/21.31-57.35/",
+          "89V.3.13.0.0.227.127.4.6YI/6.25-38.16/",
+          "8AR.22.40.1.0/12.00-50.00",
+          "8AG.25.40.1.0/10.31-38.10",
+          "8BY/3.66-28.94",
+          "8AD/10.33-62.00"
+        ],
+        "bowl": [
+          "8BU.24.60.3.2",
+          "Q4.14.42.1.1",
+          "89R.52.60.0.0",
+          "88N.29.60.1.3",
+          "88M.23.36.0.0",
+          "3M4.30.42.0.0"
+        ],
+        "extras": "1.9.16.4.0",
+        "names": {
+          "3M4": "Nicky Shaw",
+          "6YI": "Arran Brindle",
+          "88M": "Clare Connor",
+          "88N": "Rosalie Birch",
+          "88O": "Jane Smit",
+          "89K": "Alison Hodgkinson",
+          "89R": "Isa Guha",
+          "89S": "Cri-zelda Brits",
+          "89V": "Shafeeqa Pillay",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AG": "Charlize van der Westhuizen",
+          "8AQ": "Johmari Logtenberg",
+          "8AR": "Angelique Samantha Taai",
+          "8BU": "Lucy Pearson",
+          "8BW": "Daleen Terblanche",
+          "8BY": "Lonell de Beer",
+          "Q4": "Katherine Sciver-Brunt"
+        },
+        "partnerships": []
+      },
       "runs": 182,
       "team": "South Africa Women",
       "wickets": 7
     },
     {
       "balls": 271,
+      "card": {
+        "bat": [
+          "32J.0.7.0.0.11.2.2.8AC.89V/38.16-0.00/",
+          "7KE.8.17.1.0.48.24.2.8AC.89V/20.68-0.00/",
+          "7KG.94.129.6.0.268.176.1.89S/40.20-0.00/",
+          "88M.53.117.2.0/16.46-0.00",
+          "6YI.6.2.1.0/27.94-0.00",
+          "89R/8.71-0.00",
+          "Q4/18.17-75.80",
+          "8BU/3.08-34.63",
+          "3M4/9.54-0.00",
+          "88O/17.91-0.00",
+          "88N/15.05-61.42"
+        ],
+        "bowl": [
+          "89S.35.54.1.1",
+          "8AC.30.60.2.2",
+          "8AD.19.30.1.0",
+          "8AG.30.49.0.0",
+          "8BY.39.42.0.0",
+          "89X.29.36.0.0"
+        ],
+        "extras": "0.2.20.1.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "3M4": "Nicky Shaw",
+          "6YI": "Arran Brindle",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "88M": "Clare Connor",
+          "88N": "Rosalie Birch",
+          "88O": "Jane Smit",
+          "89R": "Isa Guha",
+          "89S": "Cri-zelda Brits",
+          "89V": "Shafeeqa Pillay",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AG": "Charlize van der Westhuizen",
+          "8BU": "Lucy Pearson",
+          "8BY": "Lonell de Beer",
+          "Q4": "Katherine Sciver-Brunt"
+        },
+        "partnerships": []
+      },
       "runs": 184,
       "team": "England Women",
       "wickets": 3

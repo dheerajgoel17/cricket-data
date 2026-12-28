@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "32J.11.23.1.0.52.57.5.89S/38.16-0.00/",
+          "7KE.79.94.12.0.177.155.2.89X.8BW/20.68-0.00/",
+          "7KG.47.73.1.0.206.182.2.89S.89X/40.20-0.00/",
+          "88M.85.71.8.0/16.46-0.00",
+          "6YI.6.14.1.0.226.199.2.8AC.8BX/27.94-0.00/",
+          "88N.23.28.2.0/15.05-61.42",
+          "R3/19.62-57.19",
+          "88O/17.91-0.00",
+          "89O/13.40-53.83",
+          "8BU/3.08-34.63",
+          "8FC/8.65-0.00"
+        ],
+        "bowl": [
+          "89S.70.60.0.2",
+          "8AC.50.60.1.1",
+          "8AR.25.30.0.0",
+          "8AG.44.60.0.0",
+          "89Q.42.42.0.0",
+          "8BY.42.30.0.0",
+          "89X.14.18.0.1"
+        ],
+        "extras": "2.11.33.3.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "6YI": "Arran Brindle",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "88M": "Clare Connor",
+          "88N": "Rosalie Birch",
+          "88O": "Jane Smit",
+          "89O": "Beth Morgan",
+          "89Q": "Nolu Ndzundzu",
+          "89S": "Cri-zelda Brits",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AG": "Charlize van der Westhuizen",
+          "8AR": "Angelique Samantha Taai",
+          "8BU": "Lucy Pearson",
+          "8BW": "Daleen Terblanche",
+          "8BX": "Tamara Reeves",
+          "8BY": "Lonell de Beer",
+          "8FC": "Clare Taylor",
+          "R3": "Jenny Gunn"
+        },
+        "partnerships": []
+      },
       "runs": 300,
       "team": "England Women",
       "wickets": 4
     },
     {
       "balls": 132,
+      "card": {
+        "bat": [
+          "89S.11.24.1.0.49.33.4.88M/28.96-60.61/",
+          "8BX.0.3.0.0.5.4.5.8BU/5.00-54.05/",
+          "8AQ.55.62.3.0.123.110.2.89O.6YI/38.54-73.80/",
+          "8AC.29.28.1.0.111.100.2.89O.R3/20.62-62.72/",
+          "8AG.1.2.0.0.118.106.3.7KG/10.31-38.10/",
+          "8AR.1.2.0.0.121.108.2.89O.8FC/12.00-50.00/",
+          "89X.5.4.0.0/21.31-57.35",
+          "8AE.1.2.0.0.127.117.2.7KG.88O/22.23-51.51/",
+          "89K.2.3.0.0/18.12-51.37",
+          "89Q/7.00-23.33",
+          "8BY/3.66-28.94"
+        ],
+        "bowl": [
+          "8BU.11.24.2.1",
+          "R3.20.24.0.0",
+          "88M.26.30.0.0",
+          "88N.34.30.0.0",
+          "89O.19.12.0.3",
+          "7KG.8.12.0.2"
+        ],
+        "extras": "0.2.12.1.0",
+        "names": {
+          "6YI": "Arran Brindle",
+          "7KG": "Claire Taylor",
+          "88M": "Clare Connor",
+          "88N": "Rosalie Birch",
+          "88O": "Jane Smit",
+          "89K": "Alison Hodgkinson",
+          "89O": "Beth Morgan",
+          "89Q": "Nolu Ndzundzu",
+          "89S": "Cri-zelda Brits",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AE": "Claire Terblanche",
+          "8AG": "Charlize van der Westhuizen",
+          "8AQ": "Johmari Logtenberg",
+          "8AR": "Angelique Samantha Taai",
+          "8BU": "Lucy Pearson",
+          "8BX": "Tamara Reeves",
+          "8BY": "Lonell de Beer",
+          "8FC": "Clare Taylor",
+          "R3": "Jenny Gunn"
+        },
+        "partnerships": []
+      },
       "runs": 120,
       "team": "South Africa Women",
       "wickets": 7

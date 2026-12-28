@@ -6,12 +6,108 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "2EX.55.38.6.0/-",
+          "33.11.12.1.0.230.197.4.5T.2IW/36.50-87.56/",
+          "4D.95.103.7.3/32.01-72.03",
+          "3K.75.80.7.2.207.175.2.2IW.254/41.02-73.70/",
+          "17.37.44.6.0.97.89.2.2IW.1LQ/35.43-104.96/",
+          "2A.18.30.3.0.48.45.2.20M.1MK/39.13-85.25/",
+          "S/5.38-52.44",
+          "4J/12.00-73.47",
+          "2T/13.14-81.04",
+          "19/14.59-80.62",
+          "16/23.74-76.51"
+        ],
+        "bowl": [
+          "60.20.18.0.0",
+          "20J.54.54.0.0",
+          "5V.56.48.0.0",
+          "2IW.46.60.2.2",
+          "20M.51.60.0.1",
+          "7ZM.77.60.0.0"
+        ],
+        "extras": "0.3.8.5.0",
+        "names": {
+          "16": "Parthiv Patel",
+          "17": "Virender Sehwag",
+          "19": "Ajit Agarkar",
+          "1LQ": "Jacques Rudolph",
+          "1MK": "Mark Boucher",
+          "20J": "Shaun Pollock",
+          "20M": "Makhaya Ntini",
+          "254": "Neil McKenzie",
+          "2A": "Gautam Gambhir",
+          "2EX": "Dinesh Mongia",
+          "2IW": "Alan Dawson",
+          "2T": "Harbhajan Singh",
+          "33": "Yuvraj Singh",
+          "3K": "Sourav Ganguly",
+          "4D": "Mohammad Kaif",
+          "4J": "Zaheer Khan",
+          "5T": "Herschelle Gibbs",
+          "5V": "Robin Peterson",
+          "60": "Graeme Smith",
+          "7ZM": "Charl Willoughby",
+          "S": "Amit Mishra"
+        },
+        "partnerships": []
+      },
       "runs": 307,
       "team": "India",
       "wickets": 4
     },
     {
       "balls": 209,
+      "card": {
+        "bat": [
+          "254.12.33.0.0.136.86.2.S.16/-/",
+          "2D7.22.26.2.0.88.57.2.3K.33/-/",
+          "1LQ.4.10.1.0.34.13.2.19.17/35.58-68.06/",
+          "5T.26.42.4.0.82.55.3.2T/35.81-83.26/",
+          "60.1.6.0.0.12.5.1.19/37.78-80.82/",
+          "1MK.48.59.6.0.198.148.2.17.4D/-/",
+          "20J.2.5.0.0.144.89.2.2T.2EX/-/",
+          "5V.12.15.1.0.176.129.5.3K/20.59-80.81/",
+          "2IW.7.5.1.0/-",
+          "20M.5.9.1.0.207.154.1.17/8.65-66.78/",
+          "7ZM.0.2.0.0.209.154.8.17.16/-/"
+        ],
+        "bowl": [
+          "3K.30.49.0.2",
+          "19.27.36.0.2",
+          "4J.8.29.1.0",
+          "2T.22.42.0.2",
+          "S.29.30.0.1",
+          "17.28.23.0.3"
+        ],
+        "extras": "7.3.2.3.0",
+        "names": {
+          "16": "Parthiv Patel",
+          "17": "Virender Sehwag",
+          "19": "Ajit Agarkar",
+          "1LQ": "Jacques Rudolph",
+          "1MK": "Mark Boucher",
+          "20J": "Shaun Pollock",
+          "20M": "Makhaya Ntini",
+          "254": "Neil McKenzie",
+          "2D7": "Boeta Dippenaar",
+          "2EX": "Dinesh Mongia",
+          "2IW": "Alan Dawson",
+          "2T": "Harbhajan Singh",
+          "33": "Yuvraj Singh",
+          "3K": "Sourav Ganguly",
+          "4D": "Mohammad Kaif",
+          "4J": "Zaheer Khan",
+          "5T": "Herschelle Gibbs",
+          "5V": "Robin Peterson",
+          "60": "Graeme Smith",
+          "7ZM": "Charl Willoughby",
+          "S": "Amit Mishra"
+        },
+        "partnerships": []
+      },
       "runs": 154,
       "team": "South Africa",
       "wickets": 10

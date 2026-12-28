@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 207,
+      "card": {
+        "bat": [
+          "8BW.15.56.1.0.103.52.2.6TL.6TH/-/",
+          "89S.8.13.0.0.32.20.2.6TK.QO/-/",
+          "8AQ.26.44.3.0.121.57.8.6TM.88Y/-/",
+          "8AC.7.18.1.0.150.66.8.6TM.88Y/-/",
+          "89K.2.16.0.0.141.62.1.897/-/",
+          "89X.0.7.0.0.154.66.5.897/-/",
+          "8AG.3.15.0.0.188.75.5.897/-/",
+          "89V.0.7.0.0.167.66.5.897/-/",
+          "8AD.8.17.0.0.197.80.5.6TK/-/",
+          "8AE.0.10.0.0/-",
+          "8BY.0.4.0.0.207.80.2.6TK.887/-/"
+        ],
+        "bowl": [
+          "QO.9.36.3.0",
+          "6TK.23.45.3.3",
+          "WO.14.12.0.0",
+          "6TL.16.42.2.1",
+          "6TM.8.36.4.2",
+          "897.1.36.5.4"
+        ],
+        "extras": "2.7.2.0.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "887": "Jaya Sharma",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89K": "Alison Hodgkinson",
+          "89S": "Cri-zelda Brits",
+          "89V": "Shafeeqa Pillay",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AE": "Claire Terblanche",
+          "8AG": "Charlize van der Westhuizen",
+          "8AQ": "Johmari Logtenberg",
+          "8BW": "Daleen Terblanche",
+          "8BY": "Lonell de Beer",
+          "QO": "Jhulan Goswami",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 80,
       "team": "South Africa Women",
       "wickets": 10
     },
     {
       "balls": 155,
+      "card": {
+        "bat": [
+          "88Y.2.23.0.0.39.17.5.8AD/-/",
+          "887.2.19.0.0.43.21.5.8AC/-/",
+          "6TH.7.18.1.0.81.37.4.89V.8AQ/-/",
+          "7K9.1.12.0.0.57.25.2.8AC.89X/-/",
+          "P9.11.29.2.0.117.55.2.8AC.89X/51.38-83.20/",
+          "WO.33.41.1.0/19.61-60.89",
+          "897.0.1.0.0.118.56.2.8AC.89V/-/",
+          "6TK.2.14.0.0/-",
+          "6TL/-",
+          "QO/14.87-11.82",
+          "6TM/-"
+        ],
+        "bowl": [
+          "89S.16.23.1.0",
+          "8AC.19.60.1.4",
+          "8AD.18.36.0.1",
+          "8AG.18.30.0.0",
+          "89X.10.6.0.0"
+        ],
+        "extras": "0.0.21.2.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "887": "Jaya Sharma",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89S": "Cri-zelda Brits",
+          "89V": "Shafeeqa Pillay",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AG": "Charlize van der Westhuizen",
+          "8AQ": "Johmari Logtenberg",
+          "P9": "Mithali Raj",
+          "QO": "Jhulan Goswami",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 81,
       "team": "India Women",
       "wickets": 6

@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 293,
+      "card": {
+        "bat": [
+          "895.16.28.3.0.0.37.2.6TK.8HB/21.04-52.40/",
+          "708.23.53.3.0.0.56.2.6TL.WO/15.47-38.85/",
+          "8GE.7.27.1.0.0.57.5.6TL/22.68-0.00/",
+          "88Z.16.74.0.0.0.98.2.6TM.6TK/14.38-49.38/",
+          "8B7.0.7.0.0.0.58.2.6TL.6TH/8.66-28.33/",
+          "67A.0.11.0.0.0.62.2.6TM.6TK/15.62-75.10/",
+          "QN.16.52.1.0.0.93.2.7KC.8HB/18.44-0.00/",
+          "892.1.6.0.0.0.96.8.7KC.8HB/7.02-41.85/",
+          "8B8.9.13.0.0/3.95-44.82",
+          "BJQ.5.13.0.0.0.109.1.P9/-/",
+          "BJI.0.9.0.0.0.115.2.7KC.P9/-/"
+        ],
+        "bowl": [
+          "QO.18.24.1.0",
+          "6TK.18.48.0.1",
+          "WO.17.30.0.0",
+          "6TL.11.60.2.3",
+          "6TM.12.60.4.2",
+          "7KC.31.59.0.3",
+          "P9.3.12.0.1"
+        ],
+        "extras": "0.5.17.0.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "708": "Chamari Polgampola",
+          "7KC": "Reema Malhotra",
+          "88Z": "Suwini de Alwis",
+          "892": "Inoka Galagedara",
+          "895": "Dedunu Silva",
+          "8B7": "Praba Udawatte",
+          "8B8": "Janakanthy Mala",
+          "8GE": "Hiroshi Abeysinghe",
+          "8HB": "Karuna Jain",
+          "BJI": "Randika Galhenage",
+          "BJQ": "Wickramasinghe Chandrawathi",
+          "P9": "Mithali Raj",
+          "QN": "Shashikala Siriwardene",
+          "QO": "Jhulan Goswami",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 115,
       "team": "Sri Lanka Women",
       "wickets": 10
     },
     {
       "balls": 165,
+      "card": {
+        "bat": [
+          "8HB.52.93.5.0/29.02-51.37",
+          "887.58.72.6.0/30.75-0.00",
+          "P9/50.70-82.62",
+          "6TH/31.38-0.00",
+          "6TM/4.93-36.27",
+          "6TL/8.05-48.88",
+          "WO/19.61-60.89",
+          "QO/14.62-12.28",
+          "6TK/16.83-68.59",
+          "7KC/21.00-51.50",
+          "BIL/-"
+        ],
+        "bowl": [
+          "8B7.27.42.1.0",
+          "708.13.12.0.0",
+          "8B8.37.60.0.0",
+          "QN.25.30.0.0",
+          "88Z.9.18.0.0",
+          "BJQ.6.3.0.0"
+        ],
+        "extras": "0.1.7.0.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "708": "Chamari Polgampola",
+          "7KC": "Reema Malhotra",
+          "887": "Jaya Sharma",
+          "88Z": "Suwini de Alwis",
+          "8B7": "Praba Udawatte",
+          "8B8": "Janakanthy Mala",
+          "8HB": "Karuna Jain",
+          "BIL": "Asha Rawat",
+          "BJQ": "Wickramasinghe Chandrawathi",
+          "P9": "Mithali Raj",
+          "QN": "Shashikala Siriwardene",
+          "QO": "Jhulan Goswami",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 118,
       "team": "India Women",
       "wickets": 0

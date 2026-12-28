@@ -6,12 +6,103 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "88T.58.66.10.0.0.114.2.32J.88O/39.84-0.00/",
+          "88S.36.57.6.0.0.99.2.89O.88O/47.49-0.00/",
+          "6T9.62.80.6.0.0.214.2.88M.7KG/48.14-0.00/",
+          "38U.53.65.5.0.0.239.8.32J.88O/30.65-0.00/",
+          "6TC.3.6.0.0.0.230.8.32J.88O/16.69-0.00/",
+          "8F8.6.11.0.0/19.00-55.75",
+          "36E.14.14.1.0.0.258.1.89R/36.00-66.22/",
+          "6TD.1.1.0.0/14.17-0.00",
+          "88V/15.86-0.00",
+          "88J/8.33-87.71",
+          "32M/32.00-66.34"
+        ],
+        "bowl": [
+          "Q4.45.42.1.0",
+          "R3.53.60.0.0",
+          "89R.23.30.1.1",
+          "88M.47.60.0.1",
+          "89O.32.60.1.1",
+          "32J.47.48.0.3"
+        ],
+        "extras": "0.13.14.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "32M": "Sarah Elliott",
+          "36E": "Alex Blackwell",
+          "38U": "Lisa Sthalekar",
+          "6T9": "Karen Louise Rolton",
+          "6TC": "Cathryn Lorraine Fitzpatrick",
+          "6TD": "Julie Hayes",
+          "7KG": "Claire Taylor",
+          "88J": "Kirsten Elizabeth Pike",
+          "88M": "Clare Connor",
+          "88O": "Jane Smit",
+          "88S": "Belinda Clark",
+          "88T": "Lisa Keightley",
+          "88V": "Julia Price",
+          "89O": "Beth Morgan",
+          "89R": "Isa Guha",
+          "8F8": "Kate Blackwell",
+          "Q4": "Katherine Sciver-Brunt",
+          "R3": "Jenny Gunn"
+        },
+        "partnerships": []
+      },
       "runs": 260,
       "team": "Australia Women",
       "wickets": 6
     },
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "32J.57.73.7.0.0.94.2.6TC.6TD/38.16-0.00/",
+          "7KE.61.77.5.1.0.149.1.38U/20.68-0.00/",
+          "7KG.22.33.3.0.0.150.3.38U/40.20-0.00/",
+          "6YI.50.49.2.0.0.240.1.6TC/27.94-0.00/",
+          "R3.24.35.1.0.0.212.5.6TC/19.62-57.19/",
+          "67L.4.8.0.0.0.231.2.6TC.6TD/30.04-62.58/",
+          "89O.3.4.0.0.0.244.4.88V/13.40-53.83/",
+          "88M.12.12.2.0.0.256.2.6T9.88J/16.46-0.00/",
+          "88O.1.2.0.0.0.251.1.6T9/17.91-0.00/",
+          "Q4.1.2.0.0.0.255.4.88V/18.17-75.80/",
+          "89R.1.1.0.0/8.71-0.00"
+        ],
+        "bowl": [
+          "6T9.36.56.2.2",
+          "38U.54.60.0.2",
+          "6TC.52.60.0.4",
+          "88J.46.54.0.0",
+          "6TD.50.60.1.0",
+          "36E.7.6.0.0"
+        ],
+        "extras": "2.9.9.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "36E": "Alex Blackwell",
+          "38U": "Lisa Sthalekar",
+          "67L": "Lydia Greenway",
+          "6T9": "Karen Louise Rolton",
+          "6TC": "Cathryn Lorraine Fitzpatrick",
+          "6TD": "Julie Hayes",
+          "6YI": "Arran Brindle",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "88J": "Kirsten Elizabeth Pike",
+          "88M": "Clare Connor",
+          "88O": "Jane Smit",
+          "88V": "Julia Price",
+          "89O": "Beth Morgan",
+          "89R": "Isa Guha",
+          "Q4": "Katherine Sciver-Brunt",
+          "R3": "Jenny Gunn"
+        },
+        "partnerships": []
+      },
       "runs": 256,
       "team": "England Women",
       "wickets": 10

@@ -6,24 +6,233 @@
   "innings": [
     {
       "balls": 1008,
+      "card": {
+        "bat": [
+          "88Y.52.194.3.0.405.120.2.8NC.8BW/36.75-0.00/",
+          "887.24.75.2.0.145.145.1.8G6/24.00-32.00/",
+          "6TH.80.254.7.0.676.243.2.89S.8NC/30.44-0.00/",
+          "P9.55.108.7.0.606.216.2.89S.8G1/43.69-699.00/",
+          "7K9.64.116.9.0.794.314.4.8FZ/50.30-0.00/",
+          "8NG.50.96.4.0.894.362.2.8G1.8H9/-/",
+          "897.40.105.4.0.997.402.2.8G1.89S/11.16-0.00/",
+          "8NH.0.5.0.0.899.362.5.8G5/-/",
+          "QO.11.40.0.0.990.398.4.8H9/24.25-19.40/",
+          "8HF.6.15.1.0/-",
+          "6TM.0.2.0.0/6.25-0.00"
+        ],
+        "bowl": [
+          "89S.91.210.7.2",
+          "8G5.75.198.10.1",
+          "8G6.63.174.4.1",
+          "8G1.64.228.14.2",
+          "8NC.72.144.7.1",
+          "8ND.10.18.0.0",
+          "8H9.19.36.0.0"
+        ],
+        "extras": "5.5.10.2.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "887": "Jaya Sharma",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89S": "Cri-zelda Brits",
+          "8BW": "Daleen Terblanche",
+          "8FZ": "Sunette Viljoen",
+          "8G1": "Cindy Elizabeth Eksteen",
+          "8G5": "Yulandi van der Merwe",
+          "8G6": "Sune van Zyl",
+          "8H9": "Denise Joanne Reid",
+          "8HF": "Sunita Singh",
+          "8NC": "Kerri Laing",
+          "8ND": "Josephine Barnard",
+          "8NG": "Mamatha Maben",
+          "8NH": "Bindeshwari Goyal",
+          "P9": "Mithali Raj",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": [
+          "88Y.52.194.887.24.75.404.1008",
+          "88Y.0.0.887.24.75.0.0",
+          "887.0.0.6TH.80.254.0.0",
+          "6TH.0.0.P9.55.108.0.0",
+          "P9.0.0.7K9.64.116.0.0",
+          "7K9.0.0.8NG.50.96.0.0",
+          "7K9.0.0.8NG.50.96.0.0",
+          "897.-10.9.8NH.0.5.0.0"
+        ]
+      },
       "runs": 404,
       "team": "India Women",
       "wickets": 9
     },
     {
       "balls": 501,
+      "card": {
+        "bat": [
+          "8NC.9.20.1.0.33.9.2.QO.6TM/8.00-26.22/",
+          "8ND.31.179.4.0.350.91.1.6TM/15.50-18.90/",
+          "8BW.25.50.3.0.155.59.5.897/26.57-44.07/",
+          "8G6.1.25.0.0.212.61.2.8HF.897/19.33-42.96/",
+          "89K.8.44.1.0.296.79.2.897.88Y/39.83-35.35/",
+          "8G1.25.58.2.0.395.121.4.6TM/21.00-31.11/",
+          "8FZ.17.26.2.0.403.121.5.8NH/44.00-39.28/",
+          "8H9.14.49.1.0/50.00-31.64",
+          "8G5.3.17.0.0.445.131.2.6TM.7K9/15.80-24.76/",
+          "8NJ.0.2.0.0.455.137.4.6TM/5.00-16.39/",
+          "89S.9.31.0.0.501.150.1.897/21.42-53.19/"
+        ],
+        "bowl": [
+          "8HF.22.78.5.1",
+          "QO.22.78.5.1",
+          "8NH.43.132.9.1",
+          "6TM.41.138.11.2",
+          "897.14.75.7.3"
+        ],
+        "extras": "5.3.0.0.0",
+        "names": {
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89K": "Alison Hodgkinson",
+          "89S": "Cri-zelda Brits",
+          "8BW": "Daleen Terblanche",
+          "8FZ": "Sunette Viljoen",
+          "8G1": "Cindy Elizabeth Eksteen",
+          "8G5": "Yulandi van der Merwe",
+          "8G6": "Sune van Zyl",
+          "8H9": "Denise Joanne Reid",
+          "8HF": "Sunita Singh",
+          "8NC": "Kerri Laing",
+          "8ND": "Josephine Barnard",
+          "8NH": "Bindeshwari Goyal",
+          "8NJ": "Madelein Lotter",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": [
+          "8NC.0.0.8ND.0.0.150.501",
+          "8NC.0.0.8ND.0.0.0.0",
+          "8NC.0.0.8ND.0.0.0.0",
+          "8NC.0.0.8ND.0.0.0.0",
+          "8NC.0.0.8ND.0.0.0.0",
+          "8NC.0.0.8ND.0.0.0.0",
+          "8ND.0.0.8BW.0.0.0.0",
+          "8BW.0.0.8G6.0.0.0.0",
+          "8G6.0.0.89K.0.0.0.0",
+          "89K.0.0.8H9.14.49.0.0"
+        ]
+      },
       "runs": 150,
       "team": "South Africa Women",
       "wickets": 10
     },
     {
       "balls": 854,
+      "card": {
+        "bat": [
+          "8NC.7.41.0.0.62.12.1.QO/8.00-26.22/",
+          "8ND.19.69.3.0.147.47.3.6TM/15.50-18.90/",
+          "8BW.2.13.0.0.87.15.1.QO/26.57-44.07/",
+          "89K.77.227.5.0.537.162.5.7K9/39.83-35.35/",
+          "8G1.17.77.1.0.316.89.2.QO.88Y/21.00-31.11/",
+          "8FZ.71.198.7.0.717.231.1.8NH/44.00-39.28/",
+          "8H9.36.109.4.0.747.239.2.6TM.P9/50.00-31.64/",
+          "8G5.0.12.0.0.741.235.2.8NH.8HD/15.80-24.76/",
+          "8NJ.10.59.2.0.854.266.2.7K9.8HD/5.00-16.39/",
+          "89S.11.43.2.0.843.263.5.7K9/21.42-53.19/",
+          "8G6.2.6.0.0/19.33-42.96"
+        ],
+        "bowl": [
+          "QO.63.156.6.3",
+          "897.54.162.11.0",
+          "8HF.13.54.2.0",
+          "6TM.78.246.20.2",
+          "8NH.23.168.15.2",
+          "7K9.18.50.4.3",
+          "P9.8.18.0.0"
+        ],
+        "extras": "2.7.5.0.0",
+        "names": {
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89K": "Alison Hodgkinson",
+          "89S": "Cri-zelda Brits",
+          "8BW": "Daleen Terblanche",
+          "8FZ": "Sunette Viljoen",
+          "8G1": "Cindy Elizabeth Eksteen",
+          "8G5": "Yulandi van der Merwe",
+          "8G6": "Sune van Zyl",
+          "8H9": "Denise Joanne Reid",
+          "8HD": "Arundhati Kirkire",
+          "8HF": "Sunita Singh",
+          "8NC": "Kerri Laing",
+          "8ND": "Josephine Barnard",
+          "8NH": "Bindeshwari Goyal",
+          "8NJ": "Madelein Lotter",
+          "P9": "Mithali Raj",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": [
+          "8NC.7.41.8ND.19.69.0.0",
+          "8ND.0.0.8BW.2.13.0.0",
+          "8BW.0.0.89K.77.227.0.0",
+          "89K.0.0.8G1.17.77.0.0",
+          "8G1.0.0.8FZ.71.198.0.0",
+          "8FZ.0.0.8H9.36.109.0.0",
+          "8H9.0.0.8G5.0.12.0.0",
+          "8G5.0.0.8NJ.10.59.0.0",
+          "8NJ.0.0.89S.11.43.0.0",
+          "89S.0.0.8G6.2.6.0.0"
+        ]
+      },
       "runs": 266,
       "team": "South Africa Women",
       "wickets": 10
     },
     {
       "balls": 9,
+      "card": {
+        "bat": [
+          "P9.9.4.2.0/43.69-699.00",
+          "6TH.2.5.0.0/30.44-0.00",
+          "88Y/36.75-0.00",
+          "887/24.00-32.00",
+          "7K9/50.30-0.00",
+          "8NG/-",
+          "897/11.16-0.00",
+          "8NH/-",
+          "QO/24.25-19.40",
+          "8HF/-",
+          "6TM/6.25-0.00"
+        ],
+        "bowl": [
+          "8G6.11.6.0.0",
+          "89S.0.3.0.0"
+        ],
+        "extras": "0.2.0.0.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "887": "Jaya Sharma",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89S": "Cri-zelda Brits",
+          "8G6": "Sune van Zyl",
+          "8HF": "Sunita Singh",
+          "8NG": "Mamatha Maben",
+          "8NH": "Bindeshwari Goyal",
+          "P9": "Mithali Raj",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": [
+          "P9.9.4.6TH.2.5.13.9"
+        ]
+      },
       "runs": 13,
       "team": "India Women",
       "wickets": 0

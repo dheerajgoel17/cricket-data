@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "20H.3.2.0.0/-",
+          "1LF.38.30.2.2.294.233.2.1QR.2DM/19.53-86.01/",
+          "1LN.3.14.0.0.247.162.2.1OI.2DQ/17.51-72.51/",
+          "2CD.51.51.5.1/35.27-72.57",
+          "1RL.13.27.1.0.215.146.1.1OI/28.33-79.44/",
+          "6L.21.35.1.0.182.137.4.2DQ/39.98-86.97/",
+          "4S.47.65.3.0.172.128.1.1W6/33.23-78.91/",
+          "1LZ.38.60.2.0.121.93.2.1W6.26G/37.57-67.72/",
+          "79P.8.16.2.0.30.21.2.2DM.1W6/-/",
+          "6M/6.81-77.56",
+          "1LK/9.33-64.52"
+        ],
+        "bowl": [
+          "26G.15.36.1.0",
+          "1OI.42.60.1.2",
+          "1OJ.39.42.0.0",
+          "78X.10.12.0.0",
+          "1W6.44.60.0.2",
+          "1QR.49.48.1.1",
+          "2DM.37.42.1.1"
+        ],
+        "extras": "0.10.14.0.0",
+        "names": {
+          "1LF": "Farveez Maharoof",
+          "1LK": "Rangana Herath",
+          "1LN": "Upul Chandana",
+          "1LZ": "Marvan Atapattu",
+          "1OI": "Tatenda Taibu",
+          "1OJ": "Prosper Utseya",
+          "1QR": "Tinashe Panyangara",
+          "1RL": "Thilina Kandamby",
+          "1W6": "Tawanda Mupariwa",
+          "20H": "Nuwan Zoysa",
+          "26G": "Stuart Matsikenyeri",
+          "2CD": "Russel Arnold",
+          "2DM": "Douglas Hondo",
+          "2DQ": "Dion Ebrahim",
+          "4S": "Mahela Jayawardene",
+          "6L": "Tillakaratne Dilshan",
+          "6M": "Muttiah Muralitharan",
+          "78X": "Mluleki Nkala",
+          "79P": "Saman Jayantha"
+        },
+        "partnerships": []
+      },
       "runs": 246,
       "team": "Sri Lanka",
       "wickets": 7
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "78X.11.12.1.0.260.175.2.1LN.1LK/-/",
+          "7BI.4.9.0.0.248.163.2.1LN.1LK/-/",
+          "1OI.26.35.1.0.229.154.2.6M.6L/-/",
+          "2DQ.6.22.0.0.155.92.1.1LK/-/",
+          "8L.74.120.5.3.238.158.2.1LK.79P/35.55-76.63/",
+          "26G.37.59.4.0.122.79.8.6M.6L/-/",
+          "JN.19.19.2.0.280.200.2.6M.4S/25.23-80.03/",
+          "1OJ.8.8.1.0.279.200.2.6M.1LN/-/",
+          "1W6.12.10.1.0/-",
+          "2DM.5.8.1.0.293.211.1.6M/-/",
+          "1QR.2.3.0.0/-"
+        ],
+        "bowl": [
+          "6M.23.60.4.5",
+          "1LF.61.48.0.0",
+          "20H.24.48.0.0",
+          "1LK.36.60.1.2",
+          "1LN.50.60.0.2",
+          "2CD.14.12.0.0",
+          "79P.11.12.0.0"
+        ],
+        "extras": "0.2.10.5.0",
+        "names": {
+          "1LF": "Farveez Maharoof",
+          "1LK": "Rangana Herath",
+          "1LN": "Upul Chandana",
+          "1OI": "Tatenda Taibu",
+          "1OJ": "Prosper Utseya",
+          "1QR": "Tinashe Panyangara",
+          "1W6": "Tawanda Mupariwa",
+          "20H": "Nuwan Zoysa",
+          "26G": "Stuart Matsikenyeri",
+          "2CD": "Russel Arnold",
+          "2DM": "Douglas Hondo",
+          "2DQ": "Dion Ebrahim",
+          "4S": "Mahela Jayawardene",
+          "6L": "Tillakaratne Dilshan",
+          "6M": "Muttiah Muralitharan",
+          "78X": "Mluleki Nkala",
+          "79P": "Saman Jayantha",
+          "7BI": "Alester Maregwede",
+          "8L": "Brendan Taylor",
+          "JN": "Elton Chigumbura"
+        },
+        "partnerships": []
+      },
       "runs": 221,
       "team": "Zimbabwe",
       "wickets": 9

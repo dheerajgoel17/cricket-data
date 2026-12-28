@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 286,
+      "card": {
+        "bat": [
+          "708.0.8.0.0.14.1.1.8AC/-/",
+          "67A.0.1.0.0.7.0.4.89V.89S/-/",
+          "89M.0.1.0.0.8.2.1.8AD/-/",
+          "891.78.137.4.0/-",
+          "88Z.32.77.4.0.164.76.2.89X.89V/-/",
+          "QN.7.22.0.0.208.115.2.8AC.89S/18.44-0.00/",
+          "895.7.14.0.0.242.139.1.8AG/-/",
+          "8B7.1.9.0.0.256.143.2.8AG.89K/-/",
+          "8B8.4.8.1.0.267.150.4.8AG/-/",
+          "8B9.1.6.0.0.277.154.4.8AC.8AR/-/",
+          "892.1.3.0.0.286.158.4.8AD/-/"
+        ],
+        "bowl": [
+          "8AC.32.60.2.2",
+          "8AD.29.48.1.1",
+          "8AG.26.60.2.2",
+          "89Q.20.30.0.0",
+          "89X.16.30.1.1",
+          "89S.15.24.0.0",
+          "8AR.14.34.0.0"
+        ],
+        "extras": "4.2.21.0.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "708": "Chamari Polgampola",
+          "88Z": "Suwini de Alwis",
+          "891": "Hiruka Fernando",
+          "892": "Inoka Galagedara",
+          "895": "Dedunu Silva",
+          "89K": "Alison Hodgkinson",
+          "89M": "Sandamali Dolawatte",
+          "89Q": "Nolu Ndzundzu",
+          "89S": "Cri-zelda Brits",
+          "89V": "Shafeeqa Pillay",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AG": "Charlize van der Westhuizen",
+          "8AR": "Angelique Samantha Taai",
+          "8B7": "Praba Udawatte",
+          "8B8": "Janakanthy Mala",
+          "8B9": "Thanuga Ekanayake",
+          "QN": "Shashikala Siriwardene"
+        },
+        "partnerships": []
+      },
       "runs": 158,
       "team": "Sri Lanka Women",
       "wickets": 10
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "89S.14.36.0.0.79.37.1.892/-/",
+          "89Y.17.34.2.0.68.33.2.8B8.892/-/",
+          "8AQ.39.57.5.0.171.91.8.88Z.8B9/-/",
+          "89X.4.5.1.0.92.48.4.8B9.8B8/-/",
+          "89K.11.29.0.0.148.84.5.8B8/-/",
+          "8AC.10.30.1.0.207.106.5.88Z/-/",
+          "89V.5.12.0.0.196.105.2.88Z.89M/-/",
+          "8AR.0.6.0.0.204.105.1.89M/-/",
+          "8AG.1.4.0.0.214.106.4.8B9.QN/-/",
+          "8AD.15.29.2.0.262.126.4.89M.88Z/-/",
+          "89Q.4.23.0.0/-"
+        ],
+        "bowl": [
+          "8B7.16.30.1.0",
+          "8B8.18.54.2.2",
+          "67A.6.6.0.0",
+          "708.21.36.0.0",
+          "892.5.6.0.1",
+          "QN.32.60.0.0",
+          "88Z.19.40.1.3",
+          "89M.7.30.1.1"
+        ],
+        "extras": "1.1.4.0.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "708": "Chamari Polgampola",
+          "88Z": "Suwini de Alwis",
+          "892": "Inoka Galagedara",
+          "89K": "Alison Hodgkinson",
+          "89M": "Sandamali Dolawatte",
+          "89Q": "Nolu Ndzundzu",
+          "89S": "Cri-zelda Brits",
+          "89V": "Shafeeqa Pillay",
+          "89X": "Shandre Alvida Fritz",
+          "89Y": "Susan Benade",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AG": "Charlize van der Westhuizen",
+          "8AQ": "Johmari Logtenberg",
+          "8AR": "Angelique Samantha Taai",
+          "8B7": "Praba Udawatte",
+          "8B8": "Janakanthy Mala",
+          "8B9": "Thanuga Ekanayake",
+          "QN": "Shashikala Siriwardene"
+        },
+        "partnerships": []
+      },
       "runs": 126,
       "team": "South Africa Women",
       "wickets": 10

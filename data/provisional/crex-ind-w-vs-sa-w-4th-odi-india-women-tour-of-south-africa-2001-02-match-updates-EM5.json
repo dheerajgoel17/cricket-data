@@ -6,12 +6,121 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "88Y.23.72.2.0.155.76.1.8FZ/29.81-0.00/",
+          "887.20.47.0.0.84.37.2.8FZ.8G1/30.75-0.00/",
+          "6TH.36.87.0.0.263.135.4.8H9/31.38-0.00/",
+          "P9.3.23.0.0.196.93.8.8G1.8BW/50.70-82.62/",
+          "7K9.22.41.0.0.275.140.1.89S/20.87-0.00/",
+          "8NG.14.18.1.0/-",
+          "6TL.4.11.0.0.296.155.1.89S/8.05-48.88/",
+          "QO.2.2.0.0/14.62-12.28",
+          "6TM/4.93-36.27",
+          "8HF/-",
+          "897/7.38-0.00"
+        ],
+        "bowl": [
+          "8G6.38.60.1.0",
+          "89S.30.60.0.2",
+          "8G5.28.60.0.0",
+          "8FZ.34.60.2.2",
+          "8G1.27.60.2.1"
+        ],
+        "extras": "1.2.32.1.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "887": "Jaya Sharma",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89S": "Cri-zelda Brits",
+          "8BW": "Daleen Terblanche",
+          "8FZ": "Sunette Viljoen",
+          "8G1": "Cindy Elizabeth Eksteen",
+          "8G5": "Yulandi van der Merwe",
+          "8G6": "Sune van Zyl",
+          "8H9": "Denise Joanne Reid",
+          "8HF": "Sunita Singh",
+          "8NG": "Mamatha Maben",
+          "P9": "Mithali Raj",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": [
+          "88Y.23.72.887.20.47.160.300",
+          "88Y.0.0.887.20.47.0.0",
+          "88Y.0.0.887.20.47.0.0",
+          "887.0.0.6TH.36.87.0.0",
+          "6TH.0.0.P9.3.23.0.0",
+          "P9.0.0.8NG.14.18.0.0",
+          "8NG.0.0.QO.2.2.0.0"
+        ]
+      },
       "runs": 160,
       "team": "India Women",
       "wickets": 6
     },
     {
       "balls": 281,
+      "card": {
+        "bat": [
+          "89K.3.6.0.0.10.5.5.QO/18.12-51.37/",
+          "8ND.32.89.0.0.161.60.4.6TH/15.25-45.35/",
+          "8BW.24.76.1.0.184.70.4.8HD/23.69-0.00/",
+          "8FZ.0.6.0.0.174.66.2.8HF.88Y/16.50-71.11/",
+          "89S.10.31.0.0.236.93.2.897.6TH/28.96-60.61/",
+          "8G1.6.9.1.0.199.77.2.897.QO/16.11-0.00/",
+          "8NJ.0.5.0.0.212.80.5.897/0.00-0.00/",
+          "8H9.8.17.0.0.238.93.2.897.QO/13.75-0.00/",
+          "8BX.14.20.2.0.281.123.2.6TM.7K9/5.00-54.05/",
+          "8G5.12.17.2.0.271.117.1.QO/22.20-66.07/",
+          "8G6.3.5.0.0/10.62-40.09"
+        ],
+        "bowl": [
+          "8HF.13.60.3.1",
+          "QO.30.54.0.2",
+          "6TL.34.60.0.0",
+          "6TM.16.47.1.1",
+          "897.28.60.0.4"
+        ],
+        "extras": "0.2.9.0.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89K": "Alison Hodgkinson",
+          "89S": "Cri-zelda Brits",
+          "8BW": "Daleen Terblanche",
+          "8BX": "Tamara Reeves",
+          "8FZ": "Sunette Viljoen",
+          "8G1": "Cindy Elizabeth Eksteen",
+          "8G5": "Yulandi van der Merwe",
+          "8G6": "Sune van Zyl",
+          "8H9": "Denise Joanne Reid",
+          "8HD": "Arundhati Kirkire",
+          "8HF": "Sunita Singh",
+          "8ND": "Josephine Barnard",
+          "8NJ": "Madelein Lotter",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": [
+          "89K.3.6.8ND.32.89.123.281",
+          "8ND.0.0.8BW.24.76.0.0",
+          "8BW.0.0.8FZ.0.6.0.0",
+          "8FZ.0.0.89S.10.31.0.0",
+          "8FZ.0.0.89S.10.31.0.0",
+          "8G1.-4.-22.8NJ.0.5.0.0",
+          "8NJ.0.0.8H9.8.17.0.0",
+          "8H9.0.0.8BX.14.20.0.0",
+          "8BX.0.0.8G5.12.17.0.0",
+          "8G5.0.0.8G6.3.5.0.0"
+        ]
+      },
       "runs": 123,
       "team": "South Africa Women",
       "wickets": 10

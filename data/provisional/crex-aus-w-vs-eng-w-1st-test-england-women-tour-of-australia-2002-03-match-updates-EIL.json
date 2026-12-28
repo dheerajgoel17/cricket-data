@@ -6,24 +6,212 @@
   "innings": [
     {
       "balls": 651,
+      "card": {
+        "bat": [
+          "8GL.29.133.4.0.229.57.2.6TC.6T9/-/",
+          "8HM.26.130.0.0.296.67.5.6T9/-/",
+          "32J.6.33.0.0.293.67.5.88W/-/",
+          "6YI.1.18.0.0.331.70.5.6T9/-/",
+          "67L.5.30.0.0.361.76.2.8BK.88U/-/",
+          "7KG.14.107.0.0.533.97.2.8BK.88V/-/",
+          "88M.7.55.0.0.468.93.2.38U.6TC/-/",
+          "7KE.5.50.1.0.582.110.2.6TC.88V/-/",
+          "8HO.20.71.1.0/-",
+          "8FC.0.14.0.0.618.116.2.6TC.88S/-/",
+          "8BU.0.11.0.0.651.124.2.6TC.88U/-/"
+        ],
+        "bowl": [
+          "6TC.32.177.14.4",
+          "88W.17.120.11.1",
+          "8BK.24.84.7.2",
+          "36E.9.66.6.0",
+          "6TD.20.90.9.0",
+          "6T9.6.48.5.2",
+          "38U.8.66.6.1"
+        ],
+        "extras": "2.6.2.1.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "36E": "Alex Blackwell",
+          "38U": "Lisa Sthalekar",
+          "67L": "Lydia Greenway",
+          "6T9": "Karen Louise Rolton",
+          "6TC": "Cathryn Lorraine Fitzpatrick",
+          "6TD": "Julie Hayes",
+          "6YI": "Arran Brindle",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "88M": "Clare Connor",
+          "88S": "Belinda Clark",
+          "88U": "Melanie Jones",
+          "88V": "Julia Price",
+          "88W": "Emma Liddell",
+          "8BK": "Terry McGregor",
+          "8BU": "Lucy Pearson",
+          "8FC": "Clare Taylor",
+          "8GL": "Sarah Victoria Collyer",
+          "8HM": "Kathryn Leng",
+          "8HO": "Laura Julyen Harper"
+        },
+        "partnerships": []
+      },
       "runs": 124,
       "team": "England Women",
       "wickets": 10
     },
     {
       "balls": 250,
+      "card": {
+        "bat": [
+          "38U.6.14.0.0.26.8.5.8BU/-/",
+          "88S.4.16.0.0.35.14.2.8HO.7KE/-/",
+          "6T9.14.37.1.0.98.36.3.7KE/-/",
+          "88U.22.67.5.0.172.55.2.8BU.7KG/-/",
+          "6TB.0.12.0.0.122.40.5.7KE/-/",
+          "36E.4.14.0.0.145.50.2.7KE.8HO/-/",
+          "6TD.12.34.2.0.219.69.2.8BU.8FC/-/",
+          "6TC.1.14.0.0.205.65.2.8BU.7KG/-/",
+          "88V.3.18.0.0.228.69.2.88M.7KG/-/",
+          "8BK.9.19.1.0.250.78.5.88M/-/",
+          "88W.0.6.0.0/-"
+        ],
+        "bowl": [
+          "8BU.31.90.6.4",
+          "8HO.16.36.2.1",
+          "8GL.8.24.2.0",
+          "7KE.10.36.4.3",
+          "8FC.3.24.3.0",
+          "88M.8.40.4.2"
+        ],
+        "extras": "0.2.0.1.0",
+        "names": {
+          "36E": "Alex Blackwell",
+          "38U": "Lisa Sthalekar",
+          "6T9": "Karen Louise Rolton",
+          "6TB": "Michelle Goszko",
+          "6TC": "Cathryn Lorraine Fitzpatrick",
+          "6TD": "Julie Hayes",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "88M": "Clare Connor",
+          "88S": "Belinda Clark",
+          "88U": "Melanie Jones",
+          "88V": "Julia Price",
+          "88W": "Emma Liddell",
+          "8BK": "Terry McGregor",
+          "8BU": "Lucy Pearson",
+          "8FC": "Clare Taylor",
+          "8GL": "Sarah Victoria Collyer",
+          "8HO": "Laura Julyen Harper"
+        },
+        "partnerships": []
+      },
       "runs": 78,
       "team": "Australia Women",
       "wickets": 10
     },
     {
       "balls": 405,
+      "card": {
+        "bat": [
+          "8GL.5.29.1.0.65.24.1.6TC/-/",
+          "8HM.6.13.0.0.26.7.2.6TC.6TB/-/",
+          "32J.27.51.4.0.121.43.2.6TD.88V/-/",
+          "6YI.10.93.1.0.261.65.5.6T9/-/",
+          "8HO.0.2.0.0.123.43.2.6TD.6TB/-/",
+          "67L.1.27.0.0.172.45.2.6TD.88V/-/",
+          "7KG.6.19.1.0.202.56.2.38U.88V/-/",
+          "88M.19.73.2.0.353.87.1.6TC/-/",
+          "7KE.11.72.1.0.405.92.2.88W.88V/-/",
+          "8FC.1.20.0.0.387.91.2.6TC.38U/-/",
+          "8BU.0.6.0.0/-"
+        ],
+        "bowl": [
+          "6TC.28.120.9.4",
+          "88W.14.57.4.1",
+          "6T9.17.48.4.1",
+          "38U.16.90.7.1",
+          "6TD.9.60.8.3",
+          "8BK.2.30.4.0"
+        ],
+        "extras": "4.2.0.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "38U": "Lisa Sthalekar",
+          "67L": "Lydia Greenway",
+          "6T9": "Karen Louise Rolton",
+          "6TB": "Michelle Goszko",
+          "6TC": "Cathryn Lorraine Fitzpatrick",
+          "6TD": "Julie Hayes",
+          "6YI": "Arran Brindle",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "88M": "Clare Connor",
+          "88V": "Julia Price",
+          "88W": "Emma Liddell",
+          "8BK": "Terry McGregor",
+          "8BU": "Lucy Pearson",
+          "8FC": "Clare Taylor",
+          "8GL": "Sarah Victoria Collyer",
+          "8HM": "Kathryn Leng",
+          "8HO": "Laura Julyen Harper"
+        },
+        "partnerships": []
+      },
       "runs": 92,
       "team": "England Women",
       "wickets": 10
     },
     {
       "balls": 408,
+      "card": {
+        "bat": [
+          "88S.47.115.6.0.223.104.2.8GL.7KG/-/",
+          "38U.0.20.0.0.48.22.2.8HO.8BU/-/",
+          "6T9.46.80.8.0.207.100.2.8HO.67L/-/",
+          "88U.4.14.1.0.233.104.2.7KE.7KG/-/",
+          "6TB.4.35.0.0.287.111.2.8GL.8HO/-/",
+          "36E.9.85.0.0/-",
+          "6TD.18.60.1.0/-",
+          "8BK/-",
+          "88W/-",
+          "88V/-",
+          "6TC/-"
+        ],
+        "bowl": [
+          "8BU.22.60.4.0",
+          "88M.12.18.0.0",
+          "8HO.26.108.7.2",
+          "7KE.18.30.1.1",
+          "8GL.17.150.18.2",
+          "8FC.18.12.0.0",
+          "8HM.17.30.0.0"
+        ],
+        "extras": "1.8.1.1.0",
+        "names": {
+          "36E": "Alex Blackwell",
+          "38U": "Lisa Sthalekar",
+          "67L": "Lydia Greenway",
+          "6T9": "Karen Louise Rolton",
+          "6TB": "Michelle Goszko",
+          "6TC": "Cathryn Lorraine Fitzpatrick",
+          "6TD": "Julie Hayes",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "88M": "Clare Connor",
+          "88S": "Belinda Clark",
+          "88U": "Melanie Jones",
+          "88V": "Julia Price",
+          "88W": "Emma Liddell",
+          "8BK": "Terry McGregor",
+          "8BU": "Lucy Pearson",
+          "8FC": "Clare Taylor",
+          "8GL": "Sarah Victoria Collyer",
+          "8HM": "Kathryn Leng",
+          "8HO": "Laura Julyen Harper"
+        },
+        "partnerships": []
+      },
       "runs": 139,
       "team": "Australia Women",
       "wickets": 5

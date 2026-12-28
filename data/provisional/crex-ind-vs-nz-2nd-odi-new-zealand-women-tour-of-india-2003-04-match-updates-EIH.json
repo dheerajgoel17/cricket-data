@@ -5,12 +5,116 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "8TT.17.22.4.0.33.23.2.6TL.6TH/17.50-47.72/",
+          "8A8.37.68.1.0.148.82.4.6TK/18.57-59.77/",
+          "QA.4.4.1.0.45.29.5.6TL/22.13-69.73/",
+          "88B.44.92.4.0.238.143.5.7K9/30.72-59.26/",
+          "88F.7.6.1.0.156.91.2.P9.6TM/21.71-77.32/",
+          "899.47.77.2.0.279.174.4.8NG/22.49-0.00/",
+          "38C.17.16.2.0.298.204.3.6TM/22.36-65.43/",
+          "88E.15.13.3.0/27.05-68.44",
+          "88G.3.2.0.0/11.00-47.41",
+          "8TQ/7.66-109.52",
+          "89F/6.83-60.29"
+        ],
+        "bowl": [
+          "6TK.27.60.1.0",
+          "6TH.12.12.0.0",
+          "6TL.30.60.1.2",
+          "6TM.31.60.3.1",
+          "897.34.60.0.0",
+          "8NG.13.6.0.0",
+          "P9.18.12.0.1",
+          "7K9.32.30.0.1"
+        ],
+        "extras": "3.7.6.0.0",
+        "names": {
+          "38C": "Sara McGlashan",
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "88B": "Haidee Maree Tiffen",
+          "88E": "Nicola Jane Browne",
+          "88F": "Aimee Louise Watkins",
+          "88G": "Louise Elizabeth Milliken",
+          "897": "Deepa Marathe",
+          "899": "Maia Lewis",
+          "89F": "Rebecca Steele",
+          "8A8": "Kate Pulford",
+          "8NG": "Mamatha Maben",
+          "8TQ": "Amanda Jayne Green",
+          "8TT": "Michelle Lynch",
+          "P9": "Mithali Raj",
+          "QA": "Katey Martin"
+        },
+        "partnerships": [
+          "8TT.17.22.8A8.37.68.207.300",
+          "8A8.0.0.QA.4.4.0.0",
+          "8A8.0.0.88B.44.92.0.0",
+          "88B.0.0.88F.7.6.0.0",
+          "88B.0.0.899.47.77.0.0",
+          "899.0.0.38C.17.16.0.0",
+          "38C.0.0.88E.15.13.0.0",
+          "88E.0.0.88G.3.2.0.0"
+        ]
+      },
       "runs": 207,
       "team": "New Zealand",
       "wickets": 7
     },
     {
       "balls": 287,
+      "card": {
+        "bat": [
+          "88Y.58.105.5.0.199.126.2.89F.8TQ/29.81-0.00/",
+          "887.96.152.7.0/30.75-0.00",
+          "P9.38.34.6.0/50.70-82.62",
+          "8NG/-",
+          "7K9/20.87-0.00",
+          "897/7.38-0.00",
+          "6TM/4.93-36.27",
+          "6TL/8.05-48.88",
+          "6TH/31.38-0.00",
+          "6TK/16.83-68.59",
+          "8HD/19.00-0.00"
+        ],
+        "bowl": [
+          "88G.35.60.1.0",
+          "88E.34.36.1.0",
+          "89F.27.60.1.1",
+          "8TQ.33.48.0.0",
+          "88F.41.48.0.0",
+          "8A8.39.35.1.0"
+        ],
+        "extras": "0.2.13.4.0",
+        "names": {
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "7K9": "Hemlata Kala",
+          "887": "Jaya Sharma",
+          "88E": "Nicola Jane Browne",
+          "88F": "Aimee Louise Watkins",
+          "88G": "Louise Elizabeth Milliken",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "89F": "Rebecca Steele",
+          "8A8": "Kate Pulford",
+          "8HD": "Arundhati Kirkire",
+          "8NG": "Mamatha Maben",
+          "8TQ": "Amanda Jayne Green",
+          "P9": "Mithali Raj"
+        },
+        "partnerships": [
+          "88Y.58.105.887.96.152.211.287",
+          "887.0.0.P9.38.34.0.0"
+        ]
+      },
       "runs": 211,
       "team": "India",
       "wickets": 1
