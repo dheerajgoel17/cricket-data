@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-28T16:41:33Z",
+ "generated_at_utc": "2026-12-28T16:52:45Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 100.8,
+   "hours_after_end": 101.0,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -79,6 +79,7 @@
   "dmi-vs-qub-20th-t20-national-t20-cup-silver-2026-match-updates-15O0": "2026-12-22T10:53:27Z",
   "fac-vs-pem-30th-t20-national-t20-cup-silver-2026-match-updates-15OA": "2026-12-25T09:46:49Z",
   "fac-vs-rar-27th-t20-national-t20-cup-silver-2026-match-updates-15O7": "2026-12-24T10:01:49Z",
+  "frt-vs-ser-8th-t20-d3-t20-trophy-2026-27-match-updates-15MX": "2026-12-28T16:52:44Z",
   "frt-vs-wal-2nd-t20-d3-t20-trophy-2026-27-match-updates-15MR": "2026-12-24T11:25:01Z",
   "gha-vs-sbp-2nd-list-a-presidents-one-day-cup-2026-27-match-updates-15PA": "2026-12-28T14:51:05Z",
   "goa-vs-mah-70th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1438": "2026-12-24T13:46:37Z",
