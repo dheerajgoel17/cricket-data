@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "Q3.0.5.0.0.13.11.4.8UL/20.61-57.66/",
+          "10D.45.45.5.0.93.74.8.8H0.B3V/15.00-62.81/",
+          "8AP.10.22.2.0.56.55.2.8H0.6SF/18.27-0.00/",
+          "R4.16.40.0.0.130.116.4.6S9.6SA/17.45-52.13/",
+          "PP.25.19.1.1.124.112.8.8UL.B3V/30.55-79.10/",
+          "8AO.47.71.3.0.262.205.2.8H0.8UN/13.30-40.51/",
+          "8AM.44.79.2.0/12.68-0.00",
+          "1GT.21.24.1.0/20.00-72.72",
+          "SC/9.69-42.52",
+          "BIQ/-",
+          "S7/9.96-35.12"
+        ],
+        "bowl": [
+          "6SK.46.60.1.0",
+          "8UN.50.60.1.0",
+          "6SF.35.42.0.0",
+          "8H0.45.54.0.3",
+          "8UL.35.42.0.1",
+          "6SA.27.42.0.0"
+        ],
+        "extras": "1.0.28.2.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "1GT": "Lee-Ann Kirby",
+          "6S9": "Miranda Veringmeier",
+          "6SA": "Helmien Rambaldo",
+          "6SF": "Denise van Deventer",
+          "6SK": "Jolet Hartenhof",
+          "8AM": "Debbie-Ann Lewis",
+          "8AO": "Charlene Taitt",
+          "8AP": "Juliana Nero",
+          "8H0": "Caroline de Fouw",
+          "8UL": "Annemarie Tanke",
+          "8UN": "Lotte Egging",
+          "B3V": "Jacqueline Pashley",
+          "BIQ": "Gaitri Seetahal",
+          "PP": "Deandra Dottin",
+          "Q3": "Merissa Aguilleira",
+          "R4": "Chedean Nation",
+          "S7": "Shakera Selman",
+          "SC": "Afy Fletcher"
+        },
+        "partnerships": []
+      },
       "runs": 239,
       "team": "West Indies Women",
       "wickets": 6
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6SE.3.32.0.0.44.15.2.S7.Q3/6.13-34.20/",
+          "6SC.19.23.2.0.70.29.2.S7.R4/9.42-40.96/",
+          "6SB.36.80.2.0.190.107.2.8AO.8AP/20.31-0.00/",
+          "6SA.16.24.0.0.121.68.2.BIQ.SC/15.71-0.00/",
+          "8UL.61.69.6.0.285.167.1.8AM/12.52-0.00/",
+          "B3V.19.57.0.0/7.00-22.31",
+          "6S9.3.8.0.0.295.176.2.8AM.Q3/-/",
+          "8H0.3.4.0.0/6.79-0.00",
+          "6SF/10.66-28.13",
+          "8UN/3.83-0.00",
+          "6SK/0.72-0.00"
+        ],
+        "bowl": [
+          "8AM.23.54.2.2",
+          "S7.23.42.1.2",
+          "1GT.12.12.0.0",
+          "PP.12.12.0.0",
+          "R4.4.6.0.0",
+          "SC.36.60.1.0",
+          "BIQ.31.60.1.1",
+          "8AO.23.36.0.1",
+          "10D.14.18.0.0"
+        ],
+        "extras": "1.1.18.0.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "1GT": "Lee-Ann Kirby",
+          "6S9": "Miranda Veringmeier",
+          "6SA": "Helmien Rambaldo",
+          "6SB": "Caroline Salomons",
+          "6SC": "Violet Wattenberg",
+          "6SE": "Carlijn de Groot",
+          "6SF": "Denise van Deventer",
+          "6SK": "Jolet Hartenhof",
+          "8AM": "Debbie-Ann Lewis",
+          "8AO": "Charlene Taitt",
+          "8AP": "Juliana Nero",
+          "8H0": "Caroline de Fouw",
+          "8UL": "Annemarie Tanke",
+          "8UN": "Lotte Egging",
+          "B3V": "Jacqueline Pashley",
+          "BIQ": "Gaitri Seetahal",
+          "PP": "Deandra Dottin",
+          "Q3": "Merissa Aguilleira",
+          "R4": "Chedean Nation",
+          "S7": "Shakera Selman",
+          "SC": "Afy Fletcher"
+        },
+        "partnerships": []
+      },
       "runs": 180,
       "team": "Netherlands Women",
       "wickets": 6

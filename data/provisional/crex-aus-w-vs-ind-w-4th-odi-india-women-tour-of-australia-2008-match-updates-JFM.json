@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "36B.32.43.6.0.78.51.3.6TK/28.71-80.07/",
+          "36E.106.145.7.0/36.00-66.22",
+          "6T9.101.91.12.0.250.218.2.89H.89D/48.14-0.00/",
+          "38U.20.13.1.0.281.258.4.7KC/30.65-0.00/",
+          "6TA.11.8.0.0/19.00-55.75",
+          "P6/49.79-76.19",
+          "8AA/25.19-65.25",
+          "32M/32.00-66.34",
+          "8AB/14.87-82.06",
+          "88J/8.33-87.71",
+          "8A9/9.00-67.50"
+        ],
+        "bowl": [
+          "QO.30.36.0.0",
+          "WO.41.60.1.0",
+          "6TK.61.48.0.1",
+          "89H.46.54.1.1",
+          "BII.50.60.0.0",
+          "7KC.23.18.0.0",
+          "89I.7.6.0.0",
+          "67E.22.18.0.0"
+        ],
+        "extras": "0.1.10.0.0",
+        "names": {
+          "32M": "Sarah Elliott",
+          "36B": "Lauren Ebsary",
+          "36E": "Alex Blackwell",
+          "38U": "Lisa Sthalekar",
+          "67E": "Thirush Kamini",
+          "6T9": "Karen Louise Rolton",
+          "6TA": "Katherine Anne Blackwell",
+          "6TK": "Amita Sharma",
+          "7KC": "Reema Malhotra",
+          "88J": "Kirsten Elizabeth Pike",
+          "89D": "Anagha Deshpande",
+          "89H": "Snehal Pradhan",
+          "89I": "Priyanka Roy",
+          "8A9": "Emma Sampson",
+          "8AA": "Leah Poulton",
+          "8AB": "Leonie Coleman",
+          "BII": "Seema Pujare",
+          "P6": "Ellyse Perry",
+          "QO": "Jhulan Goswami",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 281,
       "team": "Australia Women",
       "wickets": 3
     },
     {
       "balls": 271,
+      "card": {
+        "bat": [
+          "887.10.29.2.0.53.26.2.8A9.P6/30.75-0.00/",
+          "67E.3.6.0.0.21.8.4.8F8.8AB/25.78-56.12/",
+          "P9.22.49.3.0.101.51.2.P6.8F8/50.70-82.62/",
+          "WO.6.14.1.0.90.44.1.P6/19.61-60.89/",
+          "89D.31.37.4.0.176.107.5.8AA/18.81-58.06/",
+          "89I.23.44.4.0.182.109.1.8A9/16.65-51.38/",
+          "7KC.16.34.1.0.236.144.2.38U.8AB/21.00-51.50/",
+          "6TK.20.29.4.0.245.148.1.P6/16.83-68.59/",
+          "89H.6.20.0.0/13.00-40.62",
+          "BII.5.10.0.0.269.163.4.8A9/-/",
+          "QO.0.1.0.0.271.163.4.8F8.8AB/14.62-12.28/"
+        ],
+        "bowl": [
+          "8A9.24.48.2.2",
+          "P6.21.54.3.3",
+          "88J.32.48.0.0",
+          "36B.25.24.0.0",
+          "38U.23.49.2.1",
+          "8AA.18.30.1.1",
+          "6TA.16.18.0.0"
+        ],
+        "extras": "0.4.16.1.0",
+        "names": {
+          "36B": "Lauren Ebsary",
+          "38U": "Lisa Sthalekar",
+          "67E": "Thirush Kamini",
+          "6TA": "Katherine Anne Blackwell",
+          "6TK": "Amita Sharma",
+          "7KC": "Reema Malhotra",
+          "887": "Jaya Sharma",
+          "88J": "Kirsten Elizabeth Pike",
+          "89D": "Anagha Deshpande",
+          "89H": "Snehal Pradhan",
+          "89I": "Priyanka Roy",
+          "8A9": "Emma Sampson",
+          "8AA": "Leah Poulton",
+          "8AB": "Leonie Coleman",
+          "8F8": "Kate Blackwell",
+          "BII": "Seema Pujare",
+          "P6": "Ellyse Perry",
+          "P9": "Mithali Raj",
+          "QO": "Jhulan Goswami",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 163,
       "team": "India Women",
       "wickets": 10

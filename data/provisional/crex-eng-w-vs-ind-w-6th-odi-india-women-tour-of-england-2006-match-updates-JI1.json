@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "8HB.1.12.0.0.0.1.4.89R/29.02-51.37/",
+          "WO.0.3.0.0.0.0.2.R3.7KE/19.61-60.89/",
+          "P9.47.99.4.0.0.109.4.R3/50.70-82.62/",
+          "6TH.53.113.2.0.0.160.2.89R.R3/31.38-0.00/",
+          "7K9.40.46.3.0.0.174.2.7KE.89O/20.87-0.00/",
+          "6TK.7.11.0.0.0.178.1.Q4/16.83-68.59/",
+          "QO.1.3.0.0.0.176.4.32J/14.62-12.28/",
+          "7KC.4.5.0.0.0.184.4.RH/21.00-51.50/",
+          "BIL.6.5.0.0/-",
+          "6TL.3.3.0.0/8.05-48.88",
+          "7KD/11.50-74.19"
+        ],
+        "bowl": [
+          "Q4.25.54.2.1",
+          "R3.16.42.2.1",
+          "89R.35.48.2.1",
+          "89O.43.54.0.0",
+          "7KE.30.42.0.1",
+          "6YJ.35.60.0.0"
+        ],
+        "extras": "4.4.22.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6YJ": "Holly Colvin",
+          "7K9": "Hemlata Kala",
+          "7KC": "Reema Malhotra",
+          "7KD": "Preeti Dimri",
+          "7KE": "Laura Newton",
+          "89O": "Beth Morgan",
+          "89R": "Isa Guha",
+          "8HB": "Karuna Jain",
+          "BIL": "Asha Rawat",
+          "P9": "Mithali Raj",
+          "Q4": "Katherine Sciver-Brunt",
+          "QO": "Jhulan Goswami",
+          "R3": "Jenny Gunn",
+          "RH": "Laura Marsh",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 192,
       "team": "India Women",
       "wickets": 8
     },
     {
       "balls": 274,
+      "card": {
+        "bat": [
+          "7KH.5.18.1.0.0.17.1.QO/30.02-50.90/",
+          "7KE.0.2.0.0.0.1.1.QO/20.68-0.00/",
+          "7KG.34.52.3.0.0.60.8.WO.8HB/40.20-0.00/",
+          "32J.0.1.0.0.0.17.2.QO.8HB/38.16-0.00/",
+          "R3.46.89.5.0.0.137.2.6TH.WO/19.62-57.19/",
+          "PO.61.63.0.0.0.164.2.6TL.WO/38.26-82.32/",
+          "89O.3.10.0.0.0.155.1.6TL/13.40-53.83/",
+          "88O.22.24.5.0/17.91-0.00",
+          "Q4.10.16.2.0/18.17-75.80",
+          "89R/8.71-0.00",
+          "6YJ/13.84-65.93"
+        ],
+        "bowl": [
+          "QO.20.60.3.3",
+          "6TK.34.42.0.0",
+          "WO.33.42.0.1",
+          "7KD.32.54.0.0",
+          "6TL.43.60.1.2",
+          "6TH.16.12.0.1",
+          "7KC.13.4.0.0"
+        ],
+        "extras": "1.3.9.1.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "6TH": "Anjum Chopra",
+          "6TK": "Amita Sharma",
+          "6TL": "Nooshin Al Khadeer",
+          "6YJ": "Holly Colvin",
+          "7KC": "Reema Malhotra",
+          "7KD": "Preeti Dimri",
+          "7KE": "Laura Newton",
+          "7KG": "Claire Taylor",
+          "7KH": "Caroline Atkins",
+          "88O": "Jane Smit",
+          "89O": "Beth Morgan",
+          "89R": "Isa Guha",
+          "8HB": "Karuna Jain",
+          "PO": "Sarah Jane Taylor",
+          "Q4": "Katherine Sciver-Brunt",
+          "QO": "Jhulan Goswami",
+          "R3": "Jenny Gunn",
+          "WO": "Rumeli Dhar"
+        },
+        "partnerships": []
+      },
       "runs": 195,
       "team": "England Women",
       "wickets": 7

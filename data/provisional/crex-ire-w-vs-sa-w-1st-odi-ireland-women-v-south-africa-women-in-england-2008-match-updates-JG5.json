@@ -5,12 +5,101 @@
   "innings": [
     {
       "balls": 155,
+      "card": {
+        "bat": [
+          "8AY.3.23.0.0.0.14.2.8AC.Q0/8.18-0.00/",
+          "QF.0.12.0.0.0.14.2.8AG.6XC/23.44-0.00/",
+          "QE.6.7.0.0.0.10.1.8AD/17.15-0.00/",
+          "677.0.1.0.0.0.10.5.8AD/17.72-0.00/",
+          "8AZ.4.15.0.0.0.14.2.8AD.Q0/11.25-39.64/",
+          "U7.19.44.2.0.0.51.2.6XC.Q0/15.76-60.29/",
+          "8BZ.8.23.1.0.0.50.1.8AG/16.60-54.60/",
+          "6YN.6.8.1.0.0.59.2.8AG.89S/9.52-38.48/",
+          "BI8.4.10.0.0.155.63.3.89X/-/",
+          "BIJ.0.3.0.0.0.60.8.6XC.Q0/-/",
+          "8AX.1.9.0.0/3.71-0.00"
+        ],
+        "bowl": [
+          "8AD.6.30.3.3",
+          "8AC.8.30.3.1",
+          "67R.12.24.1.0",
+          "89S.17.12.0.0",
+          "6XC.10.30.1.2",
+          "8AG.7.24.2.3",
+          "89X.2.5.0.1"
+        ],
+        "extras": "1.0.11.0.0",
+        "names": {
+          "677": "Clare Shillington",
+          "67R": "Marcia Letsoalo",
+          "6XC": "Sunette Loubser",
+          "6YN": "Melissa Scott-Hayward",
+          "89S": "Cri-zelda Brits",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AG": "Charlize van der Westhuizen",
+          "8AX": "Marianne Herbert",
+          "8AY": "Emma Beamish",
+          "8AZ": "Nicola Coffey",
+          "8BZ": "Jill Whelan",
+          "BI8": "Suzanne Kenealy",
+          "BIJ": "Jean Christine Carroll",
+          "Q0": "Trisha Chetty",
+          "QE": "Isobel Joyce",
+          "QF": "Cecelia Joyce",
+          "U7": "Eimear Richardson"
+        },
+        "partnerships": []
+      },
       "runs": 63,
       "team": "Ireland Women",
       "wickets": 10
     },
     {
       "balls": 91,
+      "card": {
+        "bat": [
+          "BIP.13.45.1.0/-",
+          "Q0.45.46.6.0/27.87-65.73",
+          "89S/28.96-60.61",
+          "89X/21.31-57.35",
+          "8AD/10.33-62.00",
+          "67R/6.18-36.75",
+          "6XC/12.75-52.30",
+          "8UO/20.63-73.70",
+          "8AC/20.62-62.72",
+          "8AE/22.23-51.51",
+          "8AG/10.31-38.10"
+        ],
+        "bowl": [
+          "BI8.21.18.0.0",
+          "8AX.16.24.0.0",
+          "8BZ.9.30.1.0",
+          "QE.16.19.0.0"
+        ],
+        "extras": "2.0.4.0.0",
+        "names": {
+          "67R": "Marcia Letsoalo",
+          "6XC": "Sunette Loubser",
+          "89S": "Cri-zelda Brits",
+          "89X": "Shandre Alvida Fritz",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AE": "Claire Terblanche",
+          "8AG": "Charlize van der Westhuizen",
+          "8AX": "Marianne Herbert",
+          "8BZ": "Jill Whelan",
+          "8UO": "Annelie Minny",
+          "BI8": "Suzanne Kenealy",
+          "BIP": "Olivia Anderson",
+          "Q0": "Trisha Chetty",
+          "QE": "Isobel Joyce"
+        },
+        "partnerships": [
+          "BIP.13.45.Q0.45.46.64.91"
+        ]
+      },
       "runs": 64,
       "team": "South Africa Women",
       "wickets": 0

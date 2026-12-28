@@ -5,24 +5,207 @@
   "innings": [
     {
       "balls": 538,
+      "card": {
+        "bat": [
+          "676.44.124.5.1.259.121.2.15M.5I/-/",
+          "1LG.14.31.1.0.54.24.5.NE/35.70-58.14/",
+          "P.43.101.7.0.243.119.2.5I.1O1/57.14-54.19/",
+          "4S.3.14.0.0.278.135.1.5I/49.85-51.46/",
+          "1MQ.90.141.13.0.538.293.2.5I.1JQ/-/",
+          "6L.14.24.2.0.316.155.1.5I/40.99-65.54/",
+          "1O9.6.10.0.0.343.171.2.15M.7V/-/",
+          "1LJ.37.77.6.0.496.270.2.NE.F8/24.32-43.92/",
+          "1MV.3.18.0.0.524.285.5.5I/12.86-53.60/",
+          "1LK.1.3.0.0.531.291.4.F8.1O1/14.52-49.90/",
+          "6M.0.3.0.0/11.68-70.29"
+        ],
+        "bowl": [
+          "NE.67.108.2.2",
+          "2QA.56.114.4.0",
+          "15M.55.96.2.2",
+          "5I.70.172.4.5",
+          "2K5.22.36.1.0",
+          "1O1.6.12.0.0"
+        ],
+        "extras": "4.13.12.9.0",
+        "names": {
+          "15M": "Shahadat Hossain",
+          "1JQ": "Junaid Siddique B",
+          "1LG": "Malinda Warnapura",
+          "1LJ": "Chaminda Vaas",
+          "1LK": "Rangana Herath",
+          "1MQ": "Thilan Samaraweera",
+          "1MV": "Dhammika Prasad",
+          "1O1": "Mohammad Ashraful",
+          "1O9": "Prasanna Jayawardene",
+          "2K5": "Mehrab Hossain",
+          "2QA": "Mahbubul Alam",
+          "4S": "Mahela Jayawardene",
+          "5I": "Shakib Al Hasan",
+          "676": "Michael Vandort",
+          "6L": "Tillakaratne Dilshan",
+          "6M": "Muttiah Muralitharan",
+          "7V": "Tamim Iqbal",
+          "F8": "Mushfiqur Rahim",
+          "NE": "Mashrafe Mortaza",
+          "P": "Kumar Sangakkara"
+        },
+        "partnerships": []
+      },
       "runs": 293,
       "team": "Sri Lanka",
       "wickets": 10
     },
     {
       "balls": 360,
+      "card": {
+        "bat": [
+          "7V.17.35.3.0.74.44.2.6M.1LG/39.57-57.76/",
+          "G6.33.53.6.0.116.68.2.1LJ.4S/24.28-48.02/",
+          "1JQ.29.68.5.0.191.95.1.6M/-/",
+          "1O1.12.18.1.0.155.90.2.1LJ.6L/-/",
+          "1KI.11.47.2.0.230.117.1.1MV/-/",
+          "2K5.29.39.3.1.290.158.2.1LK.4S/13.39-32.66/",
+          "5I.26.45.1.1.309.162.2.6M.4S/39.33-61.66/",
+          "F8.12.27.0.0/36.69-47.90",
+          "NE.0.1.0.0.310.162.5.6M/12.85-67.20/",
+          "15M.5.17.0.0.344.176.8.6M.4S/-/",
+          "2QA.0.10.0.0.360.178.2.6M.1LG/-/"
+        ],
+        "bowl": [
+          "1LJ.33.66.4.2",
+          "1MV.61.78.0.1",
+          "6L.2.12.0.0",
+          "6M.49.132.8.6",
+          "1LK.29.72.1.1"
+        ],
+        "extras": "4.0.0.0.0",
+        "names": {
+          "15M": "Shahadat Hossain",
+          "1JQ": "Junaid Siddique B",
+          "1KI": "Raqibul Hasan",
+          "1LG": "Malinda Warnapura",
+          "1LJ": "Chaminda Vaas",
+          "1LK": "Rangana Herath",
+          "1MV": "Dhammika Prasad",
+          "1O1": "Mohammad Ashraful",
+          "2K5": "Mehrab Hossain",
+          "2QA": "Mahbubul Alam",
+          "4S": "Mahela Jayawardene",
+          "5I": "Shakib Al Hasan",
+          "6L": "Tillakaratne Dilshan",
+          "6M": "Muttiah Muralitharan",
+          "7V": "Tamim Iqbal",
+          "F8": "Mushfiqur Rahim",
+          "G6": "Imrul Kayes",
+          "NE": "Mashrafe Mortaza"
+        },
+        "partnerships": []
+      },
       "runs": 178,
       "team": "Bangladesh",
       "wickets": 10
     },
     {
       "balls": 648,
+      "card": {
+        "bat": [
+          "676.6.28.0.0.54.18.1.NE/-/",
+          "1LG.8.19.1.0.44.16.5.2QA/35.70-58.14/",
+          "P.67.134.8.0.311.153.2.2K5.F8/57.14-54.19/",
+          "4S.166.269.19.1.616.388.2.2K5.1JQ/49.85-51.46/",
+          "1MQ.62.116.8.0.510.291.1.NE/-/",
+          "6L.47.53.3.1.608.386.2.5I.F8/40.99-65.54/",
+          "1O9.3.24.0.0/-",
+          "1LJ.15.13.0.1/24.32-43.92",
+          "1MV/12.86-53.60",
+          "1LK/14.52-49.90",
+          "6M/11.68-70.29"
+        ],
+        "bowl": [
+          "NE.59.126.4.2",
+          "2QA.62.102.1.1",
+          "5I.134.240.10.1",
+          "15M.66.84.1.0",
+          "2K5.37.60.0.2",
+          "1KI.2.6.0.0",
+          "1O1.24.30.0.0"
+        ],
+        "extras": "16.5.2.8.0",
+        "names": {
+          "15M": "Shahadat Hossain",
+          "1JQ": "Junaid Siddique B",
+          "1KI": "Raqibul Hasan",
+          "1LG": "Malinda Warnapura",
+          "1LJ": "Chaminda Vaas",
+          "1LK": "Rangana Herath",
+          "1MQ": "Thilan Samaraweera",
+          "1MV": "Dhammika Prasad",
+          "1O1": "Mohammad Ashraful",
+          "1O9": "Prasanna Jayawardene",
+          "2K5": "Mehrab Hossain",
+          "2QA": "Mahbubul Alam",
+          "4S": "Mahela Jayawardene",
+          "5I": "Shakib Al Hasan",
+          "676": "Michael Vandort",
+          "6L": "Tillakaratne Dilshan",
+          "6M": "Muttiah Muralitharan",
+          "F8": "Mushfiqur Rahim",
+          "NE": "Mashrafe Mortaza",
+          "P": "Kumar Sangakkara"
+        },
+        "partnerships": []
+      },
       "runs": 405,
       "team": "Sri Lanka",
       "wickets": 6
     },
     {
       "balls": 758,
+      "card": {
+        "bat": [
+          "7V.47.53.8.0.86.72.2.1MV.4S/39.57-57.76/",
+          "G6.13.16.3.0.46.40.4.6L/24.28-48.02/",
+          "1JQ.37.74.5.1.177.124.2.6M.4S/-/",
+          "1O1.101.193.16.0.521.292.5.1LJ/-/",
+          "1KI.24.51.3.0.214.144.1.6M/-/",
+          "2K5.23.31.3.0.283.180.2.6M.1LE/13.39-32.66/",
+          "5I.96.212.7.0.722.403.1.1MV/39.33-61.66/",
+          "F8.61.111.7.0.753.411.2.6M.6L/36.69-47.90/",
+          "NE.2.9.0.0.735.409.2.1MV.4S/12.85-67.20/",
+          "2QA.2.9.0.0.758.413.4.6L.4S/-/",
+          "15M.0.3.0.0/-"
+        ],
+        "bowl": [
+          "1LJ.74.150.5.1",
+          "1MV.105.152.5.3",
+          "6M.141.288.9.4",
+          "1LK.86.156.4.0",
+          "6L.4.12.0.0"
+        ],
+        "extras": "0.3.0.4.0",
+        "names": {
+          "15M": "Shahadat Hossain",
+          "1JQ": "Junaid Siddique B",
+          "1KI": "Raqibul Hasan",
+          "1LE": "Chamara Kapugedera",
+          "1LJ": "Chaminda Vaas",
+          "1LK": "Rangana Herath",
+          "1MV": "Dhammika Prasad",
+          "1O1": "Mohammad Ashraful",
+          "2K5": "Mehrab Hossain",
+          "2QA": "Mahbubul Alam",
+          "4S": "Mahela Jayawardene",
+          "5I": "Shakib Al Hasan",
+          "6L": "Tillakaratne Dilshan",
+          "6M": "Muttiah Muralitharan",
+          "7V": "Tamim Iqbal",
+          "F8": "Mushfiqur Rahim",
+          "G6": "Imrul Kayes",
+          "NE": "Mashrafe Mortaza"
+        },
+        "partnerships": []
+      },
       "runs": 413,
       "team": "Bangladesh",
       "wickets": 10

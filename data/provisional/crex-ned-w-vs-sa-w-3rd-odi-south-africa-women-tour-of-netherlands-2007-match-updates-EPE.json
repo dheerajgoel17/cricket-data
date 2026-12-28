@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "89S.16.32.2.0..40.1.8UM/28.96-60.61/",
+          "8BW.1.2.0.0..9.2.8UK.8UM/23.69-0.00/",
+          "8AQ.153.160.12.1/38.54-73.80",
+          "8UO.4.7.0.0..56.2.8UM.8UK/20.63-73.70/",
+          "PR.81.99.4.0/32.98-67.67",
+          "8AC/20.62-62.72",
+          "Q0/27.87-65.73",
+          "8AD/10.33-62.00",
+          "10P/10.26-55.92",
+          "67R/6.18-36.75",
+          "8BY/3.66-28.94"
+        ],
+        "bowl": [
+          "6SK.19.18.0.0",
+          "8UK.62.60.1.1",
+          "8UM.70.60.1.2",
+          "6VE.44.54.0.0",
+          "8H0.42.60.0.0",
+          "8UL.19.24.0.0",
+          "6SA.22.24.0.0"
+        ],
+        "extras": "0.2.22.1.0",
+        "names": {
+          "10P": "Shabnim Ismail",
+          "67R": "Marcia Letsoalo",
+          "6SA": "Helmien Rambaldo",
+          "6SK": "Jolet Hartenhof",
+          "6VE": "Marloes Braat",
+          "89S": "Cri-zelda Brits",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AQ": "Johmari Logtenberg",
+          "8BW": "Daleen Terblanche",
+          "8BY": "Lonell de Beer",
+          "8H0": "Caroline de Fouw",
+          "8UK": "Marijn Nijman",
+          "8UL": "Annemarie Tanke",
+          "8UM": "Mandy Kornet",
+          "8UO": "Annelie Minny",
+          "PR": "Mignon du Preez",
+          "Q0": "Trisha Chetty"
+        },
+        "partnerships": [
+          "89S.16.32.8BW.1.2.280.300",
+          "89S.0.0.8AQ.153.160.0.0",
+          "8AQ.0.0.8UO.4.7.0.0",
+          "8AQ.0.0.PR.81.99.0.0"
+        ]
+      },
       "runs": 280,
       "team": "South Africa Women",
       "wickets": 3
     },
     {
       "balls": 214,
+      "card": {
+        "bat": [
+          "6SE.1.16.0.0..5.4.Q0/6.13-34.20/",
+          "6SC.4.9.0.0..14.2.8AD.89S/9.42-40.96/",
+          "6SA.12.45.1.0..35.2.8BY.8AD/15.71-0.00/",
+          "8H1.5.21.1.0..26.2.10P.Q0/-/",
+          "B3V.0.2.0.0..27.2.10P.Q0/-/",
+          "8UL.0.6.0.0..27.2.67R.8BW/12.52-0.00/",
+          "8UK.29.61.4.0/15.36-0.00",
+          "8H0.8.33.0.0..56.5.67R/6.79-0.00/",
+          "6VE.2.13.0.0..80.1.8AC/5.53-28.23/",
+          "8UM.0.6.0.0..80.2.8AQ.8BY/1.33-0.00/",
+          "6SK.0.1.0.0.214.81.1.8AQ/0.72-0.00/"
+        ],
+        "bowl": [
+          "8AC.21.48.2.1",
+          "8AD.12.30.1.1",
+          "10P.7.36.1.2",
+          "67R.20.60.1.2",
+          "8BY.17.36.1.1",
+          "8AQ.1.4.0.2"
+        ],
+        "extras": "0.3.17.0.0",
+        "names": {
+          "10P": "Shabnim Ismail",
+          "67R": "Marcia Letsoalo",
+          "6SA": "Helmien Rambaldo",
+          "6SC": "Violet Wattenberg",
+          "6SE": "Carlijn de Groot",
+          "6SK": "Jolet Hartenhof",
+          "6VE": "Marloes Braat",
+          "89S": "Cri-zelda Brits",
+          "8AC": "Alicia Smith",
+          "8AD": "Ashlyn Kilowan",
+          "8AQ": "Johmari Logtenberg",
+          "8BW": "Daleen Terblanche",
+          "8BY": "Lonell de Beer",
+          "8H0": "Caroline de Fouw",
+          "8H1": "Cheraldine Oudolf",
+          "8UK": "Marijn Nijman",
+          "8UL": "Annemarie Tanke",
+          "8UM": "Mandy Kornet",
+          "B3V": "Jacqueline Pashley",
+          "Q0": "Trisha Chetty"
+        },
+        "partnerships": [
+          "6SE.1.16.6SC.4.9.81.214",
+          "6SC.0.0.6SA.12.45.0.0",
+          "6SA.0.0.8H1.5.21.0.0",
+          "6SA.0.0.B3V.0.2.0.0",
+          "6SA.0.0.8UL.0.6.0.0",
+          "6SA.0.0.8UK.29.61.0.0",
+          "6SA.0.0.8UK.29.61.0.0",
+          "8UK.0.0.6VE.2.13.0.0",
+          "8UK.0.0.8UM.0.6.0.0",
+          "8UK.0.0.6SK.0.1.0.0"
+        ]
+      },
       "runs": 81,
       "team": "Netherlands Women",
       "wickets": 10

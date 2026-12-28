@@ -5,6 +5,51 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QA.6.11.0.0.15.7.2.Q4.RH/22.13-69.73/",
+          "88F.67.92.6.0/21.71-77.32",
+          "9GA.16.42.1.0.97.60.2.89R.PO/-/",
+          "BJM.0.4.0.0/-",
+          "38C.48.55.5.0/22.36-65.43",
+          "88K.36.46.3.0/22.12-69.78",
+          "88E.7.9.1.0/27.05-68.44",
+          "89P.42.36.4.0/21.74-72.47",
+          "PG.2.4.0.0/30.27-82.69",
+          "88L.0.1.0.0/8.11-58.87",
+          "8GV.0.0.0.0/6.75-47.36"
+        ],
+        "bowl": [
+          "Q4.39.60.2.1",
+          "3M4.34.60.3.2",
+          "R3.45.36.0.0",
+          "89R.24.48.0.2",
+          "RH.52.54.0.1",
+          "32J.38.42.0.2"
+        ],
+        "extras": "1.8.8.0.0",
+        "names": {
+          "32J": "Charlotte Edwards",
+          "38C": "Sara McGlashan",
+          "3M4": "Nicky Shaw",
+          "88E": "Nicola Jane Browne",
+          "88F": "Aimee Louise Watkins",
+          "88K": "Sarah Jane Tsukigawa",
+          "88L": "Sarah Kate Burke",
+          "89P": "Lucy Doolan",
+          "89R": "Isa Guha",
+          "8GV": "Rachel Candy",
+          "9GA": "Ros Kember",
+          "BJM": "Ingrid Cronin-Knight",
+          "PG": "Sophie Devine",
+          "PO": "Sarah Jane Taylor",
+          "Q4": "Katherine Sciver-Brunt",
+          "QA": "Katey Martin",
+          "R3": "Jenny Gunn",
+          "RH": "Laura Marsh"
+        },
+        "partnerships": []
+      },
       "runs": 241,
       "team": "New Zealand Women",
       "wickets": 9

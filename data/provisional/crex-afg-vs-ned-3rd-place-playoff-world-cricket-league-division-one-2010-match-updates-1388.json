@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "1R6.7.21.1.0.47.27.2.1SP.I6/29.78-68.24/",
+          "1R2.3.9.0.0.22.8.2.1SP.8S/28.00-73.16/",
+          "1P5.96.135.7.0.285.193.1.L8/45.48-72.75/",
+          "1QZ.28.71.2.0.193.105.1.102/22.31-85.37/",
+          "1R1.8.16.0.0.225.124.2.8S.1WY/23.85-58.57/",
+          "JG.51.40.4.3/27.59-76.17",
+          "1QY.11.8.1.0/17.20-76.90",
+          "1R3/15.56-78.21",
+          "1R5/2.80-20.14",
+          "1QX/5.33-59.25",
+          "2CI/0.33-17.00"
+        ],
+        "bowl": [
+          "L8.52.54.0.1",
+          "1SP.20.36.0.2",
+          "8S.42.54.2.1",
+          "JI.39.60.0.0",
+          "1SQ.10.24.2.0",
+          "102.40.60.1.1",
+          "MJ.7.12.0.0"
+        ],
+        "extras": "0.8.6.0.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1P5": "Tom Cooper",
+          "1QX": "Bernard Loots",
+          "1QY": "Mudassar Bukhari",
+          "1QZ": "Peter Borren",
+          "1R1": "Bas Zuiderent",
+          "1R2": "Alexei Kervezee",
+          "1R3": "Atse Buurman",
+          "1R5": "Adeel Raja",
+          "1R6": "Eric Szwarczynski",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1WY": "Shabir Noori",
+          "2": "Ganapathi Vignesh",
+          "2CI": "Mohammad Kashif",
+          "8S": "Mohammad Nabi",
+          "I6": "Mohammad Shahzad",
+          "JG": "Wesley Barresi",
+          "JI": "Samiullah Shinwari",
+          "L8": "Aftab Alam",
+          "MJ": "Karim Sadiq"
+        },
+        "partnerships": []
+      },
       "runs": 218,
       "team": "Netherlands",
       "wickets": 5
     },
     {
       "balls": 276,
+      "card": {
+        "bat": [
+          "GM.3.9.0.0.15.5.2.1QY.1P5/23.84-75.96/",
+          "1WY.0.3.0.0.5.1.2.1QY.1R3/19.10-63.67/",
+          "I6.82.108.8.0.217.176.2.1QZ.1QX/33.67-88.51/",
+          "1SQ.27.47.2.2.114.83.2.1QX.1QZ/27.12-75.33/",
+          "HL.64.68.5.3.241.192.2.1P5.1QX/24.48-66.76/",
+          "MJ.21.28.2.1/23.75-80.92",
+          "8S.6.13.0.0/27.48-88.02",
+          "JI/29.21-65.50",
+          "1SP/14.33-71.27",
+          "102/6.69-54.87",
+          "L8/11.43-74.77"
+        ],
+        "bowl": [
+          "1QY.22.48.1.2",
+          "1R5.31.60.0.0",
+          "1QX.45.48.0.1",
+          "1R2.26.18.0.0",
+          "2CI.40.36.0.0",
+          "1P5.16.30.0.1",
+          "1QZ.33.36.0.1"
+        ],
+        "extras": "1.5.10.0.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1P5": "Tom Cooper",
+          "1QX": "Bernard Loots",
+          "1QY": "Mudassar Bukhari",
+          "1QZ": "Peter Borren",
+          "1R2": "Alexei Kervezee",
+          "1R3": "Atse Buurman",
+          "1R5": "Adeel Raja",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1WY": "Shabir Noori",
+          "2": "Ganapathi Vignesh",
+          "2CI": "Mohammad Kashif",
+          "8S": "Mohammad Nabi",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "L8": "Aftab Alam",
+          "MJ": "Karim Sadiq"
+        },
+        "partnerships": []
+      },
       "runs": 219,
       "team": "Afghanistan",
       "wickets": 5

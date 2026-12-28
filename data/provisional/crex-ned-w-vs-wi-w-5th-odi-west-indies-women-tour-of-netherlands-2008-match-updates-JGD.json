@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PP.66.78.7.1.140.105.2.6SA.8UN/30.55-79.10/",
+          "PD.70.120.5.0.272.202.2.8UN.6SC/43.63-68.63/",
+          "R4.21.46.1.0.225.161.5.8UN/17.45-52.13/",
+          "8AP.13.22.1.0.261.189.5.8H0/18.27-0.00/",
+          "10D.24.22.1.0.298.233.2.8UN.8H1/15.00-62.81/",
+          "8AO.5.11.0.0.289.221.2.8UM.6SC/13.30-40.51/",
+          "1GT.5.4.0.0.296.232.5.8UN/20.00-72.72/",
+          "8AM.3.3.0.0/12.68-0.00",
+          "Q3.0.0.0.0/20.61-57.66",
+          "RR/9.28-38.53",
+          "8AI/6.36-30.43"
+        ],
+        "bowl": [
+          "8UM.59.60.0.1",
+          "8UN.56.60.0.4",
+          "6VE.33.60.0.0",
+          "8H0.35.60.2.1",
+          "8UL.33.42.1.0",
+          "6SA.17.18.0.1"
+        ],
+        "extras": "1.1.26.0.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "1GT": "Lee-Ann Kirby",
+          "6SA": "Helmien Rambaldo",
+          "6SC": "Violet Wattenberg",
+          "6VE": "Marloes Braat",
+          "8AI": "Kirbyina Alexander",
+          "8AM": "Debbie-Ann Lewis",
+          "8AO": "Charlene Taitt",
+          "8AP": "Juliana Nero",
+          "8H0": "Caroline de Fouw",
+          "8H1": "Cheraldine Oudolf",
+          "8UL": "Annemarie Tanke",
+          "8UM": "Mandy Kornet",
+          "8UN": "Lotte Egging",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "Q3": "Merissa Aguilleira",
+          "R4": "Chedean Nation",
+          "RR": "Anisa Mohammed"
+        },
+        "partnerships": []
+      },
       "runs": 235,
       "team": "West Indies Women",
       "wickets": 7
     },
     {
       "balls": 291,
+      "card": {
+        "bat": [
+          "8H1.10.26.1.0.51.24.2.8AM.10D/5.68-0.00/",
+          "6SE.21.47.0.0.100.51.1.RR/6.13-34.20/",
+          "6SB.70.119.5.0/20.31-0.00",
+          "6SA.0.2.0.0.101.51.5.RR/15.71-0.00/",
+          "8UL.5.15.1.0.132.66.1.8AO/12.52-0.00/",
+          "6SC.12.31.1.0.194.102.5.10D/9.42-40.96/",
+          "6S9.0.3.0.0.197.102.1.10D/-/",
+          "6VE.2.12.0.0.216.113.2.PP.Q3/5.53-28.23/",
+          "8H0.1.18.0.0.251.127.5.PD/6.79-0.00/",
+          "8UM.0.1.0.0.252.127.3.PD/1.33-0.00/",
+          "8UN.7.18.1.0.291.155.1.10D/3.83-0.00/"
+        ],
+        "bowl": [
+          "8AM.22.42.1.1",
+          "8AI.18.30.0.0",
+          "1GT.14.12.0.0",
+          "RR.29.60.0.2",
+          "8AO.17.42.0.1",
+          "PP.7.30.1.1",
+          "10D.33.45.0.3",
+          "PD.7.30.1.2"
+        ],
+        "extras": "5.3.18.1.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "1GT": "Lee-Ann Kirby",
+          "6S9": "Miranda Veringmeier",
+          "6SA": "Helmien Rambaldo",
+          "6SB": "Caroline Salomons",
+          "6SC": "Violet Wattenberg",
+          "6SE": "Carlijn de Groot",
+          "6VE": "Marloes Braat",
+          "8AI": "Kirbyina Alexander",
+          "8AM": "Debbie-Ann Lewis",
+          "8AO": "Charlene Taitt",
+          "8H0": "Caroline de Fouw",
+          "8H1": "Cheraldine Oudolf",
+          "8UL": "Annemarie Tanke",
+          "8UM": "Mandy Kornet",
+          "8UN": "Lotte Egging",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "Q3": "Merissa Aguilleira",
+          "RR": "Anisa Mohammed"
+        },
+        "partnerships": []
+      },
       "runs": 155,
       "team": "Netherlands Women",
       "wickets": 10

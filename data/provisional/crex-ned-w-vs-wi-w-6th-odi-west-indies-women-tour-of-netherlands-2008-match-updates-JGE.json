@@ -5,12 +5,93 @@
   "innings": [
     {
       "balls": 142,
+      "card": {
+        "bat": [
+          "8H1.1.6.0.0.10.1.1.8AI/5.68-0.00/",
+          "6SE.3.19.0.0.41.9.2.S7.10D/6.13-34.20/",
+          "6SA.5.28.0.0.56.15.2.8AI.SC/15.71-0.00/",
+          "6SC.3.4.0.0.61.15.2.S7.PD/9.42-40.96/",
+          "8UL.1.20.0.0.88.16.2.S7.PP/12.52-0.00/",
+          "B3V.1.31.0.0.129.19.2.PP.BIQ/7.00-22.31/",
+          "6VE.0.9.0.0.109.16.2.S7.Q3/5.53-28.23/",
+          "8H0.1.9.0.0.119.19.1.8AI/6.79-0.00/",
+          "8UN.0.7.0.0.134.21.2.1GT.S7/3.83-0.00/",
+          "6SF.0.5.0.0/10.66-28.13",
+          "6SK.1.5.0.0.142.22.2.PP.Q3/0.72-0.00/"
+        ],
+        "bowl": [
+          "S7.11.60.5.4",
+          "8AI.6.60.6.3",
+          "1GT.4.12.0.1",
+          "PP.0.10.1.2"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "1GT": "Lee-Ann Kirby",
+          "6SA": "Helmien Rambaldo",
+          "6SC": "Violet Wattenberg",
+          "6SE": "Carlijn de Groot",
+          "6SF": "Denise van Deventer",
+          "6SK": "Jolet Hartenhof",
+          "6VE": "Marloes Braat",
+          "8AI": "Kirbyina Alexander",
+          "8H0": "Caroline de Fouw",
+          "8H1": "Cheraldine Oudolf",
+          "8UL": "Annemarie Tanke",
+          "8UN": "Lotte Egging",
+          "B3V": "Jacqueline Pashley",
+          "BIQ": "Gaitri Seetahal",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "Q3": "Merissa Aguilleira",
+          "S7": "Shakera Selman",
+          "SC": "Afy Fletcher"
+        },
+        "partnerships": []
+      },
       "runs": 22,
       "team": "Netherlands Women",
       "wickets": 10
     },
     {
       "balls": 24,
+      "card": {
+        "bat": [
+          "PP.11.9.2.0.17.20.1.6SK/30.55-79.10/",
+          "1GT.11.14.2.0/20.00-72.72",
+          "PD.0.1.0.0/43.63-68.63",
+          "R4/17.45-52.13",
+          "Q3/20.61-57.66",
+          "SC/9.69-42.52",
+          "S7/9.96-35.12",
+          "8AI/6.36-30.43",
+          "BIQ/-",
+          "10D/15.00-62.81",
+          "8AO/13.30-40.51"
+        ],
+        "bowl": [
+          "6SK.14.12.0.1",
+          "8UN.10.12.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "1GT": "Lee-Ann Kirby",
+          "6SK": "Jolet Hartenhof",
+          "8AI": "Kirbyina Alexander",
+          "8AO": "Charlene Taitt",
+          "8UN": "Lotte Egging",
+          "BIQ": "Gaitri Seetahal",
+          "PD": "Stafanie Taylor",
+          "PP": "Deandra Dottin",
+          "Q3": "Merissa Aguilleira",
+          "R4": "Chedean Nation",
+          "S7": "Shakera Selman",
+          "SC": "Afy Fletcher"
+        },
+        "partnerships": []
+      },
       "runs": 24,
       "team": "West Indies Women",
       "wickets": 1

@@ -6,12 +6,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "61.3.20.0.0.22.5.1.26C/33.22-95.31/",
+          "5J.6.12.0.0.37.13.5.NE/30.41-96.37/",
+          "1QB.73.82.10.0.192.138.5.1NK/-/",
+          "67.103.119.5.4.282.219.2.NE.F8/48.18-83.36/",
+          "K.12.18.1.0.225.172.5.5I/32.49-79.42/",
+          "7X.3.6.0.0.237.179.2.5I.7V/24.21-86.03/",
+          "29W.5.14.0.0.261.201.2.GP.1NK/-/",
+          "6O.19.17.0.1/17.33-82.98",
+          "1OC.18.12.1.1/-",
+          "7Z/12.61-97.84",
+          "1OQ/-"
+        ],
+        "bowl": [
+          "NE.50.60.2.2",
+          "26C.40.60.0.1",
+          "GP.52.60.0.1",
+          "5I.41.60.0.2",
+          "1NK.50.48.0.1",
+          "15M.12.12.0.0"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "15M": "Shahadat Hossain",
+          "1NK": "Naeem Islam",
+          "1OC": "Kyle Mills",
+          "1OQ": "Jeetan Patel",
+          "1QB": "Jamie How",
+          "26C": "Syed Rasel",
+          "29W": "Daniel Flynn",
+          "5I": "Shakib Al Hasan",
+          "5J": "Brendon McCullum",
+          "61": "Jesse Ryder",
+          "67": "Ross Taylor",
+          "6O": "Daniel Vettori",
+          "7V": "Tamim Iqbal",
+          "7X": "Jacob Oram",
+          "7Z": "Tim Southee",
+          "F8": "Mushfiqur Rahim",
+          "GP": "Abdur Razzak",
+          "K": "Scott Styris",
+          "NE": "Mashrafe Mortaza"
+        },
+        "partnerships": []
+      },
       "runs": 249,
       "team": "New Zealand",
       "wickets": 7
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7V.35.39.5.0.74.49.2.1OQ.5J/36.86-78.60/",
+          "1JQ.1.7.0.0.18.13.2.1OC.61/-/",
+          "G6.12.28.1.0.72.49.2.7X.5J/32.05-71.17/",
+          "1O1.8.7.1.0.91.57.1.7X/-/",
+          "5I.1.12.0.0.100.59.2.1OQ.61/37.71-82.14/",
+          "1NK.46.106.5.0/-",
+          "F8.15.35.1.0.159.77.2.7Z.1QB/36.97-79.05/",
+          "NE.9.21.0.0.206.98.2.1OC.5J/13.74-87.55/",
+          "GP.27.31.2.1.276.144.2.61.5J/13.50-76.76/",
+          "15M.12.14.2.0/-",
+          "26C/-"
+        ],
+        "bowl": [
+          "1OC.24.48.1.2",
+          "7Z.40.60.0.1",
+          "1OQ.29.60.3.2",
+          "7X.16.48.2.2",
+          "6O.39.60.0.0",
+          "61.16.18.0.1",
+          "29W.6.6.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "15M": "Shahadat Hossain",
+          "1JQ": "Junaid Siddique B",
+          "1NK": "Naeem Islam",
+          "1O1": "Mohammad Ashraful",
+          "1OC": "Kyle Mills",
+          "1OQ": "Jeetan Patel",
+          "1QB": "Jamie How",
+          "26C": "Syed Rasel",
+          "29W": "Daniel Flynn",
+          "5I": "Shakib Al Hasan",
+          "5J": "Brendon McCullum",
+          "61": "Jesse Ryder",
+          "6O": "Daniel Vettori",
+          "7V": "Tamim Iqbal",
+          "7X": "Jacob Oram",
+          "7Z": "Tim Southee",
+          "F8": "Mushfiqur Rahim",
+          "G6": "Imrul Kayes",
+          "GP": "Abdur Razzak",
+          "NE": "Mashrafe Mortaza"
+        },
+        "partnerships": []
+      },
       "runs": 170,
       "team": "Bangladesh",
       "wickets": 8

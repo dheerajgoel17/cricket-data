@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "QF.10.17.2.0.0.14.5.8UK/23.44-0.00/",
+          "8AS.36.78.3.0.0.107.1.8GM/24.83-0.00/",
+          "677.40.38.7.0.0.79.2.BK4.B3V/17.72-0.00/",
+          "QE.5.8.1.0.0.93.2.8UL.8UN/17.15-0.00/",
+          "8AZ.18.53.1.0.0.151.8.8UL.B3V/11.25-39.64/",
+          "8BZ.28.39.1.1.0.165.2.BK4.8UN/16.60-54.60/",
+          "U7.50.42.6.0/15.76-60.29",
+          "8AW.6.13.0.0.0.189.1.8UN/5.66-0.00/",
+          "679.2.8.0.0.0.195.2.8UN.8H1/4.09-0.00/",
+          "BK6.3.4.0.0/-",
+          "BK5/-"
+        ],
+        "bowl": [
+          "8UK.24.30.0.1",
+          "8UN.57.54.2.2",
+          "BK4.39.60.0.2",
+          "6VE.31.36.0.0",
+          "8GM.32.60.2.1",
+          "8UL.39.60.1.2"
+        ],
+        "extras": "3.2.24.0.0",
+        "names": {
+          "677": "Clare Shillington",
+          "679": "Ciara Metcalfe",
+          "6VE": "Marloes Braat",
+          "8AS": "Caitriona Mary Beggs",
+          "8AW": "Heather Whelan",
+          "8AZ": "Nicola Coffey",
+          "8BZ": "Jill Whelan",
+          "8GM": "Maartje Alexandra Koster",
+          "8H1": "Cheraldine Oudolf",
+          "8UK": "Marijn Nijman",
+          "8UL": "Annemarie Tanke",
+          "8UN": "Lotte Egging",
+          "B3V": "Jacqueline Pashley",
+          "BK4": "Marjolijn Molenaar",
+          "BK5": "Elaine Nolan",
+          "BK6": "Joanna Day",
+          "QE": "Isobel Joyce",
+          "QF": "Cecelia Joyce",
+          "U7": "Eimear Richardson"
+        },
+        "partnerships": []
+      },
       "runs": 227,
       "team": "Ireland Women",
       "wickets": 8
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "8GO.18.35.1.0.0.33.2.QE.8AS/6.57-0.00/",
+          "8H1.28.81.1.0.0.88.4.QE/5.68-0.00/",
+          "6SB.4.15.0.0.0.39.2.679.BK6/20.31-0.00/",
+          "8GM.19.42.2.0.0.88.2.BK5.679/0.00-0.00/",
+          "8UL.8.37.1.0.0.117.1.QE/12.52-0.00/",
+          "8UK.32.61.5.0/15.36-0.00",
+          "BKB.9.20.0.0.0.137.2.8AW.QE/-/",
+          "6VE.2.11.0.0/5.53-28.23",
+          "B3V/7.00-22.31",
+          "BK4/-",
+          "8UN/3.83-0.00",
+          "B3W/2.14-17.04"
+        ],
+        "bowl": [
+          "8AW.24.60.1.1",
+          "8BZ.19.54.3.0",
+          "QE.32.60.2.2",
+          "679.36.60.0.1",
+          "BK5.17.36.2.1",
+          "U7.10.30.1.0"
+        ],
+        "extras": "4.7.16.2.0",
+        "names": {
+          "679": "Ciara Metcalfe",
+          "6SB": "Caroline Salomons",
+          "6VE": "Marloes Braat",
+          "8AS": "Caitriona Mary Beggs",
+          "8AW": "Heather Whelan",
+          "8BZ": "Jill Whelan",
+          "8GM": "Maartje Alexandra Koster",
+          "8GO": "Leonie Martine Hoitink",
+          "8H1": "Cheraldine Oudolf",
+          "8UK": "Marijn Nijman",
+          "8UL": "Annemarie Tanke",
+          "8UN": "Lotte Egging",
+          "B3V": "Jacqueline Pashley",
+          "B3W": "Denise Prins",
+          "BK4": "Marjolijn Molenaar",
+          "BK5": "Elaine Nolan",
+          "BK6": "Joanna Day",
+          "BKB": "Marijke Overhoff",
+          "QE": "Isobel Joyce",
+          "U7": "Eimear Richardson"
+        },
+        "partnerships": []
+      },
       "runs": 149,
       "team": "Netherlands Women",
       "wickets": 6
