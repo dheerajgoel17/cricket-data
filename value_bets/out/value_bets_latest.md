@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-29 01:00 IST
+# Cricket value bets - 2026-12-29 02:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 461 prices
+- **smarkets**: ok, 465 prices
 - **feedl**: ok, 780 prices, 34 events
 - **feedk**: ok, 252 prices, 9 events
 - **feedg**: ok, 48 prices, 6 events
-- **feedj**: ok, 584 prices, 10 events
 - **feedf**: ok, 408 prices, 12 events
 - **feede**: ok, 1132 prices, 27 events
-- **feedh**: ok, 3369 prices, 49 events
-- **feedi**: ok, 2774 prices, 39 events
+- **feedh**: ok, 3369 prices, 50 events
+- **feedj**: ok, 733 prices, 13 events
+- **feedi**: ok, 2770 prices, 40 events
 
-Matches starting in next 168h: **45**, markets priced: **511**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **46**, markets priced: **535**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -38,6 +38,6 @@ Matches starting in next 168h: **45**, markets priced: **511**, value bets: **7*
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-30 13:45 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 34.3%, model 0.1937, market 0.1904
 
-Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
+Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Hyderabad Kingsmen Academy (male), Karwan Cricket Club (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 201.2s. Snapshot: `odds_20261228T193057Z.jsonl.gz`
+Runtime 271.3s. Snapshot: `odds_20261228T203054Z.jsonl.gz`
