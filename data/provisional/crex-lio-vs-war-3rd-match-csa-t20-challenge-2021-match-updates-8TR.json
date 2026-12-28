@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "KD.18.17.2.1.28.36.1.B4/-/",
+          "MO.14.9.1.1.24.34.2.1DL.1FG/27.19-125.89/",
+          "1ES.0.1.0.0.26.35.2.B4.2OM/-/",
+          "YO.33.28.1.1.87.107.2.BN.JF/15.35-115.59/",
+          "1F6.22.16.2.1.52.66.2.11X.B4/-/",
+          "1EO.18.20.1.0.95.125.2.NG.1FG/-/",
+          "1EX.15.5.0.2.97.127.2.B4.1FG/-/",
+          "2OR.11.7.1.0.106.140.2.1DL.JF/-/",
+          "1EY.3.5.0.0.108.140.1.1DL/-/",
+          "YI.8.6.1.0.119.157.1.1DL/2.33-43.75/",
+          "5ZY.8.5.1.0/-"
+        ],
+        "bowl": [
+          "11X.18.24.0.1",
+          "B4.23.24.0.3",
+          "BN.29.12.0.1",
+          "1DL.37.23.0.4",
+          "LS.25.12.0.0",
+          "NG.23.24.0.1"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1DL": "Sisanda Magala",
+          "1EO": "Marco Marais",
+          "1ES": "Lesiba Ngoepe",
+          "1EX": "Ayabulela Gqamane",
+          "1EY": "Glenton Stuurman",
+          "1F6": "Wihan Lubbe",
+          "1FG": "Ryan Rickelton",
+          "2OM": "Delano Potgieter",
+          "2OR": "Marco Jansen",
+          "5ZY": "Lizo Makosi",
+          "B4": "Kagiso Rabada",
+          "BN": "Beuran Hendricks",
+          "JF": "Reeza Hendricks",
+          "KD": "Gihahn Cloete",
+          "LS": "Aaron Phangiso",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius",
+          "YI": "Anrich Nortje",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 157,
       "team": "Warriors",
       "wickets": 10
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "1FG.5.5.1.0.6.5.4.2OR/-/",
+          "JF.11.6.1.1.14.19.1.1EY/-/",
+          "F9.41.35.3.1.65.83.2.1EX.5ZY/32.26-128.86/",
+          "JS.64.41.3.4.100.141.2.1EX.YI/36.93-130.60/",
+          "2OM.17.16.0.1.102.141.2.1EX.2OR/-/",
+          "NG.3.4.0.0/21.98-141.59",
+          "11X.9.5.2.0.108.151.2.YI.1F6/8.89-112.66/",
+          "1DL.6.5.1.0/-",
+          "LS/-",
+          "B4/8.15-95.88",
+          "BN/-"
+        ],
+        "bowl": [
+          "1EO.17.18.0.0",
+          "MO.29.18.0.0",
+          "1EY.32.18.0.1",
+          "YI.33.20.0.1",
+          "5ZY.28.24.0.0",
+          "1EX.20.18.0.3"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "1DL": "Sisanda Magala",
+          "1EO": "Marco Marais",
+          "1EX": "Ayabulela Gqamane",
+          "1EY": "Glenton Stuurman",
+          "1F6": "Wihan Lubbe",
+          "1FG": "Ryan Rickelton",
+          "2OM": "Delano Potgieter",
+          "2OR": "Marco Jansen",
+          "5ZY": "Lizo Makosi",
+          "B4": "Kagiso Rabada",
+          "BN": "Beuran Hendricks",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "LS": "Aaron Phangiso",
+          "MO": "JJ Smuts",
+          "NG": "Dwaine Pretorius",
+          "YI": "Anrich Nortje"
+        },
+        "partnerships": []
+      },
       "runs": 159,
       "team": "Lions",
       "wickets": 6

@@ -5,6 +5,54 @@
   "innings": [
     {
       "balls": 259,
+      "card": {
+        "bat": [
+          "17L.56.77.9.0.153.96.2.15K.16E/21.00-127.27/",
+          "17Y.4.6.1.0.12.9.2.16Y.16A/-/",
+          "18J.0.16.0.0.53.34.2.16E.175/-/",
+          "18U.62.102.6.0.250.169.2.16Y.15Q/-/",
+          "18M.9.16.1.0.183.118.4.175.16J/-/",
+          "184.21.15.1.1.208.146.2.175.16A/-/",
+          "18G.3.9.0.0.224.156.1.15B/-/",
+          "18X.2.3.0.0.229.163.5.16E/-/",
+          "196.2.10.0.0.258.172.2.15B.16J/-/",
+          "190.1.6.0.0.259.172.2.16Y.16N/-/",
+          "199.0.0.0.0/18.15-81.76"
+        ],
+        "bowl": [
+          "15B.32.48.0.2",
+          "16Y.28.49.0.3",
+          "16E.46.60.0.2",
+          "16W.25.42.0.0",
+          "175.29.42.0.1",
+          "15K.11.18.0.1"
+        ],
+        "extras": "1.0.10.1.0",
+        "names": {
+          "15B": "Kartik Tyagi",
+          "15K": "Yashasvi Jaiswal",
+          "15Q": "Tilak Varma",
+          "16A": "Divyansh Saxena",
+          "16E": "Ravi Bishnoi",
+          "16J": "Dhruv Jurel",
+          "16N": "Siddhesh Veer",
+          "16W": "Akash Singh",
+          "16Y": "Sushant Mishra",
+          "175": "Atharva Ankolekar",
+          "17L": "Haider Ali",
+          "17Y": "Mohammad Huraira",
+          "184": "Mohammad Haris",
+          "18G": "Irfan Khan",
+          "18J": "Fahad Munir",
+          "18M": "Qasim Akram",
+          "18U": "Rohail Nazir",
+          "18X": "Abbas Afridi",
+          "190": "Amir Ali Babar",
+          "196": "Tahir Hussain",
+          "199": "Mohammad Amir Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         12,
         53,
@@ -23,6 +71,52 @@
     },
     {
       "balls": 212,
+      "card": {
+        "bat": [
+          "15K.105.113.8.4/29.00-161.11",
+          "16A.59.99.6.0/-",
+          "15Q/0.00-0.00",
+          "154/0.00-0.00",
+          "16J/0.00-0.00",
+          "16N/0.00-0.00",
+          "175/-",
+          "16E/0.00-0.00",
+          "16Y/-",
+          "15B/0.00-0.00",
+          "16W/0.00-0.00"
+        ],
+        "bowl": [
+          "196.17.36.1.0",
+          "18M.37.48.0.0",
+          "199.20.30.1.0",
+          "18X.50.42.0.0",
+          "190.38.32.0.0",
+          "18J.12.24.0.0"
+        ],
+        "extras": "0.2.10.0.0",
+        "names": {
+          "154": "Priyam Garg",
+          "15B": "Kartik Tyagi",
+          "15K": "Yashasvi Jaiswal",
+          "15Q": "Tilak Varma",
+          "16A": "Divyansh Saxena",
+          "16E": "Ravi Bishnoi",
+          "16J": "Dhruv Jurel",
+          "16N": "Siddhesh Veer",
+          "16W": "Akash Singh",
+          "16Y": "Sushant Mishra",
+          "175": "Atharva Ankolekar",
+          "18J": "Fahad Munir",
+          "18M": "Qasim Akram",
+          "18X": "Abbas Afridi",
+          "190": "Amir Ali Babar",
+          "196": "Tahir Hussain",
+          "199": "Mohammad Amir Khan"
+        },
+        "partnerships": [
+          "15K.105.113.16A.59.99.176.212"
+        ]
+      },
       "runs": 176,
       "team": "India U19",
       "wickets": 0

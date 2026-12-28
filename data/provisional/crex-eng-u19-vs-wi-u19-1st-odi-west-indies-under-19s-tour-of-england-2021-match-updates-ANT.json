@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6JO.14.15.2.0.34.46.3.6XU/-/",
+          "6K0.69.73.8.0.154.149.2.6XT.6XR/-/",
+          "6T7.4.10.0.0.63.62.2.6XS.6XS/-/",
+          "6TQ.59.66.8.0.175.168.2.6XU.6XO/-/",
+          "6XL.9.17.1.0.194.172.3.6XS/-/",
+          "6SV.11.23.1.0.217.188.2.6XT.6XU/-/",
+          "6JB.53.48.4.1.297.285.2.6XT.6XS/-/",
+          "6XJ.9.17.1.0.240.204.8.6XP.6XS/-/",
+          "6TU.27.19.2.2.273.256.2.6XM.2SU/-/",
+          "6SZ.12.12.1.0/-",
+          "6Y2.1.1.0.0/4.00-57.14"
+        ],
+        "bowl": [
+          "6XT.51.60.0.3",
+          "6XU.45.44.0.2",
+          "6XS.58.60.1.2",
+          "6XR.53.52.0.0",
+          "6XM.45.48.0.1",
+          "6XP.35.36.0.1"
+        ],
+        "extras": "0.2.18.1.0",
+        "names": {
+          "2SU": "Ackeem Auguste",
+          "6JB": "Alex Horton",
+          "6JO": "Tom Prest",
+          "6K0": "Jacob Bethell",
+          "6SV": "Rehan Ahmed",
+          "6SZ": "Sonny Baker",
+          "6T7": "William Luxton",
+          "6TQ": "James Rew",
+          "6TU": "Fateh Singh",
+          "6XJ": "Thomas Aspinwall",
+          "6XL": "George Bell",
+          "6XM": "Matthew Nandu",
+          "6XO": "Rivaldo Clarke",
+          "6XP": "Giovonte Depeiza",
+          "6XR": "Anderson Mahase",
+          "6XS": "McKenny Clarke",
+          "6XT": "Isai Thorne",
+          "6XU": "Andel Gordon",
+          "6Y2": "Josh Boyden"
+        },
+        "partnerships": []
+      },
       "runs": 289,
       "team": "England U19",
       "wickets": 9
     },
     {
       "balls": 175,
+      "card": {
+        "bat": [
+          "6XK.33.47.5.0.105.90.1.6SV/-/",
+          "6XM.21.28.2.0.49.41.4.6XJ/-/",
+          "6XW.15.21.2.0.85.71.2.6TU.6XJ/64.00-95.88/",
+          "2SU.11.11.1.0.109.90.2.6JO.6JB/-/",
+          "6XO.8.8.0.1.125.123.8.6JO.6JB/-/",
+          "6XP.0.10.0.0.122.92.2.6JO.6XJ/-/",
+          "6XQ.5.13.0.0.152.118.2.6SV.6TU/-/",
+          "6XR.18.26.3.0.175.123.2.6SV.6K0/-/",
+          "6XS.0.9.0.0.171.123.1.6JO/-/",
+          "6XT.0.2.0.0.173.123.5.6JO/-/",
+          "6XU.0.1.0.0/-"
+        ],
+        "bowl": [
+          "6Y2.21.24.0.0",
+          "6SZ.34.36.1.0",
+          "6TU.28.30.1.1",
+          "6SV.22.49.1.3",
+          "6JO.18.36.2.5"
+        ],
+        "extras": "0.0.11.1.0",
+        "names": {
+          "2SU": "Ackeem Auguste",
+          "6JB": "Alex Horton",
+          "6JO": "Tom Prest",
+          "6K0": "Jacob Bethell",
+          "6SV": "Rehan Ahmed",
+          "6SZ": "Sonny Baker",
+          "6TU": "Fateh Singh",
+          "6XJ": "Thomas Aspinwall",
+          "6XK": "Anderson Amurdan",
+          "6XM": "Matthew Nandu",
+          "6XO": "Rivaldo Clarke",
+          "6XP": "Giovonte Depeiza",
+          "6XQ": "Justin Beckford",
+          "6XR": "Anderson Mahase",
+          "6XS": "McKenny Clarke",
+          "6XT": "Isai Thorne",
+          "6XU": "Andel Gordon",
+          "6XW": "Teddy J Bishop",
+          "6Y2": "Josh Boyden"
+        },
+        "partnerships": []
+      },
       "runs": 123,
       "team": "West Indies U19",
       "wickets": 10

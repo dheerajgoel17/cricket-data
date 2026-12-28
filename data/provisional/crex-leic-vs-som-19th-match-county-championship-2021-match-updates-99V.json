@@ -5,6 +5,56 @@
   "innings": [
     {
       "balls": 496,
+      "card": {
+        "bat": [
+          "69D.36.85.5.0.169.68.2.1J5.1PR/81.33-43.81/",
+          "FX.19.47.3.0.94.40.1.1EG/63.18-44.69/",
+          "1JE.7.16.1.0.119.56.5.1EG/29.50-55.66/",
+          "10X.4.21.0.0.167.68.5.5L/21.50-33.86/",
+          "1JC.68.119.10.0.417.180.2.HU.1RS/69.00-60.17/",
+          "3GK.1.14.0.0.193.74.2.HU.1IJ/37.67-56.22/",
+          "1JG.26.75.4.0.343.133.5.IJ/9.00-51.92/",
+          "1JF.27.86.3.0/13.00-50.00",
+          "1J6.4.6.1.0.424.185.1.1J7/28.50-52.29/",
+          "1JD.12.20.2.0.470.213.1.IJ/0.00-0.00/",
+          "1JA.12.11.2.0.496.233.2.HU.1PR/28.00-46.67/",
+          "692/-"
+        ],
+        "bowl": [
+          "HU.39.106.9.3",
+          "1RS.36.72.2.0",
+          "1EG.39.78.3.2",
+          "5L.41.84.3.1",
+          "1J5.26.54.4.1",
+          "1J7.20.60.2.1",
+          "IJ.23.42.1.2"
+        ],
+        "extras": "8.1.0.8.0",
+        "names": {
+          "10X": "Colin Ackermann",
+          "1EG": "Lewis Gregory",
+          "1IJ": "James Hildreth",
+          "1J5": "Tom Abell",
+          "1J6": "Chris Wright",
+          "1J7": "Tom Lammonby",
+          "1JA": "Gavin Griffiths",
+          "1JC": "Lewis Hill",
+          "1JD": "Dieter Klein",
+          "1JE": "Harry Dearden",
+          "1JF": "Callum Parkinson",
+          "1JG": "Ben Mike",
+          "1PR": "Steven Davies",
+          "1RS": "Josh Davey",
+          "3GK": "Harry Swindells",
+          "5L": "Marchant de Lange",
+          "692": "Rishi Patel",
+          "69D": "Hasan Azad",
+          "FX": "Marcus Harris",
+          "HU": "Craig Overton",
+          "IJ": "Jack Leach"
+        },
+        "partnerships": []
+      },
       "fow": [
         94,
         119,
@@ -23,6 +73,52 @@
     },
     {
       "balls": 482,
+      "card": {
+        "bat": [
+          "1DM.15.9.3.0.19.25.5.1JD/22.50-57.69/",
+          "1J7.8.10.2.0.17.25.5.1J6/1.25-18.52/",
+          "1J5.88.142.13.0.314.214.2.1JG.FX/30.00-51.28/",
+          "1IJ.5.11.1.0.43.39.2.1JD.10X/28.00-44.98/",
+          "IJ.26.68.2.0.167.102.1.1JG/32.00-36.78/",
+          "3FI.48.86.7.0.326.219.2.1JG.1JE/32.67-45.16/",
+          "1PR.59.84.8.0.479.317.2.1JA.FX/30.50-45.52/",
+          "HU.24.46.2.0.426.289.2.1JF.692/18.75-57.25/",
+          "1EG.0.3.0.0.436.297.5.1JF/22.09-58.20/",
+          "1RS.11.28.1.0/14.33-30.28",
+          "5L.0.2.0.0.482.318.1.1J6/29.33-107.32/"
+        ],
+        "bowl": [
+          "1J6.57.110.6.2",
+          "1JD.74.102.1.2",
+          "1JG.50.84.2.3",
+          "1JA.42.84.1.1",
+          "1JF.76.102.2.2"
+        ],
+        "extras": "14.5.1.14.0",
+        "names": {
+          "10X": "Colin Ackermann",
+          "1DM": "Tom Banton",
+          "1EG": "Lewis Gregory",
+          "1IJ": "James Hildreth",
+          "1J5": "Tom Abell",
+          "1J6": "Chris Wright",
+          "1J7": "Tom Lammonby",
+          "1JA": "Gavin Griffiths",
+          "1JD": "Dieter Klein",
+          "1JE": "Harry Dearden",
+          "1JF": "Callum Parkinson",
+          "1JG": "Ben Mike",
+          "1PR": "Steven Davies",
+          "1RS": "Josh Davey",
+          "3FI": "George Bartlett",
+          "5L": "Marchant de Lange",
+          "692": "Rishi Patel",
+          "FX": "Marcus Harris",
+          "HU": "Craig Overton",
+          "IJ": "Jack Leach"
+        },
+        "partnerships": []
+      },
       "fow": [
         17,
         19,
@@ -41,6 +137,55 @@
     },
     {
       "balls": 424,
+      "card": {
+        "bat": [
+          "69D.0.7.0.0.10.1.2.1RS.1PR/81.33-43.81/",
+          "FX.7.33.1.0.65.21.2.HU.1J7/63.18-44.69/",
+          "1JE.1.2.0.0.13.2.2.HU.1J5/29.50-55.66/",
+          "692.27.70.5.0.145.48.2.HU.1IJ/-/",
+          "1JC.47.93.6.0.261.126.2.IJ.1EG/69.00-60.17/",
+          "3GK.49.98.5.1.353.162.2.HU.1PR/37.67-56.22/",
+          "1JG.37.90.5.0.424.199.2.5L.1J7/9.00-51.92/",
+          "1JF.4.10.1.0.375.168.5.HU/13.00-50.00/",
+          "1J6.6.12.0.0.404.187.2.IJ.1PR/28.50-52.29/",
+          "1JD.0.1.0.0.405.187.2.IJ.5L/0.00-0.00/",
+          "1JA.3.12.0.0/28.00-46.67",
+          "10X/21.50-33.86"
+        ],
+        "bowl": [
+          "HU.25.108.10.5",
+          "1RS.39.60.1.1",
+          "1EG.41.66.3.0",
+          "IJ.43.120.8.3",
+          "5L.40.64.2.1",
+          "1J7.3.6.0.0"
+        ],
+        "extras": "4.4.0.10.0",
+        "names": {
+          "10X": "Colin Ackermann",
+          "1EG": "Lewis Gregory",
+          "1IJ": "James Hildreth",
+          "1J5": "Tom Abell",
+          "1J6": "Chris Wright",
+          "1J7": "Tom Lammonby",
+          "1JA": "Gavin Griffiths",
+          "1JC": "Lewis Hill",
+          "1JD": "Dieter Klein",
+          "1JE": "Harry Dearden",
+          "1JF": "Callum Parkinson",
+          "1JG": "Ben Mike",
+          "1PR": "Steven Davies",
+          "1RS": "Josh Davey",
+          "3GK": "Harry Swindells",
+          "5L": "Marchant de Lange",
+          "692": "Rishi Patel",
+          "69D": "Hasan Azad",
+          "FX": "Marcus Harris",
+          "HU": "Craig Overton",
+          "IJ": "Jack Leach"
+        },
+        "partnerships": []
+      },
       "fow": [
         10,
         13,
@@ -59,6 +204,52 @@
     },
     {
       "balls": 161,
+      "card": {
+        "bat": [
+          "1DM.8.11.2.0.16.10.1.1J6/22.50-57.69/",
+          "1J7.70.80.13.0/1.25-18.52",
+          "1J5.35.71.6.0/30.00-51.28",
+          "1IJ/28.00-44.98",
+          "3FI/32.67-45.16",
+          "1PR/30.50-45.52",
+          "HU/18.75-57.25",
+          "1EG/22.09-58.20",
+          "1RS/14.33-30.28",
+          "5L/29.33-107.32",
+          "IJ/32.00-36.78"
+        ],
+        "bowl": [
+          "1J6.16.30.2.1",
+          "1JD.18.24.1.0",
+          "1JG.10.18.1.0",
+          "1JF.29.48.1.0",
+          "1JC.8.6.0.0",
+          "1JA.27.30.0.0",
+          "1JE.8.5.0.0"
+        ],
+        "extras": "1.1.1.2.0",
+        "names": {
+          "1DM": "Tom Banton",
+          "1EG": "Lewis Gregory",
+          "1IJ": "James Hildreth",
+          "1J5": "Tom Abell",
+          "1J6": "Chris Wright",
+          "1J7": "Tom Lammonby",
+          "1JA": "Gavin Griffiths",
+          "1JC": "Lewis Hill",
+          "1JD": "Dieter Klein",
+          "1JE": "Harry Dearden",
+          "1JF": "Callum Parkinson",
+          "1JG": "Ben Mike",
+          "1PR": "Steven Davies",
+          "1RS": "Josh Davey",
+          "3FI": "George Bartlett",
+          "5L": "Marchant de Lange",
+          "HU": "Craig Overton",
+          "IJ": "Jack Leach"
+        },
+        "partnerships": []
+      },
       "fow": [
         16
       ],

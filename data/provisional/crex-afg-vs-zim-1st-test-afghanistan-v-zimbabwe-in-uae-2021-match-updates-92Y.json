@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 282,
+      "card": {
+        "bat": [
+          "65G.0.1.0.0.1.0.1.29Z/-/",
+          "10Q.31.41.5.0.79.52.2.1CF.MR/37.00-38.14/",
+          "IM.6.8.1.0.14.8.2.29Z.GF/37.25-53.12/",
+          "4GH.12.23.2.0.60.37.2.1CF.FO/-/",
+          "4EK.5.14.1.0.93.69.1.1CF/-/",
+          "GI.37.70.6.0.202.109.2.HP.GF/27.00-39.94/",
+          "HL.13.36.2.0.161.91.2.29Z.GF/35.57-53.78/",
+          "4EE.3.42.0.0.260.122.2.FO.1CJ/-/",
+          "1SR.16.35.3.0/-",
+          "4G3.1.7.0.0.269.123.2.1W3.HP/4.43-37.35/",
+          "YJ.0.7.0.0.282.131.2.29Z.1W3/0.00-0.00/"
+        ],
+        "bowl": [
+          "29Z.48.72.3.4",
+          "1CF.34.60.1.3",
+          "HP.24.72.5.1",
+          "N8.9.42.1.0",
+          "1W3.4.18.2.1",
+          "FO.8.18.0.1"
+        ],
+        "extras": "4.0.1.2.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "1CF": "Victor Nyauchi",
+          "1CJ": "Kevin Kasuza",
+          "1SR": "Amir Hamza",
+          "1W3": "Sean Williams",
+          "29Z": "Blessing Muzarabani",
+          "4EE": "Abdul Wasi",
+          "4EK": "Hashmatullah Shahidi",
+          "4GH": "Munir Ahmad",
+          "65G": "Abdul Malik",
+          "FO": "Sikandar Raza",
+          "GF": "Regis Chakabva",
+          "GI": "Afsar Zazai",
+          "HL": "Asghar Afghan",
+          "HP": "Donald Tiripano",
+          "IM": "Rahmat Shah",
+          "MR": "Tarisai Musakanda",
+          "N8": "Ryan Burl",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         1,
         14,
@@ -23,6 +69,49 @@
     },
     {
       "balls": 432,
+      "card": {
+        "bat": [
+          "NY.15.49.1.0.88.38.5.1SR/23.50-33.81/",
+          "1CJ.0.3.0.0.4.5.1.4G3/28.25-30.62/",
+          "MR.7.22.1.0.56.22.1.1SR/3.00-28.57/",
+          "1W3.105.174.10.0.427.250.2.1SR.4EK/-/",
+          "18S.0.1.0.0.89.38.5.1SR/-/",
+          "FO.43.62.5.0.192.109.2.1SR.65G/34.57-53.95/",
+          "N8.8.22.0.0.242.137.5.10Q/8.00-41.03/",
+          "GF.44.71.6.1.372.212.2.YJ.65G/25.19-37.98/",
+          "HP.4.7.1.0.382.224.2.YJ.10Q/19.93-29.49/",
+          "29Z.12.17.2.0/-",
+          "1CF.0.5.0.0.432.250.1.1SR/15.00-39.47/"
+        ],
+        "bowl": [
+          "4G3.48.103.2.1",
+          "1SR.75.150.3.6",
+          "YJ.81.114.0.2",
+          "4EE.23.53.0.0",
+          "10Q.13.12.0.1"
+        ],
+        "extras": "2.8.1.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "18S": "Wessly Madhevere",
+          "1CF": "Victor Nyauchi",
+          "1CJ": "Kevin Kasuza",
+          "1SR": "Amir Hamza",
+          "1W3": "Sean Williams",
+          "29Z": "Blessing Muzarabani",
+          "4EE": "Abdul Wasi",
+          "4EK": "Hashmatullah Shahidi",
+          "65G": "Abdul Malik",
+          "FO": "Sikandar Raza",
+          "GF": "Regis Chakabva",
+          "HP": "Donald Tiripano",
+          "MR": "Tarisai Musakanda",
+          "N8": "Ryan Burl",
+          "NY": "Prince Masvaure",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         56,
@@ -41,6 +130,52 @@
     },
     {
       "balls": 273,
+      "card": {
+        "bat": [
+          "10Q.76.145.10.0.262.129.2.HP.GF/37.00-38.14/",
+          "65G.0.3.0.0.9.5.2.1CF.GF/-/",
+          "4GH.1.10.0.0.29.6.5.29Z/-/",
+          "IM.0.6.0.0.44.15.5.1CF/37.25-53.12/",
+          "4EK.4.7.1.0.59.21.2.1CF.18S/-/",
+          "GI.0.4.0.0.64.21.5.1W3/27.00-39.94/",
+          "HL.14.15.2.0.97.47.1.29Z/35.57-53.78/",
+          "4EE.9.28.1.0.150.81.1.N8/-/",
+          "1SR.21.47.1.1/-",
+          "4G3.0.1.0.0.263.129.2.HP.1W3/4.43-37.35/",
+          "YJ.0.7.0.0.273.135.2.HP.1CF/0.00-0.00/"
+        ],
+        "bowl": [
+          "29Z.14.48.4.2",
+          "1CF.30.42.1.3",
+          "1W3.28.36.0.1",
+          "HP.23.57.2.3",
+          "N8.13.42.0.1",
+          "FO.16.24.0.0",
+          "18S.6.24.1.0"
+        ],
+        "extras": "4.1.5.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "18S": "Wessly Madhevere",
+          "1CF": "Victor Nyauchi",
+          "1SR": "Amir Hamza",
+          "1W3": "Sean Williams",
+          "29Z": "Blessing Muzarabani",
+          "4EE": "Abdul Wasi",
+          "4EK": "Hashmatullah Shahidi",
+          "4GH": "Munir Ahmad",
+          "65G": "Abdul Malik",
+          "FO": "Sikandar Raza",
+          "GF": "Regis Chakabva",
+          "GI": "Afsar Zazai",
+          "HL": "Asghar Afghan",
+          "HP": "Donald Tiripano",
+          "IM": "Rahmat Shah",
+          "N8": "Ryan Burl",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         9,
         29,
@@ -59,6 +194,41 @@
     },
     {
       "balls": 20,
+      "card": {
+        "bat": [
+          "NY.5.8.1.0/23.50-33.81",
+          "1CJ.11.12.2.0/28.25-30.62",
+          "1W3/-",
+          "18S/-",
+          "MR/3.00-28.57",
+          "FO/34.57-53.95",
+          "N8/8.00-41.03",
+          "GF/25.19-37.98",
+          "HP/19.93-29.49",
+          "29Z/-",
+          "1CF/15.00-39.47"
+        ],
+        "bowl": [
+          "1SR.11.12.0.0",
+          "4G3.5.8.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "18S": "Wessly Madhevere",
+          "1CF": "Victor Nyauchi",
+          "1CJ": "Kevin Kasuza",
+          "1SR": "Amir Hamza",
+          "1W3": "Sean Williams",
+          "29Z": "Blessing Muzarabani",
+          "FO": "Sikandar Raza",
+          "GF": "Regis Chakabva",
+          "HP": "Donald Tiripano",
+          "MR": "Tarisai Musakanda",
+          "N8": "Ryan Burl",
+          "NY": "Prince Masvaure"
+        },
+        "partnerships": []
+      },
       "runs": 17,
       "team": "Zimbabwe",
       "wickets": 0

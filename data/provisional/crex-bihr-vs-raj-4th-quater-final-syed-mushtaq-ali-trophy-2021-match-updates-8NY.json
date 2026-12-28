@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5X9.38.33.4.2.54.59.1.5R6/14.00-233.33",
+          "5QH.38.41.2.1.93.109.2.5Y3.5S1/32.00-108.11",
+          "3T.0.1.0.0.59.60.2.5Y3.5QX/28.75-113.86",
+          "CK.78.37.5.5/23.00-139.39",
+          "2AP.3.4.0.0.102.119.1.5WE/16.00-148.15",
+          "5QW.6.4.1.0.115.144.2.5R6.5RP/26.33-131.67",
+          "5R5.0.0.0.0/-",
+          "A7/15.00-115.38",
+          "16W/-",
+          "CH/4.00-28.57",
+          "16E/6.67-133.33"
+        ],
+        "bowl": [
+          "5WE.32.24.0.1",
+          "5VB.28.18.0.0",
+          "5R6.31.24.0.2",
+          "5RP.22.18.0.0",
+          "5RR.23.12.0.0",
+          "5Y3.28.24.0.2"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "16W": "Akash Singh",
+          "2AP": "Rajesh Bishnoi",
+          "3T": "Ashok Menaria",
+          "5QH": "Ankit Lamba",
+          "5QW": "Arjit Gupta",
+          "5QX": "Vikash Yadav",
+          "5R5": "Chandrapal Singh",
+          "5R6": "Ashutosh Aman",
+          "5RP": "Shasheem Rathour",
+          "5RR": "Samar Quadri",
+          "5S1": "Sakibul Gani",
+          "5VB": "Rahul Kumar",
+          "5WE": "Anuj Raj",
+          "5X9": "B S Sharma",
+          "5Y3": "Suraj Kashyap",
+          "A7": "Aniket Choudhary",
+          "CH": "Khaleel Ahmed",
+          "CK": "Mahipal Lomror"
+        },
+        "partnerships": []
+      },
       "runs": 164,
       "team": "Rajasthan",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5QI.24.20.4.0.37.39.4.16E/42.00-91.30",
+          "5RP.0.2.0.0.10.14.1.A7/35.50-106.77",
+          "5QJ.68.58.4.2/20.00-100.00",
+          "5S1.10.11.1.0.62.67.2.5R5.CK/34.00-115.25",
+          "5RY.9.12.0.0.95.108.1.16E/17.50-109.38",
+          "5QX.27.17.3.1/14.00-100.00",
+          "5WE/0.00-0.00",
+          "5VB/3.00-75.00",
+          "5RR/2.00-100.00",
+          "5R6/2.00-66.67",
+          "5Y3/-"
+        ],
+        "bowl": [
+          "16W.21.12.0.0",
+          "A7.25.24.0.1",
+          "CH.29.24.0.0",
+          "16E.34.24.0.1",
+          "5R5.21.24.0.1",
+          "CK.6.6.0.0",
+          "3T.10.6.0.0"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "16E": "Ravi Bishnoi",
+          "16W": "Akash Singh",
+          "3T": "Ashok Menaria",
+          "5QI": "Babul Kumar",
+          "5QJ": "Mangal Mahrour",
+          "5QX": "Vikash Yadav",
+          "5R5": "Chandrapal Singh",
+          "5R6": "Ashutosh Aman",
+          "5RP": "Shasheem Rathour",
+          "5RR": "Samar Quadri",
+          "5RY": "MD Rahmatullah",
+          "5S1": "Sakibul Gani",
+          "5VB": "Rahul Kumar",
+          "5WE": "Anuj Raj",
+          "5Y3": "Suraj Kashyap",
+          "A7": "Aniket Choudhary",
+          "CH": "Khaleel Ahmed",
+          "CK": "Mahipal Lomror"
+        },
+        "partnerships": []
+      },
       "runs": 148,
       "team": "Bihar",
       "wickets": 4

@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "10Q.11.19.1.0.39.41.2.196.190/10.50-65.63/",
+          "16P.40.55.7.0.95.72.5.190/-/",
+          "178.4.9.1.0.59.46.2.199.18U/-/",
+          "170.29.37.3.0.137.99.5.18M/-/",
+          "16I.28.57.2.0.208.130.4.18G/-/",
+          "16X.8.26.0.0.202.128.2.18J.17Y/-/",
+          "163.15.25.0.1.248.152.2.199.190/-/",
+          "16V.1.4.0.0.212.131.2.18J.18U/-/",
+          "169.30.41.2.1.295.189.2.18X.17Y/-/",
+          "174.11.17.1.0.285.178.1.199/-/",
+          "16U.2.5.0.0/-"
+        ],
+        "bowl": [
+          "196.28.60.3.1",
+          "199.58.60.0.3",
+          "18X.25.25.0.1",
+          "190.30.60.2.1",
+          "18M.15.48.2.1",
+          "18J.29.42.0.2"
+        ],
+        "extras": "3.1.6.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "163": "Mohammad Ishaq",
+          "169": "Abdul Rahman",
+          "16I": "Abid Mohammadi",
+          "16P": "Farhan Zakhil",
+          "16U": "Fazal Haq Shaheen",
+          "16V": "Shafiqullah Ghafari",
+          "16X": "Asif Musazai",
+          "170": "Rahmanullah Zarma Khan",
+          "174": "Noor Ahmad",
+          "178": "Imran Mir",
+          "17Y": "Mohammad Huraira",
+          "18G": "Irfan Khan",
+          "18J": "Fahad Munir",
+          "18M": "Qasim Akram",
+          "18U": "Rohail Nazir",
+          "18X": "Abbas Afridi",
+          "190": "Amir Ali Babar",
+          "196": "Tahir Hussain",
+          "199": "Mohammad Amir Khan"
+        },
+        "partnerships": []
+      },
       "runs": 189,
       "team": "Afghanistan U19",
       "wickets": 10
     },
     {
       "balls": 247,
+      "card": {
+        "bat": [
+          "17L.28.34.5.0.69.61.4.16X.163/21.00-127.27/",
+          "17Y.64.76.8.1.166.127.4.174/-/",
+          "18U.22.35.2.0.139.117.2.174.16V/-/",
+          "18J.2.18.0.0.163.127.5.174/-/",
+          "18M.25.41.3.0/-",
+          "184.29.43.1.0/-",
+          "18G/-",
+          "18X/-",
+          "196/-",
+          "190/-",
+          "199/18.15-81.76"
+        ],
+        "bowl": [
+          "16U.37.36.0.0",
+          "169.47.48.0.0",
+          "16V.36.60.1.0",
+          "174.32.60.2.2",
+          "16I.11.18.0.0",
+          "10Q.13.18.0.0",
+          "170.4.7.0.0"
+        ],
+        "extras": "4.6.10.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "163": "Mohammad Ishaq",
+          "169": "Abdul Rahman",
+          "16I": "Abid Mohammadi",
+          "16U": "Fazal Haq Shaheen",
+          "16V": "Shafiqullah Ghafari",
+          "16X": "Asif Musazai",
+          "170": "Rahmanullah Zarma Khan",
+          "174": "Noor Ahmad",
+          "17L": "Haider Ali",
+          "17Y": "Mohammad Huraira",
+          "184": "Mohammad Haris",
+          "18G": "Irfan Khan",
+          "18J": "Fahad Munir",
+          "18M": "Qasim Akram",
+          "18U": "Rohail Nazir",
+          "18X": "Abbas Afridi",
+          "190": "Amir Ali Babar",
+          "196": "Tahir Hussain",
+          "199": "Mohammad Amir Khan"
+        },
+        "partnerships": []
+      },
       "runs": 190,
       "team": "Pakistan U19",
       "wickets": 4

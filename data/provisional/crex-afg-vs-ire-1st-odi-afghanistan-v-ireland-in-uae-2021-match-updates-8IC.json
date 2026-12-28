@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.127.127.8.9.227.198.2.10S.1CH/-",
+          "GM.38.55.2.2.132.120.2.NH.1CH/23.80-75.54",
+          "IM.3.9.0.0.153.133.2.NH.KJ/35.21-70.08",
+          "HL.6.4.1.0.163.146.2.NH.FU/24.48-67.27",
+          "8S.3.7.0.0.177.152.2.NH.FU/27.41-85.50",
+          "ME.2.12.0.0.192.161.2.NH.FU/21.69-73.10",
+          "JH.29.43.1.1.287.256.2.KJ.26L/29.92-89.86",
+          "1CG.2.10.0.0.249.208.3.1CH/-",
+          "CE.55.30.2.5.299.285.4.XX/19.26-99.89",
+          "11F.1.2.0.0/6.27-87.34",
+          "1CE.2.1.0.0/9.00-42.86"
+        ],
+        "bowl": [
+          "KJ.69.60.0.1",
+          "26L.40.36.1.0",
+          "1CH.45.60.2.1",
+          "3LV.39.18.0.0",
+          "NH.29.60.0.5",
+          "IE.23.24.0.0",
+          "FU.19.30.0.0",
+          "10S.17.12.0.1"
+        ],
+        "extras": "2.4.13.0.0",
+        "names": {
+          "10S": "Gareth Delany",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1CH": "Simi Singh",
+          "26L": "Craig Young",
+          "3LV": "Curtis Campher",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "IE": "Paul Stirling",
+          "IM": "Rahmat Shah",
+          "JH": "Najibullah Zadran",
+          "KJ": "Barry McCarthy",
+          "ME": "Gulbadin Naib",
+          "NH": "Andy McBrine",
+          "XX": "Lorcan Tucker"
+        },
+        "partnerships": []
+      },
       "runs": 287,
       "team": "Afghanistan",
       "wickets": 9
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "IE.39.40.6.0.103.88.5.8S/38.03-87.19",
+          "FU.1.7.0.0.16.16.5.1CE/30.14-89.02",
+          "GV.15.18.2.0.40.36.2.1CE.CE/32.26-76.28",
+          "10T.28.37.3.0.101.86.3.ME/24.00-58.54",
+          "3LV.39.53.2.0.220.174.5.11F/69.00-67.43",
+          "XX.83.96.3.3.286.253.8.CE.10U/19.00-65.52",
+          "10S.5.11.0.0.239.185.2.CE.1CG/20.60-83.74",
+          "1CH.23.20.2.0.272.228.8.11F.10U/17.83-63.44",
+          "NH.2.4.0.0.277.232.2.1CE.CE/18.00-74.23",
+          "KJ.5.5.0.0/8.88-58.53",
+          "26L.12.11.0.1/7.00-68.85"
+        ],
+        "bowl": [
+          "1CE.68.54.0.3",
+          "11F.40.60.0.2",
+          "ME.36.42.0.1",
+          "8S.45.60.0.1",
+          "CE.56.60.0.2",
+          "1CG.24.24.0.0"
+        ],
+        "extras": "0.2.15.2.0",
+        "names": {
+          "10S": "Gareth Delany",
+          "10T": "Harry Tector",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1CH": "Simi Singh",
+          "26L": "Craig Young",
+          "3LV": "Curtis Campher",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GV": "Andrew Balbirnie",
+          "IE": "Paul Stirling",
+          "KJ": "Barry McCarthy",
+          "ME": "Gulbadin Naib",
+          "NH": "Andy McBrine",
+          "XX": "Lorcan Tucker"
+        },
+        "partnerships": []
+      },
       "runs": 271,
       "team": "Ireland",
       "wickets": 9

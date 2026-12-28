@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "IE.0.4.0.0.4.0.2.1CE.8S/29.50-139.28/",
+          "FU.26.21.4.0.55.74.2.12A.CE/21.16-136.05/",
+          "GV.9.6.2.0.14.12.1.1CE/25.54-129.81/",
+          "10S.37.29.5.1.64.80.2.CE.8S/24.22-150.34/",
+          "10T.31.22.1.2.101.122.2.12A.JH/26.00-134.32/",
+          "XX.9.10.1.0.83.106.1.11F/10.00-103.17/",
+          "XS.5.10.0.0.102.122.2.12A.JH/8.36-110.84/",
+          "1CH.12.9.1.0/10.89-116.29",
+          "KJ.0.2.0.0.106.123.2.1CE.CE/7.25-126.09/",
+          "26L.7.7.1.0/7.11-82.05",
+          "LE/4.60-82.14"
+        ],
+        "bowl": [
+          "1CE.21.24.0.3",
+          "11F.32.24.0.1",
+          "N1.17.12.0.0",
+          "12A.25.24.0.3",
+          "CE.24.24.0.1",
+          "ME.20.12.0.0"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "10S": "Gareth Delany",
+          "10T": "Harry Tector",
+          "11F": "Mujeeb Ur Rahman",
+          "12A": "Qais Ahmad",
+          "1CE": "Naveen ul Haq",
+          "1CH": "Simi Singh",
+          "26L": "Craig Young",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GV": "Andrew Balbirnie",
+          "IE": "Paul Stirling",
+          "JH": "Najibullah Zadran",
+          "KJ": "Barry McCarthy",
+          "LE": "Joshua Little",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat",
+          "XS": "Shane Charles",
+          "XX": "Lorcan Tucker"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         14,
@@ -21,6 +67,51 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.42.29.3.3.50.60.2.10S.10T/34.31-143.87/",
+          "K3.18.24.2.0.53.60.2.10S.10T/26.24-111.09/",
+          "N1.17.11.1.1.74.92.1.KJ/16.75-113.08/",
+          "HL.32.30.2.1.117.130.2.LE.GV/21.59-109.66/",
+          "8S.4.8.0.0.88.100.2.1CH.FU/21.66-146.25/",
+          "JH.0.1.0.0.89.100.5.1CH/34.36-144.83/",
+          "ME.10.11.1.0.112.124.1.26L/17.31-124.57/",
+          "CE.14.6.1.1/13.77-128.78",
+          "12A.0.0.0.0/0.00-0.00",
+          "11F/0.00-100.00",
+          "1CE/7.00-100.00"
+        ],
+        "bowl": [
+          "10S.21.24.0.2",
+          "KJ.21.24.0.1",
+          "1CH.37.24.0.2",
+          "LE.33.24.0.1",
+          "26L.29.24.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "10S": "Gareth Delany",
+          "10T": "Harry Tector",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "12A": "Qais Ahmad",
+          "1CE": "Naveen ul Haq",
+          "1CH": "Simi Singh",
+          "26L": "Craig Young",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GV": "Andrew Balbirnie",
+          "HL": "Asghar Afghan",
+          "JH": "Najibullah Zadran",
+          "K3": "Usman Ghani",
+          "KJ": "Barry McCarthy",
+          "LE": "Joshua Little",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": []
+      },
       "fow": [
         50,
         53,
@@ -45,12 +136,81 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "10U.4.3.0.0/34.31-143.87",
+          "8S.4.3.0.0/21.66-146.25",
+          "K3/26.24-111.09",
+          "N1/16.75-113.08",
+          "HL/21.59-109.66",
+          "JH/34.36-144.83",
+          "CE/13.77-128.78",
+          "12A/0.00-0.00",
+          "11F/0.00-100.00",
+          "1CE/7.00-100.00",
+          "ME/17.31-124.57"
+        ],
+        "bowl": [
+          "LI.8.6.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "12A": "Qais Ahmad",
+          "1CE": "Naveen ul Haq",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "HL": "Asghar Afghan",
+          "JH": "Najibullah Zadran",
+          "K3": "Usman Ghani",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "10U.4.3.8S.4.3.8.6"
+        ]
+      },
       "runs": 8,
       "team": "Afghanistan",
       "wickets": 0
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "FU.7.2.0.1/21.22-131.01",
+          "IE.4.2.1.0.3.5.5.CE/29.38-135.32/",
+          "10T.1.2.0.0/26.79-133.13",
+          "1CH/10.70-109.46",
+          "KJ/13.14-121.05",
+          "LE/7.00-73.68",
+          "XX/17.04-114.21",
+          "GV/24.02-127.59",
+          "10S/22.65-134.23",
+          "XS/8.36-110.84",
+          "26L/7.11-82.05"
+        ],
+        "bowl": [
+          "CE.12.6.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "10S": "Gareth Delany",
+          "10T": "Harry Tector",
+          "1CH": "Simi Singh",
+          "26L": "Craig Young",
+          "CE": "Rashid Khan",
+          "FU": "Kevin O'Brien",
+          "GV": "Andrew Balbirnie",
+          "IE": "Paul Stirling",
+          "KJ": "Barry McCarthy",
+          "LE": "Joshua Little",
+          "XS": "Shane Charles",
+          "XX": "Lorcan Tucker"
+        },
+        "partnerships": []
+      },
       "fow": [
         3
       ],

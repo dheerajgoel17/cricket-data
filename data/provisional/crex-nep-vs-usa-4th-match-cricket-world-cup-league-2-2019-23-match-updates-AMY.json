@@ -6,12 +6,124 @@
   "innings": [
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "69M.36.43.5.1.69.56.1.6WU/25.50-76.69/",
+          "69P.3.11.0.0.17.5.2.6XH.6WU/36.50-70.87/",
+          "Z4.55.105.3.0.273.166.2.6XH.6WO/23.20-70.95/",
+          "4G6.2.11.0.0.87.63.2.6WV.6WU/69.67-67.64/",
+          "YU.10.28.0.0.141.89.2.6WO.6WN/15.83-54.60/",
+          "6W8.28.53.2.1.230.140.2.6WT.6WV/-/",
+          "122.0.3.0.0.233.140.2.6WT.6WU/1.75-29.17/",
+          "Z3.2.7.0.0.246.144.2.6WT.6WV/31.00-83.04/",
+          "YT.12.11.2.0.265.159.2.6WT.6WO/14.17-85.86/",
+          "CN.11.12.1.0.288.174.2.6XH.6WW/11.75-81.03/",
+          "121.2.5.0.0/2.00-12.50"
+        ],
+        "bowl": [
+          "6XH.43.54.1.3",
+          "6WT.29.54.0.4",
+          "6WU.29.48.2.1",
+          "6WV.13.24.0.1",
+          "6WO.20.48.0.1",
+          "6WW.21.24.0.0",
+          "70S.1.6.0.0",
+          "2M3.12.30.0.0"
+        ],
+        "extras": "4.2.6.1.0",
+        "names": {
+          "121": "Sushan Bhari",
+          "122": "Kushal Malla",
+          "2M3": "Steven Taylor",
+          "4G6": "Rohit Paudel",
+          "69M": "Kushal Bhurtel",
+          "69P": "Aasif Sheikh",
+          "6W8": "Duplicate Gulsan Jha",
+          "6WN": "Dominique Rikhi",
+          "6WO": "Nosthush Kenjige",
+          "6WT": "Saurabh Netravalkar",
+          "6WU": "Karima Gore",
+          "6WV": "Elmore Hutchinson",
+          "6WW": "Nisarg Patel",
+          "6XH": "Kyle Phillip",
+          "70S": "Sanjay Krishnamurthi",
+          "CN": "Sandeep Lamichhane",
+          "YT": "Karan KC",
+          "YU": "Binod Bhandari",
+          "Z3": "Sompal Kami",
+          "Z4": "Gyanendra Malla"
+        },
+        "partnerships": [
+          "69M.0.7.69P.3.11.5.19",
+          "69M.36.36.Z4.8.16.51.54",
+          "Z4.5.7.4G6.2.11.7.18",
+          "Z4.12.26.YU.10.28.26.57",
+          "Z4.21.40.6W8.30.49.51.89",
+          "Z4.0.0.122.0.3.0.3",
+          "Z4.4.2.Z3.2.7.4.13",
+          "Z4.3.8.YT.12.11.15.19",
+          "Z4.2.6.CN.5.2.7.8",
+          "CN.6.10.121.2.5.8.15"
+        ]
+      },
       "runs": 174,
       "team": "Nepal",
       "wickets": 10
     },
     {
       "balls": 177,
+      "card": {
+        "bat": [
+          "2M3.92.63.12.3.117.119.2.YT.Z3/29.25-110.38/",
+          "6WK.2.8.0.0.25.22.5.CN/16.75-56.78/",
+          "6WU.0.4.0.0.29.22.1.CN/21.00-94.03/",
+          "6WQ.38.70.1.0/48.00-83.24",
+          "70S.0.1.0.0.118.119.2.YT.69M/6.50-56.52/",
+          "6WR.36.32.2.3/104.00-111.83",
+          "6WO/7.33-47.83",
+          "6WV/49.00-75.38",
+          "6WT/12.00-35.29",
+          "6WW/18.00-42.19",
+          "6XH/-"
+        ],
+        "bowl": [
+          "Z3.29.36.1.0",
+          "6W8.31.18.0.0",
+          "CN.35.51.1.2",
+          "121.30.24.0.0",
+          "122.12.12.0.0",
+          "69M.14.6.0.0",
+          "YT.23.30.0.2"
+        ],
+        "extras": "0.1.5.1.0",
+        "names": {
+          "121": "Sushan Bhari",
+          "122": "Kushal Malla",
+          "2M3": "Steven Taylor",
+          "69M": "Kushal Bhurtel",
+          "6W8": "Duplicate Gulsan Jha",
+          "6WK": "Sushant Modani",
+          "6WO": "Nosthush Kenjige",
+          "6WQ": "Monank Patel",
+          "6WR": "Jaskaran Malhotra",
+          "6WT": "Saurabh Netravalkar",
+          "6WU": "Karima Gore",
+          "6WV": "Elmore Hutchinson",
+          "6WW": "Nisarg Patel",
+          "6XH": "Kyle Phillip",
+          "70S": "Sanjay Krishnamurthi",
+          "CN": "Sandeep Lamichhane",
+          "YT": "Karan KC",
+          "Z3": "Sompal Kami"
+        },
+        "partnerships": [
+          "2M3.19.17.6WK.2.8.22.26",
+          "2M3.0.0.6WU.0.4.0.4",
+          "2M3.73.46.6WQ.18.43.97.93",
+          "6WQ.0.0.70S.0.1.0.1",
+          "6WQ.20.27.6WR.36.32.56.59"
+        ]
+      },
       "runs": 175,
       "team": "United States",
       "wickets": 4
