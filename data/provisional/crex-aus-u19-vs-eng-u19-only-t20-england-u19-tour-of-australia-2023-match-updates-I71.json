@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6U2.39.28.4.2.40.68.2.B8Q.B8V/-/",
+          "B8L.11.8.1.0.21.28.2.B8P.B8T/-/",
+          "BDM.26.28.2.1.82.107.2.BDO.85Q/-/",
+          "6HW.8.11.0.0.58.86.2.BDO.B8V/-/",
+          "8UP.10.14.0.0.95.124.2.B8R.85Q/-/",
+          "6JL.14.9.0.1.97.126.2.B8Q.B8T/-/",
+          "6XJ.5.6.0.0.106.132.2.85Q.B8T/-/",
+          "97W.3.5.0.0.108.134.1.85Q/-/",
+          "82X.22.10.1.2/-",
+          "6JK.3.3.0.0/-",
+          "93N/-"
+        ],
+        "bowl": [
+          "85Q.25.24.0.2",
+          "B8R.14.12.0.1",
+          "B8P.19.12.0.1",
+          "B8S.38.24.0.0",
+          "B8Q.35.24.0.2",
+          "BDO.21.24.0.2"
+        ],
+        "extras": "1.5.9.2.0",
+        "names": {
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6U2": "George Thomas",
+          "6XJ": "Thomas Aspinwall",
+          "82X": "Charlie Tear",
+          "85Q": "William Salzmann",
+          "8UP": "Jamal Richards",
+          "93N": "Yousef Majid",
+          "97W": "Dominic Kelly",
+          "B8L": "Ben McKinney",
+          "B8P": "Josh Vernon",
+          "B8Q": "Tom Straker",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "B8T": "Ethan Jamieson",
+          "B8V": "Lachlan Aitken",
+          "BDM": "Sheridon Gumbs",
+          "BDO": "Luke Holt"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         40,
@@ -21,6 +67,54 @@
     },
     {
       "balls": 103,
+      "card": {
+        "bat": [
+          "BDN.84.56.5.3/-",
+          "867.72.49.7.2/-",
+          "B8S/-",
+          "B8V/-",
+          "B8T/-",
+          "85Q/-",
+          "BDO/-",
+          "B8R/-",
+          "B8Q/-",
+          "B8P/-",
+          "CDO/-"
+        ],
+        "bowl": [
+          "6JL.39.24.0.0",
+          "97W.20.12.0.0",
+          "6XJ.32.18.0.0",
+          "6HW.14.6.0.0",
+          "93N.14.6.0.0",
+          "6JK.22.24.0.0",
+          "8UP.11.6.0.0",
+          "B8L.9.7.0.0"
+        ],
+        "extras": "0.1.3.2.0",
+        "names": {
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6XJ": "Thomas Aspinwall",
+          "85Q": "William Salzmann",
+          "867": "Liam Blackford",
+          "8UP": "Jamal Richards",
+          "93N": "Yousef Majid",
+          "97W": "Dominic Kelly",
+          "B8L": "Ben McKinney",
+          "B8P": "Josh Vernon",
+          "B8Q": "Tom Straker",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "B8T": "Ethan Jamieson",
+          "B8V": "Lachlan Aitken",
+          "BDN": "Harry Dixon",
+          "BDO": "Luke Holt",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": []
+      },
       "runs": 162,
       "team": "Australia U19",
       "wickets": 0

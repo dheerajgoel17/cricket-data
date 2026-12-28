@@ -5,6 +5,67 @@
   "innings": [
     {
       "balls": 516,
+      "card": {
+        "bat": [
+          "158.76.137.9.0.265.218.2.IM.10Q/25.93-37.97/",
+          "1KS.1.2.0.0.7.6.2.4FS.GI/46.50-42.47/",
+          "13J.146.175.23.2.348.271.2.1SR.O3/21.85-43.33/",
+          "F7.15.25.1.1.313.256.2.4FS.GI/37.68-53.40/",
+          "F8.47.76.4.0.499.375.2.4FS.O3/38.18-47.82/",
+          "31R.9.15.0.1.379.290.2.YJ.10Q/35.14-58.46/",
+          "1CP.48.80.8.0.494.373.2.GT.1SR/19.00-46.54/",
+          "KY.2.7.0.0.508.377.5.GT/12.16-46.20/",
+          "HZ.0.2.0.0.501.375.2.4FS.65G/8.95-36.11/",
+          "16T.6.11.1.0.516.382.1.4FS/5.25-63.64/",
+          "2YJ.0.2.0.0/3.13-22.03"
+        ],
+        "bowl": [
+          "GT.39.60.1.2",
+          "4FS.79.96.2.5",
+          "N1.33.66.3.0",
+          "YJ.98.96.0.1",
+          "1SR.85.144.1.1",
+          "4EK.9.18.0.0",
+          "IM.30.36.1.1"
+        ],
+        "extras": "8.1.7.16.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "13J": "Najmul Hossain Shanto",
+          "158": "Mahmudul Hasan Joy",
+          "16T": "Shoriful Islam",
+          "1CP": "Mehidy Hasan Miraz",
+          "1KS": "Zakir Hasan",
+          "1SR": "Amir Hamza",
+          "2YJ": "Ebadot Hossain",
+          "31R": "Litton Das",
+          "4EK": "Hashmatullah Shahidi",
+          "4FS": "Nijat Masood",
+          "65G": "Abdul Malik",
+          "F7": "Mominul Haque",
+          "F8": "Mushfiqur Rahim",
+          "GI": "Afsar Zazai",
+          "GT": "Yamin Ahmadzai",
+          "HZ": "Taijul Islam",
+          "IM": "Rahmat Shah",
+          "KY": "Taskin Ahmed",
+          "N1": "Karim Janat",
+          "O3": "Nasir Jamal",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "158.5.5.1KS.1.2.6.7",
+          "158.71.132.13J.121.135.212.270",
+          "13J.21.25.F7.15.25.38.50",
+          "13J.4.15.F8.10.21.15.36",
+          "F8.8.17.31R.9.15.19.32",
+          "F8.29.37.1CP.48.80.83.117",
+          "F8.0.1.KY.2.4.2.5",
+          "KY.0.0.HZ.0.2.0.2",
+          "KY.0.3.16T.2.4.2.7",
+          "16T.4.7.2YJ.0.2.5.9"
+        ]
+      },
       "fow": [
         7,
         265,
@@ -23,6 +84,64 @@
     },
     {
       "balls": 234,
+      "card": {
+        "bat": [
+          "10Q.6.17.1.0.32.18.2.16T.31R/44.50-46.29/",
+          "65G.17.21.2.0.41.24.2.2YJ.1KS/0.00-0.00/",
+          "IM.9.18.2.0.64.35.2.2YJ.KY/32.08-55.32/",
+          "4EK.9.16.1.0.79.51.2.16T.1CP/58.83-43.96/",
+          "O3.35.43.6.0.149.116.5.1CP/38.00-51.70/",
+          "GI.36.40.6.0.152.116.2.2YJ.16T/24.57-41.75/",
+          "N1.23.47.2.0.234.146.8.1CP.31R/-/",
+          "1SR.6.15.1.0.179.128.2.2YJ.F7/36.00-40.45/",
+          "GT.0.3.0.0.200.140.2.HZ.31R/3.56-35.16/",
+          "4FS.0.16.0.0.226.146.2.HZ.1KS/-/",
+          "YJ.0.2.0.0/0.00-0.00",
+          "4EG/-"
+        ],
+        "bowl": [
+          "KY.48.42.0.0",
+          "16T.28.48.2.2",
+          "2YJ.47.60.1.4",
+          "HZ.7.30.0.2",
+          "1CP.15.54.1.2"
+        ],
+        "extras": "0.1.0.4.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "16T": "Shoriful Islam",
+          "1CP": "Mehidy Hasan Miraz",
+          "1KS": "Zakir Hasan",
+          "1SR": "Amir Hamza",
+          "2YJ": "Ebadot Hossain",
+          "31R": "Litton Das",
+          "4EG": "Bahir Shah",
+          "4EK": "Hashmatullah Shahidi",
+          "4FS": "Nijat Masood",
+          "65G": "Abdul Malik",
+          "F7": "Mominul Haque",
+          "GI": "Afsar Zazai",
+          "GT": "Yamin Ahmadzai",
+          "HZ": "Taijul Islam",
+          "IM": "Rahmat Shah",
+          "KY": "Taskin Ahmed",
+          "N1": "Karim Janat",
+          "O3": "Nasir Jamal",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "10Q.6.17.65G.11.16.18.33",
+          "65G.6.5.IM.0.4.6.9",
+          "IM.9.14.4EK.2.9.11.23",
+          "4EK.7.7.O3.9.8.16.15",
+          "O3.26.35.GI.36.38.65.73",
+          "GI.0.2.N1.0.1.0.3",
+          "N1.6.12.1SR.6.15.12.27",
+          "N1.11.18.GT.0.3.12.21",
+          "N1.6.10.4FS.0.16.6.26",
+          "N1.0.6.YJ.0.2.0.8"
+        ]
+      },
       "fow": [
         32,
         41,
@@ -53,6 +172,63 @@
     },
     {
       "balls": 480,
+      "card": {
+        "bat": [
+          "158.17.13.4.0.12.18.2.1SR.10Q/25.93-37.97/",
+          "1KS.71.95.8.0.207.191.4.10Q.GI/46.50-42.47/",
+          "13J.124.151.15.0.319.274.2.YJ.65G/21.85-43.33/",
+          "F7.121.145.12.1/37.68-53.40",
+          "F8.8.3.0.1.322.282.2.YJ.10Q/38.18-47.82/",
+          "31R.66.81.8.0/35.14-58.46",
+          "1CP/19.00-46.54",
+          "HZ/8.95-36.11",
+          "KY/12.16-46.20",
+          "16T/5.25-63.64",
+          "2YJ/3.13-22.03"
+        ],
+        "bowl": [
+          "GT.61.78.1.0",
+          "4FS.83.77.1.0",
+          "1SR.90.97.0.1",
+          "N1.48.48.0.0",
+          "YJ.112.138.0.2",
+          "4EK.19.18.0.0",
+          "O3.4.12.0.0",
+          "IM.4.12.0.0"
+        ],
+        "extras": "2.2.6.8.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "13J": "Najmul Hossain Shanto",
+          "158": "Mahmudul Hasan Joy",
+          "16T": "Shoriful Islam",
+          "1CP": "Mehidy Hasan Miraz",
+          "1KS": "Zakir Hasan",
+          "1SR": "Amir Hamza",
+          "2YJ": "Ebadot Hossain",
+          "31R": "Litton Das",
+          "4EK": "Hashmatullah Shahidi",
+          "4FS": "Nijat Masood",
+          "65G": "Abdul Malik",
+          "F7": "Mominul Haque",
+          "F8": "Mushfiqur Rahim",
+          "GI": "Afsar Zazai",
+          "GT": "Yamin Ahmadzai",
+          "HZ": "Taijul Islam",
+          "IM": "Rahmat Shah",
+          "KY": "Taskin Ahmed",
+          "N1": "Karim Janat",
+          "O3": "Nasir Jamal",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "158.17.13.1KS.0.0.18.13",
+          "1KS.71.95.13J.92.104.173.201",
+          "13J.32.47.F7.48.66.83.113",
+          "F7.0.0.F8.8.3.8.3",
+          "F7.73.79.31R.66.81.143.160"
+        ]
+      },
       "fow": [
         12,
         207,
@@ -71,6 +247,63 @@
     },
     {
       "balls": 198,
+      "card": {
+        "bat": [
+          "10Q.0.1.0.0.1.0.5.16T/44.50-46.29/",
+          "65G.5.7.1.0.11.7.2.KY.31R/0.00-0.00/",
+          "IM.30.73.2.0.150.91.2.KY.31R/32.08-55.32/",
+          "4EK.13.14.2.0.33.26.11/58.83-43.96/",
+          "O3.6.22.0.0.81.48.2.2YJ.31R/38.00-51.70/",
+          "GI.6.12.0.0.109.65.2.16T.1CP/24.57-41.75/",
+          "4EG.7.13.1.0.125.78.2.16T.HZ/-/",
+          "N1.18.18.0.2.159.98.1.KY/-/",
+          "1SR.5.21.1.0.189.106.2.1CP.F7/36.00-40.45/",
+          "GT.1.14.0.0.193.110.2.KY.F8/3.56-35.16/",
+          "4FS.4.3.1.0/-",
+          "YJ.4.6.1.0.198.115.12/0.00-0.00/"
+        ],
+        "bowl": [
+          "16T.28.60.1.3",
+          "KY.37.54.2.4",
+          "HZ.19.30.1.0",
+          "1CP.5.12.0.1",
+          "2YJ.22.42.2.1"
+        ],
+        "extras": "4.0.6.6.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "16T": "Shoriful Islam",
+          "1CP": "Mehidy Hasan Miraz",
+          "1SR": "Amir Hamza",
+          "2YJ": "Ebadot Hossain",
+          "31R": "Litton Das",
+          "4EG": "Bahir Shah",
+          "4EK": "Hashmatullah Shahidi",
+          "4FS": "Nijat Masood",
+          "65G": "Abdul Malik",
+          "F7": "Mominul Haque",
+          "F8": "Mushfiqur Rahim",
+          "GI": "Afsar Zazai",
+          "GT": "Yamin Ahmadzai",
+          "HZ": "Taijul Islam",
+          "IM": "Rahmat Shah",
+          "KY": "Taskin Ahmed",
+          "N1": "Karim Janat",
+          "O3": "Nasir Jamal",
+          "YJ": "Zahir Khan"
+        },
+        "partnerships": [
+          "10Q.0.1.65G.0.0.0.1",
+          "65G.5.7.IM.1.4.7.11",
+          "IM.11.36.O3.6.22.41.73",
+          "IM.11.16.GI.6.12.17.28",
+          "IM.5.3.4EG.7.13.13.17",
+          "IM.2.14.N1.11.11.13.25",
+          "N1.7.7.1SR.0.2.7.9",
+          "1SR.5.19.GT.1.13.8.32",
+          "GT.0.1.4FS.4.3.4.4"
+        ]
+      },
       "fow": [
         1,
         11,

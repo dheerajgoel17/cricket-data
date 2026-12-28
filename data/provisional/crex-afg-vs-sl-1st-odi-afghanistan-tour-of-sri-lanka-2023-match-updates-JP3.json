@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "65I.38.59.5.0.116.84.2.11F.4EK/32.50-81.53/",
+          "EZ.4.6.1.0.14.6.2.5XK.IM/27.39-74.46/",
+          "F5.11.17.2.0.50.38.2.5XK.IM/30.51-84.20/",
+          "5Y.12.21.0.0.88.61.2.MA.10U/41.22-83.17/",
+          "4XR.91.95.12.0.295.264.4.10U/38.52-88.42/",
+          "FM.51.59.5.0.223.183.1.8S/26.04-78.15/",
+          "K2.17.16.1.0.257.215.1.174/26.14-94.33/",
+          "907.22.20.1.1.292.263.2.MA.174/-/",
+          "J4.4.5.0.0/6.00-43.37",
+          "J0.0.1.0.0.296.264.1.1CG/15.50-53.45/",
+          "18E.1.2.0.0.300.268.4.4EK.1CG/-/"
+        ],
+        "bowl": [
+          "5XK.58.54.0.2",
+          "1CG.35.48.1.1",
+          "MA.43.48.0.2",
+          "11F.45.60.1.1",
+          "174.54.48.0.1",
+          "8S.31.42.0.1"
+        ],
+        "extras": "0.2.14.1.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "18E": "Matheesha Pathirana",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4XR": "Charith Asalanka",
+          "5XK": "Fazalhaq Farooqi",
+          "5Y": "Angelo Mathews",
+          "65I": "Pathum Nissanka",
+          "8S": "Mohammad Nabi",
+          "907": "Dushan Hemantha",
+          "EZ": "Dimuth Karunaratne",
+          "F5": "Kusal Mendis",
+          "FM": "Dhananjaya de Silva",
+          "IM": "Rahmat Shah",
+          "J0": "Kasun Rajitha",
+          "J4": "Lahiru Kumara",
+          "K2": "Dasun Shanaka",
+          "MA": "Fareed Ahmad Malik"
+        },
+        "partnerships": [
+          "65I.1.8.EZ.4.6.6.14",
+          "65I.18.19.F5.11.17.32.36",
+          "65I.9.17.5Y.12.21.23.38",
+          "65I.10.15.4XR.12.13.23.28",
+          "4XR.43.49.FM.51.59.99.107",
+          "4XR.14.18.K2.17.16.32.34",
+          "4XR.22.15.907.22.20.48.35",
+          "4XR.0.0.J4.1.3.1.3",
+          "J4.0.1.J0.0.1.0.1",
+          "J4.3.1.18E.1.2.4.4"
+        ]
+      },
       "runs": 268,
       "team": "Sri Lanka",
       "wickets": 10
     },
     {
       "balls": 281,
+      "card": {
+        "bat": [
+          "10U.14.23.2.0.32.25.1.J4/41.57-88.32/",
+          "10Q.98.98.11.2.180.171.2.J0.MZ/61.86-87.65/",
+          "IM.55.80.3.0.222.211.2.18E.FM/38.06-70.50/",
+          "4EK.38.47.4.0.271.253.2.J0.F5/32.72-65.58/",
+          "8S.27.28.4.0/27.12-85.14",
+          "JH.7.6.1.0/31.33-90.26",
+          "1CG/11.67-62.50",
+          "11F/6.93-75.78",
+          "174/2.00-200.00",
+          "5XK/2.00-25.00",
+          "MA/0.00-0.00"
+        ],
+        "bowl": [
+          "J0.49.60.0.2",
+          "J4.21.27.1.1",
+          "18E.66.53.0.1",
+          "K2.32.27.0.0",
+          "907.50.54.0.0",
+          "FM.44.60.0.0"
+        ],
+        "extras": "1.6.22.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "18E": "Matheesha Pathirana",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "907": "Dushan Hemantha",
+          "F5": "Kusal Mendis",
+          "FM": "Dhananjaya de Silva",
+          "IM": "Rahmat Shah",
+          "J0": "Kasun Rajitha",
+          "J4": "Lahiru Kumara",
+          "JH": "Najibullah Zadran",
+          "K2": "Dasun Shanaka",
+          "MA": "Fareed Ahmad Malik",
+          "MZ": "Sadeera Samarawickrama"
+        },
+        "partnerships": [
+          "10U.14.23.10Q.5.9.25.34",
+          "10Q.93.89.IM.35.60.146.157",
+          "IM.20.20.4EK.17.22.40.44",
+          "4EK.21.25.8S.18.24.42.51",
+          "8S.9.4.JH.7.6.16.10"
+        ]
+      },
       "runs": 269,
       "team": "Afghanistan",
       "wickets": 4

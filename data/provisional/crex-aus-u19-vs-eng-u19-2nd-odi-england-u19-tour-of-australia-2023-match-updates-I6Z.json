@@ -5,6 +5,54 @@
   "innings": [
     {
       "balls": 245,
+      "card": {
+        "bat": [
+          "6U2.4.10.1.0.26.20.1.B8U/12.00-171.43/",
+          "B8L.9.9.2.0.16.13.2.B8U.B8S/21.00-150.00/",
+          "B8M.21.20.3.1.58.44.2.B8Q.B8V/7.00-77.78/",
+          "6HW.10.18.1.0.53.44.3.B8U/18.00-72.00/",
+          "9MD.19.42.3.0.128.79.2.BDQ.B8R/35.00-68.63/",
+          "6JL.54.72.5.0.231.151.2.CDO.B8W/6.00-50.00/",
+          "97W.17.29.0.0.184.128.1.CDO/-/",
+          "8UP.3.7.0.0.195.134.5.CDO/27.00-128.57/",
+          "6XJ.0.7.0.0.203.137.1.BDO/6.00-100.00/",
+          "6JK.9.21.0.0.245.154.2.CDO.B8V/6.00-100.00/",
+          "93N.2.10.0.0/4.00-36.36"
+        ],
+        "bowl": [
+          "B8U.32.42.1.3",
+          "BDQ.40.42.1.1",
+          "B8Q.9.36.2.1",
+          "B8R.20.30.1.0",
+          "CDO.21.53.0.4",
+          "BDO.26.42.0.1"
+        ],
+        "extras": "3.3.0.0.0",
+        "names": {
+          "5": "Murali Vijay",
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6U2": "George Thomas",
+          "6XJ": "Thomas Aspinwall",
+          "8UP": "Jamal Richards",
+          "93N": "Yousef Majid",
+          "97W": "Dominic Kelly",
+          "9MD": "Joseph Eckland",
+          "B8L": "Ben McKinney",
+          "B8M": "Matthew Hurst",
+          "B8Q": "Tom Straker",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "B8U": "Charlie Anderson",
+          "B8V": "Lachlan Aitken",
+          "B8W": "Harjas Singh",
+          "BDO": "Luke Holt",
+          "BDQ": "Callum Vidler",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": []
+      },
       "fow": [
         16,
         26,
@@ -35,6 +83,55 @@
     },
     {
       "balls": 259,
+      "card": {
+        "bat": [
+          "BDN.4.9.1.0.10.5.1.97W/148.00-118.40/",
+          "867.8.11.1.0.31.16.2.97W.8UP/-/",
+          "CDO.23.32.4.0.87.48.2.6HW.97W/50.67-83.29/",
+          "B8W.1.11.0.0.46.21.2.97W.B8M/2.00-66.67/",
+          "B8V.14.37.1.0.112.65.1.6HW/40.00-75.47/",
+          "BDO.0.2.0.0.89.48.2.6HW.B8M/-/",
+          "B8S.44.69.4.0.219.135.2.6XJ.B8L/45.00-86.54/",
+          "B8R.32.64.2.0/25.00-138.89",
+          "B8U.1.9.0.0.233.138.2.6XJ.B8M/-/",
+          "B8Q.6.10.0.0.250.151.5.6JK/0.00-0.00/",
+          "BDQ.0.6.0.0/-"
+        ],
+        "bowl": [
+          "6XJ.31.60.0.2",
+          "97W.32.48.1.3",
+          "6JK.37.55.1.1",
+          "6HW.27.36.0.3",
+          "6JL.3.18.1.0",
+          "8UP.16.36.1.0",
+          "93N.2.6.0.0"
+        ],
+        "extras": "4.3.14.1.0",
+        "names": {
+          "5": "Murali Vijay",
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6XJ": "Thomas Aspinwall",
+          "867": "Liam Blackford",
+          "8UP": "Jamal Richards",
+          "93N": "Yousef Majid",
+          "97W": "Dominic Kelly",
+          "B8L": "Ben McKinney",
+          "B8M": "Matthew Hurst",
+          "B8Q": "Tom Straker",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "B8U": "Charlie Anderson",
+          "B8V": "Lachlan Aitken",
+          "B8W": "Harjas Singh",
+          "BDN": "Harry Dixon",
+          "BDO": "Luke Holt",
+          "BDQ": "Callum Vidler",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": []
+      },
       "fow": [
         10,
         31,

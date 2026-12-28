@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "10U.8.5.0.1.5.9.3.KY/24.64-134.42/",
+          "JE.4.5.1.0.16.16.2.KY.31R/29.50-133.56/",
+          "10Q.22.27.1.1.61.62.2.5I.M1/26.79-104.30/",
+          "8S.16.22.1.0.55.48.2.B3.31R/22.33-139.05/",
+          "JH.5.3.1.0.66.67.1.5I/31.61-139.69/",
+          "1CG.25.21.2.1.95.109.2.B3.15S/16.00-111.11/",
+          "N1.20.15.1.1.99.109.2.KY.13J/18.07-115.91/",
+          "CE.6.3.0.1/14.56-128.62",
+          "11F.1.1.0.0/6.40-94.12",
+          "5XK/1.00-25.00",
+          "II/-"
+        ],
+        "bowl": [
+          "KY.33.24.0.3",
+          "13K.20.18.0.0",
+          "1JU.15.24.0.0",
+          "B3.30.18.0.2",
+          "5I.15.18.0.2"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "13J": "Najmul Hossain Shanto",
+          "13K": "Hasan Mahmud",
+          "15S": "Shamim Hossain",
+          "1CG": "Azmatullah Omarzai",
+          "1JU": "Nasum Ahmed",
+          "31R": "Litton Das",
+          "5I": "Shakib Al Hasan",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "II": "Wafadar Momand",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "KY": "Taskin Ahmed",
+          "M1": "Afif Hossain",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "10U.8.5.JE.0.0.9.6",
+          "JE.4.5.10Q.0.6.7.13",
+          "10Q.13.17.8S.16.22.32.40",
+          "10Q.9.4.JH.5.2.14.6",
+          "JH.0.1.1CG.5.4.5.5",
+          "1CG.20.17.N1.20.12.42.31",
+          "N1.0.3.CE.0.1.0.4",
+          "CE.6.2.11F.1.1.7.3"
+        ]
+      },
       "runs": 116,
       "team": "Afghanistan",
       "wickets": 7
     },
     {
       "balls": 97,
+      "card": {
+        "bat": [
+          "31R.35.36.6.0.55.67.2.11F.CE/23.36-131.85/",
+          "M1.24.20.0.2.57.68.2.11F.N1/21.25-120.28/",
+          "13J.4.6.0.0.66.76.1.1CG/28.10-111.95/",
+          "14D.19.17.1.1.87.107.2.1CG.8S/27.40-139.80/",
+          "5I.18.11.1.1/23.41-122.23",
+          "15S.7.7.1.0/21.64-120.20",
+          "1CP/14.59-118.66",
+          "KY/8.21-92.00",
+          "1JU/9.14-92.75",
+          "B3/4.53-76.40",
+          "13K/3.50-46.67"
+        ],
+        "bowl": [
+          "5XK.19.18.0.0",
+          "II.30.13.0.0",
+          "11F.28.24.0.2",
+          "CE.19.24.0.0",
+          "1CG.17.18.0.2"
+        ],
+        "extras": "5.1.6.0.0",
+        "names": {
+          "11F": "Mujeeb Ur Rahman",
+          "13J": "Najmul Hossain Shanto",
+          "13K": "Hasan Mahmud",
+          "14D": "Towhid Hridoy",
+          "15S": "Shamim Hossain",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "1JU": "Nasum Ahmed",
+          "31R": "Litton Das",
+          "5I": "Shakib Al Hasan",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "II": "Wafadar Momand",
+          "KY": "Taskin Ahmed",
+          "M1": "Afif Hossain",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "31R.35.36.M1.24.19.67.59",
+          "M1.0.1.13J.1.1.1.2",
+          "13J.3.5.14D.4.4.8.9",
+          "14D.15.13.5I.15.8.31.21",
+          "5I.3.3.15S.7.7.12.12"
+        ]
+      },
       "runs": 119,
       "team": "Bangladesh",
       "wickets": 4

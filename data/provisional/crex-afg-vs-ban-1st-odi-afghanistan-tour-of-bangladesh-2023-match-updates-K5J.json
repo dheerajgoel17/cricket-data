@@ -5,12 +5,115 @@
   "innings": [
     {
       "balls": 258,
+      "card": {
+        "bat": [
+          "7V.13.21.2.0.41.30.2.5XK.10U/36.73-78.58/",
+          "31R.26.35.2.1.68.65.2.11F.IM/33.67-88.26/",
+          "13J.12.16.2.0.73.72.2.8S.4GA/26.73-76.77/",
+          "5I.15.38.0.0.138.109.2.1CG.8S/37.54-82.66/",
+          "14D.51.69.3.0.245.164.2.5XK.10U/49.80-111.16/",
+          "F8.1.3.0.0.143.112.1.CE/37.05-79.72/",
+          "M1.4.8.0.0.164.128.5.CE/31.88-88.13/",
+          "1CP.5.23.0.0.198.139.5.5XK/22.08-79.57/",
+          "KY.7.19.0.0.224.153.5.11F/7.47-57.72/",
+          "13K.8.17.1.0/1.50-33.33",
+          "B3.3.11.0.0/6.63-55.79"
+        ],
+        "bowl": [
+          "5XK.24.52.1.3",
+          "4GA.36.26.0.0",
+          "1CG.39.36.0.1",
+          "11F.23.54.1.2",
+          "8S.25.36.0.1",
+          "CE.21.54.0.2"
+        ],
+        "extras": "0.1.21.2.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "13J": "Najmul Hossain Shanto",
+          "13K": "Hasan Mahmud",
+          "14D": "Towhid Hridoy",
+          "1CG": "Azmatullah Omarzai",
+          "1CP": "Mehidy Hasan Miraz",
+          "31R": "Litton Das",
+          "4GA": "Mohammad Saleem Safi",
+          "5I": "Shakib Al Hasan",
+          "5XK": "Fazalhaq Farooqi",
+          "7V": "Tamim Iqbal",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "F8": "Mushfiqur Rahim",
+          "IM": "Rahmat Shah",
+          "KY": "Taskin Ahmed",
+          "M1": "Afif Hossain"
+        },
+        "partnerships": [
+          "7V.13.21.31R.5.20.30.47",
+          "31R.21.15.13J.11.14.35.30",
+          "13J.1.2.5I.1.3.7.6",
+          "5I.14.35.14D.21.30.37.67",
+          "14D.2.2.F8.1.3.3.5",
+          "14D.12.13.M1.4.8.16.21",
+          "14D.6.11.1CP.5.23.11.34",
+          "14D.6.7.KY.7.19.14.27",
+          "14D.4.6.13K.6.15.11.22",
+          "13K.2.2.B3.3.11.5.13"
+        ]
+      },
       "runs": 169,
       "team": "Bangladesh",
       "wickets": 9
     },
     {
       "balls": 130,
+      "card": {
+        "bat": [
+          "10U.22.45.1.0.94.54.2.5I.13J/35.65-86.08/",
+          "10Q.41.58.5.0/57.18-88.72",
+          "IM.8.14.1.0.116.70.2.KY.31R/37.51-70.58/",
+          "4EK.9.13.1.0/32.16-66.72",
+          "8S/27.17-85.69",
+          "JH/30.66-90.01",
+          "CE/19.93-104.70",
+          "11F/5.71-70.29",
+          "5XK/3.00-22.22",
+          "1CG/15.75-72.41",
+          "4GA/-"
+        ],
+        "bowl": [
+          "13K.36.42.0.0",
+          "B3.10.24.0.0",
+          "KY.26.34.0.1",
+          "5I.9.30.1.1"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "13J": "Najmul Hossain Shanto",
+          "13K": "Hasan Mahmud",
+          "1CG": "Azmatullah Omarzai",
+          "31R": "Litton Das",
+          "4EK": "Hashmatullah Shahidi",
+          "4GA": "Mohammad Saleem Safi",
+          "5I": "Shakib Al Hasan",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "B3": "Mustafizur Rahman",
+          "CE": "Rashid Khan",
+          "IM": "Rahmat Shah",
+          "JH": "Najibullah Zadran",
+          "KY": "Taskin Ahmed"
+        },
+        "partnerships": [
+          "10U.22.45.10Q.29.49.54.95",
+          "10Q.8.8.IM.8.14.16.22",
+          "10Q.4.1.4EK.9.13.13.14"
+        ]
+      },
       "runs": 83,
       "team": "Afghanistan",
       "wickets": 2

@@ -5,12 +5,111 @@
   "innings": [
     {
       "balls": 298,
+      "card": {
+        "bat": [
+          "6U2.0.3.0.0.3.1.2.B8U.867/8.00-94.12/",
+          "B8L.14.16.2.0.36.20.2.BDQ.B8S/15.00-130.43/",
+          "B8M.17.36.0.1.72.41.1.B8P/14.00-96.55/",
+          "6HW.103.116.9.3.287.252.2.85Q.B8X/14.00-65.12/",
+          "9MD.8.18.1.0.104.59.1.B8P/27.00-58.06/",
+          "6JL.37.52.1.2.201.136.2.B8P.867/30.00-71.43/",
+          "8UP.28.35.2.1.269.136.1.B8P/15.00-107.14/",
+          "6XJ.25.9.2.2.279.234.2.B8P.B8S/3.00-46.15/",
+          "97W.26.12.2.2.297.273.2.85Q.B8S/17.00-58.62/",
+          "6JK.0.1.0.0/15.00-55.56",
+          "B8O.0.1.0.0.298.273.2.85Q.B8T/-/"
+        ],
+        "bowl": [
+          "B8U.39.60.1.1",
+          "BDQ.46.48.0.1",
+          "B8P.69.60.0.5",
+          "85Q.47.58.0.3",
+          "85J.33.42.0.0",
+          "CDO.19.18.0.0",
+          "B8T.17.12.0.0"
+        ],
+        "extras": "3.0.11.1.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6U2": "George Thomas",
+          "6XJ": "Thomas Aspinwall",
+          "85J": "Harkirat Bajwa",
+          "85Q": "William Salzmann",
+          "867": "Liam Blackford",
+          "8UP": "Jamal Richards",
+          "97W": "Dominic Kelly",
+          "9MD": "Joseph Eckland",
+          "B8L": "Ben McKinney",
+          "B8M": "Matthew Hurst",
+          "B8O": "Eddie Jack",
+          "B8P": "Josh Vernon",
+          "B8S": "Joel Davies",
+          "B8T": "Ethan Jamieson",
+          "B8U": "Charlie Anderson",
+          "B8X": "Duplicate Hugh Weibgen",
+          "BDQ": "Callum Vidler",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": []
+      },
       "runs": 273,
       "team": "England U19",
       "wickets": 10
     },
     {
       "balls": 277,
+      "card": {
+        "bat": [
+          "B8W.51.53.5.2.110.99.2.6JK.B8O/1.50-21.43/",
+          "867.36.54.2.1.103.93.2.6XJ.9MD/8.00-72.73/",
+          "CDO.59.75.4.0.234.191.2.97W.8UP/50.67-83.29/",
+          "B8S.9.18.0.0.158.128.2.6JL.6XJ/44.50-73.55/",
+          "BDN.31.40.2.0.243.198.2.97W.B8L/76.00-113.43/",
+          "B8T.18.18.2.0.277.232.2.6JL.B8O/5.00-55.56/",
+          "85Q.10.8.0.1.260.215.5.B8O/41.00-164.00/",
+          "B8U.1.4.0.0.267.227.1.6JL/1.00-11.11/",
+          "B8P.0.1.0.0.268.227.5.6JL/-/",
+          "85J.3.5.0.0.275.232.2.6XJ.B8L/0.00-0.00/",
+          "BDQ.0.1.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "6XJ.33.48.0.2",
+          "97W.48.48.0.2",
+          "6HW.21.24.0.0",
+          "B8O.29.24.0.1",
+          "6JK.49.60.0.1",
+          "6JL.31.55.0.4",
+          "8UP.16.18.0.0"
+        ],
+        "extras": "0.5.9.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6XJ": "Thomas Aspinwall",
+          "85J": "Harkirat Bajwa",
+          "85Q": "William Salzmann",
+          "867": "Liam Blackford",
+          "8UP": "Jamal Richards",
+          "97W": "Dominic Kelly",
+          "9MD": "Joseph Eckland",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "B8P": "Josh Vernon",
+          "B8S": "Joel Davies",
+          "B8T": "Ethan Jamieson",
+          "B8U": "Charlie Anderson",
+          "B8W": "Harjas Singh",
+          "BDN": "Harry Dixon",
+          "BDQ": "Callum Vidler",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": []
+      },
       "runs": 232,
       "team": "Australia U19",
       "wickets": 10

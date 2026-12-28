@@ -5,6 +5,55 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "B8T.5.9.1.0.23.24.1.6HW/-/",
+          "BDN.148.125.12.9.253.277.2.6XJ.B8L/-/",
+          "B8W.2.3.0.0.29.28.2.6XJ.6U2/-/",
+          "CDO.22.17.3.1.64.79.2.6JK.82X/50.67-83.29/",
+          "B8S.45.52.5.1.154.165.2.6JL.6U2/-/",
+          "B8V.40.53.3.0.261.281.2.6JL.82X/-/",
+          "85Q.41.25.2.3/-",
+          "B8R.25.18.2.1/-",
+          "B8Q/-",
+          "85J/-",
+          "BDP/-"
+        ],
+        "bowl": [
+          "6XJ.57.48.0.2",
+          "6HW.62.48.0.1",
+          "8UP.52.24.0.0",
+          "6JK.37.48.0.1",
+          "6JL.42.60.0.2",
+          "93N.70.54.0.0",
+          "6U2.17.18.0.0"
+        ],
+        "extras": "4.8.7.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6U2": "George Thomas",
+          "6XJ": "Thomas Aspinwall",
+          "82X": "Charlie Tear",
+          "85J": "Harkirat Bajwa",
+          "85Q": "William Salzmann",
+          "8UP": "Jamal Richards",
+          "93N": "Yousef Majid",
+          "B8L": "Ben McKinney",
+          "B8Q": "Tom Straker",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "B8T": "Ethan Jamieson",
+          "B8V": "Lachlan Aitken",
+          "B8W": "Harjas Singh",
+          "BDN": "Harry Dixon",
+          "BDP": "Austin Anlezark",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": []
+      },
       "fow": [
         23,
         29,
@@ -27,6 +76,54 @@
     },
     {
       "balls": 240,
+      "card": {
+        "bat": [
+          "6U2.12.7.3.0.8.15.2.BDP.B8T/-/",
+          "B8L.21.14.3.0.41.51.2.B8Q.85J/-/",
+          "B8M.7.9.1.0.20.25.3.BDP/-/",
+          "6HW.18.25.3.0.58.64.1.B8R/-/",
+          "9MD.35.51.1.1.158.140.2.85Q.B8Q/-/",
+          "82X.40.55.2.1.171.147.2.85Q.B8S/-/",
+          "6JL.6.12.1.0.175.154.2.B8Q.B8S/-/",
+          "8UP.27.21.3.1.223.220.2.B8T.B8X/-/",
+          "6XJ.6.6.1.0.222.220.2.B8S.B8X/-/",
+          "6JK.6.6.1.0/-",
+          "93N.4.11.0.0.240.230.1.B8R/-/"
+        ],
+        "bowl": [
+          "85Q.50.36.1.2",
+          "BDP.23.24.0.2",
+          "B8Q.32.36.1.2",
+          "B8R.17.30.0.2",
+          "B8S.51.60.0.1",
+          "85J.49.42.0.0",
+          "B8T.6.12.0.1"
+        ],
+        "extras": "0.2.10.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6HW": "Danial Ibrahim",
+          "6JK": "Archie Lenham",
+          "6JL": "James Coles",
+          "6U2": "George Thomas",
+          "6XJ": "Thomas Aspinwall",
+          "82X": "Charlie Tear",
+          "85J": "Harkirat Bajwa",
+          "85Q": "William Salzmann",
+          "8UP": "Jamal Richards",
+          "93N": "Yousef Majid",
+          "9MD": "Joseph Eckland",
+          "B8L": "Ben McKinney",
+          "B8M": "Matthew Hurst",
+          "B8Q": "Tom Straker",
+          "B8R": "Tom Balkin",
+          "B8S": "Joel Davies",
+          "B8T": "Ethan Jamieson",
+          "B8X": "Duplicate Hugh Weibgen",
+          "BDP": "Austin Anlezark"
+        },
+        "partnerships": []
+      },
       "fow": [
         8,
         20,
