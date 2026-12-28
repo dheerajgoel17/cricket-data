@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "JP.0.5.0.0.12.7.2.NI.JH/-/",
+          "JA.25.41.5.0.67.40.1.NI/-/",
+          "1UZ.5.20.0.0.65.38.5.102/-/",
+          "1TQ.31.28.4.0.128.93.1.8S/-/",
+          "1RW.23.36.4.0.134.95.2.ME.GI/-/",
+          "1RX.25.46.2.0.220.144.2.NI.GI/-/",
+          "JM.15.26.1.0.184.132.2.L9.GI/-/",
+          "1RS.1.9.0.0.197.134.2.L9.102/-/",
+          "1RU.31.51.3.0.295.206.2.L9.ME/-/",
+          "LK.28.37.3.0.300.210.2.L9.8S/-/",
+          "1W5.1.2.0.0/-"
+        ],
+        "bowl": [
+          "L9.38.60.1.4",
+          "NI.29.60.1.3",
+          "102.32.60.1.1",
+          "ME.53.54.0.1",
+          "8S.38.60.0.1",
+          "GM.8.6.0.0"
+        ],
+        "extras": "0.12.12.1.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1RS": "Josh Davey",
+          "1RU": "Majid Haq",
+          "1RW": "Preston Mommsen",
+          "1RX": "Richard Berrington",
+          "1TQ": "Matt Machan",
+          "1UZ": "Hamish Gardiner",
+          "1W5": "Iain Wardlaw",
+          "8S": "Mohammad Nabi",
+          "GI": "Afsar Zazai",
+          "GM": "Javed Ahmadi",
+          "JA": "Kyle Coetzer",
+          "JH": "Najibullah Zadran",
+          "JM": "Matthew Henry Cross",
+          "JP": "Calum MacLeod",
+          "L9": "Shapoor Zadran",
+          "LK": "Alasdair Evans",
+          "ME": "Gulbadin Naib",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 210,
       "team": "Scotland",
       "wickets": 10
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "GM.51.51.8.0.109.85.2.1RX.1TQ/-/",
+          "1SQ.7.13.0.0.45.42.1.LK/-/",
+          "HL.4.3.1.0.48.46.2.LK.JM/-/",
+          "JI.96.147.7.5.281.192.2.1RU.1RS/-/",
+          "8S.1.3.0.0.120.88.5.1RS/-/",
+          "GI.0.1.0.0.126.89.5.1RX/-/",
+          "JH.4.5.1.0.138.96.2.1RX.1RU/-/",
+          "ME.0.1.0.0.142.97.2.1RS.1RU/-/",
+          "NI.9.25.1.0.210.132.2.1RX.1RW/-/",
+          "102.15.39.1.0/-",
+          "L9.12.10.2.0/-"
+        ],
+        "bowl": [
+          "1W5.61.57.0.0",
+          "1RS.34.60.1.2",
+          "LK.30.60.1.2",
+          "1RU.45.60.0.1",
+          "1RX.40.60.0.4"
+        ],
+        "extras": "0.1.10.1.0",
+        "names": {
+          "102": "Hamid Hassan",
+          "1RS": "Josh Davey",
+          "1RU": "Majid Haq",
+          "1RW": "Preston Mommsen",
+          "1RX": "Richard Berrington",
+          "1SQ": "Nawroz Mangal",
+          "1TQ": "Matt Machan",
+          "1W5": "Iain Wardlaw",
+          "8S": "Mohammad Nabi",
+          "GI": "Afsar Zazai",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "JM": "Matthew Henry Cross",
+          "L9": "Shapoor Zadran",
+          "LK": "Alasdair Evans",
+          "ME": "Gulbadin Naib",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 211,
       "team": "Afghanistan",
       "wickets": 9

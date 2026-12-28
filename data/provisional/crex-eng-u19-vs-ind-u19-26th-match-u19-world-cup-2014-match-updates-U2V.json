@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "AW.3.8.0.0.12.7.2.3WO.1C6/-/",
+          "B0.2.8.0.0.16.8.2.1IO.1C6/-/",
+          "7M.48.85.3.0.197.111.2.6IC.ZZ/-/",
+          "72.0.1.0.0.17.8.2.1IO.ZZ/-/",
+          "AU.7.18.1.0.49.24.2.1IO.ZZ/-/",
+          "AV.68.99.6.0.240.147.4.1IV/-/",
+          "B2.52.46.4.0/-",
+          "DSM.7.12.1.0.257.161.2.3IT.6IC/-/",
+          "75.16.18.2.0.287.196.4.3WO/-/",
+          "BM.7.5.0.0/-",
+          "AY/-"
+        ],
+        "bowl": [
+          "1IO.55.60.1.3",
+          "3WO.44.60.2.1",
+          "6IC.27.60.0.1",
+          "3HH.35.60.0.0",
+          "3IT.21.24.0.1",
+          "3GO.38.36.0.0"
+        ],
+        "extras": "0.1.10.0.0",
+        "names": {
+          "1C6": "Joe Clarke",
+          "1IO": "Matthew Fisher",
+          "1IV": "Jonathan Tattersall",
+          "2": "Ganapathi Vignesh",
+          "3GO": "Rob Jones",
+          "3HH": "Will Rhodes",
+          "3IT": "Ryan Higgins",
+          "3WO": "Jack Winslade",
+          "6IC": "Rob Sayer",
+          "72": "Sanju Samson",
+          "75": "Kuldeep Yadav",
+          "7M": "Vijay Zol",
+          "AU": "Ricky Bhui",
+          "AV": "Deepak Hooda",
+          "AW": "Ankush Bains",
+          "AY": "Monu Kumar Singh",
+          "B0": "Akhil Herwadkar",
+          "B2": "Sarfaraz Khan",
+          "BM": "Chama Milind",
+          "DSM": "Aamir Gani",
+          "ZZ": "Ben Duckett"
+        },
+        "partnerships": []
+      },
       "runs": 221,
       "team": "India U19",
       "wickets": 8
     },
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "1IV.23.34.3.0.65.41.3.AV/-/",
+          "3JA.10.20.1.0.43.30.5.AY/-/",
+          "3IT.1.7.0.0.54.36.2.BM.72/-/",
+          "ZZ.61.64.7.0.178.138.2.75.7M/-/",
+          "1BG.24.45.2.0.155.117.2.DSM.72/-/",
+          "3HH.10.23.1.0.202.148.1.75/-/",
+          "1C6.42.45.6.0.273.199.2.75.7M/-/",
+          "3GO.28.46.1.0/-",
+          "6IC.10.11.1.0/-",
+          "3WO/-",
+          "1IO/-"
+        ],
+        "bowl": [
+          "BM.27.43.1.1",
+          "AY.21.30.0.1",
+          "AV.59.60.0.1",
+          "DSM.37.60.1.1",
+          "75.46.60.0.3",
+          "B2.32.42.0.0"
+        ],
+        "extras": "0.0.13.0.0",
+        "names": {
+          "1BG": "Ed Barnard",
+          "1C6": "Joe Clarke",
+          "1IO": "Matthew Fisher",
+          "1IV": "Jonathan Tattersall",
+          "2": "Ganapathi Vignesh",
+          "3GO": "Rob Jones",
+          "3HH": "Will Rhodes",
+          "3IT": "Ryan Higgins",
+          "3JA": "Harry Finch",
+          "3WO": "Jack Winslade",
+          "6IC": "Rob Sayer",
+          "72": "Sanju Samson",
+          "75": "Kuldeep Yadav",
+          "7M": "Vijay Zol",
+          "AV": "Deepak Hooda",
+          "AY": "Monu Kumar Singh",
+          "B2": "Sarfaraz Khan",
+          "BM": "Chama Milind",
+          "DSM": "Aamir Gani",
+          "ZZ": "Ben Duckett"
+        },
+        "partnerships": []
+      },
       "runs": 222,
       "team": "England U19",
       "wickets": 7

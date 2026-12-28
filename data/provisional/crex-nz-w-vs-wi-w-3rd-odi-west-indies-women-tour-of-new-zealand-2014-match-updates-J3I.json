@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PA.14.23.2.0.45.30.2.6VA.Q3/41.47-80.83/",
+          "6ZL.24.48.2.0.94.60.4.89G/23.06-57.76/",
+          "38C.25.36.2.0.132.86.5.67N/22.36-65.43/",
+          "1HN.15.35.1.0.145.90.1.PD/23.67-68.62/",
+          "Q7.21.41.2.0.200.124.2.10D.Q3/27.22-68.45/",
+          "88E.22.46.2.0.250.168.2.10D.8H8/27.05-68.44/",
+          "13V.57.40.7.1.271.195.2.SY.Q3/28.23-79.12/",
+          "VH.4.101.0.0.279.201.5.67N/16.47-58.29/",
+          "38Q.13.14.0.0/6.05-49.18",
+          "67I.10.11.0.0/0.00-90.90",
+          "RM/6.00-40.00"
+        ],
+        "bowl": [
+          "8H8.37.60.1.0",
+          "6VA.43.60.1.1",
+          "67N.39.56.1.2",
+          "SY.43.42.0.1",
+          "PD.19.42.1.1",
+          "89G.4.10.0.0",
+          "10D.33.30.0.2"
+        ],
+        "extras": "0.3.9.4.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "13V": "Rachel Holly Priest",
+          "1HN": "Maddy Green",
+          "38C": "Sara McGlashan",
+          "38Q": "Morna Nielsen",
+          "67I": "Felicity Leydon-Davis",
+          "67N": "Shaquana Quintyne",
+          "6VA": "Vanessa Watts",
+          "6ZL": "Sam Curtis",
+          "88E": "Nicola Jane Browne",
+          "89G": "Shanel Daley",
+          "8H8": "Subrina Munroe",
+          "PA": "Suzie Bates",
+          "PD": "Stafanie Taylor",
+          "Q3": "Merissa Aguilleira",
+          "Q7": "Katie Perkins",
+          "RM": "Holly Huddleston",
+          "SY": "Tremayne Smartt",
+          "VH": "Frances Mackay"
+        },
+        "partnerships": []
+      },
       "runs": 221,
       "team": "New Zealand Women",
       "wickets": 8
     },
     {
       "balls": 224,
+      "card": {
+        "bat": [
+          "TZ.18.45.1.0.87.45.2.67I.1HN/14.70-53.33/",
+          "67N.1.9.0.0.19.6.4.38C.13V/17.85-50.95/",
+          "QM.22.36.4.0.89.45.1.67I/19.53-56.44/",
+          "Q3.4.16.1.0.113.60.5.67I/20.61-57.66/",
+          "89G.20.17.3.0.131.76.2.88E.Q7/19.62-54.52/",
+          "PD.9.24.0.0.167.80.2.88E.13V/43.63-68.63/",
+          "10D.0.1.0.0.134.76.4.13V.38C/15.00-62.81/",
+          "VL.0.10.0.0.149.78.1.VH/10.90-64.10/",
+          "SY.11.38.0.0.224.114.2.67I.38C/6.03-51.64/",
+          "6VA.18.23.2.0.211.112.2.67I.PA/-/",
+          "8H8.0.7.0.0/4.50-20.00"
+        ],
+        "bowl": [
+          "38Q.10.42.3.0",
+          "88E.34.60.0.2",
+          "RM.24.30.2.0",
+          "67I.18.50.1.5",
+          "VH.25.42.3.1"
+        ],
+        "extras": "1.2.6.2.0",
+        "names": {
+          "10D": "Stacy-Ann King",
+          "13V": "Rachel Holly Priest",
+          "1HN": "Maddy Green",
+          "38C": "Sara McGlashan",
+          "38Q": "Morna Nielsen",
+          "67I": "Felicity Leydon-Davis",
+          "67N": "Shaquana Quintyne",
+          "6VA": "Vanessa Watts",
+          "88E": "Nicola Jane Browne",
+          "89G": "Shanel Daley",
+          "8H8": "Subrina Munroe",
+          "PA": "Suzie Bates",
+          "PD": "Stafanie Taylor",
+          "Q3": "Merissa Aguilleira",
+          "Q7": "Katie Perkins",
+          "QM": "Shemaine Campbelle",
+          "RM": "Holly Huddleston",
+          "SY": "Tremayne Smartt",
+          "TZ": "Natasha McLean",
+          "VH": "Frances Mackay",
+          "VL": "Chinelle Henry"
+        },
+        "partnerships": []
+      },
       "runs": 114,
       "team": "West Indies Women",
       "wickets": 10

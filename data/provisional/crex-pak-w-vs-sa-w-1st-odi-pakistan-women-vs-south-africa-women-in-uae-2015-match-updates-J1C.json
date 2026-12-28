@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "88P.6.22.0.0.0.15.2.10P.Q0/15.03-51.59/",
+          "PS.49.69.3.0.0.103.3.Q6/28.56-62.62/",
+          "PW.99.129.7.0.0.216.4.PB/30.19-58.27/",
+          "U2.4.7.0.0.0.111.2.Q6.10P/20.83-49.73/",
+          "Q2.7.18.0.0.0.123.2.Q6.10P/17.91-43.23/",
+          "R0.4.12.0.0.0.142.2.Q6.Q0/18.95-63.25/",
+          "67H.35.45.3.0/15.89-52.23",
+          "X5/11.17-43.23",
+          "71L/2.70-36.48",
+          "SJ/3.00-24.09",
+          "8H3/9.07-44.40"
+        ],
+        "bowl": [
+          "10P.30.48.0.1",
+          "Q8.29.42.0.0",
+          "SP.21.18.0.0",
+          "PH.21.42.0.0",
+          "WC.31.30.0.0",
+          "Q6.38.60.0.4",
+          "67R.43.60.0.0"
+        ],
+        "extras": "3.0.7.2.0",
+        "names": {
+          "10P": "Shabnim Ismail",
+          "67H": "Asmavia Iqbal",
+          "67R": "Marcia Letsoalo",
+          "71L": "Sania Khan",
+          "88P": "Marina Iqbal",
+          "8H3": "Rabiya Shah",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "PS": "Javeria Khan",
+          "PW": "Bismah Maroof",
+          "Q0": "Trisha Chetty",
+          "Q2": "Sana Mir",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "R0": "Nida Dar",
+          "SJ": "Anam Amin",
+          "SP": "Masabata Klaas",
+          "U2": "Nain Abidi",
+          "WC": "Yolani Fourie",
+          "X5": "Kainat Imtiaz"
+        },
+        "partnerships": []
+      },
       "runs": 216,
       "team": "Pakistan Women",
       "wickets": 6
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "6YD.3.19.0.0.0.16.4.U2/10.00-49.07/",
+          "Q0.32.72.3.0.0.78.2.R0.PW/27.87-65.73/",
+          "Q8.15.51.0.0.0.59.2.Q2.U2/30.35-72.74/",
+          "PR.27.43.2.0.0.101.2.67H.Q2/32.98-67.67/",
+          "Q6.8.19.1.0.0.78.2.PW.71L/24.31-62.70/",
+          "PB.25.28.2.1.0.138.2.SJ.71L/36.43-84.22/",
+          "PH.21.28.1.0.0.148.2.Q2.R0/36.25-66.09/",
+          "10P.2.6.0.0.0.143.2.SJ.Q2/10.26-55.92/",
+          "WC.0.2.0.0.0.143.2.SJ.88P/8.60-54.43/",
+          "67R.7.13.0.0/6.18-36.75",
+          "SP.6.19.0.0/5.53-43.75"
+        ],
+        "bowl": [
+          "67H.26.48.2.1",
+          "71L.33.54.0.0",
+          "Q2.22.54.0.2",
+          "X5.16.12.0.0",
+          "SJ.24.60.1.3",
+          "R0.20.48.2.1",
+          "PW.15.24.1.1"
+        ],
+        "extras": "1.2.10.0.0",
+        "names": {
+          "10P": "Shabnim Ismail",
+          "67H": "Asmavia Iqbal",
+          "67R": "Marcia Letsoalo",
+          "6YD": "Nadine Moodley",
+          "71L": "Sania Khan",
+          "88P": "Marina Iqbal",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "PR": "Mignon du Preez",
+          "PW": "Bismah Maroof",
+          "Q0": "Trisha Chetty",
+          "Q2": "Sana Mir",
+          "Q6": "Sune Luus",
+          "Q8": "Marizanne Kapp",
+          "R0": "Nida Dar",
+          "SJ": "Anam Amin",
+          "SP": "Masabata Klaas",
+          "U2": "Nain Abidi",
+          "WC": "Yolani Fourie",
+          "X5": "Kainat Imtiaz"
+        },
+        "partnerships": []
+      },
       "runs": 159,
       "team": "South Africa Women",
       "wickets": 9

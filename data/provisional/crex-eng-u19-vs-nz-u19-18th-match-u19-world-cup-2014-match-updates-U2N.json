@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "3JA.30.66.2.0.134.70.1.5FT/-/",
+          "1AR.2.13.0.0.30.13.2.4Y3.4WB/-/",
+          "3IT.83.123.5.2.284.199.2.4Y3.13F/-/",
+          "1IV.12.21.2.0.168.88.5.I8C/-/",
+          "1BG.0.3.0.0.172.89.4.4WB/-/",
+          "3HH.31.38.3.0.245.135.2.I89.4WB/-/",
+          "1C6.33.23.6.0.282.199.2.13F.I89/-/",
+          "6IC.13.6.1.1.299.227.2.4Y3.4WX/-/",
+          "3GO.16.10.2.0/-",
+          "3WO.0.0.0.0/-",
+          "1IO/-"
+        ],
+        "bowl": [
+          "4Y3.57.60.3.3",
+          "13F.50.54.1.1",
+          "5G1.34.42.1.0",
+          "5FT.19.60.3.1",
+          "I8C.35.60.1.1",
+          "4WA.11.12.0.0",
+          "I89.6.6.0.1",
+          "4WX.16.6.0.0"
+        ],
+        "extras": "1.0.5.3.0",
+        "names": {
+          "13F": "Kyle Jamieson",
+          "1AR": "Dominic Sibley",
+          "1BG": "Ed Barnard",
+          "1C6": "Joe Clarke",
+          "1IO": "Matthew Fisher",
+          "1IV": "Jonathan Tattersall",
+          "3GO": "Rob Jones",
+          "3HH": "Will Rhodes",
+          "3IT": "Ryan Higgins",
+          "3JA": "Harry Finch",
+          "3WO": "Jack Winslade",
+          "4": "Kuthethur Vasudevadas",
+          "4WA": "Leo Carter",
+          "4WB": "Ken McClure",
+          "4WX": "Robert O'Donnell",
+          "4Y3": "Brett Randell",
+          "5FT": "Jeremy Benton",
+          "5G1": "Shawn Hicks",
+          "6IC": "Rob Sayer",
+          "I89": "Raki Weerasundara",
+          "I8C": "Dane Watson"
+        },
+        "partnerships": []
+      },
       "runs": 229,
       "team": "England U19",
       "wickets": 8
     },
     {
       "balls": 217,
+      "card": {
+        "bat": [
+          "I89.41.62.4.0.115.62.5.6IC/-/",
+          "JX.0.1.0.0.4.3.5.1IO/-/",
+          "4WB.3.9.0.0.18.15.1.1IO/-/",
+          "4WX.1.14.0.0.61.33.1.1IO/-/",
+          "5G1.21.43.1.0.152.81.2.3WO.3GO/-/",
+          "4WA.8.18.1.0.140.74.5.6IC/-/",
+          "I8A.16.29.1.0.217.114.4.1IV/-/",
+          "13F.0.1.0.0.153.81.1.3WO/-/",
+          "4Y3.10.28.1.0.196.98.2.3GO.3HH/-/",
+          "I8C.4.5.0.0.205.108.2.3GO.1C6/-/",
+          "5FT.3.7.0.0/-"
+        ],
+        "bowl": [
+          "1IO.18.37.0.3",
+          "3WO.23.48.2.2",
+          "6IC.21.42.0.2",
+          "3HH.18.30.0.0",
+          "3GO.33.60.0.2"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "13F": "Kyle Jamieson",
+          "1C6": "Joe Clarke",
+          "1IO": "Matthew Fisher",
+          "1IV": "Jonathan Tattersall",
+          "3GO": "Rob Jones",
+          "3HH": "Will Rhodes",
+          "3WO": "Jack Winslade",
+          "4": "Kuthethur Vasudevadas",
+          "4WA": "Leo Carter",
+          "4WB": "Ken McClure",
+          "4WX": "Robert O'Donnell",
+          "4Y3": "Brett Randell",
+          "5FT": "Jeremy Benton",
+          "5G1": "Shawn Hicks",
+          "6IC": "Rob Sayer",
+          "I89": "Raki Weerasundara",
+          "I8A": "Luke Williamson",
+          "I8C": "Dane Watson",
+          "JX": "Tim Seifert"
+        },
+        "partnerships": []
+      },
       "runs": 114,
       "team": "New Zealand U19",
       "wickets": 10

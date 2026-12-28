@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 285,
+      "card": {
+        "bat": [
+          "P5.8.17.2.0.29.8.2.Q8.Q0/42.61-84.71/",
+          "PY.16.54.3.0.106.40.8.PH.Q0/34.83-58.26/",
+          "PM.1.18.0.0.68.9.4.Q0.WC/35.60-65.01/",
+          "QL.59.59.9.1.185.109.2.6XC.PH/20.48-90.14/",
+          "P9.23.36.2.0.180.107.8.WC.Q0/51.14-82.80/",
+          "PN.42.39.5.1.267.176.2.6XC.Q0/35.17-70.98/",
+          "67C.13.24.2.0.231.151.2.67R.Q0/-/",
+          "QO.12.23.0.0.273.176.3.67R/14.71-12.10/",
+          "R7.0.5.0.0.280.180.2.6XC.PB/9.65-57.78/",
+          "2X5.4.7.0.0/8.19-63.47",
+          "8HC.0.3.0.0.285.180.2.67R.6XC/-/"
+        ],
+        "bowl": [
+          "Q8.28.48.3.1",
+          "SA.19.54.5.0",
+          "67R.46.57.0.3",
+          "PB.10.6.0.0",
+          "PH.35.48.1.1",
+          "6XC.28.48.1.3",
+          "WC.14.24.0.1"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "67C": "Vellaswamy Vanitha",
+          "67R": "Marcia Letsoalo",
+          "6XC": "Sunette Loubser",
+          "8HC": "Shubhlakshmi Sharma",
+          "P5": "Smriti Mandhana",
+          "P9": "Mithali Raj",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "PY": "Punam Raut",
+          "Q0": "Trisha Chetty",
+          "Q8": "Marizanne Kapp",
+          "QL": "Shikha Pandey",
+          "QO": "Jhulan Goswami",
+          "R7": "Sushma Verma",
+          "SA": "Ayabonga Khaka",
+          "WC": "Yolani Fourie"
+        },
+        "partnerships": []
+      },
       "runs": 180,
       "team": "India Women",
       "wickets": 10
     },
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "PB.0.4.0.0.4.0.1.QO/37.73-84.77/",
+          "Q0.9.17.2.0.30.13.1.QO/18.33-76.92/",
+          "6YD.54.90.7.0.169.121.3.PM/-/",
+          "PR.46.59.6.0.171.122.1.PM/31.95-66.72/",
+          "Q8.14.20.1.0.214.146.4.67C/28.74-70.12/",
+          "PH.20.52.2.0/36.25-66.09",
+          "8LS.0.2.0.0.220.148.1.2X5/-/",
+          "6XC.23.44.3.0/-",
+          "SA/4.95-43.88",
+          "67R/-",
+          "WC/-"
+        ],
+        "bowl": [
+          "QO.27.60.1.2",
+          "8HC.42.54.0.0",
+          "QL.21.24.0.0",
+          "2X5.22.60.0.1",
+          "PM.35.60.0.2",
+          "PN.27.30.0.0"
+        ],
+        "extras": "4.6.8.0.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "67C": "Vellaswamy Vanitha",
+          "67R": "Marcia Letsoalo",
+          "6XC": "Sunette Loubser",
+          "6YD": "Nadine Moodley",
+          "8HC": "Shubhlakshmi Sharma",
+          "8LS": "Nonkhululeko Thabethe",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "PM": "Deepti Sharma",
+          "PN": "Harmanpreet Kaur",
+          "PR": "Mignon du Preez",
+          "Q0": "Trisha Chetty",
+          "Q8": "Marizanne Kapp",
+          "QL": "Shikha Pandey",
+          "QO": "Jhulan Goswami",
+          "SA": "Ayabonga Khaka",
+          "WC": "Yolani Fourie"
+        },
+        "partnerships": []
+      },
       "runs": 184,
       "team": "South Africa Women",
       "wickets": 6

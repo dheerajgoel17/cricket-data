@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "1U3.47.56.7.1.124.104.5.GM/-/",
+          "1U4.27.45.3.0.82.68.2.1SP.MA/-/",
+          "8UU.62.59.6.2.195.169.3.JI/31.66-84.44/",
+          "1U6.85.80.9.0/-",
+          "JZ.28.51.3.0.264.221.2.NI.GI/21.25-68.98/",
+          "J7.9.12.1.0.300.273.2.NI.L9/34.26-86.47/",
+          "1UB/-",
+          "MU/16.04-122.63",
+          "1UF/-",
+          "1UG/-",
+          "28N/-"
+        ],
+        "bowl": [
+          "NI.51.60.1.2",
+          "MA.44.36.0.0",
+          "8S.46.60.0.0",
+          "1SP.44.54.1.1",
+          "GM.27.24.0.1",
+          "L9.33.36.0.0",
+          "JI.22.30.0.1"
+        ],
+        "extras": "5.1.6.3.0",
+        "names": {
+          "1SP": "Mirwais Ashraf",
+          "1U3": "Amjad Ali",
+          "1U4": "Andri Berenger",
+          "1U6": "Khurram Khan",
+          "1UB": "Krishnachandran Karate",
+          "1UF": "Nasir Aziz",
+          "1UG": "Saqlain Haider",
+          "28N": "Fahad Alhashmi",
+          "8S": "Mohammad Nabi",
+          "8UU": "Mohammad Shahzad",
+          "GI": "Afsar Zazai",
+          "GM": "Javed Ahmadi",
+          "J7": "Shaiman Anwar",
+          "JI": "Samiullah Shinwari",
+          "JZ": "Rohan Mustafa",
+          "L9": "Shapoor Zadran",
+          "MA": "Fareed Ahmad Malik",
+          "MU": "Mohammad Naveed",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 273,
       "team": "United Arab Emirates",
       "wickets": 5
     },
     {
       "balls": 298,
+      "card": {
+        "bat": [
+          "GM.67.45.11.1.75.91.4.1UG.KQ/23.84-75.96/",
+          "1SQ.10.19.1.0.48.60.2.28N.J7/-/",
+          "GI.14.22.0.0.95.102.2.28N.1U3/17.60-54.21/",
+          "HL.9.15.1.0.111.112.2.MU.JZ/24.67-67.31/",
+          "8S.26.41.1.0.170.148.5.JZ/27.22-84.99/",
+          "JI.19.34.1.0.193.169.3.JZ/29.84-66.57/",
+          "MG.39.42.1.3.247.219.2.1UF.1UB/22.63-105.39/",
+          "1SP.52.51.2.3/-",
+          "NI.17.26.0.1.290.258.2.1U6.1U4/17.68-77.26/",
+          "L9.7.3.0.1/7.44-41.88",
+          "MA/-"
+        ],
+        "bowl": [
+          "MU.51.60.1.1",
+          "8UU.21.12.0.0",
+          "28N.50.60.1.2",
+          "1UB.47.40.0.0",
+          "JZ.33.60.1.2",
+          "1UF.50.48.0.1",
+          "1U6.16.18.0.1"
+        ],
+        "extras": "0.8.8.0.0",
+        "names": {
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1U3": "Amjad Ali",
+          "1U4": "Andri Berenger",
+          "1U6": "Khurram Khan",
+          "1UB": "Krishnachandran Karate",
+          "1UF": "Nasir Aziz",
+          "1UG": "Saqlain Haider",
+          "28N": "Fahad Alhashmi",
+          "8S": "Mohammad Nabi",
+          "8UU": "Mohammad Shahzad",
+          "GI": "Afsar Zazai",
+          "GM": "Javed Ahmadi",
+          "HL": "Asghar Afghan",
+          "J7": "Shaiman Anwar",
+          "JI": "Samiullah Shinwari",
+          "JZ": "Rohan Mustafa",
+          "KQ": "Ahmed Raza",
+          "L9": "Shapoor Zadran",
+          "MA": "Fareed Ahmad Malik",
+          "MG": "Shafiqullah Shafiq",
+          "MU": "Mohammad Naveed",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 276,
       "team": "Afghanistan",
       "wickets": 8

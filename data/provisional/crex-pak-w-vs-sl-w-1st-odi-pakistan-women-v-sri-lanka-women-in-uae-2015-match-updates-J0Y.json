@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PE.49.76.5.1.173.84.5.Q2/31.91-68.89/",
+          "6XD.14.41.1.0.83.41.1.6YM/10.08-39.03/",
+          "QN.7.30.0.0.123.56.2.67J.PS/18.44-0.00/",
+          "708.1.5.0.0.131.59.2.R0.U2/15.47-38.85/",
+          "QC.43.64.1.0.261.144.1.Q2/18.93-48.17/",
+          "QZ.1.9.0.0.186.88.1.PW/14.84-50.49/",
+          "67A.5.7.0.0.207.109.1.67J/15.62-75.10/",
+          "RX.3.17.0.0.238.125.4.SK/12.77-55.73/",
+          "QW.28.30.2.0/12.66-57.43",
+          "6YB.15.21.0.0/10.83-46.59",
+          "RE/8.52-38.13"
+        ],
+        "bowl": [
+          "67H.21.42.2.0",
+          "6YK.19.30.0.0",
+          "6YM.31.54.2.1",
+          "Q2.43.54.0.2",
+          "67J.28.60.0.2",
+          "R0.28.48.0.1",
+          "PW.6.12.0.1"
+        ],
+        "extras": "0.2.10.0.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "67H": "Asmavia Iqbal",
+          "67J": "Sadia Yousuf",
+          "6XD": "Lasanthi Madushani",
+          "6YB": "Maduri Samuddika",
+          "6YK": "Qanita Jalil",
+          "6YM": "Sumaiya Siddiqi",
+          "708": "Chamari Polgampola",
+          "PE": "Chamari Athapaththu",
+          "PS": "Javeria Khan",
+          "PW": "Bismah Maroof",
+          "Q2": "Sana Mir",
+          "QC": "Dilani Manodara",
+          "QN": "Shashikala Siriwardene",
+          "QW": "Sripali Weerakkody",
+          "QZ": "Hasini Perera",
+          "R0": "Nida Dar",
+          "RE": "Inoka Ranaweera",
+          "RX": "Ama Kanchana",
+          "SK": "Sidra Nawaz",
+          "U2": "Nain Abidi"
+        },
+        "partnerships": []
+      },
       "runs": 178,
       "team": "Sri Lanka Women",
       "wickets": 8
     },
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "88P.69.123.6.0.266.150.2.RE.RX/15.03-51.59/",
+          "PS.30.68.3.0.126.68.2.RE.QN/28.56-62.62/",
+          "PW.6.17.1.0.149.77.5.RE/30.19-58.27/",
+          "U2.0.8.0.0.164.80.3.QN/20.83-49.73/",
+          "Q2.11.27.1.0.219.108.5.6YB/17.91-43.23/",
+          "R0.37.36.4.0/18.95-63.25",
+          "67H.12.14.1.0/15.89-52.23",
+          "6YK/8.80-59.70",
+          "SK/9.08-49.72",
+          "6YM/5.44-34.02",
+          "67J/2.46-12.54"
+        ],
+        "bowl": [
+          "QW.20.28.2.0",
+          "67A.11.24.0.0",
+          "RX.31.36.0.0",
+          "6YB.22.60.2.1",
+          "RE.28.60.2.3",
+          "QN.35.60.0.1",
+          "708.24.24.0.0"
+        ],
+        "extras": "0.9.5.1.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "67H": "Asmavia Iqbal",
+          "67J": "Sadia Yousuf",
+          "6YB": "Maduri Samuddika",
+          "6YK": "Qanita Jalil",
+          "6YM": "Sumaiya Siddiqi",
+          "708": "Chamari Polgampola",
+          "88P": "Marina Iqbal",
+          "PS": "Javeria Khan",
+          "PW": "Bismah Maroof",
+          "Q2": "Sana Mir",
+          "QN": "Shashikala Siriwardene",
+          "QW": "Sripali Weerakkody",
+          "R0": "Nida Dar",
+          "RE": "Inoka Ranaweera",
+          "RX": "Ama Kanchana",
+          "SK": "Sidra Nawaz",
+          "U2": "Nain Abidi"
+        },
+        "partnerships": []
+      },
       "runs": 180,
       "team": "Pakistan Women",
       "wickets": 5

@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 267,
+      "card": {
+        "bat": [
+          "1W0.16.36.2.0.71.39.2.BWP.5HB/-/",
+          "FW.12.25.2.0.49.23.2.B4.5HB/-/",
+          "AO4.15.35.2.0.116.56.2.BWP.5HB/-/",
+          "4QP.4.10.1.0.98.46.2.1EN.I85/-/",
+          "31Y.0.2.0.0.100.46.2.1EN.5HB/-/",
+          "CYZ.12.39.1.0.175.10000000000002.72.3.CGC/-/",
+          "322.1.13.0.0.136.60.2.1EN.5HB/-/",
+          "1CZ.22.44.2.0.247.117.2.5ZH.1EN/-/",
+          "13P.37.54.4.0/-",
+          "I86.1.2.0.0.256.127.2.CGC.5HB/-/",
+          "721.0.7.0.0.267.131.1.1EN/-/"
+        ],
+        "bowl": [
+          "B4.26.60.1.1",
+          "5ZH.40.60.1.1",
+          "BWP.29.60.2.2",
+          "1EN.15.45.2.4",
+          "CGC.19.42.0.2"
+        ],
+        "extras": "0.2.9.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13P": "Amad Butt",
+          "1CZ": "Zafar Gohar",
+          "1EN": "Corbin Bosch",
+          "1W0": "Sami Aslam",
+          "3": "Joginder Sharma",
+          "31Y": "Kamran Ghulam",
+          "322": "Saifullah Bangash",
+          "4QP": "Saud Shakeel",
+          "5HB": "Clyde Fortuin",
+          "5ZH": "Ngazibini Sigwili",
+          "721": "Zia-ul-Haq",
+          "AO4": "Hasan Raza",
+          "B4": "Kagiso Rabada",
+          "BWP": "Justin Dill",
+          "CGC": "Yaseen Valli",
+          "CYZ": "Ameer Hamza",
+          "FW": "Imam-ul-Haq",
+          "I85": "Driaan Bruwer",
+          "I86": "Karamat Ali"
+        },
+        "partnerships": []
+      },
       "runs": 131,
       "team": "Pakistan U19",
       "wickets": 10
     },
     {
       "balls": 253,
+      "card": {
+        "bat": [
+          "EY.66.125.6.0/-",
+          "5HB.1.8.0.0.22.10.2.13P.AO4/-/",
+          "1G5.9.26.2.0.70.28.5.I86/-/",
+          "I8F.40.68.2.0.193.99.2.I86.322/-/",
+          "CGC.1.2.0.0.199.100.1.721/-/",
+          "I8E.14.24.2.0/-",
+          "I85/-",
+          "1EN/-",
+          "B4/-",
+          "BWP/-",
+          "5ZH/-"
+        ],
+        "bowl": [
+          "721.27.54.2.1",
+          "13P.30.36.0.1",
+          "1CZ.21.60.3.0",
+          "I86.24.60.0.2",
+          "31Y.23.36.0.0",
+          "4QP.9.7.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "13P": "Amad Butt",
+          "1CZ": "Zafar Gohar",
+          "1EN": "Corbin Bosch",
+          "1G5": "Jason Smith",
+          "3": "Joginder Sharma",
+          "31Y": "Kamran Ghulam",
+          "322": "Saifullah Bangash",
+          "4QP": "Saud Shakeel",
+          "5HB": "Clyde Fortuin",
+          "5ZH": "Ngazibini Sigwili",
+          "721": "Zia-ul-Haq",
+          "AO4": "Hasan Raza",
+          "B4": "Kagiso Rabada",
+          "BWP": "Justin Dill",
+          "CGC": "Yaseen Valli",
+          "EY": "Aiden Markram",
+          "I85": "Driaan Bruwer",
+          "I86": "Karamat Ali",
+          "I8E": "Bradley Dial",
+          "I8F": "Greg Oldfield"
+        },
+        "partnerships": []
+      },
       "runs": 134,
       "team": "South Africa U19",
       "wickets": 4

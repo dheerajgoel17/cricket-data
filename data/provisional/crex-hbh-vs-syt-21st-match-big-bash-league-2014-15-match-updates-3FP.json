@@ -5,12 +5,100 @@
   "innings": [
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "5F.5.11.0.0.23.13.2.F.1LH/-/",
+          "BS.4.4.1.0.5.5.2.1YF.1PI/-/",
+          "5M.6.14.0.0.30.16.1.1YF/-/",
+          "I.9.9.1.0.49.27.1.1Y1/-/",
+          "1J1.22.36.1.0.90.75.2.1I8.9B/-/",
+          "1XP.26.22.1.1.97.75.1.1YF/-/",
+          "1MP.1.2.0.0.102.77.2.1YF.9B/-/",
+          "8F.1.4.0.0/-",
+          "1MW/-",
+          "9H/-",
+          "1VR/-"
+        ],
+        "bowl": [
+          "1YF.11.24.0.4",
+          "F.9.18.0.1",
+          "1I8.21.18.0.1",
+          "1Y1.22.24.0.1",
+          "J9.14.18.0.0"
+        ],
+        "extras": "0.0.3.0.0",
+        "names": {
+          "1I8": "Tim Bresnan",
+          "1J1": "Mark Cosgrove",
+          "1LH": "Xavier Doherty",
+          "1MP": "Chris Hartley",
+          "1MW": "Nathan Hauritz",
+          "1PI": "Michael Hill",
+          "1VR": "Josh Lalor",
+          "1XP": "Daniel Hughes",
+          "1Y1": "Evan Gulbis",
+          "1YF": "Jake Reed",
+          "5F": "Jacques Kallis",
+          "5M": "Aiden Blizzard",
+          "8F": "Pat Cummins",
+          "9B": "Ben Dunk",
+          "9H": "Gurinder Sandhu",
+          "BS": "Jason Roy",
+          "F": "Ben Hilfenhaus",
+          "I": "Michael Hussey",
+          "J9": "Shoaib Malik"
+        },
+        "partnerships": []
+      },
       "runs": 77,
       "team": "Sydney Thunder",
       "wickets": 7
     },
     {
       "balls": 82,
+      "card": {
+        "bat": [
+          "9B.22.18.3.0.29.30.2.9H.5F/-/",
+          "1PI.24.23.3.0.56.62.2.5F.1MW/-/",
+          "1VA.0.2.0.0.36.35.1.8F/-/",
+          "J9.18.15.1.0.68.73.2.5F.BS/-/",
+          "H.9.17.1.0/-",
+          "1Y1.0.3.0.0.75.77.1.9H/-/",
+          "1I8.5.4.1.0/-",
+          "1TA/-",
+          "1LH/-",
+          "1YF/-",
+          "F/-"
+        ],
+        "bowl": [
+          "5F.18.24.0.2",
+          "1VR.12.10.0.0",
+          "8F.26.24.0.1",
+          "9H.17.18.0.2",
+          "1MW.7.6.0.0"
+        ],
+        "extras": "0.4.2.0.0",
+        "names": {
+          "1I8": "Tim Bresnan",
+          "1LH": "Xavier Doherty",
+          "1MW": "Nathan Hauritz",
+          "1PI": "Michael Hill",
+          "1TA": "Cameron Boyce",
+          "1VA": "Jonathan Wells",
+          "1VR": "Josh Lalor",
+          "1Y1": "Evan Gulbis",
+          "1YF": "Jake Reed",
+          "5F": "Jacques Kallis",
+          "8F": "Pat Cummins",
+          "9B": "Ben Dunk",
+          "9H": "Gurinder Sandhu",
+          "BS": "Jason Roy",
+          "F": "Ben Hilfenhaus",
+          "H": "George Bailey",
+          "J9": "Shoaib Malik"
+        },
+        "partnerships": []
+      },
       "runs": 84,
       "team": "Hobart Hurricanes",
       "wickets": 5

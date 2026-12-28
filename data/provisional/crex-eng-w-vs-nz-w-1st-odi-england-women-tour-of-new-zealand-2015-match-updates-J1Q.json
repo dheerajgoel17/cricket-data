@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "PA.106.113.14.0.213.178.2.RF.67L/41.47-80.83/",
+          "13V.52.85.8.0.184.157.2.PI.PJ/28.23-79.12/",
+          "P8.1.7.0.0.194.158.1.PI/38.33-75.44/",
+          "PG.6.12.0.0.227.182.2.PI.67L/30.27-82.69/",
+          "5Z6.3.13.0.0.230.182.1.38X/10.64-43.93/",
+          "38C.0.3.0.0.236.182.3.PI/22.36-65.43/",
+          "Q7.27.31.3.0/27.22-68.45",
+          "RO.12.18.1.0.267.210.2.Q4.R3/16.41-77.28/",
+          "67G.3.9.0.0.284.222.2.RG.PO/11.68-74.20/",
+          "RV.11.11.1.0/8.69-76.18",
+          "38Q/6.05-49.18"
+        ],
+        "bowl": [
+          "Q4.34.60.1.1",
+          "RG.43.36.0.1",
+          "R3.28.24.0.0",
+          "38X.35.60.1.1",
+          "RF.44.60.0.1",
+          "PI.47.60.0.4"
+        ],
+        "extras": "0.9.8.2.0",
+        "names": {
+          "13V": "Rachel Holly Priest",
+          "38C": "Sara McGlashan",
+          "38Q": "Morna Nielsen",
+          "38X": "Rebecca Grundy",
+          "5Z6": "Kate Ebrahim",
+          "67G": "Erin Bermingham",
+          "67L": "Lydia Greenway",
+          "P8": "Amy Satterthwaite",
+          "PA": "Suzie Bates",
+          "PG": "Sophie Devine",
+          "PI": "Heather Knight",
+          "PJ": "Nat Sciver-Brunt",
+          "PO": "Sarah Jane Taylor",
+          "Q4": "Katherine Sciver-Brunt",
+          "Q7": "Katie Perkins",
+          "R3": "Jenny Gunn",
+          "RF": "Danielle Hazell",
+          "RG": "Anya Shrubsole",
+          "RO": "Anna Peterson",
+          "RV": "Lea Tahuhu"
+        },
+        "partnerships": []
+      },
       "runs": 240,
       "team": "New Zealand Women",
       "wickets": 8
     },
     {
       "balls": 272,
+      "card": {
+        "bat": [
+          "32J.26.47.3.0.90.51.4.38C/38.16-0.00/",
+          "PI.11.19.2.0.39.26.4.5Z6.13V/36.25-72.51/",
+          "QG.3.5.0.0.46.31.2.RV.67G/23.25-66.29/",
+          "PO.16.47.0.0.158.80.2.38Q.PA/38.26-82.32/",
+          "67L.27.52.4.0.175.93.1.67G/30.04-62.58/",
+          "PJ.23.33.3.0.233.125.2.PG.PA/42.99-94.68/",
+          "R3.1.8.0.0.189.98.1.67G/19.62-57.19/",
+          "Q4.8.17.0.0.221.115.2.PG.5Z6/18.17-75.80/",
+          "RF.17.24.2.0.268.172.4.38C.PG/17.19-81.67/",
+          "RG.29.19.4.1.272.173.2.PA.13V/10.56-80.74/",
+          "38X.1.1.0.0/3.00-30.00"
+        ],
+        "bowl": [
+          "RV.34.48.0.1",
+          "38Q.42.60.0.1",
+          "PG.30.42.1.2",
+          "PA.17.32.0.1",
+          "67G.20.60.1.2",
+          "Q7.22.30.1.0"
+        ],
+        "extras": "1.7.3.0.0",
+        "names": {
+          "13V": "Rachel Holly Priest",
+          "32J": "Charlotte Edwards",
+          "38C": "Sara McGlashan",
+          "38Q": "Morna Nielsen",
+          "38X": "Rebecca Grundy",
+          "5Z6": "Kate Ebrahim",
+          "67G": "Erin Bermingham",
+          "67L": "Lydia Greenway",
+          "PA": "Suzie Bates",
+          "PG": "Sophie Devine",
+          "PI": "Heather Knight",
+          "PJ": "Nat Sciver-Brunt",
+          "PO": "Sarah Jane Taylor",
+          "Q4": "Katherine Sciver-Brunt",
+          "Q7": "Katie Perkins",
+          "QG": "Lauren Winfield-Hill",
+          "R3": "Jenny Gunn",
+          "RF": "Danielle Hazell",
+          "RG": "Anya Shrubsole",
+          "RV": "Lea Tahuhu"
+        },
+        "partnerships": []
+      },
       "runs": 173,
       "team": "England Women",
       "wickets": 10

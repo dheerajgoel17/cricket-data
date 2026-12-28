@@ -6,18 +6,158 @@
   "innings": [
     {
       "balls": 892,
+      "card": {
+        "bat": [
+          "67E.192.430.24.1.886.394.2.WC.Q0/-/",
+          "P5.8.11.2.0.23.8.2.1H0.6XC/46.43-52.59/",
+          "PY.130.355.18.0.727.283.8.PH.Q0/44.00-32.92/",
+          "P9.37.51.7.0.808.344.1.6XC/43.69-699.00/",
+          "PN.17.35.2.0.877.384.2.6XC.Q8/7.60-36.53/",
+          "QO.3.6.0.0.892.400.8.6XC.Q0/24.25-3637.50/",
+          "QL.6.5.1.0/18.33-26.70",
+          "R7/0.00-0.00",
+          "R5/0.00-0.00",
+          "RJ/0.00-0.00",
+          "78F/-"
+        ],
+        "bowl": [
+          "Q8.27.96.8.0",
+          "1H0.55.114.4.1",
+          "67R.48.150.11.0",
+          "6XC.90.196.5.3",
+          "PH.90.222.8.1",
+          "WC.79.108.0.1",
+          "PR.5.6.0.0"
+        ],
+        "extras": "2.4.0.1.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "67E": "Thirush Kamini",
+          "67R": "Marcia Letsoalo",
+          "6XC": "Sunette Loubser",
+          "78F": "Niranjan N",
+          "P5": "Smriti Mandhana",
+          "P9": "Mithali Raj",
+          "PH": "Dane van Niekerk",
+          "PN": "Harmanpreet Kaur",
+          "PR": "Mignon du Preez",
+          "PY": "Punam Raut",
+          "Q0": "Trisha Chetty",
+          "Q8": "Marizanne Kapp",
+          "QL": "Shikha Pandey",
+          "QO": "Jhulan Goswami",
+          "R5": "Poonam Yadav",
+          "R7": "Sushma Verma",
+          "RJ": "Rajeshwari Gayakwad",
+          "WC": "Yolani Fourie"
+        },
+        "partnerships": []
+      },
       "runs": 400,
       "team": "India Women",
       "wickets": 6
     },
     {
       "balls": 660,
+      "card": {
+        "bat": [
+          "6YD.40.132.5.0.276.83.2.R5.P9/-/",
+          "PH.15.50.3.0.89.37.2.RJ.78F/11.00-33.33/",
+          "Q8.0.2.0.0.97.37.5.RJ/9.50-32.75/",
+          "PR.102.253.15.0.586.209.5.RJ/59.50-39.14/",
+          "67R.6.45.0.0.367.107.2.PN.P9/-/",
+          "Q0.56.135.7.0.644.234.2.PN.R7/-/",
+          "PB.4.20.1.0.635.227.5.PN/3.00-22.22/",
+          "8LS.2.8.0.0.649.234.2.RJ.P9/-/",
+          "1H0.0.4.0.0.648.234.5.PN/-/",
+          "WC.0.6.0.0.660.234.2.PN.R7/-/",
+          "6XC.0.5.0.0/-"
+        ],
+        "bowl": [
+          "QO.36.84.0.0",
+          "78F.22.60.4.0",
+          "PN.44.96.5.5",
+          "RJ.54.222.16.4",
+          "QL.15.36.3.0",
+          "R5.46.156.11.1",
+          "67E.8.6.0.0"
+        ],
+        "extras": "1.8.0.0.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "67E": "Thirush Kamini",
+          "67R": "Marcia Letsoalo",
+          "6XC": "Sunette Loubser",
+          "6YD": "Nadine Moodley",
+          "78F": "Niranjan N",
+          "8LS": "Nonkhululeko Thabethe",
+          "P9": "Mithali Raj",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "PN": "Harmanpreet Kaur",
+          "PR": "Mignon du Preez",
+          "Q0": "Trisha Chetty",
+          "Q8": "Marizanne Kapp",
+          "QL": "Shikha Pandey",
+          "QO": "Jhulan Goswami",
+          "R5": "Poonam Yadav",
+          "R7": "Sushma Verma",
+          "RJ": "Rajeshwari Gayakwad",
+          "WC": "Yolani Fourie"
+        },
+        "partnerships": []
+      },
       "runs": 234,
       "team": "South Africa Women",
       "wickets": 10
     },
     {
       "balls": 470,
+      "card": {
+        "bat": [
+          "6YD.9.22.1.0.49.26.1.QO/-/",
+          "PH.7.16.1.0.25.13.2.QO.R7/11.00-33.33/",
+          "Q8.19.56.3.0.146.59.5.RJ/9.50-32.75/",
+          "PR.17.51.3.0.143.59.8.R5.R7/59.50-39.14/",
+          "67R.0.1.0.0.470.132.2.PN.78F/-/",
+          "Q0.35.131.5.0.412.120.2.QL.R7/-/",
+          "PB.2.7.0.0.154.62.2.R5.78F/3.00-22.22/",
+          "8LS.0.26.0.0.207.67.5.PN/-/",
+          "1H0.30.135.4.0/-",
+          "WC.0.9.0.0.431.121.1.PN/-/",
+          "6XC.5.16.0.0.469.132.2.PN.78F/-/"
+        ],
+        "bowl": [
+          "QO.21.72.5.2",
+          "78F.7.12.0.0",
+          "PN.41.152.10.4",
+          "RJ.26.132.12.1",
+          "R5.22.90.6.2",
+          "QL.7.12.0.1"
+        ],
+        "extras": "6.2.0.0.0",
+        "names": {
+          "1H0": "Chloe Lesleigh Tryon",
+          "67R": "Marcia Letsoalo",
+          "6XC": "Sunette Loubser",
+          "6YD": "Nadine Moodley",
+          "78F": "Niranjan N",
+          "8LS": "Nonkhululeko Thabethe",
+          "PB": "Lizelle Lee",
+          "PH": "Dane van Niekerk",
+          "PN": "Harmanpreet Kaur",
+          "PR": "Mignon du Preez",
+          "Q0": "Trisha Chetty",
+          "Q8": "Marizanne Kapp",
+          "QL": "Shikha Pandey",
+          "QO": "Jhulan Goswami",
+          "R5": "Poonam Yadav",
+          "R7": "Sushma Verma",
+          "RJ": "Rajeshwari Gayakwad",
+          "WC": "Yolani Fourie"
+        },
+        "partnerships": []
+      },
       "runs": 132,
       "team": "South Africa Women",
       "wickets": 10
