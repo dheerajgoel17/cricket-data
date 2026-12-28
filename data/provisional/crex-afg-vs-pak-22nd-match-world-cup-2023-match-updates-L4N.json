@@ -5,12 +5,113 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4QM.58.75.5.2.135.110.5.174/42.63-94.72/",
+          "FW.17.22.2.0.61.56.2.1CG.1CE/49.67-82.96/",
+          "F2.74.92.4.1.251.206.2.174.8S/56.22-89.04/",
+          "NA.8.10.0.1.148.120.2.174.11F/40.72-90.25/",
+          "4QP.25.34.3.0.204.163.2.8S.CE/26.78-92.34/",
+          "GE.40.38.1.1.300.282.2.1CE.8S/25.60-83.84/",
+          "10Z.40.27.2.4.296.279.2.1CE.1CG/39.93-107.92/",
+          "IZ.3.3.0.0/16.00-81.11",
+          "1DV/5.71-108.11",
+          "HQ/13.96-116.72",
+          "13N/4.13-49.25"
+        ],
+        "bowl": [
+          "1CE.52.42.0.2",
+          "11F.55.48.0.0",
+          "8S.31.60.0.1",
+          "1CG.50.30.0.1",
+          "CE.41.60.0.0",
+          "174.49.60.0.3"
+        ],
+        "extras": "0.4.12.1.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "11F": "Mujeeb Ur Rahman",
+          "13N": "Haris Rauf",
+          "174": "Noor Ahmad",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1DV": "Usama Mir",
+          "4QM": "Abdullah Shafique",
+          "4QP": "Saud Shakeel",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "F2": "Babar Azam",
+          "FW": "Imam-ul-Haq",
+          "GE": "Shadab Khan",
+          "HQ": "Hasan Ali",
+          "IZ": "Shaheen Afridi",
+          "NA": "Mohammad Rizwan"
+        },
+        "partnerships": [
+          "4QM.38.39.FW.17.22.56.62",
+          "4QM.20.36.F2.33.38.54.75",
+          "F2.2.3.NA.8.10.10.13",
+          "F2.12.23.4QP.25.34.43.60",
+          "F2.27.28.GE.16.19.43.47",
+          "GE.24.18.10Z.40.27.73.50",
+          "GE.0.1.IZ.3.3.3.4"
+        ]
+      },
       "runs": 282,
       "team": "Pakistan",
       "wickets": 7
     },
     {
       "balls": 294,
+      "card": {
+        "bat": [
+          "10U.65.53.9.1.127.130.2.IZ.1DV/38.52-86.46/",
+          "10Q.87.113.10.0.201.190.2.HQ.NA/47.48-83.36/",
+          "IM.77.84.5.2/35.55-70.45",
+          "4EK.48.45.4.0/31.65-66.73",
+          "YG/28.64-65.35",
+          "1CG/24.27-82.92",
+          "8S/26.62-85.81",
+          "CE/19.20-105.41",
+          "11F/9.12-87.36",
+          "1CE/8.75-70.00",
+          "174/5.00-62.50"
+        ],
+        "bowl": [
+          "IZ.58.60.0.1",
+          "HQ.44.60.1.1",
+          "13N.53.48.1.0",
+          "1DV.55.48.0.0",
+          "GE.49.48.0.0",
+          "10Z.27.30.0.0"
+        ],
+        "extras": "0.0.8.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "10Z": "Iftikhar Ahmed",
+          "11F": "Mujeeb Ur Rahman",
+          "13N": "Haris Rauf",
+          "174": "Noor Ahmad",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1DV": "Usama Mir",
+          "4EK": "Hashmatullah Shahidi",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "GE": "Shadab Khan",
+          "HQ": "Hasan Ali",
+          "IM": "Rahmat Shah",
+          "IZ": "Shaheen Afridi",
+          "NA": "Mohammad Rizwan",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10U.65.53.10Q.62.75.130.130",
+          "10Q.25.38.IM.32.36.60.77",
+          "IM.45.48.4EK.48.45.96.96"
+        ]
+      },
       "runs": 286,
       "team": "Afghanistan",
       "wickets": 2

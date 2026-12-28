@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "EI.59.40.7.2.73.108.2.659.8E8/40.40-141.04/",
+          "4C.8.6.2.0.12.12.5.5JA/26.27-134.55/",
+          "96I.1.4.0.0.25.33.5.5JM/31.33-109.30/",
+          "27I.67.38.5.4.104.180.2.5IE.8E8/18.83-103.67/",
+          "27U.40.13.1.5.97.170.2.5I8.5UM/58.67-153.04/",
+          "5I5.1.2.0.0.100.172.2.5I8.63P/26.75-150.70/",
+          "24Z.26.9.1.3.120.224.1.5JA/13.38-116.30/",
+          "DV.14.8.3.0/12.00-135.21",
+          "D1/14.00-102.43",
+          "24M/5.25-100.00",
+          "8E4/0.00-0.00",
+          "EF/1.00-20.00"
+        ],
+        "bowl": [
+          "5I8.26.24.0.2",
+          "5JA.55.24.0.2",
+          "5JM.34.18.0.1",
+          "B70.25.12.0.0",
+          "659.36.18.0.1",
+          "5IE.43.24.0.1"
+        ],
+        "extras": "5.0.3.0.0",
+        "names": {
+          "24M": "Vyshak Vijaykumar",
+          "24Z": "Sharath BR",
+          "27I": "Krishnan Shrijith",
+          "27U": "Abhinav Manohar",
+          "4C": "Mayank Agarwal",
+          "5I5": "Manoj Bhandage",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5JA": "Abhijit Sarkar",
+          "5JM": "Subham Ghosh",
+          "5UM": "Ganesh Satish",
+          "63P": "Bikramkumar Das",
+          "659": "Amit Ali",
+          "8E4": "Vidwath Kaverappa",
+          "8E8": "Nirupam Nirmal Sen",
+          "96I": "Chethan LR",
+          "B70": "Viki Saha",
+          "D1": "Praveen Dubey",
+          "DV": "Krishnappa Gowtham",
+          "EF": "Prasidh Krishna",
+          "EI": "Devdutt Padikkal"
+        },
+        "partnerships": [
+          "EI.4.6.4C.8.6.12.12",
+          "EI.19.9.96I.1.4.21.13",
+          "EI.36.25.27I.39.23.75.48",
+          "27I.20.11.27U.40.13.62.26",
+          "27I.1.1.5I5.1.2.2.3",
+          "27I.7.3.24Z.1.1.8.4",
+          "24Z.25.8.DV.14.8.44.17"
+        ]
+      },
       "runs": 224,
       "team": "Karnataka",
       "wickets": 7
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "63P.38.24.7.0.41.60.2.24M.24Z/30.19-112.06/",
+          "5J2.0.2.0.0.6.6.2.EF.4C/11.10-90.98/",
+          "5UM.9.8.1.0.21.32.8.DV.24Z/23.44-87.92/",
+          "5I8.56.33.5.3.93.141.2.D1.DV/19.21-134.50/",
+          "8E8.12.14.1.0.67.94.1.EF/0.00-0.00/",
+          "5IU.3.4.0.0.75.104.2.DV.D1/31.00-143.71/",
+          "5V3.4.3.1.0.81.118.5.D1/16.83-101.00/",
+          "5JM.3.4.0.0.89.131.1.8E4/12.00-95.05/",
+          "5JA.8.7.1.0.109.156.2.24M.EI/2.67-61.54/",
+          "659.10.10.2.0.108.156.5.D1/4.60-82.14/",
+          "B70.0.0.0.0/2.00-28.57",
+          "5IE/10.00-111.11"
+        ],
+        "bowl": [
+          "EF.31.24.0.2",
+          "8E4.33.18.0.1",
+          "DV.30.24.0.2",
+          "24M.29.19.0.2",
+          "D1.33.24.0.3"
+        ],
+        "extras": "0.0.13.0.0",
+        "names": {
+          "24M": "Vyshak Vijaykumar",
+          "24Z": "Sharath BR",
+          "4C": "Mayank Agarwal",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IU": "Rajat Dey",
+          "5J2": "Arkaprabha Sinha",
+          "5JA": "Abhijit Sarkar",
+          "5JM": "Subham Ghosh",
+          "5UM": "Ganesh Satish",
+          "5V3": "Sankar Paul",
+          "63P": "Bikramkumar Das",
+          "659": "Amit Ali",
+          "8E4": "Vidwath Kaverappa",
+          "8E8": "Nirupam Nirmal Sen",
+          "B70": "Viki Saha",
+          "D1": "Praveen Dubey",
+          "DV": "Krishnappa Gowtham",
+          "EF": "Prasidh Krishna",
+          "EI": "Devdutt Padikkal"
+        },
+        "partnerships": [
+          "63P.5.4.5J2.0.2.6.7",
+          "63P.16.7.5UM.9.8.26.16",
+          "63P.17.13.5I8.8.7.28.21",
+          "5I8.20.12.8E8.12.14.34.27",
+          "5I8.6.4.5IU.3.4.10.9",
+          "5I8.8.3.5V3.4.3.14.7",
+          "5I8.8.4.5JM.3.4.13.10",
+          "5I8.6.3.5JA.4.1.10.4",
+          "5JA.4.5.659.10.10.15.16",
+          "5JA.0.1.B70.0.0.0.1"
+        ]
+      },
       "runs": 156,
       "team": "Tripura",
       "wickets": 10

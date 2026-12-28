@@ -5,6 +5,45 @@
   "innings": [
     {
       "balls": 0,
+      "card": {
+        "bat": [
+          "2X/-",
+          "O5/-",
+          "4I/-",
+          "AK/-",
+          "CM/-",
+          "B1/-",
+          "2Y/22.33-145.65",
+          "C3/-",
+          "7/-",
+          "BG/19.18-113.49",
+          "6/-",
+          "75/-",
+          "AJ/-",
+          "2K/-",
+          "E1/-"
+        ],
+        "bowl": [],
+        "extras": "",
+        "names": {
+          "2K": "Mohammed Shami",
+          "2X": "Rohit Sharma",
+          "2Y": "Suryakumar Yadav",
+          "4I": "Virat Kohli",
+          "6": "Ravichandran Ashwin",
+          "7": "Ravindra Jadeja",
+          "75": "Kuldeep Yadav",
+          "AJ": "Jasprit Bumrah",
+          "AK": "KL Rahul",
+          "B1": "Shreyas Iyer",
+          "BG": "Shardul Thakur",
+          "C3": "Hardik Pandya",
+          "CM": "Ishan Kishan",
+          "E1": "Mohammed Siraj",
+          "O5": "Shubman Gill"
+        },
+        "partnerships": []
+      },
       "runs": 0,
       "team": "India",
       "wickets": 0

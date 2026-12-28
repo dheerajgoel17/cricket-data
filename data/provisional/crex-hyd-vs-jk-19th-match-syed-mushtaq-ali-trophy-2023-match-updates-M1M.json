@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "64T.14.12.3.0.15.14.2.5K0.A46/21.67-121.88/",
+          "5IK.0.5.0.0.21.16.2.5WT.E0/28.14-106.49/",
+          "605.13.18.1.0.59.64.4.A2G/12.33-70.48/",
+          "4P7.14.6.2.1.30.35.2.A2G.5KE/42.27-156.57/",
+          "5JV.58.47.4.3.113.141.2.5WT.5KE/27.64-110.14/",
+          "7PI.25.18.2.1.97.113.2.5K0.15Q/14.00-84.85/",
+          "5K7.2.3.0.0.103.127.2.AX.5JK/6.33-178.13/",
+          "8DS.11.6.2.0.116.145.2.AX.A2G/-/",
+          "5JG.0.1.0.0/9.57-94.37",
+          "EO.10.4.2.0/3.00-150.00",
+          "60D/17.00-94.44",
+          "60B/10.75-186.96"
+        ],
+        "bowl": [
+          "5K0.24.18.0.2",
+          "AX.35.24.0.2",
+          "5WT.28.24.0.2",
+          "A2G.34.24.0.1",
+          "5KE.19.24.0.0",
+          "15Q.11.6.0.0"
+        ],
+        "extras": "4.4.4.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "4P7": "Abdul Samad",
+          "5IK": "Qamran Iqbal",
+          "5JG": "Abid Mushtaq",
+          "5JK": "Rahul Buddhi",
+          "5JV": "Shubham Pundir",
+          "5K0": "Ravi Teja",
+          "5K7": "Yudhvir Singh",
+          "5KE": "Tanay Thyagarajan",
+          "5WT": "Rakshan Readdi",
+          "605": "Henan Nazir Malik",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "64T": "Vivrant Sharma",
+          "7PI": "Fazil Rashid",
+          "8DS": "Sahil Lotra",
+          "A2G": "Aniketh Reddy",
+          "A46": "Bhavesh Seth",
+          "AX": "Duplicate Chama Milind",
+          "E0": "Tanmay Agarwal",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": [
+          "64T.14.12.5IK.0.5.159.120",
+          "5IK.0.0.605.13.18.0.0",
+          "605.0.0.4P7.14.6.0.0",
+          "4P7.0.0.5JV.58.47.0.0",
+          "5JV.0.0.7PI.25.18.0.0",
+          "7PI.0.0.5K7.2.3.0.0",
+          "5K7.0.0.8DS.11.6.0.0",
+          "8DS.0.0.5JG.0.1.0.0",
+          "5JG.0.0.EO.10.4.0.0"
+        ]
+      },
       "runs": 159,
       "team": "Jammu and Kashmir",
       "wickets": 8
     },
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "E0.20.13.0.2.32.56.1.5K7/33.82-127.78/",
+          "7CY.38.28.3.2.55.84.1.8DS/15.00-120.00/",
+          "15Q.58.43.3.3/41.81-137.65",
+          "5JK.35.27.2.0/29.85-127.63",
+          "5K0/7.71-98.18",
+          "AX/11.15-116.93",
+          "A46/23.00-121.05",
+          "5WT/2.00-40.00",
+          "A2G/12.00-133.33",
+          "5KE/15.60-136.84",
+          "7CZ/0.00-0.00"
+        ],
+        "bowl": [
+          "EO.28.18.0.0",
+          "60D.23.12.0.0",
+          "5K7.17.18.0.1",
+          "8DS.35.24.0.1",
+          "60B.18.12.0.0",
+          "5JV.9.6.0.0",
+          "64T.16.6.0.0",
+          "5JG.12.15.0.0"
+        ],
+        "extras": "0.2.7.0.0",
+        "names": {
+          "15Q": "Tilak Varma",
+          "5JG": "Abid Mushtaq",
+          "5JK": "Rahul Buddhi",
+          "5JV": "Shubham Pundir",
+          "5K0": "Ravi Teja",
+          "5K7": "Yudhvir Singh",
+          "5KE": "Tanay Thyagarajan",
+          "5WT": "Rakshan Readdi",
+          "60B": "Auqib Nabi",
+          "60D": "Umran Malik",
+          "64T": "Vivrant Sharma",
+          "7CY": "Rohit Rayudu",
+          "7CZ": "Chandan Sahani",
+          "8DS": "Sahil Lotra",
+          "A2G": "Aniketh Reddy",
+          "A46": "Bhavesh Seth",
+          "AX": "Duplicate Chama Milind",
+          "E0": "Tanmay Agarwal",
+          "EO": "Rasikh Salam"
+        },
+        "partnerships": [
+          "E0.20.13.7CY.38.28.160.111",
+          "7CY.0.0.15Q.58.43.0.0",
+          "15Q.0.0.5JK.35.27.0.0"
+        ]
+      },
       "runs": 160,
       "team": "Hyderabad",
       "wickets": 2

@@ -5,12 +5,110 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5LJ.32.28.4.1.51.49.1.63H/36.41-131.42/",
+          "8DI.9.16.1.0.37.37.1.63H/51.35-133.49/",
+          "C1.4.9.0.0.57.51.5.5SB/39.92-145.79/",
+          "135.31.27.2.1.95.97.2.DW.63C/49.77-177.26/",
+          "DR.15.13.0.1.91.94.4.63H/42.53-142.89/",
+          "16J.16.14.2.0/30.44-143.46",
+          "8V0.0.1.0.0.96.97.2.DW.8E0/47.43-131.23/",
+          "5LS.7.6.0.1.105.110.2.AZ.DW/15.11-144.68/",
+          "36.14.6.1.1/49.00-122.50",
+          "66U/1.50-50.00",
+          "7C9/2.00-50.00",
+          "1DG/1.67-50.00"
+        ],
+        "bowl": [
+          "DW.25.24.0.2",
+          "AZ.31.24.0.1",
+          "63H.16.24.0.2",
+          "5S6.22.12.0.0",
+          "5SB.26.24.0.1",
+          "5S8.14.12.0.0"
+        ],
+        "extras": "1.0.6.0.0",
+        "names": {
+          "135": "Sameer Rizvi",
+          "16J": "Dhruv Jurel",
+          "1DG": "Mohsin Khan",
+          "36": "Bhuvneshwar Kumar",
+          "5LJ": "Abhishek Goswami",
+          "5LS": "Shiva Singh",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5SB": "Saransh Jain",
+          "63C": "Shubham Shyamsunder Sharma",
+          "63H": "Rahul Batham",
+          "66U": "Yash Dayal",
+          "7C9": "Jasmer Dhankhar",
+          "8DI": "Karan Sharma",
+          "8E0": "Ajay Rohera",
+          "8V0": "Prince Yadav",
+          "AZ": "Avesh Khan",
+          "C1": "Nitish Rana",
+          "DR": "Rinku Singh",
+          "DW": "Kulwant Khejroliya"
+        },
+        "partnerships": []
+      },
       "runs": 135,
       "team": "Uttar Pradesh",
       "wickets": 7
     },
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "8E0.13.17.0.0.33.33.2.1DG.16J/43.00-107.50/",
+          "63C.6.7.1.0.16.15.2.36.16J/20.29-107.17/",
+          "5S3.68.45.6.3.94.113.2.66U.16J/38.33-158.26/",
+          "960.0.2.0.0.35.33.2.1DG.16J/9.00-90.00/",
+          "5S8.35.35.2.0/35.09-135.47",
+          "5S5.2.4.0.0.105.121.2.C1.DR/13.29-104.49/",
+          "63H.2.4.0.0.110.125.5.66U/13.00-105.41/",
+          "5SH.5.2.1.0/8.00-76.19",
+          "AZ/3.25-108.33",
+          "5S6/9.00-112.50",
+          "DW/0.00-0.00",
+          "5SB/7.50-78.95"
+        ],
+        "bowl": [
+          "36.24.24.0.1",
+          "66U.40.24.0.2",
+          "1DG.13.18.0.2",
+          "5LS.15.18.0.0",
+          "8V0.20.18.0.0",
+          "7C9.17.6.0.0",
+          "C1.6.8.0.1"
+        ],
+        "extras": "0.1.4.0.0",
+        "names": {
+          "16J": "Dhruv Jurel",
+          "1DG": "Mohsin Khan",
+          "36": "Bhuvneshwar Kumar",
+          "5LS": "Shiva Singh",
+          "5S3": "Rajat Patidar",
+          "5S5": "Rishabh Chauhan",
+          "5S6": "Kumar Kartikeya",
+          "5S8": "Venkatesh Iyer",
+          "5SB": "Saransh Jain",
+          "5SH": "Arshad Khan",
+          "63C": "Shubham Shyamsunder Sharma",
+          "63H": "Rahul Batham",
+          "66U": "Yash Dayal",
+          "7C9": "Jasmer Dhankhar",
+          "8E0": "Ajay Rohera",
+          "8V0": "Prince Yadav",
+          "960": "Sagar Solanki",
+          "AZ": "Avesh Khan",
+          "C1": "Nitish Rana",
+          "DR": "Rinku Singh",
+          "DW": "Kulwant Khejroliya"
+        },
+        "partnerships": []
+      },
       "runs": 136,
       "team": "Madhya Pradesh",
       "wickets": 6

@@ -5,12 +5,115 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7AR.16.8.2.1.27.29.2.B70.5JM/33.00-146.67/",
+          "1DA.0.1.0.0.3.1.2.5I8.5IU/25.25-117.10/",
+          "8CS.17.28.3.0.50.44.2.5IE.5I8/8.00-88.89/",
+          "1DE.66.47.7.1/34.09-145.35",
+          "7JE.56.36.6.1.116.160.1.5I8/66.57-127.67/",
+          "5P9.3.2.0.0/46.40-133.33",
+          "8OH/0.00-0.00",
+          "EL/27.00-128.81",
+          "7RU/0.00-0.00",
+          "DL/8.00-80.00",
+          "B2H/0.00-0.00",
+          "8CT/4.00-400.00"
+        ],
+        "bowl": [
+          "5I8.31.24.0.2",
+          "5JA.16.24.2.0",
+          "B70.20.6.0.1",
+          "5IE.33.24.0.1",
+          "63N.34.24.0.0",
+          "659.32.18.0.0"
+        ],
+        "extras": "0.3.6.2.0",
+        "names": {
+          "1DA": "Anuj Rawat",
+          "1DE": "Lalit Yadav",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IU": "Rajat Dey",
+          "5JA": "Abhijit Sarkar",
+          "5JM": "Subham Ghosh",
+          "5P9": "Ayush Badoni",
+          "63N": "Bikramjit Debnath",
+          "659": "Amit Ali",
+          "7AR": "Priyansh Arya",
+          "7JE": "Yash Dhull",
+          "7RU": "Mayank Yadav",
+          "8CS": "Dev Lakra",
+          "8CT": "Hrithik Shokeen",
+          "8OH": "Harshit Rana",
+          "B2H": "Suyash Sharma",
+          "B70": "Viki Saha",
+          "DL": "Navdeep Saini",
+          "EL": "Himmat Singh"
+        },
+        "partnerships": [
+          "1DE.66.47.7JE.56.36.169.120",
+          "1DE.0.0.5P9.3.2.0.0"
+        ]
+      },
       "runs": 169,
       "team": "Delhi",
       "wickets": 4
     },
     {
       "balls": 85,
+      "card": {
+        "bat": [
+          "63P.45.33.7.1.58.72.1.1DE/29.20-110.05/",
+          "5KG.8.7.1.0.11.19.2.8OH.EL/18.80-106.42/",
+          "8E8.0.1.0.0.12.19.2.5P9.7RU/-/",
+          "5UM.3.5.0.0.26.40.5.B2H/26.00-88.51/",
+          "63N.3.7.0.0.41.58.5.7RU/3.00-100.00/",
+          "5IU.6.8.0.0.64.74.1.B2H/32.92-145.58/",
+          "5JM.6.5.1.0.68.78.2.1DE.5PF/12.86-93.75/",
+          "5I8.0.1.0.0.65.74.2.B2H.8CS/20.69-135.18/",
+          "659.2.7.0.0.79.83.5.1DE/5.25-100.00/",
+          "B70.2.6.0.0.85.83.8.8CT.1DA/0.00-0.00/",
+          "5JA.0.5.0.0/2.67-100.00",
+          "5IE/10.00-111.11"
+        ],
+        "bowl": [
+          "DL.23.12.0.0",
+          "8OH.5.5.0.1",
+          "5P9.0.1.0.1",
+          "8CT.13.13.1.1",
+          "B2H.11.24.0.3",
+          "7RU.14.12.0.1",
+          "1DE.10.18.1.3"
+        ],
+        "extras": "0.7.1.0.0",
+        "names": {
+          "1DA": "Anuj Rawat",
+          "1DE": "Lalit Yadav",
+          "5I8": "Manisankar Murasingh",
+          "5IE": "Ajoy Sarkar",
+          "5IU": "Rajat Dey",
+          "5JA": "Abhijit Sarkar",
+          "5JM": "Subham Ghosh",
+          "5KG": "Sudip Chatterjee",
+          "5P9": "Ayush Badoni",
+          "5PF": "Shivank Vashisht",
+          "5UM": "Ganesh Satish",
+          "63N": "Bikramjit Debnath",
+          "63P": "Bikramkumar Das",
+          "659": "Amit Ali",
+          "7RU": "Mayank Yadav",
+          "8CS": "Dev Lakra",
+          "8CT": "Hrithik Shokeen",
+          "8E8": "Nirupam Nirmal Sen",
+          "8OH": "Harshit Rana",
+          "B2H": "Suyash Sharma",
+          "B70": "Viki Saha",
+          "DL": "Navdeep Saini",
+          "EL": "Himmat Singh"
+        },
+        "partnerships": []
+      },
       "runs": 83,
       "team": "Tripura",
       "wickets": 10

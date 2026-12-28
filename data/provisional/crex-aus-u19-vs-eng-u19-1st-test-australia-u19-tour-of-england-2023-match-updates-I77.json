@@ -5,24 +5,237 @@
   "innings": [
     {
       "balls": 301,
+      "card": {
+        "bat": [
+          "C1Z.9.23.1.0.62.62.2.BDQ.B8W/-/",
+          "B8L.29.24.5.0.37.37.2.BDQ.B8V/47.25-106.78/",
+          "BDL.12.8.3.0.51.53.2.BDQ.C7V/-/",
+          "8UW.4.6.1.0.59.58.5.C7P/-/",
+          "CDM.44.65.8.0.205.139.1.85J/-/",
+          "C26.31.79.3.0.203.139.2.BDQ.B8V/-/",
+          "C2Y.11.49.0.0.301.174.2.85J.C86/-/",
+          "97W.10.12.0.0.230.151.2.85J.C7V/21.75-50.29/",
+          "B8O.4.12.0.0.249.156.1.C7R/5.33-25.81/",
+          "C2V.10.24.1.0.300.174.2.BDQ.C86/-/",
+          "CDN.0.0.0.0/-"
+        ],
+        "bowl": [
+          "BDQ.49.84.1.5",
+          "C7P.32.54.2.1",
+          "B8P.27.36.1.0",
+          "C7R.38.54.1.1",
+          "85J.20.73.4.3"
+        ],
+        "extras": "8.0.1.1.0",
+        "names": {
+          "85J": "Harkirat Bajwa",
+          "8UW": "Hamza Shaikh",
+          "97W": "Dominic Kelly",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "B8P": "Josh Vernon",
+          "B8V": "Lachlan Aitken",
+          "B8W": "Harjas Singh",
+          "BDL": "Ross Whitfield",
+          "BDQ": "Callum Vidler",
+          "C1Z": "Jaydn Kennick Denly",
+          "C26": "Noah Thain",
+          "C2V": "Farhan Ahmed",
+          "C2Y": "Jack Carney",
+          "C7P": "Tom Menzies",
+          "C7R": "Cameron Frendo",
+          "C7V": "Sam Konstas",
+          "C86": "Corey Wasley",
+          "CDM": "Charlie Allison",
+          "CDN": "Raphael Weatherall"
+        },
+        "partnerships": [
+          "C1Z.9.23.B8L.29.24.174.301",
+          "B8L.0.0.BDL.12.8.0.0",
+          "BDL.0.0.8UW.4.6.0.0",
+          "8UW.0.0.CDM.44.65.0.0",
+          "CDM.0.0.C26.31.79.0.0",
+          "C26.0.0.C2Y.11.49.0.0",
+          "C2Y.0.0.97W.10.12.0.0",
+          "97W.0.0.B8O.11.49.0.0",
+          "B8O.0.0.C2V.10.12.0.0",
+          "C2V.0.0.CDN.4.12.0.0"
+        ]
+      },
       "runs": 174,
       "team": "England U19",
       "wickets": 10
     },
     {
       "balls": 555,
+      "card": {
+        "bat": [
+          "C7V.20.29.3.0.66.46.2.B8O.C2Y/-/",
+          "BDN.167.209.20.2.418.287.3.B8O/16.50-100.00/",
+          "B8W.8.20.1.0.108.70.2.C26.B8L/26.25-57.07/",
+          "CDO.15.36.3.0.173.113.2.B8O.C2Y/-/",
+          "C86.33.61.6.0.308.206.2.CDN.C2Y/-/",
+          "B8V.13.21.2.0.340.239.2.C2V.CDM/20.50-61.19/",
+          "C7R.56.99.6.1.522.329.2.97W.C2Y/-/",
+          "C7P.0.5.0.0.429.291.2.B8O.CDM/-/",
+          "B8P.10.40.1.0.511.329.5.CDN/31.00-26.05/",
+          "85J.6.27.1.0.555.348.2.C2V.C26/3.00-12.00/",
+          "BDQ.10.13.2.0/4.00-23.53"
+        ],
+        "bowl": [
+          "97W.79.108.3.1",
+          "CDN.46.102.3.2",
+          "B8O.62.102.4.4",
+          "C26.29.60.2.1",
+          "C2V.104.153.2.2",
+          "C1Z.23.30.1.0"
+        ],
+        "extras": "1.4.0.5.0",
+        "names": {
+          "85J": "Harkirat Bajwa",
+          "97W": "Dominic Kelly",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "B8P": "Josh Vernon",
+          "B8V": "Lachlan Aitken",
+          "B8W": "Harjas Singh",
+          "BDN": "Harry Dixon",
+          "BDQ": "Callum Vidler",
+          "C1Z": "Jaydn Kennick Denly",
+          "C26": "Noah Thain",
+          "C2V": "Farhan Ahmed",
+          "C2Y": "Jack Carney",
+          "C7P": "Tom Menzies",
+          "C7R": "Cameron Frendo",
+          "C7V": "Sam Konstas",
+          "C86": "Corey Wasley",
+          "CDM": "Charlie Allison",
+          "CDN": "Raphael Weatherall",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": [
+          "C7V.20.29.BDN.100.112.159.221",
+          "BDN.0.0.B8W.8.20.0.0",
+          "BDN.0.0.CDO.15.36.0.0",
+          "BDN.67.97.C86.33.61.189.334",
+          "C86.0.0.B8V.13.21.0.0",
+          "B8V.0.0.C7R.56.99.0.0",
+          "C7R.0.0.C7P.0.5.0.0",
+          "C7P.0.0.B8P.10.40.0.0",
+          "B8P.0.0.85J.6.27.0.0",
+          "85J.0.0.BDQ.10.13.0.0"
+        ]
+      },
       "runs": 348,
       "team": "Australia U19",
       "wickets": 10
     },
     {
       "balls": 450,
+      "card": {
+        "bat": [
+          "C1Z.69.75.10.2.135.138.2.CDO.C7V/-/",
+          "B8L.72.64.14.0.140.144.5.C7P/47.25-106.78/",
+          "BDL.1.2.0.0.138.140.2.CDO.B8W/-/",
+          "8UW.34.51.7.0.239.210.1.BDQ/-/",
+          "CDM.9.24.2.0.184.169.5.CDO/-/",
+          "C26.16.35.2.0.270.224.2.85J.B8W/-/",
+          "C2Y.5.21.0.0.271.224.2.BDQ.CDO/-/",
+          "97W.74.86.13.0/21.75-50.29",
+          "B8O.18.18.2.1.297.246.2.BDQ.85J/5.33-25.81/",
+          "C2V.31.68.2.0.436.351.2.CDO.BDN/-/",
+          "CDN.5.7.1.0.450.363.2.CDO.BDN/-/"
+        ],
+        "bowl": [
+          "BDQ.85.132.4.3",
+          "C7P.43.66.2.1",
+          "85J.98.102.1.1",
+          "B8P.37.48.0.0",
+          "C7R.41.36.0.0",
+          "CDO.33.66.2.5"
+        ],
+        "extras": "14.12.2.1.0",
+        "names": {
+          "85J": "Harkirat Bajwa",
+          "8UW": "Hamza Shaikh",
+          "97W": "Dominic Kelly",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "B8P": "Josh Vernon",
+          "B8W": "Harjas Singh",
+          "BDL": "Ross Whitfield",
+          "BDN": "Harry Dixon",
+          "BDQ": "Callum Vidler",
+          "C1Z": "Jaydn Kennick Denly",
+          "C26": "Noah Thain",
+          "C2V": "Farhan Ahmed",
+          "C2Y": "Jack Carney",
+          "C7P": "Tom Menzies",
+          "C7R": "Cameron Frendo",
+          "C7V": "Sam Konstas",
+          "CDM": "Charlie Allison",
+          "CDN": "Raphael Weatherall",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": [
+          "C1Z.69.75.B8L.72.64.169.184",
+          "B8L.0.0.BDL.1.2.0.0",
+          "BDL.0.0.8UW.8.20.0.0",
+          "8UW.0.0.CDM.9.24.0.0",
+          "8UW.0.0.CDM.9.24.0.0",
+          "C2V.22.44.97W.74.86.194.266"
+        ]
+      },
       "runs": 363,
       "team": "England U19",
       "wickets": 10
     },
     {
       "balls": 127,
+      "card": {
+        "bat": [
+          "C7V.84.64.10.3/-",
+          "BDN.83.52.11.3.104.156.2.C1Z.97W/16.50-100.00/",
+          "B8W.17.9.4.0.116.178.1.C2V/26.25-57.07/",
+          "CDO.3.4.0.0/-",
+          "C86/-",
+          "B8V/20.50-61.19",
+          "C7R/-",
+          "C7P/-",
+          "B8P/31.00-26.05",
+          "BDQ/4.00-23.53",
+          "85J/3.00-12.00"
+        ],
+        "bowl": [
+          "B8O.34.18.0.0",
+          "CDN.22.24.0.0",
+          "C2V.45.31.0.1",
+          "97W.23.12.0.0",
+          "C1Z.34.18.0.1",
+          "C26.31.24.0.0"
+        ],
+        "extras": "2.0.0.2.0",
+        "names": {
+          "85J": "Harkirat Bajwa",
+          "97W": "Dominic Kelly",
+          "B8O": "Eddie Jack",
+          "B8P": "Josh Vernon",
+          "B8V": "Lachlan Aitken",
+          "B8W": "Harjas Singh",
+          "BDN": "Harry Dixon",
+          "BDQ": "Callum Vidler",
+          "C1Z": "Jaydn Kennick Denly",
+          "C26": "Noah Thain",
+          "C2V": "Farhan Ahmed",
+          "C7P": "Tom Menzies",
+          "C7R": "Cameron Frendo",
+          "C7V": "Sam Konstas",
+          "C86": "Corey Wasley",
+          "CDN": "Raphael Weatherall",
+          "CDO": "Hugh Weibgen"
+        },
+        "partnerships": []
+      },
       "runs": 191,
       "team": "Australia U19",
       "wickets": 2

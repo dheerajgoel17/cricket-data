@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "4F3.5.8.1.0.9.5.2.EJ.E5/-/",
+          "I6.4.6.1.0.17.9.2.E5.CY/29.62-132.38/",
+          "YK.1.4.0.0.20.12.4.CY.16E/28.38-102.41/",
+          "4E7.49.43.3.2/11.50-143.75",
+          "GI.15.20.2.0.58.49.1.16E/18.00-82.89/",
+          "N1.1.5.0.0.65.52.1.1D8/17.13-114.99/",
+          "ME.27.24.1.2/18.91-122.94",
+          "KV/6.83-80.39",
+          "MA/32.00-96.97",
+          "YJ/0.00-0.00",
+          "12A/4.00-66.67"
+        ],
+        "bowl": [
+          "E5.17.18.0.1",
+          "EJ.4.6.0.1",
+          "LQ.23.18.0.0",
+          "284.26.24.0.0",
+          "1D8.28.20.0.1",
+          "16E.12.24.0.1"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "16E": "Ravi Bishnoi",
+          "1D8": "Shahbaz Ahmed",
+          "284": "Sai Kishore",
+          "4E7": "Shahidullah Kamal",
+          "4F3": "Zubaid Akbari",
+          "CY": "Jitesh Sharma",
+          "E5": "Arshdeep Singh",
+          "EJ": "Shivam Dube",
+          "GI": "Afsar Zazai",
+          "I6": "Mohammad Shahzad",
+          "KV": "Sharafuddin Ashraf",
+          "LQ": "Washington Sundar",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat",
+          "YJ": "Zahir Khan",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": [
+          "4F3.5.8.I6.0.1.5.9",
+          "I6.4.5.YK.0.3.4.8",
+          "YK.1.1.4E7.2.2.3.3",
+          "4E7.20.18.GI.15.20.37.39",
+          "4E7.1.2.N1.1.5.3.7",
+          "4E7.26.21.ME.27.24.60.48"
+        ]
+      },
       "runs": 112,
       "team": "Afghanistan",
       "wickets": 5

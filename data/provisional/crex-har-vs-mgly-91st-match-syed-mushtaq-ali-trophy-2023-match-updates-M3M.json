@@ -6,12 +6,128 @@
   "innings": [
     {
       "balls": 115,
+      "card": {
+        "bat": [
+          "5NH.43.34.5.0.61.63.2.S.BK/13.40-79.76/",
+          "ALE.0.3.0.0.15.20.5.4B/8.75-56.45/",
+          "8E5.0.8.0.0.28.34.1.4B/15.56-104.48/",
+          "5TW.5.9.0.0.46.51.1.31/18.50-103.19/",
+          "CSM.3.8.0.0.67.63.8.31.60H/15.67-75.81/",
+          "5TO.0.4.0.0.65.63.1.S/4.00-50.00/",
+          "7CP.19.28.1.0.114.94.2.7JM.4B/9.00-56.25/",
+          "5VG.1.9.0.0.84.69.1.31/12.11-94.78/",
+          "ARI.4.4.0.0.90.74.2.4B.60H/11.50-95.83/",
+          "7E4.3.8.0.0.115.94.2.BK.4B/6.00-80.00/",
+          "5TS.0.0.0.0/19.00-62.30",
+          "5TV/1.00-12.50"
+        ],
+        "bowl": [
+          "4B.19.24.0.3",
+          "8C5.22.18.0.0",
+          "S.10.24.0.2",
+          "31.13.24.0.3",
+          "BK.6.13.0.1",
+          "5QD.10.6.0.0",
+          "7JM.4.6.0.1"
+        ],
+        "extras": "2.8.6.0.0",
+        "names": {
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5NH": "Nakul Verma",
+          "5QD": "Sumit Kumar",
+          "5TO": "Kilco Marak",
+          "5TS": "Akash Kumar Choudhary",
+          "5TV": "Chengkam Sangma",
+          "5TW": "Larry Sangma",
+          "5VG": "Anish Charak",
+          "60H": "Rohit Sharma",
+          "7CP": "Riboklang Hynniewta",
+          "7E4": "Ram Gurung",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "8E5": "Rajesh Barsingharam Bishnoi",
+          "ALE": "Sylvester Mylliempdah",
+          "ARI": "Junjun Sangma",
+          "BK": "Rahul Tewatia",
+          "CSM": "Amiangshu Sen",
+          "S": "Amit Mishra"
+        },
+        "partnerships": [
+          "5NH.43.34.ALE.0.0.94.115",
+          "ALE.0.3.8E5.0.8.0.0",
+          "8E5.0.0.5TW.5.9.0.0",
+          "5TW.0.0.CSM.3.8.0.0",
+          "CSM.0.0.5TO.0.4.0.0",
+          "5TO.0.0.7CP.19.28.0.0",
+          "7CP.0.0.5VG.1.9.0.0",
+          "5VG.0.0.ARI.4.4.0.0",
+          "ARI.0.0.7E4.3.8.0.0",
+          "7E4.0.0.5TS.0.0.0.0"
+        ]
+      },
       "runs": 94,
       "team": "Meghalaya",
       "wickets": 10
     },
     {
       "balls": 99,
+      "card": {
+        "bat": [
+          "5PJ.6.6.1.0.9.7.1.5TV/27.36-118.74/",
+          "26U.24.16.5.0.30.35.3.5TS/26.10-135.23/",
+          "8FR.20.26.1.0.68.60.1.8E5/-/",
+          "5QC.3.10.0.0.48.45.2.8E5.5TV/2.00-50.00/",
+          "7JM.25.26.2.0/16.45-104.62",
+          "60H.5.6.0.0.79.70.4.CSM/57.50-159.72/",
+          "5QD.11.9.2.0/26.89-131.52",
+          "S/4.00-100.00",
+          "8C5/14.00-93.33",
+          "4B/20.30-140.97",
+          "BK/30.42-144.84",
+          "31/2.50-50.00"
+        ],
+        "bowl": [
+          "5TS.18.18.0.1",
+          "5TV.17.12.0.1",
+          "8E5.13.24.0.2",
+          "5VG.15.18.0.0",
+          "7E4.16.12.0.0",
+          "7CP.12.12.0.0",
+          "5TO.4.3.0.0"
+        ],
+        "extras": "0.1.1.0.0",
+        "names": {
+          "26U": "Ankit Kumar",
+          "31": "Yuzvendra Chahal",
+          "4B": "Harshal Patel",
+          "5PJ": "Himanshu Rana",
+          "5QC": "Yashu Sharma",
+          "5QD": "Sumit Kumar",
+          "5TO": "Kilco Marak",
+          "5TS": "Akash Kumar Choudhary",
+          "5TV": "Chengkam Sangma",
+          "5VG": "Anish Charak",
+          "60H": "Rohit Sharma",
+          "7CP": "Riboklang Hynniewta",
+          "7E4": "Ram Gurung",
+          "7JM": "Nishant Sindhu",
+          "8C5": "Anshul Kamboj",
+          "8E5": "Rajesh Barsingharam Bishnoi",
+          "8FR": "Mayank Shandilya",
+          "BK": "Rahul Tewatia",
+          "CSM": "Amiangshu Sen",
+          "S": "Amit Mishra"
+        },
+        "partnerships": [
+          "5PJ.6.6.26U.24.16.96.99",
+          "26U.0.0.8FR.20.26.0.0",
+          "8FR.0.0.5QC.3.10.0.0",
+          "5QC.0.0.7JM.25.26.0.0",
+          "7JM.0.0.60H.5.6.0.0",
+          "7JM.0.0.5QD.11.9.0.0"
+        ]
+      },
       "runs": 96,
       "team": "Haryana",
       "wickets": 5

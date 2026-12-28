@@ -5,12 +5,117 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.21.28.3.1.76.63.2.C3.BG/38.65-84.74/",
+          "10Q.22.28.4.0.40.32.2.AJ.AK/50.26-85.04/",
+          "IM.16.22.3.0.79.63.5.BG/35.80-70.64/",
+          "4EK.80.88.8.1.256.225.5.75/31.53-66.73/",
+          "1CG.62.69.2.4.206.184.1.C3/19.88-80.71/",
+          "8S.19.27.1.0.270.235.5.AJ/26.67-85.87/",
+          "JH.2.8.0.0.266.229.2.AJ.4I/29.40-89.32/",
+          "CE.16.12.1.1.289.261.2.AJ.75/19.37-105.63/",
+          "11F.10.12.2.0/8.09-80.87",
+          "1CE.9.8.1.0/10.50-60.00",
+          "5XK/3.50-31.11"
+        ],
+        "bowl": [
+          "AJ.39.60.0.4",
+          "E1.76.54.0.0",
+          "C3.43.42.0.2",
+          "BG.31.36.0.1",
+          "75.40.60.0.1",
+          "7.38.48.0.0"
+        ],
+        "extras": "2.3.8.2.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4I": "Virat Kohli",
+          "5XK": "Fazalhaq Farooqi",
+          "7": "Ravindra Jadeja",
+          "75": "Kuldeep Yadav",
+          "8S": "Mohammad Nabi",
+          "AJ": "Jasprit Bumrah",
+          "AK": "KL Rahul",
+          "BG": "Shardul Thakur",
+          "C3": "Hardik Pandya",
+          "CE": "Rashid Khan",
+          "E1": "Mohammed Siraj",
+          "IM": "Rahmat Shah",
+          "JH": "Najibullah Zadran"
+        },
+        "partnerships": [
+          "10U.9.12.10Q.22.28.32.41",
+          "10U.12.16.IM.16.21.31.38",
+          "IM.0.1.4EK.0.2.0.3",
+          "4EK.56.59.1CG.62.69.121.128",
+          "4EK.24.27.8S.13.23.41.52",
+          "8S.2.2.JH.2.8.4.10",
+          "8S.4.2.CE.1.2.6.5",
+          "CE.15.10.11F.10.9.26.20",
+          "11F.0.3.1CE.9.8.11.11"
+        ]
+      },
       "runs": 272,
       "team": "Afghanistan",
       "wickets": 8
     },
     {
       "balls": 210,
+      "card": {
+        "bat": [
+          "2X.131.84.16.5.154.205.1.CE/48.15-90.38/",
+          "CM.47.47.5.2.112.156.2.CE.10Q/38.52-102.07/",
+          "4I.55.56.6.0/57.74-93.29",
+          "B1.25.23.1.1/42.88-97.40",
+          "AK/53.79-87.26",
+          "C3/34.44-110.62",
+          "7/32.15-84.43",
+          "BG/17.32-105.11",
+          "75/10.00-56.29",
+          "AJ/7.30-56.15",
+          "E1/6.17-40.22"
+        ],
+        "bowl": [
+          "5XK.50.36.0.0",
+          "11F.64.48.0.0",
+          "1CE.31.30.0.0",
+          "1CG.34.24.0.0",
+          "8S.32.24.0.0",
+          "CE.57.48.0.2"
+        ],
+        "extras": "1.4.10.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "2X": "Rohit Sharma",
+          "4I": "Virat Kohli",
+          "5XK": "Fazalhaq Farooqi",
+          "7": "Ravindra Jadeja",
+          "75": "Kuldeep Yadav",
+          "8S": "Mohammad Nabi",
+          "AJ": "Jasprit Bumrah",
+          "AK": "KL Rahul",
+          "B1": "Shreyas Iyer",
+          "BG": "Shardul Thakur",
+          "C3": "Hardik Pandya",
+          "CE": "Rashid Khan",
+          "CM": "Ishan Kishan",
+          "E1": "Mohammed Siraj"
+        },
+        "partnerships": [
+          "2X.102.65.CM.47.47.156.115",
+          "2X.29.19.4I.18.23.49.43",
+          "4I.37.33.B1.25.23.68.58"
+        ]
+      },
       "runs": 273,
       "team": "India",
       "wickets": 2

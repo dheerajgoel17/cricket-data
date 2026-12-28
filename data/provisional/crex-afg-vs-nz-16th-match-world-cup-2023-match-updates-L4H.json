@@ -5,12 +5,125 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4W1.20.18.3.0.39.30.5.11F/52.52-88.81/",
+          "1VT.54.64.4.3.126.110.2.1CG.YG/42.29-86.30/",
+          "4W3.32.41.2.1.122.109.1.1CG/37.20-113.07/",
+          "K5.1.7.0.0.130.110.2.CE.10Q/50.52-94.86/",
+          "F0.68.74.3.2.285.255.1.1CE/35.00-85.27/",
+          "MP.71.80.4.4.283.254.2.1CE.CE/31.33-91.44/",
+          "JV.25.12.2.1/35.00-104.62",
+          "BR.7.5.1.0/28.62-90.64",
+          "AS/11.71-94.98",
+          "DC/7.67-50.66",
+          "9M/8.48-76.77"
+        ],
+        "bowl": [
+          "11F.57.60.0.1",
+          "5XK.39.42.1.0",
+          "1CE.48.48.0.2",
+          "8S.41.48.1.0",
+          "CE.43.60.0.1",
+          "1CG.56.42.0.2"
+        ],
+        "extras": "0.4.5.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1VT": "Will Young",
+          "4W1": "Devon Conway",
+          "4W3": "Rachin Ravindra",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "9M": "Trent Boult",
+          "AS": "Matt Henry",
+          "BR": "Mitchell Santner",
+          "CE": "Rashid Khan",
+          "DC": "Lockie Ferguson",
+          "F0": "Tom Latham",
+          "JV": "Mark Chapman",
+          "K5": "Daryl Mitchell",
+          "MP": "Glenn Phillips",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "4W1.20.18.1VT.10.21.30.39",
+          "1VT.44.42.4W3.32.41.79.84",
+          "1VT.0.1.K5.1.3.1.4",
+          "K5.0.4.F0.0.0.0.4",
+          "F0.68.73.MP.71.80.144.157",
+          "F0.0.1.JV.1.1.1.2",
+          "JV.24.11.BR.7.5.33.16"
+        ]
+      },
       "runs": 288,
       "team": "New Zealand",
       "wickets": 6
     },
     {
       "balls": 208,
+      "card": {
+        "bat": [
+          "10U.11.21.0.1.35.27.1.AS/39.50-87.02/",
+          "10Q.14.15.2.0.37.27.2.9M.BR/49.15-83.23/",
+          "IM.36.62.1.0.169.107.3.4W3/35.55-70.61/",
+          "4EK.8.29.1.0.84.43.2.DC.BR/32.05-67.13/",
+          "1CG.27.32.2.0.154.97.2.9M.F0/24.00-82.76/",
+          "YG.19.21.3.0/26.91-64.21",
+          "8S.7.9.1.0.184.125.1.BR/26.78-85.83/",
+          "CE.8.13.0.1.201.134.2.DC.K5/19.37-105.89/",
+          "11F.4.3.1.0.204.138.2.DC.1VT/9.33-86.82/",
+          "1CE.0.1.0.0.206.139.2.BR.JV/11.67-71.43/",
+          "5XK.0.2.0.0.208.139.2.BR.K5/4.00-32.65/"
+        ],
+        "bowl": [
+          "9M.18.42.1.2",
+          "AS.16.30.2.1",
+          "BR.39.46.0.3",
+          "DC.19.42.1.3",
+          "MP.13.18.0.0",
+          "4W3.34.30.0.1"
+        ],
+        "extras": "0.0.5.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1VT": "Will Young",
+          "4EK": "Hashmatullah Shahidi",
+          "4W3": "Rachin Ravindra",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "9M": "Trent Boult",
+          "AS": "Matt Henry",
+          "BR": "Mitchell Santner",
+          "CE": "Rashid Khan",
+          "DC": "Lockie Ferguson",
+          "F0": "Tom Latham",
+          "IM": "Rahmat Shah",
+          "JV": "Mark Chapman",
+          "K5": "Daryl Mitchell",
+          "MP": "Glenn Phillips",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10U.11.21.10Q.14.14.27.37",
+          "10Q.0.1.IM.0.1.0.2",
+          "IM.7.18.4EK.8.29.16.48",
+          "IM.25.38.1CG.27.32.54.72",
+          "IM.4.5.YG.6.10.10.15",
+          "YG.11.6.8S.7.9.18.15",
+          "YG.1.4.CE.8.13.9.17",
+          "YG.0.0.11F.4.3.4.3",
+          "YG.1.1.1CE.0.1.1.2",
+          "YG.0.0.5XK.0.2.0.2"
+        ]
+      },
       "runs": 139,
       "team": "Afghanistan",
       "wickets": 10
