@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "FK.23.27.3.0.46.47.1.4Y/-/",
+          "1LD.32.25.5.0.59.67.2.4Y.FR/-/",
+          "82.17.16.0.1.78.84.2.4P.1XW/-/",
+          "7J.32.28.3.0/-",
+          "1VA.40.24.6.0/-",
+          "5M/-",
+          "2D3/-",
+          "1LA/-",
+          "1VG/-",
+          "G/-",
+          "9C/-"
+        ],
+        "bowl": [
+          "1MW.15.12.0.0",
+          "1MX.35.24.0.0",
+          "HG.36.24.0.0",
+          "4P.18.24.0.1",
+          "4Y.32.24.0.2",
+          "4W.11.12.0.0"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "1LA": "Jason Krejza",
+          "1LD": "Travis Birt",
+          "1MW": "Nathan Hauritz",
+          "1MX": "Alister McDermott",
+          "1VA": "Jonathan Wells",
+          "1VG": "Michael Hogan",
+          "1XW": "Chris Sabburg",
+          "2D3": "Mark Higgs",
+          "4P": "James Hopes",
+          "4W": "Chris Lynn",
+          "4Y": "Daniel Christian",
+          "5M": "Aiden Blizzard",
+          "7J": "Owais Shah",
+          "82": "Ricky Ponting",
+          "9C": "Ben Laughlin",
+          "FK": "Tim Paine",
+          "FR": "Joe Burns",
+          "G": "Doug Bollinger",
+          "HG": "Kemar Roach"
+        },
+        "partnerships": []
+      },
       "runs": 150,
       "team": "Hobart Hurricanes",
       "wickets": 3
     },
     {
       "balls": 85,
+      "card": {
+        "bat": [
+          "6J.82.42.13.2.84.146.1.9C/-/",
+          "1MN.18.11.1.2.25.39.2.G.1VA/-/",
+          "FR.41.27.2.3/-",
+          "4Y.5.5.1.0/23.92-136.76",
+          "4W/-",
+          "4P/-",
+          "1XW/-",
+          "1MP/-",
+          "1MW/-",
+          "HG/-",
+          "1MX/-"
+        ],
+        "bowl": [
+          "2D3.20.12.0.0",
+          "1VG.20.18.0.0",
+          "G.41.24.0.1",
+          "1LA.31.12.0.0",
+          "9C.35.18.0.1",
+          "1VA.4.1.0.0"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "1LA": "Jason Krejza",
+          "1MN": "Peter Forrest",
+          "1MP": "Chris Hartley",
+          "1MW": "Nathan Hauritz",
+          "1MX": "Alister McDermott",
+          "1VA": "Jonathan Wells",
+          "1VG": "Michael Hogan",
+          "1XW": "Chris Sabburg",
+          "2D3": "Mark Higgs",
+          "4P": "James Hopes",
+          "4W": "Chris Lynn",
+          "4Y": "Daniel Christian",
+          "6J": "Luke Pomersbach",
+          "82": "Ricky Ponting",
+          "9C": "Ben Laughlin",
+          "FR": "Joe Burns",
+          "G": "Doug Bollinger",
+          "HG": "Kemar Roach"
+        },
+        "partnerships": []
+      },
       "runs": 152,
       "team": "Brisbane Heat",
       "wickets": 2

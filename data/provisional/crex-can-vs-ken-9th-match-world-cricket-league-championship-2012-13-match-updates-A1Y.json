@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "1QF.36.37.5.0.88.95.2.1YV.1Q2/-/",
+          "1QK.55.66.8.1.118.105.2.1YY.1Q7/-/",
+          "1QO.24.41.3.0.184.149.2.1Q6.1PZ/-/",
+          "1QM.12.24.0.0.160.128.1.1YX/-/",
+          "6OE.51.52.0.0.256.225.2.1YX.1YV/-/",
+          "6O3.40.45.5.0.273.243.2.1PZ.1Q1/-/",
+          "6O8.8.5.1.0.267.238.2.1YX.1Q7/-/",
+          "20U.3.3.0.0.274.244.4.6Q/-/",
+          "6O5.4.10.0.0/-",
+          "6WC.2.9.0.0.288.248.1.1PZ/-/",
+          "1QG.1.8.0.0/-"
+        ],
+        "bowl": [
+          "1YX.66.60.0.3",
+          "1Q7.45.54.1.0",
+          "1Q6.49.48.0.1",
+          "1YY.47.60.0.1",
+          "1YV.26.48.2.1",
+          "1PZ.15.30.0.2"
+        ],
+        "extras": "0.5.12.0.0",
+        "names": {
+          "1PZ": "Collins Obuya",
+          "1Q1": "Rakep Patel",
+          "1Q2": "Morris Ouma",
+          "1Q6": "James Ngoche",
+          "1Q7": "Elijah Otieno",
+          "1QF": "Hiral Patel",
+          "1QG": "Henry Osinde",
+          "1QK": "Rizwan Cheema",
+          "1QM": "Jimmy Hansra",
+          "1QO": "Ruvindu Gunasekera",
+          "1YV": "Ragheb Aga",
+          "1YX": "Nelson Odhiambo",
+          "1YY": "Hiren Varaiya",
+          "20U": "Hamza Tariq",
+          "6O3": "Damodar Daesrat",
+          "6O5": "Junaid Siddiqui",
+          "6O8": "Usman Limbada",
+          "6OE": "Raza-ur-Rehman",
+          "6Q": "Tanmay Mishra",
+          "6WC": "Rayyan Pathan"
+        },
+        "partnerships": []
+      },
       "runs": 253,
       "team": "Canada",
       "wickets": 9
     },
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "1YW.112.137.11.0.286.250.2.6WC.20U/-/",
+          "1PY.29.26.4.1.40.48.2.1QG.20U/-/",
+          "1Q2.34.46.0.0.139.123.5.6O3/-/",
+          "1PZ.57.73.5.0.272.241.1.6WC/-/",
+          "6Q.5.8.0.0/34.18-73.53",
+          "1Q1.0.0.0.0/-",
+          "1YV/-",
+          "1Q7/-",
+          "1YY/-",
+          "1Q6/-",
+          "1YX/-"
+        ],
+        "bowl": [
+          "1QG.51.60.0.1",
+          "6WC.50.36.0.2",
+          "6O5.32.42.0.0",
+          "1QM.45.48.0.0",
+          "6O3.35.48.0.1",
+          "1QK.25.42.0.0",
+          "6OE.14.12.0.0"
+        ],
+        "extras": "0.2.13.2.0",
+        "names": {
+          "1PY": "Alex Obanda",
+          "1PZ": "Collins Obuya",
+          "1Q1": "Rakep Patel",
+          "1Q2": "Morris Ouma",
+          "1Q6": "James Ngoche",
+          "1Q7": "Elijah Otieno",
+          "1QG": "Henry Osinde",
+          "1QK": "Rizwan Cheema",
+          "1QM": "Jimmy Hansra",
+          "1YV": "Ragheb Aga",
+          "1YW": "Irfan Karim",
+          "1YX": "Nelson Odhiambo",
+          "1YY": "Hiren Varaiya",
+          "20U": "Hamza Tariq",
+          "6O3": "Damodar Daesrat",
+          "6O5": "Junaid Siddiqui",
+          "6OE": "Raza-ur-Rehman",
+          "6Q": "Tanmay Mishra",
+          "6WC": "Rayyan Pathan"
+        },
+        "partnerships": []
+      },
       "runs": 254,
       "team": "Kenya",
       "wickets": 4

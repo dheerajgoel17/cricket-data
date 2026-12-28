@@ -5,6 +5,52 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "92.7.20.1.0.33.15.2.1J4.FS/-/",
+          "4WC.46.54.6.0.111.82.3.HU/-/",
+          "KD.22.36.4.0.105.80.1.3KX/-/",
+          "GG.54.65.6.0.230.178.1.3G8/-/",
+          "Q89.67.83.6.0.296.241.2.1I6.3HZ/-/",
+          "763.19.21.0.1.266.216.2.HU.FS/-/",
+          "2PG.3.6.0.0.275.222.2.1I6.3KX/-/",
+          "1FF.0.1.0.0.276.222.4.1I6/-/",
+          "1FR.12.13.0.0.298.243.4.FS/-/",
+          "Q8A.0.1.0.0.300.244.2.1I6.HU/-/",
+          "2ON.1.1.0.0/-"
+        ],
+        "bowl": [
+          "1I6.45.60.1.3",
+          "1J4.27.30.0.1",
+          "3G8.48.60.0.1",
+          "HU.43.60.1.2",
+          "3KX.45.54.1.1",
+          "3HZ.33.36.0.0"
+        ],
+        "extras": "0.3.9.1.0",
+        "names": {
+          "1FF": "Prenelan Subrayen",
+          "1FR": "Corne Dry",
+          "1I6": "Reece Topley",
+          "1J4": "Jamie Overton",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2PG": "Calvin Savage",
+          "3G8": "Brett Hutton",
+          "3HZ": "Sam Wood",
+          "3KX": "Adam Ball",
+          "4WC": "Chad Bowes",
+          "763": "Shaylen Pillay",
+          "92": "Quinton de Kock",
+          "FS": "Ben Foakes",
+          "GG": "Theunis de Bruyn",
+          "HU": "Craig Overton",
+          "KD": "Gihahn Cloete",
+          "Q89": "Murray Coetzee",
+          "Q8A": "Vincent Moore"
+        },
+        "partnerships": []
+      },
       "fow": [
         33,
         105,
@@ -23,6 +69,55 @@
     },
     {
       "balls": 243,
+      "card": {
+        "bat": [
+          "1IK.2.7.0.0.13.2.1.2ON/-/",
+          "1JI.54.103.6.0.215.125.8.1FF.92/-/",
+          "FS.54.72.4.1.165.102.2.1FF.92/-/",
+          "1J4.4.7.1.0.176.112.2.1FF.92/-/",
+          "HU.1.5.0.0.182.114.4.2PG.92/-/",
+          "3IC.0.3.0.0.185.114.1.2ON/-/",
+          "ZZ.2.12.0.0.201.121.2.GG.KD/-/",
+          "3HZ.7.9.1.0.221.131.2.2PG.763/-/",
+          "3KX.3.9.0.0.240.141.8.1FF.92/-/",
+          "3G8.7.16.1.0.243.141.2.1FR.92/-/",
+          "1I6.0.0.0.0/-"
+        ],
+        "bowl": [
+          "2ON.23.42.0.2",
+          "1FR.28.39.1.1",
+          "Q8A.31.42.0.0",
+          "2PG.16.42.1.1",
+          "1FF.24.60.0.4",
+          "763.15.12.0.0",
+          "GG.2.6.0.1"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "1FF": "Prenelan Subrayen",
+          "1FR": "Corne Dry",
+          "1I6": "Reece Topley",
+          "1IK": "Daniel Bell-Drummond",
+          "1J4": "Jamie Overton",
+          "1JI": "Alex Davies",
+          "2": "Ganapathi Vignesh",
+          "2ON": "Lizaad Williams",
+          "2PG": "Calvin Savage",
+          "3G8": "Brett Hutton",
+          "3HZ": "Sam Wood",
+          "3IC": "Aneesh Kapil",
+          "3KX": "Adam Ball",
+          "763": "Shaylen Pillay",
+          "92": "Quinton de Kock",
+          "FS": "Ben Foakes",
+          "GG": "Theunis de Bruyn",
+          "HU": "Craig Overton",
+          "KD": "Gihahn Cloete",
+          "Q8A": "Vincent Moore",
+          "ZZ": "Ben Duckett"
+        },
+        "partnerships": []
+      },
       "fow": [
         13,
         102,

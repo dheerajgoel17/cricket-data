@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "8D.20.23.2.0.48.38.2.L2.JG/49.47-88.39/",
+          "1ML.6.9.1.0.16.14.2.1QY.1QZ/28.00-82.62/",
+          "4M.82.107.7.1.221.189.2.1QY.1T9/32.42-82.40/",
+          "1W9.150.122.5.8/-",
+          "M.62.40.2.5/46.67-88.57",
+          "6E/53.50-101.10",
+          "8E/30.69-97.90",
+          "5V/20.59-80.81",
+          "7W/18.65-71.32",
+          "1GA/-",
+          "1MT/-"
+        ],
+        "bowl": [
+          "1QY.79.60.2.2",
+          "L2.54.42.0.1",
+          "1T9.81.60.0.0",
+          "1P5.40.54.0.0",
+          "1QZ.27.36.0.0",
+          "K9.56.48.0.0"
+        ],
+        "extras": "0.4.16.1.0",
+        "names": {
+          "1GA": "Rory Kleinveldt",
+          "1ML": "Alviro Petersen",
+          "1MT": "Lonwabo Tsotsobe",
+          "1P5": "Tom Cooper",
+          "1QY": "Mudassar Bukhari",
+          "1QZ": "Peter Borren",
+          "1T9": "Ahsan Malik",
+          "1W9": "Jean-Paul Duminy",
+          "4M": "Colin Ingram",
+          "5V": "Robin Peterson",
+          "6E": "AB de Villiers",
+          "7W": "Ryan McLaren",
+          "8D": "Hashim Amla",
+          "8E": "Farhaan Behardien",
+          "JG": "Wesley Barresi",
+          "K9": "Pieter Seelaar",
+          "L2": "Paul van Meekeren",
+          "M": "Faf du Plessis"
+        },
+        "partnerships": []
+      },
       "runs": 341,
       "team": "South Africa",
       "wickets": 3
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "XF.27.27.4.1.51.43.2.8E.1ML/26.24-74.96/",
+          "1R6.98.116.11.0.253.219.4.8E/-/",
+          "JG.0.3.0.0.57.43.5.1W9/35.69-75.76/",
+          "1P5.14.30.1.0.120.88.5.5V/48.80-70.22/",
+          "1YA.3.7.0.0.135.97.2.8E.M/-/",
+          "1QZ.48.42.7.0.203.167.2.5V.M/-/",
+          "1R0.8.15.1.0.229.191.1.1GA/-/",
+          "1QY.22.24.3.0.272.232.2.5V.6E/-/",
+          "K9.2.7.0.0.263.223.2.5V.7W/10.05-55.52/",
+          "L2.15.17.1.0/36.00-67.92",
+          "1T9.10.15.1.0/-"
+        ],
+        "bowl": [
+          "1GA.48.60.0.1",
+          "1MT.33.54.0.0",
+          "1W9.22.30.0.1",
+          "8E.35.48.1.2",
+          "7W.49.54.0.0",
+          "5V.67.54.0.4"
+        ],
+        "extras": "0.4.4.3.0",
+        "names": {
+          "1GA": "Rory Kleinveldt",
+          "1ML": "Alviro Petersen",
+          "1MT": "Lonwabo Tsotsobe",
+          "1P5": "Tom Cooper",
+          "1QY": "Mudassar Bukhari",
+          "1QZ": "Peter Borren",
+          "1R0": "Tom de Grooth",
+          "1R6": "Eric Szwarczynski",
+          "1T9": "Ahsan Malik",
+          "1W9": "Jean-Paul Duminy",
+          "1YA": "Daan van Bunge",
+          "5V": "Robin Peterson",
+          "6E": "AB de Villiers",
+          "7W": "Ryan McLaren",
+          "8E": "Farhaan Behardien",
+          "JG": "Wesley Barresi",
+          "K9": "Pieter Seelaar",
+          "L2": "Paul van Meekeren",
+          "M": "Faf du Plessis",
+          "XF": "Stephan Myburgh"
+        },
+        "partnerships": []
+      },
       "runs": 258,
       "team": "Netherlands",
       "wickets": 9

@@ -6,12 +6,104 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "89P.9.12.1.0.21.11.1.RT/-/",
+          "PA.102.134.12.0.292.211.2.36H.38U/40.94-80.69/",
+          "P8.0.3.0.0.24.11.2.RT.37S/37.82-77.85/",
+          "PG.9.14.1.0.55.32.2.RT.37S/29.46-80.10/",
+          "38C.1.12.0.0.75.39.2.38A.PX/-/",
+          "Q7.41.78.4.0.225.142.4.RT/27.22-68.45/",
+          "88E.39.42.6.0/-",
+          "13V.14.6.3.0/28.23-79.12",
+          "RV/9.36-76.67",
+          "8GV/-",
+          "89U/-"
+        ],
+        "bowl": [
+          "P6.50.60.0.0",
+          "RT.40.60.1.3",
+          "38A.17.36.2.1",
+          "38U.36.60.2.0",
+          "37M.31.30.0.0",
+          "36H.46.54.0.1"
+        ],
+        "extras": "4.3.4.1.0",
+        "names": {
+          "13V": "Rachel Holly Priest",
+          "36H": "Sarah Coyte",
+          "37M": "Erin Osborne",
+          "38A": "Julie Hunter",
+          "38C": "Sara McGlashan",
+          "38U": "Lisa Sthalekar",
+          "88E": "Nicola Jane Browne",
+          "89P": "Lucy Doolan",
+          "89U": "Sian Ruck",
+          "8GV": "Rachel Candy",
+          "P6": "Ellyse Perry",
+          "P8": "Amy Satterthwaite",
+          "PA": "Suzie Bates",
+          "PG": "Sophie Devine",
+          "PX": "Rachael Haynes",
+          "Q7": "Katie Perkins",
+          "RT": "Megan Schutt",
+          "RV": "Lea Tahuhu"
+        },
+        "partnerships": []
+      },
       "runs": 227,
       "team": "New Zealand Women",
       "wickets": 6
     },
     {
       "balls": 230,
+      "card": {
+        "bat": [
+          "P7.112.104.17.1.219.214.2.8GV.13V/52.84-92.46/",
+          "PX.5.12.1.0.27.19.1.RV/36.63-76.93/",
+          "3C9.82.87.12.1.196.201.2.89U.13V/-/",
+          "36E.14.23.2.0/-",
+          "38U.8.6.1.0/-",
+          "3MI/-",
+          "36H/-",
+          "37M/-",
+          "P6/50.09-76.33",
+          "38A/-",
+          "RT/7.00-64.05"
+        ],
+        "bowl": [
+          "RV.38.60.0.1",
+          "8GV.46.50.0.1",
+          "89U.47.60.0.1",
+          "88E.16.6.0.0",
+          "89P.33.24.0.0",
+          "P8.27.18.0.0",
+          "PA.19.12.0.0"
+        ],
+        "extras": "0.2.3.2.0",
+        "names": {
+          "13V": "Rachel Holly Priest",
+          "36E": "Alex Blackwell",
+          "36H": "Sarah Coyte",
+          "37M": "Erin Osborne",
+          "38A": "Julie Hunter",
+          "38U": "Lisa Sthalekar",
+          "3C9": "Jess Duffin",
+          "3MI": "Jodie Fields",
+          "88E": "Nicola Jane Browne",
+          "89P": "Lucy Doolan",
+          "89U": "Sian Ruck",
+          "8GV": "Rachel Candy",
+          "P6": "Ellyse Perry",
+          "P7": "Meg Lanning",
+          "P8": "Amy Satterthwaite",
+          "PA": "Suzie Bates",
+          "PX": "Rachael Haynes",
+          "RT": "Megan Schutt",
+          "RV": "Lea Tahuhu"
+        },
+        "partnerships": []
+      },
       "runs": 228,
       "team": "Australia Women",
       "wickets": 3

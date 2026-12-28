@@ -5,12 +5,106 @@
   "innings": [
     {
       "balls": 248,
+      "card": {
+        "bat": [
+          "PS.8.11.1.0.24.11.2.8GV.PA/28.83-62.37/",
+          "RQ.4.30.0.0.53.18.2.T0.P8/16.22-48.11/",
+          "Q2.1.10.0.0.59.18.5.8GV/17.91-43.23/",
+          "U2.4.11.1.0.72.23.2.8GV.P8/-/",
+          "PW.20.41.2.0.135.53.2.89P.Q7/27.97-56.83/",
+          "R0.7.32.0.0.143.57.4.Q7/18.17-61.50/",
+          "67H.21.46.2.0.228.100.2.8GV.PA/-/",
+          "6YK.14.21.3.0.180.78.2.88E.RV/-/",
+          "6YL.9.32.0.0/-",
+          "6YM.1.2.0.0.239.102.2.8GV.89P/-/",
+          "67J.0.7.0.0.242.104.2.88E.13V/-/"
+        ],
+        "bowl": [
+          "RV.11.36.0.0",
+          "8GV.19.60.3.5",
+          "T0.15.60.3.1",
+          "PA.19.24.0.0",
+          "89P.24.42.0.1",
+          "88E.12.26.1.2"
+        ],
+        "extras": "0.4.11.0.0",
+        "names": {
+          "13V": "Rachel Holly Priest",
+          "67H": "Asmavia Iqbal",
+          "67J": "Sadia Yousuf",
+          "6YK": "Qanita Jalil",
+          "6YL": "Batool Fatima",
+          "6YM": "Sumaiya Siddiqi",
+          "88E": "Nicola Jane Browne",
+          "89P": "Lucy Doolan",
+          "8GV": "Rachel Candy",
+          "P8": "Amy Satterthwaite",
+          "PA": "Suzie Bates",
+          "PS": "Javeria Khan",
+          "PW": "Bismah Maroof",
+          "Q2": "Sana Mir",
+          "Q7": "Katie Perkins",
+          "R0": "Nida Dar",
+          "RQ": "Sidra Amin",
+          "RV": "Lea Tahuhu",
+          "T0": "Duplicate Kate Broadmore",
+          "U2": "Nain Abidi"
+        },
+        "partnerships": []
+      },
       "runs": 104,
       "team": "Pakistan Women",
       "wickets": 10
     },
     {
       "balls": 178,
+      "card": {
+        "bat": [
+          "89P.11.22.2.0.47.25.5.6YM/-/",
+          "PA.65.84.10.0/40.94-80.69",
+          "P8.7.28.0.0.94.39.2.Q2.6YL/37.82-77.85/",
+          "38C.0.1.0.0.95.39.1.Q2/-/",
+          "Q7.25.43.3.0/27.22-68.45",
+          "VH/16.59-56.18",
+          "88E/-",
+          "13V/28.23-79.12",
+          "RV/9.36-76.67",
+          "8GV/-",
+          "T0/-"
+        ],
+        "bowl": [
+          "6YK.18.36.2.0",
+          "6YM.13.30.0.1",
+          "Q2.26.42.2.2",
+          "67J.14.30.0.0",
+          "R0.17.24.0.0",
+          "67H.6.6.0.0",
+          "PW.14.10.0.0"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "13V": "Rachel Holly Priest",
+          "38C": "Sara McGlashan",
+          "67H": "Asmavia Iqbal",
+          "67J": "Sadia Yousuf",
+          "6YK": "Qanita Jalil",
+          "6YL": "Batool Fatima",
+          "6YM": "Sumaiya Siddiqi",
+          "88E": "Nicola Jane Browne",
+          "89P": "Lucy Doolan",
+          "8GV": "Rachel Candy",
+          "P8": "Amy Satterthwaite",
+          "PA": "Suzie Bates",
+          "PW": "Bismah Maroof",
+          "Q2": "Sana Mir",
+          "Q7": "Katie Perkins",
+          "R0": "Nida Dar",
+          "RV": "Lea Tahuhu",
+          "T0": "Duplicate Kate Broadmore",
+          "VH": "Frances Mackay"
+        },
+        "partnerships": []
+      },
       "runs": 108,
       "team": "New Zealand Women",
       "wickets": 3

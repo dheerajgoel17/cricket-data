@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "JA.37.52.6.0.93.58.1.1YX/42.72-85.47/",
+          "1UY.7.23.1.0.55.35.2.1YX.1PY/-/",
+          "1TQ.114.111.9.3.288.230.1.6Q/-/",
+          "JP.2.11.0.0.107.68.2.1YX.1YV/36.45-82.37/",
+          "1RW.63.98.4.0/-",
+          "1RX.5.5.0.0/25.50-71.83",
+          "3I0/-",
+          "1RU/-",
+          "1W5/-",
+          "1TR/-",
+          "1Z9/-"
+        ],
+        "bowl": [
+          "1YX.48.60.2.3",
+          "1YV.52.60.0.0",
+          "1Q5.44.54.1.0",
+          "1YY.37.60.1.0",
+          "1Q6.49.60.0.0",
+          "6Q.6.6.0.1"
+        ],
+        "extras": "1.5.8.0.0",
+        "names": {
+          "1PY": "Alex Obanda",
+          "1Q5": "Nehemiah Odhiambo",
+          "1Q6": "James Ngoche",
+          "1RU": "Majid Haq",
+          "1RW": "Preston Mommsen",
+          "1RX": "Richard Berrington",
+          "1TQ": "Matt Machan",
+          "1TR": "Rob Taylor",
+          "1UY": "Freddie Coleman",
+          "1W5": "Iain Wardlaw",
+          "1YV": "Ragheb Aga",
+          "1YX": "Nelson Odhiambo",
+          "1YY": "Hiren Varaiya",
+          "1Z9": "Neil Carter",
+          "3I0": "David Murphy",
+          "6Q": "Tanmay Mishra",
+          "JA": "Kyle Coetzer",
+          "JP": "Calum MacLeod"
+        },
+        "partnerships": []
+      },
       "runs": 242,
       "team": "Scotland",
       "wickets": 4
     },
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "1YW.30.63.2.0.132.90.2.1TQ.3I0/-/",
+          "1PY.0.2.0.0.8.4.5.1W5/-/",
+          "1Q2.57.75.4.0.146.92.2.1TR.1RW/-/",
+          "1PZ.0.9.0.0.152.103.2.1TQ.1RW/-/",
+          "6Q.61.56.4.1.295.230.2.1Z9.1UY/34.18-73.53/",
+          "1Q1.50.60.4.1.248.187.2.1TQ.3I0/-/",
+          "1YV.10.14.1.0.268.204.2.JP.1TR/-/",
+          "1YX.3.6.0.0.277.211.5.1W5/-/",
+          "1Q5.6.8.1.0.290.228.5.1W5/-/",
+          "1YY.0.1.0.0.291.228.5.1W5/-/",
+          "1Q6.1.2.0.0/-"
+        ],
+        "bowl": [
+          "1Z9.49.55.0.1",
+          "1W5.43.60.0.4",
+          "1RU.38.42.0.0",
+          "1TR.44.60.0.1",
+          "1TQ.31.42.1.3",
+          "JP.22.36.0.1"
+        ],
+        "extras": "1.2.8.1.0",
+        "names": {
+          "1PY": "Alex Obanda",
+          "1PZ": "Collins Obuya",
+          "1Q1": "Rakep Patel",
+          "1Q2": "Morris Ouma",
+          "1Q5": "Nehemiah Odhiambo",
+          "1Q6": "James Ngoche",
+          "1RU": "Majid Haq",
+          "1RW": "Preston Mommsen",
+          "1TQ": "Matt Machan",
+          "1TR": "Rob Taylor",
+          "1UY": "Freddie Coleman",
+          "1W5": "Iain Wardlaw",
+          "1YV": "Ragheb Aga",
+          "1YW": "Irfan Karim",
+          "1YX": "Nelson Odhiambo",
+          "1YY": "Hiren Varaiya",
+          "1Z9": "Neil Carter",
+          "3I0": "David Murphy",
+          "6Q": "Tanmay Mishra",
+          "JP": "Calum MacLeod"
+        },
+        "partnerships": []
+      },
       "runs": 230,
       "team": "Kenya",
       "wickets": 10

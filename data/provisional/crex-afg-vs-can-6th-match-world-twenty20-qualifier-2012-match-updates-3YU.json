@@ -5,12 +5,105 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "MJ.36.26.5.1.43.52.2.6O9.1QM/15.74-109.98/",
+          "1WY.15.18.1.0.44.52.2.6O9.1QF/-/",
+          "I6.27.27.2.0.102.133.1.1QI/30.49-134.01/",
+          "1SQ.0.1.0.0.46.53.8.6O9.6Y7/-/",
+          "JI.61.34.6.3.115.165.4.1QG.6Y7/20.79-114.94/",
+          "8S.12.6.0.1.111.153.1.1QI/21.66-146.25/",
+          "ME.13.7.0.1.119.173.2.1QG.1QN/17.31-124.57/",
+          "1SP.1.1.0.0.120.174.4.1QF.6Y7/-/",
+          "NI.0.0.0.0/7.20-163.64",
+          "4EO/-",
+          "2C3/-"
+        ],
+        "bowl": [
+          "1QG.38.24.0.1",
+          "1JQ.22.18.0.0",
+          "6O9.16.24.0.3",
+          "1QK.35.24.0.0",
+          "1QI.49.24.0.2",
+          "1QF.13.6.0.0"
+        ],
+        "extras": "0.1.8.0.0",
+        "names": {
+          "1JQ": "Junaid Siddique B",
+          "1QF": "Hiral Patel",
+          "1QG": "Henry Osinde",
+          "1QI": "Harvir Baidwan",
+          "1QK": "Rizwan Cheema",
+          "1QM": "Jimmy Hansra",
+          "1QN": "Tyson Gordon",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1WY": "Shabir Noori",
+          "2C3": "Izatullah Dawlatzai",
+          "4EO": "Zamir Khan",
+          "6O9": "Zahid Hussain",
+          "6Y7": "R A Bhatti",
+          "8S": "Mohammad Nabi",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "ME": "Gulbadin Naib",
+          "MJ": "Karim Sadiq",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 174,
       "team": "Afghanistan",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1QF.1.7.0.0.9.17.1.MJ/-/",
+          "1QO.11.6.1.1.14.19.2.NI.8S/-/",
+          "1JQ.21.12.2.1.33.54.1.JI/-/",
+          "1QC.38.34.3.0.87.103.2.NI.MJ/-/",
+          "1QM.6.12.0.0.55.73.5.JI/-/",
+          "1QK.1.4.0.0.62.74.2.4EO.8S/-/",
+          "1QN.4.3.0.0.70.84.5.JI/-/",
+          "1QI.0.1.0.0.71.87.2.JI.2C3/-/",
+          "6Y7.11.22.0.0/-",
+          "1QG.17.12.0.2.109.126.1.2C3/-/",
+          "6O9.2.7.0.0/-"
+        ],
+        "bowl": [
+          "NI.23.24.0.2",
+          "MJ.23.12.0.1",
+          "2C3.12.12.0.1",
+          "JI.14.24.0.4",
+          "4EO.26.24.0.1",
+          "8S.24.18.0.0",
+          "1SQ.5.6.0.0"
+        ],
+        "extras": "0.6.15.0.0",
+        "names": {
+          "1JQ": "Junaid Siddique B",
+          "1QC": "Nitish Roenick Kumar",
+          "1QF": "Hiral Patel",
+          "1QG": "Henry Osinde",
+          "1QI": "Harvir Baidwan",
+          "1QK": "Rizwan Cheema",
+          "1QM": "Jimmy Hansra",
+          "1QN": "Tyson Gordon",
+          "1QO": "Ruvindu Gunasekera",
+          "1SQ": "Nawroz Mangal",
+          "2C3": "Izatullah Dawlatzai",
+          "4EO": "Zamir Khan",
+          "6O9": "Zahid Hussain",
+          "6Y7": "R A Bhatti",
+          "8S": "Mohammad Nabi",
+          "JI": "Samiullah Shinwari",
+          "MJ": "Karim Sadiq",
+          "NI": "Dawlat Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 133,
       "team": "Canada",
       "wickets": 9

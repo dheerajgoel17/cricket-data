@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 237,
+      "card": {
+        "bat": [
+          "PE.6.17.1.0.29.13.1.QO/31.91-68.89/",
+          "TY.17.43.2.0.80.32.5.67D/19.24-58.79/",
+          "894.4.7.0.0.50.18.2.QO.6TF/18.19-67.76/",
+          "QN.1.17.0.0.85.34.2.89A.QO/18.44-0.00/",
+          "708.1.5.0.0.98.41.2.89A.PN/15.47-38.85/",
+          "67A.9.18.1.0.122.46.2.89A.P9/15.62-75.10/",
+          "QC.4.23.0.0.138.51.2.89A.67D/18.93-48.17/",
+          "VM.6.18.0.0.169.65.5.6BS/12.95-53.98/",
+          "QW.8.18.0.0.164.65.2.RJ.6BS/12.66-57.43/",
+          "SQ.3.39.0.0/6.93-34.18",
+          "6XE.6.33.1.0.237.76.2.RJ.6TF/8.80-34.10/"
+        ],
+        "bowl": [
+          "QO.16.48.3.2",
+          "67D.35.60.0.1",
+          "89A.4.48.4.4",
+          "RJ.11.45.3.2",
+          "6BS.7.36.4.1"
+        ],
+        "extras": "2.1.7.1.0",
+        "names": {
+          "67A": "Eshani Lokusuriyage",
+          "67D": "Nagarajan Niranjana",
+          "6BS": "Sneh Rana",
+          "6TF": "Karuna Vijaykumar Jain",
+          "6XE": "Chandima Gunaratne",
+          "708": "Chamari Polgampola",
+          "894": "Deepika Rasangika",
+          "89A": "Gouher Sultana",
+          "P9": "Mithali Raj",
+          "PE": "Chamari Athapaththu",
+          "PN": "Harmanpreet Kaur",
+          "QC": "Dilani Manodara",
+          "QN": "Shashikala Siriwardene",
+          "QO": "Jhulan Goswami",
+          "QW": "Sripali Weerakkody",
+          "RJ": "Rajeshwari Gayakwad",
+          "SQ": "Udeshika Prabodhani",
+          "TY": "Yasoda Mendis",
+          "VM": "Oshadi Ranasinghe"
+        },
+        "partnerships": []
+      },
       "runs": 76,
       "team": "Sri Lanka Women",
       "wickets": 10
     },
     {
       "balls": 195,
+      "card": {
+        "bat": [
+          "6TF.6.42.1.0.82.25.2.6XE.QW/29.02-51.37/",
+          "P5.13.31.1.0.63.15.2.QN.QW/43.28-83.92/",
+          "89D.23.54.2.0.176.68.8.VM.QC/18.81-58.06/",
+          "P9.34.59.6.0/50.70-82.62",
+          "PN.1.9.0.0/38.18-73.14",
+          "6TK/16.83-68.59",
+          "QO/14.62-12.28",
+          "67D/8.75-64.22",
+          "6BS/15.62-83.88",
+          "89A/10.66-30.86",
+          "RJ/2.33-23.60"
+        ],
+        "bowl": [
+          "SQ.7.12.0.0",
+          "6XE.16.60.6.1",
+          "QN.20.60.3.1",
+          "708.10.27.2.0",
+          "VM.15.24.1.1",
+          "894.11.12.0.0"
+        ],
+        "extras": "1.0.2.0.0",
+        "names": {
+          "67D": "Nagarajan Niranjana",
+          "6BS": "Sneh Rana",
+          "6TF": "Karuna Vijaykumar Jain",
+          "6TK": "Amita Sharma",
+          "6XE": "Chandima Gunaratne",
+          "708": "Chamari Polgampola",
+          "894": "Deepika Rasangika",
+          "89A": "Gouher Sultana",
+          "89D": "Anagha Deshpande",
+          "P5": "Smriti Mandhana",
+          "P9": "Mithali Raj",
+          "PN": "Harmanpreet Kaur",
+          "QC": "Dilani Manodara",
+          "QN": "Shashikala Siriwardene",
+          "QO": "Jhulan Goswami",
+          "QW": "Sripali Weerakkody",
+          "RJ": "Rajeshwari Gayakwad",
+          "SQ": "Udeshika Prabodhani",
+          "VM": "Oshadi Ranasinghe"
+        },
+        "partnerships": []
+      },
       "runs": 80,
       "team": "India Women",
       "wickets": 3
