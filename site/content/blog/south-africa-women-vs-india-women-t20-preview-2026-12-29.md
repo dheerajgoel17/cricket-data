@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-women-vs-india-women-t20-preview-2026-12-29"
 title: "South Africa Women vs India Women T20I preview"
-excerpt: "India Women, on a five-match winning run, meet South Africa Women at JB Marks Oval after a five-wicket win in the first T20I."
+excerpt: "India Women meet South Africa Women in Potchefstroom, with Livemint noting India's recent ODI sweep and South Africa's home T20I edge."
 category: "Match preview"
 date: "2026-12-29"
 author: "The Fancy Desk"
@@ -10,37 +10,41 @@ coverText: ["South Africa Women","India Women","T20I"]
 coverAlt: "South Africa Women v India Women T20I match preview"
 featured: false
 tags: ["match preview","South Africa Women","India Women","IND-W vs SA-W 2026"]
-keyPoints: ["India Women have won their last 5 matches; South Africa Women have won 4 of 5.","India Women beat South Africa Women by five wickets in the first T20I at Benoni.","South Africa Women have won 5 of the last 8 meetings in this format."]
+keyPoints: ["India Women have won their last 5 matches, per the figures.","South Africa Women have won 4 of their last 5, per the figures.","Livemint reports Jemimah Rodrigues and Amanjot Kaur returning for India.","Livemint reports Kayla Reyneke and Eliz-Mari Marx out for South Africa."]
 previewFixture: "2026-12-29-south-africa-women-v-india-women"
-previewInputs: "qhwgvd"
-previewUpdated: "2026-12-28T06:20Z"
+previewInputs: "1ixl55o"
+previewUpdated: "2026-12-28T07:20Z"
 ---
 
 ## Match overview
 
-India Women and South Africa Women meet in the IND-W vs SA-W 2026 T20I series at JB Marks Oval, Potchefstroom. Livemint reports that India Women are led by Smriti Mandhana, while South Africa Women are captained by Laura Wolvaardt.
+South Africa Women and India Women meet in a T20I at JB Marks Oval, Potchefstroom. Livemint reports that India arrive after a drawn one-off Test and a 3-0 ODI series win, and that the T20I series is seen as a chance to respond to a 1-4 T20I series defeat on their previous South African tour.
 
-Livemint says India Women are looking to build on a one-off Test draw and a 3-0 ODI series win, and that the T20I series is preparation for the inaugural Women's Champions Trophy.
+The figures show India Women with 5 wins from their last 5 matches and South Africa Women with 4 wins from their last 5.
 
 *From: Livemint.*
 
-## Venue, pitch and conditions
-
-Cricket World's report on the first T20I at Benoni describes a green pitch with high-scoring batting, pace and bounce for pace bowling and average spin bowling, and weather of clouds, 9.7°C and 67% humidity.
-
-*From: Cricket World.*
-
 ## Form and head-to-head
 
-India Women have won their last 5 matches, including a five-wicket win over South Africa Women on 2026-12-26. South Africa Women have won 4 of their last 5, with that loss to India Women on 2026-12-26.
+The figures show India Women winning all 5 of their last 5 matches, including a win against South Africa on 2026-12-26. South Africa Women have 4 wins and 1 loss in their last 5, with that loss coming against India on 2026-12-26.
 
-In the last 8 meetings in this format, South Africa Women have won 5 and India Women have won 3.
+In the last 8 meetings in this format, the figures give South Africa Women 5 wins and India Women 3.
+
+## Expected XIs
+
+Livemint lists India's squad under Smriti Mandhana's captaincy.
+
+Livemint reports that South Africa, led by Laura Wolvaardt, will be without Kayla Reyneke because of a right knee injury and without Eliz-Mari Marx, who is continuing rehabilitation from a side strain.
+
+*From: Livemint.*
 
 ## Key players
 
-Cricket World reports that Shafali Verma made an unbeaten 61 and Richa Ghosh an unbeaten 26 in India Women's first-T20I win, while Tazmin Brits made a half-century for South Africa Women.
+Livemint highlights Laura Wolvaardt as central to South Africa's earlier success against India, noting her 330 runs in five matches in that series and her unbeaten 92 in the last T20I between the sides in Benoni.
 
-*From: Livemint, Cricket World.*
+Livemint also singles out India's returning players Jemimah Rodrigues and Amanjot Kaur, and says Renuka Singh brings experience to India's bowling attack.
+
+*From: Livemint.*
 
 ## Our lines to watch
 
@@ -52,17 +56,16 @@ Cricket World reports that Shafali Verma made an unbeaten 61 and Richa Ghosh an 
 
 **Match and team lines**
 
-- **Match: fours: under 34.5** at 2.00 (FairWin247 Premium). Landed in 26 of the last 38; model edge +28%.
+- **Match: fours: under 34.5** at 2.00 (FairWin247 Fancy). Landed in 26 of the last 38; model edge +28%.
 - **Match: sixes: under 7.5** at 1.85 (FairWin247 Premium). Landed in 26 of the last 38; model edge +20%.
 - **India Women: 1st over: over 5.5** at 1.73 (Dafabet). Landed in 18 of the last 24; model edge +19%.
 
 [See every line for this match](/fixture/2026-12-29-south-africa-women-v-india-women)
 
-*Prices as of 06:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 07:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
 This preview is our own summary of what these outlets published; team form, head-to-head and venue figures are computed from our match data. Read the originals:
 
 - [India women vs South Africa women live streaming in India: Where to watch IND-W vs SA-W T20Is? Date, time in IST, squads](https://www.livemint.com/sports/cricket-news/india-women-vs-south-africa-women-live-streaming-in-india-where-to-watch-ind-w-vs-sa-w-t20is-date-time-in-ist-squads-11798262640329.html) (Livemint)
-- [Ghosh and Verma secure win for India Women in 1st T20I at Willowmoore Park, Benoni](https://www.cricketworld.com/ghosh-and-verma-secure-win-for-india-women-in-1st-t20i-at-willowmoore-park-benoni/114990.htm) (Cricket World)
