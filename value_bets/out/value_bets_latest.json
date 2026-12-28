@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-28T03:30:42Z",
- "generated_at_ist": "2026-12-28 09:00 IST",
- "runtime_secs": 142.9,
+ "generated_at_utc": "2026-12-28T04:30:49Z",
+ "generated_at_ist": "2026-12-28 10:00 IST",
+ "runtime_secs": 154.8,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-27",
-  "commit": "67803fe8fa"
+  "commit": "20b713ca40"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 10,
-   "secs": 0.2,
+   "secs": 0.8,
    "listed": 7,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "smarkets": {
    "status": "ok",
    "rows": 387,
-   "secs": 1.6,
+   "secs": 1.9,
    "listed": 24,
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feedl": {
    "status": "ok",
-   "rows": 440,
-   "secs": 8.5,
-   "listed": 75,
-   "events": 16,
+   "rows": 450,
+   "secs": 6.9,
+   "listed": 76,
+   "events": 12,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 32,
-   "secs": 19.9,
+   "secs": 20.9,
    "listed": 57,
    "events": 4,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feede": {
    "status": "ok",
    "rows": 188,
-   "secs": 20.8,
+   "secs": 21.9,
    "listed": 8,
    "events": 8,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feedk": {
    "status": "ok",
-   "rows": 248,
-   "secs": 22.9,
+   "rows": 308,
+   "secs": 25.8,
    "listed": 10,
    "events": 9,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feedj": {
    "status": "ok",
-   "rows": 573,
-   "secs": 50.8,
+   "rows": 545,
+   "secs": 54.1,
    "listed": 16,
-   "events": 7,
+   "events": 6,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feedh": {
    "status": "ok",
-   "rows": 1579,
-   "secs": 60.9,
-   "listed": 33,
-   "events": 37,
+   "rows": 1483,
+   "secs": 64.0,
+   "listed": 32,
+   "events": 33,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 214,
-   "secs": 87.2,
+   "secs": 93.0,
    "listed": 17,
    "events": 16,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1420,
-   "secs": 104.5,
-   "listed": 57,
-   "events": 26,
+   "rows": 1328,
+   "secs": 113.4,
+   "listed": 55,
+   "events": 22,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-28T03:30:42Z"
+   "last_ok_utc": "2026-12-28T04:30:49Z"
   }
  },
- "snapshot": "odds_20261228T033042Z.jsonl.gz",
+ "snapshot": "odds_20261228T043049Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -198,22 +198,22 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 21,
-  "rows_in_window": 5043,
-  "selections_with_model": 1909,
-  "selections_with_market_fair": 2163,
-  "markets_in_window": 263,
-  "value_bets": 10,
+  "events_in_window": 14,
+  "rows_in_window": 4881,
+  "selections_with_model": 1917,
+  "selections_with_market_fair": 1998,
+  "markets_in_window": 247,
+  "value_bets": 9,
   "dropped_by_filter": {
-   "model_market_gap": 1322,
-   "odds_range": 186,
+   "model_market_gap": 1328,
+   "odds_range": 182,
    "rarely_selected": 6,
-   "model_disagrees": 6,
-   "loose_name_match": 3,
-   "small_sample": 4,
+   "model_disagrees": 9,
+   "loose_name_match": 4,
+   "small_sample": 5,
    "suspect_edge": 1,
    "policy_max_odds": 2,
-   "policy_min_edge": 1,
+   "policy_min_edge": 2,
    "model_only_no_market": 4
   },
   "suspect_edges": 1,
@@ -228,138 +228,64 @@
     "corr": 0.841
    },
    "batter_milestone": {
-    "n_prices": 756,
-    "mean_model_p": 0.461,
-    "mean_market_p": 0.472,
-    "mean_logit_diff_model_minus_market": -0.103,
-    "mean_abs_logit_diff": 0.737,
+    "n_prices": 771,
+    "mean_model_p": 0.451,
+    "mean_market_p": 0.465,
+    "mean_logit_diff_model_minus_market": -0.125,
+    "mean_abs_logit_diff": 0.729,
     "corr": 0.99
    },
    "top_bowler_match": {
-    "n_prices": 730,
+    "n_prices": 724,
     "mean_model_p": 0.042,
     "mean_market_p": 0.037,
     "mean_logit_diff_model_minus_market": -0.285,
-    "mean_abs_logit_diff": 1.666,
-    "corr": 0.223
+    "mean_abs_logit_diff": 1.68,
+    "corr": 0.213
+   },
+   "top_batter_match": {
+    "n_prices": 836,
+    "mean_model_p": 0.022,
+    "mean_market_p": 0.03,
+    "mean_logit_diff_model_minus_market": -0.11,
+    "mean_abs_logit_diff": 0.794,
+    "corr": 0.737
    },
    "top_bowler_team": {
     "n_prices": 375,
     "mean_model_p": 0.11,
     "mean_market_p": 0.1,
     "mean_logit_diff_model_minus_market": 0.009,
-    "mean_abs_logit_diff": 0.403,
-    "corr": 0.664
-   },
-   "top_batter_match": {
-    "n_prices": 835,
-    "mean_model_p": 0.022,
-    "mean_market_p": 0.03,
-    "mean_logit_diff_model_minus_market": -0.11,
-    "mean_abs_logit_diff": 0.783,
-    "corr": 0.739
+    "mean_abs_logit_diff": 0.408,
+    "corr": 0.661
    },
    "batter_runs": {
-    "n_prices": 870,
+    "n_prices": 868,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.418,
-    "corr": 0.324
+    "mean_abs_logit_diff": 0.413,
+    "corr": 0.361
    },
    "batter_sixes": {
-    "n_prices": 61,
+    "n_prices": 63,
     "mean_model_p": 0.498,
     "mean_market_p": 0.502,
     "mean_logit_diff_model_minus_market": -0.014,
-    "mean_abs_logit_diff": 0.29,
+    "mean_abs_logit_diff": 0.311,
     "corr": 0.692
    },
    "batter_fours": {
-    "n_prices": 58,
+    "n_prices": 60,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.425,
-    "corr": 0.495
+    "mean_abs_logit_diff": 0.454,
+    "corr": 0.437
    }
   }
  },
  "events_in_window": [
-  {
-   "event": "male|ghani value glass|state bank|2026-12-28",
-   "start_ist": "2026-12-28 10:00 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "feedh_d",
-    "smarkets"
-   ]
-  },
-  {
-   "event": "male|kingsmen academy|markhor it solutions|2026-12-28",
-   "start_ist": "2026-12-28 10:00 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "feedh_d",
-    "smarkets"
-   ]
-  },
-  {
-   "event": "male|khan research laboratories|sui northern gas pipelines limited|2026-12-28",
-   "start_ist": "2026-12-28 10:00 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "feedh_d",
-    "smarkets"
-   ]
-  },
-  {
-   "event": "male|Pakistan|oil and gas development company limited|2026-12-28",
-   "start_ist": "2026-12-28 10:00 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "feedh_d",
-    "smarkets"
-   ]
-  },
-  {
-   "event": "male|hyderabad kingsmen academy|markhor it solutions|2026-12-28",
-   "start_ist": "2026-12-28 10:30 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "feedi_d"
-   ]
-  },
-  {
-   "event": "male|khan research labs|sui northern gas|2026-12-28",
-   "start_ist": "2026-12-28 10:30 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "feedi_d"
-   ]
-  },
-  {
-   "event": "male|Pakistan|ghani glass|2026-12-28",
-   "start_ist": "2026-12-28 10:30 IST",
-   "format": null,
-   "format_source": "unknown",
-   "teams_matched": null,
-   "sources": [
-    "feedi_d"
-   ]
-  },
   {
    "event": "male|Acme|Walton|2026-12-28",
    "start_ist": "2026-12-28 12:00 IST",
@@ -453,7 +379,6 @@
    "sources": [
     "feedf_p",
     "feedh_d",
-    "feedj_d",
     "smarkets"
    ]
   },
@@ -611,6 +536,7 @@
     "feedh_d",
     "feedi_d",
     "feedj_d",
+    "feedk_leoal",
     "feedl",
     "moviodds_bet365",
     "smarkets"
@@ -680,6 +606,65 @@
     "context_terms": [
      "p_bat",
      "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 92,
+    "cloud_pct": 30,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|Adelaide Strikers|Brisbane Heat|2026-12-28",
+   "match": "Brisbane Heat vs Adelaide Strikers",
+   "start_utc": "2026-12-28T08:15:00Z",
+   "start_ist": "2026-12-28 13:45 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
+   "team_scope": "",
+   "selection": "Tim Robinson under 1.5",
+   "player_matched_as": "Tim Robinson",
+   "player_id": "5d664346",
+   "player_team": "Brisbane Heat",
+   "stat": "fours",
+   "inn": 0,
+   "line": 1.5,
+   "side": "under",
+   "best_odds": 2.1,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 2.1,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0761,
+   "implied_prob": 0.4762,
+   "fair_odds": 1.986,
+   "fair_prob": 0.5034,
+   "model_prob": 0.5788,
+   "market_prob": 0.4417,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0571,
+   "edge_pct": 5.71,
+   "kelly_quarter_stake_pct": 1.3,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 58% vs market 44% for under 1.5 fours; form 2.0 fours/inn recency-weighted T20 (n_eff 35.4; last 5: 0, 1, 2, 3, 0), bats in 90% of games played; context adj: team H2H context -7%; weather: high humidity 92%",
+   "notes": "2 market source(s) for fair price; model 0.579 vs market 0.442; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 35.4,
+    "expected": 1.83,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.901,
+    "venue_matched": "the gabba",
+    "context_terms": [
+     "p_bat",
+     "env_fours",
+     "h2h_runs",
+     "ven_fours"
     ]
    },
    "rain_risk": false,
@@ -859,122 +844,6 @@
     "rain_mm_in_window": 0.0,
     "humidity_pct": 85,
     "cloud_pct": 74,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "male|Fortune|Seven Rings|2026-12-28",
-   "match": "Fortune vs Seven Rings Cement",
-   "start_utc": "2026-12-28T12:00:00Z",
-   "start_ist": "2026-12-28 17:30 IST",
-   "format": "T20",
-   "gender": "male",
-   "market_type": "batter_milestone",
-   "market": "To score 50 - Najmul Hossain Shanto",
-   "team_scope": "",
-   "selection": "Najmul Hossain Shanto 50+ no",
-   "player_matched_as": "Najmul Hossain Shanto",
-   "player_id": "1274d7ab",
-   "player_team": "Fortune",
-   "stat": "runs",
-   "inn": 0,
-   "line": 49.5,
-   "side": "under",
-   "best_odds": 1.26,
-   "best_source": "feedj_d",
-   "effective_odds_after_commission": 1.26,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0967,
-   "implied_prob": 0.7937,
-   "fair_odds": 1.179,
-   "fair_prob": 0.8483,
-   "model_prob": 0.887,
-   "market_prob": 0.8167,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0689,
-   "edge_pct": 6.89,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 3,
-   "confidence": "medium",
-   "why": "Model 89% vs market 82% for 50+ runs; form 24.5 runs/inn recency-weighted T20 (n_eff 29.5; last 5: 47, 63, 11, 7, 8), bats in 93% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 2 inns avg 55.0; context adj: opposition strength -7%; weather: high humidity 85%, cloud cover 74%",
-   "notes": "3 market source(s) for fair price; model 0.887 vs market 0.817; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
-   "model_detail": {
-    "n_eff": 29.5,
-    "expected": 22.33,
-    "nb_alpha": 1.213,
-    "p_bats_or_bowls": 0.932,
-    "venue_matched": "sher e bangla national stadium",
-    "context_terms": [
-     "p_bat",
-     "oppstr_runs"
-    ]
-   },
-   "rain_risk": false,
-   "weather": {
-    "rain_prob_max_pct": 0,
-    "rain_mm_in_window": 0.0,
-    "humidity_pct": 85,
-    "cloud_pct": 74,
-    "source": "Open-Meteo forecast"
-   }
-  },
-  {
-   "event_key": "male|Hobart Hurricanes|Melbourne Stars|2026-12-29",
-   "match": "Hobart Hurricanes vs Melbourne Stars",
-   "start_utc": "2026-12-29T08:15:00Z",
-   "start_ist": "2026-12-29 13:45 IST",
-   "format": "T20",
-   "gender": "male",
-   "market_type": "batter_fours",
-   "market": "G9182 batter_fours",
-   "team_scope": "",
-   "selection": "Shai Hope under 2.5",
-   "player_matched_as": "Shai Hope",
-   "player_id": "1fc6ef83",
-   "player_team": "Hobart Hurricanes",
-   "stat": "fours",
-   "inn": 0,
-   "line": 2.5,
-   "side": "under",
-   "best_odds": 1.909,
-   "best_source": "feedi_d",
-   "effective_odds_after_commission": 1.909,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0794,
-   "implied_prob": 0.5238,
-   "fair_odds": 1.766,
-   "fair_prob": 0.5661,
-   "model_prob": 0.647,
-   "market_prob": 0.5,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0808,
-   "edge_pct": 8.08,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 2,
-   "confidence": "medium",
-   "why": "Model 65% vs market 50% for under 2.5 fours; form 2.2 fours/inn recency-weighted T20 (n_eff 81.1; last 5: 4, 3, 1, 4, 1), bats in 98% of games played; at Bellerive Oval, Hobart: 5 inns avg 1.8; context adj: venue environment +6%, team H2H context -5%, at this venue -2%",
-   "notes": "2 market source(s) for fair price; model 0.647 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
-   "model_detail": {
-    "n_eff": 81.1,
-    "expected": 2.39,
-    "nb_alpha": 0.958,
-    "p_bats_or_bowls": 0.978,
-    "venue_matched": "bellerive oval",
-    "context_terms": [
-     "p_bat",
-     "env_fours",
-     "h2h_runs",
-     "ven_fours"
-    ]
-   },
-   "rain_risk": false,
-   "weather": {
-    "rain_prob_max_pct": 12,
-    "rain_mm_in_window": 0.0,
-    "humidity_pct": 50,
-    "cloud_pct": 51,
     "source": "Open-Meteo forecast"
    }
   },
@@ -1210,7 +1079,7 @@
  "suspect_not_alerted": [
   {
    "match": "Perth Scorchers vs Sydney Thunder",
-   "start_ist": "2026-12-30 13:46 IST",
+   "start_ist": "2026-12-30 13:45 IST",
    "market_type": "batter_milestone",
    "market": "To score at least 50 Runs",
    "selection": "Aneurin Donald 50+ yes",
@@ -1225,22 +1094,16 @@
   }
  ],
  "unmatched_teams": [
-  "Ghani Glass (male)",
   "Ghani Value Glass (male)",
-  "Hyderabad Kingsmen Academy (male)",
   "Khan Research Laboratories (male)",
-  "Khan Research Labs (male)",
   "Kingsmen Academy (male)",
-  "Markhor IT Solutions (male)",
   "Markhor It Solutions (male)",
   "Oil And Gas Development Company Limited (male)",
   "State Bank (male)",
-  "Sui Northern Gas (male)",
   "Sui Northern Gas Pipelines Limited (male)",
   "Z Sports (male)"
  ],
  "unmatched_players_in_window": [
-  "Abdullah Shafique",
   "Aidan O Connor",
   "Albert Esterhuysen",
   "Anisul Islam",
@@ -1251,32 +1114,22 @@
   "Connor Carroll",
   "Corey Wasley",
   "Ethan Holman",
-  "Faham Ul Haq",
-  "Fakhar Zaman",
   "Flynn Morey",
-  "Ghazi Ghori",
-  "Ghazi Ghouri",
   "Harjas Singh",
-  "Haroon Arshad",
   "Harper",
   "Harry Hoekstra",
   "Harry John Manenti",
   "Harry Manenti",
   "Harvey",
-  "Haseebullah Khan",
-  "Hasnain Nadeem",
   "Hope",
   "Iain Carlisle",
-  "Imam-ul-Haq",
   "Jack Wright",
   "James Neesham",
-  "Kamran Ghulam",
   "Kapp",
   "Katene Clarke",
   "Kristian Clarke",
   "Liam Blackford",
   "Llewellyn Cullen Johnson",
-  "Maaz Sadaqat",
   "Mandhana",
   "Matt Rowe",
   "Matthew Buchanan Rowe",
@@ -1285,29 +1138,15 @@
   "McSweeney",
   "Mcdermott",
   "Mehidy Hasan",
-  "Mirza Tahir Baig",
   "Mitch Perry",
   "Mitchell Perry",
-  "Mohammad Farooq",
-  "Mohammad Haris",
-  "Mohammad Mohsin",
-  "Mohammad Shykat Ali",
   "O Connor,Aidan",
-  "Saim Ayub",
-  "Salman Khan",
-  "Sameer Minhas",
-  "Shahzaib Khan",
-  "Shamyl Hussain",
-  "Shan Masood",
-  "Sharjeel Khan",
   "Sharma",
   "Stokes",
   "TF Rogers",
   "Tom Straker",
-  "Usman Khan",
   "Verma",
   "Wolvaardt",
-  "Yasir Khan",
   "van Beek,Logan"
  ],
  "unmatched_players_detail": {
@@ -1530,18 +1369,18 @@
     "start": "2026-12-30T04:45:00Z"
    }
   ],
-  "TF Rogers": [
-   {
-    "match": "Hobart Hurricanes vs Melbourne Stars",
-    "competition": "",
-    "start": "2026-12-29T08:15:00Z"
-   }
-  ],
   "Mc Andrew,NathanJohn": [
    {
     "match": "Brisbane Heat vs Adelaide Strikers",
     "competition": "",
     "start": "2026-12-28T07:30:00Z"
+   }
+  ],
+  "TF Rogers": [
+   {
+    "match": "Hobart Hurricanes vs Melbourne Stars",
+    "competition": "",
+    "start": "2026-12-29T08:15:00Z"
    }
   ],
   "O Connor,Aidan": [
@@ -1570,13 +1409,6 @@
     "match": "Brisbane Heat vs Adelaide Strikers",
     "competition": "Big Bash League",
     "start": "2026-12-28T08:15:00Z"
-   }
-  ],
-  "Mohammad Shykat Ali": [
-   {
-    "match": "Fortune vs Seven Rings Cement",
-    "competition": "T20 D3 Trophy ",
-    "start": "2026-12-28T12:00:00Z"
    }
   ],
   "Harry Manenti": [
@@ -1663,257 +1495,6 @@
     "start": "2026-12-29T08:15:00Z"
    }
   ],
-  "Abdullah Shafique": [
-   {
-    "match": "Khan Research Laboratories vs Sui Northern Gas Pipelines Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Khan Research Labs vs Sui Northern Gas",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Sameer Minhas": [
-   {
-    "match": "Khan Research Laboratories vs Sui Northern Gas Pipelines Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Khan Research Labs vs Sui Northern Gas",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Shan Masood": [
-   {
-    "match": "Khan Research Laboratories vs Sui Northern Gas Pipelines Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Khan Research Labs vs Sui Northern Gas",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Mohammad Haris": [
-   {
-    "match": "Khan Research Laboratories vs Sui Northern Gas Pipelines Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Khan Research Labs vs Sui Northern Gas",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Shahzaib Khan": [
-   {
-    "match": "Khan Research Laboratories vs Sui Northern Gas Pipelines Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Khan Research Labs vs Sui Northern Gas",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Fakhar Zaman": [
-   {
-    "match": "Khan Research Laboratories vs Sui Northern Gas Pipelines Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Khan Research Labs vs Sui Northern Gas",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Hasnain Nadeem": [
-   {
-    "match": "Kingsmen Academy vs Markhor It Solutions",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Hyderabad Kingsmen Academy vs Markhor IT Solutions",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Salman Khan": [
-   {
-    "match": "Kingsmen Academy vs Markhor It Solutions",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Hyderabad Kingsmen Academy vs Markhor IT Solutions",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Mohammad Farooq": [
-   {
-    "match": "Kingsmen Academy vs Markhor It Solutions",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Hyderabad Kingsmen Academy vs Markhor IT Solutions",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Usman Khan": [
-   {
-    "match": "Kingsmen Academy vs Markhor It Solutions",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Hyderabad Kingsmen Academy vs Markhor IT Solutions",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Saim Ayub": [
-   {
-    "match": "Kingsmen Academy vs Markhor It Solutions",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Hyderabad Kingsmen Academy vs Markhor IT Solutions",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Maaz Sadaqat": [
-   {
-    "match": "Kingsmen Academy vs Markhor It Solutions",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Pakistan Television vs Oil And Gas Development Company Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "Hyderabad Kingsmen Academy vs Markhor IT Solutions",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Haroon Arshad": [
-   {
-    "match": "Pakistan Television vs Oil And Gas Development Company Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   }
-  ],
-  "Imam-ul-Haq": [
-   {
-    "match": "Pakistan Television vs Oil And Gas Development Company Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   }
-  ],
-  "Mohammad Mohsin": [
-   {
-    "match": "Pakistan Television vs Oil And Gas Development Company Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   }
-  ],
-  "Yasir Khan": [
-   {
-    "match": "Pakistan Television vs Oil And Gas Development Company Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   }
-  ],
-  "Shamyl Hussain": [
-   {
-    "match": "Pakistan Television vs Oil And Gas Development Company Limited",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   }
-  ],
-  "Mirza Tahir Baig": [
-   {
-    "match": "State Bank vs Ghani Value Glass",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "State Bank of Pakistan vs Ghani Glass",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Haseebullah Khan": [
-   {
-    "match": "State Bank vs Ghani Value Glass",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "State Bank of Pakistan vs Ghani Glass",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Sharjeel Khan": [
-   {
-    "match": "State Bank vs Ghani Value Glass",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "State Bank of Pakistan vs Ghani Glass",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Ghazi Ghouri": [
-   {
-    "match": "State Bank vs Ghani Value Glass",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   }
-  ],
-  "Kamran Ghulam": [
-   {
-    "match": "State Bank vs Ghani Value Glass",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "State Bank of Pakistan vs Ghani Glass",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
-  "Faham Ul Haq": [
-   {
-    "match": "State Bank vs Ghani Value Glass",
-    "competition": "Presidents Cup",
-    "start": "2026-12-28T04:00:00Z"
-   },
-   {
-    "match": "State Bank of Pakistan vs Ghani Glass",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
-   }
-  ],
   "Anisul Islam": [
    {
     "match": "Fortune vs Seven Rings Cement",
@@ -1938,13 +1519,6 @@
     "match": "South Africa (Women) vs India (Women)",
     "competition": "South Africa (Women) vs India (Women)",
     "start": "2026-12-29T16:00:00Z"
-   }
-  ],
-  "Ghazi Ghori": [
-   {
-    "match": "State Bank of Pakistan vs Ghani Glass",
-    "competition": "Pakistan. President's Cup",
-    "start": "2026-12-28T05:00:00Z"
    }
   ],
   "Matt Rowe": [
@@ -2101,34 +1675,32 @@
   }
  },
  "log": [
-  "[09:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[09:00 IST] history: 25170 matches, last 2026-12-27, players 458079",
-  "[09:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 10, 'secs': 0.2, 'listed': 7}",
-  "[09:02 IST] source smarkets: {'status': 'ok', 'rows': 387, 'secs': 1.6, 'listed': 24}",
-  "[09:02 IST] source feedl: {'status': 'ok', 'rows': 440, 'secs': 8.5, 'listed': 75, 'events': 16}",
-  "[09:02 IST] source feedg: {'status': 'ok', 'rows': 32, 'secs': 19.9, 'listed': 57, 'events': 4}",
-  "[09:02 IST] source feede: {'status': 'ok', 'rows': 188, 'secs': 20.8, 'listed': 8, 'events': 8}",
-  "[09:02 IST] source feedk: {'status': 'ok', 'rows': 248, 'secs': 22.9, 'listed': 10, 'events': 9}",
-  "[09:02 IST] source feedj: {'status': 'ok', 'rows': 573, 'secs': 50.8, 'listed': 16, 'events': 7}",
-  "[09:02 IST] source feedh: {'status': 'ok', 'rows': 1579, 'secs': 60.9, 'listed': 33, 'events': 37}",
-  "[09:02 IST] source feedf: {'status': 'ok', 'rows': 214, 'secs': 87.2, 'listed': 17, 'events': 16}",
-  "[09:02 IST] source feedi: {'status': 'ok', 'rows': 1420, 'secs': 104.5, 'listed': 57, 'events': 26}",
-  "[09:02 IST] prop model: trained through 2026-12-27, 15 stat/format models",
-  "[09:02 IST] 2 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[09:02 IST] 12 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[09:02 IST] 24 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[09:02 IST] name map: Fortune vs Seven Rings Cement -> Fortune vs Seven Rings (2026-12-28T11:30:00Z)",
-  "[09:02 IST] name map: Fortune vs Seven Rings Cement -> Fortune vs Seven Rings (2026-12-28T12:00:00Z)",
-  "[09:02 IST] name map: Khan Research Laboratories vs Sui Northern Gas Pipelines Limited -> KRL vs SNGPL (2026-12-28T04:00:00Z)",
-  "[09:02 IST] name map: Fortune Barishal vs Seven Rings Cement -> Fortune vs Seven Rings (2026-12-28T12:00:00Z)",
-  "[09:02 IST] name map: Fortune Barishal vs Seven Rings -> Fortune vs Seven Rings (2026-12-28T11:30:00Z)",
-  "[09:02 IST] name map: Northern Districts vs Central -> Northern Brave vs Central Stags (2026-12-30T04:45:00Z)",
-  "[09:02 IST] one name per match: 229 rows renamed",
-  "[09:02 IST] held back 10 player and 1 fancy lines first priced after their match started (not pre-match prices)",
-  "[09:02 IST] book lines: 285 player lines from 8 source(s)",
-  "[09:02 IST] 48 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[09:03 IST] weather: forecasts for 11 events, 0 failed",
-  "[09:03 IST] prop model: 758 prop selections modelled, 144 milestone ladder prices anchored to O/U",
-  "[09:03 IST] ledger upsert model: {'upserted': 10, 'skipped_settled': 0}"
+  "[10:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[10:01 IST] history: 25170 matches, last 2026-12-27, players 458079",
+  "[10:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 10, 'secs': 0.8, 'listed': 7}",
+  "[10:03 IST] source smarkets: {'status': 'ok', 'rows': 387, 'secs': 1.9, 'listed': 24}",
+  "[10:03 IST] source feedl: {'status': 'ok', 'rows': 450, 'secs': 6.9, 'listed': 76, 'events': 12}",
+  "[10:03 IST] source feedg: {'status': 'ok', 'rows': 32, 'secs': 20.9, 'listed': 57, 'events': 4}",
+  "[10:03 IST] source feede: {'status': 'ok', 'rows': 188, 'secs': 21.9, 'listed': 8, 'events': 8}",
+  "[10:03 IST] source feedk: {'status': 'ok', 'rows': 308, 'secs': 25.8, 'listed': 10, 'events': 9}",
+  "[10:03 IST] source feedj: {'status': 'ok', 'rows': 545, 'secs': 54.1, 'listed': 16, 'events': 6}",
+  "[10:03 IST] source feedh: {'status': 'ok', 'rows': 1483, 'secs': 64.0, 'listed': 32, 'events': 33}",
+  "[10:03 IST] source feedf: {'status': 'ok', 'rows': 214, 'secs': 93.0, 'listed': 17, 'events': 16}",
+  "[10:03 IST] source feedi: {'status': 'ok', 'rows': 1328, 'secs': 113.4, 'listed': 55, 'events': 22}",
+  "[10:03 IST] prop model: trained through 2026-12-27, 15 stat/format models",
+  "[10:03 IST] 2 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[10:03 IST] 12 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[10:03 IST] 24 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[10:03 IST] name map: Fortune vs Seven Rings Cement -> Fortune vs Seven Rings (2026-12-28T11:30:00Z)",
+  "[10:03 IST] name map: Fortune Barishal vs Seven Rings Cement -> Fortune vs Seven Rings (2026-12-28T12:00:00Z)",
+  "[10:03 IST] name map: Fortune Barishal vs Seven Rings -> Fortune vs Seven Rings (2026-12-28T11:30:00Z)",
+  "[10:03 IST] name map: Northern Districts vs Central -> Northern Brave vs Central Stags (2026-12-30T04:45:00Z)",
+  "[10:03 IST] one name per match: 229 rows renamed",
+  "[10:03 IST] held back 10 player and 1 fancy lines first priced after their match started (not pre-match prices)",
+  "[10:03 IST] book lines: 287 player lines from 8 source(s)",
+  "[10:03 IST] 48 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[10:03 IST] weather: forecasts for 11 events, 0 failed",
+  "[10:03 IST] prop model: 767 prop selections modelled, 179 milestone ladder prices anchored to O/U",
+  "[10:03 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
  ]
 }
