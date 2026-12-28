@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-28T09:59:12Z",
+ "generated_at_utc": "2026-12-28T10:09:44Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 94.1,
+   "hours_after_end": 94.3,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -78,7 +78,6 @@
   "dmi-vs-qub-20th-t20-national-t20-cup-silver-2026-match-updates-15O0": "2026-12-22T10:53:27Z",
   "eci-vs-es-14th-list-a-csa-provincial-one-day-challenge-division-two-2026-27-match-updates-14AM": "2026-12-20T11:49:37Z",
   "fac-vs-pem-30th-t20-national-t20-cup-silver-2026-match-updates-15OA": "2026-12-25T09:46:49Z",
-  "fac-vs-qub-11th-t20-national-t20-cup-silver-2026-match-updates-15NR": "2026-12-20T10:01:02Z",
   "fac-vs-rar-27th-t20-national-t20-cup-silver-2026-match-updates-15O7": "2026-12-24T10:01:49Z",
   "frt-vs-wal-2nd-t20-d3-t20-trophy-2026-27-match-updates-15MR": "2026-12-24T11:25:01Z",
   "goa-vs-mah-70th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1438": "2026-12-24T13:46:37Z",
@@ -99,7 +98,6 @@
   "hyh-vs-pem-28th-t20-national-t20-cup-silver-2026-match-updates-15O8": "2026-12-24T09:19:46Z",
   "hyh-vs-qub-16th-t20-national-t20-cup-silver-2026-match-updates-15NW": "2026-12-21T10:17:46Z",
   "hyh-vs-rar-19th-t20-national-t20-cup-silver-2026-match-updates-15NZ": "2026-12-22T10:53:27Z",
-  "iai-vs-mf-28th-t20-oman-d20-league-2026-match-updates-1599": "2026-12-20T10:01:02Z",
   "ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026-match-updates-11AT": "2026-12-22T16:52:30Z",
   "ind-vs-sl-2nd-t20i-sri-lanka-tour-of-india-2026-match-updates-11AU": "2026-12-24T17:25:46Z",
   "ind-vs-sl-3rd-t20i-sri-lanka-tour-of-india-2026-match-updates-11AV": "2026-12-27T17:27:56Z",
@@ -143,7 +141,6 @@
   "pem-vs-pep-final-national-t20-cup-silver-2026-match-updates-15QK": "2026-12-26T10:48:29Z",
   "pem-vs-rar-15th-t20-national-t20-cup-silver-2026-match-updates-15NV": "2026-12-21T10:17:46Z",
   "pep-vs-sib-22nd-t20-national-t20-cup-silver-2026-match-updates-15O2": "2026-12-23T10:20:19Z",
-  "phi-vs-sin-6th-t20i-thailand-invitational-t20i-series-2026-match-updates-15OG": "2026-12-20T10:01:02Z",
   "phi-vs-thai-final-thailand-invitational-t20i-series-2026-match-updates-15OI": "2026-12-21T09:51:14Z",
   "phi-vs-thai-only-philippines-tour-of-thailand-2026-match-updates-15OV": "2026-12-22T06:20:46Z",
   "qub-vs-rar-23rd-t20-national-t20-cup-silver-2026-match-updates-15O3": "2026-12-23T09:47:36Z",
