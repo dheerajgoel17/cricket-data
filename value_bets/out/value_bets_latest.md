@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-29 04:00 IST
+# Cricket value bets - 2026-12-29 04:22 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -11,10 +11,10 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feede**: ok, 1132 prices, 27 events
 - **feedh**: ok, 3369 prices, 54 events
 - **feedf**: ok, 526 prices, 14 events
-- **feedj**: ok, 633 prices, 13 events
-- **feedi**: ok, 2804 prices, 43 events
+- **feedj**: ok, 769 prices, 14 events
+- **feedi**: ok, 2739 prices, 43 events
 
-Matches starting in next 168h: **45**, markets priced: **534**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **45**, markets priced: **535**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,8 +40,8 @@ Matches starting in next 168h: **45**, markets priced: **534**, value bets: **9*
 - **Melbourne Renegades vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 73% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 41.4; last 5: 28, 40, 42, 94, 19), bats in 92% of games played; at Marvel Stadium, Melbourne: 5 inns avg 25.2; vs Melbourne Renegades: 14 inns avg 34.0; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.849 vs market 0.734; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-30 13:45 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 32.2%, model 0.1937, market 0.1849
+- 12-30 13:45 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 34.3%, model 0.1937, market 0.1904
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Hyderabad Kingsmen Academy (male), Karwan Cricket Club (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 307.5s. Snapshot: `odds_20261228T223046Z.jsonl.gz`
+Runtime 332.4s. Snapshot: `odds_20261228T225220Z.jsonl.gz`
