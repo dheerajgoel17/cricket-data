@@ -5,12 +5,108 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "7KH.51.119.5.0.233.134.4.6TH/30.02-50.90/",
+          "6YI.67.128.6.0.267.153.4.88Y/27.94-0.00/",
+          "Q7B.16.31.1.0.285.166.4.6TH.QO/-/",
+          "88O.0.3.0.0.271.153.4.6TL/17.91-0.00/",
+          "88M.4.7.0.0.288.168.2.6TM.7K9/16.46-0.00/",
+          "Q77.1.2.0.0.289.168.2.897.6TH/-/",
+          "7KE.4.6.0.0/20.68-0.00",
+          "8FC.8.5.1.0/8.65-0.00",
+          "Q75/-",
+          "8HN/12.75-0.00",
+          "8BU/3.08-34.63"
+        ],
+        "bowl": [
+          "QO.33.60.1.0",
+          "8HF.22.36.0.0",
+          "6TH.17.18.0.0",
+          "6TL.23.60.3.0",
+          "897.34.60.1.1",
+          "6TM.28.48.0.1",
+          "8NF.14.18.0.0"
+        ],
+        "extras": "0.9.19.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6TH": "Anjum Chopra",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "6YI": "Arran Brindle",
+          "7K9": "Hemlata Kala",
+          "7KE": "Laura Newton",
+          "7KH": "Caroline Atkins",
+          "88M": "Clare Connor",
+          "88O": "Jane Smit",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "8BU": "Lucy Pearson",
+          "8FC": "Clare Taylor",
+          "8HF": "Sunita Singh",
+          "8HN": "Dawn Holden",
+          "8NF": "Amrita Shinde",
+          "Q75": "Mandie Godliman",
+          "Q77": "Sarah Clarke",
+          "Q7B": "Jackie Hawker",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": []
+      },
       "runs": 180,
       "team": "England Women",
       "wickets": 6
     },
     {
       "balls": 280,
+      "card": {
+        "bat": [
+          "88Y.48.87.7.0.167.117.2.6YI.7KE/29.81-0.00/",
+          "8NF.78.124.11.0.206.131.3.7KE/23.25-55.35/",
+          "6TH.8.24.1.0.206.131.1.8HN/31.38-0.00/",
+          "P9.21.38.3.0.274.176.1.8FC/50.70-82.62/",
+          "7K9.4.4.0.0/20.87-0.00",
+          "8HD.4.4.1.0/19.00-0.00",
+          "6TL/8.05-48.88",
+          "897/7.38-0.00",
+          "QO/14.62-12.28",
+          "6TM/4.93-36.27",
+          "8HF/4.00-43.63"
+        ],
+        "bowl": [
+          "8BU.28.24.0.0",
+          "8FC.17.48.1.1",
+          "88M.34.52.2.0",
+          "7KE.35.42.0.1",
+          "8HN.27.60.2.1",
+          "Q77.20.18.0.0",
+          "6YI.21.36.1.1"
+        ],
+        "extras": "0.0.18.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6TH": "Anjum Chopra",
+          "6TL": "Nooshin Al Khadeer",
+          "6TM": "Neetu David",
+          "6YI": "Arran Brindle",
+          "7K9": "Hemlata Kala",
+          "7KE": "Laura Newton",
+          "88M": "Clare Connor",
+          "88Y": "Anju Jain",
+          "897": "Deepa Marathe",
+          "8BU": "Lucy Pearson",
+          "8FC": "Clare Taylor",
+          "8HD": "Arundhati Kirkire",
+          "8HF": "Sunita Singh",
+          "8HN": "Dawn Holden",
+          "8NF": "Amrita Shinde",
+          "P9": "Mithali Raj",
+          "Q77": "Sarah Clarke",
+          "QO": "Jhulan Goswami"
+        },
+        "partnerships": []
+      },
       "runs": 182,
       "team": "India Women",
       "wickets": 4
