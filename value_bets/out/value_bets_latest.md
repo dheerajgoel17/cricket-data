@@ -1,32 +1,32 @@
-# Cricket value bets - 2026-12-28 21:00 IST
+# Cricket value bets - 2026-12-28 22:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 457 prices
+- **smarkets**: ok, 465 prices
 - **feedg**: ok, 24 prices, 3 events
-- **feedl**: ok, 735 prices, 28 events
-- **feedk**: ok, 236 prices, 7 events
-- **feedh**: ok, 3198 prices, 45 events
-- **feede**: ok, 1076 prices, 26 events
-- **feedj**: ok, 515 prices, 8 events
-- **feedf**: ok, 892 prices, 20 events
-- **feedi**: ok, 2500 prices, 32 events
+- **feedl**: ok, 759 prices, 32 events
+- **feedk**: ok, 252 prices, 9 events
+- **feedj**: ok, 144 prices, 4 events
+- **feedh**: ok, 3369 prices, 49 events
+- **feede**: ok, 1132 prices, 27 events
+- **feedf**: ok, 992 prices, 22 events
+- **feedi**: ok, 2661 prices, 36 events
 
-Matches starting in next 168h: **38**, markets priced: **476**, value bets: **5** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **43**, markets priced: **486**, value bets: **5** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
+| 12-29 21:30 IST | South Africa (Women) vs India (Women) | To score 50 - Tazmin Brits | Tazmin Brits 50+ no | 1.30 @ feedi_d | 1.21 | 0.853 | 7.9% | 2.00% | medium |
 | 12-29 21:30 IST | South Africa W vs India W | 1st innings - Kapp, Marizanne total | Marizanne Kapp under 18.5 | 1.90 @ feedf_p | 1.77 | 0.6472 | 7.6% | 2.00% | medium |
-| 12-29 21:30 IST | South Africa (Women) vs India (Women) | To score 50 - Tazmin Brits | Tazmin Brits 50+ no | 1.30 @ feedi_d | 1.21 | 0.853 | 7.1% | 2.00% | medium |
 | 12-30 05:00 IST | Otago Sparks W vs Wellington Blaze W | 1st innings - Perry, Ellyse total | Ellyse Perry under 30.5 | 1.90 @ feedf_p | 1.78 | 0.6385 | 6.8% | 1.90% | medium |
 | 12-30 10:15 IST | Northern Districts vs Central | Batsman Runs - Bruce, Tom | Tom Bruce under 24.5 | 1.85 @ feedh_d | 1.73 | 0.6583 | 6.9% | 2.00% | medium |
 | 12-30 10:15 IST | Northern Districts vs Central | Batsman Runs - Robbie O'Donnell | Robbie O'Donnell under 23.5 | 1.85 @ feedh_d | 1.76 | 0.6369 | 5.1% | 1.51% | medium |
 
 ### Why / notes per bet
-- **South Africa W vs India W / 1st innings - Kapp, Marizanne total / Marizanne Kapp under 18.5** - why: Model 65% vs market 50% for under 18.5 runs; form 17.4 runs/inn recency-weighted T20 (n_eff 59.9; last 5: 5, 25, 1, 8, 57), bats in 86% of games played; at JB Marks Oval, Potchefstroom: 1 inns avg 44.0; vs India Women: 1 inns avg 5.0; context adj: opposition strength +2%; weather: rain chance up to 71%, high humidity 90%, cloud cover 96%. Notes: 5 market source(s) for fair price; model 0.647 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible
-- **South Africa (Women) vs India (Women) / To score 50 - Tazmin Brits / Tazmin Brits 50+ no** - why: Model 85% vs market 80% for 50+ runs; form 28.0 runs/inn recency-weighted T20 (n_eff 30.0; last 5: 51, 22, 35, 46, 15), bats in 94% of games played; at JB Marks Oval, Potchefstroom: 2 inns avg 11.5; vs India Women: 1 inns avg 51.0; context adj: opposition strength +2%; weather: rain chance up to 71%, high humidity 90%, cloud cover 96%. Notes: 5 market source(s) for fair price; model 0.853 vs market 0.800; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible
+- **South Africa (Women) vs India (Women) / To score 50 - Tazmin Brits / Tazmin Brits 50+ no** - why: Model 85% vs market 81% for 50+ runs; form 28.0 runs/inn recency-weighted T20 (n_eff 30.0; last 5: 51, 22, 35, 46, 15), bats in 94% of games played; at JB Marks Oval, Potchefstroom: 2 inns avg 11.5; vs India Women: 1 inns avg 51.0; context adj: opposition strength +2%; weather: rain chance up to 71%, high humidity 90%, cloud cover 96%. Notes: 4 market source(s) for fair price; model 0.853 vs market 0.811; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible
+- **South Africa W vs India W / 1st innings - Kapp, Marizanne total / Marizanne Kapp under 18.5** - why: Model 65% vs market 50% for under 18.5 runs; form 17.4 runs/inn recency-weighted T20 (n_eff 59.9; last 5: 5, 25, 1, 8, 57), bats in 86% of games played; at JB Marks Oval, Potchefstroom: 1 inns avg 44.0; vs India Women: 1 inns avg 5.0; context adj: opposition strength +2%; weather: rain chance up to 71%, high humidity 90%, cloud cover 96%. Notes: 4 market source(s) for fair price; model 0.647 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible
 - **Otago Sparks W vs Wellington Blaze W / 1st innings - Perry, Ellyse total / Ellyse Perry under 30.5** - why: Model 64% vs market 50% for under 30.5 runs; form 31.7 runs/inn recency-weighted T20 (n_eff 77.9; last 5: 23, 1, 58, 84, 9), bats in 96% of games played; venue unknown/unmatched (venue terms neutral); vs Otago: 1 inns avg 31.0; context adj: opposition strength +5%. Notes: 4 market source(s) for fair price; model 0.638 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Northern Districts vs Central / Batsman Runs - Bruce, Tom / Tom Bruce under 24.5** - why: Model 66% vs market 51% for under 24.5 runs; form 24.5 runs/inn recency-weighted T20 (n_eff 23.7; last 5: 3, 5, 24, 1, 35), bats in 90% of games played; at Seddon Park, Hamilton: 4 inns avg 13.5; vs Northern Districts: 14 inns avg 22.0; context adj: opposition strength +2%; weather: rain chance up to 43%, high humidity 83%. Notes: 4 market source(s) for fair price; model 0.658 vs market 0.512; assumes bet void if player doesn't bat/bowl - check book rules
 - **Northern Districts vs Central / Batsman Runs - Robbie O'Donnell / Robbie O'Donnell under 23.5** - why: Model 64% vs market 51% for under 23.5 runs; form 30.9 runs/inn recency-weighted T20 (n_eff 13.9; last 5: 76, 8, 42, 56, 56), bats in 90% of games played; at Seddon Park, Hamilton: 6 inns avg 26.0; context adj: opposition strength -7%; weather: rain chance up to 43%, high humidity 83%. Notes: 4 market source(s) for fair price; model 0.637 vs market 0.512; assumes bet void if player doesn't bat/bowl - check book rules
@@ -34,6 +34,6 @@ Matches starting in next 168h: **38**, markets priced: **476**, value bets: **5*
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-30 13:45 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 34.3%, model 0.1937, market 0.1904
 
-Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Khan Research Laboratories (male), Khan Research Labs (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male), Z Sports (male)
+Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male), Z Sports (male)
 
-Runtime 247.0s. Snapshot: `odds_20261228T153047Z.jsonl.gz`
+Runtime 230.0s. Snapshot: `odds_20261228T163052Z.jsonl.gz`
