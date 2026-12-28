@@ -5,6 +5,62 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D66.90.51.8.6.91.167.1.199/-/",
+          "H6.0.1.0.0.2.1.2.199.D20/27.97-133.11/",
+          "31Y.87.47.7.6.106.186.2.199.CU6/27.11-124.41/",
+          "9T5.0.1.0.0.92.168.2.199.D20/14.75-132.58/",
+          "G2Q.12.11.2.0.114.197.2.CN7.JQ/-/",
+          "D0G.3.5.0.0.119.204.2.9TC.722/19.00-146.15/",
+          "3CE.5.3.1.0/26.29-133.33",
+          "8I8.1.1.0.0/15.20-98.70",
+          "I1/6.89-119.23",
+          "CYJ/2.00-66.67",
+          "CXV/1.00-100.00"
+        ],
+        "bowl": [
+          "199.35.24.0.4",
+          "CG6.30.18.0.0",
+          "CN7.36.24.0.1",
+          "9TC.25.12.0.1",
+          "D02.42.24.0.0",
+          "1TJ.36.18.0.0"
+        ],
+        "extras": "0.1.6.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "199": "Mohammad Amir Khan",
+          "1TJ": "Saad Nasim",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "722": "Tayyab Tahir",
+          "8I8": "Ahmed Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "9TC": "Muneeb Wasif",
+          "CG6": "Mohammad Irfan",
+          "CN7": "Mohammad Naveed",
+          "CU6": "Mohammad Faiq",
+          "CXV": "Adil Naz",
+          "CYJ": "Fayyaz Khan",
+          "D02": "Mohammad Rameez Jr",
+          "D0G": "Shahab Khan",
+          "D20": "Sami Hasan",
+          "D66": "Sajjad Ali Hashmi",
+          "G2Q": "Mehrooz Rasheed",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah",
+          "JQ": "Ahmed Shehzad"
+        },
+        "partnerships": [
+          "9LS.1.1.H6.0.1.1.2",
+          "9LS.90.50.31Y.74.39.166.91",
+          "31Y.0.0.9T5.0.1.1.2",
+          "31Y.13.8.CXZ.4.6.18.15",
+          "CXZ.8.5.D0G.2.3.11.9",
+          "D0G.1.2.3CE.5.3.7.6"
+        ]
+      },
       "fow": [
         2,
         167,
@@ -27,6 +83,63 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "JQ.1.3.0.0.10.15.2.CYJ.3CE/33.67-126.05/",
+          "CU6.63.35.12.0.74.120.1.D0G/-/",
+          "722.2.4.0.0.17.26.1.CXV/40.50-133.66/",
+          "1TJ.57.37.4.4.91.144.2.D0G.CXV/18.33-102.48/",
+          "CU4.21.19.0.2.104.158.2.D0G.APK/12.00-109.09/",
+          "D20.12.11.1.0/-",
+          "CG6.0.1.0.0.105.158.2.D0G.CXZ/67.00-139.58/",
+          "CN7.10.6.0.1.113.171.3.CXV/2.00-36.36/",
+          "9TC.3.3.0.0.116.174.1.CYJ/10.14-100.00/",
+          "D02.2.2.0.0/9.00-56.25",
+          "199/0.00-0.00"
+        ],
+        "bowl": [
+          "CXV.23.24.0.2",
+          "CYJ.47.24.0.2",
+          "3CE.28.18.0.0",
+          "D0G.33.24.0.4",
+          "I1.35.24.0.0",
+          "31Y.11.6.0.0"
+        ],
+        "extras": "4.2.5.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "199": "Mohammad Amir Khan",
+          "1TJ": "Saad Nasim",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "722": "Tayyab Tahir",
+          "9TC": "Muneeb Wasif",
+          "APK": "Khayam Khan",
+          "CG6": "Mohammad Irfan",
+          "CN7": "Mohammad Naveed",
+          "CU4": "Hasan Rizwan",
+          "CU6": "Mohammad Faiq",
+          "CXV": "Adil Naz",
+          "CXZ": "Mohammad Nabeel Arshad",
+          "CYJ": "Fayyaz Khan",
+          "D02": "Mohammad Rameez Jr",
+          "D0G": "Shahab Khan",
+          "D20": "Sami Hasan",
+          "I1": "Yasir Shah",
+          "JQ": "Ahmed Shehzad"
+        },
+        "partnerships": [
+          "JQ.1.3.CU6.12.7.15.12",
+          "CU6.9.3.722.2.4.11.7",
+          "CU6.42.25.1TJ.50.32.94.58",
+          "1TJ.7.5.CU4.13.12.24.17",
+          "CU4.8.7.D20.4.6.14.13",
+          "D20.0.0.CG6.0.1.0.1",
+          "D20.2.2.CN7.10.6.13.8",
+          "D20.0.0.9TC.3.3.3.3",
+          "D20.6.3.D02.2.2.9.5"
+        ]
+      },
       "fow": [
         10,
         17,

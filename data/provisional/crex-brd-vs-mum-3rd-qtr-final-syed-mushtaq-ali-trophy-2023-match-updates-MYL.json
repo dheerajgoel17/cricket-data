@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "15K.8.14.0.1.41.38.2.5MC.5KQ/27.83-138.83/",
+          "5ML.0.3.0.0.5.1.5.5MC/28.73-124.41/",
+          "3P.13.11.1.1.17.15.5.5MC/32.94-127.27/",
+          "5PW.26.20.1.2.55.55.5.CW/13.00-88.64/",
+          "EJ.48.36.1.3.111.137.2.4RU.60N/42.14-132.58/",
+          "B2.33.22.2.2.97.119.2.4RU.5KK/22.47-130.45/",
+          "5PK.8.11.0.0.119.147.1.5L4/11.00-111.24/",
+          "ATL.6.3.1.0/17.00-113.33",
+          "63B.1.1.0.0.120.148.4.5L4.5KQ/20.33-115.09/",
+          "2R/10.71-100.00",
+          "4O1/18.00-112.50",
+          "63F/0.00-0.00"
+        ],
+        "bowl": [
+          "5MC.16.24.0.3",
+          "5L4.18.24.0.1",
+          "A0H.23.12.0.0",
+          "CW.18.18.0.1",
+          "4RU.36.24.0.2",
+          "5M8.17.12.0.0",
+          "5KK.18.6.0.0"
+        ],
+        "extras": "0.2.2.1.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "2R": "Dhawal Kulkarni",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "4RU": "Abhimanyu Singh",
+          "5KK": "Karthik Rajendrakumar  Kakade",
+          "5KQ": "Vishnu Solanki",
+          "5L4": "Lukman Meriwala",
+          "5M8": "Dhruv Bharghav Patel",
+          "5MC": "Soyeb Sopariya",
+          "5ML": "Jay Bista",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "60N": "Shivalik Sharma",
+          "63B": "Tanush Kotian",
+          "63F": "Mohit Avasthi",
+          "A0H": "Mahesh Pithiya",
+          "ATL": "Prasad Pawar",
+          "B2": "Sarfaraz Khan",
+          "CW": "Krunal Pandya",
+          "EJ": "Shivam Dube"
+        },
+        "partnerships": [
+          "15K.1.2.5ML.0.3.1.5",
+          "15K.0.1.3P.13.11.14.12",
+          "15K.7.11.5PW.16.13.23.24",
+          "5PW.10.7.EJ.6.7.17.15",
+          "EJ.30.21.B2.33.22.64.43",
+          "EJ.12.8.5PK.4.6.18.15",
+          "5PK.4.5.ATL.6.3.10.8",
+          "ATL.0.0.63B.1.1.1.1"
+        ]
+      },
       "runs": 148,
       "team": "Mumbai",
       "wickets": 8
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "60O.34.25.5.0.49.64.1.63F/22.25-127.14/",
+          "5KN.11.9.0.1.19.24.2.63F.ATL/14.40-103.35/",
+          "4RU.27.21.3.1.59.77.2.5PK.EJ/11.67-129.63/",
+          "CW.7.6.0.0.69.88.4.3P.ATL/25.91-135.42/",
+          "5KQ.49.30.5.2/26.00-114.71",
+          "60N.5.6.0.0.89.116.2.63B.ATL/32.00-139.13/",
+          "5U1.3.8.0.0.99.130.4.2R.ATL/20.00-118.58/",
+          "5M8.6.7.0.0.112.148.1.4O1/20.00-103.90/",
+          "5KK.1.1.0.0/16.00-116.36",
+          "A0H/0.00-0.00",
+          "5L4/9.00-47.37",
+          "5MC/0.00-0.00"
+        ],
+        "bowl": [
+          "2R.28.18.0.0",
+          "4O1.19.23.0.1",
+          "63F.38.24.0.2",
+          "5PK.30.24.0.1",
+          "63B.32.24.0.1"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "2R": "Dhawal Kulkarni",
+          "3P": "Ajinkya Rahane",
+          "4O1": "Tushar Deshpande",
+          "4RU": "Abhimanyu Singh",
+          "5KK": "Karthik Rajendrakumar  Kakade",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5L4": "Lukman Meriwala",
+          "5M8": "Dhruv Bharghav Patel",
+          "5MC": "Soyeb Sopariya",
+          "5PK": "Shams Mulani",
+          "5U1": "Bhanu Pania",
+          "60N": "Shivalik Sharma",
+          "60O": "Jyotsnil Singh",
+          "63B": "Tanush Kotian",
+          "63F": "Mohit Avasthi",
+          "A0H": "Mahesh Pithiya",
+          "ATL": "Prasad Pawar",
+          "CW": "Krunal Pandya",
+          "EJ": "Shivam Dube"
+        },
+        "partnerships": [
+          "60O.13.10.5KN.11.9.24.19",
+          "60O.21.15.4RU.19.15.40.30",
+          "4RU.8.6.CW.4.4.13.11",
+          "CW.3.2.5KQ.7.8.11.11",
+          "5KQ.20.14.60N.5.6.28.21",
+          "5KQ.10.2.5U1.3.8.14.11",
+          "5KQ.12.6.5M8.6.7.18.13",
+          "5KQ.0.0.5KK.1.1.1.1"
+        ]
+      },
       "runs": 149,
       "team": "Baroda",
       "wickets": 7

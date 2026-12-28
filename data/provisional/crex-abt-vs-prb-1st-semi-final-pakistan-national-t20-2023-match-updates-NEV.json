@@ -5,6 +5,66 @@
   "innings": [
     {
       "balls": 116,
+      "card": {
+        "bat": [
+          "184.16.21.1.1.55.75.2.D0G.8I8/24.71-141.05/",
+          "N0.15.10.3.0.23.30.2.CYK.D0G/39.59-141.14/",
+          "938.19.15.3.0.38.51.2.I1.CVT/5.50-68.75/",
+          "70A.73.34.10.3.116.169.5.D0G/17.92-125.95/",
+          "10Z.0.2.0.0.57.75.2.D0G.9LS/30.80-127.46/",
+          "773.14.14.0.1.83.115.5.CYK/24.42-138.21/",
+          "86X.13.11.1.0.103.148.2.D0G.9T5/12.86-95.74/",
+          "18X.12.5.1.1.108.160.2.D0G.H6/1.75-63.64/",
+          "CUK.0.3.0.0.113.163.2.CYJ.8I8/8.50-77.27/",
+          "6JP.0.1.0.0.114.163.1.CYJ/3.75-107.14/",
+          "13Q.0.0.0.0/3.67-84.62"
+        ],
+        "bowl": [
+          "CXV.22.24.0.0",
+          "CYK.41.24.0.2",
+          "I1.25.18.0.1",
+          "CYJ.33.24.0.2",
+          "D0G.33.20.0.5",
+          "CVT.9.6.0.0"
+        ],
+        "extras": "2.4.1.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "13Q": "MD Imran Khan SR",
+          "184": "Mohammad Haris",
+          "18X": "Abbas Afridi",
+          "2": "Ganapathi Vignesh",
+          "6JP": "Mohammad Imran Jnr",
+          "70A": "Israrullah",
+          "773": "Muhammad Amir Barki",
+          "86X": "Abbas Ali",
+          "8I8": "Ahmed Khan",
+          "938": "Sajjad Ibrahim",
+          "9LS": "Sajjad Ali",
+          "9T5": "Afaq Ahmad Khan",
+          "CUK": "Azam Khan JNR",
+          "CVT": "Atizaz Habib Khan",
+          "CXV": "Adil Naz",
+          "CYJ": "Fayyaz Khan",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah",
+          "N0": "Sahibzada Farhan"
+        },
+        "partnerships": [
+          "184.14.13.N0.15.10.30.23",
+          "184.0.0.938.19.15.21.15",
+          "184.2.8.70A.21.9.24.17",
+          "70A.0.0.10Z.0.2.0.2",
+          "70A.25.12.773.14.14.40.26",
+          "70A.19.9.86X.13.11.33.21",
+          "70A.0.0.18X.12.5.12.5",
+          "70A.2.2.CUK.0.3.3.5",
+          "70A.0.0.6JP.0.1.0.1",
+          "70A.6.2.13Q.0.0.6.2"
+        ]
+      },
       "fow": [
         23,
         38,
@@ -23,6 +83,56 @@
     },
     {
       "balls": 107,
+      "card": {
+        "bat": [
+          "D66.57.29.1.7.58.113.2.6JP.CUK/-/",
+          "H6.79.46.8.5/27.83-133.07",
+          "31Y.4.10.0.0.71.126.2.10Z.6JP/29.18-128.14/",
+          "CVT.21.19.0.2.104.169.2.86X.N0/30.00-125.00/",
+          "9T5.6.3.0.1/13.11-131.11",
+          "8I8/13.00-96.30",
+          "CYK/0.00-0.00",
+          "I1/6.89-119.23",
+          "D0G/21.50-159.26",
+          "CXV/1.00-100.00",
+          "CYJ/2.00-66.67"
+        ],
+        "bowl": [
+          "13Q.35.18.0.0",
+          "6JP.18.24.0.1",
+          "18X.34.24.0.0",
+          "CUK.33.18.0.0",
+          "10Z.48.18.0.1",
+          "86X.7.5.0.1"
+        ],
+        "extras": "0.0.8.0.0",
+        "names": {
+          "10Z": "Iftikhar Ahmed",
+          "13Q": "MD Imran Khan SR",
+          "18X": "Abbas Afridi",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "6JP": "Mohammad Imran Jnr",
+          "86X": "Abbas Ali",
+          "8I8": "Ahmed Khan",
+          "9T5": "Afaq Ahmad Khan",
+          "CUK": "Azam Khan JNR",
+          "CVT": "Atizaz Habib Khan",
+          "CXV": "Adil Naz",
+          "CYJ": "Fayyaz Khan",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah",
+          "N0": "Sahibzada Farhan"
+        },
+        "partnerships": [
+          "9LS.57.29.H6.50.29.113.60",
+          "H6.8.3.31Y.4.10.13.14",
+          "H6.21.14.CVT.21.19.43.34"
+        ]
+      },
       "fow": [
         113,
         126,

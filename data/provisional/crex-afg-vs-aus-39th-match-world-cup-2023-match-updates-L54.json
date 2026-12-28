@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.21.25.2.0.48.38.2.95.8G/37.25-87.65/",
+          "10Q.129.143.8.3/47.63-81.64",
+          "IM.30.44.1.0.148.121.2.7Q.95/36.80-71.29/",
+          "4EK.26.43.2.0.224.173.1.8G/34.35-68.04/",
+          "1CG.22.18.1.2.255.210.2.9I.7Q/33.73-89.83/",
+          "8S.12.10.0.1.273.233.1.95/26.62-85.81/",
+          "CE.35.18.2.3/19.20-105.41",
+          "YG/28.64-65.35",
+          "11F/9.12-87.36",
+          "174/5.00-62.50",
+          "1CE/8.75-70.00"
+        ],
+        "bowl": [
+          "8G.70.54.0.1",
+          "95.39.54.0.2",
+          "7Q.55.60.0.1",
+          "8F.47.48.0.0",
+          "9I.58.60.0.1",
+          "9O.15.18.0.0",
+          "9J.2.6.0.0"
+        ],
+        "extras": "0.5.10.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "7Q": "Glenn Maxwell",
+          "8F": "Pat Cummins",
+          "8G": "Mitchell Starc",
+          "8S": "Mohammad Nabi",
+          "95": "Josh Hazlewood",
+          "9I": "Adam Zampa",
+          "9J": "Marcus Stoinis",
+          "9O": "Travis Head",
+          "CE": "Rashid Khan",
+          "IM": "Rahmat Shah",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10U.21.25.10Q.16.23.38.49",
+          "10Q.49.56.IM.30.44.83.104",
+          "10Q.21.33.4EK.26.43.52.79",
+          "10Q.11.13.1CG.22.18.37.31",
+          "10Q.11.8.8S.12.10.23.18",
+          "10Q.21.10.CE.35.18.58.29"
+        ]
+      },
       "runs": 291,
       "team": "Afghanistan",
       "wickets": 5
     },
     {
       "balls": 281,
+      "card": {
+        "bat": [
+          "4O.18.29.3.0.49.49.1.1CG/45.50-97.28/",
+          "9O.0.2.0.0.8.4.2.1CE.YG/41.21-101.53/",
+          "62.24.11.2.2.34.43.5.1CE/34.59-93.96/",
+          "GD.14.28.2.0.85.69.4.IM/37.56-85.94/",
+          "20O.0.1.0.0.50.49.2.1CG.10Q/19.57-101.11/",
+          "7Q.201.128.21.10/33.86-125.76",
+          "9J.6.7.1.0.100.87.5.CE/27.43-95.00/",
+          "8G.3.7.0.0.111.91.2.CE.YG/12.27-81.90/",
+          "8F.12.68.1.0/12.94-83.51",
+          "9I/9.50-65.67",
+          "95/17.29-90.98"
+        ],
+        "bowl": [
+          "11F.72.53.1.0",
+          "1CE.47.54.0.2",
+          "1CG.52.42.1.2",
+          "CE.44.60.0.2",
+          "174.53.60.1.0",
+          "8S.20.12.0.0"
+        ],
+        "extras": "4.1.10.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "20O": "Josh Inglis",
+          "4O": "David Warner",
+          "62": "Mitchell Marsh",
+          "7Q": "Glenn Maxwell",
+          "8F": "Pat Cummins",
+          "8G": "Mitchell Starc",
+          "8S": "Mohammad Nabi",
+          "95": "Josh Hazlewood",
+          "9I": "Adam Zampa",
+          "9J": "Marcus Stoinis",
+          "9O": "Travis Head",
+          "CE": "Rashid Khan",
+          "GD": "Marnus Labuschagne",
+          "IM": "Rahmat Shah",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "4O.4.6.9O.0.2.4.8",
+          "4O.13.15.62.24.11.39.26",
+          "4O.1.8.GD.5.7.6.15",
+          "GD.0.0.20O.0.1.0.1",
+          "GD.9.21.7Q.11.14.20.35",
+          "7Q.10.8.9J.6.7.18.17",
+          "7Q.1.4.8G.3.7.4.11",
+          "7Q.179.102.8F.12.68.202.173"
+        ]
+      },
       "runs": 293,
       "team": "Australia",
       "wickets": 7

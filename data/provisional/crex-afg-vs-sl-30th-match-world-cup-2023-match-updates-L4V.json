@@ -5,12 +5,120 @@
   "innings": [
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "65I.46.60.5.0.109.84.2.1CG.10U/39.98-84.70/",
+          "EZ.15.21.1.0.32.22.5.5XK/32.52-79.67/",
+          "F5.39.50.3.0.166.134.2.11F.JH/32.49-86.79/",
+          "MZ.36.40.3.0.175.139.5.11F/41.36-94.99/",
+          "4XR.22.28.2.0.233.180.2.5XK.CE/40.60-88.92/",
+          "FM.14.26.1.0.216.167.1.CE/26.06-78.62/",
+          "5Y.23.26.1.1.291.239.2.5XK.8S/41.01-83.10/",
+          "IY.1.4.0.0.240.185.4.10Q/12.39-63.35/",
+          "4XS.29.31.3.1.282.230.1.5XK/12.00-54.30/",
+          "J0.5.7.0.0.297.241.4.10U/10.89-62.03/",
+          "17J.0.4.0.0/9.00-60.00"
+        ],
+        "bowl": [
+          "11F.38.60.0.2",
+          "5XK.34.60.1.4",
+          "1CE.47.39.0.0",
+          "1CG.37.42.0.1",
+          "CE.50.60.0.1",
+          "8S.33.36.0.0"
+        ],
+        "extras": "0.2.9.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17J": "Dilshan Madushanka",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "4XR": "Charith Asalanka",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "5Y": "Angelo Mathews",
+          "65I": "Pathum Nissanka",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "EZ": "Dimuth Karunaratne",
+          "F5": "Kusal Mendis",
+          "FM": "Dhananjaya de Silva",
+          "IY": "Dushmantha Chameera",
+          "J0": "Kasun Rajitha",
+          "JH": "Najibullah Zadran",
+          "MZ": "Sadeera Samarawickrama"
+        },
+        "partnerships": [
+          "65I.7.11.EZ.15.21.22.32",
+          "65I.39.49.F5.21.28.62.79",
+          "F5.18.22.MZ.32.35.50.57",
+          "MZ.4.5.4XR.1.4.5.9",
+          "4XR.14.15.FM.14.26.28.41",
+          "4XR.7.9.5Y.1.8.13.18",
+          "5Y.3.3.IY.1.4.5.7",
+          "5Y.14.11.4XS.29.31.45.43",
+          "5Y.5.4.J0.4.5.9.9",
+          "J0.1.2.17J.0.4.2.6"
+        ]
+      },
       "runs": 241,
       "team": "Sri Lanka",
       "wickets": 10
     },
     {
       "balls": 272,
+      "card": {
+        "bat": [
+          "10U.0.4.0.0.4.0.1.17J/39.40-87.88/",
+          "10Q.39.57.4.1.101.73.2.17J.EZ/49.27-82.81/",
+          "IM.62.74.7.0.168.131.2.J0.EZ/36.37-70.82/",
+          "4EK.58.74.2.1/32.45-67.35",
+          "1CG.73.63.6.3/24.27-82.92",
+          "YG/28.64-65.35",
+          "8S/26.62-85.81",
+          "CE/19.20-105.41",
+          "11F/9.12-87.36",
+          "1CE/8.75-70.00",
+          "5XK/3.20-31.37"
+        ],
+        "bowl": [
+          "17J.48.54.0.2",
+          "J0.48.60.0.1",
+          "5Y.18.18.0.0",
+          "IY.51.56.0.0",
+          "4XS.55.60.0.0",
+          "FM.21.24.0.0"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "17J": "Dilshan Madushanka",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "4EK": "Hashmatullah Shahidi",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "5Y": "Angelo Mathews",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "EZ": "Dimuth Karunaratne",
+          "FM": "Dhananjaya de Silva",
+          "IM": "Rahmat Shah",
+          "IY": "Dushmantha Chameera",
+          "J0": "Kasun Rajitha",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10U.0.4.10Q.0.0.0.4",
+          "10Q.39.57.IM.31.40.73.99",
+          "IM.31.34.4EK.25.33.58.69",
+          "4EK.33.41.1CG.73.63.111.108"
+        ]
+      },
       "runs": 242,
       "team": "Afghanistan",
       "wickets": 3

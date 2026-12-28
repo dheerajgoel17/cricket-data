@@ -5,6 +5,58 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D66.27.22.5.0.40.53.2.7HA.7H7/-/",
+          "H6.72.49.7.1.102.154.2.720.777/27.55-133.11/",
+          "31Y.27.23.2.0.74.93.4.1DS/24.26-121.78/",
+          "CXX.13.4.0.2.79.107.1.720/-/",
+          "8I8.14.13.1.0.115.171.2.CQD.720/-/",
+          "CVT.12.8.2.0/-",
+          "3CE.5.4.1.0/27.00-129.60",
+          "CXV/-",
+          "CYK/-",
+          "CYJ/-",
+          "I1/7.13-121.28"
+        ],
+        "bowl": [
+          "777.27.24.0.0",
+          "CUI.37.24.0.0",
+          "CQD.36.24.0.1",
+          "720.40.24.0.2",
+          "7HA.37.24.0.1"
+        ],
+        "extras": "0.0.4.3.0",
+        "names": {
+          "1DS": "Umer Khan",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "720": "Zaman Khan",
+          "777": "Mubasir Khan",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "8I8": "Ahmed Khan",
+          "CQD": "Jahandad Khan",
+          "CUI": "Mohammad Faizan II",
+          "CVT": "Atizaz Habib Khan",
+          "CXV": "Adil Naz",
+          "CXX": "Mohammad Arif",
+          "CYJ": "Fayyaz Khan",
+          "CYK": "Aqib Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "9LS.27.22.H6.25.18.53.41",
+          "H6.13.11.31Y.27.23.40.34",
+          "H6.1.1.CXX.13.4.14.5",
+          "H6.33.19.8I8.9.7.47.28",
+          "8I8.5.6.CVT.11.7.17.14",
+          "CVT.1.1.3CE.5.4.6.5"
+        ]
+      },
       "fow": [
         40,
         74,
@@ -18,6 +70,64 @@
     },
     {
       "balls": 119,
+      "card": {
+        "bat": [
+          "87M.39.27.2.3.62.83.2.I1.H6/-/",
+          "4QK.18.22.2.1.36.42.2.CYK.CXX/26.68-126.51/",
+          "7H7.19.17.1.1.69.88.2.CVT.8I8/-/",
+          "17L.0.1.0.0.63.83.5.I1/22.89-133.54/",
+          "1EF.25.20.3.0.97.125.1.CXV/29.62-123.40/",
+          "777.9.9.1.0.86.110.4.I1/17.90-127.86/",
+          "8MZ.42.18.8.0/-",
+          "CQD.11.7.0.1.116.173.2.CYK.I1/-/",
+          "7HA.0.1.0.0/6.40-114.29",
+          "720/8.00-120.00",
+          "CUI/-"
+        ],
+        "bowl": [
+          "CXV.33.24.0.1",
+          "3CE.14.12.0.0",
+          "CYK.33.17.0.2",
+          "CYJ.38.24.0.0",
+          "I1.34.24.0.2",
+          "CVT.24.18.0.1"
+        ],
+        "extras": "1.3.10.3.0",
+        "names": {
+          "17L": "Haider Ali",
+          "1EF": "Umar Amin",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "4QK": "Zeeshan Malik",
+          "720": "Zaman Khan",
+          "777": "Mubasir Khan",
+          "7H7": "Abdul Faseeh",
+          "7HA": "Mehran Mumtaz",
+          "87M": "Yasir Khan",
+          "8I8": "Ahmed Khan",
+          "8MZ": "Raza Ul Mustafa",
+          "CQD": "Jahandad Khan",
+          "CUI": "Mohammad Faizan II",
+          "CVT": "Atizaz Habib Khan",
+          "CXV": "Adil Naz",
+          "CXX": "Mohammad Arif",
+          "CYJ": "Fayyaz Khan",
+          "CYK": "Aqib Khan",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "87M.18.15.4QK.18.22.42.42",
+          "87M.21.12.7H7.19.15.41.27",
+          "7H7.0.0.17L.0.1.0.1",
+          "7H7.0.2.1EF.2.4.5.7",
+          "1EF.11.8.777.9.9.22.18",
+          "1EF.12.8.8MZ.1.3.15.12",
+          "8MZ.35.13.CQD.11.7.48.20",
+          "8MZ.6.2.7HA.0.1.7.3",
+          "8MZ.0.0.7HA.0.0.0.0"
+        ]
+      },
       "fow": [
         36,
         62,

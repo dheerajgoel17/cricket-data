@@ -5,12 +5,115 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "JE.13.16.1.1.25.31.2.7TJ.16Q/28.77-133.20/",
+          "10U.100.52.7.7.102.168.2.5I0.3DW/24.26-134.58/",
+          "10Q.59.43.4.2.119.199.2.AFM.3DJ/26.55-103.11/",
+          "1CG.19.8.2.1/16.82-112.12",
+          "8S.4.1.1.0/22.26-137.94",
+          "JH/31.13-139.76",
+          "N1/16.61-113.94",
+          "12A/4.00-66.67",
+          "174/4.00-50.00",
+          "1CE/18.00-85.71",
+          "5XK/1.00-25.00"
+        ],
+        "bowl": [
+          "AFM.36.24.0.1",
+          "5I0.42.24.0.1",
+          "7TJ.26.24.0.1",
+          "7TM.44.18.0.0",
+          "182.32.24.0.0",
+          "3DW.17.6.0.0"
+        ],
+        "extras": "5.1.2.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "16Q": "Vriitya Aravind",
+          "174": "Noor Ahmad",
+          "182": "Ali Naseer",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "3DJ": "Khalid Shah",
+          "3DW": "Basil Hameed",
+          "5I0": "Junaid Siddique",
+          "5XK": "Fazalhaq Farooqi",
+          "7TJ": "Aayan Afzal Khan",
+          "7TM": "Nilansh Keswani",
+          "8S": "Mohammad Nabi",
+          "AFM": "Muhammad Jawadullah",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "JE.13.16.10U.16.9.31.26",
+          "10U.84.43.10Q.48.34.137.77",
+          "10Q.11.9.1CG.19.8.31.18",
+          "1CG.0.0.8S.4.1.4.1"
+        ]
+      },
       "runs": 203,
       "team": "Afghanistan",
       "wickets": 3
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "3DX.4.5.0.0.10.6.2.1CE.JE/39.72-153.06/",
+          "3DJ.0.3.0.0.5.2.1.5XK/16.57-112.62/",
+          "16Q.70.64.7.1/27.22-113.56",
+          "AFU.4.10.0.0.27.23.2.5XK.12A/-/",
+          "3DW.18.14.2.1.60.56.5.12A/23.11-124.80/",
+          "8VN.20.25.1.0/-",
+          "182/20.89-130.56",
+          "7TJ/16.13-104.88",
+          "7TM/51.00-104.08",
+          "AFM/0.00-0.00",
+          "5I0/6.78-100.00"
+        ],
+        "bowl": [
+          "5XK.19.24.0.2",
+          "1CE.25.24.0.1",
+          "1CG.32.24.0.0",
+          "174.14.18.0.0",
+          "12A.28.18.0.1",
+          "8S.9.12.0.0"
+        ],
+        "extras": "0.4.10.1.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "16Q": "Vriitya Aravind",
+          "174": "Noor Ahmad",
+          "182": "Ali Naseer",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "3DJ": "Khalid Shah",
+          "3DW": "Basil Hameed",
+          "3DX": "Muhammad Waseem",
+          "5": "Murali Vijay",
+          "5I0": "Junaid Siddique",
+          "5XK": "Fazalhaq Farooqi",
+          "7TJ": "Aayan Afzal Khan",
+          "7TM": "Nilansh Keswani",
+          "8S": "Mohammad Nabi",
+          "8VN": "Tanish Suri",
+          "AFM": "Muhammad Jawadullah",
+          "AFU": "Samal Udawaththa",
+          "JE": "Hazratullah Zazai"
+        },
+        "partnerships": [
+          "3DX.1.2.3DJ.0.3.2.6",
+          "3DX.3.3.16Q.1.2.4.5",
+          "16Q.5.7.AFU.4.10.17.19",
+          "16Q.12.19.3DW.18.14.33.35",
+          "16Q.52.36.8VN.20.25.75.62"
+        ]
+      },
       "runs": 131,
       "team": "United Arab Emirates",
       "wickets": 4

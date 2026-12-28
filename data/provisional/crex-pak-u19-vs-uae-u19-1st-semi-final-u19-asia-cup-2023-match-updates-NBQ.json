@@ -5,12 +5,128 @@
   "innings": [
     {
       "balls": 287,
+      "card": {
+        "bat": [
+          "7TK.46.70.6.0.138.89.1.D1F/16.46-82.63/",
+          "BOB.6.14.0.0.20.10.1.D1F/11.00-29.33/",
+          "8VN.12.22.2.0.67.50.2.9PA.7MU/48.33-88.96/",
+          "7TE.12.15.1.0.102.75.2.7N0.9LV/13.57-50.13/",
+          "3E3.0.1.0.0.105.76.1.9ME/35.00-73.43/",
+          "8VQ.37.62.2.1.214.143.2.7MU.D22/11.50-50.55/",
+          "7TJ.55.57.7.0.287.193.1.D1F/38.36-92.75/",
+          "7QR.9.24.0.0.247.161.1.9ME/21.50-86.00/",
+          "BOF.2.9.0.0.261.169.5.7MU/32.00-58.18/",
+          "7QV.1.8.0.0.273.179.1.D1F/7.50-62.50/",
+          "AP9.2.6.0.0/6.00-120.00"
+        ],
+        "bowl": [
+          "9PA.60.60.0.1",
+          "D1F.44.59.1.4",
+          "7MU.29.54.2.2",
+          "7N0.31.54.0.1",
+          "9ME.28.60.0.2"
+        ],
+        "extras": "0.1.9.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "3E3": "Maroof Merchant",
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "7QR": "Ammar Badami",
+          "7QV": "Ayman Ahmed",
+          "7TE": "Dhruv Parashar",
+          "7TJ": "Aayan Afzal Khan",
+          "7TK": "Aryansh Sharma",
+          "8VN": "Tanish Suri",
+          "8VQ": "Ethan Carl D'Souza",
+          "9LV": "Ahmed Hussain",
+          "9ME": "Arafat Minhas",
+          "9PA": "Amir Hassan",
+          "AP9": "Omid Rehman",
+          "BOB": "Akshat Rai",
+          "BOF": "Hardik Pai",
+          "D1F": "Ubaid Shah",
+          "D22": "Mohammad Riazullah"
+        },
+        "partnerships": [
+          "7TK.4.6.BOB.6.14.10.20",
+          "7TK.22.25.8VN.12.22.40.49",
+          "7TK.13.20.7TE.12.15.25.35",
+          "7TK.1.2.3E3.0.1.1.3",
+          "7TK.6.17.8VQ.6.17.13.34",
+          "8VQ.31.45.7TJ.21.31.54.78",
+          "7TJ.9.9.7QR.9.24.18.33",
+          "7TJ.6.5.BOF.2.9.8.14",
+          "7TJ.8.4.7QV.2.8.10.12",
+          "7TJ.11.8.AP9.2.6.14.15"
+        ]
+      },
       "runs": 193,
       "team": "United Arab Emirates U19",
       "wickets": 10
     },
     {
       "balls": 297,
+      "card": {
+        "bat": [
+          "9MH.0.2.0.0.2.0.1.AP9/27.67-115.28/",
+          "9N2.11.14.1.0.32.22.8.BOF.7TK/52.33-74.06/",
+          "9M1.41.71.5.0.142.107.4.7TE/181.00-85.78/",
+          "9T4.50.52.4.1.136.105.5.7QR/63.00-107.69/",
+          "D22.4.10.0.0.154.113.1.BOF/73.00-105.80/",
+          "9ME.8.12.1.0.174.121.4.7TJ.BOB/30.36-99.11/",
+          "D23.3.13.0.0.172.121.4.7TK/-/",
+          "7MU.16.61.0.0/29.67-80.91",
+          "9PA.27.47.2.1.268.165.2.7TE.7QR/8.00-72.73/",
+          "7N0.10.14.0.1.295.182.2.7QV.7TK/21.00-210.00/",
+          "D1F.0.2.0.0.297.182.1.7QV/1.00-100.00/"
+        ],
+        "bowl": [
+          "AP9.48.48.0.1",
+          "7QV.18.21.0.2",
+          "BOF.35.60.0.2",
+          "7TE.29.60.1.1",
+          "7TJ.31.60.1.0",
+          "7QR.15.36.0.1",
+          "8VQ.5.12.0.0"
+        ],
+        "extras": "0.1.10.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "7QR": "Ammar Badami",
+          "7QV": "Ayman Ahmed",
+          "7TE": "Dhruv Parashar",
+          "7TJ": "Aayan Afzal Khan",
+          "7TK": "Aryansh Sharma",
+          "8VQ": "Ethan Carl D'Souza",
+          "9M1": "Azan Awais",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9PA": "Amir Hassan",
+          "9T4": "Saad Baig",
+          "AP9": "Omid Rehman",
+          "BOB": "Akshat Rai",
+          "BOF": "Hardik Pai",
+          "D1F": "Ubaid Shah",
+          "D22": "Mohammad Riazullah",
+          "D23": "Najab Khan"
+        },
+        "partnerships": [
+          "9MH.0.2.9N2.0.0.0.2",
+          "9N2.11.14.9M1.7.16.22.34",
+          "9M1.33.52.9T4.50.52.83.104",
+          "9M1.1.3.D22.1.3.2.6",
+          "D22.3.7.9ME.3.5.6.12",
+          "9ME.5.5.D23.3.13.8.18",
+          "9ME.0.3.7MU.0.0.0.2",
+          "7MU.10.48.9PA.27.47.44.101",
+          "7MU.6.13.7N0.10.14.17.27",
+          "7MU.0.0.D1F.0.2.0.2"
+        ]
+      },
       "runs": 182,
       "team": "Pakistan U19",
       "wickets": 10

@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "B1H.0.2.0.0.2.0.2.CXV.9LS/-/",
+          "CX3.5.12.1.0.33.22.2.CYK.9LS/18.00-75.00/",
+          "CYD.10.13.1.0.22.15.2.CYK.H6/15.00-88.24/",
+          "779.8.13.1.0.50.39.4.3CE/14.25-105.56/",
+          "33P.12.8.0.1.46.36.4.3CE/27.61-137.29/",
+          "CX1.3.5.0.0.56.41.5.3CE/6.00-66.67/",
+          "CYF.55.36.6.3.114.108.2.31Y.H6/18.00-138.46/",
+          "7T1.0.5.0.0.62.42.2.I1.CXV/4.00-100.00/",
+          "CX7.6.14.0.0.90.67.1.3CE/0.00-0.00/",
+          "D07.4.12.0.0/-",
+          "CYH.5.2.1.0/1.00-100.00"
+        ],
+        "bowl": [
+          "CXV.22.24.0.1",
+          "CYK.17.24.0.2",
+          "3CE.15.24.1.2",
+          "I1.21.24.0.1",
+          "CYJ.28.18.0.0",
+          "31Y.10.6.0.1"
+        ],
+        "extras": "0.2.3.2.0",
+        "names": {
+          "31Y": "Kamran Ghulam",
+          "33P": "Ali Imran",
+          "3CE": "Khalid Usman",
+          "779": "Moinuddin",
+          "7T1": "Mohammad Junaid",
+          "8": "Shadab Jakati",
+          "9LS": "Sajjad Ali",
+          "B1H": "Sudais Ulfat",
+          "CX1": "Abdul Hadi",
+          "CX3": "Mohammad Faizan Zafar",
+          "CX7": "Asif Ali Jnr",
+          "CXV": "Adil Naz",
+          "CYD": "Mohammad Shahryar",
+          "CYF": "Shahid Mirani",
+          "CYH": "Khurram Ali Shah",
+          "CYJ": "Fayyaz Khan",
+          "CYK": "Aqib Khan",
+          "D07": "Gulfam Aziz",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "B1H.0.2.CX3.5.12.0.0",
+          "CX3.0.0.CYD.10.13.0.0",
+          "CYD.0.0.779.8.123.0.0",
+          "779.0.0.33P.12.8.0.0",
+          "33P.0.0.CX1.3.5.0.0",
+          "CX1.0.0.CYF.55.36.0.0",
+          "CYF.0.0.7T1.0.5.0.0",
+          "7T1.0.0.CX7.6.14.0.0",
+          "CX7.0.0.D07.4.12.0.0",
+          "D07.0.0.CYH.5.2.115.120"
+        ]
+      },
       "fow": [
         2,
         22,
@@ -33,6 +91,55 @@
     },
     {
       "balls": 78,
+      "card": {
+        "bat": [
+          "D66.30.17.5.1.21.42.2.CYF.7T1/-/",
+          "H6.42.27.3.2.66.111.8.7T1.CX1/27.77-133.28/",
+          "31Y.16.11.2.1.39.71.2.CYF.CYD/24.33-121.67/",
+          "CXX.15.19.1.0/13.00-325.00",
+          "8I8.2.6.0.0/14.00-107.69",
+          "CXV/0.00-0.00",
+          "CVT/12.00-150.00",
+          "CYK/0.00-0.00",
+          "CYJ/0.00-0.00",
+          "3CE/27.83-129.46",
+          "I1/7.13-121.28"
+        ],
+        "bowl": [
+          "D07.23.12.0.0",
+          "CYH.22.18.0.0",
+          "CYF.15.18.0.2",
+          "CX7.20.6.0.0",
+          "7T1.35.24.0.1"
+        ],
+        "extras": "0.1.8.2.0",
+        "names": {
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "7T1": "Mohammad Junaid",
+          "8": "Shadab Jakati",
+          "8I8": "Ahmed Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CX1": "Abdul Hadi",
+          "CX7": "Asif Ali Jnr",
+          "CXV": "Adil Naz",
+          "CXX": "Mohammad Arif",
+          "CYD": "Mohammad Shahryar",
+          "CYF": "Shahid Mirani",
+          "CYH": "Khurram Ali Shah",
+          "CYJ": "Fayyaz Khan",
+          "CYK": "Aqib Khan",
+          "D07": "Gulfam Aziz",
+          "D66": "Sajjad Ali Hashmi",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "H6.0.0.31Y.16.11.0.0",
+          "CXX.-1.8.D66.30.17.116.78",
+          "CXX.0.0.8I8.2.6.0.0"
+        ]
+      },
       "fow": [
         21,
         39,

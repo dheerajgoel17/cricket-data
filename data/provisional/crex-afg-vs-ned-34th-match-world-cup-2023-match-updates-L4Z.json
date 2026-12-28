@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 279,
+      "card": {
+        "bat": [
+          "JG.1.4.0.0.5.3.5.11F/30.85-79.05/",
+          "MM.42.40.9.0.69.73.4.1CG/32.95-72.91/",
+          "10X.29.35.4.0.111.92.4.CE.YG/30.25-76.58/",
+          "B9O.58.86.6.0.208.152.4.8S.YG/32.80-69.79/",
+          "10V.0.1.0.0.112.92.4.YG/41.65-92.43/",
+          "KZ.3.6.0.0.122.97.2.8S.YG/25.85-67.15/",
+          "M6.3.15.0.0.153.113.2.174.YG/15.92-66.78/",
+          "1T8.2.13.0.0.186.134.8.8S.YG/24.05-80.74/",
+          "4R.11.33.0.0.247.169.2.174.10Q/13.70-101.48/",
+          "4JA.10.22.0.0/8.56-69.37",
+          "L2.4.24.0.0.279.179.5.8S/9.56-79.63/"
+        ],
+        "bowl": [
+          "11F.40.60.0.1",
+          "5XK.36.30.0.0",
+          "1CG.11.18.0.0",
+          "8S.28.57.1.3",
+          "CE.31.60.0.0",
+          "174.31.54.0.2"
+        ],
+        "extras": "0.2.14.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10V": "Scott Edwards",
+          "10X": "Colin Ackermann",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "1T8": "Logan van Beek",
+          "4JA": "Aryan Dutt",
+          "4R": "Roelof van der Merwe",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "B9O": "Sybrand Engelbrecht",
+          "CE": "Rashid Khan",
+          "JG": "Wesley Barresi",
+          "KZ": "Bas de Leede",
+          "L2": "Paul van Meekeren",
+          "M6": "Saqib Zulfiqar",
+          "MM": "Max O'Dowd",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "JG.1.4.MM.1.1.3.6",
+          "MM.41.39.10X.23.25.70.67",
+          "10X.6.10.B9O.12.32.19.42",
+          "B9O.0.0.10V.0.1.0.1",
+          "B9O.1.4.KZ.3.6.5.11",
+          "B9O.12.16.M6.3.15.16.32",
+          "B9O.17.20.1T8.2.13.21.35",
+          "B9O.16.14.4R.2.8.18.22",
+          "4R.9.25.4JA.5.14.17.42",
+          "4JA.5.8.L2.4.24.10.33"
+        ]
+      },
       "runs": 179,
       "team": "Netherlands",
       "wickets": 10
     },
     {
       "balls": 189,
+      "card": {
+        "bat": [
+          "10U.10.11.2.0.33.27.2.1T8.10V/38.13-87.62/",
+          "10Q.20.34.2.0.61.55.1.4R/48.83-82.21/",
+          "IM.52.54.8.0.136.129.3.M6/36.64-71.01/",
+          "4EK.56.64.6.0/33.42-67.62",
+          "1CG.31.28.3.0/30.91-88.31",
+          "YG/28.64-65.35",
+          "8S/26.62-85.81",
+          "CE/19.20-105.41",
+          "11F/9.12-87.36",
+          "5XK/3.20-31.37",
+          "174/5.00-62.50"
+        ],
+        "bowl": [
+          "4JA.49.51.0.0",
+          "1T8.30.42.0.1",
+          "L2.35.30.0.0",
+          "4R.27.30.0.1",
+          "M6.25.18.0.1",
+          "10X.12.18.0.0"
+        ],
+        "extras": "0.3.7.2.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "10V": "Scott Edwards",
+          "10X": "Colin Ackermann",
+          "11F": "Mujeeb Ur Rahman",
+          "174": "Noor Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "1T8": "Logan van Beek",
+          "4EK": "Hashmatullah Shahidi",
+          "4JA": "Aryan Dutt",
+          "4R": "Roelof van der Merwe",
+          "5XK": "Fazalhaq Farooqi",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "IM": "Rahmat Shah",
+          "L2": "Paul van Meekeren",
+          "M6": "Saqib Zulfiqar",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10U.10.11.10Q.12.22.27.37",
+          "10Q.8.12.IM.19.16.28.28",
+          "IM.33.38.4EK.37.39.74.78",
+          "4EK.19.25.1CG.31.28.52.55"
+        ]
+      },
       "runs": 181,
       "team": "Afghanistan",
       "wickets": 3

@@ -5,6 +5,64 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "CMY.47.31.6.2.61.82.8.31Y.9LS/16.00-103.23/",
+          "1DZ.10.9.2.0.20.24.4.8I8/89.00-139.06/",
+          "9K4.1.5.0.0.26.31.2.D0G.31Y/16.67-98.04/",
+          "JW.21.12.1.1.50.69.2.I1.9LS/22.52-147.23/",
+          "7MX.33.27.2.1.109.132.2.CXV.CYK/28.83-138.40/",
+          "7MO.15.17.0.0.97.122.4.31Y/0.00-0.00/",
+          "7NW.0.1.0.0.98.122.2.CXV.9LS/2.00-66.67/",
+          "CPQ.3.11.0.0.119.143.4.8I8/9.00-100.00/",
+          "7MV.8.5.0.1.117.141.2.D0G.31Y/15.00-115.38/",
+          "M3.1.2.0.0.120.143.4.D0G/8.00-126.32/",
+          "9KS.0.0.0.0/1.00-100.00"
+        ],
+        "bowl": [
+          "CXV.23.24.0.2",
+          "CYK.24.12.0.0",
+          "3CE.24.24.0.0",
+          "D0G.22.24.0.2",
+          "I1.35.24.0.1",
+          "31Y.14.12.0.1"
+        ],
+        "extras": "0.1.3.0.0",
+        "names": {
+          "1DZ": "Faizan Khan",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "7MO": "Ali Shan",
+          "7MV": "Arham Nawab",
+          "7MX": "Irfan Khan Niazi",
+          "7NW": "Sadaqat Ali",
+          "8I8": "Ahmed Khan",
+          "9K4": "Taimoor Sultan",
+          "9KS": "Asad Raza",
+          "9LS": "Sajjad Ali",
+          "CMY": "Abdul Samad",
+          "CPQ": "Shahzad Gul",
+          "CXV": "Adil Naz",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "I1": "Yasir Shah",
+          "JW": "Asif Ali",
+          "M3": "Waqas Maqsood"
+        },
+        "partnerships": [
+          "CMY.47.31.1DZ.10.9.143.120",
+          "1DZ.0.0.9K4.1.5.0.0",
+          "9K4.0.0.JW.21.12.0.0",
+          "JW.0.0.7MX.33.27.0.0",
+          "7MX.0.0.7MO.15.17.0.0",
+          "7MO.0.0.7NW.0.1.0.0",
+          "7NW.0.0.CPQ.3.11.0.0",
+          "CPQ.0.0.7MV.8.5.0.0",
+          "7MV.0.0.M3.1.2.0.0",
+          "M3.0.0.9KS.0.0.0.0"
+        ]
+      },
       "fow": [
         20,
         26,
@@ -35,6 +93,57 @@
     },
     {
       "balls": 111,
+      "card": {
+        "bat": [
+          "D66.10.8.0.1.19.20.2.7NW.7MX/-/",
+          "H6.9.14.0.1.23.21.1.7NW/27.84-133.42/",
+          "31Y.62.43.5.2/24.14-121.97",
+          "CXX.24.24.1.1.63.63.2.M3.9K4/28.00-121.74/",
+          "8I8.12.12.0.0.89.99.2.9KS.7MX/16.00-84.21/",
+          "D0G.22.10.0.3/-",
+          "CXV/0.00-0.00",
+          "CVT/12.00-150.00",
+          "CYK/0.00-0.00",
+          "3CE/27.83-129.46",
+          "I1/7.13-121.28"
+        ],
+        "bowl": [
+          "M3.24.24.0.1",
+          "7NW.17.24.0.2",
+          "7MV.27.18.0.0",
+          "CPQ.33.24.0.0",
+          "9KS.40.21.0.1"
+        ],
+        "extras": "1.2.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "7MV": "Arham Nawab",
+          "7MX": "Irfan Khan Niazi",
+          "7NW": "Sadaqat Ali",
+          "8I8": "Ahmed Khan",
+          "9K4": "Taimoor Sultan",
+          "9KS": "Asad Raza",
+          "CPQ": "Shahzad Gul",
+          "CVT": "Atizaz Habib Khan",
+          "CXV": "Adil Naz",
+          "CXX": "Mohammad Arif",
+          "CYK": "Aqib Khan",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "H6": "Fakhar Zaman",
+          "I1": "Yasir Shah",
+          "M3": "Waqas Maqsood"
+        },
+        "partnerships": [
+          "9LS.10.8.H6.9.14.0.0",
+          "H6.0.0.31Y.0.0.0.0",
+          "31Y.0.0.CXX.24.24.0.0",
+          "31Y.0.0.8I8.12.12.0.0",
+          "31Y.62.43.D0G.22.10.144.111"
+        ]
+      },
       "fow": [
         19,
         23,

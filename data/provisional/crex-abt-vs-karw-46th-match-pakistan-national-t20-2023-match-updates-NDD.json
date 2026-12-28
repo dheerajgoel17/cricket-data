@@ -5,6 +5,61 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1D0.5.12.0.0.30.30.2.3CE.9T5/26.97-130.55/",
+          "7GQ.21.26.1.1.46.45.2.I1.CXW/24.71-131.06/",
+          "725.43.43.2.2.108.119.2.CYJ.D0G/42.60-141.06/",
+          "F3.3.5.0.0.59.53.2.I1.CXW/23.32-127.85/",
+          "1D2.11.10.1.0.76.68.1.D0G/24.61-139.83/",
+          "3EL.29.18.2.2/23.09-123.30",
+          "1ST.21.9.2.2.120.147.4.9LS/21.35-140.69/",
+          "CZQ/4.00-47.06",
+          "9PG/9.50-97.44",
+          "1D4/13.80-114.05",
+          "5XR/11.00-137.50"
+        ],
+        "bowl": [
+          "CXV.34.24.0.0",
+          "CYJ.27.24.0.1",
+          "3CE.12.24.0.1",
+          "I1.27.24.0.2",
+          "D0G.29.18.0.1",
+          "CVT.10.6.0.0"
+        ],
+        "extras": "4.4.3.3.0",
+        "names": {
+          "1D0": "Khurram Manzoor",
+          "1D2": "Azam Khan",
+          "1D4": "Sohail Khan",
+          "1ST": "Anwar Ali",
+          "2": "Ganapathi Vignesh",
+          "3CE": "Khalid Usman",
+          "3EL": "Danish Aziz",
+          "5XR": "Shahnawaz Dahani",
+          "725": "Omair Yousuf",
+          "7GQ": "Ammad Alam",
+          "9LS": "Sajjad Ali",
+          "9PG": "Ziaullah",
+          "9T5": "Afaq Ahmad Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CXV": "Adil Naz",
+          "CXW": "Anees Azam Duplicate",
+          "CYJ": "Fayyaz Khan",
+          "CZQ": "Arif Yaqoob",
+          "D0G": "Shahab Khan",
+          "F3": "Asad Shafiq",
+          "I1": "Yasir Shah"
+        },
+        "partnerships": [
+          "1D0.5.12.7GQ.15.19.30.32",
+          "7GQ.6.7.725.8.10.15.17",
+          "725.5.8.F3.3.5.8.13",
+          "725.4.7.1D2.11.10.15.17",
+          "725.26.18.3EL.24.14.51.33",
+          "3EL.5.4.1ST.21.9.28.14"
+        ]
+      },
       "fow": [
         30,
         46,
@@ -27,6 +82,59 @@
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "D66.56.42.7.2.70.84.2.9PG.1D0/-/",
+          "QNT.0.1.0.0.6.5.2.1D4.1D2/-/",
+          "31Y.51.45.2.2/25.13-122.98",
+          "8I8.22.19.1.1.104.129.2.CZQ.725/17.33-92.86/",
+          "D0G.6.2.0.1.106.135.2.CZQ.9PG/46.00-139.39/",
+          "3CE.11.4.1.1/28.50-130.53",
+          "9T5/8.14-139.02",
+          "I1/7.13-121.28",
+          "CXV/0.00-0.00",
+          "CYJ/0.00-0.00",
+          "CVT/60.00-130.43"
+        ],
+        "bowl": [
+          "1D4.27.23.0.1",
+          "5XR.33.18.0.0",
+          "3EL.18.24.0.0",
+          "CZQ.33.24.0.2",
+          "9PG.27.18.0.1",
+          "1ST.10.6.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "1D0": "Khurram Manzoor",
+          "1D2": "Azam Khan",
+          "1D4": "Sohail Khan",
+          "1ST": "Anwar Ali",
+          "2": "Ganapathi Vignesh",
+          "31Y": "Kamran Ghulam",
+          "3CE": "Khalid Usman",
+          "3EL": "Danish Aziz",
+          "5XR": "Shahnawaz Dahani",
+          "725": "Omair Yousuf",
+          "8I8": "Ahmed Khan",
+          "9PG": "Ziaullah",
+          "9T5": "Afaq Ahmad Khan",
+          "CVT": "Atizaz Habib Khan",
+          "CXV": "Adil Naz",
+          "CYJ": "Fayyaz Khan",
+          "CZQ": "Arif Yaqoob",
+          "D0G": "Shahab Khan",
+          "D66": "Sajjad Ali Hashmi",
+          "I1": "Yasir Shah",
+          "QNT": "Anees Azam Khan"
+        },
+        "partnerships": [
+          "9LS.5.5.CXW.0.1.5.6",
+          "9LS.51.37.31Y.27.27.79.65",
+          "31Y.22.15.8I8.22.19.45.35",
+          "31Y.0.0.D0G.6.2.6.2"
+        ]
+      },
       "fow": [
         6,
         70,

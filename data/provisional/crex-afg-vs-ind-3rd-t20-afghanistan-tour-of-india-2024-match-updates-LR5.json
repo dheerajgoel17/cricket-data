@@ -5,6 +5,60 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "15K.4.6.0.0.15.18.2.MA.8S/35.57-163.82/",
+          "2X.121.69.11.8/30.34-139.10",
+          "4I.0.1.0.0.16.18.2.MA.10Q/52.43-138.21/",
+          "EJ.1.6.0.0.24.21.2.1CG.10U/45.83-149.46/",
+          "72.0.1.0.0.27.22.2.MA.8S/19.68-133.57/",
+          "DR.69.39.2.6/71.75-176.07",
+          "LQ/10.70-150.70",
+          "16E/6.00-171.43",
+          "75/11.50-77.97",
+          "5KZ/5.00-250.00",
+          "AZ/11.00-137.50"
+        ],
+        "bowl": [
+          "MA.20.24.0.3",
+          "1CG.33.24.0.1",
+          "12A.28.24.0.0",
+          "4GA.43.18.0.0",
+          "KV.25.12.0.0",
+          "N1.54.18.0.0"
+        ],
+        "extras": "0.9.6.2.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "15K": "Yashasvi Jaiswal",
+          "16E": "Ravi Bishnoi",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2X": "Rohit Sharma",
+          "4GA": "Mohammad Saleem Safi",
+          "4I": "Virat Kohli",
+          "5KZ": "Mukesh Kumar",
+          "72": "Sanju Samson",
+          "75": "Kuldeep Yadav",
+          "8S": "Mohammad Nabi",
+          "AZ": "Avesh Khan",
+          "DR": "Rinku Singh",
+          "EJ": "Shivam Dube",
+          "KV": "Sharafuddin Ashraf",
+          "LQ": "Washington Sundar",
+          "MA": "Fareed Ahmad Malik",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "15K.4.6.2X.6.9.18.15",
+          "2X.0.0.4I.0.1.0.1",
+          "2X.1.2.EJ.1.6.3.8",
+          "2X.1.2.72.0.1.1.3",
+          "2X.113.56.DR.69.39.190.100"
+        ]
+      },
       "fow": [
         15,
         16,
@@ -23,6 +77,61 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10U.50.32.3.4.66.93.2.75.LQ/25.44-136.42/",
+          "10Q.50.41.4.1.75.107.8.LQ.72/25.96-103.18/",
+          "ME.55.23.4.4/20.33-122.41",
+          "1CG.0.1.0.0.76.107.2.LQ.16E/16.80-117.21/",
+          "8S.34.16.2.3.98.163.2.LQ.AZ/22.48-138.27/",
+          "N1.2.2.0.0.103.167.4.72/17.00-116.49/",
+          "JH.5.3.1.0.110.182.2.AZ.4I/31.47-139.50/",
+          "KV.5.2.1.0/6.83-77.36",
+          "12A/8.67-104.00",
+          "4GA/-",
+          "MA/32.00-96.97"
+        ],
+        "bowl": [
+          "5KZ.44.24.0.0",
+          "AZ.55.24.0.1",
+          "16E.38.24.0.0",
+          "LQ.18.18.0.3",
+          "EJ.25.12.0.0",
+          "75.31.18.0.1"
+        ],
+        "extras": "1.0.10.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "16E": "Ravi Bishnoi",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4GA": "Mohammad Saleem Safi",
+          "4I": "Virat Kohli",
+          "5KZ": "Mukesh Kumar",
+          "72": "Sanju Samson",
+          "75": "Kuldeep Yadav",
+          "8S": "Mohammad Nabi",
+          "AZ": "Avesh Khan",
+          "EJ": "Shivam Dube",
+          "JH": "Najibullah Zadran",
+          "KV": "Sharafuddin Ashraf",
+          "LQ": "Washington Sundar",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "10U.50.32.10Q.39.34.93.69",
+          "10Q.11.7.ME.2.2.14.9",
+          "ME.0.0.1CG.0.1.0.1",
+          "ME.19.6.8S.34.16.56.24",
+          "ME.2.3.N1.2.2.4.5",
+          "ME.9.4.JH.5.3.15.8",
+          "ME.23.8.KV.5.2.30.12"
+        ]
+      },
       "fow": [
         66,
         75,
@@ -37,6 +146,46 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "ME.1.1.0.0.1.1.4.4I.72/20.33-122.41/",
+          "10U.5.2.1.0/25.44-136.42",
+          "8S.7.3.0.1/22.48-138.27",
+          "10Q/25.96-103.18",
+          "1CG/16.80-117.21",
+          "JH/31.47-139.50",
+          "N1/17.00-116.49",
+          "KV/6.83-77.36",
+          "12A/8.67-104.00",
+          "4GA/-",
+          "MA/32.00-96.97"
+        ],
+        "bowl": [
+          "5KZ.13.6.0.0"
+        ],
+        "extras": "3.0.0.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4GA": "Mohammad Saleem Safi",
+          "4I": "Virat Kohli",
+          "5KZ": "Mukesh Kumar",
+          "72": "Sanju Samson",
+          "8S": "Mohammad Nabi",
+          "JH": "Najibullah Zadran",
+          "KV": "Sharafuddin Ashraf",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "ME.1.1.10U.0.0.1.1",
+          "10U.5.2.8S.7.3.15.5"
+        ]
+      },
       "fow": [
         1
       ],
@@ -49,6 +198,44 @@
     },
     {
       "balls": 6,
+      "card": {
+        "bat": [
+          "2X.13.4.0.2.5.15.12/30.34-139.10/",
+          "15K.2.2.0.0/35.57-163.82",
+          "DR.0.0.0.0/71.75-176.07",
+          "4I/52.43-138.21",
+          "EJ/45.83-149.46",
+          "72/19.68-133.57",
+          "16E/6.00-171.43",
+          "75/11.50-77.97",
+          "LQ/10.70-150.70",
+          "5KZ/5.00-250.00",
+          "AZ/11.00-137.50"
+        ],
+        "bowl": [
+          "1CG.15.6.0.0"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "16E": "Ravi Bishnoi",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "2X": "Rohit Sharma",
+          "4I": "Virat Kohli",
+          "5KZ": "Mukesh Kumar",
+          "72": "Sanju Samson",
+          "75": "Kuldeep Yadav",
+          "AZ": "Avesh Khan",
+          "DR": "Rinku Singh",
+          "EJ": "Shivam Dube",
+          "LQ": "Washington Sundar"
+        },
+        "partnerships": [
+          "2X.13.4.15K.1.1.15.5",
+          "15K.1.1.DR.0.0.1.1"
+        ]
+      },
       "fow": [
         15
       ],
@@ -61,6 +248,45 @@
     },
     {
       "balls": 5,
+      "card": {
+        "bat": [
+          "2X.11.3.1.1.5.11.4.10U/30.34-139.10/",
+          "DR.0.1.0.0.4.11.2.MA.10U/71.75-176.07/",
+          "72.0.1.0.0/19.68-133.57",
+          "15K/35.57-163.82",
+          "4I/52.43-138.21",
+          "EJ/45.83-149.46",
+          "16E/6.00-171.43",
+          "75/11.50-77.97",
+          "LQ/10.70-150.70",
+          "5KZ/5.00-250.00",
+          "AZ/11.00-137.50"
+        ],
+        "bowl": [
+          "MA.11.5.0.1"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "10U": "Rahmanullah Gurbaz",
+          "15K": "Yashasvi Jaiswal",
+          "16E": "Ravi Bishnoi",
+          "2": "Ganapathi Vignesh",
+          "2X": "Rohit Sharma",
+          "4I": "Virat Kohli",
+          "5KZ": "Mukesh Kumar",
+          "72": "Sanju Samson",
+          "75": "Kuldeep Yadav",
+          "AZ": "Avesh Khan",
+          "DR": "Rinku Singh",
+          "EJ": "Shivam Dube",
+          "LQ": "Washington Sundar",
+          "MA": "Fareed Ahmad Malik"
+        },
+        "partnerships": [
+          "2X.11.3.DR.0.1.11.4",
+          "2X.0.0.72.0.1.0.1"
+        ]
+      },
       "fow": [
         11,
         11
@@ -75,6 +301,45 @@
     },
     {
       "balls": 3,
+      "card": {
+        "bat": [
+          "8S.0.1.0.0.1.0.2.16E.DR/22.48-138.27/",
+          "10U.0.1.0.0.3.1.2.16E.DR/25.44-136.42/",
+          "N1.1.1.0.0/17.00-116.49",
+          "10Q/25.96-103.18",
+          "1CG/16.80-117.21",
+          "JH/31.47-139.50",
+          "ME/20.33-122.41",
+          "KV/6.83-77.36",
+          "12A/8.67-104.00",
+          "4GA/-",
+          "MA/32.00-96.97"
+        ],
+        "bowl": [
+          "16E.1.3.0.2"
+        ],
+        "extras": "0.0.0.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "16E": "Ravi Bishnoi",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "4GA": "Mohammad Saleem Safi",
+          "8S": "Mohammad Nabi",
+          "DR": "Rinku Singh",
+          "JH": "Najibullah Zadran",
+          "KV": "Sharafuddin Ashraf",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "8S.0.1.10U.0.0.0.1",
+          "10U.0.1.N1.1.1.1.2"
+        ]
+      },
       "fow": [
         1,
         1
