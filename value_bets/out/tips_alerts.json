@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-28T18:51:30Z",
+ "generated_at_utc": "2026-12-28T19:00:57Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 103.0,
+   "hours_after_end": 103.1,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -31,7 +31,6 @@
   "acm-vs-cib-3rd-t20-d3-t20-trophy-2026-27-match-updates-15MS": "2026-12-24T15:53:01Z",
   "acm-vs-ser-1st-t20-d3-t20-trophy-2026-27-match-updates-15MQ": "2026-12-23T17:24:02Z",
   "acm-vs-wal-7th-t20-d3-t20-trophy-2026-27-match-updates-15MW": "2026-12-28T10:18:19Z",
-  "adkr-vs-gg-final-international-league-t20-2026-match-updates-14SO": "2026-12-20T18:53:10Z",
   "ads-vs-brh-15th-t20-big-bash-league-2026-27-match-updates-130F": "2026-12-28T12:21:48Z",
   "ads-vs-syt-10th-t20-big-bash-league-2026-27-match-updates-130A": "2026-12-23T11:52:39Z",
   "ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": "2026-12-27T02:21:45Z",
@@ -131,7 +130,6 @@
   "mls-vs-prs-13th-t20-big-bash-league-2026-27-match-updates-130D": "2026-12-26T14:21:23Z",
   "mnp-vs-nagl-11th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XS": "2026-12-21T09:24:17Z",
   "mp-vs-rlys-93rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Z": "2026-12-27T13:50:53Z",
-  "mut-vs-ysg-30th-t20-oman-d20-league-2026-match-updates-159B": "2026-12-20T18:53:10Z",
   "odsa-vs-tri-65th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143A": "2026-12-24T13:31:11Z",
   "odsa-vs-up-50th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142V": "2026-12-21T09:24:17Z",
   "ogd-vs-ptv-4th-list-a-presidents-one-day-cup-2026-27-match-updates-15PC": "2026-12-28T14:51:05Z",
