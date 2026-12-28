@@ -1,18 +1,18 @@
-# Cricket value bets - 2026-12-28 17:41 IST
+# Cricket value bets - 2026-12-28 18:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 10 prices
 - **smarkets**: ok, 453 prices
-- **feedl**: ok, 626 prices, 22 events
+- **feedl**: ok, 624 prices, 22 events
 - **feedg**: ok, 0 prices, 3 events
 - **feedk**: ok, 236 prices, 7 events
-- **feedj**: ok, 450 prices, 5 events
 - **feede**: ok, 742 prices, 20 events
-- **feedh**: ok, 2561 prices, 40 events
+- **feedj**: ok, 450 prices, 5 events
+- **feedh**: ok, 2561 prices, 38 events
+- **feedi**: ok, 2054 prices, 25 events
 - **feedf**: ok, 612 prices, 20 events
-- **feedi**: ok, 2054 prices, 27 events
 
 Matches starting in next 168h: **24**, markets priced: **370**, value bets: **6** (new alerts: 0). Min edge 5%.
 
@@ -36,6 +36,6 @@ Matches starting in next 168h: **24**, markets priced: **370**, value bets: **6*
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-30 13:45 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 34.3%, model 0.1937, market 0.1904
 
-Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Ghani Value Glass (male), Markhor It Solutions (male), State Bank (male), Z Sports (male)
+Unmatched team names (add to mappings/teams.csv): Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Markhor It Solutions (male), State Bank (male), Z Sports (male)
 
-Runtime 208.7s. Snapshot: `odds_20261228T121103Z.jsonl.gz`
+Runtime 208.8s. Snapshot: `odds_20261228T123054Z.jsonl.gz`
