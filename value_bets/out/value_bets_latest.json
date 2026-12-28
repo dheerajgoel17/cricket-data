@@ -1,51 +1,40 @@
 {
- "generated_at_utc": "2026-12-28T16:30:52Z",
- "generated_at_ist": "2026-12-28 22:00 IST",
- "runtime_secs": 230.0,
+ "generated_at_utc": "2026-12-28T17:30:44Z",
+ "generated_at_ist": "2026-12-28 23:00 IST",
+ "runtime_secs": 312.8,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-28",
-  "commit": "410ca23081"
+  "commit": "48ca09a497"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 24,
-   "secs": 0.1,
+   "secs": 0.4,
    "listed": 12,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
   "smarkets": {
    "status": "ok",
    "rows": 465,
-   "secs": 1.2,
+   "secs": 2.0,
    "listed": 26,
-   "last_ok_utc": "2026-12-28T16:30:52Z"
-  },
-  "feedg": {
-   "status": "ok",
-   "rows": 24,
-   "secs": 15.2,
-   "listed": 60,
-   "events": 3,
-   "books": [
-    "ReddyBook Fancy"
-   ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
   "feedl": {
    "status": "ok",
    "rows": 759,
-   "secs": 16.2,
-   "listed": 89,
-   "events": 32,
+   "secs": 17.8,
+   "listed": 87,
+   "events": 33,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
   "feedk": {
    "status": "ok",
@@ -56,66 +45,77 @@
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
-  "feedj": {
+  "feedg": {
    "status": "ok",
-   "rows": 144,
-   "secs": 54.1,
-   "listed": 21,
-   "events": 4,
+   "rows": 24,
+   "secs": 31.6,
+   "listed": 64,
+   "events": 5,
    "books": [
-    "bc.game"
+    "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
   "feedh": {
    "status": "ok",
    "rows": 3369,
-   "secs": 69.2,
+   "secs": 71.9,
    "listed": 32,
    "events": 49,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
   "feede": {
    "status": "ok",
    "rows": 1132,
-   "secs": 69.2,
+   "secs": 73.4,
    "listed": 27,
    "events": 27,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
+  },
+  "feedj": {
+   "status": "ok",
+   "rows": 574,
+   "secs": 97.5,
+   "listed": 31,
+   "events": 9,
+   "books": [
+    "bc.game"
+   ],
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 992,
-   "secs": 116.9,
+   "secs": 129.3,
    "listed": 22,
    "events": 22,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 2661,
-   "secs": 126.0,
-   "listed": 69,
-   "events": 36,
+   "rows": 2745,
+   "secs": 151.7,
+   "listed": 71,
+   "events": 38,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-28T16:30:52Z"
+   "last_ok_utc": "2026-12-28T17:30:44Z"
   }
  },
- "snapshot": "odds_20261228T163052Z.jsonl.gz",
+ "snapshot": "odds_20261228T173044Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -198,73 +198,90 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 43,
-  "rows_in_window": 9750,
-  "selections_with_model": 3388,
-  "selections_with_market_fair": 4462,
-  "markets_in_window": 486,
-  "value_bets": 5,
+  "events_in_window": 44,
+  "rows_in_window": 10264,
+  "selections_with_model": 3498,
+  "selections_with_market_fair": 4609,
+  "markets_in_window": 511,
+  "value_bets": 6,
   "dropped_by_filter": {
-   "model_market_gap": 2641,
-   "odds_range": 158,
-   "rarely_selected": 2,
-   "model_disagrees": 9,
-   "policy_max_odds": 2,
+   "model_market_gap": 2717,
+   "odds_range": 178,
+   "rarely_selected": 6,
+   "model_disagrees": 10,
    "suspect_edge": 1,
+   "policy_max_odds": 1,
    "loose_name_match": 2,
-   "small_sample": 26,
-   "model_only_no_market": 5
+   "small_sample": 25,
+   "model_only_no_market": 4,
+   "policy_min_edge": 1
   },
   "suspect_edges": 1,
   "innings_milestones_unmodelled": 32,
   "model_vs_market": {
    "top_batter_team": {
-    "n_prices": 970,
-    "mean_model_p": 0.059,
-    "mean_market_p": 0.055,
-    "mean_logit_diff_model_minus_market": 0.644,
-    "mean_abs_logit_diff": 1.224,
-    "corr": 0.666
+    "n_prices": 1117,
+    "mean_model_p": 0.062,
+    "mean_market_p": 0.058,
+    "mean_logit_diff_model_minus_market": 0.561,
+    "mean_abs_logit_diff": 1.093,
+    "corr": 0.704
+   },
+   "top_bowler_team": {
+    "n_prices": 789,
+    "mean_model_p": 0.106,
+    "mean_market_p": 0.102,
+    "mean_logit_diff_model_minus_market": -0.017,
+    "mean_abs_logit_diff": 0.366,
+    "corr": 0.656
+   },
+   "batter_milestone": {
+    "n_prices": 2409,
+    "mean_model_p": 0.488,
+    "mean_market_p": 0.491,
+    "mean_logit_diff_model_minus_market": -0.027,
+    "mean_abs_logit_diff": 0.791,
+    "corr": 0.982
+   },
+   "top_bowler_match": {
+    "n_prices": 826,
+    "mean_model_p": 0.038,
+    "mean_market_p": 0.04,
+    "mean_logit_diff_model_minus_market": -0.201,
+    "mean_abs_logit_diff": 1.797,
+    "corr": 0.044
+   },
+   "top_batter_match": {
+    "n_prices": 936,
+    "mean_model_p": 0.023,
+    "mean_market_p": 0.037,
+    "mean_logit_diff_model_minus_market": -0.094,
+    "mean_abs_logit_diff": 0.901,
+    "corr": 0.683
    },
    "batter_runs": {
-    "n_prices": 1750,
+    "n_prices": 1830,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.432,
-    "corr": 0.195
+    "mean_abs_logit_diff": 0.43,
+    "corr": 0.193
    },
-   "batter_milestone": {
-    "n_prices": 2339,
-    "mean_model_p": 0.488,
-    "mean_market_p": 0.491,
-    "mean_logit_diff_model_minus_market": -0.029,
-    "mean_abs_logit_diff": 0.782,
-    "corr": 0.981
+   "batter_sixes": {
+    "n_prices": 35,
+    "mean_model_p": 0.498,
+    "mean_market_p": 0.5,
+    "mean_logit_diff_model_minus_market": -0.004,
+    "mean_abs_logit_diff": 0.281,
+    "corr": 0.718
    },
-   "top_batter_match": {
-    "n_prices": 921,
-    "mean_model_p": 0.023,
-    "mean_market_p": 0.037,
-    "mean_logit_diff_model_minus_market": -0.087,
-    "mean_abs_logit_diff": 0.903,
-    "corr": 0.681
-   },
-   "top_bowler_team": {
-    "n_prices": 702,
-    "mean_model_p": 0.106,
-    "mean_market_p": 0.1,
-    "mean_logit_diff_model_minus_market": 0.002,
-    "mean_abs_logit_diff": 0.365,
-    "corr": 0.641
-   },
-   "top_bowler_match": {
-    "n_prices": 811,
-    "mean_model_p": 0.038,
-    "mean_market_p": 0.04,
-    "mean_logit_diff_model_minus_market": -0.212,
-    "mean_abs_logit_diff": 1.819,
-    "corr": 0.057
+   "batter_fours": {
+    "n_prices": 34,
+    "mean_model_p": 0.5,
+    "mean_market_p": 0.5,
+    "mean_logit_diff_model_minus_market": 0.0,
+    "mean_abs_logit_diff": 0.438,
+    "corr": 0.512
    }
   }
  },
@@ -311,24 +328,8 @@
     "feedf_p",
     "feedh_d",
     "feedi_d",
-    "feedj_d",
     "feedl",
     "moviodds_bet365"
-   ]
-  },
-  {
-   "event": "male|Kerala|Puducherry|2026-12-29",
-   "start_ist": "2026-12-29 08:45 IST",
-   "format": "ODI",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Kerala",
-    "Puducherry"
-   ],
-   "sources": [
-    "feedh_d",
-    "feedi_d",
-    "feedl"
    ]
   },
   {
@@ -343,6 +344,21 @@
    "sources": [
     "feede_lb",
     "feedf_p",
+    "feedh_d",
+    "feedi_d",
+    "feedl"
+   ]
+  },
+  {
+   "event": "male|Kerala|Puducherry|2026-12-29",
+   "start_ist": "2026-12-29 08:45 IST",
+   "format": "ODI",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Kerala",
+    "Puducherry"
+   ],
+   "sources": [
     "feedh_d",
     "feedi_d",
     "feedl"
@@ -411,7 +427,6 @@
     "feedf_p",
     "feedh_d",
     "feedi_d",
-    "feedj_d",
     "feedl"
    ]
   },
@@ -446,39 +461,6 @@
     "feedf_p",
     "feedh_d",
     "feedi_d",
-    "feedl"
-   ]
-  },
-  {
-   "event": "male|Andhra|Baroda|2026-12-29",
-   "start_ist": "2026-12-29 09:00 IST",
-   "format": "ODI",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Andhra",
-    "Baroda"
-   ],
-   "sources": [
-    "feede_lb",
-    "feedf_p",
-    "feedh_d",
-    "feedi_d",
-    "feedl"
-   ]
-  },
-  {
-   "event": "male|Tamil Nadu|Vidarbha|2026-12-29",
-   "start_ist": "2026-12-29 09:00 IST",
-   "format": "ODI",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Tamil Nadu",
-    "Vidarbha"
-   ],
-   "sources": [
-    "feede_lb",
-    "feedf_p",
-    "feedh_d",
     "feedl"
    ]
   },
@@ -532,6 +514,23 @@
    ]
   },
   {
+   "event": "male|Andhra|Baroda|2026-12-29",
+   "start_ist": "2026-12-29 09:00 IST",
+   "format": "ODI",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Andhra",
+    "Baroda"
+   ],
+   "sources": [
+    "feede_lb",
+    "feedf_p",
+    "feedh_d",
+    "feedi_d",
+    "feedl"
+   ]
+  },
+  {
    "event": "male|Goa|Himachal Pradesh|2026-12-29",
    "start_ist": "2026-12-29 09:00 IST",
    "format": "ODI",
@@ -545,6 +544,22 @@
     "feedf_p",
     "feedh_d",
     "feedi_d",
+    "feedl"
+   ]
+  },
+  {
+   "event": "male|Tamil Nadu|Vidarbha|2026-12-29",
+   "start_ist": "2026-12-29 09:00 IST",
+   "format": "ODI",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Tamil Nadu",
+    "Vidarbha"
+   ],
+   "sources": [
+    "feede_lb",
+    "feedf_p",
+    "feedh_d",
     "feedl"
    ]
   },
@@ -593,6 +608,7 @@
    "sources": [
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "smarkets"
    ]
   },
@@ -639,6 +655,7 @@
     "feedg_f",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedk_leoal",
     "feedl",
     "moviodds_bet365",
@@ -657,6 +674,7 @@
    "sources": [
     "feedf_p",
     "feedh_d",
+    "feedj_d",
     "smarkets"
    ]
   },
@@ -689,6 +707,7 @@
     "feedg_f",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedk_leoal",
     "feedl",
     "moviodds_bet365",
@@ -854,6 +873,16 @@
    ]
   },
   {
+   "event": "male|Pakistan|hyderabad kingsmen academy|2026-12-30",
+   "start_ist": "2026-12-30 10:00 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feedi_d"
+   ]
+  },
+  {
    "event": "male|oil and gas development company limited|sui northern gas|2026-12-30",
    "start_ist": "2026-12-30 10:00 IST",
    "format": null,
@@ -907,6 +936,7 @@
     "feedg_f",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedk_leoal",
     "feedl",
     "moviodds_bet365",
@@ -926,6 +956,7 @@
     "feede_lb",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedk_leoal",
     "feedl",
     "moviodds_bet365",
@@ -945,6 +976,7 @@
     "feede_lb",
     "feedh_d",
     "feedi_d",
+    "feedj_d",
     "feedl",
     "smarkets"
    ]
@@ -952,59 +984,61 @@
  ],
  "value_bets": [
   {
-   "event_key": "female|India Women|South Africa Women|2026-12-29",
-   "match": "South Africa (Women) vs India (Women)",
-   "start_utc": "2026-12-29T16:00:00Z",
-   "start_ist": "2026-12-29 21:30 IST",
+   "event_key": "male|Hobart Hurricanes|Melbourne Stars|2026-12-29",
+   "match": "Hobart Hurricanes vs Melbourne Stars",
+   "start_utc": "2026-12-29T08:15:00Z",
+   "start_ist": "2026-12-29 13:45 IST",
    "format": "T20",
-   "gender": "female",
-   "market_type": "batter_milestone",
-   "market": "To score 50 - Tazmin Brits",
+   "gender": "male",
+   "market_type": "batter_fours",
+   "market": "G9182 batter_fours",
    "team_scope": "",
-   "selection": "Tazmin Brits 50+ no",
-   "player_matched_as": "Tazmin Brits",
-   "player_id": "06659caa",
-   "player_team": "South Africa Women",
-   "stat": "runs",
+   "selection": "Shai Hope under 2.5",
+   "player_matched_as": "Shai Hope",
+   "player_id": "1fc6ef83",
+   "player_team": "Hobart Hurricanes",
+   "stat": "fours",
    "inn": 0,
-   "line": 49.5,
+   "line": 2.5,
    "side": "under",
-   "best_odds": 1.3,
+   "best_odds": 1.909,
    "best_source": "feedi_d",
-   "effective_odds_after_commission": 1.3,
+   "effective_odds_after_commission": 1.909,
    "lay_odds": null,
    "back_liquidity": null,
-   "overround": 0.0549,
-   "implied_prob": 0.7692,
-   "fair_odds": 1.205,
-   "fair_prob": 0.8297,
-   "model_prob": 0.853,
-   "market_prob": 0.8106,
+   "overround": 0.0794,
+   "implied_prob": 0.5238,
+   "fair_odds": 1.766,
+   "fair_prob": 0.5661,
+   "model_prob": 0.647,
+   "market_prob": 0.5,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0786,
-   "edge_pct": 7.86,
+   "edge": 0.0808,
+   "edge_pct": 8.08,
    "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 4,
+   "n_sources": 2,
    "confidence": "medium",
-   "why": "Model 85% vs market 81% for 50+ runs; form 28.0 runs/inn recency-weighted T20 (n_eff 30.0; last 5: 51, 22, 35, 46, 15), bats in 94% of games played; at \bJB Marks Oval, Potchefstroom: 2 inns avg 11.5; vs India Women: 1 inns avg 51.0; context adj: opposition strength +2%; weather: rain chance up to 71%, high humidity 90%, cloud cover 96%",
-   "notes": "4 market source(s) for fair price; model 0.853 vs market 0.811; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible",
+   "why": "Model 65% vs market 50% for under 2.5 fours; form 2.2 fours/inn recency-weighted T20 (n_eff 81.1; last 5: 4, 3, 1, 4, 1), bats in 98% of games played; at Bellerive Oval, Hobart: 5 inns avg 1.8; context adj: venue environment +6%, team H2H context -5%, at this venue -2%",
+   "notes": "2 market source(s) for fair price; model 0.647 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
    "model_detail": {
-    "n_eff": 30.0,
-    "expected": 25.75,
-    "nb_alpha": 1.213,
-    "p_bats_or_bowls": 0.94,
-    "venue_matched": "jb marks oval",
+    "n_eff": 81.1,
+    "expected": 2.39,
+    "nb_alpha": 0.958,
+    "p_bats_or_bowls": 0.978,
+    "venue_matched": "bellerive oval",
     "context_terms": [
      "p_bat",
-     "oppstr_runs"
+     "env_fours",
+     "h2h_runs",
+     "ven_fours"
     ]
    },
-   "rain_risk": true,
+   "rain_risk": false,
    "weather": {
-    "rain_prob_max_pct": 71,
-    "rain_mm_in_window": 1.5,
-    "humidity_pct": 90,
-    "cloud_pct": 96,
+    "rain_prob_max_pct": 8,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 49,
+    "cloud_pct": 16,
     "source": "Open-Meteo forecast"
    }
   },
@@ -1041,15 +1075,72 @@
    "edge": 0.0758,
    "edge_pct": 7.58,
    "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 4,
+   "n_sources": 5,
    "confidence": "medium",
    "why": "Model 65% vs market 50% for under 18.5 runs; form 17.4 runs/inn recency-weighted T20 (n_eff 59.9; last 5: 5, 25, 1, 8, 57), bats in 86% of games played; at \bJB Marks Oval, Potchefstroom: 1 inns avg 44.0; vs India Women: 1 inns avg 5.0; context adj: opposition strength +2%; weather: rain chance up to 71%, high humidity 90%, cloud cover 96%",
-   "notes": "4 market source(s) for fair price; model 0.647 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible",
+   "notes": "5 market source(s) for fair price; model 0.647 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible",
    "model_detail": {
     "n_eff": 59.9,
     "expected": 18.38,
     "nb_alpha": 1.213,
     "p_bats_or_bowls": 0.861,
+    "venue_matched": "jb marks oval",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": true,
+   "weather": {
+    "rain_prob_max_pct": 71,
+    "rain_mm_in_window": 1.5,
+    "humidity_pct": 90,
+    "cloud_pct": 96,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "female|India Women|South Africa Women|2026-12-29",
+   "match": "South Africa (Women) vs India (Women)",
+   "start_utc": "2026-12-29T16:00:00Z",
+   "start_ist": "2026-12-29 21:30 IST",
+   "format": "T20",
+   "gender": "female",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Tazmin Brits",
+   "team_scope": "",
+   "selection": "Tazmin Brits 50+ no",
+   "player_matched_as": "Tazmin Brits",
+   "player_id": "06659caa",
+   "player_team": "South Africa Women",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.3,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.3,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0549,
+   "implied_prob": 0.7692,
+   "fair_odds": 1.215,
+   "fair_prob": 0.8233,
+   "model_prob": 0.853,
+   "market_prob": 0.7989,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0702,
+   "edge_pct": 7.02,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 5,
+   "confidence": "medium",
+   "why": "Model 85% vs market 80% for 50+ runs; form 28.0 runs/inn recency-weighted T20 (n_eff 30.0; last 5: 51, 22, 35, 46, 15), bats in 94% of games played; at \bJB Marks Oval, Potchefstroom: 2 inns avg 11.5; vs India Women: 1 inns avg 51.0; context adj: opposition strength +2%; weather: rain chance up to 71%, high humidity 90%, cloud cover 96%",
+   "notes": "5 market source(s) for fair price; model 0.853 vs market 0.799; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 71% rain chance, 1.5 mm forecast during the match - shortened match or void props possible",
+   "model_detail": {
+    "n_eff": 30.0,
+    "expected": 25.75,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.94,
     "venue_matched": "jb marks oval",
     "context_terms": [
      "p_bat",
@@ -1245,7 +1336,7 @@
    "market_prob": 0.1904,
    "edge_pct": 34.32,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "market_fair_from": "anchored on feedk_leoal O/U 18.5 (de-vigged 0.505)"
+   "market_fair_from": "anchored on feedk_leoal O/U 18.5 (de-vigged 0.467)"
   }
  ],
  "unmatched_teams": [
@@ -1253,6 +1344,7 @@
   "Central Hinds (Wom) (female)",
   "Central Hinds (Women) (female)",
   "Central Hinds (female)",
+  "Hyderabad Kingsmen Academy (male)",
   "Khan Research Laboratories (male)",
   "Khan Research Labs (male)",
   "Markhor IT Solutions (male)",
@@ -1458,13 +1550,13 @@
   "Mohammad Faiq",
   "Mohammad Farooq",
   "Mohammad Haris",
+  "Mohammad Shykat Ali",
   "Mohammad Taha",
   "Mohammad Tayyab Arif",
   "Mohammad Zubair",
   "Mohd Arshad Khan",
   "MohdArshad Khan",
-  "Mohdajaz Arafat Khan",
-  "Mohit Changra"
+  "Mohdajaz Arafat Khan"
  ],
  "unmatched_players_detail": {
   "Iain Carlisle": [
@@ -2546,14 +2638,7 @@
    },
    {
     "match": "Gujarat vs Services",
-    "competition": "Vijay Hazare Trophy",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "AmarjeetKumar Singh": [
-   {
-    "match": "Gujarat CC vs Services",
-    "competition": "",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
@@ -2569,6 +2654,13 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
+  "AmarjeetKumar Singh": [
+   {
+    "match": "Gujarat CC vs Services",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
   "Jaymeet Patel": [
    {
     "match": "Gujarat CC vs Services",
@@ -2577,8 +2669,57 @@
    },
    {
     "match": "Gujarat vs Services",
-    "competition": "Vijay Hazare Trophy",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
     "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Anand Thenge": [
+   {
+    "match": "Maharashtra vs Delhi",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Niraj Joshi": [
+   {
+    "match": "Maharashtra vs Delhi",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "L R,Kumar": [
+   {
+    "match": "Karnataka vs Odisha",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Prakash Bajaj,Madhav": [
+   {
+    "match": "Karnataka vs Odisha",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "AneeshwarGautam Narendra": [
+   {
+    "match": "Karnataka vs Odisha",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "ManvanthKumar L": [
+   {
+    "match": "Karnataka vs Odisha",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Tufayl Ahmad,Sayed": [
+   {
+    "match": "Karnataka vs Odisha",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
    }
   ],
   "Sourav Baral,SambitKumar": [
@@ -2602,52 +2743,15 @@
     "start": "2026-12-29T03:15:00Z"
    }
   ],
-  "Tufayl Ahmad,Sayed": [
+  "Ganesh Suthar": [
    {
-    "match": "Karnataka vs Odisha",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "AneeshwarGautam Narendra": [
-   {
-    "match": "Karnataka vs Odisha",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "L R,Kumar": [
-   {
-    "match": "Karnataka vs Odisha",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Prakash Bajaj,Madhav": [
-   {
-    "match": "Karnataka vs Odisha",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "ManvanthKumar L": [
-   {
-    "match": "Karnataka vs Odisha",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Anand Thenge": [
-   {
-    "match": "Maharashtra vs Delhi",
+    "match": "Haryana CA vs Mumbai",
     "competition": "",
     "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Niraj Joshi": [
+   },
    {
-    "match": "Maharashtra vs Delhi",
-    "competition": "",
+    "match": "Haryana vs Mumbai",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
@@ -2663,19 +2767,116 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Ganesh Suthar": [
+  "Rituraj Biswas": [
    {
-    "match": "Haryana CA vs Mumbai",
+    "match": "Assam vs Bengal",
     "competition": "",
-    "start": "2026-12-29T03:30:00Z"
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Hridip Deka": [
+   {
+    "match": "Assam vs Bengal",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "SayedIrfan Aaftab": [
+   {
+    "match": "Assam vs Bengal",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Subham Chatterjee": [
+   {
+    "match": "Assam vs Bengal",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Aamir Gani": [
+   {
+    "match": "Assam vs Bengal",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Soumyadip Mandal": [
+   {
+    "match": "Assam vs Bengal",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Abhijth Parveen": [
+   {
+    "match": "Pondicherry vs Kerala",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
    },
    {
-    "match": "Haryana vs Mumbai",
-    "competition": "Vijay Hazare Trophy Elite, Group B",
-    "start": "2026-12-29T03:30:00Z"
+    "match": "Puducherry vs Kerala",
+    "competition": "Vijay Hazare Trophy Elite, Group D",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Anand Joseph": [
+   {
+    "match": "Pondicherry vs Kerala",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   },
+   {
+    "match": "Puducherry vs Kerala",
+    "competition": "Vijay Hazare Trophy Elite, Group D",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Pavan Raj": [
+   {
+    "match": "Pondicherry vs Kerala",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   },
+   {
+    "match": "Puducherry vs Kerala",
+    "competition": "Vijay Hazare Trophy Elite, Group D",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "M U,Harikrishnan": [
+   {
+    "match": "Pondicherry vs Kerala",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Vyshak Chandran": [
+   {
+    "match": "Pondicherry vs Kerala",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   },
+   {
+    "match": "Puducherry vs Kerala",
+    "competition": "Vijay Hazare Trophy Elite, Group D",
+    "start": "2026-12-29T03:15:00Z"
    }
   ],
   "Parth Vaghani": [
+   {
+    "match": "Pondicherry vs Kerala",
+    "competition": "",
+    "start": "2026-12-29T03:15:00Z"
+   },
+   {
+    "match": "Puducherry vs Kerala",
+    "competition": "Vijay Hazare Trophy Elite, Group D",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Nitin Pranaav V": [
    {
     "match": "Pondicherry vs Kerala",
     "competition": "",
@@ -2711,113 +2912,84 @@
     "start": "2026-12-29T03:15:00Z"
    }
   ],
-  "Nitin Pranaav V": [
+  "Aryan Cariappa": [
    {
-    "match": "Pondicherry vs Kerala",
+    "match": "Saurashtra vs Hyderabad CA",
     "competition": "",
-    "start": "2026-12-29T03:15:00Z"
+    "start": "2026-12-29T03:30:00Z"
    },
    {
-    "match": "Puducherry vs Kerala",
-    "competition": "Vijay Hazare Trophy Elite, Group D",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "M U,Harikrishnan": [
-   {
-    "match": "Pondicherry vs Kerala",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Anand Joseph": [
-   {
-    "match": "Pondicherry vs Kerala",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
+    "match": "Saurashtra vs Hyderabad Cc",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
    },
    {
-    "match": "Puducherry vs Kerala",
-    "competition": "Vijay Hazare Trophy Elite, Group D",
-    "start": "2026-12-29T03:15:00Z"
+    "match": "Saurashtra vs Hyderabad",
+    "competition": "Trophy Vijay Hazare. Elite",
+    "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Pavan Raj": [
+  "Rakshann Readi": [
    {
-    "match": "Pondicherry vs Kerala",
+    "match": "Saurashtra vs Hyderabad CA",
     "competition": "",
-    "start": "2026-12-29T03:15:00Z"
+    "start": "2026-12-29T03:30:00Z"
    },
    {
-    "match": "Puducherry vs Kerala",
-    "competition": "Vijay Hazare Trophy Elite, Group D",
-    "start": "2026-12-29T03:15:00Z"
+    "match": "Saurashtra vs Hyderabad Cc",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Vyshak Chandran": [
+  "Nitin Sai Yadav": [
    {
-    "match": "Pondicherry vs Kerala",
+    "match": "Saurashtra vs Hyderabad CA",
     "competition": "",
-    "start": "2026-12-29T03:15:00Z"
+    "start": "2026-12-29T03:30:00Z"
    },
    {
-    "match": "Puducherry vs Kerala",
-    "competition": "Vijay Hazare Trophy Elite, Group D",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Abhijth Parveen": [
-   {
-    "match": "Pondicherry vs Kerala",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
+    "match": "Saurashtra vs Hyderabad Cc",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
    },
    {
-    "match": "Puducherry vs Kerala",
-    "competition": "Vijay Hazare Trophy Elite, Group D",
-    "start": "2026-12-29T03:15:00Z"
+    "match": "Saurashtra vs Hyderabad",
+    "competition": "Trophy Vijay Hazare. Elite",
+    "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Subham Chatterjee": [
+  "Madhyala Shanmukha": [
    {
-    "match": "Assam vs Bengal",
+    "match": "Saurashtra vs Hyderabad CA",
     "competition": "",
-    "start": "2026-12-29T03:15:00Z"
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Saurashtra vs Hyderabad Cc",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Saurashtra vs Hyderabad",
+    "competition": "Trophy Vijay Hazare. Elite",
+    "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Soumyadip Mandal": [
+  "Maurya Ghoghari": [
    {
-    "match": "Assam vs Bengal",
+    "match": "Saurashtra vs Hyderabad CA",
     "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Aamir Gani": [
+    "start": "2026-12-29T03:30:00Z"
+   },
    {
-    "match": "Assam vs Bengal",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "SayedIrfan Aaftab": [
+    "match": "Saurashtra vs Hyderabad Cc",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
+   },
    {
-    "match": "Assam vs Bengal",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Hridip Deka": [
-   {
-    "match": "Assam vs Bengal",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Rituraj Biswas": [
-   {
-    "match": "Assam vs Bengal",
-    "competition": "",
-    "start": "2026-12-29T03:15:00Z"
+    "match": "Saurashtra vs Hyderabad",
+    "competition": "Trophy Vijay Hazare. Elite",
+    "start": "2026-12-29T03:30:00Z"
    }
   ],
   "Parshwaraj Rana": [
@@ -2854,167 +3026,6 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Maurya Ghoghari": [
-   {
-    "match": "Saurashtra vs Hyderabad CA",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad Cc",
-    "competition": "Vijay Hazare Trophy Elite, Group B",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad",
-    "competition": "Trophy Vijay Hazare. Elite",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Madhyala Shanmukha": [
-   {
-    "match": "Saurashtra vs Hyderabad CA",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad Cc",
-    "competition": "Vijay Hazare Trophy Elite, Group B",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad",
-    "competition": "Trophy Vijay Hazare. Elite",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Nitin Sai Yadav": [
-   {
-    "match": "Saurashtra vs Hyderabad CA",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad Cc",
-    "competition": "Vijay Hazare Trophy Elite, Group B",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad",
-    "competition": "Trophy Vijay Hazare. Elite",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Aryan Cariappa": [
-   {
-    "match": "Saurashtra vs Hyderabad CA",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad Cc",
-    "competition": "Vijay Hazare Trophy Elite, Group B",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad",
-    "competition": "Trophy Vijay Hazare. Elite",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Rakshann Readi": [
-   {
-    "match": "Saurashtra vs Hyderabad CA",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Saurashtra vs Hyderabad Cc",
-    "competition": "Vijay Hazare Trophy Elite, Group B",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Jagarlapudi Saketh Ram": [
-   {
-    "match": "Baroda vs Andhra",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "AryanNitesh Chavda": [
-   {
-    "match": "Baroda vs Andhra",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Priyanshu Moliya": [
-   {
-    "match": "Baroda vs Andhra",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Deepesh D": [
-   {
-    "match": "Tamil Nadu vs Vidarbha CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "S Mohamed Ali": [
-   {
-    "match": "Tamil Nadu vs Vidarbha CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "RS Ambrish": [
-   {
-    "match": "Tamil Nadu vs Vidarbha CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "S Ajith Ram": [
-   {
-    "match": "Tamil Nadu vs Vidarbha CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "R Sonu Yadav": [
-   {
-    "match": "Tamil Nadu vs Vidarbha CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
   "Havneet Singh": [
    {
     "match": "Punjab vs Rajasthan",
@@ -3023,13 +3034,6 @@
    }
   ],
   "Gursimran Singh": [
-   {
-    "match": "Punjab vs Rajasthan",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Anshul Garhwal": [
    {
     "match": "Punjab vs Rajasthan",
     "competition": "",
@@ -3057,6 +3061,13 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
+  "Mohit Mahesh Gupta": [
+   {
+    "match": "Punjab vs Rajasthan",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
   "Pratap Singh": [
    {
     "match": "Punjab vs Rajasthan",
@@ -3064,7 +3075,7 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Mohit Mahesh Gupta": [
+  "Anshul Garhwal": [
    {
     "match": "Punjab vs Rajasthan",
     "competition": "",
@@ -3074,6 +3085,39 @@
   "Sachin Ashok Yadav": [
    {
     "match": "Punjab vs Rajasthan",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Shubham Kumar": [
+   {
+    "match": "Jammu and Kashmir vs Jharkhand CT",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Jammu & Kashmir vs Jharkhand",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "MdKounain Quraishi": [
+   {
+    "match": "Jammu and Kashmir vs Jharkhand CT",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "SahilSunil Raj": [
+   {
+    "match": "Jammu and Kashmir vs Jharkhand CT",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "WaseemBashir Khanday": [
+   {
+    "match": "Jammu and Kashmir vs Jharkhand CT",
     "competition": "",
     "start": "2026-12-29T03:30:00Z"
    }
@@ -3095,39 +3139,6 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "WaseemBashir Khanday": [
-   {
-    "match": "Jammu and Kashmir vs Jharkhand CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "MdKounain Quraishi": [
-   {
-    "match": "Jammu and Kashmir vs Jharkhand CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Shubham Kumar": [
-   {
-    "match": "Jammu and Kashmir vs Jharkhand CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Jammu & Kashmir vs Jharkhand",
-    "competition": "Vijay Hazare Trophy Elite, Group B",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "SahilSunil Raj": [
-   {
-    "match": "Jammu and Kashmir vs Jharkhand CT",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
   "Aditya Rawat": [
    {
     "match": "Uttarakhand vs Madhya Pradesh",
@@ -3145,6 +3156,27 @@
   "MohdArshad Khan": [
    {
     "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Jagarlapudi Saketh Ram": [
+   {
+    "match": "Baroda vs Andhra",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "AryanNitesh Chavda": [
+   {
+    "match": "Baroda vs Andhra",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Priyanshu Moliya": [
+   {
+    "match": "Baroda vs Andhra",
     "competition": "",
     "start": "2026-12-29T03:30:00Z"
    }
@@ -3199,28 +3231,67 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "JagjitSingh Sandhu": [
+  "R Sonu Yadav": [
    {
-    "match": "Chandigarh vs Chhattisgarh",
+    "match": "Tamil Nadu vs Vidarbha CT",
     "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Mohit Soni": [
+  "Deepesh D": [
    {
-    "match": "Chandigarh vs Chhattisgarh",
+    "match": "Tamil Nadu vs Vidarbha CT",
     "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Hartejassvi Kapoor": [
+  "S Mohamed Ali": [
    {
-    "match": "Chandigarh vs Chhattisgarh",
+    "match": "Tamil Nadu vs Vidarbha CT",
     "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Vasudev Bareth": [
+  "RS Ambrish": [
+   {
+    "match": "Tamil Nadu vs Vidarbha CT",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "S Ajith Ram": [
+   {
+    "match": "Tamil Nadu vs Vidarbha CT",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Aditya Singh,Dev": [
    {
     "match": "Chandigarh vs Chhattisgarh",
     "competition": "",
@@ -3241,47 +3312,35 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Aditya Singh,Dev": [
+  "Vasudev Bareth": [
    {
     "match": "Chandigarh vs Chhattisgarh",
     "competition": "",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "ZubairAli khan": [
+  "Hartejassvi Kapoor": [
    {
-    "match": "Railways CT vs Bihar",
+    "match": "Chandigarh vs Chhattisgarh",
     "competition": "",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "MdJamshed Alam": [
+  "JagjitSingh Sandhu": [
    {
-    "match": "Railways CT vs Bihar",
+    "match": "Chandigarh vs Chhattisgarh",
     "competition": "",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Arpit Yadav": [
+  "Mohit Soni": [
    {
-    "match": "Railways CT vs Bihar",
-    "competition": "",
-    "start": "2026-12-29T03:30:00Z"
-   },
-   {
-    "match": "Railways vs Bihar",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Deep Singh,Daman": [
-   {
-    "match": "Railways CT vs Bihar",
+    "match": "Chandigarh vs Chhattisgarh",
     "competition": "",
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Varun Pal": [
+  "Suraj Rathore": [
    {
     "match": "Railways CT vs Bihar",
     "competition": "",
@@ -3324,7 +3383,7 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
-  "Suraj Rathore": [
+  "Varun Pal": [
    {
     "match": "Railways CT vs Bihar",
     "competition": "",
@@ -3336,7 +3395,47 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
+  "Arpit Yadav": [
+   {
+    "match": "Railways CT vs Bihar",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   },
+   {
+    "match": "Railways vs Bihar",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "MdJamshed Alam": [
+   {
+    "match": "Railways CT vs Bihar",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "ZubairAli khan": [
+   {
+    "match": "Railways CT vs Bihar",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Deep Singh,Daman": [
+   {
+    "match": "Railways CT vs Bihar",
+    "competition": "",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
   "CiaraElizabeth Hartland": [
+   {
+    "match": "Canterbury Magicians (Wom) vs Auckland Hearts (Wom)",
+    "competition": "",
+    "start": "2026-12-29T23:00:00Z"
+   }
+  ],
+  "Mc Cissock,Abby": [
    {
     "match": "Canterbury Magicians (Wom) vs Auckland Hearts (Wom)",
     "competition": "",
@@ -3360,13 +3459,6 @@
     "start": "2026-12-29T23:00:00Z"
    }
   ],
-  "Mc Cissock,Abby": [
-   {
-    "match": "Canterbury Magicians (Wom) vs Auckland Hearts (Wom)",
-    "competition": "",
-    "start": "2026-12-29T23:00:00Z"
-   }
-  ],
   "MJ Hay": [
    {
     "match": "Canterbury Kings vs Auckland Aces",
@@ -3379,48 +3471,6 @@
     "match": "Otago Volts vs Wellington Firebirds",
     "competition": "",
     "start": "2026-12-30T03:20:00Z"
-   }
-  ],
-  "Aneesh KV": [
-   {
-    "match": "Karnataka vs Odisha",
-    "competition": "Vijay Hazare Trophy",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Tanmay Ghosh": [
-   {
-    "match": "Tripura vs Uttar Pradesh",
-    "competition": "Vijay Hazare Trophy",
-    "start": "2026-12-29T03:15:00Z"
-   }
-  ],
-  "Shubham Rohilla": [
-   {
-    "match": "Gujarat vs Services",
-    "competition": "Vijay Hazare Trophy",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Smit Patel": [
-   {
-    "match": "Gujarat vs Services",
-    "competition": "Vijay Hazare Trophy",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Ahaan Poddar": [
-   {
-    "match": "Gujarat vs Services",
-    "competition": "Vijay Hazare Trophy",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Ankit Bawne": [
-   {
-    "match": "Maharashtra vs Delhi",
-    "competition": "Vijay Hazare Trophy",
-    "start": "2026-12-29T03:30:00Z"
    }
   ],
   "Wolvaardt": [
@@ -3628,12 +3678,22 @@
     "match": "State Bank vs Kingsmen Academy",
     "competition": "Presidents Cup",
     "start": "2026-12-30T04:30:00Z"
+   },
+   {
+    "match": "State Bank of Pakistan vs Hyderabad Kingsmen Academy",
+    "competition": "Pakistan. President's Cup",
+    "start": "2026-12-30T04:30:00Z"
    }
   ],
   "Saim Ayub": [
    {
     "match": "State Bank vs Kingsmen Academy",
     "competition": "Presidents Cup",
+    "start": "2026-12-30T04:30:00Z"
+   },
+   {
+    "match": "State Bank of Pakistan vs Hyderabad Kingsmen Academy",
+    "competition": "Pakistan. President's Cup",
     "start": "2026-12-30T04:30:00Z"
    }
   ],
@@ -3649,7 +3709,7 @@
     "start": "2026-12-30T04:30:00Z"
    },
    {
-    "match": "Sui Northern Gas vs Oil & Gas Development Company Limited",
+    "match": "State Bank of Pakistan vs Hyderabad Kingsmen Academy",
     "competition": "Pakistan. President's Cup",
     "start": "2026-12-30T04:30:00Z"
    }
@@ -3659,6 +3719,11 @@
     "match": "State Bank vs Kingsmen Academy",
     "competition": "Presidents Cup",
     "start": "2026-12-30T04:30:00Z"
+   },
+   {
+    "match": "State Bank of Pakistan vs Hyderabad Kingsmen Academy",
+    "competition": "Pakistan. President's Cup",
+    "start": "2026-12-30T04:30:00Z"
    }
   ],
   "Abdullah Fazal": [
@@ -3666,12 +3731,22 @@
     "match": "State Bank vs Kingsmen Academy",
     "competition": "Presidents Cup",
     "start": "2026-12-30T04:30:00Z"
+   },
+   {
+    "match": "State Bank of Pakistan vs Hyderabad Kingsmen Academy",
+    "competition": "Pakistan. President's Cup",
+    "start": "2026-12-30T04:30:00Z"
    }
   ],
   "Faham Ul Haq": [
    {
     "match": "State Bank vs Kingsmen Academy",
     "competition": "Presidents Cup",
+    "start": "2026-12-30T04:30:00Z"
+   },
+   {
+    "match": "State Bank of Pakistan vs Hyderabad Kingsmen Academy",
+    "competition": "Pakistan. President's Cup",
     "start": "2026-12-30T04:30:00Z"
    }
   ],
@@ -3781,6 +3856,13 @@
   "Sayed Irfan Aaftab": [
    {
     "match": "Assam vs Bengal",
+    "competition": "Vijay Hazare Trophy Elite, Group D",
+    "start": "2026-12-29T03:15:00Z"
+   }
+  ],
+  "Aneesh KV": [
+   {
+    "match": "Karnataka vs Odisha",
     "competition": "Vijay Hazare Trophy Elite, Group D",
     "start": "2026-12-29T03:15:00Z"
    }
@@ -3932,81 +4014,11 @@
     "start": "2026-12-29T03:15:00Z"
    }
   ],
-  "Atharv Mahajan": [
+  "Tanmay Ghosh": [
    {
-    "match": "Uttarakhand vs Madhya Pradesh",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Yash Dubey": [
-   {
-    "match": "Uttarakhand vs Madhya Pradesh",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Saksham Purohit": [
-   {
-    "match": "Uttarakhand vs Madhya Pradesh",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Lakshya Raichandani": [
-   {
-    "match": "Uttarakhand vs Madhya Pradesh",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Harsh Rana": [
-   {
-    "match": "Uttarakhand vs Madhya Pradesh",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Shubham Kushwah": [
-   {
-    "match": "Uttarakhand vs Madhya Pradesh",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Mohd Arshad Khan": [
-   {
-    "match": "Uttarakhand vs Madhya Pradesh",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Andre Siddarth": [
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Pradosh Ranjan Paul": [
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Athish SR": [
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
-   }
-  ],
-  "Vaibhav Arvind Chouksey": [
-   {
-    "match": "Tamil Nadu vs Vidarbha",
-    "competition": "Vijay Hazare Trophy Elite, Group A",
-    "start": "2026-12-29T03:30:00Z"
+    "match": "Tripura vs Uttar Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group D",
+    "start": "2026-12-29T03:15:00Z"
    }
   ],
   "CR Gnaneshwar": [
@@ -4079,6 +4091,90 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
+  "Andre Siddarth": [
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Pradosh Ranjan Paul": [
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Athish SR": [
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Vaibhav Arvind Chouksey": [
+   {
+    "match": "Tamil Nadu vs Vidarbha",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Atharv Mahajan": [
+   {
+    "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Yash Dubey": [
+   {
+    "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Saksham Purohit": [
+   {
+    "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Lakshya Raichandani": [
+   {
+    "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Harsh Rana": [
+   {
+    "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Shubham Kushwah": [
+   {
+    "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Mohd Arshad Khan": [
+   {
+    "match": "Uttarakhand vs Madhya Pradesh",
+    "competition": "Vijay Hazare Trophy Elite, Group A",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Shubham Rohilla": [
+   {
+    "match": "Gujarat vs Services",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
   "Mudda Abhishek Reddy": [
    {
     "match": "Gujarat vs Services",
@@ -4087,6 +4183,13 @@
    }
   ],
   "Ahaan Anuj Poddar": [
+   {
+    "match": "Gujarat vs Services",
+    "competition": "Vijay Hazare Trophy Elite, Group B",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Smit Patel": [
    {
     "match": "Gujarat vs Services",
     "competition": "Vijay Hazare Trophy Elite, Group B",
@@ -4317,6 +4420,13 @@
     "start": "2026-12-29T03:30:00Z"
    }
   ],
+  "Ankit Bawne": [
+   {
+    "match": "Maharashtra vs Delhi",
+    "competition": "Vijay Hazare Trophy Elite, Group C",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
   "Saurabh Nawale": [
    {
     "match": "Maharashtra vs Delhi",
@@ -4401,6 +4511,20 @@
     "start": "2026-12-29T12:00:00Z"
    }
   ],
+  "Ahaan Poddar": [
+   {
+    "match": "Gujarat vs Services",
+    "competition": "Vijay Hazare Trophy",
+    "start": "2026-12-29T03:30:00Z"
+   }
+  ],
+  "Mohammad Shykat Ali": [
+   {
+    "match": "Acme vs Fortune",
+    "competition": "T20 D3 Trophy ",
+    "start": "2026-12-29T12:00:00Z"
+   }
+  ],
   "Harry Manenti": [
    {
     "match": "Melbourne Renegades vs Sydney Sixers",
@@ -4422,6 +4546,20 @@
     "start": "2026-12-30T02:45:00Z"
    }
   ],
+  "Abby McKissock": [
+   {
+    "match": "Canterbury Magicians (Women) vs Auckland Hearts (Women)",
+    "competition": "Super Smash. Women",
+    "start": "2026-12-29T23:00:00Z"
+   }
+  ],
+  "Yasa Cullen": [
+   {
+    "match": "Canterbury Magicians (Women) vs Auckland Hearts (Women)",
+    "competition": "Super Smash. Women",
+    "start": "2026-12-29T23:00:00Z"
+   }
+  ],
   "Stella Rose Stewart": [
    {
     "match": "Canterbury Magicians (Women) vs Auckland Hearts (Women)",
@@ -4436,14 +4574,7 @@
     "start": "2026-12-29T23:00:00Z"
    }
   ],
-  "Yasa Cullen": [
-   {
-    "match": "Canterbury Magicians (Women) vs Auckland Hearts (Women)",
-    "competition": "Super Smash. Women",
-    "start": "2026-12-29T23:00:00Z"
-   }
-  ],
-  "Abby McKissock": [
+  "Ella Drumm": [
    {
     "match": "Canterbury Magicians (Women) vs Auckland Hearts (Women)",
     "competition": "Super Smash. Women",
@@ -4451,13 +4582,6 @@
    }
   ],
   "Eve Meachen": [
-   {
-    "match": "Canterbury Magicians (Women) vs Auckland Hearts (Women)",
-    "competition": "Super Smash. Women",
-    "start": "2026-12-29T23:00:00Z"
-   }
-  ],
-  "Ella Drumm": [
    {
     "match": "Canterbury Magicians (Women) vs Auckland Hearts (Women)",
     "competition": "Super Smash. Women",
@@ -4891,40 +5015,40 @@
   }
  },
  "log": [
-  "[22:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[22:01 IST] history: 25176 matches, last 2026-12-28, players 458214",
-  "[22:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 24, 'secs': 0.1, 'listed': 12}",
-  "[22:03 IST] source smarkets: {'status': 'ok', 'rows': 465, 'secs': 1.2, 'listed': 26}",
-  "[22:03 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 15.2, 'listed': 60, 'events': 3}",
-  "[22:03 IST] source feedl: {'status': 'ok', 'rows': 759, 'secs': 16.2, 'listed': 89, 'events': 32}",
-  "[22:03 IST] source feedk: {'status': 'ok', 'rows': 252, 'secs': 23.9, 'listed': 9, 'events': 9}",
-  "[22:03 IST] source feedj: {'status': 'ok', 'rows': 144, 'secs': 54.1, 'listed': 21, 'events': 4}",
-  "[22:03 IST] source feedh: {'status': 'ok', 'rows': 3369, 'secs': 69.2, 'listed': 32, 'events': 49}",
-  "[22:03 IST] source feede: {'status': 'ok', 'rows': 1132, 'secs': 69.2, 'listed': 27, 'events': 27}",
-  "[22:03 IST] source feedf: {'status': 'ok', 'rows': 992, 'secs': 116.9, 'listed': 22, 'events': 22}",
-  "[22:03 IST] source feedi: {'status': 'ok', 'rows': 2661, 'secs': 126.0, 'listed': 69, 'events': 36}",
-  "[22:03 IST] prop model: trained through 2026-12-27, 15 stat/format models",
-  "[22:03 IST] 2 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[22:03 IST] 52 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[22:03 IST] 32 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[22:03 IST] name map: Jammu & Kashmir vs Jharkhand -> Jammu and Kashmir vs Jharkhand (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Saurashtra vs Hyderabad Cc -> Saurashtra vs Hyderabad (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Northern Districts vs Central -> Northern Brave vs Central Stags (2026-12-30T04:45:00Z)",
-  "[22:03 IST] name map: Gujarat CC vs Services -> Gujarat vs Services (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Haryana CA vs Mumbai -> Haryana vs Mumbai (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Himachal vs Goa -> Himachal Pradesh vs Goa (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Jammu and Kashmir vs Jharkhand CT -> Jammu and Kashmir vs Jharkhand (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Railways CT vs Bihar -> Railways vs Bihar (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Saurashtra vs Hyderabad CA -> Saurashtra vs Hyderabad (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Tamil Nadu vs Vidarbha CT -> Tamil Nadu vs Vidarbha (2026-12-29T03:30:00Z)",
-  "[22:03 IST] name map: Acme D3 vs Fortune Barishal -> Acme vs Fortune (2026-12-29T12:00:00Z)",
-  "[22:03 IST] name map: ACME vs Fortune Barishal -> Acme vs Fortune (2026-12-29T12:00:00Z)",
-  "[22:03 IST] one name per match: 338 rows renamed",
-  "[22:03 IST] held back 16 player and 3 fancy lines first priced after their match started (not pre-match prices)",
-  "[22:03 IST] book lines: 350 player lines from 8 source(s)",
-  "[22:03 IST] 68 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[22:04 IST] weather: forecasts for 19 events, 0 failed",
-  "[22:04 IST] prop model: 1354 prop selections modelled, 139 milestone ladder prices anchored to O/U",
-  "[22:04 IST] ledger upsert model: {'upserted': 5, 'skipped_settled': 0}"
+  "[23:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[23:00 IST] history: 25177 matches, last 2026-12-28, players 458236",
+  "[23:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 24, 'secs': 0.4, 'listed': 12}",
+  "[23:03 IST] source smarkets: {'status': 'ok', 'rows': 465, 'secs': 2.0, 'listed': 26}",
+  "[23:03 IST] source feedl: {'status': 'ok', 'rows': 759, 'secs': 17.8, 'listed': 87, 'events': 33}",
+  "[23:03 IST] source feedk: {'status': 'ok', 'rows': 252, 'secs': 23.9, 'listed': 9, 'events': 9}",
+  "[23:03 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 31.6, 'listed': 64, 'events': 5}",
+  "[23:03 IST] source feedh: {'status': 'ok', 'rows': 3369, 'secs': 71.9, 'listed': 32, 'events': 49}",
+  "[23:03 IST] source feede: {'status': 'ok', 'rows': 1132, 'secs': 73.4, 'listed': 27, 'events': 27}",
+  "[23:03 IST] source feedj: {'status': 'ok', 'rows': 574, 'secs': 97.5, 'listed': 31, 'events': 9}",
+  "[23:03 IST] source feedf: {'status': 'ok', 'rows': 992, 'secs': 129.3, 'listed': 22, 'events': 22}",
+  "[23:03 IST] source feedi: {'status': 'ok', 'rows': 2745, 'secs': 151.7, 'listed': 71, 'events': 38}",
+  "[23:03 IST] prop model: trained through 2026-12-27, 15 stat/format models",
+  "[23:03 IST] 2 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[23:03 IST] 52 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[23:03 IST] 32 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[23:03 IST] name map: Jammu & Kashmir vs Jharkhand -> Jammu and Kashmir vs Jharkhand (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Saurashtra vs Hyderabad Cc -> Saurashtra vs Hyderabad (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Northern Districts vs Central -> Northern Brave vs Central Stags (2026-12-30T04:45:00Z)",
+  "[23:03 IST] name map: Gujarat CC vs Services -> Gujarat vs Services (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Haryana CA vs Mumbai -> Haryana vs Mumbai (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Himachal vs Goa -> Himachal Pradesh vs Goa (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Jammu and Kashmir vs Jharkhand CT -> Jammu and Kashmir vs Jharkhand (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Railways CT vs Bihar -> Railways vs Bihar (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Saurashtra vs Hyderabad CA -> Saurashtra vs Hyderabad (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Tamil Nadu vs Vidarbha CT -> Tamil Nadu vs Vidarbha (2026-12-29T03:30:00Z)",
+  "[23:03 IST] name map: Acme D3 vs Fortune Barishal -> Acme vs Fortune (2026-12-29T12:00:00Z)",
+  "[23:03 IST] name map: ACME vs Fortune Barishal -> Acme vs Fortune (2026-12-29T12:00:00Z)",
+  "[23:03 IST] one name per match: 360 rows renamed",
+  "[23:03 IST] held back 16 player and 3 fancy lines first priced after their match started (not pre-match prices)",
+  "[23:03 IST] book lines: 391 player lines from 8 source(s)",
+  "[23:03 IST] 68 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[23:05 IST] weather: forecasts for 19 events, 0 failed",
+  "[23:05 IST] prop model: 1456 prop selections modelled, 139 milestone ladder prices anchored to O/U",
+  "[23:05 IST] ledger upsert model: {'upserted': 6, 'skipped_settled': 0}"
  ]
 }
