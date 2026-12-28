@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "60O.25.23.2.1.40.48.1.7XM/-/",
+          "60L.35.26.3.1.57.70.8.5NT.BX/27.75-123.33/",
+          "5KQ.26.19.1.1.82.105.4.AD/27.82-110.00/",
+          "5KN.42.30.5.1.109.149.4.5NQ/12.00-93.98/",
+          "2Q.19.13.1.1.112.151.1.5WN/27.18-124.54/",
+          "5U1.3.3.0.0/14.75-108.59",
+          "5MA.8.6.0.0.120.161.1.EU/10.67-118.52/",
+          "139/24.86-133.85",
+          "60M/10.00-90.91",
+          "A0H/-",
+          "1N/8.87-72.28",
+          "A0F/0.00-0.00"
+        ],
+        "bowl": [
+          "5WN.37.24.0.1",
+          "5NV.30.18.0.0",
+          "5O1.18.12.0.0",
+          "5NT.29.24.0.1",
+          "7XM.18.12.0.1",
+          "AD.10.6.0.0",
+          "EU.18.24.0.1"
+        ],
+        "extras": "1.0.2.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "1N": "Varun Aaron",
+          "2Q": "Ambati Rayudu",
+          "5KN": "Ninad Rathva",
+          "5KQ": "Vishnu Solanki",
+          "5MA": "Abhimanyu Rajput",
+          "5NQ": "Shoaib Md Khan",
+          "5NT": "Lalith Mohan",
+          "5NV": "Girinath Reddy",
+          "5O1": "KV Sasikanth",
+          "5U1": "Bhanu Pania",
+          "5WN": "Harishankar Reddy",
+          "60L": "Mitesh Girishbhai Patel",
+          "60M": "Chintal Gandhi",
+          "60O": "Jyotsnil Singh",
+          "7XM": "Shaik Rasheed",
+          "A0F": "Safvan Patel",
+          "A0H": "Mahesh Pithiya",
+          "AD": "Hanuma Vihari",
+          "BX": "KS Bharat",
+          "EU": "Bandaru Ayyappa"
+        },
+        "partnerships": [
+          "5KN.42.30.2Q.19.13.161.120",
+          "2Q.0.0.5U1.3.3.0.0",
+          "5U1.0.0.5MA.8.6.0.0",
+          "5U1.0.0.5MA.8.6.0.0"
+        ]
+      },
       "runs": 161,
       "team": "Baroda",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "25O.0.1.0.0.1.0.2.1N.5KN/22.75-135.82/",
+          "5N8.11.10.1.1.19.26.2.139.2Q/34.35-129.14/",
+          "BX.25.22.5.0.46.53.2.5KN.5MA/21.41-113.42/",
+          "AD.12.18.1.0.55.60.2.5KN.1N/15.86-113.27/",
+          "AU.37.26.6.0.105.126.2.139.A0H/31.86-133.53/",
+          "7XM.4.8.0.0.71.72.4.5KN/52.75-121.97/",
+          "603.42.26.4.2/24.50-137.38",
+          "5O1.9.9.0.0/30.14-130.25",
+          "5NT/4.00-80.00",
+          "5NV/40.50-133.88",
+          "5WN/11.33-147.83",
+          "EU/11.67-117.65"
+        ],
+        "bowl": [
+          "1N.36.24.0.1",
+          "139.33.24.0.2",
+          "5KN.16.24.0.2",
+          "A0F.34.18.0.0",
+          "60M.16.18.0.0",
+          "A0H.14.12.0.0"
+        ],
+        "extras": "1.0.9.0.0",
+        "names": {
+          "139": "Atit Sheth",
+          "1N": "Varun Aaron",
+          "25O": "Abhishek Reddy",
+          "2Q": "Ambati Rayudu",
+          "5KN": "Ninad Rathva",
+          "5MA": "Abhimanyu Rajput",
+          "5N8": "Ashwin Hebbar",
+          "5NT": "Lalith Mohan",
+          "5NV": "Girinath Reddy",
+          "5O1": "KV Sasikanth",
+          "5WN": "Harishankar Reddy",
+          "603": "Karan Shinde",
+          "60M": "Chintal Gandhi",
+          "7XM": "Shaik Rasheed",
+          "A0F": "Safvan Patel",
+          "A0H": "Mahesh Pithiya",
+          "AD": "Hanuma Vihari",
+          "AU": "Ricky Bhui",
+          "BX": "KS Bharat",
+          "EU": "Bandaru Ayyappa"
+        },
+        "partnerships": [
+          "25O.0.1.5N8.11.10.100.90",
+          "5N8.0.0.BX.25.22.0.0",
+          "BX.0.0.AD.12.18.0.0",
+          "AD.0.0.AU.22.17.0.0",
+          "AU.0.0.7XM.4.8.0.0",
+          "AU.0.0.603.19.14.50.30",
+          "603.23.12.5O1.9.9.0.0"
+        ]
+      },
       "runs": 150,
       "team": "Andhra",
       "wickets": 6

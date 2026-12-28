@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "DF.19.13.3.1.16.29.1.1L/27.08-151.59/",
+          "274.11.9.2.0.33.51.1.62P/75.00-187.50/",
+          "15K.8.4.0.1.23.42.8.62P.CY/24.80-127.18/",
+          "B2.26.20.3.0.59.82.1.62P/22.32-134.53/",
+          "EJ.41.40.2.1.109.134.2.1L.78/34.88-146.07/",
+          "5PW.8.12.0.0.86.109.1.D2/19.00-90.48/",
+          "5PK.13.11.1.0.108.133.2.E3.9TD/4.00-100.00/",
+          "5PG.14.7.1.1.119.154.2.E3.78/0.00-0.00/",
+          "63B.3.3.0.0/7.00-175.00",
+          "4O1.1.1.0.0/5.00-100.00",
+          "2R/10.71-100.00",
+          "63F/0.00-0.00"
+        ],
+        "bowl": [
+          "1L.38.24.0.2",
+          "E3.30.24.0.2",
+          "62P.28.24.0.3",
+          "5UZ.25.18.0.0",
+          "D2.21.24.0.1",
+          "9TD.9.6.0.0"
+        ],
+        "extras": "0.4.7.0.0",
+        "names": {
+          "15K": "Yashasvi Jaiswal",
+          "1L": "Umesh Yadav",
+          "274": "Aman Khan",
+          "2R": "Dhawal Kulkarni",
+          "4O1": "Tushar Deshpande",
+          "5PG": "Sairaj Patil",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62P": "Aditya Sarwate",
+          "63B": "Tanush Kotian",
+          "63F": "Mohit Avasthi",
+          "78": "Apoorv Wankhade",
+          "9TD": "Aman Mokhade",
+          "B2": "Sarfaraz Khan",
+          "CY": "Jitesh Sharma",
+          "D2": "Akshay Karnewar",
+          "DF": "Prithvi Shaw",
+          "E3": "Darshan Nalkande",
+          "EJ": "Shivam Dube"
+        },
+        "partnerships": [
+          "DF.19.13.274.10.6.40.24",
+          "274.0.0.B2.1.2.3.0",
+          "274.0.0.B2.1.2.3.0",
+          "274.0.0.B2.1.2.3.0",
+          "EJ.40.37.5PK.2.2.90.84",
+          "EJ.40.37.5PK.2.2.90.84",
+          "5PG.-2.-2.63B.4.2.22.12",
+          "63B.-1.1.4O1.1.1.0.0"
+        ]
+      },
       "runs": 155,
       "team": "Mumbai",
       "wickets": 8
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5UR.28.23.4.0.49.48.5.EJ/34.27-135.13/",
+          "9TD.5.10.0.0.20.18.1.5PK/31.33-127.03/",
+          "5UW.0.4.0.0.24.18.2.5PK.DF/16.50-108.79/",
+          "5UV.22.24.2.0.81.83.2.63F.63B/32.20-107.33/",
+          "CY.2.2.0.0.51.50.2.EJ.5PW/28.35-143.20/",
+          "650.24.21.0.2.87.89.2.5PK.EJ/33.25-134.34/",
+          "78.23.17.3.0/27.13-132.00",
+          "D2.27.19.1.2/14.43-132.82",
+          "E3/7.00-82.80",
+          "1L/17.00-283.33",
+          "5UZ/13.00-81.25",
+          "62P/1.00-100.00"
+        ],
+        "bowl": [
+          "2R.31.24.0.0",
+          "4O1.28.18.0.0",
+          "5PK.21.24.0.3",
+          "274.6.6.0.0",
+          "EJ.20.18.0.2",
+          "63B.23.18.0.0",
+          "63F.8.12.0.1"
+        ],
+        "extras": "0.3.6.0.0",
+        "names": {
+          "1L": "Umesh Yadav",
+          "274": "Aman Khan",
+          "2R": "Dhawal Kulkarni",
+          "4O1": "Tushar Deshpande",
+          "5PK": "Shams Mulani",
+          "5PW": "Hardik Tamore",
+          "5UR": "Atharva Taide",
+          "5UV": "Akshay Wadkar",
+          "5UW": "Siddhesh Wath",
+          "5UZ": "Yash Ravisingh Thakur",
+          "62P": "Aditya Sarwate",
+          "63B": "Tanush Kotian",
+          "63F": "Mohit Avasthi",
+          "650": "Shubham Dubey",
+          "78": "Apoorv Wankhade",
+          "9TD": "Aman Mokhade",
+          "CY": "Jitesh Sharma",
+          "D2": "Akshay Karnewar",
+          "DF": "Prithvi Shaw",
+          "E3": "Darshan Nalkande",
+          "EJ": "Shivam Dube"
+        },
+        "partnerships": [
+          "5UR.28.23.9TD.5.10.140.120",
+          "9TD.0.0.5UW.0.4.0.0",
+          "5UW.0.0.5UV.22.24.0.0",
+          "5UV.0.0.CY.2.2.0.0",
+          "CY.0.0.650.24.21.0.0",
+          "650.0.0.78.23.17.0.0",
+          "78.0.0.D2.27.19.0.0"
+        ]
+      },
       "runs": 140,
       "team": "Vidarbha",
       "wickets": 6

@@ -5,6 +5,56 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "140.55.54.6.0.104.126.4.8TC/0.00-0.00/",
+          "8TK.42.31.5.1.55.67.2.8TF.APD/-/",
+          "Y5.51.30.8.1/16.00-135.59",
+          "AOT.6.5.1.0/-",
+          "AOR/-",
+          "AOO/-",
+          "6U8/2.00-100.00",
+          "8TD/-",
+          "R5/7.00-58.33",
+          "AOP/-",
+          "AOL/-"
+        ],
+        "bowl": [
+          "6KB.14.18.0.0",
+          "86K.34.24.0.0",
+          "RS.43.24.0.0",
+          "APF.18.12.0.0",
+          "8TF.25.18.0.1",
+          "APG.21.24.0.0"
+        ],
+        "extras": "1.4.1.0.0",
+        "names": {
+          "140": "Nuzhat Parween",
+          "6KB": "Komal Zanzad",
+          "6U8": "Meghna Singh",
+          "86K": "Tarannum Pathan",
+          "8TC": "Kiran Prabhu Navgire",
+          "8TD": "Muskan Shahid Malik",
+          "8TF": "Rashi Kanojiya",
+          "8TK": "Shivali Shinde",
+          "AOL": "Sahana Pawar",
+          "AOO": "Anjali Sarvani",
+          "AOP": "Shreyanka Patil",
+          "AOR": "Disha Kasat",
+          "AOT": "Amanjot Kaur",
+          "APD": "Simran Shaikh",
+          "APF": "Anjali Singh",
+          "APG": "Saranya Gadwal",
+          "R5": "Poonam Yadav",
+          "RS": "Pooja Vastrakar",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "140.24.24.8TK.42.31.67.56",
+          "140.31.30.Y5.23.19.59.49",
+          "Y5.28.11.AOT.6.5.34.16"
+        ]
+      },
       "fow": [
         55,
         126
@@ -19,6 +69,59 @@
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "6U6.7.17.0.0.27.22.3.AOO/73.00-155.32/",
+          "8TC.10.14.2.0.35.24.2.AOL.R5/34.50-146.81/",
+          "XE.5.10.0.0.52.34.2.AOP.AOL/19.00-91.35/",
+          "APD.18.22.1.0.74.59.2.AOL.AOO/-/",
+          "RS.61.38.4.3.120.126.1.AOP/5.25-95.45/",
+          "86K.4.3.0.0.83.75.4.AOL/-/",
+          "141.4.1.1.0.88.84.4.6U8/10.00-81.08/",
+          "APG.0.1.0.0.89.84.5.AOL/-/",
+          "APF.10.14.0.0/-",
+          "6KB/-",
+          "8TF/0.00-0.00"
+        ],
+        "bowl": [
+          "AOO.10.24.0.1",
+          "6U8.16.12.0.0",
+          "AOL.14.24.0.3",
+          "AOP.36.24.0.2",
+          "R5.30.24.0.0",
+          "Y5.20.12.0.0"
+        ],
+        "extras": "0.0.7.0.0",
+        "names": {
+          "141": "Richa Ghosh",
+          "6KB": "Komal Zanzad",
+          "6U6": "Sabbhineni Meghana",
+          "6U8": "Meghna Singh",
+          "86K": "Tarannum Pathan",
+          "8TC": "Kiran Prabhu Navgire",
+          "8TF": "Rashi Kanojiya",
+          "AOL": "Sahana Pawar",
+          "AOO": "Anjali Sarvani",
+          "AOP": "Shreyanka Patil",
+          "APD": "Simran Shaikh",
+          "APF": "Anjali Singh",
+          "APG": "Saranya Gadwal",
+          "R5": "Poonam Yadav",
+          "RS": "Pooja Vastrakar",
+          "XE": "Priya Punia",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "6U6.7.17.8TC.9.10.22.29",
+          "8TC.1.4.XE.1.4.2.9",
+          "XE.4.6.APD.6.11.10.16",
+          "APD.12.11.RS.13.11.25.22",
+          "RS.11.5.86K.4.3.16.8",
+          "RS.5.5.141.4.2.9.8",
+          "RS.0.0.APG.0.1.0.0",
+          "RS.32.17.APF.10.14.42.31"
+        ]
+      },
       "fow": [
         27,
         35,

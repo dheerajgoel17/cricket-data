@@ -5,12 +5,126 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "7DE.14.10.3.0.19.24.1.9V/11.25-104.65/",
+          "5KI.20.19.2.0.44.52.1.5IH/59.25-107.24/",
+          "64P.7.9.0.0.33.37.1.5IH/29.25-119.39/",
+          "7DD.21.27.2.0.82.92.2.9V.654/11.00-132.00/",
+          "1D8.59.32.4.4.104.145.2.5IH.5LT/27.88-130.41/",
+          "5KM.32.11.1.4/27.67-129.69",
+          "9T9.28.10.2.3.117.190.1.5IH/22.50-155.17/",
+          "64S.3.2.0.0/26.00-130.00",
+          "5KX/17.86-110.62",
+          "5KW/10.75-122.86",
+          "5KZ/2.00-200.00",
+          "3SU/0.00-0.00"
+        ],
+        "bowl": [
+          "5IL.35.24.0.0",
+          "9V.40.24.0.2",
+          "5IH.47.24.0.4",
+          "5IS.16.18.0.0",
+          "EM.43.24.0.0",
+          "7P7.8.6.0.0"
+        ],
+        "extras": "1.9.5.0.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "3SU": "Ravi Kumar",
+          "5IH": "Kanwar Abhinay Singh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5KI": "Abhimanyu Easwaran",
+          "5KM": "Ritwik Chowdhury",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "5LT": "Ekant Sen",
+          "64P": "Sudip Kumar Gharami",
+          "64S": "Pradipta Pramanik",
+          "654": "Nikhil Gangta",
+          "7DD": "Karan Lal",
+          "7DE": "Ranjot Singh Khaira",
+          "7P7": "Sumeet Verma",
+          "9T9": "Agniv Pan",
+          "9V": "Rishi Dhawan",
+          "EM": "Pankaj Jaiswal"
+        },
+        "partnerships": [
+          "7DE.14.10.5KI.9.9.24.20",
+          "5KI.4.5.64P.7.9.13.15",
+          "5KI.7.5.7DD.7.6.15.11",
+          "7DD.14.21.1D8.21.17.40.39",
+          "1D8.38.15.5KM.13.7.53.22",
+          "5KM.13.3.9T9.28.10.45.15",
+          "5KM.6.1.64S.3.2.9.3"
+        ]
+      },
       "runs": 199,
       "team": "Bengal",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "D4.3.9.0.0.11.11.2.3SU.5KM/37.50-114.50/",
+          "AW.18.10.4.0.25.38.2.5KW.64S/20.38-108.22/",
+          "7P7.28.11.5.1.34.61.2.1D8.5KM/25.00-150.00/",
+          "5LN.12.7.0.1.41.71.2.64S.5KZ/9.00-98.44/",
+          "7DK.76.42.5.5/21.71-139.45",
+          "654.50.37.3.2.113.183.4.7DD/21.25-120.57/",
+          "EM.0.1.0.0.114.183.2.3SU.5KI/12.00-163.64/",
+          "9V.9.3.2.0/28.44-126.11",
+          "5LT/20.60-147.14",
+          "5IH/0.00-0.00",
+          "5IS/1.80-50.00",
+          "5IL/0.00-0.00"
+        ],
+        "bowl": [
+          "5KZ.40.24.0.0",
+          "3SU.29.18.0.2",
+          "5KW.44.18.0.1",
+          "1D8.37.24.0.1",
+          "64S.19.12.0.1",
+          "5KX.31.24.0.0"
+        ],
+        "extras": "0.0.4.0.0",
+        "names": {
+          "1D8": "Shahbaz Ahmed",
+          "3SU": "Ravi Kumar",
+          "5IH": "Kanwar Abhinay Singh",
+          "5IL": "Vaibhav Arora",
+          "5IS": "Mayank Dagar",
+          "5KI": "Abhimanyu Easwaran",
+          "5KM": "Ritwik Chowdhury",
+          "5KW": "Akash Deep",
+          "5KX": "Writtick Chatterjee",
+          "5KZ": "Mukesh Kumar",
+          "5LN": "Nitin Sharma",
+          "5LT": "Ekant Sen",
+          "64S": "Pradipta Pramanik",
+          "654": "Nikhil Gangta",
+          "7DD": "Karan Lal",
+          "7DK": "Akash Vasisht",
+          "7P7": "Sumeet Verma",
+          "9V": "Rishi Dhawan",
+          "AW": "Ankush Bains",
+          "D4": "Prashant Chopra",
+          "EM": "Pankaj Jaiswal"
+        },
+        "partnerships": [
+          "D4.3.9.AW.10.2.11.11",
+          "AW.8.8.7P7.16.6.27.14",
+          "7P7.12.5.5LN.10.4.23.9",
+          "5LN.2.3.7DK.8.4.10.7",
+          "7DK.60.34.654.49.37.110.71",
+          "7DK.5.2.EM.0.1.5.3",
+          "7DK.3.2.9V.9.3.14.5",
+          "7DK.0.0.9V.9.3.0.0"
+        ]
+      },
       "runs": 200,
       "team": "Himachal Pradesh",
       "wickets": 6

@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 118,
+      "card": {
+        "bat": [
+          "JE.7.17.1.0.39.35.2.AL.DB/32.03-139.07/",
+          "10U.10.9.0.1.13.11.2.CC.8J/25.88-138.46/",
+          "10Q.32.32.3.1.67.62.2.CG.B8/30.10-108.27/",
+          "K3.30.30.3.0.116.112.2.CG.DB/27.12-109.64/",
+          "JH.13.11.0.1.85.82.2.AL.H4/32.48-142.90/",
+          "8S.3.5.0.0.93.91.2.CC.8J/21.68-140.37/",
+          "1CG.8.6.1.0.107.109.2.CG.AL/13.83-95.40/",
+          "CE.0.1.0.0.108.109.2.CG.8K/12.90-120.44/",
+          "11F.0.1.0.0.110.110.3.9K/15.50-110.71/",
+          "MA.2.4.0.0/32.00-96.97",
+          "5XK.0.2.0.0.118.112.2.CG.G0/0.00-0.00/"
+        ],
+        "bowl": [
+          "AL.19.24.0.2",
+          "9K.24.24.0.1",
+          "CC.23.24.0.2",
+          "CG.10.22.0.5",
+          "H4.32.24.0.0"
+        ],
+        "extras": "0.4.3.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "11F": "Mujeeb Ur Rahman",
+          "1CG": "Azmatullah Omarzai",
+          "5XK": "Fazalhaq Farooqi",
+          "8J": "Jos Buttler",
+          "8K": "Alex Hales",
+          "8S": "Mohammad Nabi",
+          "9K": "Chris Woakes",
+          "AL": "Ben Stokes",
+          "B8": "Moeen Ali",
+          "CC": "Mark Wood",
+          "CE": "Rashid Khan",
+          "CG": "Sam Curran",
+          "DB": "Liam Livingstone",
+          "G0": "Dawid Malan",
+          "H4": "Adil Rashid",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "K3": "Usman Ghani",
+          "MA": "Fareed Ahmad Malik"
+        },
+        "partnerships": [
+          "JE.1.4.10U.10.9.11.13",
+          "JE.6.13.10Q.16.13.24.27",
+          "10Q.16.19.K3.10.9.27.29",
+          "K3.6.7.JH.13.11.20.19",
+          "K3.6.3.8S.3.5.9.8",
+          "K3.7.8.1CG.8.6.18.14",
+          "K3.0.0.CE.0.1.0.1",
+          "K3.1.1.11F.0.1.1.2",
+          "K3.0.2.5HX.2.4.2.6",
+          "5HX.0.0.5XK.0.2.0.2"
+        ]
+      },
       "runs": 112,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "8J.18.18.3.0.30.35.2.5XK.11F/33.96-144.24/",
+          "8K.19.20.0.1.52.52.2.MA.5XK/30.03-137.42/",
+          "G0.18.30.0.0.83.81.2.11F.8S/39.35-138.69/",
+          "AL.2.4.0.0.64.65.1.8S/19.79-134.56/",
+          "DB.29.21.3.0/21.65-152.07",
+          "1IG.7.6.0.0.92.97.2.CE.10Q/35.11-149.06/",
+          "B8.8.10.0.0/22.95-147.31",
+          "CG/12.17-136.45",
+          "H4/7.53-91.13",
+          "CC/11.00-84.62",
+          "9K/24.20-145.78"
+        ],
+        "bowl": [
+          "5XK.24.24.0.1",
+          "1CG.11.7.0.0",
+          "11F.22.24.0.1",
+          "CE.17.24.0.1",
+          "MA.23.12.0.1",
+          "8S.16.18.0.1"
+        ],
+        "extras": "0.0.12.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "11F": "Mujeeb Ur Rahman",
+          "1CG": "Azmatullah Omarzai",
+          "1IG": "Harry Brook",
+          "5XK": "Fazalhaq Farooqi",
+          "8J": "Jos Buttler",
+          "8K": "Alex Hales",
+          "8S": "Mohammad Nabi",
+          "9K": "Chris Woakes",
+          "AL": "Ben Stokes",
+          "B8": "Moeen Ali",
+          "CC": "Mark Wood",
+          "CE": "Rashid Khan",
+          "CG": "Sam Curran",
+          "DB": "Liam Livingstone",
+          "G0": "Dawid Malan",
+          "H4": "Adil Rashid",
+          "MA": "Fareed Ahmad Malik"
+        },
+        "partnerships": [
+          "8J.18.18.8K.11.12.35.35",
+          "8K.8.8.G0.9.14.17.22",
+          "G0.6.8.AL.2.4.13.13",
+          "G0.3.8.DB.13.11.16.19",
+          "DB.9.3.1IG.7.6.16.9",
+          "DB.7.7.B8.8.10.16.18"
+        ]
+      },
       "runs": 113,
       "team": "England",
       "wickets": 5

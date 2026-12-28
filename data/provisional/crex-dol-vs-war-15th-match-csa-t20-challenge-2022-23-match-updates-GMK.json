@@ -5,12 +5,124 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1F2.91.49.6.5.101.151.2.73K.1F6/31.44-126.70/",
+          "1FP.8.4.2.0.10.14.1.1EY/33.63-97.82/",
+          "MO.9.11.1.0.28.38.2.74L.YO/26.21-126.02/",
+          "5ZC.10.11.2.0.44.64.5.1F6/15.50-75.61/",
+          "OA.36.34.3.1/24.58-110.43",
+          "1G5.25.12.0.3/32.20-118.38",
+          "5I3/9.40-97.92",
+          "2OO/9.50-74.51",
+          "1FF/7.33-95.65",
+          "1FH/7.50-115.38",
+          "1G0/0.00-0.00"
+        ],
+        "bowl": [
+          "74L.38.24.0.1",
+          "1EY.35.24.0.1",
+          "73K.23.24.1.1",
+          "14U.25.12.0.0",
+          "5XZ.57.24.0.0",
+          "1F6.4.6.0.1",
+          "5HE.7.6.0.0"
+        ],
+        "extras": "0.2.9.1.0",
+        "names": {
+          "14U": "Tiaan Van Vuuren",
+          "1EY": "Glenton Stuurman",
+          "1F2": "Grant Roelofsen",
+          "1F6": "Wihan Lubbe",
+          "1FF": "Prenelan Subrayen",
+          "1FH": "Daryn Dupavillon",
+          "1FP": "Keegan Petersen",
+          "1G0": "Ottneil Baartman",
+          "1G5": "Jason Smith",
+          "2OO": "Eathan Bosch",
+          "5HE": "Diego Rosier",
+          "5I3": "Andile Simelane",
+          "5XZ": "Ziyaad Abrahams",
+          "5ZC": "Tshepang Dithole",
+          "73K": "Beyers Swanepoel",
+          "74L": "Kgaudisa Molefe",
+          "MO": "JJ Smuts",
+          "OA": "Khaya Zondo",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "1F2.4.6.1FP.8.4.14.10",
+          "1F2.14.7.MO.9.11.24.19",
+          "1F2.14.5.5ZC.10.11.26.17",
+          "1F2.59.31.OA.24.27.87.61",
+          "OA.12.7.1G5.25.12.40.22"
+        ]
+      },
       "runs": 191,
       "team": "Dolphins",
       "wickets": 4
     },
     {
       "balls": 80,
+      "card": {
+        "bat": [
+          "1F6.2.11.0.0.22.5.2.1FF.1FH/28.61-126.54/",
+          "1ES.0.2.0.0.4.1.2.2OO.1F2/20.59-123.24/",
+          "5HE.0.1.0.0.5.1.5.2OO/20.45-121.62/",
+          "8II.24.23.4.0.60.58.8.1FF.1F2/135.00-131.07/",
+          "1DQ.27.28.3.0/28.54-142.15",
+          "YO.5.6.0.0.68.64.2.1G0.1F2/17.75-112.70/",
+          "73K.0.1.0.0.69.64.11.1G0/22.33-181.08/",
+          "14U.0.1.0.0.70.64.1.1G0/26.50-176.67/",
+          "1EY.0.1.0.0.71.64.5.1G0/4.00-70.59/",
+          "5XZ.0.2.0.0.75.65.1.MO/0.00-0.00/",
+          "1DD.2.3.0.0.79.68.5.1G0/15.00-125.00/",
+          "74L.0.1.0.0.80.68.1.1G0/3.00-50.00/"
+        ],
+        "bowl": [
+          "2OO.3.12.0.2",
+          "1FH.5.12.0.0",
+          "1FF.14.18.0.2",
+          "1G0.14.14.1.5",
+          "5I3.16.12.0.0",
+          "MO.10.12.0.1"
+        ],
+        "extras": "0.6.2.0.0",
+        "names": {
+          "14U": "Tiaan Van Vuuren",
+          "1DD": "Rudi Second",
+          "1DQ": "Matthew Breetzke",
+          "1ES": "Lesiba Ngoepe",
+          "1EY": "Glenton Stuurman",
+          "1F2": "Grant Roelofsen",
+          "1F6": "Wihan Lubbe",
+          "1FF": "Prenelan Subrayen",
+          "1FH": "Daryn Dupavillon",
+          "1G0": "Ottneil Baartman",
+          "2OO": "Eathan Bosch",
+          "5HE": "Diego Rosier",
+          "5I3": "Andile Simelane",
+          "5XZ": "Ziyaad Abrahams",
+          "73K": "Beyers Swanepoel",
+          "74L": "Kgaudisa Molefe",
+          "8II": "Jordan Hermann",
+          "MO": "JJ Smuts",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": [
+          "1F6.1.2.1ES.0.2.1.4",
+          "1F6.0.0.5HE.0.1.0.1",
+          "1F6.1.9.8II.1.8.4.19",
+          "8II.23.15.1DQ.24.23.53.38",
+          "1DQ.1.2.YO.5.6.6.8",
+          "1DQ.0.0.73K.0.1.0.1",
+          "1DQ.0.0.14U.0.1.0.1",
+          "1DQ.0.0.1EY.0.1.0.1",
+          "1DQ.1.2.5XZ.0.2.1.4",
+          "1DQ.1.1.1DD.2.3.3.4",
+          "1DQ.0.0.74L.0.1.0.1"
+        ]
+      },
       "runs": 68,
       "team": "Warriors",
       "wickets": 10

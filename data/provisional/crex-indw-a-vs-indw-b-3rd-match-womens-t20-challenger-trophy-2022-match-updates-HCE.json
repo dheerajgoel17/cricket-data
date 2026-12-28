@@ -5,6 +5,63 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "140.1.6.0.0.11.6.2.APB.SF/55.00-101.85/",
+          "8TK.22.22.4.0.44.43.5.SG/42.00-135.48/",
+          "AOT.49.49.8.0.118.110.4.SG/6.00-120.00/",
+          "Y5.11.12.1.0.68.60.4.APB/26.20-147.19/",
+          "AOR.5.13.0.0.93.78.2.AP8.AP6/0.00-0.00/",
+          "AOO.1.4.0.0.97.79.2.PM.AP8/0.00-0.00/",
+          "AOX.7.6.1.0.108.96.5.AP8/-/",
+          "AOP.7.4.1.0.115.109.2.PM.SG/0.00-0.00/",
+          "6U8.0.3.0.0.119.110.1.PM/2.00-100.00/",
+          "R5.0.0.0.0/7.00-58.33",
+          "AOL.0.1.0.0.120.110.1.PM/0.00-0.00/"
+        ],
+        "bowl": [
+          "65M.20.18.0.0",
+          "APB.24.18.0.1",
+          "AP8.13.24.0.2",
+          "VW.9.12.0.0",
+          "SG.27.24.0.1",
+          "PM.15.24.1.4"
+        ],
+        "extras": "0.2.5.0.0",
+        "names": {
+          "140": "Nuzhat Parween",
+          "65M": "Monica Patel",
+          "6U8": "Meghna Singh",
+          "8TK": "Shivali Shinde",
+          "AOL": "Sahana Pawar",
+          "AOO": "Anjali Sarvani",
+          "AOP": "Shreyanka Patil",
+          "AOR": "Disha Kasat",
+          "AOT": "Amanjot Kaur",
+          "AOX": "Sajeevan Sajana",
+          "AP6": "Nishu Chaudhary",
+          "AP8": "Sonal Kalal",
+          "APB": "Suman Meena",
+          "PM": "Deepti Sharma",
+          "R5": "Poonam Yadav",
+          "SF": "Taniya Bhatia",
+          "SG": "Devika Vaidya",
+          "VW": "Arundhati Reddy",
+          "Y5": "Harleen Deol"
+        },
+        "partnerships": [
+          "140.1.6.8TK.22.22.61.72",
+          "8TK.0.0.AOT.21.32.0.0",
+          "AOT.0.0.Y5.11.12.0.0",
+          "AOT.28.17.AOR.5.13.49.48",
+          "AOT.0.0.AOO.1.4.0.0",
+          "AOT.0.0.AOX.7.6.0.0",
+          "AOT.0.0.AOP.7.4.0.0",
+          "AOT.0.0.6U8.0.3.0.0",
+          "6U8.0.0.R5.0.0.0.0",
+          "R5.0.0.AOL.0.1.0.0"
+        ]
+      },
       "fow": [
         11,
         44,
@@ -35,6 +92,53 @@
     },
     {
       "balls": 85,
+      "card": {
+        "bat": [
+          "13Z.91.52.11.4/19.29-156.98",
+          "AP1.8.11.1.0.27.37.3.AOP/15.00-71.43/",
+          "PM.13.22.0.0/24.40-99.19",
+          "SG/0.00-0.00",
+          "AP7/4.00-133.33",
+          "APB/11.00-78.57",
+          "AP8/2.00-14.29",
+          "AP6/14.00-107.69",
+          "SF/13.25-81.54",
+          "VW/1.33-36.36",
+          "65M/-"
+        ],
+        "bowl": [
+          "AOO.22.18.0.0",
+          "6U8.16.7.0.0",
+          "AOL.24.18.0.0",
+          "AOP.22.18.0.1",
+          "AOX.15.12.0.0",
+          "R5.15.12.0.0"
+        ],
+        "extras": "0.0.2.0.0",
+        "names": {
+          "13Z": "Shafali Verma",
+          "65M": "Monica Patel",
+          "6U8": "Meghna Singh",
+          "AOL": "Sahana Pawar",
+          "AOO": "Anjali Sarvani",
+          "AOP": "Shreyanka Patil",
+          "AOX": "Sajeevan Sajana",
+          "AP1": "Dhara Gujjar",
+          "AP6": "Nishu Chaudhary",
+          "AP7": "Humaira Kazi",
+          "AP8": "Sonal Kalal",
+          "APB": "Suman Meena",
+          "PM": "Deepti Sharma",
+          "R5": "Poonam Yadav",
+          "SF": "Taniya Bhatia",
+          "SG": "Devika Vaidya",
+          "VW": "Arundhati Reddy"
+        },
+        "partnerships": [
+          "13Z.84.49.AP1.8.11.107.81",
+          "13Z.7.3.PM.13.22.7.4"
+        ]
+      },
       "fow": [
         27
       ],
