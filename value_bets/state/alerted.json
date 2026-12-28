@@ -38,5 +38,10 @@
   "edge": 0.0684,
   "start_utc": "2026-12-29T23:30:00Z",
   "alerted_at": "2026-12-28T11:33:33.225085+00:00"
+ },
+ "male|Otago Volts|Wellington Firebirds|2026-12-30|batter_runs||Max Chu under 19.5|19.5|under": {
+  "edge": 0.0542,
+  "start_utc": "2026-12-30T03:20:00Z",
+  "alerted_at": "2026-12-28T13:33:32.987508+00:00"
  }
 }
