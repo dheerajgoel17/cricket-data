@@ -6,6 +6,50 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "5F.15.17.1.0.44.49.2.9F.HK",
+          "5M.12.7.3.0.12.18.5.G",
+          "I.80.59.5.4",
+          "68.16.12.1.1.64.69.1.HK",
+          "8U.30.20.2.1.110.141.2.1YO.HK",
+          "4U.4.5.0.0",
+          "1MP",
+          "1SA",
+          "5O",
+          "9H",
+          "1D3"
+        ],
+        "bowl": [
+          "1SN.29.18.0.0",
+          "G.33.24.0.1",
+          "65.27.24.0.0",
+          "9F.28.18.0.1",
+          "HK.28.24.0.1",
+          "1YO.12.12.0.1"
+        ],
+        "extras": "0.1.0.0.0",
+        "names": {
+          "1D3": "Fawad Ahmed",
+          "1MP": "Chris Hartley",
+          "1SA": "Chris Green",
+          "1SN": "Jackson Bird",
+          "1YO": "Trent Lawford",
+          "4U": "Andre Russell",
+          "5F": "Jacques Kallis",
+          "5M": "Aiden Blizzard",
+          "5O": "Clint McKay",
+          "65": "Johan Botha",
+          "68": "Shane Watson",
+          "8U": "Ben Rohrer",
+          "9F": "Sean Anthony Abbott",
+          "9H": "Gurinder Sandhu",
+          "G": "Doug Bollinger",
+          "HK": "Nathan Lyon",
+          "I": "Michael Hussey"
+        },
+        "partnerships": []
+      },
       "runs": 158,
       "team": "Sydney Thunder",
       "wickets": 4

@@ -5,6 +5,56 @@
   "innings": [
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "4QK.11.17.2.0.29.27.5.1JR/-/",
+          "60G.26.54.3.0.117.70.8.GOD.DRZ/-/",
+          "1CT.24.42.3.0.109.68.1.10N/-/",
+          "3LT.10.18.1.0.159.96.4.YL/-/",
+          "71Y.86.86.8.1.261.168.1.4XR/-/",
+          "DI6.33.49.3.1.242.157.5.10N/-/",
+          "2PU.5.12.0.0.261.168.2.GOB.ASW/-/",
+          "GE.2.5.0.0.272.180.1.GOB/-/",
+          "3CF.1.3.0.0.284.206.1.GOD/-/",
+          "GQ4.3.5.0.0.292.212.4.GOD/-/",
+          "D0C.1.1.0.0/-"
+        ],
+        "bowl": [
+          "1JR.43.54.1.1",
+          "6UZ.17.12.0.0",
+          "GOB.38.60.1.2",
+          "10N.30.60.1.2",
+          "GOD.41.54.0.2",
+          "LN.21.24.0.0",
+          "4XR.21.28.0.1"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "1CT": "Saif Badar",
+          "1JR": "Asitha Fernando",
+          "2": "Ganapathi Vignesh",
+          "2PU": "Hassan Khan",
+          "3CF": "Sameen Gul",
+          "3LT": "Umair Masood",
+          "4QK": "Zeeshan Malik",
+          "4XR": "Charith Asalanka",
+          "60G": "Muhammad Umar",
+          "6UZ": "Jehan Kieth Zeon Daniel",
+          "71Y": "Hasan Mohsin",
+          "ASW": "Kavin Bandara",
+          "D0C": "Arsal Sheikh",
+          "DI6": "Salman Fayyaz",
+          "DRZ": "Vishad Randika",
+          "GE": "Shadab Khan",
+          "GOB": "Thilan Nimesh",
+          "GOD": "Damitha Silva",
+          "GQ4": "Ahmed Shafiq",
+          "LN": "Kamindu Mendis",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": []
+      },
       "fow": [
         29,
         109,
@@ -23,6 +73,58 @@
     },
     {
       "balls": 280,
+      "card": {
+        "bat": [
+          "ASW.14.18.3.0.32.21.2.71Y.3LT/-/",
+          "YL.2.4.0.0.10.8.2.71Y.4QK/-/",
+          "LN.68.104.5.0.205.147.2.D0C.60G/-/",
+          "4XR.13.21.2.0.79.58.2.GQ4.3CF/-/",
+          "6UR.1.4.0.0.87.63.2.GE.2PU/-/",
+          "DRZ.46.71.5.0.240.164.2.3CF.3LT/-/",
+          "10N.7.10.1.0.221.157.2.GQ4.60G/-/",
+          "GOD.21.30.2.0/-",
+          "6UZ.3.11.0.0.264.178.2.3CF.4QK/-/",
+          "GOB.4.5.0.0.278.189.8.GE.3LT/-/",
+          "1JR.0.2.0.0.280.189.2.GE.71Y/-/"
+        ],
+        "bowl": [
+          "3CF.29.54.1.2",
+          "71Y.28.30.0.2",
+          "DI6.9.12.0.0",
+          "GQ4.23.42.0.2",
+          "GE.31.52.0.3",
+          "2PU.37.54.0.0",
+          "1CT.13.12.0.0",
+          "D0C.17.24.0.1"
+        ],
+        "extras": "0.2.8.0.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "1CT": "Saif Badar",
+          "1JR": "Asitha Fernando",
+          "2": "Ganapathi Vignesh",
+          "2PU": "Hassan Khan",
+          "3CF": "Sameen Gul",
+          "3LT": "Umair Masood",
+          "4QK": "Zeeshan Malik",
+          "4XR": "Charith Asalanka",
+          "60G": "Muhammad Umar",
+          "6UR": "Sammu Ashan",
+          "6UZ": "Jehan Kieth Zeon Daniel",
+          "71Y": "Hasan Mohsin",
+          "ASW": "Kavin Bandara",
+          "D0C": "Arsal Sheikh",
+          "DI6": "Salman Fayyaz",
+          "DRZ": "Vishad Randika",
+          "GE": "Shadab Khan",
+          "GOB": "Thilan Nimesh",
+          "GOD": "Damitha Silva",
+          "GQ4": "Ahmed Shafiq",
+          "LN": "Kamindu Mendis",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": []
+      },
       "fow": [
         10,
         32,

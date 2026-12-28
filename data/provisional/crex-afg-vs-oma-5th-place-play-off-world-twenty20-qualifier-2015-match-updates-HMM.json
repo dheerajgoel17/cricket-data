@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "ZV.6.4.0.1.4.6.1.NI/27.50-111.43/",
+          "XK.21.26.3.0.61.67.4.L8/19.56-98.58/",
+          "1WC.18.16.3.0.38.45.2.NI.HL/-/",
+          "XH.18.25.0.0.75.86.2.L9.JH/25.74-113.93/",
+          "XN.10.14.1.0.86.96.2.1SP.8S/17.42-107.64/",
+          "KS.15.11.3.0.101.110.1.1SP/11.55-125.30/",
+          "XM.1.4.0.0.93.98.4.JH/10.63-110.37/",
+          "7UR.7.5.1.0.105.116.2.L8.8S/-/",
+          "XL.7.9.0.0.120.127.2.L8.HL/12.87-96.50/",
+          "4I6.5.8.0.0/-",
+          "1WE/-"
+        ],
+        "bowl": [
+          "NI.21.24.0.2",
+          "L9.20.24.0.1",
+          "1SP.32.24.0.2",
+          "L8.23.24.0.2",
+          "8S.21.24.0.0"
+        ],
+        "extras": "5.5.7.2.0",
+        "names": {
+          "1SP": "Mirwais Ashraf",
+          "1WC": "Zeeshan Siddiqui",
+          "1WE": "Munis Ansari",
+          "4I6": "Rajeshkumar Ranpura",
+          "7UR": "Syed Amir Ali",
+          "8S": "Mohammad Nabi",
+          "HL": "Asghar Afghan",
+          "JH": "Najibullah Zadran",
+          "KS": "Sultan Ahmed",
+          "L8": "Aftab Alam",
+          "L9": "Shapoor Zadran",
+          "NI": "Dawlat Zadran",
+          "XH": "Jatinder Singh",
+          "XK": "Khawar Ali",
+          "XL": "Mohammad Nadeem",
+          "XM": "Mehran Khan",
+          "XN": "Aamir Kaleem",
+          "ZV": "Zeeshan Maqsood"
+        },
+        "partnerships": [
+          "ZV.6.4.XK.21.26.127.120",
+          "XK.0.0.1WC.18.16.0.0",
+          "XK.0.0.XH.18.25.0.0",
+          "XH.0.0.XN.10.14.0.0",
+          "XN.0.0.KS.15.11.0.0",
+          "KS.0.0.XM.1.4.0.0",
+          "KS.0.0.7UR.7.5.0.0",
+          "7UR.0.0.XL.7.9.0.0",
+          "XL.0.0.4I6.5.8.0.0",
+          "XL.0.0.4I6.5.8.0.0"
+        ]
+      },
       "runs": 127,
       "team": "Oman",
       "wickets": 9
     },
     {
       "balls": 113,
+      "card": {
+        "bat": [
+          "I6.0.4.0.0.4.1.2.4I6.XH/29.38-132.81/",
+          "1SQ.4.9.1.0.21.7.2.1WE.KS/17.74-110.37/",
+          "HL.0.5.0.0.15.7.2.4I6.KS/21.94-110.83/",
+          "JI.40.41.3.1/20.79-114.94",
+          "8S.27.22.4.0.65.56.2.XL.KS/21.07-140.03/",
+          "JH.44.32.4.2.111.119.2.1WE.XK/31.18-141.96/",
+          "MG.0.0.0.0/16.45-144.48",
+          "1SP/11.63-111.30",
+          "NI/7.55-161.90",
+          "L8/1.00-22.22",
+          "L9/3.86-41.54"
+        ],
+        "bowl": [
+          "4I6.17.24.0.2",
+          "1WE.38.23.0.2",
+          "XM.32.24.0.0",
+          "XL.20.24.0.1",
+          "XK.22.18.0.0"
+        ],
+        "extras": "0.1.14.0.0",
+        "names": {
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1WE": "Munis Ansari",
+          "4I6": "Rajeshkumar Ranpura",
+          "8S": "Mohammad Nabi",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "KS": "Sultan Ahmed",
+          "L8": "Aftab Alam",
+          "L9": "Shapoor Zadran",
+          "MG": "Shafiqullah Shafiq",
+          "NI": "Dawlat Zadran",
+          "XH": "Jatinder Singh",
+          "XK": "Khawar Ali",
+          "XL": "Mohammad Nadeem",
+          "XM": "Mehran Khan"
+        },
+        "partnerships": [
+          "I6.0.4.1SQ.4.9.130.113",
+          "1SQ.0.0.HL.0.5.0.0",
+          "1SQ.0.0.JI.40.41.0.0",
+          "JI.0.0.8S.27.22.0.0",
+          "JI.0.0.JH.44.32.0.0",
+          "JI.0.0.MG.0.0.0.0"
+        ]
+      },
       "runs": 130,
       "team": "Afghanistan",
       "wickets": 5

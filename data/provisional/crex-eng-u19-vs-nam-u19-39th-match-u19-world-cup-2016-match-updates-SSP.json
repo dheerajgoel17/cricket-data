@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 288,
+      "card": {
+        "bat": [
+          "1BJ.18.18.2.1.32.26.2.GPQ.6WG/-/",
+          "1C7.85.96.11.2.207.196.1.GPR/-/",
+          "1IE.109.123.10.3.270.257.2.GPR.GPQ/-/",
+          "3F9.1.2.0.0.211.198.4.GPL/-/",
+          "1HU.4.9.0.0.232.212.1.GH0/-/",
+          "CG.22.19.2.1.260.243.2.GPL.6WG/-/",
+          "3L3.10.10.1.0.279.269.2.GPR.GH0/-/",
+          "3J6.23.11.2.1.287.286.8.GQA.6WG/-/",
+          "2Q2.0.0.0.0/-",
+          "1HY.0.1.0.0.288.286.2.GQA.GPQ/-/",
+          "31V/-"
+        ],
+        "bowl": [
+          "GPR.72.60.1.3",
+          "GPQ.45.48.1.1",
+          "GQA.58.60.1.2",
+          "GPL.55.60.0.1",
+          "GH0.26.36.0.1",
+          "9HR.26.24.0.0"
+        ],
+        "extras": "4.0.9.1.0",
+        "names": {
+          "1BJ": "Daniel Lawrence",
+          "1C7": "Tom Moores",
+          "1HU": "Aneurin Donald",
+          "1HY": "Mason Crane",
+          "1IE": "Jack Burnham",
+          "2Q2": "George Garton",
+          "31V": "Saqib Mahmood",
+          "3F9": "Callum Taylor",
+          "3J6": "Brad Taylor",
+          "3L3": "Ryan Davies",
+          "6WG": "Zane Green",
+          "9HR": "Nikolaas Davin",
+          "CG": "Sam Curran",
+          "GH0": "Petrus Burger",
+          "GPL": "Chrischen Olivier",
+          "GPQ": "Warren van Wyk",
+          "GPR": "Fritz Coetzee",
+          "GQA": "Burton Jacobs"
+        },
+        "partnerships": []
+      },
       "runs": 286,
       "team": "England U19",
       "wickets": 9
     },
     {
       "balls": 152,
+      "card": {
+        "bat": [
+          "GPK.6.10.1.0.23.9.4.3J6/-/",
+          "9HR.1.3.0.0.12.7.2.31V.1HU/-/",
+          "6WG.13.29.2.0.56.31.1.2Q2/-/",
+          "8LO.24.39.2.1.117.71.2.1HY.46X/-/",
+          "GHB.0.2.0.0.58.31.1.2Q2/-/",
+          "GH4.0.3.0.0.62.32.5.3J6/-/",
+          "GPL.10.40.1.0.134.75.1.1BJ/-/",
+          "GQA.6.16.0.0.151.83.2.1HY.2Q2/-/",
+          "GH0.6.7.0.1.147.83.5.1BJ/-/",
+          "GPR.0.4.0.0.152.83.5.1HY/-/",
+          "GPQ.0.0.0.0/-"
+        ],
+        "bowl": [
+          "CG.17.24.0.0",
+          "31V.7.24.1.1",
+          "3J6.22.42.1.1",
+          "2Q2.18.30.1.2",
+          "1HY.3.20.1.3",
+          "1BJ.7.12.1.2"
+        ],
+        "extras": "0.9.7.1.0",
+        "names": {
+          "1BJ": "Daniel Lawrence",
+          "1HU": "Aneurin Donald",
+          "1HY": "Mason Crane",
+          "2Q2": "George Garton",
+          "31V": "Saqib Mahmood",
+          "3J6": "Brad Taylor",
+          "46X": "Ben Green",
+          "5": "Murali Vijay",
+          "6WG": "Zane Green",
+          "8LO": "Lo-handre Louwrens",
+          "9HR": "Nikolaas Davin",
+          "CG": "Sam Curran",
+          "GH0": "Petrus Burger",
+          "GH4": "Jurgen Linde",
+          "GHB": "Eben van Wyk",
+          "GPK": "Sybrand Jacobus Loftie-Eaton",
+          "GPL": "Chrischen Olivier",
+          "GPQ": "Warren van Wyk",
+          "GPR": "Fritz Coetzee",
+          "GQA": "Burton Jacobs"
+        },
+        "partnerships": []
+      },
       "runs": 83,
       "team": "Namibia U19",
       "wickets": 10

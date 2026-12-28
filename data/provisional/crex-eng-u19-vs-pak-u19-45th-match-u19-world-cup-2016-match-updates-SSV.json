@@ -5,6 +5,55 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "1BJ.0.4.0.0.4.1.2.3CF.3LT/-/",
+          "1C7.47.39.8.2.66.58.2.AQC.60G/-/",
+          "1IE.2.14.0.0.34.20.1.71Y/-/",
+          "3F9.33.44.4.0.130.110.2.GE.3LT/-/",
+          "CG.83.107.11.0.262.213.1.3CF/-/",
+          "3L3.15.19.2.0.170.138.1.2PU/-/",
+          "3J6.37.52.1.0/-",
+          "2Q2.20.20.2.1.297.261.2.AQC.D0C/-/",
+          "6J9.1.1.0.0/-",
+          "1HY/-",
+          "31V/-"
+        ],
+        "bowl": [
+          "3CF.42.60.0.2",
+          "71Y.31.30.0.1",
+          "AQC.37.36.0.2",
+          "1CT.35.30.0.0",
+          "2PU.32.60.2.1",
+          "GE.56.60.0.1",
+          "D0C.19.24.0.0"
+        ],
+        "extras": "10.2.14.0.0",
+        "names": {
+          "1BJ": "Daniel Lawrence",
+          "1C7": "Tom Moores",
+          "1CT": "Saif Badar",
+          "1HY": "Mason Crane",
+          "1IE": "Jack Burnham",
+          "2": "Ganapathi Vignesh",
+          "2PU": "Hassan Khan",
+          "2Q2": "George Garton",
+          "31V": "Saqib Mahmood",
+          "3CF": "Sameen Gul",
+          "3F9": "Callum Taylor",
+          "3J6": "Brad Taylor",
+          "3L3": "Ryan Davies",
+          "3LT": "Umair Masood",
+          "60G": "Muhammad Umar",
+          "6J9": "Jared Warner",
+          "71Y": "Hasan Mohsin",
+          "AQC": "Saif Ali Ghauri",
+          "CG": "Sam Curran",
+          "D0C": "Arsal Sheikh",
+          "GE": "Shadab Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         4,
         34,
@@ -20,6 +69,54 @@
     },
     {
       "balls": 259,
+      "card": {
+        "bat": [
+          "4QK.93.105.15.0.199.198.2.CG.6J9/-/",
+          "FRX.18.12.4.0.23.25.2.2Q2.6J9/-/",
+          "GE.17.26.2.0.76.83.2.1HY.1IE/-/",
+          "1CT.75.80.5.3/-",
+          "71Y.39.36.4.1/-",
+          "DI6/-",
+          "3LT/-",
+          "2PU/-",
+          "AQC/-",
+          "3CF/-",
+          "D0C/-"
+        ],
+        "bowl": [
+          "31V.35.24.0.0",
+          "2Q2.36.36.0.1",
+          "3J6.28.30.0.0",
+          "1HY.50.60.0.1",
+          "6J9.37.25.0.0",
+          "1BJ.35.48.0.0",
+          "CG.37.36.0.1"
+        ],
+        "extras": "5.2.16.0.0",
+        "names": {
+          "1BJ": "Daniel Lawrence",
+          "1CT": "Saif Badar",
+          "1HY": "Mason Crane",
+          "1IE": "Jack Burnham",
+          "2": "Ganapathi Vignesh",
+          "2PU": "Hassan Khan",
+          "2Q2": "George Garton",
+          "31V": "Saqib Mahmood",
+          "3CF": "Sameen Gul",
+          "3J6": "Brad Taylor",
+          "3LT": "Umair Masood",
+          "4QK": "Zeeshan Malik",
+          "6J9": "Jared Warner",
+          "71Y": "Hasan Mohsin",
+          "AQC": "Saif Ali Ghauri",
+          "CG": "Sam Curran",
+          "D0C": "Arsal Sheikh",
+          "DI6": "Salman Fayyaz",
+          "FRX": "Gauhar Hafeez",
+          "GE": "Shadab Khan"
+        },
+        "partnerships": []
+      },
       "fow": [
         23,
         76,

@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "67E.0.1.0.0.1.0.2.P6.37F/-/",
+          "P5.102.109.11.0.235.183.1.RT/41.72-84.45/",
+          "P9.58.98.5.0.186.149.2.P6.38B/51.80-83.73/",
+          "PN.21.33.3.0.247.193.2.RT.PL/34.70-69.37/",
+          "Q1.4.8.0.0.256.197.5.38B/25.90-76.90/",
+          "QL.33.30.3.1/20.48-90.14",
+          "QO.5.7.1.0.274.212.2.P6.38B/14.18-11.22/",
+          "2X5.14.9.2.0.289.234.2.36J.36E/8.45-63.53/",
+          "R7.3.5.0.0.299.250.4.P6/9.65-57.78/",
+          "R5.0.0.0.0/8.36-41.82",
+          "RJ/2.60-18.84"
+        ],
+        "bowl": [
+          "P6.54.60.1.3",
+          "376.23.18.0.0",
+          "36J.53.60.0.1",
+          "RT.35.60.0.2",
+          "38B.36.42.0.1",
+          "P7.21.18.0.0",
+          "QP.12.18.0.0",
+          "37F.16.24.0.0"
+        ],
+        "extras": "1.1.10.0.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "36E": "Alex Blackwell",
+          "36J": "Rene Farrell",
+          "376": "Holly Ferling",
+          "37F": "Grace Harris",
+          "38B": "Kristen Beams",
+          "67E": "Thirush Kamini",
+          "P5": "Smriti Mandhana",
+          "P6": "Ellyse Perry",
+          "P7": "Meg Lanning",
+          "P9": "Mithali Raj",
+          "PL": "Alyssa Healy",
+          "PN": "Harmanpreet Kaur",
+          "Q1": "Veda Krishnamurthy",
+          "QL": "Shikha Pandey",
+          "QO": "Jhulan Goswami",
+          "QP": "Jess Jonassen",
+          "R5": "Poonam Yadav",
+          "R7": "Sushma Verma",
+          "RJ": "Rajeshwari Gayakwad",
+          "RT": "Megan Schutt"
+        },
+        "partnerships": []
+      },
       "runs": 252,
       "team": "India Women",
       "wickets": 8
     },
     {
       "balls": 280,
+      "card": {
+        "bat": [
+          "PF.77.74.10.0.145.149.5.QL/-/",
+          "P7.61.66.8.0.135.138.2.QL.R7/53.77-93.85/",
+          "P6.31.35.4.0.203.193.2.RJ.QL/51.78-77.00/",
+          "36E.19.30.1.0.204.193.5.RJ/-/",
+          "QP.29.41.3.0/18.97-82.58",
+          "PL.29.35.3.0/33.81-102.61",
+          "37F/-",
+          "RT/6.92-63.81",
+          "36J/-",
+          "38B/-",
+          "376/-"
+        ],
+        "bowl": [
+          "QO.46.60.0.0",
+          "2X5.48.60.0.0",
+          "QL.48.60.0.2",
+          "PN.28.24.0.0",
+          "RJ.44.46.0.2",
+          "R5.34.30.0.0"
+        ],
+        "extras": "2.3.1.1.0",
+        "names": {
+          "2X5": "Ekta Bisht",
+          "36E": "Alex Blackwell",
+          "36J": "Rene Farrell",
+          "376": "Holly Ferling",
+          "37F": "Grace Harris",
+          "38B": "Kristen Beams",
+          "P6": "Ellyse Perry",
+          "P7": "Meg Lanning",
+          "PF": "Nicole Bolton",
+          "PL": "Alyssa Healy",
+          "PN": "Harmanpreet Kaur",
+          "QL": "Shikha Pandey",
+          "QO": "Jhulan Goswami",
+          "QP": "Jess Jonassen",
+          "R5": "Poonam Yadav",
+          "R7": "Sushma Verma",
+          "RJ": "Rajeshwari Gayakwad",
+          "RT": "Megan Schutt"
+        },
+        "partnerships": []
+      },
       "runs": 253,
       "team": "Australia Women",
       "wickets": 4

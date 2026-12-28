@@ -6,12 +6,105 @@
   "innings": [
     {
       "balls": 233,
+      "card": {
+        "bat": [
+          "YK.63.82.8.0.148.103.2.JY.10I/24.32-63.20/",
+          "I6.5.7.1.0.26.30.2.ID.1TB/33.70-89.13/",
+          "8S.17.18.2.1.56.54.2.1TC.1TB/27.41-85.50/",
+          "1SQ.4.9.0.0.77.68.2.KT.JN/-/",
+          "HL.9.32.0.0.147.103.4.FO/24.48-67.27/",
+          "JI.3.7.0.0.177.114.2.FO.JN/29.84-66.57/",
+          "JH.16.32.0.1.196.127.2.KT.P4/29.92-89.86/",
+          "1SP.3.12.0.0.206.128.8.KT.10I/-/",
+          "NI.1.12.0.0.218.129.2.KT.P4/17.10-77.26/",
+          "1SR.2.10.0.0/-",
+          "GT.0.12.0.0.233.131.2.KT.1TB/3.00-15.79/"
+        ],
+        "bowl": [
+          "1TB.12.12.0.0",
+          "1TC.34.30.0.1",
+          "ID.20.42.0.1",
+          "KT.20.59.2.5",
+          "FO.25.60.2.1",
+          "JY.15.30.0.1"
+        ],
+        "extras": "0.5.3.0.0",
+        "names": {
+          "10I": "Richmond Mutumbami",
+          "1SP": "Mirwais Ashraf",
+          "1SQ": "Nawroz Mangal",
+          "1SR": "Amir Hamza",
+          "1TB": "Luke Jongwe",
+          "1TC": "Taurai Muzarabani",
+          "8S": "Mohammad Nabi",
+          "FO": "Sikandar Raza",
+          "GT": "Yamin Ahmadzai",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "ID": "Wellington Masakadza",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "JN": "Elton Chigumbura",
+          "JY": "Chamu Chibhabha",
+          "KT": "Graeme Cremer",
+          "NI": "Dawlat Zadran",
+          "P4": "Craig Ervine",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 131,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 185,
+      "card": {
+        "bat": [
+          "FZ.21.50.0.0.98.47.1.1SR/20.70-67.59/",
+          "JY.0.1.0.0.2.1.1.1SR/23.71-63.21/",
+          "P4.6.18.1.0.38.11.2.1SP.NI/32.54-75.51/",
+          "10I.0.2.0.0.41.12.1.1SP/20.07-71.50/",
+          "JN.28.41.3.0.132.64.1.8S/25.23-80.03/",
+          "FO.6.25.0.0.136.64.4.H7.I6/34.58-82.67/",
+          "JC.0.5.0.0.143.64.2.8S.YK/19.06-76.75/",
+          "1TB.4.8.0.0.169.78.1.1SR/-/",
+          "KT.12.22.1.0/14.59-62.21",
+          "ID.0.6.0.0.176.79.2.8S.GT/5.89-42.40/",
+          "1TC.2.8.0.0.185.82.5.1SR/-/"
+        ],
+        "bowl": [
+          "1SR.17.47.2.4",
+          "NI.12.30.1.0",
+          "1SP.13.30.0.2",
+          "JI.21.30.0.0",
+          "8S.15.30.0.3",
+          "GT.4.18.1.0"
+        ],
+        "extras": "0.0.2.1.0",
+        "names": {
+          "10I": "Richmond Mutumbami",
+          "1SP": "Mirwais Ashraf",
+          "1SR": "Amir Hamza",
+          "1TB": "Luke Jongwe",
+          "1TC": "Taurai Muzarabani",
+          "8S": "Mohammad Nabi",
+          "FO": "Sikandar Raza",
+          "FZ": "Peter Moor",
+          "GT": "Yamin Ahmadzai",
+          "I6": "Mohammad Shahzad",
+          "ID": "Wellington Masakadza",
+          "JC": "Malcolm Waller",
+          "JI": "Samiullah Shinwari",
+          "JN": "Elton Chigumbura",
+          "JY": "Chamu Chibhabha",
+          "KT": "Graeme Cremer",
+          "NI": "Dawlat Zadran",
+          "P4": "Craig Ervine",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 82,
       "team": "Zimbabwe",
       "wickets": 10

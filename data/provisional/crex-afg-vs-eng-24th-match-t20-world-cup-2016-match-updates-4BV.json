@@ -5,12 +5,100 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "BS.5.7.1.0.18.16.1.1SR/-/",
+          "GB.22.18.4.0.33.42.3.8S/-/",
+          "EX.12.8.1.1.36.42.4.CE.8S/-/",
+          "5E.0.1.0.0.34.42.1.8S/-/",
+          "AL.7.8.1.0.56.57.1.CE/-/",
+          "8J.6.10.1.0.49.50.2.JI.8S/-/",
+          "B8.41.33.4.1/-",
+          "AO.15.18.2.0.87.85.3.CE/-/",
+          "MV.20.17.0.2/-",
+          "H4/-",
+          "KI/-"
+        ],
+        "bowl": [
+          "1SR.45.24.0.1",
+          "L9.34.24.0.0",
+          "8S.17.24.0.2",
+          "JI.23.24.0.1",
+          "CE.17.24.0.2"
+        ],
+        "extras": "0.6.8.0.0",
+        "names": {
+          "1SR": "Amir Hamza",
+          "5E": "Eoin Morgan",
+          "8J": "Jos Buttler",
+          "8S": "Mohammad Nabi",
+          "AL": "Ben Stokes",
+          "AO": "Chris Jordan",
+          "B8": "Moeen Ali",
+          "BS": "Jason Roy",
+          "CE": "Rashid Khan",
+          "EX": "Joe Root",
+          "GB": "James Vince",
+          "H4": "Adil Rashid",
+          "JI": "Samiullah Shinwari",
+          "KI": "Liam Plunkett",
+          "L9": "Shapoor Zadran",
+          "MV": "David Willey"
+        },
+        "partnerships": []
+      },
       "runs": 142,
       "team": "England",
       "wickets": 7
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "I6.4.3.1.0.3.4.5.MV/-/",
+          "YK.17.19.0.0.53.39.3.H4/-/",
+          "HL.1.4.0.0.12.12.2.AO.EX/-/",
+          "ME.0.5.0.0.18.13.2.MV.AL/-/",
+          "CE.15.20.1.1.47.35.2.B8.5E/-/",
+          "8S.12.10.0.1.77.64.2.H4.AO/-/",
+          "JI.22.27.1.0.100.94.2.AL.EX/-/",
+          "JH.14.10.1.1.94.85.4.AO/-/",
+          "MG.35.20.4.2/-",
+          "1SR.1.2.0.0.109.108.4.B8.AO/-/",
+          "L9.0.0.0.0/-"
+        ],
+        "bowl": [
+          "MV.23.24.0.2",
+          "AO.27.24.0.1",
+          "KI.12.24.1.0",
+          "B8.17.12.0.1",
+          "H4.18.18.0.2",
+          "AL.28.18.0.1"
+        ],
+        "extras": "0.2.4.0.0",
+        "names": {
+          "1SR": "Amir Hamza",
+          "5E": "Eoin Morgan",
+          "8S": "Mohammad Nabi",
+          "AL": "Ben Stokes",
+          "AO": "Chris Jordan",
+          "B8": "Moeen Ali",
+          "CE": "Rashid Khan",
+          "EX": "Joe Root",
+          "H4": "Adil Rashid",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JH": "Najibullah Zadran",
+          "JI": "Samiullah Shinwari",
+          "KI": "Liam Plunkett",
+          "L9": "Shapoor Zadran",
+          "ME": "Gulbadin Naib",
+          "MG": "Shafiqullah Shafiq",
+          "MV": "David Willey",
+          "YK": "Noor Ali Zadran"
+        },
+        "partnerships": []
+      },
       "runs": 127,
       "team": "Afghanistan",
       "wickets": 9

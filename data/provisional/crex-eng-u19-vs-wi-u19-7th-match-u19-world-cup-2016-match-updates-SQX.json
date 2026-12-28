@@ -5,12 +5,109 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "1BJ.55.56.8.0.87.84.1.GPJ/-/",
+          "1BA.4.16.0.0.53.43.2.IK.23B/-/",
+          "1IE.44.55.4.2.165.146.3.21K/-/",
+          "3F9.59.67.2.3.226.196.1.21K/-/",
+          "3FI.48.62.1.1.286.263.1.23B/-/",
+          "CG.39.36.3.1.294.269.1.CO/-/",
+          "3L3.1.2.0.0.289.266.4.CO/-/",
+          "46X.9.6.0.1/-",
+          "3J6.6.2.1.0/-",
+          "1HY/-",
+          "31V/-"
+        ],
+        "bowl": [
+          "IK.34.60.0.1",
+          "GPJ.37.36.0.1",
+          "M0.27.24.0.0",
+          "23B.42.30.0.1",
+          "CO.24.30.0.1",
+          "AF2.24.12.0.0",
+          "ABQ.45.54.0.0",
+          "21K.45.54.0.2"
+        ],
+        "extras": "4.0.11.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1BA": "Max Holden",
+          "1BJ": "Daniel Lawrence",
+          "1HY": "Mason Crane",
+          "1IE": "Jack Burnham",
+          "21K": "Gidron Pope",
+          "23B": "Shamar Springer",
+          "31V": "Saqib Mahmood",
+          "3F9": "Callum Taylor",
+          "3FI": "George Bartlett",
+          "3J6": "Brad Taylor",
+          "3L3": "Ryan Davies",
+          "46X": "Ben Green",
+          "ABQ": "Jyd Goolie",
+          "AF2": "Kirstan Kallicharan",
+          "CG": "Sam Curran",
+          "CO": "Keemo Paul",
+          "GPJ": "Michael Frew",
+          "IK": "Alzarri Joseph",
+          "M0": "Odean Smith"
+        },
+        "partnerships": []
+      },
       "runs": 282,
       "team": "England U19",
       "wickets": 7
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "5YI.0.2.0.0.2.0.2.CG.3L3/-/",
+          "21K.60.60.6.3.108.84.1.1BJ/-/",
+          "B7.0.2.0.0.4.0.5.CG/-/",
+          "5YW.22.53.1.0.118.85.3.1BJ/-/",
+          "ABQ.27.58.0.0.240.193.2.31V.1BJ/-/",
+          "23B.16.16.3.0.138.103.2.1HY.1IE/-/",
+          "CO.65.58.7.1.261.221.2.31V.3FI/-/",
+          "GPJ.7.8.0.0.252.207.2.31V.3J6/-/",
+          "M0.2.2.0.0.254.214.2.46X.3L3/-/",
+          "IK.4.3.0.0/-",
+          "AF2.0.1.0.0.262.221.1.31V/-/"
+        ],
+        "bowl": [
+          "CG.23.42.0.2",
+          "31V.42.52.1.4",
+          "46X.40.24.0.1",
+          "3J6.28.36.1.0",
+          "1BJ.38.60.0.2",
+          "1HY.44.48.0.1"
+        ],
+        "extras": "4.2.11.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1BJ": "Daniel Lawrence",
+          "1HY": "Mason Crane",
+          "1IE": "Jack Burnham",
+          "21K": "Gidron Pope",
+          "23B": "Shamar Springer",
+          "31V": "Saqib Mahmood",
+          "3FI": "George Bartlett",
+          "3J6": "Brad Taylor",
+          "3L3": "Ryan Davies",
+          "46X": "Ben Green",
+          "5YI": "Tevin Imlach",
+          "5YW": "Keacy Carty",
+          "ABQ": "Jyd Goolie",
+          "AF2": "Kirstan Kallicharan",
+          "B7": "Shimron Hetmyer",
+          "CG": "Sam Curran",
+          "CO": "Keemo Paul",
+          "GPJ": "Michael Frew",
+          "IK": "Alzarri Joseph",
+          "M0": "Odean Smith"
+        },
+        "partnerships": []
+      },
       "runs": 221,
       "team": "West Indies U19",
       "wickets": 10

@@ -5,12 +5,103 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9G.109.70.12.3/-",
+          "5F.9.8.1.0.27.36.2.8Y.9D/-/",
+          "5M.3.9.0.0.47.55.2.9I.7T/-/",
+          "68.1.2.0.0.54.59.5.7Q/-/",
+          "I.16.11.2.0.77.101.5.7Q/-/",
+          "4U.22.16.4.0.106.154.2.8Y.5A/-/",
+          "8U.1.2.0.0.113.159.2.AQ.7Q/-/",
+          "5O.9.3.0.1/-",
+          "1MP/-",
+          "1D3/-",
+          "9H/-"
+        ],
+        "bowl": [
+          "F.22.12.0.0",
+          "5A.49.24.0.0",
+          "AQ.18.18.0.1",
+          "8Y.32.24.0.2",
+          "7Q.28.24.0.2",
+          "9I.27.18.0.1"
+        ],
+        "extras": "0.2.5.1.0",
+        "names": {
+          "1D3": "Fawad Ahmed",
+          "1MP": "Chris Hartley",
+          "4U": "Andre Russell",
+          "5A": "James Faulkner",
+          "5F": "Jacques Kallis",
+          "5M": "Aiden Blizzard",
+          "5O": "Clint McKay",
+          "68": "Shane Watson",
+          "7Q": "Glenn Maxwell",
+          "7T": "Luke Wright",
+          "8U": "Ben Rohrer",
+          "8Y": "John Hastings",
+          "9D": "Peter Handscomb",
+          "9G": "Usman Khawaja",
+          "9H": "Gurinder Sandhu",
+          "9I": "Adam Zampa",
+          "AQ": "Scott Boland",
+          "F": "Ben Hilfenhaus",
+          "I": "Michael Hussey"
+        },
+        "partnerships": []
+      },
       "runs": 178,
       "team": "Sydney Thunder",
       "wickets": 6
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "9J.27.19.4.0.33.48.5.4U/-/",
+          "7T.18.15.4.0.32.48.2.4U.I/-/",
+          "4Q.76.42.5.6.110.164.2.5O.1D3/-/",
+          "7Q.2.8.0.0.53.67.2.5F.9H/-/",
+          "53.0.3.0.0.63.80.1.68/-/",
+          "5A.45.36.2.0/-",
+          "9D.0.0.0.0/-",
+          "8Y/-",
+          "9I/-",
+          "AQ/-",
+          "F/-"
+        ],
+        "bowl": [
+          "4U.28.24.0.2",
+          "9H.37.18.0.0",
+          "5O.27.18.0.1",
+          "5F.34.24.0.1",
+          "68.29.18.0.1",
+          "1D3.20.18.0.0"
+        ],
+        "extras": "0.2.4.3.0",
+        "names": {
+          "1D3": "Fawad Ahmed",
+          "4Q": "Kevin Pietersen",
+          "4U": "Andre Russell",
+          "53": "David Hussey",
+          "5A": "James Faulkner",
+          "5F": "Jacques Kallis",
+          "5O": "Clint McKay",
+          "68": "Shane Watson",
+          "7Q": "Glenn Maxwell",
+          "7T": "Luke Wright",
+          "8Y": "John Hastings",
+          "9D": "Peter Handscomb",
+          "9H": "Gurinder Sandhu",
+          "9I": "Adam Zampa",
+          "9J": "Marcus Stoinis",
+          "AQ": "Scott Boland",
+          "F": "Ben Hilfenhaus",
+          "I": "Michael Hussey"
+        },
+        "partnerships": []
+      },
       "runs": 177,
       "team": "Melbourne Stars",
       "wickets": 5

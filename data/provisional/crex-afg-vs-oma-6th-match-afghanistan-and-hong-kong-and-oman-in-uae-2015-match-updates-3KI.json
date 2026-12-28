@@ -5,12 +5,104 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "I6.4.2.1.0.2.4.2.XI.ZV/30.49-134.01/",
+          "K3.69.54.9.1.107.142.2.XM.XN/24.37-107.42/",
+          "HL.8.10.1.0.32.44.1.XJ/20.75-106.99/",
+          "MJ.26.22.3.0.69.90.2.ZV.XH/15.74-109.98/",
+          "JI.17.13.2.1.91.120.2.XM.XI/20.79-114.94/",
+          "MG.14.6.0.2.106.142.2.XM.XN/16.46-145.29/",
+          "ME.14.8.2.0/17.57-124.24",
+          "20Q.1.2.0.0.112.149.4.ZV/-/",
+          "2QP.1.2.0.0.115.151.4.XI/-/",
+          "GT.1.1.0.0/0.00-100.00",
+          "4FJ/-"
+        ],
+        "bowl": [
+          "XI.27.24.0.1",
+          "1WE.24.18.0.0",
+          "XM.30.18.0.3",
+          "XJ.18.24.1.1",
+          "ZV.38.24.0.1",
+          "XK.19.12.0.0"
+        ],
+        "extras": "0.3.1.0.0",
+        "names": {
+          "1WE": "Munis Ansari",
+          "20Q": "Nasim Baras",
+          "2QP": "Sayed Shirzad",
+          "4FJ": "Rokhan Barakzai",
+          "GT": "Yamin Ahmadzai",
+          "HL": "Asghar Afghan",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "K3": "Usman Ghani",
+          "ME": "Gulbadin Naib",
+          "MG": "Shafiqullah Shafiq",
+          "MJ": "Karim Sadiq",
+          "XH": "Jatinder Singh",
+          "XI": "Bilal Khan",
+          "XJ": "Ajay Lalcheta",
+          "XK": "Khawar Ali",
+          "XM": "Mehran Khan",
+          "XN": "Aamir Kaleem",
+          "ZV": "Zeeshan Maqsood"
+        },
+        "partnerships": []
+      },
       "runs": 159,
       "team": "Afghanistan",
       "wickets": 8
     },
     {
       "balls": 109,
+      "card": {
+        "bat": [
+          "ZV.19.7.3.1.8.19.2.2QP.I6/25.81-112.68/",
+          "XK.2.4.0.0.13.22.2.GT.I6/16.18-93.98/",
+          "XM.8.10.1.0.27.31.1.4FJ/10.63-110.37/",
+          "XH.10.18.0.0.55.55.2.JI.4FJ/26.04-111.96/",
+          "1WG.34.31.2.0.89.97.2.20Q.I6/-/",
+          "XN.11.10.1.0.75.78.2.4FJ.I6/18.06-106.21/",
+          "1WC.2.3.0.0.81.85.2.JI.I6/-/",
+          "KS.27.13.5.0.103.127.3.2QP/11.56-125.30/",
+          "XJ.16.10.3.0.109.132.2.GT.1SP/12.62-123.17/",
+          "XI.0.2.0.0.105.127.2.2QP.4FJ/6.00-64.29/",
+          "1WE.0.1.0.0/-"
+        ],
+        "bowl": [
+          "GT.31.19.0.2",
+          "2QP.16.18.0.3",
+          "4FJ.22.18.0.2",
+          "20Q.17.18.0.1",
+          "ME.11.12.0.0",
+          "JI.34.24.0.2"
+        ],
+        "extras": "1.0.2.0.0",
+        "names": {
+          "1SP": "Mirwais Ashraf",
+          "1WC": "Zeeshan Siddiqui",
+          "1WE": "Munis Ansari",
+          "1WG": "Adnan Ilyas",
+          "20Q": "Nasim Baras",
+          "2QP": "Sayed Shirzad",
+          "4FJ": "Rokhan Barakzai",
+          "GT": "Yamin Ahmadzai",
+          "I6": "Mohammad Shahzad",
+          "JI": "Samiullah Shinwari",
+          "KS": "Sultan Ahmed",
+          "ME": "Gulbadin Naib",
+          "XH": "Jatinder Singh",
+          "XI": "Bilal Khan",
+          "XJ": "Ajay Lalcheta",
+          "XK": "Khawar Ali",
+          "XM": "Mehran Khan",
+          "XN": "Aamir Kaleem",
+          "ZV": "Zeeshan Maqsood"
+        },
+        "partnerships": []
+      },
       "runs": 132,
       "team": "Oman",
       "wickets": 10

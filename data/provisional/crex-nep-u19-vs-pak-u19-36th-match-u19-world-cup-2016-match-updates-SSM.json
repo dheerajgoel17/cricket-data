@@ -5,6 +5,53 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "60G.0.3.0.0.3.0.2.10Y.6Z3/-/",
+          "FRX.0.13.0.0.27.3.2.10Y.6YT/-/",
+          "1CT.88.118.6.1.267.219.2.CN.69M/-/",
+          "2PU.13.32.1.0.80.30.2.4NY.10Y/-/",
+          "71Y.117.106.8.3.278.237.2.CN.4NY/-/",
+          "DI6.14.8.2.0.280.238.2.CN.6YT/-/",
+          "3LT.14.10.2.0.296.257.2.4NY.70K/-/",
+          "GE.6.7.0.0.294.255.2.70K.69M/-/",
+          "CUA.1.1.0.0/-",
+          "AQC.0.3.0.0/-",
+          "D0C/-"
+        ],
+        "bowl": [
+          "10Y.22.60.1.2",
+          "69M.53.48.1.0",
+          "4NY.44.48.1.2",
+          "70K.57.54.0.1",
+          "CN.53.60.0.3",
+          "GP2.18.18.0.0",
+          "6YT.10.12.0.0"
+        ],
+        "extras": "0.1.3.1.0",
+        "names": {
+          "10Y": "Aarif Sheikh",
+          "1CT": "Saif Badar",
+          "2PU": "Hassan Khan",
+          "3LT": "Umair Masood",
+          "4NY": "Dipendra Singh Airee",
+          "60G": "Muhammad Umar",
+          "69M": "Kushal Bhurtel",
+          "6YT": "Sunil Dhamala",
+          "6Z3": "Sandeep Sunar",
+          "70K": "Sushil Kandel",
+          "71Y": "Hasan Mohsin",
+          "AQC": "Saif Ali Ghauri",
+          "CN": "Sandeep Lamichhane",
+          "CUA": "Arfan Liaqat",
+          "D0C": "Arsal Sheikh",
+          "DI6": "Salman Fayyaz",
+          "FRX": "Gauhar Hafeez",
+          "GE": "Shadab Khan",
+          "GP2": "Prem Tamang"
+        },
+        "partnerships": []
+      },
       "fow": [
         3,
         27,
@@ -31,6 +78,57 @@
     },
     {
       "balls": 263,
+      "card": {
+        "bat": [
+          "6YT.7.9.0.0.9.8.2.71Y.3LT/-/",
+          "6Z3.4.8.1.0.25.17.2.CUA.GQ4/-/",
+          "6Z1.5.19.1.0.45.23.2.71Y.3LT/-/",
+          "6Z7.15.34.2.0.102.54.2.AQC.FRX/-/",
+          "10Y.1.7.0.0.57.29.2.71Y.FRX/-/",
+          "72G.0.3.0.0.60.29.2.71Y.3LT/-/",
+          "4NY.8.16.1.0.89.46.2.CUA.3LT/-/",
+          "GP2.65.91.11.1/-",
+          "69M.0.10.0.0.124.67.5.AQC/-/",
+          "70K.10.62.1.0.236.111.2.DI6.71Y/-/",
+          "CN.0.6.0.0.263.136.4.60G/-/"
+        ],
+        "bowl": [
+          "CUA.30.60.1.2",
+          "71Y.42.60.0.4",
+          "AQC.9.36.3.2",
+          "D0C.8.41.5.0",
+          "GE.15.24.0.0",
+          "DI6.13.30.2.1",
+          "2PU.16.12.0.0"
+        ],
+        "extras": "0.3.16.2.0",
+        "names": {
+          "10Y": "Aarif Sheikh",
+          "2PU": "Hassan Khan",
+          "3LT": "Umair Masood",
+          "4": "Kuthethur Vasudevadas",
+          "4NY": "Dipendra Singh Airee",
+          "60G": "Muhammad Umar",
+          "69M": "Kushal Bhurtel",
+          "6YT": "Sunil Dhamala",
+          "6Z1": "Yogendra Singh Karki",
+          "6Z3": "Sandeep Sunar",
+          "6Z7": "Raju Rijal",
+          "70K": "Sushil Kandel",
+          "71Y": "Hasan Mohsin",
+          "72G": "Himanshu Dutta",
+          "AQC": "Saif Ali Ghauri",
+          "CN": "Sandeep Lamichhane",
+          "CUA": "Arfan Liaqat",
+          "D0C": "Arsal Sheikh",
+          "DI6": "Salman Fayyaz",
+          "FRX": "Gauhar Hafeez",
+          "GE": "Shadab Khan",
+          "GP2": "Prem Tamang",
+          "GQ4": "Ahmed Shafiq"
+        },
+        "partnerships": []
+      },
       "fow": [
         9,
         25,

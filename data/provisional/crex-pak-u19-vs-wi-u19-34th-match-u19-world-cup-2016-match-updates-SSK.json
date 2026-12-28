@@ -5,6 +5,55 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "4QK.3.15.0.0.21.4.2.2XA.5Z1/-/",
+          "60G.8.24.1.0.52.21.5.IK/-/",
+          "GE.1.5.0.0.32.14.2.2XA.B7/-/",
+          "1CT.10.23.1.0.88.40.2.23B.5YI/-/",
+          "71Y.19.39.1.0.126.57.2.CO.5YI/-/",
+          "3LT.113.114.15.2.295.221.2.5Z1.5YI/-/",
+          "DI6.58.79.3.1/-",
+          "2PU.1.1.0.0/-",
+          "4FR/-",
+          "3CF/-",
+          "GQ4/-"
+        ],
+        "bowl": [
+          "IK.28.60.0.1",
+          "2XA.26.42.2.2",
+          "23B.43.42.1.1",
+          "5Z1.38.60.1.1",
+          "CO.53.60.1.1",
+          "21K.20.24.0.0",
+          "ABQ.14.12.0.0"
+        ],
+        "extras": "4.1.9.0.0",
+        "names": {
+          "1CT": "Saif Badar",
+          "2": "Ganapathi Vignesh",
+          "21K": "Gidron Pope",
+          "23B": "Shamar Springer",
+          "2PU": "Hassan Khan",
+          "2XA": "Chemar Holder",
+          "3CF": "Sameen Gul",
+          "3LT": "Umair Masood",
+          "4FR": "Hayatullah Noori",
+          "4QK": "Zeeshan Malik",
+          "5YI": "Tevin Imlach",
+          "5Z1": "Ryan John",
+          "60G": "Muhammad Umar",
+          "71Y": "Hasan Mohsin",
+          "ABQ": "Jyd Goolie",
+          "B7": "Shimron Hetmyer",
+          "CO": "Keemo Paul",
+          "DI6": "Salman Fayyaz",
+          "GE": "Shadab Khan",
+          "GQ4": "Ahmed Shafiq",
+          "IK": "Alzarri Joseph"
+        },
+        "partnerships": []
+      },
       "fow": [
         21,
         32,
@@ -27,6 +76,54 @@
     },
     {
       "balls": 240,
+      "card": {
+        "bat": [
+          "21K.25.18.2.2.38.45.2.GQ4.71Y/-/",
+          "5YI.54.76.5.0.163.147.4.GE.3CF/-/",
+          "B7.52.42.8.1.115.122.8.GE.3LT/-/",
+          "5YW.7.19.0.0.153.138.4.GE/-/",
+          "23B.37.37.3.2.208.190.2.3CF.GE/-/",
+          "ABQ.26.32.2.0/-",
+          "CO.24.16.4.1/-",
+          "GPJ/-",
+          "5Z1/-",
+          "IK/-",
+          "2XA/-"
+        ],
+        "bowl": [
+          "3CF.32.30.0.1",
+          "2PU.18.12.0.0",
+          "4FR.37.30.0.0",
+          "GQ4.35.42.0.1",
+          "GE.54.60.1.1",
+          "71Y.38.54.0.0",
+          "DI6.13.12.0.0"
+        ],
+        "extras": "1.1.2.0.0",
+        "names": {
+          "2": "Ganapathi Vignesh",
+          "21K": "Gidron Pope",
+          "23B": "Shamar Springer",
+          "2PU": "Hassan Khan",
+          "2XA": "Chemar Holder",
+          "3CF": "Sameen Gul",
+          "3LT": "Umair Masood",
+          "4FR": "Hayatullah Noori",
+          "5YI": "Tevin Imlach",
+          "5YW": "Keacy Carty",
+          "5Z1": "Ryan John",
+          "71Y": "Hasan Mohsin",
+          "ABQ": "Jyd Goolie",
+          "B7": "Shimron Hetmyer",
+          "CO": "Keemo Paul",
+          "DI6": "Salman Fayyaz",
+          "GE": "Shadab Khan",
+          "GPJ": "Michael Frew",
+          "GQ4": "Ahmed Shafiq",
+          "IK": "Alzarri Joseph"
+        },
+        "partnerships": []
+      },
       "fow": [
         38,
         115,
