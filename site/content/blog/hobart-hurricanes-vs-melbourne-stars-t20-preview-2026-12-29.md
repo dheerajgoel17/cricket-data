@@ -1,7 +1,7 @@
 ---
 slug: "hobart-hurricanes-vs-melbourne-stars-t20-preview-2026-12-29"
-title: "Hobart Hurricanes v Melbourne Stars: BBL preview"
-excerpt: "Hobart Hurricanes host Melbourne Stars at Bellerive Oval, with Nathan Ellis returning for the Hurricanes and Sam Harper out for the Stars."
+title: "Hobart Hurricanes vs Melbourne Stars: BBL preview"
+excerpt: "Hobart Hurricanes host Melbourne Stars at Bellerive Oval, with Nathan Ellis back for the Hurricanes and Sam Harper out for the Stars."
 category: "Match preview"
 date: "2026-12-29"
 author: "The Fancy Desk"
@@ -10,39 +10,43 @@ coverText: ["Hobart Hurricanes","Melbourne Stars","T20"]
 coverAlt: "Hobart Hurricanes v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Hobart Hurricanes","Melbourne Stars","BBL 2026-27"]
-keyPoints: ["Nathan Ellis returns to captain the Hurricanes after a side strain","Sam Harper is ruled out for the Stars with a quad injury","Hobart have lost four of their last five matches"]
+keyPoints: ["Nathan Ellis returns to captain the Hurricanes after a side strain","Sam Harper is out with a quad injury; Liam Blackford joins the Stars squad","Hurricanes have 1 win in their last 5; Stars have 2 wins in their last 5","Stars lead the last 8 meetings 5-3"]
 previewFixture: "2026-12-29-hobart-hurricanes-v-melbourne-stars"
-previewInputs: "1w1hyvf"
-previewUpdated: "2026-12-28T10:20Z"
+previewInputs: "1q0k9x3"
+previewUpdated: "2026-12-28T12:20Z"
 ---
 
 ## Match overview
 
-Hobart Hurricanes meet Melbourne Stars at Bellerive Oval in BBL 2026-27, with the match starting at 08:15 UTC. cricket.com.au reports that Nathan Ellis is set to retake the Hurricanes captaincy in his first match of the season after recovering from a side strain.
+Hobart Hurricanes meet Melbourne Stars in BBL 2026-27 at Bellerive Oval, Hobart, with the match starting at 2026-12-29 08:15 UTC.
 
-The Stars come into the game after a Boxing Day win over the Perth Scorchers.
+Cricket.com.au reports that Nathan Ellis is set to captain the Hurricanes in his first match of the season after recovering from a side strain, while the Stars are without Sam Harper because of a quad injury.
 
 *From: cricket.com.au, Melbourne Stars.*
 
 ## Form and head-to-head
 
-Hobart Hurricanes have won 1 and lost 4 of their last 5 matches, including a defeat to Melbourne Stars on 21 January 2026. Melbourne Stars have won 2 and lost 3 of their last 5, most recently beating Perth Scorchers on 26 December 2026.
+Hobart Hurricanes have 1 win and 4 losses in their last 5 matches, including a loss to Melbourne Renegades on 2026-12-24.
 
-In the last 8 meetings between the sides, Melbourne Stars have won 5 and Hobart Hurricanes 3.
+Melbourne Stars have 2 wins and 3 losses in their last 5 matches, most recently beating Perth Scorchers on 2026-12-26.
+
+In the last 8 meetings in this format, Melbourne Stars have 5 wins and Hobart Hurricanes have 3.
 
 ## Expected XIs
 
-cricket.com.au lists Nathan Ellis as Hurricanes captain and notes that Iain Carlisle has dropped out of the squad for the returning skipper. The Stars squad includes Peter Siddle as captain, Finn Allen, Glenn Maxwell and Liam Blackford, with Sam Harper ruled out through a quad injury.
+Cricket.com.au reports that Nathan Ellis returns to the Hurricanes squad in place of Iain Carlisle, with Ellis named as captain.
 
-The Melbourne Stars' own squad update says Blackford is included in the match-day squad for the first time.
+Cricket.com.au and the Melbourne Stars report that Liam Blackford replaces Sam Harper in the Stars squad after Harper was ruled out with a quad injury.
 
-*From: cricket.com.au, Melbourne Stars.*
+*From: cricket.com.au, Melbourne Stars, Honeyball.*
 
 ## Key players
 
-cricket.com.au singles out Rishad Hossain, noting the spinner's economy rate of 6.33 this season and his record at the venue last season.
+Cricket.com.au highlights Rishad Hossain for the Hurricanes, noting his economy rate at the venue last season and his wickets as a spinner.
 
-The Melbourne Stars' squad update notes that Finn Allen blasted 52 runs in his club debut, while Peter Siddle took 2-13 and Glenn Maxwell 3-17 against the Scorchers.
+Cricket.com.au also singles out Jamie Overton for the Stars, citing his wickets in pivotal moments this season.
+
+The Melbourne Stars report that Finn Allen made 52 runs on his club debut and that Peter Siddle and Glenn Maxwell led the bowling against Perth Scorchers.
 
 *From: cricket.com.au, Melbourne Stars.*
 
@@ -62,7 +66,7 @@ The Melbourne Stars' squad update notes that Finn Allen blasted 52 runs in his c
 
 [See every line for this match](/fixture/2026-12-29-hobart-hurricanes-v-melbourne-stars)
 
-*Prices as of 10:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 12:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
@@ -70,3 +74,4 @@ This preview is our own summary of what these outlets published; team form, head
 
 - [Hobart Hurricanes v Melbourne Stars: match preview](https://www.cricket.com.au/news/4628658/hobart-hurricanes-melbourne-stars-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
 - [BBL Squad: Harper sidelined for Hurricanes clash](https://www.melbournestars.com.au/news/4628669/bbl-squad-harper-sidelined-ahead-of-hurricanes-clash?) (Melbourne Stars)
+- [Stars &amp; Hurricanes squads, Harper out, Blackford &amp; Ellis in](https://honeyball.com.au/2026/12/28/stars-hurricanes-squads-harper-out-blackford-ellis-in/) (Honeyball)
