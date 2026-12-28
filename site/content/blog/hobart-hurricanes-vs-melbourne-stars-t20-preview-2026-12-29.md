@@ -1,7 +1,7 @@
 ---
 slug: "hobart-hurricanes-vs-melbourne-stars-t20-preview-2026-12-29"
 title: "Hobart Hurricanes vs Melbourne Stars: BBL preview"
-excerpt: "Hobart Hurricanes host Melbourne Stars at Bellerive Oval, with the Stars holding a 5-3 edge in their last 8 meetings."
+excerpt: "Hobart Hurricanes host Melbourne Stars at Bellerive Oval, with the Stars holding the better recent form and head-to-head record."
 category: "Match preview"
 date: "2026-12-29"
 author: "The Fancy Desk"
@@ -10,37 +10,37 @@ coverText: ["Hobart Hurricanes","Melbourne Stars","T20"]
 coverAlt: "Hobart Hurricanes v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Hobart Hurricanes","Melbourne Stars","BBL 2026-27"]
-keyPoints: ["Hobart Hurricanes have 1 win in their last 5 games","Melbourne Stars have 2 wins in their last 5 games","Stars lead the head-to-head 5-3 over the last 8 meetings","Bellerive Oval has hosted 139 matches, with an average first-innings score of 156"]
+keyPoints: ["Hobart Hurricanes have 1 win in their last 5 matches","Melbourne Stars have 2 wins in their last 5 matches","Melbourne Stars lead the last 8 meetings 5-3","Bellerive Oval has hosted 139 matches, averaging 156 in the first innings"]
 previewFixture: "2026-12-29-hobart-hurricanes-v-melbourne-stars"
-previewInputs: "ny172d"
-previewUpdated: "2026-12-27T20:45Z"
+previewInputs: "1ju16ee"
+previewUpdated: "2026-12-28T01:19Z"
 ---
 
 ## Match overview
 
-Hobart Hurricanes and Melbourne Stars meet at Bellerive Oval in the BBL 2026-27. The figures show the Stars with 5 wins to the Hurricanes' 3 across the last 8 meetings in this format.
+Hobart Hurricanes meet Melbourne Stars in a T20 clash at Bellerive Oval, Hobart. The Hurricanes have 1 win from their last 5 matches, while the Stars have 2 wins from their last 5.
 
-Hobart Hurricanes have 1 win and 4 losses in their last 5 games, while Melbourne Stars have 2 wins and 3 losses in their last 5.
+In the last 8 meetings between the sides, Melbourne Stars have 5 wins to Hobart Hurricanes' 3.
 
 *From: cricket.com.au, Fox Sports.*
 
 ## Venue, pitch and conditions
 
-Bellerive Oval has hosted 139 matches, with an average first-innings score of 156 and a 47% win rate for teams batting first across 133 decided matches, according to the figures.
+Bellerive Oval has hosted 139 matches, with an average first-innings score of 156 and a bat-first win percentage of 47 across 133 decided matches.
 
 *From: cricket.com.au.*
 
 ## Form and head-to-head
 
-Hobart Hurricanes' recent run includes a win over Melbourne Stars on 2026-01-21, followed by losses to Sydney Sixers, Brisbane Heat, Perth Scorchers and Melbourne Renegades.
+Hobart Hurricanes' last 5 results are W, L, L, L, L, including a win over Melbourne Stars on 2026-01-21.
 
-Melbourne Stars' last 5 games include wins over Adelaide Strikers on 2026-12-18 and Perth Scorchers on 2026-12-26, with losses to Perth Scorchers, Hobart Hurricanes and Brisbane Heat.
+Melbourne Stars' last 5 results are L, L, W, L, W, with a loss to Hobart Hurricanes on 2026-01-21 and a win over Perth Scorchers on 2026-12-26.
 
 ## Key players
 
-Cricket.com.au's preview also highlights Will Malajczuk, describing the 19-year-old allrounder's start to his maiden BBL campaign.
+Fox Sports singles out Marcus Stoinis, who scored 62 off 31 in a previous Stars win over the Hurricanes.
 
-*From: cricket.com.au.*
+*From: Fox Sports.*
 
 ## Our lines to watch
 
@@ -54,11 +54,11 @@ Cricket.com.au's preview also highlights Will Malajczuk, describing the 19-year-
 
 - **Melbourne Stars: if bats first, 6 overs: under 49.5** at 2.00 (Reddybook Fancy). Landed in 16 of the last 20; model edge +40%.
 - **Melbourne Stars: if bats first, sixes: under 6.5** at 2.00 (Reddybook Fancy). Landed in 16 of the last 20; model edge +40%.
-- **Melbourne Stars: if bats first, 20 overs: under 175.5** at 2.00 (Reddybook Fancy). Landed in 16 of the last 20; model edge +40%.
+- **Melbourne Stars: if bats first, 20 overs: under 176.5** at 2.00 (Reddybook Fancy). Landed in 16 of the last 20; model edge +40%.
 
 [See every line for this match](/fixture/2026-12-29-hobart-hurricanes-v-melbourne-stars)
 
-*Prices as of 20:45 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 01:19 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
