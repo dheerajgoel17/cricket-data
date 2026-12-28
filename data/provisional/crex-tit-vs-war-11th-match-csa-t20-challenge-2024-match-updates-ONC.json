@@ -5,12 +5,107 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1DQ.5.13.0.0.25.25.2.KU.1EN/34.10-138.76/",
+          "73Y.50.37.5.2.81.105.2.1EP.EY/28.00-115.86/",
+          "8II.14.14.0.1.49.58.2.EY.1EP/29.21-110.54/",
+          "2OR.56.34.4.4/25.15-139.15",
+          "5ZT.27.18.4.0.111.168.2.2ON.EY/30.25-153.81/",
+          "1F8.17.7.1.1.120.185.2.1EN.769/16.90-116.15/",
+          "YO/16.15-111.51",
+          "5HV/20.29-101.43",
+          "73K/15.33-173.58",
+          "742/5.00-50.00",
+          "DLX/2.00-100.00"
+        ],
+        "bowl": [
+          "EY.21.18.0.1",
+          "2ON.22.24.0.1",
+          "LS.14.6.0.0",
+          "KU.39.24.0.1",
+          "D6.25.18.0.0",
+          "1EN.35.18.0.1",
+          "1EP.20.12.0.1"
+        ],
+        "extras": "4.5.4.3.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DQ": "Matthew Breetzke",
+          "1EN": "Corbin Bosch",
+          "1EP": "Dayyaan Galiem",
+          "1F8": "Patrick Kruger",
+          "2ON": "Lizaad Williams",
+          "2OR": "Marco Jansen",
+          "5HV": "Andile Mokgakane",
+          "5ZT": "Tristan Stubbs",
+          "73K": "Beyers Swanepoel",
+          "73Y": "Jiveshan Pillay",
+          "742": "Nealan van Heerden",
+          "769": "Dewald Brevis",
+          "8II": "Jordan Hermann",
+          "D6": "Tabraiz Shamsi",
+          "DLX": "Siya Simetu",
+          "EY": "Aiden Markram",
+          "KU": "Junior Dala",
+          "LS": "Aaron Phangiso",
+          "YO": "Sinethemba Qeshile"
+        },
+        "partnerships": []
+      },
       "runs": 185,
       "team": "Warriors",
       "wickets": 5
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "1F5.1.1.0.0.4.1.4.73K/20.55-124.86/",
+          "769.50.29.5.3.63.96.2.1F8.8II/29.03-137.66/",
+          "5H5.34.27.4.1.49.72.2.1F8.742/18.00-92.31/",
+          "EY.25.25.1.1.102.159.2.DLX.1DQ/30.74-127.20/",
+          "K0.9.7.0.1.79.121.1.2OR/35.40-146.16/",
+          "1EP.32.12.2.3.99.158.1.DLX/42.33-130.93/",
+          "1EN.7.8.1.0.110.167.1.DLX/26.00-107.96/",
+          "LS.5.5.0.0/9.95-97.10",
+          "KU.11.6.2.0/12.62-116.31",
+          "2ON/42.00-93.33",
+          "D6/4.71-53.66"
+        ],
+        "bowl": [
+          "73K.27.24.0.0",
+          "2OR.49.24.0.1",
+          "742.44.24.0.0",
+          "DLX.20.24.0.3",
+          "1F8.22.18.0.2",
+          "5HV.19.6.0.0"
+        ],
+        "extras": "1.1.7.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "1DQ": "Matthew Breetzke",
+          "1EN": "Corbin Bosch",
+          "1EP": "Dayyaan Galiem",
+          "1F5": "Sibonelo Makhanya",
+          "1F8": "Patrick Kruger",
+          "2ON": "Lizaad Williams",
+          "2OR": "Marco Jansen",
+          "5H5": "Rivaldo Moonsamy",
+          "5HV": "Andile Mokgakane",
+          "73K": "Beyers Swanepoel",
+          "742": "Nealan van Heerden",
+          "769": "Dewald Brevis",
+          "8II": "Jordan Hermann",
+          "D6": "Tabraiz Shamsi",
+          "DLX": "Siya Simetu",
+          "EY": "Aiden Markram",
+          "K0": "Heinrich Klaasen",
+          "KU": "Junior Dala",
+          "LS": "Aaron Phangiso"
+        },
+        "partnerships": []
+      },
       "runs": 183,
       "team": "Titans",
       "wickets": 7

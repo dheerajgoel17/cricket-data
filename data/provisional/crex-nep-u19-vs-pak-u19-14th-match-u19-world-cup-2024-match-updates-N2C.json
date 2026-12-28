@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "731.6.12.0.0.26.29.1.DEZ/90.00-86.54/",
+          "72W.39.68.4.1.160.96.2.9ME.7MU/-/",
+          "D0Y.6.10.1.0.41.43.2.DEZ.9ME/2.00-14.29/",
+          "72L.23.37.3.0.103.80.2.7MU.D1F/36.00-105.88/",
+          "D14.4.15.0.0.126.85.2.9ME.7MU/0.00-0.00/",
+          "7SA.18.47.0.0.224.127.2.D21.9ME/2.00-20.00/",
+          "D0Z.26.58.0.1.281.172.2.7N0.9T4/-/",
+          "D11.13.17.2.0.254.148.1.9ME/0.00-0.00/",
+          "D12.20.24.0.0.299.197.3.D1F/33.00-63.46/",
+          "72E.16.11.1.1/14.00-53.85",
+          "72I.0.1.0.0.300.197.3.D1F/-/"
+        ],
+        "bowl": [
+          "D1F.48.48.0.2",
+          "D21.35.30.0.1",
+          "DEZ.12.18.0.2",
+          "7N0.46.48.0.1",
+          "7MU.15.60.1.1",
+          "9ME.23.60.2.3",
+          "9PC.16.36.2.0"
+        ],
+        "extras": "0.2.24.0.0",
+        "names": {
+          "72E": "Aakash Chand",
+          "72I": "Durgesh Gupta",
+          "72L": "Dev Khanal",
+          "72W": "Bipin Rawal",
+          "731": "Arjun Kumal",
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "7SA": "Gulshan Jha",
+          "9ME": "Arafat Minhas",
+          "9PC": "Haroon Arshad",
+          "9T4": "Saad Baig",
+          "D0Y": "Aakash Tripathi",
+          "D0Z": "Deepak Dumre",
+          "D11": "Dipesh Kandel",
+          "D12": "Subash Bhandari",
+          "D14": "Uttam Rangu Thapa Magar",
+          "D1F": "Ubaid Shah",
+          "D21": "Khubaib Khalil",
+          "DEZ": "Ahmad Hassan"
+        },
+        "partnerships": [
+          "731.6.12.72W.16.14.29.33",
+          "72W.6.5.D0Y.6.10.14.17",
+          "72W.9.25.72L.23.37.37.66",
+          "72W.1.8.D14.4.15.5.23",
+          "72W.7.16.7SA.4.18.11.34",
+          "7SA.14.29.D0Z.10.35.31.69",
+          "D0Z.5.13.D11.13.17.21.32",
+          "D0Z.11.10.D12.12.17.24.28",
+          "D12.8.7.72E.16.11.25.19",
+          "72E.0.0.72I.0.1.0.1"
+        ]
+      },
       "runs": 197,
       "team": "Nepal U19",
       "wickets": 10
     },
     {
       "balls": 286,
+      "card": {
+        "bat": [
+          "9MH.37.59.4.1.128.80.2.72E.D14/17.00-53.13/",
+          "9N2.37.70.3.1.130.81.2.72E.D0Y/106.00-84.13/",
+          "9ME.8.15.1.0.156.98.2.72E.D0Z/8.00-133.33/",
+          "9M1.63.82.6.0/5.00-100.00",
+          "9T4.0.5.0.0.168.104.2.D0Y.D73/55.00-105.77/",
+          "DEZ.29.37.4.0.253.168.8.D11.72W/8.00-72.73/",
+          "9PC.15.18.2.0/-",
+          "D21/-",
+          "D1F/22.00-183.33",
+          "7MU/0.00-0.00",
+          "7N0/4.00-100.00"
+        ],
+        "bowl": [
+          "7SA.29.60.1.0",
+          "72I.38.42.0.0",
+          "72E.34.54.0.3",
+          "D12.48.60.0.0",
+          "D11.34.48.1.1",
+          "D0Y.10.12.0.1",
+          "72L.3.6.0.0",
+          "D0Z.4.4.0.0"
+        ],
+        "extras": "0.1.11.0.0",
+        "names": {
+          "72E": "Aakash Chand",
+          "72I": "Durgesh Gupta",
+          "72L": "Dev Khanal",
+          "72W": "Bipin Rawal",
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "7SA": "Gulshan Jha",
+          "8": "Shadab Jakati",
+          "9M1": "Azan Awais",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9T4": "Saad Baig",
+          "D0Y": "Aakash Tripathi",
+          "D0Z": "Deepak Dumre",
+          "D11": "Dipesh Kandel",
+          "D12": "Subash Bhandari",
+          "D14": "Uttam Rangu Thapa Magar",
+          "D1F": "Ubaid Shah",
+          "D21": "Khubaib Khalil",
+          "D73": "Dipak Bohra",
+          "DEZ": "Ahmad Hassan"
+        },
+        "partnerships": [
+          "9MH.37.59.9N2.37.69.80.133",
+          "9N2.0.1.9ME.1.1.1.2",
+          "9ME.7.14.9M1.8.12.17.28",
+          "9M1.6.7.9T4.0.5.6.12",
+          "9M1.32.47.DEZ.29.37.64.89",
+          "9M1.17.16.9PC.15.18.33.34"
+        ]
+      },
       "runs": 201,
       "team": "Pakistan U19",
       "wickets": 5

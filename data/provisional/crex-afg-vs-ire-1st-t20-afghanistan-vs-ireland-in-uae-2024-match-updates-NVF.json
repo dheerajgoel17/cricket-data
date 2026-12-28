@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "GV.22.14.2.1.27.38.2.1CG.10U/23.27-124.72/",
+          "IE.25.27.2.1.62.66.2.CE.10Q/27.95-135.73/",
+          "XX.4.13.0.0.46.54.2.7SO.8S/21.08-122.70/",
+          "10T.56.34.7.2/23.42-120.72",
+          "3LV.0.1.0.0.63.66.1.CE/23.57-129.25/",
+          "5GL.1.4.0.0.67.72.1.7SO/10.00-112.24/",
+          "10S.16.20.2.0.102.107.2.CE.7SO/20.00-132.53/",
+          "ZX.10.7.0.1/14.18-121.67",
+          "KJ/14.32-127.10",
+          "LE/8.45-78.81",
+          "6AR/15.00-83.33"
+        ],
+        "bowl": [
+          "5XK.20.18.0.0",
+          "1CG.22.18.0.1",
+          "1CE.52.24.0.0",
+          "CE.19.24.0.3",
+          "7SO.16.24.0.2",
+          "8S.9.12.0.0"
+        ],
+        "extras": "9.2.4.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10S": "Gareth Delany",
+          "10T": "Harry Tector",
+          "10U": "Rahmanullah Gurbaz",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "3LV": "Curtis Campher",
+          "5GL": "Neil Rock",
+          "5XK": "Fazalhaq Farooqi",
+          "6AR": "Ben White",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "CE": "Rashid Khan",
+          "GV": "Andrew Balbirnie",
+          "IE": "Paul Stirling",
+          "KJ": "Barry McCarthy",
+          "LE": "Joshua Little",
+          "XX": "Lorcan Tucker",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "GV.21.13.IE.12.13.38.26",
+          "IE.9.6.XX.4.13.16.19",
+          "IE.4.8.10T.8.8.12.16",
+          "10T.0.0.3LV.0.1.0.1",
+          "10T.0.0.5GL.1.4.6.4",
+          "10T.15.14.10S.16.21.35.35",
+          "10T.32.11.ZX.10.7.42.18"
+        ]
+      },
       "runs": 149,
       "team": "Ireland",
       "wickets": 6
     },
     {
       "balls": 112,
+      "card": {
+        "bat": [
+          "10U.0.1.0.0.1.0.2.ZX.3LV/26.29-138.92/",
+          "17A.1.5.0.0.10.4.2.LE.10T/5.67-56.67/",
+          "10Q.11.16.1.0.51.50.2.KJ.10T/28.07-106.07/",
+          "1CG.0.1.0.0.11.4.1.LE/15.00-116.33/",
+          "163.32.22.6.0.38.43.2.6AR.KJ/16.00-200.00/",
+          "8S.25.21.1.1.87.92.2.6AR.10T/22.69-138.95/",
+          "93D.16.17.1.0.77.79.2.6AR.3LV/-/",
+          "7SO.0.1.0.0.78.79.1.6AR/-/",
+          "CE.5.10.0.0.97.98.2.LE.10T/14.80-129.37/",
+          "1CE.13.15.1.1.112.111.2.KJ.10S/6.25-73.53/",
+          "5XK.2.4.0.0/1.00-33.33"
+        ],
+        "bowl": [
+          "ZX.26.18.0.1",
+          "LE.18.24.0.3",
+          "KJ.14.22.0.2",
+          "10S.32.24.0.0",
+          "6AR.20.24.0.4"
+        ],
+        "extras": "0.1.4.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10S": "Gareth Delany",
+          "10T": "Harry Tector",
+          "10U": "Rahmanullah Gurbaz",
+          "163": "Mohammad Ishaq",
+          "17A": "Sediqullah Atal",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "3LV": "Curtis Campher",
+          "5XK": "Fazalhaq Farooqi",
+          "6AR": "Ben White",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93D": "Ijaz Ahmadzai",
+          "CE": "Rashid Khan",
+          "KJ": "Barry McCarthy",
+          "LE": "Joshua Little",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "10U.0.1.17A.0.0.0.1",
+          "17A.1.5.10Q.2.4.4.9",
+          "10Q.0.0.1CG.0.1.0.1",
+          "10Q.7.7.163.29.20.38.27",
+          "10Q.3.7.8S.4.6.8.13",
+          "8S.10.10.93D.16.17.29.27",
+          "8S.0.0.7SO.0.1.0.1",
+          "8S.11.5.CE.2.4.13.9",
+          "CE.3.6.1CE.2.4.6.10",
+          "1CE.11.11.5XK.2.4.13.15"
+        ]
+      },
       "runs": 111,
       "team": "Afghanistan",
       "wickets": 10

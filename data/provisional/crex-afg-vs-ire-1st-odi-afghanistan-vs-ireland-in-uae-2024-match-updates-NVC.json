@@ -5,12 +5,123 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.121.117.8.6.234.212.1.4WH/35.00-87.09/",
+          "10Q.60.93.4.2.186.150.1.4WH/48.50-81.51/",
+          "1CG.19.20.0.1.229.207.2.4WH.3LV/49.71-96.94/",
+          "8S.40.27.3.2.289.287.3.6A6/26.87-86.35/",
+          "IM.2.5.0.0.242.216.2.26L.ZX/36.87-71.53/",
+          "4EK.50.33.6.1/32.46-67.85",
+          "ME.8.5.0.1/19.73-74.62",
+          "YG/26.64-67.94",
+          "174/10.33-75.61",
+          "93C/-",
+          "5XK/3.20-28.07"
+        ],
+        "bowl": [
+          "ZX.79.60.1.0",
+          "6A6.40.54.0.1",
+          "26L.59.60.1.1",
+          "4WH.55.60.0.3",
+          "3LV.32.24.0.0",
+          "NH.23.36.0.0",
+          "KB.16.6.0.0"
+        ],
+        "extras": "1.5.4.0.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "174": "Noor Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "26L": "Craig Young",
+          "3LV": "Curtis Campher",
+          "4EK": "Hashmatullah Shahidi",
+          "4WH": "Theo van Woerkom",
+          "5XK": "Fazalhaq Farooqi",
+          "6A6": "Graham Hume",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "IM": "Rahmat Shah",
+          "KB": "George Dockrell",
+          "ME": "Gulbadin Naib",
+          "NH": "Andy McBrine",
+          "YG": "Ikram Alikhil",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "10U.84.93.10Q.60.93.150.189",
+          "10U.37.23.1CG.19.20.57.44",
+          "10U.0.1.8S.5.4.5.5",
+          "8S.2.3.IM.2.5.4.8",
+          "8S.33.20.4EK.36.27.71.47",
+          "4EK.14.6.ME.8.5.23.11"
+        ]
+      },
       "runs": 310,
       "team": "Afghanistan",
       "wickets": 5
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "GV.4.18.0.0.37.16.1.5XK/32.29-75.17/",
+          "IE.5.9.0.0.22.10.2.1CG.YG/37.89-87.21/",
+          "3LV.9.19.1.0.61.34.1.5XK/34.88-81.42/",
+          "10T.138.147.9.3.297.271.2.ME.8S/48.67-83.69/",
+          "XX.85.76.8.2.234.207.2.5XK.YG/21.51-78.60/",
+          "KB.5.10.0.0.256.223.2.174.7SO/23.84-81.55/",
+          "ZX.4.10.0.0.276.247.1.5XK/19.80-113.47/",
+          "NH.0.2.0.0.279.249.2.1CG.ME/18.36-70.18/",
+          "6A6.9.8.1.0/27.00-57.45",
+          "4WH.2.2.0.0/0.00-0.00",
+          "26L/10.42-79.62"
+        ],
+        "bowl": [
+          "5XK.51.60.1.4",
+          "1CG.47.60.0.2",
+          "93C.34.36.0.0",
+          "ME.38.36.0.1",
+          "174.61.60.0.1",
+          "8S.36.48.0.0"
+        ],
+        "extras": "0.8.5.1.0",
+        "names": {
+          "10T": "Harry Tector",
+          "174": "Noor Ahmad",
+          "1CG": "Azmatullah Omarzai",
+          "2": "Ganapathi Vignesh",
+          "26L": "Craig Young",
+          "3LV": "Curtis Campher",
+          "4WH": "Theo van Woerkom",
+          "5XK": "Fazalhaq Farooqi",
+          "6A6": "Graham Hume",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "GV": "Andrew Balbirnie",
+          "IE": "Paul Stirling",
+          "KB": "George Dockrell",
+          "ME": "Gulbadin Naib",
+          "NH": "Andy McBrine",
+          "XX": "Lorcan Tucker",
+          "YG": "Ikram Alikhil",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "GV.3.13.IE.5.9.10.22",
+          "GV.1.5.3LV.5.10.6.15",
+          "3LV.4.9.10T.13.15.18.25",
+          "10T.81.97.XX.85.76.173.176",
+          "10T.11.12.KB.5.10.16.22",
+          "10T.18.11.ZX.4.10.24.21",
+          "10T.1.1.NH.0.2.2.4",
+          "10T.14.11.6A6.8.7.22.18",
+          "6A6.1.1.4WH.2.2.4.3"
+        ]
+      },
       "runs": 275,
       "team": "Ireland",
       "wickets": 8

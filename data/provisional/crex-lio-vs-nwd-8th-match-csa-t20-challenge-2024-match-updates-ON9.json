@@ -5,12 +5,121 @@
   "innings": [
     {
       "balls": 110,
+      "card": {
+        "bat": [
+          "1F6.10.10.2.0.15.12.2.82M.1FG/24.41-122.22/",
+          "9PS.15.13.1.1.41.39.2.880.JF/29.33-133.33/",
+          "1FO.13.17.1.0.39.38.2.880.2OM/25.76-111.17/",
+          "5M7.1.3.0.0.45.41.1.JF/29.83-132.59/",
+          "1ES.12.13.0.0.74.77.2.2OM.11X/19.05-119.40/",
+          "128.33.26.3.1.92.95.8.11X.1FG/24.03-110.27/",
+          "1FB.11.11.1.0.94.96.2.11X.2OM/13.71-139.52/",
+          "5TF.4.7.0.0.107.102.2.82M.OO/23.40-164.79/",
+          "74H.1.5.0.0.101.99.2.880.1FG/3.50-95.45/",
+          "762.2.3.0.0/11.50-58.97",
+          "8IF.0.2.0.0.110.103.1.LM/0.00-0.00/"
+        ],
+        "bowl": [
+          "82M.11.18.0.2",
+          "11X.14.18.0.2",
+          "2OM.20.18.0.1",
+          "LM.17.14.0.1",
+          "880.23.24.0.3",
+          "JF.18.18.0.1"
+        ],
+        "extras": "0.0.1.0.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "128": "Senuran Muthusamy",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1FB": "Migael Pretorius",
+          "1FG": "Ryan Rickelton",
+          "1FO": "Raynard van Tonder",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "5M7": "Rubin Hermann",
+          "5TF": "Duan Jansen",
+          "74H": "Bamanye Xenxe",
+          "762": "Caleb Seleka",
+          "82M": "Kwena Maphaka",
+          "880": "Junaid Dawood",
+          "8IF": "Irvin Modimokoane",
+          "9PS": "Meeka-eel Prince",
+          "JF": "Reeza Hendricks",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "1F6.10.10.9PS.15.13.103.110",
+          "9PS.0.0.1FO.13.17.0.0",
+          "1FO.0.0.5M7.1.3.0.0",
+          "5M7.0.0.1ES.12.13.0.0",
+          "1ES.0.0.128.33.26.0.0",
+          "128.0.0.1FB.11.11.0.0",
+          "1FB.0.0.5TF.4.7.0.0",
+          "5TF.0.0.74H.1.5.0.0",
+          "74H.0.0.762.2.3.0.0",
+          "762.0.0.8IF.0.2.0.0"
+        ]
+      },
       "runs": 103,
       "team": "North West Dragons",
       "wickets": 10
     },
     {
       "balls": 64,
+      "card": {
+        "bat": [
+          "1FG.34.26.3.0.47.76.2.74H.1ES/24.16-134.82/",
+          "JF.57.30.8.2/33.51-122.32",
+          "F9.9.9.1.0/31.83-127.71",
+          "JS/36.56-131.35",
+          "OO/25.41-130.51",
+          "5XY/34.13-130.62",
+          "2OM/18.40-113.11",
+          "11X/9.62-106.84",
+          "LM/2.50-47.62",
+          "82M/1.00-50.00",
+          "880/4.50-64.29"
+        ],
+        "bowl": [
+          "128.6.6.0.0",
+          "5TF.12.6.0.0",
+          "1FB.21.12.0.0",
+          "8IF.9.6.0.0",
+          "1F6.11.6.0.0",
+          "762.22.16.0.0",
+          "74H.22.12.0.1"
+        ],
+        "extras": "0.1.2.1.0",
+        "names": {
+          "11X": "Bjorn Fortuin",
+          "128": "Senuran Muthusamy",
+          "1ES": "Lesiba Ngoepe",
+          "1F6": "Wihan Lubbe",
+          "1FB": "Migael Pretorius",
+          "1FG": "Ryan Rickelton",
+          "2": "Ganapathi Vignesh",
+          "2OM": "Delano Potgieter",
+          "5TF": "Duan Jansen",
+          "5XY": "Mitchell Van Buuren",
+          "74H": "Bamanye Xenxe",
+          "762": "Caleb Seleka",
+          "82M": "Kwena Maphaka",
+          "880": "Junaid Dawood",
+          "8IF": "Irvin Modimokoane",
+          "F9": "Temba Bavuma",
+          "JF": "Reeza Hendricks",
+          "JS": "Rassie van der Dussen",
+          "LM": "Lutho Sipamla",
+          "OO": "Wiaan Mulder"
+        },
+        "partnerships": [
+          "1FG.34.26.JF.57.30.104.64",
+          "JF.0.0.F9.9.9.0.0"
+        ]
+      },
       "runs": 104,
       "team": "Lions",
       "wickets": 1

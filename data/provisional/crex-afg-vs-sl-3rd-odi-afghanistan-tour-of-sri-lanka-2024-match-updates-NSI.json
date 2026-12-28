@@ -6,12 +6,123 @@
   "innings": [
     {
       "balls": 290,
+      "card": {
+        "bat": [
+          "10U.48.57.6.1.104.96.1.8M/34.64-87.20/",
+          "10Q.13.10.3.0.27.39.4.YL/49.81-81.22/",
+          "IM.65.77.7.1.179.166.5.7XP/36.59-71.34/",
+          "4EK.5.8.0.0.120.108.2.8M.65I/32.89-67.86/",
+          "1CG.54.59.4.0.266.237.1.1JR/49.38-97.42/",
+          "YG.32.38.2.1.239.223.1.7XP/26.23-66.73/",
+          "8S.14.21.0.1.280.255.2.7NU.MZ/26.98-86.46/",
+          "KV.4.9.0.0.277.250.2.7NU.4XR/9.43-66.00/",
+          "12A.11.4.1.1.290.266.2.7NU.MZ/1.00-25.00/",
+          "MA.5.5.1.0.285.260.1.1JR/18.50-59.68/",
+          "5XK.0.3.0.0/3.20-29.63"
+        ],
+        "bowl": [
+          "17J.52.36.0.0",
+          "7NU.45.50.0.3",
+          "1JR.44.54.0.2",
+          "7XP.38.60.0.2",
+          "7NM.11.12.0.0",
+          "8M.54.60.0.2",
+          "4XR.17.18.0.0"
+        ],
+        "extras": "0.5.9.1.0",
+        "names": {
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "17J": "Dilshan Madushanka",
+          "1CG": "Azmatullah Omarzai",
+          "1JR": "Asitha Fernando",
+          "2": "Ganapathi Vignesh",
+          "4EK": "Hashmatullah Shahidi",
+          "4XR": "Charith Asalanka",
+          "5XK": "Fazalhaq Farooqi",
+          "65I": "Pathum Nissanka",
+          "7NM": "Janith Liyanage",
+          "7NU": "Pramod Madushan",
+          "7XP": "Dunith Wellalage",
+          "8M": "Akila Dananjaya",
+          "8S": "Mohammad Nabi",
+          "IM": "Rahmat Shah",
+          "KV": "Sharafuddin Ashraf",
+          "MA": "Fareed Ahmad Malik",
+          "MZ": "Sadeera Samarawickrama",
+          "YG": "Ikram Alikhil",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": [
+          "10U.22.17.10Q.13.10.39.27",
+          "10U.26.40.IM.28.37.57.79",
+          "IM.7.8.4EK.5.8.12.16",
+          "IM.30.32.1CG.27.27.58.60",
+          "1CG.20.23.YG.32.38.57.65",
+          "1CG.7.9.8S.7.18.14.27",
+          "8S.7.2.KV.4.9.13.12",
+          "8S.0.1.12A.5.2.5.3",
+          "12A.0.0.MA.5.5.5.5",
+          "12A.6.2.5XK.0.3.6.5"
+        ]
+      },
       "runs": 266,
       "team": "Afghanistan",
       "wickets": 10
     },
     {
       "balls": 212,
+      "card": {
+        "bat": [
+          "65I.118.101.16.2.195.253.2.12A.8S/42.49-89.47/",
+          "YL.91.66.10.5.138.173.2.12A.KV/31.97-90.43/",
+          "F5.40.29.0.4.192.251.1.8S/32.59-86.64/",
+          "MZ.8.5.1.0/38.23-95.87",
+          "4XR.7.13.0.0/43.05-90.65",
+          "7NM/56.33-80.86",
+          "8M/12.13-69.78",
+          "7XP/17.25-76.95",
+          "17J/18.00-46.75",
+          "1JR/1.00-16.67",
+          "7NU/5.67-27.87"
+        ],
+        "bowl": [
+          "5XK.54.30.0.0",
+          "1CG.29.24.0.0",
+          "KV.47.36.0.0",
+          "MA.45.24.0.0",
+          "8S.46.56.0.1",
+          "12A.46.42.0.2"
+        ],
+        "extras": "0.0.1.2.0",
+        "names": {
+          "12A": "Qais Ahmad",
+          "17J": "Dilshan Madushanka",
+          "1CG": "Azmatullah Omarzai",
+          "1JR": "Asitha Fernando",
+          "2": "Ganapathi Vignesh",
+          "4XR": "Charith Asalanka",
+          "5XK": "Fazalhaq Farooqi",
+          "65I": "Pathum Nissanka",
+          "7NM": "Janith Liyanage",
+          "7NU": "Pramod Madushan",
+          "7XP": "Dunith Wellalage",
+          "8M": "Akila Dananjaya",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "KV": "Sharafuddin Ashraf",
+          "MA": "Fareed Ahmad Malik",
+          "MZ": "Sadeera Samarawickrama",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": [
+          "65I.80.73.YL.91.66.173.140",
+          "65I.37.26.F5.40.29.78.55",
+          "65I.1.2.MZ.1.1.2.3",
+          "MZ.7.4.4XR.7.13.14.17"
+        ]
+      },
       "runs": 267,
       "team": "Sri Lanka",
       "wickets": 3

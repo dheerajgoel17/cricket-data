@@ -5,12 +5,118 @@
   "innings": [
     {
       "balls": 296,
+      "card": {
+        "bat": [
+          "DA6.64.55.11.1.111.111.4.C2Y/5.00-83.33/",
+          "CFT.25.29.4.0.65.71.2.B8O.C2Y/40.00-117.65/",
+          "9PR.0.4.0.0.70.72.5.C1Z/44.00-44.90/",
+          "9PT.33.53.2.0.185.169.1.B8O/16.00-47.06/",
+          "CMH.0.9.0.0.124.114.5.C2X/26.00-74.29/",
+          "CFU.0.1.0.0.125.114.1.C2X/0.00-0.00/",
+          "9PP.42.39.5.1.191.169.2.C1Z.C26/65.00-171.05/",
+          "9PO.13.32.0.0.260.211.1.C2X/47.00-87.04/",
+          "COV.17.13.0.2.217.193.2.B8O.C1Z/-/",
+          "DCQ.18.38.1.0.296.230.2.C1Z.C26/-/",
+          "82M.12.23.1.0/1.00-100.00"
+        ],
+        "bowl": [
+          "C2V.50.60.0.0",
+          "97W.48.42.0.0",
+          "C26.9.6.0.0",
+          "C1Z.37.44.1.3",
+          "B8O.28.60.1.3",
+          "6TX.31.24.0.0",
+          "C2X.26.60.2.3"
+        ],
+        "extras": "0.1.5.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6TX": "Luc Benkenstein",
+          "82M": "Kwena Maphaka",
+          "97W": "Dominic Kelly",
+          "9PO": "Juan James",
+          "9PP": "Dewan Marais",
+          "9PR": "David Teeger",
+          "9PT": "Richard Seletswane",
+          "B8O": "Eddie Jack",
+          "C1Z": "Jaydn Kennick Denly",
+          "C26": "Noah Thain",
+          "C2V": "Farhan Ahmed",
+          "C2X": "Tazeem Chaudry Ali",
+          "C2Y": "Jack Carney",
+          "CFT": "Lhuan-dre Pretorius",
+          "CFU": "Romashan Pillay",
+          "CMH": "Oliver Whitehead",
+          "COV": "Tristan Luus",
+          "DA6": "Steve Stolk",
+          "DCQ": "Nqobani Mokoena"
+        },
+        "partnerships": [
+          "DA6.44.36.CFT.25.29.71.67",
+          "DA6.1.1.9PR.0.4.1.5",
+          "DA6.19.18.9PT.18.23.39.42",
+          "9PT.2.4.CMH.0.9.3.14",
+          "9PT.0.0.CFU.0.1.0.1",
+          "9PT.13.26.9PP.42.34.55.60",
+          "9PP.0.5.9PO.0.1.0.6",
+          "9PO.6.13.COV.17.13.24.27",
+          "9PO.7.18.DCQ.11.25.18.43",
+          "DCQ.7.13.82M.12.23.19.36"
+        ]
+      },
       "runs": 230,
       "team": "South Africa U19",
       "wickets": 10
     },
     {
       "balls": 171,
+      "card": {
+        "bat": [
+          "C1Z.1.6.0.0.11.8.1.COV/40.00-80.00/",
+          "B8L.48.67.5.1.135.100.1.CFU/27.50-125.71/",
+          "C26.63.82.8.0/17.67-60.23",
+          "8UW.9.17.1.0/48.20-88.93",
+          "6TX/13.75-77.46",
+          "CDM/0.00-0.00",
+          "C2Y/41.67-66.84",
+          "97W/29.40-85.47",
+          "B8O/6.00-81.82",
+          "C2V/2.00-20.00",
+          "C2X/16.00-39.02"
+        ],
+        "bowl": [
+          "82M.26.36.0.0",
+          "COV.19.33.0.1",
+          "9PO.40.42.0.0",
+          "DCQ.27.30.0.0",
+          "CFU.19.30.0.1"
+        ],
+        "extras": "0.6.9.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6TX": "Luc Benkenstein",
+          "82M": "Kwena Maphaka",
+          "8UW": "Hamza Shaikh",
+          "97W": "Dominic Kelly",
+          "9PO": "Juan James",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C1Z": "Jaydn Kennick Denly",
+          "C26": "Noah Thain",
+          "C2V": "Farhan Ahmed",
+          "C2X": "Tazeem Chaudry Ali",
+          "C2Y": "Jack Carney",
+          "CDM": "Charlie Allison",
+          "CFU": "Romashan Pillay",
+          "COV": "Tristan Luus",
+          "DCQ": "Nqobani Mokoena"
+        },
+        "partnerships": [
+          "C1Z.1.6.B8L.6.5.8.12",
+          "B8L.42.62.C26.40.63.92.128",
+          "C26.23.19.8UW.9.17.37.37"
+        ]
+      },
       "runs": 137,
       "team": "England U19",
       "wickets": 2

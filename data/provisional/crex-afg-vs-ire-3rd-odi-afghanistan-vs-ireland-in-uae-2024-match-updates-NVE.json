@@ -5,12 +5,127 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.51.53.7.1.108.85.3.NH/37.26-88.28/",
+          "10Q.22.31.3.0.65.62.2.KJ.3LV/48.90-80.61/",
+          "IM.4.9.0.0.82.73.2.ZX.XX/36.53-71.50/",
+          "4EK.69.103.4.0.272.207.5.ZX/33.23-68.72/",
+          "1CG.4.9.0.0.130.96.4.10T.NH/47.67-96.88/",
+          "8S.48.62.3.0.256.193.2.4WH.10T/26.98-86.78/",
+          "YG.2.4.0.0.264.202.1.10T/26.64-67.94/",
+          "7SO.10.8.1.0.282.219.2.KJ.XX/-/",
+          "93C.5.8.0.0.286.221.1.ZX/0.00-0.00/",
+          "7SI.9.7.0.1/-",
+          "5XK.5.7.0.0/3.20-28.07"
+        ],
+        "bowl": [
+          "ZX.51.60.0.3",
+          "6A6.40.48.0.0",
+          "KJ.42.54.0.2",
+          "4WH.46.60.0.1",
+          "NH.36.60.0.1",
+          "10T.17.18.0.1"
+        ],
+        "extras": "0.4.2.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10Q": "Ibrahim Zadran",
+          "10T": "Harry Tector",
+          "10U": "Rahmanullah Gurbaz",
+          "1CG": "Azmatullah Omarzai",
+          "3LV": "Curtis Campher",
+          "4EK": "Hashmatullah Shahidi",
+          "4WH": "Theo van Woerkom",
+          "5XK": "Fazalhaq Farooqi",
+          "6A6": "Graham Hume",
+          "7SI": "Naveed Zadran",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "IM": "Rahmat Shah",
+          "KJ": "Barry McCarthy",
+          "NH": "Andy McBrine",
+          "XX": "Lorcan Tucker",
+          "YG": "Ikram Alikhil",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "10U.39.34.10Q.22.31.62.66",
+          "10U.7.8.IM.4.9.11.17",
+          "10U.5.11.4EK.6.15.12.27",
+          "4EK.7.13.1CG.4.9.11.22",
+          "4EK.46.65.8S.48.62.97.127",
+          "4EK.7.4.YG.2.4.9.8",
+          "4EK.3.6.7SO.2.2.5.8",
+          "7SO.8.6.93C.3.4.12.10",
+          "93C.2.4.7SI.0.0.2.4",
+          "7SI.9.7.5XK.5.7.15.14"
+        ]
+      },
       "runs": 236,
       "team": "Afghanistan",
       "wickets": 9
     },
     {
       "balls": 210,
+      "card": {
+        "bat": [
+          "GV.1.8.0.0.14.4.2.5XK.YG/31.99-74.93/",
+          "IE.50.53.4.2.105.77.2.8S.93C/37.67-87.16/",
+          "3LV.43.63.5.1.148.101.2.7SO.YG/33.88-80.83/",
+          "10T.3.14.0.0.131.93.5.8S/51.29-84.41/",
+          "XX.3.7.0.0.141.101.2.8S.7SO/23.28-81.04/",
+          "KB.1.8.0.0.157.102.1.7SO/23.51-81.36/",
+          "ZX.0.5.0.0.162.103.5.7SO/19.05-111.42/",
+          "NH.0.9.0.0.167.103.1.8S/17.96-70.06/",
+          "KJ.8.18.0.1.210.119.1.7SO/9.64-62.91/",
+          "6A6.5.19.0.0.202.111.1.8S/36.00-65.45/",
+          "4WH.2.6.0.0/3.00-150.00"
+        ],
+        "bowl": [
+          "5XK.23.30.0.1",
+          "1CG.13.30.1.0",
+          "7SI.21.18.0.0",
+          "93C.13.18.0.0",
+          "8S.17.60.3.5",
+          "7SO.30.54.4.4"
+        ],
+        "extras": "0.2.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10T": "Harry Tector",
+          "1CG": "Azmatullah Omarzai",
+          "3LV": "Curtis Campher",
+          "4WH": "Theo van Woerkom",
+          "5XK": "Fazalhaq Farooqi",
+          "6A6": "Graham Hume",
+          "7SI": "Naveed Zadran",
+          "7SO": "Nangeyalia Kharote",
+          "8S": "Mohammad Nabi",
+          "93C": "Allah Mohammad Ghazanfar",
+          "GV": "Andrew Balbirnie",
+          "IE": "Paul Stirling",
+          "KB": "George Dockrell",
+          "KJ": "Barry McCarthy",
+          "NH": "Andy McBrine",
+          "XX": "Lorcan Tucker",
+          "YG": "Ikram Alikhil",
+          "ZX": "Mark Adair"
+        },
+        "partnerships": [
+          "GV.1.8.IE.3.6.4.14",
+          "IE.47.47.3LV.25.44.73.92",
+          "3LV.13.12.10T.3.14.16.26",
+          "3LV.5.3.XX.3.7.8.10",
+          "3LV.0.4.KB.0.3.0.7",
+          "KB.1.5.ZX.0.4.1.9",
+          "ZX.0.1.NH.0.4.1.5",
+          "NH.0.5.KJ.0.0.0.5",
+          "KJ.2.16.6A6.5.19.8.35",
+          "KJ.6.2.4WH.2.6.8.8"
+        ]
+      },
       "runs": 119,
       "team": "Ireland",
       "wickets": 10

@@ -5,12 +5,119 @@
   "innings": [
     {
       "balls": 228,
+      "card": {
+        "bat": [
+          "D77.14.26.3.0.39.27.2.D1F.9T4/16.50-64.71/",
+          "D7H.0.5.0.0.17.6.1.D1F/7.00-43.75/",
+          "DF3.7.10.1.0.42.28.1.D1F/147.00-117.60/",
+          "D7C.29.55.4.0.166.118.8.9PD.9T4/0.00-0.00/",
+          "D7I.12.26.2.0.89.56.2.7N0.9PC/50.50-80.16/",
+          "D79.42.37.7.1.152.117.2.9PD.9MH/6.00-92.31/",
+          "D7B.3.20.0.0.187.122.2.9ME.9N2/2.50-23.81/",
+          "D7K.0.5.0.0.181.122.5.7MU/7.00-21.21/",
+          "D7E.9.21.0.0/7.00-38.89",
+          "D7G.3.15.0.0.216.132.2.9ME.9PD/0.00-0.00/",
+          "D7J.6.10.1.0.228.140.1.9ME/0.00-0.00/"
+        ],
+        "bowl": [
+          "D1F.30.54.1.3",
+          "DEZ.34.42.2.0",
+          "7MU.13.36.2.1",
+          "7N0.26.24.0.1",
+          "9PD.26.42.1.2",
+          "9ME.6.30.2.3"
+        ],
+        "extras": "0.5.8.2.0",
+        "names": {
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9PD": "Naveed Ahmed Khan",
+          "9T4": "Saad Baig",
+          "D1F": "Ubaid Shah",
+          "D77": "Tom Jones",
+          "D79": "Lachlan Stackpole",
+          "D7B": "Zac Cumming",
+          "D7C": "Oliver Tewatiya",
+          "D7E": "Matt Rowe",
+          "D7G": "Ryan Tsourgas",
+          "D7H": "Luke Watson",
+          "D7I": "Oscar Jackson",
+          "D7J": "Mason Clarke",
+          "D7K": "Sam Clode",
+          "DEZ": "Ahmad Hassan",
+          "DF3": "Snehith Reddy"
+        },
+        "partnerships": [
+          "D77.1.12.D7H.0.5.6.18",
+          "D77.13.14.DF3.7.8.21.22",
+          "DF3.0.2.D7C.1.1.1.3",
+          "D7C.12.21.D7I.12.26.28.49",
+          "D7C.16.28.D79.42.37.61.65",
+          "D7C.0.5.D7B.1.9.1.14",
+          "D7B.2.10.D7K.0.5.4.16",
+          "D7B.0.1.D7E.0.5.0.6",
+          "D7E.7.14.D7G.3.15.10.29",
+          "D7E.2.2.D7J.6.10.8.12"
+        ]
+      },
       "runs": 140,
       "team": "New Zealand U19",
       "wickets": 10
     },
     {
       "balls": 152,
+      "card": {
+        "bat": [
+          "9MH.54.66.6.2/27.00-59.34",
+          "9N2.80.86.10.3/71.50-72.96",
+          "9M1/68.00-78.16",
+          "9T4/27.50-96.49",
+          "DEZ/18.50-77.08",
+          "9PC/15.00-83.33",
+          "9ME/8.00-76.19",
+          "D1F/22.00-183.33",
+          "7N0/4.00-100.00",
+          "9PD/-",
+          "7MU/0.00-0.00"
+        ],
+        "bowl": [
+          "D7E.25.24.1.0",
+          "D7J.18.18.0.0",
+          "DF3.30.38.0.0",
+          "D7G.9.18.0.0",
+          "D7I.16.18.0.0",
+          "D7C.18.18.0.0",
+          "D7B.27.18.0.0"
+        ],
+        "extras": "0.1.9.0.0",
+        "names": {
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "9M1": "Azan Awais",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9PD": "Naveed Ahmed Khan",
+          "9T4": "Saad Baig",
+          "D1F": "Ubaid Shah",
+          "D7B": "Zac Cumming",
+          "D7C": "Oliver Tewatiya",
+          "D7E": "Matt Rowe",
+          "D7G": "Ryan Tsourgas",
+          "D7I": "Oscar Jackson",
+          "D7J": "Mason Clarke",
+          "DEZ": "Ahmad Hassan",
+          "DF3": "Snehith Reddy"
+        },
+        "partnerships": [
+          "9MH.54.66.9N2.80.86.144.161"
+        ]
+      },
       "runs": 144,
       "team": "Pakistan U19",
       "wickets": 0

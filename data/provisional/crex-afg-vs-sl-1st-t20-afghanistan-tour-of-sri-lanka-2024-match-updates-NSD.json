@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 114,
+      "card": {
+        "bat": [
+          "65I.6.4.1.0.4.7.2.5XK.10U/27.14-112.65/",
+          "F5.10.8.0.1.25.36.2.5XK.1CG/23.64-132.80/",
+          "FM.24.17.2.1.34.48.2.1CE.174/21.31-117.30/",
+          "MZ.25.24.3.0.85.127.4.10Q/12.36-99.27/",
+          "4XR.3.7.0.0.44.55.2.174.10U/25.94-124.21/",
+          "10N.67.32.7.3.96.146.2.1CE.10Q/13.67-123.09/",
+          "5Y.6.6.0.0.100.152.5.N1/27.39-118.42/",
+          "K2.6.4.1.0.109.155.2.1CG.ME/21.00-122.55/",
+          "4XS.2.6.0.0.107.155.2.5XK.8S/3.78-70.83/",
+          "1VX.0.2.0.0.114.160.1.1CG/30.00-107.14/",
+          "18E.5.4.1.0/5.00-41.67"
+        ],
+        "bowl": [
+          "5XK.25.24.0.3",
+          "1CE.25.18.0.2",
+          "1CG.30.24.0.2",
+          "174.18.12.0.1",
+          "12A.36.18.0.0",
+          "N1.23.18.0.1"
+        ],
+        "extras": "0.3.3.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "174": "Noor Ahmad",
+          "18E": "Matheesha Pathirana",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1VX": "Binura Fernando",
+          "4XR": "Charith Asalanka",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "5Y": "Angelo Mathews",
+          "65I": "Pathum Nissanka",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "FM": "Dhananjaya de Silva",
+          "K2": "Dasun Shanaka",
+          "ME": "Gulbadin Naib",
+          "MZ": "Sadeera Samarawickrama",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "65I.6.4.F5.0.0.7.5",
+          "F5.10.8.FM.18.13.29.21",
+          "FM.6.4.MZ.6.5.12.9",
+          "MZ.1.3.4XR.3.7.7.11",
+          "MZ.18.16.10N.54.25.72.41",
+          "10N.13.7.5Y.5.4.19.12",
+          "5Y.1.2.K2.5.2.6.4",
+          "K2.1.1.4XS.2.6.3.7",
+          "K2.0.1.1VX.0.1.0.2",
+          "1VX.0.1.18E.5.4.5.5"
+        ]
+      },
       "runs": 160,
       "team": "Sri Lanka",
       "wickets": 10
     },
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "10Q.67.55.8.0/26.88-104.33",
+          "10U.13.6.1.1.17.25.2.5Y.18E/25.94-137.11/",
+          "ME.16.17.2.0.47.68.1.10N/21.86-126.73/",
+          "1CG.2.5.0.0.54.71.2.18E.K2/15.75-116.67/",
+          "8S.9.8.0.0.68.85.2.K2.10N/22.61-139.11/",
+          "JH.0.1.0.0.69.86.2.K2.FM/31.02-139.57/",
+          "N1.20.16.2.0.97.125.5.18E/16.55-116.42/",
+          "12A.7.4.1.0.103.137.2.4XS.LN/8.67-104.00/",
+          "174.9.6.0.1.111.148.1.18E/6.50-92.86/",
+          "1CE.1.2.0.0.114.150.1.18E/9.50-82.61/",
+          "5XK.0.0.0.0/0.50-16.67"
+        ],
+        "bowl": [
+          "5Y.16.12.0.1",
+          "1VX.44.24.0.0",
+          "4XS.31.24.0.1",
+          "10N.20.24.0.1",
+          "18E.24.24.0.4",
+          "K2.17.12.0.2"
+        ],
+        "extras": "4.0.8.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "174": "Noor Ahmad",
+          "18E": "Matheesha Pathirana",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1VX": "Binura Fernando",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "5Y": "Angelo Mathews",
+          "8S": "Mohammad Nabi",
+          "FM": "Dhananjaya de Silva",
+          "JH": "Najibullah Zadran",
+          "K2": "Dasun Shanaka",
+          "LN": "Kamindu Mendis",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "10Q.12.11.10U.13.6.25.17",
+          "10Q.23.13.ME.16.17.43.30",
+          "10Q.1.2.1CG.2.5.3.7",
+          "10Q.4.6.8S.9.8.14.15",
+          "10Q.0.0.JH.0.1.1.2",
+          "10Q.17.12.N1.20.16.39.30",
+          "10Q.1.2.12A.7.4.12.9",
+          "10Q.2.2.174.9.6.11.8",
+          "10Q.1.1.1CE.1.2.2.3",
+          "10Q.6.6.5XK.0.0.6.6"
+        ]
+      },
       "runs": 156,
       "team": "Afghanistan",
       "wickets": 9

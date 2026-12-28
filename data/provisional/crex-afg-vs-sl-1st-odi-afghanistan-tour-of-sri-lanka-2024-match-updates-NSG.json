@@ -6,12 +6,120 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "65I.210.139.20.8/38.46-85.21",
+          "YL.88.88.8.3.158.182.2.MA.10Q/31.06-91.11/",
+          "F5.16.31.1.0.212.225.2.8S.ME/32.48-86.78/",
+          "MZ.45.36.4.1.283.345.2.MA.1CG/37.52-95.52/",
+          "4XR.7.8.0.0/40.51-89.06",
+          "7NM/59.50-73.91",
+          "10N/23.77-110.20",
+          "4XS/17.79-56.08",
+          "17J/18.00-46.75",
+          "IY/11.21-60.04",
+          "7NU/5.67-27.87"
+        ],
+        "bowl": [
+          "5XK.77.54.0.0",
+          "1CG.55.36.0.0",
+          "MA.79.54.1.2",
+          "ME.61.48.0.0",
+          "174.62.48.0.0",
+          "8S.44.60.0.1"
+        ],
+        "extras": "0.3.10.2.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "174": "Noor Ahmad",
+          "17J": "Dilshan Madushanka",
+          "1CG": "Azmatullah Omarzai",
+          "3": "Joginder Sharma",
+          "4XR": "Charith Asalanka",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "65I": "Pathum Nissanka",
+          "7NM": "Janith Liyanage",
+          "7NU": "Pramod Madushan",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "IY": "Dushmantha Chameera",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "MZ": "Sadeera Samarawickrama",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": [
+          "65I.87.72.YL.88.88.182.165",
+          "65I.27.23.F5.16.31.43.54",
+          "65I.71.35.MZ.45.36.120.75",
+          "65I.25.9.4XR.7.8.36.18"
+        ]
+      },
       "runs": 381,
       "team": "Sri Lanka",
       "wickets": 3
     },
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "10U.1.3.0.0.7.5.1.7NU/36.41-87.99/",
+          "10Q.4.7.1.0.19.10.2.7NU.65I/51.48-81.82/",
+          "IM.7.14.0.0.38.27.2.IY.F5/36.62-71.13/",
+          "4EK.7.11.1.0.32.19.1.7NU/33.69-67.85/",
+          "1CG.149.115.13.6/40.83-91.08",
+          "ME.16.7.4.0.51.55.2.IY.65I/20.12-74.28/",
+          "8S.136.130.15.3.272.297.3.7NU/26.30-85.89/",
+          "YG.10.14.1.0/27.25-65.93",
+          "174/15.50-77.50",
+          "5XK/3.20-31.37",
+          "MA/18.50-59.68"
+        ],
+        "bowl": [
+          "17J.65.54.0.0",
+          "7NU.75.60.0.4",
+          "IY.55.45.0.2",
+          "10N.57.60.1.0",
+          "4XS.56.60.0.0",
+          "7NM.25.18.0.0",
+          "4XR.3.3.0.0"
+        ],
+        "extras": "0.3.5.1.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "174": "Noor Ahmad",
+          "17J": "Dilshan Madushanka",
+          "1CG": "Azmatullah Omarzai",
+          "3": "Joginder Sharma",
+          "4EK": "Hashmatullah Shahidi",
+          "4XR": "Charith Asalanka",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "65I": "Pathum Nissanka",
+          "7NM": "Janith Liyanage",
+          "7NU": "Pramod Madushan",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "IM": "Rahmat Shah",
+          "IY": "Dushmantha Chameera",
+          "MA": "Fareed Ahmad Malik",
+          "ME": "Gulbadin Naib",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10U.1.3.10Q.4.4.5.7",
+          "10Q.0.3.IM.5.9.5.12",
+          "IM.1.2.4EK.7.11.9.14",
+          "IM.1.3.1CG.7.3.8.6",
+          "1CG.12.6.ME.16.7.28.13",
+          "1CG.100.92.8S.136.130.242.226",
+          "1CG.30.14.YG.10.14.42.28"
+        ]
+      },
       "runs": 339,
       "team": "Afghanistan",
       "wickets": 6

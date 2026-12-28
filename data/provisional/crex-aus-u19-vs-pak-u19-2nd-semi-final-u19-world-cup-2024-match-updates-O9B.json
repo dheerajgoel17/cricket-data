@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 293,
+      "card": {
+        "bat": [
+          "9MH.17.23.3.0.50.25.2.B8Q.DG9/33.50-67.34/",
+          "9N2.4.30.0.0.59.27.2.BDQ.CDO/65.00-69.52/",
+          "9M1.52.91.3.0.242.133.2.B8Q.C7U/31.67-70.90/",
+          "9T4.3.11.0.0.86.43.2.B8Q.BDN/22.25-72.95/",
+          "DEZ.4.18.0.0.111.53.5.C7T/35.00-72.41/",
+          "9PC.8.27.0.0.168.79.1.C7Q/23.50-77.05/",
+          "9ME.52.61.9.0.269.164.2.DFJ.DG9/13.25-72.60/",
+          "9PD.9.21.0.0/0.00-0.00",
+          "D1F.6.5.1.0.280.173.2.B8Q.BDN/10.33-110.71/",
+          "7N0.4.6.1.0.292.179.1.B8Q/4.00-53.33/",
+          "DA7.0.1.0.0.293.179.1.B8Q/0.00-0.00/"
+        ],
+        "bowl": [
+          "C7Q.38.60.0.1",
+          "BDQ.43.54.0.1",
+          "B8Q.24.59.1.6",
+          "C7T.29.60.1.1",
+          "B8W.16.24.0.0",
+          "DFJ.23.36.0.1"
+        ],
+        "extras": "4.2.13.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7N0": "Mohammad Zeeshan",
+          "9M1": "Azan Awais",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9PD": "Naveed Ahmed Khan",
+          "9T4": "Saad Baig",
+          "B8Q": "Tom Straker",
+          "B8W": "Harjas Singh",
+          "BDN": "Harry Dixon",
+          "BDQ": "Callum Vidler",
+          "C7Q": "Mahli Beardman",
+          "C7T": "Rafael MacMillan",
+          "C7U": "Ryan Hicks",
+          "CDO": "Hugh Weibgen",
+          "D1F": "Ubaid Shah",
+          "DA7": "Ali Raza",
+          "DEZ": "Ahmad Hassan",
+          "DFJ": "Tom Campbell",
+          "DG9": "Duplicate Ollie Peake"
+        },
+        "partnerships": [
+          "9MH.17.23.9N2.4.27.25.53",
+          "9N2.0.3.9M1.2.6.2.9",
+          "9M1.10.16.9T4.3.11.16.30",
+          "9M1.6.7.DEZ.4.18.10.25",
+          "9M1.16.30.9PC.8.27.26.58",
+          "9M1.18.32.9ME.26.43.54.80",
+          "9ME.26.18.9PD.5.9.31.27",
+          "9PD.2.6.D1F.6.5.9.12",
+          "9PD.2.6.7N0.4.6.6.12",
+          "9PD.0.0.DA7.0.1.0.1"
+        ]
+      },
       "runs": 179,
       "team": "Pakistan U19",
       "wickets": 10
     },
     {
       "balls": 295,
+      "card": {
+        "bat": [
+          "BDN.50.75.5.0.159.102.1.9ME/39.67-97.14/",
+          "C7V.14.31.2.0.61.33.1.DA7/41.38-82.75/",
+          "CDO.4.12.0.0.83.43.2.9PD.9PC/63.00-87.80/",
+          "B8W.5.6.0.0.96.54.4.9ME.9T4/21.55-87.45/",
+          "C7U.0.1.0.0.99.59.1.D1F/37.60-70.41/",
+          "HMO.49.75.3.0.251.155.2.DA7.9T4/-/",
+          "DFJ.25.42.2.0.232.146.1.9ME/93.00-90.29/",
+          "C7T.19.29.2.0/26.00-78.79",
+          "B8Q.3.14.0.0.273.164.2.DA7.9T4/6.00-54.55/",
+          "C7Q.0.3.0.0.276.164.1.DA7/3.00-75.00/",
+          "BDQ.3.9.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "D1F.45.60.0.1",
+          "7N0.40.37.0.0",
+          "9PD.25.60.0.1",
+          "DA7.34.60.2.4",
+          "DEZ.8.12.0.0",
+          "9PC.7.6.0.0",
+          "9ME.20.60.1.2"
+        ],
+        "extras": "1.1.5.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7N0": "Mohammad Zeeshan",
+          "9ME": "Arafat Minhas",
+          "9PC": "Haroon Arshad",
+          "9PD": "Naveed Ahmed Khan",
+          "9T4": "Saad Baig",
+          "B8Q": "Tom Straker",
+          "B8W": "Harjas Singh",
+          "BDN": "Harry Dixon",
+          "BDQ": "Callum Vidler",
+          "C7Q": "Mahli Beardman",
+          "C7T": "Rafael MacMillan",
+          "C7U": "Ryan Hicks",
+          "C7V": "Sam Konstas",
+          "CDO": "Hugh Weibgen",
+          "D1F": "Ubaid Shah",
+          "DA7": "Ali Raza",
+          "DEZ": "Ahmad Hassan",
+          "DFJ": "Tom Campbell",
+          "HMO": "Oliver Peake"
+        },
+        "partnerships": [
+          "BDN.17.30.C7V.14.31.33.63",
+          "BDN.4.10.CDO.4.12.10.23",
+          "BDN.6.7.B8W.5.6.11.13",
+          "BDN.5.2.C7U.0.1.5.3",
+          "BDN.18.26.DG9.25.34.43.60",
+          "DG9.19.31.DFJ.25.42.44.73",
+          "DG9.5.10.C7T.2.10.9.20",
+          "C7T.3.9.B8Q.3.14.9.25",
+          "C7T.0.0.C7Q.0.3.0.3"
+        ]
+      },
       "runs": 181,
       "team": "Australia U19",
       "wickets": 9

@@ -6,12 +6,125 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "65I.18.17.3.0.24.19.5.1CG/43.02-89.35/",
+          "YL.5.23.0.0.51.36.2.5XK.ME/32.79-91.77/",
+          "F5.61.65.6.1.171.147.2.1CG.10U/32.34-86.53/",
+          "MZ.52.61.3.0.164.139.2.12A.8S/37.77-96.43/",
+          "4XR.97.74.9.2/40.68-89.05",
+          "7NM.50.48.2.2.269.258.2.174.IM/59.50-73.91/",
+          "10N.14.13.2.0.300.308.2.1CG.10Q/23.77-110.20/",
+          "4XS/17.79-56.08",
+          "1JR/1.00-16.67",
+          "7NU/5.67-27.87",
+          "17J/18.00-46.75"
+        ],
+        "bowl": [
+          "5XK.55.60.1.1",
+          "1CG.56.60.0.3",
+          "8S.38.60.0.0",
+          "ME.48.30.0.0",
+          "174.54.48.0.1",
+          "12A.55.42.0.1"
+        ],
+        "extras": "0.2.8.1.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "174": "Noor Ahmad",
+          "17J": "Dilshan Madushanka",
+          "1CG": "Azmatullah Omarzai",
+          "1JR": "Asitha Fernando",
+          "4XR": "Charith Asalanka",
+          "4XS": "Maheesh Theekshana",
+          "5": "Murali Vijay",
+          "5XK": "Fazalhaq Farooqi",
+          "65I": "Pathum Nissanka",
+          "7NM": "Janith Liyanage",
+          "7NU": "Pramod Madushan",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "IM": "Rahmat Shah",
+          "ME": "Gulbadin Naib",
+          "MZ": "Sadeera Samarawickrama",
+          "YL": "Avishka Fernando"
+        },
+        "partnerships": [
+          "65I.18.17.YL.1.7.19.24",
+          "YL.4.16.F5.12.11.17.28",
+          "F5.48.52.MZ.52.61.103.115",
+          "F5.1.2.4XR.7.5.8.7",
+          "4XR.58.50.7NM.50.48.111.101",
+          "4XR.32.19.10N.14.13.50.34"
+        ]
+      },
       "runs": 308,
       "team": "Sri Lanka",
       "wickets": 6
     },
     {
       "balls": 203,
+      "card": {
+        "bat": [
+          "10U.8.20.1.0.37.31.2.1JR.F5/35.40-87.87/",
+          "10Q.54.76.6.0.158.128.2.1JR.F5/49.65-81.71/",
+          "IM.63.69.7.0.175.143.5.10N/36.32-71.07/",
+          "4EK.9.12.1.0.179.146.1.10N/33.27-67.83/",
+          "1CG.3.6.0.0.185.148.1.7NU/53.25-97.86/",
+          "8S.1.4.0.0.188.152.5.10N/27.19-86.52/",
+          "YG.4.1.1.0.190.152.4.7NU.F5/28.08-66.08/",
+          "ME.0.7.0.0.203.153.5.10N/20.05-74.94/",
+          "12A.1.4.0.0.194.153.2.17J.65I/0.00-0.00/",
+          "174.0.1.0.0.195.153.5.17J/15.50-77.50/",
+          "5XK.0.3.0.0/3.20-31.37"
+        ],
+        "bowl": [
+          "17J.28.42.1.2",
+          "7NU.37.36.0.1",
+          "1JR.23.36.0.2",
+          "4XS.25.36.0.0",
+          "7NM.13.12.0.0",
+          "10N.27.41.0.4"
+        ],
+        "extras": "0.0.10.0.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "12A": "Qais Ahmad",
+          "174": "Noor Ahmad",
+          "17J": "Dilshan Madushanka",
+          "1CG": "Azmatullah Omarzai",
+          "1JR": "Asitha Fernando",
+          "4EK": "Hashmatullah Shahidi",
+          "4XS": "Maheesh Theekshana",
+          "5": "Murali Vijay",
+          "5XK": "Fazalhaq Farooqi",
+          "65I": "Pathum Nissanka",
+          "7NM": "Janith Liyanage",
+          "7NU": "Pramod Madushan",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "IM": "Rahmat Shah",
+          "ME": "Gulbadin Naib",
+          "YG": "Ikram Alikhil"
+        },
+        "partnerships": [
+          "10U.8.20.10Q.16.17.31.40",
+          "10Q.38.59.IM.57.62.97.123",
+          "IM.6.7.4EK.8.10.15.18",
+          "4EK.1.2.1CG.2.2.3.4",
+          "1CG.1.4.8S.1.2.2.6",
+          "8S.0.2.YG.4.1.4.3",
+          "YG.0.0.ME.0.2.0.2",
+          "ME.0.0.12A.1.4.1.4",
+          "ME.0.0.174.0.1.0.1",
+          "ME.0.5.5XK.0.3.0.8"
+        ]
+      },
       "runs": 153,
       "team": "Afghanistan",
       "wickets": 10

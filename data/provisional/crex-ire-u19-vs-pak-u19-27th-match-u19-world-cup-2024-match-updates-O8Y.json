@@ -5,12 +5,129 @@
   "innings": [
     {
       "balls": 292,
+      "card": {
+        "bat": [
+          "D7O.4.17.0.0.33.7.3.D1F/15.33-64.79/",
+          "DES.10.28.1.0.64.23.2.DA7.9PA/36.00-70.59/",
+          "93A.7.21.1.0.79.29.2.DEZ.9T4/2.50-35.71/",
+          "DET.12.25.1.0.109.39.2.9PA.9PC/40.67-73.49/",
+          "83M.3.16.0.0.106.39.2.DEZ.9T4/18.00-57.14/",
+          "83N.16.19.3.0.140.63.2.D1F.9N2/14.50-46.77/",
+          "9JE.53.81.2.0.269.158.1.DA7/11.50-71.88/",
+          "BPS.31.41.2.0.222.128.2.9PC.DEZ/0.00-0.00/",
+          "9JD.6.12.0.0.248.149.2.D1F.9T4/7.00-140.00/",
+          "CPN.18.24.0.1.292.181.1.9PA/8.00-57.14/",
+          "870.6.10.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "9PA.34.58.2.2",
+          "D1F.31.60.0.3",
+          "DA7.18.60.2.2",
+          "DEZ.37.48.0.2",
+          "7MU.20.24.0.0",
+          "9ME.20.18.0.0",
+          "9PC.15.24.0.1"
+        ],
+        "extras": "0.6.7.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7MU": "Ali Asfand",
+          "83M": "Philippus le Roux",
+          "83N": "Scott MacBeth",
+          "870": "Reuben Wilson",
+          "93A": "Gavin Roulston",
+          "9JD": "Carson McCullough",
+          "9JE": "John McNally",
+          "9ME": "Arafat Minhas",
+          "9N2": "Shahzaib Khan",
+          "9PA": "Amir Hassan",
+          "9PC": "Haroon Arshad",
+          "9T4": "Saad Baig",
+          "BPS": "Harry Dyer",
+          "CPN": "Oliver Riley",
+          "D1F": "Ubaid Shah",
+          "D7O": "Jordan Neill",
+          "DA7": "Ali Raza",
+          "DES": "Ryan David Hunter",
+          "DET": "Kian Hilton",
+          "DEZ": "Ahmad Hassan"
+        },
+        "partnerships": [
+          "D7O.4.17.DES.1.16.7.35",
+          "DES.9.12.93A.7.19.16.31",
+          "93A.0.2.DET.5.13.6.15",
+          "DET.7.11.83M.3.16.10.27",
+          "DET.0.1.83N.0.2.0.3",
+          "83N.16.17.9JE.6.15.24.33",
+          "9JE.31.41.BPS.31.41.65.84",
+          "9JE.14.14.9JD.6.12.21.26",
+          "9JE.2.11.CPN.4.10.9.22",
+          "CPN.14.14.870.6.10.23.25"
+        ]
+      },
       "runs": 181,
       "team": "Ireland U19",
       "wickets": 10
     },
     {
       "balls": 262,
+      "card": {
+        "bat": [
+          "9MH.7.11.0.0.35.26.2.CPN.DES/54.00-68.79/",
+          "9N2.11.25.1.0.30.24.2.870.83N/111.50-79.08/",
+          "9M1.21.41.2.0.108.73.5.BPS/68.00-78.16/",
+          "9T4.25.44.3.0.128.78.1.BPS/27.50-96.49/",
+          "DEZ.57.72.7.0/18.50-77.08",
+          "D1F.8.10.1.0.144.96.2.BPS.DES/22.00-183.33/",
+          "9PC.25.34.1.0.219.159.1.D7O/15.00-83.33/",
+          "9ME.3.12.0.0.236.162.1.BPS/8.00-76.19/",
+          "7MU.9.15.2.0/0.00-0.00",
+          "9PA/1.00-33.33",
+          "DA7/-"
+        ],
+        "bowl": [
+          "870.32.30.0.1",
+          "CPN.27.42.0.1",
+          "83N.29.54.1.0",
+          "9JE.21.30.0.0",
+          "BPS.35.58.0.4",
+          "9JD.26.24.0.0",
+          "D7O.11.24.0.1"
+        ],
+        "extras": "0.1.13.2.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7MU": "Ali Asfand",
+          "83N": "Scott MacBeth",
+          "870": "Reuben Wilson",
+          "9JD": "Carson McCullough",
+          "9JE": "John McNally",
+          "9M1": "Azan Awais",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9PA": "Amir Hassan",
+          "9PC": "Haroon Arshad",
+          "9T4": "Saad Baig",
+          "BPS": "Harry Dyer",
+          "CPN": "Oliver Riley",
+          "D1F": "Ubaid Shah",
+          "D7O": "Jordan Neill",
+          "DA7": "Ali Raza",
+          "DES": "Ryan David Hunter",
+          "DEZ": "Ahmad Hassan"
+        },
+        "partnerships": [
+          "9MH.6.7.9N2.11.25.24.37",
+          "9MH.1.4.9M1.1.1.2.5",
+          "9M1.20.40.9T4.23.33.47.76",
+          "9T4.2.11.DEZ.3.9.5.20",
+          "DEZ.10.6.D1F.8.10.18.16",
+          "DEZ.33.41.9PC.25.34.63.79",
+          "DEZ.0.5.9ME.3.12.3.17",
+          "DEZ.11.11.7MU.9.15.20.26"
+        ]
+      },
       "runs": 182,
       "team": "Pakistan U19",
       "wickets": 7

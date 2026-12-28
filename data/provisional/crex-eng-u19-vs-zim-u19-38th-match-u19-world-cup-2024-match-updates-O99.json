@@ -5,12 +5,130 @@
   "innings": [
     {
       "balls": 300,
+      "card": {
+        "bat": [
+          "CC4.61.70.7.0.155.116.2.853.DB6/22.00-120.55/",
+          "B8L.19.16.2.1.33.39.2.DB3.DB7/28.73-112.06/",
+          "C1Z.11.23.2.0.78.70.2.DB6.854/13.67-68.33/",
+          "8UW.1.9.0.0.100.78.10.DF4/45.43-83.46/",
+          "6TX.1.3.0.0.104.79.2.DB4.DB0/9.50-69.51/",
+          "CDM.76.109.8.1.297.232.2.DB4.853/17.00-113.33/",
+          "D56.41.47.3.0.254.187.4.DB9/-/",
+          "D55.22.22.1.0/1.00-16.67",
+          "B8O.1.1.0.0/7.80-90.70",
+          "C2X/10.00-40.00",
+          "C21/4.00-36.36"
+        ],
+        "bowl": [
+          "DB6.42.48.0.1",
+          "DB3.32.42.0.1",
+          "DB4.50.60.0.2",
+          "DF4.37.60.2.0",
+          "853.51.54.0.1",
+          "DAY.22.36.0.0"
+        ],
+        "extras": "0.3.1.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6TX": "Luc Benkenstein",
+          "853": "Matthew Schonken",
+          "854": "Panashe Taruvinga",
+          "8UW": "Hamza Shaikh",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C1Z": "Jaydn Kennick Denly",
+          "C21": "Charlie Barnard",
+          "C2X": "Tazeem Chaudry Ali",
+          "CC4": "Theo Wylie",
+          "CDM": "Charlie Allison",
+          "D55": "Sebastian Morgan",
+          "D56": "Haydon Mustard",
+          "DAY": "Ronak Patel",
+          "DB0": "Ryan Kamwemba",
+          "DB3": "Anesu Kamuriwo",
+          "DB4": "Newman Nyamhuri",
+          "DB6": "Kohl Eksteen",
+          "DB7": "Panashe Gwatiringa",
+          "DB9": "Munashe Chimusoro",
+          "DF4": "Ryan Simbi"
+        },
+        "partnerships": [
+          "CC4.19.17.B8L.19.16.39.34",
+          "CC4.20.22.C1Z.11.23.31.45",
+          "CC4.7.13.8UW.1.9.8.22",
+          "CC4.0.1.6TX.1.3.1.4",
+          "CC4.15.17.CDM.21.34.37.51",
+          "CDM.30.52.D56.41.47.71.99",
+          "CDM.25.23.D55.18.20.45.43",
+          "D55.4.2.B8O.1.1.5.3"
+        ]
+      },
       "runs": 237,
       "team": "England U19",
       "wickets": 7
     },
     {
       "balls": 149,
+      "card": {
+        "bat": [
+          "DB9.5.14.1.0.26.12.2.C21.B8L/-/",
+          "854.38.61.5.0.147.91.2.C2X.C1Z/23.33-48.28/",
+          "DAY.0.3.0.0.29.12.2.C21.CC4/26.67-88.89/",
+          "DAZ.10.14.1.0.48.27.1.C1Z/7.33-104.76/",
+          "DB0.8.20.1.0.85.51.1.C2X/11.25-56.96/",
+          "DB6.0.1.0.0.86.51.1.C2X/1.50-33.33/",
+          "DB7.3.16.0.0.109.70.2.C2X.D56/-/",
+          "853.1.3.0.0.121.81.2.C2X.D56/11.33-85.00/",
+          "DB4.2.4.0.0.125.83.5.C2X/1.33-22.22/",
+          "DF4.0.12.0.0/0.00-0.00",
+          "DB3.0.2.0.0.149.91.1.C2X/5.00-33.33/"
+        ],
+        "bowl": [
+          "C21.14.42.2.2",
+          "D55.17.18.0.0",
+          "C1Z.6.12.0.1",
+          "C2X.29.47.1.7",
+          "B8O.4.12.0.0",
+          "6TX.14.12.0.0",
+          "CC4.4.6.0.0"
+        ],
+        "extras": "0.3.20.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "6TX": "Luc Benkenstein",
+          "853": "Matthew Schonken",
+          "854": "Panashe Taruvinga",
+          "B8L": "Ben McKinney",
+          "B8O": "Eddie Jack",
+          "C1Z": "Jaydn Kennick Denly",
+          "C21": "Charlie Barnard",
+          "C2X": "Tazeem Chaudry Ali",
+          "CC4": "Theo Wylie",
+          "D55": "Sebastian Morgan",
+          "D56": "Haydon Mustard",
+          "DAY": "Ronak Patel",
+          "DAZ": "Campbell MacMillan",
+          "DB0": "Ryan Kamwemba",
+          "DB3": "Anesu Kamuriwo",
+          "DB4": "Newman Nyamhuri",
+          "DB6": "Kohl Eksteen",
+          "DB7": "Panashe Gwatiringa",
+          "DB9": "Munashe Chimusoro",
+          "DF4": "Ryan Simbi"
+        },
+        "partnerships": [
+          "DB9.5.14.854.1.12.12.28",
+          "854.0.0.DAY.0.3.0.3",
+          "854.2.5.DAZ.10.14.15.21",
+          "854.8.17.DB0.8.20.24.40",
+          "854.0.0.DB6.0.1.0.1",
+          "854.11.7.DB7.3.16.19.24",
+          "854.9.9.853.1.3.11.13",
+          "854.0.0.DB4.2.4.2.4",
+          "854.7.11.DF4.0.12.8.23",
+          "DF4.0.0.DB3.0.2.0.2"
+        ]
+      },
       "runs": 91,
       "team": "Zimbabwe U19",
       "wickets": 10

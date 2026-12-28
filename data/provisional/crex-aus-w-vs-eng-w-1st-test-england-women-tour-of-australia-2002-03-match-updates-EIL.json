@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-28",
   "date": "2003-02-15",
   "event": "England Women tour of Australia",
   "gender": "female",
@@ -47,6 +48,7 @@
       "runs": "34",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "8GL",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "2"
@@ -66,6 +68,7 @@
       "runs": "32",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "8HM",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "0"
@@ -85,6 +88,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "32J",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "0"
@@ -104,6 +108,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6YI",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "0"
@@ -123,6 +128,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "67L",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "0"
@@ -142,6 +148,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7KG",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "0"
@@ -161,6 +168,7 @@
       "runs": "26",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "88M",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "2"
@@ -180,6 +188,7 @@
       "runs": "16",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "7KE",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "4"
@@ -199,6 +208,7 @@
       "runs": "20",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "8HO",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "3"
@@ -218,6 +228,7 @@
       "runs": "1",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "8FC",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "0"
@@ -237,6 +248,7 @@
       "runs": "0",
       "runs_conceded": "53",
       "sixes": "0",
+      "source_player_id": "8BU",
       "stumpings": "0",
       "team": "England Women",
       "wickets": "4"
@@ -256,6 +268,7 @@
       "runs": "1",
       "runs_conceded": "60",
       "sixes": "0",
+      "source_player_id": "6TC",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "8"
@@ -275,6 +288,7 @@
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "88W",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "2"
@@ -294,6 +308,7 @@
       "runs": "9",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "8BK",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "2"
@@ -313,6 +328,7 @@
       "runs": "13",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "36E",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -332,6 +348,7 @@
       "runs": "30",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "6TD",
       "split_from": "d7c6b0fb",
       "stumpings": "0",
       "team": "Australia Women",
@@ -352,6 +369,7 @@
       "runs": "60",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "6T9",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "3"
@@ -371,6 +389,7 @@
       "runs": "6",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "38U",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "2"
@@ -390,6 +409,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88S",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -409,6 +429,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88U",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -428,6 +449,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6TB",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"
@@ -447,6 +469,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88V",
       "stumpings": "0",
       "team": "Australia Women",
       "wickets": "0"

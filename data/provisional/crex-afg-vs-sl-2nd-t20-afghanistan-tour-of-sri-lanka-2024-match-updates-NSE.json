@@ -5,12 +5,122 @@
   "innings": [
     {
       "balls": 120,
+      "card": {
+        "bat": [
+          "65I.25.11.5.0.23.45.5.1CG/26.65-112.80/",
+          "F5.23.14.4.0.26.49.2.5XK.174/23.40-132.74/",
+          "FM.14.14.1.0.59.86.2.8S.10Q/21.39-117.92/",
+          "MZ.51.42.5.0.120.187.6.1CE/13.42-100.00/",
+          "10N.22.9.1.2.70.110.2.8S.10Q/15.00-129.03/",
+          "4XR.4.8.0.0.86.121.2.1CG.1CE/25.31-123.44/",
+          "5Y.42.22.2.4/26.94-118.32",
+          "K2/20.78-122.64",
+          "4XS/3.60-66.67",
+          "1VX/15.00-100.00",
+          "18E/10.00-62.50"
+        ],
+        "bowl": [
+          "5XK.31.24.0.1",
+          "1CG.40.24.0.2",
+          "1CE.46.24.0.1",
+          "N1.20.12.0.0",
+          "8S.25.24.0.2",
+          "174.20.12.0.0"
+        ],
+        "extras": "0.5.1.0.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "174": "Noor Ahmad",
+          "18E": "Matheesha Pathirana",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1VX": "Binura Fernando",
+          "2": "Ganapathi Vignesh",
+          "4XR": "Charith Asalanka",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "5Y": "Angelo Mathews",
+          "65I": "Pathum Nissanka",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "FM": "Dhananjaya de Silva",
+          "K2": "Dasun Shanaka",
+          "MZ": "Sadeera Samarawickrama",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "65I.25.11.F5.19.12.45.23",
+          "F5.4.2.FM.0.1.4.3",
+          "FM.14.13.MZ.21.20.37.34",
+          "MZ.2.2.10N.22.9.24.11",
+          "MZ.6.8.4XR.4.8.11.16",
+          "MZ.22.12.5Y.42.22.66.34"
+        ]
+      },
       "runs": 187,
       "team": "Sri Lanka",
       "wickets": 6
     },
     {
       "balls": 102,
+      "card": {
+        "bat": [
+          "JE.1.2.0.0.5.6.2.5Y.F5/28.74-131.41/",
+          "10Q.10.7.2.0.14.19.2.5Y.4XS/29.46-105.66/",
+          "10U.13.8.2.0.24.30.5.4XS/25.68-137.62/",
+          "ME.4.8.0.0.25.30.2.1VX.10N/21.70-125.86/",
+          "1CG.0.1.0.0.27.31.1.1VX/14.94-114.93/",
+          "8S.27.17.1.2.56.70.2.K2.F5/22.45-138.96/",
+          "N1.28.23.2.1.82.101.2.10N.K2/16.65-116.70/",
+          "JH.9.15.1.0.80.100.1.10N/30.49-139.46/",
+          "174.5.9.0.0/7.33-110.00",
+          "1CE.5.9.1.0.99.111.1.18E/6.67-80.00/",
+          "5XK.2.3.0.0.102.115.2.18E.K2/0.50-16.67/"
+        ],
+        "bowl": [
+          "5Y.9.12.0.2",
+          "1VX.18.12.0.2",
+          "4XS.30.24.0.1",
+          "10N.19.24.0.2",
+          "18E.22.18.0.2",
+          "K2.17.12.0.1"
+        ],
+        "extras": "0.0.11.0.0",
+        "names": {
+          "10N": "Wanindu Hasaranga",
+          "10Q": "Ibrahim Zadran",
+          "10U": "Rahmanullah Gurbaz",
+          "174": "Noor Ahmad",
+          "18E": "Matheesha Pathirana",
+          "1CE": "Naveen ul Haq",
+          "1CG": "Azmatullah Omarzai",
+          "1VX": "Binura Fernando",
+          "2": "Ganapathi Vignesh",
+          "4XS": "Maheesh Theekshana",
+          "5XK": "Fazalhaq Farooqi",
+          "5Y": "Angelo Mathews",
+          "8S": "Mohammad Nabi",
+          "F5": "Kusal Mendis",
+          "JE": "Hazratullah Zazai",
+          "JH": "Najibullah Zadran",
+          "K2": "Dasun Shanaka",
+          "ME": "Gulbadin Naib",
+          "N1": "Karim Janat"
+        },
+        "partnerships": [
+          "JE.1.2.10Q.5.3.6.5",
+          "10Q.5.4.10U.8.5.13.9",
+          "10U.5.3.ME.4.7.11.11",
+          "ME.0.1.1CG.0.0.0.1",
+          "1CG.0.1.8S.1.1.1.2",
+          "8S.26.16.N1.12.13.39.30",
+          "N1.16.9.JH.9.15.30.28",
+          "N1.0.1.174.1.1.1.2",
+          "174.4.8.1CE.5.9.10.18",
+          "174.0.0.5XK.2.3.4.5"
+        ]
+      },
       "runs": 115,
       "team": "Afghanistan",
       "wickets": 10

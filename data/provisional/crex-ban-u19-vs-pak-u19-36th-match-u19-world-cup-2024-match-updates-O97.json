@@ -5,12 +5,132 @@
   "innings": [
     {
       "balls": 244,
+      "card": {
+        "bat": [
+          "9MH.19.31.3.0.52.37.1.D5Q/38.33-68.45/",
+          "9N2.26.67.3.0.142.76.2.D5N.D5I/78.00-76.22/",
+          "9M1.6.6.0.1.64.51.2.D5Q.D5I/44.50-69.53/",
+          "9T4.9.21.1.0.102.66.4.9M2/26.67-79.21/",
+          "DEZ.11.25.1.0.156.87.2.D5Q.D5I/47.00-78.33/",
+          "9PC.7.9.1.0.158.89.2.D5N.D5M/40.00-76.92/",
+          "9ME.34.40.4.1.244.155.8.D5O.D5I/6.33-57.58/",
+          "7MU.19.29.2.0.215.132.2.D5N.D5M/9.00-60.00/",
+          "D1F.1.6.0.0.225.138.1.D5N/15.00-136.36/",
+          "7N0.4.11.1.0.240.145.1.D5Q/4.00-100.00/",
+          "DA7.0.0.0.0/0.00-0.00"
+        ],
+        "bowl": [
+          "D5R.45.42.0.0",
+          "D71.24.36.0.0",
+          "D5Q.24.48.1.4",
+          "D5N.24.60.3.4",
+          "D5O.27.46.0.1",
+          "9M2.4.6.0.0",
+          "7KV.6.6.0.0"
+        ],
+        "extras": "0.1.17.1.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7KV": "Jishan Alam",
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "9M1": "Azan Awais",
+          "9M2": "Ariful Islam",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9N2": "Shahzaib Khan",
+          "9PC": "Haroon Arshad",
+          "9T4": "Saad Baig",
+          "D1F": "Ubaid Shah",
+          "D5I": "Ashiqur Rahman Shibli",
+          "D5M": "Ahrar Amin",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5O": "Mahfuzur Rahman Rabby",
+          "D5Q": "Rohanat Doullah Borson",
+          "D5R": "Iqbal Hossain Emmon",
+          "D71": "Maruf Mridha",
+          "DA7": "Ali Raza",
+          "DEZ": "Ahmad Hassan"
+        },
+        "partnerships": [
+          "9MH.19.31.9N2.9.21.37.61",
+          "9N2.6.7.9M1.6.6.14.14",
+          "9N2.6.17.9T4.9.21.15.38",
+          "9N2.5.22.DEZ.5.18.10.40",
+          "DEZ.6.7.9PC.5.7.11.14",
+          "9PC.2.2.9ME.0.0.2.2",
+          "9ME.18.28.7MU.19.29.43.61",
+          "9ME.5.4.D1F.1.6.6.10",
+          "9ME.1.4.7N0.4.11.7.16",
+          "9ME.10.4.DA7.0.0.10.4"
+        ]
+      },
       "runs": 155,
       "team": "Pakistan U19",
       "wickets": 10
     },
     {
       "balls": 215,
+      "card": {
+        "bat": [
+          "D5I.4.11.0.0.30.36.2.D1F.9T4/25.25-58.05/",
+          "7KV.19.12.4.0.16.26.2.D1F.9T4/34.50-115.00/",
+          "D5J.20.30.4.0.61.47.2.DA7.9T4/17.75-82.56/",
+          "9M2.14.20.0.2.98.77.2.DA7.9MH/72.00-96.00/",
+          "D5M.11.23.0.1.94.76.2.D1F.9PC/35.33-73.61/",
+          "D5L.26.43.3.0.177.123.2.D1F.9T4/46.67-92.72/",
+          "D5N.2.9.0.0.116.83.2.D1F.9ME/33.00-80.49/",
+          "D5O.13.30.1.0.181.124.2.DA7.9T4/3.00-37.50/",
+          "D5R.0.4.0.0.190.127.4.9M1/0.00-0.00/",
+          "D5Q.21.24.0.1/0.00-0.00",
+          "D71.4.9.0.0.215.150.1.7N0/1.00-11.11/"
+        ],
+        "bowl": [
+          "D1F.44.60.1.5",
+          "DEZ.18.30.1.0",
+          "DA7.44.60.1.3",
+          "7N0.27.53.1.1",
+          "7MU.6.6.0.0",
+          "9PC.10.6.0.0"
+        ],
+        "extras": "0.1.15.0.0",
+        "names": {
+          "1": "Abhinav Mukund",
+          "7KV": "Jishan Alam",
+          "7MU": "Ali Asfand",
+          "7N0": "Mohammad Zeeshan",
+          "9M1": "Azan Awais",
+          "9M2": "Ariful Islam",
+          "9ME": "Arafat Minhas",
+          "9MH": "Shamyl Hussain",
+          "9PC": "Haroon Arshad",
+          "9T4": "Saad Baig",
+          "D1F": "Ubaid Shah",
+          "D5I": "Ashiqur Rahman Shibli",
+          "D5J": "Chowdhury Md Rizwan",
+          "D5L": "Mohammad Shihab James",
+          "D5M": "Ahrar Amin",
+          "D5N": "Sheikh Parvez Jibon",
+          "D5O": "Mahfuzur Rahman Rabby",
+          "D5Q": "Rohanat Doullah Borson",
+          "D5R": "Iqbal Hossain Emmon",
+          "D71": "Maruf Mridha",
+          "DA7": "Ali Raza",
+          "DEZ": "Ahmad Hassan"
+        },
+        "partnerships": [
+          "D5I.4.4.7KV.19.12.26.19",
+          "D5I.0.7.D5J.9.7.10.15",
+          "D5J.11.23.9M2.0.8.11.31",
+          "9M2.14.10.D5M.11.23.29.37",
+          "9M2.0.2.D5L.0.2.1.5",
+          "D5L.3.9.D5N.2.9.6.19",
+          "D5L.23.32.D5O.13.29.40.64",
+          "D5O.0.1.D5R.0.3.1.5",
+          "D5R.0.1.D5Q.3.8.3.9",
+          "D5Q.18.16.D71.4.9.23.26"
+        ]
+      },
       "runs": 150,
       "team": "Bangladesh U19",
       "wickets": 10
