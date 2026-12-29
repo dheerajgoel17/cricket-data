@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-women-vs-india-women-t20-preview-2026-12-29"
-title: "South Africa Women vs India Women, 2nd T20I preview"
-excerpt: "India Women lead the T20I series 1-0 and CricTracker and Cricket World both expect India Women to win the 2nd T20I in Potchefstroom."
+title: "South Africa Women vs India Women: 2nd T20I preview"
+excerpt: "India Women lead the T20I series 1-0 and CricTracker and Cricket World both expect the visitors to win the second match in Potchefstroom."
 category: "Match preview"
 date: "2026-12-29"
 author: "The Fancy Desk"
@@ -10,55 +10,55 @@ coverText: ["South Africa Women","India Women","T20I"]
 coverAlt: "South Africa Women v India Women T20I match preview"
 featured: false
 tags: ["match preview","South Africa Women","India Women","India Women tour of South Africa 2026"]
-keyPoints: ["India Women won the 1st T20I by 5 wickets in Benoni","CricTracker and Cricket World both expect India Women to win","Cricket World expects India Women to win the toss"]
+keyPoints: ["India Women won the first T20I by 5 wickets in Benoni","CricTracker and Cricket World both expect India Women to win","CricTracker says Senwes Park favours batters and chasing teams","Cricket World names Shafali Verma as its player of the match pick"]
 previewFixture: "2026-12-29-south-africa-women-v-india-women"
-previewInputs: "2t1ex5"
-previewUpdated: "2026-12-29T10:20Z"
+previewInputs: "1m1sr8y"
+previewUpdated: "2026-12-29T11:20Z"
 ---
 
 ## Match overview
 
-India Women lead the T20I series 1-0 after a 5-wicket win in Benoni, and CricTracker says India will look to seal the series in the 2nd T20I at Senwes Park, Potchefstroom.
+India Women lead the T20I series 1-0 after a five-wicket win in Benoni, and CricTracker reports that Smriti Mandhana's side will look to seal the series in Potchefstroom.
 
-CricTracker reports that India bowled well to restrict South Africa Women to 157/9 and chased the target in 17.3 overs, while South Africa's batters have not fired as a unit.
-
-*From: CricTracker.*
+CricTracker says South Africa's batters have not fired as a unit, while their bowlers have fared slightly better.
 
 ## Venue, pitch and conditions
 
-CricTracker's preview describes the Senwes Park surface as generally balanced but slightly better for batters, with reliable bounce and a historical edge for chasing teams in Women's T20Is.
+CricTracker's preview describes the Senwes Park surface in Potchefstroom as generally balanced but slightly better for batters, with reliable bounce and a historical edge for chasing teams in Women's T20Is.
 
-Cricket World's ground figures for Women's T20Is at Senwes Park list an average 1st innings total of 130 and an average 2nd innings total of 129.
+Cricket World gives an average first-innings total of 130 and an average second-innings total of 129 at Senwes Park in Women's T20Is.
 
 *From: CricTracker, Cricket World.*
 
 ## Form and head-to-head
 
-India Women have won their last 5 matches, including the 1st T20I against South Africa Women on 2026-12-26.
+India Women have won their last 5 matches, according to the figures, including the first T20I against South Africa on 2026-12-26. South Africa Women have won 4 of their last 5, with a loss to India on 2026-12-26 following four wins over Zimbabwe.
 
-South Africa Women have won 4 of their last 5, with a loss to India on 2026-12-26 following four wins over Zimbabwe.
+In the last 8 meetings in this format, South Africa Women have won 5 and India Women 3, per the figures.
 
-In the last 8 meetings in this format, South Africa Women have 5 wins and India Women 3.
+## Expected XIs
+
+Cricket World publishes wider squads for both teams.
+
+*From: CricTracker, Cricket World.*
 
 ## Toss view
 
-Cricket World's prediction expects India Women to win the toss.
+Cricket World's prediction names India Women as the team it expects to win the toss.
 
 *From: Cricket World.*
 
 ## What the previews predict
 
-CricTracker's preview frames the 2nd T20I as a chance for India Women to double their lead, with South Africa Women needing their best to challenge Smriti Mandhana's side.
+CricTracker's preview frames the match as India looking to double their lead against a South African side it calls deflated. Cricket World's prediction names India Women to win, with a match handicap in India's favour.
 
-Cricket World's prediction expects India Women to win, naming Shafali Verma as player of the match and India Women as the match handicap.
+Cricket World's prediction gives team scores of South Africa Women 135+ and India Women 140+.
 
 *From: CricTracker, Cricket World.*
 
 ## Key players
 
-CricTracker says Marizanne Kapp took six wickets in three ODIs and two wickets in four overs in the 1st T20I, and will have a key role with the new ball.
-
-Cricket World names Shafali Verma and Laura Wolvaardt as top batter picks, Prema Rawat and Nonkululeko Mlaba as top bowler picks, and Richa Ghosh and Marizanne Kapp for most sixes.
+Cricket World names Shafali Verma as its player of the match pick and top batter, with Laura Wolvaardt as its South Africa batter pick. Cricket World's bowler picks are Prema Rawat and Nonkululeko Mlaba, and its most-sixes picks are Richa Ghosh and Marizanne Kapp.
 
 *From: CricTracker, Cricket World.*
 
@@ -72,13 +72,13 @@ Cricket World names Shafali Verma and Laura Wolvaardt as top batter picks, Prema
 
 **Match and team lines**
 
-- **South Africa Women: if bats first, 10 overs: over 76.5** at 2.00 (FairWin247 Fancy). Landed in 13 of the last 19; model edge +24%.
 - **Match: sixes: under 7.5** at 1.85 (FairWin247 Premium). Landed in 26 of the last 38; model edge +20%.
 - **India Women: 1st over: over 5.5** at 1.73 (Dafabet). Landed in 18 of the last 24; model edge +19%.
+- **Match: fours: under 35.5** at 1.80 (FairWin247 Premium). Landed in 26 of the last 38; model edge +17%.
 
 [See every line for this match](/fixture/2026-12-29-south-africa-women-v-india-women)
 
-*Prices as of 10:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 11:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
