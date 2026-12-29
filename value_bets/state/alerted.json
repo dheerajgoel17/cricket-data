@@ -1,14 +1,4 @@
 {
- "female|India Women|South Africa Women|2026-12-29|batter_milestone||Tazmin Brits 50+ no|49.5|under": {
-  "edge": 0.078,
-  "start_utc": "2026-12-29T16:00:00Z",
-  "alerted_at": "2026-12-26T23:34:40.018980+00:00"
- },
- "female|India Women|South Africa Women|2026-12-29|batter_runs||Marizanne Kapp under 18.5|18.5|under": {
-  "edge": 0.0758,
-  "start_utc": "2026-12-29T16:00:00Z",
-  "alerted_at": "2026-12-28T01:33:05.434525+00:00"
- },
  "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Tom Bruce under 24.5|24.5|under": {
   "edge": 0.0691,
   "start_utc": "2026-12-30T04:45:00Z",

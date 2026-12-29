@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-29 21:00 IST
+# Cricket value bets - 2026-12-29 22:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 27 prices
-- **smarkets**: ok, 511 prices
-- **feedl**: ok, 516 prices, 17 events
+- **moviodds_bet365**: ok, 25 prices
+- **smarkets**: ok, 524 prices
+- **feedl**: ok, 535 prices, 17 events
+- **feedk**: ok, 212 prices, 7 events
 - **feedg**: ok, 32 prices, 4 events
-- **feedk**: ok, 244 prices, 8 events
-- **feede**: ok, 278 prices, 13 events
-- **feedf**: ok, 328 prices, 9 events
-- **feedh**: ok, 1829 prices, 17 events
-- **feedj**: ok, 548 prices, 12 events
-- **feedi**: ok, 1632 prices, 22 events
+- **feede**: ok, 278 prices, 12 events
+- **feedf**: ok, 328 prices, 10 events
+- **feedh**: ok, 1829 prices, 18 events
+- **feedj**: ok, 684 prices, 12 events
+- **feedi**: ok, 1709 prices, 21 events
 
-Matches starting in next 168h: **26**, markets priced: **257**, value bets: **10** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **253**, value bets: **10** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -41,6 +41,9 @@ Matches starting in next 168h: **26**, markets priced: **257**, value bets: **10
 - **Seven Rings Cement vs Walton / 1st innings - Das, Liton total / Liton Das under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 53.3; last 5: 23, 44, 35, 5, 6), bats in 96% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 3 inns avg 34.0; context adj: opposition strength -7%; weather: high humidity 83%. Notes: 2 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Melbourne Renegades vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 73% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 41.4; last 5: 28, 40, 42, 94, 19), bats in 92% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 22.3; vs Melbourne Renegades: 14 inns avg 34.0; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.849 vs market 0.734; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
+### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
+- 12-30 13:00 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 31.8%, model 0.1936, market 0.184
+
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Karwan Cricket Club (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 131.0s. Snapshot: `odds_20261229T153053Z.jsonl.gz`
+Runtime 122.3s. Snapshot: `odds_20261229T163049Z.jsonl.gz`
