@@ -1,24 +1,23 @@
-# Cricket value bets - 2026-12-30 04:05 IST
+# Cricket value bets - 2026-12-30 05:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 27 prices
-- **smarkets**: ok, 504 prices
-- **feedl**: ok, 808 prices, 19 events
-- **feedk**: ok, 242 prices, 8 events
+- **moviodds_bet365**: ok, 23 prices
+- **smarkets**: ok, 523 prices
+- **feedl**: ok, 788 prices, 17 events
+- **feedk**: ok, 238 prices, 8 events
 - **feedg**: ok, 40 prices, 5 events
-- **feede**: ok, 298 prices, 13 events
-- **feedf**: ok, 354 prices, 9 events
-- **feedh**: ok, 1900 prices, 38 events
-- **feedj**: ok, 735 prices, 13 events
-- **feedi**: ok, 1717 prices, 27 events
+- **feede**: ok, 282 prices, 11 events
+- **feedf**: ok, 322 prices, 8 events
+- **feedh**: ok, 1825 prices, 37 events
+- **feedj**: ok, 705 prices, 11 events
+- **feedi**: ok, 1696 prices, 25 events
 
-Matches starting in next 168h: **26**, markets priced: **288**, value bets: **10** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **278**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 12-30 05:00 IST | Otago Sparks W vs Wellington Blaze W | 1st innings - Perry, Ellyse total | Ellyse Perry under 30.5 | 1.90 @ feedf_p | 1.78 | 0.6385 | 6.8% | 1.90% | medium |
 | 12-30 08:15 IST | Canterbury Kings vs Auckland Aces | 1st innings - Carter, Leo total | Leo Carter under 16.5 | 1.90 @ feedf_p | 1.81 | 0.6171 | 5.0% | 1.39% | medium |
 | 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Chu, Max total | Max Chu under 19.5 | 1.90 @ feedf_p | 1.77 | 0.6331 | 7.1% | 1.98% | medium |
 | 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Abbas, Muhammad total | Muhammad Abbas under 19.5 | 1.90 @ feedf_p | 1.79 | 0.622 | 6.2% | 1.72% | medium |
@@ -30,7 +29,6 @@ Matches starting in next 168h: **26**, markets priced: **288**, value bets: **10
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.36 @ feedi_d | 1.27 | 0.8492 | 7.2% | 2.00% | medium |
 
 ### Why / notes per bet
-- **Otago Sparks W vs Wellington Blaze W / 1st innings - Perry, Ellyse total / Ellyse Perry under 30.5** - why: Model 64% vs market 50% for under 30.5 runs; form 31.7 runs/inn recency-weighted T20 (n_eff 77.8; last 5: 23, 1, 58, 84, 9), bats in 96% of games played; vs Otago: 1 inns avg 31.0; context adj: opposition strength +5%. Notes: 3 market source(s) for fair price; model 0.638 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Canterbury Kings vs Auckland Aces / 1st innings - Carter, Leo total / Leo Carter under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 11.6; last 5: 23, 54, 4, 20, 39), bats in 78% of games played; at Hagley Oval, Christchurch: 24 inns avg 17.8; weather: high humidity 81%. Notes: 3 market source(s) for fair price; model 0.617 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Otago Volts vs Wellington Firebirds / 1st innings - Chu, Max total / Max Chu under 19.5** - why: Model 63% vs market 51% for under 19.5 runs; form 22.5 runs/inn recency-weighted T20 (n_eff 13.0; last 5: 10, 20, 37, 12, 13), bats in 86% of games played; at Molyneux Park, Alexandra: 8 inns avg 24.4. Notes: 5 market source(s) for fair price; model 0.633 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules
 - **Otago Volts vs Wellington Firebirds / 1st innings - Abbas, Muhammad total / Muhammad Abbas under 19.5** - why: Model 62% vs market 51% for under 19.5 runs; form 21.3 runs/inn recency-weighted T20 (n_eff 12.2; last 5: 7, 14, 43, 20, 8), bats in 92% of games played. Notes: 5 market source(s) for fair price; model 0.622 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules
@@ -46,4 +44,4 @@ Matches starting in next 168h: **26**, markets priced: **288**, value bets: **10
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), GHK Properties (male), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 177.4s. Snapshot: `odds_20261229T223551Z.jsonl.gz`
+Runtime 144.6s. Snapshot: `odds_20261229T233046Z.jsonl.gz`
