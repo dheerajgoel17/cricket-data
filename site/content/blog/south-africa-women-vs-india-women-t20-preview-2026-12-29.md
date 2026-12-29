@@ -1,7 +1,7 @@
 ---
 slug: "south-africa-women-vs-india-women-t20-preview-2026-12-29"
 title: "South Africa Women vs India Women, 2nd T20I preview"
-excerpt: "India Women lead the T20I series 1-0 and CricTracker expects them to push for the series at Potchefstroom."
+excerpt: "India Women lead the T20I series 1-0 and CricTracker's preview expects the visitors to push for a series-clinching win in Potchefstroom."
 category: "Match preview"
 date: "2026-12-29"
 author: "The Fancy Desk"
@@ -10,55 +10,55 @@ coverText: ["South Africa Women","India Women","T20I"]
 coverAlt: "South Africa Women v India Women T20I match preview"
 featured: false
 tags: ["match preview","South Africa Women","India Women","IND-W vs SA-W 2026"]
-keyPoints: ["India Women won the first T20I by 5 wickets in Benoni.","South Africa Women have 4 wins in their last 5 T20Is; India Women have 5.","CricTracker expects a balanced Potchefstroom surface favouring batters.","Cricket World's preview expects India Women to win."]
+keyPoints: ["India Women won the first T20I by 5 wickets in Benoni.","India Women have won 5 of their last 5 matches; South Africa Women have won 4 of their last 5.","CricTracker's preview expects India Women to be the stronger side in Potchefstroom.","Shafali Verma and Marizanne Kapp are singled out by the sources."]
 previewFixture: "2026-12-29-south-africa-women-v-india-women"
-previewInputs: "xjoxt"
-previewUpdated: "2026-12-29T07:20Z"
+previewInputs: "g7s51d"
+previewUpdated: "2026-12-29T09:20Z"
 ---
 
 ## Match overview
 
-India Women take a 1-0 T20I series lead into the second match against South Africa Women at JB Marks Oval, Potchefstroom. CricTracker says India Women bowled well to restrict South Africa Women to 157/9 in Benoni and chased the target with five wickets down.
+India Women take a 1-0 lead into the second T20I against South Africa Women at the JB Marks Oval in Potchefstroom. CricTracker's preview says India bowled well to restrict South Africa Women to 157/9 in Benoni and then chased the target with five wickets down in 17.3 overs.
 
-CricTracker reports that South Africa Women's batters have not fired as a unit, while their bowlers have fared slightly better. CricTracker expects South Africa Women to need their best at Potchefstroom against a strong India Women side led by Smriti Mandhana.
+CricTracker's preview expects India Women, led by Smriti Mandhana, to look for a series-clinching win, while South Africa Women, captained by Laura Wolvaardt, need their batters to fire as a unit.
 
 *From: CricTracker.*
 
 ## Venue, pitch and conditions
 
-CricTracker's preview says the Potchefstroom surface is generally balanced but slightly better for batters, with reliable bounce and a historical edge for chasing teams in Women's T20Is.
+CricTracker's preview describes the Senwes Park surface in Potchefstroom as generally balanced but slightly better for batters, with reliable bounce and a historical edge for chasing teams in Women's T20Is.
 
-Cricket World's preview lists an average first-innings total of 130 and an average second-innings total of 129 at the ground in Women's T20Is.
+Cricket World's preview lists an average first-innings total of 130 and an average second-innings total of 129 at Senwes Park in Women's T20Is.
 
 *From: CricTracker, Cricket World.*
 
 ## Form and head-to-head
 
-South Africa Women have 4 wins and 1 loss in their last 5 T20Is, including a loss to India Women on 2026-12-26. India Women have 5 wins from 5 in the same window.
+India Women have won 5 of their last 5 matches, including the first T20I against South Africa Women on 2026-12-26. South Africa Women have won 4 of their last 5, with that loss to India Women following four wins over Zimbabwe.
 
-In the last 8 meetings in this format, South Africa Women have 5 wins and India Women have 3.
+In the last 8 meetings in this format, South Africa Women have won 5 and India Women have won 3.
 
 ## Toss view
 
 Cricket World's preview expects India Women to win the toss.
 
-*From: CricTracker, Cricket World.*
+*From: Cricket World.*
 
 ## What the previews predict
 
-Cricket World's preview expects India Women to win and names Shafali Verma as its player of the match.
+Cricket World's preview expects India Women to win the match, naming Shafali Verma as player of the match and giving India Women a match handicap.
 
-CricTracker's preview says South Africa Women will need to bring their A-game to challenge India Women at Potchefstroom.
+CricTracker's preview expects South Africa Women to need their best performance to challenge a strong India Women side led by Smriti Mandhana.
 
 *From: CricTracker, Cricket World.*
 
 ## Key players
 
-CricTracker says Marizanne Kapp took six wickets in three ODIs and two wickets in four overs in the first T20I, and expects Kapp to have a key role with the new ball.
+CricTracker's preview says Marizanne Kapp took six wickets in three ODIs and two wickets in four overs in the first T20I, and expects Kapp to have a key role with the new ball.
 
-Cricket World's preview names Shafali Verma and Laura Wolvaardt as its top batters, and Prema Rawat and Nonkululeko Mlaba as its top bowlers.
+Cricket World's preview names Shafali Verma and Laura Wolvaardt as top batter picks, Prema Rawat and Nonkululeko Mlaba as top bowler picks, and Richa Ghosh and Marizanne Kapp for most sixes.
 
-*From: CricTracker.*
+*From: CricTracker, Cricket World.*
 
 ## Our lines to watch
 
@@ -76,7 +76,7 @@ Cricket World's preview names Shafali Verma and Laura Wolvaardt as its top batte
 
 [See every line for this match](/fixture/2026-12-29-south-africa-women-v-india-women)
 
-*Prices as of 07:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 09:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
