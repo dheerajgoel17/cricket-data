@@ -1,7 +1,7 @@
 ---
 slug: "perth-scorchers-vs-sydney-thunder-t20-preview-2026-12-30"
 title: "Perth Scorchers vs Sydney Thunder: BBL preview"
-excerpt: "Perth Scorchers host Sydney Thunder at Optus Stadium, with both sides looking to build momentum in BBL|16."
+excerpt: "Perth Scorchers host Sydney Thunder at Optus Stadium, with the Scorchers in stronger recent form and Thunder chasing a second straight win."
 category: "Match preview"
 date: "2026-12-30"
 author: "The Fancy Desk"
@@ -10,37 +10,45 @@ coverText: ["Perth Scorchers","Sydney Thunder","T20"]
 coverAlt: "Perth Scorchers v Sydney Thunder T20 match preview"
 featured: false
 tags: ["match preview","Perth Scorchers","Sydney Thunder","Big Bash League 2026-27"]
-keyPoints: ["Perth Scorchers have won 4 of their last 5 matches; Sydney Thunder have won 2 of their last 5.","Sydney Thunder lead the head-to-head 5-3 in the last 8 meetings."]
+keyPoints: ["Scorchers have won four of their last five; Thunder two of five","Optus Stadium pitch offers pace and bounce, per CricTracker","Will Bosisto joins Thunder's squad as a local replacement"]
 previewFixture: "2026-12-30-perth-scorchers-v-sydney-thunder"
-previewInputs: "1rrwklb"
-previewUpdated: "2026-12-29T13:20Z"
+previewInputs: "6ubbun"
+previewUpdated: "2026-12-29T17:20Z"
 ---
 
 ## Match overview
 
-Perth Scorchers face Sydney Thunder in Big Bash League 2026-27 at Optus Stadium, Perth on December 30. The Scorchers have won 4 of their last 5 matches, while the Thunder have won 2 of their last 5. In the last 8 head-to-head meetings, Sydney Thunder hold a 5-3 advantage.
+Perth Scorchers meet Sydney Thunder in the Big Bash League 2026-27 at Optus Stadium, Perth, on Wednesday 30 December 2026.
 
-## Form and head-to-head
-
-Perth Scorchers have won 4 of their last 5 matches, with their most recent result a loss to Melbourne Stars on December 26. Sydney Thunder have won 2 of their last 5 matches, including a win over Melbourne Renegades on December 27.
-
-## Expected XIs
-
-Perth Scorchers have named an unchanged 14-player squad from their loss to Melbourne Stars, according to cricket.com.au.
+CricTracker reports the Scorchers have played three matches this season, winning two and losing one, while the Thunder have played four, winning two and losing two. The Scorchers sit second on the points table and the Thunder sixth, according to CricTracker.
 
 *From: cricket.com.au, CricTracker.*
 
-## What the previews predict
+## Venue, pitch and conditions
 
-CricTracker's preview does not explicitly predict a winner but highlights the Scorchers' strong bowling attack and home conditions.
+Sporting Life notes that batting was not particularly easy at the ground in the Scorchers' recent home defeat to Melbourne Stars.
 
 *From: CricTracker, Sporting Life.*
 
+## Form and head-to-head
+
+Perth Scorchers have won four of their last five matches, with a loss to Melbourne Stars on 26 December following wins over Sydney Sixers, Melbourne Renegades and Hobart Hurricanes.
+
+Sydney Thunder have won two of their last five, beating Sydney Sixers on 19 December and Melbourne Renegades on 27 December, with losses to Sydney Sixers, Adelaide Strikers and Adelaide Strikers.
+
+In the last 8 meetings in this format, Sydney Thunder have 5 wins to Perth Scorchers' 3.
+
+## Toss view
+
+CricTracker suggests teams winning the toss at Perth Stadium may prefer to bowl first.
+
+*From: CricTracker.*
+
 ## Key players
 
-CricTracker's preview highlights Lance Morris, who has taken 11 wickets in 3 matches at an average of 7.00, as a key threat for Perth Scorchers.
+CricTracker notes Morris has taken 11 wickets in three matches at an average of 7.00.
 
-cricket.com.au reports that Trent Boult has taken six wickets for the season for Sydney Thunder and will enjoy the Optus Stadium venue.
+cricket.com.au says Trent Boult took two crucial wickets in the Thunder's win over Melbourne Renegades to reach six for the season, and that the left-armer will enjoy the Optus Stadium venue.
 
 *From: cricket.com.au, CricTracker.*
 
@@ -48,19 +56,19 @@ cricket.com.au reports that Trent Boult has taken six wickets for the season for
 
 **Player lines**
 
-- **AM Hardie, player performance: under 40.5** at 1.90 (FairWin247 Premium). Landed in 10 of the last 10; model edge +42%.
+- **AM Hardie, player performance: under 40.5** at 1.90 (FairWin247 Premium). Landed in 10 of the last 10; model edge +43%.
 - **C Connolly, player performance: under 47.5** at 1.85 (LeoVegas). Landed in 9 of the last 10; model edge +29%.
 - **MR Marsh, sixes: over 1.5** at 2.30 (1xBet). Landed in 6 of the last 10; model edge +17%.
 
 **Match and team lines**
 
-- **Perth Scorchers: sixes: under 7.5** at 1.80 (FairWin247 Premium). Landed in 15 of the last 20; model edge +21%.
+- **Perth Scorchers: sixes: under 7.5** at 1.80 (FairWin247 Premium). Landed in 15 of the last 20; model edge +22%.
 - **Perth Scorchers: if bats first, 6 overs: under 51.5** at 2.00 (FairWin247 Fancy). Landed in 13 of the last 20; model edge +20%.
 - **Sydney Thunder: if bats first, sixes: under 5.5** at 2.00 (Reddybook Fancy). Landed in 13 of the last 20; model edge +20%.
 
 [See every line for this match](/fixture/2026-12-30-perth-scorchers-v-sydney-thunder)
 
-*Prices as of 13:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 17:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
