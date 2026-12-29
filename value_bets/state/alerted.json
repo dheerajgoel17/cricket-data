@@ -58,5 +58,10 @@
   "edge": 0.0678,
   "start_utc": "2026-12-30T08:15:00Z",
   "alerted_at": "2026-12-29T01:36:29.342041+00:00"
+ },
+ "male|Seven Rings|Walton|2026-12-30|batter_runs||Liton Das under 21.5|21.5|under": {
+  "edge": 0.051,
+  "start_utc": "2026-12-30T12:00:00Z",
+  "alerted_at": "2026-12-29T11:32:46.902988+00:00"
  }
 }
