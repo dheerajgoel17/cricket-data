@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-29T08:42:00Z",
+ "generated_at_utc": "2026-12-29T08:52:41Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 116.8,
+   "hours_after_end": 117.0,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -118,7 +118,6 @@
   "kar-vs-up-84th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143T": "2026-12-27T13:21:45Z",
   "ker-vs-odsa-82nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143R": "2026-12-27T13:21:45Z",
   "krl-vs-sng-3rd-list-a-presidents-one-day-cup-2026-27-match-updates-15PB": "2026-12-28T14:51:05Z",
-  "kuw-vs-nep-27th-odi-mens-cricket-world-cup-qualifier-playoff-2026-match-updates-156P": "2026-12-21T08:51:14Z",
   "lae-vs-sib-17th-t20-national-t20-cup-silver-2026-match-updates-15NX": "2026-12-22T09:50:28Z",
   "mat-vs-ros-eliminator-1-oman-d20-league-2026-match-updates-159C": "2026-12-22T15:19:49Z",
   "mat-vs-ysg-final-oman-d20-league-2026-match-updates-159D": "2026-12-23T19:20:13Z",
