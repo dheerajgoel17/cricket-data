@@ -19,7 +19,7 @@
    },
    "hobart": {
     "name": "Hobart Hurricanes",
-    "seen": 5
+    "seen": 7
    },
    "perth": {
     "name": "Perth Scorchers",
@@ -57,6 +57,10 @@
    }
   },
   "rocking_bets": {
+   "stars": {
+    "name": "Melbourne Stars",
+    "seen": 1
+   },
    "sydney": {
     "name": "Sydney Sixers",
     "seen": 2
@@ -73,6 +77,10 @@
    },
    "eng": {
     "name": "England",
+    "seen": 1
+   },
+   "hh": {
+    "name": "Hobart Hurricanes",
     "seen": 1
    },
    "ind": {
