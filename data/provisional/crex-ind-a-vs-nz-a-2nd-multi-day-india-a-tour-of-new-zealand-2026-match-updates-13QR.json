@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2026-10-31",
   "event": "India A tour of New Zealand",
   "gender": "male",
@@ -211,6 +212,7 @@
       "runs": "155",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "15K",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -230,6 +232,7 @@
       "runs": "52",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6M2",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -249,6 +252,7 @@
       "runs": "80",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EI",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -268,6 +272,7 @@
       "runs": "113",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5UP",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -287,6 +292,7 @@
       "runs": "105",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "16J",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -306,6 +312,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "96H",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -325,6 +332,7 @@
       "runs": "8",
       "runs_conceded": "81",
       "sixes": "0",
+      "source_player_id": "LQ",
       "stumpings": "0",
       "team": "India A",
       "wickets": "1"
@@ -344,6 +352,7 @@
       "runs": "22",
       "runs_conceded": "56",
       "sixes": "0",
+      "source_player_id": "7OY",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -363,6 +372,7 @@
       "runs": "68",
       "runs_conceded": "59",
       "sixes": "2",
+      "source_player_id": "5KW",
       "stumpings": "0",
       "team": "India A",
       "wickets": "0"
@@ -382,6 +392,7 @@
       "runs": "0",
       "runs_conceded": "118",
       "sixes": "0",
+      "source_player_id": "E1",
       "stumpings": "0",
       "team": "India A",
       "wickets": "4"
@@ -401,6 +412,7 @@
       "runs": "5",
       "runs_conceded": "87",
       "sixes": "0",
+      "source_player_id": "5KZ",
       "stumpings": "0",
       "team": "India A",
       "wickets": "5"
@@ -420,6 +432,7 @@
       "runs": "40",
       "runs_conceded": "82",
       "sixes": "1",
+      "source_player_id": "4WG",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "4"
@@ -439,6 +452,7 @@
       "runs": "5",
       "runs_conceded": "128",
       "sixes": "0",
+      "source_player_id": "4Y3",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "3"
@@ -458,6 +472,7 @@
       "runs": "41",
       "runs_conceded": "107",
       "sixes": "0",
+      "source_player_id": "149",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "1"
@@ -477,6 +492,7 @@
       "runs": "33",
       "runs_conceded": "148",
       "sixes": "0",
+      "source_player_id": "5F2",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "3"
@@ -496,6 +512,7 @@
       "runs": "32",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "5EY",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "1"
@@ -515,6 +532,7 @@
       "runs": "93",
       "runs_conceded": "81",
       "sixes": "0",
+      "source_player_id": "5GI",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -534,6 +552,7 @@
       "runs": "4",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "14C",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -553,6 +572,7 @@
       "runs": "4",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "AL2",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -572,6 +592,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7KM",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -591,6 +612,7 @@
       "runs": "110",
       "runs_conceded": "27",
       "sixes": "1",
+      "source_player_id": "ARH",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"
@@ -610,6 +632,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5GN",
       "stumpings": "0",
       "team": "New Zealand A",
       "wickets": "0"

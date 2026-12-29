@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2026-10-31",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -142,6 +143,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HR",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -161,6 +163,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "879",
       "stumpings": "1",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -180,6 +183,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NAA",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -199,6 +203,7 @@
       "runs": "24",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "766",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -218,6 +223,7 @@
       "runs": "22",
       "runs_conceded": "22",
       "sixes": "1",
+      "source_player_id": "76M",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -237,6 +243,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9PP",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -256,6 +263,7 @@
       "runs": "1",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "M33",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "3"
@@ -275,6 +283,7 @@
       "runs": "8",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "QL2",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -294,6 +303,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "76F",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -313,6 +323,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "QHZ",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -332,6 +343,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "76W",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -351,6 +363,7 @@
       "runs": "18",
       "runs_conceded": "24",
       "sixes": "2",
+      "source_player_id": "76G",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -370,6 +383,7 @@
       "runs": "2",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "KWP",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "3"
@@ -389,6 +403,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "H42",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "1"
@@ -408,6 +423,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "15T",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -427,6 +443,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "73G",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "2"
@@ -446,6 +463,7 @@
       "runs": "1",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "K6",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "1"
@@ -465,6 +483,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CGC",
       "stumpings": "1",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -484,6 +503,7 @@
       "runs": "75",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KE",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -503,6 +523,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "Q7G",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -522,6 +543,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8IC",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"
@@ -541,6 +563,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CJ3",
       "stumpings": "0",
       "team": "Garden Route Badgers",
       "wickets": "0"

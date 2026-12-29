@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2026-10-31",
   "event": "Hong Kong Sixes",
   "gender": "male",
@@ -98,6 +99,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "O2",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -117,6 +119,7 @@
       "runs": "37",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "OS",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -136,6 +139,7 @@
       "runs": "38",
       "runs_conceded": "19",
       "sixes": "5",
+      "source_player_id": "OX",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -155,6 +159,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "90G",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -174,6 +179,7 @@
       "runs": "16",
       "runs_conceded": "24",
       "sixes": "2",
+      "source_player_id": "11J",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -193,6 +199,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "NK",
       "stumpings": "0",
       "team": "Hong Kong Sixes",
       "wickets": "0"
@@ -212,6 +219,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "5ZZ",
       "stumpings": "0",
       "team": "Pakistan Sixes",
       "wickets": "1"
@@ -231,6 +239,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "18A",
       "stumpings": "0",
       "team": "Pakistan Sixes",
       "wickets": "0"
@@ -250,6 +259,7 @@
       "runs": "55",
       "runs_conceded": "18",
       "sixes": "7",
+      "source_player_id": "18X",
       "stumpings": "0",
       "team": "Pakistan Sixes",
       "wickets": "0"
@@ -269,6 +279,7 @@
       "runs": "17",
       "runs_conceded": "12",
       "sixes": "2",
+      "source_player_id": "CMY",
       "stumpings": "0",
       "team": "Pakistan Sixes",
       "wickets": "0"
@@ -288,6 +299,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "7MX",
       "stumpings": "0",
       "team": "Pakistan Sixes",
       "wickets": "2"
@@ -307,6 +319,7 @@
       "runs": "34",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "B57",
       "stumpings": "0",
       "team": "Pakistan Sixes",
       "wickets": "0"

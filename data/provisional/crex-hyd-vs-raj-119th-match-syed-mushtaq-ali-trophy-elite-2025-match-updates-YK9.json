@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2025-12-14",
   "event": "Syed Mushtaq Ali Trophy Elite",
   "gender": "male",
@@ -146,6 +147,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "C8A",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -165,6 +167,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7P0",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -184,6 +187,7 @@
       "runs": "6",
       "runs_conceded": "28",
       "sixes": "1",
+      "source_player_id": "AV",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -203,6 +207,7 @@
       "runs": "48",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "CK",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -222,6 +227,7 @@
       "runs": "27",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "A0Q",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -241,6 +247,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "B82",
       "split_from": "18e6906e",
       "stumpings": "0",
       "team": "Rajasthan",
@@ -261,6 +268,7 @@
       "runs": "29",
       "runs_conceded": "35",
       "sixes": "1",
+      "source_player_id": "1DO",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "2"
@@ -280,6 +288,7 @@
       "runs": "1",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "DE",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -299,6 +308,7 @@
       "runs": "13",
       "runs_conceded": "20",
       "sixes": "2",
+      "source_player_id": "7OY",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "2"
@@ -318,6 +328,7 @@
       "runs": "10",
       "runs_conceded": "27",
       "sixes": "1",
+      "source_player_id": "8FU",
       "split_from": "163b7ef5",
       "stumpings": "0",
       "team": "Rajasthan",
@@ -338,6 +349,7 @@
       "runs": "1",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "16W",
       "stumpings": "0",
       "team": "Rajasthan",
       "wickets": "0"
@@ -357,6 +369,7 @@
       "runs": "0",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "E1",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "2"
@@ -376,6 +389,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "AX",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "3"
@@ -395,6 +409,7 @@
       "runs": "0",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "5KE",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "3"
@@ -433,6 +448,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "CX9",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -452,6 +468,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "M8H",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -471,6 +488,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "G7C",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -490,6 +508,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "E0",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -509,6 +528,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5WP",
       "stumpings": "2",
       "team": "Hyderabad",
       "wickets": "0"
@@ -528,6 +548,7 @@
       "runs": "55",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5JK",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"
@@ -547,6 +568,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5JU",
       "stumpings": "0",
       "team": "Hyderabad",
       "wickets": "0"

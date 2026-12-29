@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2026-10-31",
   "event": "Emirates D20 League",
   "gender": "male",
@@ -149,6 +150,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "LZ8",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -168,6 +170,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MWK",
       "stumpings": "1",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -187,6 +190,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D33",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -206,6 +210,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "J6G",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -225,6 +230,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "8VQ",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -244,6 +250,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "QK2",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "0"
@@ -263,6 +270,7 @@
       "runs": "31",
       "runs_conceded": "5",
       "sixes": "4",
+      "source_player_id": "QLJ",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "4"
@@ -282,6 +290,7 @@
       "runs": "13",
       "runs_conceded": "16",
       "sixes": "1",
+      "source_player_id": "G2J",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "1"
@@ -301,6 +310,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "IBS",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "1"
@@ -320,6 +330,7 @@
       "runs": "0",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "CDD",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "2"
@@ -339,6 +350,7 @@
       "runs": "0",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "QCH",
       "stumpings": "0",
       "team": "Emirates Blues",
       "wickets": "2"
@@ -358,6 +370,7 @@
       "runs": "1",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "7R2",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "2"
@@ -377,6 +390,7 @@
       "runs": "14",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "CEF",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "2"
@@ -396,6 +410,7 @@
       "runs": "2",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "91U",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "0"
@@ -415,6 +430,7 @@
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "A63",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "0"
@@ -434,6 +450,7 @@
       "runs": "1",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "A64",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "1"
@@ -453,6 +470,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "QKQ",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "0"
@@ -472,6 +490,7 @@
       "runs": "4",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "QCL",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "1"
@@ -491,6 +510,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QLH",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "0"
@@ -510,6 +530,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QIX",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "0"
@@ -529,6 +550,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QBX",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "0"
@@ -548,6 +570,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D9G",
       "stumpings": "0",
       "team": "Sharjah",
       "wickets": "0"
@@ -567,6 +590,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AAB",
       "stumpings": "0",
       "team": "",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2026-10-31",
   "event": "Hong Kong Sixes",
   "gender": "male",
@@ -100,6 +101,7 @@
       "runs": "37",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "D1P",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -119,6 +121,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "6UM",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -138,6 +141,7 @@
       "runs": "28",
       "runs_conceded": "16",
       "sixes": "3",
+      "source_player_id": "8ZB",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -157,6 +161,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "7NO",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -176,6 +181,7 @@
       "runs": "4",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "6UL",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "1"
@@ -195,6 +201,7 @@
       "runs": "4",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "18R",
       "stumpings": "0",
       "team": "Sri Lanka Sixes",
       "wickets": "0"
@@ -214,6 +221,7 @@
       "runs": "0",
       "runs_conceded": "27",
       "sixes": "0",
+      "source_player_id": "7VL",
       "stumpings": "0",
       "team": "Oman Sixes",
       "wickets": "2"
@@ -233,6 +241,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "F10",
       "stumpings": "0",
       "team": "Oman Sixes",
       "wickets": "0"
@@ -252,6 +261,7 @@
       "runs": "46",
       "runs_conceded": "15",
       "sixes": "7",
+      "source_player_id": "Q16",
       "stumpings": "0",
       "team": "Oman Sixes",
       "wickets": "0"
@@ -271,6 +281,7 @@
       "runs": "1",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "XN",
       "stumpings": "0",
       "team": "Oman Sixes",
       "wickets": "1"
@@ -290,6 +301,7 @@
       "runs": "43",
       "runs_conceded": "11",
       "sixes": "5",
+      "source_player_id": "7TZ",
       "stumpings": "0",
       "team": "Oman Sixes",
       "wickets": "1"
@@ -309,6 +321,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D20",
       "stumpings": "0",
       "team": "Oman Sixes",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2005-03-26",
   "event": "Women's World Cup",
   "gender": "female",
@@ -126,6 +127,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8BW",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -145,6 +147,7 @@
       "runs": "8",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "89S",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -164,6 +167,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8AQ",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -183,6 +187,7 @@
       "runs": "7",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "8AC",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "4"
@@ -202,6 +207,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "89K",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -221,6 +227,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "89X",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -240,6 +247,7 @@
       "runs": "3",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "8AG",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -259,6 +267,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "89V",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -278,6 +287,7 @@
       "runs": "8",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "8AD",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "1"
@@ -297,6 +307,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8AE",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -316,6 +327,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8BY",
       "stumpings": "0",
       "team": "South Africa Women",
       "wickets": "0"
@@ -335,6 +347,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "QO",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -354,6 +367,7 @@
       "runs": "2",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "6TK",
       "split_from": "9b3b9987",
       "stumpings": "0",
       "team": "India Women",
@@ -374,6 +388,7 @@
       "runs": "33",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "WO",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -393,6 +408,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "6TL",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "1"
@@ -412,6 +428,7 @@
       "runs": "0",
       "runs_conceded": "8",
       "sixes": "0",
+      "source_player_id": "6TM",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "2"
@@ -431,6 +448,7 @@
       "runs": "0",
       "runs_conceded": "1",
       "sixes": "0",
+      "source_player_id": "897",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "4"
@@ -450,6 +468,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "88Y",
       "stumpings": "2",
       "team": "India Women",
       "wickets": "0"
@@ -469,6 +488,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "887",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -488,6 +508,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6TH",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"
@@ -507,6 +528,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7K9",
       "split_from": "1d6ff329",
       "stumpings": "0",
       "team": "India Women",
@@ -527,6 +549,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "P9",
       "stumpings": "0",
       "team": "India Women",
       "wickets": "0"

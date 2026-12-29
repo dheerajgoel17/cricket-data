@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-29",
   "date": "2026-10-31",
   "event": "Global T20 Canada",
   "gender": "male",
@@ -153,6 +154,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "JR",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -172,6 +174,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6R6",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -191,6 +194,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9M8",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -210,6 +214,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "20N",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -229,6 +234,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MA4",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -248,6 +254,7 @@
       "runs": "30",
       "runs_conceded": "16",
       "sixes": "3",
+      "source_player_id": "7YQ",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "2"
@@ -267,6 +274,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "AMK",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -286,6 +294,7 @@
       "runs": "2",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "9V",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -305,6 +314,7 @@
       "runs": "11",
       "runs_conceded": "25",
       "sixes": "1",
+      "source_player_id": "2XE",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -324,6 +334,7 @@
       "runs": "5",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "84K",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -343,6 +354,7 @@
       "runs": "2",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "IJE",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "2"
@@ -362,6 +374,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "21W",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "1"
@@ -381,6 +394,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "NG",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "1"
@@ -400,6 +414,7 @@
       "runs": "1",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "1FV",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "0"
@@ -419,6 +434,7 @@
       "runs": "25",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "MO",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "1"
@@ -438,6 +454,7 @@
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "18F",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "0"
@@ -457,6 +474,7 @@
       "runs": "0",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "QLE",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "1"
@@ -476,6 +494,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "3HU",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "2"
@@ -495,6 +514,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "BXF",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "4"
@@ -514,6 +534,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AMG",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "0"
@@ -533,6 +554,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "84P",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "0"
@@ -552,6 +574,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "1CT",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "0"
@@ -571,6 +594,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "IJD",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "0"
@@ -590,6 +614,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HSH",
       "stumpings": "0",
       "team": "Toronto Kings",
       "wickets": "0"
