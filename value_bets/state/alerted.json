@@ -63,5 +63,10 @@
   "edge": 0.051,
   "start_utc": "2026-12-30T12:00:00Z",
   "alerted_at": "2026-12-29T11:32:46.902988+00:00"
+ },
+ "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Nicholas Frederick Kelly under 22.5|22.5|under": {
+  "edge": 0.0607,
+  "start_utc": "2026-12-30T04:45:00Z",
+  "alerted_at": "2026-12-29T14:33:10.100128+00:00"
  }
 }

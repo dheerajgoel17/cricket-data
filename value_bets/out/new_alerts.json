@@ -1,4 +1,67 @@
 {
- "generated_at_ist": "2026-12-29 19:21 IST",
- "alerts": []
+ "generated_at_ist": "2026-12-29 20:00 IST",
+ "alerts": [
+  {
+   "event_key": "male|Central Stags|Northern Districts|2026-12-30",
+   "match": "Northern Districts vs Central Stags",
+   "start_utc": "2026-12-30T04:45:00Z",
+   "start_ist": "2026-12-30 10:15 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_runs",
+   "market": "1st innings - Kelly, Nicholas Frederick total",
+   "team_scope": "",
+   "selection": "Nicholas Frederick Kelly under 22.5",
+   "player_matched_as": "NF Kelly",
+   "player_id": "97f437ed",
+   "player_team": "Northern Districts",
+   "stat": "runs",
+   "inn": 0,
+   "line": 22.5,
+   "side": "under",
+   "best_odds": 1.9,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.9,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": null,
+   "implied_prob": 0.5263,
+   "fair_odds": 1.791,
+   "fair_prob": 0.5583,
+   "model_prob": 0.6295,
+   "market_prob": 0.5,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0607,
+   "edge_pct": 6.07,
+   "kelly_quarter_stake_pct": 1.69,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 63% vs market 50% for under 22.5 runs; form 24.6 runs/inn recency-weighted T20 (n_eff 24.8; last 5: 63, 1, 0, 49, 44), bats in 97% of games played; at Seddon Park, Hamilton: 8 inns avg 24.2; context adj: opposition strength -7%; weather: high humidity 79%",
+   "notes": "3 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 24.8,
+    "expected": 23.61,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.97,
+    "venue_matched": "seddon park",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 34,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 79,
+    "cloud_pct": 17,
+    "source": "Open-Meteo forecast"
+   },
+   "alert_id": "43227d6794890d1e",
+   "alert_key": "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Nicholas Frederick Kelly under 22.5|22.5|under",
+   "alerted_at_ist": "2026-12-29 20:03 IST",
+   "realert": false,
+   "previous_edge": null
+  }
+ ]
 }
