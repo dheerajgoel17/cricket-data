@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-29T07:14:38Z",
+ "generated_at_utc": "2026-12-29T07:28:50Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 115.4,
+   "hours_after_end": 115.6,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -37,6 +37,7 @@
   "ajj-vs-lab-25th-t20-national-t20-cup-silver-2026-match-updates-15O5": "2026-12-24T10:01:49Z",
   "ajj-vs-lae-21st-t20-national-t20-cup-silver-2026-match-updates-15O1": "2026-12-23T09:47:36Z",
   "ajj-vs-pep-13th-t20-national-t20-cup-silver-2026-match-updates-15NT": "2026-12-21T09:24:17Z",
+  "andr-vs-brd-108th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144E": "2026-12-29T07:23:34Z",
   "andr-vs-tn-60th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1432": "2026-12-21T09:24:17Z",
   "andr-vs-utk-92nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Y": "2026-12-27T13:50:53Z",
   "andr-vs-vid-75th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143H": "2026-12-24T13:46:37Z",
