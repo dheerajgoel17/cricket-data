@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { headTags, journalPosts, pages, render, relatedPosts } from "../scripts/seo.mjs";
+import { headTags, journalPosts, pages, render, relatedPosts, scheduledEnd } from "../scripts/seo.mjs";
 import { ROUTES, UNLISTED, fullTitle, pageMeta, clipDesc, shareMetas, THEME, CARD_W, CARD_H } from "../src/lib/seo.js";
 
 const TPL = "<html><head><!--seo-head--></head><body><div id=\"root\"><!--seo-body--></div></body></html>";
@@ -51,6 +51,10 @@ test("every page gets its own title, description, canonical link and structured 
   assert.match(f, /og:image:type" content="image\/jpeg"/);
   assert.match(f, /rel="canonical" href="https:\/\/fancy.cash\/fixture\/2026-10-29-afghanistan-v-zimbabwe"/);
   assert.match(f, /"@type":"SportsEvent"/);
+  const event = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(f)[1]);
+  assert.equal(event.performer.length, 2);
+  assert.ok(event.description && event.image.startsWith(SITE) && event.endDate);
+  assert.equal(event.offers, undefined); // no tickets are sold here
   assert.match(f, /Sharjah Cricket Stadium/);
   assert.match(f, /<h1>Afghanistan v Zimbabwe/);
   assert.match(render(TPL, by["player/1"]), /<title>Harry Brook: stats, hit rates and form/);
@@ -168,4 +172,14 @@ test("a blog story names its publisher as author, its real cover size and relate
   assert.match(html, /<meta property="article:published_time"/);
   assert.match(html, /<nav aria-label="Related stories">/);
   assert.ok(relatedPosts(post, posts).every((r) => r.slug !== post.slug));
+});
+
+test("a match's scheduled end is a date, by format", () => {
+  const at = (fmt, gender = "male", start = "2026-12-26T23:00:00Z") => scheduledEnd({ fmt, gender, start });
+  assert.equal(at("T20"), "2026-12-27");
+  assert.equal(at("ODI", "male", "2026-12-26T09:00:00Z"), "2026-12-26");
+  assert.equal(at("Test", "male", "2026-12-26T00:00:00Z"), "2026-12-30");
+  assert.equal(at("Test", "female", "2026-12-26T00:00:00Z"), "2026-12-29");
+  assert.equal(at("FC"), undefined);
+  assert.equal(at("T20", "male", ""), undefined);
 });

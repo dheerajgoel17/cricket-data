@@ -92,6 +92,17 @@ export function homeSnapshot(fixtures, lines, now = Date.now()) {
 
 const crumbs = (site, items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site}${path}` })) });
 
+/**
+ * The day a match is scheduled to end, as a date: the fixtures carry no end time and a clock time would be a guess. Limited overs end on the day they start (a
+ * late one just after midnight UTC), a men's Test on its fifth day, a women's on its fourth. A first-class game may be three or four days, so it gets none.
+ */
+export function scheduledEnd(f) {
+  const start = Date.parse(f.start);
+  if (Number.isNaN(start) || f.fmt === "FC") return undefined;
+  const ms = f.fmt === "Test" ? (f.gender === "female" ? 3 : 4) * 864e5 : (f.fmt === "ODI" || f.fmt === "O60" ? 8 : 4) * 3600e3;
+  return new Date(start + ms).toISOString().slice(0, 10);
+}
+
 /** Every page to write: [path (no leading slash), page options]. */
 export function pages({ site, index, fixtures, sitemap }) {
   const abs = (p) => (site ? `${site}${p}` : "");
@@ -165,9 +176,14 @@ export function pages({ site, index, fixtures, sitemap }) {
     const title = `${name}: stats, props and listed lines`;
     const when = f.start ? new Date(f.start).toUTCString().replace(/ GMT$/, " UTC") : "";
     const { description } = pageMeta(path, title);
-    out.push([`fixture/${f.id}`, { title, description: `${description}${f.venue ? ` ${f.venue}.` : ""}${when ? ` ${when}.` : ""}`, url: abs(path), ogUrl: abs(`/share/fixture/${f.id}`), image: site ? `${site}${cardPath({ f: f.id })}` : "", h1: title,
-      jsonld: [{ "@context": "https://schema.org", "@type": "SportsEvent", name, sport: "Cricket", startDate: f.start || undefined, url: abs(path) || undefined,
-        location: f.venue ? { "@type": "Place", name: f.venue } : undefined, homeTeam: { "@type": "SportsTeam", name: f.a }, awayTeam: { "@type": "SportsTeam", name: f.b },
+    const summary = `${description}${f.venue ? ` ${f.venue}.` : ""}${when ? ` ${when}.` : ""}`;
+    const image = site ? `${site}${cardPath({ f: f.id })}` : "";
+    const teams = [{ "@type": "SportsTeam", name: f.a }, { "@type": "SportsTeam", name: f.b }];
+    // no `offers`: the site sells no tickets, and Google counts one only for a way into the match
+    out.push([`fixture/${f.id}`, { title, description: summary, url: abs(path), ogUrl: abs(`/share/fixture/${f.id}`), image, h1: title,
+      jsonld: [{ "@context": "https://schema.org", "@type": "SportsEvent", name, description: summary, image: image || undefined, sport: "Cricket", startDate: f.start || undefined,
+        endDate: scheduledEnd(f), url: abs(path) || undefined, location: f.venue ? { "@type": "Place", name: f.venue, address: f.venue } : undefined,
+        homeTeam: teams[0], awayTeam: teams[1], performer: teams,
         eventStatus: f.status === "Completed" ? "https://schema.org/EventCompleted" : "https://schema.org/EventScheduled" }, ...(site ? [crumbs(site, [[BRAND, "/"], [name, path]])] : [])] }]);
   }
   const names = { player: index?.players?.nm || [], team: (index?.teams || []).map((t) => (t.g ? `${t.n} Women` : t.n)), league: index?.events || [], venue: index?.venues || [] };
