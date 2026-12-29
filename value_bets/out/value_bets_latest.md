@@ -1,4 +1,4 @@
-# Cricket value bets - 2026-12-29 07:00 IST
+# Cricket value bets - 2026-12-29 08:01 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -9,12 +9,12 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedk**: ok, 239 prices, 8 events
 - **feedg**: ok, 48 prices, 6 events
 - **feede**: ok, 1132 prices, 27 events
-- **feedh**: ok, 3369 prices, 56 events
+- **feedh**: ok, 3369 prices, 55 events
 - **feedf**: ok, 530 prices, 16 events
-- **feedj**: ok, 769 prices, 14 events
-- **feedi**: ok, 2870 prices, 42 events
+- **feedj**: ok, 739 prices, 13 events
+- **feedi**: ok, 1529 prices, 31 events
 
-Matches starting in next 168h: **44**, markets priced: **538**, value bets: **14** (new alerts: 5). Min edge 5%.
+Matches starting in next 168h: **44**, markets priced: **509**, value bets: **14** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -54,4 +54,4 @@ Matches starting in next 168h: **44**, markets priced: **538**, value bets: **14
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Karwan Cricket Club (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 340.2s. Snapshot: `odds_20261229T013051Z.jsonl.gz`
+Runtime 170.7s. Snapshot: `odds_20261229T023107Z.jsonl.gz`
