@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-29 13:00 IST
+# Cricket value bets - 2026-12-29 14:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 20 prices
-- **smarkets**: ok, 427 prices
-- **feedl**: ok, 487 prices, 18 events
-- **feedk**: ok, 239 prices, 8 events
-- **feedg**: ok, 40 prices, 6 events
-- **feede**: ok, 244 prices, 11 events
+- **moviodds_bet365**: ok, 18 prices
+- **smarkets**: ok, 465 prices
+- **feedl**: ok, 412 prices, 17 events
+- **feedk**: ok, 176 prices, 6 events
+- **feedg**: ok, 40 prices, 5 events
+- **feede**: ok, 244 prices, 10 events
 - **feedh**: ok, 1492 prices, 16 events
-- **feedf**: ok, 398 prices, 12 events
-- **feedj**: ok, 588 prices, 12 events
-- **feedi**: ok, 1302 prices, 20 events
+- **feedf**: ok, 374 prices, 11 events
+- **feedi**: ok, 1302 prices, 18 events
+- **feedj**: ok, 558 prices, 10 events
 
-Matches starting in next 168h: **26**, markets priced: **240**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **23**, markets priced: **228**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,4 +44,4 @@ Matches starting in next 168h: **26**, markets priced: **240**, value bets: **9*
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Karwan Cricket Club (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 127.2s. Snapshot: `odds_20261229T073052Z.jsonl.gz`
+Runtime 111.2s. Snapshot: `odds_20261229T083044Z.jsonl.gz`
