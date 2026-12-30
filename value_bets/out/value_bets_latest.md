@@ -1,34 +1,32 @@
-# Cricket value bets - 2026-12-30 21:03 IST
+# Cricket value bets - 2026-12-30 21:11 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 22 prices
+- **moviodds_bet365**: ok, 26 prices
 - **smarkets**: ok, 534 prices
-- **feedg**: ok, 8 prices, 2 events
+- **feedg**: ok, 12 prices, 2 events
 - **feedl**: ok, 695 prices, 18 events
 - **feedk**: ok, 250 prices, 5 events
 - **feedf**: ok, 120 prices, 3 events
-- **feede**: ok, 318 prices, 14 events
+- **feede**: ok, 342 prices, 14 events
 - **feedj**: ok, 511 prices, 8 events
 - **feedh**: ok, 2024 prices, 32 events
-- **feedi**: ok, 2027 prices, 22 events
+- **feedi**: ok, 2019 prices, 21 events
 
-Matches starting in next 168h: **26**, markets priced: **364**, value bets: **5** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **26**, markets priced: **365**, value bets: **4** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
 | 12-31 13:45 IST | Adelaide Strikers vs Melbourne Stars | 1st innings - Stokes, Ben total | Ben Stokes under 18.5 | 1.90 @ feedf_p | 1.77 | 0.6437 | 7.3% | 2.00% | medium |
 | 12-31 13:45 IST | Adelaide Strikers vs Melbourne Stars | M13700 batter_runs | Mackenzie Harvey under 17.5 | 1.82 @ feedj_d | 1.71 | 0.6475 | 6.4% | 1.96% | medium |
-| 01-03 14:00 IST | India vs Zimbabwe | To score 50 - Virat Kohli | Virat Kohli 50+ no | 1.80 @ feedi_d | 1.67 | 0.681 | 8.0% | 2.00% | medium |
-| 01-03 14:00 IST | India vs Zimbabwe | To score a Half-Century | Brian Bennett 50+ no | 1.31 @ feedk_leoal | 1.25 | 0.8356 | 5.1% | 2.00% | medium |
+| 01-03 14:00 IST | India vs Zimbabwe | Virat Kohli To Score 50 | Virat Kohli 50+ no | 1.80 @ feede_lb | 1.66 | 0.681 | 8.3% | 2.00% | medium |
 | 01-04 05:00 IST | Australia vs New Zealand | G9182 batter_fours | Henry Nicholls under 7.5 | 1.91 @ feedi_d | 1.82 | 0.6309 | 5.2% | 1.42% | low |
 
 ### Why / notes per bet
 - **Adelaide Strikers vs Melbourne Stars / 1st innings - Stokes, Ben total / Ben Stokes under 18.5** - why: Model 64% vs market 50% for under 18.5 runs; form 18.3 runs/inn recency-weighted T20 (n_eff 8.8; last 5: 25, 6, 19, 34, 2), bats in 91% of games played; at Adelaide Oval, Adelaide: 1 inns avg 6.0; vs Melbourne Stars: 1 inns avg 19.0; context adj: opposition strength -1%. Notes: 3 market source(s) for fair price; model 0.644 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Adelaide Strikers vs Melbourne Stars / M13700 batter_runs / Mackenzie Harvey under 17.5** - why: Model 65% vs market 53% for under 17.5 runs; form 17.5 runs/inn recency-weighted T20 (n_eff 12.4; last 5: 35, 14, 48, 14, 1), bats in 86% of games played; at Adelaide Oval, Adelaide: 7 inns avg 18.7; vs Melbourne Stars: 9 inns avg 26.7; context adj: opposition strength -1%. Notes: 2 market source(s) for fair price; model 0.647 vs market 0.533; assumes bet void if player doesn't bat/bowl - check book rules
-- **India vs Zimbabwe / To score 50 - Virat Kohli / Virat Kohli 50+ no** - why: Model 68% vs market 53% for 50+ runs; form 52.7 runs/inn recency-weighted ODI (n_eff 29.2; last 5: 107, 11, 136, 5, 0), bats in 93% of games played; at Eden Gardens, Kolkata: 4 inns avg 63.0. Notes: 5 market source(s) for fair price; model 0.681 vs market 0.534; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **India vs Zimbabwe / To score a Half-Century / Brian Bennett 50+ no** - why: Model 84% vs market 78% for 50+ runs; form 22.1 runs/inn recency-weighted ODI (n_eff 12.5; last 5: 9, 31, 0, 30, 23), bats in 96% of games played. Notes: 4 market source(s) for fair price; model 0.836 vs market 0.775; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Zimbabwe / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 68% vs market 54% for 50+ runs; form 52.7 runs/inn recency-weighted ODI (n_eff 29.2; last 5: 107, 11, 136, 5, 0), bats in 93% of games played; at Eden Gardens, Kolkata: 4 inns avg 63.0. Notes: 5 market source(s) for fair price; model 0.681 vs market 0.536; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Australia vs New Zealand / G9182 batter_fours / Henry Nicholls under 7.5** - why: Model 63% vs market 49% for under 7.5 fours; form 8.5 fours/inn recency-weighted MULTI (n_eff 27.6; last 5: 0, 6, 12, 1, 24), bats in 98% of games played; venue unknown/unmatched (venue terms neutral); vs Australia: 7 inns avg 4.3; context adj: opposition strength -5%, vs this opposition -6%. Notes: 1 market source(s) for fair price; model 0.631 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
@@ -37,4 +35,4 @@ Matches starting in next 168h: **26**, markets priced: **364**, value bets: **5*
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), GHK Properties (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 132.0s. Snapshot: `odds_20261230T153345Z.jsonl.gz`
+Runtime 146.3s. Snapshot: `odds_20261230T154131Z.jsonl.gz`
