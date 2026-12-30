@@ -4,6 +4,8 @@
   "compatibility_date": "2026-10-30",
   "workers_dev": true,
   "triggers": { "crons": ["* * * * *"] },
+  "durable_objects": { "bindings": [{ "name": "SLOTS", "class_name": "SlotMemory" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SlotMemory"] }],
   "vars": { "GITHUB_REPO": "dheerajgoel17/cricket-data", "DISPATCH_REF": "main" },
   "observability": { "enabled": true }
 }

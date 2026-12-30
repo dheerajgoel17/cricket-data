@@ -1,7 +1,7 @@
 import test, { afterEach, beforeEach, mock } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import worker, { MISSING_TOKEN, config, createScheduler, decide } from "../../scheduler/worker.js";
+import worker, { MISSING_TOKEN, SlotMemory, config, createScheduler, decide } from "../../scheduler/worker.js";
 import { DAY, JOBS, MIN, nextSlot, parseCron, slotStart } from "../../scheduler/slots.js";
 import { lagReport, slotsBetween, table } from "../../scheduler/measure.mjs";
 
@@ -394,4 +394,53 @@ test("score logs are manual-only, and stale scheduler dispatches without inputs 
   assert.doesNotMatch(text, /^  schedule:/m);
   assert.match(text, /compare_live:[\s\S]*?type: boolean\n +default: false/);
   assert.ok(text.includes("github.event_name == 'workflow_dispatch' && (inputs.compare_live || inputs.report_days != '')"));
+});
+
+// ---- the slot memory: a run list that lags must not restart a slot --------------------------------------------------------------------------------------------------------------------------
+
+/** The Durable Object binding, backed by a Map: every instance of the Worker reaches the same object. */
+function fakeSlots({ down = false } = {}) {
+  const kept = new Map(), object = new SlotMemory({ storage: { list: async () => new Map(kept), put: async (k, v) => void kept.set(k, v) } });
+  const stub = { fetch: async (url, init) => { if (down) throw new Error("object unreachable"); return object.fetch(new Request(url, init)); } };
+  return { kept, binding: { idFromName: (n) => n, get: () => stub } };
+}
+
+test("a run list that shows nothing (GitHub lagging behind, 30 Dec 2026) starts each slot once across instances, and the next slot again", async () => {
+  const gh = fakeGithub(), slots = fakeSlots(), e = { ...env, SLOTS: slots.binding };
+  const instance = () => createScheduler({ fetchImpl: gh.fetchImpl, jobs: [job("value-bets.yml")] });
+  assert.equal(outcome(await instance().tick(e, T), "value-bets.yml").action, "dispatched");
+  const n = gh.calls.length;
+  for (const m of [1, 2, 5, 30]) assert.equal(outcome(await instance().tick(e, T + m * MIN), "value-bets.yml").reason, "started", `${m} min later, a fresh instance`);
+  assert.equal(gh.posts().length, 1);
+  assert.equal(gh.calls.length, n, "a remembered slot costs GitHub nothing");
+  assert.equal(outcome(await instance().tick(e, T + 40 * MIN), "value-bets.yml").action, "dispatched", "11:30 is a new slot");
+  assert.equal(gh.posts().length, 2);
+});
+
+test("a refused dispatch is not remembered, so another instance can still start the slot", async () => {
+  const post = { "value-bets.yml": 502 }, gh = fakeGithub({ post }), slots = fakeSlots(), e = { ...env, SLOTS: slots.binding };
+  await createScheduler({ fetchImpl: gh.fetchImpl, jobs: [job("value-bets.yml")] }).tick(e, T);
+  assert.equal(slots.kept.size, 0);
+  post["value-bets.yml"] = 204;
+  assert.equal(outcome(await createScheduler({ fetchImpl: gh.fetchImpl, jobs: [job("value-bets.yml")] }).tick(e, T + MIN), "value-bets.yml").action, "dispatched");
+});
+
+test("a run the list does show is not remembered as ours, and the list still decides", async () => {
+  const gh = fakeGithub({ runs: { "value-bets.yml": [run(5)] } }), slots = fakeSlots(), e = { ...env, SLOTS: slots.binding };
+  assert.equal(outcome(await createScheduler({ fetchImpl: gh.fetchImpl, jobs: [job("value-bets.yml")] }).tick(e, T), "value-bets.yml").reason, "run-in-slot");
+  assert.equal(slots.kept.size, 0);
+  assert.equal(gh.posts().length, 0);
+});
+
+test("with the slot memory unreachable the jobs still start, from the run list alone, and the log says so", async () => {
+  const gh = fakeGithub(), e = { ...env, SLOTS: fakeSlots({ down: true }).binding };
+  const res = await createScheduler({ fetchImpl: gh.fetchImpl, jobs: DATA_JOBS }).tick(e, T);
+  assert.deepEqual(res.counts, { dispatched: 4, skipped: 0, failed: 0 });
+  assert.match(JSON.stringify(console.error.mock.calls), /slot memory: object unreachable/);
+});
+
+test("wrangler.jsonc binds the slot memory to the class the Worker exports, with its migration", () => {
+  const cfg = JSON.parse(readFileSync(new URL("../../scheduler/wrangler.jsonc", import.meta.url), "utf8"));
+  assert.deepEqual(cfg.durable_objects.bindings, [{ name: "SLOTS", class_name: SlotMemory.name }]);
+  assert.deepEqual(cfg.migrations, [{ tag: "v1", new_sqlite_classes: [SlotMemory.name] }]);
 });
