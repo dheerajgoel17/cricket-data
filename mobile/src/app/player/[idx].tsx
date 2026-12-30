@@ -63,7 +63,7 @@ import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStr
 import { TabFade } from "@/ui/tab-fade";
 import { WindowPills } from "@/ui/window-pills";
 import { MIN_TONE_GAMES, rateText } from "@cricket/engine/props-view.js";
-import { PlayerPhaseHeat } from "@/ui/phase-heat";
+import { PlayerPhaseHeat, PlayerPhaseRecord } from "@/ui/phase-heat";
 
 const HOME_AWAY: [string, string][] = [["", "any"], ["home", "home"], ["away", "away"], ["neutral", "neutral"]];
 const FILTER_GROUPS: { key: keyof Filters; label: string; options?: [string, string][] }[] = [
@@ -397,6 +397,7 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
       ) : null}
       {dismissProfile?.n ? <View style={styles.pad}><DismissalMix profile={dismissProfile} caption={dismissCaption} /></View> : null}
       {s.store ? <PlayerPhaseHeat store={s.store} playerIdx={idx} fmt={fmt} /> : null}
+      {s.store ? <PlayerPhaseRecord store={s.store} playerIdx={idx} fmt={fmt} /> : null}
       {s.store && s.idx >= 0 ? <PlayerMatchupSplits store={s.store} playerIdx={s.idx} fmt={fmt} /> : null}
       {s.store && s.idx >= 0 ? <PlayerHeadToHead store={s.store} playerIdx={s.idx} fmt={fmt} /> : null}
 

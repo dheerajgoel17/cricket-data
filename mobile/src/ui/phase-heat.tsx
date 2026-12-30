@@ -4,8 +4,10 @@ import { StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { FORMATS } from "@cricket/engine/util.js";
 import { squadPlayers } from "@cricket/engine/squad.js";
-import { phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
+import { MIN_SAMPLE } from "@cricket/engine/matchups.js";
+import { phaseRanges, phaseRecordColumns, phaseRecordGrid, phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
 import { heatGridRows } from "@site/lib/heat";
+import { DataTable } from "@/ui/data-table";
 import { HeatGrid } from "@/ui/heat-grid";
 import { Text } from "@/ui/text";
 import { cap, color, rhythm, space, t } from "@/ui/tokens";
@@ -73,7 +75,38 @@ export function TeamPhaseHeat({ store, teamIdx, fmt }: { store: any; teamIdx: nu
   );
 }
 
+type PhaseRecordRow = { phase: number; label: string; innings: number; balls: number; runs: number; outs: number; sr: number | null; econ: number | null; average: number | null; dot: number | null; boundary: number | null; low: boolean };
+type PhaseRecordSide = { side: number; cover: { covered: number; total: number }; rows: PhaseRecordRow[] };
+
+/** The site's `PlayerPhaseRecord`: powerplay / middle / death figures, batting and bowling (career, official ball-by-ball only). */
+export function PlayerPhaseRecord({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {
+  const q = useQuery({
+    queryKey: ["player-phase-record", playerIdx, fmt],
+    queryFn: () => store.phaseRecords(playerIdx, fmt) as Promise<PhaseRecordSide[]>,
+    enabled: !!store?.index?.phs && playerIdx >= 0 && !!phaseWindows(fmt),
+    staleTime: 60 * 60_000,
+  });
+  if (!q.data?.length) return null;
+  return (
+    <View style={styles.block}>
+      <Head title="Phase record" aside={`${fmt} career`} />
+      {q.data.map((s) => {
+        const columns = phaseRecordColumns(s.side) as string[];
+        return (
+          <View key={s.side} style={styles.side} accessibilityLabel={columns[0]}>
+            <DataTable bleed columns={columns} rows={phaseRecordGrid(s.rows, s.side) as string[][]} />
+            <Text style={styles.note}>Ball-by-ball for {s.cover.covered} of {s.cover.total} {fmt} innings.</Text>
+          </View>
+        );
+      })}
+      <Text style={styles.note}>{phaseRanges(fmt)}. Batters: runs off the bat, every dismissal. Bowlers: runs they conceded, their own wickets, economy per six balls. Rates from {MIN_SAMPLE} balls.</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  side: { gap: space.snug },
+  note: { ...t.footnote, color: color["muted-foreground"], paddingHorizontal: space.gutter },
   block: { gap: rhythm.within },
   head: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter },
   title: { ...cap, flex: 1, color: color["muted-foreground"] },
