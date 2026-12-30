@@ -13,5 +13,20 @@
   "edge": 0.0729,
   "start_utc": "2026-12-31T08:15:00Z",
   "alerted_at": "2026-12-30T08:32:45.877163+00:00"
+ },
+ "male|India|Zimbabwe|2027-01-03|batter_milestone||Virat Kohli 50+ no|49.5|under": {
+  "edge": 0.0801,
+  "start_utc": "2027-01-03T08:30:00Z",
+  "alerted_at": "2026-12-30T14:39:58.351473+00:00"
+ },
+ "male|India|Zimbabwe|2027-01-03|batter_milestone||Brian Bennett 50+ no|49.5|under": {
+  "edge": 0.0511,
+  "start_utc": "2027-01-03T08:30:00Z",
+  "alerted_at": "2026-12-30T14:39:58.351473+00:00"
+ },
+ "male|Australia|New Zealand|2027-01-03|batter_fours||Henry Nicholls under 7.5|7.5|under": {
+  "edge": 0.0515,
+  "start_utc": "2027-01-03T23:30:00Z",
+  "alerted_at": "2026-12-30T14:39:58.351473+00:00"
  }
 }
