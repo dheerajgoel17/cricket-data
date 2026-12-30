@@ -48,3 +48,14 @@ test("chaseWinProb rises when the chase is ahead of a typical rate", () => {
   assert.equal(chaseWinProb({ need: 0, ballsLeft: 12, target: 100, rrr: 0 }, "T20"), 0.95);
   assert.equal(winProbSeries({ ov: [40, 80, 120], fow: [], tg: 161, fmt: "T20" }).length, 3);
 });
+
+test("The Hundred counts five balls to a set and rates the chase per six balls", () => {
+  const ov = [8, 16, 24, 32, 40, 48, 56, 64, 72, 80]; // after ten sets: 50 balls bowled, 50 left
+  const s = chaseState({ ov, fow: [], tg: 141, over: 10, fmt: "Hundred" });
+  assert.deepEqual({ need: s.need, ballsLeft: s.ballsLeft }, { need: 61, ballsLeft: 50 });
+  assert.equal(Number(s.rrr.toFixed(2)), 7.32);
+  // even money at 8.8 per six balls in The Hundred, 7.5 in a T20
+  assert.equal(chaseWinProb({ ...s, rrr: 8.8 }, "Hundred"), 0.5);
+  assert.equal(chaseWinProb({ ...s, rrr: 7.5 }, "T20"), 0.5);
+  assert.equal(chaseState({ ov, fow: [], tg: 141, over: 10, fmt: "T20" }).ballsLeft, 60); // other formats are unchanged
+});

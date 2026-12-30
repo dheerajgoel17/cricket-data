@@ -21,6 +21,7 @@ from cricket_site.parse import FORMAT_NAMES, parse_match
 
 # Limited-overs only (fixed overs). Test/FC excluded.
 SCHED = {0: 20, 1: 50, 4: 10, 3: 20, 5: 60}  # fmt → overs
+EVEN_RATE = {0: 7.5, 1: 5.5, 4: 7.5, 3: 8.8, 5: 5.5}  # fmt → required rate at even money; the site's figures (engine/chase-state.js)
 MIN_CELL = 30  # empirical cell must have this many prior chases
 
 
@@ -134,13 +135,13 @@ def predict(model: dict[tuple, float], row: dict, prior: float) -> float:
 
 
 def heuristic(row: dict) -> float:
-    """Naive: remaining run rate vs a format-typical chase rate (~7.5 T20 / 5.5 ODI)."""
+    """Naive: remaining run rate vs a format-typical chase rate (~7.5 T20 / 5.5 ODI), as the site computes it."""
     if row["need"] <= 0:
         return 0.95
     if row["balls_left"] <= 0:
         return 0.05
     rrr = (row["need"] * 6) / row["balls_left"]
-    typ = 7.5 if row["fmt"] == 0 else 5.5 if row["fmt"] == 1 else 6.5
+    typ = EVEN_RATE.get(row["fmt"], 6.5)
     # logistic around typical
     x = (typ - rrr) / 2.0
     return 1 / (1 + math.exp(-x))
@@ -244,6 +245,18 @@ def render_doc(res: dict) -> str:
                 lines.append(f"| {k} | {m['n']:,} | {m['logloss']:.4f} | {m['brier']:.4f} |")
             lines.append("")
     lines += [
+        "## The Hundred",
+        "",
+        "The site counted 120 balls for a 100-ball innings. Counting 100 while keeping the even-money rate at 7.5 per six balls made the",
+        "estimate worse, because The Hundred scores faster, so the rate was refitted on chases before 2025 and checked on 2025-26",
+        "(133 matches, 2,359 set-by-set states, weather-decided matches left out; December 2026).",
+        "",
+        "| even-money rate, balls | log loss | Brier |",
+        "|---|---:|---:|",
+        "| 7.5, 120 balls (before) | 0.418 | 0.133 |",
+        "| 7.5, 100 balls | 0.477 | 0.159 |",
+        "| 8.8, 100 balls (now) | 0.408 | 0.131 |",
+        "",
         "## Ship decision",
         "",
         f"**Ship win-probability graph on the site:** {'yes' if res['ship_graph'] else 'no'}.",

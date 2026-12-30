@@ -31,6 +31,18 @@ D/L matches excluded. Target from Base `innings[].target.runs`, else first-innin
 | heuristic | 42,029 | 0.5184 | 0.1734 |
 | coin | 42,029 | 0.6931 | 0.2500 |
 
+## The Hundred
+
+The site counted 120 balls for a 100-ball innings. Counting 100 while keeping the even-money rate at 7.5 per six balls made the
+estimate worse, because The Hundred scores faster, so the rate was refitted on chases before 2025 and checked on 2025-26
+(133 matches, 2,359 set-by-set states, weather-decided matches left out; December 2026).
+
+| even-money rate, balls | log loss | Brier |
+|---|---:|---:|
+| 7.5, 120 balls (before) | 0.418 | 0.133 |
+| 7.5, 100 balls | 0.477 | 0.159 |
+| 8.8, 100 balls (now) | 0.408 | 0.131 |
+
 ## Ship decision
 
 **Ship win-probability graph on the site:** yes.

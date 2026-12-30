@@ -58,12 +58,17 @@ export function wicketsAtOver(ov, fow, over) {
   return w;
 }
 
+/** The Hundred is bowled in sets of five balls, so its `ov` tape steps five balls at a time; every other format in overs of six. */
+export function ballsPerOver(name) {
+  return name === "Hundred" ? 5 : 6;
+}
+
 /**
  * One chase checkpoint after completed over `over` (1-based).
- * `{ over, runs, wkts, target, need, ballsLeft, rrr }` or null when inputs are incomplete.
- * `schedBalls` defaults from format (T20 120, ODI 300, …); Tests/FC return null (no fixed chase overs).
+ * `{ over, runs, wkts, target, need, ballsLeft, rrr }` or null when inputs are incomplete. `rrr` is per six balls in every format.
+ * The chase is as long as its format (T20 120 balls, The Hundred 100, ODI 300, …); Tests/FC return null (no fixed chase overs).
  */
-export function chaseState({ ov, fow, tg, over, fmt, bpo = 6 }) {
+export function chaseState({ ov, fow, tg, over, fmt }) {
   const name = typeof fmt === "number" ? FORMATS[fmt] : fmt;
   const oversByFmt = { T20: 20, ODI: 50, T10: 10, Hundred: 20, O60: 60 };
   const schedOvers = oversByFmt[name];
@@ -75,23 +80,28 @@ export function chaseState({ ov, fow, tg, over, fmt, bpo = 6 }) {
   if (!(target > 0)) return null;
   const wkts = wicketsAtOver(ov, fow, over);
   if (wkts == null) return null;
-  const ballsDone = over * (bpo || 6);
-  const ballsLeft = Math.max(0, schedOvers * (bpo || 6) - ballsDone);
+  const ballsLeft = Math.max(0, schedOvers - over) * ballsPerOver(name);
   const need = Math.max(0, target - runs);
   const rrr = ballsLeft > 0 ? (need * 6) / ballsLeft : (need > 0 ? Infinity : 0);
   return { over, runs, wkts, target, need, ballsLeft, rrr };
 }
 
 /** Full chase tape: one state per completed over that has a target. Empty → []. */
-export function chaseTape({ ov, fow, tg, fmt, bpo = 6 }) {
+export function chaseTape({ ov, fow, tg, fmt }) {
   if (!Array.isArray(ov) || !ov.length || !(Number(tg) > 0)) return [];
   const out = [];
   for (let o = 1; o <= ov.length; o += 1) {
-    const s = chaseState({ ov, fow, tg, over: o, fmt, bpo });
+    const s = chaseState({ ov, fow, tg, over: o, fmt });
     if (s) out.push(s);
   }
   return out;
 }
+
+/**
+ * The required rate (per six balls) at which a chase is even money. The Hundred scores faster than a T20 does: 8.8 was fitted on its
+ * chases before 2025 and checked on those of 2025-26 (docs/WIN_PROB_BACKTEST.md). scripts/chase_winprob_backtest.py keeps the same figures.
+ */
+const EVEN_RATE = { T20: 7.5, T10: 7.5, Hundred: 8.8, ODI: 5.5, O60: 5.5 };
 
 /**
  * Backtested RRR heuristic P(chase wins) — see docs/WIN_PROB_BACKTEST.md.
@@ -103,7 +113,7 @@ export function chaseWinProb(state, fmt) {
   if (state.need <= 0) return 0.95;
   if (!(state.ballsLeft > 0)) return 0.05;
   const name = typeof fmt === "number" ? FORMATS[fmt] : fmt;
-  const typ = name === "T20" || name === "Hundred" || name === "T10" ? 7.5 : name === "ODI" || name === "O60" ? 5.5 : 6.5;
+  const typ = EVEN_RATE[name] ?? 6.5;
   const rrr = state.rrr === Infinity ? 99 : Number(state.rrr);
   if (!Number.isFinite(rrr)) return null;
   const x = (typ - rrr) / 2.0;
@@ -112,9 +122,9 @@ export function chaseWinProb(state, fmt) {
 }
 
 /** Win-prob series for a chase tape: `{ over, p }` points. Empty when no target / tape. */
-export function winProbSeries({ ov, fow, tg, fmt, bpo = 6 }) {
+export function winProbSeries({ ov, fow, tg, fmt }) {
   const out = [];
-  for (const s of chaseTape({ ov, fow, tg, fmt, bpo })) {
+  for (const s of chaseTape({ ov, fow, tg, fmt })) {
     const p = chaseWinProb(s, fmt);
     if (p != null) out.push({ over: s.over, p });
   }
