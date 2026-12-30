@@ -4,11 +4,6 @@
   "start_utc": "2027-01-01T05:00:00Z",
   "alerted_at": "2026-12-28T06:33:58.373155+00:00"
  },
- "male|Seven Rings|Walton|2026-12-30|batter_runs||Liton Das under 21.5|21.5|under": {
-  "edge": 0.051,
-  "start_utc": "2026-12-30T12:00:00Z",
-  "alerted_at": "2026-12-29T11:32:46.902988+00:00"
- },
  "male|Adelaide Strikers|Melbourne Stars|2026-12-31|batter_runs||Mackenzie Harvey under 17.5|17.5|under": {
   "edge": 0.0642,
   "start_utc": "2026-12-31T08:15:00Z",
