@@ -27,6 +27,7 @@ import { InfoButton } from "@/ui/info-button";
 import { useScreenInsets } from "@/ui/insets";
 import { Working } from "@/ui/motion";
 import { PropRow } from "@/ui/prop-row";
+import { withModelSide } from "@/lib/model-side";
 import { color, icon, space } from "@/ui/tokens";
 import { Ionicons } from "@expo/vector-icons";
 import { RoundButton } from "@/ui/round-button";
@@ -82,7 +83,9 @@ function PlayerProps() {
   const [linePhaseAsked, setLinePhaseAsked] = useState<LinePhase | null>(null);
   const scored = useMemo(() => dayRows
     .filter((r) => r.day === Number(sc.day) && (pick === "all" || matchChipId(r.match, r.start, r.fmt) === pick)
-      && (sc.stat === "all" || r.stat === sc.stat) && enoughHistory(r, sc.win)), [dayRows, sc.day, sc.stat, sc.win, pick]);
+      && (sc.stat === "all" || r.stat === sc.stat) && enoughHistory(r, sc.win))
+    // the rows arrive scored on the last 10 games: another window takes its side and edge with it, so the row's figure and price agree
+    .map((r) => (sc.win === "l10" ? r : withModelSide(r, sc.win))), [dayRows, sc.day, sc.stat, sc.win, pick]);
   const ordered = useMemo(() => order(narrow(scored as any, { ...sc, match: pick }), { ...sc, match: pick }).slice(0, MAX_ROWS), [scored, sc, pick]);
   const parts = useMemo(() => partitionPropRows(ordered), [ordered]);
   const showPhase = pick !== "all";
@@ -94,7 +97,7 @@ function PlayerProps() {
   const showInplay = showPhase ? linePhase === "inplay" : hasInplay && autoInplay;
   const shown = showInplay ? inplaySplit.open : parts.pre;
   const paused: any[] = showInplay ? inplaySplit.paused : [];
-  const row = (item: any, index: number) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} linePhase={showPhase ? linePhase : undefined} />;
+  const row = (item: any, index: number) => <PropRow r={item} i={index} soFar={soFarOf(item)} out={outOf(item)} bars={sc.bars} win={sc.win} linePhase={showPhase ? linePhase : undefined} />;
   const phaseItems = (hasInplay ? LINE_PHASES : [["pre", "Pre-match"] as [LinePhase, string]]) as [string, string][];
   const Scroller = useLiquidList(refetch);
   // Filters scroll with the list (ListHeader) — pinning the full chip stack outside FlashList eats the phone viewport.

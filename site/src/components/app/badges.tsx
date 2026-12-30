@@ -37,15 +37,20 @@ const Circle = ({ size, className, children, title }: { size: BadgeSize; classNa
   <span data-slot="avatar" title={title} className={cn("relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full border bg-secondary font-emphasis text-muted-foreground", SIZES[size], className)}>{children}</span>
 );
 
+/** A team with no crest or flag: its initials on a filled tile, the shape of the slot, so a lone letter reads as a badge and not as a stray character. */
+const Monogram = ({ name, className }: { name: string; className?: string }) => (
+  <span data-slot="monogram" className={cn("grid size-full place-items-center bg-secondary font-emphasis text-muted-foreground", className)}>{initials(name)}</span>
+);
+
 /**
- * Team crest: Source A logo when we know the team, else a flag, else initials. Always the logo alone — no circle, tile or padding — so the whole crest shows at the full size of its box.
+ * Team crest: Source A logo when we know the team, else a flag, else initials on a disc. A crest is always the logo alone — no circle, tile or padding — so it shows at the full size of its box.
  */
 export function TeamBadge({ name, size = "sm", className, eager }: { name: string; size?: BadgeSize; className?: string; eager?: boolean }) {
   const { photos } = useData();
   const urls = [...teamLogos(photos, name), flagUrl(name, size === "xl" || size === "lg" ? 160 : 40)].filter(Boolean) as string[];
   return (
     <span title={name} className={cn("relative inline-grid shrink-0 place-items-center", SIZES[size], className)}>
-      <Img eager={eager} urls={urls} alt={name} className="size-full object-contain" fallback={<span className="text-[length:inherit] font-emphasis text-muted-foreground">{initials(name)}</span>} />
+      <Img eager={eager} urls={urls} alt={name} className="size-full object-contain" fallback={<Monogram name={name} className="rounded-full text-[length:inherit]" />} />
     </span>
   );
 }
@@ -67,7 +72,7 @@ export function TeamAvatar({ name, size = "sm", eager }: { name: string; size?: 
   return (
     <Avatar size={AVATAR_SIZE[size]} title={name} className={cn("rounded-none bg-transparent after:hidden", size === "xs" && "size-5")}>
       {url ? <AvatarImage src={url} alt={name} loading={eager ? "eager" : "lazy"} className="size-full rounded-none object-contain" onError={() => setI((n) => n + 1)} /> : null}
-      <AvatarFallback className="rounded-none bg-transparent text-caption font-emphasis">{initials(name)}</AvatarFallback>
+      <AvatarFallback className="rounded-full bg-secondary text-caption font-emphasis">{initials(name)}</AvatarFallback>
     </Avatar>
   );
 }
@@ -89,7 +94,7 @@ export function TeamFlag({ name, className }: { name: string; className?: string
   const urls = [flag, ...teamLogos(photos, name)].filter(Boolean) as string[];
   return (
     <span title={name} className={cn("relative inline-grid h-4 w-6 shrink-0 place-items-center overflow-hidden rounded-[3px] bg-transparent text-caption font-emphasis text-muted-foreground", className)}>
-      <Img eager urls={urls} alt={name} className="size-full object-cover" fallback={initials(name)} />
+      <Img eager urls={urls} alt={name} className="size-full object-cover" fallback={<Monogram name={name} />} />
     </span>
   );
 }

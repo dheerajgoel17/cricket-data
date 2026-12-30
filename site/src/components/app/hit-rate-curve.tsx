@@ -2,6 +2,7 @@
 import { useMemo, useState, type PointerEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { curveAt, hitRateCurve } from "@cricket/engine/windows.js";
+import { MIN_TONE_GAMES, rateText } from "@cricket/engine/props-view.js";
 import { pc } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
@@ -41,7 +42,7 @@ export function HitRateCurve({ entries, n = 0, line, side, onPick, label, classN
           preserveAspectRatio="none"
           className="block h-28 w-full text-primary"
           role="img"
-          aria-label={`${title}: ${side} ${shown?.line ?? line} ${shown?.p == null ? "none" : pc(shown.p)}`}
+          aria-label={`${title}: ${side} ${shown?.line ?? line} ${shown?.p == null ? "none" : shown.played < MIN_TONE_GAMES ? rateText(shown.p, shown.played) : pc(shown.p)}`}
           initial={calm ? false : { clipPath: "inset(0 100% 0 0)" }}
           animate={{ clipPath: "inset(0 0% 0 0)" }}
           transition={{ duration: 0.7, ease: EASE }}
@@ -59,7 +60,7 @@ export function HitRateCurve({ entries, n = 0, line, side, onPick, label, classN
       </div>
       <figcaption className="flex justify-between text-caption tabular-nums text-muted-foreground">
         <span className="label-cap">{lo}</span>
-        <span className="label-cap">{shown ? `${side === "under" ? "U" : "O"} ${shown.line} · ${pc(shown.p)}` : "—"}</span>
+        <span className="label-cap">{shown ? `${side === "under" ? "U" : "O"} ${shown.line} · ${shown.played < MIN_TONE_GAMES ? rateText(shown.p, shown.played) : pc(shown.p)}` : "—"}</span>
         <span className="label-cap">{hi}</span>
       </figcaption>
     </figure>

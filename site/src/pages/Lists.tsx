@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { EmptyState } from "@/components/app/empty-state";
 import { HotProps } from "@/components/app/hot-props";
 import { LiveScore, MatchChip, NO_SCORE, startsIn } from "@/components/app/fixture-card";
-import { foldFancy } from "@cricket/engine/fancy-edge.js";
+import { previewFancy } from "@cricket/engine/fancy-edge.js";
 import { FancyLines, fancyFm } from "@/components/app/match-fancy";
 import { SponsorBanner, SponsorFeed, useFeedAds } from "@/components/app/sponsor-banner";
 import { DateStrip } from "@/components/app/date-strip";
@@ -140,7 +140,7 @@ export function FancyPage() {
 function FancyCard({ f, ms, rows, i }: { f: any; ms: number[]; rows: any[]; i: number }) {
   const nav = useNavigate();
   const { match } = useLiveMatch(f);
-  const top = foldFancy(rows).shown.slice(0, SHOWN_ROWS); // picks only, unless the match has none
+  const top = previewFancy(rows, SHOWN_ROWS); // picks only, unless the match has none
   const blurb = liveBlurb(match);
   const sessionSummary = blurb || match?.session || "";
   const stumps = sessionLabel(sessionSummary) === "Stumps";

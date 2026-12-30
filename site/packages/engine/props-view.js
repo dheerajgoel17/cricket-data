@@ -1,6 +1,6 @@
 // What a prop row and the Home teaser say and which rows they list: one copy for the web site and the app (they used to keep their own). Plain ESM, no DOM.
 import { STATS } from "./rules.js";
-import { sideEdge } from "./stats.js";
+import { MIN_EDGE_GAMES, sideEdge } from "./stats.js";
 
 /**
  * The model's projection for a row: the edge of the over and of the under, each priced at the best any book offers for that side against the market's own no-vig chance for it, and the
@@ -18,10 +18,45 @@ export function modelSide(rate, prior, over, under) {
 }
 
 export const propStatLabel = (stat) => stat === "caught" ? "Caught" : STATS[stat]?.label || stat;
+const ROW_STAT_LABEL = { points: "Perf pts" };
+/** The stat's name on a scan or table row (site and app): a long label gets a short twin, so the price and the result mark are not cut off. Chips and pages keep the full name. */
+export const rowStatLabel = (stat) => ROW_STAT_LABEL[stat] ?? propStatLabel(stat);
 export const propSideLabel = (stat, under) => stat === "caught" ? (under ? "No" : "Yes") : under ? "U" : "O";
 
 /** The hit rate on the side the model leans to: an under ranks by how often the line was NOT cleared. */
 export const sideRate = (p, side) => (p == null ? null : side === "under" ? 1 - p : p);
+
+/** Fewest games before a hit rate is coloured: with fewer, one game moves it 25 points or more, so it is shown as a figure, not a verdict. */
+export const MIN_TONE_GAMES = 5;
+
+/**
+ * What the colour of a hit rate `p` (0 to 1) over `n` games may say: "good" from `high`, "bad" up to `low`, "mid" between and on a thin sample. Null without a rate.
+ * @returns {"good" | "bad" | "mid" | null}
+ */
+export function rateBand(p, n, high = 0.7, low = 0.4) {
+  if (p == null) return null;
+  if (n != null && n < MIN_TONE_GAMES) return "mid";
+  return p >= high ? "good" : p <= low ? "bad" : "mid";
+}
+
+/**
+ * How a hit rate `p` (0 to 1) over `n` games is written (site and app): a percent, or under `MIN_TONE_GAMES` the count itself ("1/1"), where "100%" would rest on one match.
+ * @returns {string}
+ */
+export function rateText(p, n) {
+  if (p == null) return "–";
+  return n != null && n > 0 && n < MIN_TONE_GAMES ? `${Math.round(p * n)}/${n}` : `${Math.round(p * 100)}%`;
+}
+
+/**
+ * The small line under a phone row's hit rate (site and app): the model edge in points, or, where there are too few games for one, the games held (nothing where the figure is already a count). `out` leaves the edge off
+ * (another line of the market leads). `band` is its colour: "good", "bad" or "mid"; null when there is nothing to say.
+ * @returns {{ text: string, band: "good" | "bad" | "mid" } | null}
+ */
+export function figureNote(p, n, edge, out) {
+  if (!out && edge != null) return { text: `${edge > 0 ? "+" : ""}${(edge * 100).toFixed(0)} edge`, band: edge > 0 ? "good" : "bad" };
+  return p != null && n >= MIN_TONE_GAMES && n < MIN_EDGE_GAMES ? { text: `of ${n}`, band: "mid" } : null;
+}
 
 /** What the label under a model edge says: the side when there is an edge, "No edge" when even the better side is below the price, nothing without a figure. */
 export const edgeTag = (edge, side) => (edge == null ? "" : edge > 0 ? (side === "under" ? "Under" : "Over") : "No edge");

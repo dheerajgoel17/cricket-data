@@ -16,7 +16,7 @@ describe("a live Match Fancy row", () => {
     expect(within(title.parentElement?.parentElement as HTMLElement).getByText("In play line")).toBeInTheDocument();
     expect(screen.getAllByText("In play line")).toHaveLength(1);
     expect(screen.queryByText(/Opened at/)).toBeNull();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+4 edge")).toBeInTheDocument();
   });
 
   it("has neither when the row is not live", () => {
@@ -25,10 +25,10 @@ describe("a live Match Fancy row", () => {
     expect(screen.queryByText(/Opened at/)).toBeNull();
   });
 
-  it("keeps Edge and puts a Hit/Miss mark beside odds once the pre-match line has settled", () => {
+  it("keeps the edge and puts a Hit/Miss mark beside odds once the pre-match line has settled", () => {
     render(<MemoryRouter><OverviewRow r={{ ...row, live: false, standing: { v: 280, state: "final", verdict: "cleared" } }} onOpen={() => undefined} /></MemoryRouter>);
     expect(screen.getByRole("img", { name: "Hit" })).toBeInTheDocument();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+4 edge")).toBeInTheDocument();
   });
 
   it("puts VOID in place of the bars when the fancy line is void", () => {

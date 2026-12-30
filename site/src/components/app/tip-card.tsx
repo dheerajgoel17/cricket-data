@@ -231,19 +231,26 @@ export function pnlSeries(tips: TipRow[]): number[] {
   return tips.filter((t) => SETTLED.includes(t.status) && t.pnl_u != null).reverse().map((t) => (run += Number(t.pnl_u)));
 }
 
-/** Units curve of the settled tips shown, with a zero rail, on the one line chart (`LinePlot`). Needs two settled tips. `at` is the settled tip read (0 = before the first). */
-export function PnlCurve({ series, at = null, onAt = () => {}, className }: { series: number[]; at?: number | null; onAt?: (i: number | null) => void; className?: string }) {
+/** Units curve of the settled tips shown, on the one line chart (`LinePlot`). Needs two settled tips. `at` is the settled tip read (0 = before the first); `from` the units already made before the first tip drawn. */
+export function PnlCurve({ series, from = 0, at = null, onAt = () => {}, className }: { series: number[]; from?: number; at?: number | null; onAt?: (i: number | null) => void; className?: string }) {
   if (series.length < 2) return null;
-  const end = series[series.length - 1];
-  return <LinePlot className={className} series={[{ id: "units", className: end >= 0 ? "text-primary" : "text-miss", points: [0, ...series].map((y, t) => ({ t, y })) }]}
-    rails={[{ v: 0, label: "0" }]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, now ${units(end)}`} />;
+  const moved = series[series.length - 1];
+  const points = [0, ...series].map((y, t) => ({ t, y: from + y }));
+  // zero is drawn only when the curve reaches it (else it would flatten the line against a far rail); otherwise an uncaptioned rail marks where the curve starts
+  const zero = points.some((p) => p.y <= 0) && points.some((p) => p.y >= 0);
+  return <LinePlot className={className} series={[{ id: "units", className: moved >= 0 ? "text-primary" : "text-miss", points }]}
+    rails={zero ? [{ v: 0, label: "0" }] : [from]} at={at} onAt={onAt} label={`Units over the last ${series.length} settled tips, ${units(moved)}`} />;
 }
 
 /** The head of the Tips page: whose record this is, the units as the one big figure, the curve under it, then Settled / W–L / Hit rate. */
 export function TipsHero({ name, sum, series, periods, period, onPeriod }: { name: string; sum: ReturnType<typeof summarize>; series: number[]; periods?: [string, string][]; period?: string; onPeriod?: (v: string) => void }) {
   const [at, setAt] = useState<number | null>(null);
   const read = at != null && at <= series.length ? at : null;
-  const figure = read == null ? sum.pnl : read === 0 ? 0 : series[read - 1];
+  // the figure is the whole record but the curve is only its latest tips (the feed sends 100): the curve starts where the record stood before them, so it ends on the figure (the app does the same)
+  const moved = series[series.length - 1] ?? 0;
+  const partial = series.length > 1 && sum.settled > series.length;
+  const from = partial ? sum.pnl - moved : 0;
+  const figure = read == null ? sum.pnl : read === 0 ? from : from + series[read - 1];
   const tone = figure > 0 ? "text-primary" : figure < 0 ? "text-miss" : "";
   const cells: [string, ReactNode][] = [
     ["Settled", <AnimatedNumber key="s" value={sum.settled} format={(n) => String(Math.round(n))} />],
@@ -263,9 +270,9 @@ export function TipsHero({ name, sum, series, periods, period, onPeriod }: { nam
         <p className="label-cap truncate text-caption font-copy text-muted-foreground">{name} · units</p>
         {read == null ? <AnimatedNumber className={cn("num-cond text-display font-emphasis", tone)} value={sum.pnl} format={units} />
           : <span className={cn("num-cond text-display font-emphasis", tone)}>{units(figure)}</span>}
-        <p className="text-footnote text-muted-foreground">{read != null ? `After ${read} of ${series.length} settled` : `Flat stakes${series.length > 1 ? ` · last ${series.length} settled` : ""}`}</p>
+        <p className="text-footnote text-muted-foreground">{read != null ? `After ${read} of ${series.length} settled` : partial ? `Flat stakes · ${units(moved)} over the last ${series.length} settled` : "Flat stakes"}</p>
       </header>
-      {series.length > 1 ? <PnlCurve series={series} at={read} onAt={setAt} className="px-inset pt-snug" /> : null}
+      {series.length > 1 ? <PnlCurve series={series} from={from} at={read} onAt={setAt} className="px-inset pt-snug" /> : null}
       <dl className="mt-snug grid grid-cols-3 divide-x divide-hairline border-t border-hairline py-snug">
         {cells.map(([k, v]) => (
           <div key={k} className="flex min-w-0 flex-col gap-hair px-inset">

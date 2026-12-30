@@ -824,6 +824,7 @@
       "mobile/src/ui/result-stamp.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/live-bits.tsx",
+      "mobile/src/ui/scan-figure.tsx",
       "mobile/src/ui/line-move.tsx",
       "mobile/src/ui/tick.tsx"
     ]
@@ -1496,7 +1497,8 @@
       "mobile/src/ui/chips.tsx",
       "mobile/src/ui/status-label.tsx",
       "mobile/src/ui/tick.tsx",
-      "mobile/src/ui/team-badge.tsx"
+      "mobile/src/ui/team-badge.tsx",
+      "mobile/src/ui/scan-figure.tsx"
     ]
   },
   {
@@ -1626,6 +1628,7 @@
       "mobile/src/ui/swipe-save-row.tsx",
       "mobile/src/ui/press.tsx",
       "mobile/src/ui/text.tsx",
+      "mobile/src/ui/scan-figure.tsx",
       "mobile/src/ui/mini-bars.tsx",
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/result-stamp.tsx",
@@ -1692,6 +1695,18 @@
       "mobile/src/ui/book-table.tsx",
       "mobile/src/ui/button.tsx",
       "mobile/src/ui/fancy-row.tsx",
+      "mobile/src/ui/text.tsx"
+    ]
+  },
+  {
+    "path": "mobile/src/ui/scan-figure.tsx",
+    "platform": "native",
+    "route": false,
+    "exports": [
+      "ScanFigure",
+      "ScanFigureGap"
+    ],
+    "dependencies": [
       "mobile/src/ui/text.tsx"
     ]
   },
@@ -2956,7 +2971,7 @@
       "MiniBars",
       "MiniBarsSlot",
       "SCAN",
-      "ScanEdge",
+      "ScanFigure",
       "ValueBars"
     ],
     "dependencies": []
@@ -4255,6 +4270,7 @@
       "site/src/components/app/phase-heat.tsx",
       "site/src/components/app/matchup-splits.tsx",
       "site/src/components/app/tick.tsx",
+      "site/src/components/app/animated-number.tsx",
       "site/src/components/ui/popover.tsx"
     ]
   },

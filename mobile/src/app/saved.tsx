@@ -3,12 +3,11 @@ import { useMemo } from "react";
 import { Share, StyleSheet, View } from "react-native";
 import * as Haptics from "expo-haptics";
 import { FORMATS } from "@cricket/engine/util.js";
-import { propStatLabel } from "@cricket/engine/props-view.js";
+import { rowStatLabel } from "@cricket/engine/props-view.js";
 import { useAuth } from "@/lib/auth";
 import { push } from "@/lib/nav";
 import { playerLabel } from "@/lib/player-label";
 import { parsePropKey, useSaved } from "@/lib/saved";
-import { rowStatLabel } from "@/lib/stat-label";
 import { useStore } from "@/lib/use-store";
 import { Button } from "@/ui/button";
 import { ExpandableFab } from "@/ui/expandable-fab";
@@ -59,7 +58,7 @@ export default function Saved() {
             <Text style={styles.fmt}>{l.fmt}</Text>
           </View>
           <View style={styles.line}>
-            <Text style={styles.stat} numberOfLines={1}>{rowStatLabel(l.stat, propStatLabel(l.stat))}</Text>
+            <Text style={styles.stat} numberOfLines={1}>{rowStatLabel(l.stat)}</Text>
             <Text style={styles.figure}>{l.line}</Text>
           </View>
         </View>
@@ -82,7 +81,7 @@ export default function Saved() {
       <View style={styles.body}>{body}</View>
       {user && store && lines.length ? (
         <ExpandableFab bottom={inset.bottom + space.stack} label="List actions" actions={[
-          { key: "share", label: "Share list", icon: "share-outline", onPress: () => { void Share.share({ message: shareText(lines.map((l) => ({ name: playerLabel(store, null, l.idx), stat: rowStatLabel(l.stat, propStatLabel(l.stat)), line: l.line }))) }); } },
+          { key: "share", label: "Share list", icon: "share-outline", onPress: () => { void Share.share({ message: shareText(lines.map((l) => ({ name: playerLabel(store, null, l.idx), stat: rowStatLabel(l.stat), line: l.line }))) }); } },
           { key: "clear", label: "Clear all", icon: "trash-outline", destructive: true, onPress: () => { clearAll(); toast("Cleared"); void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); } },
         ]} />
       ) : null}

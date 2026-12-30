@@ -1,12 +1,12 @@
 /**
  * Catalogue: PropLines + FancyLines densities. Chrome follows the viewport (`auto`:
- * compact below lg, dense from lg) — never the page route.
+ * compact in a column under 54rem, dense from there) — never the page route.
  */
 import { ChartBarIcon, ChevronUpDownIcon } from "@heroicons/react/24/outline";
 import { PropRow } from "@/components/app/hot-props";
 import { propQuoteRows } from "@cricket/engine/hot-rows.js";
 import { useDataMaybe } from "@/lib/data";
-import { MiniBars } from "@/components/app/mini-bars";
+import { MiniBars, ScanFigure } from "@/components/app/mini-bars";
 import { LiveMarketRow } from "@/components/app/live-markets";
 import { InPlayBadge } from "@/components/app/live-spot";
 import { ResultStamp } from "@/components/app/result-stamp";
@@ -38,21 +38,6 @@ function PhoneShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function EdgeCol({ edge, side }: { edge: number; side: "Over" | "Under" }) {
-  return (
-    <>
-      <span className="sr-only">{side}</span>
-      {/* Same fixed ScanEdge track as product rows */}
-      <span className="grid w-11 shrink-0 justify-items-center gap-hair px-tight">
-        <span className="label-cap text-caption text-muted-foreground">Edge</span>
-        <span className={cn("font-condensed text-title font-emphasis leading-none tabular-nums", edge > 0 ? "text-primary" : edge < 0 ? "text-miss" : "text-muted-foreground")}>
-          {edge > 0 ? "+" : ""}{(edge * 100).toFixed(0)}
-        </span>
-      </span>
-    </>
-  );
-}
-
 /** PropLines compact: avatar · name · one O/U side · Edge · MiniBars. */
 function CompactPropDemo({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: "Hit" | "Miss" }) {
   return (
@@ -74,7 +59,7 @@ function CompactPropDemo({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: 
           </span>
           <span className="label-cap min-w-0 truncate text-caption text-muted-foreground">Expected 26.1 · NB p 58%</span>
         </span>
-        <EdgeCol edge={EDGE} side="Over" />
+        <ScanFigure label="L10" p={0.67} n={9} edge={EDGE} />
         <MiniBars last={LAST} line={LINE} />
       </div>
     </li>
@@ -92,7 +77,7 @@ function LivePlayerTotalDemo() {
   return <PropRow r={r} soFar={null} out={false} />;
 }
 
-function ScanFancyRow({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: "Hit" | "Miss" }) {
+function ScanFancyRow({ inPlay = false, stamp, thin = false }: { inPlay?: boolean; stamp?: "Hit" | "Miss"; thin?: boolean }) {
   return (
     <li className="border-t border-hairline first:border-t-0">
       <div className="grid min-h-row w-full grid-cols-[var(--control)_minmax(0,1fr)_auto_auto] items-center gap-snug px-gutter py-snug">
@@ -111,7 +96,7 @@ function ScanFancyRow({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: "Hi
             {stamp ? <ResultStamp kind={stamp} /> : null}
           </span>
         </span>
-        <EdgeCol edge={0.08} side="Over" />
+        {thin ? <ScanFigure label="Hit" p={1} n={1} edge={null} /> : <ScanFigure label="Hit" p={0.6} n={10} edge={0.08} />}
         <MiniBars last={LAST.map((x) => ({ ...x, v: x.v == null ? null : Math.round((x.v / 24.5) * 12) }))} line={12.5} />
       </div>
     </li>
@@ -237,8 +222,8 @@ export function RowDensityDemos() {
   return (
     <>
       <PreviewFrame
-        title="Compact — below lg"
-        description="Breakpoint rule (`density=auto`): scan row on every web page below lg, and the app twin. Shared SCAN_ROW_GRID + ScanEdge + MiniBars."
+        title="Compact — narrow column"
+        description="Width rule (`density=auto`): scan row wherever the rows have under 54rem (phones, and small desktop windows beside the sidebar), and the app twin. Shared SCAN_ROW_GRID + ScanFigure + MiniBars."
         canvasClassName="items-stretch justify-start bg-background"
         source="PropLines · FancyLines density=auto"
       >
@@ -254,13 +239,14 @@ export function RowDensityDemos() {
             <span className="label-cap text-caption text-muted-foreground">Fancy</span>
             <PhoneShell>
               <ScanFancyRow />
+              <ScanFancyRow thin />
             </PhoneShell>
           </div>
         </div>
       </PreviewFrame>
       <PreviewFrame
-        title="Dense — lg+"
-        description="Dense `auto` from lg on fixture Match Fancy and /props. `/fancy` CardGrid stays compact (cards cannot hold the research table). Home from lg uses one interleaved dense mix table. Prop fixture: season/H2H/ground. Fancy: hit rate + ground."
+        title="Dense — 54rem and up"
+        description="Dense `auto` from 54rem of row width on /props and fixture props; Match Fancy from lg. `/fancy` CardGrid stays compact (cards cannot hold the research table). Home from lg uses one interleaved dense mix table. Prop fixture: season/H2H/ground. Fancy: hit rate + ground."
         canvasClassName="items-stretch justify-start bg-background"
         source="PropLines · FancyLines density=auto"
       >

@@ -4,10 +4,11 @@ import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
+import { MIN_TONE_GAMES, rateText } from "@cricket/engine/props-view.js";
 import { cap, color, font, radius, tint, type, duration, d } from "@/ui/tokens";
 import { CHIP_SLOP } from "@/ui/platform";
 
-export interface WindowItem { n: number; label: string; p: number | null }
+export interface WindowItem { n: number; label: string; p: number | null; played?: number }
 
 const band = (p: number | null) => (p == null ? color["muted-foreground"] : p >= 0.6 ? color.primary : p >= 0.4 ? color.amber : color.miss);
 
@@ -32,7 +33,7 @@ function Cell({ w, on, onPress }: { w: WindowItem; on: boolean; onPress: () => v
     <Press onPress={onPress} hitSlop={CHIP_SLOP} accessibilityRole="tab" accessibilityState={{ selected: on }} style={styles.hit}>
       <Animated.View style={[styles.cell, fill]}>
         <Text style={styles.label}>{w.label}</Text>
-        <Text style={[styles.value, { color: band(w.p) }]}>{w.p == null ? "–" : `${Math.round(w.p * 100)}%`}</Text>
+        <Text style={[styles.value, { color: w.played != null && w.played < MIN_TONE_GAMES ? color.foreground : band(w.p) }]}>{rateText(w.p, w.played)}</Text>
       </Animated.View>
     </Press>
   );

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { profileParts, edgeTag, expectedEnd, expectedLabel, groundNote, homeProps, modelProbLabel, modelSide, nbFitTag, seriesChips, sideRate } from "@cricket/engine/props-view.js";
+import { MIN_TONE_GAMES, profileParts, edgeTag, expectedEnd, expectedLabel, figureNote, groundNote, homeProps, modelProbLabel, modelSide, nbFitTag, rateBand, rateText, rowStatLabel, seriesChips, sideRate } from "@cricket/engine/props-view.js";
 
 // shrunk chance = (hits + 10 * market chance) / (played + 10); edge = chance * price - 1 (stats.js sideEdge)
 
@@ -111,4 +111,42 @@ test("profileParts: role, hand, bowling style, only what the source gave", () =>
   assert.deepEqual(profileParts(doc, "b"), ["Batter", "LHB"]);
   assert.deepEqual(profileParts(doc, "c"), []);
   assert.deepEqual(profileParts(null, "a"), []);
+});
+
+test("rateBand: a thin sample is never coloured", () => {
+  assert.equal(rateBand(1, 1), "mid");
+  assert.equal(rateBand(0, MIN_TONE_GAMES - 1), "mid");
+  assert.equal(rateBand(0.7, 5), "good");
+  assert.equal(rateBand(0.4, 5), "bad");
+  assert.equal(rateBand(0.5, 10), "mid");
+  assert.equal(rateBand(0.6, 10, 0.6, 0.25), "good");
+  assert.equal(rateBand(null, 0), null);
+});
+
+test("figureNote: the edge in points, else the games held where there are too few for one", () => {
+  assert.deepEqual(figureNote(0.6, 10, 0.042), { text: "+4 edge", band: "good" });
+  assert.deepEqual(figureNote(0.5, 10, -0.09), { text: "-9 edge", band: "bad" });
+  assert.deepEqual(figureNote(0.67, 6, null), { text: "of 6", band: "mid" });
+  assert.deepEqual(figureNote(0.67, 6, 0.2, true), { text: "of 6", band: "mid" });
+  assert.equal(figureNote(0.5, 10, null), null);
+  assert.equal(figureNote(null, 0, null), null);
+  assert.equal(figureNote(1, 4, null), null); // the figure already says "4/4"
+});
+
+test("rowStatLabel: only the long performance label is shortened", () => {
+  assert.equal(rowStatLabel("points"), "Perf pts");
+  assert.equal(rowStatLabel("fours"), "Fours");
+  assert.equal(rowStatLabel("caught"), "Caught");
+  assert.equal(rowStatLabel("mystery"), "mystery");
+});
+
+test("rateText: a count under 5 games, a percent from 5", () => {
+  assert.equal(rateText(1, 1), "1/1");
+  assert.equal(rateText(0, 2), "0/2");
+  assert.equal(rateText(2 / 3, 3), "2/3");
+  assert.equal(rateText(0.6667, 3), "2/3"); // a published rate is rounded
+  assert.equal(rateText(0.75, 4), "3/4");
+  assert.equal(rateText(0.6, 5), "60%");
+  assert.equal(rateText(0.5, null), "50%");
+  assert.equal(rateText(null, 0), "–");
 });

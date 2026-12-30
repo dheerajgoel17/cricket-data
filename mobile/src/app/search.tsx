@@ -71,14 +71,14 @@ export default function Search() {
           <Working label="Loading search…" fill />
         ) : !found ? (
           <>
-            <Section title="Go to">
-              {GO.map(([label, path], n) => <ListRow key={path} first={n === 0} title={label} onPress={() => go(path)} />)}
-            </Section>
             {store && seen.length ? (
               <Section title="Recently viewed">
                 {seen.map((i, n) => <ListRow key={i} first={n === 0} left={<PlayerAvatar pid={store.P.id[i]} team={team(i)} size={40} name={label(i)} />} title={label(i)} sub={team(i)} onPress={() => open(`/player/${i}`)} />)}
               </Section>
             ) : null}
+            <Section title="Go to">
+              {GO.map(([label, path], n) => <ListRow key={path} first={n === 0} title={label} onPress={() => go(path)} />)}
+            </Section>
           </>
         ) : none ? (
           <EmptyState art="search" title="No matches" body={`No player, team, match, league or ground matches “${query.trim()}”.`} />

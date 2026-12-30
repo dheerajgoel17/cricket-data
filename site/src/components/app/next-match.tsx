@@ -6,13 +6,14 @@ import { track } from "@/lib/analytics";
 import { nextMatchRates } from "@cricket/engine/next-match.js";
 import { abbr, localTime, odds } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { rateTone } from "@/lib/rate-tone";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Chip } from "./chip";
 import { MatchStatus } from "./match-status";
 import { TeamBadge } from "./badges";
 import { StandingMark, type Standing } from "./tick";
+import { rateText, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 
-const tone = (p: number | null) => (p == null ? "text-muted-foreground" : p >= 0.6 ? "text-primary" : p <= 0.25 ? "text-miss" : "text-foreground");
 
 export type NextMatchInfo = {
   match: string;
@@ -39,7 +40,7 @@ export function UnpricedNote({ statLabel, className }: { statLabel: string; clas
       <InformationCircleIcon aria-hidden className="relative top-px size-4 shrink-0 text-muted-foreground" />
       <span>
         <span className="font-label text-foreground">No book is offering odds for {statLabel}</span>
-        {" "}on this match. Hit rates and fair prices are from his history, not a listed market.
+        {" "}on this match. Hit rates and fair prices are from the player's history, not a listed market.
       </span>
     </p>
   );
@@ -59,8 +60,8 @@ function RateRow({ label, r, side, line }: { label: string; r: { p: number | nul
     <div className="grid gap-hair text-left">
       <span className="label-cap text-caption text-muted-foreground">{label}</span>
       <span className="tabular-nums">
-        <b className={cn("font-condensed text-title font-emphasis leading-none", tone(r.p))}>{r.p == null ? "–" : `${Math.round(r.p * 100)}%`}</b>
-        <span className="ml-tight text-footnote text-muted-foreground">{r.hits}/{r.played} · fair {odds(r.fair)}</span>
+        <b className={cn("font-condensed text-title font-emphasis leading-none", rateTone(r.p, r.played, 0.6, 0.25))}>{rateText(r.p, r.played)}</b>
+        <span className="ml-tight text-footnote text-muted-foreground">{r.played < MIN_TONE_GAMES ? "" : `${r.hits}/${r.played} · `}fair {odds(r.fair)}</span>
       </span>
       <span className="sr-only">{side} {line}</span>
     </div>

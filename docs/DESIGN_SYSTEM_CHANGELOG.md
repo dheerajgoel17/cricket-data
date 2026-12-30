@@ -3,6 +3,19 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-30 — web and app: hit rate on scan rows, props table by width
+
+- `ScanEdge` is replaced by `ScanFigure` (web `mini-bars.tsx`, app `ui/scan-figure.tsx`): the hit rate on the row's side, with the model edge under it, or `of N` where there are too few games for an edge. A rate from under 5 games is never coloured (`rateBand` / `figureNote` in `engine/props-view.js`; web `lib/rate-tone.ts`), in the rows, the research table, the next-match tiles and the player page.
+- The web props table is dense from 54rem of row width (container query), not from `lg`, so names no longer truncate on small desktop windows.
+- Teams without a crest or flag show their initials on a disc (web `Monogram` in `badges.tsx`, app `TeamBadge`).
+- Player page below `lg`: the chart sits above the stat tiles. The bar chart keys bars from the newest game and eases their height on a window change (off with reduced motion).
+- Tips record card (web, matching the app): the curve starts where the latest 100 tips did and the caption says what they made. Match Fancy cards no longer preview a void line while another market is open (`previewFancy`).
+- Search (web) is the whole screen below `sm`; its close button no longer covers the placeholder (`CommandDialog`). Recently viewed comes before Go to, web and app.
+- Rows write "Perf pts" for Player performance on the web as the app does (`rowStatLabel` moved to `engine/props-view.js`). A line with no history (a saved in-play quote on a finished match) leaves the figure and chart blank instead of an empty axis.
+- A hit rate from under 5 games is written as the count ("1/1", "3/4"), not a percent, on rows, tables, player and match cards, web and app (`rateText`, `engine/props-view.js`); the repeated "of N" goes. Row order is unchanged.
+- Every priced player row shows the record going into its match (L5, L10, season, H2H, ground and chart), web and app: a finished match no longer counts itself on Pre-match rows (`entriesBefore`, `engine/hot-rows.js`), and its In-play rows, blank before, now have that record (`quoteHistory`). The web scores a row through `historyOf` instead of its own copy. No component or token change.
+- Web form chart: a bar is capped in width, as in the app, so a player with one or two games no longer draws a block across the whole panel.
+
 ## 2026-12-27 — web: one site footer on every page
 
 - `SiteFooter` (new, `components/app/site-footer.tsx`, columns `FOOTER_NAV` in `layout/nav.ts`) replaces `LegalNav` (removed) and the blog's own footer. It sits under every product page except admin and the sign-in return, not only Home, About and the legal pages; the blog passes its own columns. It also links the player, team, competition, umpire and trend directories. The legal pages' closing line moved into it. Referenced: brand-beside-columns footers in Marked's Explore (Navneet, Kartik Bansal). No new token; web only.

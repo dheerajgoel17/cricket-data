@@ -133,7 +133,7 @@ const PAGE_BLURB: Record<string, string> = {
   chips: "Filters, segments, and tab twins for scoped choices.",
   feedback: "Empty, loading, and explanatory notes for every list state.",
   data: "Titles, metrics, charts, dense tables, badges, and priced ladders.",
-  rows: "PropLines + FancyLines: density=auto (compact below lg, dense from lg) on every web page. App stays compact.",
+  rows: "PropLines + FancyLines: density=auto on every web page (props dense from 54rem of row width, fancy from lg). App stays compact.",
   tips: "Tipster feed cards and tipster record cards for the Tips tab (web + app twin).",
   forms: "Live filters with disabled and invalid states.",
   icons: "Heroicons jobs used in product chrome.",
@@ -150,7 +150,7 @@ const PAGE_WHEN: Record<string, string> = {
   chips: "Chip / PillGroup for filters; PillTabs when panels switch with the selection.",
   feedback: "Every empty, unknown, or error list uses EmptyState — never a bare spinner or blank panel.",
   data: "StatTile for glances; ChartBars for line history; DataTable + TABLE_HEAD for dense stats; StickyFilterBand + flush header; DetailSplit + StickyPanel + CardGrid for desktop boards; MatchScoreboard + live strip; TeamBadge sizes; LadderRow + BookTable / SideBook for priced lines; Player look-back L5…ALL (app WindowPills hairline twin).",
-  rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanEdge.",
+  rows: "Breakpoint density, not page chrome. PropLines + FancyLines share SCAN_ROW_GRID / ScanFigure.",
   tips: "Reuse TipCard / TipsHero — no page-local tip row forks. Stats framing only (past data, not advice).",
   forms: "LiveForm for filters that apply as you change them; pair Field with NativeSelect or Input.",
   icons: "Heroicons only under components/app, components/ui, and pages — never Lucide.",
@@ -237,8 +237,8 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("LadderRow"), label: "LadderRow" },
   ],
   rows: [
-    { id: slugify("Compact — below lg"), label: "Compact" },
-    { id: slugify("Dense — lg+"), label: "Dense" },
+    { id: slugify("Compact — narrow column"), label: "Compact" },
+    { id: slugify("Dense — 54rem and up"), label: "Dense" },
     { id: slugify("Settled — compact"), label: "Settled" },
   ],
   tips: [
@@ -974,7 +974,7 @@ export function DesignSystemPage() {
             <TipCard tip={{ id: "sample-add", source: "telegram", tipster_key: "sample_tg", tipster_name: "Sample TG", posted_at: "2026-11-29T11:00:00Z", kind: "fancy", side: "over", line: 0.5, market: "match_draw", odds: 8.6, action: "back", units: 1, status: "position_entry", match_key: "IND vs AUS" }} />
           </div>
         </PreviewFrame>
-        <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, zero rail with left/right captions; green when up, red when down. Drawn by LinePlot (components/app/line-plot.tsx), the one line chart: smooth line, gradient fill, labeled rails, ringed dot on touch." source="components/app/tip-card.tsx">
+        <PreviewFrame title="PnlCurve" description="Cumulative units across the settled tips shown, from where they started (`from`); a captioned zero rail when the curve reaches zero, else an uncaptioned rail at the start; green when up, red when down. Drawn by LinePlot (components/app/line-plot.tsx), the one line chart: smooth line, gradient fill, labeled rails, ringed dot on touch." source="components/app/tip-card.tsx">
           <div className="w-full max-w-lg px-gutter"><PnlCurve series={[1, 0, 2.5, 2, 4, 3.2, 5.1]} /></div>
         </PreviewFrame>
         <PreviewFrame title="TipsHero" description="Head of the Tips page: whose record it is, units as the one big figure, the curve, then Settled / W–L / Hit rate. Tipsters are chosen with PillGroup chips whose labels are TipsterLabel." source="components/app/tip-card.tsx" canvasClassName="items-stretch bg-background">

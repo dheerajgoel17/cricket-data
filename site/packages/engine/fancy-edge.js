@@ -93,6 +93,12 @@ export function foldFancy(rows) {
   return shown.length ? { shown, folded: rows.filter(folds) } : { shown: rows, folded: [] };
 }
 
+/** The few markets a match card previews: a void line is settled, so it drops out while another market is still open; `foldFancy` then leaves the picks (or everything, when there are none). */
+export function previewFancy(rows, n) {
+  const open = rows.filter((r) => r.standing?.state !== "void");
+  return foldFancy(open.length ? open : rows).shown.slice(0, n);
+}
+
 /**
  * The no-vig over chance of a split headline: over and under quoted on different lines (`fancyHeadline`), so there is no same-line pair to
  * de-vig. Pair each book's own two prices when it quotes both, else the two headline prices; null when a side is missing (a one-sided offer
