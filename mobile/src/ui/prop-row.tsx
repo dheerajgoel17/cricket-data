@@ -16,13 +16,12 @@ import { canSwipeSave } from "@/ui/swipe-save";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { scopeTag } from "@cricket/engine/lines.js";
-import { nbFitTag, propSideLabel, propStatLabel, sideRate } from "@cricket/engine/props-view.js";
+import { nbFitTag, propSideLabel, sideRate, rowStatLabel } from "@cricket/engine/props-view.js";
 import { WIN_LABEL, type Win } from "@site/lib/screener";
 import { ScanFigure, ScanFigureGap } from "@/ui/scan-figure";
 import { odds } from "@site/lib/format";
 import type { Quote, Row } from "@/lib/hot";
 import { openPlayer, push } from "@/lib/nav";
-import { rowStatLabel } from "@/lib/stat-label";
 import { MiniBars } from "@/ui/mini-bars";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
@@ -42,7 +41,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase, win = "l10" }: 
   const rate = r[win]; // counted for the over
   const hitRate = sideRate(rate?.p ?? null, r.side) as number | null;
   const winLabel = win === "season" ? String(new Date().getFullYear()) : WIN_LABEL[win];
-  const label = rowStatLabel(r.stat, propStatLabel(r.stat));
+  const label = rowStatLabel(r.stat);
   const binary = r.stat === "caught";
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
   const heldAt = rowHeldAt(r);
@@ -106,15 +105,17 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase, win = "l10" }: 
           )}
           {fitTag ? <Text style={styles.fitLine} numberOfLines={1}>{fitTag}</Text> : null}
         </View>
-        {!out ? <ScanFigure label={winLabel} p={hitRate} n={rate?.played ?? 0} edge={r.edge} /> : <ScanFigureGap />}
+        {!out && (r.last.length || rate?.played) ? <ScanFigure label={winLabel} p={hitRate} n={rate?.played ?? 0} edge={r.edge} /> : <ScanFigureGap />}
         {out ? (
           <View style={styles.statusSlot}><StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel></View>
         ) : soFar?.state === "void" ? (
           <View style={styles.statusSlot}><StatusLabel tone="muted" surface="outline">Void</StatusLabel></View>
         ) : scoreGap ? (
           <View style={styles.statusSlot}><Text style={styles.statusMark}>{r.last.length ? "Score unavailable" : "History unavailable"}</Text></View>
-        ) : bars ? (
+        ) : bars && r.last.length ? (
           <MiniBars last={r.last} line={r.line} max={r.max} width={72} />
+        ) : bars ? (
+          <View style={styles.statusSlot} />
         ) : (
           <View />
         )}

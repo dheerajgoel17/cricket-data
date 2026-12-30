@@ -10,6 +10,8 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - Teams without a crest or flag show their initials on a disc (web `Monogram` in `badges.tsx`, app `TeamBadge`).
 - Player page below `lg`: the chart sits above the stat tiles. The bar chart keys bars from the newest game and eases their height on a window change (off with reduced motion).
 - Tips record card (web, matching the app): the curve starts where the latest 100 tips did and the caption says what they made. Match Fancy cards no longer preview a void line while another market is open (`previewFancy`).
+- Search (web) is the whole screen below `sm`; its close button no longer covers the placeholder (`CommandDialog`). Recently viewed comes before Go to, web and app.
+- Rows write "Perf pts" for Player performance on the web as the app does (`rowStatLabel` moved to `engine/props-view.js`). A line with no history (a saved in-play quote on a finished match) leaves the figure and chart blank instead of an empty axis.
 
 ## 2026-12-27 — web: one site footer on every page
 

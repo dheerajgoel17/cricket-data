@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MIN_TONE_GAMES, profileParts, edgeTag, expectedEnd, expectedLabel, figureNote, groundNote, homeProps, modelProbLabel, modelSide, nbFitTag, rateBand, seriesChips, sideRate } from "@cricket/engine/props-view.js";
+import { MIN_TONE_GAMES, profileParts, edgeTag, expectedEnd, expectedLabel, figureNote, groundNote, homeProps, modelProbLabel, modelSide, nbFitTag, rateBand, rowStatLabel, seriesChips, sideRate } from "@cricket/engine/props-view.js";
 
 // shrunk chance = (hits + 10 * market chance) / (played + 10); edge = chance * price - 1 (stats.js sideEdge)
 
@@ -130,4 +130,11 @@ test("figureNote: the edge in points, else the games held where there are too fe
   assert.deepEqual(figureNote(0.67, 6, 0.2, true), { text: "of 6", band: "mid" });
   assert.equal(figureNote(0.5, 10, null), null);
   assert.equal(figureNote(null, 0, null), null);
+});
+
+test("rowStatLabel: only the long performance label is shortened", () => {
+  assert.equal(rowStatLabel("points"), "Perf pts");
+  assert.equal(rowStatLabel("fours"), "Fours");
+  assert.equal(rowStatLabel("caught"), "Caught");
+  assert.equal(rowStatLabel("mystery"), "mystery");
 });

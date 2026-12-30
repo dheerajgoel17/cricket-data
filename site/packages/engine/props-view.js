@@ -18,6 +18,9 @@ export function modelSide(rate, prior, over, under) {
 }
 
 export const propStatLabel = (stat) => stat === "caught" ? "Caught" : STATS[stat]?.label || stat;
+const ROW_STAT_LABEL = { points: "Perf pts" };
+/** The stat's name on a scan or table row (site and app): a long label gets a short twin, so the price and the result mark are not cut off. Chips and pages keep the full name. */
+export const rowStatLabel = (stat) => ROW_STAT_LABEL[stat] ?? propStatLabel(stat);
 export const propSideLabel = (stat, under) => stat === "caught" ? (under ? "No" : "Yes") : under ? "U" : "O";
 
 /** The hit rate on the side the model leans to: an under ranks by how often the line was NOT cleared. */

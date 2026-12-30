@@ -16,7 +16,7 @@ import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { STATS } from "@cricket/engine/rules.js";
-import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel, sideRate } from "@cricket/engine/props-view.js";
+import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel, sideRate, rowStatLabel } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { sameVenue } from "@cricket/engine/markets.js";
@@ -321,12 +321,12 @@ export function PropBarsSlot({ r, soFar, out }: { r: Row; soFar: SoFar | null; o
   if (inPlay && (soFar == null || soFar.v == null)) {
     return <MiniBarsSlot className="label-cap text-caption font-label text-muted-foreground">Score unavailable</MiniBarsSlot>;
   }
-  return <Spark r={r} />;
+  return r.last.length ? <Spark r={r} /> : <MiniBarsSlot />; // a saved quote with no history: no empty axis
 }
 
 /** Shared line copy — one line, market title truncates (O/U · line · label · lean price). Hit/Miss from soFar (already displayStanding'd). */
 export function PropLineMeta({ r, soFar, out, density }: { r: Row; soFar: SoFar | null; out: boolean; density?: "compact" | "dense" }) {
-  const label = propStatLabel(r.stat);
+  const label = rowStatLabel(r.stat);
   const binary = r.stat === "caught";
   const scope = scopeTag(r.fmt, r.inn);
   const under = r.side === "under";
@@ -403,7 +403,7 @@ function CompactPropItem({ r, win, soFar, out, linePhase }: { r: Row; win: Win; 
           <PropLineIdentity r={r} out={out} linePhase={linePhase} linkClass="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring" />
           <PropLineMeta r={r} soFar={soFar} out={out} />
         </span>
-        {out ? <span className={SCAN_FIGURE_GAP} aria-hidden /> : <ScanFigure label={WIN_LABEL[win]} p={sideRate(rate?.p ?? null, r.side)} n={rate?.played ?? 0} edge={r.edge} />}
+        {out || !(r.last.length || rate?.played) ? <span className={SCAN_FIGURE_GAP} aria-hidden /> : <ScanFigure label={WIN_LABEL[win]} p={sideRate(rate?.p ?? null, r.side)} n={rate?.played ?? 0} edge={r.edge} />}
         <PropBarsSlot r={r} soFar={soFar} out={out} />
       </div>
       <SubLines lines={r.subLines} className="relative z-10 px-gutter pb-snug" />

@@ -35,6 +35,9 @@ export function useSearchDialog() {
   return { open, setOpen, show, restoreFocus };
 }
 
+/** Below `sm` the search is the whole screen, as a phone's own search is: the list has the room, and the keyboard does not cover a floating box. */
+const PHONE_SCREEN = "max-sm:top-0 max-sm:left-0 max-sm:h-dvh max-sm:max-w-full max-sm:translate-x-0 max-sm:translate-y-0 max-sm:grid-rows-[minmax(0,1fr)] max-sm:rounded-none";
+
 /** Search opens on activation and remains a normal tab stop. */
 export function SearchField({ onOpen, className = "" }: { onOpen: () => void; className?: string }) {
   return (
@@ -73,14 +76,14 @@ export function SearchDialog({ open, onOpenChange, onCloseAutoFocus }: { open: b
   };
   const n = items.teams.length + items.players.length + items.venues.length + items.fixtures.length;
   return (
-    <CommandDialog onCloseAutoFocus={onCloseAutoFocus} open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) setText(""); }} title="Search" description="Search players, teams, matches and grounds">
-      <CommandInput value={text} onValueChange={setText} placeholder="Search players, teams, matches, grounds" />
-      <CommandList>
+    <CommandDialog className={PHONE_SCREEN} onCloseAutoFocus={onCloseAutoFocus} open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) setText(""); }} title="Search" description="Search players, teams, matches and grounds">
+      <CommandInput value={text} onValueChange={setText} placeholder="Players, teams, matches, grounds" />
+      <CommandList className="max-sm:max-h-none">
         {query === text && text.trim().length >= 2 && n === 0 && <CommandEmpty>No player, team, match or ground matches “{text.trim()}”</CommandEmpty>}
         {text.trim().length < 2 && (
           <>
-            <CommandGroup heading="Go to">{[["Player props", "/props"], ["Fancy lines", "/fancy"], ["Fixtures", "/"], ["Tips", "/tips"], ["Leagues", "/leagues"]].map(([l, to]) => <CommandItem key={to} value={`go ${l}`} onSelect={() => go(to)}>{l}</CommandItem>)}</CommandGroup>
             {seen.length > 0 && <CommandGroup heading="Recently viewed">{seen.map((i) => <CommandItem key={`r${i}`} value={`recent ${i}`} onSelect={() => go(`/player/${i}`)}><PlayerBadge idx={i} size="xs" /><PlayerName idx={i} /><span className="ml-auto text-footnote text-muted-foreground">{store.teamName(store.P.tm[i])}</span></CommandItem>)}</CommandGroup>}
+            <CommandGroup heading="Go to">{[["Player props", "/props"], ["Fancy lines", "/fancy"], ["Fixtures", "/"], ["Tips", "/tips"], ["Leagues", "/leagues"]].map(([l, to]) => <CommandItem key={to} value={`go ${l}`} onSelect={() => go(to)}>{l}</CommandItem>)}</CommandGroup>
           </>
         )}
         {items.fixtures.length > 0 && <CommandGroup heading="Matches">{items.fixtures.map((f: any) => <CommandItem key={`f${f.id}`} value={`${text} f${f.id}`} onSelect={() => go(`/fixture/${f.id}`)}><TeamBadge name={f.a} size="xs" />{f.a} v {f.b}<span className="ml-auto text-footnote text-muted-foreground">{dayLabel(dayKey(f))}</span></CommandItem>)}</CommandGroup>}
