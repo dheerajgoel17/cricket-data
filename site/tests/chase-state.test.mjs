@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { wicketsAtOver, chaseState, chaseTape, chaseWinProb, winProbSeries, matchIndexForFixture } from "../packages/engine/chase-state.js";
+import { wicketsAtOver, chaseState, chaseTape, chaseWinProb, winProbSeries, matchIndexForFixture, chaseInputs } from "../packages/engine/chase-state.js";
 
 test("matchIndexForFixture does not hand an upcoming fixture the previous day's meeting", () => {
   const store = {
@@ -58,4 +58,29 @@ test("The Hundred counts five balls to a set and rates the chase per six balls",
   assert.equal(chaseWinProb({ ...s, rrr: 8.8 }, "Hundred"), 0.5);
   assert.equal(chaseWinProb({ ...s, rrr: 7.5 }, "T20"), 0.5);
   assert.equal(chaseState({ ov, fow: [], tg: 141, over: 10, fmt: "T20" }).ballsLeft, 60); // other formats are unchanged
+});
+
+test("a rain-cut chase is rated against the overs it was given, part overs included", () => {
+  const ov = [10, 20, 30, 40, 50, 60];
+  const cut = chaseState({ ov, fow: [], tg: 120, over: 6, fmt: "T20", overs: 12 });
+  assert.deepEqual({ need: cut.need, ballsLeft: cut.ballsLeft, rrr: cut.rrr }, { need: 60, ballsLeft: 36, rrr: 10 });
+  assert.equal(chaseState({ ov, fow: [], tg: 120, over: 6, fmt: "T20", overs: 16.3 }).ballsLeft, 63); // 99 balls, 36 bowled
+  assert.equal(chaseState({ ov, fow: [], tg: 120, over: 6, fmt: "T20" }).ballsLeft, 84);
+  const series = (overs) => winProbSeries({ ov, fow: [], tg: 120, fmt: "T20", overs }).at(-1).p;
+  assert.ok(series(12) < series(null), "the same score is a harder chase with fewer overs");
+});
+
+test("chaseInputs uses the stated target and never guesses one in a weather-decided match", () => {
+  const store = {
+    index: { formats: ["T20"] },
+    M: {
+      f: [0, 0, 0], dls: [0, 1, 1], tg: [[null, null], [null, null], [null, 90]], tgo: { 2: 12 },
+      inn: [[[0, 150], [1, 140]], [[0, 150], [1, 80]], [[0, 150], [1, 80]]],
+      ov: [[[], [7]], [[], [7]], [[], [7]]], fow: [[[], []], [[], []], [[], []]],
+    },
+  };
+  assert.deepEqual(chaseInputs(store, 0), { ov: [7], fow: [], tg: 151, fmt: "T20", overs: null });
+  assert.equal(chaseInputs(store, 1), null);
+  assert.deepEqual(chaseInputs(store, 2), { ov: [7], fow: [], tg: 90, fmt: "T20", overs: 12 });
+  assert.equal(chaseInputs(store, -1), null);
 });

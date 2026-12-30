@@ -2,8 +2,7 @@
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import Svg, { Line, Path } from "react-native-svg";
-import { FORMATS } from "@cricket/engine/util.js";
-import { matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state.js";
+import { chaseInputs, matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state.js";
 import { Text } from "@/ui/text";
 import { EmptyState } from "@/ui/empty-state";
 import { color, space, t } from "@/ui/tokens";
@@ -39,15 +38,10 @@ export function FixtureWinProb({ store, fx }: { store: any; fx: any }) {
     const m = matchIndexForFixture(store, fx);
     if (m < 0) return null;
     const M = store.M;
-    const ov = M.ov?.[m]?.[1];
-    const fow = M.fow?.[m]?.[1] || [];
-    let tg = M.tg?.[m]?.[1];
-    if (!(tg > 0) && M.inn?.[m]?.[0]) {
-      const runs = M.inn[m][0][1];
-      if (Number.isFinite(runs)) tg = runs + 1;
-    }
-    const fmt = FORMATS[M.f[m]] || fx.fmt || "T20";
-    const series = winProbSeries({ ov, fow, tg, fmt });
+    const chase = chaseInputs(store, m, fx.fmt || "T20");
+    if (!chase) return null;
+    const fmt = chase.fmt;
+    const series = winProbSeries(chase);
     if (!series.length) return null;
     const teamIx = M.inn[m]?.[1]?.[0];
     const team = teamIx >= 0 ? store.teamName?.(teamIx, true) || "Chase" : "Chase";

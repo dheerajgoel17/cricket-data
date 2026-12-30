@@ -250,6 +250,8 @@ def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None
         tgt = inn.get("target") if isinstance(inn.get("target"), dict) else None
         runs_tgt = (tgt or {}).get("runs")
         r["tg"] = int(runs_tgt) if isinstance(runs_tgt, (int, float)) and runs_tgt > 0 else None
+        overs_tgt = (tgt or {}).get("overs")  # the chase's length as set, "16.3" overs.balls; differs from the format's when rain cut it
+        r["tgo"] = overs_tgt if isinstance(overs_tgt, (int, float)) and overs_tgt > 0 else None
         r["team"], r["opp"], r["no"] = team, opp, k
         innings.append(r)
         wides += r["wides"]

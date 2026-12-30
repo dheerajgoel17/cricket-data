@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { FORMATS } from "@cricket/engine/util.js";
-import { matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state.js";
+import { chaseInputs, matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state.js";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import { EmptyState } from "./empty-state";
@@ -62,16 +61,10 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
     const m = matchIndexForFixture(store, fx);
     if (m < 0) return null;
     const M = store.M;
-    const ov = M.ov?.[m]?.[1];
-    const fow = M.fow?.[m]?.[1] || [];
-    let tg = M.tg?.[m]?.[1];
-    if (!(tg > 0) && M.inn?.[m]?.[0]) {
-      // bat-first total + 1 when target column absent on older builds
-      const runs = M.inn[m][0][1];
-      if (Number.isFinite(runs)) tg = runs + 1;
-    }
-    const fmt = FORMATS[M.f[m]] || fx.fmt || "T20";
-    const series = winProbSeries({ ov, fow, tg, fmt });
+    const chase = chaseInputs(store, m, fx.fmt || "T20");
+    if (!chase) return null;
+    const fmt = chase.fmt;
+    const series = winProbSeries(chase);
     if (!series.length) return null;
     const teamIx = M.inn[m]?.[1]?.[0];
     const team = teamIx >= 0 ? store.teamName?.(teamIx, true) || "Chase" : "Chase";
