@@ -38,7 +38,7 @@ _BATTER = re.compile(
 )
 _FOURS = re.compile(
     rf"^(?:(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{{0,40}}?)\s+)?"
-    rf"(?:(?P<a>{_OU})\s*)?(?P<line>\d+(?:\.\d+)?)\s*(?:fours?|4s)?(?:\s+(?P<b>{_OU}))?\b|"
+    rf"(?:(?P<a>{_OU})\s*)?(?P<line>\d+(?:\.\d+)?)(?:\s*(?:fours?|4s))?(?:\s+(?P<b>{_OU}))?\b|"
     rf"^(?:(?P<a2>{_OU})\s*)?(?P<line2>\d+(?:\.\d+)?)\s+fours?\b",
     re.I,
 )
@@ -354,6 +354,8 @@ def map_bet(row: dict[str, str], bat_first: str = "") -> dict[str, Any] | None:
         })
 
     if bet_type == "Tests Runline":
+        if "/" in bet:
+            return None  # "210/140 yes": two quoted lines in one cell
         line, side, team = _line_side(bet, ou)
         m = _TEAM_RUNS.match(bet)
         if m and not team:

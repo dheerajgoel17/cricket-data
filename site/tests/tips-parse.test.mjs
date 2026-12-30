@@ -389,3 +389,8 @@ test("a number too long for a float is not a line or a price", () => {
   assert.equal(parseTipText(`Virat Kohli Over 24.5 runs @ ${huge}`).odds, 1.85);
   assert.equal(parseOddsWords(`${huge} point five`), null);
 });
+
+test("a rate in paisa is the profit on one unit", () => {
+  assert.equal(parseTipText("Backing Alpha at 75 paisa ✅").odds, 1.75); // 0.75 won per unit, never 74
+  assert.equal(parseTipText("Backing Beta plus at 40 paisa").odds, 1.4);
+});

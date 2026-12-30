@@ -390,7 +390,8 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     if not hits:
         if city := _fixture_city_hit(name, sides):
             return city
-        return _team_match(name[:-1], sides, female, prefix) if len(name) > 6 and name.upper().endswith("S") else None  # THUNDERS for Thunder
+        plural = len(name) > 6 and name.upper().endswith("S") and name.split()[-1].lower() not in _NICKNAMES  # "Melbourne star" would be any Star
+        return _team_match(name[:-1], sides, female, prefix) if plural else None  # THUNDERS for Thunder
     return None
 
 

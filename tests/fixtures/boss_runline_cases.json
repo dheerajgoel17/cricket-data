@@ -1,6 +1,8 @@
 {
   "_doc": "THE BOSS whole-number run-line rewrite (tip_market_text / tipMarketText). Read by tests/value_bets/test_tips_boss_runline.py and site/tests/tips.test.mjs so both readers give the same text. 'pick' lists only the fields both parsers must agree on. Synthetic posts.",
   "cases": [
+    {"text": "India over 91 backed in 10 overs with 2 points", "tipster": "the_boss", "out": "India 10 Over Runs 91 Yes backed with 2 points", "pick": {"market": "overs_10", "team": "India", "line": 90.5, "odds": 2}},
+    {"text": "Melbourne under 52 in 6 overs", "tipster": "the_boss", "out": "Melbourne 6 Over Runs 52 No", "pick": {"market": "overs_6", "team": "Melbourne", "line": 51.5, "odds": 2}},
     {"text": "Melbourne over 147", "tipster": "the_boss", "out": "Melbourne lambi 147 Yes", "pick": {"market": "team_total_runs", "team": "Melbourne", "line": 146.5, "odds": 2}},
     {"text": "Melbourne Renegades over 147 @ 1.91", "tipster": "the_boss", "out": "Melbourne Renegades lambi 147 Yes @ 1.91", "pick": {"market": "team_total_runs", "team": "Melbourne Renegades", "line": 146.5, "odds": 1.91}},
     {"text": "Melbourne over 147 backed with 0.5 points", "tipster": "the_boss", "out": "Melbourne lambi 147 Yes backed with 0.5 points", "pick": {"market": "team_total_runs", "team": "Melbourne", "line": 146.5, "odds": 2}},

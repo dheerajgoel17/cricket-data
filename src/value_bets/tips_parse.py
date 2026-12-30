@@ -71,6 +71,9 @@ _FIRST_INN_SIDE = re.compile(r"^first\s+innings\s+(?:total|runs)\s+(?P<side>over
 _TEAM_STAT_LINE = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,40}?)\s+(?:total\s+)?(?P<stat>fours?|forus|sixes?|dismissals?)\s+(?:line\s+)?(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
+_TEAM_LINE_STAT = re.compile(  # "Scorchers 12.5 over fours": the same line with the stat said last
+    r"^(?P<team>[A-Za-z][A-Za-z .&'-]{1,40}?)\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>over|under)\s+(?P<stat>fours?|sixes?)\b", re.I,
+)
 # A sportsbook receipt can put the fixture and competition before an innings-market label.
 # Preserve that market's named team instead of letting the generic "total sixes" matcher eat it.
 _IMAGE_TEAM_STAT = re.compile(
@@ -78,7 +81,7 @@ _IMAGE_TEAM_STAT = re.compile(
     r"(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{1,35}?)\s+total\s+(?P<stat>fours?|sixes?)"
     r"\s+(?P<side>over|under)\s+(?P<line>\d+(?:\.\d+)?)\b", re.I,
 )
-_FILLER = re.compile(r"^(?:same\s+bet|same\s+match\s+maii|else\s+u\s+can\s+take|also|and)\s+", re.I)
+_FILLER = re.compile(r"^(?:same\s+bet|same\s+match\s+maii|(?:else\s+)?(?:(?:you|u)\s+)?can\s+take|also|and)\s+", re.I)
 _IMAGE_TOTAL = re.compile(r"^Image market:\s*(first|second) innings - ([A-Za-z][A-Za-z .'-]{0,45}) total\s*$", re.M | re.I)
 _BUNDLE_TEAM_LINE = re.compile(r"^([A-Za-z][A-Za-z .'-]{1,35})\s+(\d+(?:\.\d+)?)\s+(yes|not|no|over|under)\b", re.I)
 _STAKED_RUNLINE = re.compile(
@@ -350,8 +353,19 @@ _WHOLE_YES_NO = re.compile(  # "143 YES", "46 Not", "137 UNDERS", "Yes 143": a w
     r"(?<![\d.])\d{2,3}(?![\d.]|,\d)\s*[|:]?\s+(?:yes|not|no|unders?|overs?)\b|\b(?:yes|not|no)\s+\d{2,3}(?![\d.]|,\d)\b", re.I)
 
 
+_PAISA = re.compile(r"(?<![\d.])(\d{1,3})\s*(?:paisa|paise)\b", re.I)
+
+
+def paisa_odds(raw: str) -> float | None:
+    """A rate in paisa is the profit on one unit: "75 paisa" is decimal 1.75, never 75."""
+    found = _PAISA.search(raw or "")
+    return round(1 + int(found[1]) / 100, 2) if found and int(found[1]) else None
+
+
 def _extract_odds(raw: str) -> float | None:
     raw = re.sub(r"https?://\S+|#\w+", "", raw, flags=re.I)
+    if (paisa := paisa_odds(raw)) is not None:
+        return paisa
     words = parse_odds_words(raw)
     if words is not None:
         return words
@@ -587,6 +601,9 @@ def _boss_side(words: str) -> bool:
     return not any(t in _BOSS_MARKET_WORDS for t in tokens) and any(t in _BOSS_SIDE_WORDS for t in tokens)
 
 
+_BOSS_WINDOW_RUNLINE = re.compile(  # "<team> over 91 backed in 10 overs": the score after 10 overs, at 91 Yes
+    r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+(?P<side>over|under)[ \t]+(?P<line>\d{2,3})(?P<mid>(?:[ \t]+backed\b[^\n]*?)?)"
+    r"[ \t]+in[ \t]+(?P<overs>\d{1,2})[ \t]*overs?\b(?P<tail>[^\n]*)$", re.I | re.M)
 _BOSS_TERSE_RUNLINE = re.compile(
     r"^(?P<team>[A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+(?P<side>over|under)[ \t]+(?P<line>[1-9]\d{2})"
     r"(?P<stake>[ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?"
@@ -638,6 +655,9 @@ def reads_verified_wording(text: str, tipster_key: str) -> bool:
 def tip_market_text(text: str, tipster_key: str) -> str:
     """Normalize verified tipster-specific phrasing without changing the source text (the tipster's settings in config/tipsters.json)."""
     text = _verified_wording(text, tipster_key)
+    if tipster_settings.setting(tipster_key, "terse_runline"):
+        text = _BOSS_WINDOW_RUNLINE.sub(lambda m: f"{m['team']} {m['overs']} Over Runs {m['line']} {'Yes' if m['side'].lower() == 'over' else 'No'}{m['mid']}{m['tail']}"
+                                        if _boss_side(m["team"]) else m[0], text)
     if tipster_settings.setting(tipster_key, "boundary_rewrite"):
         return _TRADECRIC_BOUNDARY_FREE.sub(lambda m: re.sub(r"boundaries\s+overs?", "no-boundary overs", m[0], flags=re.I), text)
     if tipster_settings.setting(tipster_key, "terse_runline"):
@@ -651,7 +671,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
     if is_auction_bid(text or "") or is_conditional_entry(text):
         return None
     text = re.sub(r"\bforus\b", "fours", text or "", flags=re.I)  # a channel's usual typo ("Total forus under 25.5")
-    text = re.sub(r"#pick\d+\b", "", text or "", flags=re.I)  # "SA W 10 Over Runs #Pick1 / 58 Yes": a multi-pick marker, not part of the market
+    text = re.sub(r"#?\bpick\s*\d+\b", "", text or "", flags=re.I)  # "#Pick1" / "Pick3": a multi-pick marker, not part of the market or the side
     raw = re.sub(r"\s+", " ", (text or "").strip())
     raw = re.sub(r"^[^A-Za-z0-9]+", "", raw)  # leading marker emoji (✴️ 🌟 •) would defeat the anchored patterns
     raw = _FILLER.sub("", raw)  # "Same bet Total fours under 54.5": the bet is what follows
@@ -733,7 +753,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": _clean(image_stat["team"]), "market": f"team_total_{stat}",
                 "inn": 1 if market_inn in ("first", "1st") else 2 if market_inn in ("second", "2nd") else 0,
                 "side": image_stat["side"].lower(), "line": float(image_stat["line"]), **stake_bits, **fixture}
-    team_stat = on_lines(_TEAM_STAT_LINE)
+    team_stat = on_lines(_TEAM_STAT_LINE) or on_lines(_TEAM_LINE_STAT)
     if not pick and team_stat and not (_VS.search(team_stat["team"]) or re.match(r"(?:total|match|team)\b", team_stat["team"], re.I)) and float(team_stat["line"]) >= (3.5 if team_stat["stat"].lower().startswith(("six", "dismiss")) else 5):
         # "West Indies a fours under 22.5" / "Adelaide dismissals over 5.5": a line no single player reaches is a team line
         stat = team_stat["stat"].lower()
@@ -797,7 +817,7 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
         pick = {"kind": "fancy", "team": "" if draw else _clean(won["sel"]), "inn": 0,
                 "market": "match_draw" if draw else "match_winner", "side": "over" if back else "under", "line": 0.5,
                 **stake_bits, "action": "back" if back else "lay", **match_bits}
-        pick["odds"] = _extract_odds(f"@ {won['odds']}") or 1.85
+        pick["odds"] = paisa_odds(raw) or _extract_odds(f"@ {won['odds']}") or 1.85
     totals = list(_MATCH_TOTAL.finditer(raw))
     mtotal = next((m for m in totals if m["stat"].lower() != "runs"), totals[0] if totals else None)
     if not pick and mtotal:

@@ -132,7 +132,8 @@ def _stake(words: Any, text: str, caption: str) -> float:
 
 
 def _listed(match_id: Any, fixtures: list[dict] | None, text: str) -> dict | None:
-    """The listed match a play names ("M3"). A women's match the post does not call women's is the men's one when the same two sides also meet."""
+    """The listed match a play names ("M3"). A women's match the post does not call women's is the men's one when the same two sides also meet,
+    or when the men of one of its sides are in the middle of a multi-day match ("Laying SA" during a Test is that Test, not tomorrow's women's game)."""
     found = re.fullmatch(r"M(\d{1,3})", str(match_id or "").strip(), re.I)
     if not found or not fixtures or not 0 < int(found[1]) <= len(fixtures):
         return None
@@ -144,7 +145,9 @@ def _listed(match_id: Any, fixtures: list[dict] | None, text: str) -> dict | Non
             return frozenset(" ".join(_WOMEN.sub(" ", f[k]).replace("-", " ").split()).lower() for k in ("a", "b"))
 
         if not _says_women({"text": text}):
-            chosen = next((f for f in fixtures if f.get("gender") == "male" and pair(f) == pair(chosen)), chosen)
+            men = [f for f in fixtures if f.get("gender") == "male"]
+            chosen = next((f for f in men if pair(f) == pair(chosen)), None) or next(
+                (f for f in men if f.get("running") and not chosen.get("running") and pair(f) & pair(chosen)), chosen)
     return chosen
 
 
@@ -207,6 +210,8 @@ def play_pick(play: dict, text: str, fixtures: list[dict] | None = None, caption
         return None
     line_text = chosen
     line = tips_parse._half(word, float(line_text))
+    if word in OVER_WORDS and line == int(line) and re.search(rf"\bto\s+score\s+{re.escape(line_text)}(?![\d.])", text, re.I):
+        line -= 0.5  # "to Score 172 Runs": 172 or more wins, as "172 Yes" does
     price = _price(play, text)
     exchange = word in ("yes", "no", "not") and float(line_text) == int(float(line_text))
     pick = {**base, **pin, "side": "over" if word in OVER_WORDS else "under", "line": line, "odds": price or (None if leg else 2.0 if exchange else 1.85)}
@@ -284,7 +289,11 @@ def bet_key(pick: dict) -> tuple:
 
 def _price(play: dict, text: str) -> float | None:
     price_text = str(play.get("price_text") or "").strip()
-    return tips_parse._extract_odds(f"@ {price_text}") if price_text and _in_text(price_text, text) else None
+    if not price_text or not _in_text(price_text, text):
+        return None
+    if re.search(rf"(?<![\d.]){re.escape(price_text)}\s*(?:paisa|paise)\b", text, re.I):  # the model copies "75", the post says "75 paisa"
+        return tips_parse.paisa_odds(f"{price_text} paisa")
+    return tips_parse._extract_odds(f"@ {price_text}")
 
 
 def _clean(raw: Any, entry_ids: set[str], sides: set[str] = frozenset()) -> dict | None:
@@ -368,7 +377,8 @@ def _listing(fixtures: list[dict] | None) -> str:
     """The matches as the reader is shown them: an id, the sides, and what tells two meetings apart."""
     lines = []
     for n, f in enumerate(fixtures or [], 1):
-        about = ", ".join(x for x in ({"female": "women", "male": "men"}.get(f.get("gender"), ""), f.get("type") or "", f.get("start") or "") if x)
+        about = ", ".join(x for x in ({"female": "women", "male": "men"}.get(f.get("gender"), ""), f.get("type") or "", f.get("start") or "",
+                                      "started on an earlier day, still on" if f.get("running") else "") if x)
         lines.append(f"M{n}: {f['a']} v {f['b']}" + (f" ({about})" if about else ""))
     return "\n\nListed matches:\n" + "\n".join(lines) if lines else ""
 

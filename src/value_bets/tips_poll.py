@@ -11,7 +11,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -536,6 +536,7 @@ def _recent_context(tipster_key: str) -> tuple[list[str], list[dict]]:
 
 
 _FIXTURES: dict[tuple, list[dict]] = {}
+_DAYS_RUNNING = {"Test": 4, "FC": 3, "MDM": 3}  # how many days after its first a multi-day match can still be in play
 
 
 def _fixtures_for(posted_at: str) -> list[dict]:
@@ -548,21 +549,28 @@ def _fixtures_for(posted_at: str) -> list[dict]:
     days = tuple(sorted(_match_days({"posted_at": posted_at}) | _match_days({"posted_at": posted_at}, ahead=True)))
     if not days:
         return []
+    first = date.fromisoformat(days[0])  # the post's own day: a Test that began before it may still be on
+    earlier = {(first - timedelta(days=n)).isoformat(): n for n in range(1, max(_DAYS_RUNNING.values()) + 1)}
+
+    def running(m: dict, day: str) -> bool:
+        return day in earlier and earlier[day] <= _DAYS_RUNNING.get(m.get("match_type") or "", 0)
+
     if days not in _FIXTURES:
         store, found = Store(ROOT / "data"), []
         schedule = store.root / "fixtures" / "upcoming.csv"
         if schedule.is_file():
             with schedule.open(encoding="utf-8", newline="") as f:
-                found.extend({**m, "date": m["start_utc"][:10], "match_type": m.get("format")} for m in csv.DictReader(f) if m["start_utc"][:10] in days)
-        found.extend(m for m in pending_provisional(store) if m["date"] in days)
-        for month in sorted({d[:7] for d in days}):
-            found.extend(m for m in store.read("matches", month) if m["date"] in days)
+                found.extend({**m, "date": m["start_utc"][:10], "match_type": m.get("format")} for m in csv.DictReader(f))
+        found.extend(pending_provisional(store))
+        for month in sorted({d[:7] for d in [*days, *earlier]}):
+            found.extend(store.read("matches", month))
+        found = [{**m, "running": True} for m in found if running(m, m["date"])] + [m for m in found if m["date"] in days]  # first, so the cap never drops them
         seen: dict[tuple, dict] = {}
         for m in found:
             if m.get("team_a") and m.get("team_b"):
                 seen.setdefault((m["team_a"], m["team_b"], m.get("gender") or "", m["date"]),
                                 {"a": m["team_a"], "b": m["team_b"], "gender": m.get("gender") or "", "type": m.get("match_type") or "",
-                                 "start": m.get("start_utc") or m["date"]})
+                                 "start": m.get("start_utc") or m["date"], **({"running": True} if m.get("running") else {})})
         _FIXTURES[days] = list(seen.values())[:120]
     return _FIXTURES[days]
 
