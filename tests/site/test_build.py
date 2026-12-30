@@ -40,6 +40,22 @@ def test_matches_optional_columns_are_written_as_their_own_column_files(tmp_path
         assert len(doc[name]) == len(M["id"]) and doc[name] == _load(out)[0][name]
 
 
+def test_the_match_file_in_two_parts_puts_back_together(tmp_path):
+    cols = {"id": ["m1", "m2"], "a": [0, 2], "b": [1, 3],
+            "inn": [[[0, *range(1, 24)], [1, *range(31, 54), 7, 9]], [[5, *([None] * 23)]]]}
+    core, rest = B.split_matches(cols)
+    assert core["it"] == [[0, 1], [-6]]  # side a, side b, then a team that is neither
+    assert "inn" not in core and core["id"] == cols["id"] and core["stamp"] == rest["stamp"]
+    assert len(rest["cols"]) == len(INN_FIELDS) - 1 and rest["tops"] == [[], [7, 9], []]
+    k = 0
+    for m, sides in enumerate(core["it"]):
+        for i, side in enumerate(sides):
+            team = cols["a"][m] if side == 0 else cols["b"][m] if side == 1 else -1 - side
+            assert [team, *(col[k] for col in rest["cols"]), *rest["tops"][k]] == cols["inn"][m][i]
+            k += 1
+    assert B.split_matches({**cols, "id": ["m1", "m3"]})[0]["stamp"] != core["stamp"]
+
+
 def test_build_outputs_and_meta(tmp_path):
     z, data, out, exp = _out(tmp_path)
     meta = B.build(z, data, out, None, workers=1)
