@@ -1,18 +1,18 @@
-# Cricket value bets - 2026-12-30 21:29 IST
+# Cricket value bets - 2026-12-30 21:40 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 30 prices
-- **smarkets**: ok, 534 prices
-- **feedl**: ok, 695 prices, 18 events
-- **feedg**: ok, 8 prices, 2 events
-- **feedk**: ok, 220 prices, 5 events
+- **smarkets**: ok, 569 prices
+- **feedg**: ok, 8 prices, 1 events
+- **feedl**: ok, 711 prices, 18 events
+- **feedk**: ok, 220 prices, 4 events
 - **feedf**: ok, 120 prices, 3 events
-- **feede**: ok, 330 prices, 14 events
+- **feede**: ok, 318 prices, 13 events
 - **feedj**: ok, 511 prices, 7 events
-- **feedi**: ok, 2049 prices, 20 events
 - **feedh**: ok, 2024 prices, 35 events
+- **feedi**: ok, 2079 prices, 20 events
 
 Matches starting in next 168h: **25**, markets priced: **384**, value bets: **6** (new alerts: 0). Min edge 5%.
 
@@ -39,4 +39,4 @@ Matches starting in next 168h: **25**, markets priced: **384**, value bets: **6*
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), GHK Properties (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 183.9s. Snapshot: `odds_20261230T155939Z.jsonl.gz`
+Runtime 160.8s. Snapshot: `odds_20261230T161001Z.jsonl.gz`
