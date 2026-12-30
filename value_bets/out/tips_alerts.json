@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T15:12:22Z",
+ "generated_at_utc": "2026-12-30T15:23:02Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -8,7 +8,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 147.3,
+   "hours_after_end": 147.5,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   }
@@ -64,6 +64,7 @@
   "fac-vs-rar-27th-t20-national-t20-cup-silver-2026-match-updates-15O7": "2026-12-24T10:01:49Z",
   "frt-vs-ser-8th-t20-d3-t20-trophy-2026-27-match-updates-15MX": "2026-12-28T16:52:44Z",
   "frt-vs-wal-2nd-t20-d3-t20-trophy-2026-27-match-updates-15MR": "2026-12-24T11:25:01Z",
+  "gha-vs-mit-7th-list-a-presidents-one-day-cup-2026-27-match-updates-15PF": "2026-12-30T15:23:01Z",
   "gha-vs-sbp-2nd-list-a-presidents-one-day-cup-2026-27-match-updates-15PA": "2026-12-28T14:51:05Z",
   "goa-vs-hp-101st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1443": "2026-12-29T13:53:02Z",
   "goa-vs-mah-70th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1438": "2026-12-24T13:46:37Z",
@@ -98,13 +99,14 @@
   "jk-vs-saur-73rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143F": "2026-12-24T13:46:37Z",
   "jk-vs-ser-89th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143V": "2026-12-27T13:50:53Z",
   "ka-vs-mit-1st-list-a-presidents-one-day-cup-2026-27-match-updates-15P9": "2026-12-28T14:51:05Z",
+  "ka-vs-sbp-8th-list-a-presidents-one-day-cup-2026-27-match-updates-15PG": "2026-12-30T15:23:01Z",
   "kar-vs-odsa-99th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1448": "2026-12-29T13:53:02Z",
   "kar-vs-pdc-68th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143D": "2026-12-24T13:31:11Z",
   "kar-vs-up-84th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143T": "2026-12-27T13:21:45Z",
   "ker-vs-odsa-82nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143R": "2026-12-27T13:21:45Z",
   "ker-vs-pdc-100th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1449": "2026-12-29T13:53:02Z",
+  "krl-vs-ptv-5th-list-a-presidents-one-day-cup-2026-27-match-updates-15PD": "2026-12-30T15:23:01Z",
   "krl-vs-sng-3rd-list-a-presidents-one-day-cup-2026-27-match-updates-15PB": "2026-12-28T14:51:05Z",
-  "mat-vs-ros-eliminator-1-oman-d20-league-2026-match-updates-159C": "2026-12-22T15:19:49Z",
   "mat-vs-ysg-final-oman-d20-league-2026-match-updates-159D": "2026-12-23T19:20:13Z",
   "mgly-vs-mnp-13th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XU": "2026-12-24T13:46:37Z",
   "mgly-vs-sikm-final-vijay-hazare-trophy-plate-2026-match-updates-13XX": "2026-12-27T13:50:53Z",
@@ -115,6 +117,7 @@
   "mp-vs-utk-107th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144D": "2026-12-29T13:53:02Z",
   "odsa-vs-tri-65th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143A": "2026-12-24T13:31:11Z",
   "ogd-vs-ptv-4th-list-a-presidents-one-day-cup-2026-27-match-updates-15PC": "2026-12-28T14:51:05Z",
+  "ogd-vs-sng-6th-list-a-presidents-one-day-cup-2026-27-match-updates-15PE": "2026-12-30T15:23:01Z",
   "osw-vs-wbw-5th-t20-womens-super-smash-2026-27-match-updates-155H": "2026-12-30T02:49:55Z",
   "otg-vs-wel-5th-t20-super-smash-2026-27-match-updates-14TP": "2026-12-30T06:50:01Z",
   "pem-vs-pep-final-national-t20-cup-silver-2026-match-updates-15QK": "2026-12-26T10:48:29Z",
@@ -123,6 +126,7 @@
   "pun-vs-raj-103rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1445": "2026-12-29T13:53:02Z",
   "qub-vs-rar-23rd-t20-national-t20-cup-silver-2026-match-updates-15O3": "2026-12-23T09:47:36Z",
   "rlys-vs-tn-77th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143J": "2026-12-24T13:46:37Z",
+  "ser-vs-wal-11th-t20-d3-t20-trophy-2026-27-match-updates-15N0": "2026-12-30T15:23:01Z",
   "thai-vs-uzb-3rd-t20i-uzbekistan-tour-of-thailand-2026-match-updates-15QB": "2026-12-25T05:47:42Z",
   "thai-vs-uzb-4th-t20i-uzbekistan-tour-of-thailand-2026-match-updates-15QC": "2026-12-25T09:29:51Z",
   "tn-vs-vid-110th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144G": "2026-12-29T13:53:02Z",
