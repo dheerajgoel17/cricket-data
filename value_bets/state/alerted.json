@@ -53,5 +53,10 @@
   "edge": 0.0607,
   "start_utc": "2026-12-30T04:45:00Z",
   "alerted_at": "2026-12-29T14:33:10.100128+00:00"
+ },
+ "male|Adelaide Strikers|Melbourne Stars|2026-12-31|batter_runs||Mackenzie Harvey under 17.5|17.5|under": {
+  "edge": 0.0642,
+  "start_utc": "2026-12-31T08:15:00Z",
+  "alerted_at": "2026-12-30T00:33:03.659518+00:00"
  }
 }
