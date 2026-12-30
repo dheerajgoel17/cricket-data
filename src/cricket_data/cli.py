@@ -300,46 +300,71 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
     """Ball-by-ball for Source A matches into data/balls/ (only matches that reconcile with the scorecard)."""
     import json as json_mod
 
+    from .ball_live import logged_events, priced_slugs
     from .crex_balls import (
         TRIED,
+        attempts,
         backfill_targets,
         collect,
         fixture_history_targets,
+        match_keys,
         pick_targets,
         record_tries,
+        reread_due,
         share_slots,
+        suspect_matches,
         tries_due,
     )
     from .crex_browser import CREXBrowser
 
     store = Store(a.data_dir)
-    if a.prune:  # a match's provisional file is deleted once Base publishes it: its Source A deliveries go with it
+    root = Path(a.data_dir).resolve().parent
+    if a.prune and not a.dry_run:  # a match's provisional file is deleted once Base publishes it: its Source A deliveries go with it
         live = {json_mod.loads(f.read_text(encoding="utf-8"))["match_id"] for f in (store.root / "provisional").glob("crex-*.json")}
         print(f"crex-balls: pruned {store.prune_balls(live)} delivery row(s) of matches Base now has")
     base = f"{host('LIVE_SOURCE_BASE')}/cricket-live-score/"
+    tried_path = store.root / "balls" / TRIED
+    tried = json_mod.loads(tried_path.read_text(encoding="utf-8")) if tried_path.exists() else {}
+    stale: set[str] = set()  # stored, but by a reading that got it wrong
     targets: list[tuple] = []
     for u in a.url:
         targets.append((f"crex-{u.rstrip('/').rsplit('/', 1)[-1]}", a.date or "", u))
-    if a.provisional_days:
+    for mid in a.match:  # named by hand: no retry rules, and stored matches too
+        mid = mid if mid.startswith("crex-") else f"crex-{mid}"
+        f = store.root / "provisional" / f"{mid}.json"
+        day = json_mod.loads(f.read_text(encoding="utf-8")).get("date", "") if f.exists() else a.date
+        targets.append((mid, day, base + mid[len("crex-"):]))
+    if a.provisional_days and not a.match:
         since = (date.today() - timedelta(days=a.provisional_days)).isoformat()
-        have = set() if a.force else store.balls_match_ids()
+        stale = set() if a.force else {m for m in suspect_matches(store) if reread_due(m, tried)}
+        have = set() if a.force else store.balls_match_ids() - stale
         for f in sorted((store.root / "provisional").glob("crex-*.json"), reverse=True):
             d = json_mod.loads(f.read_text(encoding="utf-8"))
             long_since = (date.today() - timedelta(days=a.provisional_days + 5)).isoformat()  # dated by its first day, up to five days before it ends
             if d.get("date", "") >= (long_since if d.get("match_type") in ("Test", "FC", "MDM") else since) and d["match_id"] not in have:
                 targets.append((d["match_id"], d["date"], base + d["match_id"][len("crex-"):]))
-    tried_path = store.root / "balls" / TRIED
-    tried = json_mod.loads(tried_path.read_text(encoding="utf-8")) if tried_path.exists() else {}
     if a.sides:
         now = datetime.utcnow()
         history = fixture_history_targets(store, base, set() if a.force else store.balls_match_ids(), now, sides=a.sides.split(","))
         targets = [t for t in history if tries_due(t[0], tried, now)][: a.limit or None]
-    elif a.provisional_days:
+    elif a.provisional_days and not a.match:
         now = datetime.utcnow()
         history = fixture_history_targets(store, base, set() if a.force else store.balls_match_ids(), now)
-        # failing matches wait their turn; the rest are newest first
-        targets = share_slots([t for t in history if tries_due(t[0], tried, now)], pick_targets(targets, tried, now), a.limit)
-    elif a.limit:
+        alerts = root / "value_bets" / "out" / "tips_alerts.json"
+        late = json_mod.loads(alerts.read_text(encoding="utf-8")).get("open_after_end") or [] if alerts.exists() else []
+        waiting = match_keys(*(t.get("match_id") for t in late))  # matches with tips that are still open
+        priced = match_keys(*priced_slugs(root / "value_bets" / "archive"))
+        # open tips take the run's first slots for two tries each; then failing matches wait their turn, priced ones ahead of the rest, newest first
+        urgent = [t for t in pick_targets(targets, tried, now, first=waiting) if match_keys(t[0]) & waiting and attempts(t[0], tried) < 2]
+        urgent = urgent[: a.limit] if a.limit else urgent
+        taken = {t[0] for t in urgent}
+        rest = pick_targets([t for t in targets if t[0] not in taken], tried, now, first=priced)
+        history = [t for t in history if t[0] not in taken and tries_due(t[0], tried, now)]
+        if not a.limit:
+            targets = urgent + share_slots(history, rest, 0)
+        else:
+            targets = urgent + (share_slots(history, rest, a.limit - len(urgent)) if a.limit > len(urgent) else [])
+    elif a.limit and not a.match:
         targets = targets[: a.limit]
     if a.tests:
         from .crex_sitemap import CREXSitemapIndex
@@ -362,13 +387,14 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         return 2
     print(f"crex-balls: {len(targets)} match(es) to scrape")
     with CREXBrowser(min_interval=a.min_interval) as browser:
-        res = collect(browser, store, targets, max_minutes=a.max_minutes)
-    if a.provisional_days or a.tests or a.sides:  # a Test backfill that failed should also wait its turn, not retry every run
+        res = collect(browser, store, targets, max_minutes=a.max_minutes, save=not a.dry_run, dump=a.dry_run,
+                      logged=lambda mid: logged_events(root, mid))
+    if (a.provisional_days or a.tests or a.sides) and not (a.match or a.dry_run):  # a Test backfill that failed should also wait its turn, not retry every run
         tried_path.parent.mkdir(parents=True, exist_ok=True)
         live_ids = {m for m in tried} | {t[0] for t in targets}
-        kept = record_tries(tried, targets[: res["attempted"]], store.balls_match_ids(), datetime.utcnow())
+        kept = record_tries(tried, targets[: res["attempted"]], store.balls_match_ids(), datetime.utcnow(), res["why"], reread=stale)
         tried_path.write_text(json_mod.dumps({k: v for k, v in kept.items() if k in live_ids}, sort_keys=True, indent=0), encoding="utf-8")
-    print(f"crex-balls: {res['saved']} saved ({res['healed']} healed), {res['no_feed']} without a feed, {res['rejected']} rejected, "
+    print(f"crex-balls: {res['saved']} {'confirmed, nothing written' if a.dry_run else 'saved'} ({res['healed']} healed), {res['no_feed']} without a feed, {res['rejected']} rejected, "
           f"{res['failed']} failed, {res['warnings']} bowler warning(s)")
     for p in res["problems"]:
         print("  -", p)
@@ -754,6 +780,8 @@ def main(argv: list[str] | None = None) -> int:
     cb = sub.add_parser("crex-balls", help="scrape Source A ball-by-ball into data/balls/ (verified against the scorecard)")
     cb.add_argument("--url", action="append", default=[], help="a Source A match page URL (repeatable); needs --date")
     cb.add_argument("--date", default="", help="match date for --url, YYYY-MM-DD")
+    cb.add_argument("--match", action="append", default=[], help="a stored match id to read now, retry rules aside (repeatable)")
+    cb.add_argument("--dry-run", action="store_true", help="read and check only: write nothing, and print what a rejected match held")
     cb.add_argument("--provisional-days", type=int, default=0,
                     help="also scrape Source A provisional matches from the last N days that have no deliveries yet")
     cb.add_argument("--limit", type=int, default=0, help="cap on matches per run (0 = no cap)")

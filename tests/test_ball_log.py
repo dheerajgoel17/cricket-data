@@ -76,7 +76,6 @@ def test_poll_reads_each_target_and_only_counts_changed_events(tmp_path):
     assert seen_urls == ["https://source.invalid/cricket-live-score/m1-AAA"]
     meta = json.loads(ball_live.meta_path(tmp_path, "m1").read_text())
     assert meta["match_id"] == "m1" and meta["status"] == "Live"
-    assert [m["match_id"] for m in ball_live.unsealed_metas(tmp_path)] == ["m1"]
     assert ball_live.poll(None, tmp_path, rows, "https://source.invalid", t0, fetch)["changed"] == 0
     ev[:] = [{"id": 1, "type": "b", "b": "2"}]
     assert ball_live.poll(None, tmp_path, rows, "https://source.invalid", t0, fetch)["changed"] == 1
@@ -91,4 +90,20 @@ def test_the_live_reader_bounds_scrolling_to_the_newest_pages():
             calls.append((url, part, kw))
             return SimpleNamespace(html=""), []
     assert ball_live.fetch_latest_events(Browser(), "https://source.invalid/page") == []
-    assert calls == [("https://source.invalid/page", "/getBallFeeds", {"max_scrolls": 2, "idle_limit": 1})]
+    assert calls == [("https://source.invalid/page", "/getBallFeeds", {"max_scrolls": 4, "idle_limit": 1, "settle_ms": 6000})]
+
+
+def test_the_finished_match_finds_a_log_by_the_key_ending_the_id(tmp_path):
+    t0 = datetime(2026, 12, 17, 4, 0, tzinfo=timezone.utc)
+    ball_log.record_events(ball_log.log_path(tmp_path, "a-vs-b-1-match-AAA"), "a-vs-b-1-match-AAA", [{"id": 1, "type": "b", "b": "1"}], t0)
+    assert [e["id"] for e in ball_live.logged_events(tmp_path, "crex-a-vs-b-first-t20i-match-AAA")] == [1]
+    assert ball_live.logged_events(tmp_path, "crex-a-vs-b-1-match-BBB") == []
+
+
+def test_old_live_logs_are_dropped(tmp_path):
+    t0 = datetime(2026, 12, 17, 4, 0, tzinfo=timezone.utc)
+    for mid in ("m1-AAA", "m2-BBB"):
+        ball_live.poll(None, tmp_path, [{"match_id": mid, "status": "Live", "url": f"/cricket-live-score/{mid}"}], "https://source.invalid",
+                       t0 if mid == "m1-AAA" else t0 + timedelta(days=8), lambda browser, url: [{"id": 1, "type": "b", "b": "1"}])
+    assert ball_live.prune(tmp_path, t0 + timedelta(days=9)) == 1
+    assert not ball_log.log_path(tmp_path, "m1-AAA").exists() and ball_log.log_path(tmp_path, "m2-BBB").exists()

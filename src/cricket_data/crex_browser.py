@@ -163,7 +163,7 @@ class CREXBrowser:
         raise BrowserError(f"{url}: {last_err} after {len(self.backoff) + 1} attempts")
 
     def capture(self, url: str, url_part: str, max_scrolls: int = 150, idle_limit: int = 2,
-                timeout_ms: int = 45000, wait_s: float = 8.0) -> tuple[RenderedPage, list]:
+                timeout_ms: int = 45000, wait_s: float = 8.0, settle_ms: int = 0) -> tuple[RenderedPage, list]:
         """Open ``url`` like a reader, scroll to the bottom repeatedly and return the JSON bodies of the
         page's own XHR responses whose URL contains ``url_part`` (the infinite-scroll feed).
 
@@ -198,7 +198,7 @@ class CREXBrowser:
                         return RenderedPage(url=url, status=status, html="", text="", title=""), []
                     raise BrowserError(f"HTTP {status}")
                 try:
-                    page.wait_for_load_state("networkidle", timeout=timeout_ms)
+                    page.wait_for_load_state("networkidle", timeout=settle_ms or timeout_ms)  # a live page never goes idle: its reader passes a short wait
                 except Exception:
                     pass
                 done, idle = 0, 0

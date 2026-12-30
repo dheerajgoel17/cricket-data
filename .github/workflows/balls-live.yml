@@ -2,7 +2,8 @@ name: Live ball log
 
 # Every five minutes: read the commentary feed of priced matches in play and append changed events to
 # data/balls_live (kept in the Actions cache, never committed). A changed payload writes rev+1 keyed by
-# the feed's event id; the post-match job will seal it into data/balls and reopen graded tips if a fix lands.
+# the feed's event id. This job only collects: the post-match job (balls-update.yml) restores the cache, uses
+# the log to fill what a finished page no longer serves, and is the one writer of data/balls.
 on:
   schedule:
     - cron: "*/5 * * * *"
