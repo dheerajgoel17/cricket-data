@@ -1,40 +1,29 @@
 {
- "generated_at_utc": "2026-12-30T19:30:52Z",
- "generated_at_ist": "2026-12-31 01:00 IST",
- "runtime_secs": 152.0,
+ "generated_at_utc": "2026-12-30T20:30:51Z",
+ "generated_at_ist": "2026-12-31 02:00 IST",
+ "runtime_secs": 201.1,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-30",
-  "commit": "d90ceeb727"
+  "commit": "7c1b6412d5"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 30,
-   "secs": 0.1,
+   "secs": 0.5,
    "listed": 14,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 534,
-   "secs": 1.5,
-   "listed": 24,
-   "last_ok_utc": "2026-12-30T19:30:52Z"
-  },
-  "feedl": {
-   "status": "ok",
-   "rows": 760,
-   "secs": 9.9,
-   "listed": 75,
-   "events": 19,
-   "books": [
-    "VBET"
-   ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "rows": 530,
+   "secs": 1.9,
+   "listed": 23,
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "feedk": {
    "status": "ok",
@@ -45,77 +34,88 @@
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
+  },
+  "feedl": {
+   "status": "ok",
+   "rows": 760,
+   "secs": 11.8,
+   "listed": 76,
+   "events": 19,
+   "books": [
+    "VBET"
+   ],
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 24,
-   "secs": 17.0,
-   "listed": 50,
+   "secs": 14.9,
+   "listed": 131,
    "events": 3,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 120,
-   "secs": 18.8,
+   "secs": 21.0,
    "listed": 3,
    "events": 3,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "feede": {
    "status": "ok",
    "rows": 318,
-   "secs": 33.4,
+   "secs": 35.7,
    "listed": 13,
    "events": 13,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "feedj": {
    "status": "ok",
    "rows": 511,
-   "secs": 49.2,
+   "secs": 50.1,
    "listed": 18,
    "events": 7,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "feedh": {
    "status": "ok",
    "rows": 2060,
-   "secs": 69.3,
+   "secs": 69.6,
    "listed": 36,
-   "events": 39,
+   "events": 41,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 2199,
-   "secs": 101.4,
-   "listed": 57,
-   "events": 23,
+   "rows": 2258,
+   "secs": 115.5,
+   "listed": 58,
+   "events": 24,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-30T19:30:52Z"
+   "last_ok_utc": "2026-12-30T20:30:51Z"
   }
  },
- "snapshot": "odds_20261230T193052Z.jsonl.gz",
+ "snapshot": "odds_20261230T203051Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -199,19 +199,19 @@
  },
  "stats": {
   "events_in_window": 27,
-  "rows_in_window": 6496,
-  "selections_with_model": 2422,
-  "selections_with_market_fair": 3050,
+  "rows_in_window": 6555,
+  "selections_with_model": 2457,
+  "selections_with_market_fair": 3086,
   "markets_in_window": 399,
-  "value_bets": 7,
+  "value_bets": 9,
   "dropped_by_filter": {
-   "model_market_gap": 1823,
-   "odds_range": 157,
+   "model_market_gap": 1872,
+   "odds_range": 168,
    "rarely_selected": 2,
    "suspect_edge": 2,
-   "loose_name_match": 3,
+   "small_sample": 7,
    "model_disagrees": 3,
-   "small_sample": 4,
+   "loose_name_match": 5,
    "policy_min_edge": 1,
    "model_only_no_market": 7
   },
@@ -222,41 +222,9 @@
     "n_prices": 982,
     "mean_model_p": 0.083,
     "mean_market_p": 0.059,
-    "mean_logit_diff_model_minus_market": 0.908,
-    "mean_abs_logit_diff": 1.047,
-    "corr": 0.806
-   },
-   "top_bowler_team": {
-    "n_prices": 550,
-    "mean_model_p": 0.112,
-    "mean_market_p": 0.103,
-    "mean_logit_diff_model_minus_market": -0.003,
-    "mean_abs_logit_diff": 0.386,
-    "corr": 0.72
-   },
-   "batter_milestone": {
-    "n_prices": 761,
-    "mean_model_p": 0.477,
-    "mean_market_p": 0.483,
-    "mean_logit_diff_model_minus_market": -0.054,
-    "mean_abs_logit_diff": 0.811,
-    "corr": 0.99
-   },
-   "top_bowler_match": {
-    "n_prices": 777,
-    "mean_model_p": 0.041,
-    "mean_market_p": 0.039,
-    "mean_logit_diff_model_minus_market": -0.323,
-    "mean_abs_logit_diff": 1.682,
-    "corr": 0.119
-   },
-   "top_batter_match": {
-    "n_prices": 1029,
-    "mean_model_p": 0.022,
-    "mean_market_p": 0.03,
-    "mean_logit_diff_model_minus_market": -0.139,
-    "mean_abs_logit_diff": 0.847,
-    "corr": 0.685
+    "mean_logit_diff_model_minus_market": 0.911,
+    "mean_abs_logit_diff": 1.049,
+    "corr": 0.81
    },
    "batter_runs": {
     "n_prices": 944,
@@ -264,7 +232,39 @@
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
     "mean_abs_logit_diff": 0.469,
-    "corr": 0.186
+    "corr": 0.184
+   },
+   "batter_milestone": {
+    "n_prices": 809,
+    "mean_model_p": 0.478,
+    "mean_market_p": 0.484,
+    "mean_logit_diff_model_minus_market": -0.051,
+    "mean_abs_logit_diff": 0.829,
+    "corr": 0.988
+   },
+   "top_batter_match": {
+    "n_prices": 1030,
+    "mean_model_p": 0.022,
+    "mean_market_p": 0.03,
+    "mean_logit_diff_model_minus_market": -0.138,
+    "mean_abs_logit_diff": 0.85,
+    "corr": 0.68
+   },
+   "top_bowler_team": {
+    "n_prices": 550,
+    "mean_model_p": 0.112,
+    "mean_market_p": 0.103,
+    "mean_logit_diff_model_minus_market": -0.002,
+    "mean_abs_logit_diff": 0.385,
+    "corr": 0.721
+   },
+   "top_bowler_match": {
+    "n_prices": 786,
+    "mean_model_p": 0.041,
+    "mean_market_p": 0.039,
+    "mean_logit_diff_model_minus_market": -0.312,
+    "mean_abs_logit_diff": 1.686,
+    "corr": 0.13
    },
    "batter_sixes": {
     "n_prices": 77,
@@ -378,19 +378,6 @@
    ]
   },
   {
-   "event": "male|Brisbane Heat|Hobart Hurricanes|2027-01-01",
-   "start_ist": "2027-01-01 05:30 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Brisbane Heat",
-    "Hobart Hurricanes"
-   ],
-   "sources": [
-    "feedg_f"
-   ]
-  },
-  {
    "event": "male|Pakistan|sui northern gas pipelines limited|2027-01-01",
    "start_ist": "2027-01-01 10:00 IST",
    "format": null,
@@ -484,6 +471,26 @@
     "feedi_d",
     "feedj_d",
     "feedk_leoal",
+    "feedl",
+    "moviodds_bet365",
+    "smarkets"
+   ]
+  },
+  {
+   "event": "male|Brisbane Heat|Hobart Hurricanes|2027-01-01",
+   "start_ist": "2027-01-01 13:45 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Brisbane Heat",
+    "Hobart Hurricanes"
+   ],
+   "sources": [
+    "feede_lb",
+    "feedg_f",
+    "feedh_d",
+    "feedi_d",
+    "feedj_d",
     "feedl",
     "moviodds_bet365",
     "smarkets"
@@ -875,6 +882,120 @@
    }
   },
   {
+   "event_key": "male|Auckland Aces|Northern Districts|2027-01-02",
+   "match": "Northern Brave vs Auckland Aces",
+   "start_utc": "2027-01-02T02:45:00Z",
+   "start_ist": "2027-01-02 08:15 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Sean Solia",
+   "team_scope": "",
+   "selection": "Sean Solia 50+ no",
+   "player_matched_as": "SM Solia",
+   "player_id": "fd9f43bb",
+   "player_team": "Auckland Aces",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.333,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.333,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0579,
+   "implied_prob": 0.7502,
+   "fair_odds": 1.147,
+   "fair_prob": 0.8719,
+   "model_prob": 0.9061,
+   "market_prob": 0.8439,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.1622,
+   "edge_pct": 16.22,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 91% vs market 84% for 50+ runs; form 19.1 runs/inn recency-weighted T20 (n_eff 22.4; last 5: 10, 15, 8, 23, 20), bats in 92% of games played; at Seddon Park, Hamilton: 6 inns avg 19.0; vs Northern Districts: 13 inns avg 19.5; context adj: opposition strength +2%",
+   "notes": "2 market source(s) for fair price; model 0.906 vs market 0.844; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 22.4,
+    "expected": 20.51,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.916,
+    "venue_matched": "seddon park",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": null,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": null,
+    "cloud_pct": null,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|Auckland Aces|Northern Districts|2027-01-02",
+   "match": "Northern Brave vs Auckland Aces",
+   "start_utc": "2027-01-02T02:45:00Z",
+   "start_ist": "2027-01-02 08:15 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "To score 50 - Dale Phillips",
+   "team_scope": "",
+   "selection": "Dale Phillips 50+ no",
+   "player_matched_as": "DN Phillips",
+   "player_id": "be0c9f5b",
+   "player_team": "Auckland Aces",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.3,
+   "best_source": "feedi_d",
+   "effective_odds_after_commission": 1.3,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0633,
+   "implied_prob": 0.7692,
+   "fair_odds": 1.183,
+   "fair_prob": 0.8454,
+   "model_prob": 0.885,
+   "market_prob": 0.813,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.099,
+   "edge_pct": 9.9,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 2,
+   "confidence": "medium",
+   "why": "Model 89% vs market 81% for 50+ runs; form 20.1 runs/inn recency-weighted T20 (n_eff 22.8; last 5: 32, 4, 13, 0, 2), bats in 95% of games played; at Seddon Park, Hamilton: 1 inns avg 33.0; vs Northern Districts: 8 inns avg 12.6; context adj: opposition strength +2%",
+   "notes": "2 market source(s) for fair price; model 0.885 vs market 0.813; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 22.8,
+    "expected": 22.34,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.947,
+    "venue_matched": "seddon park",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": null,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": null,
+    "cloud_pct": null,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
    "event_key": "male|India|Zimbabwe|2027-01-03",
    "match": "India vs Zimbabwe",
    "start_utc": "2027-01-03T08:30:00Z",
@@ -1135,7 +1256,6 @@
   "Central Hinds (Wom) (female)",
   "Central Hinds (Women) (female)",
   "Central Hinds (female)",
-  "GHK Properties (male)",
   "Hyderabad Kingsmen Academy (male)",
   "Khan Research Laboratories (male)",
   "Khan Research Labs (male)",
@@ -1245,6 +1365,7 @@
   "Jessica Ogden",
   "Jessica Smith",
   "Joey Field",
+  "Johnson",
   "Josh Clarkson",
   "Kamrul Islam",
   "Kat Thomas",
@@ -1256,6 +1377,7 @@
   "Kerry Anne Tomlinson",
   "Kerry-Anne Tomlinson",
   "Kristian Clarke",
+  "Kunal Kapoor",
   "Lachie Harper",
   "Leo Carter",
   "Liam Blackford",
@@ -1345,9 +1467,7 @@
   "Toby Aitken Findlay",
   "Tom Bruce",
   "Tom Straker",
-  "Travis Muller",
-  "Usman Khan",
-  "Usman Salahuddin"
+  "Travis Muller"
  ],
  "unmatched_players_detail": {
   "Harry John Manenti": [
@@ -1404,6 +1524,23 @@
     "match": "Brisbane Heat vs Hobart Hurricanes",
     "competition": "big-bash-league",
     "start": "2027-01-01T08:15:00Z"
+   }
+  ],
+  "Anika Tauwhare": [
+   {
+    "match": "Northern Districts Women vs Auckland Hearts (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-01T23:00:00Z"
+   },
+   {
+    "match": "Northern Brave (Wom) vs Auckland Hearts (Wom)",
+    "competition": "",
+    "start": "2027-01-01T23:00:00Z"
+   },
+   {
+    "match": "Northern Districts vs Auckland Hearts",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-01T23:00:00Z"
    }
   ],
   "Eve Louise Meachen": [
@@ -1466,23 +1603,6 @@
    {
     "match": "Northern Brave (Women) vs Auckland Hearts (Women)",
     "competition": "Super Smash. Women",
-    "start": "2027-01-01T23:00:00Z"
-   }
-  ],
-  "Anika Tauwhare": [
-   {
-    "match": "Northern Districts Women vs Auckland Hearts (W)",
-    "competition": "super-smash-women",
-    "start": "2027-01-01T23:00:00Z"
-   },
-   {
-    "match": "Northern Brave (Wom) vs Auckland Hearts (Wom)",
-    "competition": "",
-    "start": "2027-01-01T23:00:00Z"
-   },
-   {
-    "match": "Northern Districts vs Auckland Hearts",
-    "competition": "Super Smash, Women",
     "start": "2027-01-01T23:00:00Z"
    }
   ],
@@ -2498,14 +2618,14 @@
     "start": "2027-01-01T23:30:00Z"
    }
   ],
-  "Albert Esterhuysen": [
+  "Corey Wasley": [
    {
     "match": "Sydney Thunder vs Perth Scorchers",
     "competition": "big-bash-league",
     "start": "2027-01-02T08:15:00Z"
    }
   ],
-  "Corey Wasley": [
+  "Albert Esterhuysen": [
    {
     "match": "Sydney Thunder vs Perth Scorchers",
     "competition": "big-bash-league",
@@ -2547,21 +2667,7 @@
     "start": "2026-12-31T08:15:00Z"
    }
   ],
-  "Dane Cleaver": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Leo Carter": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Scott Janett": [
+  "Toby Aitken Findlay": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
@@ -2575,35 +2681,28 @@
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Ajaz Patel": [
+  "Brett Randell": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Cole McConchie": [
+  "Joey Field": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Jayden Lennox": [
+  "Blair Tickner": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Taylor Bettelheim": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Jacob Michael Gibson": [
+  "Angus Schaw": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
@@ -2617,7 +2716,56 @@
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Matt Boyle": [
+  "Josh Clarkson": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Jayden Lennox": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Oscar Mabin": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Jacob Michael Gibson": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Ajaz Patel": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Mc Kenzie,Angus": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "MatthewBuchanan Rowe": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Raunaq Kapur": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
@@ -2631,7 +2779,105 @@
     "start": "2027-01-02T02:45:00Z"
    }
   ],
+  "Fraser Sheat": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Cam Paul": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Ish Sodhi": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Mc Conchie,Cole": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Travis Muller": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "SeanBenjamin Davey": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Zak Foulkes": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Cole McConchie": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Scott Janett": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "HJ Chamberlain": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
   "Rhys Mariu": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Dane Cleaver": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Angus McKenzie": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Matt Boyle": [
+   {
+    "match": "Central Districts Stags vs Canterbury Kings",
+    "competition": "",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Taylor Bettelheim": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
@@ -2659,27 +2905,6 @@
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Angus McKenzie": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Raunaq Kapur": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Fraser Sheat": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
   "Mitchell James Hay": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
@@ -2694,112 +2919,7 @@
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Joey Field": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Brett Randell": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Cam Paul": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Oscar Mabin": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Toby Aitken Findlay": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "HJ Chamberlain": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Josh Clarkson": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Travis Muller": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Mc Kenzie,Angus": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Zak Foulkes": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Ish Sodhi": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Mc Conchie,Cole": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "MatthewBuchanan Rowe": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "SeanBenjamin Davey": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Blair Tickner": [
-   {
-    "match": "Central Districts Stags vs Canterbury Kings",
-    "competition": "",
-    "start": "2027-01-02T02:45:00Z"
-   }
-  ],
-  "Angus Schaw": [
+  "Leo Carter": [
    {
     "match": "Central Districts Stags vs Canterbury Kings",
     "competition": "",
@@ -2813,14 +2933,14 @@
     "start": "2027-01-02T03:15:00Z"
    }
   ],
-  "O' Connor,Thomas": [
+  "Mc Kay,Jarrod": [
    {
     "match": "Wellington Firebirds vs Otago Volts",
     "competition": "",
     "start": "2027-01-02T03:15:00Z"
    }
   ],
-  "Mc Kay,Jarrod": [
+  "O' Connor,Thomas": [
    {
     "match": "Wellington Firebirds vs Otago Volts",
     "competition": "",
@@ -2841,13 +2961,6 @@
     "start": "2026-12-31T06:30:00Z"
    }
   ],
-  "Wiaan Mulder": [
-   {
-    "match": "South Africa vs England",
-    "competition": "",
-    "start": "2027-01-03T08:30:00Z"
-   }
-  ],
   "Liam Patterson White": [
    {
     "match": "South Africa vs England",
@@ -2856,6 +2969,13 @@
    }
   ],
   "Jack Leach": [
+   {
+    "match": "South Africa vs England",
+    "competition": "",
+    "start": "2027-01-03T08:30:00Z"
+   }
+  ],
+  "Wiaan Mulder": [
    {
     "match": "South Africa vs England",
     "competition": "",
@@ -3550,14 +3670,28 @@
     "start": "2027-01-02T02:45:00Z"
    }
   ],
-  "Abby Elizabeth Treder": [
+  "Kunal Kapoor": [
+   {
+    "match": "Central Stags vs Canterbury Kings",
+    "competition": "Super Smash",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Johnson": [
+   {
+    "match": "Central Stags vs Canterbury Kings",
+    "competition": "Super Smash",
+    "start": "2027-01-02T02:45:00Z"
+   }
+  ],
+  "Elizabeth Cohr": [
    {
     "match": "Central Hinds (Women) vs Canterbury Magicians (Women)",
     "competition": "Super Smash. Women",
     "start": "2027-01-01T23:00:00Z"
    }
   ],
-  "Elizabeth Cohr": [
+  "Abby Elizabeth Treder": [
    {
     "match": "Central Hinds (Women) vs Canterbury Magicians (Women)",
     "competition": "Super Smash. Women",
@@ -3585,13 +3719,6 @@
     "start": "2027-01-01T23:00:00Z"
    }
   ],
-  "Darcy Rose Harrow Prasad": [
-   {
-    "match": "Central Hinds (Women) vs Canterbury Magicians (Women)",
-    "competition": "Super Smash. Women",
-    "start": "2027-01-01T23:00:00Z"
-   }
-  ],
   "Abby McKissock": [
    {
     "match": "Central Hinds (Women) vs Canterbury Magicians (Women)",
@@ -3607,6 +3734,13 @@
    }
   ],
   "Stella Rose Stewart": [
+   {
+    "match": "Central Hinds (Women) vs Canterbury Magicians (Women)",
+    "competition": "Super Smash. Women",
+    "start": "2027-01-01T23:00:00Z"
+   }
+  ],
+  "Darcy Rose Harrow Prasad": [
    {
     "match": "Central Hinds (Women) vs Canterbury Magicians (Women)",
     "competition": "Super Smash. Women",
@@ -3781,34 +3915,34 @@
   }
  },
  "log": [
-  "[01:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[01:01 IST] history: 25222 matches, last 2026-12-30, players 459244",
-  "[01:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 30, 'secs': 0.1, 'listed': 14}",
-  "[01:02 IST] source smarkets: {'status': 'ok', 'rows': 534, 'secs': 1.5, 'listed': 24}",
-  "[01:02 IST] source feedl: {'status': 'ok', 'rows': 760, 'secs': 9.9, 'listed': 75, 'events': 19}",
-  "[01:02 IST] source feedk: {'status': 'ok', 'rows': 220, 'secs': 10.7, 'listed': 7, 'events': 4}",
-  "[01:02 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 17.0, 'listed': 50, 'events': 3}",
-  "[01:02 IST] source feedf: {'status': 'ok', 'rows': 120, 'secs': 18.8, 'listed': 3, 'events': 3}",
-  "[01:02 IST] source feede: {'status': 'ok', 'rows': 318, 'secs': 33.4, 'listed': 13, 'events': 13}",
-  "[01:02 IST] source feedj: {'status': 'ok', 'rows': 511, 'secs': 49.2, 'listed': 18, 'events': 7}",
-  "[01:02 IST] source feedh: {'status': 'ok', 'rows': 2060, 'secs': 69.3, 'listed': 36, 'events': 39}",
-  "[01:02 IST] source feedi: {'status': 'ok', 'rows': 2199, 'secs': 101.4, 'listed': 57, 'events': 23}",
-  "[01:03 IST] prop model: trained through 2026-12-27, 15 stat/format models",
-  "[01:03 IST] 2 unmatched players kept in their team top-batter/bowler market (team taken from market)",
-  "[01:03 IST] 136 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[01:03 IST] 224 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[01:03 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
-  "[01:03 IST] name map: Acme D3 vs Blue Stars -> Acme vs Blue Star (2026-12-31T12:00:00Z)",
-  "[01:03 IST] name map: Ghani Value Glass vs Kingsmen Academy -> Ghani vs Kingsmen Academy (2027-01-01T04:30:00Z)",
-  "[01:03 IST] name map: Citizens Bank vs Fortune Barishal -> Citizens Bank vs Fortune (2026-12-31T06:30:00Z)",
-  "[01:03 IST] name map: Ghani Glass vs Hyderabad Kingsmen Academy -> Ghani vs Kingsmen Academy (2027-01-01T04:30:00Z)",
-  "[01:03 IST] name map: Central vs Canterbury -> Central Stags vs Canterbury (2027-01-02T02:45:00Z)",
-  "[01:03 IST] one name per match: 156 rows renamed",
-  "[01:03 IST] held back 60 player and 26 fancy lines first priced after their match started (not pre-match prices)",
-  "[01:03 IST] book lines: 352 player lines from 8 source(s)",
-  "[01:03 IST] 276 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[01:03 IST] weather: forecasts for 13 events, 0 failed",
-  "[01:03 IST] prop model: 885 prop selections modelled, 75 milestone ladder prices anchored to O/U",
-  "[01:03 IST] ledger upsert model: {'upserted': 7, 'skipped_settled': 0}"
+  "[02:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[02:01 IST] history: 25222 matches, last 2026-12-30, players 459244",
+  "[02:03 IST] source moviodds_bet365: {'status': 'ok', 'rows': 30, 'secs': 0.5, 'listed': 14}",
+  "[02:03 IST] source smarkets: {'status': 'ok', 'rows': 530, 'secs': 1.9, 'listed': 23}",
+  "[02:03 IST] source feedk: {'status': 'ok', 'rows': 220, 'secs': 10.7, 'listed': 7, 'events': 4}",
+  "[02:03 IST] source feedl: {'status': 'ok', 'rows': 760, 'secs': 11.8, 'listed': 76, 'events': 19}",
+  "[02:03 IST] source feedg: {'status': 'ok', 'rows': 24, 'secs': 14.9, 'listed': 131, 'events': 3}",
+  "[02:03 IST] source feedf: {'status': 'ok', 'rows': 120, 'secs': 21.0, 'listed': 3, 'events': 3}",
+  "[02:03 IST] source feede: {'status': 'ok', 'rows': 318, 'secs': 35.7, 'listed': 13, 'events': 13}",
+  "[02:03 IST] source feedj: {'status': 'ok', 'rows': 511, 'secs': 50.1, 'listed': 18, 'events': 7}",
+  "[02:03 IST] source feedh: {'status': 'ok', 'rows': 2060, 'secs': 69.6, 'listed': 36, 'events': 41}",
+  "[02:03 IST] source feedi: {'status': 'ok', 'rows': 2258, 'secs': 115.5, 'listed': 58, 'events': 24}",
+  "[02:03 IST] prop model: trained through 2026-12-27, 15 stat/format models",
+  "[02:03 IST] 2 unmatched players kept in their team top-batter/bowler market (team taken from market)",
+  "[02:03 IST] 136 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[02:03 IST] 224 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[02:03 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
+  "[02:03 IST] name map: Acme D3 vs Blue Stars -> Acme vs Blue Star (2026-12-31T12:00:00Z)",
+  "[02:03 IST] name map: Ghani Value Glass vs Kingsmen Academy -> Ghani vs Kingsmen Academy (2027-01-01T04:30:00Z)",
+  "[02:03 IST] name map: Citizens Bank vs Fortune Barishal -> Citizens Bank vs Fortune (2026-12-31T06:30:00Z)",
+  "[02:03 IST] name map: Ghani Glass vs Hyderabad Kingsmen Academy -> Ghani vs Kingsmen Academy (2027-01-01T04:30:00Z)",
+  "[02:03 IST] name map: Central vs Canterbury -> Central Stags vs Canterbury (2027-01-02T02:45:00Z)",
+  "[02:03 IST] one name per match: 156 rows renamed",
+  "[02:03 IST] held back 56 player and 26 fancy lines first priced after their match started (not pre-match prices)",
+  "[02:03 IST] book lines: 356 player lines from 8 source(s)",
+  "[02:03 IST] 276 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[02:04 IST] weather: forecasts for 13 events, 0 failed",
+  "[02:04 IST] prop model: 914 prop selections modelled, 75 milestone ladder prices anchored to O/U",
+  "[02:04 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
  ]
 }

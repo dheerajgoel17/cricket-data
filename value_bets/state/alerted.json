@@ -38,5 +38,15 @@
   "edge": 0.0553,
   "start_utc": "2027-01-03T08:30:00Z",
   "alerted_at": "2026-12-30T15:54:06.755411+00:00"
+ },
+ "male|Auckland Aces|Northern Districts|2027-01-02|batter_milestone||Sean Solia 50+ no|49.5|under": {
+  "edge": 0.1622,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-30T20:34:10.918716+00:00"
+ },
+ "male|Auckland Aces|Northern Districts|2027-01-02|batter_milestone||Dale Phillips 50+ no|49.5|under": {
+  "edge": 0.099,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-30T20:34:10.918716+00:00"
  }
 }
