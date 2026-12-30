@@ -1,7 +1,7 @@
 ---
 slug: "adelaide-strikers-vs-melbourne-stars-t20-preview-2026-12-31"
 title: "Adelaide Strikers v Melbourne Stars: BBL preview"
-excerpt: "Adelaide Strikers host Melbourne Stars at Adelaide Oval on New Year's Eve, with both sides on 3 wins from 5 and the Stars holding the head-to-head edge."
+excerpt: "Both sides have won three of their last five, and the Stars hold a 6-2 edge in recent head-to-head meetings ahead of the New Year's Eve clash at Adelaide Oval."
 category: "Match preview"
 date: "2026-12-31"
 author: "The Fancy Desk"
@@ -10,35 +10,35 @@ coverText: ["Adelaide Strikers","Melbourne Stars","T20"]
 coverAlt: "Adelaide Strikers v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Adelaide Strikers","Melbourne Stars","Big Bash League 2026-27"]
-keyPoints: ["Both teams have 3 wins and 2 losses from 5 games","Melbourne Stars lead the last 8 meetings 6-2","Tom Straker replaces Connor Carroll in the Strikers squad"]
+keyPoints: ["Adelaide Strikers and Melbourne Stars both enter with 3 wins from 5 recent games","Melbourne Stars lead the last 8 head-to-head meetings 6-2","Tom Straker replaces Connor Carroll in the Strikers squad"]
 previewFixture: "2026-12-31-adelaide-strikers-v-melbourne-stars"
-previewInputs: "nxjgus"
-previewUpdated: "2026-12-30T06:20Z"
+previewInputs: "6rjdhc"
+previewUpdated: "2026-12-30T09:21Z"
 ---
 
 ## Match overview
 
-Adelaide Strikers meet Melbourne Stars at Adelaide Oval on New Year's Eve in the Big Bash League 2026-27.
-
-Both sides arrive with 3 wins and 2 losses from 5 games. The Strikers beat Sydney Thunder twice and Melbourne Renegades, while the Stars beat Adelaide Strikers, Perth Scorchers and Hobart Hurricanes.
+Adelaide Strikers host Melbourne Stars at Adelaide Oval in a Big Bash League 2026-27 T20 fixture on New Year's Eve. Both teams have won three of their last five matches, and the Stars have won 6 of the last 8 meetings between the sides.
 
 *From: cricket.com.au, Adelaide Strikers.*
 
 ## Form and head-to-head
 
-Adelaide Strikers have won 3 and lost 2 of their last 5, including a loss to Melbourne Stars on December 18 and a loss to Brisbane Heat on December 28. Melbourne Stars have also won 3 and lost 2 of their last 5, with wins over Perth Scorchers and Hobart Hurricanes in their most recent games.
+Adelaide Strikers have won three and lost two of their last five, with wins over Melbourne Renegades and Sydney Thunder (twice) and defeats to Melbourne Stars and Brisbane Heat.
 
-In the last 8 meetings in this format, Melbourne Stars have won 6 and Adelaide Strikers 2. cricket.com.au lists recent Stars wins at the MCG and Adelaide Oval, alongside a Strikers win at Adelaide Oval in December 2024.
+Melbourne Stars have also won three and lost two of their last five, beating Adelaide Strikers, Perth Scorchers and Hobart Hurricanes while losing to Hobart Hurricanes and Brisbane Heat.
+
+In the last 8 head-to-head meetings in this format, Melbourne Stars have won 6 and Adelaide Strikers 2.
 
 ## Expected XIs
 
-cricket.com.au reports one change to the Strikers squad, with Tom Straker replacing Connor Carroll, and expects an unchanged line-up from the side that faced Brisbane Heat. The Adelaide Strikers' own preview confirms Straker's inclusion for Connor Carroll.
+The same outlet notes that Sam Harper's absence saw Liam Blackford keep wicket in the Stars' last fixture.
 
 *From: cricket.com.au, Adelaide Strikers.*
 
 ## Key players
 
-The same club preview says Haris Rauf is second on the wicket-taking charts with 10 wickets.
+cricket.com.au singles out Mark Chapman as one of the revelations of BBL|16 after his 79 not out, and notes Haris Rauf's impressive bowling for his new side.
 
 *From: cricket.com.au, Adelaide Strikers.*
 
@@ -46,19 +46,19 @@ The same club preview says Haris Rauf is second on the wicket-taking charts with
 
 **Player lines**
 
-- **FH Allen, runs: over 22.5** at 1.85 (1xBet). Landed in 9 of the last 10; model edge +29%.
+- **FH Allen, runs: over 22.5** at 1.90 (FairWin247 Premium). Landed in 9 of the last 10; model edge +33%.
+- **MS Chapman, fours: over 1.5** at 1.92 (bc.game). Landed in 8 of the last 10; model edge +23%.
 - **MW Short, player performance: over 40.5** at 1.85 (LeoVegas). Landed in 8 of the last 10; model edge +20%.
-- **HWR Cartwright, runs: under 18.5** at 1.85 (1xBet). Landed in 7 of the last 10; model edge +11%.
 
 **Match and team lines**
 
-- **Adelaide Strikers: sixes: under 6.5** at 1.74 (Dafabet). Landed in 15 of the last 20; model edge +18%.
-- **Match: total runs: under 328.5** at 1.85 (Dafabet). Landed in 24 of the last 37; model edge +14%.
-- **Match: 1st innings: under 170.5** at 1.85 (Dafabet). Landed in 24 of the last 37; model edge +14%.
+- **Adelaide Strikers: sixes: under 6.5** at 1.80 (FairWin247 Premium). Landed in 15 of the last 20; model edge +22%.
+- **Match: fours: under 28.5** at 1.90 (FairWin247 Premium). Landed in 24 of the last 37; model edge +17%.
+- **Melbourne Stars: if bats first, 12 overs: under 92.5** at 1.95 (bc.game). Landed in 13 of the last 20; model edge +15%.
 
 [See every line for this match](/fixture/2026-12-31-adelaide-strikers-v-melbourne-stars)
 
-*Prices as of 06:20 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
+*Prices as of 09:21 UTC and will move. The edge compares past results with the price; it is not a promise. 18+ only.*
 
 ## Sources and credits
 
