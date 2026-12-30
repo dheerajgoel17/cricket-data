@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { booksOf, groupByChip, historyOf, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, quoteHistory, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, entriesBefore, historyOf, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, quoteHistory, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { buildDoc, wantedLines } from "../scripts/hot-rows.mjs";
 import { fixtureDir, loadFixture } from "./helpers.mjs";
 import { modelSide } from "@cricket/engine/props-view.js";
@@ -180,11 +180,28 @@ test("a batter's saved quotes are one row: the number it opened at, and it repla
 });
 
 // the player's T20 games in the test data: 30 each time, on 2024-01-10/11/12, 02-13/14/15, 03-16/17/18, 04-19 and 06-01
+test("a priced row's record stops before its own match: the result is shown, never counted", () => {
+  const games = [["2026-12-20", 40, "Beta"], ["2026-12-28", 10, "Beta"], ["2026-12-29", 33, "Gamma"], ["2026-12-29", 27, "Beta"], ["2027-01-02", 50, "Gamma"]].map(([date, value, opp]) => ({ date, value, opp }));
+  const at = (startUtc, now) => entriesBefore(games, startUtc, "Beta", Date.parse(now)).map((e) => e.value);
+  const later = "2027-02-01T00:00Z";
+  // over: 40, 10 and the earlier game of that day stand; neither this match's 27 nor a later game
+  assert.deepEqual(at("2026-12-29T14:00Z", later), [40, 10, 33]);
+  const row = historyOf({ entries: games, line: 26.5, opp: "Beta", venue: "", startUtc: "2026-12-29T14:00Z", year: "2026", now: Date.parse(later) });
+  assert.deepEqual([row.l10.hits, row.l10.played, row.h2h.hits, row.h2h.played, row.settled], [2, 3, 1, 2, 27]);
+  assert.deepEqual(at("2026-12-29T14:00Z", "2026-12-29T13:00Z"), [40, 10, 33, 27, 50]); // not started: nothing is this match
+  assert.deepEqual(at("2026-12-29T14:00Z", "2026-12-29T15:00Z"), [40, 10, 33]); // just in the data: already left out
+  // a ground behind UTC dates the game the 29th for a start on the 30th: taken as this match's once it is over, not while it is on
+  assert.deepEqual(at("2026-12-30T00:30Z", later), [40, 10, 33]);
+  assert.deepEqual(at("2026-12-30T00:30Z", "2026-12-30T01:30Z"), [40, 10, 33, 27]);
+  // the side spelled another way: once over, the whole day of the start goes
+  assert.deepEqual(entriesBefore(games, "2026-12-29T14:00Z", "Other", Date.parse(later)).map((e) => e.value), [40, 10]);
+});
+
 test("a finished match's saved quote rows take the player's record from before that match only", async () => {
   const { store, rz } = await loadFixture();
   const quote = { player: "V Kohli", stat: "runs", line: 20.5, over: 1.9, under: 1.9, result: 30, verdict: "over", book: "Book" };
   const past = async (start, extra = {}) => {
-    const rows = propQuoteRows([quote], { ...FIXTURE, start, ...extra }, store, () => ({ pid: KOHLI, team: "Alpha" }));
+    const rows = propQuoteRows([quote], { ...FIXTURE, start, ...extra }, store, () => ({ pid: KOHLI, team: "Beta" })); // the test data names the side played "Alpha"
     return (await quoteHistory({ store, rz, rows, year: "2024" }))[0];
   };
   const own = await past("2024-03-17T14:00Z"); // the game of 03-17 is this match: the seven before it count, neither it nor later ones

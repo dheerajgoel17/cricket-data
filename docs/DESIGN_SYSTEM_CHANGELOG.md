@@ -13,7 +13,7 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - Search (web) is the whole screen below `sm`; its close button no longer covers the placeholder (`CommandDialog`). Recently viewed comes before Go to, web and app.
 - Rows write "Perf pts" for Player performance on the web as the app does (`rowStatLabel` moved to `engine/props-view.js`). A line with no history (a saved in-play quote on a finished match) leaves the figure and chart blank instead of an empty axis.
 - A hit rate from under 5 games is written as the count ("1/1", "3/4"), not a percent, on rows, tables, player and match cards, web and app (`rateText`, `engine/props-view.js`); the repeated "of N" goes. Row order is unchanged.
-- A finished match's in-play rows show each player's record going into that match (L5, L10, season, H2H, ground and chart), web and app; they were blank. `quoteHistory` in `engine/hot-rows.js`. No component or token change.
+- Every priced player row shows the record going into its match (L5, L10, season, H2H, ground and chart), web and app: a finished match no longer counts itself on Pre-match rows (`entriesBefore`, `engine/hot-rows.js`), and its In-play rows, blank before, now have that record (`quoteHistory`). The web scores a row through `historyOf` instead of its own copy. No component or token change.
 - Web form chart: a bar is capped in width, as in the app, so a player with one or two games no longer draws a block across the whole panel.
 
 ## 2026-12-27 — web: one site footer on every page

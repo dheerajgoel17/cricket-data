@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
 import { LIVE_TTL_MS, displayStanding, liveForFixture, lineNotIn, linePlayerTeam, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
-import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, quoteHistory, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, historyOf, isHeld, isLiveLine, lineKey, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, quoteHistory, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { isDualLiveProp, partitionPropRows, propOpened, rowHeldAt, savedPropMarkets, splitPaused } from "@cricket/engine/inplay-lines.js";
 import { LINE_PHASES, pickLinePhase, type LinePhase, opensInplay } from "@/lib/line-phase";
 import { Tick } from "./tick";
@@ -19,8 +19,6 @@ import { STATS } from "@cricket/engine/rules.js";
 import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel, sideRate, rowStatLabel, rateText, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
-import { sameVenue } from "@cricket/engine/markets.js";
-import { barState, gameOfMatch, windowRate } from "@cricket/engine/windows.js";
 import { fixtureState } from "@/hooks/useEngine";
 import { useLiveHot } from "@/lib/live-polling";
 import { useLiveDoc } from "@/hooks/useLive";
@@ -135,18 +133,12 @@ export function useHotRows(archive?: any, teams?: [string, string], day = 0, inn
         if (!entries.length) return;
         const [a, c] = String(b.match).split(/\s+vs\s+/i);
         const opp = norm(l.team) === norm(a) ? c : a;
-        const l5 = windowRate(entries, 5, main.line), l10 = windowRate(entries, 10, main.line);
-        const season = windowRate(entries.filter((e) => String(e.date).startsWith(year)), 0, main.line);
-        const h2h = windowRate(entries.filter((e) => norm(e.opp) === norm(opp)), 0, main.line);
         const fixture = (fixtures.data || []).find((f: any) => sameFixture({ match: b.match, start_utc: b.start_utc, fmt: l.fmt }, f));
         const venue = String(fixture?.venue || "");
         const gender = fixture?.gender === "female" ? 1 : fixture?.gender === "male" ? 0 : null;
-        const ven = windowRate(venue ? entries.filter((e) => sameVenue(e.venueName, venue)) : [], 0, main.line); // his games at the match's ground (the data spells a ground several ways)
-        const last = entries.slice(-10).map((e) => ({ v: e.value as number | null, s: barState(e, main.line) as string }));
-        // once the match itself is in the data, its result is his game of that day against this side
-        const settled: number | null | undefined = gameOfMatch(entries.filter((e) => norm(e.opp) === norm(opp)), b.start_utc)?.value;
-        out.push({ gender, comp: String(b.competition || l.competition || ""), day: hotDay(b.start_utc, l.fmt, now), idx, pid: l.pid, inn, name: resolvePlayerLabel(store.playerName(idx), { bookName: l.book_name, catalogName: names?.[l.pid] }), bookName: l.book_name || "", team: l.team, opp, stat: l.stat, line: main.line, fmt: l.fmt, match: b.match, start: b.start_utc, over, under, quotes: bookQuotes(b.lines), l5, l10, season, h2h, ven, venue,
-          prior: main.prob ?? null, edge: null, last, settled, stored: l.result ?? null, max: Math.max(main.line * 1.5, ...last.map((x) => x.v ?? 0), 1), ...nbFit(main.expected != null || main.model_prob != null ? main : l) }); // `result`: the archive file's stored result for this player and stat
+        const history = historyOf({ entries, line: main.line, opp, venue, startUtc: b.start_utc, year, now }); // going into the match, as every priced row
+        out.push({ gender, comp: String(b.competition || l.competition || ""), day: hotDay(b.start_utc, l.fmt, now), idx, pid: l.pid, inn, name: resolvePlayerLabel(store.playerName(idx), { bookName: l.book_name, catalogName: names?.[l.pid] }), bookName: l.book_name || "", team: l.team, opp, stat: l.stat, line: main.line, fmt: l.fmt, match: b.match, start: b.start_utc, over, under, quotes: bookQuotes(b.lines), venue, ...history,
+          prior: main.prob ?? null, edge: null, stored: l.result ?? null, ...nbFit(main.expected != null || main.model_prob != null ? main : l) }); // `result`: the archive file's stored result for this player and stat
       };
       // Started matches' files go first, and that first file is fetched alone so its rows can show before the rest of the day's files.
       // Later files come several at a time. A few plans run at once, giving the main thread back in between. Rows are published as they land.

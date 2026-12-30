@@ -91,15 +91,37 @@ export function opponentOf(match, team) {
   return teamKey(team) === teamKey(a) ? c : a;
 }
 
-/** What the history says about a line: window rates, the last ten bars and, once the match itself is in the data, its result. `entries` are the player's games from the plan's chart. */
-export function historyOf({ entries, line, opp, venue, startUtc, year }) {
+/** Hours after the start by which a limited-overs match is over (a T20 takes about four). */
+const OVER_MS = 5 * 3600e3;
+
+/**
+ * The player's games going into a match: neither the match's own game nor a later one, so a result never counts towards its own hit rate. The own game is the player's game of that day against this
+ * side. The day before counts as it (a ground behind UTC) only once the match is over, or last night's game would drop out of a match still on. Nothing is cut before the start.
+ */
+export function entriesBefore(entries, startUtc, opp, now = Date.now()) {
+  const start = Date.parse(startUtc);
+  if (!(start <= now)) return entries;
+  const dayOf = (e) => String(e.date).slice(0, 10);
+  const day = new Date(start).toISOString().slice(0, 10), next = new Date(start + 864e5).toISOString().slice(0, 10), over = now - start >= OVER_MS;
+  const upTo = entries.filter((e) => dayOf(e) <= next); // a ground ahead of UTC dates the game the day after the start
+  const own = gameOfMatch(upTo.filter((e) => norm(e.opp) === norm(opp)), startUtc);
+  if (own && (over || dayOf(own) >= day)) return upTo.slice(0, upTo.indexOf(own));
+  return upTo.filter((e) => (over ? dayOf(e) < day : dayOf(e) <= day));
+}
+
+/**
+ * What the history says about a line: window rates and the last ten bars going into the match (`entriesBefore`) and, once the match itself is in the data, its result. `entries` are all the
+ * player's games from the plan's chart.
+ */
+export function historyOf({ entries: all, line, opp, venue, startUtc, year, now = Date.now() }) {
+  // the result is the player's game of that day against this side: it is read here and nowhere in the record
+  const settled = gameOfMatch(all.filter((e) => norm(e.opp) === norm(opp)), startUtc)?.value;
+  const entries = entriesBefore(all, startUtc, opp, now);
   const l5 = windowRate(entries, 5, line), l10 = windowRate(entries, 10, line);
   const season = windowRate(entries.filter((e) => String(e.date).startsWith(year)), 0, line);
   const h2h = windowRate(entries.filter((e) => norm(e.opp) === norm(opp)), 0, line);
   const ven = windowRate(venue ? entries.filter((e) => sameVenue(e.venueName, venue)) : [], 0, line); // his games at the match's ground (the data spells a ground several ways)
   const last = entries.slice(-10).map((e) => ({ v: e.value, s: barState(e, line) }));
-  // once the match itself is in the data, its result is his game of that day against this side
-  const settled = gameOfMatch(entries.filter((e) => norm(e.opp) === norm(opp)), startUtc)?.value;
   return { l5, l10, season, h2h, ven, last, max: Math.max(line * 1.5, ...last.map((x) => x.v ?? 0), 1), settled };
 }
 
@@ -153,25 +175,19 @@ export function propQuoteRows(markets, fixture, store, resolve = null) {
 }
 
 /**
- * The history of each saved quote row of a finished match (`propQuoteRows` leaves it blank), as it stood going into that match: only games before the player's game of it (before the start's day
- * when we hold none), so a match's result never counts towards its own hit rate. One entry per row, to lay over it; null where there is nothing to add (no games, unknown player or format).
- * The result itself stays the saved one.
- * @param {{store: any, rz: any, rows: any[], fixtures?: any[], year: string, innings?: "first" | "second" | null}} options
+ * The history of each saved quote row of a finished match (`propQuoteRows` leaves it blank), going into that match like every other row's (`historyOf`). One entry per row, to lay over it;
+ * null where there is nothing to add (no games before it, unknown player or format). The result itself stays the saved one.
+ * @param {{store: any, rz: any, rows: any[], fixtures?: any[], year: string, innings?: "first" | "second" | null, now?: number}} options
  */
-export async function quoteHistory({ store, rz, rows, fixtures = [], year, innings = null }) {
+export async function quoteHistory({ store, rz, rows, fixtures = [], year, innings = null, now = Date.now() }) {
   const of = async (r) => {
     if (!(r.idx >= 0) || !r.fmt) return null;
     await store.shard(store.shardOf(r.idx)).catch(() => {});
     const found = await runPlan(store, rz, { kind: "player_prop", stat: r.stat, line: r.line, side: "over", filters: { format: r.fmt, team_innings: r.inn || null, innings }, split_by: [] }, { playerIdx: r.idx });
-    const all = found?.ok ? found.chart?.entries || [] : [];
-    const day = String(r.start).slice(0, 10), next = new Date(Date.parse(day) + 864e5 || 0).toISOString().slice(0, 10);
-    const own = gameOfMatch(all.filter((e) => String(e.date).slice(0, 10) <= next), r.start); // a ground ahead of UTC dates the game the day after the start
-    const cut = String(own?.date ?? day).slice(0, 10);
-    const entries = all.filter((e) => String(e.date).slice(0, 10) < cut);
-    if (!entries.length) return null;
+    const entries = found?.ok ? found.chart?.entries || [] : [];
     const venue = r.venue || venueOf({ match: r.match, start_utc: r.start }, r, fixtures);
-    const { l5, l10, season, h2h, ven, last, max } = historyOf({ entries, line: r.line, opp: r.opp, venue, startUtc: r.start, year });
-    return { venue, l5, l10, season, h2h, ven, last, max };
+    const { l5, l10, season, h2h, ven, last, max } = historyOf({ entries, line: r.line, opp: r.opp, venue, startUtc: r.start, year, now });
+    return last.length ? { venue, l5, l10, season, h2h, ven, last, max } : null;
   };
   const out = [];
   for (let i = 0; i < rows.length; i += 4) out.push(...(await Promise.all(rows.slice(i, i + 4).map(of))));
@@ -233,7 +249,7 @@ export async function scoreLine({ store, rz, l, byChip, fixtures, now, year, inn
   const entries = r?.ok ? r.chart?.entries || [] : [];
   if (!entries.length) return null; // no history, no row, in play or not
   const opp = opponentOf(b.match, l.team), venue = venueOf(b, l, fixtures);
-  return rowOf({ store, l, b, idx, venue, opp, names, hist: historyOf({ entries, line: main.line, opp, venue, startUtc: b.start_utc, year }) });
+  return rowOf({ store, l, b, idx, venue, opp, names, hist: historyOf({ entries, line: main.line, opp, venue, startUtc: b.start_utc, year, now }) });
 }
 
 /** The history of a row, as a file keeps it. */
