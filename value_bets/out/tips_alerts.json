@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T05:35:58Z",
+ "generated_at_utc": "2026-12-30T05:47:02Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 137.7,
+   "hours_after_end": 137.9,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-12-29T16:00Z",
    "format": "T20",
    "ended_utc": "2026-12-29T19:49:37Z",
-   "hours_after_end": 9.8,
+   "hours_after_end": 10.0,
    "kind": "fancy",
    "market": "match_winner"
   }
