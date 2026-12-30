@@ -160,8 +160,10 @@
 "2026-12-23T21:05:57"
 ],
 "crex-acm-vs-frt-10th-t20-d3-t20-trophy-2026-27-match-updates-15MZ": [
+1,
+"2026-12-30T23:12:35",
 2,
-"2026-12-30T07:08:37"
+"codes: no rule for ball code 'WDW'"
 ],
 "crex-acm-vs-wal-7th-t20-d3-t20-trophy-2026-27-match-updates-15MW": [
 2,
@@ -618,8 +620,10 @@
 "2026-12-27T07:08:02"
 ],
 "crex-andr-vs-utk-92nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Y": [
-5,
-"2026-12-29T13:33:06"
+1,
+"2026-12-30T23:12:35",
+2,
+"bat: innings 1 Lakshya Raichandani [149, 119, 16, 3] vs card [149, 119, 17, 3] (runs, balls, 4s, 6s)"
 ],
 "crex-andr-vs-vid-100th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLO": [
 1,
@@ -1022,8 +1026,10 @@
 "2026-12-22T18:55:06"
 ],
 "crex-ban-w-vs-sa-w-1st-t20-bangladesh-women-tour-of-south-africa-2018-match-updates-DIJ": [
-8,
-"2026-12-30T05:14:26"
+1,
+"2026-12-30T23:12:35",
+2,
+"no feed"
 ],
 "crex-ban-w-vs-sa-w-2nd-odi-south-africa-women-tour-of-bangladesh-2017-match-updates-DU7": [
 8,
@@ -1296,6 +1302,12 @@
 "crex-bls-vs-cib-9th-t20-d3-t20-trophy-2026-27-match-updates-15MY": [
 0,
 "2026-12-30T19:06:36",
+2,
+""
+],
+"crex-bls-vs-frt-6th-t20-d3-t20-trophy-2026-27-match-updates-15MV": [
+0,
+"2026-12-30T23:12:35",
 2,
 ""
 ],
@@ -2037,10 +2049,6 @@
 4,
 "2026-12-21T21:21:28"
 ],
-"crex-eng-vs-sa-2nd-test-england-tour-of-south-africa-2026-27-match-updates-10MI": [
-1,
-"2026-12-29T15:12:12"
-],
 "crex-eng-vs-sa-xi-tour-england-tour-of-south-africa-2026-27-match-updates-15JG": [
 12,
 "2026-12-17T13:07:53"
@@ -2699,6 +2707,12 @@
 8,
 "2026-12-22T17:04:50"
 ],
+"crex-ind-w-vs-sa-w-1st-t20i-india-women-tour-of-south-africa-2026-match-updates-146E": [
+0,
+"2026-12-30T23:12:35",
+2,
+""
+],
 "crex-ind-w-vs-sa-w-1st-test-india-women-tour-of-south-africa-2001-02-match-updates-EM7": [
 5,
 "2026-12-09T13:03:25"
@@ -2758,12 +2772,16 @@
 "2026-12-20T08:58:36"
 ],
 "crex-ind-w-vs-wi-w-5th-match-womens-t20-world-cup-warm-up-2026-match-updates-12L5": [
-5,
-"2026-12-30T05:14:26"
+1,
+"2026-12-30T23:12:35",
+2,
+"bat: innings 1 Yastika Bhatia [36, 27, 6, 0] vs card [36, 26, 6, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-ind-w-vs-zim-w-1st-t20i-zimbabwe-women-tour-of-india-2026-match-updates-121Y": [
-5,
-"2026-12-30T05:14:26"
+1,
+"2026-12-30T23:12:35",
+2,
+"no feed"
 ],
 "crex-indch-vs-sach-11th-match-world-championship-of-legends-2026-match-updates-13VZ": [
 1,
@@ -2834,8 +2852,8 @@
 "2026-12-22T18:55:06"
 ],
 "crex-ire-w-vs-sa-w-2nd-match-womens-t20-world-cup-warm-up-2026-match-updates-12N4": [
-1,
-"2026-12-30T21:05:53",
+2,
+"2026-12-30T23:12:35",
 2,
 "bat: innings 1 Sune Luus [17, 15, 3, 0] vs card [15, 13, 3, 0] (runs, balls, 4s, 6s)"
 ],
@@ -2866,6 +2884,12 @@
 "crex-isl-vs-lae-26th-t20-national-t20-cup-silver-2026-match-updates-15O6": [
 3,
 "2026-12-25T16:19:52"
+],
+"crex-isl-vs-pep-29th-t20-national-t20-cup-silver-2026-match-updates-15O9": [
+0,
+"2026-12-30T23:12:35",
+2,
+""
 ],
 "crex-islr-vs-karb-9th-match-quaid-e-azam-trophy-gold-2026-match-updates-152S": [
 1,
@@ -3890,8 +3914,10 @@
 "2026-12-28T23:09:18"
 ],
 "crex-pem-vs-pep-final-national-t20-cup-silver-2026-match-updates-15QK": [
+1,
+"2026-12-30T23:12:35",
 2,
-"2026-12-26T13:02:18"
+"codes: no rule for ball code '4B+NB'"
 ],
 "crex-pep-vs-sib-22nd-t20-national-t20-cup-silver-2026-match-updates-15O2": [
 6,
@@ -4046,8 +4072,8 @@
 "2026-12-20T19:16:54"
 ],
 "crex-sa-w-vs-wi-w-1st-t20-south-africa-women-tour-of-west-indies-2018-match-updates-AJI": [
-1,
-"2026-12-30T21:05:53",
+2,
+"2026-12-30T23:12:35",
 2,
 "no feed"
 ],
