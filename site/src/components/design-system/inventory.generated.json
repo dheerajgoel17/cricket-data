@@ -1433,11 +1433,14 @@
     "platform": "native",
     "route": false,
     "exports": [
+      "PlayerHeadToHead",
       "PlayerMatchupSplits"
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
-      "mobile/src/ui/empty-state.tsx"
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/button.tsx",
+      "mobile/src/ui/data-table.tsx"
     ]
   },
   {
@@ -2954,11 +2957,15 @@
     "route": false,
     "exports": [
       "MatchupSplitsDemo",
+      "PairTable",
+      "PlayerHeadToHead",
       "PlayerMatchupSplits"
     ],
     "dependencies": [
+      "site/src/components/ui/button.tsx",
       "site/src/components/app/empty-state.tsx",
-      "site/src/components/app/page.tsx"
+      "site/src/components/app/page.tsx",
+      "site/src/components/app/player-name.tsx"
     ]
   },
   {

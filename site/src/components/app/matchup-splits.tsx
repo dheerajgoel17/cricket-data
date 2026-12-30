@@ -1,10 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE } from "@cricket/engine/matchups.js";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { heatGridRows, rateClass } from "@/lib/heat";
 import { EmptyState } from "./empty-state";
-import { Section, TABLE_HEAD } from "./page";
+import { DataTable, Section, TABLE_HEAD } from "./page";
+import { PlayerName } from "./player-name";
 
 const COVERAGE = "Style / hand from player profiles — not ball-tracking.";
 
@@ -111,7 +115,7 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
   const batHeat = bat.length
     ? rowsToHeat(bat, [
       { key: "sr", label: "Strike rate" },
-      { key: "avg", label: "Avg" },
+      { key: "avg", label: "Average" },
       { key: "boundary", label: "Boundary %" },
     ])
     : [];
@@ -143,16 +147,75 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
   );
 }
 
+/** Opponents listed before "Show all". */
+const PAIRS_SHOWN = 10;
+const PAIR_SIDES = { vs: { label: "Bowlers faced", column: "Bowler" }, vb: { label: "Batters bowled to", column: "Batter" } } as const;
+const share = (v: number | null) => (v == null ? "-" : `${Math.round(v * 100)}%`);
+
+type PairRow = { opp: number; balls: number; runs: number; outs: number; sr: number | null; dot: number | null; boundary: number | null; low: boolean };
+
+/** One side of a player's named records: the opponents most met first, with how much of the record the ball-by-ball covers. */
+export function PairTable({ side, rows, cover, fmt, name }: {
+  side: keyof typeof PAIR_SIDES;
+  rows: PairRow[];
+  cover: { covered: number; total: number };
+  fmt: string;
+  name: (opp: number) => React.ReactNode;
+}) {
+  const [all, setAll] = useState(false);
+  const { label, column } = PAIR_SIDES[side];
+  return (
+    <div className="flex min-w-0 flex-col gap-snug" aria-label={label}>
+      <p className="text-footnote tabular-nums text-muted-foreground">{label} · {rows.length}</p>
+      <DataTable bleed columns={[column, "Balls", "Runs", "Outs", "SR", "Dot", "4s+6s"]} rows={(all ? rows : rows.slice(0, PAIRS_SHOWN)).map((r) => [
+        <span className="block whitespace-normal">{name(r.opp)}</span>, r.balls, r.runs, r.outs,
+        r.low || r.sr == null ? "-" : r.sr.toFixed(0), share(r.low ? null : r.dot), share(r.low ? null : r.boundary),
+      ])} />
+      {rows.length > PAIRS_SHOWN ? <Button variant="secondary" className="w-fit rounded-full" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</Button> : null}
+      <p className="text-footnote text-muted-foreground">
+        Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler&apos;s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.
+      </p>
+    </div>
+  );
+}
+
+/** The player's records against named bowlers and batters in this format (career, official ball-by-ball only). */
+export function PlayerHeadToHead({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {
+  const q = useQuery({
+    queryKey: ["player-pairs", playerIdx, fmt],
+    queryFn: () => store.headToHead(playerIdx, fmt) as Promise<{ side: keyof typeof PAIR_SIDES; cover: { covered: number; total: number }; rows: PairRow[] }[]>,
+    enabled: !!store?.index?.vs && playerIdx >= 0,
+    staleTime: 60 * 60_000,
+  });
+  if (!q.data?.length) return null;
+  return (
+    <Section title="Head to head" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt} career</span>}>
+      <div className="flex min-w-0 flex-col gap-stack">
+        {q.data.map((s) => (
+          <PairTable key={`${s.side}-${playerIdx}-${fmt}`} side={s.side} rows={s.rows} cover={s.cover} fmt={fmt}
+            name={(opp) => <Link to={`/player/${opp}`} className="hover:underline"><PlayerName idx={opp} /></Link>} />
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 export function MatchupSplitsDemo() {
   const bat = [
-    { short: "Pace", n: 48, sr: 142.5, avg: 1.43, boundary: 0.22, low: false },
-    { short: "Spin", n: 22, sr: 118.0, avg: 1.18, boundary: 0.14, low: false },
+    { short: "Pace", n: 48, sr: 142.5, avg: 34.2, boundary: 0.22, low: false },
+    { short: "Spin", n: 22, sr: 118.0, avg: 26, boundary: 0.14, low: false },
   ];
   const heat = rowsToHeat(bat, [
     { key: "sr", label: "Strike rate" },
     { key: "boundary", label: "Boundary %" },
   ]);
   return (
-    <HeatTable title="Matchup demo" cols={["Pace", "Spin"]} rows={heat} caption={COVERAGE} />
+    <div className="flex min-w-0 flex-col gap-stack">
+      <HeatTable title="Matchup demo" cols={["Pace", "Spin"]} rows={heat} caption={COVERAGE} />
+      <PairTable side="vs" fmt="T20" cover={{ covered: 41, total: 44 }} name={(opp) => ["A Seamer", "A Spinner"][opp]} rows={[
+        { opp: 0, balls: 38, runs: 51, outs: 2, sr: 134.2, dot: 0.34, boundary: 0.18, low: false },
+        { opp: 1, balls: 4, runs: 6, outs: 0, sr: 150, dot: 0.5, boundary: 0.25, low: true },
+      ]} />
+    </div>
   );
 }

@@ -48,7 +48,7 @@ import { useScreenInsets } from "@/ui/insets";
 import { LineStepper } from "@/ui/line-stepper";
 import { enter, Working } from "@/ui/motion";
 import { MatchupRates, NextFilters, NextMatchCard } from "@/ui/next-match";
-import { PlayerMatchupSplits } from "@/ui/matchup-splits";
+import { PlayerHeadToHead, PlayerMatchupSplits } from "@/ui/matchup-splits";
 import { LineTabs } from "@/ui/line-tabs";
 import { PageHeader, RoundButton } from "@/ui/page-header";
 import { PlayerPortrait } from "@/ui/player-avatar";
@@ -398,6 +398,7 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
       {dismissProfile?.n ? <View style={styles.pad}><DismissalMix profile={dismissProfile} caption={dismissCaption} /></View> : null}
       {s.store ? <PlayerPhaseHeat store={s.store} playerIdx={idx} fmt={fmt} /> : null}
       {s.store && s.idx >= 0 ? <PlayerMatchupSplits store={s.store} playerIdx={s.idx} fmt={fmt} /> : null}
+      {s.store && s.idx >= 0 ? <PlayerHeadToHead store={s.store} playerIdx={s.idx} fmt={fmt} /> : null}
 
       <View style={styles.pad}>
         <Accordion title="Filters" badge={active.length || undefined} value={active.length ? `${active.length} on` : "All matches"} open={filtersOpen} onToggle={setFiltersOpen}>

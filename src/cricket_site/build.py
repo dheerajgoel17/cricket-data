@@ -10,7 +10,8 @@ Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
                  fetched by the views that draw them (`store.loadColumns`), never on the home first load
   p/NN.json      player shards: batting rows, bowling spells, fielding and XI; the optional families sit in their own
                  p/NN-mw.json (batter vs pace/spin), p/NN-bw.json (bowler vs LHB/RHB), p/NN-ph.json (PP / middle / death) and
-                 p/NN-pt.json (partnerships) files and are loaded with store.loadPlayerFamilies when a view reads them
+                 p/NN-pt.json (partnerships) files and are loaded with store.loadPlayerFamilies when a view reads them;
+                 p/NN-vs.json / p/NN-vb.json hold career records against named bowlers / batters (official ball-by-ball only)
   sc/NNN.json    full scorecards ({match id: innings}, ``sheet.py``), 256 shards by id; read when a finished match's page is opened
   um/NN.json     umpire shards: on-field stands + DRS reviews (same NSHARD as players)
   ev/E.json      the batting, bowling and fielding rows of one named competition (E = its index in `index.events`), same columns as the player files; read only by the Leagues stats so a season needs one file, not every player file. `index.ev` lists the E that exist
@@ -68,7 +69,7 @@ from .sides import (
 
 NSHARD = 64
 SCHEMA = 1
-PLAYER_FAMILIES = ("mw", "pt", "ph", "bw")
+PLAYER_FAMILIES = ("mw", "pt", "ph", "bw", "vs", "vb")
 NEUTRAL_VENUE = re.compile(r"dubai|sharjah|abu dhabi|zayed|dhabi|al amerat|muscat|doha", re.I)
 
 
@@ -192,6 +193,21 @@ def apply_matchups(matches: list[dict], pdoc: dict) -> None:
         m["bat"] = [tuple(r[:14]) + (pack_mw(bat_mw.get((r[0], r[1]))),) for r in m["bat"]]
         # keep kd (7); replace/append bw at 8
         m["bowl"] = [tuple(r[:8]) + (pack_bw(bowl_bw.get((r[0], r[1]))),) for r in m["bowl"]]
+
+def head_to_head(matches: list[dict]) -> dict[tuple[int, str, str], list[int]]:
+    """Career record of every batter against every bowler he has faced, per format, from the official ball-by-ball (``xp``; call before
+    ``apply_matchups`` drops it). Scraped matches carry no pairs, so they add nothing. Figures are ``H2H_KEYS[3:]``: balls include
+    no-balls and never wides, runs are off the bat, outs are only those credited to the bowler (a run out is not)."""
+    pairs: dict[tuple[int, str, str], list[int]] = {}
+    for m in matches:
+        for _inn, bt, bw, r, b, out, f, s, d in m.get("xp") or []:
+            if not (b or out):
+                continue
+            cell = pairs.setdefault((m["fmt"], bt, bw), [0] * len(H2H_KEYS[3:]))
+            for i, v in enumerate((1, b, r, out, d, f, s)):
+                cell[i] += v
+    return pairs
+
 
 # ------------------------------------------------------------------ provisional
 def _norm_team(s: str) -> str:
@@ -612,6 +628,8 @@ REV_KEYS = ("u", "m", "d", "uc", "b")  # umpire, match, decision, umpires_call (
 PROG_KEYS = ("p", "m", "i", "b", "r", "x1", "x2", "x3", "x4", "x5", "x6", "x7")
 # companion columns on p/NN.json (`ph`): one row per batting innings with deliveries, fixed 3 phases × runs/balls/4s/6s (PP / middle / death). 0 balls = he did not face in that phase. Test/FC and totals-only scrapes have none.
 PH_KEYS = ("p", "m", "i", "r0", "b0", "f0", "s0", "r1", "b1", "f1", "s1", "r2", "b2", "f2", "s2")
+# p/NN-vs.json (p the batter, o the bowler) and p/NN-vb.json (p the bowler, o the batter): career in format f; n innings they met, b balls, r runs off the bat, w outs, d dots
+H2H_KEYS = ("p", "f", "o", "n", "b", "r", "w", "d", "x4", "x6")
 # companion columns on p/NN.json (`mw` / `bw`): batter vs pace/spin and bowler vs LHB/RHB from profiles (style/hand), not ball-tracking. Each cell is r,b,out,f,s,d; 0 balls = no sample in that bucket.
 MW_KEYS = ("p", "m", "i", "pr", "pb", "po", "pf", "ps", "pd", "sr", "sb", "so", "sf", "ss", "sd")
 BW_KEYS = ("p", "m", "i", "lr", "lb", "lo", "lf", "ls", "ld", "rr", "rb", "ro", "rf", "rs", "rd")
@@ -696,7 +714,8 @@ def _one_team_names(m: dict) -> None:
         m[k] = [(r[0], r[1], one_team(r[2]), one_team(r[3]), *r[4:]) for r in m.get(k, [])]
 
 
-def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = None, days: dict[str, list[dict]] | None = None) -> dict:
+def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = None, days: dict[str, list[dict]] | None = None,
+             pairs: dict[tuple[int, str, str], list[int]] | None = None) -> dict:
     ms = sorted(canonical + provisional, key=lambda m: (m["date"], m["id"]))
     days_by_id, days_by_pair = _days_index(days or {})
     for m in ms:
@@ -764,7 +783,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
     pids = sorted({r[0] for m in ms for r in m["bat"]} | {r[0] for m in ms for r in m["bowl"]})
     pix = {p: i for i, p in enumerate(pids)}
 
-    shards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list), "pt": defaultdict(list), "xi": defaultdict(list), "pr": defaultdict(list), "ph": defaultdict(list), "mw": defaultdict(list), "bw": defaultdict(list)})
+    shards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list), "pt": defaultdict(list), "xi": defaultdict(list), "pr": defaultdict(list), "ph": defaultdict(list), "mw": defaultdict(list), "bw": defaultdict(list), "vs": defaultdict(list), "vb": defaultdict(list)})
     # umpire / referee registry ids from Base officials + named DRS reviews (provisional matches carry empty lists)
     uids = sorted({uid for m in ms for key in OFFICIAL_KEYS for uid in (m.get(key) or [])}
                   | {r[0] for m in ms for r in (m.get("reviews") or []) if r and r[0]})
@@ -786,6 +805,11 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
             return int(pid, 16) % NSHARD
         except ValueError:
             return 0
+
+    met = [(pix[bt], f, pix[bw], fig) for (f, bt, bw), fig in (pairs or {}).items() if bt in pix and bw in pix]
+    for name, rows in (("vs", met), ("vb", [(bw, f, bt, fig) for bt, f, bw, fig in met])):
+        for p, f, o, fig in sorted(rows, key=lambda r: (r[0], r[1], -r[3][1], r[2])):  # per player and format, most balls first
+            _push(shards[shard_of(pids[p])][name], H2H_KEYS, (p, f, o, *fig))
 
     inn_col, ov_col, fow_col, fowb_col, tg_col, dd_col = [], [], [], [], [], []
     short: list[int] = []  # matches whose stored ball-by-ball does not give the scorecard's totals
@@ -1167,7 +1191,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "teams": [{"n": t, "g": g} for t, g in A["teams"]], "venues": A["venues"], "events": A["events"],
              "hosts": A["hosts"], "umpires": ucols,
              "kinds": KINDS, "formats": FORMAT_NAMES, "reviews": list(REVIEW_DECISIONS),
-             "nshard": NSHARD, "pp": 1, "tg": 1, "um": 1, "ph": 1, "mw": 1, "sc": sheet.SHARDS, "ev": sorted(A.get("evshards", {}))}
+             "nshard": NSHARD, "pp": 1, "tg": 1, "um": 1, "ph": 1, "mw": 1, "vs": 1, "sc": sheet.SHARDS, "ev": sorted(A.get("evshards", {}))}
     if A.get("venueAliases"):
         index["venueAliases"] = A["venueAliases"]
     (out / "index.json").write_text(dump(index), encoding="utf-8")
@@ -1879,6 +1903,7 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
         add_checked_source_profiles(cx, data_dir)
     ident, review, cover = link_identity(cx, names, vb_dir, data_dir, stock, Counter(p for m in canonical for p in m.get("xi", [])))
     pdoc = profiles.build_json(profiles.load(data_dir), ident["s"])  # role / batting hand / bowling style per player, from data/profiles (fetched by cricket_site.profiles)
+    pairs = head_to_head(canonical)  # named batter v bowler records; reads the delivery pairs apply_matchups then drops
     apply_matchups(canonical, pdoc)  # batter vs pace/spin + bowler vs LHB/RHB from profile style/hand
     prov, pstat = load_provisional(data_dir, canonical, cx["names"])
     geo = _load_geo(geo_path)
@@ -1895,7 +1920,7 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
                 old_key, new_key = _norm_venue(old), _norm_venue(new)
                 if old_key in geo and new_key not in geo:
                     geo[new_key] = geo[old_key]
-    A = assemble(canonical, prov, geo, load_days(data_dir))
+    A = assemble(canonical, prov, geo, load_days(data_dir), pairs)
     if venue_aliases:
         vix = {v: i for i, v in enumerate(A["venues"])}
         A["venueAliases"] = {v: sorted(names) for v, names in venue_aliases.items() if v in vix}

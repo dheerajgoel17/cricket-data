@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-30 — web and app: player head to head, and the matchup "Average" row
+
+- **Path:** `matchup-splits.tsx` (web and app: new `PlayerHeadToHead`), `engine/matchups.js` (`rate`, `headToHeadRows`, `ballCoverage`), `store.headToHead`.
+- **Changed:** the player page lists records against named bowlers and batters, with how many innings the ball-by-ball covers; composed from the existing `DataTable`, `Button` and `Section`, no new variant or token. The Matchups row "Avg" held runs per ball; it is now "Average", runs per dismissal (empty while never out).
+- **Callers:** Player page (web and app); the design-system matchup preview.
+
 ## 2026-12-30 — web and app: Match Fancy stops before its own match
 
 - A finished match's Match Fancy rows, market page, ground note and share card are scored on the matches before it; they counted the match itself (`historyCut`, `engine/fancy-edge.js`; same rule as the player rows). No component or token change.
