@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-30 23:23 IST
+# Cricket value bets - 2026-12-31 00:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 30 prices
-- **smarkets**: ok, 556 prices
+- **smarkets**: ok, 538 prices
+- **feedl**: ok, 705 prices, 19 events
 - **feedk**: ok, 220 prices, 4 events
-- **feedl**: ok, 711 prices, 19 events
 - **feedf**: ok, 120 prices, 3 events
-- **feedg**: ok, 8 prices, 3 events
+- **feedg**: ok, 16 prices, 3 events
 - **feede**: ok, 318 prices, 13 events
-- **feedj**: ok, 421 prices, 6 events
+- **feedj**: ok, 511 prices, 7 events
 - **feedh**: ok, 2060 prices, 37 events
-- **feedi**: ok, 2141 prices, 21 events
+- **feedi**: ok, 2118 prices, 21 events
 
-Matches starting in next 168h: **27**, markets priced: **395**, value bets: **7** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **27**, markets priced: **398**, value bets: **7** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -36,9 +36,9 @@ Matches starting in next 168h: **27**, markets priced: **395**, value bets: **7*
 - **Australia vs New Zealand / G9182 batter_fours / Henry Nicholls under 7.5** - why: Model 63% vs market 49% for under 7.5 fours; form 8.5 fours/inn recency-weighted MULTI (n_eff 27.6; last 5: 0, 6, 12, 1, 24), bats in 98% of games played; venue unknown/unmatched (venue terms neutral); vs Australia: 7 inns avg 4.3; context adj: opposition strength -5%, vs this opposition -6%. Notes: 1 market source(s) for fair price; model 0.631 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-31 17:30 IST Acme vs Blue Star / Blue Star top batsman / Anamul Haque Enam @ 11.00 (smarkets): edge 58.5%, model 0.1988, market 0.1187
-- 12-31 17:30 IST Acme vs Blue Star / Top Batsman - Blue Star / Anamul Haque Enam @ 12.00 (feedh_d): edge 76.1%, model 0.1988, market 0.1187
+- 12-31 17:30 IST Acme vs Blue Star / Blue Star top batsman / Anamul Haque Enam @ 11.00 (smarkets): edge 57.2%, model 0.1953, market 0.1187
+- 12-31 17:30 IST Acme vs Blue Star / Top Batsman - Blue Star / Anamul Haque Enam @ 12.00 (feedh_d): edge 74.6%, model 0.1953, market 0.1187
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), GHK Properties (male), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 157.9s. Snapshot: `odds_20261230T175359Z.jsonl.gz`
+Runtime 190.3s. Snapshot: `odds_20261230T183043Z.jsonl.gz`
