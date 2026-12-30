@@ -39,10 +39,10 @@ jobs:
           done
       - name: Is this change OTA-safe
         shell: bash
-        run: node scripts/ota-check.mjs origin/main | tee ota.txt
+        run: node scripts/ota-check.mjs --since-release | tee ota.txt
       - name: Refuse a native change
         run: |
-          if grep -q "NEEDS A NEW BUILD" ota.txt; then echo "This change needs a new APK, not an update." >&2; exit 1; fi
+          if grep -q "NEEDS A NEW BUILD" ota.txt; then echo "Something native changed since this app version was set, so installed apps may lack it. Release a new APK with a higher version (docs/OPERATIONS.md, App updates)." >&2; exit 1; fi
       - name: Install
         working-directory: mobile
         run: npm ci
