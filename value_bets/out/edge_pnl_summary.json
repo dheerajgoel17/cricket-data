@@ -1,15 +1,15 @@
 {
- "generated_at_utc": "2026-12-30T02:36:55Z",
- "n": 391,
- "pnl_u": 15.289,
+ "generated_at_utc": "2026-12-30T03:37:50Z",
+ "n": 392,
+ "pnl_u": 14.289,
  "by": {
   "model|?|batter_runs": {
-   "n": 73,
+   "n": 74,
    "won": 31,
-   "lost": 29,
+   "lost": 30,
    "push": 0,
    "void": 13,
-   "pnl_u": -2.192
+   "pnl_u": -3.192
   },
   "model|?|batter_milestone": {
    "n": 96,

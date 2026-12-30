@@ -14,26 +14,6 @@
   "start_utc": "2027-01-01T05:00:00Z",
   "alerted_at": "2026-12-28T06:33:58.373155+00:00"
  },
- "male|Otago Volts|Wellington Firebirds|2026-12-30|batter_runs||Max Chu under 19.5|19.5|under": {
-  "edge": 0.0542,
-  "start_utc": "2026-12-30T03:20:00Z",
-  "alerted_at": "2026-12-28T13:33:32.987508+00:00"
- },
- "male|Auckland Aces|Canterbury|2026-12-30|batter_runs||Leo Carter under 16.5|16.5|under": {
-  "edge": 0.0501,
-  "start_utc": "2026-12-30T02:45:00Z",
-  "alerted_at": "2026-12-29T01:36:29.342041+00:00"
- },
- "male|Otago Volts|Wellington Firebirds|2026-12-30|batter_runs||Muhammad Abbas under 19.5|19.5|under": {
-  "edge": 0.0637,
-  "start_utc": "2026-12-30T03:20:00Z",
-  "alerted_at": "2026-12-29T01:36:29.342041+00:00"
- },
- "male|Otago Volts|Wellington Firebirds|2026-12-30|batter_runs||Jesse Tashkoff under 18.5|18.5|under": {
-  "edge": 0.0597,
-  "start_utc": "2026-12-30T03:20:00Z",
-  "alerted_at": "2026-12-29T01:36:29.342041+00:00"
- },
  "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Josh Clarkson under 18.5|18.5|under": {
   "edge": 0.0601,
   "start_utc": "2026-12-30T04:45:00Z",
