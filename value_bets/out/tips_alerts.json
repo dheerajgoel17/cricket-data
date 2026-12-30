@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T10:49:56Z",
+ "generated_at_utc": "2026-12-30T11:03:49Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 143.0,
+   "hours_after_end": 143.2,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-12-29T16:00Z",
    "format": "T20",
    "ended_utc": "2026-12-29T19:49:37Z",
-   "hours_after_end": 15.0,
+   "hours_after_end": 15.2,
    "kind": "fancy",
    "market": "match_winner"
   }
@@ -68,7 +68,6 @@
   "del-vs-hp-86th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143O": "2026-12-27T13:50:53Z",
   "del-vs-mah-102nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1444": "2026-12-29T13:53:02Z",
   "dmi-vs-hyh-24th-t20-national-t20-cup-silver-2026-match-updates-15O4": "2026-12-23T10:20:19Z",
-  "dmi-vs-qub-20th-t20-national-t20-cup-silver-2026-match-updates-15O0": "2026-12-22T10:53:27Z",
   "fac-vs-pem-30th-t20-national-t20-cup-silver-2026-match-updates-15OA": "2026-12-25T09:46:49Z",
   "fac-vs-rar-27th-t20-national-t20-cup-silver-2026-match-updates-15O7": "2026-12-24T10:01:49Z",
   "frt-vs-ser-8th-t20-d3-t20-trophy-2026-27-match-updates-15MX": "2026-12-28T16:52:44Z",
@@ -90,7 +89,6 @@
   "hyd-vs-mum-79th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143L": "2026-12-24T13:46:37Z",
   "hyd-vs-saur-104th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144A": "2026-12-29T13:53:02Z",
   "hyh-vs-pem-28th-t20-national-t20-cup-silver-2026-match-updates-15O8": "2026-12-24T09:19:46Z",
-  "hyh-vs-rar-19th-t20-national-t20-cup-silver-2026-match-updates-15NZ": "2026-12-22T10:53:27Z",
   "idn-w-vs-phi-w-1st-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q4": "2026-12-29T03:53:44Z",
   "idn-w-vs-phi-w-2nd-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q5": "2026-12-29T09:28:38Z",
   "idn-w-vs-phi-w-3rd-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q6": "2026-12-30T04:49:25Z",
@@ -101,7 +99,6 @@
   "ind-w-vs-sa-w-1st-t20i-india-women-tour-of-south-africa-2026-match-updates-146E": "2026-12-26T19:19:24Z",
   "ind-w-vs-sa-w-2nd-t20i-india-women-tour-of-south-africa-2026-match-updates-146F": "2026-12-29T19:49:37Z",
   "ind-w-vs-sa-w-3rd-odi-india-women-tour-of-south-africa-2026-match-updates-146D": "2026-12-22T17:53:52Z",
-  "isl-vs-lab-18th-t20-national-t20-cup-silver-2026-match-updates-15NY": "2026-12-22T10:53:27Z",
   "isl-vs-lae-26th-t20-national-t20-cup-silver-2026-match-updates-15O6": "2026-12-24T10:01:49Z",
   "isl-vs-pem-29th-t20-national-t20-cup-silver-2026-match-updates-15O9": "2026-12-25T12:52:21Z",
   "isl-vs-pep-29th-t20-national-t20-cup-silver-2026-match-updates-15O9": "2026-12-25T10:21:42Z",
