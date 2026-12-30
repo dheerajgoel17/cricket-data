@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-30 — app: data credit and licence
+
+- The app's Leagues tab ends with an About group (`Section` + `ListRow`, no new variant) opening the info sheet's new `data` topic; the info sheet can now carry one outside link (`Info.link`). The site already said this on its terms page.
+
 ## 2026-12-30 — web and app: Match Fancy stops before its own match
 
 - A finished match's Match Fancy rows, market page, ground note and share card are scored on the matches before it; they counted the match itself (`historyCut`, `engine/fancy-edge.js`; same rule as the player rows). No component or token change.

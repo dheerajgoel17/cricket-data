@@ -24,6 +24,7 @@ import { ChevronRight } from "@/ui/icons";
 import { Working } from "@/ui/motion";
 import { LeagueBadge } from "@/ui/team-badge";
 import { TournamentStats } from "@/ui/tournament-stats";
+import { ListRow, Section } from "@/ui/list";
 import { UpcomingLeague } from "@/ui/upcoming-league";
 import { cap, color, font, radius, space, type, fs, rhythm, t, w, icon } from "@/ui/tokens";
 import { useTabDockScroll } from "@/components/tab-dock-scroll";
@@ -86,6 +87,11 @@ function Leagues() {
             </View>
           </>
         )}
+        <View style={styles.credit}>
+          <Section title="About">
+            <ListRow first title="Data credit and licence" sub="Where the match history comes from" onPress={() => push("/info/data")} />
+          </Section>
+        </View>
       </LiquidScroll>
     </View>
     </DockTarget>
@@ -97,6 +103,7 @@ const styles = StyleSheet.create({
   all: { flexDirection: "row", alignItems: "center", gap: 2 },
   allText: { ...t.calloutLabel, color: color["muted-foreground"] },
   emptyPad: { padding: space.gutter },
+  credit: { paddingHorizontal: space.gutter, paddingTop: space.stack },
   chips: { gap: space.tight, paddingHorizontal: space.gutter, paddingVertical: space.snug },
   chip: { height: 40, flexDirection: "row", alignItems: "center", gap: space.tight, paddingLeft: 8, paddingRight: space.snug + 2, borderRadius: radius.chip, backgroundColor: color.card },
   chipOn: { backgroundColor: color.primary },
