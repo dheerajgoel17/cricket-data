@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-30 06:00 IST
+# Cricket value bets - 2026-12-30 07:01 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 23 prices
-- **smarkets**: ok, 455 prices
-- **feedl**: ok, 766 prices, 16 events
+- **moviodds_bet365**: ok, 19 prices
+- **smarkets**: ok, 488 prices
+- **feedl**: ok, 764 prices, 16 events
 - **feedk**: ok, 298 prices, 8 events
 - **feedg**: ok, 40 prices, 5 events
-- **feede**: ok, 266 prices, 11 events
+- **feede**: ok, 266 prices, 10 events
 - **feedf**: ok, 290 prices, 7 events
-- **feedh**: ok, 1742 prices, 36 events
-- **feedj**: ok, 677 prices, 10 events
-- **feedi**: ok, 1663 prices, 24 events
+- **feedj**: ok, 645 prices, 9 events
+- **feedh**: ok, 1742 prices, 35 events
+- **feedi**: ok, 1652 prices, 23 events
 
-Matches starting in next 168h: **24**, markets priced: **270**, value bets: **10** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **21**, markets priced: **270**, value bets: **9** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -27,7 +27,6 @@ Matches starting in next 168h: **24**, markets priced: **270**, value bets: **10
 | 12-30 13:45 IST | Perth Scorchers vs Sydney Thunder | 1st innings - Green, Chris total | Chris Green under 12.5 | 1.90 @ feedf_p | 1.78 | 0.6378 | 6.8% | 1.88% | medium |
 | 12-30 17:30 IST | Seven Rings Cement vs Walton | 1st innings - Das, Liton total | Liton Das under 21.5 | 1.90 @ feedf_p | 1.81 | 0.6181 | 5.1% | 1.42% | medium |
 | 12-31 13:45 IST | Adelaide Strikers vs Melbourne Stars | M13700 batter_runs | Mackenzie Harvey under 17.5 | 1.82 @ feedj_d | 1.71 | 0.6475 | 6.4% | 1.96% | medium |
-| 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.36 @ feedi_d | 1.27 | 0.8492 | 7.2% | 2.00% | medium |
 
 ### Why / notes per bet
 - **Canterbury Kings vs Auckland Aces / 1st innings - Carter, Leo total / Leo Carter under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 11.6; last 5: 23, 54, 4, 20, 39), bats in 78% of games played; at Hagley Oval, Christchurch: 24 inns avg 17.8; weather: high humidity 80%. Notes: 3 market source(s) for fair price; model 0.617 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
@@ -39,11 +38,10 @@ Matches starting in next 168h: **24**, markets priced: **270**, value bets: **10
 - **Perth Scorchers vs Sydney Thunder / 1st innings - Green, Chris total / Chris Green under 12.5** - why: Model 64% vs market 50% for under 12.5 runs; form 13.8 runs/inn recency-weighted T20 (n_eff 60.6; last 5: 26, 32, 24, 19, 33), bats in 69% of games played; vs Perth Scorchers: 11 inns avg 9.0; context adj: opposition strength -4%. Notes: 4 market source(s) for fair price; model 0.638 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Seven Rings Cement vs Walton / 1st innings - Das, Liton total / Liton Das under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 53.2; last 5: 23, 44, 35, 5, 6), bats in 96% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 3 inns avg 34.0; context adj: opposition strength -7%; weather: high humidity 85%. Notes: 2 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Adelaide Strikers vs Melbourne Stars / M13700 batter_runs / Mackenzie Harvey under 17.5** - why: Model 65% vs market 53% for under 17.5 runs; form 17.5 runs/inn recency-weighted T20 (n_eff 12.4; last 5: 35, 14, 48, 14, 1), bats in 86% of games played; at Adelaide Oval, Adelaide: 7 inns avg 18.7; vs Melbourne Stars: 9 inns avg 26.7; context adj: opposition strength -1%; weather: cloud cover 78%. Notes: 2 market source(s) for fair price; model 0.647 vs market 0.533; assumes bet void if player doesn't bat/bowl - check book rules
-- **Melbourne Renegades vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 73% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 41.3; last 5: 28, 40, 42, 94, 19), bats in 92% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 22.3; vs Melbourne Renegades: 14 inns avg 34.0; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.849 vs market 0.734; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
 - 12-30 13:00 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 31.8%, model 0.1936, market 0.184
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), GHK Properties (male), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 140.1s. Snapshot: `odds_20261230T003045Z.jsonl.gz`
+Runtime 153.6s. Snapshot: `odds_20261230T013105Z.jsonl.gz`
