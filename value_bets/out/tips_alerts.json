@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T08:12:28Z",
+ "generated_at_utc": "2026-12-30T08:17:57Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 140.3,
+   "hours_after_end": 140.4,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-12-29T16:00Z",
    "format": "T20",
    "ended_utc": "2026-12-29T19:49:37Z",
-   "hours_after_end": 12.4,
+   "hours_after_end": 12.5,
    "kind": "fancy",
    "market": "match_winner"
   }
@@ -63,6 +63,7 @@
   "chw-vs-wbw-1st-t20-womens-super-smash-2026-27-match-updates-155D": "2026-12-27T02:21:45Z",
   "cib-vs-ser-5th-t20-d3-t20-trophy-2026-27-match-updates-15MU": "2026-12-26T10:22:51Z",
   "cmw-vs-osw-3rd-t20-womens-super-smash-2026-27-match-updates-155F": "2026-12-27T02:53:52Z",
+  "cs-vs-nb-6th-t20-super-smash-2026-27-match-updates-14TQ": "2026-12-30T08:17:56Z",
   "cs-vs-wel-1st-t20-super-smash-2026-27-match-updates-14TL": "2026-12-27T05:53:38Z",
   "del-vs-hp-86th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143O": "2026-12-27T13:50:53Z",
   "del-vs-mah-102nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1444": "2026-12-29T13:53:02Z",
