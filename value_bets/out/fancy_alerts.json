@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T20:36:08Z",
+ "generated_at_utc": "2026-12-30T21:36:12Z",
  "window": 20,
  "min_edge": 0.15,
  "max_edge": 0.6,
@@ -605,29 +605,6 @@
    "bat_first": false
   },
   {
-   "alert_id": "2027-01-03-south-africa-v-england|overs_10|England|1|over",
-   "fixture_id": "2027-01-03-south-africa-v-england",
-   "match": "South Africa vs England",
-   "format": "Test",
-   "series": "ENG vs SA 2026-27",
-   "start_utc": "2027-01-03T08:30:00Z",
-   "start_ist": "2027-01-03 14:00 IST",
-   "key": "overs_10",
-   "team": "England",
-   "inn": 1,
-   "side": "over",
-   "line": 33.5,
-   "best_odds": 1.46,
-   "best_source": "Dafabet",
-   "hits": 17,
-   "played": 19,
-   "window": 20,
-   "chance": 0.8045,
-   "edge": 0.1746,
-   "edge_pct": 17.5,
-   "bat_first": false
-  },
-  {
    "alert_id": "2027-01-03-india-v-zimbabwe|highest_over||0|under",
    "fixture_id": "2027-01-03-india-v-zimbabwe",
    "match": "India vs Zimbabwe",
@@ -648,29 +625,6 @@
    "chance": 0.5983,
    "edge": 0.1726,
    "edge_pct": 17.3,
-   "bat_first": false
-  },
-  {
-   "alert_id": "2027-01-03-south-africa-v-england|overs_15|England|1|over",
-   "fixture_id": "2027-01-03-south-africa-v-england",
-   "match": "South Africa vs England",
-   "format": "Test",
-   "series": "ENG vs SA 2026-27",
-   "start_utc": "2027-01-03T08:30:00Z",
-   "start_ist": "2027-01-03 14:00 IST",
-   "key": "overs_15",
-   "team": "England",
-   "inn": 1,
-   "side": "over",
-   "line": 52.5,
-   "best_odds": 1.52,
-   "best_source": "Dafabet",
-   "hits": 16,
-   "played": 19,
-   "window": 20,
-   "chance": 0.7615,
-   "edge": 0.1574,
-   "edge_pct": 15.7,
    "bat_first": false
   }
  ]
