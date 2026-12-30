@@ -2,6 +2,8 @@
 // and, if that slot has no run yet, starts the workflow through the REST API (workflow_dispatch). The workflows keep their own `schedule:` as a fallback, so a late GitHub run never doubles one: a run created inside the slot, or one still running, means "skip".
 // Worker secret (never in this file): GITHUB_DISPATCH_TOKEN, a fine-grained token limited to this repository with Actions read and write. Worker variables (wrangler.jsonc): GITHUB_REPO (owner/name) and DISPATCH_REF (default main).
 // Nothing in a tick throws: a failing job is logged and counted and the others carry on. GET /status says what each job last did (no secrets).
+// GitHub's run list can lag (30 Dec 2026: runs started a minute earlier were missing from it, so fresh instances started one slot again every minute or two), so the slot each job was last started
+// for is also kept in one Durable Object (SlotMemory), which outlives the instance. The list still decides whether a slot nobody remembers is free.
 import { JOBS, MIN, HOUR, nextSlot, slotStart } from "./slots.js";
 
 const API = "https://api.github.com";
@@ -41,6 +43,33 @@ const runsPath = (file, cfg, extra = "") => `${file}/runs?branch=${encodeURIComp
 const real = (runs) => (runs?.workflow_runs || []).filter((r) => !PR_EVENTS.has(r.event));
 const brief = (r) => (r ? { created_at: r.created_at, event: r.event, status: r.status, conclusion: r.conclusion } : null);
 
+/** The one object that holds, per workflow file, the slot it was last started for. GET-like: a POST with {} answers every slot; {file, slot} keeps one. */
+export class SlotMemory {
+  constructor(state) { this.storage = state.storage; }
+  async fetch(request) {
+    const { file, slot } = await request.json();
+    if (file) await this.storage.put(file, slot);
+    return Response.json(Object.fromEntries(await this.storage.list()));
+  }
+}
+
+/** The Worker's side of SlotMemory, or null without the binding. It never throws: with the object unreachable the run list alone decides. */
+const slotMemory = (env) => {
+  const ns = env?.SLOTS;
+  if (!ns) return null;
+  const ask = async (body) => {
+    try {
+      const r = await ns.get(ns.idFromName("slots")).fetch("https://slots/", { method: "POST", body: JSON.stringify(body), signal: AbortSignal.timeout(FETCH_MS) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (e) {
+      console.error(`scheduler: slot memory: ${short(e)}`);
+      return {};
+    }
+  };
+  return { read: () => ask({}), keep: (file, slot) => ask({ file, slot }) };
+};
+
 /** What to do for one job at `now`: "dispatch", or why not. Pure, given the runs GitHub lists (newest first). */
 export function decide(job, runs, now) {
   const slot = slotStart(job, now), mine = real(runs);
@@ -55,7 +84,7 @@ export function createScheduler({ fetchImpl = (...a) => globalThis.fetch(...a), 
   const stats = { since: null, ticks: 0, dispatched: 0, skipped: 0, failed: 0 };
   let cache = null;
 
-  async function runJob(job, cfg, now) {
+  async function runJob(job, cfg, now, memory, kept) {
     const call = api(cfg, fetchImpl), m = memo.get(job.file) || {}, slot = slotStart(job, now);
     const out = (action, extra = {}) => {
       const o = { workflow: job.file, slot: new Date(slot).toISOString(), action, ...extra };
@@ -65,6 +94,10 @@ export function createScheduler({ fetchImpl = (...a) => globalThis.fetch(...a), 
     try {
       if (m.handled === slot) return { workflow: job.file, slot: new Date(slot).toISOString(), action: "idle" };
       if (m.retryAt > now) return { workflow: job.file, slot: new Date(slot).toISOString(), action: "idle", reason: "backoff" };
+      if (kept[job.file] === slot) {
+        memo.set(job.file, { handled: slot });
+        return out("skipped", { reason: "started" });
+      }
       const d = decide(job, await call("GET", runsPath(job.file, cfg)), now);
       if (d.action === "skip") {
         if (d.handled) memo.set(job.file, { handled: slot });
@@ -72,6 +105,7 @@ export function createScheduler({ fetchImpl = (...a) => globalThis.fetch(...a), 
       }
       await call("POST", `${job.file}/dispatches`, { ref: cfg.ref });
       memo.set(job.file, { handled: slot });
+      await memory?.keep(job.file, slot);
       return out("dispatched");
     } catch (e) {
       memo.set(job.file, { ...m, retryAt: now + RETRY_MS });
@@ -88,7 +122,11 @@ export function createScheduler({ fetchImpl = (...a) => globalThis.fetch(...a), 
       console.error(`scheduler: ${cfg.error}`);
       return { ok: false, at, error: cfg.error, counts: { dispatched: 0, skipped: 0, failed: 0 }, jobs: [] };
     }
-    const jobs = await Promise.all(JOB_LIST.map((j) => runJob(j, cfg, now).catch((e) => ({ workflow: j.file, action: "failed", error: short(e) }))));
+    const memory = slotMemory(env);
+    // read only when some job still has something to ask: an instance that has handled every slot costs nothing
+    const open = JOB_LIST.some((j) => memo.get(j.file)?.handled !== slotStart(j, now));
+    const kept = memory && open ? await memory.read() : {};
+    const jobs = await Promise.all(JOB_LIST.map((j) => runJob(j, cfg, now, memory, kept).catch((e) => ({ workflow: j.file, action: "failed", error: short(e) }))));
     const counts = { dispatched: 0, skipped: 0, failed: 0 };
     for (const j of jobs) if (counts[j.action] != null) counts[j.action]++;
     for (const k of Object.keys(counts)) stats[k] += counts[k];
