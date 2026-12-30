@@ -28,5 +28,15 @@
   "edge": 0.0515,
   "start_utc": "2027-01-03T23:30:00Z",
   "alerted_at": "2026-12-30T14:39:58.351473+00:00"
+ },
+ "male|India|Zimbabwe|2027-01-03|batter_sixes||Rohit Gurunath Sharma under 0.5|0.5|under": {
+  "edge": 0.1035,
+  "start_utc": "2027-01-03T08:30:00Z",
+  "alerted_at": "2026-12-30T15:54:06.755411+00:00"
+ },
+ "male|India|Zimbabwe|2027-01-03|batter_milestone||Rohit Sharma 50+ no|49.5|under": {
+  "edge": 0.0553,
+  "start_utc": "2027-01-03T08:30:00Z",
+  "alerted_at": "2026-12-30T15:54:06.755411+00:00"
  }
 }
