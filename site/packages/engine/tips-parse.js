@@ -49,8 +49,16 @@ export function parseOddsWords(raw) {
   return Number.isFinite(n) && n >= 1.01 ? n : null;
 }
 
+/** A rate in paisa is the profit on one unit: "75 paisa" is decimal 1.75, never 75. */
+function paisaOdds(raw) {
+  const m = /(?<![\d.])(\d{1,3})\s*(?:paisa|paise)\b/i.exec(String(raw || ""));
+  return m && Number(m[1]) ? (100 + Number(m[1])) / 100 : null;
+}
+
 export function extractOdds(raw) {
   raw = String(raw || "").replace(/https?:\/\/\S+|#\w+/gi, "");
+  const paisa = paisaOdds(raw);
+  if (paisa != null) return paisa;
   const words = parseOddsWords(raw);
   if (words != null) return words;
   if (/(?:@\s*|\bat\s+|\bodds\s*:?\s*)evens?\b/i.test(raw)) return 2;
@@ -271,7 +279,10 @@ export function tipMarketText(text, tipsterKey) {
   if (tipsterSetting(tipsterKey, "boundary_rewrite"))
     return raw.replace(/\b(total\s+)boundaries\s+overs?(\s+(?:not|no)\s+\d+(?:\.\d+)?\b)/gi, "$1no-boundary overs$2");
   if (!tipsterSetting(tipsterKey, "terse_runline")) return raw;
-  return raw.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+(over|under)[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
+  // "<team> over 91 backed in 10 overs": the score after 10 overs, not the whole innings
+  const windowed = raw.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+(over|under)[ \t]+(\d{2,3})((?:[ \t]+backed\b[^\n]*?)?)[ \t]+in[ \t]+(\d{1,2})[ \t]*overs?\b([^\n]*)$/gim,
+    (all, team, side, line, mid, overs, tail) => bossSide(team) ? `${team} ${overs} Over Runs ${line} ${side.toLowerCase() === "over" ? "Yes" : "No"}${mid}${tail}` : all);
+  return windowed.replace(/^([A-Za-z][A-Za-z0-9 .&'-]{0,40}?)[ \t]+(over|under)[ \t]+([1-9]\d{2})([ \t]+backed with[ \t]+\d+(?:\.\d+)?[ \t]+points?)?(?=[ \t]*(?:(?:@|at\b)[ \t]*(?:\d+(?:\.\d+)?|evens?)[ \t]*)?$)/gim,
     (all, team, side, line, stake) => bossSide(team) ? team + " lambi " + line + (side.toLowerCase() === "over" ? " Yes" : " No") + (stake || "") : all);
 }
 
@@ -373,7 +384,7 @@ export function parseTipText(text) {
     pick = {
       kind: "fancy", team: draw ? "" : cleanName(won.sel), inn: 0, market: draw ? "match_draw" : "match_winner",
       side: back ? "over" : "under", line: 0.5, ...stakeBits, action: back ? "back" : "lay",
-      odds: extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
+      odds: paisaOdds(raw) ?? extractOdds(`@ ${won.odds}`) ?? 1.85, ...matchBits,
     };
   }
   const free = /\btotal\s+(?:match\s+)?(?:no[- ]boundar(?:y|ies)\s+overs?|boundary[- ]free\s+overs?|overs?\s+without\s+(?:a\s+)?boundar(?:y|ies))\s+(?:(?<side>over|under|yes|no|not)\s+(?<line>\d+(?:\.\d+)?)|(?<xline>\d+(?:\.\d+)?)\s+(?<xside>over|under|yes|no|not))\b/i.exec(raw)?.groups;
