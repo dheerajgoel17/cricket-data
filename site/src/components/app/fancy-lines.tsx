@@ -4,7 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { ChartBarIcon } from "@heroicons/react/24/outline";
 import { bookName } from "@cricket/engine/lines.js";
 import { fancyVerdict, foldFancy, VERDICT_LABEL } from "@cricket/engine/fancy-edge.js";
-import { edgeTag } from "@cricket/engine/props-view.js";
+import { edgeTag, rateText, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 import { Button } from "@/components/ui/button";
 import { BookBadge } from "./book-badge";
 import { TeamBadge } from "./badges";
@@ -128,7 +128,7 @@ export function FancyHitRate({ r }: { r: any }) {
   const tone = isToss(r) ? "text-foreground" : rateTone(p, r.played);
   return (
     <span className={cn("font-condensed text-body font-label tabular-nums", tone)}>
-      {Math.round(p * 100)}%<span className="font-copy text-muted-foreground"> · {r.played}</span>
+      {rateText(p, r.played)}{r.played >= MIN_TONE_GAMES ? <span className="font-copy text-muted-foreground"> · {r.played}</span> : null}
     </span>
   );
 }

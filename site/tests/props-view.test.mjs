@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MIN_TONE_GAMES, profileParts, edgeTag, expectedEnd, expectedLabel, figureNote, groundNote, homeProps, modelProbLabel, modelSide, nbFitTag, rateBand, rowStatLabel, seriesChips, sideRate } from "@cricket/engine/props-view.js";
+import { MIN_TONE_GAMES, profileParts, edgeTag, expectedEnd, expectedLabel, figureNote, groundNote, homeProps, modelProbLabel, modelSide, nbFitTag, rateBand, rateText, rowStatLabel, seriesChips, sideRate } from "@cricket/engine/props-view.js";
 
 // shrunk chance = (hits + 10 * market chance) / (played + 10); edge = chance * price - 1 (stats.js sideEdge)
 
@@ -130,6 +130,7 @@ test("figureNote: the edge in points, else the games held where there are too fe
   assert.deepEqual(figureNote(0.67, 6, 0.2, true), { text: "of 6", band: "mid" });
   assert.equal(figureNote(0.5, 10, null), null);
   assert.equal(figureNote(null, 0, null), null);
+  assert.equal(figureNote(1, 4, null), null); // the figure already says "4/4"
 });
 
 test("rowStatLabel: only the long performance label is shortened", () => {
@@ -137,4 +138,15 @@ test("rowStatLabel: only the long performance label is shortened", () => {
   assert.equal(rowStatLabel("fours"), "Fours");
   assert.equal(rowStatLabel("caught"), "Caught");
   assert.equal(rowStatLabel("mystery"), "mystery");
+});
+
+test("rateText: a count under 5 games, a percent from 5", () => {
+  assert.equal(rateText(1, 1), "1/1");
+  assert.equal(rateText(0, 2), "0/2");
+  assert.equal(rateText(2 / 3, 3), "2/3");
+  assert.equal(rateText(0.6667, 3), "2/3"); // a published rate is rounded
+  assert.equal(rateText(0.75, 4), "3/4");
+  assert.equal(rateText(0.6, 5), "60%");
+  assert.equal(rateText(0.5, null), "50%");
+  assert.equal(rateText(null, 0), "–");
 });

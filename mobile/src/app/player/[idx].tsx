@@ -62,7 +62,7 @@ import { PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
 import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStrong, w, state, icon, metric, surface } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 import { WindowPills } from "@/ui/window-pills";
-import { MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
+import { MIN_TONE_GAMES, rateText } from "@cricket/engine/props-view.js";
 import { PlayerPhaseHeat } from "@/ui/phase-heat";
 
 const HOME_AWAY: [string, string][] = [["", "any"], ["home", "home"], ["away", "away"], ["neutral", "neutral"]];
@@ -297,7 +297,7 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
           <View style={styles.statRow}>
             <View style={styles.statCell}>
               <Text style={styles.statCap}>Hit rate</Text>
-              {cur.p == null ? <Text style={styles.statValue}>–</Text> : <CountUp value={Math.round(cur.p * 100)} suffix="%" style={[styles.statValue, { color: cur.played < MIN_TONE_GAMES ? color.foreground : cur.p >= 0.5 ? color.primary : color.miss }]} />}
+              {cur.p == null || cur.played < MIN_TONE_GAMES ? <Text style={styles.statValue}>{rateText(cur.p, cur.played)}</Text> : <CountUp value={Math.round(cur.p * 100)} suffix="%" style={[styles.statValue, { color: cur.p >= 0.5 ? color.primary : color.miss }]} />}
             </View>
             <View style={[styles.statCell, styles.statSep]}>
               <Text style={styles.statCap} numberOfLines={1}>{cur.label} avg</Text>
@@ -352,9 +352,9 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
                   style={({ pressed }) => [styles.lane, i === 0 && styles.laneSplit, on && styles.laneOn, pressed && state.pressed]}
                 >
                   <Text style={styles.laneCap}>{lane} {line}</Text>
-                  <Text style={[styles.laneRate, lane === "over" && { color: color.primary }]}>{p == null ? "–" : `${(p * 100).toFixed(1)}%`}</Text>
+                  <Text style={[styles.laneRate, lane === "over" && { color: color.primary }]}>{p == null || hist.played < MIN_TONE_GAMES ? rateText(p, hist.played) : `${(p * 100).toFixed(1)}%`}</Text>
                   <View style={styles.meterTrack}><View style={[styles.meterFill, lane === "over" ? styles.meterOver : styles.meterUnder, { width: `${Math.round((p ?? 0) * 100)}%` }]} /></View>
-                  <Text style={styles.laneFoot}>{hist.hits} of {hist.played} · fair {odds(fair)}</Text>
+                  <Text style={styles.laneFoot}>{hist.played < MIN_TONE_GAMES ? "" : `${hist.hits} of ${hist.played} · `}fair {odds(fair)}</Text>
                 </Press>
               );
             })}

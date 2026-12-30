@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { figureNote, rateBand } from "@cricket/engine/props-view.js";
+import { figureNote, rateBand, rateText } from "@cricket/engine/props-view.js";
 import { Text } from "@/ui/text";
 import { color, d, figure, space, type, w } from "@/ui/tokens";
 
@@ -18,7 +18,7 @@ export function ScanFigure({ label, p, n, edge, out }: { label: string; p: numbe
   return (
     <View style={styles.col}>
       <Text style={styles.label} numberOfLines={1} maxFontSizeMultiplier={1}>{label}</Text>
-      <Text style={[styles.value, { color: rateColor(p, n) }]} numberOfLines={1} maxFontSizeMultiplier={1.2}>{p == null ? "–" : `${Math.round(p * 100)}%`}</Text>
+      <Text style={[styles.value, { color: rateColor(p, n) }]} numberOfLines={1} maxFontSizeMultiplier={1.2}>{rateText(p, n)}</Text>
       {note ? <Text style={[styles.note, { color: BAND[note.band] }]} numberOfLines={1} maxFontSizeMultiplier={1}>{note.text}</Text> : null}
     </View>
   );

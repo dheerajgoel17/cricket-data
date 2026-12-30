@@ -77,7 +77,7 @@ function LivePlayerTotalDemo() {
   return <PropRow r={r} soFar={null} out={false} />;
 }
 
-function ScanFancyRow({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: "Hit" | "Miss" }) {
+function ScanFancyRow({ inPlay = false, stamp, thin = false }: { inPlay?: boolean; stamp?: "Hit" | "Miss"; thin?: boolean }) {
   return (
     <li className="border-t border-hairline first:border-t-0">
       <div className="grid min-h-row w-full grid-cols-[var(--control)_minmax(0,1fr)_auto_auto] items-center gap-snug px-gutter py-snug">
@@ -96,7 +96,7 @@ function ScanFancyRow({ inPlay = false, stamp }: { inPlay?: boolean; stamp?: "Hi
             {stamp ? <ResultStamp kind={stamp} /> : null}
           </span>
         </span>
-        <ScanFigure label="Hit" p={0.6} n={10} edge={0.08} />
+        {thin ? <ScanFigure label="Hit" p={1} n={1} edge={null} /> : <ScanFigure label="Hit" p={0.6} n={10} edge={0.08} />}
         <MiniBars last={LAST.map((x) => ({ ...x, v: x.v == null ? null : Math.round((x.v / 24.5) * 12) }))} line={12.5} />
       </div>
     </li>
@@ -239,6 +239,7 @@ export function RowDensityDemos() {
             <span className="label-cap text-caption text-muted-foreground">Fancy</span>
             <PhoneShell>
               <ScanFancyRow />
+              <ScanFancyRow thin />
             </PhoneShell>
           </div>
         </div>

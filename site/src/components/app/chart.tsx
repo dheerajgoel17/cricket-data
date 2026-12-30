@@ -36,8 +36,8 @@ export function ChartBars({ entries, line, side, label, onSelect, height = 340, 
                 <button key={entries.length - 1 - i} type="button" title={tip} aria-label={tip} onClick={() => onSelect?.(e, s)}
                   className={cn("flex h-full cursor-pointer items-end border-0 bg-transparent p-0 hover:brightness-110", col)}>
                   {e.value == null
-                    ? <div className="h-5 w-full self-end rounded-[3px] bg-dnp" />
-                    : <div style={{ height: `${pct}%` }} className={cn("flex w-full items-end justify-center rounded-[3px] pb-hair text-callout font-label motion-safe:transition-[height,background-color] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]", e.value === 0 || s === "miss" ? "bg-miss text-background" : s === "push" ? "bg-amber text-background" : "bg-hit text-background")}>{e.value}</div>}
+                    ? <div className="mx-auto h-5 w-full max-w-24 self-end rounded-[3px] bg-dnp" />
+                    : <div style={{ height: `${pct}%` }} className={cn("mx-auto flex w-full max-w-24 items-end justify-center rounded-[3px] pb-hair text-callout font-label motion-safe:transition-[height,background-color] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]", e.value === 0 || s === "miss" ? "bg-miss text-background" : s === "push" ? "bg-amber text-background" : "bg-hit text-background")}>{e.value}</div>}
                 </button>
               );
             })}

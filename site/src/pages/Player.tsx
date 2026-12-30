@@ -24,7 +24,7 @@ import { STATS } from "@cricket/engine/rules.js";
 import { sideEdge } from "@cricket/engine/stats.js";
 import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { barState, gameOfMatch, windowRate, windowRates } from "@cricket/engine/windows.js";
-import { profileParts, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
+import { profileParts, MIN_TONE_GAMES, rateText } from "@cricket/engine/props-view.js";
 import { loadJson, useData } from "@/lib/data";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { freshState, linesQuery, stateQuery } from "@/lib/queries";
@@ -109,9 +109,9 @@ function Gauge({ p, n, caption }: { p: number | null; n: number; caption: string
   const ring = (stroke: string, dash: string) => <circle cx="24" cy="24" r="19" fill="none" stroke={stroke} strokeWidth="4" strokeDasharray={dash} strokeLinecap="round" transform="rotate(135 24 24)" />;
   return (
     <div className="grid shrink-0 justify-items-center gap-hair">
-      <svg viewBox="0 0 48 48" className="size-16 lg:size-20" role="img" aria-label={`${caption} ${p == null ? "none" : `${Math.round(arc * 100)}%`}`}>
+      <svg viewBox="0 0 48 48" className="size-16 lg:size-20" role="img" aria-label={`${caption} ${p == null ? "none" : rateText(arc, n)}`}>
         {ring("var(--border)", "89.6 29.9")}<motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }}>{ring(tone, `${(89.6 * arc).toFixed(1)} 200`)}</motion.g>
-        <text x="24" y="28" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">{p == null ? "–" : `${Math.round(arc * 100)}%`}</text>
+        <text x="24" y="28" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">{p == null ? "–" : rateText(arc, n)}</text>
       </svg>
       <span className="text-caption text-muted-foreground">{caption}</span>
     </div>
@@ -490,13 +490,13 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
             <div className="grid min-w-0 flex-1 grid-cols-3 gap-x-snug gap-y-snug">
               <Metric k={`${cur.label} avg`} v={<Arrow up={cur.mean == null ? null : cur.mean > line}><AnimatedNumber value={cur.mean} format={(n) => num(Math.round(n * 100) / 100)} /></Arrow>} />
               <Metric k={book ? "Line" : "Research line"} v={`${side === "over" ? "O" : "U"} ${line}`} />
-              <Metric k="Hit rate" v={<Arrow up={cur.p == null || cur.played < MIN_TONE_GAMES ? null : cur.p >= 0.5}><AnimatedNumber value={cur.p} format={(n) => `${Math.round(n * 100)}%`} /></Arrow>} />
+              <Metric k="Hit rate" v={<Arrow up={cur.p == null || cur.played < MIN_TONE_GAMES ? null : cur.p >= 0.5}><AnimatedNumber value={cur.p} format={(n) => rateText(n, cur.played)} /></Arrow>} />
               <Metric k="Fair price" v={cur.p ? odds(1 / cur.p) : "–"} />
               <Metric text className="col-span-2" k="Prop" v={book ? (quotedLive && inPlay ? <span className="grid justify-items-start gap-hair"><span>{res.statLabel}</span><InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} heldAt={inPlay.books.map((b: any) => b.heldAt || "").sort().at(-1)} /></span> : res.statLabel) : <span className="grid gap-hair"><span>{res.statLabel}</span><span className="text-callout font-label text-muted-foreground">Not listed</span></span>} />
             </div>
             <div className="hidden shrink-0 rounded-2xl border border-hairline bg-card px-snug py-snug sm:block">
               {mixSlices.length >= 3
-                ? <OutcomeDonut caption={`${cur.label} hit rate`} center={cur.p == null ? "–" : `${Math.round(cur.p * 100)}%`} slices={mixSlices} />
+                ? <OutcomeDonut caption={`${cur.label} hit rate`} center={rateText(cur.p, cur.played)} slices={mixSlices} />
                 : <Gauge p={cur.p} n={cur.played} caption={`${cur.label} hit rate`} />}
             </div>
           </div>
@@ -527,7 +527,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                 <button key={w.n} type="button" role="radio" aria-checked={on} onClick={() => setWin(w.n)}
                   className={cn("grid min-w-[3.25rem] flex-1 justify-items-center gap-hair rounded-md px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
                   <span className="label-cap text-caption text-muted-foreground">{w.label}</span>
-                  <b className={cn("font-condensed text-callout font-emphasis tabular-nums", w.played < MIN_TONE_GAMES ? "text-foreground" : bandText[band(w.p) as keyof typeof bandText])}>{w.p == null ? "–" : `${Math.round(w.p * 100)}%`}</b>
+                  <b className={cn("font-condensed text-callout font-emphasis tabular-nums", w.played < MIN_TONE_GAMES ? "text-foreground" : bandText[band(w.p) as keyof typeof bandText])}>{rateText(w.p, w.played)}</b>
                 </button>
               );
             })}
@@ -561,9 +561,9 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                   <button key={lane} type="button" onClick={() => { setSide(lane); keep({ line, side: lane }); }}
                     className={cn("flex min-w-0 flex-col gap-tight px-snug py-snug text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", side === lane ? "bg-secondary/40" : "hover:bg-secondary/20")}>
                     <div className="label-cap text-caption text-muted-foreground">{lane} {line}</div>
-                    <b className={cn("text-title font-emphasis tabular-nums", lane === "over" ? "text-primary" : "text-foreground")}>{p == null ? "–" : `${(p * 100).toFixed(1)}%`}</b>
+                    <b className={cn("text-title font-emphasis tabular-nums", lane === "over" ? "text-primary" : "text-foreground")}>{p == null || hist.played < MIN_TONE_GAMES ? rateText(p, hist.played) : `${(p * 100).toFixed(1)}%`}</b>
                     <div className="h-1.5 overflow-hidden rounded-full bg-hairline"><div className={cn("h-full rounded-full", lane === "over" ? "bg-primary" : "bg-foreground/70")} style={{ width: `${(p ?? 0) * 100}%` }} /></div>
-                    <div className="text-footnote text-muted-foreground">{hist.hits} of {hist.played} · fair {odds(fair)}</div>
+                    <div className="text-footnote text-muted-foreground">{hist.played < MIN_TONE_GAMES ? "" : `${hist.hits} of ${hist.played} · `}fair {odds(fair)}</div>
                   </button>
                 );
               })}

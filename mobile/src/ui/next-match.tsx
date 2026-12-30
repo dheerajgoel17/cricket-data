@@ -14,6 +14,7 @@ import { StandingMark, type Standing } from "@/ui/tick";
 import { TeamBadge } from "@/ui/team-badge";
 import { rateColor } from "@/ui/scan-figure";
 import { cap, color, icon, numLg, radius, space, type, fs, surface, t, d, state } from "@/ui/tokens";
+import { rateText, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 
 export type NextInfo = { match: string; start: string; competition: string; team?: string; opp: string; ground: string; known?: string; priced?: boolean; phase?: "upcoming" | "live" | "final"; id?: string };
 
@@ -40,8 +41,8 @@ function RateTile({ label, r, side, line, flat }: { label: string; r: { p: numbe
       <Text style={styles.cap} numberOfLines={1}>{label}</Text>
       {r.played < 1 ? <Text style={styles.noSample}>No data</Text> : (
         <>
-          <Text style={[styles.tileNum, { color: rateColor(r.p, r.played, 0.6, 0.25) }]}>{r.p == null ? "–" : `${Math.round(r.p * 100)}%`}</Text>
-          <Text style={styles.tileSub} numberOfLines={1}>{r.hits} of {r.played} · fair {odds(r.fair)}</Text>
+          <Text style={[styles.tileNum, { color: rateColor(r.p, r.played, 0.6, 0.25) }]}>{rateText(r.p, r.played)}</Text>
+          <Text style={styles.tileSub} numberOfLines={1}>{r.played < MIN_TONE_GAMES ? "" : `${r.hits} of ${r.played} · `}fair {odds(r.fair)}</Text>
         </>
       )}
     </View>

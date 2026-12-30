@@ -40,13 +40,22 @@ export function rateBand(p, n, high = 0.7, low = 0.4) {
 }
 
 /**
- * The small line under a phone row's hit rate (site and app): the model edge in points, or, where there are too few games for one, the games held. `out` leaves the edge off
+ * How a hit rate `p` (0 to 1) over `n` games is written (site and app): a percent, or under `MIN_TONE_GAMES` the count itself ("1/1"), where "100%" would rest on one match.
+ * @returns {string}
+ */
+export function rateText(p, n) {
+  if (p == null) return "–";
+  return n != null && n > 0 && n < MIN_TONE_GAMES ? `${Math.round(p * n)}/${n}` : `${Math.round(p * 100)}%`;
+}
+
+/**
+ * The small line under a phone row's hit rate (site and app): the model edge in points, or, where there are too few games for one, the games held (nothing where the figure is already a count). `out` leaves the edge off
  * (another line of the market leads). `band` is its colour: "good", "bad" or "mid"; null when there is nothing to say.
  * @returns {{ text: string, band: "good" | "bad" | "mid" } | null}
  */
 export function figureNote(p, n, edge, out) {
   if (!out && edge != null) return { text: `${edge > 0 ? "+" : ""}${(edge * 100).toFixed(0)} edge`, band: edge > 0 ? "good" : "bad" };
-  return p != null && n < MIN_EDGE_GAMES ? { text: `of ${n}`, band: "mid" } : null;
+  return p != null && n >= MIN_TONE_GAMES && n < MIN_EDGE_GAMES ? { text: `of ${n}`, band: "mid" } : null;
 }
 
 /** What the label under a model edge says: the side when there is an edge, "No edge" when even the better side is below the price, nothing without a figure. */

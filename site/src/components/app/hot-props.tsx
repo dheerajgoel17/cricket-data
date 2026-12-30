@@ -16,7 +16,7 @@ import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { STATS } from "@cricket/engine/rules.js";
-import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel, sideRate, rowStatLabel } from "@cricket/engine/props-view.js";
+import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel, sideRate, rowStatLabel, rateText, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { sameVenue } from "@cricket/engine/markets.js";
@@ -66,7 +66,6 @@ const WIN_LABEL = Object.fromEntries(WINS) as Record<Win, string>;
 const SHARDS_AT_ONCE = 8; // after the first file, player files fetched at a time: several at once (they are latency-bound)
 const FRESH_SCORED = 12; // with the published history: lines it has no record of that are still scored on the page (the soonest to start)
 const PUBLISH_MS = 300; // rows already scored are shown at most this often while the rest are still coming
-const pct = (p: number | null) => (p == null ? "–" : `${Math.round(p * 100)}%`);
 
 /** One book's own line and over price for the row's player and stat (`bookQuotes`); `best` marks the friendliest one when 2+ books quote. */
 type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; live?: boolean; opened?: number; underAt?: { line: number; price: number }; underOnly?: boolean; moved?: { from: number; to: number; at: string; n: number } };
@@ -363,7 +362,7 @@ export function NbFitMark({ expected, modelProb, className }: { expected?: numbe
 }
 
 export function RateCell({ p, n }: { p: number | null; n?: number }) {
-  return <span className={cn("whitespace-nowrap font-condensed text-body font-label tabular-nums", rateTone(p, n))}>{pct(p)}{n != null && n > 0 && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}</span> : null}</span>;
+  return <span className={cn("whitespace-nowrap font-condensed text-body font-label tabular-nums", rateTone(p, n))}>{rateText(p, n)}{n != null && n >= MIN_TONE_GAMES && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}</span> : null}</span>;
 }
 
 /** Player deep-link used by PropLines dense + Home dense mix. */

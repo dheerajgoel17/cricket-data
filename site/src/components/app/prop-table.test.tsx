@@ -127,11 +127,11 @@ describe("PropLines", () => {
     expect(screen.queryByRole("img", { name: "Miss" })).toBeNull();
   });
 
-  it("says the games held where there are too few for an edge, and leaves a thin hit rate uncoloured", () => {
+  it("writes a thin hit rate as an uncoloured count", () => {
     const thin = { ...row, edge: null, l10: window(1, 4) };
     render(<MemoryRouter><PropLines rows={[thin]} win="l10" density="compact" soFarOf={() => null} outOf={() => false} /></MemoryRouter>);
-    expect(screen.getByText("of 4")).toBeInTheDocument();
-    expect(screen.getByText("100%")).toHaveClass("text-foreground");
+    expect(screen.getByText("4/4")).toHaveClass("text-foreground");
+    expect(screen.queryByText("of 4")).toBeNull();
     expect(screen.queryByText(/edge/i)).toBeNull();
   });
 

@@ -51,6 +51,7 @@ import { EmptyState } from "./empty-state";
 import { PillGroup } from "./pill-group";
 import { FancySkeleton } from "./skeletons";
 import { EASE, T_ENTER } from "@/lib/motion";
+import { rateText, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 
 export { FancyLines, OverviewRow } from "./fancy-lines";
 
@@ -464,12 +465,13 @@ function MatchFancyBody({ fx, teams, fmt, q, setQ, doc: given, mode = "list" }: 
                           <div className="grid min-w-0 grid-cols-2 divide-x divide-hairline">
                             {(["over", "under"] as const).map((side) => {
                               const p: number | null = rep.summary[side === "over" ? "pOver" : "pUnder"], fair = rep.summary[side === "over" ? "fairOver" : "fairUnder"], hit = rep.summary[side];
+                              const decided = rep.summary.over + rep.summary.under;
                               return (
                                 <div key={side} className="flex min-w-0 flex-col gap-tight px-snug py-snug">
                                   <div className="label-cap text-caption text-muted-foreground">{side} {line}</div>
-                                  <AnimatedNumber className={cn("text-title font-emphasis tabular-nums", side === "over" ? "text-primary" : "text-foreground")} value={p} format={pct1} />
+                                  <AnimatedNumber className={cn("text-title font-emphasis tabular-nums", side === "over" ? "text-primary" : "text-foreground")} value={p} format={(v) => (decided < MIN_TONE_GAMES ? rateText(v, decided) : pct1(v))} />
                                   <div className="h-1.5 overflow-hidden rounded-full bg-hairline"><motion.div className={cn("h-full w-full origin-left rounded-full", side === "over" ? "bg-primary" : "bg-foreground/70")} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: p ?? 0 }} transition={{ duration: T_ENTER, ease: EASE }} /></div>
-                                  <div className="text-footnote text-muted-foreground">{hit} of {rep.n} · fair {odds(fair)}</div>
+                                  <div className="text-footnote text-muted-foreground">{decided < MIN_TONE_GAMES && decided === rep.n ? "" : `${hit} of ${rep.n} · `}fair {odds(fair)}</div>
                                 </div>);
                             })}
                           </div>

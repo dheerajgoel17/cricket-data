@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { figureNote } from "@cricket/engine/props-view.js";
+import { figureNote, rateText } from "@cricket/engine/props-view.js";
 import { rateTone } from "@/lib/rate-tone";
 import { cn } from "@/lib/utils";
 
@@ -39,14 +39,14 @@ export function MiniBarsSlot({ children, className }: { children?: ReactNode; cl
 
 /**
  * The phone scan row's figure, shared by prop and fancy rows: the hit rate on the side the row shows, over the window named by `label`, with the model edge under it.
- * Under `MIN_EDGE_GAMES` no edge is worked out, so the games held are said instead. `out` leaves the edge off (another line of the market leads).
+ * Under `MIN_EDGE_GAMES` no edge is worked out, so the games held are said instead (`rateText` writes the thinnest samples as a count). `out` leaves the edge off (another line of the market leads).
  */
 export function ScanFigure({ label, p, n, edge, out }: { label: string; p: number | null; n: number; edge: number | null | undefined; out?: boolean }) {
   const note = figureNote(p, n, edge, out);
   return (
     <span className={SCAN_FIGURE_COL}>
       <span className="label-cap text-caption text-muted-foreground">{label}</span>
-      <span className={cn("font-condensed text-title font-emphasis leading-none tabular-nums", rateTone(p, n))}>{p == null ? "–" : `${Math.round(p * 100)}%`}</span>
+      <span className={cn("font-condensed text-title font-emphasis leading-none tabular-nums", rateTone(p, n))}>{rateText(p, n)}</span>
       {note ? <span className={cn("font-condensed text-caption tabular-nums", note.band === "good" ? "text-primary" : note.band === "bad" ? "text-miss" : "text-muted-foreground")}>{note.text}</span> : null}
     </span>
   );

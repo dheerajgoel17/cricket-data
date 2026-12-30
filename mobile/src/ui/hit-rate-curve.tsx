@@ -6,6 +6,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { runOnJS } from "react-native-reanimated";
 import Svg, { Circle, Line, Path } from "react-native-svg";
 import { curveAt, hitRateCurve } from "@cricket/engine/windows.js";
+import { MIN_TONE_GAMES, rateText } from "@cricket/engine/props-view.js";
 import { pc } from "@site/lib/format";
 import { Text } from "@/ui/text";
 import { cap, color, space } from "@/ui/tokens";
@@ -56,7 +57,7 @@ export function HitRateCurve({ entries, n = 0, line, side, onPick, label }: {
       </GestureDetector>
       <View style={styles.capRow}>
         <Text style={styles.cap}>{lo}</Text>
-        <Text style={styles.cap}>{shown ? `${side === "under" ? "U" : "O"} ${shown.line} · ${pc(shown.p)}` : "—"}</Text>
+        <Text style={styles.cap}>{shown ? `${side === "under" ? "U" : "O"} ${shown.line} · ${shown.played < MIN_TONE_GAMES ? rateText(shown.p, shown.played) : pc(shown.p)}` : "—"}</Text>
         <Text style={styles.cap}>{hi}</Text>
       </View>
     </View>

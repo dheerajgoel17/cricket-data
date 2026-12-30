@@ -47,6 +47,7 @@ import { Working } from "@/ui/motion";
 import { PlayerAvatar } from "@/ui/player-avatar";
 import { StandingMark, type Standing } from "@/ui/tick";
 import { cap, color, control, font, num, numLg, radius, space, type, tint, fs, rhythm, duration, t, w, state, icon } from "@/ui/tokens";
+import { rateText, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 
 
 /** Width of the ladder's Line column: fits the longest line a Test total can have (1100.5) at the figure size. */
@@ -405,6 +406,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
                 const p: number | null = rep.summary[side === "over" ? "pOver" : "pUnder"], fair = rep.summary[side === "over" ? "fairOver" : "fairUnder"], hit = rep.summary[side];
                 const lane = side === "over" ? head.over : head.under;
                 const face = side === "over" ? overFace : underFace;
+                const decided = rep.summary.over + rep.summary.under;
                 const jump = !!(lane && lane.line !== line);
                 const price = face ? (
                   <View style={styles.sideBook}>
@@ -415,9 +417,9 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
                 return (
                   <View key={side} style={styles.side}>
                     <Text style={styles.sideKey}>{side} {line}</Text>
-                    <Text style={[styles.sideNum, side === "over" && { color: color.primary }]}>{pct1(p)}</Text>
+                    <Text style={[styles.sideNum, side === "over" && { color: color.primary }]}>{decided < MIN_TONE_GAMES ? rateText(p, decided) : pct1(p)}</Text>
                     <Meter value={p ?? 0} tone={side === "over" ? color.primary : tint.white(0.7)} />
-                    <Text style={styles.note}>{hit} of {rep.n} · fair {odds(fair)}</Text>
+                    <Text style={styles.note}>{decided < MIN_TONE_GAMES && decided === rep.n ? "" : `${hit} of ${rep.n} · `}fair {odds(fair)}</Text>
                     {jump ? <Press onPress={() => setMl(lane!.line)} accessibilityRole="button" accessibilityLabel={`Use ${side} line ${lane!.line}`}>{price}</Press> : price}
                   </View>
                 );
