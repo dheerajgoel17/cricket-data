@@ -16,7 +16,7 @@ import { Tick } from "./tick";
 import { bookLinesFor, bookQuotes, keepMsFor, lineScope, sameFixture, scopeTag } from "@cricket/engine/lines.js";
 import { runPlan } from "@cricket/engine/plan.js";
 import { STATS } from "@cricket/engine/rules.js";
-import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
+import { edgeTag, expectedLabel, modelProbLabel, modelSide, nbFitTag, propSideLabel, propStatLabel, sideRate } from "@cricket/engine/props-view.js";
 import { resolvePlayerLabel } from "@cricket/engine/player-label.js";
 import { fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { sameVenue } from "@cricket/engine/markets.js";
@@ -44,7 +44,8 @@ import { TeamFlag } from "./badges";
 import { motion, useReducedMotion } from "motion/react";
 import { DateStrip } from "@/components/app/date-strip";
 import { PillGroup } from "./pill-group";
-import { MiniBars, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
+import { MiniBars, MiniBarsSlot, SCAN_FIGURE_GAP, SCAN_ROW_GRID, ScanFigure } from "./mini-bars";
+import { rateTone } from "@/lib/rate-tone";
 import { ResultStamp, sideStamp } from "./result-stamp";
 import { MatchChip } from "./fixture-card";
 import { ScreenerFilters } from "./screener-filters";
@@ -61,11 +62,11 @@ import { useKept } from "@/lib/use-kept";
 const MAX_ROWS = 30;
 type Win = "season" | "h2h" | "ven" | "l5" | "l10";
 const WINS: [Win, string][] = [["season", String(new Date().getFullYear())], ["h2h", "H2H"], ["ven", "Venue"], ["l5", "L5"], ["l10", "L10"]];
+const WIN_LABEL = Object.fromEntries(WINS) as Record<Win, string>;
 const SHARDS_AT_ONCE = 8; // after the first file, player files fetched at a time: several at once (they are latency-bound)
 const FRESH_SCORED = 12; // with the published history: lines it has no record of that are still scored on the page (the soonest to start)
 const PUBLISH_MS = 300; // rows already scored are shown at most this often while the rest are still coming
 const pct = (p: number | null) => (p == null ? "–" : `${Math.round(p * 100)}%`);
-const pctClass = (p: number | null) => (p == null ? "text-muted-foreground" : p >= 0.7 ? "text-primary" : p <= 0.4 ? "text-miss" : "text-foreground");
 
 /** One book's own line and over price for the row's player and stat (`bookQuotes`); `best` marks the friendliest one when 2+ books quote. */
 type Quote = { source: string; name: string; line: number; over: number | null; under: number | null; best: boolean; live?: boolean; opened?: number; underAt?: { line: number; price: number }; underOnly?: boolean; moved?: { from: number; to: number; at: string; n: number } };
@@ -354,7 +355,7 @@ export function PropLineMeta({ r, soFar, out, density }: { r: Row; soFar: SoFar 
   );
 }
 
-/** Pipeline NB mean + P(over). Distinct from hit-rate ScanEdge / "Model edge". Hidden when the line has no fit. */
+/** Pipeline NB mean + P(over). Distinct from the hit-rate "Model edge". Hidden when the line has no fit. */
 export function NbFitMark({ expected, modelProb, className }: { expected?: number | null; modelProb?: number | null; className?: string }) {
   const tag = nbFitTag(expected, modelProb);
   if (!tag) return null;
@@ -362,7 +363,7 @@ export function NbFitMark({ expected, modelProb, className }: { expected?: numbe
 }
 
 export function RateCell({ p, n }: { p: number | null; n?: number }) {
-  return <span className={cn("min-[1400px]:whitespace-nowrap font-condensed text-body font-label tabular-nums", pctClass(p))}>{pct(p)}{n != null && n > 0 && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}</span> : null}</span>;
+  return <span className={cn("whitespace-nowrap font-condensed text-body font-label tabular-nums", rateTone(p, n))}>{pct(p)}{n != null && n > 0 && n < 10 ? <span className="font-copy text-muted-foreground"> · {n}</span> : null}</span>;
 }
 
 /** Player deep-link used by PropLines dense + Home dense mix. */
@@ -392,7 +393,8 @@ const TD_MID = "px-snug py-snug";
 const TD_END = "py-snug pl-snug pr-gutter";
 const TH_LINES = "pl-[calc(var(--gutter)+var(--control)+var(--spacing-snug))] pr-snug";
 
-function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | null; out: boolean; linePhase?: LinePhase }) {
+function CompactPropItem({ r, win, soFar, out, linePhase }: { r: Row; win: Win; soFar: SoFar | null; out: boolean; linePhase?: LinePhase }) {
+  const rate = r[win]; // counted for the over; `sideRate` turns it to the side the row shows
   return (
     <li className="relative before:absolute before:top-0 before:right-0 before:left-[calc(var(--gutter)+var(--control)+var(--spacing-snug))] before:h-px before:bg-hairline first:before:hidden">
       <div className={cn(SCAN_ROW_GRID, "text-left")}>
@@ -401,7 +403,7 @@ function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | 
           <PropLineIdentity r={r} out={out} linePhase={linePhase} linkClass="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring" />
           <PropLineMeta r={r} soFar={soFar} out={out} />
         </span>
-        {out ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} />}
+        {out ? <span className={SCAN_FIGURE_GAP} aria-hidden /> : <ScanFigure label={WIN_LABEL[win]} p={sideRate(rate?.p ?? null, r.side)} n={rate?.played ?? 0} edge={r.edge} />}
         <PropBarsSlot r={r} soFar={soFar} out={out} />
       </div>
       <SubLines lines={r.subLines} className="relative z-10 px-gutter pb-snug" />
@@ -409,12 +411,12 @@ function CompactPropItem({ r, soFar, out, linePhase }: { r: Row; soFar: SoFar | 
   );
 }
 
-function CompactPropList({ rows, soFarOf, outOf, linePhase, ads = [] }: { rows: Row[]; ads?: number[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
+function CompactPropList({ rows, win, soFarOf, outOf, linePhase, ads = [] }: { rows: Row[]; win: Win; ads?: number[]; soFarOf: (r: Row) => SoFar | null; outOf: (r: Row) => boolean; linePhase?: LinePhase }) {
   return (
     <ul className="-mx-gutter">
       {rows.map((r, i) => (
         <Fragment key={rowKey(r)}>
-          <CompactPropItem r={r} soFar={soFarOf(r)} out={outOf(r)} linePhase={linePhase} />
+          <CompactPropItem r={r} win={win} soFar={soFarOf(r)} out={outOf(r)} linePhase={linePhase} />
           {ads.includes(i) ? <li className="px-gutter py-snug"><SponsorFeed slot={`props_feed_${ads.indexOf(i) + 1}`} /></li> : null}
         </Fragment>
       ))}
@@ -461,7 +463,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
                   </span>
                 </td>
                 {bars ? <td className={TD_MID}><PropBarsSlot r={r} soFar={soFar} out={out} /></td> : null}
-                <td className={cn(TD_MID, "min-[1400px]:whitespace-nowrap font-condensed text-title font-label tabular-nums", rowHeldAt(r) != null && "opacity-60")}>{out ? "–" : <>{r.over > 1 && <Tick quiet value={r.over}>{r.stat === "caught" ? "Yes " : ""}{odds(r.over)}</Tick>}{r.under > 1 && <span className={cn("text-callout font-label text-muted-foreground", r.over > 1 && "ml-snug")}>{propSideLabel(r.stat, true)} {odds(r.under)}</span>}</>}</td>
+                <td className={cn(TD_MID, "whitespace-nowrap font-condensed text-title font-label tabular-nums", rowHeldAt(r) != null && "opacity-60")}>{out ? "–" : <>{r.over > 1 && <Tick quiet value={r.over}>{r.stat === "caught" ? "Yes " : ""}{odds(r.over)}</Tick>}{r.under > 1 && <span className={cn("text-callout font-label text-muted-foreground", r.over > 1 && "ml-snug")}>{propSideLabel(r.stat, true)} {odds(r.under)}</span>}</>}</td>
                 <td className={TD_MID}><RateCell p={r.season.p} n={r.season.played} /></td>
                 <td className={TD_MID}><RateCell p={r.h2h.p} n={r.h2h.played} /></td>
                 <td className={TD_MID} title={r.venue}><span className="grid min-w-0 gap-hair"><RateCell p={r.ven.p} n={r.ven.played} />{ground ? <span className="truncate text-caption text-muted-foreground">{ground}</span> : null}</span></td>
@@ -480,8 +482,8 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
 export type PropLinesDensity = "auto" | "compact" | "dense";
 
 /**
- * One priced-line surface: compact scan below `lg`, dense research table from `lg`.
- * Density is viewport-driven (`auto`); pages must not hardcode compact/dense by route.
+ * One priced-line surface: compact scan in a narrow column, dense research table from 54rem.
+ * Density (`auto`) follows the width the rows have, not the screen's: with the sidebar or a side column the nine columns do not fit a 1024px window. Pages must not hardcode compact/dense by route.
  */
 export function PropLines({
   rows, win = "l10", onWin, bars = true, soFarOf, outOf, density = "auto", linePhase,
@@ -502,24 +504,24 @@ export function PropLines({
   const showDense = density === "auto" || density === "dense";
   const winChange = onWin || (() => {});
   return (
-    <>
+    <div className={density === "auto" ? "@container" : undefined}>
       {showCompact ? (
-        <div className={density === "auto" ? "lg:hidden" : undefined}>
-          <CompactPropList rows={rows} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} ads={ads} />
+        <div className={density === "auto" ? "@min-[54rem]:hidden" : undefined}>
+          <CompactPropList rows={rows} win={win} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} ads={ads} />
         </div>
       ) : null}
       {showDense ? (
-        <div className={density === "auto" ? "hidden lg:block" : undefined}>
+        <div className={density === "auto" ? "hidden @min-[54rem]:block" : undefined}>
           <DensePropTable rows={rows} win={win} onWin={winChange} bars={bars} soFarOf={soFarOf} outOf={outOf} linePhase={linePhase} />
         </div>
       ) : null}
-    </>
+    </div>
   );
 }
 
 /** @deprecated Prefer `PropLines` with `density="compact"`. Single `<li>` for mixed lists (Home). */
-export function PropRow({ r, win: _win = "l10", wl: _wl, soFar, out, hideMatch: _hideMatch, linePhase }: { r: Row; win?: Win; wl?: string; soFar: SoFar | null; out: boolean; hideMatch?: boolean; linePhase?: LinePhase }) {
-  return <CompactPropItem r={r} soFar={soFar} out={out} linePhase={linePhase} />;
+export function PropRow({ r, win = "l10", wl: _wl, soFar, out, hideMatch: _hideMatch, linePhase }: { r: Row; win?: Win; wl?: string; soFar: SoFar | null; out: boolean; hideMatch?: boolean; linePhase?: LinePhase }) {
+  return <CompactPropItem r={r} win={win} soFar={soFar} out={out} linePhase={linePhase} />;
 }
 
 /** @deprecated Prefer `PropLines` with `density="dense"` or `auto`. */
@@ -648,7 +650,7 @@ export function HotProps({ teams, start, fmt, gender, archive, saved, archivedSc
   const choices = useMemo(() => ({
     saveAndShare: urlState,
     days: teams ? [] : hotDayLabels(), matches: teams ? [] : matchChips.map((c) => ({ id: c.id, label: `${abbr(c.a)} v ${abbr(c.b)}` })),
-    teams: options(dayRows as any, "team", teams), formats: teams ? [] : options(dayRows as any, "fmt"), comps: teams ? [] : options(dayRows as any, "comp"), winLabel: Object.fromEntries(WINS.map(([k, l]) => [k, l])),
+    teams: options(dayRows as any, "team", teams), formats: teams ? [] : options(dayRows as any, "fmt"), comps: teams ? [] : options(dayRows as any, "comp"), winLabel: WIN_LABEL,
   }), [dayRows, teams, matchChips, urlState]);
   const active = activeFilters(sc, { day: (d) => hotDayLabels().find(([k]) => k === d)?.[1] ?? d, match: (id) => choices.matches.find((m) => m.id === id)?.label ?? id });
   const calm = useReducedMotion();

@@ -3,6 +3,14 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-30 — web and app: hit rate on scan rows, props table by width
+
+- `ScanEdge` is replaced by `ScanFigure` (web `mini-bars.tsx`, app `ui/scan-figure.tsx`): the hit rate on the row's side, with the model edge under it, or `of N` where there are too few games for an edge. A rate from under 5 games is never coloured (`rateBand` / `figureNote` in `engine/props-view.js`; web `lib/rate-tone.ts`), in the rows, the research table, the next-match tiles and the player page.
+- The web props table is dense from 54rem of row width (container query), not from `lg`, so names no longer truncate on small desktop windows.
+- Teams without a crest or flag show their initials on a disc (web `Monogram` in `badges.tsx`, app `TeamBadge`).
+- Player page below `lg`: the chart sits above the stat tiles. The bar chart keys bars from the newest game and eases their height on a window change (off with reduced motion).
+- Tips record card (web, matching the app): the curve starts where the latest 100 tips did and the caption says what they made. Match Fancy cards no longer preview a void line while another market is open (`previewFancy`).
+
 ## 2026-12-27 — web: one site footer on every page
 
 - `SiteFooter` (new, `components/app/site-footer.tsx`, columns `FOOTER_NAV` in `layout/nav.ts`) replaces `LegalNav` (removed) and the blog's own footer. It sits under every product page except admin and the sign-in return, not only Home, About and the legal pages; the blog passes its own columns. It also links the player, team, competition, umpire and trend directories. The legal pages' closing line moved into it. Referenced: brand-beside-columns footers in Marked's Explore (Navneet, Kartik Bansal). No new token; web only.

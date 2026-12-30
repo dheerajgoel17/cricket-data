@@ -249,8 +249,8 @@ export default function FixturePage() {
                     <View style={styles.pad}><EmptyState title="Could not score lines" body="Go back and try again." /></View>
                   ) : shown.length || paused.length ? (
                     <View>
-                      {shown.slice(0, rowCap).map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} />)}
-                      <PausedFold count={paused.length}>{paused.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} />)}</PausedFold>
+                      {shown.slice(0, rowCap).map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} win={filters.win} />)}
+                      <PausedFold count={paused.length}>{paused.map((r, i) => <PropRow key={[r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q: any) => q.live))].join("|")} r={r} i={i} soFar={r.voided ? { v: 0, state: "void", verdict: null } : soFarOf(r)} out={r.out} linePhase={propPhase} win={filters.win} />)}</PausedFold>
                       {scoring ? <Working label="Scoring more lines…" more caption /> : null}
                     </View>
                   ) : scoring ? (

@@ -57,6 +57,14 @@ describe("TipsPage", () => {
     expect(screen.getByRole("region", { name: "Record" })).toBeInTheDocument();
   });
 
+  it("keeps the total over every settled tip and says what the latest 100 made", async () => {
+    const agg = { tipster_key: "a", tipster_name: "Alpha", won: 500, lost: 371, push: 0, void: 0, settled: 871, pnl_u: 12.5 };
+    vi.mocked(loadTips).mockResolvedValueOnce({ asOf: "", tips: [], tipsters: [agg], curve: Array.from({ length: 100 }, () => 0.5) } as never);
+    view();
+    expect(await screen.findByText("Flat stakes · +50.00u over the last 100 settled")).toBeInTheDocument();
+    expect(screen.getByText("+12.50u")).toBeInTheDocument(); // the headline is the whole record
+  });
+
   it("offers retry when the feed returns an error", async () => {
     vi.mocked(loadTips).mockResolvedValueOnce({ asOf: "", tips: [], tipsters: [], error: "unavailable" });
     view();

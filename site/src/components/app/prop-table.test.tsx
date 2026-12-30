@@ -29,11 +29,12 @@ describe("PropLines", () => {
         <PropLines rows={[row]} win="l10" onWin={() => {}} bars density="auto" soFarOf={() => null} outOf={() => false} />
       </MemoryRouter>,
     );
-    expect(container.querySelector(".lg\\:hidden")).toBeTruthy();
-    expect(container.querySelector(".hidden.lg\\:block")).toBeTruthy();
+    // the switch follows the width the rows have (a container query), not the screen's
+    expect(container.querySelector('[class~="@min-[54rem]:hidden"]')).toBeTruthy();
+    expect(container.querySelector('[class~="@min-[54rem]:block"]')).toBeTruthy();
     expect(screen.getAllByText("AM Tribe").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText("Lines")).toBeInTheDocument();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+5 edge")).toBeInTheDocument();
   });
 
   it("density=compact mounts the scan list only", () => {
@@ -42,8 +43,7 @@ describe("PropLines", () => {
         <PropLines rows={[row]} density="compact" soFarOf={() => null} outOf={() => false} />
       </MemoryRouter>,
     );
-    expect(screen.getByText("Edge")).toBeInTheDocument();
-    expect(screen.getByText("+5")).toBeInTheDocument();
+    expect(screen.getByText("+5 edge")).toBeInTheDocument();
     expect(screen.queryByText("Lines")).toBeNull();
     expect(screen.queryByText("Model edge")).toBeNull();
     expect(screen.queryByText("Expected")).toBeNull();
@@ -98,32 +98,41 @@ describe("PropLines", () => {
     expect(screen.queryByText("Score unavailable")).toBeNull();
   });
 
-  it("scan card keeps edge + bars without a save control on the graph", () => {
+  it("scan card shows hit rate, edge and bars without a save control on the graph", () => {
     render(<MemoryRouter><PropLines rows={[row]} density="compact" soFarOf={() => null} outOf={() => false} /></MemoryRouter>);
-    expect(screen.getByText("Edge")).toBeInTheDocument();
-    expect(screen.getByText("+5")).toBeInTheDocument();
+    expect(screen.getByText("L10")).toBeInTheDocument();
+    expect(screen.getByText("70%")).toHaveClass("text-primary");
+    expect(screen.getByText("+5 edge")).toBeInTheDocument();
     expect(screen.getByRole("img", { name: /Last 2/ })).toBeInTheDocument();
     expect(screen.queryByText(/in L10/)).toBeNull();
     expect(screen.queryByText(/at WACA|at Eden/)).toBeNull();
     expect(screen.queryByRole("button", { name: "Add to watchlist" })).toBeNull();
   });
 
-  it("keeps Edge and puts a Hit/Miss mark beside odds once the pre-match line has settled", () => {
+  it("keeps the edge and puts a Hit/Miss mark beside odds once the pre-match line has settled", () => {
     const { rerender } = render(<MemoryRouter><PropLines rows={[row]} density="compact" soFarOf={() => ({ v: 50, state: "final", verdict: "cleared" })} outOf={() => false} /></MemoryRouter>);
     expect(screen.getByRole("img", { name: "Hit" })).toBeInTheDocument();
     expect(screen.queryByText(/so far|Cleared|Missed/)).toBeNull();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
-    expect(screen.getByText("+5")).toBeInTheDocument();
+    expect(screen.getByText("+5 edge")).toBeInTheDocument();
     rerender(<MemoryRouter><PropLines rows={[row]} density="compact" soFarOf={() => ({ v: 12, state: "final", verdict: "missed" })} outOf={() => false} /></MemoryRouter>);
     expect(screen.getByRole("img", { name: "Miss" })).toBeInTheDocument();
     expect(screen.queryByText(/so far|Cleared|Missed/)).toBeNull();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+5 edge")).toBeInTheDocument();
     rerender(<MemoryRouter><PropLines rows={[{ ...row, side: "under" }]} density="compact" soFarOf={() => ({ v: 12, state: "final", verdict: "missed" })} outOf={() => false} /></MemoryRouter>);
     expect(screen.getByRole("img", { name: "Hit" })).toBeInTheDocument();
+    expect(screen.getByText("30%")).toBeInTheDocument(); // an under row shows how often the line was not cleared
     rerender(<MemoryRouter><PropLines rows={[row]} density="compact" soFarOf={() => ({ v: 39.5, state: "final", verdict: "push" })} outOf={() => false} /></MemoryRouter>);
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+5 edge")).toBeInTheDocument();
     expect(screen.queryByRole("img", { name: "Hit" })).toBeNull();
     expect(screen.queryByRole("img", { name: "Miss" })).toBeNull();
+  });
+
+  it("says the games held where there are too few for an edge, and leaves a thin hit rate uncoloured", () => {
+    const thin = { ...row, edge: null, l10: window(1, 4) };
+    render(<MemoryRouter><PropLines rows={[thin]} win="l10" density="compact" soFarOf={() => null} outOf={() => false} /></MemoryRouter>);
+    expect(screen.getByText("of 4")).toBeInTheDocument();
+    expect(screen.getByText("100%")).toHaveClass("text-foreground");
+    expect(screen.queryByText(/edge/i)).toBeNull();
   });
 
   it("stars a prop from the table without opening it, and stores it on the account", async () => {

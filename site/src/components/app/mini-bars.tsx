@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { figureNote } from "@cricket/engine/props-view.js";
+import { rateTone } from "@/lib/rate-tone";
 import { cn } from "@/lib/utils";
 
 const BAR: Record<string, string> = { hit: "bg-primary", miss: "bg-miss", push: "bg-amber", dnp: "bg-dnp/50", void: "bg-dnp/50", na: "bg-dnp/50" };
@@ -9,10 +11,11 @@ export const MINI_BARS_SLOTS = 10;
 /** Shared scan-row bars / status slot (PropLines compact + fancy OverviewRow). */
 export const MINI_BARS_SLOT = "h-9 w-[72px] shrink-0 sm:w-[104px]";
 
-/** Fixed Edge column so each row's own `auto` track does not shift MiniBars (Home mixed list). */
-export const SCAN_EDGE_COL = "grid w-11 shrink-0 justify-items-center gap-hair px-tight";
+/** Fixed figure column so each row's own `auto` track does not shift MiniBars (Home mixed list). Rows with no figure keep it with `SCAN_FIGURE_GAP`. */
+export const SCAN_FIGURE_COL = "grid w-12 shrink-0 justify-items-center gap-hair whitespace-nowrap";
+export const SCAN_FIGURE_GAP = "w-12 shrink-0";
 
-/** Scan row grid: avatar · copy · Edge · MiniBars — same tracks on props and fancy. */
+/** Scan row grid: avatar · copy · hit rate · MiniBars — same tracks on props and fancy. */
 export const SCAN_ROW_GRID = "grid min-h-row w-full grid-cols-[var(--control)_minmax(0,1fr)_auto_auto] items-center gap-snug px-gutter py-snug";
 
 /** Last-games bars against a dashed line (green hit, red miss, amber push, grey DNP). `last` is oldest to newest; `max` is the bar-height scale. */
@@ -34,15 +37,17 @@ export function MiniBarsSlot({ children, className }: { children?: ReactNode; cl
   return <span className={cn("grid place-items-center text-center", MINI_BARS_SLOT, className)}>{children}</span>;
 }
 
-/** Compact Edge figure shared by PropLines and fancy OverviewRow. */
-export function ScanEdge({ edge, out }: { edge: number | null | undefined; out?: boolean }) {
-  const tone = out || edge == null ? "text-muted-foreground" : edge > 0 ? "text-primary" : "text-miss";
+/**
+ * The phone scan row's figure, shared by prop and fancy rows: the hit rate on the side the row shows, over the window named by `label`, with the model edge under it.
+ * Under `MIN_EDGE_GAMES` no edge is worked out, so the games held are said instead. `out` leaves the edge off (another line of the market leads).
+ */
+export function ScanFigure({ label, p, n, edge, out }: { label: string; p: number | null; n: number; edge: number | null | undefined; out?: boolean }) {
+  const note = figureNote(p, n, edge, out);
   return (
-    <span className={SCAN_EDGE_COL}>
-      <span className="label-cap text-caption text-muted-foreground">Edge</span>
-      <span className={cn("font-condensed text-title font-emphasis leading-none tabular-nums", tone)}>
-        {out || edge == null ? "–" : `${edge > 0 ? "+" : ""}${(edge * 100).toFixed(0)}`}
-      </span>
+    <span className={SCAN_FIGURE_COL}>
+      <span className="label-cap text-caption text-muted-foreground">{label}</span>
+      <span className={cn("font-condensed text-title font-emphasis leading-none tabular-nums", rateTone(p, n))}>{p == null ? "–" : `${Math.round(p * 100)}%`}</span>
+      {note ? <span className={cn("font-condensed text-caption tabular-nums", note.band === "good" ? "text-primary" : note.band === "bad" ? "text-miss" : "text-muted-foreground")}>{note.text}</span> : null}
     </span>
   );
 }

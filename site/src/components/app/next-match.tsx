@@ -6,13 +6,13 @@ import { track } from "@/lib/analytics";
 import { nextMatchRates } from "@cricket/engine/next-match.js";
 import { abbr, localTime, odds } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { rateTone } from "@/lib/rate-tone";
 import { InformationCircleIcon } from "@heroicons/react/24/outline";
 import { Chip } from "./chip";
 import { MatchStatus } from "./match-status";
 import { TeamBadge } from "./badges";
 import { StandingMark, type Standing } from "./tick";
 
-const tone = (p: number | null) => (p == null ? "text-muted-foreground" : p >= 0.6 ? "text-primary" : p <= 0.25 ? "text-miss" : "text-foreground");
 
 export type NextMatchInfo = {
   match: string;
@@ -59,7 +59,7 @@ function RateRow({ label, r, side, line }: { label: string; r: { p: number | nul
     <div className="grid gap-hair text-left">
       <span className="label-cap text-caption text-muted-foreground">{label}</span>
       <span className="tabular-nums">
-        <b className={cn("font-condensed text-title font-emphasis leading-none", tone(r.p))}>{r.p == null ? "–" : `${Math.round(r.p * 100)}%`}</b>
+        <b className={cn("font-condensed text-title font-emphasis leading-none", rateTone(r.p, r.played, 0.6, 0.25))}>{r.p == null ? "–" : `${Math.round(r.p * 100)}%`}</b>
         <span className="ml-tight text-footnote text-muted-foreground">{r.hits}/{r.played} · fair {odds(r.fair)}</span>
       </span>
       <span className="sr-only">{side} {line}</span>

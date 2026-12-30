@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import { BookBadge } from "./book-badge";
 import { TeamBadge } from "./badges";
 import { InPlayBadge, LineMove } from "./live-spot";
-import { MiniBars, MiniBarsSlot, SCAN_ROW_GRID, ScanEdge } from "./mini-bars";
+import { MiniBars, MiniBarsSlot, SCAN_FIGURE_GAP, SCAN_ROW_GRID, ScanFigure } from "./mini-bars";
+import { rateTone } from "@/lib/rate-tone";
 import { FormChips } from "./recent-form";
 import { ResultStamp, sideStamp } from "./result-stamp";
 import { Tick, type Standing } from "./tick";
@@ -124,7 +125,7 @@ function TossMeta({ r }: { r: any }) {
 export function FancyHitRate({ r }: { r: any }) {
   if (!r.played) return <span className="text-muted-foreground">–</span>;
   const p = r.hits / r.played;
-  const tone = isToss(r) ? "text-foreground" : p >= 0.7 ? "text-primary" : p <= 0.4 ? "text-miss" : "text-foreground";
+  const tone = isToss(r) ? "text-foreground" : rateTone(p, r.played);
   return (
     <span className={cn("font-condensed text-body font-label tabular-nums", tone)}>
       {Math.round(p * 100)}%<span className="font-copy text-muted-foreground"> · {r.played}</span>
@@ -167,7 +168,7 @@ export function CompactFancyItem({ r, onOpen, active, sub, standing, inset, line
           </span>
         ) : toss ? <TossMeta r={r} /> : !voided && !r.pick ? <FancyLineMeta r={r} standing={mark} /> : null}
       </span>
-      {voided || toss || r.outcome ? <span className="w-11 shrink-0" aria-hidden /> : <ScanEdge edge={r.edge} out={r.alt} />}
+      {voided || toss || r.outcome ? <span className={SCAN_FIGURE_GAP} aria-hidden /> : <ScanFigure label="Hit" p={r.played ? r.hits / r.played : null} n={r.played || 0} edge={r.edge} out={r.alt} />}
       {toss ? (
         r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <MiniBarsSlot><span className="text-caption text-muted-foreground">–</span></MiniBarsSlot>
       ) : r.outcome ? (

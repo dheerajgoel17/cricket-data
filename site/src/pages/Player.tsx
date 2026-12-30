@@ -24,7 +24,7 @@ import { STATS } from "@cricket/engine/rules.js";
 import { sideEdge } from "@cricket/engine/stats.js";
 import { FORMATS, fmtIndex, isMultiDay } from "@cricket/engine/util.js";
 import { barState, gameOfMatch, windowRate, windowRates } from "@cricket/engine/windows.js";
-import { profileParts } from "@cricket/engine/props-view.js";
+import { profileParts, MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 import { loadJson, useData } from "@/lib/data";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { freshState, linesQuery, stateQuery } from "@/lib/queries";
@@ -71,6 +71,7 @@ import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
 import { PlayerPhaseHeat } from "@/components/app/phase-heat";
 import { PlayerMatchupSplits } from "@/components/app/matchup-splits";
 import { Tick, TrendArrow } from "@/components/app/tick";
+import { AnimatedNumber } from "@/components/app/animated-number";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { EASE, T_ENTER } from "@/lib/motion";
 import { useKept } from "@/lib/use-kept";
@@ -101,10 +102,10 @@ function Arrow({ up, children }: { up: boolean | null; children: ReactNode }) {
   return <span className="inline-flex items-center gap-hair">{up == null ? null : <TrendArrow up={up} />}{children}</span>;
 }
 
-/** Hit-rate ring: green from 60%, amber from 40%, red below. */
-function Gauge({ p, caption }: { p: number | null; caption: string }) {
+/** Hit-rate ring: green from 60%, amber from 40%, red below; grey on a sample too thin to judge. */
+function Gauge({ p, n, caption }: { p: number | null; n: number; caption: string }) {
   const arc = p == null ? 0 : Math.max(0, Math.min(1, p));
-  const tone = arc >= 0.6 ? "var(--primary)" : arc >= 0.4 ? "var(--amber)" : "var(--miss)";
+  const tone = n < MIN_TONE_GAMES ? "var(--muted-foreground)" : arc >= 0.6 ? "var(--primary)" : arc >= 0.4 ? "var(--amber)" : "var(--miss)";
   const ring = (stroke: string, dash: string) => <circle cx="24" cy="24" r="19" fill="none" stroke={stroke} strokeWidth="4" strokeDasharray={dash} strokeLinecap="round" transform="rotate(135 24 24)" />;
   return (
     <div className="grid shrink-0 justify-items-center gap-hair">
@@ -482,31 +483,31 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
         </>
       ) : (
       <>
-        {/* Match Fancy shape: the chart runs the full width; the split (what the line means | the Lines rail) sits under it. */}
+        {/* Match Fancy shape: the chart runs the full width; the split (what the line means | the Lines rail) sits under it. Phones and tablets put the chart straight under the match, above the stat tiles, so it is on the first screen. */}
         <section className="flex min-w-0 flex-col gap-stack">
           {next ? <NextMatch {...{ next, line, side, book: next.priced ? book : null, statLabel: res.statLabel, fmt, standing, out }} /> : null}
-          <div className={cn("flex items-center justify-between gap-stack pb-snug", CARD)}>
+          <div className={cn("flex items-center justify-between gap-stack pb-snug max-lg:order-1", CARD)}>
             <div className="grid min-w-0 flex-1 grid-cols-3 gap-x-snug gap-y-snug">
-              <Metric k={`${cur.label} avg`} v={<Arrow up={cur.mean == null ? null : cur.mean > line}>{num(cur.mean == null ? null : Math.round(cur.mean * 100) / 100)}</Arrow>} />
+              <Metric k={`${cur.label} avg`} v={<Arrow up={cur.mean == null ? null : cur.mean > line}><AnimatedNumber value={cur.mean} format={(n) => num(Math.round(n * 100) / 100)} /></Arrow>} />
               <Metric k={book ? "Line" : "Research line"} v={`${side === "over" ? "O" : "U"} ${line}`} />
-              <Metric k="Hit rate" v={<Arrow up={cur.p == null ? null : cur.p >= 0.5}>{cur.p == null ? "–" : `${Math.round(cur.p * 100)}%`}</Arrow>} />
+              <Metric k="Hit rate" v={<Arrow up={cur.p == null || cur.played < MIN_TONE_GAMES ? null : cur.p >= 0.5}><AnimatedNumber value={cur.p} format={(n) => `${Math.round(n * 100)}%`} /></Arrow>} />
               <Metric k="Fair price" v={cur.p ? odds(1 / cur.p) : "–"} />
               <Metric text className="col-span-2" k="Prop" v={book ? (quotedLive && inPlay ? <span className="grid justify-items-start gap-hair"><span>{res.statLabel}</span><InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} heldAt={inPlay.books.map((b: any) => b.heldAt || "").sort().at(-1)} /></span> : res.statLabel) : <span className="grid gap-hair"><span>{res.statLabel}</span><span className="text-callout font-label text-muted-foreground">Not listed</span></span>} />
             </div>
             <div className="hidden shrink-0 rounded-2xl border border-hairline bg-card px-snug py-snug sm:block">
               {mixSlices.length >= 3
                 ? <OutcomeDonut caption={`${cur.label} hit rate`} center={cur.p == null ? "–" : `${Math.round(cur.p * 100)}%`} slices={mixSlices} />
-                : <Gauge p={cur.p} caption={`${cur.label} hit rate`} />}
+                : <Gauge p={cur.p} n={cur.played} caption={`${cur.label} hit rate`} />}
             </div>
           </div>
           {dismissProfile?.n ? (
-            <div className={cn("pb-snug", CARD)}>
+            <div className={cn("pb-snug max-lg:order-1", CARD)}>
               <DismissalMix profile={dismissProfile} caption={dismissCaption} />
             </div>
           ) : null}
           {!book ? <UnpricedNote statLabel={res.statLabel} /> : null}
           <ChartBars entries={shown} line={line} side={side} height={phone ? 240 : 340} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
-          <HitRateCurve entries={shown} line={line} side={side} onPick={pickLine} label={`${res.statLabel} hit rate by line`} />
+          <div className="empty:hidden max-lg:order-2"><HitRateCurve entries={shown} line={line} side={side} onPick={pickLine} label={`${res.statLabel} hit rate by line`} /></div>
         </section>
         <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
         <section className="flex min-w-0 flex-col gap-stack">
@@ -526,7 +527,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                 <button key={w.n} type="button" role="radio" aria-checked={on} onClick={() => setWin(w.n)}
                   className={cn("grid min-w-[3.25rem] flex-1 justify-items-center gap-hair rounded-md px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
                   <span className="label-cap text-caption text-muted-foreground">{w.label}</span>
-                  <b className={cn("font-condensed text-callout font-emphasis tabular-nums", bandText[band(w.p) as keyof typeof bandText])}>{w.p == null ? "–" : `${Math.round(w.p * 100)}%`}</b>
+                  <b className={cn("font-condensed text-callout font-emphasis tabular-nums", w.played < MIN_TONE_GAMES ? "text-foreground" : bandText[band(w.p) as keyof typeof bandText])}>{w.p == null ? "–" : `${Math.round(w.p * 100)}%`}</b>
                 </button>
               );
             })}

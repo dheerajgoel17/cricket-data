@@ -12,6 +12,7 @@ import { ChoiceChip, ChoiceRow } from "@/ui/chips";
 import { StatusLabel } from "@/ui/status-label";
 import { StandingMark, type Standing } from "@/ui/tick";
 import { TeamBadge } from "@/ui/team-badge";
+import { rateColor } from "@/ui/scan-figure";
 import { cap, color, icon, numLg, radius, space, type, fs, surface, t, d, state } from "@/ui/tokens";
 
 export type NextInfo = { match: string; start: string; competition: string; team?: string; opp: string; ground: string; known?: string; priced?: boolean; phase?: "upcoming" | "live" | "final"; id?: string };
@@ -31,7 +32,6 @@ export function MatchStatus({ phase, start }: { phase: "upcoming" | "live" | "fi
   return <Text style={styles.when}>{start ? startText(start) : ""}</Text>;
 }
 
-const tone = (p: number | null) => (p == null ? color["muted-foreground"] : p >= 0.6 ? color.primary : p <= 0.25 ? color.miss : color.foreground);
 
 /** How he has gone over / under the line in one context (at this ground, against this side): the rate big, then hits of games and the fair decimal odds. */
 function RateTile({ label, r, side, line, flat }: { label: string; r: { p: number | null; hits: number; played: number; fair: number | null }; side: string; line: number; flat?: boolean }) {
@@ -40,7 +40,7 @@ function RateTile({ label, r, side, line, flat }: { label: string; r: { p: numbe
       <Text style={styles.cap} numberOfLines={1}>{label}</Text>
       {r.played < 1 ? <Text style={styles.noSample}>No data</Text> : (
         <>
-          <Text style={[styles.tileNum, { color: tone(r.p) }]}>{r.p == null ? "–" : `${Math.round(r.p * 100)}%`}</Text>
+          <Text style={[styles.tileNum, { color: rateColor(r.p, r.played, 0.6, 0.25) }]}>{r.p == null ? "–" : `${Math.round(r.p * 100)}%`}</Text>
           <Text style={styles.tileSub} numberOfLines={1}>{r.hits} of {r.played} · fair {odds(r.fair)}</Text>
         </>
       )}

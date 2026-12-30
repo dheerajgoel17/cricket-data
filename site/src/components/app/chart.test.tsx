@@ -24,6 +24,12 @@ describe("ChartBars", () => {
     expect(screen.getByText("12")).toBeInTheDocument();
     expect(screen.getAllByText("28.5").length).toBeGreaterThan(0);
   });
+  it("keeps each fixture's bar when the window changes, so it can grow to its new height", () => {
+    const { rerender } = render(<ChartBars entries={entries} line={28.5} side="over" />);
+    const newest = screen.getByLabelText(/Punjab Kings/);
+    rerender(<ChartBars entries={entries.slice(-2)} line={12.5} side="over" />);
+    expect(screen.getByLabelText(/Punjab Kings/)).toBe(newest);
+  });
   it("calls onSelect with the fixture and its state", () => {
     const picked: string[] = [];
     render(<ChartBars entries={entries} line={28.5} side="over" onSelect={(_e, s) => picked.push(s)} />);

@@ -16,7 +16,9 @@ import { canSwipeSave } from "@/ui/swipe-save";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { scopeTag } from "@cricket/engine/lines.js";
-import { nbFitTag, propSideLabel, propStatLabel } from "@cricket/engine/props-view.js";
+import { nbFitTag, propSideLabel, propStatLabel, sideRate } from "@cricket/engine/props-view.js";
+import { WIN_LABEL, type Win } from "@site/lib/screener";
+import { ScanFigure, ScanFigureGap } from "@/ui/scan-figure";
 import { odds } from "@site/lib/format";
 import type { Quote, Row } from "@/lib/hot";
 import { openPlayer, push } from "@/lib/nav";
@@ -33,10 +35,13 @@ import type { LinePhase } from "@site/lib/line-phase";
 import { color, control, figure, font, space, type, t, d, w } from "@/ui/tokens";
 
 /**
- * Compact PropLines twin (native has no dense table): avatar · name · O/U sideLetter + price · Edge · MiniBars.
+ * Compact PropLines twin (native has no dense table): avatar · name · O/U sideLetter + price · hit rate over `win` with the model edge · MiniBars.
  * Not in XI / Score unavailable replace MiniBars. Match Live stays on fixtures; In play line = in-play line/odds (hidden on In-play tab except Suspended).
  */
-function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: number; soFar: Standing | null; out: boolean; bars?: boolean; linePhase?: LinePhase }) {
+function PropRowView({ r, i, soFar, out, bars = true, linePhase, win = "l10" }: { r: Row; i: number; soFar: Standing | null; out: boolean; bars?: boolean; linePhase?: LinePhase; /** The window the row's `side` and `edge` were worked out on. */ win?: Win }) {
+  const rate = r[win]; // counted for the over
+  const hitRate = sideRate(rate?.p ?? null, r.side) as number | null;
+  const winLabel = win === "season" ? String(new Date().getFullYear()) : WIN_LABEL[win];
   const label = rowStatLabel(r.stat, propStatLabel(r.stat));
   const binary = r.stat === "caught";
   const inPlay = !out && r.quotes.some((q: Quote) => q.live);
@@ -50,7 +55,6 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
   const quote = binary ? [r.over > 1 && "Yes " + odds(r.over), r.under > 1 && "No " + odds(r.under)].filter(Boolean).join(" · ") : "";
   const open = r.idx >= 0 ? () => binary ? push(`/player/${r.idx}?pid=${encodeURIComponent(r.pid)}`) : openPlayer(r) : undefined;
   const scope = (scopeTag as any)(r.fmt, r.inn) as string;
-  const edgeColor = out || r.edge == null ? color["muted-foreground"] : r.edge > 0 ? color.primary : color.miss;
   const stamp = !out ? sideStamp(r.side, soFar?.verdict ?? null) : null;
   const { user, openSignIn } = useAuth();
   const qc = useQueryClient();
@@ -74,7 +78,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
         scale={1}
         onPress={open}
         accessibilityRole={open ? "link" : undefined}
-        accessibilityLabel={`${r.name}, ${binary ? label + " " + quote : sideLetter + " " + r.line + " " + label}${!binary && price > 1 ? `, ${odds(price)}` : ""}${moved ? `, line moved from ${moved.from}` : ""}${fitTag ? `, ${fitTag}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
+        accessibilityLabel={`${r.name}, ${binary ? label + " " + quote : sideLetter + " " + r.line + " " + label}${!binary && price > 1 ? `, ${odds(price)}` : ""}${moved ? `, line moved from ${moved.from}` : ""}${fitTag ? `, ${fitTag}` : ""}${!out && hitRate != null ? `, hit rate ${Math.round(hitRate * 100)}% ${winLabel}` : ""}${r.edge != null ? `, edge ${(r.edge * 100).toFixed(0)}` : ""}`}
         style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       >
         <PlayerAvatar pid={r.pid} team={r.team} test={isMultiDay(r.fmt)} size={control} name={r.name} />
@@ -102,12 +106,7 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase }: { r: Row; i: 
           )}
           {fitTag ? <Text style={styles.fitLine} numberOfLines={1}>{fitTag}</Text> : null}
         </View>
-        {!out ? (
-          <View style={styles.edge}>
-            <Text style={styles.edgeLabel} numberOfLines={1} maxFontSizeMultiplier={1}>Edge</Text>
-            <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
-          </View>
-        ) : <View style={styles.edge} />}
+        {!out ? <ScanFigure label={winLabel} p={hitRate} n={rate?.played ?? 0} edge={r.edge} /> : <ScanFigureGap />}
         {out ? (
           <View style={styles.statusSlot}><StatusLabel tone="muted" surface="outline">Not in XI</StatusLabel></View>
         ) : soFar?.state === "void" ? (
@@ -174,4 +173,4 @@ const styles = StyleSheet.create({
 
 type PropRowProps = Parameters<typeof PropRowView>[0];
 /** Re-rendered only when its row, place, or the live standing on it changed. */
-export const PropRow = memo(PropRowView, (a: PropRowProps, b: PropRowProps) => a.r === b.r && a.i === b.i && a.out === b.out && a.bars === b.bars && a.linePhase === b.linePhase && JSON.stringify(a.soFar) === JSON.stringify(b.soFar));
+export const PropRow = memo(PropRowView, (a: PropRowProps, b: PropRowProps) => a.r === b.r && a.i === b.i && a.out === b.out && a.bars === b.bars && a.linePhase === b.linePhase && a.win === b.win && JSON.stringify(a.soFar) === JSON.stringify(b.soFar));

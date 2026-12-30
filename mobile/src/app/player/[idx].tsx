@@ -62,6 +62,7 @@ import { PageAtmosphere, useEntityAccent } from "@/ui/page-atmosphere";
 import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStrong, w, state, icon, metric, surface } from "@/ui/tokens";
 import { TabFade } from "@/ui/tab-fade";
 import { WindowPills } from "@/ui/window-pills";
+import { MIN_TONE_GAMES } from "@cricket/engine/props-view.js";
 import { PlayerPhaseHeat } from "@/ui/phase-heat";
 
 const HOME_AWAY: [string, string][] = [["", "any"], ["home", "home"], ["away", "away"], ["neutral", "neutral"]];
@@ -296,7 +297,7 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
           <View style={styles.statRow}>
             <View style={styles.statCell}>
               <Text style={styles.statCap}>Hit rate</Text>
-              {cur.p == null ? <Text style={styles.statValue}>–</Text> : <CountUp value={Math.round(cur.p * 100)} suffix="%" style={[styles.statValue, { color: cur.p >= 0.5 ? color.primary : color.miss }]} />}
+              {cur.p == null ? <Text style={styles.statValue}>–</Text> : <CountUp value={Math.round(cur.p * 100)} suffix="%" style={[styles.statValue, { color: cur.played < MIN_TONE_GAMES ? color.foreground : cur.p >= 0.5 ? color.primary : color.miss }]} />}
             </View>
             <View style={[styles.statCell, styles.statSep]}>
               <Text style={styles.statCap} numberOfLines={1}>{cur.label} avg</Text>
@@ -323,7 +324,7 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
             </Press>
           ) : null}
         </View>
-        <WindowPills items={ws.map((w: any) => ({ n: w.n, label: w.label, p: w.p }))} value={cur.n} onChange={setWin} />
+        <WindowPills items={ws.map((w: any) => ({ n: w.n, label: w.label, p: w.p, played: w.played }))} value={cur.n} onChange={setWin} />
         {mix.out > 0 || cur.played < 5 ? (
           <View style={styles.counted}>
             <Text style={[styles.sub, { textAlign: "center", flex: 1 }, cur.played < 5 && { color: color.amber }]}>

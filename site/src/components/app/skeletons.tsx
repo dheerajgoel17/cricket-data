@@ -269,7 +269,7 @@ export function PlayerSkeleton() {
           <div className="grid flex-1 grid-cols-3 gap-x-snug gap-y-stack">{Array.from({ length: 6 }, (_, n) => <div key={n} className="grid gap-tight"><Skeleton className="h-3 w-14" /><Skeleton className="h-6 w-16" /></div>)}</div>
           <Skeleton className="hidden size-20 rounded-full sm:block" />
         </div>
-        <Skeleton className="h-[240px] w-full lg:h-[340px]" />
+        <Skeleton className="h-[240px] w-full max-lg:order-first lg:h-[340px]" />
         <Skeleton className="h-control w-full max-w-xs rounded-full" />
         <div className="grid grid-cols-2 gap-snug"><Skeleton className="h-16 rounded-2xl" /><Skeleton className="h-16 rounded-2xl" /></div>
       </div>

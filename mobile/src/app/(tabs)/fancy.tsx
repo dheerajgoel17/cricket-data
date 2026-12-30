@@ -20,7 +20,7 @@ import { LineTape } from "@/ui/line-tape";
 import { DateStrip } from "@/ui/date-strip";
 import { EmptyState, ErrorState } from "@/ui/empty-state";
 import { OverviewRow } from "@/ui/fancy-row";
-import { foldFancy } from "@cricket/engine/fancy-edge.js";
+import { previewFancy } from "@cricket/engine/fancy-edge.js";
 import { LiveScore } from "@/ui/fixture-card";
 import { useScreenInsets } from "@/ui/insets";
 import { ChevronRight } from "@/ui/icons";
@@ -99,7 +99,7 @@ function MatchCardView({ f, ms, rows, match }: Card) {
   const now = useScreenNow(stumps ? 1000 : 30_000);
   const model = cardModel({ fixture: f, live: match }, now);
   const place = city(f.venue);
-  const top = foldFancy(rows).shown.slice(0, SHOWN_ROWS); // picks only, unless the match has none
+  const top = previewFancy(rows, SHOWN_ROWS); // picks only, unless the match has none
   const to = (fm?: string, sc?: number) => (fm ? fancyMarketPath(f.id, { fm, sc: sc != null && sc >= 0 ? sc : null }) : `${fixturePath(f.id)}?tab=fancy`);
   return (
     <View style={styles.card}>

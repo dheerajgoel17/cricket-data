@@ -58,6 +58,13 @@ describe("Player page widgets", () => {
     expect(within(heat).getByText("Death")).toBeInTheDocument();
   }, 15_000);
 
+  it("puts the chart above the stat tiles below lg, so it is on the first screen of a phone", async () => {
+    open("HC Brook", "stat=runs&fmt=0");
+    const tiles = (await screen.findByText("Fair price", {}, { timeout: 5000 })).closest('[class~="max-lg:order-1"]');
+    expect(tiles).toBeTruthy();
+    expect(screen.getByRole("figure", { name: /^Runs (over|under)/ }).className).not.toMatch(/order/);
+  }, 15_000);
+
   it("a bowler's page shows the wicket kinds from the spells' kd", async () => {
     open("B Bowl1", "stat=wickets&fmt=0");
     expect(await screen.findByText("Wicket kinds", {}, { timeout: 5000 })).toBeInTheDocument();

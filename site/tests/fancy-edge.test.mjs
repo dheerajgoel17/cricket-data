@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, batFirstSamples, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket, byPick, fancyVerdict, foldFancy, onePick } from "@cricket/engine/fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, batFirstSamples, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket, byPick, fancyVerdict, foldFancy, onePick, previewFancy } from "@cricket/engine/fancy-edge.js";
 import { loadFixture } from "./helpers.mjs";
 import { Store } from "@cricket/engine/store.js";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -342,4 +342,11 @@ test("foldFancy: only pre-match rows with no side fold, and never the whole list
   const kept = [{ edge: -0.1, live: true }, { kind: "toss" }, { edge: null, standing: { state: "void" } }];
   assert.deepEqual(foldFancy([pick, none, thin, ...kept]), { shown: [pick, ...kept], folded: [none, thin] });
   assert.deepEqual(foldFancy([none, thin]), { shown: [none, thin], folded: [] });
+});
+
+test("previewFancy: a void line is never the preview while another market is open", () => {
+  const gone = { edge: 0.3, standing: { state: "void" } }, pick = { edge: 0.1 }, none = { edge: -0.1 }, other = { edge: -0.2 };
+  assert.deepEqual(previewFancy([gone, pick, none], 4), [pick]);
+  assert.deepEqual(previewFancy([gone, none, other], 1), [none]);
+  assert.deepEqual(previewFancy([gone], 4), [gone]);
 });

@@ -101,11 +101,11 @@ describe("LiveBadge, InPlayBadge and LiveOpened", () => {
 describe("live rows", () => {
   it("the tag, an over / under market with both prices and a pick with its outcomes", () => {
     render(<><InPlayBadge /><LiveMarketRow m={{ kind: "ou", market: "Runs at Fall of 3rd Wicket", line: 81.5, over: 1.9, under: 1.8, book: "BookK" }} /><LiveMarketRow m={{ kind: "pick", market: "To Score Most Runs", outcomes: [{ label: "A", price: 2.5 }, { label: "B", price: 3, sub: "Pakistan" }] }} /></>);
-    // CompactFancyItem + In play line; no book logo; scored rows fill Edge/L10 via scoreLiveOuRow at the Match Fancy call site
+    // CompactFancyItem + In play line; no book logo; scored rows fill the hit rate, edge and L10 via scoreLiveOuRow at the Match Fancy call site
     expect(screen.getAllByText("In play line").length).toBe(3);
     expect(screen.getByText("Runs at fall of 3rd wicket")).toBeInTheDocument();
     expect(screen.getByText("81.5")).toBeInTheDocument();
-    expect(screen.queryAllByText("Edge")).toHaveLength(2); // the same columns as a pre-match row, with dashes when nothing is scored
+    expect(screen.queryAllByText("Hit")).toHaveLength(2); // the same columns as a pre-match row, with dashes when nothing is scored
     expect(document.querySelector("[data-book]")).toBeNull();
     expect(screen.getByText("1.80")).toBeInTheDocument();
     expect(screen.getByText(/B \(Pakistan\)/)).toBeInTheDocument();
@@ -128,7 +128,7 @@ describe("live rows", () => {
     render(<LiveMarketRow m={{ kind: "ou", market: "Runs in First 50 Overs", line: 181.5, over: 1.83, under: 1.83 }} scored={scored} />);
     expect(screen.getByText("BAN · 50 overs")).toBeInTheDocument();
     expect(screen.getByText("In play line")).toBeInTheDocument();
-    expect(screen.getByText("+12")).toBeInTheDocument();
+    expect(screen.getByText("+12 edge")).toBeInTheDocument();
     expect(document.querySelector("[data-book]")).toBeNull();
   });
 });

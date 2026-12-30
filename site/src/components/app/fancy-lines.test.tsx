@@ -43,7 +43,7 @@ describe("FancyLines", () => {
     expect(screen.getAllByText("BAN · Runs").length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText("1st INN").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByText("Lines")).toBeInTheDocument();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+4 edge")).toBeInTheDocument();
   });
 
   it("CardGrid cards: compact + bleed=false (no page-edge pull, no dense table)", () => {
@@ -95,7 +95,7 @@ describe("FancyLines", () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole("img", { name: "Hit" })).toBeInTheDocument();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+4 edge")).toBeInTheDocument();
     rerender(
       <MemoryRouter>
         <FancyLines rows={[settled]} density="dense" onOpen={() => {}} />
@@ -111,7 +111,7 @@ describe("OverviewRow wrapper", () => {
     render(<MemoryRouter><OverviewRow r={row} onOpen={() => undefined} /></MemoryRouter>);
     expect(screen.getByText("BAN · Runs")).toBeInTheDocument();
     expect(screen.getByText("1st INN")).toBeInTheDocument();
-    expect(screen.getByText("Edge")).toBeInTheDocument();
+    expect(screen.getByText("+4 edge")).toBeInTheDocument();
   });
 
   it("shows no lean side when the edge is not positive", () => {
@@ -162,7 +162,7 @@ describe("toss rows", () => {
     expect(screen.getByText("vs England 3 of 5 · At ground 2 of 3")).toBeTruthy();
     expect(screen.getByText("Default price")).toBeTruthy();
     expect(screen.getByRole("img", { name: /Recent results, oldest first: Lost, Won, Won, Lost, Won/ })).toBeTruthy(); // the last five of six
-    expect(container.textContent).not.toContain("Edge");
+    expect(container.textContent).not.toMatch(/edge/i);
     expect(container.querySelector("button")).toBeNull();
   });
 

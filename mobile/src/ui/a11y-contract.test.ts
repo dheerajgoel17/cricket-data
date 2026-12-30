@@ -44,6 +44,7 @@ describe("chip touch targets", () => {
 
 describe("large text", () => {
   it("the fixed-width EDGE label never wraps into EDG / E when the phone's text is large", () => {
-    for (const rel of ["ui/prop-row.tsx", "ui/fancy-row.tsx"]) expect(readFileSync(join(root, rel), "utf8")).toMatch(/numberOfLines=\{1\} maxFontSizeMultiplier=\{1\}>Edge/);
+    expect(readFileSync(join(root, "ui/scan-figure.tsx"), "utf8")).toMatch(/numberOfLines=\{1\} maxFontSizeMultiplier=\{1\}>\{label\}/);
+    for (const rel of ["ui/prop-row.tsx", "ui/fancy-row.tsx"]) expect(readFileSync(join(root, rel), "utf8")).toMatch(/<ScanFigure /);
   });
 });

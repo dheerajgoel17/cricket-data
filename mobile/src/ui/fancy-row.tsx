@@ -15,9 +15,10 @@ import { FormChips } from "@/ui/recent-form";
 import { ResultStamp, sideStamp } from "@/ui/result-stamp";
 import { TeamBadge } from "@/ui/team-badge";
 import { InPlayBadge } from "@/ui/live-bits";
+import { ScanFigure, ScanFigureGap } from "@/ui/scan-figure";
 import { LineMove } from "@/ui/line-move";
 import type { Standing } from "@/ui/tick";
-import { color, control, figure, font, radius, space, type, tint, t, d, w, icon } from "@/ui/tokens";
+import { color, control, font, space, type, t, d, w, icon } from "@/ui/tokens";
 
 /** "+N books": the books not already shown up front for a line, each with its over and under price. */
 export function BookList({ books, shown }: { books: { source: string; over: number | null; under: number | null }[]; shown: (string | undefined)[] }) {
@@ -46,7 +47,7 @@ const wonOf = (x: { won: number; n: number }) => `${x.won} of ${x.n}`;
 export const tossSub = (r: any) => [r.vsOpp ? `vs ${r.vsOpp.opp} ${wonOf(r.vsOpp)}` : "", r.atGround ? `At ground ${wonOf(r.atGround)}` : ""].filter(Boolean).join(" · ");
 
 /**
- * Scan list row (site OverviewRow / PropLines-compact twin): crest · label · one priced side · Edge · MiniBars.
+ * Scan list row (site OverviewRow / PropLines-compact twin): crest · label · one priced side · hit rate with the model edge · MiniBars.
  * `inset`: pad with card inset (Fancy MatchCard) instead of page gutter (full-bleed lists).
  */
 export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, separated = true, linePhase }: { r: any; onOpen?: () => void; active?: boolean; standing?: Standing | null; sub?: string; extra?: ReactNode; inset?: boolean; separated?: boolean; linePhase?: "inplay" | "pre" }) {
@@ -58,7 +59,6 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
   const value = verdict === "value";
   const mark = standing ?? r.standing;
   const stamp = value ? sideStamp(r.side, mark?.verdict ?? null) : null; // no side shown, nothing to mark Hit or Miss
-  const edgeColor = r.edge == null || r.alt ? color["muted-foreground"] : value ? color.primary : color.miss;
   const padX = inset ? space.inset : space.gutter;
   const toss = r.kind === "toss";
   const subText = sub ?? (toss ? tossSub(r) : undefined);
@@ -104,14 +104,7 @@ export function OverviewRow({ r, onOpen, active, standing, sub, extra, inset, se
             </View>
           ) : null}
         </View>
-        {toss || r.outcome || mark?.state === "void" ? <View style={styles.edge} /> : (
-          <View style={styles.edge}>
-            <Text style={styles.edgeLabel} numberOfLines={1} maxFontSizeMultiplier={1}>Edge</Text>
-            <View style={[styles.edgePill, value && styles.edgePillOn]}>
-              <Text style={[styles.edgeValue, { color: edgeColor }]}>{r.edge == null || r.alt ? "–" : `${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(0)}`}</Text>
-            </View>
-          </View>
-        )}
+        {toss || r.outcome || mark?.state === "void" ? <ScanFigureGap /> : <ScanFigure label="Hit" p={r.played ? r.hits / r.played : null} n={r.played || 0} edge={r.edge} out={r.alt} />}
         {toss ? (
           r.form?.length ? <FormChips compact results={r.form.slice(-5)} /> : <View style={styles.statusSlot}><Text style={styles.sub}>–</Text></View>
         ) : r.outcome ? (
@@ -143,12 +136,6 @@ const styles = StyleSheet.create({
   priceRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: space.hair, rowGap: 2 },
   priceLine: { ...t.calloutLabel, color: color.foreground, flexShrink: 1 },
   odds: { ...w.data, fontVariant: ["tabular-nums"], color: color["muted-foreground"] },
-  // the edge reads as a figure in a pill, filled only when there is one to take
-  edgePill: { minWidth: 40, alignItems: "center", borderRadius: radius.sm, paddingHorizontal: space.tight, paddingVertical: 2 },
-  edgePillOn: { backgroundColor: tint.primary(0.14) },
-  edge: { width: 48, alignItems: "center", gap: space.hair, paddingHorizontal: space.tight },
-  edgeLabel: { ...type.caption, textTransform: "uppercase", letterSpacing: 0.4, color: color["muted-foreground"] },
-  edgeValue: { ...figure },
   statusSlot: { width: 72, minHeight: 36, alignItems: "center", justifyContent: "center" },
   moreBtn: { flexDirection: "row", alignItems: "center", gap: 2, alignSelf: "flex-start", paddingHorizontal: space.gutter },
   more: { ...t.footnoteLabel, color: color["muted-foreground"] },
