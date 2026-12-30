@@ -448,6 +448,26 @@ def test_a_newer_parser_reads_old_failures_again_and_open_tips_go_first():
     assert after["crex-a-vs-b-1-AAA"] == [1, "2026-12-30T12:00:00", crex_balls.PARSER, "bat: innings 1"]
 
 
+def test_a_stored_match_with_wrong_totals_is_read_before_one_with_nothing():
+    now = datetime(2026, 12, 30, 12, 0)
+    cands = [("crex-new-gap", "2026-12-29", "u"), ("crex-old-wrong", "2024-01-05", "u"), ("crex-new-wrong", "2026-12-01", "u")]
+    tried = {"crex-new-wrong": [1, "2026-12-30T11:00:00", crex_balls.PARSER, "bat: x"]}
+    wrong = {"crex-old-wrong", "crex-new-wrong"}
+    got = [c[0] for c in crex_balls.pick_targets(cands, tried, now, ahead=wrong)]
+    assert got == ["crex-old-wrong", "crex-new-wrong", "crex-new-gap"]  # wrong ones first, the untried of them ahead
+
+
+def test_an_older_card_mismatch_waits_three_days():
+    now = datetime(2026, 12, 30, 12, 0)
+    row = lambda why, at: {"m": [2, at, crex_balls.PARSER, why]}  # noqa: E731
+    yesterday = "2026-12-29T12:00:00"
+    for why in ("bat: innings 1", "innings: balls 3 vs scorecard 4", "codes: no rule"):
+        assert not crex_balls.tries_due("m", row(why, yesterday), now, day="2026-11-01")
+        assert crex_balls.tries_due("m", row(why, yesterday), now, day="2026-12-28")  # still settling: 12 hours
+        assert crex_balls.tries_due("m", row(why, "2026-12-27T11:00:00"), now, day="2026-11-01")  # 3 days on
+    assert crex_balls.tries_due("m", row("no scorecard", yesterday), now, day="2026-11-01")  # not a mismatch
+
+
 def test_a_page_without_a_feed_waits_longer():
     now = datetime(2026, 12, 30, 12, 0)
     row = lambda why: {"m": [2, "2026-12-29T12:00:00", crex_balls.PARSER, why]}  # noqa: E731
