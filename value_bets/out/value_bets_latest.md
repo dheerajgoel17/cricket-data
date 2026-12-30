@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-30 20:06 IST
+# Cricket value bets - 2026-12-30 20:44 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 18 prices
-- **smarkets**: ok, 573 prices
-- **feedg**: ok, 16 prices, 2 events
+- **moviodds_bet365**: ok, 20 prices
+- **smarkets**: ok, 569 prices
+- **feedg**: ok, 8 prices, 1 events
 - **feedl**: ok, 769 prices, 20 events
 - **feedk**: ok, 250 prices, 5 events
-- **feedf**: ok, 182 prices, 4 events
+- **feedf**: ok, 174 prices, 4 events
 - **feede**: ok, 352 prices, 14 events
-- **feedj**: ok, 500 prices, 7 events
+- **feedj**: ok, 590 prices, 8 events
 - **feedh**: ok, 2185 prices, 34 events
-- **feedi**: ok, 2215 prices, 22 events
+- **feedi**: ok, 1584 prices, 19 events
 
-Matches starting in next 168h: **24**, markets priced: **377**, value bets: **5** (new alerts: 3). Min edge 5%.
+Matches starting in next 168h: **25**, markets priced: **376**, value bets: **5** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -37,4 +37,4 @@ Matches starting in next 168h: **24**, markets priced: **377**, value bets: **5*
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), GHK Properties (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 200.5s. Snapshot: `odds_20261230T143639Z.jsonl.gz`
+Runtime 198.2s. Snapshot: `odds_20261230T151452Z.jsonl.gz`
