@@ -23,7 +23,7 @@
    },
    "perth": {
     "name": "Perth Scorchers",
-    "seen": 7
+    "seen": 8
    },
    "renegades": {
     "name": "Melbourne Renegades",
@@ -54,9 +54,17 @@
    "slw": {
     "name": "Sri Lanka Women",
     "seen": 1
+   },
+   "thunder": {
+    "name": "Sydney Thunder",
+    "seen": 1
    }
   },
   "rocking_bets": {
+   "perth": {
+    "name": "Perth Scorchers",
+    "seen": 1
+   },
    "stars": {
     "name": "Melbourne Stars",
     "seen": 1
