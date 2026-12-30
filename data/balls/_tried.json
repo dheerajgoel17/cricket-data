@@ -528,8 +528,8 @@
 "2026-12-28T09:21:14"
 ],
 "crex-ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": [
-1,
-"2026-12-30T15:42:40",
+2,
+"2026-12-30T16:26:02",
 2,
 "bat: innings 1 Ayaan Lambat [2, 13, 0, 0] vs card [2, 12, 0, 0] (runs, balls, 4s, 6s)"
 ],
@@ -790,8 +790,8 @@
 "2026-12-23T12:07:14"
 ],
 "crex-auck-vs-otg-14th-match-super-smash-2017-18-match-updates-8B8": [
-1,
-"2026-12-30T15:42:40",
+2,
+"2026-12-30T16:26:02",
 2,
 "no feed"
 ],
@@ -833,7 +833,9 @@
 ],
 "crex-aus-vs-nz-3rd-test-new-zealand-tour-of-australia-2026-27-match-updates-1180": [
 1,
-"2026-12-30T07:08:37"
+"2026-12-30T16:26:02",
+2,
+"bat: innings 2 Devon Conway [47, 108, 5, 0] vs card [47, 108, 4, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-aus-w-vs-ban-w-1st-odi-bangladesh-women-tour-of-australia-2026-match-updates-11B9": [
 11,
@@ -1541,10 +1543,6 @@
 2,
 "2026-12-14T10:59:37"
 ],
-"crex-cs-vs-nb-6th-t20-super-smash-2026-27-match-updates-14TQ": [
-2,
-"2026-12-30T11:03:53"
-],
 "crex-cs-vs-wel-14th-list-a-the-ford-trophy-2026-27-match-updates-13L7": [
 1,
 "2026-12-23T11:12:51"
@@ -2210,8 +2208,8 @@
 "2026-12-07T21:03:53"
 ],
 "crex-gha-vs-sbp-2nd-list-a-presidents-one-day-cup-2026-27-match-updates-15PA": [
-1,
-"2026-12-30T15:42:40",
+2,
+"2026-12-30T16:26:02",
 2,
 "bat: innings 1 Usman Khan JNR [16, 27, 2, 0] vs card [16, 29, 2, 0] (runs, balls, 4s, 6s)"
 ],
@@ -2522,8 +2520,10 @@
 "2026-12-19T21:02:50"
 ],
 "crex-idn-w-vs-mas-w-4th-t20i-womens-t20i-tri-series-in-malaysia-2026-match-updates-1579": [
-10,
-"2026-12-30T01:14:03"
+1,
+"2026-12-30T16:26:02",
+2,
+"no feed"
 ],
 "crex-idnwu19-vs-pakwu19-10th-youth-t20-womens-u19-asia-cup-2026-match-updates-15EZ": [
 6,
@@ -2612,6 +2612,12 @@
 "crex-ind-w-vs-sa-w-2nd-odi-south-africa-women-tour-of-india-2014-match-updates-DWM": [
 4,
 "2026-12-19T05:08:01"
+],
+"crex-ind-w-vs-sa-w-2nd-t20i-india-women-tour-of-south-africa-2026-match-updates-146F": [
+0,
+"2026-12-30T16:26:02",
+2,
+""
 ],
 "crex-ind-w-vs-sa-w-3rd-odi-south-africa-women-tour-of-india-2014-match-updates-DWN": [
 6,
@@ -2819,7 +2825,9 @@
 ],
 "crex-jk-vs-jhkd-105th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144B": [
 1,
-"2026-12-30T01:14:03"
+"2026-12-30T16:26:02",
+2,
+"bat: innings 1 Shubham Khajuria [37, 39, 4, 1] vs card [59, 50, 5, 2] (runs, balls, 4s, 6s)"
 ],
 "crex-jk-vs-jhkd-11th-match-syed-mushtaq-ali-trophy-2024-match-updates-PWA": [
 1,
@@ -2858,8 +2866,10 @@
 "2026-12-29T11:11:39"
 ],
 "crex-kar-vs-odsa-99th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1448": [
+1,
+"2026-12-30T16:26:02",
 2,
-"2026-12-29T15:12:12"
+"bat: innings 1 Nikin Jose [0, 4, 0, 0] vs card [0, 1, 0, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-kar-vs-raj-37th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJR": [
 1,
@@ -2940,6 +2950,12 @@
 "crex-ker-vs-odsa-82nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143R": [
 6,
 "2026-12-29T21:55:12"
+],
+"crex-ker-vs-pdc-100th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1449": [
+0,
+"2026-12-30T16:26:02",
+2,
+""
 ],
 "crex-ker-vs-rlys-20th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJG": [
 1,
@@ -3349,6 +3365,12 @@
 1,
 "2026-12-27T07:38:03"
 ],
+"crex-mp-vs-utk-107th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144D": [
+0,
+"2026-12-30T16:26:02",
+2,
+""
+],
 "crex-ms-vs-tk-11th-t20-global-t20-canada-2026-match-updates-14ZX": [
 1,
 "2026-12-24T09:06:23"
@@ -3626,8 +3648,8 @@
 "2026-12-27T07:38:03"
 ],
 "crex-ogd-vs-ptv-4th-list-a-presidents-one-day-cup-2026-27-match-updates-15PC": [
-1,
-"2026-12-30T15:42:40",
+2,
+"2026-12-30T16:26:02",
 2,
 "bat: innings 1 Danish Aziz [21, 27, 2, 0] vs card [21, 28, 2, 0] (runs, balls, 4s, 6s)"
 ],
