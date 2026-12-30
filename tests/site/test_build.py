@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import synth
 
 from cricket_site import build as B
-from cricket_site.parse import FORMAT_NAMES
+from cricket_site.parse import FORMAT_NAMES, INN_FIELDS
 
 
 def _out(tmp_path):
@@ -304,19 +304,21 @@ def test_a_stated_innings_summary_replaces_the_sum_of_the_player_rows():
 
 
 def test_stated_fow_and_fowb_land_on_a_totals_only_match():
-    """Crex batter-row FOW (indices 5/6) is stored on totals-only provisional so worm markers can still be exact."""
+    """A totals-only provisional match takes its falls from the card's own batter rows (ball, then score), not from the lists stored beside them."""
     def row(team, opp, **kw):
         return {"player": f"{team}{len(kw)}", "player_id": "", "team": team, "opponent": opp, "runs": "0", "balls": "0", **{k: str(v) for k, v in kw.items()}}
 
     pl = [row("Stars", "Hurricanes", runs=176, balls=110), row("Hurricanes", "Stars", runs=165, balls=118),
           row("Hurricanes", "Stars", balls_bowled=120, wickets=3), row("Stars", "Hurricanes", balls_bowled=120, wickets=8)]
     d = {"team_a": "Stars", "team_b": "Hurricanes", "winner": "Stars", "toss_winner": "Hurricanes", "toss_decision": "field", "players": pl,
-         "innings": [{"team": "Stars", "runs": 192, "wickets": 4, "balls": 120, "fow": [10, 40, 90, 150], "fowb": [12, 36, 72, 110]},
-                     {"team": "Hurricanes", "runs": 174, "wickets": 8, "balls": 120}]}
+         "innings": [{"team": "Stars", "runs": 192, "wickets": 4, "balls": 120, "fow": [12, 36, 72, 110],  # balls stored as scores, as old files did
+                      "card": {"bat": ["a.1.2.0.0.12.10.1.z", "b.2.3.0.0.36.40.1.z", "c.3.4.0.0.72.90.1.z", "d.4.5.0.0.110.150.1.z"]}},
+                     {"team": "Hurricanes", "runs": 174, "wickets": 8, "balls": 120, "fow": [6], "fowb": [2]}]}  # no card: nothing to trust
     m = {"overs": 0, "bpo": 6, "res": 0, "days": 1}
     B._inn_from_totals(m, d, 0, {})
     assert m["fow"] == [[10, 40, 90, 150], []]
     assert m["fowb"] == [[12, 36, 72, 110], []]
+    assert m["inn"][0][INN_FIELDS.index("mp") + 1] == 60  # packed rows carry the opponent after the team; highest stand 150 - 90, above 192 - 150
 
 
 def test_a_one_innings_no_result_provisional_keeps_its_scorecard():

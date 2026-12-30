@@ -5,15 +5,15 @@ Source A renders ``<match>/match-scorecard`` on the server and embeds the scorec
 
 Row layout, verified against Base records (stumpings, catches, run-outs):
 
-* batting row  ``id.runs.balls.fours.sixes.fowScore.fowBalls.code.<bowler>.<fielder>`` (a batter who
-  did not bat is just ``id``; a not-out batter stops after the sixes). Indices 5/6 are the innings
-  score and legal balls when that batter fell — the live card already reads them (`cardBatter`);
-  the source sometimes crosses the two (`fix_fall`, same rule as `live.js` `fixFall`). They are
-  not mapped into Base ``bat.k``: Crex 4 is run out, KINDS 4 is lbw. Totals-only provisional keeps
+* batting row  ``id.runs.balls.fours.sixes.fowBalls.fowScore.code.<bowler>.<fielder>`` (a batter who
+  did not bat is just ``id``; a not-out batter stops after the sixes). Index 5 is the legal balls
+  bowled when that batter fell and index 6 the innings score then, in that order (the page prints
+  ``17.27`` as "27-1, 2.5 overs"), the same as ``cardBatter`` in ``live.js``. The dismissal code is not
+  mapped into Base ``bat.k``: the source's 4 is run out, KINDS 4 is lbw. Totals-only provisional keeps
   ``k=-1`` ("not recorded") and stores innings ``fow`` / ``fowb`` from these fields when present;
 * bowling row  ``id.runs_conceded.balls_bowled.maidens.wickets``;
-* dismissal ``code``: 1 bowled, 2 caught, 3 caught and bowled, 4 run out, 5 lbw, 8 stumped
-  (other codes, e.g. retired or hit wicket, give nobody a fielding credit).
+* dismissal ``code``: 1 bowled, 2 caught, 3 caught and bowled, 4 run out, 5 lbw, 8 stumped, 11
+  retired not out (no wicket, so no fall); other codes give nobody a fielding credit.
 
 Source A's keys are retained separately; ``player_id`` is assigned by the registry.
 """
@@ -32,6 +32,7 @@ _MM = re.compile(r"&q;mm&q;:&q;([A-Za-z0-9]+)\^")
 _YEAR_TAIL = re.compile(r"\s*(?:19|20)\d{2}(?:[-/]\d{2,4})?\s*$")
 
 BOWLED, CAUGHT, CAUGHT_BOWLED, RUN_OUT, LBW, STUMPED = 1, 2, 3, 4, 5, 8
+RETIRED = 11  # retired not out: the row has the ball and score the batter left at, but no wicket fell
 KIND_OF_CODE = {BOWLED: "bowled", CAUGHT: "caught", CAUGHT_BOWLED: "caught and bowled", RUN_OUT: "run out", LBW: "lbw", STUMPED: "stumped"}
 
 
@@ -59,8 +60,8 @@ class Batter:
     balls: int = 0
     fours: int = 0
     sixes: int = 0
-    fow_runs: int | None = None  # innings score at this batter's fall (Crex index 5); None if the row has no FOW
-    fow_balls: int | None = None  # legal balls bowled at this fall (Crex index 6); may be crossed with fow_runs
+    fow_balls: int | None = None  # legal balls bowled at this batter's fall (index 5); None if the row does not say
+    fow_runs: int | None = None  # innings score at this fall (index 6); None if the row does not say
     code: int = 0  # dismissal code, 0 = not out / did not bat
     bowler: str = ""
     fielders: list[str] = field(default_factory=list)
@@ -106,8 +107,8 @@ def _batter(row: str) -> Batter:
     if len(f) >= 5:
         b.batted = True
         b.runs, b.balls, b.fours, b.sixes = _i(f[1]), _i(f[2]), _i(f[3]), _i(f[4])
-    if len(f) >= 7:  # dismissed rows carry fowScore.fowBalls before the code; not-out rows stop after sixes
-        b.fow_runs, b.fow_balls = _i(f[5]), _i(f[6])
+    if len(f) >= 7:  # dismissed rows carry fowBalls.fowScore before the code; not-out rows stop after sixes
+        b.fow_balls, b.fow_runs = (int(x) if x.isdigit() else None for x in f[5:7])
     if len(f) >= 8:
         b.code = _i(f[7])
         rest = [x for x in f[8:] if x]
@@ -132,29 +133,15 @@ def card_rows(inn: Innings, names: dict[str, str]) -> dict:
             "names": {k: names[k] for k in sorted(keys) if k in names}}
 
 
-def fix_fall(w: dict, total_runs: int | None, total_balls: int | None) -> dict:
-    """Put a crossed FOW (runs/balls swapped) back. Same rule as ``live.js`` ``fixFall``."""
-    runs, balls = w.get("runs"), w.get("balls")
-    if (runs is not None and balls is not None and total_runs is not None and total_balls is not None
-            and (runs > total_runs or balls > total_balls) and balls <= total_runs and runs <= total_balls):
-        w["runs"], w["balls"] = balls, runs
-    return w
-
-
 def innings_falls(inn: Innings) -> tuple[list[int], list[int]]:
-    """Innings score and legal balls at each recorded wicket, sorted, after ``fix_fall``.
+    """Innings score and legal balls at each recorded wicket, in the order they fell.
 
-    ``fowb`` is emptied when any ball is missing or goes backwards (same as the live card dropping
-    an out-of-order over): the lists stay parallel ints, never a null in the tape.
+    A retirement is no wicket, and a score past the innings total is not a fall. ``fowb`` is emptied when any ball is missing or goes
+    backwards (same as the live card dropping an out-of-order over): the lists stay parallel ints, never a null in the tape.
     """
-    falls: list[dict] = []
-    for b in inn.batters:
-        if not b.code or b.fow_runs is None:
-            continue
-        w = {"runs": b.fow_runs, "balls": b.fow_balls}
-        fix_fall(w, inn.runs, inn.balls)
-        falls.append(w)
-    falls.sort(key=lambda w: ((w["runs"] if w["runs"] is not None else 0), (w["balls"] if w["balls"] is not None else 0)))
+    falls = [{"runs": b.fow_runs, "balls": b.fow_balls} for b in inn.batters
+             if b.code and b.code != RETIRED and b.fow_runs is not None and (inn.runs is None or b.fow_runs <= inn.runs)]
+    falls.sort(key=lambda w: (w["runs"], w["balls"] or 0))
     kept: list[int] = []
     for i, w in enumerate(falls):
         b = w.get("balls")
@@ -168,11 +155,23 @@ def innings_falls(inn: Innings) -> tuple[list[int], list[int]]:
             w["balls"] = None
         else:
             kept.append(i)
-    fow = [w["runs"] for w in falls if w["runs"] is not None]
+    fow = [w["runs"] for w in falls]
     fowb = [w["balls"] for w in falls]
-    if any(b is None for b in fowb) or len(fowb) != len(fow):
+    if any(b is None for b in fowb):
         return fow, []
     return fow, fowb
+
+
+def stated_falls(inn: dict) -> tuple[list[int], list[int]]:
+    """``innings_falls`` of one stored innings, read from the page's own rows kept in ``inn["card"]``; nothing unless they give a fall for every wicket.
+
+    The ``fow`` / ``fowb`` lists stored beside the card are never read: files written before the two row fields were read the
+    right way round hold ball numbers in ``fow``."""
+    rows = (inn.get("card") or {}).get("bat")
+    if not rows:
+        return [], []
+    fow, fowb = innings_falls(Innings(batting_team="", batters=[_batter(r) for r in rows], bowlers=[], runs=inn.get("runs"), balls=inn.get("balls")))
+    return (fow, fowb) if len(fow) == inn.get("wickets") else ([], [])
 
 
 def _bowler(row: str) -> Bowler:

@@ -1081,10 +1081,6 @@ export function idMaps(state) {
 }
 
 /**
- * A wicket cannot fall after the innings ended: its runs are at most the innings total and its balls at most the balls bowled. The source sometimes
- * writes a fall with the two fields crossed (a run-out: "280 runs at ball 223" in a 223/6 after 280 balls); when the crossed values fit, swap them back.
- */
-/**
  * Wickets fall in order, so the ball of each fall is at least the one before it. When the source gives a later wicket an earlier ball (76/5 at over 11.1 after 58/4 at 12.1),
  * one of the two is wrong and there is no telling which: both lose their over (null) rather than show a wrong one. Every kept over is checked, not only the neighbour, so a
  * gap left by a dropped over does not let a later wicket slip past an earlier one. Runs and the order stay.
@@ -1103,25 +1099,20 @@ export function dropOutOfOrderBalls(fow) {
 
 /**
  * One innings with its falls of wicket made sound, whatever built it (a fresh parse, a card page kept from earlier polls, a carried innings): a fall past the innings total is not a
- * wicket (a "960" in a 168 all out) and is dropped, a crossed fall is put back (`fixFall`), and overs that go backwards are removed (`dropOutOfOrderBalls`). Wickets are renumbered in order.
+ * wicket (a "960" in a 168 all out) and is dropped, and overs that go backwards are removed (`dropOutOfOrderBalls`). Wickets are renumbered in order.
  * Returns the same innings when nothing is wrong.
  */
 export function sanitizeFalls(inn) {
   if (!inn?.fow?.length) return inn;
-  const total = inn.runs, balls = inn.overs != null ? oversToBalls(inn.overs) : null;
-  const fow = inn.fow.map((w) => fixFall({ ...w }, total, balls)).filter((w) => total == null || w.runs == null || w.runs <= total);
+  const total = inn.runs;
+  const fow = inn.fow.filter((w) => total == null || w.runs == null || w.runs <= total).map((w) => ({ ...w }));
   fow.forEach((w, k) => { w.wkts = k + 1; });
   dropOutOfOrderBalls(fow);
   return JSON.stringify(fow) === JSON.stringify(inn.fow) ? inn : { ...inn, fow };
 }
 
-export function fixFall(w, totalRuns, totalBalls) {
-  if (w.runs != null && w.balls != null && totalRuns != null && totalBalls != null
-    && (w.runs > totalRuns || w.balls > totalBalls) && w.balls <= totalRuns && w.runs <= totalBalls) {
-    [w.runs, w.balls] = [w.balls, w.runs];
-  }
-  return w;
-}
+/** How-out code of a batter who retired not out: the row has the ball and score they left at, but no wicket fell. */
+const RETIRED_NOT_OUT = 11;
 
 function cardBatter(row, names, team) {
   const f = String(row || "").split("/")[0].split(".");
@@ -1139,7 +1130,8 @@ function cardBatter(row, names, team) {
     id, name, team, runs, balls, fours, sixes, sr: strikeRate(runs, balls), out: !!code,
     dismissal: howOut(code, bowlerName, fielderNames),
     how: code, bowlerId: bowler, fielderIds: fielders,
-    fowRuns: f.length > 5 ? nInt(f[5]) : null, fowBalls: f.length > 6 ? nInt(f[6]) : null,
+    // the row gives the ball of the fall first, then the score ("17.27" is 27 for a wicket after 2.5 overs); a blank one is unknown
+    fowBalls: f[5] ? nInt(f[5]) : null, fowRuns: f[6] ? nInt(f[6]) : null,
   };
 }
 
@@ -1206,9 +1198,8 @@ export function parseCardRows(rows, { names, teams }) {
       if (p.dnb) { if (names[p.id]) { yetToBat.push(p.name); xi.push({ id: p.id, name: p.name }); } continue; }
       batters.push(p);
       xi.push({ id: p.id, name: p.name });
-      if (p.out && p.fowRuns != null) fow.push({ name: p.name, runs: p.fowRuns, balls: p.fowBalls, wkts: fow.length + 1 });
+      if (p.out && p.how !== RETIRED_NOT_OUT && p.fowRuns != null) fow.push({ name: p.name, runs: p.fowRuns, balls: p.fowBalls, wkts: fow.length + 1 });
     }
-    if (tot) for (const w of fow) fixFall(w, +tot[1], balls);
     fow.sort((x, y) => x.runs - y.runs || (x.balls ?? 0) - (y.balls ?? 0)).forEach((w, k) => { w.wkts = k + 1; }); // the card lists batters in order, wickets fell in another
     dropOutOfOrderBalls(fow);
     const extras = extrasOf(String(row.e || "").split("."));

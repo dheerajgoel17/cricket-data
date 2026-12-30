@@ -186,6 +186,9 @@ and "to score N", a team's runs in one over (and odd/even), first-N-overs runs, 
 multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify as exactly one. A batter named in the side who never batted is
 void; a batter who is not found is left alone.
 
+The score at a fall of wicket comes from the scorecard's own batter rows (each gives the ball of the fall, then the score), and only when they give one for every wicket. Without them it
+comes from the ball-by-ball: the balls marked as wickets, where a score or a wicket that the next balls take back does not count. The `fow` list stored beside a scraped card is not read.
+
 `value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and counts each market at the line it opened at, once however often it moved;
 every price change stays in the in-play log.
 
