@@ -72,6 +72,7 @@ function ballsIn(overs, bpo) {
 /**
  * One chase checkpoint after completed over `over` (1-based).
  * `{ over, runs, wkts, target, need, ballsLeft, rrr }` or null when inputs are incomplete. `rrr` is per six balls in every format.
+ * A cut chase also carries `stretch`: how many times longer a full innings is.
  * The chase is as long as its format (T20 120 balls, The Hundred 100, ODI 300, …) unless `overs` says rain cut it; Tests/FC return null (no fixed chase overs).
  */
 export function chaseState({ ov, fow, tg, over, fmt, overs = null }) {
@@ -87,11 +88,12 @@ export function chaseState({ ov, fow, tg, over, fmt, overs = null }) {
   const wkts = wicketsAtOver(ov, fow, over);
   if (wkts == null) return null;
   const bpo = ballsPerOver(name);
-  const total = overs > 0 ? ballsIn(overs, bpo) : schedOvers * bpo;
+  const full = schedOvers * bpo;
+  const total = overs > 0 ? ballsIn(overs, bpo) : full;
   const ballsLeft = Math.max(0, total - over * bpo);
   const need = Math.max(0, target - runs);
   const rrr = ballsLeft > 0 ? (need * 6) / ballsLeft : (need > 0 ? Infinity : 0);
-  return { over, runs, wkts, target, need, ballsLeft, rrr };
+  return { over, runs, wkts, target, need, ballsLeft, rrr, ...(total < full ? { stretch: full / total } : {}) };
 }
 
 /** Full chase tape: one state per completed over that has a target. Empty → []. */
@@ -112,6 +114,17 @@ export function chaseTape({ ov, fow, tg, fmt, overs = null }) {
 const EVEN_RATE = { T20: 7.5, T10: 7.5, Hundred: 8.8, ODI: 5.5, O60: 5.5 };
 
 /**
+ * A shorter chase is scored faster, so its even-money rate is higher: the rate above times `stretch` to this power. Fitted on rain-cut
+ * chases before 2023 and checked on those since (docs/WIN_PROB_BACKTEST.md). A full-length chase has no stretch and is unchanged.
+ */
+const CUT_LIFT = { T20: 0.4, ODI: 0.6 };
+
+/** The chance as shown: to the nearest 5 and never 0 or 100, which is as fine as the estimate is. */
+export function roughPct(p) {
+  return Math.min(95, Math.max(5, Math.round(p * 20) * 5));
+}
+
+/**
  * Backtested RRR heuristic P(chase wins) — see docs/WIN_PROB_BACKTEST.md.
  * Slightly better holdout log loss than empirical cells overall; ECE ~5%.
  * Returns null when state is incomplete.
@@ -121,7 +134,7 @@ export function chaseWinProb(state, fmt) {
   if (state.need <= 0) return 0.95;
   if (!(state.ballsLeft > 0)) return 0.05;
   const name = typeof fmt === "number" ? FORMATS[fmt] : fmt;
-  const typ = EVEN_RATE[name] ?? 6.5;
+  const typ = (EVEN_RATE[name] ?? 6.5) * (state.stretch > 1 ? state.stretch ** (CUT_LIFT[name] ?? 0) : 1);
   const rrr = state.rrr === Infinity ? 99 : Number(state.rrr);
   if (!Number.isFinite(rrr)) return null;
   const x = (typ - rrr) / 2.0;
@@ -141,13 +154,14 @@ export function winProbSeries({ ov, fow, tg, fmt, overs = null }) {
 
 /**
  * What the chase chart needs for history match `m`, the same for the site and the app: `{ ov, fow, tg, fmt, overs }`, or null when a figure would be a guess.
- * `overs` is the chase's length where it differs from the format's (`M.tgo`, from matches-ov.json). Without a stated target it is the first innings plus one,
- * except in a match decided by a weather rule, where that would be wrong.
+ * `overs` is the chase's length where it differs from the format's (`M.tgo`, from matches-ov.json); 0 means rain cut it after it began (or it cannot be told),
+ * so no one target held and nothing is drawn. Without a stated target it is the first innings plus one, except in a match decided by a weather rule.
  */
 export function chaseInputs(store, m, fallbackFmt = "T20") {
   const M = store?.M;
   if (!M || !(m >= 0)) return null;
   const fmt = (store.index?.formats || FORMATS)[M.f[m]] || fallbackFmt;
+  if (M.tgo?.[m] === 0) return null;
   let tg = M.tg?.[m]?.[1];
   if (!(tg > 0)) {
     if (M.dls?.[m]) return null;

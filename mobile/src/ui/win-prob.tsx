@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { StyleSheet, View } from "react-native";
 import Svg, { Line, Path } from "react-native-svg";
-import { chaseInputs, matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state.js";
+import { chaseInputs, matchIndexForFixture, roughPct, winProbSeries } from "@cricket/engine/chase-state.js";
 import { Text } from "@/ui/text";
 import { EmptyState } from "@/ui/empty-state";
 import { color, space, t } from "@/ui/tokens";
@@ -24,7 +24,7 @@ export function WinProbPlot({ series, label }: { series: { over: number; p: numb
       </Svg>
       <View style={styles.capRow}>
         <Text style={styles.cap}>Ov 1</Text>
-        <Text style={styles.cap}>{Math.round(last.p * 100)}% chase</Text>
+        <Text style={styles.cap}>about {roughPct(last.p)}% chase</Text>
         <Text style={styles.cap}>Ov {last.over}</Text>
       </View>
     </View>
@@ -53,7 +53,7 @@ export function FixtureWinProb({ store, fx }: { store: any; fx: any }) {
     return (
       <EmptyState
         title="Chase win probability not available"
-        body="Needs a published chase target and over tape. Provisional totals-only cards stay blank."
+        body="Needs a published chase target and over tape. Totals-only cards and chases that rain cut after they began stay blank."
       />
     );
   }

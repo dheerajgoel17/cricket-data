@@ -808,7 +808,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         tg = m.get("tg")
         tg_col.append(tg if tg is not None else [None for _ in m["inn"]])
         chase = (m.get("tgo") or [None, None])[1:2]
-        if chase and chase[0] and chase[0] != INN_LEN.get(m["fmt"]):
+        if chase and chase[0] is not None and chase[0] != INN_LEN.get(m["fmt"]):
             tgo_col[str(mi)] = chase[0]
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
         if m.get("bx"):

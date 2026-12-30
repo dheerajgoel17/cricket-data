@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { chaseInputs, matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state.js";
+import { chaseInputs, matchIndexForFixture, roughPct, winProbSeries } from "@cricket/engine/chase-state.js";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import { EmptyState } from "./empty-state";
@@ -45,7 +45,7 @@ export function WinProbPlot({
       </motion.svg>
       <figcaption className="flex justify-between px-gutter text-caption text-muted-foreground">
         <span className="label-cap tabular-nums">Ov 1</span>
-        <span className="label-cap tabular-nums">{Math.round(last.p * 100)}% chase</span>
+        <span className="label-cap tabular-nums">about {roughPct(last.p)}% chase</span>
         <span className="label-cap tabular-nums">Ov {last.over}</span>
       </figcaption>
     </figure>
@@ -77,7 +77,7 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
       <div className={className}>
         <EmptyState
           title="Chase win probability not available"
-          body="Needs a published chase target and over tape. Provisional totals-only cards and first innings stay blank rather than inventing a line."
+          body="Needs a published chase target and over tape. Totals-only cards, first innings and chases that rain cut after they began stay blank rather than inventing a line."
         />
       </div>
     );
@@ -89,7 +89,7 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
       </p>
       <WinProbPlot series={model.series} label={`${model.team} chase win probability`} />
       <p className="px-gutter text-caption text-muted-foreground">
-        Estimated from required rate vs a format-typical chase rate. Not a book price. See docs/WIN_PROB_BACKTEST.md.
+        Estimated from required rate vs a typical chase rate for the format and length. Not a book price. See docs/WIN_PROB_BACKTEST.md.
       </p>
     </section>
   );
