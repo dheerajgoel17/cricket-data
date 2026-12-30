@@ -1206,6 +1206,9 @@ def test_one_league_under_its_sponsors_names_is_one_league_and_a_books_short_tea
     assert {one_event(n) for n in ("NatWest T20 Blast", "Vitality Blast Men", "Vitality Blast", "T20 Blast")} == {"Vitality Blast"}
     assert one_event("Specsavers County Championship") == one_event("LV= County Championship") == "County Championship"
     assert one_event("Vitality Blast Women") == "Vitality Blast Women"  # a women's competition is its own
+    for trophy in ("Syed Mushtaq Ali Trophy", "Vijay Hazare Trophy", "Ranji Trophy", "Senior Women's T20 Trophy"):  # a trophy's divisions are one competition
+        assert {one_event(n) for n in (trophy, f"{trophy} Elite", f"{trophy} Plate")} == {trophy}
+    assert one_event("Asian Cricket Council Elite League") == "Asian Cricket Council Elite League"  # "Elite" as part of a name stays
 
     def pair(a, b):
         return frozenset((side_key(a), side_key(b)))

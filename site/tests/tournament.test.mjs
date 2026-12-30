@@ -319,6 +319,10 @@ test("series names meet the data's event names: seasons, men's and women's, and 
   assert.equal(seriesKey("Big Bash League 2026-27", true), seriesKey("Women's Big Bash League"), "a women's fixture of a series that does not say so");
   assert.notEqual(seriesKey("Big Bash League 2026-27"), seriesKey("Women's Big Bash League"));
   assert.equal(seriesKey("WBBL 2026"), seriesKey("Women's Big Bash League"));
+  // a trophy's divisions are one competition; a league with "Elite" in its own name keeps it
+  assert.equal(seriesKey("Vijay Hazare Trophy Elite 2026-27"), seriesKey("Vijay Hazare Trophy"));
+  assert.equal(seriesKey("Syed Mushtaq Ali Trophy Plate 2026"), seriesKey("Syed Mushtaq Ali Trophy"));
+  assert.notEqual(seriesKey("Asian Cricket Council Elite League"), seriesKey("Asian Cricket Council League"));
   assert.equal(seriesKey("IPL 2026"), seriesKey("Indian Premier League"));
   assert.equal(seriesKey("WC Qualifier Playoff 2026"), seriesKey("ICC Cricket World Cup Qualifier Play-off"));
   assert.notEqual(seriesKey("ICC Men's Cricket World Cup League 2"), seriesKey("ICC Cricket World Cup"), "only a season is dropped, not every number");
