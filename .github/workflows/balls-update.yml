@@ -43,7 +43,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: data-write  # same group as the 30-minute scraper: never two writers to data/ at once
+  # same group as the 30-minute scraper: never two writers to data/ at once. A check-only run writes nothing and takes its own, so a data run never displaces it
+  group: ${{ inputs.dry_run && format('balls-check-{0}', github.run_id) || 'data-write' }}
   cancel-in-progress: false
 
 jobs:
