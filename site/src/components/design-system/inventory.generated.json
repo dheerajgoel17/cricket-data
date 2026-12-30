@@ -71,6 +71,7 @@
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tournament-stats.tsx",
+      "mobile/src/ui/list.tsx",
       "mobile/src/ui/upcoming-league.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
