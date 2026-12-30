@@ -1,7 +1,7 @@
 {
- "checked": 33,
- "date": "2026-12-29",
- "failed": 27,
+ "checked": 34,
+ "date": "2026-12-30",
+ "failed": 26,
  "mixed_ids": {
   "0f60513c": [
    "5TS",
@@ -121,7 +121,7 @@
    "FFF"
   ]
  },
- "never_checked": 916,
+ "never_checked": 913,
  "score_mismatches": [
   {
    "field": "balls",
@@ -345,6 +345,34 @@
    "match_id": "crex-iai-vs-mut-21st-t20-oman-d20-league-2026-match-updates-1592",
    "player": "Siddharth Bukkapatnam",
    "source": 25,
+   "stored": 0
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-kar-vs-odsa-99th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1448",
+   "player": "Shreesha Achar",
+   "source": 4,
+   "stored": 0
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-kar-vs-odsa-99th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1448",
+   "player": "Shreesha Achar",
+   "source": 7,
+   "stored": 0
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-kar-vs-odsa-99th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1448",
+   "player": "Vidwath Kaverappa",
+   "source": 1,
+   "stored": 0
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-kar-vs-odsa-99th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1448",
+   "player": "Vidwath Kaverappa",
+   "source": 1,
    "stored": 0
   },
   {
@@ -638,10 +666,6 @@
    "0a9d8b61",
    "ed8f8676"
   ],
-  "4Y3": [
-   "dbeb6733",
-   "e7f7f7b5"
-  ],
   "5F2": [
    "2767c22a",
    "abea75ef"
@@ -713,10 +737,6 @@
   "8R": [
    "89f64c19",
    "b5dd0425"
-  ],
-  "96H": [
-   "038be058",
-   "c1e53c3f"
   ],
   "9LV": [
    "60ef3ddb",
@@ -807,10 +827,6 @@
    "2fc6a1c2",
    "dac46e22"
   ],
-  "DA6": [
-   "407563b0",
-   "4ede5864"
-  ],
   "DAX": [
    "1520519f",
    "7aaa7f0b"
@@ -854,10 +870,6 @@
   "HY6": [
    "2c5d40bc",
    "d5b0aa06"
-  ],
-  "I3": [
-   "86e8cb7f",
-   "af2a0740"
   ],
   "J6": [
    "0ebfb1ad",
