@@ -1,23 +1,8 @@
 {
- "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Tom Bruce under 24.5|24.5|under": {
-  "edge": 0.0691,
-  "start_utc": "2026-12-30T04:45:00Z",
-  "alerted_at": "2026-12-28T03:33:04.285789+00:00"
- },
- "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Robbie O'Donnell under 23.5|23.5|under": {
-  "edge": 0.0512,
-  "start_utc": "2026-12-30T04:45:00Z",
-  "alerted_at": "2026-12-28T03:33:04.285789+00:00"
- },
  "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_milestone||Josh Philippe 50+ no|49.5|under": {
   "edge": 0.0716,
   "start_utc": "2027-01-01T05:00:00Z",
   "alerted_at": "2026-12-28T06:33:58.373155+00:00"
- },
- "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Josh Clarkson under 18.5|18.5|under": {
-  "edge": 0.0601,
-  "start_utc": "2026-12-30T04:45:00Z",
-  "alerted_at": "2026-12-29T01:36:29.342041+00:00"
  },
  "male|Perth Scorchers|Sydney Thunder|2026-12-30|batter_runs||Chris Green under 12.5|12.5|under": {
   "edge": 0.0678,
@@ -28,11 +13,6 @@
   "edge": 0.051,
   "start_utc": "2026-12-30T12:00:00Z",
   "alerted_at": "2026-12-29T11:32:46.902988+00:00"
- },
- "male|Central Stags|Northern Districts|2026-12-30|batter_runs||Nicholas Frederick Kelly under 22.5|22.5|under": {
-  "edge": 0.0607,
-  "start_utc": "2026-12-30T04:45:00Z",
-  "alerted_at": "2026-12-29T14:33:10.100128+00:00"
  },
  "male|Adelaide Strikers|Melbourne Stars|2026-12-31|batter_runs||Mackenzie Harvey under 17.5|17.5|under": {
   "edge": 0.0642,

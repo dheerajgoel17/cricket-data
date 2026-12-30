@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2026-12-30T04:30:57Z",
- "generated_at_ist": "2026-12-30 10:00 IST",
- "runtime_secs": 142.5,
+ "generated_at_utc": "2026-12-30T05:30:50Z",
+ "generated_at_ist": "2026-12-30 11:00 IST",
+ "runtime_secs": 138.2,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2026-12-30",
-  "commit": "b635d697f3"
+  "commit": "b8f6cf13a5"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
-   "rows": 15,
-   "secs": 0.4,
+   "rows": 13,
+   "secs": 0.3,
    "listed": 10,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 329,
-   "secs": 2.0,
-   "listed": 23,
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "rows": 348,
+   "secs": 1.7,
+   "listed": 24,
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feedl": {
    "status": "ok",
    "rows": 504,
-   "secs": 5.5,
-   "listed": 70,
-   "events": 9,
+   "secs": 5.9,
+   "listed": 71,
+   "events": 10,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feedg": {
    "status": "ok",
-   "rows": 20,
-   "secs": 14.6,
-   "listed": 61,
-   "events": 3,
+   "rows": 16,
+   "secs": 10.0,
+   "listed": 51,
+   "events": 2,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feedk": {
    "status": "ok",
-   "rows": 282,
-   "secs": 15.6,
+   "rows": 274,
+   "secs": 13.8,
    "listed": 9,
-   "events": 6,
+   "events": 5,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feede": {
    "status": "ok",
-   "rows": 206,
-   "secs": 21.9,
+   "rows": 194,
+   "secs": 21.4,
    "listed": 8,
    "events": 8,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 158,
-   "secs": 37.4,
+   "secs": 37.7,
    "listed": 10,
    "events": 6,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feedj": {
    "status": "ok",
    "rows": 581,
-   "secs": 52.3,
-   "listed": 17,
-   "events": 8,
+   "secs": 49.9,
+   "listed": 16,
+   "events": 7,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feedh": {
    "status": "ok",
-   "rows": 1183,
-   "secs": 58.2,
+   "rows": 1195,
+   "secs": 58.3,
    "listed": 29,
-   "events": 27,
+   "events": 28,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1156,
-   "secs": 92.6,
-   "listed": 44,
+   "rows": 1128,
+   "secs": 93.6,
+   "listed": 45,
    "events": 15,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2026-12-30T04:30:57Z"
+   "last_ok_utc": "2026-12-30T05:30:50Z"
   }
  },
- "snapshot": "odds_20261230T043057Z.jsonl.gz",
+ "snapshot": "odds_20261230T053050Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -198,23 +198,22 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 11,
-  "rows_in_window": 4318,
-  "selections_with_model": 1542,
-  "selections_with_market_fair": 1660,
-  "markets_in_window": 200,
+  "events_in_window": 9,
+  "rows_in_window": 4272,
+  "selections_with_model": 1547,
+  "selections_with_market_fair": 1648,
+  "markets_in_window": 205,
   "value_bets": 3,
   "dropped_by_filter": {
-   "model_market_gap": 1007,
-   "odds_range": 134,
+   "model_market_gap": 1003,
+   "odds_range": 136,
    "rarely_selected": 3,
    "model_disagrees": 6,
    "loose_name_match": 1,
-   "policy_max_odds": 6,
    "suspect_edge": 1,
+   "policy_max_odds": 6,
    "small_sample": 1,
-   "policy_min_edge": 2,
-   "model_only_no_market": 2
+   "model_only_no_market": 10
   },
   "suspect_edges": 1,
   "innings_milestones_unmodelled": 92,
@@ -223,65 +222,65 @@
     "n_prices": 643,
     "mean_model_p": 0.085,
     "mean_market_p": 0.06,
-    "mean_logit_diff_model_minus_market": 0.756,
-    "mean_abs_logit_diff": 0.856,
-    "corr": 0.869
+    "mean_logit_diff_model_minus_market": 0.754,
+    "mean_abs_logit_diff": 0.849,
+    "corr": 0.867
    },
    "batter_milestone": {
-    "n_prices": 681,
-    "mean_model_p": 0.459,
+    "n_prices": 699,
+    "mean_model_p": 0.46,
     "mean_market_p": 0.47,
-    "mean_logit_diff_model_minus_market": -0.085,
-    "mean_abs_logit_diff": 0.618,
-    "corr": 0.988
-   },
-   "top_bowler_match": {
-    "n_prices": 564,
-    "mean_model_p": 0.043,
-    "mean_market_p": 0.038,
-    "mean_logit_diff_model_minus_market": -0.415,
-    "mean_abs_logit_diff": 1.49,
-    "corr": 0.155
+    "mean_logit_diff_model_minus_market": -0.083,
+    "mean_abs_logit_diff": 0.604,
+    "corr": 0.987
    },
    "top_batter_match": {
-    "n_prices": 744,
+    "n_prices": 739,
     "mean_model_p": 0.023,
     "mean_market_p": 0.029,
-    "mean_logit_diff_model_minus_market": -0.118,
-    "mean_abs_logit_diff": 0.801,
-    "corr": 0.685
+    "mean_logit_diff_model_minus_market": -0.114,
+    "mean_abs_logit_diff": 0.799,
+    "corr": 0.677
+   },
+   "top_bowler_match": {
+    "n_prices": 561,
+    "mean_model_p": 0.043,
+    "mean_market_p": 0.038,
+    "mean_logit_diff_model_minus_market": -0.42,
+    "mean_abs_logit_diff": 1.489,
+    "corr": 0.147
    },
    "top_bowler_team": {
     "n_prices": 385,
     "mean_model_p": 0.11,
     "mean_market_p": 0.104,
     "mean_logit_diff_model_minus_market": -0.035,
-    "mean_abs_logit_diff": 0.389,
+    "mean_abs_logit_diff": 0.388,
     "corr": 0.697
    },
    "batter_runs": {
-    "n_prices": 688,
+    "n_prices": 674,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.345,
-    "corr": 0.263
+    "mean_abs_logit_diff": 0.339,
+    "corr": 0.283
    },
    "batter_sixes": {
-    "n_prices": 48,
+    "n_prices": 28,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.248,
-    "corr": 0.901
+    "mean_abs_logit_diff": 0.268,
+    "corr": 0.914
    },
    "batter_fours": {
-    "n_prices": 50,
-    "mean_model_p": 0.496,
-    "mean_market_p": 0.499,
-    "mean_logit_diff_model_minus_market": -0.009,
-    "mean_abs_logit_diff": 0.328,
-    "corr": 0.809
+    "n_prices": 30,
+    "mean_model_p": 0.494,
+    "mean_market_p": 0.498,
+    "mean_logit_diff_model_minus_market": -0.015,
+    "mean_abs_logit_diff": 0.32,
+    "corr": 0.785
    },
    "bowler_wickets": {
     "n_prices": 8,
@@ -294,35 +293,6 @@
   }
  },
  "events_in_window": [
-  {
-   "event": "male|Central Districts|Northern Districts|2026-12-30",
-   "start_ist": "2026-12-30 10:15 IST",
-   "format": "T20",
-   "format_source": "name",
-   "teams_matched": [
-    "Central Districts",
-    "Northern Districts"
-   ],
-   "sources": [
-    "moviodds_bet365"
-   ]
-  },
-  {
-   "event": "male|Central Stags|Northern Districts|2026-12-30",
-   "start_ist": "2026-12-30 10:15 IST",
-   "format": "T20",
-   "format_source": "fixtures",
-   "teams_matched": [
-    "Central Stags",
-    "Northern Districts"
-   ],
-   "sources": [
-    "feede_lb",
-    "feedg_f",
-    "feedk_leoal",
-    "smarkets"
-   ]
-  },
   {
    "event": "male|Rocks|Western Province|2026-12-30",
    "start_ist": "2026-12-30 13:00 IST",
@@ -736,15 +706,13 @@
   "Harry Hoekstra",
   "Harry John Manenti",
   "Harry Manenti",
+  "Harvey",
   "Iain Carlisle",
   "Ifran Hossain",
   "Jack Leach",
-  "Katene Clarke",
-  "L Johnson",
   "Liam Blackford",
   "Liam Patterson White",
   "Liam Patterson-White",
-  "Llewellyn Cullen Johnson",
   "MD Imranuzzaman",
   "Marshall Ayub",
   "Mc Andrew,NathanJohn",
@@ -767,6 +735,7 @@
   "SM Meherob Hasan",
   "Samiun Basir",
   "Sharma",
+  "Stokes",
   "Tom Straker",
   "Warner",
   "Wiaan Mulder"
@@ -1015,13 +984,6 @@
     "start": "2026-12-31T08:15:00Z"
    }
   ],
-  "FH Allen": [
-   {
-    "match": "Adelaide Strikers vs Melbourne Stars",
-    "competition": "",
-    "start": "2026-12-31T08:15:00Z"
-   }
-  ],
   "Mc Andrew,NathanJohn": [
    {
     "match": "Adelaide Strikers vs Melbourne Stars",
@@ -1029,11 +991,11 @@
     "start": "2026-12-31T08:15:00Z"
    }
   ],
-  "Wiaan Mulder": [
+  "FH Allen": [
    {
-    "match": "South Africa vs England",
+    "match": "Adelaide Strikers vs Melbourne Stars",
     "competition": "",
-    "start": "2027-01-03T08:30:00Z"
+    "start": "2026-12-31T08:15:00Z"
    }
   ],
   "Liam Patterson White": [
@@ -1050,25 +1012,11 @@
     "start": "2027-01-03T08:30:00Z"
    }
   ],
-  "L Johnson": [
+  "Wiaan Mulder": [
    {
-    "match": "Northern Districts vs Central Stags",
+    "match": "South Africa vs England",
     "competition": "",
-    "start": "2026-12-30T04:45:00Z"
-   }
-  ],
-  "Katene Clarke": [
-   {
-    "match": "Northern Districts vs Central Stags",
-    "competition": "New Zealand / Super Smash",
-    "start": "2026-12-30T04:45:00Z"
-   }
-  ],
-  "Llewellyn Cullen Johnson": [
-   {
-    "match": "Northern Districts vs Central Stags",
-    "competition": "Super Smash",
-    "start": "2026-12-30T04:45:00Z"
+    "start": "2027-01-03T08:30:00Z"
    }
   ],
   "Mitchell Perry": [
@@ -1118,6 +1066,20 @@
     "match": "Perth Scorchers vs Sydney Thunder",
     "competition": "Big Bash League",
     "start": "2026-12-30T07:30:00Z"
+   }
+  ],
+  "Stokes": [
+   {
+    "match": "Adelaide Strikers vs Melbourne Stars",
+    "competition": "Big Bash League",
+    "start": "2026-12-31T08:15:00Z"
+   }
+  ],
+  "Harvey": [
+   {
+    "match": "Adelaide Strikers vs Melbourne Stars",
+    "competition": "Big Bash League",
+    "start": "2026-12-31T08:15:00Z"
    }
   ],
   "Sharma": [
@@ -1323,31 +1285,31 @@
   }
  },
  "log": [
-  "[10:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[10:01 IST] history: 25204 matches, last 2026-12-30, players 458843",
-  "[10:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 15, 'secs': 0.4, 'listed': 10}",
-  "[10:02 IST] source smarkets: {'status': 'ok', 'rows': 329, 'secs': 2.0, 'listed': 23}",
-  "[10:02 IST] source feedl: {'status': 'ok', 'rows': 504, 'secs': 5.5, 'listed': 70, 'events': 9}",
-  "[10:02 IST] source feedg: {'status': 'ok', 'rows': 20, 'secs': 14.6, 'listed': 61, 'events': 3}",
-  "[10:02 IST] source feedk: {'status': 'ok', 'rows': 282, 'secs': 15.6, 'listed': 9, 'events': 6}",
-  "[10:02 IST] source feede: {'status': 'ok', 'rows': 206, 'secs': 21.9, 'listed': 8, 'events': 8}",
-  "[10:02 IST] source feedf: {'status': 'ok', 'rows': 158, 'secs': 37.4, 'listed': 10, 'events': 6}",
-  "[10:02 IST] source feedj: {'status': 'ok', 'rows': 581, 'secs': 52.3, 'listed': 17, 'events': 8}",
-  "[10:02 IST] source feedh: {'status': 'ok', 'rows': 1183, 'secs': 58.2, 'listed': 29, 'events': 27}",
-  "[10:02 IST] source feedi: {'status': 'ok', 'rows': 1156, 'secs': 92.6, 'listed': 44, 'events': 15}",
-  "[10:03 IST] prop model: trained through 2026-12-27, 15 stat/format models",
-  "[10:03 IST] 72 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[10:03 IST] 92 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[10:03 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T12:00:00Z)",
-  "[10:03 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T12:00:00Z)",
-  "[10:03 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T12:00:00Z)",
-  "[10:03 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T11:30:00Z)",
-  "[10:03 IST] one name per match: 141 rows renamed",
-  "[10:03 IST] held back 2 player and 0 fancy lines first priced after their match started (not pre-match prices)",
-  "[10:03 IST] book lines: 294 player lines from 8 source(s)",
-  "[10:03 IST] 74 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[10:03 IST] weather: forecasts for 8 events, 0 failed",
-  "[10:03 IST] prop model: 622 prop selections modelled, 139 milestone ladder prices anchored to O/U",
-  "[10:03 IST] ledger upsert model: {'upserted': 3, 'skipped_settled': 0}"
+  "[11:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[11:01 IST] history: 25205 matches, last 2026-12-30, players 458865",
+  "[11:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 13, 'secs': 0.3, 'listed': 10}",
+  "[11:02 IST] source smarkets: {'status': 'ok', 'rows': 348, 'secs': 1.7, 'listed': 24}",
+  "[11:02 IST] source feedl: {'status': 'ok', 'rows': 504, 'secs': 5.9, 'listed': 71, 'events': 10}",
+  "[11:02 IST] source feedg: {'status': 'ok', 'rows': 16, 'secs': 10.0, 'listed': 51, 'events': 2}",
+  "[11:02 IST] source feedk: {'status': 'ok', 'rows': 274, 'secs': 13.8, 'listed': 9, 'events': 5}",
+  "[11:02 IST] source feede: {'status': 'ok', 'rows': 194, 'secs': 21.4, 'listed': 8, 'events': 8}",
+  "[11:02 IST] source feedf: {'status': 'ok', 'rows': 158, 'secs': 37.7, 'listed': 10, 'events': 6}",
+  "[11:02 IST] source feedj: {'status': 'ok', 'rows': 581, 'secs': 49.9, 'listed': 16, 'events': 7}",
+  "[11:02 IST] source feedh: {'status': 'ok', 'rows': 1195, 'secs': 58.3, 'listed': 29, 'events': 28}",
+  "[11:02 IST] source feedi: {'status': 'ok', 'rows': 1128, 'secs': 93.6, 'listed': 45, 'events': 15}",
+  "[11:02 IST] prop model: trained through 2026-12-27, 15 stat/format models",
+  "[11:02 IST] 72 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[11:02 IST] 92 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[11:02 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T12:00:00Z)",
+  "[11:02 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T12:00:00Z)",
+  "[11:02 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T12:00:00Z)",
+  "[11:02 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2026-12-30T11:30:00Z)",
+  "[11:02 IST] one name per match: 139 rows renamed",
+  "[11:02 IST] held back 62 player and 26 fancy lines first priced after their match started (not pre-match prices)",
+  "[11:02 IST] book lines: 235 player lines from 8 source(s)",
+  "[11:02 IST] 74 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[11:03 IST] weather: forecasts for 7 events, 0 failed",
+  "[11:03 IST] prop model: 632 prop selections modelled, 139 milestone ladder prices anchored to O/U",
+  "[11:03 IST] ledger upsert model: {'upserted': 3, 'skipped_settled': 0}"
  ]
 }
