@@ -6,6 +6,7 @@ import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, baseKey, inningsRunsMarket, inningsR
 import { MIN_EDGE_GAMES, shrunkProb, sideEdge } from "./stats.js";
 import { FORMATS, isMultiDay } from "./util.js";
 import { teamKey } from "./live.js";
+import { historyEdge } from "./windows.js";
 
 /** A multi-day match's day rows: the whole day, then each of its sessions (the books quote both). */
 const DAY_KEYS = [1, 2, 3, 4, 5].flatMap((n) => [[`day_${n}_runs`, `Day ${n} runs`],
@@ -167,14 +168,14 @@ export function marketRow({ store, doc, fxInfo, ms, scope, teamName, key: k, gro
  * Returns a CompactFancyItem-shaped row with Edge + L10 when the tape has enough games; null when the name cannot be parsed or there is no sample.
  * `teams` is [[name, teamIndex], ...]; `sides` are the two fixture names for parsing.
  */
-export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WINDOW, ground = null, test = false }) {
+export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WINDOW, ground = null, test = false, cut }) {
   if (!store || m?.kind !== "ou" || !(m.line > 0)) return null;
   const parsed = parseLiveOu(m.market, sides);
   if (!parsed) return null;
   const teamEntry = parsed.team != null ? (teams || []).find(([name]) => name === parsed.team || teamKey(name) === teamKey(parsed.team)) : null;
   const scope = teamEntry ? teamEntry[1] : -1;
   if (parsed.team && !(scope >= 0)) return null;
-  const ms = fancySample(store, { fmt, gender, teams: teams || [], scope, lastN });
+  const ms = fancySample(store, { fmt, gender, teams: teams || [], scope, lastN, cut });
   if (!ms.length) return null;
   const k = parsed.key, inn = parsed.inn, line = m.line;
   const books = [{ source: m.book || "live", over: m.over, under: m.under, live: true }];
@@ -204,12 +205,12 @@ export function scoreLiveOuRow({ store, m, sides, teams, fmt, gender, lastN = WI
 
 const PARITY = /\bodd\s*(?:\/|or)\s*even\b/i, PARITY_OVER = /(?:\b(\d+)(?:st|nd|rd|th)\s+over\b|\bover\s+(\d+)\b)/i;
 /** One over's odd / even market against the side's last matches (the over tape): how often that over's runs were odd. History only, so no edge. Null when the market is not one, names no side, or there is no history. */
-export function scoreLiveParityRow({ store, m, sides, teams, fmt, gender, lastN = WINDOW }) {
+export function scoreLiveParityRow({ store, m, sides, teams, fmt, gender, lastN = WINDOW, cut }) {
   if (!store || m?.kind !== "pick" || !PARITY.test(m.market || "")) return null;
   const at = PARITY_OVER.exec(m.market), team = liveMarketSide(m.market, sides);
   const entry = (teams || []).find(([name]) => team && teamKey(name) === teamKey(team));
   if (!at || !entry) return null;
-  const ms = fancySample(store, { fmt, gender, teams, scope: entry[1], lastN });
+  const ms = fancySample(store, { fmt, gender, teams, scope: entry[1], lastN, cut });
   if (!ms.length) return null;
   const values = (scoreMarket(store, ms, entry[1], `over_runs_${Number(at[1] || at[2])}`, 0.5).values || []).filter(Number.isFinite);
   if (!values.length) return null;
@@ -292,24 +293,24 @@ export function peerFancyFm(want, available) {
  * Matches a fancy chart / overview is scored on: one side's last `lastN`, or (Match scope) the newest `lastN` among either side's last `lastN`
  * — so L10 is ten bars (industry), not the raw union of both schedules.
  */
-export function fancySample(store, { fmt, gender, teams, scope, lastN, venue, batFirst = false }) {
-  if (batFirst && scope >= 0) return selectMatches(store, { fmt, gender, venue: venue?.length ? venue : undefined, team: scope, teamFirst: true, lastN });
+export function fancySample(store, { fmt, gender, teams, scope, lastN, venue, batFirst = false, cut }) {
+  if (batFirst && scope >= 0) return selectMatches(store, { fmt, gender, ...cut, venue: venue?.length ? venue : undefined, team: scope, teamFirst: true, lastN });
   if (venue?.length) {
     return scope < 0
-      ? selectMatches(store, { fmt, gender, venue, lastN })
-      : selectMatches(store, { fmt, gender, venue, team: scope, lastN });
+      ? selectMatches(store, { fmt, gender, ...cut, venue, lastN })
+      : selectMatches(store, { fmt, gender, ...cut, venue, team: scope, lastN });
   }
   const sides = (scope < 0 ? teams : teams.filter(([, i]) => i === scope)).map(([, i]) => i).filter((i) => i >= 0);
-  const all = [...new Set(sides.flatMap((i) => selectMatches(store, { fmt, gender, team: i, lastN })))].sort((a, b) => a - b);
+  const all = [...new Set(sides.flatMap((i) => selectMatches(store, { fmt, gender, ...cut, team: i, lastN })))].sort((a, b) => a - b);
   return scope < 0 ? all.slice(-lastN) : all;
 }
 /**
  * The history of an "If bats first" line: the side's own last `lastN` matches batting first (not the ones batting first among its last `lastN`,
  * which is about half as many), and its last at the ground (`here`, venue indices). `venue` narrows the main sample when the ground filter is on.
  */
-export const batFirstSamples = (store, { fmt, gender, lastN = WINDOW, venue, here }) => (team) => ({
-  ms: fancySample(store, { fmt, gender, scope: team, lastN, venue, batFirst: true }),
-  ground: here?.length ? fancySample(store, { fmt, gender, scope: team, lastN: GROUND_WINDOW, venue: here, batFirst: true }) : undefined,
+export const batFirstSamples = (store, { fmt, gender, lastN = WINDOW, venue, here, cut }) => (team) => ({
+  ms: fancySample(store, { fmt, gender, scope: team, lastN, venue, batFirst: true, cut }),
+  ground: here?.length ? fancySample(store, { fmt, gender, scope: team, lastN: GROUND_WINDOW, venue: here, batFirst: true, cut }) : undefined,
 });
 /** The tag on a team line that is only valid if that side bats first (the book voids it once the side is bowling first). */
 export const BAT_FIRST_TAG = "If bats first";
@@ -383,13 +384,27 @@ export function collectOverview({ store, doc, fxInfo, ms, teams, ground, batFirs
   return fancyOverview({ store, doc, fxInfo, ms, teams, ground, batFirstOf }).map((r) => (r.scope < 0 ? withLabel(r, matchLabel, false, isMultiDay(fxInfo?.fmt)) : withLabel(r, teamLabel, true, isMultiDay(fxInfo?.fmt))));
 }
 
+/**
+ * Where a fixture's history stops, to hand to the samples below: before the two sides' own meeting and all that came after it (`historyEdge`, the player rows' own rule), so a match's figures never
+ * count towards its own lines. Empty before the start. `teams` is the two sides' team indices.
+ */
+export function historyCut(store, { fmt, gender, teams, start }, now = Date.now()) {
+  const edge = historyEdge(start, now);
+  if (!edge) return {};
+  const M = store.M, [a, b] = teams, meetings = [];
+  for (let m = 0; m < store.n; m++) if (M.f[m] === fmt && M.g[m] === gender && M.d[m] <= edge.next && ((M.a[m] === a && M.b[m] === b) || (M.a[m] === b && M.b[m] === a))) meetings.push({ date: M.d[m], m });
+  const own = edge.own(meetings);
+  return own ? { end: own.m } : { until: edge.last };
+}
+
 /** The matches a fixture's lines are scored on: each side's last `WINDOW` in the format, and the last `GROUND_WINDOW` at the ground (the data spells one ground several ways). `f` is a schedule row. */
-export function fancyInputs(store, f) {
+export function fancyInputs(store, f, now = Date.now()) {
   const fmt = FORMATS.indexOf(f.fmt), gender = f.gender === "female" ? 1 : 0;
-  const ms = [...new Set([f.a_ix, f.b_ix].filter((i) => i >= 0).flatMap((i) => selectMatches(store, { fmt, gender, team: i, lastN: WINDOW })))].sort((x, y) => x - y);
+  const cut = historyCut(store, { fmt, gender, teams: [f.a_ix, f.b_ix], start: f.start }, now);
+  const ms = [...new Set([f.a_ix, f.b_ix].filter((i) => i >= 0).flatMap((i) => selectMatches(store, { fmt, gender, ...cut, team: i, lastN: WINDOW })))].sort((x, y) => x - y);
   const venue = venueIndices(store, f.venue);
-  const ground = venue.length ? selectMatches(store, { fmt, gender, venue, lastN: GROUND_WINDOW }) : undefined;
-  return { ms, ground, teams: [[f.a, f.a_ix], [f.b, f.b_ix]], batFirstOf: batFirstSamples(store, { fmt, gender, here: venue }) };
+  const ground = venue.length ? selectMatches(store, { fmt, gender, ...cut, venue, lastN: GROUND_WINDOW }) : undefined;
+  return { ms, ground, teams: [[f.a, f.a_ix], [f.b, f.b_ix]], batFirstOf: batFirstSamples(store, { fmt, gender, here: venue, cut }) };
 }
 
 const r4 = (x) => Math.round(x * 1e4) / 1e4;
@@ -407,7 +422,7 @@ export function fancyEdgeAlerts({ store, doc, fixtures, now = Date.now() }) {
     const start = String(f?.start || "").length > 10 ? Date.parse(f.start) : NaN;
     if (!(start > now) || !(f.a_ix >= 0) || !(f.b_ix >= 0) || f.noProps || !fixtureBooks(doc, f).fancy) continue;
     const fxInfo = { a: f.a, b: f.b, fmt: f.fmt, startMs: start }, id = f.id || `${f.start}|${f.a}|${f.b}`;
-    const rows = fancyOverview({ store, doc, fxInfo, ...fancyInputs(store, f) })
+    const rows = fancyOverview({ store, doc, fxInfo, ...fancyInputs(store, f, now) })
       .filter((r) => !r.alt && r.edge != null && r.edge >= ALERT.MIN_EDGE && r.edge <= ALERT.MAX_EDGE && r.played >= ALERT.MIN_GAMES);
     for (const r of rows.slice(0, ALERT.PER_MATCH)) {
       const over = r.side === "over";

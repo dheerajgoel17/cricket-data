@@ -38,6 +38,22 @@ export function gameOfMatch(games, startUtc) {
   return recent.find((g) => gap(g) === 0) ?? recent.find((g) => (gap(g) === 1 && hour >= 20) || (gap(g) === -1 && hour < 6));
 }
 
+/** Hours after the start by which a limited-overs match is over (a T20 takes about four). */
+const OVER_MS = 5 * 3600e3;
+
+/**
+ * Where the record going into a match stops, so its own figures never count towards its own lines; null before the start (nothing in the data can be this match). `own` picks the match's own game from
+ * those of the same opponent dated up to `next` (the day after the start: a ground ahead of UTC). The day before counts as it (a ground behind UTC) only once the match is over, or last night's game
+ * would drop out of a match still on. With no own game, games dated up to `last` stand.
+ */
+export function historyEdge(startUtc, now = Date.now()) {
+  const start = Date.parse(startUtc);
+  if (!(start <= now)) return null;
+  const iso = (t) => new Date(t).toISOString().slice(0, 10), day = iso(start), over = now - start >= OVER_MS;
+  const own = (games) => { const g = gameOfMatch(games, startUtc); return g && (over || String(g.date).slice(0, 10) >= day) ? g : undefined; };
+  return { next: iso(start + 864e5), last: over ? iso(start - 864e5) : day, own };
+}
+
 /** Per-fixture result for colouring a bar: "hit", "miss", "push" (exactly on the line) or the reason it has no value. */
 export function barState(e, line, side = "over") {
   if (e.value == null) return e.void ? "void" : e.unknown ? "na" : "dnp";

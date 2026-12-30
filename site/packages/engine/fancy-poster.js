@@ -1,7 +1,7 @@
 // The shareable Match Fancy poster (1080x1350, 4:5), the fancy twin of poster.js: one market of one fixture, from the engine's own `marketRow` (the numbers the Match Fancy tab shows).
 // Rows: sides + crests / market and scope / Over and Under tiles (line, best price, book) / stat row (hit rate of the better side, at the ground, fair price) / last ten results against the line / brand.
 import { drawBrand, visibleBounds } from "./brand-draw.js";
-import { MATCH_KEYS, TEAM_KEYS, batFirstSamples, fancyInputs, fancySample, fancyVerdict, marketRow, onePick, parseFm } from "./fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, batFirstSamples, fancyInputs, fancySample, historyCut, fancyVerdict, marketRow, onePick, parseFm } from "./fancy-edge.js";
 import { bookName } from "./lines.js";
 import { bookLogoStem } from "./books.js";
 import { FORMATS } from "./util.js";
@@ -21,9 +21,10 @@ export function fancyPosterFields(store, doc, fixtures, { id, fm, sc = -1, lastN
   const { ground, teams } = fancyInputs(store, f);
   const teamName = scope >= 0 ? teams.find(([, i]) => i === scope)?.[0] ?? null : null;
   if (scope >= 0 && !teamName) return null;
-  const ms = fancySample(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, teams, scope, lastN });
+  const cut = historyCut(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, teams: [f.a_ix, f.b_ix], start: f.start });
+  const ms = fancySample(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, teams, scope, lastN, cut });
   const startMs = Date.parse(f.start);
-  const batFirstOf = batFirstSamples(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, lastN, here: venueIndices(store, f.venue) });
+  const batFirstOf = batFirstSamples(store, { fmt: FORMATS.indexOf(f.fmt), gender: f.gender === "female" ? 1 : 0, lastN, here: venueIndices(store, f.venue), cut });
   const r = ms.length ? marketRow({ store, doc, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, scope, teamName, key, ground, inn, batFirstOf }) : null;
   if (!r) return null;
   const mine = r.side === "over" ? r.over : r.under;

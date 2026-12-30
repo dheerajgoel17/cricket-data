@@ -34,7 +34,7 @@ export async function buildDoc({ dataDir, linesPath, now = Date.now(), fancyOut 
     for (const f of fixtures) {
       const startMs = f.start.length > 10 ? Date.parse(f.start) : NaN;
       if (!f.id || f.noProps || !Number.isFinite(startMs) || startMs < now - keepMsFor(f.fmt) || startMs > now + 11 * 864e5 || !fixtureBooks(home, f).fancy) continue;
-      const { ms, ground, teams, batFirstOf } = fancyInputs(store, f);
+      const { ms, ground, teams, batFirstOf } = fancyInputs(store, f, now);
       const rows = collectOverview({ store, doc: home, fxInfo: { a: f.a, b: f.b, fmt: f.fmt, startMs }, ms, ground, teams, batFirstOf });
       // the "If bats first" history reaches further back than `ms`: its matches go into the compact set too, so a fresh quote can be scored on it
       for (const [, team] of teams) if (team >= 0) { const bf = batFirstOf(team); for (const m of [...bf.ms, ...(bf.ground || [])]) batFirst.add(m); }
