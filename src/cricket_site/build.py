@@ -420,7 +420,9 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
         if (st := stated.get(_norm_team(t))) is not None:  # player rows alone miss extras and run-outs: the stated summary has them
             ex = max(0, st["runs"] - runs)
             runs, wkts, balls = st["runs"], st["wickets"], st["balls"]
-            fow, fowb = st.get("fow") or [], st.get("fowb") or []
+            from cricket_data.crex_scorecard import stated_falls  # local, as the other cricket_data imports
+
+            fow, fowb = stated_falls(st)  # from the card's own rows: the stored lists beside them are not trusted
         mp = None
         if len(fow) == (wkts or 0) and all(x is not None and x <= runs for x in fow):
             prev, best = 0, 0

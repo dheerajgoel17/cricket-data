@@ -142,7 +142,7 @@ def _sound_falls(bat: list[list]) -> None:
 
 def from_rows(inn: dict) -> dict:
     """One innings from the scorecard rows a scrape kept (``inn["card"]``): the source's own figures, catchers and all."""
-    from cricket_data.crex_scorecard import KIND_OF_CODE, _batter, _bowler, dismissal_text, fix_fall
+    from cricket_data.crex_scorecard import KIND_OF_CODE, RETIRED, _batter, _bowler, dismissal_text
 
     card = inn["card"]
     names = card.get("names") or {}
@@ -153,12 +153,13 @@ def from_rows(inn: dict) -> dict:
             if names.get(b.pid):
                 yet.append(names[b.pid])
             continue
-        how, fall = "not out", {"runs": None, "balls": None}
+        how, fall = "not out", (None, None)
         if b.code:
             how = dismissal_text(KIND_OF_CODE.get(b.code, ""), names.get(b.bowler, ""), [names.get(x, "") for x in b.fielders])
-            fall = fix_fall({"runs": b.fow_runs, "balls": b.fow_balls}, inn.get("runs"), inn.get("balls"))
+            if b.code != RETIRED and b.fow_runs is not None and (inn.get("runs") is None or b.fow_runs <= inn["runs"]):
+                fall = (b.fow_runs, b.fow_balls)
         index[b.pid] = len(bat)
-        bat.append([names.get(b.pid) or b.pid, how, b.runs, b.balls, b.fours, b.sixes, fall["runs"], fall["balls"]])
+        bat.append([names.get(b.pid) or b.pid, how, b.runs, b.balls, b.fours, b.sixes, *fall])
     _sound_falls(bat)
     bowl = [[names.get(w.pid) or w.pid, w.balls, w.maidens, w.runs, w.wickets] for w in map(_bowler, card.get("bowl") or [])]
     extras = str(card.get("extras") or "")

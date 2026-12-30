@@ -17,12 +17,13 @@ from math import prod
 from pathlib import Path
 from typing import Any
 
+from cricket_data.crex_scorecard import stated_falls
 from cricket_data.registry import _provisional_docs, pending_provisional
 from cricket_data.store import Store
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
 from cricket_site.guard import max_len_s
-from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, OVERS_QUAL, parse_match
+from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, NOT_A_WICKET, OVERS_QUAL, parse_match
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
 from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
 
@@ -977,22 +978,30 @@ def _fow_from_doc(doc: dict) -> list[list[int]]:
         for over in inn.get("overs") or []:
             for ball in over["deliveries"]:
                 total += ball["runs"]["total"]
-                falls.extend(total for _ in ball.get("wickets") or [])
+                falls.extend(total for w in ball.get("wickets") or [] if w.get("kind") not in NOT_A_WICKET)
         out.append(falls)
     return out
 
 
 def _fow_from_rows(rows: list[dict]) -> list[int] | None:
-    """The same from one innings' ball rows, using the score printed on every ball ("runs/wickets")."""
-    falls, seen = [], 0
+    """The same from one innings' ball rows, using the score printed on every ball ("runs/wickets").
+
+    What is printed can be taken back. A score higher than the next ball's is read as the next ball's. A count can rise with no wicket, so its first rise is not a
+    fall: the balls marked as wickets are the falls when there are as many as the count the innings ends on; otherwise the count is followed down as well as up."""
+    count, marked = [], []
     try:
-        for b in sorted(rows, key=lambda x: int(x["seq"])):
-            runs, wkts = (int(x) for x in str(b["score"]).split("/"))
-            falls.extend(runs for _ in range(wkts - seen))
-            seen = max(seen, wkts)
-    except (KeyError, ValueError):
+        ordered = sorted(rows, key=lambda x: int(x["seq"]))
+        printed = [tuple(int(x) for x in str(b["score"]).split("/")) for b in ordered]
+        for n, (b, (runs, wkts)) in enumerate(zip(ordered, printed, strict=True)):
+            if n + 1 < len(printed):
+                runs = min(runs, printed[n + 1][0])
+            del count[wkts:]
+            count.extend(runs for _ in range(wkts - len(count)))
+            if str(b.get("wicket")) == "1" and b.get("dismissal") not in NOT_A_WICKET:
+                marked.append(runs)
+    except (IndexError, KeyError, ValueError):
         return None
-    return falls
+    return marked if len(marked) == len(count) else count
 
 
 def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
@@ -1104,8 +1113,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
         if team is None:
             return None
         i = {"team": team, "runs": row["runs"], "wkts": row["wickets"], "balls": row["balls"]}
-        if row.get("fow") and len(row["fow"]) == row["wickets"]:  # the card's own fall of wickets, when the tape cannot give it
-            i["fow"] = row["fow"]
+        if row.get("card") and len(falls := stated_falls(row)[0]) == row["wickets"]:  # the card's own fall of wickets: the official one
+            i["fow"] = falls
         if tape and n < len(tape["innings"]):
             t = tape["innings"][n]
             slack = i["runs"] - t["runs"]  # a run or two the tape lacks (a penalty, a missed extra) still gives the right overs, but not a line it could change
@@ -1113,7 +1122,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                 mine = [b for b in deliveries if str(b.get("innings")) == str(n + 1)]  # boundaries off the bat, counted ball by ball
                 official = _official_overs(mine, i["runs"], score["bpo"])
                 i["ov"], i["slack"] = (official, 0) if official and len(official) == len(t["ov"]) else (t["ov"], slack)
-                i["fow"] = _fow_from_rows(mine) or i.get("fow")
+                if "fow" not in i and len(falls := _fow_from_rows(mine) or []) == i["wkts"]:  # the tape's, only when the card gives none
+                    i["fow"] = falls
                 i["bat"] = t["bat"]
                 i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
         if score["fmt"] not in MULTI_DAY_FMTS and m.get("players"):

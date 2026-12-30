@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, fixFall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, gapShown, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
-  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseScore, pricedLive, scoreLabel, fixtureSideScore, fixtureScoreTitle, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue, isPastMaxLength, liveOnHome,
+  relinkByName, ballKind, ballsToOvers, dropOutOfOrderBalls, expectsNextBall, sanitizeFalls, bookFixtures, cardFetchList, clockStartedMs, formatBall, formatOf, legalBalls, buildMatch, ensureOverNumbers, gapShown, mergeBoardLive, mergeOversTape, mergeSchedule, matchSquads, mergeMatchSquads, notInXI, onNow, ongoingOverBalls, playerFixtureAt, playingXI, cardPageUrl, detailsPageUrl, fixtureInBooks, hasCard, isResultLine, isSessionLine, isTossComplete, fancyStanding, fancyState, fixturePlayerTeam, lineNotIn, linePlayerTeam, lineStanding, lineVerdict, liveBlurb, liveBoard, liveCard, liveForFixture, liveMarket, livePlayer, liveState, liveStat, lineBelongs,
+  matchWindow, namesMatch, nextTestDayLine, nextTestDayStart, oversToBalls, parseDetailsPage, parseFixtureCsv, parseIvForm, parseIvH2h, parseMatchPage, parseOvers, parsePackedSide, parseSchedule, parseCardPage, parseCardRows, parseScore, pricedLive, scoreLabel, fixtureSideScore, fixtureScoreTitle, sessionBadge, sessionLabel, sessionMeta, settleLines, strikeRate, teamKey, teamScore, TEST_WINDOW_MS, unlistedRows, wantsCard, notBeforeStart, maxPlayMs, closeOverdue, isPastMaxLength, liveOnHome,
 } from "@cricket/engine/live.js";
 import { sameFixture } from "@cricket/engine/lines.js";
 import { sourceMatchKey, sameSourceMatchId } from "@cricket/engine/util.js";
@@ -343,12 +343,15 @@ test("parseMatchPage current batters and bowler (hand-computed)", () => {
   assert.deepEqual(board.overs, [{ n: 17, balls: ["1", "0", "4", "W", "0", "1"] }, { n: 18, balls: ["0", "1", "1"] }], "deliveries stay grouped by over with over numbers");
 });
 
-test("fixFall puts a crossed fall of wicket back: runs and balls cannot be past the innings", () => {
-  assert.deepEqual(fixFall({ runs: 280, balls: 223, wkts: 6 }, 223, 280), { runs: 223, balls: 280, wkts: 6 }, "223/6 after 280 balls");
-  assert.deepEqual(fixFall({ runs: 173, balls: 130 }, 223, 280), { runs: 173, balls: 130 }, "a sound fall is left alone");
-  assert.deepEqual(fixFall({ runs: 280, balls: 400 }, 223, 280), { runs: 280, balls: 400 }, "swapped values that do not fit are not guessed");
-  assert.deepEqual(fixFall({ runs: 8, balls: null }, 223, 280), { runs: 8, balls: null }, "an unknown ball is left alone");
-  assert.deepEqual(fixFall({ runs: 280, balls: 223 }, null, null), { runs: 280, balls: 223 }, "no total to check against");
+test("a scorecard row gives the ball of the fall first and the score second; a retirement and a blank are no fall figures", () => {
+  // South Africa Women, 29 December 2026, 179/6 after 120 balls: the 4th wicket fell after 68 balls (11.2 overs) with the score on 94
+  const names = { PK: "Wolvaardt", V6: "Brits", Q6: "Luus", Q8: "Kapp", VV: "Tunnicliffe", CD: "Dercksen", ZZ: "Retired", YY: "Blank" };
+  const rows = [{ c: "S", d: "179/6(120", a: [], b: ["PK.2.6.0.0.9.5.1.AOT", "V6.11.13.1.0.39.47.1.F9K", "Q6.26.14.2.1.31.41.1.GCY", "Q8.71.39.6.3.97.139.2.M90.F9K",
+    "VV.19.16.2.0.68.94.2.F9K.GCY", "CD.20.20.0.2.116.171.2.M90.PN", "ZZ.31.12.0.3.100.150.11"] }];
+  const [inn] = parseCardRows(rows, { names, teams: { S: "South Africa Women" } }).card;
+  assert.deepEqual(inn.fow.map((w) => [w.wkts, w.runs, w.balls, w.name]), [[1, 5, 9, "Wolvaardt"], [2, 41, 31, "Luus"], [3, 47, 39, "Brits"], [4, 94, 68, "Tunnicliffe"], [5, 139, 97, "Kapp"], [6, 171, 116, "Dercksen"]]);
+  const [blank] = parseCardRows([{ c: "S", d: "40/1(30", a: [], b: ["YY.4.3.0.0..20.2.B"] }], { names, teams: { S: "South Africa Women" } }).card;
+  assert.deepEqual(blank.fow.map((w) => [w.runs, w.balls]), [[20, null]]);
 });
 
 test("dropOutOfOrderBalls: a fall with an earlier ball than the wicket before it loses its over, along with that wicket", () => {
@@ -361,15 +364,13 @@ test("dropOutOfOrderBalls: a fall with an earlier ball than the wicket before it
   assert.deepEqual(dropOutOfOrderBalls([{ runs: 8, balls: 10 }, { runs: 22, balls: 60 }, { runs: 30, balls: 50 }, { runs: 40, balls: 55 }]).map((w) => w.balls), [10, null, null, 55], "the later 55 is after the kept 10, so it stays");
 });
 
-test("sanitizeFalls: a card kept from earlier polls is made sound too (a wicket past the total goes, a crossed fall is put back, overs stay in order)", () => {
+test("sanitizeFalls: a card kept from earlier polls is made sound too (a wicket past the total goes, overs stay in order)", () => {
   const inn = { team: "WP", runs: 168, wkts: 10, overs: 46.4, fow: [
     { wkts: 1, runs: 83, balls: null, name: "a" }, { wkts: 3, runs: 98, balls: 196, name: "c" }, { wkts: 4, runs: 104, balls: 205, name: "d" },
     { wkts: 7, runs: 140, balls: 71, name: "g" }, { wkts: 8, runs: 147, balls: 282, name: "h" }, { wkts: 9, runs: 153, balls: 307, name: "i" }, { wkts: 11, runs: 960, balls: null, name: "k" }] };
   const out = sanitizeFalls(inn);
   assert.deepEqual(out.fow.map((w) => [w.name, w.wkts, w.balls]), [["a", 1, null], ["c", 2, null], ["d", 3, null], ["g", 4, null], ["h", 5, 282], ["i", 6, 307]], "960 > 168 is not a wicket; 71 is before 196 and 205: all three lose their over");
   assert.equal(inn.fow.length, 7, "the input is not changed");
-  const crossed = { runs: 223, overs: 46.4, fow: [{ wkts: 1, runs: 8, balls: 2 }, { wkts: 2, runs: 280, balls: 223 }] };
-  assert.deepEqual(sanitizeFalls(crossed).fow[1], { wkts: 2, runs: 223, balls: 280 }, "crossed runs / balls put back");
   const sound = { runs: 100, overs: 20, fow: [{ wkts: 1, runs: 8, balls: 2 }, { wkts: 2, runs: 50, balls: 40 }] };
   assert.equal(sanitizeFalls(sound), sound, "a sound innings is returned as it is");
   assert.equal(sanitizeFalls({ runs: 1, fow: [] }).fow.length, 0);
@@ -633,7 +634,7 @@ test("parseCardPage batting, extras, FOW, yet-to-bat, bowling (hand-computed)", 
   assert.equal(liveMarket(m, "match_extras"), 8);
   assert.equal(m.innings[0].maxWickets, 1);
   assert.equal(m.innings[0].runouts, 0);
-  assert.deepEqual(inn.fow.map((w) => [w.wkts, w.runs, w.name]), [[1, 27, "Evin Lewis"], [2, 70, "Shai Hope"]], "wickets are numbered in the order they fell, not batting order");
+  assert.deepEqual(inn.fow.map((w) => [w.wkts, w.runs, w.name]), [[1, 38, "Evin Lewis"], [2, 107, "Shai Hope"]], "wickets are numbered in the order they fell, not batting order");
   assert.equal(inn.bowlers[0].name, "Jasprit Bumrah");
   assert.equal(inn.bowlers[0].overs, 4); // 24 balls
   assert.equal(inn.bowlers[0].maidens, 0);

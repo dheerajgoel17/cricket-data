@@ -421,8 +421,8 @@ def second_string(team: str) -> bool:
 def stated_innings(scorecard, teams: tuple[str, str]) -> list[dict]:
     """Each innings' stated runs / wickets / balls under the match page's own team names (the player rows alone miss extras and run-outs).
 
-    When the batting rows carry FOW runs/balls (Crex indices 5/6), ``fow`` / ``fowb`` are filled after
-    ``fix_fall`` so a totals-only provisional match can still place worm markers. Empty when unknown.
+    When the batting rows carry the balls and score of each fall (indices 5/6), ``fow`` / ``fowb`` are filled so a
+    totals-only provisional match can still place worm markers. Empty when unknown.
     """
     from .crex_scorecard import card_rows, innings_falls
 
