@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-30 14:00 IST
+# Cricket value bets - 2026-12-30 15:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 14 prices
-- **smarkets**: ok, 299 prices
+- **smarkets**: ok, 405 prices
 - **feedg**: ok, 8 prices, 1 events
-- **feedl**: ok, 418 prices, 9 events
+- **feedl**: ok, 430 prices, 9 events
 - **feedk**: ok, 214 prices, 4 events
-- **feede**: ok, 200 prices, 7 events
+- **feede**: ok, 280 prices, 10 events
 - **feedf**: ok, 148 prices, 5 events
 - **feedj**: ok, 476 prices, 6 events
-- **feedh**: ok, 1141 prices, 25 events
-- **feedi**: ok, 1010 prices, 11 events
+- **feedh**: ok, 1546 prices, 28 events
+- **feedi**: ok, 1262 prices, 13 events
 
-Matches starting in next 168h: **9**, markets priced: **185**, value bets: **3** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **12**, markets priced: **244**, value bets: **3** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -29,4 +29,4 @@ Matches starting in next 168h: **9**, markets priced: **185**, value bets: **3**
 
 Unmatched team names (add to mappings/teams.csv): GHK Properties (male), Khan Research Laboratories (male), Markhor It Solutions (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 115.9s. Snapshot: `odds_20261230T083051Z.jsonl.gz`
+Runtime 137.1s. Snapshot: `odds_20261230T093056Z.jsonl.gz`
