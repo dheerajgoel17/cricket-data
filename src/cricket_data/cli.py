@@ -310,7 +310,9 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         match_keys,
         pick_targets,
         record_tries,
+        reread_due,
         share_slots,
+        suspect_matches,
         tries_due,
     )
     from .crex_browser import CREXBrowser
@@ -321,6 +323,9 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         live = {json_mod.loads(f.read_text(encoding="utf-8"))["match_id"] for f in (store.root / "provisional").glob("crex-*.json")}
         print(f"crex-balls: pruned {store.prune_balls(live)} delivery row(s) of matches Base now has")
     base = f"{host('LIVE_SOURCE_BASE')}/cricket-live-score/"
+    tried_path = store.root / "balls" / TRIED
+    tried = json_mod.loads(tried_path.read_text(encoding="utf-8")) if tried_path.exists() else {}
+    stale: set[str] = set()  # stored, but by a reading that got it wrong
     targets: list[tuple] = []
     for u in a.url:
         targets.append((f"crex-{u.rstrip('/').rsplit('/', 1)[-1]}", a.date or "", u))
@@ -331,14 +336,13 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         targets.append((mid, day, base + mid[len("crex-"):]))
     if a.provisional_days and not a.match:
         since = (date.today() - timedelta(days=a.provisional_days)).isoformat()
-        have = set() if a.force else store.balls_match_ids()
+        stale = set() if a.force else {m for m in suspect_matches(store) if reread_due(m, tried)}
+        have = set() if a.force else store.balls_match_ids() - stale
         for f in sorted((store.root / "provisional").glob("crex-*.json"), reverse=True):
             d = json_mod.loads(f.read_text(encoding="utf-8"))
             long_since = (date.today() - timedelta(days=a.provisional_days + 5)).isoformat()  # dated by its first day, up to five days before it ends
             if d.get("date", "") >= (long_since if d.get("match_type") in ("Test", "FC", "MDM") else since) and d["match_id"] not in have:
                 targets.append((d["match_id"], d["date"], base + d["match_id"][len("crex-"):]))
-    tried_path = store.root / "balls" / TRIED
-    tried = json_mod.loads(tried_path.read_text(encoding="utf-8")) if tried_path.exists() else {}
     if a.sides:
         now = datetime.utcnow()
         history = fixture_history_targets(store, base, set() if a.force else store.balls_match_ids(), now, sides=a.sides.split(","))
@@ -388,7 +392,7 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
     if (a.provisional_days or a.tests or a.sides) and not (a.match or a.dry_run):  # a Test backfill that failed should also wait its turn, not retry every run
         tried_path.parent.mkdir(parents=True, exist_ok=True)
         live_ids = {m for m in tried} | {t[0] for t in targets}
-        kept = record_tries(tried, targets[: res["attempted"]], store.balls_match_ids(), datetime.utcnow(), res["why"])
+        kept = record_tries(tried, targets[: res["attempted"]], store.balls_match_ids(), datetime.utcnow(), res["why"], reread=stale)
         tried_path.write_text(json_mod.dumps({k: v for k, v in kept.items() if k in live_ids}, sort_keys=True, indent=0), encoding="utf-8")
     print(f"crex-balls: {res['saved']} {'confirmed, nothing written' if a.dry_run else 'saved'} ({res['healed']} healed), {res['no_feed']} without a feed, {res['rejected']} rejected, "
           f"{res['failed']} failed, {res['warnings']} bowler warning(s)")

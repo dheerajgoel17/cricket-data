@@ -20,7 +20,7 @@ from cricket_data.store import Store
     ("W", (0, "", 0, True, True)),
     ("1W", (1, "", 0, True, True)),  # run-out after one run
     ("WD", (0, "wd", 1, False, False)),
-    ("2wd", (0, "wd", 2, False, False)),  # a wide that went for two in all
+    ("2wd", (0, "wd", 3, False, False)),  # two runs on top of the wide's own one
     ("1lb", (0, "lb", 1, True, False)),
     ("4b", (0, "b", 4, True, False)),
     ("2nb", (2, "nb", 1, False, False)),  # two off the bat plus the no-ball
@@ -452,3 +452,61 @@ def test_a_page_without_a_feed_waits_longer():
     now = datetime(2026, 12, 30, 12, 0)
     row = lambda why: {"m": [2, "2026-12-29T12:00:00", crex_balls.PARSER, why]}  # noqa: E731
     assert crex_balls.tries_due("m", row("bat: x"), now) and not crex_balls.tries_due("m", row(crex_balls.NO_FEED), now)
+
+
+def test_the_number_on_a_wide_is_what_came_on_top_of_it():
+    assert decode("1wd") == (0, "wd", 2, False, False) and decode("4wd") == (0, "wd", 5, False, False)
+    assert decode("1+4") == (5, "", 0, True, False) and decode("4+1") == (5, "", 0, True, False)  # run plus overthrows
+    assert not crex_balls.unknown_codes([legal_ball(1, 1, "0.1", "2+1", "a")])
+
+
+def over_of(at, on, bowler, codes, first_delivery):
+    """One card per code, numbered in the given over from .1 up."""
+    return [{"type": "b", "id": at + i, "inning": 0, "delivery": first_delivery + i, "o": f"{on}.{i + 1}", "on": on, "bf": bowler, "pf": "s1", "b": c}
+            for i, c in enumerate(codes)]
+
+
+def test_the_end_of_an_over_filed_under_the_next_one_goes_back():
+    feed = over_of(0, 0, "x", "00000", 1) + over_of(100, 1, "x", "4", 6) + over_of(200, 1, "y", "111111", 7)
+    balls = parse_balls(feed, "K")
+    assert [(b.over, b.bowler) for b in balls if b.bat_runs == 4] == [(0, "x")]
+    assert [sum(b.total for b in balls if b.over == o) for o in (0, 1)] == [4, 6]
+    assert [b.ball for b in balls if b.over == 0] == [1, 2, 3, 4, 5, 6]
+
+
+def test_an_injured_bowlers_over_stays_where_it_is():
+    feed = over_of(0, 0, "z", "000000", 1) + over_of(100, 1, "x", "41", 7) + over_of(200, 1, "y", "1111", 9)
+    assert [b.over for b in parse_balls(feed, "K")] == [0] * 6 + [1] * 6
+
+
+def test_two_balls_with_one_number_both_count_when_the_over_summary_lists_both():
+    feed = [legal_ball(1, 1, "0.5", "1", "x"), legal_ball(2, 2, "0.5", "2", "x")]
+    over = {"type": "o", "id": 9, "inning": 0, "on": 0, "rb": "1.2", "o": "1"}
+    assert [b.bat_runs for b in parse_balls(feed + [over], "K")] == [1, 2]
+    assert [b.bat_runs for b in parse_balls(feed + [{**over, "rb": "2"}], "K")] == [2]  # one ball in the summary: the second card corrects the first
+
+
+def test_a_batter_who_left_hurt_is_not_a_wicket():
+    hurt = one_batter_card(4, 1, 1, 4)
+    hurt.innings[0].batters[0].code = crex_balls.RETIRED_HURT
+    balls = parse_balls([legal_ball(1, 1, "0.1", "4", "x")], "K", hurt)
+    assert not [i for i in reconcile(balls, hurt) if crex_balls.is_hard(i)]
+    hurt.innings[0].batters[0].code = 2
+    assert any("wickets 0 vs card 1" in i for i in reconcile(balls, hurt))
+
+
+def test_a_stored_match_short_of_its_stated_total_is_read_once_more(tmp_path):
+    (tmp_path / "provisional").mkdir()
+    store = Store(tmp_path)
+    for mid, total in (("crex-short", 5), ("crex-right", 4)):
+        (tmp_path / "provisional" / f"{mid}.json").write_text(json.dumps({"innings": [{"runs": total}]}))
+        store.upsert_balls(mid, "2026-12-28", [{"innings": 1, "seq": 1, "total": 4}])
+    assert crex_balls.suspect_matches(store) == {"crex-short"}
+    now = datetime(2026, 12, 30, 12, 0)
+    target = [("crex-short", "2026-12-28", "u")]
+    assert crex_balls.reread_due("crex-short", {})
+    done = crex_balls.record_tries({}, target, {"crex-short"}, now, reread={"crex-short"})  # read again and saved: still short is the source's own
+    assert not crex_balls.reread_due("crex-short", done)
+    failed = crex_balls.record_tries({}, target, set(), now, reread={"crex-short"})
+    assert crex_balls.reread_due("crex-short", failed)
+    assert not crex_balls.reread_due("crex-short", crex_balls.record_tries(failed, target, set(), now, reread={"crex-short"}))

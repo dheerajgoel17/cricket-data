@@ -9,8 +9,10 @@ Event kinds (``type``): ``b`` a delivery, ``w`` a wicket card, ``o`` an over sum
 ``tm``/``ac``/``pl``/... milestones that we ignore. ``inning`` is 0-based (-1 = pre-match chatter).
 
 Ball codes (``b``): digits = runs off the bat, ``W`` wicket, ``WD`` wide, ``<n>lb`` leg byes, ``<n>b``
-byes, ``<n>nb`` no-ball (n = runs off the bat), ``<n>W`` a wicket after n runs. The number can come after the
-letters too (``NB6``). A code with no rule is never read as a dot ball: ``unknown_codes`` fails the match.
+byes, ``<n>nb`` no-ball and ``<n>wd`` wide (n = the runs on top of the one extra for the ball itself, so
+``4wd`` is five), ``<n>+<m>`` runs run plus overthrows (all off the bat), ``<n>W`` a wicket after n runs. The
+number can come after the letters too (``NB6``). A code with no rule is never read as a dot ball:
+``unknown_codes`` fails the match.
 Only the code is used: the running score ``s`` ("111/4") is stamped by the scorer a ball late now and then.
 ``reconcile`` proves the whole parse against the scorecard, and ``collect`` stores a match only when it does.
 """
@@ -21,6 +23,7 @@ import gzip
 import json
 import re
 import time
+from collections import Counter
 from dataclasses import asdict, dataclass, fields
 
 from .days import day_rows, teams_of
@@ -33,6 +36,8 @@ BALL_COLUMNS = ("match_id", "date") + BALL_FIELDS
 FEED_PART = "/getBallFeeds"  # the version in the path (v1/v2/v3) differs from match to match
 
 _CODE = re.compile(r"^(?P<n>\d*)(?P<k>wd|nb|lb|b|pen|w)?(?P<m>\d*)$", re.I)  # the number on either side: "4nb", "NB6"
+RETIRED_HURT = 11  # a card's dismissal code for a batter who left hurt: off the field, not a wicket
+_PLUS = re.compile(r"^(\d+)\+(\d+)$")  # "1+4": one run and four overthrows
 _KIND = re.compile(r"^(?:(?P<ro>run out)|(?P<st>st\b)|(?P<lbw>lbw\b)|(?P<cb>c\s*&\s*b\b)|(?P<c>c\b)|(?P<b>b\b)|"
                    r"(?P<hw>hit wicket)|(?P<other>[a-z ]+))", re.I)
 
@@ -75,7 +80,10 @@ def _plain(html: str) -> str:
 
 
 def _code(code: str):
-    m = _CODE.match((code or "").strip())
+    code = (code or "").strip()
+    if plus := _PLUS.match(code):
+        code = str(int(plus[1]) + int(plus[2]))
+    m = _CODE.match(code)
     return None if not m or (m.group("n") and m.group("m")) else m
 
 
@@ -88,7 +96,7 @@ def decode(code: str) -> tuple[int, str, int, bool, bool]:
     n = int(digits) if digits else None
     k = (m.group("k") or "").lower()
     if k == "wd":
-        return 0, "wd", n if n else 1, False, False  # '2wd' = a wide that went for 2 in all
+        return 0, "wd", (n or 0) + 1, False, False  # like a no-ball: the number is what came on top of the wide itself
     if k == "nb":
         return n or 0, "nb", 1, False, False  # the number is runs off the bat; the no-ball is one more
     if k in ("lb", "b", "pen"):
@@ -116,18 +124,58 @@ def dismissal_kind(desc: str) -> str:
     return (m.group("other") or "").strip().lower()
 
 
-def _final_codes(events: list[dict], deliveries: list[dict]) -> dict[int, str]:
-    """Ball code per delivery id, taken from the over summary's ``rb`` when it covers the over exactly.
+def _whole_overs(events: list[dict], latest: dict) -> set[tuple]:
+    """Overs whose summary lists exactly as many balls as there are cards: every card is a real ball, however it is numbered."""
+    cards = Counter((e["inning"], e.get("on")) for e in latest.values() if e["type"] == "b")
+    return {k for k, summary in _summaries(events).items() if len(str(summary["rb"]).split(".")) == cards.get(k)}
 
-    A scorer who corrects a ball ("1" -> "2") updates the over summary but not always the ball card, so
-    the summary is the final word. Only used when the summary lists as many balls as the feed has.
-    """
+
+def _summaries(events: list[dict]) -> dict[tuple, dict]:
+    """The newest over summary of each (inning, over)."""
     latest: dict[tuple, dict] = {}
     for e in events or []:
         if isinstance(e, dict) and e.get("type") == "o" and e.get("inning", -1) >= 0 and e.get("rb"):
             k = (e["inning"], e.get("on"))
             if k not in latest or e.get("id", 0) > latest[k].get("id", 0):
                 latest[k] = e
+    return latest
+
+
+def _own_over(deliveries: list[dict]) -> list[dict]:
+    """Balls the source filed under the next over, moved back to their own.
+
+    The feed can give the end of an over (or all of it) the next over's number. It shows as an over with more than six
+    legal balls, begun by one bowler and finished by another, while the over before is short by exactly the first
+    bowler's legal balls and holds nobody else's. An injured bowler's over finished by another never looks like that: the
+    over before is then whole, and by a third bowler.
+    """
+    overs: dict[tuple, list[dict]] = {}
+    for d in deliveries:
+        overs.setdefault((d["inning"], int(d.get("on", 0))), []).append(d)
+
+    def legal(balls: list[dict]) -> int:
+        return sum(decode(str(d.get("b", "")))[3] for d in balls)
+
+    moved: dict[int, int] = {}
+    for (inning, over) in sorted(overs):
+        balls = sorted(overs[inning, over], key=lambda d: (d.get("delivery", 0), d["id"]))
+        if not over or legal(balls) <= 6:
+            continue
+        first = balls[0].get("bf")
+        lead = next((i for i, d in enumerate(balls) if d.get("bf") != first), 0)
+        before = overs.get((inning, over - 1), [])
+        if lead and all(d.get("bf") == first for d in before) and legal(before) + legal(balls[:lead]) == 6:
+            moved.update({d["id"]: over - 1 for d in balls[:lead]})
+    return [{**d, "on": moved[d["id"]]} if d["id"] in moved else d for d in deliveries]
+
+
+def _final_codes(events: list[dict], deliveries: list[dict]) -> dict[int, str]:
+    """Ball code per delivery id, taken from the over summary's ``rb`` when it covers the over exactly.
+
+    A scorer who corrects a ball ("1" -> "2") updates the over summary but not always the ball card, so
+    the summary is the final word. Only used when the summary lists as many balls as the feed has.
+    """
+    latest = _summaries(events)
     by_over: dict[tuple, list[dict]] = {}
     for d in deliveries:
         by_over.setdefault((d["inning"], d.get("on")), []).append(d)
@@ -153,14 +201,15 @@ def parse_balls(events: list[dict], key: str = "", scorecard=None, *, summary: b
             slot = (e["type"], e["inning"], e.get("delivery") if e["type"] == "b" else e.get("o"), e.get("o"))
             if slot not in latest or e["id"] > latest[slot]["id"]:
                 latest[slot] = e  # a corrected re-entry carries the same delivery number and a newer id
+    whole = _whole_overs(events, latest) if summary else set()
     legal: dict[tuple, dict] = {}  # a second legal ball with one number is the scorer's correction under a new delivery number ...
     extras: list[dict] = []
     for e in sorted((e for e in latest.values() if e["type"] == "b"), key=lambda e: e["id"]):
-        if decode(str(e.get("b", "")))[3] and e.get("o"):
+        if decode(str(e.get("b", "")))[3] and e.get("o") and (e["inning"], e.get("on")) not in whole:
             legal[e["inning"], e["o"], e.get("bf", "") if by_bowler else ""] = e  # ... unless another bowler bowled it: the source can number an over's last ball and the next over's first the same
         else:
             extras.append(e)
-    deliveries = sorted([*legal.values(), *extras], key=lambda e: (e["inning"], e["id"]))
+    deliveries = _own_over(sorted([*legal.values(), *extras], key=lambda e: (e["inning"], e["id"])))
     cards = {(e["inning"], e.get("o")): e for e in latest.values() if e["type"] == "w"}
     codes = _final_codes(events, deliveries) if summary else {}
 
@@ -264,8 +313,9 @@ def reconcile(balls: list[Ball], scorecard) -> list[str]:
             if got != [bw.balls, bw.runs]:
                 issues.append(f"bowl: innings {i} {scorecard.names.get(bw.pid, bw.pid)} {got} vs card "
                               f"{[bw.balls, bw.runs]} (balls, runs)")
-        if d["wkts"] != sum(1 for b in inn.batters if b.code):
-            issues.append(f"bat: innings {i} wickets {d['wkts']} vs card {sum(1 for b in inn.batters if b.code)}")
+        out = sum(1 for b in inn.batters if b.code and b.code != RETIRED_HURT)
+        if d["wkts"] != out:
+            issues.append(f"bat: innings {i} wickets {d['wkts']} vs card {out}")
     return issues
 
 
@@ -554,7 +604,11 @@ def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: 
                 out["days"] = out.get("days", 0) + len(rows)
         out["saved"] += 1
         if verbose:
-            print(f"balls: {match_id}: {len(balls)} deliveries" + (f" ({len(issues)} warning(s))" if issues else ""))
+            got = totals(balls)
+            runs = "/".join(str(got.get(n, {}).get("runs", 0)) for n in range(1, len(sc.innings) + 1))
+            stated = "/".join(str(i.runs) for i in sc.innings)
+            print(f"balls: {match_id}: {len(balls)} deliveries, runs {runs}" + (f" (card {stated})" if runs != stated else "")
+                  + (f" ({len(issues)} warning(s))" if issues else ""))
     return out
 
 
@@ -673,13 +727,41 @@ def pick_targets(cands: list[tuple[str, str, str]], tried: dict, now, limit: int
     return due_c[:limit] if limit else due_c
 
 
-def record_tries(tried: dict, targets: list[tuple[str, str, str]], saved_ids: set[str], now, why: dict | None = None) -> dict:
-    """A scraped match that saved nothing counts one more attempt and keeps what stopped it; a saved one is forgotten."""
+def suspect_matches(store) -> set[str]:
+    """Stored matches whose innings totals are not the ones the scorecard states: an older reading of the feed stored them."""
+    runs: dict[str, dict[int, int]] = {}
+    for r in store.iter_all("balls"):
+        inning = runs.setdefault(r["match_id"], {})
+        inning[int(r["innings"])] = inning.get(int(r["innings"]), 0) + int(r["total"])
+    out = set()
+    for mid, got in runs.items():
+        f = store.root / "provisional" / f"{mid}.json"
+        if not f.exists():
+            continue
+        stated = [i.get("runs") for i in json.loads(f.read_text(encoding="utf-8")).get("innings") or []]
+        if any(v is not None and got.get(n, 0) != int(v) for n, v in enumerate(stated, 1)):
+            out.add(mid)
+    return out
+
+
+def reread_due(mid: str, tried: dict) -> bool:
+    """A suspect match is read once by each parser (twice if the read fails); what that leaves is the source's own difference."""
+    row = tried.get(mid) or []
+    done = len(row) > 2 and row[2] == PARSER and row[0] == 0
+    return not done and attempts(mid, tried) < 2
+
+
+def record_tries(tried: dict, targets: list[tuple[str, str, str]], saved_ids: set[str], now, why: dict | None = None,
+                 reread: set[str] = frozenset()) -> dict:
+    """A scraped match that saved nothing counts one more attempt and keeps what stopped it; a saved one is forgotten,
+    unless it was a second read of a stored match (``reread``), which is noted so it is not read a third time."""
     out = dict(tried)
     for t in targets:
         mid = t[0]
         if mid in saved_ids:
             out.pop(mid, None)
+            if mid in reread:
+                out[mid] = [0, now.isoformat(timespec="seconds"), PARSER, ""]
         else:
             out[mid] = [attempts(mid, out) + 1, now.isoformat(timespec="seconds"), PARSER, (why or {}).get(mid, "")]
     return out
