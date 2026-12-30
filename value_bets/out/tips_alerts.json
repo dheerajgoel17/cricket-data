@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T15:23:02Z",
+ "generated_at_utc": "2026-12-30T15:34:00Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -8,9 +8,29 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 147.5,
+   "hours_after_end": 147.7,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
+  },
+  {
+   "match": "Australia v New Zealand",
+   "match_id": "aus-vs-nz-3rd-test-new-zealand-tour-of-australia-2026-27-match-updates-1180",
+   "start_utc": "2026-12-25T23:30Z",
+   "format": "Test",
+   "ended_utc": "2026-12-30T09:30:00Z",
+   "hours_after_end": 6.1,
+   "kind": "prop",
+   "market": ""
+  },
+  {
+   "match": "Australia v New Zealand",
+   "match_id": "aus-vs-nz-3rd-test-new-zealand-tour-of-australia-2026-27-match-updates-1180",
+   "start_utc": "2026-12-25T23:30Z",
+   "format": "Test",
+   "ended_utc": "2026-12-30T09:30:00Z",
+   "hours_after_end": 6.1,
+   "kind": "prop",
+   "market": ""
   }
  ],
  "ended": {
