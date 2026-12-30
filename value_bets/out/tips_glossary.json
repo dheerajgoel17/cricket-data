@@ -95,6 +95,10 @@
     "name": "India",
     "seen": 1
    },
+   "ps": {
+    "name": "Perth Scorchers",
+    "seen": 1
+   },
    "sa": {
     "conflict": true,
     "name": "South Africa",
