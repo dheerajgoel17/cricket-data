@@ -1,4 +1,8 @@
+import base64
+import gzip
+import json
 import random
+from datetime import datetime
 from types import SimpleNamespace
 
 import pytest
@@ -125,7 +129,7 @@ class FakeBrowser:
     def __init__(self, events):
         self.events = events
 
-    def capture(self, url, part):
+    def capture(self, url, part, **kw):
         return SimpleNamespace(html="", status=200), [self.events]
 
     def render(self, url, marker=None, **kw):
@@ -258,7 +262,7 @@ def test_pick_targets_does_not_let_failing_matches_starve_an_older_one():
 
     now = datetime(2026, 11, 24, 9, 0)
     cands = [("crex-z-fail", "2026-11-24", "u"), ("crex-a-eng", "2026-11-21", "u"), ("crex-y-fail", "2026-11-23", "u")]
-    tried = {"crex-z-fail": [2, "2026-11-24T07:00:00"], "crex-y-fail": [3, "2026-11-23T07:00:00"]}
+    tried = {"crex-z-fail": [2, "2026-11-24T07:00:00", crex_balls.PARSER, "bat: x"], "crex-y-fail": [3, "2026-11-23T07:00:00", crex_balls.PARSER, "bat: y"]}
     assert [c[0] for c in crex_balls.pick_targets(cands, tried, now, 2)] == ["crex-a-eng", "crex-y-fail"]  # z waits (failed twice, 2 h ago); y is due again after 12 h
     after = crex_balls.record_tries(tried, cands, {"crex-a-eng"}, now)
     assert "crex-a-eng" not in after and after["crex-z-fail"][0] == 3
@@ -366,3 +370,85 @@ def test_a_correction_under_a_new_delivery_number_replaces_the_first_entry():
 
     balls = parse_balls([ev(1, 281, "wd"), ev(2, 282, "1"), ev(3, 283, "1lb")])
     assert [(b.bat_runs, b.extra_type, b.legal) for b in balls] == [(0, "wd", 0), (0, "lb", 1)]
+
+
+def test_a_number_after_the_code_is_read_like_one_before_it():
+    assert decode("NB6") == decode("6nb") == (6, "nb", 1, False, False)  # a no-ball hit for six
+    assert decode("NB4") == (4, "nb", 1, False, False)
+    assert crex_balls.unknown_codes([{"type": "b", "inning": 0, "b": c} for c in ("NB6", "4", "1lb", "WD", "")]) == []
+    assert crex_balls.unknown_codes([{"type": "b", "inning": 0, "b": c} for c in ("4nb1", "6??")]) == ["4nb1", "6??"]
+
+
+def legal_ball(at, delivery, o, code, bowler, striker="s1"):
+    return {"type": "b", "id": at, "inning": 0, "delivery": delivery, "on": int(o.split(".")[0]), "o": o, "b": code, "bf": bowler, "pf": striker}
+
+
+def test_two_bowlers_balls_with_one_number_are_both_kept():
+    # the source numbers an over's sixth ball and the next bowler's first alike: two balls, not a correction
+    events = [legal_ball(1, 1, "49.1", "6", "first"), legal_ball(2, 2, "49.1", "0", "second")]
+    assert [b.bat_runs for b in parse_balls(events)] == [6, 0]
+    assert [b.bat_runs for b in parse_balls(events, by_bowler=False)] == [0]  # the older reading lost the six
+    again = [legal_ball(1, 1, "3.2", "1", "first"), legal_ball(2, 2, "3.2", "4", "first")]
+    assert [b.bat_runs for b in parse_balls(again)] == [4]  # one bowler: the scorer entered the ball again
+
+
+def one_batter_card(runs, balls, fours, total):
+    return crex_scorecard.Scorecard(teams={}, names={}, innings=[crex_scorecard.Innings(
+        batting_team="", batters=[crex_scorecard.Batter(pid="s1", runs=runs, balls=balls, fours=fours, sixes=0)], bowlers=[],
+        runs=total, wickets=0, balls=balls)])
+
+
+def test_prove_takes_the_reading_the_scorecard_confirms():
+    events = [legal_ball(1, 1, "3.2", "1", "first"), legal_ball(2, 2, "3.2", "4", "second")]  # here the scorer changed the bowler's name
+    balls, issues, _ = crex_balls.prove(events, "K", one_batter_card(4, 1, 1, 4))
+    assert [b.bat_runs for b in balls] == [4] and not [i for i in issues if crex_balls.is_hard(i)]
+    balls, issues, _ = crex_balls.prove(events, "K", one_batter_card(5, 2, 1, 5))
+    assert [b.bat_runs for b in balls] == [1, 4] and not [i for i in issues if crex_balls.is_hard(i)]
+
+
+def test_prove_never_passes_a_code_it_cannot_read():
+    events = [legal_ball(1, 1, "0.1", "what", "first")]
+    _, issues, _ = crex_balls.prove(events, "K", one_batter_card(0, 1, 0, 0))  # read as a dot it would match the card
+    assert [i for i in issues if crex_balls.is_hard(i)] == ["codes: no rule for ball code 'what'"]
+
+
+def test_collect_fills_a_gap_from_the_live_log(tmp_path, monkeypatch):
+    seen = [e for e in FIXTURE["events"] if e["type"] == "b"]
+    lost = seen[40]
+    monkeypatch.setattr(crex_scorecard, "parse_scorecard", lambda html: card())
+    url = "https://src.test/cricket-live-score/x-vs-y-match-updates-13W5"
+    page = [e for e in FIXTURE["events"] if e is not lost]
+    res = collect(FakeBrowser(page), Store(tmp_path), [("crex-x", "2026-10-13", url)], verbose=False, logged=lambda mid: [lost])
+    assert res["saved"] == 1 and any("live log" in p for p in res["problems"])
+
+
+def test_collect_dry_run_writes_nothing_and_dumps_a_rejection(tmp_path, monkeypatch, capsys):
+    sc = card()
+    url = "https://src.test/cricket-live-score/x-vs-y-match-updates-13W5"
+    monkeypatch.setattr(crex_scorecard, "parse_scorecard", lambda html: sc)
+    store = Store(tmp_path)
+    res = collect(FakeBrowser(FIXTURE["events"]), store, [("crex-x", "2026-10-13", url)], verbose=False, save=False, dump=True)
+    assert res["saved"] == 1 and store.balls_match_ids() == set() and capsys.readouterr().out == ""
+    sc.innings[1].batters[0].runs += 7
+    res = collect(FakeBrowser(FIXTURE["events"]), store, [("crex-x", "2026-10-13", url)], verbose=False, save=False, dump=True)
+    out = capsys.readouterr().out
+    assert res["why"]["crex-x"].startswith("bat:") and out.startswith("balls-dump crex-x ")
+    body = json.loads(gzip.decompress(base64.b64decode(out.split()[2])))
+    assert body["events"] and all("c1" not in e and "c2" not in e for e in body["events"])  # no commentary text
+
+
+def test_a_newer_parser_reads_old_failures_again_and_open_tips_go_first():
+    now = datetime(2026, 12, 30, 12, 0)
+    cands = [("crex-a-vs-b-1-AAA", "2026-12-20", "u"), ("crex-c-vs-d-2-BBB", "2026-12-29", "u"), ("crex-e-vs-f-3-CCC", "2026-12-28", "u")]
+    old = {mid: [5, "2026-12-30T11:00:00"] for mid, _, _ in cands}  # written by the earlier parser
+    assert len(crex_balls.pick_targets(cands, old, now)) == 3
+    wanted = crex_balls.match_keys("a-vs-b-1st-t20i-AAA")  # the schedule's id for the first one
+    assert [c[0][-3:] for c in crex_balls.pick_targets(cands, old, now, first=wanted)] == ["AAA", "BBB", "CCC"]
+    after = crex_balls.record_tries(old, cands[:1], set(), now, {"crex-a-vs-b-1-AAA": "bat: innings 1"})
+    assert after["crex-a-vs-b-1-AAA"] == [1, "2026-12-30T12:00:00", crex_balls.PARSER, "bat: innings 1"]
+
+
+def test_a_page_without_a_feed_waits_longer():
+    now = datetime(2026, 12, 30, 12, 0)
+    row = lambda why: {"m": [2, "2026-12-29T12:00:00", crex_balls.PARSER, why]}  # noqa: E731
+    assert crex_balls.tries_due("m", row("bat: x"), now) and not crex_balls.tries_due("m", row(crex_balls.NO_FEED), now)

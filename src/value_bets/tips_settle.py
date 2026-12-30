@@ -2114,7 +2114,7 @@ def open_after_end(tips: list[dict], schedule: list[dict], now: datetime, seen: 
         row = tip_fixture(tip, schedule)
         end = fixture_end(row, now, ended) if row else None
         if end and now - end > TIP_LATE:
-            late.append({"match": f"{row.get('team_a')} v {row.get('team_b')}", "start_utc": row.get("start_utc"), "format": row.get("format") or "",
+            late.append({"match": f"{row.get('team_a')} v {row.get('team_b')}", "match_id": row.get("match_id") or "", "start_utc": row.get("start_utc"), "format": row.get("format") or "",
                          "ended_utc": end.strftime("%Y-%m-%dT%H:%M:%SZ"), "hours_after_end": round((now - end).total_seconds() / 3600, 1),
                          "kind": tip.get("kind") or "", "market": tip.get("market") or ""})
     late.sort(key=lambda x: (-x["hours_after_end"], x["match"], x["market"]))

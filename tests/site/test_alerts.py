@@ -2,6 +2,8 @@
 import json
 from datetime import datetime, timezone
 
+from cricket_data.crex_balls import PARSER
+from cricket_data.store import Store
 from cricket_site import alerts as A
 
 NOW = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc).timestamp()
@@ -166,3 +168,40 @@ def test_the_run_judges_all_three_and_writes_only_what_changed(tmp_path, monkeyp
     assert sorted(i["labels"][0] for i in gh.issues.values()) == ["alert-live-too-long", "alert-site-failing"]
     for i in gh.issues.values():  # no hostname, no link in what the owner is sent
         assert "://" not in i["body"] and ".com" not in i["body"]
+
+
+def _stored(tmp_path, matches, tried=None, with_balls=()):
+    """A data folder with scraped matches ``[(slug, day, players)]`` and a priced archive file for each."""
+    data, archive = tmp_path / "data", tmp_path / "archive" / "2026-12"
+    (data / "provisional").mkdir(parents=True)
+    (data / "balls").mkdir()
+    archive.mkdir(parents=True)
+    for slug, day, players in matches:
+        (data / "provisional" / f"crex-{slug}.json").write_text(json.dumps(
+            {"match_id": f"crex-{slug}", "date": day, "team_a": slug.split("-")[0].upper(), "team_b": "B", "match_type": "T20", "players": players}))
+        (archive / f"{slug}.json").write_text(json.dumps({"fixture": {"url": f"/cricket-live-score/{slug}"}}))
+    (data / "balls" / "_tried.json").write_text(json.dumps(tried or {}))
+    for slug in with_balls:
+        Store(data).upsert_balls(f"crex-{slug}", "2026-12-28", [{"match_id": f"crex-{slug}", "date": "2026-12-28", "innings": 1, "seq": 1}])
+    return data, archive.parent
+
+
+def test_a_bet_match_without_ball_by_ball_is_reported_with_what_stopped_it(tmp_path):
+    now = datetime(2026, 12, 30, 12, tzinfo=timezone.utc).timestamp()
+    matches = [("rej-v-b-AAA", "2026-12-28", [1]), ("new-v-b-BBB", "2026-12-27", [1]), ("done-v-b-CCC", "2026-12-28", [1]),
+               ("nofeed-v-b-DDD", "2026-12-28", [1]), ("old-v-b-EEE", "2026-12-01", [1]), ("today-v-b-FFF", "2026-12-30", [1]),
+               ("called-v-b-GGG", "2026-12-28", [])]
+    tried = {"crex-rej-v-b-AAA": [1, "2026-12-28T00:00:00", PARSER, "bat: innings 1 X"],
+             "crex-nofeed-v-b-DDD": [3, "2026-12-28T00:00:00", PARSER, "no feed"]}
+    data, archive = _stored(tmp_path, matches, tried, with_balls=("done-v-b-CCC",))
+    tips = {"open_after_end": [{"match_id": "new-v-b-first-t20-BBB"}]}  # the schedule's id for it: the key at the end is what agrees
+    rows = A.balls_missing(data, archive, tips, now)
+    assert [k for k, _ in rows] == ["crex-new-v-b-BBB", "crex-rej-v-b-AAA"]  # open tips first
+    assert rows[0][1] == "NEW v B (2026-12-27, T20, tips open): not read yet" and rows[1][1].endswith("bat: innings 1 X")
+
+
+def test_a_failure_an_older_parser_recorded_waits_for_the_new_read(tmp_path):
+    now = datetime(2026, 12, 30, 12, tzinfo=timezone.utc).timestamp()
+    data, archive = _stored(tmp_path, [("a-v-b-AAA", "2026-12-28", [1])], {"crex-a-v-b-AAA": [2, "2026-12-28T00:00:00"]})
+    assert A.balls_missing(data, archive, None, now) == []
+    assert A.balls_missing(tmp_path / "nothing", archive, None, now) is None  # not judged, so the issue is left alone

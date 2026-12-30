@@ -9,12 +9,15 @@ Event kinds (``type``): ``b`` a delivery, ``w`` a wicket card, ``o`` an over sum
 ``tm``/``ac``/``pl``/... milestones that we ignore. ``inning`` is 0-based (-1 = pre-match chatter).
 
 Ball codes (``b``): digits = runs off the bat, ``W`` wicket, ``WD`` wide, ``<n>lb`` leg byes, ``<n>b``
-byes, ``<n>nb`` no-ball (n = runs off the bat), ``<n>W`` a wicket after n runs. Only the code is used: the
-running score ``s`` ("111/4") is stamped by the scorer a ball late now and then. ``reconcile`` proves
-the whole parse against the scorecard, and ``collect`` stores a match only when it does.
+byes, ``<n>nb`` no-ball (n = runs off the bat), ``<n>W`` a wicket after n runs. The number can come after the
+letters too (``NB6``). A code with no rule is never read as a dot ball: ``unknown_codes`` fails the match.
+Only the code is used: the running score ``s`` ("111/4") is stamped by the scorer a ball late now and then.
+``reconcile`` proves the whole parse against the scorecard, and ``collect`` stores a match only when it does.
 """
 from __future__ import annotations
 
+import base64
+import gzip
 import json
 import re
 import time
@@ -29,7 +32,7 @@ BALL_FIELDS = ("match_key", "innings", "seq", "over", "ball", "legal", "batting_
 BALL_COLUMNS = ("match_id", "date") + BALL_FIELDS
 FEED_PART = "/getBallFeeds"  # the version in the path (v1/v2/v3) differs from match to match
 
-_CODE = re.compile(r"^(?P<n>\d*)(?P<k>wd|nb|lb|b|pen|w)?$", re.I)
+_CODE = re.compile(r"^(?P<n>\d*)(?P<k>wd|nb|lb|b|pen|w)?(?P<m>\d*)$", re.I)  # the number on either side: "4nb", "NB6"
 _KIND = re.compile(r"^(?:(?P<ro>run out)|(?P<st>st\b)|(?P<lbw>lbw\b)|(?P<cb>c\s*&\s*b\b)|(?P<c>c\b)|(?P<b>b\b)|"
                    r"(?P<hw>hit wicket)|(?P<other>[a-z ]+))", re.I)
 
@@ -71,12 +74,18 @@ def _plain(html: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _code(code: str):
+    m = _CODE.match((code or "").strip())
+    return None if not m or (m.group("n") and m.group("m")) else m
+
+
 def decode(code: str) -> tuple[int, str, int, bool, bool]:
     """(bat_runs, extra_type, extra_runs, legal, wicket) for a ball code (see the module docstring)."""
-    m = _CODE.match((code or "").strip())
+    m = _code(code)
     if not m:
         return 0, "", 0, True, False
-    n = int(m.group("n")) if m.group("n") else None
+    digits = m.group("n") or m.group("m")
+    n = int(digits) if digits else None
     k = (m.group("k") or "").lower()
     if k == "wd":
         return 0, "wd", n if n else 1, False, False  # '2wd' = a wide that went for 2 in all
@@ -87,6 +96,12 @@ def decode(code: str) -> tuple[int, str, int, bool, bool]:
     if k == "w":
         return n or 0, "", 0, True, True  # '1W' = a run-out after one run
     return n or 0, "", 0, True, False
+
+
+def unknown_codes(events: list[dict]) -> list[str]:
+    """Delivery codes ``decode`` has no rule for. Each would read as a dot ball, so a tape holding one is not proven."""
+    return sorted({c for e in events or [] if isinstance(e, dict) and e.get("type") == "b" and e.get("inning", -1) >= 0
+                   if (c := str(e.get("b", "")).strip()) and not _code(c)})
 
 
 def dismissal_kind(desc: str) -> str:
@@ -125,11 +140,12 @@ def _final_codes(events: list[dict], deliveries: list[dict]) -> dict[int, str]:
     return out
 
 
-def parse_balls(events: list[dict], key: str = "", scorecard=None) -> list[Ball]:
+def parse_balls(events: list[dict], key: str = "", scorecard=None, *, summary: bool = True, by_bowler: bool = True) -> list[Ball]:
     """Normalise a captured feed (any order, duplicates and re-entered balls allowed), oldest first.
 
     ``scorecard`` (a ``crex_scorecard.Scorecard``) supplies the batting order, which makes the
     non-striker exact; without it the non-striker is inferred and may be blank early in an innings.
+    ``summary`` and ``by_bowler`` choose between the two readings of an ambiguous feed (see ``prove``).
     """
     latest: dict[tuple, dict] = {}
     for e in events or []:
@@ -137,16 +153,16 @@ def parse_balls(events: list[dict], key: str = "", scorecard=None) -> list[Ball]
             slot = (e["type"], e["inning"], e.get("delivery") if e["type"] == "b" else e.get("o"), e.get("o"))
             if slot not in latest or e["id"] > latest[slot]["id"]:
                 latest[slot] = e  # a corrected re-entry carries the same delivery number and a newer id
-    legal: dict[tuple, dict] = {}  # an over has one legal ball per number, so a second one is the scorer's correction under a new delivery number
+    legal: dict[tuple, dict] = {}  # a second legal ball with one number is the scorer's correction under a new delivery number ...
     extras: list[dict] = []
     for e in sorted((e for e in latest.values() if e["type"] == "b"), key=lambda e: e["id"]):
         if decode(str(e.get("b", "")))[3] and e.get("o"):
-            legal[e["inning"], e["o"]] = e
+            legal[e["inning"], e["o"], e.get("bf", "") if by_bowler else ""] = e  # ... unless another bowler bowled it: the source can number an over's last ball and the next over's first the same
         else:
             extras.append(e)
     deliveries = sorted([*legal.values(), *extras], key=lambda e: (e["inning"], e["id"]))
     cards = {(e["inning"], e.get("o")): e for e in latest.values() if e["type"] == "w"}
-    codes = _final_codes(events, deliveries)
+    codes = _final_codes(events, deliveries) if summary else {}
 
     names = scorecard.names if scorecard else {}
     teams = scorecard.teams if scorecard else {}
@@ -333,6 +349,44 @@ def is_hard(issue: str) -> bool:
     return not issue.startswith("bowl:")
 
 
+# (over summaries correct the ball cards, a second legal ball with one number is a correction only from the same bowler)
+_READINGS = ((True, True), (False, True), (True, False), (False, False))
+
+
+def _total_gap(balls: list[Ball], scorecard) -> int:
+    """How far each innings' runs and legal balls are from the card's own summary line (extras included)."""
+    t = totals(balls)
+    gap = 0
+    for i, inn in enumerate(scorecard.innings, 1):
+        d = t.get(i, {"runs": 0, "legal": 0})
+        gap += sum(abs(got - want) for got, want in ((d["runs"], getattr(inn, "runs", None)), (d["legal"], getattr(inn, "balls", None))) if want is not None)
+    return gap
+
+
+def prove(events: list[dict], key: str, scorecard) -> tuple[list[Ball], list[str], int]:
+    """(balls, issues, balls healed) for the reading of the feed that the scorecard confirms.
+
+    The feed is ambiguous in two places: an over summary usually, not always, holds the scorer's corrections, and two legal
+    balls with one number are usually one ball re-entered, sometimes two different balls. Each reading is checked against the
+    card and the one it confirms is kept (fewest mismatches, then innings totals closest to the card's). Nothing is invented:
+    a reading only chooses which of the source's events count.
+    """
+    unknown = [f"codes: no rule for ball code {c!r}" for c in unknown_codes(events)]
+    best = None
+    for summary, by_bowler in _READINGS:
+        balls = parse_balls(events, key, scorecard, summary=summary, by_bowler=by_bowler)
+        issues = reconcile(balls, scorecard)
+        moved = 0
+        if any(is_hard(i) for i in issues) and (moved := heal(balls, scorecard)):
+            issues = reconcile(balls, scorecard)
+        rank = (sum(map(is_hard, issues)), _total_gap(balls, scorecard), moved)
+        if best is None or rank < best[0]:
+            best = (rank, balls, issues, moved)
+        if rank == (0, 0, 0):
+            break
+    return best[1], unknown + best[2], best[3]
+
+
 def rows_for(match_id: str, date: str, balls: list[Ball]) -> list[dict]:
     return [{"match_id": match_id, "date": date, **b.row()} for b in balls]
 
@@ -356,9 +410,12 @@ def match_key(url: str) -> str:
     return url.rstrip("/").rsplit("-", 1)[-1]
 
 
+MAX_PAGES = 600  # feed pages of ~10 events a full read may scroll; a Test has well over a thousand events, and the read stops as soon as the feed ends
+
+
 def fetch_events(browser, url: str) -> list[dict]:
     """Scroll a match's summary page and return every feed event it loads (empty if Source A has none)."""
-    page, bodies = browser.capture(url, FEED_PART)
+    page, bodies = browser.capture(url, FEED_PART, max_scrolls=MAX_PAGES)
     return feed_events(page.html, bodies)
 
 
@@ -425,19 +482,30 @@ def backfill_targets(store, start: str, end: str, index, skip: set[str], limit: 
 
 
 def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: bool = True, max_minutes: float = 0,
-            clock=time.monotonic) -> dict:
+            clock=time.monotonic, *, logged=None, save: bool = True, dump: bool = False) -> dict:
     """Scrape and store ball-by-ball for ``targets`` = [(match_id, date, url[, store_days])], one match at a time.
 
     A match is stored only if the parse reconciles with the scorecard (no hard issues); otherwise it is
-    reported and skipped, so wrong numbers never reach the dataset. Returns counts plus the problems.
+    reported and skipped, so wrong numbers never reach the dataset. Returns counts plus the problems, and in
+    ``why`` what stopped each match that was not stored. ``logged(match_id)`` gives the events the live logger
+    saw: they fill what the finished page no longer serves. ``save=False`` reads and checks without writing
+    (a replay); ``dump`` then prints a rejected match's events and card for offline work.
 
     ``max_minutes`` stops new matches being started, so a run ends in time to commit what it has (a job killed by its time limit keeps nothing);
     ``attempted`` says how many targets were started.
     """
     from .crex_scorecard import parse_scorecard
 
-    out = {"saved": 0, "healed": 0, "no_feed": 0, "rejected": 0, "failed": 0, "warnings": 0, "attempted": 0, "problems": []}
+    out = {"saved": 0, "healed": 0, "no_feed": 0, "rejected": 0, "failed": 0, "warnings": 0, "attempted": 0, "problems": [], "why": {}}
     started = clock()
+
+    def skip(match_id: str, kind: str, why: str, line: str) -> None:
+        out[kind] += 1
+        out["why"][match_id] = why[:200]
+        out["problems"].append(f"{match_id}: {line}")
+        if verbose:
+            print(f"balls: {match_id}: {line}")
+
     for target in targets:
         if max_minutes and clock() - started >= max_minutes * 60:
             break
@@ -446,51 +514,62 @@ def collect(browser, store, targets: list[tuple], min_balls: int = 60, verbose: 
         force_days = bool(target[3]) if len(target) > 3 else False  # a Test backfill: its only day still gets a row
         try:
             events = fetch_events(browser, url)
-            if sum(1 for e in events if e.get("type") == "b") < min_balls:
-                out["no_feed"] += 1
-                out["problems"].append(f"{match_id}: Source A has no ball-by-ball feed for this match")
-                if verbose:
-                    print(f"balls: {match_id}: no feed")
+            seen = {e.get("id") for e in events}
+            extra = [e for e in logged(match_id) if e.get("id") not in seen] if logged else []
+            if sum(1 for e in events + extra if e.get("type") == "b") < min_balls:
+                skip(match_id, "no_feed", "no feed", "Source A has no ball-by-ball feed for this match")
                 continue
             page = browser.render(url + "/match-scorecard", marker="getSC4")
             sc = parse_scorecard(page.html) if page.status < 400 else None
             if sc is None:
-                out["failed"] += 1
-                out["problems"].append(f"{match_id}: scorecard unavailable, cannot verify")
+                skip(match_id, "failed", "no scorecard", "scorecard unavailable, cannot verify")
                 continue
-            balls = parse_balls(events, match_key(url), sc)
-            issues = reconcile(balls, sc)
-            if any(is_hard(i) for i in issues):
-                moved = heal(balls, sc)
-                if moved:
-                    issues = reconcile(balls, sc)
-                    if not any(is_hard(i) for i in issues):
-                        out["healed"] += 1
-                        out["problems"].append(f"{match_id}: healed, {moved} ball(s) credited to the other batter at the crease")
+            balls, issues, moved = prove(events, match_key(url), sc)
+            if extra and any(map(is_hard, issues)):
+                merged = prove(events + extra, match_key(url), sc)
+                if not any(map(is_hard, merged[1])):
+                    balls, issues, moved = merged
+                    out["problems"].append(f"{match_id}: completed with {len(extra)} event(s) from the live log")
         except Exception as exc:  # one bad match must not stop the run
-            out["failed"] += 1
-            out["problems"].append(f"{match_id}: {str(exc).splitlines()[0][:160]}")
+            skip(match_id, "failed", str(exc).splitlines()[0], str(exc).splitlines()[0][:160])
             continue
         hard = [i for i in issues if is_hard(i)]
         if hard:
-            out["rejected"] += 1
-            out["problems"].append(f"{match_id}: {len(hard)} hard mismatch(es), e.g. {hard[0]}")
-            if verbose:
-                print(f"balls: {match_id}: rejected, {len(hard)} mismatch(es), e.g. {hard[0]}")
+            skip(match_id, "rejected", hard[0], f"rejected, {len(hard)} hard mismatch(es): " + "; ".join(hard[:6]))
+            if dump:
+                print(dump_line(match_id, events + extra, sc))
             continue
+        if moved:
+            out["healed"] += 1
+            out["problems"].append(f"{match_id}: healed, {moved} ball(s) credited to the other batter at the crease")
         out["warnings"] += len(issues)
-        store.upsert_balls(match_id, date, rows_for(match_id, date, balls))
-        meta = _stored_meta(store, match_id)
-        rows = day_rows(balls, match_id, date, *teams_of(balls, (meta.get("team_a", ""), meta.get("team_b", ""))))
-        if rows and (len({r["day"] for r in rows}) > 1 or force_days or meta.get("match_type") in ("Test", "FC", "MDM")):
-            # None = the tape predates timestamps and cannot be split; [] = no deliveries; one day of a
-            # limited-overs match is its match total, already in the innings rows, so it is not stored twice
-            store.upsert_days(match_id, date, rows)
-            out["days"] = out.get("days", 0) + len(rows)
+        if save:
+            store.upsert_balls(match_id, date, rows_for(match_id, date, balls))
+            meta = _stored_meta(store, match_id)
+            rows = day_rows(balls, match_id, date, *teams_of(balls, (meta.get("team_a", ""), meta.get("team_b", ""))))
+            if rows and (len({r["day"] for r in rows}) > 1 or force_days or meta.get("match_type") in ("Test", "FC", "MDM")):
+                # None = the tape predates timestamps and cannot be split; [] = no deliveries; one day of a
+                # limited-overs match is its match total, already in the innings rows, so it is not stored twice
+                store.upsert_days(match_id, date, rows)
+                out["days"] = out.get("days", 0) + len(rows)
         out["saved"] += 1
         if verbose:
             print(f"balls: {match_id}: {len(balls)} deliveries" + (f" ({len(issues)} warning(s))" if issues else ""))
     return out
+
+
+_DUMP_KEYS = ("type", "id", "inning", "on", "o", "delivery", "b", "pf", "bf", "s", "rb", "player_fkey", "bat_team_fkey", "wicketDesc", "dismissal")
+
+
+def dump_line(match_id: str, events: list[dict], scorecard) -> str:
+    """One line holding a match's deliveries and card figures (no commentary text), to replay a rejection offline."""
+    body = {"events": [{k: e[k] for k in _DUMP_KEYS if k in e} for e in events if e.get("type") in ("b", "w", "o")],
+            "names": scorecard.names, "teams": scorecard.teams,
+            "innings": [{"team": i.batting_team, "runs": i.runs, "wickets": i.wickets, "balls": i.balls,
+                         "bat": [[b.pid, b.runs, b.balls, b.fours, b.sixes, b.code] for b in i.batters],
+                         "bowl": [[b.pid, b.balls, b.runs] for b in i.bowlers]} for i in scorecard.innings]}
+    packed = base64.b64encode(gzip.compress(json.dumps(body, separators=(",", ":")).encode(), mtime=0)).decode()
+    return f"balls-dump {match_id} {packed}"
 
 
 assert tuple(f.name for f in fields(Ball)) == BALL_FIELDS
@@ -553,33 +632,54 @@ def share_slots(history: list, recent: list, limit: int) -> list:
     return history[:n] + recent[: limit - n]
 
 
-TRIED = "_tried.json"  # data/balls/_tried.json: {match_id: [attempts, last attempt ISO time]}, so matches that keep failing stop taking every slot of a run
+TRIED = "_tried.json"  # data/balls/_tried.json: {match_id: [attempts, last attempt ISO time, parser, what stopped it]}, so matches that keep failing stop taking every slot of a run
+PARSER = 2  # bump when the reading of the feed changes: a match an older parser could not store is due again at once
+NO_FEED = "no feed"
+NO_FEED_HOURS = 72  # a page with no feed rarely gains one
+
+
+def attempts(mid: str, tried: dict) -> int:
+    """Failed attempts that still count: those of the current parser."""
+    row = tried.get(mid) or []
+    return row[0] if len(row) > 2 and row[2] == PARSER else 0
+
+
+def match_keys(*paths) -> set[str]:
+    """The key ending each match id or slug: what the schedule, the priced files and the stored matches agree on (their raw ids differ)."""
+    return {str(p).rstrip("/").rsplit("-", 1)[-1] for p in paths if p}
 
 
 def tries_due(mid: str, tried: dict, now, retry_after_hours: int = 12, free_tries: int = 2) -> bool:
     """Is a match that failed before due for another try? (The first `free_tries` attempts need no wait.)"""
     from datetime import datetime, timedelta
 
-    n, last = tried.get(mid, [0, ""])
-    return n < free_tries or not last or now - datetime.fromisoformat(last) >= timedelta(hours=retry_after_hours)
+    n = attempts(mid, tried)
+    if not n:
+        return True
+    row = tried[mid]
+    if len(row) > 3 and row[3] == NO_FEED:
+        retry_after_hours = max(retry_after_hours, NO_FEED_HOURS)
+    return n < free_tries or not row[1] or now - datetime.fromisoformat(row[1]) >= timedelta(hours=retry_after_hours)
 
 
-def pick_targets(cands: list[tuple[str, str, str]], tried: dict, now, limit: int = 0, retry_after_hours: int = 12, free_tries: int = 2) -> list[tuple[str, str, str]]:
+def pick_targets(cands: list[tuple[str, str, str]], tried: dict, now, limit: int = 0, retry_after_hours: int = 12, free_tries: int = 2,
+                 first: set[str] = frozenset()) -> list[tuple[str, str, str]]:
     """Candidates to scrape this run: a match that failed `free_tries` times waits `retry_after_hours` before the next try; newest dates first, so a failing
-    pile never starves an older match that has not been tried (the run used to take the first `limit` by file name, and the same failing ones took them all)."""
-    # untried first, then fewest attempts; within the same attempts the newest date first
+    pile never starves an older match that has not been tried (the run used to take the first `limit` by file name, and the same failing ones took them all).
+    ``first`` (match keys) go ahead of the rest among those with as many attempts."""
+    # fewest attempts first; within the same attempts the wanted ones, then the newest date
     due_c = sorted((c for c in cands if tries_due(c[0], tried, now, retry_after_hours, free_tries)),
-                   key=lambda c: (tried.get(c[0], [0])[0], -int(c[1].replace("-", "") or 0)))
+                   key=lambda c: (attempts(c[0], tried), not (match_keys(c[0]) & first), -int(c[1].replace("-", "") or 0)))
     return due_c[:limit] if limit else due_c
 
 
-def record_tries(tried: dict, targets: list[tuple[str, str, str]], saved_ids: set[str], now) -> dict:
-    """A scraped match that saved nothing counts one more attempt; a saved one is forgotten."""
+def record_tries(tried: dict, targets: list[tuple[str, str, str]], saved_ids: set[str], now, why: dict | None = None) -> dict:
+    """A scraped match that saved nothing counts one more attempt and keeps what stopped it; a saved one is forgotten."""
     out = dict(tried)
     for t in targets:
         mid = t[0]
         if mid in saved_ids:
             out.pop(mid, None)
         else:
-            out[mid] = [out.get(mid, [0, ""])[0] + 1, now.isoformat(timespec="seconds")]
+            out[mid] = [attempts(mid, out) + 1, now.isoformat(timespec="seconds"), PARSER, (why or {}).get(mid, "")]
     return out

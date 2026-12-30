@@ -9,6 +9,9 @@ Run by ``.github/workflows/alerts.yml`` every 30 minutes with the workflow's own
                    site's live body when ``--live`` is given and readable (a wrapped or unreachable body is left out, the schedule alone is still judged)
     tips-open      a tip is still open more than 6 h after its fixture ended: ``value_bets/out/tips_alerts.json``, written by the tips settle run (``tips_settle.open_after_end``)
                    and committed by the tips loop; not judged when that file is missing or older than ``TIPS_STALE_S`` (the loop has stopped)
+    balls-missing  a finished match of the last week that was priced or has an open tip, with no ball-by-ball stored, so its over, session and window
+                   markets cannot be graded: the stored matches, ``data/balls`` and why the finished-match job last gave up (``data/balls/_tried.json``). A match
+                   whose source page has no feed is left out: nothing here can fix it
     site-failing   the two latest finished runs of the Site workflow on main both failed (the Actions API; a cancelled or skipped run is not counted either way)
 
 Each condition has its own label; the open issue with that label is the one place it is reported. A finding that was not in the issue before adds a comment (the
@@ -27,8 +30,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from cricket_data.ball_live import priced_slugs
+from cricket_data.crex_balls import NO_FEED, TRIED, match_keys
+from cricket_data.store import Store
 
 from . import guard
 
@@ -36,6 +43,7 @@ API = "https://api.github.com"
 TIPS_STALE_S = 2 * 3600  # the tips loop writes the file every 5 minutes and commits it every 10: older than this, it has stopped and says nothing about now
 FAILED = ("failure", "timed_out", "startup_failure")
 NOT_COUNTED = ("cancelled", "skipped", "neutral", "action_required", "stale")
+BALLS_DAYS = 7  # a match without ball-by-ball is reported for this long after its day
 SHOWN = 20  # findings listed in an issue body
 KEYS = re.compile(r"<!-- alert-keys (\[.*?\]) -->", re.S)
 
@@ -74,6 +82,32 @@ def tips_open(body: dict | None, now: float) -> list[tuple[str, str]] | None:
         out.append((f"{match} ({start})", f"{match} ({start}{', ' + fmt if fmt else ''}) ended {ended} UTC: {len(tips)} tip{'s' if len(tips) > 1 else ''} still open "
                     f"({', '.join(markets[:6])}{', …' if len(markets) > 6 else ''})"))
     return out
+
+
+def balls_missing(data: Path, archive: Path, tips: dict | None, now: float) -> list[tuple[str, str]] | None:
+    """Priced or tipped matches of the last ``BALLS_DAYS`` (not today's: they may still be on) with no deliveries stored."""
+    store = Store(data)
+    if not (store.root / "balls").is_dir():
+        return None
+    today = datetime.fromtimestamp(now, timezone.utc).date()
+    since, until = (today - timedelta(days=BALLS_DAYS)).isoformat(), (today - timedelta(days=1)).isoformat()
+    tipped = match_keys(*(t.get("match_id") for t in (tips or {}).get("open_after_end") or []))
+    priced = match_keys(*priced_slugs(archive))
+    tried = _read_json(store.root / "balls" / TRIED) or {}
+    have = store.balls_match_ids()
+    out = []
+    for f in (store.root / "provisional").glob("crex-*.json"):
+        d = _read_json(f) or {}
+        mid, day = str(d.get("match_id") or ""), str(d.get("date") or "")
+        key = match_keys(mid)
+        if not (since <= day <= until and d.get("players") and mid not in have and key & (tipped | priced)):
+            continue  # no scorecard (abandoned, or not over), older, or nothing rides on it
+        row = tried.get(mid)
+        why = (row[3] if len(row) > 3 else None) if row else "not read yet"
+        if why is None or why == NO_FEED:  # (None: last read by an older parser, due again)
+            continue
+        out.append((mid, not key & tipped, day, f"{d.get('team_a')} v {d.get('team_b')} ({day}, {d.get('match_type')}{', tips open' if key & tipped else ''}): {why}"))
+    return [(mid, text) for mid, _, _, text in sorted(out, key=lambda x: (x[1], x[2], x[0]))]
 
 
 def site_failing(runs: list[dict] | None) -> list[tuple[str, str]] | None:
@@ -185,7 +219,8 @@ def sync(api, repo: str, alert: Alert, now: float) -> str:
 
 
 # ------------------------------------------------------------------ the run
-def build_alerts(schedule: list[dict] | None, live: dict | None, tips: dict | None, runs: list[dict] | None, now: float) -> list[Alert]:
+def build_alerts(schedule: list[dict] | None, live: dict | None, tips: dict | None, runs: list[dict] | None, now: float,
+                 balls: list[tuple[str, str]] | None = None) -> list[Alert]:
     return [
         Alert("live-too-long", "Alert: a match is shown live past the longest its format can last",
               "These matches are still shown live although their format cannot last this long (T20 6 h, ODI 12 h, Test 4 days 10 h from the start). "
@@ -193,6 +228,10 @@ def build_alerts(schedule: list[dict] | None, live: dict | None, tips: dict | No
         Alert("tips-open", "Alert: tips still open 6 h after their match ended",
               "These matches ended more than 6 hours ago (a result, or past the longest the format can last) and still have open tips that settlement did not grade.",
               tips_open(tips, now)),
+        Alert("balls-missing", "Alert: finished matches with bets have no ball-by-ball",
+              "These matches were priced or have open tips and have no ball-by-ball stored, so over, session and window markets cannot be graded. "
+              "Each line says what stopped the last read (Ball-by-ball update workflow; docs/OPERATIONS.md, \"Ball-by-ball\").",
+              balls),
         Alert("site-failing", "Alert: the Site workflow failed twice in a row on main",
               "The Site workflow's latest runs on main failed, so the site is not being rebuilt or deployed (the last good deploy stays up). See the Actions tab.",
               site_failing(runs)),
@@ -229,6 +268,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--schedule", default="data/fixtures/upcoming.csv")
     ap.add_argument("--tips", default="value_bets/out/tips_alerts.json")
     ap.add_argument("--live", default="", help="the site's /api/live, as a URL or file (optional)")
+    ap.add_argument("--data", default="data")
+    ap.add_argument("--archive", default="value_bets/archive")
     ap.add_argument("--now", default="", help="judge by this ISO time instead of the clock (tests)")
     ap.add_argument("--dry-run", action="store_true", help="read everything, print the issue writes instead of making them")
     a = ap.parse_args(argv)
@@ -239,7 +280,9 @@ def main(argv: list[str] | None = None) -> int:
     now = guard._ts(a.now) if a.now else datetime.now(timezone.utc).timestamp()
     api = GitHub(token, dry=a.dry_run)
     live = guard.load_live(a.live) if a.live else None
-    alerts = build_alerts(_read_csv(Path(a.schedule)), live, _read_json(Path(a.tips)), site_runs(api, a.repo), now)
+    tips = _read_json(Path(a.tips))
+    alerts = build_alerts(_read_csv(Path(a.schedule)), live, tips, site_runs(api, a.repo), now,
+                          balls_missing(Path(a.data), Path(a.archive), tips, now))
     for alert in alerts:
         done = sync(api, a.repo, alert, now)
         n = "not judged" if alert.findings is None else f"{len(alert.findings)} finding{'s' if len(alert.findings) != 1 else ''}"

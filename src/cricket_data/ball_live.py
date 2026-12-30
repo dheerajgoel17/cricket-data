@@ -1,25 +1,30 @@
-"""Poll the ball log for live priced matches: one page read per target, changes keyed by feed event id."""
+"""Poll the ball log for live priced matches: one page read per target, changes keyed by feed event id.
+
+The poll only collects. ``data/balls`` has one writer, the finished-match job (``cricket-data crex-balls``), which reads
+this log to fill what the finished page no longer serves and proves it against the scorecard like any other read."""
 from __future__ import annotations
 
 import csv
 import json
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 from .ball_log import current_events, log_path, record_events
+
+KEEP = timedelta(days=7)  # a log outlives its match by this: long enough for every retry of the finished-match job
 
 
 def meta_path(root: Path, match_id: str) -> Path:
     return Path(root) / "data" / "balls_live" / f"{match_id}.meta.json"
 
 
-def fetch_latest_events(browser: Any, url: str, max_scrolls: int = 2) -> list[dict[str, Any]]:
+def fetch_latest_events(browser: Any, url: str, max_scrolls: int = 4) -> list[dict[str, Any]]:
     """Only the newest commentary page(s) — a live poll must not scroll a finished Test's whole feed."""
     from .crex_balls import FEED_PART, feed_events
 
-    page, bodies = browser.capture(url, FEED_PART, max_scrolls=max_scrolls, idle_limit=1)
+    page, bodies = browser.capture(url, FEED_PART, max_scrolls=max_scrolls, idle_limit=1, settle_ms=6000)
     return feed_events(page.html, bodies)
 
 
@@ -88,53 +93,26 @@ def poll(browser: Any, root: Path, rows: list[dict[str, str]], url_base: str,
     return out
 
 
-def seal_meta(browser: Any, store: Any, root: Path, meta: dict[str, Any]) -> dict[str, Any]:
-    """Reconcile a finished match's log with its scorecard and write the canonical data/balls rows."""
-    from .crex_balls import heal, is_hard, match_key, parse_balls, reconcile, rows_for
-    from .crex_scorecard import parse_scorecard
-    from .days import day_rows, teams_of
+def logged_events(root: Path, match_id: str) -> list[dict[str, Any]]:
+    """What the live logger saw of a match (current revision of each event); the finished-match job fills gaps with it.
 
-    mid = str(meta.get("match_id") or "")
-    date = str(meta.get("start_utc") or meta.get("date") or "")[:10]
-    url = str(meta.get("poll_url") or "")
-    if not (mid and date and url):
-        return {"sealed": False, "reason": "missing id/date/url"}
-    events = current_events(log_path(root, mid))
-    if not events:
-        return {"sealed": False, "reason": "empty log"}
-    try:
-        page = browser.render(url + "/match-scorecard", marker="getSC4")
-        sc = parse_scorecard(page.html) if page.status < 400 else None
-    except Exception as exc:
-        return {"sealed": False, "reason": f"scorecard failed: {type(exc).__name__}"}
-    if sc is None:
-        return {"sealed": False, "reason": "scorecard unavailable"}
-    balls = parse_balls(events, match_key(url), sc)
-    issues = reconcile(balls, sc)
-    if any(is_hard(i) for i in issues):
-        moved = heal(balls, sc)
-        if moved:
-            issues = reconcile(balls, sc)
-    hard = [i for i in issues if is_hard(i)]
-    if hard:
-        return {"sealed": False, "reason": f"{len(hard)} hard mismatch(es): {hard[0]}"[:200]}
-    store.upsert_balls(mid, date, rows_for(mid, date, balls))
-    days = day_rows(balls, mid, date, *teams_of(balls, (meta.get("team_a", ""), meta.get("team_b", ""))))
-    if days and (len({r["day"] for r in days}) > 1 or str(meta.get("format") or "") in ("Test", "FC", "MDM")):
-        store.upsert_days(mid, date, days)
-    meta = {**meta, "sealed_at": datetime.now(timezone.utc).isoformat()}
-    meta_path(root, mid).write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
-    return {"sealed": True, "balls": len(balls), "warnings": len(issues)}
+    The logger names a log by the schedule's match id and a stored match by its page: the key ending both is what agrees."""
+    key = match_id.rsplit("-", 1)[-1]
+    return [e for f in sorted((Path(root) / "data" / "balls_live").glob("*.jsonl")) if f.stem.rsplit("-", 1)[-1] == key
+            for e in current_events(f)]
 
 
-def unsealed_metas(root: Path) -> list[dict[str, Any]]:
-    """Live-poll metadata files that are not yet sealed; newest last-seen first."""
-    out: list[dict[str, Any]] = []
+def prune(root: Path, now: datetime | None = None, keep: timedelta = KEEP) -> int:
+    """Drop the live logs of matches not seen for ``keep``: the log is a temporary cache, and every run saves all of it."""
+    now = now or datetime.now(timezone.utc)
+    dropped = 0
     for f in (Path(root) / "data" / "balls_live").glob("*.meta.json"):
         try:
-            meta = json.loads(f.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
+            seen = datetime.fromisoformat(json.loads(f.read_text(encoding="utf-8"))["last_seen_at"])
+        except (OSError, ValueError, KeyError):
             continue
-        if not meta.get("sealed_at") and meta.get("match_id"):
-            out.append(meta)
-    return sorted(out, key=lambda m: str(m.get("last_seen_at") or ""), reverse=True)
+        if now - seen > keep:
+            log_path(root, f.name.removesuffix(".meta.json")).unlink(missing_ok=True)
+            f.unlink()
+            dropped += 1
+    return dropped

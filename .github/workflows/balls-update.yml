@@ -20,6 +20,13 @@ on:
       tests:
         description: "Backfill days/sessions for Base Tests dated START or START..END (instead of recent matches)"
         default: ""
+      matches:
+        description: "Read only these stored matches now (match ids, space-separated), retry rules aside"
+        default: ""
+      dry_run:
+        description: "Check only: write and commit nothing"
+        type: boolean
+        default: false
 
 # Hosts are deployment configuration (repository secrets, masked in logs), never code. See docs/OPERATIONS.md.
 env:
@@ -53,6 +60,13 @@ jobs:
           pip install -e .
           pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Restore live ball logs  # what the live logger saw fills what a finished page no longer serves
+        uses: actions/cache/restore@v4
+        with:
+          path: data/balls_live
+          key: balls-live-${{ github.run_id }}
+          restore-keys: |
+            balls-live-
       - name: Scrape ball-by-ball
         id: scrape
         continue-on-error: true  # what was scraped is still committed; the last step then fails the run
@@ -62,12 +76,17 @@ jobs:
           DAYS: ${{ inputs.days || '3700' }}
           TESTS: ${{ inputs.tests || '' }}
           SIDES: ${{ inputs.sides || '' }}
+          MATCHES: ${{ inputs.matches || '' }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: |
           ARGS=(--prune --limit "$LIMIT" --max-minutes 30)
           if [ -n "$SIDES" ]; then ARGS+=(--sides "$SIDES"); fi
+          for m in $MATCHES; do ARGS+=(--match "$m"); done
+          if [ -n "$DRY_RUN" ]; then ARGS+=(--dry-run); fi
           if [ -n "$TESTS" ]; then ARGS+=(--tests "$TESTS"); else ARGS+=(--provisional-days "$DAYS"); fi
           cricket-data crex-balls "${ARGS[@]}" 2>&1 | tee balls_output.log
       - name: Commit changes
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -102,7 +121,7 @@ jobs:
         run: python3 scripts/report_failed_steps.py
 
       - name: Run manifest
-        if: always() && github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && !inputs.dry_run
         env:
           STATUS_URL: ${{ secrets.STATUS_URL }}
           STATUS_BEAT_TOKEN: ${{ secrets.STATUS_BEAT_TOKEN }}

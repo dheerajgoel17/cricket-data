@@ -5,7 +5,7 @@ wide into a legal delivery and shift every later position. Every changed payload
 previous version stays and points at it with ``superseded_by``. Numbers derived from the log are always
 recomputed from the current version of each event (``current_events``), never patched in place.
 
-The log lives outside git. The finished-match job writes the canonical ``data/balls`` rows and seals it.
+The log lives outside git. The finished-match job writes the canonical ``data/balls`` rows, reading this log to fill gaps.
 """
 from __future__ import annotations
 
