@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-30T06:02:31Z",
+ "generated_at_utc": "2026-12-30T06:17:05Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -7,7 +7,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 138.2,
+   "hours_after_end": 138.4,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   },
@@ -16,7 +16,7 @@
    "start_utc": "2026-12-29T16:00Z",
    "format": "T20",
    "ended_utc": "2026-12-29T19:49:37Z",
-   "hours_after_end": 10.2,
+   "hours_after_end": 10.5,
    "kind": "fancy",
    "market": "match_winner"
   }
@@ -39,6 +39,7 @@
   "asm-vs-ben-98th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1447": "2026-12-29T13:53:02Z",
   "asm-vs-pdc-81st-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Q": "2026-12-27T13:21:45Z",
   "asm-vs-up-67th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143C": "2026-12-24T13:31:11Z",
+  "auck-vs-cant-4th-t20-super-smash-2026-27-match-updates-14TO": "2026-12-30T06:17:04Z",
   "auck-vs-nb-2nd-t20-super-smash-2026-27-match-updates-14TM": "2026-12-27T06:51:00Z",
   "ban-w-vs-nz-w-3rd-odi-bangladesh-women-tour-of-new-zealand-2026-match-updates-12KA": "2026-12-23T08:20:43Z",
   "ben-vs-ker-66th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143B": "2026-12-24T13:31:11Z",
