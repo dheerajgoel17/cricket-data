@@ -1,24 +1,16 @@
 {
- "generated_at_utc": "2026-12-30T14:15:23Z",
+ "generated_at_utc": "2026-12-30T14:25:54Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
    "match": "Melbourne Renegades v Hobart Hurricanes",
+   "match_id": "hbh-vs-mlr-11th-t20-big-bash-league-2026-27-match-updates-130B",
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 146.4,
+   "hours_after_end": 146.6,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
-  },
-  {
-   "match": "India v Sri Lanka",
-   "start_utc": "2026-12-27T13:30Z",
-   "format": "T20",
-   "ended_utc": "2026-12-27T17:27:56Z",
-   "hours_after_end": 68.8,
-   "kind": "fancy",
-   "market": "overs_10"
   }
  ],
  "ended": {
