@@ -152,6 +152,32 @@ export function propQuoteRows(markets, fixture, store, resolve = null) {
   return [...stands.values()].map(({ seenAt: _at, ...r }) => r);
 }
 
+/**
+ * The history of each saved quote row of a finished match (`propQuoteRows` leaves it blank), as it stood going into that match: only games before the player's game of it (before the start's day
+ * when we hold none), so a match's result never counts towards its own hit rate. One entry per row, to lay over it; null where there is nothing to add (no games, unknown player or format).
+ * The result itself stays the saved one.
+ * @param {{store: any, rz: any, rows: any[], fixtures?: any[], year: string, innings?: "first" | "second" | null}} options
+ */
+export async function quoteHistory({ store, rz, rows, fixtures = [], year, innings = null }) {
+  const of = async (r) => {
+    if (!(r.idx >= 0) || !r.fmt) return null;
+    await store.shard(store.shardOf(r.idx)).catch(() => {});
+    const found = await runPlan(store, rz, { kind: "player_prop", stat: r.stat, line: r.line, side: "over", filters: { format: r.fmt, team_innings: r.inn || null, innings }, split_by: [] }, { playerIdx: r.idx });
+    const all = found?.ok ? found.chart?.entries || [] : [];
+    const day = String(r.start).slice(0, 10), next = new Date(Date.parse(day) + 864e5 || 0).toISOString().slice(0, 10);
+    const own = gameOfMatch(all.filter((e) => String(e.date).slice(0, 10) <= next), r.start); // a ground ahead of UTC dates the game the day after the start
+    const cut = String(own?.date ?? day).slice(0, 10);
+    const entries = all.filter((e) => String(e.date).slice(0, 10) < cut);
+    if (!entries.length) return null;
+    const venue = r.venue || venueOf({ match: r.match, start_utc: r.start }, r, fixtures);
+    const { l5, l10, season, h2h, ven, last, max } = historyOf({ entries, line: r.line, opp: r.opp, venue, startUtc: r.start, year });
+    return { venue, l5, l10, season, h2h, ven, last, max };
+  };
+  const out = [];
+  for (let i = 0; i < rows.length; i += 4) out.push(...(await Promise.all(rows.slice(i, i + 4).map(of))));
+  return out;
+}
+
 /** A book identity may arrive in the lines file before the corresponding player index ships. */
 export function unindexedLiveProps(doc, fixture, store) {
   if (!store?.P?.id) return [];

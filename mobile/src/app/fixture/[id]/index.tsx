@@ -12,7 +12,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
 import { liveForFixture, scorecardRank, teamKey } from "@cricket/engine/live.js";
 import { fixtureBooks, sameFixture } from "@cricket/engine/lines.js";
-import { propQuoteRows, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { propQuoteRows, quoteHistory, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { modelSide, propStatLabel } from "@cricket/engine/props-view.js";
 import { DEFAULTS, SORT_LABEL, WIN_LABEL, activeFilters, clearFilter, enoughHistory, narrow, options, order, type Screener, type Sort, type Win } from "@site/lib/screener";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -116,8 +116,18 @@ export default function FixturePage() {
     const markets = final ? savedPropMarkets(saved, [f.a, f.b]) : []; // a live market we hold no history for is not listed
     return propQuoteRows(markets, f, store, resolve);
   }, [doc, f, final, rz, saved, store]);
+  // a saved quote carries no history of its own: each player's is loaded as it stood going into this match
+  const past = useQuery({
+    queryKey: ["quote-history", f?.id, filters.inns, quoted.map((r) => [r.idx, r.pid, r.stat, r.inn, r.line, r.opp].join("|")).join()],
+    enabled: !!store && !!rz && quoted.length > 0,
+    staleTime: Infinity,
+    queryFn: async () => {
+      await store.ready;
+      return quoteHistory({ store, rz, rows: quoted, year: String(new Date().getFullYear()), innings: filters.inns === "all" ? null : filters.inns });
+    },
+  });
   // this match: the same two sides, a Test on any of its days, not the series' next game
-  const here = useMemo(() => (f ? withPropQuotes(rows.filter((r) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: f.a, b: f.b, start: f.start, fmt: f.fmt })), quoted) : []), [rows, f, quoted]);
+  const here = useMemo(() => (f ? withPropQuotes(rows.filter((r) => sameFixture({ match: r.match, start_utc: r.start, fmt: r.fmt }, { a: f.a, b: f.b, start: f.start, fmt: f.fmt })), quoted.map((r, i) => ({ ...r, ...past.data?.[i] }) as Row)) : []), [rows, f, quoted, past.data]);
   const statKeys = useMemo(() => [...new Set(here.map((r) => r.stat))], [here]);
   const stat = statKeys.includes(filters.stat) ? filters.stat : "all";
   const propTeams = useMemo(() => options(here, "team", scope?.teams), [here, scope]);

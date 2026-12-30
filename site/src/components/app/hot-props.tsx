@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AnimatedHeight } from "./animated-height";
 import { DateStripSkeleton, RowsSkeleton } from "./skeletons";
 import { LIVE_TTL_MS, displayStanding, liveForFixture, lineNotIn, linePlayerTeam, lineStanding, scorecardRank, teamKey } from "@cricket/engine/live.js";
-import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, isHeld, isLiveLine, lineKey, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, quoteHistory, scoreLine, seedRow, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { isDualLiveProp, partitionPropRows, propOpened, rowHeldAt, savedPropMarkets, splitPaused } from "@cricket/engine/inplay-lines.js";
 import { LINE_PHASES, pickLinePhase, type LinePhase, opensInplay } from "@/lib/line-phase";
 import { Tick } from "./tick";
@@ -563,7 +563,8 @@ export function HotProps({ teams, start, fmt, gender, archive, saved, archivedSc
     const [a, b] = String(r.match).split(/\s+vs\s+/i);
     return liveForFixture(live.data, { a, b, start: r.start, fmt: r.fmt })?.status === "live";
   }), [all, live.data, onFixture, phase]);
-  const { identity, store, rz } = useData();
+  const { identity, store, rz, loadHistory } = useData();
+  const schedule = useFixtures();
   const quoted: Row[] = useMemo(() => {
     if (!teams) return [];
     const f = { a: teams[0], b: teams[1], start, fmt };
@@ -571,7 +572,17 @@ export function HotProps({ teams, start, fmt, gender, archive, saved, archivedSc
     const markets = saved ? savedPropMarkets(saved, teams) : []; // a live market we hold no history for is not listed
     return propQuoteRows(markets, f, store, resolve);
   }, [bookDoc, fmt, rz, saved, start, store, teams]);
-  const allRows = useMemo(() => withPropQuotes(data, quoted), [data, quoted]);
+  // A saved quote carries no history of its own: each player's is loaded as it stood going into this match.
+  const past = useQuery({
+    queryKey: ["quote-history", start, sc.inns, schedule.data?.length || 0, quoted.map((r) => [r.idx, r.pid, r.stat, r.inn, r.line, r.opp].join("|")).join()],
+    enabled: quoted.length > 0,
+    staleTime: Infinity,
+    queryFn: async () => {
+      await (loadHistory?.() ?? store.ready);
+      return quoteHistory({ store, rz, rows: quoted, fixtures: schedule.data || [], year: String(new Date().getFullYear()), innings: sc.inns === "all" ? null : sc.inns });
+    },
+  });
+  const allRows = useMemo(() => withPropQuotes(data, quoted.map((r, i) => ({ ...r, ...past.data?.[i] }) as Row)), [data, quoted, past.data]);
   // Where a priced line stands is settled on the server (`lines` on each live match, /api/live) and an old match's results are stored in its archive file: `lineStanding`
   // shows those first and reads the card itself only as the fallback.
   const matchOf = (r: Row) => { const [a, b] = String(r.match).split(/\s+vs\s+/i); return liveForFixture(live.data, { a, b, start: r.start, fmt: r.fmt }); };

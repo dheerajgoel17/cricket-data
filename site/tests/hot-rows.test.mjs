@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { booksOf, groupByChip, historyOf, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
+import { booksOf, groupByChip, historyOf, historyRecord, isLiveLine, lineKey, matchChipId, liveThresholdKey, nbFit, patchHotQuotes, prematchLines, propQuoteRows, quoteHistory, rowLineKey, scoreLine, seedRow, unindexedLiveProps, withPropQuotes } from "@cricket/engine/hot-rows.js";
 import { buildDoc, wantedLines } from "../scripts/hot-rows.mjs";
 import { fixtureDir, loadFixture } from "./helpers.mjs";
 import { modelSide } from "@cricket/engine/props-view.js";
@@ -177,6 +177,25 @@ test("a batter's saved quotes are one row: the number it opened at, and it repla
   const live = { name: rows[0].name, stat: "runs", line: 90.5, inn: 0, quotes: [{ live: true }] };
   const before = { name: rows[0].name, stat: "runs", line: 22.5, inn: 0, quotes: [{}] };
   assert.deepEqual(withPropQuotes([live, before], rows).map((r) => r.line), [22.5, 28.5]);
+});
+
+// the player's T20 games in the test data: 30 each time, on 2024-01-10/11/12, 02-13/14/15, 03-16/17/18, 04-19 and 06-01
+test("a finished match's saved quote rows take the player's record from before that match only", async () => {
+  const { store, rz } = await loadFixture();
+  const quote = { player: "V Kohli", stat: "runs", line: 20.5, over: 1.9, under: 1.9, result: 30, verdict: "over", book: "Book" };
+  const past = async (start, extra = {}) => {
+    const rows = propQuoteRows([quote], { ...FIXTURE, start, ...extra }, store, () => ({ pid: KOHLI, team: "Alpha" }));
+    return (await quoteHistory({ store, rz, rows, year: "2024" }))[0];
+  };
+  const own = await past("2024-03-17T14:00Z"); // the game of 03-17 is this match: the seven before it count, neither it nor later ones
+  assert.deepEqual([own.l10.played, own.l10.hits, own.l5.played, own.season.played, own.last.length, own.venue], [7, 7, 5, 7, 7, "Test Ground, Town"]);
+  assert.equal("settled" in own, false);
+  assert.equal((await past("2024-04-18T22:00Z")).l10.played, 9); // a ground ahead dates it the 19th
+  assert.equal((await past("2024-03-19T00:30Z")).l10.played, 8); // a ground behind still has the 18th
+  assert.equal((await past("2024-05-01T10:00Z")).l10.played, 10); // the player sat this one out: everything before the day
+  assert.equal(await past("2024-01-10T10:00Z"), null); // the first game has nothing before it
+  assert.equal(await past("2024-03-17T14:00Z", { fmt: undefined }), null); // never a mix of formats
+  assert.deepEqual(await quoteHistory({ store, rz, rows: propQuoteRows([{ ...quote, player: "Unknown Player" }], FIXTURE, store), year: "2024" }), [null]);
 });
 
 test("yesterday's game against the same side is not today's result", () => {
