@@ -1,47 +1,42 @@
-# Cricket value bets - 2026-12-30 07:01 IST
+# Cricket value bets - 2026-12-30 07:37 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 19 prices
-- **smarkets**: ok, 488 prices
-- **feedl**: ok, 764 prices, 16 events
-- **feedk**: ok, 298 prices, 8 events
-- **feedg**: ok, 40 prices, 5 events
+- **feedk**: error - HTTPError: HTTP Error 410: Gone
+- **smarkets**: ok, 448 prices
+- **feedl**: ok, 784 prices, 16 events
+- **feedg**: ok, 32 prices, 4 events
 - **feede**: ok, 266 prices, 10 events
-- **feedf**: ok, 290 prices, 7 events
-- **feedj**: ok, 645 prices, 9 events
+- **feedf**: ok, 282 prices, 9 events
+- **feedj**: ok, 649 prices, 9 events
 - **feedh**: ok, 1742 prices, 35 events
-- **feedi**: ok, 1652 prices, 23 events
+- **feedi**: ok, 1485 prices, 23 events
 
-Matches starting in next 168h: **21**, markets priced: **270**, value bets: **9** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **21**, markets priced: **268**, value bets: **8** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
 | 12-30 08:15 IST | Canterbury Kings vs Auckland Aces | 1st innings - Carter, Leo total | Leo Carter under 16.5 | 1.90 @ feedf_p | 1.81 | 0.6171 | 5.0% | 1.39% | medium |
-| 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Chu, Max total | Max Chu under 19.5 | 1.90 @ feedf_p | 1.77 | 0.6331 | 7.1% | 1.98% | medium |
-| 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Abbas, Muhammad total | Muhammad Abbas under 19.5 | 1.90 @ feedf_p | 1.79 | 0.622 | 6.2% | 1.72% | medium |
-| 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Tashkoff, Jesse total | Jesse Tashkoff under 18.5 | 1.90 @ feedf_p | 1.80 | 0.6173 | 5.8% | 1.61% | medium |
+| 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Chu, Max total | Max Chu under 19.5 | 1.90 @ feedf_p | 1.79 | 0.6331 | 6.4% | 1.77% | medium |
+| 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Abbas, Muhammad total | Muhammad Abbas under 19.5 | 1.90 @ feedf_p | 1.80 | 0.622 | 5.4% | 1.51% | medium |
+| 12-30 08:50 IST | Otago Volts vs Wellington Firebirds | 1st innings - Tashkoff, Jesse total | Jesse Tashkoff under 18.5 | 1.90 @ feedf_p | 1.81 | 0.6173 | 5.0% | 1.40% | medium |
 | 12-30 10:15 IST | Northern Districts vs Central Stags | 1st innings - Kelly, Nicholas Frederick total | Nicholas Frederick Kelly under 22.5 | 1.90 @ feedf_p | 1.79 | 0.6295 | 6.1% | 1.69% | medium |
 | 12-30 10:15 IST | Northern Districts vs Central Stags | 1st innings - Clarkson, Josh total | Josh Clarkson under 18.5 | 1.90 @ feedf_p | 1.79 | 0.6288 | 6.0% | 1.67% | medium |
 | 12-30 13:45 IST | Perth Scorchers vs Sydney Thunder | 1st innings - Green, Chris total | Chris Green under 12.5 | 1.90 @ feedf_p | 1.78 | 0.6378 | 6.8% | 1.88% | medium |
 | 12-30 17:30 IST | Seven Rings Cement vs Walton | 1st innings - Das, Liton total | Liton Das under 21.5 | 1.90 @ feedf_p | 1.81 | 0.6181 | 5.1% | 1.42% | medium |
-| 12-31 13:45 IST | Adelaide Strikers vs Melbourne Stars | M13700 batter_runs | Mackenzie Harvey under 17.5 | 1.82 @ feedj_d | 1.71 | 0.6475 | 6.4% | 1.96% | medium |
 
 ### Why / notes per bet
-- **Canterbury Kings vs Auckland Aces / 1st innings - Carter, Leo total / Leo Carter under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 11.6; last 5: 23, 54, 4, 20, 39), bats in 78% of games played; at Hagley Oval, Christchurch: 24 inns avg 17.8; weather: high humidity 80%. Notes: 3 market source(s) for fair price; model 0.617 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **Otago Volts vs Wellington Firebirds / 1st innings - Chu, Max total / Max Chu under 19.5** - why: Model 63% vs market 51% for under 19.5 runs; form 22.5 runs/inn recency-weighted T20 (n_eff 13.0; last 5: 10, 20, 37, 12, 13), bats in 86% of games played; at Molyneux Park, Alexandra: 8 inns avg 24.4. Notes: 5 market source(s) for fair price; model 0.633 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules
-- **Otago Volts vs Wellington Firebirds / 1st innings - Abbas, Muhammad total / Muhammad Abbas under 19.5** - why: Model 62% vs market 51% for under 19.5 runs; form 21.3 runs/inn recency-weighted T20 (n_eff 12.1; last 5: 7, 14, 43, 20, 8), bats in 92% of games played. Notes: 5 market source(s) for fair price; model 0.622 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules
-- **Otago Volts vs Wellington Firebirds / 1st innings - Tashkoff, Jesse total / Jesse Tashkoff under 18.5** - why: Model 62% vs market 51% for under 18.5 runs; form 18.7 runs/inn recency-weighted T20 (n_eff 11.3; last 5: 0, 1, 31, 24, 5), bats in 94% of games played. Notes: 6 market source(s) for fair price; model 0.617 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules
+- **Canterbury Kings vs Auckland Aces / 1st innings - Carter, Leo total / Leo Carter under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 11.6; last 5: 23, 54, 4, 20, 39), bats in 78% of games played; at Hagley Oval, Christchurch: 24 inns avg 17.8; weather: high humidity 80%. Notes: 2 market source(s) for fair price; model 0.617 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Otago Volts vs Wellington Firebirds / 1st innings - Chu, Max total / Max Chu under 19.5** - why: Model 63% vs market 50% for under 19.5 runs; form 22.5 runs/inn recency-weighted T20 (n_eff 13.0; last 5: 10, 20, 37, 12, 13), bats in 86% of games played; at Molyneux Park, Alexandra: 8 inns avg 24.4. Notes: 4 market source(s) for fair price; model 0.633 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Otago Volts vs Wellington Firebirds / 1st innings - Abbas, Muhammad total / Muhammad Abbas under 19.5** - why: Model 62% vs market 50% for under 19.5 runs; form 21.3 runs/inn recency-weighted T20 (n_eff 12.1; last 5: 7, 14, 43, 20, 8), bats in 92% of games played. Notes: 4 market source(s) for fair price; model 0.622 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Otago Volts vs Wellington Firebirds / 1st innings - Tashkoff, Jesse total / Jesse Tashkoff under 18.5** - why: Model 62% vs market 50% for under 18.5 runs; form 18.7 runs/inn recency-weighted T20 (n_eff 11.3; last 5: 0, 1, 31, 24, 5), bats in 94% of games played. Notes: 5 market source(s) for fair price; model 0.617 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Northern Districts vs Central Stags / 1st innings - Kelly, Nicholas Frederick total / Nicholas Frederick Kelly under 22.5** - why: Model 63% vs market 50% for under 22.5 runs; form 24.6 runs/inn recency-weighted T20 (n_eff 24.8; last 5: 63, 1, 0, 49, 44), bats in 97% of games played; at Seddon Park, Hamilton: 8 inns avg 24.2; context adj: opposition strength -7%; weather: high humidity 78%. Notes: 3 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Northern Districts vs Central Stags / 1st innings - Clarkson, Josh total / Josh Clarkson under 18.5** - why: Model 63% vs market 50% for under 18.5 runs; form 19.9 runs/inn recency-weighted T20 (n_eff 16.9; last 5: 21, 27, 13, 10, 26), bats in 86% of games played; at Seddon Park, Hamilton: 5 inns avg 19.2; vs Northern Districts: 15 inns avg 23.9; context adj: opposition strength +2%; weather: high humidity 78%. Notes: 3 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Perth Scorchers vs Sydney Thunder / 1st innings - Green, Chris total / Chris Green under 12.5** - why: Model 64% vs market 50% for under 12.5 runs; form 13.8 runs/inn recency-weighted T20 (n_eff 60.6; last 5: 26, 32, 24, 19, 33), bats in 69% of games played; vs Perth Scorchers: 11 inns avg 9.0; context adj: opposition strength -4%. Notes: 4 market source(s) for fair price; model 0.638 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Seven Rings Cement vs Walton / 1st innings - Das, Liton total / Liton Das under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 53.2; last 5: 23, 44, 35, 5, 6), bats in 96% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 3 inns avg 34.0; context adj: opposition strength -7%; weather: high humidity 85%. Notes: 2 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **Adelaide Strikers vs Melbourne Stars / M13700 batter_runs / Mackenzie Harvey under 17.5** - why: Model 65% vs market 53% for under 17.5 runs; form 17.5 runs/inn recency-weighted T20 (n_eff 12.4; last 5: 35, 14, 48, 14, 1), bats in 86% of games played; at Adelaide Oval, Adelaide: 7 inns avg 18.7; vs Melbourne Stars: 9 inns avg 26.7; context adj: opposition strength -1%; weather: cloud cover 78%. Notes: 2 market source(s) for fair price; model 0.647 vs market 0.533; assumes bet void if player doesn't bat/bowl - check book rules
-
-### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 12-30 13:00 IST Perth Scorchers vs Sydney Thunder / To score at least 50 Runs / Aneurin Donald 50+ yes @ 7.00 (feedk_leoal): edge 31.8%, model 0.1936, market 0.184
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), GHK Properties (male), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 153.6s. Snapshot: `odds_20261230T013105Z.jsonl.gz`
+Runtime 163.0s. Snapshot: `odds_20261230T020701Z.jsonl.gz`
