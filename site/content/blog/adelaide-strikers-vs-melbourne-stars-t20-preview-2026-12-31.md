@@ -1,7 +1,7 @@
 ---
 slug: "adelaide-strikers-vs-melbourne-stars-t20-preview-2026-12-31"
 title: "Adelaide Strikers vs Melbourne Stars: BBL preview"
-excerpt: "Adelaide Strikers host Melbourne Stars at Adelaide Oval on New Year's Eve, with the Stars top of the table and the Strikers chasing a return to form."
+excerpt: "Melbourne Stars, top of the table, visit Adelaide Oval to face the Strikers on New Year's Eve in BBL 2026-27."
 category: "Match preview"
 date: "2026-12-31"
 author: "The Fancy Desk"
@@ -11,29 +11,33 @@ coverAlt: "Adelaide Strikers v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Adelaide Strikers","Melbourne Stars","Big Bash League 2026-27"]
 previewFixture: "2026-12-31-adelaide-strikers-v-melbourne-stars"
-previewInputs: "6y3wa8"
-previewUpdated: "2026-12-30T17:20Z"
+previewInputs: "1bysali"
+previewUpdated: "2026-12-30T20:20Z"
 ---
 
 ## Match overview
 
-Cricket World reports the Strikers are fifth with 2 wins and 2 losses from their opening four matches, while the Stars are first with 3 wins and 1 loss.
+Adelaide Strikers host Melbourne Stars at Adelaide Oval on New Year's Eve in Match 18 of Big Bash League 2026-27. CricTracker notes the Stars sit top of the table with 3 wins from 4 games, while the Strikers are fifth with 2 wins and 2 losses from 4 games.
 
-Cricket World notes the Strikers lost their previous match to Brisbane Heat by 3 runs, and the Stars beat Hobart Hurricanes by 62 runs. cricket.com.au reports the Strikers have made one squad change, with Tom Straker replacing Connor Carroll.
+The Stars won the reverse fixture at the MCG by five wickets, according to cricket.com.au, and Sporting Life describes the Stars as table-toppers who have won their last two in convincing fashion.
 
-*From: cricket.com.au, CricTracker, Adelaide Strikers, Cricket World.*
+*From: cricket.com.au, Sporting Life, CricTracker, Adelaide Strikers.*
 
 ## Venue, pitch and conditions
 
-Cricket World reports the average first-innings total at Adelaide Oval in the Big Bash League is 167 and the average second-innings total is 151. Sporting Life notes Adelaide has produced both high and low totals, with over 400 runs scored when these teams met there on New Year's Eve, 2023.
+CricTracker adds that fast bowlers can get help with the new ball and spinners come into it as the pitch wears.
+
+Cricket World lists an average 1st innings total at Adelaide Oval in the Big Bash League of 167 and an average 2nd innings total of 151.
 
 *From: Sporting Life, CricTracker, Cricket World.*
 
 ## Form and head-to-head
 
-The figures show Adelaide Strikers with 3 wins and 2 losses in their last 5 matches, including a loss to Melbourne Stars on December 18 and a loss to Brisbane Heat on December 28.
+Adelaide Strikers have 3 wins and 2 losses from their last 5 matches, with wins over Melbourne Renegades, Sydney Thunder and Sydney Thunder, and losses to Melbourne Stars and Brisbane Heat.
 
-Melbourne Stars also have 3 wins and 2 losses in their last 5, with wins over Adelaide Strikers on December 18, Perth Scorchers on December 26 and Hobart Hurricanes on December 29. In the last 8 meetings in this format, the figures show Melbourne Stars with 6 wins and Adelaide Strikers with 2.
+Melbourne Stars have 3 wins and 2 losses from their last 5 matches, beating Adelaide Strikers, Perth Scorchers and Hobart Hurricanes, and losing to Hobart Hurricanes and Brisbane Heat.
+
+In the last 8 meetings in this format, Melbourne Stars have 6 wins and Adelaide Strikers 2.
 
 ## Toss view
 
@@ -43,17 +47,19 @@ Cricket World's prediction names Melbourne Stars as the team to win the toss.
 
 ## What the previews predict
 
-Cricket World's preview names Melbourne Stars to win the toss and Haris Rauf as player of the match, with top batter picks of Hilton Cartwright and Mackenzie Harvey and top bowler picks of Liam Hatcher and Haris Rauf.
+Cricket World's prediction names Melbourne Stars to win the toss and Haris Rauf as player of the match, with team scores batting first of Adelaide Strikers 165+ and Melbourne Stars 160+. Sporting Life's preview expects runs in Adelaide and suggests both teams to score 180+, 190+ and 200+ runs.
 
-Sporting Life's preview expects runs in Adelaide, suggesting both teams could score 180+, 190+ or 200+ runs, while noting the Stars have defied injuries to become title contenders.
+CricTracker's preview frames the match as a chance for the Strikers to return to winning ways after losing to Brisbane Heat, while the Stars look to extend their winning run after victories over Perth Scorchers and Hobart Hurricanes.
 
-*From: Sporting Life, Cricket World.*
+*From: Sporting Life, CricTracker, Cricket World.*
 
 ## Key players
 
-cricket.com.au highlights Mark Chapman as one of the revelations of BBL|16 after his 79 not out, and notes Haris Rauf has been impressive with the ball for his new side.
+cricket.com.au highlights Mark Chapman as one of the revelations of BBL|16 after his 79 not out, and says Haris Rauf has been impressive with the ball while Ben Stokes opens both the batting and bowling.
 
-*From: cricket.com.au, Sporting Life, CricTracker, Adelaide Strikers, Cricket World.*
+Cricket World's prediction names Hilton Cartwright and Mackenzie Harvey as top batters, Liam Hatcher and Haris Rauf as top bowlers, and Glenn Maxwell and Mark Chapman for most sixes.
+
+*From: cricket.com.au, CricTracker, Cricket World.*
 
 ## Sources and credits
 
