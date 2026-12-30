@@ -168,7 +168,7 @@ export function selectMatches(store, f) {
   const M = store.M;
   const out = [];
   const venues = f.venue == null ? null : Array.isArray(f.venue) ? f.venue : [f.venue];
-  for (let m = 0; m < store.n; m++) {
+  for (let m = 0; m < (f.end ?? store.n); m++) { // `end`: only the matches before this one (the data is in date order)
     if (M.f[m] !== f.fmt || (f.anyQ ? M.q[m] === -1 : M.q[m] !== 1)) continue; // `anyQ`: an innings-level read (the in-play history) takes every match that has innings, not only those valid for summary markets
     if (f.gender != null && M.g[m] !== f.gender) continue;
     if (f.since && M.d[m] < f.since) continue;

@@ -7,7 +7,7 @@ import { teamKey } from "./live.js";
 import { sameVenue } from "./markets.js";
 import { resolvePlayerLabel } from "./player-label.js";
 import { runPlan } from "./plan.js";
-import { barState, windowRate, gameOfMatch } from "./windows.js";
+import { barState, windowRate, gameOfMatch, historyEdge } from "./windows.js";
 import { WOMEN_TAG } from "./util.js";
 
 export const norm = (n) => String(n || "").toLowerCase().replace(WOMEN_TAG, "").replace(/[^a-z0-9]/g, "");
@@ -91,22 +91,14 @@ export function opponentOf(match, team) {
   return teamKey(team) === teamKey(a) ? c : a;
 }
 
-/** Hours after the start by which a limited-overs match is over (a T20 takes about four). */
-const OVER_MS = 5 * 3600e3;
-
-/**
- * The player's games going into a match: neither the match's own game nor a later one, so a result never counts towards its own hit rate. The own game is the player's game of that day against this
- * side. The day before counts as it (a ground behind UTC) only once the match is over, or last night's game would drop out of a match still on. Nothing is cut before the start.
- */
+/** The player's games going into a match (`historyEdge`): neither the match's own game nor a later one, so a result never counts towards its own hit rate. */
 export function entriesBefore(entries, startUtc, opp, now = Date.now()) {
-  const start = Date.parse(startUtc);
-  if (!(start <= now)) return entries;
+  const edge = historyEdge(startUtc, now);
+  if (!edge) return entries;
   const dayOf = (e) => String(e.date).slice(0, 10);
-  const day = new Date(start).toISOString().slice(0, 10), next = new Date(start + 864e5).toISOString().slice(0, 10), over = now - start >= OVER_MS;
-  const upTo = entries.filter((e) => dayOf(e) <= next); // a ground ahead of UTC dates the game the day after the start
-  const own = gameOfMatch(upTo.filter((e) => norm(e.opp) === norm(opp)), startUtc);
-  if (own && (over || dayOf(own) >= day)) return upTo.slice(0, upTo.indexOf(own));
-  return upTo.filter((e) => (over ? dayOf(e) < day : dayOf(e) <= day));
+  const upTo = entries.filter((e) => dayOf(e) <= edge.next);
+  const own = edge.own(upTo.filter((e) => norm(e.opp) === norm(opp)));
+  return own ? upTo.slice(0, upTo.indexOf(own)) : upTo.filter((e) => dayOf(e) <= edge.last);
 }
 
 /**

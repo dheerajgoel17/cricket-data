@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, batFirstSamples, fancySample, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket, byPick, fancyVerdict, foldFancy, onePick, previewFancy } from "@cricket/engine/fancy-edge.js";
+import { MATCH_KEYS, TEAM_KEYS, WINDOW, collectOverview, fancyEdgeAlerts, fancyFm, fancyInputs, fancyOverview, batFirstSamples, fancySample, historyCut, innTag, istLabel, liveOuFace, liveOuQuotes, liveSessionChips, marketRow, parseFm, peerFancyFm, scoreMarket, byPick, fancyVerdict, foldFancy, onePick, previewFancy } from "@cricket/engine/fancy-edge.js";
 import { loadFixture } from "./helpers.mjs";
 import { Store } from "@cricket/engine/store.js";
 import { FORMATS } from "@cricket/engine/util.js";
@@ -349,4 +349,30 @@ test("previewFancy: a void line is never the preview while another market is ope
   assert.deepEqual(previewFancy([gone, pick, none], 4), [pick]);
   assert.deepEqual(previewFancy([gone, none, other], 1), [none]);
   assert.deepEqual(previewFancy([gone], 4), [gone]);
+});
+
+test("a fixture's lines are scored on the matches before it: its own meeting and later ones are left out", () => {
+  const store = synthetic(), later = Date.parse("2026-02-01T00:00:00Z"), ids = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const at = (start, now = later) => fancyInputs(store, fixture({ start }), now);
+  // the meeting of 5 January: only the four before it, all "over" (350 runs), and neither its own 290 nor anything after
+  const fifth = at("2026-01-05T09:30Z");
+  assert.deepEqual([fifth.ms, fifth.ground], [ids(0, 3), ids(0, 3)]);
+  const before = scoreMarket(store, fifth.ms, -1, "match_runs", 300).summary;
+  assert.deepEqual([before.over, before.under], [4, 0]);
+  // the last meeting of the data: nineteen stand, four over and fifteen under
+  const last = scoreMarket(store, at("2026-01-20T09:30Z").ms, -1, "match_runs", 300).summary;
+  assert.deepEqual([last.over, last.under], [4, 15]);
+  // not started: nothing in the data is this match
+  assert.deepEqual(at("2026-01-20T09:30Z", Date.parse("2026-01-20T08:00:00Z")).ms, ids(0, 19));
+  // started a moment ago and already in the data: still left out
+  assert.deepEqual(at("2026-01-20T09:30Z", Date.parse("2026-01-20T10:00:00Z")).ms, ids(0, 18));
+  // a ground behind UTC: the game of the 20th is this match's, for a start early on the 21st, once it is over, not while it is on
+  assert.deepEqual(at("2026-01-21T00:30Z").ms, ids(0, 18));
+  assert.deepEqual(at("2026-01-21T00:30Z", Date.parse("2026-01-21T01:30:00Z")).ms, ids(0, 19));
+  assert.deepEqual(historyCut(store, { fmt: 0, gender: 0, teams: [0, -1], start: "2026-01-10T09:30Z" }, later), { until: "2026-01-09" }); // no meeting held: the days before
+  // a side's own sample, the batting-first one and a live row take the same cut
+  const cut = historyCut(store, { fmt: 0, gender: 0, teams: [0, 1], start: "2026-01-05T09:30Z" }, later);
+  assert.deepEqual(cut, { end: 4 });
+  assert.deepEqual(fancySample(store, { fmt: 0, gender: 0, teams: [["Alpha", 0], ["Beta", 1]], scope: 0, lastN: 3, cut }), [1, 2, 3]);
+  assert.deepEqual(batFirstSamples(store, { fmt: 0, gender: 0, cut })(0).ms, ids(0, 3));
 });

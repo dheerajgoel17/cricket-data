@@ -17,7 +17,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fancyByLine, fancyFor, fancyHeadline } from "@cricket/engine/lines.js";
-import { askedSessionChip, BAT_FIRST_TAG, byPick, fancyVerdict, foldFancy, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, batFirstSamples, buildOverview, fancyFm, fancySample, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
+import { askedSessionChip, BAT_FIRST_TAG, byPick, fancyVerdict, foldFancy, FANCY_INNS, MATCH_KEYS, TEAM_KEYS, batFirstBooked, batFirstSamples, buildOverview, fancyFm, fancySample, historyCut, innTag, liveOnScope, liveOuQuotes, liveSessionChips, parseFm, peerFancyFm, scoreLiveRow, scoreMarket } from "@cricket/engine/fancy-edge.js";
 import { displayStanding, fancyStanding } from "@cricket/engine/live.js";
 import { MATCH_MARKETS, TEAM_TOTAL_MARKETS, inningsRunsMarket, oversLabel, oversN, topBatters, venueIndices } from "@cricket/engine/markets.js";
 import { fancyShareText } from "@cricket/engine/share-text.js";
@@ -128,9 +128,11 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   // the ground: the matches played there (the data spells one ground several ways), for the sample switch and the note under the over / under cards
   const hist = !!(store && matchesReady && store.M);
   const venueIdx = useMemo(() => (hist ? ((venueIndices as any)(store, fx.venue) as number[]) : []), [hist, store, fx.venue]);
-  const hereMatches = (n: number): number[] => (hist ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN: n, venue: venueIdx }) as number[] : []);
+  // a match's own figures, and later ones, are not part of its lines' history
+  const cut = useMemo(() => (hist ? historyCut(store, { fmt: fmtIdx, gender, teams: teams.map(([, i]) => i), start: fx.start }) : undefined), [hist, store, fmtIdx, gender, teams, fx.start]);
+  const hereMatches = (n: number): number[] => (hist ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN: n, venue: venueIdx, cut }) as number[] : []);
   const useHere = here && venueIdx.length > 0;
-  const ms = useMemo(() => (hist ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: useHere ? venueIdx : undefined }) as number[] : []), [hist, store, teams, scope, fmtIdx, win, useHere, venueIdx]);
+  const ms = useMemo(() => (hist ? fancySample(store, { fmt: fmtIdx, gender, teams, scope, lastN: win, venue: useHere ? venueIdx : undefined, cut }) as number[] : []), [hist, store, teams, scope, fmtIdx, win, useHere, venueIdx, cut]);
   const bookedNow = useMemo(() => {
     if (!key || key === "top_batter") return [];
     const pre = fancyLines(doc, fxInfo, key, team?.[0] ?? null, inn);
@@ -139,7 +141,7 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
   }, [doc, fxInfo, key, team, inn, scope, fx.a, fx.b]);
   const batFirstNow = batFirstBooked(bookedNow, inn, scope) as boolean;
   // "If bats first" lines read their own history: the side's last `win` batting first
-  const batFirstOf = useMemo(() => (batFirstSamples as any)(store, { fmt: fmtIdx, gender, lastN: win, venue: useHere ? venueIdx : undefined, here: venueIdx }) as (team: number) => { ms: number[]; ground?: number[] }, [store, fmtIdx, gender, win, useHere, venueIdx]);
+  const batFirstOf = useMemo(() => (batFirstSamples as any)(store, { fmt: fmtIdx, gender, lastN: win, venue: useHere ? venueIdx : undefined, here: venueIdx, cut }) as (team: number) => { ms: number[]; ground?: number[] }, [store, fmtIdx, gender, win, useHere, venueIdx, cut]);
   const scoredMs = useMemo(() => (hist && batFirstNow ? batFirstOf(scope).ms : ms), [ms, batFirstNow, batFirstOf, hist, scope]);
   const run = (k: string, line?: number | null, from = scoredMs): any => (scoreMarket as any)(store, from, scope, k, line, inn);
 
@@ -168,10 +170,10 @@ function MatchFancyBody({ fx, teams, fmt, doc, start, mode = "list" }: MatchFanc
     return liveList.map((m: any) => ({
       m,
       r: (scoreLiveRow as any)({
-        store, m, sides: [fx.a, fx.b], teams, fmt: fmtIdx, gender, lastN: win, ground, test: isMultiDay(fx.fmt),
+        store, m, sides: [fx.a, fx.b], teams, fmt: fmtIdx, gender, lastN: win, ground, test: isMultiDay(fx.fmt), cut,
       }),
     })).filter((x) => x.r); // only markets we hold history for
-  }, [hist, liveList, store, teams, fx.a, fx.b, fx.fmt, fmtIdx, gender, win, venueIdx]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [hist, liveList, store, teams, fx.a, fx.b, fx.fmt, fmtIdx, gender, win, venueIdx, cut]); // eslint-disable-line react-hooks/exhaustive-deps
   const shownLive = useMemo(
     () => liveScored.filter(({ m, r }) => liveOnScope(m.market, [fx.a, fx.b], scope < 0 ? null : team?.[0] ?? null, r?.team)),
     [liveScored, scope, team, fx.a, fx.b],

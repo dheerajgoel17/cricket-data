@@ -40,7 +40,7 @@ async function teamPicks(store, fx, doc) {
   const startMs = Date.parse(fx.start);
   if (!(fx.a_ix >= 0) || !(fx.b_ix >= 0)) return [];
   await store.loadColumns?.(["ov", "fow", "fowb"]);
-  const rows = collectOverview({ store, doc, fxInfo: { a: fx.a, b: fx.b, fmt: fx.fmt, startMs }, ...fancyInputs(store, fx) });
+  const rows = collectOverview({ store, doc, fxInfo: { a: fx.a, b: fx.b, fmt: fx.fmt, startMs }, ...fancyInputs(store, fx, now) });
   return best(rows.filter((r) => !r.alt && !r.live && usable(r.edge) && r.played >= ALERT.MIN_GAMES).map((r) => {
     const over = r.side === "over";
     return { edge: r.edge, label: `${r.scope < 0 ? "Match" : r.team}: ${r.label.replace(/^[A-Z]{1,3} · /, "").replaceAll(" · ", ", ").toLowerCase()}${r.innScope ? ` (${r.innScope})` : ""}`, side: r.side, line: over ? r.overLine : r.underLine, price: over ? r.over : r.under, book: bookName(over ? r.overBook : r.underBook) || "", hits: r.hits, played: r.played };
