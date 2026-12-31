@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-31T02:16:13Z",
+ "generated_at_utc": "2026-12-31T02:27:55Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -8,7 +8,7 @@
    "start_utc": "2026-12-24T08:15Z",
    "format": "T20",
    "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 158.4,
+   "hours_after_end": 158.6,
    "kind": "fancy",
    "market": "match_total_boundary_free_overs"
   },
@@ -18,7 +18,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 16.8,
+   "hours_after_end": 17.0,
    "kind": "prop",
    "market": ""
   },
@@ -28,7 +28,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 16.8,
+   "hours_after_end": 17.0,
    "kind": "prop",
    "market": ""
   },
@@ -38,7 +38,7 @@
    "start_utc": "2026-12-26T08:00Z",
    "format": "Test",
    "ended_utc": "2026-12-30T18:00:00Z",
-   "hours_after_end": 8.3,
+   "hours_after_end": 8.5,
    "kind": "prop",
    "market": ""
   }
