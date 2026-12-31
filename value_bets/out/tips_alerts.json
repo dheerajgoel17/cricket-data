@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-31T15:34:51Z",
+ "generated_at_utc": "2026-12-31T15:39:57Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -8,7 +8,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 30.1,
+   "hours_after_end": 30.2,
    "kind": "prop",
    "market": ""
   },
@@ -18,7 +18,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 30.1,
+   "hours_after_end": 30.2,
    "kind": "prop",
    "market": ""
   },
@@ -28,7 +28,7 @@
    "start_utc": "2026-12-26T08:00Z",
    "format": "Test",
    "ended_utc": "2026-12-30T18:00:00Z",
-   "hours_after_end": 21.6,
+   "hours_after_end": 21.7,
    "kind": "prop",
    "market": ""
   }
