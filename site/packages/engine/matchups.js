@@ -155,3 +155,9 @@ export function ballCoverage(rows, fmtIdx) {
   const list = (rows || []).filter((r) => r.fmt === fmtIdx);
   return { covered: list.filter((r) => !r.pv).length, total: list.length };
 }
+
+/** The same for the pace / spin and left / right splits, which also count a scraped innings whose ball-by-ball passed the scorecard check (`bb`). */
+export function splitCoverage(rows, fmtIdx) {
+  const list = (rows || []).filter((r) => r.fmt === fmtIdx);
+  return { covered: list.filter((r) => !r.pv || r.bb).length, total: list.length };
+}

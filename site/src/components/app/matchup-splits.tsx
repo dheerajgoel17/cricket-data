@@ -2,7 +2,8 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE } from "@cricket/engine/matchups.js";
+import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE, splitCoverage } from "@cricket/engine/matchups.js";
+import { FORMATS } from "@cricket/engine/util.js";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { heatGridRows, rateClass } from "@/lib/heat";
@@ -62,12 +63,13 @@ function rowsToHeat(rows: any[], metrics: { key: string; label: string }[]) {
   })));
 }
 
-function sampleNote(rows: { n: number; low?: boolean }[]) {
+function sampleNote(rows: { n: number; low?: boolean }[], cover: { covered: number; total: number }, fmt: string) {
   const thin = rows.some((r) => r.low || r.n < MIN_SAMPLE);
   const n = rows.reduce((s, r) => s + (r.n || 0), 0);
+  const balls = `Ball-by-ball for ${cover.covered} of ${cover.total} ${fmt} innings.`;
   return thin
-    ? `${COVERAGE} Small sample (n=${n} balls; need ≥${MIN_SAMPLE} per bucket).`
-    : `${COVERAGE} n=${n} balls.`;
+    ? `${COVERAGE} Small sample (n=${n} balls; need ≥${MIN_SAMPLE} per bucket). ${balls}`
+    : `${COVERAGE} n=${n} balls. ${balls}`;
 }
 
 /** Batter pace/spin + bowler LHB/RHB matchup heat on the player page. */
@@ -85,6 +87,8 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
         bat: batterMatchupRows(bat, { fmt }),
         bowl: bowlerHandRows(bowl, { fmt }),
         hasMw: !!(store.index?.mw),
+        batCover: splitCoverage(bat, FORMATS.indexOf(fmt)),
+        bowlCover: splitCoverage(bowl, FORMATS.indexOf(fmt)),
       };
     },
     enabled: !!store && playerIdx >= 0,
@@ -133,13 +137,13 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
         {bat.length ? (
           <div className="flex min-w-0 flex-col gap-snug">
             <p className="text-footnote text-muted-foreground">Batter · {bat.map((r: any) => `${r.short} ${r.n}`).join(" · ")}</p>
-            <HeatTable title="Batter matchups" cols={bat.map((r: any) => r.short)} rows={batHeat} caption={sampleNote(bat)} />
+            <HeatTable title="Batter matchups" cols={bat.map((r: any) => r.short)} rows={batHeat} caption={sampleNote(bat, data.batCover, fmt)} />
           </div>
         ) : null}
         {bowl.length ? (
           <div className="flex min-w-0 flex-col gap-snug">
             <p className="text-footnote text-muted-foreground">Bowler · {bowl.map((r: any) => `${r.short} ${r.n}`).join(" · ")}</p>
-            <HeatTable title="Bowler matchups" cols={bowl.map((r: any) => r.short)} rows={bowlHeat} caption={sampleNote(bowl)} />
+            <HeatTable title="Bowler matchups" cols={bowl.map((r: any) => r.short)} rows={bowlHeat} caption={sampleNote(bowl, data.bowlCover, fmt)} />
           </div>
         ) : null}
       </div>

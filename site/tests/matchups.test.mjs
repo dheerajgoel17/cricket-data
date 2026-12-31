@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   BATTER_MATCHUPS, BOWLER_MATCHUPS, MIN_SAMPLE, batterMatchupRows, bowlerHandRows,
-  ballCoverage, headToHeadRows, matchupBoundaryCi, matchupCell, matchupHeatValue,
+  ballCoverage, splitCoverage, headToHeadRows, matchupBoundaryCi, matchupCell, matchupHeatValue,
 } from "../packages/engine/matchups.js";
 
 test("MIN_SAMPLE is small enough for thin matchup samples", () => {
@@ -89,4 +89,11 @@ test("ballCoverage counts the innings with deliveries: scraped ones (pv) have no
   const rows = [{ fmt: 0, pv: 0 }, { fmt: 0, pv: 1 }, { fmt: 0, pv: 0 }, { fmt: 1, pv: 0 }];
   assert.deepEqual(ballCoverage(rows, 0), { covered: 2, total: 3 });
   assert.deepEqual(ballCoverage([], 0), { covered: 0, total: 0 });
+});
+
+test("splitCoverage also counts a scraped innings whose ball-by-ball passed the scorecard check; the named records do not", () => {
+  const rows = [{ fmt: 0, pv: 0 }, { fmt: 0, pv: 1, bb: true }, { fmt: 0, pv: 1, bb: false }, { fmt: 1, pv: 0 }];
+  assert.deepEqual(splitCoverage(rows, 0), { covered: 2, total: 3 });
+  assert.deepEqual(ballCoverage(rows, 0), { covered: 1, total: 3 });
+  assert.deepEqual(splitCoverage(null, 0), { covered: 0, total: 0 });
 });
