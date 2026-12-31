@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, View } from "react-native";
+import { Linking, ScrollView, StyleSheet, View } from "react-native";
 import { Press } from "@/ui/press";
 import { Text } from "@/ui/text";
 import { useLocalSearchParams } from "expo-router";
@@ -38,6 +38,7 @@ export default function InfoSheet() {
             <Text style={styles.text}>{text}</Text>
           </View>
         )) : <EmptyState compact title="Nothing to show" body="This topic has no info text." />}
+        {info?.link ? <Press onPress={() => void Linking.openURL(info.link!.url)} hitSlop={10} accessibilityRole="link"><Text style={styles.done}>{info.link.label}</Text></Press> : null}
       </ScrollView>
     </View>
   );

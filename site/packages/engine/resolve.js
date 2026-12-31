@@ -81,11 +81,11 @@ export class Resolver {
    * alone, before `matches.json` joins (`store.n` is 0 then), and counts taken at that moment would be all zero for good.
    */
   _counts() {
-    const s = this.s;
-    if (this._cnt && this._cnt.n === s.n) return this._cnt;
+    const s = this.s, M = s.M || s.columns, n = M ? s.n || M.id.length : 0; // `columns`: the slim match file, when only it is in (store.js `slim`)
+    if (this._cnt && this._cnt.n === n) return this._cnt;
     const v = new Array(s.venues.length).fill(0), t = new Array(s.teams.length).fill(0);
-    for (let m = 0; m < s.n; m++) { v[s.M.v[m]]++; t[s.M.a[m]]++; t[s.M.b[m]]++; }
-    return (this._cnt = { n: s.n, v, t });
+    for (let m = 0; m < n; m++) { v[M.v[m]]++; t[M.a[m]]++; t[M.b[m]]++; }
+    return (this._cnt = { n, v, t });
   }
   get venueCount() { return this._counts().v; }
   get teamCount() { return this._counts().t; }
