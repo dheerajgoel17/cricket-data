@@ -74,6 +74,29 @@ def test_build_gives_a_provisional_match_innings_and_markets_when_it_has_deliver
     assert M["fi"][m] != -1 and M["q"][m] == 1  # the chase reached the target inside 80% of the overs: complete
 
 
+def test_a_caught_and_bowled_on_the_balls_does_not_replace_the_scorecards_catches(tmp_path):
+    """The deliveries name no fielder, so their only credit is a caught-and-bowled: the scorecard's catches and stumpings stay."""
+    data = tmp_path / "data"
+    (data / "provisional").mkdir(parents=True)
+    reg = people()
+    balls = rows()
+    caught = next(r for r in balls if r["dismissal"] == "caught")
+    caught["dismissal"] = "caught and bowled"
+    bowler, keeper, fielder = reg[caught["bowler_name"]], *[p for n, p in sorted(reg.items()) if n != caught["bowler_name"]][:2]
+    credits = {bowler: (1, 0), keeper: (1, 1), fielder: (2, 0)}
+    players = [{"player": n, "player_id": pid, "team": "West Indies Champions", "opponent": "India Champions",
+                "runs": "1", "balls": "1", "catches": str(credits.get(pid, (0, 0))[0]), "stumpings": str(credits.get(pid, (0, 0))[1])}
+               for n, pid in reg.items()]
+    d = {"match_id": "crex-x", "date": "2026-10-13", "match_type": "T20", "team_type": "club", "gender": "male",
+         "event": "WCL", "venue": "Sharjah", "team_a": "India Champions", "team_b": "West Indies Champions",
+         "winner": "West Indies Champions", "status": "provisional", "players": players}
+    (data / "provisional" / "crex-x.json").write_text(json.dumps(d))
+    Store(data).upsert_balls("crex-x", "2026-10-13", balls)
+    loaded, stat = B.load_provisional(data, [])
+    assert stat["with_deliveries"] == 1
+    assert {(r[0], r[4], r[5]) for r in loaded[0]["fld"]} == {(p, ct, st) for p, (ct, st) in credits.items()}
+
+
 def test_rows_saved_before_the_name_columns_still_build(tmp_path):
     old = [{k: v for k, v in r.items() if not k.endswith("_name")} for r in stored(rows())]
     doc = balls_doc(old, INFO)  # no KeyError: ids stand in for names
