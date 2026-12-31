@@ -1,24 +1,24 @@
-# Cricket value bets - 2026-12-31 21:08 IST
+# Cricket value bets - 2026-12-31 22:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 28 prices
-- **smarkets**: ok, 421 prices
-- **feedl**: ok, 760 prices, 17 events
+- **moviodds_bet365**: ok, 30 prices
+- **smarkets**: ok, 425 prices
+- **feedl**: ok, 762 prices, 18 events
 - **feedg**: ok, 24 prices, 3 events
 - **feedk**: ok, 368 prices, 9 events
 - **feede**: ok, 294 prices, 12 events
-- **feedf**: ok, 234 prices, 6 events
-- **feedj**: ok, 632 prices, 11 events
-- **feedh**: ok, 1781 prices, 25 events
-- **feedi**: ok, 1987 prices, 22 events
+- **feedf**: ok, 258 prices, 7 events
+- **feedj**: ok, 515 prices, 10 events
+- **feedh**: ok, 1805 prices, 27 events
+- **feedi**: ok, 2010 prices, 24 events
 
-Matches starting in next 168h: **24**, markets priced: **367**, value bets: **17** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **25**, markets priced: **373**, value bets: **17** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
-| 01-01 09:45 IST | Melbourne Renegades vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.36 @ feedi_d | 1.26 | 0.8492 | 8.1% | 2.00% | medium |
+| 01-01 09:45 IST | Melbourne Renegades vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.36 @ feedi_d | 1.26 | 0.8492 | 8.3% | 2.00% | medium |
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | 1st innings - Silk, Jordan total | Jordan Silk under 15.5 | 1.90 @ feedf_p | 1.79 | 0.6321 | 6.3% | 1.75% | medium |
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | 1st innings - Shaw, Lachlan total | Lachlan Shaw under 16.5 | 1.90 @ feedf_p | 1.80 | 0.6215 | 5.4% | 1.50% | medium |
 | 01-01 13:15 IST | Citizens Bank vs Walton | 1st innings - Das, Liton total | Liton Das under 21.5 | 1.90 @ feedf_p | 1.81 | 0.6176 | 5.0% | 1.40% | medium |
@@ -37,7 +37,7 @@ Matches starting in next 168h: **24**, markets priced: **367**, value bets: **17
 | 01-04 05:00 IST | Australia vs New Zealand | G9182 batter_fours | Henry Nicholls under 7.5 | 1.91 @ feedi_d | 1.82 | 0.6308 | 5.2% | 1.42% | low |
 
 ### Why / notes per bet
-- **Melbourne Renegades vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 75% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 41.3; last 5: 28, 40, 42, 94, 19), bats in 92% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 22.3; vs Melbourne Renegades: 14 inns avg 34.0; context adj: opposition strength +3%. Notes: 5 market source(s) for fair price; model 0.849 vs market 0.746; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Melbourne Renegades vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 75% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 41.3; last 5: 28, 40, 42, 94, 19), bats in 92% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 22.3; vs Melbourne Renegades: 14 inns avg 34.0; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.849 vs market 0.749; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Melbourne Renegades vs Sydney Sixers / 1st innings - Silk, Jordan total / Jordan Silk under 15.5** - why: Model 63% vs market 50% for under 15.5 runs; form 18.4 runs/inn recency-weighted T20 (n_eff 15.8; last 5: 12, 21, 4, 17, 6), bats in 75% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 24.4; vs Melbourne Renegades: 13 inns avg 21.2; context adj: opposition strength +3%. Notes: 3 market source(s) for fair price; model 0.632 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Melbourne Renegades vs Sydney Sixers / 1st innings - Shaw, Lachlan total / Lachlan Shaw under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 16.4 runs/inn recency-weighted T20 (n_eff 13.9; last 5: 36, 1, 47, 15, 4), bats in 86% of games played; at Melbourne Cricket Ground, Melbourne: 2 inns avg 14.5; vs Melbourne Renegades: 1 inns avg 1.0; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.622 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Citizens Bank vs Walton / 1st innings - Das, Liton total / Liton Das under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 22.7 runs/inn recency-weighted T20 (n_eff 54.1; last 5: 5, 23, 44, 35, 5), bats in 97% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 74 inns avg 22.2; context adj: opposition strength -6%. Notes: 3 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
@@ -61,4 +61,4 @@ Matches starting in next 168h: **24**, markets priced: **367**, value bets: **17
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 127.6s. Snapshot: `odds_20261231T153829Z.jsonl.gz`
+Runtime 195.0s. Snapshot: `odds_20261231T163052Z.jsonl.gz`
