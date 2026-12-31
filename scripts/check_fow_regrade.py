@@ -259,13 +259,17 @@ def without_grades(doc: dict) -> dict:
     return copy
 
 
-def check(before: Path, after: Path, raw: Raw) -> dict:
+def check(before: Path, after: Path, raw: Raw, since: str = "") -> dict:
     saved, corrected, rests, problems = Counter(), Counter(), Counter(), []
     names = {p.relative_to(before).as_posix() for p in before.glob("*/*.json")}
     others = {p.relative_to(after).as_posix() for p in after.glob("*/*.json")}
     problems += [("file only in one copy", n) for n in sorted(names ^ others)]
     for name in sorted(names & others):
         old, new = (json.loads((root / name).read_text(encoding="utf-8")) for root in (before, after))
+        if since and str(old.get("start") or "") < since:  # both are UTC "YYYY-MM-DDTHH:MMZ"
+            if old != new:
+                problems.append(("a match from before the cut-off was changed", name))
+            continue
         if without_grades(old) != without_grades(new):
             problems.append(("something other than a fall-of-wicket grade changed", name))
             continue
@@ -302,9 +306,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("after")
     ap.add_argument("--data", default=str(Path(__file__).resolve().parents[1] / "data"))
     ap.add_argument("--base", help="the Base ball-by-ball archive")
+    ap.add_argument("--since", default="", help="matches that started before this (UTC) must be untouched and are not judged")
     ap.add_argument("--report", help="write every problem to this file")
     args = ap.parse_args(argv)
-    got = check(Path(args.before), Path(args.after), Raw(Path(args.data), Path(args.base) if args.base else None))
+    got = check(Path(args.before), Path(args.after), Raw(Path(args.data), Path(args.base) if args.base else None), args.since)
     if args.report:
         Path(args.report).write_text(json.dumps(got), encoding="utf-8")
     print(json.dumps({k: v for k, v in got.items() if k != "problems"}, indent=1))

@@ -103,13 +103,23 @@ def test_what_cannot_be_confirmed_is_left_and_flagged(tmp_path, monkeypatch):
     assert [(x["why"], x["stored"]) for x in got["unverified"]] == [("no finished match found", (15, "under"))]
 
 
+def test_a_match_from_before_the_cut_off_is_left_as_saved(tmp_path, monkeypatch):
+    path = write(tmp_path, [bet(1, 20.5, (15, "under"))])  # the file starts on 5 December
+    use(monkeypatch, FULL)
+    args = ["--root", str(tmp_path / "inplay"), "--data", str(tmp_path / "data"), "--flags", str(tmp_path / "flags.json"), "--write"]
+    saved = path.read_bytes()
+    assert regrade_fow.main(args) == 0 and path.read_bytes() == saved  # default: from 20 December
+    assert regrade_fow.main([*args, "--since", "2026-12-01T00:00Z"]) == 0
+    assert grades(path) == [(25, "over")]
+
+
 def test_a_held_row_is_never_changed_and_stays_flagged(tmp_path, monkeypatch):
     path = write(tmp_path, [bet(1, 20.5, (15, "under"))])
     flags = tmp_path / "flags.json"
     held = {"file": "2026-12/2026-12-05-northland-v-southland.json", "line_key": ia.line_key(bet(1, 20.5, (15, "under"))), "number": "latest", "held": True}
     flags.write_text(json.dumps({"unverified": [held]}))
     use(monkeypatch, FULL)
-    args = ["--root", str(tmp_path / "inplay"), "--data", str(tmp_path / "data"), "--flags", str(flags), "--write"]
+    args = ["--root", str(tmp_path / "inplay"), "--data", str(tmp_path / "data"), "--flags", str(flags), "--write", "--since", "2026-12-01T00:00Z"]
     written = path.read_bytes()
     assert regrade_fow.main(args) == 0 and regrade_fow.main(args) == 0
     assert path.read_bytes() == written

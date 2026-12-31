@@ -8,6 +8,8 @@ current reader says. A grade the reader cannot check (no trustworthy figure) is 
 so is every row the flag file already marks ``held``: the first check could not confirm those, and they were kept unchanged by
 decision even where a figure can be read now (``now`` says what it is). Lines, prices, quote times and ungraded numbers are
 never touched, so a second run changes nothing.
+
+Only matches that started on or after ``SINCE`` are corrected. Earlier ones stay as saved, by decision: their files are not opened for writing.
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ from value_bets.tips_settle import _scorecard  # noqa: E402
 from value_bets.util import parse_ts  # noqa: E402
 
 FLAGS = ROOT / "value_bets" / "regrade" / "fow_unverified.json"
+SINCE = "2026-12-19T18:30Z"  # the start of 20 December in India: the owner asked for corrections from there on only
 NO_FIGURE = "no trustworthy figure"
 SCORE = re.compile(r"^\s*(\d+)/(\d+)")
 
@@ -121,14 +124,14 @@ def load_matches(data_root: Path, docs: list[tuple]):
     return matches, players, deliveries
 
 
-def regrade(root: Path, data_root: Path, base_zip: Path | None, write: bool, held: frozenset = frozenset()) -> dict:
+def regrade(root: Path, data_root: Path, base_zip: Path | None, write: bool, held: frozenset = frozenset(), since: str | None = None) -> dict:
     """``{"counts", "changes", "unverified", "files"}``; with ``write`` the changed match files are rewritten. A number whose
-    address is in ``held`` is never changed."""
-    docs = []
+    address is in ``held`` is never changed, and neither is anything of a match that started before ``since``."""
+    docs, first = [], parse_ts(since) if since else None
     for path in sorted(root.glob("*/*.json")):
         doc = ia._load(path)
         start = parse_ts(doc.get("start")) if doc else None
-        if start and any(stored_grade(bet) is not None and (ia.parse_market(rec) or {}).get("stat") == "fow" for _, rec, bet in numbers(doc)):
+        if start and not (first and start < first) and any(stored_grade(bet) is not None and (ia.parse_market(rec) or {}).get("stat") == "fow" for _, rec, bet in numbers(doc)):
             docs.append((path, doc, start))
     matches, players, deliveries = load_matches(data_root, docs)
     counts, changes, unverified, cards = Counter(), [], [], {}
@@ -205,11 +208,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data", default=str(ROOT / "data"))
     ap.add_argument("--base", help="the Base ball-by-ball archive")
     ap.add_argument("--flags", default=str(FLAGS))
+    ap.add_argument("--since", default=SINCE, help="correct matches that started at or after this time (UTC)")
     ap.add_argument("--report", help="write every change and flag to this file")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
     held = frozenset(address(row) for row in read_flags(Path(args.flags)) if row.get("held"))
-    got = regrade(Path(args.root), Path(args.data), Path(args.base) if args.base else None, args.write, held)
+    got = regrade(Path(args.root), Path(args.data), Path(args.base) if args.base else None, args.write, held, args.since)
     if args.write:
         write_flags(Path(args.flags), got["unverified"])
     if args.report:
