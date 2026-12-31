@@ -330,8 +330,10 @@
 "2026-12-19T00:22:50"
 ],
 "crex-afg-vs-ind-2nd-odi-afghanistan-tour-of-india-2026-match-updates-10ZE": [
-6,
-"2026-12-19T00:22:50"
+1,
+"2026-12-31T17:07:03",
+2,
+"bat: innings 2 wickets 9 vs card 10"
 ],
 "crex-afg-vs-ind-2nd-qtr-final-asian-games-mens-t20-2026-match-updates-13PO": [
 1,
@@ -342,8 +344,10 @@
 "2026-12-22T20:58:08"
 ],
 "crex-afg-vs-ind-9th-match-world-cup-2023-match-updates-L49": [
-6,
-"2026-12-19T00:22:50"
+1,
+"2026-12-31T17:07:03",
+2,
+"bat: innings 1 Rahmat Shah [16, 21, 3, 0] vs card [16, 22, 3, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-afg-vs-ind-final-asian-games-mens-t20-2023-match-updates-MFC": [
 3,
@@ -2223,6 +2227,12 @@
 10,
 "2026-12-14T23:17:14"
 ],
+"crex-engw-a-vs-indw-a-2nd-t20-england-a-women-tour-of-india-2026-match-updates-1225": [
+0,
+"2026-12-31T17:07:03",
+2,
+""
+],
 "crex-engw-a-vs-indw-a-3rd-one-day-england-a-women-tour-of-india-2026-match-updates-1229": [
 7,
 "2026-12-17T19:44:53"
@@ -2246,6 +2256,12 @@
 "crex-engwu19-vs-indwu19-1st-youth-t20-england-women-u19-tour-of-india-2026-match-updates-122Q": [
 18,
 "2026-12-15T18:58:23"
+],
+"crex-engwu19-vs-indwu19-3rd-youth-t20-england-women-u19-tour-of-india-2026-match-updates-122S": [
+0,
+"2026-12-31T17:07:03",
+2,
+""
 ],
 "crex-engwu19-vs-indwu19-4th-t20-england-women-u19-tour-of-india-2026-match-updates-122T": [
 5,
@@ -2298,6 +2314,12 @@
 "crex-et-vs-nl-18th-match-super-90-league-2026-match-updates-15DZ": [
 7,
 "2026-12-15T10:58:09"
+],
+"crex-et-vs-pt-12th-match-super-90-league-2026-match-updates-15DT": [
+0,
+"2026-12-31T17:07:03",
+2,
+""
 ],
 "crex-et-vs-pt-eliminator-1st-match-super-90-league-2026-match-updates-15E3": [
 7,
@@ -2500,8 +2522,8 @@
 "2026-12-26T19:05:04"
 ],
 "crex-guj-vs-hyd-48th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-142Q": [
-1,
-"2026-12-31T15:07:19",
+2,
+"2026-12-31T17:07:03",
 2,
 "bat: innings 1 Smit Patel [41, 46, 6, 0] vs card [50, 46, 6, 0] (runs, balls, 4s, 6s)"
 ],
@@ -2512,8 +2534,10 @@
 ""
 ],
 "crex-guj-vs-jk-15th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141T": [
-15,
-"2026-12-29T03:38:04"
+1,
+"2026-12-31T17:07:03",
+2,
+"codes: no rule for ball code '1B+NB'"
 ],
 "crex-guj-vs-ker-53rd-first-class-ranji-trophy-elite-2026-27-match-updates-147O": [
 1,
@@ -2888,8 +2912,10 @@
 "2026-12-19T00:22:50"
 ],
 "crex-ind-vs-nz-3rd-odi-india-tour-of-new-zealand-2026-match-updates-12JJ": [
-6,
-"2026-12-19T00:22:50"
+1,
+"2026-12-31T17:07:03",
+2,
+"no feed"
 ],
 "crex-ind-vs-sa-2nd-odi-bangladesh-india-south-africa-in-bangladesh-2003-match-updates-CNL": [
 7,
@@ -3561,6 +3587,12 @@
 9,
 "2026-12-23T19:02:23"
 ],
+"crex-mat-vs-ros-7th-t20-oman-d20-league-2026-match-updates-158O": [
+0,
+"2026-12-31T17:07:03",
+2,
+""
+],
 "crex-mat-vs-ros-eliminator-1st-match-oman-d20-league-2026-match-updates-159C": [
 0,
 "2026-12-31T05:09:57",
@@ -3574,6 +3606,12 @@
 "crex-mat-vs-ysg-final-oman-d20-league-2026-match-updates-159D": [
 2,
 "2026-12-23T21:05:57"
+],
+"crex-mau-vs-moa-1st-t20-nzc-womens-tri-series-2026-match-updates-15FV": [
+0,
+"2026-12-31T17:07:03",
+2,
+""
 ],
 "crex-mdv-vs-nep-a-eliminator-1st-match-gelephu-mens-t20i-series-2026-match-updates-15IZ": [
 0,
@@ -3776,6 +3814,12 @@
 "crex-mnp-vs-sikm-6th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XN": [
 0,
 "2026-12-31T10:20:38",
+2,
+""
+],
+"crex-moa-vs-nga-3rd-t20-nzc-womens-tri-series-2026-match-updates-15FX": [
+0,
+"2026-12-31T17:07:03",
 2,
 ""
 ],
