@@ -362,6 +362,17 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
     return out, stat
 
 
+def _covers(got: list[tuple], card: list[tuple]) -> bool:
+    """Is every catch and stumping of ``card`` also in ``got``? Rows are (player, innings, team, opponent, catches, stumpings).
+
+    Stored deliveries name no fielder, so only a caught-and-bowled is credited from them: that must never replace the scorecard."""
+    have: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    for r in got:
+        have[r[0]][0] += r[4]
+        have[r[0]][1] += r[5]
+    return all(have[r[0]][0] >= r[4] and have[r[0]][1] >= r[5] for r in card)
+
+
 def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dict[str, str], by_source: dict[str, str], stat: dict) -> None:
     """Replace a provisional match's totals-only rows with the full parse of its Source A deliveries.
 
@@ -398,7 +409,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
         m[k] = c[k]
     if all(card for _, card in pairs):  # with no scorecard there is nothing to check the balls against, so no splits from them
         m["xp"], m["bb"] = c["xp"], 1
-    if c["fld"]:  # the deliveries' own fielding credits; else the scraped totals stay
+    if c["fld"] and _covers(c["fld"], m["fld"]):  # the deliveries' own fielding credits, unless they miss one the scorecard gives
         m["fld"] = c["fld"]
     stat["with_deliveries"] += 1
 
