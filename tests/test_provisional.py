@@ -1,9 +1,11 @@
 import csv
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
+import pytest
 from conftest import make_match
 
+from cricket_data import cli
 from cricket_data.cli import main
 from cricket_data.cricsheet import parse_match
 from cricket_data.models import MatchRecord, PlayerPerf
@@ -15,6 +17,7 @@ from cricket_data.provisional import (
     write_provisional,
 )
 from cricket_data.registry import meeting_mark, pending_provisional
+from cricket_data.scrapers import archive_finish_slugs, finished_fixture_slugs
 from cricket_data.store import Store
 
 
@@ -515,3 +518,68 @@ def test_a_landed_womens_match_does_not_delete_the_mens_scrape(tmp_path):
     assert pending_ids(s) == ["page-men"]
     s.upsert([landed("m", "male")])
     assert reconcile(s, today=date(2026, 12, 29))["landed"] == 1 and pending_ids(s) == []
+
+
+def womens_scrape(winner="Auckland", day="2026-12-27", gender="female"):
+    rec = scraped("page-women", gender, day=day)
+    rec.winner = f"{winner} Women"
+    return rec
+
+
+def official(match_id, gender, winner="Auckland", day="2026-12-27"):
+    rec = landed(match_id, gender, day)
+    rec.winner = winner
+    return rec
+
+
+def reconcile_log(root):
+    with open(root / "reconcile_log.csv", encoding="utf-8", newline="") as fh:
+        return [(r["canonical_id"], r["winner_ok"]) for r in csv.DictReader(fh)]
+
+
+@pytest.mark.parametrize("day", ["2026-12-26", "2026-12-27", "2026-12-28"])
+def test_a_womens_scrape_lands_on_the_official_row_that_has_no_suffix(tmp_path, day):
+    s = Store(tmp_path)
+    write_provisional(s, womens_scrape())
+    s.upsert([official("m", "male", day=day)])  # the men's match of the same two sides is not it
+    assert reconcile(s, today=date(2026, 12, 29))["landed"] == 0
+    s.upsert([official("w", "female", day=day)])
+    assert reconcile(s, today=date(2026, 12, 29)) == {"landed": 1, "mismatched": 0, "pending": 0, "stale": 0, "permanent_kept": 0}
+    assert reconcile_log(tmp_path) == [("w", "true")] and load_provisional(s) == []
+
+
+def test_a_womens_winner_who_disagrees_is_still_flagged(tmp_path):
+    s = Store(tmp_path)
+    write_provisional(s, womens_scrape(winner="Northern Brave"))
+    s.upsert([official("w", "female")])
+    assert reconcile(s, today=date(2026, 12, 28))["mismatched"] == 1
+    assert reconcile_log(tmp_path) == [("w", "false")]
+
+
+def test_a_side_marked_women_in_a_mens_record_is_not_taken_for_the_mens_side(tmp_path):
+    s = Store(tmp_path)
+    rec = scraped("page-odd", "female")
+    rec.gender = "male"
+    write_provisional(s, rec)
+    s.upsert([official("m", "male")])
+    assert reconcile(s, today=date(2026, 12, 28))["landed"] == 0
+
+
+def test_a_finished_womens_match_the_official_store_has_is_not_scraped_again_and_leaves_the_mens_queued(tmp_path):
+    s = Store(tmp_path)
+    row = official("w", "female")
+    row.source = "cricsheet"
+    s.upsert([row])
+    path = tmp_path / "upcoming.csv"
+    path.write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-12-27T01:00Z,w,S,T20,female,Auckland Women,Northern Brave Women,V,Completed,/cricket-live-score/page-women,x\n"
+        "2026-12-27T05:00Z,m,S,T20,male,Auckland,Northern Brave,V,Completed,/cricket-live-score/page-men,x\n", encoding="utf-8")
+    archive = tmp_path / "archive" / "2026-12"
+    archive.mkdir(parents=True)
+    (archive / "w.json").write_text(json.dumps({"fixture": {"url": "/cricket-live-score/page-women", "gender": "female", "start": "2026-12-27T01:00Z",
+                                                            "a": "Auckland Women", "b": "Northern Brave Women", "result": "x"}}), encoding="utf-8")
+    done = cli._landed_pairs(s, date(2026, 12, 20))
+    now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+    assert finished_fixture_slugs(path, date(2026, 12, 20), set(), done, now=now) == ["page-men"]
+    assert archive_finish_slugs(tmp_path / "archive", date(2026, 12, 20), set(), done, now=now) == []

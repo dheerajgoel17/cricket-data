@@ -760,8 +760,11 @@ FINISHED_PER_RUN = 25  # finished schedule matches read per run; priced ones fir
 ARCHIVE_FINISH_PER_RUN = 10  # stamped archive URLs still missing a scrape (schedule carry may already have dropped them)
 
 
-def _side(name: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+def _side(name: str, gender: str = "") -> str:
+    """A side's key for "is this match already saved?". A women's side is keyed with its suffix whether or not the name carries it, so Base's "Auckland" (female)
+    is the schedule's "Auckland Women" and never the men's side."""
+    k = re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    return k + "women" if gender == "female" and not k.endswith("women") else k
 
 
 def _priced_slugs(archive_root: Path | None) -> set[str]:
@@ -801,7 +804,7 @@ def finished_fixture_slugs(path: Path, since: date, known: set[str], landed: set
             except ValueError:
                 continue
             slug = url.rstrip("/").split("/")[-1]
-            if (when.date().isoformat(), frozenset((_side(r.get("team_a", "")), _side(r.get("team_b", ""))))) in landed:
+            if (when.date().isoformat(), frozenset(_side(r.get(k, ""), r.get("gender", "")) for k in ("team_a", "team_b"))) in landed:
                 continue  # Base already has it: nothing to bridge
             if when.date() >= since and when <= now and slug not in known:
                 out.append((start, slug))
@@ -841,7 +844,7 @@ def archive_finish_slugs(archive_root: Path | None, since: date, known: set[str]
         if when.date() < since or when > now:
             continue
         a, b = fx.get("a") or "", fx.get("b") or ""
-        if (when.date().isoformat(), frozenset((_side(a), _side(b)))) in landed:
+        if (when.date().isoformat(), frozenset(_side(t, fx.get("gender", "")) for t in (a, b))) in landed:
             continue
         if slug in known:
             continue
