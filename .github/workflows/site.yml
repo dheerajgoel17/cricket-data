@@ -116,7 +116,8 @@ jobs:
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           PEOPLE=""; [ -f .sitecache/people.csv ] && PEOPLE="--people .sitecache/people.csv --photos --crex-cache .sitecache"
-          python -m cricket_site.build --zip .sitecache/all_json.zip --data data --out site/public/data --value-bets value_bets/out $PEOPLE --site-url "${{ vars.SITE_URL }}" | tee build.json
+          TIMED=(); [ -x /usr/bin/time ] && TIMED=(/usr/bin/time -f "site data build: %es, peak memory %MKB (largest process)")
+          "${TIMED[@]}" python -m cricket_site.build --zip .sitecache/all_json.zip --data data --out site/public/data --value-bets value_bets/out $PEOPLE --site-url "${{ vars.SITE_URL }}" | tee build.json
           python - <<'PY'
           import json
           from datetime import date
@@ -141,6 +142,9 @@ jobs:
         run: |
           LIVE=""; [ -n "$SITE_URL" ] && LIVE="--live ${SITE_URL%/}/api/live"
           python -m cricket_site.guard --site site/public/data --data data $LIVE --quarantine --summary "$GITHUB_STEP_SUMMARY"
+      - name: Report the size of the site data (the script warns instead of failing, so it never blocks the deploy)
+        shell: bash
+        run: python scripts/build_report.py site/public/data | tee -a "$GITHUB_STEP_SUMMARY"
       - name: List the priced players that could not be linked to the source
         id: identity_review
         continue-on-error: true
