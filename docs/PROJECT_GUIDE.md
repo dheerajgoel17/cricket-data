@@ -85,6 +85,8 @@ Reviewed season-specific lineup rules live in `site/packages/engine/competition-
    * Stored ball-by-ball is read only when every card innings has a matching innings with the same runs, wickets and balls (`tape_pairs`; penalty runs are on no
      delivery, so a tape short by exactly the card's penalty runs is whole). Otherwise nothing is derived from it: the match takes the card's totals and player
      rows, has no over tape, and its index is listed in `matches.json` `bx`. It is read again by a later build once the re-read job has repaired it.
+   * A scraped match whose stored balls do match its card is listed in `matches.json` `bb`, and its batter-bowler pairs feed the pace / spin and left / right
+     splits (`splitCoverage` counts those innings). One with no card to compare against is not listed. Named head-to-head and phase records stay official-only.
    * A super over is no innings of the match: in a limited-overs match a side's second card innings (and a third or later innings of the deliveries) is left out,
      and the player rows are taken again from the card rows of the match's own innings (`without_super_overs`).
    * A multi-day match without usable deliveries is one innings per card innings, with each player's batting and bowling split the same way, all read from the

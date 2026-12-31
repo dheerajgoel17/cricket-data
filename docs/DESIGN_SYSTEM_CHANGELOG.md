@@ -3,6 +3,11 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-31 — web and app: matchup splits say how much they cover
+
+- **Paths:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`.
+- **Changed:** the caption under each pace / spin and left / right table now ends `Ball-by-ball for X of Y <format> innings.`, the wording head to head and the phase record use. Scraped matches with ball-by-ball that matches their scorecard are now counted in these two tables. Copy and data only: no component, variant or token change.
+
 ## 2026-12-30 — web and app: player phase record
 
 - **Path:** `phase-heat.tsx` (web and app: new `PlayerPhaseRecord`; web `PhaseRecordTable`), `engine/phase-splits.js` (`phaseRecordRows`, `phaseRecordGrid`, `phaseRecordColumns`, `phaseRanges`), `store.phaseRecords`.

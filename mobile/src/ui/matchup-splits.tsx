@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
-import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE } from "@cricket/engine/matchups.js";
+import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE, splitCoverage } from "@cricket/engine/matchups.js";
 import { FORMATS } from "@cricket/engine/util.js";
 import { heatGridRows, rateStep, type HeatRow } from "@site/lib/heat";
 import { Text } from "@/ui/text";
@@ -74,12 +74,13 @@ function rowsToHeat(rows: any[], metrics: { key: string; label: string }[]) {
   })));
 }
 
-function sampleNote(rows: { n: number; low?: boolean }[]) {
+function sampleNote(rows: { n: number; low?: boolean }[], cover: { covered: number; total: number }, fmt: string) {
   const thin = rows.some((r) => r.low || r.n < MIN_SAMPLE);
   const n = rows.reduce((s, r) => s + (r.n || 0), 0);
+  const balls = `Ball-by-ball for ${cover.covered} of ${cover.total} ${fmt} innings.`;
   return thin
-    ? `${COVERAGE} Small sample (n=${n} balls; need ≥${MIN_SAMPLE} per bucket).`
-    : `${COVERAGE} n=${n} balls.`;
+    ? `${COVERAGE} Small sample (n=${n} balls; need ≥${MIN_SAMPLE} per bucket). ${balls}`
+    : `${COVERAGE} n=${n} balls. ${balls}`;
 }
 
 export function PlayerMatchupSplits({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {
@@ -92,6 +93,8 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: { store: any; pla
         bat: batterMatchupRows(bat, { fmt }),
         bowl: bowlerHandRows(bowl, { fmt }),
         hasMw: !!(store.index?.mw),
+        batCover: splitCoverage(bat, FORMATS.indexOf(fmt)),
+        bowlCover: splitCoverage(bowl, FORMATS.indexOf(fmt)),
       };
     },
     enabled: !!store && playerIdx >= 0,
@@ -126,7 +129,7 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: { store: any; pla
             { key: "sr", label: "Strike rate" },
             { key: "avg", label: "Average" },
             { key: "boundary", label: "Boundary %" },
-          ])} caption={sampleNote(bat)} />
+          ])} caption={sampleNote(bat, q.data.batCover, fmt)} />
         </View>
       ) : null}
       {bowl.length ? (
@@ -136,7 +139,7 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: { store: any; pla
             { key: "sr", label: "Econ (r/b×100)" },
             { key: "boundary", label: "Boundary %" },
             { key: "dot", label: "Dot %" },
-          ])} caption={sampleNote(bowl)} />
+          ])} caption={sampleNote(bowl, q.data.bowlCover, fmt)} />
         </View>
       ) : null}
     </View>
