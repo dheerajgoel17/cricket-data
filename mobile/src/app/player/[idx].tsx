@@ -248,7 +248,8 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
   const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
   const liveMatch = next ? liveForFixture(s.live.data, { a: next.team || ha, b: next.opp || hb, start: next.start, fmt }) : null;
   // the next opponent as the match sheet names it; keyed on the sheet's own text, as every poll hands a new object
-  const facing = useMemo(() => (s.store ? opponentSquad(s.store, liveMatch, next?.opp, s.identity, s.store.P.g?.[s.idx]) : null), [s.store, s.identity, s.idx, next?.opp, JSON.stringify(liveMatch?.squads)]); // eslint-disable-line react-hooks/exhaustive-deps
+  const sheetText = JSON.stringify(liveMatch?.squads);
+  const facing = useMemo(() => (s.store ? opponentSquad(s.store, liveMatch, next?.opp, s.identity, s.store.P.g?.[s.idx]) : null), [s.store, s.identity, s.idx, next?.opp, sheetText]); // eslint-disable-line react-hooks/exhaustive-deps
   const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc!, live: inPlay.books.some((b: any) => b.live && !b.held) } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const settled = next ? gameOfMatch(entries.filter((e) => abbr(e.opp) === abbr(next.opp)), next.start)?.value : undefined;
