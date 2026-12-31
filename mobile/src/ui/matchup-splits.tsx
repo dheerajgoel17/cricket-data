@@ -1,10 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE } from "@cricket/engine/matchups.js";
+import { FORMATS } from "@cricket/engine/util.js";
 import { heatGridRows, rateStep, type HeatRow } from "@site/lib/heat";
 import { Text } from "@/ui/text";
 import { EmptyState } from "@/ui/empty-state";
+import { Button } from "@/ui/button";
+import { DataTable } from "@/ui/data-table";
+import { push } from "@/lib/nav";
+import { playerLabel } from "@/lib/player-label";
+import { useStore } from "@/lib/use-store";
 import { color, radius, space, surface, tint, cap, t, d } from "@/ui/tokens";
 
 const COVERAGE = "Style / hand from player profiles — not ball-tracking.";
@@ -117,7 +124,7 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: { store: any; pla
           <Text style={styles.sub}>Batter · {bat.map((r: any) => `${r.short} ${r.n}`).join(" · ")}</Text>
           <HeatTable title="Batter matchups" cols={bat.map((r: any) => r.short)} rows={rowsToHeat(bat, [
             { key: "sr", label: "Strike rate" },
-            { key: "avg", label: "Avg" },
+            { key: "avg", label: "Average" },
             { key: "boundary", label: "Boundary %" },
           ])} caption={sampleNote(bat)} />
         </View>
@@ -136,6 +143,51 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: { store: any; pla
   );
 }
 
+/** Opponents listed before "Show all". */
+const PAIRS_SHOWN = 10;
+const PAIR_SIDES = { vs: { label: "Bowlers faced", column: "Bowler" }, vb: { label: "Batters bowled to", column: "Batter" } } as const;
+const share = (v: number | null) => (v == null ? "-" : `${Math.round(v * 100)}%`);
+
+type PairRow = { opp: number; balls: number; runs: number; outs: number; sr: number | null; dot: number | null; boundary: number | null; low: boolean };
+type PairSide = { side: keyof typeof PAIR_SIDES; cover: { covered: number; total: number }; rows: PairRow[] };
+
+function PairTable({ side, rows, cover, fmt, name }: PairSide & { fmt: string; name: (opp: number) => string }) {
+  const [all, setAll] = useState(false);
+  const { label, column } = PAIR_SIDES[side];
+  const shown = all ? rows : rows.slice(0, PAIRS_SHOWN);
+  return (
+    <View style={styles.block} accessibilityLabel={label}>
+      <Text style={styles.sub}>{label} · {rows.length}</Text>
+      <DataTable bleed columns={[column, "Balls", "Runs", "Outs", "SR", "Dot", "4s+6s"]} flex={[2.2, 1, 1, 1, 1, 1, 1]}
+        onRowPress={(i) => push(`/player/${shown[i].opp}?fmt=${FORMATS.indexOf(fmt)}`)}
+        rows={shown.map((r) => [name(r.opp), r.balls, r.runs, r.outs, r.low || r.sr == null ? "-" : r.sr.toFixed(0), share(r.low ? null : r.dot), share(r.low ? null : r.boundary)])} />
+      {rows.length > PAIRS_SHOWN ? <View style={styles.more}><Button variant="secondary" size="sm" label={all ? "Show fewer" : `Show all ${rows.length}`} onPress={() => setAll(!all)} /></View> : null}
+      <Text style={styles.caption}>Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler’s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.</Text>
+    </View>
+  );
+}
+
+/** The site's `PlayerHeadToHead`: records against named bowlers and batters in this format (career, official ball-by-ball only). */
+export function PlayerHeadToHead({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {
+  const names = useStore().data?.names;
+  const q = useQuery({
+    queryKey: ["player-pairs", playerIdx, fmt],
+    queryFn: () => store.headToHead(playerIdx, fmt) as Promise<PairSide[]>,
+    enabled: !!store?.index?.vs && playerIdx >= 0,
+    staleTime: 60 * 60_000,
+  });
+  if (!q.data?.length) return null;
+  return (
+    <View style={styles.section}>
+      <View style={styles.headRow}>
+        <Text style={styles.title} accessibilityRole="header">Head to head</Text>
+        <Text style={styles.aside}>{fmt} career</Text>
+      </View>
+      {q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={(opp) => playerLabel(store, names, opp)} />)}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   section: { gap: space.stack },
   headRow: { flexDirection: "row", alignItems: "center", gap: space.snug, paddingHorizontal: space.gutter },
@@ -143,6 +195,7 @@ const styles = StyleSheet.create({
   aside: { ...t.footnote, color: color["muted-foreground"] },
   sub: { ...t.footnote, color: color["muted-foreground"], paddingHorizontal: space.gutter },
   block: { gap: space.snug },
+  more: { alignItems: "flex-start", paddingHorizontal: space.gutter },
   wrap: { gap: space.snug },
   table: { ...surface.card, marginHorizontal: space.gutter, paddingVertical: space.hair },
   head: { flexDirection: "row", alignItems: "center", paddingHorizontal: space.snug, paddingVertical: space.tight, gap: space.tight },

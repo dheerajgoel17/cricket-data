@@ -1,7 +1,8 @@
 // Loads the generated data files and joins player rows to their match. Works in the browser and in node tests:
 // pass `fetchJson(relativePath)`; the default uses fetch().
 import { teamInningNo } from "./filters.js";
-import { norm, sheetBucket } from "./util.js";
+import { ballCoverage, headToHeadRows } from "./matchups.js";
+import { FORMATS, norm, sheetBucket } from "./util.js";
 import { unwrap } from "./wrap.js";
 
 /** Optional matches.json columns: each is its own file under data/, so only the views that read it fetch it. */
@@ -147,6 +148,21 @@ export class Store {
     }
     await p;
     return d;
+  }
+
+  /**
+   * A player's records against named opponents in one format (official ball-by-ball, career): `vs` as batter, `vb` as bowler, each with how many of
+   * his innings the ball-by-ball covers, the side he has more balls on first. A side with nothing covered loads no file; a side with no records is left out.
+   */
+  async headToHead(pidx, fmt) {
+    const f = FORMATS.indexOf(fmt), n = this.shardOf(pidx);
+    const { bat, bowl } = await this.playerRows(pidx);
+    const sides = await Promise.all([["vs", bat], ["vb", bowl]].map(async ([side, list]) => {
+      const cover = ballCoverage(list, f);
+      return { side, cover, rows: cover.covered ? headToHeadRows((await this._shardFamily(n, side))[side], pidx, f) : [] };
+    }));
+    const balls = (s) => s.rows.reduce((sum, r) => sum + r.balls, 0);
+    return sides.filter((s) => s.rows.length).sort((x, y) => balls(y) - balls(x));
   }
 
   /** Load the optional player families (`mw`, `pt`, `ph`, `bw`) this view reads for one player. */

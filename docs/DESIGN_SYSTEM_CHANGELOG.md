@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-30 — web and app: player head to head, and the matchup "Average" row
+
+- **Path:** `matchup-splits.tsx` (web and app: new `PlayerHeadToHead`), `engine/matchups.js` (`rate`, `headToHeadRows`, `ballCoverage`), `store.headToHead`.
+- **Changed:** the player page lists records against named bowlers and batters, with how many innings the ball-by-ball covers; composed from the existing `DataTable`, `Button` and `Section`, no new variant or token. The Matchups row "Avg" held runs per ball; it is now "Average", runs per dismissal (empty while never out).
+- **Callers:** Player page (web and app); the design-system matchup preview.
+
 ## 2026-12-30 — app: data credit and licence
 
 - The app's Leagues tab ends with an About group (`Section` + `ListRow`, no new variant) opening the info sheet's new `data` topic; the info sheet can now carry one outside link (`Info.link`). The site already said this on its terms page.

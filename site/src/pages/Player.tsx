@@ -69,7 +69,7 @@ import { LineStepper } from "@/components/app/line-stepper";
 import { DismissalMix, OutcomeDonut } from "@/components/app/viz";
 import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
 import { PlayerPhaseHeat } from "@/components/app/phase-heat";
-import { PlayerMatchupSplits } from "@/components/app/matchup-splits";
+import { PlayerHeadToHead, PlayerMatchupSplits } from "@/components/app/matchup-splits";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { AnimatedNumber } from "@/components/app/animated-number";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -633,6 +633,8 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
       <PlayerPhaseHeat store={store} playerIdx={idx} fmt={fmt} />
 
       <PlayerMatchupSplits store={store} playerIdx={idx} fmt={fmt} />
+
+      <PlayerHeadToHead store={store} playerIdx={idx} fmt={fmt} />
 
       <div ref={tabRef} className="flex scroll-mt-[calc(var(--header-h)+var(--control)+var(--space-tight)*2)] flex-col gap-stack">
         <div><PillGroup sub layoutId="pl-tab" label="Sections" value={tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0]} onChange={switchTab} items={tabItems} /></div>
