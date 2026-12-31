@@ -552,7 +552,7 @@ def _lookup(task: BackfillTask, index: CREXSitemapIndex, browser) -> LookupResul
 def _already_in_cricsheet(store, task: BackfillTask) -> str | None:
     from .models import MatchRecord
     from .provisional import find_canonical
-    stub = MatchRecord(match_id="", date=task.date, team_a=task.team_a, team_b=task.team_b)
+    stub = MatchRecord(match_id="", date=task.date, team_a=task.team_a, team_b=task.team_b, gender=task.gender)
     try:
         canon = find_canonical(store, stub)
     except Exception:

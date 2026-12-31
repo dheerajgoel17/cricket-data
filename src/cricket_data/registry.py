@@ -466,8 +466,10 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
 
 
 # ---------------------------------------------------------------- combined reads
-def _fixture_key(d: str, a: str, b: str) -> tuple[str, frozenset]:
-    return d, frozenset({_team(a), _team(b)})
+def _fixture_key(d: str, m: dict) -> tuple[str, frozenset, str]:
+    """(date, sides, gender): the men's and the women's matches of two sides are two fixtures, though ``_team`` gives both the same names."""
+    a, b = m["team_a"], m["team_b"]
+    return d, frozenset({_team(a), _team(b)}), _gender(m.get("gender", ""), a)
 
 
 def _provisional_docs(store: Store) -> list[dict]:
@@ -499,7 +501,7 @@ def pending_provisional(store: Store) -> list[dict]:
     canon: dict[tuple, list[dict]] = defaultdict(list)
     for m in sorted(months):
         for r in store.read("matches", m):
-            canon[_fixture_key(r["date"], r["team_a"], r["team_b"])].append(r)
+            canon[_fixture_key(r["date"], r)].append(r)
     claimed = claimed_canonicals(store)
     out, seen, days = [], set(), defaultdict(list)
     taped = store.balls_match_ids()  # a fixture saved under two page names: keep the one whose ball-by-ball is stored
@@ -510,7 +512,7 @@ def pending_provisional(store: Store) -> list[dict]:
             continue
         if not (d.get("team_a") and d.get("team_b") and d.get("match_id")):
             continue  # without two sides and an id a saved match is not a fixture
-        keys = [_fixture_key((x + timedelta(days=i)).isoformat(), d["team_a"], d["team_b"]) for i in (-1, 0, 1)]
+        keys = [_fixture_key((x + timedelta(days=i)).isoformat(), d) for i in (-1, 0, 1)]
         if keys[1] in canon or d["match_id"] in seen:
             continue
         mark = meeting_mark(d)
