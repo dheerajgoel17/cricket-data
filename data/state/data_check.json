@@ -1,7 +1,7 @@
 {
- "checked": 34,
- "date": "2026-12-30",
- "failed": 26,
+ "checked": 33,
+ "date": "2026-12-31",
+ "failed": 27,
  "mixed_ids": {
   "0f60513c": [
    "5TS",
@@ -121,7 +121,7 @@
    "FFF"
   ]
  },
- "never_checked": 913,
+ "never_checked": 909,
  "score_mismatches": [
   {
    "field": "balls",
@@ -229,6 +229,104 @@
    "stored": 85
   },
   {
+   "field": "balls",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Ethan Cunningham",
+   "source": 256,
+   "stored": 228
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Ethan Cunningham",
+   "source": 75,
+   "stored": 68
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Imran Manack",
+   "source": 85,
+   "stored": 62
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Imran Manack",
+   "source": 20,
+   "stored": 17
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Josh Breed",
+   "source": 270,
+   "stored": 267
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Josh Breed",
+   "source": 141,
+   "stored": 140
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Kyle Simmonds",
+   "source": 450,
+   "stored": 438
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Kyle Simmonds",
+   "source": 131,
+   "stored": 128
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Siyabonga Mahima",
+   "source": 54,
+   "stored": 52
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Tshepo Moreki",
+   "source": 243,
+   "stored": 219
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Tshepo Moreki",
+   "source": 86,
+   "stored": 83
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Waco Bassick",
+   "source": 184,
+   "stored": 168
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Waco Bassick",
+   "source": 110,
+   "stored": 103
+  },
+  {
+   "field": "wickets",
+   "match_id": "crex-bol-vs-wp-26th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CO",
+   "player": "Waco Bassick",
+   "source": 5,
+   "stored": 4
+  },
+  {
    "field": "balls_bowled",
    "match_id": "crex-brd-vs-vid-5th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141F",
    "player": "Yash Kadam",
@@ -276,6 +374,20 @@
    "player": "Phil Mustard",
    "source": 45,
    "stored": 44
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-gha-vs-mit-7th-list-a-presidents-one-day-cup-2026-27-match-updates-15PF",
+   "player": "Atizaz Habib Khan",
+   "source": 49,
+   "stored": 48
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-gha-vs-mit-7th-list-a-presidents-one-day-cup-2026-27-match-updates-15PF",
+   "player": "Mohammad Basit",
+   "source": 74,
+   "stored": 75
   },
   {
    "field": "balls",
@@ -374,6 +486,76 @@
    "player": "Vidwath Kaverappa",
    "source": 1,
    "stored": 0
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Beyers Swanepoel",
+   "source": 228,
+   "stored": 222
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Beyers Swanepoel",
+   "source": 99,
+   "stored": 96
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Dayyaan Galiem",
+   "source": 198,
+   "stored": 186
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Dayyaan Galiem",
+   "source": 137,
+   "stored": 133
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Eathan Bosch",
+   "source": 142,
+   "stored": 148
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Eathan Bosch",
+   "source": 86,
+   "stored": 90
+  },
+  {
+   "field": "balls_bowled",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Eduan Eksteen",
+   "source": 192,
+   "stored": 204
+  },
+  {
+   "field": "runs_conceded",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Eduan Eksteen",
+   "source": 124,
+   "stored": 127
+  },
+  {
+   "field": "balls",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Nico Van Zyl",
+   "source": 34,
+   "stored": 16
+  },
+  {
+   "field": "runs",
+   "match_id": "crex-kng-vs-tit-27th-first-class-csa-4-day-series-division-1-2026-27-match-updates-15CP",
+   "player": "Nico Van Zyl",
+   "source": 16,
+   "stored": 3
   },
   {
    "field": "balls",
@@ -670,9 +852,17 @@
    "2767c22a",
    "abea75ef"
   ],
+  "5HV": [
+   "3b9f3af4",
+   "a9aef4bc"
+  ],
   "5UZ": [
    "3b1eae65",
    "4b31f3a3"
+  ],
+  "60G": [
+   "0abc33ff",
+   "88dcce54"
   ],
   "62T": [
    "9dbe266d",
@@ -718,10 +908,6 @@
    "add6bd03",
    "f4dad373"
   ],
-  "7LO": [
-   "9ef5256b",
-   "ae79a86f"
-  ],
   "84C": [
    "321ea9e8",
    "8ee227aa"
@@ -762,6 +948,10 @@
    "2e164e26",
    "a8307bfc"
   ],
+  "AMP": [
+   "52ded2ff",
+   "ee229588"
+  ],
   "AZ3": [
    "5dd5404c",
    "647e7d44"
@@ -790,10 +980,6 @@
   "B7T": [
    "5146794e",
    "72a33c58"
-  ],
-  "B82": [
-   "1c84109e",
-   "ee1d4616"
   ],
   "B8B": [
    "30058fe5",
@@ -867,6 +1053,10 @@
    "144a0692",
    "70202d16"
   ],
+  "HVE": [
+   "37820b76",
+   "69e63adb"
+  ],
   "HY6": [
    "2c5d40bc",
    "d5b0aa06"
@@ -874,6 +1064,14 @@
   "J6": [
    "0ebfb1ad",
    "8fb9483e"
+  ],
+  "J7H": [
+   "ac904275",
+   "dbcefbf2"
+  ],
+  "K1C": [
+   "034e7939",
+   "a0157ce4"
   ],
   "K7": [
    "105ea9b7",
@@ -918,10 +1116,6 @@
   "LS5": [
    "2d695f1c",
    "e407e22d"
-  ],
-  "M31": [
-   "1569122e",
-   "51b8b17b"
   ],
   "MAS": [
    "3af245e8",

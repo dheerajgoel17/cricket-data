@@ -1,4 +1,5 @@
 {
+  "checked": "2026-12-31",
   "date": "2026-10-30",
   "event": "Global T20 Canada",
   "gender": "male",
@@ -152,6 +153,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "21L",
       "stumpings": "2",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -171,6 +173,7 @@
       "runs": "83",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "JE",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -190,6 +193,7 @@
       "runs": "52",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "EOI",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -209,6 +213,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "1KL",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -228,6 +233,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1J5",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -247,6 +253,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4M",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -266,6 +273,7 @@
       "runs": "12",
       "runs_conceded": "22",
       "sixes": "1",
+      "source_player_id": "1JS",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "3"
@@ -285,6 +293,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "FDI",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "6"
@@ -304,6 +313,7 @@
       "runs": "0",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "I3",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -323,6 +333,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "C0U",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -342,6 +353,7 @@
       "runs": "0",
       "runs_conceded": "51",
       "sixes": "0",
+      "source_player_id": "QKB",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -361,6 +373,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "QKA",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -380,6 +393,7 @@
       "runs": "0",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "EG",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "1"
@@ -399,6 +413,7 @@
       "runs": "0",
       "runs_conceded": "37",
       "sixes": "0",
+      "source_player_id": "E5G",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "2"
@@ -418,6 +433,7 @@
       "runs": "2",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "BU6",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "1"
@@ -437,6 +453,7 @@
       "runs": "48",
       "runs_conceded": "28",
       "sixes": "2",
+      "source_player_id": "5ZX",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "0"
@@ -456,6 +473,7 @@
       "runs": "13",
       "runs_conceded": "28",
       "sixes": "2",
+      "source_player_id": "84F",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "1"
@@ -475,6 +493,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "6HC",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "1"
@@ -494,6 +513,7 @@
       "runs": "14",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "EBI",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "0"
@@ -513,6 +533,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6JX",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "0"
@@ -532,6 +553,7 @@
       "runs": "81",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "6WQ",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "0"
@@ -551,6 +573,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "20U",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "0"
@@ -570,6 +593,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "2HU",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "0"
@@ -589,6 +613,7 @@
       "runs": "15",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AMP",
       "stumpings": "0",
       "team": "Brampton Blazers",
       "wickets": "0"
