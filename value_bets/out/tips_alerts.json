@@ -1,34 +1,14 @@
 {
- "generated_at_utc": "2026-12-31T23:38:19Z",
+ "generated_at_utc": "2026-12-31T23:49:19Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
-  {
-   "match": "Australia v New Zealand",
-   "match_id": "aus-vs-nz-3rd-test-new-zealand-tour-of-australia-2026-27-match-updates-1180",
-   "start_utc": "2026-12-25T23:30Z",
-   "format": "Test",
-   "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 38.1,
-   "kind": "prop",
-   "market": ""
-  },
-  {
-   "match": "Australia v New Zealand",
-   "match_id": "aus-vs-nz-3rd-test-new-zealand-tour-of-australia-2026-27-match-updates-1180",
-   "start_utc": "2026-12-25T23:30Z",
-   "format": "Test",
-   "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 38.1,
-   "kind": "prop",
-   "market": ""
-  },
   {
    "match": "South Africa v England",
    "match_id": "eng-vs-sa-2nd-test-england-tour-of-south-africa-2026-27-match-updates-10MI",
    "start_utc": "2026-12-26T08:00Z",
    "format": "Test",
    "ended_utc": "2026-12-30T18:00:00Z",
-   "hours_after_end": 29.6,
+   "hours_after_end": 29.8,
    "kind": "prop",
    "market": ""
   }
