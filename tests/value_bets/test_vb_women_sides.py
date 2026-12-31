@@ -30,7 +30,7 @@ def test_the_scraped_match_adds_to_the_official_sides_rating():
     now = pd.Timestamp("2026-12-10")
     spelled = [h._features(h.R, h.N, h.venue, h.h2h, a, b, "female", "T20", "Ground", now) for a, b in (("Alpha", "Beta"), ("Alpha Women", "Beta Women"))]
     assert spelled[0] == spelled[1]
-    assert spelled[0]["h2h"] > 0 and len(h.h2h[("female", "T20", "Alpha", "Beta")]) == 2 and h.venue[("Alpha", "female", "Ground")] == 2
+    assert spelled[0]["h2h"] > 0 and len(h.h2h[("female", "T20", "Alpha", "Beta")]) == 2 and h.venue[("Alpha", "female", "ground")] == 2
 
 
 def test_a_mens_side_keeps_its_name_as_written():

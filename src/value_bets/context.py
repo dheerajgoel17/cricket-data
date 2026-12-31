@@ -9,6 +9,8 @@ import math
 import re
 from collections import defaultdict
 
+from cricket_site.registers import ground_key
+
 from . import config
 
 H_FORM = 540.0   # days, player form half-life
@@ -213,7 +215,7 @@ def build(players_df, record_from_day=None):
             j += 1
         grp = recs[i:j]
         r0 = grp[0]
-        fmt, g, venue, day = r0["fmt"], r0["gender"], norm_venue(r0["venue"]), r0["day"]
+        fmt, g, venue, day = r0["fmt"], r0["gender"], ground_key(r0["venue"]), r0["day"]
         intl = r0["team_type"] == "international"
         if record_from_day is not None and day >= record_from_day:
             for r in grp:
