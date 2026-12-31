@@ -1,25 +1,27 @@
-# Cricket value bets - 2026-12-31 13:01 IST
+# Cricket value bets - 2026-12-31 14:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
-- **moviodds_bet365**: ok, 28 prices
+- **moviodds_bet365**: ok, 26 prices
 - **smarkets**: ok, 469 prices
-- **feedg**: ok, 16 prices, 3 events
-- **feedl**: ok, 791 prices, 18 events
-- **feedk**: ok, 428 prices, 10 events
-- **feede**: ok, 268 prices, 13 events
+- **feedl**: ok, 704 prices, 17 events
+- **feedg**: ok, 16 prices, 2 events
+- **feedk**: ok, 368 prices, 9 events
+- **feede**: ok, 248 prices, 12 events
 - **feedf**: ok, 242 prices, 6 events
-- **feedj**: ok, 524 prices, 9 events
+- **feedj**: ok, 524 prices, 8 events
 - **feedh**: ok, 1677 prices, 22 events
-- **feedi**: ok, 1925 prices, 20 events
+- **feedi**: ok, 1937 prices, 20 events
 
-Matches starting in next 168h: **24**, markets priced: **385**, value bets: **15** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **23**, markets priced: **365**, value bets: **17** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
+| 01-01 09:45 IST | Melbourne Renegades vs Sydney Sixers | To score 50 - Josh Philippe | Josh Philippe 50+ no | 1.36 @ feedi_d | 1.26 | 0.8492 | 8.1% | 2.00% | medium |
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | 1st innings - Silk, Jordan total | Jordan Silk under 15.5 | 1.90 @ feedf_p | 1.79 | 0.6321 | 6.3% | 1.75% | medium |
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | 1st innings - Shaw, Lachlan total | Lachlan Shaw under 16.5 | 1.90 @ feedf_p | 1.80 | 0.6215 | 5.4% | 1.50% | medium |
+| 01-01 13:45 IST | Brisbane Heat vs Hobart Hurricanes | G9181 batter_sixes | Bevon Jacobs under 0.5 | 2.75 @ feedi_d | 2.46 | 0.474 | 11.6% | 1.66% | medium |
 | 01-01 13:45 IST | Brisbane Heat vs Hobart Hurricanes | 1st innings - Weibgen, Hugh total | Hugh Weibgen under 18.5 | 1.90 @ feedf_p | 1.79 | 0.6334 | 6.3% | 1.76% | medium |
 | 01-02 04:30 IST | Northern Brave W vs Auckland Hearts W | 1st innings - Wolland, Eve total | Eve Wolland under 14.5 | 1.90 @ feedf_p | 1.78 | 0.6378 | 6.8% | 1.88% | medium |
 | 01-02 05:00 IST | Wellington Blaze W vs Otago Sparks W | 1st innings - Perry, Ellyse total | Ellyse Perry under 30.5 | 1.90 @ feedf_p | 1.76 | 0.6496 | 7.8% | 2.00% | medium |
@@ -35,8 +37,10 @@ Matches starting in next 168h: **24**, markets priced: **385**, value bets: **15
 | 01-04 05:00 IST | Australia vs New Zealand | G9182 batter_fours | Henry Nicholls under 7.5 | 1.91 @ feedi_d | 1.82 | 0.6309 | 5.2% | 1.42% | low |
 
 ### Why / notes per bet
+- **Melbourne Renegades vs Sydney Sixers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 85% vs market 75% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 41.3; last 5: 28, 40, 42, 94, 19), bats in 92% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 22.3; vs Melbourne Renegades: 14 inns avg 34.0; context adj: opposition strength +3%. Notes: 5 market source(s) for fair price; model 0.849 vs market 0.746; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Melbourne Renegades vs Sydney Sixers / 1st innings - Silk, Jordan total / Jordan Silk under 15.5** - why: Model 63% vs market 50% for under 15.5 runs; form 18.4 runs/inn recency-weighted T20 (n_eff 15.8; last 5: 12, 21, 4, 17, 6), bats in 75% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 24.4; vs Melbourne Renegades: 13 inns avg 21.2; context adj: opposition strength +3%. Notes: 3 market source(s) for fair price; model 0.632 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Melbourne Renegades vs Sydney Sixers / 1st innings - Shaw, Lachlan total / Lachlan Shaw under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 16.4 runs/inn recency-weighted T20 (n_eff 13.9; last 5: 36, 1, 47, 15, 4), bats in 86% of games played; at Melbourne Cricket Ground, Melbourne: 2 inns avg 14.5; vs Melbourne Renegades: 1 inns avg 1.0; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.622 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Brisbane Heat vs Hobart Hurricanes / G9181 batter_sixes / Bevon Jacobs under 0.5** - why: Model 47% vs market 35% for under 0.5 sixes; form 1.7 sixes/inn recency-weighted T20 (n_eff 30.9; last 5: 6, 1, 2, 2, 0), bats in 90% of games played; at The Gabba, Brisbane: 1 inns avg 6.0; vs Hobart Hurricanes: 1 inns avg 2.0; context adj: venue environment +2%; weather: high humidity 76%. Notes: 2 market source(s) for fair price; model 0.474 vs market 0.350; assumes bet void if player doesn't bat/bowl - check book rules
 - **Brisbane Heat vs Hobart Hurricanes / 1st innings - Weibgen, Hugh total / Hugh Weibgen under 18.5** - why: Model 63% vs market 50% for under 18.5 runs; form 18.0 runs/inn recency-weighted T20 (n_eff 11.1; last 5: 13, 0, 55, 4, 29), bats in 87% of games played; at The Gabba, Brisbane: 1 inns avg 13.0; vs Hobart Hurricanes: 1 inns avg 4.0; context adj: opposition strength +6%; weather: high humidity 76%. Notes: 6 market source(s) for fair price; model 0.633 vs market 0.499; assumes bet void if player doesn't bat/bowl - check book rules
 - **Northern Brave W vs Auckland Hearts W / 1st innings - Wolland, Eve total / Eve Wolland under 14.5** - why: Model 64% vs market 50% for under 14.5 runs; form 13.0 runs/inn recency-weighted T20 (n_eff 10.6; last 5: 4, 34, 0, 2, 0), bats in 89% of games played; at Seddon Park, Hamilton: 8 inns avg 9.1; vs Auckland Women: 1 inns avg 34.0; context adj: opposition strength +3%; weather: rain chance up to 80%, cloud cover 100%. Notes: 3 market source(s) for fair price; model 0.638 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 80% rain chance, 1.1 mm forecast during the match - shortened match or void props possible
 - **Wellington Blaze W vs Otago Sparks W / 1st innings - Perry, Ellyse total / Ellyse Perry under 30.5** - why: Model 65% vs market 50% for under 30.5 runs; form 31.8 runs/inn recency-weighted T20 (n_eff 78.6; last 5: 40, 23, 1, 58, 84), bats in 96% of games played; at Basin Reserve, Wellington: 2 inns avg 22.5; vs Otago Women: 1 inns avg 40.0; weather: rain chance up to 99%, high humidity 96%, cloud cover 100%. Notes: 4 market source(s) for fair price; model 0.650 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 99% rain chance, 13.5 mm forecast during the match - shortened match or void props possible
@@ -59,4 +63,4 @@ Matches starting in next 168h: **24**, markets priced: **385**, value bets: **15
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 133.2s. Snapshot: `odds_20261231T073108Z.jsonl.gz`
+Runtime 117.9s. Snapshot: `odds_20261231T083057Z.jsonl.gz`

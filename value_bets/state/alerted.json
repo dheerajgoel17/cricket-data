@@ -4,16 +4,6 @@
   "start_utc": "2027-01-01T05:00:00Z",
   "alerted_at": "2026-12-28T06:33:58.373155+00:00"
  },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-31|batter_runs||Mackenzie Harvey under 17.5|17.5|under": {
-  "edge": 0.0642,
-  "start_utc": "2026-12-31T08:15:00Z",
-  "alerted_at": "2026-12-30T00:33:03.659518+00:00"
- },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-31|batter_runs||Ben Stokes under 18.5|18.5|under": {
-  "edge": 0.0729,
-  "start_utc": "2026-12-31T08:15:00Z",
-  "alerted_at": "2026-12-30T08:32:45.877163+00:00"
- },
  "male|India|Zimbabwe|2027-01-03|batter_milestone||Virat Kohli 50+ no|49.5|under": {
   "edge": 0.0801,
   "start_utc": "2027-01-03T08:30:00Z",
