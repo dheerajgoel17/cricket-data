@@ -402,3 +402,49 @@ def test_a_minted_row_joins_the_id_the_source_key_gives_the_same_name_on_the_sam
     ids = {f.stem: json.loads(f.read_text())["players"][0]["player_id"] for f in (keyed, old, other_side)}
     assert ids == {"m3": "e94d2d50", "m2": "e94d2d50", "m9": minted}
     assert link_players(store)["files_changed"] == 0
+
+
+def _moved_setup(tmp_path, extra=()):
+    """Base knows "L Johnson" for Otago only; Central Stags is a side Base covers without him. ``extra``: more (name, id) on Otago."""
+    store = Store(tmp_path)
+    for mid, team, players in (("o1", "Otago", (("L Johnson", "a573ad7a"), *extra)), ("c1", "Central Stags", (("W Young", "11111111"),))):
+        store.upsert([MatchRecord(match_id=mid, date="2025-02-01", match_type="T20", team_type="club", gender="male", event="e", venue="v",
+                                  team_a=team, team_b="Auckland", winner=team, status="canonical", source="cricsheet",
+                                  players=[PlayerPerf(match_id=mid, date="2025-02-01", player=n, player_id=pid, team=team, opponent="Auckland",
+                                                      runs=10) for n, pid in players])])
+
+    def row(mid, day, team, name, key, pid=""):
+        f = tmp_path / "provisional" / f"{mid}.json"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        pl = {"player": name, "team": team, "player_id": pid, **({"source_player_id": key} if key else {})}
+        f.write_text(json.dumps({"match_id": mid, "date": day, "gender": "male", "players": [pl]}))
+        return f
+
+    return store, row
+
+
+def _ids(*files):
+    return [json.loads(f.read_text())["players"][0]["player_id"] for f in files]
+
+
+def test_a_player_who_moved_is_found_by_the_sources_player_number(tmp_path):
+    store, row = _moved_setup(tmp_path)
+    before = row("p1", "2026-12-20", "Otago", "Llew Johnson", "5GF")
+    after = row("p2", "2026-12-27", "Central Stags", "Llew Johnson", "5GF")
+    other_name = row("p3", "2026-12-28", "Central Stags", "Lou Johnson", "5GF")
+    no_number = row("p4", "2026-12-29", "Central Stags", "Llew Johnson", "")
+    link_players(store)
+    link_players(store)  # the second run is what sees the first run's link, and changes nothing after it
+    assert _ids(before, after, other_name, no_number) == ["a573ad7a", "a573ad7a", "", ""]
+
+
+def test_the_players_number_decides_nothing_when_it_is_not_one_person(tmp_path):
+    store, row = _moved_setup(tmp_path, extra=(("LM Johnson", "22222222"),))
+    row("p1", "2026-12-20", "Otago", "Llew Johnson", "5GF", pid="a573ad7a")
+    row("p2", "2026-12-21", "Otago", "Llew Johnson", "5GF", pid="22222222")  # one number, two players
+    shared = row("p3", "2026-12-27", "Central Stags", "Llew Johnson", "5GF")
+    row("p4", "2026-12-20", "Otago", "Llew Johnson", "7AA", pid="a573ad7a")
+    row("p5", "2026-12-21", "Otago", "Llew Johnson", "7BB", pid="a573ad7a")  # one player, two numbers: namesakes under one id, or a wrong link
+    twice = row("p6", "2026-12-27", "Central Stags", "Llew Johnson", "7AA")
+    link_players(store)
+    assert _ids(shared, twice) == ["", ""]
