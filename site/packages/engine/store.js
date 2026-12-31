@@ -7,6 +7,31 @@ import { unwrap } from "./wrap.js";
 /** Optional matches.json columns: each is its own file under data/, so only the views that read it fetch it. */
 export const MATCH_COLUMN_FILES = { ov: "matches-ov.json", fow: "matches-fow.json", fowb: "matches-fowb.json" };
 
+/** An innings row of the slim match file holds its batting side and nothing else. Reading any other figure throws, so no view can show a zero for one that is not loaded. */
+const SIDE_ONLY = Object.create(Array.prototype);
+for (let k = 1; k < 32; k++) Object.defineProperty(SIDE_ONLY, k, { get() { throw new Error("innings figures are not loaded: await store.ready before reading them"); } });
+
+/** `matches-core.json` (build.py `split_matches`) in the shape of matches.json, each innings cut to its batting side. */
+function fromCore({ it, ...M }) {
+  M.inn = it.map((sides, m) => sides.map((s) => Object.setPrototypeOf([s === 0 ? M.a[m] : s === 1 ? M.b[m] : -1 - s], SIDE_ONLY)));
+  return M;
+}
+
+/** The rest of each innings (`matches-inn.json`) joined onto a slim table; false when the two are not parts of one build. */
+function addInnings(M, doc) {
+  if (!M.stamp) return true; // already whole
+  if (doc?.stamp !== M.stamp) return false;
+  let k = 0;
+  M.inn = M.inn.map((rows) => rows.map(([side]) => {
+    const row = [side];
+    for (const col of doc.cols) row.push(col[k]);
+    row.push(...doc.tops[k++]);
+    return row;
+  }));
+  delete M.stamp;
+  return true;
+}
+
 /**
  * @param {{ base?: string, fetchJson?: (p: string) => Promise<any>, urlFor?: (url: string) => string, wrapKey?: string, deferMatches?: boolean, lazyMatches?: boolean }} [opts]
  * `urlFor`: maps each file's URL before it is fetched (the site adds a content version, so the browser can keep the file for good).
@@ -37,8 +62,18 @@ export async function createStore({ base = "data/", fetchJson, urlFor, wrapKey, 
   };
   if (matchesP) store.ready = matchesP.then(attach);
   else {
-    let history;
-    Object.defineProperty(store, "ready", { get: () => history ||= get("matches.json").then(attach) });
+    // The site reads the same table in two parts (build.py `split_matches`): smaller together, and the player page needs only the first.
+    // A build without them has matches.json alone, which is what every other reader of the data takes.
+    let part, history, view;
+    const core = () => part ||= get("matches-core.json").then(fromCore);
+    const whole = () => get("matches.json").then(attach);
+    const both = () => Promise.all([core(), get("matches-inn.json")]).then(([M, doc]) => (addInnings(M, doc) ? attach(M) : whole()), whole);
+    Object.defineProperty(store, "ready", { get: () => history ||= both() });
+    // A view of this store over the first part, for a page that reads only each innings' side. The store's own `M` stays absent until the whole table is in.
+    store.slim = () => history || (view ||= core().then((M) => {
+      store.columns = M; // the resolver's activity counts need only the match columns
+      return Object.assign(Object.create(store), { M, n: M.id.length, _columns: new Map() });
+    }, () => store.ready));
   }
   if (!deferMatches) await store.ready;
   return store;

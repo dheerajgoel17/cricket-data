@@ -8,6 +8,7 @@ Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   matches.json   one column per field, one entry per match (+ per-innings market aggregates); without the optional tapes below
   matches-ov.json / matches-fow.json / matches-fowb.json   the optional per-innings columns (`ov`, `fow`, `fowb`; -ov also `tgo`, the length of a cut chase), same columnar shape,
                  fetched by the views that draw them (`store.loadColumns`), never on the home first load
+  matches-core.json / matches-inn.json   matches.json again in two parts for the site (``split_matches``): the player page reads only the first
   p/NN.json      player shards: batting rows, bowling spells, fielding and XI; the optional families sit in their own
                  p/NN-mw.json (batter vs pace/spin), p/NN-bw.json (bowler vs LHB/RHB), p/NN-ph.json (PP / middle / death) and
                  p/NN-pt.json (partnerships) files and are loaded with store.loadPlayerFamilies when a view reads them
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -1124,6 +1126,21 @@ def link_identity(cx: dict, names: dict[str, str], vb_dir: Path | None, data_dir
     return table, review, {"photo_shared": len(also), "priced_players": len(books), "priced_with_photo": len(faces(cx, set(books), stock or set()))}
 
 
+def split_matches(cols: dict) -> tuple[dict, dict]:
+    """``matches.json`` again in two parts, for the site. ``matches-core.json`` is the match columns with each innings cut to its batting side (``it``, per match:
+    0 for side ``a``, 1 for side ``b``, else -1 - team). ``matches-inn.json`` is the other innings figures, one list per field of parse.INN_STATS over every
+    innings in order (``cols``), and each innings' top scorers (``tops``). The player page reads only the first (engine/store.js ``slim``). Both carry one
+    ``stamp``, so parts of two builds are never joined."""
+    inn = cols["inn"]
+    rows = [r for match in inn for r in match]
+    width = 1 + len(INN_STATS)
+    stamp = hashlib.sha1(json.dumps([cols["id"], inn], separators=(",", ":")).encode()).hexdigest()[:12]
+    sides = [[0 if r[0] == a else 1 if r[0] == b else -1 - r[0] for r in match] for match, a, b in zip(inn, cols["a"], cols["b"], strict=True)]
+    core = {k: v for k, v in cols.items() if k != "inn"}
+    core.update(it=sides, stamp=stamp)
+    return core, {"stamp": stamp, "cols": [[r[k] for r in rows] for k in range(1, width)], "tops": [r[width:] for r in rows]}
+
+
 def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo: dict[str, str] | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     (out / "p").mkdir(exist_ok=True)
@@ -1157,6 +1174,8 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
         extra = {"tgo": A["tgo"]} if name == "ov" and A.get("tgo") else {}  # read by the chase chart only, so no other page pays for it
         (out / f"matches-{name}.json").write_text(dump({name: cols.pop(name), **extra}), encoding="utf-8")
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
+    for name, doc in zip(("matches-core.json", "matches-inn.json"), split_matches(cols), strict=True):
+        (out / name).write_text(dump(doc), encoding="utf-8")
     ps = A["pstat"]
     pcols = {"id": A["pids"], "nm": [names.get(p, p) for p in A["pids"]],
              "g": [ps[p]["g"] for p in A["pids"]], "last": [ps[p]["last"] for p in A["pids"]],

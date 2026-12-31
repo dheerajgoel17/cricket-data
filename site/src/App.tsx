@@ -8,7 +8,7 @@ import { ErrorBoundary } from "@/components/app/error-boundary";
 import { HomePage } from "@/pages/Home";
 import { EmptyState } from "@/components/app/empty-state";
 import { Button } from "@/components/ui/button";
-import { useData } from "@/lib/data";
+import { StoreView, useData } from "@/lib/data";
 import { initGa, track, trackPage } from "@/lib/ga";
 import { setTitle } from "@/lib/title";
 import { LiveHotPoller } from "@/lib/live-polling";
@@ -69,7 +69,7 @@ function Analytics() {
   return null;
 }
 
-/** Every page except home reads matches.json. Home paints the rail from the fixture file while that download finishes. */
+/** Every page except home and the player page reads the whole match table. Home paints the rail from the fixture file while that download finishes. */
 function HistoryGate() {
   const { matchesReady, loadHistory } = useData();
   const [error, setError] = useState(false);
@@ -81,6 +81,22 @@ function HistoryGate() {
   if (error && !matchesReady) return <EmptyState title="Could not load match history" body="Reload to try again." />;
   if (matchesReady === false) return <PageSkeleton />;
   return <Outlet />;
+}
+
+/** The player page reads only each innings' side, so it opens on the first part of the match table; the figures are fetched when another page needs them. */
+function PlayerGate() {
+  const { store, matchesReady } = useData();
+  const [view, setView] = useState<typeof store | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    let current = true;
+    if (matchesReady === false) void (store.slim?.() ?? store.ready).then((v: typeof store) => { if (current) setView(v); }, () => { if (current) setError(true); });
+    return () => { current = false; };
+  }, [store, matchesReady]);
+  const whole = matchesReady !== false;
+  if (error && !whole) return <EmptyState title="Could not load match history" body="Reload to try again." />;
+  if (!whole && !view) return <PageSkeleton />;
+  return <StoreView store={whole ? store : view}><Outlet /></StoreView>;
 }
 
 function BlogRedirect() {
@@ -116,6 +132,7 @@ export function App() {
           <Route element={<Shell />}>
             <Route index element={<HomePage />} />
             <Route path="tips" element={<TipsPage />} />
+            <Route element={<PlayerGate />}><Route path="player/:id" element={<Player />} /></Route>
             <Route element={<HistoryGate />}>
             <Route path="fixtures" element={<Navigate to="/" replace />} />
             <Route path="fixture/*" element={<FixturePage />} />
@@ -132,7 +149,6 @@ export function App() {
             <Route path="admin/sources" element={<AdminSourcesPage />} />
             <Route path="auth/callback" element={<AuthCallbackPage />} />
             <Route path="players" element={<PlayersPage />} />
-            <Route path="player/:id" element={<Player />} />
             <Route path="umpires" element={<UmpiresPage />} />
             <Route path="umpire/:id" element={<Umpire />} />
             <Route path="teams" element={<TeamsPage />} />
