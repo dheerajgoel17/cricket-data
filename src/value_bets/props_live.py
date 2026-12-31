@@ -5,11 +5,13 @@ import pickle
 import pandas as pd
 from rapidfuzz import fuzz, process
 
+from cricket_site import registers
+
 from . import config, context, history
 from . import propmodel as pm
 
 D0 = pd.Timestamp("2000-01-01")
-CACHE_VERSION = 2
+CACHE_VERSION = 3
 LABEL = {"wx": "weather", "ven": "at this venue", "opp": "vs this opposition", "env": "venue environment",
          "oppstr": "opposition strength", "h2h": "team H2H context", "intl": "international match",
          "p_bat": "batting frequency (role)", "p_bowl": "bowling frequency (role)"}
@@ -57,14 +59,19 @@ class PropEngine:
         self.intl_teams = set(intl.team_a) | set(intl.team_b)
 
     def venue_key(self, raw, fmt, g):
-        """Match a source venue name ('M.Chinnaswamy Stadium, Bangalore') to a history venue key."""
-        v = context.norm_venue(raw)
+        """Match a source venue name ('M.Chinnaswamy Stadium, Bangalore') to a history ground key (``registers.ground_key``).
+
+        A name several grounds share is matched by its town only; the near-spelling match is for the other names."""
+        v = registers.ground_key(raw)
         if not v:
             return None
         pool = self.venues.get((fmt, g)) or set()
-        if v in pool:
-            return v
-        best = process.extractOne(v, list(pool), scorer=fuzz.token_set_ratio) if pool else None
+        if known := registers.match_ground(raw, pool):
+            return known
+        if v.partition("|")[0] in registers.SHARED_GROUNDS:
+            return None
+        plain = sorted(k for k in pool if "|" not in k and k not in registers.SHARED_GROUNDS)
+        best = process.extractOne(v, plain, scorer=fuzz.token_set_ratio) if plain else None
         return best[0] if best and best[1] >= 90 else None
 
     def features(self, stat, pid, team, opp, venue_key, fmt, g):

@@ -9,6 +9,7 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
+from cricket_site.registers import ground_key
 from cricket_site.sides import plain_side
 
 from . import config
@@ -125,9 +126,9 @@ class History:
                     N[ka] += 1
                     N[kb] += 1
                 h2h[(g, f) + tuple(sorted((a, b)))].append((r.date, won if y != 0.5 else None))
-            if isinstance(r.venue, str):
-                venue[(a, g, r.venue)] += 1
-                venue[(b, g, r.venue)] += 1
+            if ground := ground_key(r.venue):
+                venue[(a, g, ground)] += 1
+                venue[(b, g, ground)] += 1
         self.R, self.N, self.venue, self.h2h = R, N, venue, h2h
         self.train = pd.DataFrame(rows)
 
@@ -144,8 +145,8 @@ class History:
         ra, na = self.rating(a, g, f, R, N)
         rb, nb = self.rating(b, g, f, R, N)
         home = 0.0
-        if isinstance(ven, str):
-            va, vb = venue.get((a, g, ven), 0), venue.get((b, g, ven), 0)
+        if ground := ground_key(ven):
+            va, vb = venue.get((a, g, ground), 0), venue.get((b, g, ground), 0)
             if va >= 3 and va > 2 * vb:
                 home = 1.0
             elif vb >= 3 and vb > 2 * va:

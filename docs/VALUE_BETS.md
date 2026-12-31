@@ -93,6 +93,9 @@ When hunting a **new odds engine** (not another brand on Feed J / K / E / H / I)
   form (half-life 540 d, same format and gender, other formats at ¼ weight). Role proxies: batting/bowling frequency, balls faced and
   overs per spell. Player-at-venue and player-vs-opposition splits are shrunk toward the player's own form (k = 6). Venue environment
   (k = 60). Opposition bowling and batting strength (half-life 365 d, k = 40). Team H2H batting context (k = 40). International flag.
+* A ground is keyed by the website's rules (`registers.ground_key`, the Python copy of `sameVenue` in `engine/markets.js`): old and sponsor
+  names are one ground, and a name several grounds share ("County Ground", "National Stadium") keeps its town. The match-winner model's home
+  counts use the same key. Weather keeps its own location key, which is the full venue string.
 * `propmodel.py`: a negative-binomial GLM per stat × format. Context terms are kept only if they improve 2023–24 validation log-loss
   (forward selection); 2025–26 is held out for the test.
 * Milestone ladders are anchored on the same player's de-vigged O/U market. Top batter/bowler use a Monte Carlo that is then
