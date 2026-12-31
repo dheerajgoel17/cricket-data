@@ -29,7 +29,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .crex_assets import fold
-from .sides import side_key
+from .sides import side_key, women_only
 
 WOMEN = re.compile(r"\(w\)|\(wom\)|\bwomen\b|\bwbbl\b|\bwomen's\b", re.I)
 # demonym on the source's player page -> the national side's name as Base spells it, folded
@@ -241,7 +241,7 @@ def suggest(names: dict[str, list[dict]], base: dict[str, dict], sitemap, fetch_
         for c in ctxs:
             for side in re.split(r"\s+vs\s+", c.get("match", ""), flags=re.I):
                 teams.add(clean_team(side))
-            women = women or bool(WOMEN.search(f"{c.get('match', '')} {c.get('competition', '')}"))
+            women = women or bool(WOMEN.search(f"{c.get('match', '')} {c.get('competition', '')}")) or women_only(c.get("match"))
         gender = "female" if women else "male"
         cands = base_candidates(raw, gender, base, since)
         pid, why, why_not = choose(raw, cands, teams, base)
