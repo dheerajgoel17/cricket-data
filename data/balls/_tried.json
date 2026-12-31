@@ -3,6 +3,12 @@
 1,
 "2026-12-23T17:08:41"
 ],
+"crex-aa-vs-uab-28th-t10-abu-dhabi-t10-league-2026-match-updates-14WI": [
+0,
+"2026-12-31T19:05:24",
+2,
+""
+],
 "crex-aa-vs-uab-qualifier-1-abu-dhabi-t10-league-2026-match-updates-14WL": [
 1,
 "2026-12-22T21:57:38"
@@ -12,8 +18,10 @@
 "2026-12-22T21:57:38"
 ],
 "crex-aa-vs-yl-24th-t10-abu-dhabi-t10-league-2026-match-updates-14WE": [
-1,
-"2026-12-23T03:04:25"
+0,
+"2026-12-31T19:05:24",
+2,
+""
 ],
 "crex-abd-vs-dub-11th-t20-emirates-d20-league-2026-match-updates-14YO": [
 1,
@@ -326,12 +334,14 @@
 "2026-12-22T21:57:38"
 ],
 "crex-afg-vs-ind-28th-match-world-cup-2019-match-updates-L0": [
-6,
-"2026-12-19T00:22:50"
+1,
+"2026-12-31T19:05:24",
+2,
+"innings: balls 0 vs scorecard 2"
 ],
 "crex-afg-vs-ind-2nd-odi-afghanistan-tour-of-india-2026-match-updates-10ZE": [
-1,
-"2026-12-31T17:07:03",
+2,
+"2026-12-31T19:05:24",
 2,
 "bat: innings 2 wickets 9 vs card 10"
 ],
@@ -344,10 +354,10 @@
 "2026-12-22T20:58:08"
 ],
 "crex-afg-vs-ind-9th-match-world-cup-2023-match-updates-L49": [
-1,
-"2026-12-31T17:07:03",
 2,
-"bat: innings 1 Rahmat Shah [16, 21, 3, 0] vs card [16, 22, 3, 0] (runs, balls, 4s, 6s)"
+"2026-12-31T19:05:24",
+2,
+"no feed"
 ],
 "crex-afg-vs-ind-final-asian-games-mens-t20-2023-match-updates-MFC": [
 3,
@@ -756,6 +766,12 @@
 "crex-asm-vs-ker-104th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WLP": [
 1,
 "2026-12-26T17:03:08"
+],
+"crex-asm-vs-ker-82nd-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-1408": [
+0,
+"2026-12-31T19:05:24",
+2,
+""
 ],
 "crex-asm-vs-mum-60th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKK": [
 1,
@@ -2583,6 +2599,12 @@
 1,
 "2026-12-29T11:11:39"
 ],
+"crex-guj-vs-vid-65th-match-syed-mushtaq-ali-trophy-elite-2026-match-updates-13ZT": [
+0,
+"2026-12-31T19:05:24",
+2,
+""
+],
 "crex-har-vs-hp-67th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WKO": [
 1,
 "2026-12-26T22:55:41"
@@ -2912,20 +2934,24 @@
 "2026-12-09T17:08:22"
 ],
 "crex-ind-vs-nz-1st-odi-new-zealand-women-tour-of-india-2003-04-match-updates-EIG": [
-6,
-"2026-12-19T01:07:15"
+1,
+"2026-12-31T19:05:24",
+2,
+"no feed"
 ],
 "crex-ind-vs-nz-1st-test-new-zealand-women-tour-of-india-2003-04-match-updates-EIF": [
 11,
 "2026-12-25T18:57:27"
 ],
 "crex-ind-vs-nz-2nd-odi-new-zealand-women-tour-of-india-2003-04-match-updates-EIH": [
-6,
-"2026-12-19T00:22:50"
+1,
+"2026-12-31T19:05:24",
+2,
+"no feed"
 ],
 "crex-ind-vs-nz-3rd-odi-india-tour-of-new-zealand-2026-match-updates-12JJ": [
-1,
-"2026-12-31T17:07:03",
+2,
+"2026-12-31T19:05:24",
 2,
 "no feed"
 ],
@@ -4047,6 +4073,12 @@
 1,
 "2026-12-30T11:03:53"
 ],
+"crex-nep-vs-pak-a-12th-match-mens-asia-cup-rising-stars-2026-match-updates-1513": [
+0,
+"2026-12-31T19:05:24",
+2,
+""
+],
 "crex-nep-vs-pak-a-12th-one-day-mens-asia-cup-rising-stars-2026-match-updates-1513": [
 0,
 "2026-12-31T18:39:03",
@@ -4222,6 +4254,12 @@
 "crex-pak-a-vs-uae-3rd-match-mens-asia-cup-rising-stars-2026-match-updates-150U": [
 22,
 "2026-12-20T15:14:10"
+],
+"crex-pak-a-vs-uae-3rd-one-day-mens-asia-cup-rising-stars-2026-match-updates-150U": [
+0,
+"2026-12-31T19:05:24",
+2,
+""
 ],
 "crex-pak-s-vs-uae-s-3rd-match-hong-kong-sixes-2026-match-updates-14UK": [
 1,
