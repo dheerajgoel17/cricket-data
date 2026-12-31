@@ -129,7 +129,7 @@ def test_an_unplaced_player_stays_open_even_when_the_match_has_results(tmp_path,
     patches = []
     monkeypatch.setattr(ledger, "_patch_settled", lambda *a, **k: patches.append(a))
     out = ledger.settle(tmp_path / "archive")
-    assert out["settled"] == 0 and out["left_open"] == 1 and out["void"] == 0 and not patches
+    assert out["settled"] == 0 and out["left_open"] == 1 and not patches
 
 
 def test_upsert_noop_without_secrets(monkeypatch):
@@ -200,3 +200,82 @@ def test_fetch_by_keys_url_encodes_spaces():
     assert out == {} and len(seen) == 1
     assert " " not in seen[0].split("?", 1)[1]  # query string has no raw spaces
     assert "Adelaide%20Strikers%20Women" in seen[0]
+
+
+def _file(root, name, match, start, results=(), lines=(), **extra):
+    (root / "2026-12").mkdir(parents=True, exist_ok=True)
+    (root / "2026-12" / f"{name}.json").write_text(json.dumps({
+        "match": match, "start_utc": start,
+        "lines": [{"pid": p, "stat": "runs", "line": line, "team": "Alpha"} for p, line in lines],
+        "results": [{"pid": p, "stat": "runs", "value": v} for p, v in results], **extra,
+    }))
+
+
+def _bet(**kw):
+    return {"bet_key": "k", "kind": "model", "match": "Alpha vs Beta", "start_utc": "2026-12-10T10:00:00Z", "gender": "female",
+            "market_type": "batter_runs", "player_id": "p1", "stat": "runs", "inn": 0, "line": 20.5, "side": "under",
+            "best_odds": 1.8, "status": "open", **kw}
+
+
+def _settle(tmp_path, monkeypatch, *bets):
+    got = {}
+    monkeypatch.setenv("SUPABASE_URL", "https://db.example.invalid")
+    monkeypatch.setenv("SUPABASE_SERVICE_KEY", "sb_secret_test")
+    monkeypatch.setattr(ledger, "_list_open", lambda *a: list(bets))
+    monkeypatch.setattr(ledger, "_patch_settled", lambda base, key, bet_key, upd, at: got.__setitem__(bet_key, upd))
+    ledger.settle(tmp_path)
+    return got
+
+
+def test_settle_reads_the_result_from_a_second_file_of_the_match(tmp_path, monkeypatch):
+    # one match filed twice: the first file has no result for p1, the other says 32, so under 20.5 is lost
+    _file(tmp_path, "a", "Alpha Women vs Beta Women", "2026-12-10T10:00:00Z", results=[("p9", 4)], lines=[("p9", 9.5)])
+    _file(tmp_path, "b", "Alpha (W) vs Beta (W)", "2026-12-10T10:30:00Z", results=[("p1", 32)], lines=[("p1", 20.5)])
+    got = _settle(tmp_path, monkeypatch, _bet())
+    assert got["k"]["status"] == "lost" and got["k"]["result_value"] == 32 and got["k"]["pnl_u"] == -1.0
+
+
+def test_settle_never_takes_a_mens_figure_for_a_womens_bet(tmp_path, monkeypatch):
+    _file(tmp_path, "men", "Alpha vs Beta", "2026-12-10T10:00:00Z", results=[("p1", 90)], lines=[("p1", 20.5)])
+    _file(tmp_path, "women", "Alpha Women vs Beta Women", "2026-12-10T10:00:00Z", results=[("p1", 3)], lines=[("p1", 20.5)])
+    got = _settle(tmp_path, monkeypatch, _bet(), _bet(bet_key="m", gender="male"))
+    assert got["k"]["result_value"] == 3 and got["k"]["status"] == "won"
+    assert got["m"]["result_value"] == 90 and got["m"]["status"] == "lost"
+
+
+def test_settle_keeps_a_double_header_and_rival_schedule_ids_apart(tmp_path, monkeypatch):
+    # the second match of the day starts four hours later; its figure must not grade the first match's bet
+    _file(tmp_path, "first", "Alpha Women vs Beta Women", "2026-12-10T10:00:00Z", lines=[("p1", 20.5)])
+    _file(tmp_path, "second", "Alpha Women vs Beta Women", "2026-12-10T14:00:00Z", results=[("p1", 50)], lines=[("p1", 20.5)])
+    assert _settle(tmp_path, monkeypatch, _bet()) == {}
+    # two files an hour apart that the schedule knows as different matches
+    _file(tmp_path, "first", "Alpha Women vs Beta Women", "2026-12-10T10:00:00Z", lines=[("p1", 20.5)], fixture={"match_id": "one"})
+    _file(tmp_path, "second", "Alpha Women vs Beta Women", "2026-12-10T11:00:00Z", results=[("p1", 50)], fixture={"match_id": "two"})
+    assert _settle(tmp_path, monkeypatch, _bet()) == {}
+
+
+def test_settle_does_not_void_a_bet_for_want_of_a_figure(tmp_path, monkeypatch):
+    # the match is graded and p1 was priced, but no file has a figure for them: that is not proof they sat out
+    _file(tmp_path, "a", "Alpha Women vs Beta Women", "2026-12-10T10:00:00Z", results=[("p9", 40)], lines=[("p1", 20.5), ("p9", 9.5)])
+    top = _bet(bet_key="t", market_type="top_batter_match", line=None, side=None)
+    assert _settle(tmp_path, monkeypatch, _bet(), top) == {}
+
+
+def test_summary_counts_a_bet_entered_twice_once(tmp_path, monkeypatch):
+    def row(key, match, start, status, pnl, seen, **kw):
+        return _bet(bet_key=key, match=match, start_utc=start, status=status, pnl_u=pnl, first_seen_at=seen, selection="P One under 20.5", **kw)
+
+    rows = [
+        row("a", "Alpha Women vs Beta Women", "2026-12-10T10:00:00Z", "won", 0.8, "2026-12-09T01:00:00Z"),
+        row("b", "Alpha (W) vs Beta (W)", "2026-12-10T10:30:00Z", "won", 0.9, "2026-12-09T02:00:00Z"),  # same bet, other spelling
+        row("v", "Alpha Women vs Beta Women", "2026-12-10T10:00:00Z", "void", 0.0, "2026-12-08T01:00:00Z", line=30.5),
+        row("g", "Alpha W vs Beta W", "2026-12-10T10:00:00Z", "lost", -1.0, "2026-12-09T03:00:00Z", line=30.5),  # graded copy beats the void one
+        row("d", "Alpha Women vs Beta Women", "2026-12-10T14:00:00Z", "lost", -1.0, "2026-12-09T01:00:00Z"),  # second match of the day
+        row("m", "Alpha vs Beta", "2026-12-10T10:00:00Z", "won", 0.8, "2026-12-09T01:00:00Z", gender="male"),
+    ]
+    monkeypatch.setenv("SUPABASE_URL", "https://db.example.invalid")
+    monkeypatch.setenv("SUPABASE_SERVICE_KEY", "sb_secret_test")
+    monkeypatch.setattr(ledger, "_fetch_all_settled", lambda *a: rows)
+    doc = ledger.summary(tmp_path / "pnl.json")
+    # counted: a (+0.8), g (-1), d (-1), m (+0.8)
+    assert doc["n"] == 4 and doc["repeats_not_counted"] == 2 and doc["pnl_u"] == -0.4
