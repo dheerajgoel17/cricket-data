@@ -334,8 +334,8 @@
 "2026-12-22T21:57:38"
 ],
 "crex-afg-vs-ind-28th-match-world-cup-2019-match-updates-L0": [
-1,
-"2026-12-31T19:05:24",
+2,
+"2026-12-31T20:59:14",
 2,
 "innings: balls 0 vs scorecard 2"
 ],
@@ -533,7 +533,9 @@
 ],
 "crex-afg-vs-zim-2nd-odi-afghanistan-tour-of-zimbabwe-2024-25-match-updates-RV9": [
 1,
-"2026-12-29T01:13:26"
+"2026-12-31T20:59:14",
+2,
+"bat: innings 1 Sediqullah Atal [104, 127, 8, 4] vs card [104, 128, 8, 4] (runs, balls, 4s, 6s)"
 ],
 "crex-afg-vs-zim-2nd-test-afghanistan-tour-of-zimbabwe-2024-25-match-updates-RVC": [
 1,
@@ -664,8 +666,8 @@
 ""
 ],
 "crex-andr-vs-utk-92nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Y": [
-2,
-"2026-12-31T07:17:03",
+3,
+"2026-12-31T20:59:14",
 2,
 "bat: innings 1 Lakshya Raichandani [149, 119, 16, 3] vs card [149, 119, 17, 3] (runs, balls, 4s, 6s)"
 ],
@@ -1672,6 +1674,12 @@
 "crex-chg-vs-goa-22nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-141W": [
 0,
 "2026-12-31T11:12:30",
+2,
+""
+],
+"crex-chg-vs-hyd-29th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13YQ": [
+0,
+"2026-12-31T20:59:14",
 2,
 ""
 ],
@@ -2934,8 +2942,8 @@
 "2026-12-09T17:08:22"
 ],
 "crex-ind-vs-nz-1st-odi-new-zealand-women-tour-of-india-2003-04-match-updates-EIG": [
-1,
-"2026-12-31T19:05:24",
+2,
+"2026-12-31T20:59:14",
 2,
 "no feed"
 ],
@@ -2944,8 +2952,8 @@
 "2026-12-25T18:57:27"
 ],
 "crex-ind-vs-nz-2nd-odi-new-zealand-women-tour-of-india-2003-04-match-updates-EIH": [
-1,
-"2026-12-31T19:05:24",
+2,
+"2026-12-31T20:59:14",
 2,
 "no feed"
 ],
@@ -2956,8 +2964,10 @@
 "no feed"
 ],
 "crex-ind-vs-sa-2nd-odi-bangladesh-india-south-africa-in-bangladesh-2003-match-updates-CNL": [
-7,
-"2026-12-19T01:07:15"
+1,
+"2026-12-31T20:59:14",
+2,
+"no feed"
 ],
 "crex-ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026-match-updates-11AT": [
 2,
@@ -3409,6 +3419,12 @@
 1,
 "2026-12-23T17:08:41"
 ],
+"crex-kmg-vs-pka-28th-t20-nepal-premier-league-2026-match-updates-14HP": [
+0,
+"2026-12-31T20:59:14",
+2,
+""
+],
 "crex-kng-vs-lio-7th-match-csa-4-day-series-division-1-2026-27-match-updates-15DA": [
 1,
 "2026-12-25T13:00:56"
@@ -3572,6 +3588,12 @@
 "crex-lio-vs-wp-25th-match-csa-t20-challenge-2025-match-updates-XDO": [
 1,
 "2026-12-27T23:07:47"
+],
+"crex-lio-vs-wp-2nd-semi-final-csa-pro-t20-cup-2026-match-updates-1519": [
+0,
+"2026-12-31T20:59:14",
+2,
+""
 ],
 "crex-lio-vs-wp-3rd-match-metro-t10-cup-2026-match-updates-11ML": [
 1,
@@ -4465,6 +4487,12 @@
 1,
 "2026-12-23T03:19:35"
 ],
+"crex-rdc-vs-ut-16th-t10-abu-dhabi-t10-league-2026-match-updates-14W6": [
+0,
+"2026-12-31T20:59:14",
+2,
+""
+],
 "crex-rdc-vs-yl-29th-t10-abu-dhabi-t10-league-2026-match-updates-14WJ": [
 1,
 "2026-12-22T21:57:38"
@@ -4560,6 +4588,12 @@
 "crex-sc0-s-vs-uae-s-21st-match-hong-kong-sixes-2026-match-updates-14ZJ": [
 1,
 "2026-12-23T23:16:50"
+],
+"crex-sco-w-vs-uae-w-11th-t20i-womens-emerging-nations-trophy-2026-match-updates-151L": [
+0,
+"2026-12-31T20:59:14",
+2,
+""
 ],
 "crex-ser-vs-wal-11th-t20-d3-t20-trophy-2026-27-match-updates-15N0": [
 3,
@@ -4718,6 +4752,12 @@
 "crex-uae-vs-usa-134th-match-mens-cwc-league-2-2023-27-match-updates-14GM": [
 22,
 "2026-12-20T15:14:10"
+],
+"crex-ut-vs-yl-21st-t10-abu-dhabi-t10-league-2026-match-updates-14WB": [
+0,
+"2026-12-31T20:59:14",
+2,
+""
 ],
 "crex-ut-vs-yl-9th-t10-abu-dhabi-t10-league-2026-match-updates-14VZ": [
 1,
