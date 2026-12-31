@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-30 — web and app: player phase record
+
+- **Path:** `phase-heat.tsx` (web and app: new `PlayerPhaseRecord`; web `PhaseRecordTable`), `engine/phase-splits.js` (`phaseRecordRows`, `phaseRecordGrid`, `phaseRecordColumns`, `phaseRanges`), `store.phaseRecords`.
+- **Changed:** the player page shows career powerplay, middle and death figures, batting and bowling, a column per phase, with dot and boundary shares, innings per phase and ball-by-ball coverage; composed from the existing `DataTable` and `Section`, no new variant or token.
+- **Callers:** Player page (web and app); design-system "Phase record" preview.
+
 ## 2026-12-30 — web and app: player head to head, and the matchup "Average" row
 
 - **Path:** `matchup-splits.tsx` (web and app: new `PlayerHeadToHead`), `engine/matchups.js` (`rate`, `headToHeadRows`, `ballCoverage`), `store.headToHead`.

@@ -1588,9 +1588,11 @@
     "route": false,
     "exports": [
       "PlayerPhaseHeat",
+      "PlayerPhaseRecord",
       "TeamPhaseHeat"
     ],
     "dependencies": [
+      "mobile/src/ui/data-table.tsx",
       "mobile/src/ui/heat-grid.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -3074,7 +3076,10 @@
     "platform": "web",
     "route": false,
     "exports": [
+      "PhaseRecordDemo",
+      "PhaseRecordTable",
       "PlayerPhaseHeat",
+      "PlayerPhaseRecord",
       "TeamPhaseHeat"
     ],
     "dependencies": [
@@ -4076,6 +4081,7 @@
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/matchup-splits.tsx",
+      "site/src/components/app/phase-heat.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/date-strip.tsx",
       "site/src/components/app/pill-group.tsx",

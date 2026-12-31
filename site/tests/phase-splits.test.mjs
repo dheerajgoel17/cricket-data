@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { Store } from "../packages/engine/store.js";
 import {
   groundPhaseHeat, matchIndexForFixture, phaseFacedRuns, phaseRuns, phaseSplits, phaseWindows,
-  playerPhaseRows, teamPhaseRows, venuePhaseAverages,
+  phaseRanges, phaseRecordColumns, phaseRecordGrid, phaseRecordRows, playerPhaseRows, teamPhaseRows, venuePhaseAverages,
 } from "../packages/engine/phase-splits.js";
 
 test("T20 / ODI / Hundred windows match parse.py; Test and FC have none", () => {
@@ -149,4 +149,34 @@ test("playerRows joins ph companion columns onto the batting innings", async () 
   store.n = 1;
   const { bat } = await store.playerRows(0);
   assert.deepEqual(bat[0].ph, { r: [36, 24, 0], b: [36, 6, 0], f: [0, 6, 0], s: [0, 0, 0] });
+});
+
+// columns of a p/NN-phs.json file: player 3, format 0; a batting and a bowling side, and another player who must not leak in
+const PHS = { p: [3, 3, 3, 4], f: [0, 0, 0, 0], s: [0, 0, 1, 0], k: [2, 0, 0, 0], n: [4, 9, 2, 1], b: [3, 60, 24, 6], r: [6, 90, 31, 6], d: [1, 20, 10, 2], x4: [1, 10, 3, 0], x6: [0, 3, 1, 1], w: [0, 4, 2, 0] };
+
+test("phaseRecordRows: one side of one player in phase order, with strike rate for batting and economy for bowling", () => {
+  const bat = phaseRecordRows(PHS, 3, 0, 0);
+  assert.deepEqual(bat.map((r) => r.label), ["PP", "Death"]);
+  assert.deepEqual(bat[0], { phase: 0, label: "PP", innings: 9, balls: 60, runs: 90, outs: 4, sr: 150, econ: null, average: 22.5, dot: 0.3333, boundary: 0.2167, low: false });
+  assert.deepEqual([bat[1].average, bat[1].low], [null, true]); // never out there; 3 balls is under the minimum
+  const bowl = phaseRecordRows(PHS, 3, 0, 1);
+  assert.deepEqual([bowl.length, bowl[0].econ, bowl[0].sr, bowl[0].average], [1, 7.75, null, 15.5]); // 31 off 24 balls = 7.75 an over
+  assert.deepEqual(phaseRecordRows(null, 3, 0, 0), []);
+});
+
+test("phaseRanges names the overs of each phase; the Hundred counts balls; a Test has none", () => {
+  assert.equal(phaseRanges("T20"), "PP overs 1-6, middle 7-15, death 16-20");
+  assert.equal(phaseRanges("Hundred"), "PP balls 1-25, middle 26-75, death 76-100");
+  assert.equal(phaseRanges("Test"), "");
+});
+
+test("phaseRecordGrid: a column per phase, a dash for a phase not played and for rates under the minimum", () => {
+  assert.deepEqual(phaseRecordColumns(0), ["Batting", "PP", "Middle", "Death"]);
+  assert.deepEqual(phaseRecordColumns(1)[0], "Bowling");
+  assert.deepEqual(phaseRecordGrid(phaseRecordRows(PHS, 3, 0, 0), 0), [
+    ["Innings", "9", "-", "4"], ["Balls", "60", "-", "3"], ["Runs", "90", "-", "6"], ["Outs", "4", "-", "0"],
+    ["Strike rate", "150", "-", "-"], ["Average", "22.5", "-", "-"], ["Dot balls", "33%", "-", "-"], ["4s and 6s", "22%", "-", "-"],
+  ]);
+  const bowling = phaseRecordGrid(phaseRecordRows(PHS, 3, 0, 1), 1);
+  assert.deepEqual([bowling[3], bowling[4]], [["Wickets", "2", "-", "-"], ["Economy", "7.75", "-", "-"]]);
 });

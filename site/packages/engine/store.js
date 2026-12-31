@@ -2,6 +2,7 @@
 // pass `fetchJson(relativePath)`; the default uses fetch().
 import { teamInningNo } from "./filters.js";
 import { ballCoverage, headToHeadRows } from "./matchups.js";
+import { phaseRecordRows, phaseWindows } from "./phase-splits.js";
 import { FORMATS, norm, sheetBucket } from "./util.js";
 import { unwrap } from "./wrap.js";
 
@@ -163,6 +164,19 @@ export class Store {
     }));
     const balls = (s) => s.rows.reduce((sum, r) => sum + r.balls, 0);
     return sides.filter((s) => s.rows.length).sort((x, y) => balls(y) - balls(x));
+  }
+
+  /** A player's career record by phase in one format, one entry per side with its coverage, the side he has more balls on first. Empty for a Test. */
+  async phaseRecords(pidx, fmt) {
+    const f = FORMATS.indexOf(fmt);
+    if (!phaseWindows(fmt)) return [];
+    const { bat, bowl } = await this.playerRows(pidx);
+    const covers = [ballCoverage(bat, f), ballCoverage(bowl, f)];
+    if (!covers.some((c) => c.covered)) return [];
+    const cols = (await this._shardFamily(this.shardOf(pidx), "phs")).phs;
+    const balls = (s) => s.rows.reduce((sum, r) => sum + r.balls, 0);
+    return covers.map((cover, side) => ({ side, cover, rows: cover.covered ? phaseRecordRows(cols, pidx, f, side) : [] }))
+      .filter((s) => s.rows.length).sort((x, y) => balls(y) - balls(x));
   }
 
   /** Load the optional player families (`mw`, `pt`, `ph`, `bw`) this view reads for one player. */

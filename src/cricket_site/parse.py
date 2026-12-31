@@ -310,12 +310,20 @@ def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None
     return m
 
 
+def _tally(phs: dict, key: tuple, *fig: int) -> None:
+    """Add one ball's figures (balls, runs, dots, fours, sixes, out) to a player's cell for a side and phase."""
+    cell = phs.setdefault(key, [0] * len(fig))
+    for i, v in enumerate(fig):
+        cell[i] += v
+
+
 def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of=None, hand_of=None) -> dict:
     pid = lambda n: people.get(n) or ""  # noqa: E731 - unknown registry ids are dropped by the exporter
     B: dict[str, dict] = {}
     W: dict[str, dict] = {}
     F: dict[str, dict] = {}  # fielding credits: catches (a caught-and-bowled is the bowler's) and stumpings
     XP: dict[tuple[str, str], dict] = {}  # (batter name, bowler name) -> matchup cell; joined to profiles at build
+    PHS: dict[tuple[int, str, int], list[int]] = {}  # (0 batting / 1 bowling, name, phase) -> _tally cell
     order: list[str] = []
     parts: list[dict] = []
     reviews: list[dict] = []
@@ -382,6 +390,9 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
                 w["bb"] += 1
                 legal += 1
                 over_legal += 1
+            if ph_i is not None:  # for the batter a ball is faced (no wides) and runs are his own; for the bowler it is legal and runs are those he conceded
+                _tally(PHS, (0, bt, ph_i), faced, rr["batter"], faced and not rr["batter"], four, six, 0)
+                _tally(PHS, (1, bw, ph_i), leg, conceded, leg and not conceded, four, six, 0)
             rev = dl.get("review")
             if isinstance(rev, dict):
                 dec = REVIEW_CODE.get((rev.get("decision") or "").strip().lower())
@@ -416,6 +427,10 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
                         seg = None
                     continue
                 wkts += 1
+                if ph_i is not None:
+                    _tally(PHS, (0, out, ph_i), 0, 0, 0, 0, 0, 1)
+                    if kind in BOWLER_WICKETS:
+                        _tally(PHS, (1, bw, ph_i), 0, 0, 0, 0, 0, 1)
                 fow.append(runs)
                 fowb.append(legal)  # balls so far this innings (legal deliveries), including this ball when it was legal
                 if kind == "run out":
@@ -473,8 +488,9 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
             continue
         bowl[i] = {**v, "bw": pack_bw(v.get("bw"))}
     xp = {(pid(bt), pid(bw)): cell for (bt, bw), cell in XP.items() if pid(bt) and pid(bw)}
+    phs = {(side, pid(name), k): fig for (side, name, k), fig in PHS.items() if pid(name)}
     return {"bat": bat, "bowl": bowl, "fld": {pid(p): v for p, v in F.items() if pid(p)},
-            "xp": xp,
+            "xp": xp, "phs": phs,
             "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow, "fowb": fowb,
             "wides": wides, "noballs": noballs, "lbw": lbw, "bwk": bwk, "reviews": reviews,
             "declared": bool(inn.get("declared")), "order": [pid(p) for p in order]}

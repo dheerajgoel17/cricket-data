@@ -68,7 +68,7 @@ import { PlayerSkeleton } from "@/components/app/skeletons";
 import { LineStepper } from "@/components/app/line-stepper";
 import { DismissalMix, OutcomeDonut } from "@/components/app/viz";
 import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
-import { PlayerPhaseHeat } from "@/components/app/phase-heat";
+import { PlayerPhaseHeat, PlayerPhaseRecord } from "@/components/app/phase-heat";
 import { PlayerHeadToHead, PlayerMatchupSplits } from "@/components/app/matchup-splits";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { AnimatedNumber } from "@/components/app/animated-number";
@@ -631,6 +631,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
       <SponsorFeed chart slot="player_page" />
 
       <PlayerPhaseHeat store={store} playerIdx={idx} fmt={fmt} />
+      <PlayerPhaseRecord store={store} playerIdx={idx} fmt={fmt} />
 
       <PlayerMatchupSplits store={store} playerIdx={idx} fmt={fmt} />
 
