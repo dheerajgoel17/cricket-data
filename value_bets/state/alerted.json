@@ -103,5 +103,20 @@
   "edge": 0.0636,
   "start_utc": "2027-01-01T23:30:00Z",
   "alerted_at": "2026-12-31T02:33:32.895098+00:00"
+ },
+ "male|Auckland Aces|Northern Districts|2027-01-02|batter_milestone||RR O'Donnell 50+ no|49.5|under": {
+  "edge": 0.1396,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-31T04:33:23.889156+00:00"
+ },
+ "male|Auckland Aces|Northern Districts|2027-01-02|batter_milestone||SM Solia 50+ no|49.5|under": {
+  "edge": 0.1083,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-31T04:33:23.889156+00:00"
+ },
+ "male|Auckland Aces|Northern Districts|2027-01-02|batter_milestone||N Kelly 50+ no|49.5|under": {
+  "edge": 0.0515,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-31T04:33:23.889156+00:00"
  }
 }
