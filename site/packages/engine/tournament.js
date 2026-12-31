@@ -318,8 +318,8 @@ export const SOON_DAYS = 60;
 const DAY = 864e5, dayMs = (d) => Date.parse(`${d}T00:00:00Z`), padded = (s) => ` ${norm(s)} `;
 const STOP = new Set(["the", "s", "men", "mens", "icc", "league", "t20", "twenty20", "odi"]);
 const SEASON = /\b(?:19|20)\d{2}(?: \d{2,4})?\b/g; // "2026", "2026 27"; any other number is part of the name (World Cup League 2)
-/** One spelling for the forms the sources mix: "WC" / "Cricket World Cup" and "Play-off" / "Playoffs". */
-const spelled = (name) => norm(name).replace(SEASON, " ").replace(/\bc?wc\b/g, "world cup").replace(/\bcricket world cup\b/g, "world cup").replace(/\bplay ?offs?\b/g, "playoff");
+/** One spelling for the forms the sources mix: "WC" / "Cricket World Cup", "Play-off" / "Playoffs", and a trophy's "Elite" / "Plate" divisions, which are one competition. */
+const spelled = (name) => norm(name).replace(SEASON, " ").replace(/\bc?wc\b/g, "world cup").replace(/\bcricket world cup\b/g, "world cup").replace(/\bplay ?offs?\b/g, "playoff").replace(/\btrophy (?:elite|plate)\b/g, "trophy");
 const ALIAS = { bbl: "big bash", wbbl: "women big bash", wpl: "women premier", ipl: "indian premier", psl: "pakistan super", cpl: "caribbean premier", lpl: "lanka premier", bpl: "bangladesh premier", ilt20: "international" };
 
 /** A competition's name reduced to the words that tell it apart, so the schedule's "Women's Big Bash League 2026-27" and the data's "Women's Big Bash League" meet. `female` adds "women" for a women's fixture whose series name does not say it. Same rule as `league_key` in `src/cricket_site/crex_assets.py`. */

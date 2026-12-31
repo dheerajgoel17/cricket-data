@@ -13,6 +13,7 @@ Rules baked in here (see docs/SITE.md):
 from __future__ import annotations
 
 import math
+import re
 
 # T20 = T20 + T20I, ODI = ODI + 50-over List A, Test = Tests only, FC = domestic multi-day ("MDM"): first-class is its own format and never counts as a Test.
 # The Hundred (5-ball overs), T10 and 60-over are their own formats so their numbers never leak into T20/ODI.
@@ -180,8 +181,14 @@ EVENT_NAMES = {
 }
 
 
+# A trophy's divisions ("Syed Mushtaq Ali Trophy Elite", "... Plate") are one competition, like County Championship Division One and Two above.
+# `seriesKey` (engine/tournament.js) and `league_key` (crex_assets.py) read a schedule's series name the same way, so the two still meet.
+_DIVISION = re.compile(r"(?<= Trophy) (?:Elite|Plate)$")
+
+
 def one_event(name: str) -> str:
-    return EVENT_NAMES.get((name or "").strip(), name)
+    plain = _DIVISION.sub("", (name or "").strip())
+    return EVENT_NAMES.get(plain, plain or name)
 
 
 def _is_legal(extras: dict) -> bool:
