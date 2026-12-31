@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-31T19:16:05Z",
+ "generated_at_utc": "2026-12-31T19:26:49Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -8,7 +8,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 33.8,
+   "hours_after_end": 33.9,
    "kind": "prop",
    "market": ""
   },
@@ -18,7 +18,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 33.8,
+   "hours_after_end": 33.9,
    "kind": "prop",
    "market": ""
   },
@@ -28,7 +28,7 @@
    "start_utc": "2026-12-26T08:00Z",
    "format": "Test",
    "ended_utc": "2026-12-30T18:00:00Z",
-   "hours_after_end": 25.3,
+   "hours_after_end": 25.4,
    "kind": "prop",
    "market": ""
   }
@@ -125,7 +125,6 @@
   "ker-vs-pdc-100th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1449": "2026-12-29T13:53:02Z",
   "krl-vs-ptv-5th-list-a-presidents-one-day-cup-2026-27-match-updates-15PD": "2026-12-30T15:23:01Z",
   "krl-vs-sng-3rd-list-a-presidents-one-day-cup-2026-27-match-updates-15PB": "2026-12-28T14:51:05Z",
-  "mat-vs-ysg-final-oman-d20-league-2026-match-updates-159D": "2026-12-23T19:20:13Z",
   "mgly-vs-mnp-13th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XU": "2026-12-24T13:46:37Z",
   "mgly-vs-sikm-final-vijay-hazare-trophy-plate-2026-match-updates-13XX": "2026-12-27T13:50:53Z",
   "miz-vs-nagl-15th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XW": "2026-12-24T13:46:37Z",
