@@ -1,20 +1,20 @@
-# Cricket value bets - 2026-12-31 18:00 IST
+# Cricket value bets - 2026-12-31 19:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 28 prices
-- **smarkets**: ok, 395 prices
-- **feedl**: ok, 711 prices, 17 events
+- **smarkets**: ok, 425 prices
 - **feedg**: ok, 16 prices, 2 events
+- **feedl**: ok, 754 prices, 17 events
 - **feedk**: ok, 368 prices, 9 events
-- **feede**: ok, 244 prices, 12 events
+- **feede**: ok, 294 prices, 12 events
 - **feedf**: ok, 234 prices, 6 events
-- **feedj**: ok, 632 prices, 11 events
-- **feedh**: ok, 1619 prices, 22 events
-- **feedi**: ok, 1977 prices, 20 events
+- **feedj**: ok, 502 prices, 10 events
+- **feedh**: ok, 1781 prices, 22 events
+- **feedi**: ok, 1917 prices, 20 events
 
-Matches starting in next 168h: **24**, markets priced: **363**, value bets: **17** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **24**, markets priced: **364**, value bets: **16** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -22,6 +22,7 @@ Matches starting in next 168h: **24**, markets priced: **363**, value bets: **17
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | 1st innings - Silk, Jordan total | Jordan Silk under 15.5 | 1.90 @ feedf_p | 1.79 | 0.6321 | 6.3% | 1.75% | medium |
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | 1st innings - Shaw, Lachlan total | Lachlan Shaw under 16.5 | 1.90 @ feedf_p | 1.80 | 0.6215 | 5.4% | 1.50% | medium |
 | 01-01 13:15 IST | Citizens Bank vs Walton | 1st innings - Das, Liton total | Liton Das under 21.5 | 1.90 @ feedf_p | 1.81 | 0.6176 | 5.0% | 1.40% | medium |
+| 01-01 13:45 IST | Brisbane Heat vs Hobart Hurricanes | G9181 batter_sixes | Bevon Jacobs under 0.5 | 2.75 @ feedi_d | 2.48 | 0.4821 | 10.7% | 1.53% | low |
 | 01-01 13:45 IST | Brisbane Heat vs Hobart Hurricanes | 1st innings - Weibgen, Hugh total | Hugh Weibgen under 18.5 | 1.90 @ feedf_p | 1.79 | 0.6334 | 6.3% | 1.76% | medium |
 | 01-02 04:30 IST | Northern Brave W vs Auckland Hearts W | 1st innings - Gurrey, Caitlin total | Caitlin Gurrey under 21.5 | 1.90 @ feedf_p | 1.76 | 0.6489 | 7.7% | 2.00% | medium |
 | 01-02 04:30 IST | Northern Brave W vs Auckland Hearts W | 1st innings - Wolland, Eve total | Eve Wolland under 14.5 | 1.90 @ feedf_p | 1.78 | 0.636 | 6.6% | 1.84% | medium |
@@ -31,9 +32,7 @@ Matches starting in next 168h: **24**, markets priced: **363**, value bets: **17
 | 01-02 08:15 IST | Central Stags vs Canterbury Kings | G2506 batter_runs | Matthew Boyle under 24.5 | 1.85 @ feedi_d | 1.75 | 0.6469 | 5.7% | 1.66% | medium |
 | 01-02 08:45 IST | Wellington vs Otago | Batsman Runs - Chu, Max | Max Chu under 19.5 | 1.85 @ feedh_d | 1.76 | 0.6396 | 5.0% | 1.48% | medium |
 | 01-03 14:00 IST | India vs Zimbabwe | G9181 batter_sixes | Rohit Gurunath Sharma under 0.5 | 2.62 @ feedi_d | 2.38 | 0.5004 | 10.3% | 1.59% | low |
-| 01-03 14:00 IST | India vs Zimbabwe | To score 50 - Virat Kohli | Virat Kohli 50+ no | 1.80 @ feedi_d | 1.65 | 0.681 | 9.4% | 2.00% | medium |
-| 01-03 14:00 IST | India vs Zimbabwe | To score 50 - Rohit Sharma | Rohit Sharma 50+ no | 1.67 @ feedj_d | 1.56 | 0.678 | 7.0% | 2.00% | medium |
-| 01-03 14:00 IST | India vs Zimbabwe | To score a Half-Century | Brian Bennett 50+ no | 1.31 @ feedk_leoal | 1.24 | 0.8357 | 5.7% | 2.00% | medium |
+| 01-03 14:00 IST | India vs Zimbabwe | Virat Kohli To Score 50 | Virat Kohli 50+ no | 1.80 @ feede_lb | 1.67 | 0.681 | 8.1% | 2.00% | medium |
 | 01-04 05:00 IST | Australia vs New Zealand | G9182 batter_fours | Henry Nicholls under 7.5 | 1.91 @ feedi_d | 1.82 | 0.6308 | 5.2% | 1.42% | low |
 
 ### Why / notes per bet
@@ -41,7 +40,8 @@ Matches starting in next 168h: **24**, markets priced: **363**, value bets: **17
 - **Melbourne Renegades vs Sydney Sixers / 1st innings - Silk, Jordan total / Jordan Silk under 15.5** - why: Model 63% vs market 50% for under 15.5 runs; form 18.4 runs/inn recency-weighted T20 (n_eff 15.8; last 5: 12, 21, 4, 17, 6), bats in 75% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 24.4; vs Melbourne Renegades: 13 inns avg 21.2; context adj: opposition strength +3%. Notes: 3 market source(s) for fair price; model 0.632 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Melbourne Renegades vs Sydney Sixers / 1st innings - Shaw, Lachlan total / Lachlan Shaw under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 16.4 runs/inn recency-weighted T20 (n_eff 13.9; last 5: 36, 1, 47, 15, 4), bats in 86% of games played; at Melbourne Cricket Ground, Melbourne: 2 inns avg 14.5; vs Melbourne Renegades: 1 inns avg 1.0; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.622 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Citizens Bank vs Walton / 1st innings - Das, Liton total / Liton Das under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 22.7 runs/inn recency-weighted T20 (n_eff 54.1; last 5: 5, 23, 44, 35, 5), bats in 97% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 74 inns avg 22.2; context adj: opposition strength -6%. Notes: 3 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
-- **Brisbane Heat vs Hobart Hurricanes / 1st innings - Weibgen, Hugh total / Hugh Weibgen under 18.5** - why: Model 63% vs market 50% for under 18.5 runs; form 18.0 runs/inn recency-weighted T20 (n_eff 11.1; last 5: 13, 0, 55, 4, 29), bats in 87% of games played; at The Gabba, Brisbane: 5 inns avg 12.8; vs Hobart Hurricanes: 1 inns avg 4.0; context adj: opposition strength +6%; weather: high humidity 75%. Notes: 6 market source(s) for fair price; model 0.633 vs market 0.499; assumes bet void if player doesn't bat/bowl - check book rules
+- **Brisbane Heat vs Hobart Hurricanes / G9181 batter_sixes / Bevon Jacobs under 0.5** - why: Model 48% vs market 34% for under 0.5 sixes; form 1.7 sixes/inn recency-weighted T20 (n_eff 30.9; last 5: 6, 1, 2, 2, 0), bats in 90% of games played; at The Gabba, Brisbane: 2 inns avg 3.0; vs Hobart Hurricanes: 1 inns avg 2.0; context adj: venue environment -1%; weather: high humidity 75%. Notes: 1 market source(s) for fair price; model 0.482 vs market 0.337; assumes bet void if player doesn't bat/bowl - check book rules
+- **Brisbane Heat vs Hobart Hurricanes / 1st innings - Weibgen, Hugh total / Hugh Weibgen under 18.5** - why: Model 63% vs market 50% for under 18.5 runs; form 18.0 runs/inn recency-weighted T20 (n_eff 11.1; last 5: 13, 0, 55, 4, 29), bats in 87% of games played; at The Gabba, Brisbane: 5 inns avg 12.8; vs Hobart Hurricanes: 1 inns avg 4.0; context adj: opposition strength +6%; weather: high humidity 75%. Notes: 5 market source(s) for fair price; model 0.633 vs market 0.499; assumes bet void if player doesn't bat/bowl - check book rules
 - **Northern Brave W vs Auckland Hearts W / 1st innings - Gurrey, Caitlin total / Caitlin Gurrey under 21.5** - why: Model 65% vs market 50% for under 21.5 runs; form 22.7 runs/inn recency-weighted T20 (n_eff 15.9; last 5: 15, 29, 4, 38, 19), bats in 91% of games played; at Seddon Park, Hamilton: 14 inns avg 22.1; vs Auckland Women: 1 inns avg 29.0; context adj: opposition strength +3%; weather: rain chance up to 76%, high humidity 75%, cloud cover 100%. Notes: 4 market source(s) for fair price; model 0.649 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 76% rain chance, 0.7 mm forecast during the match - shortened match or void props possible
 - **Northern Brave W vs Auckland Hearts W / 1st innings - Wolland, Eve total / Eve Wolland under 14.5** - why: Model 64% vs market 50% for under 14.5 runs; form 13.0 runs/inn recency-weighted T20 (n_eff 10.6; last 5: 4, 34, 0, 2, 0), bats in 89% of games played; at Seddon Park, Hamilton: 8 inns avg 9.1; vs Auckland Women: 1 inns avg 34.0; context adj: opposition strength +3%; weather: rain chance up to 76%, high humidity 75%, cloud cover 100%. Notes: 3 market source(s) for fair price; model 0.636 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 76% rain chance, 0.7 mm forecast during the match - shortened match or void props possible
 - **Northern Brave vs Auckland Aces / To score 50 - Sean Solia / Sean Solia 50+ no** - why: Model 90% vs market 79% for 50+ runs; form 20.2 runs/inn recency-weighted T20 (n_eff 23.3; last 5: 45, 10, 15, 8, 23), bats in 92% of games played; at Seddon Park, Hamilton: 6 inns avg 19.0; vs Northern Districts: 13 inns avg 19.5; context adj: opposition strength +2%; weather: rain chance up to 89%, high humidity 83%, cloud cover 100%. Notes: 4 market source(s) for fair price; model 0.898 vs market 0.794; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 89% rain chance, 1.7 mm forecast during the match - shortened match or void props possible
@@ -50,9 +50,7 @@ Matches starting in next 168h: **24**, markets priced: **363**, value bets: **17
 - **Central Stags vs Canterbury Kings / G2506 batter_runs / Matthew Boyle under 24.5** - why: Model 65% vs market 51% for under 24.5 runs; form 30.6 runs/inn recency-weighted T20 (n_eff 17.7; last 5: 51, 108, 21, 34, 28), bats in 89% of games played; at Pukekura Park, New Plymouth: 1 inns avg 0.0; context adj: opposition strength -7%; weather: rain chance up to 96%, high humidity 96%, cloud cover 88%. Notes: 5 market source(s) for fair price; model 0.647 vs market 0.509; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 96% rain chance, 15.0 mm forecast during the match - shortened match or void props possible
 - **Wellington vs Otago / Batsman Runs - Chu, Max / Max Chu under 19.5** - why: Model 64% vs market 51% for under 19.5 runs; form 21.1 runs/inn recency-weighted T20 (n_eff 14.0; last 5: 3, 10, 20, 37, 12), bats in 87% of games played; at Basin Reserve, Wellington: 4 inns avg 18.8; weather: rain chance up to 91%, high humidity 92%, cloud cover 100%. Notes: 5 market source(s) for fair price; model 0.640 vs market 0.509; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 91% rain chance, 5.9 mm forecast during the match - shortened match or void props possible
 - **India vs Zimbabwe / G9181 batter_sixes / Rohit Gurunath Sharma under 0.5** - why: Model 50% vs market 35% for under 0.5 sixes; form 2.2 sixes/inn recency-weighted ODI (n_eff 31.8; last 5: 0, 11, 4, 0, 0), bats in 95% of games played; at Eden Gardens, Kolkata: 3 inns avg 1.0; context adj: venue environment -3%. Notes: 1 market source(s) for fair price; model 0.500 vs market 0.355; assumes bet void if player doesn't bat/bowl - check book rules
-- **India vs Zimbabwe / To score 50 - Virat Kohli / Virat Kohli 50+ no** - why: Model 68% vs market 55% for 50+ runs; form 52.7 runs/inn recency-weighted ODI (n_eff 29.2; last 5: 107, 11, 136, 5, 0), bats in 93% of games played; at Eden Gardens, Kolkata: 4 inns avg 63.0. Notes: 3 market source(s) for fair price; model 0.681 vs market 0.548; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **India vs Zimbabwe / To score 50 - Rohit Sharma / Rohit Sharma 50+ no** - why: Model 68% vs market 61% for 50+ runs; form 50.1 runs/inn recency-weighted ODI (n_eff 31.8; last 5: 25, 179, 116, 7, 0), bats in 95% of games played; at Eden Gardens, Kolkata: 3 inns avg 21.3. Notes: 2 market source(s) for fair price; model 0.678 vs market 0.611; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
-- **India vs Zimbabwe / To score a Half-Century / Brian Bennett 50+ no** - why: Model 84% vs market 78% for 50+ runs; form 22.1 runs/inn recency-weighted ODI (n_eff 12.5; last 5: 9, 31, 0, 30, 23), bats in 96% of games played. Notes: 2 market source(s) for fair price; model 0.836 vs market 0.783; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Zimbabwe / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 68% vs market 53% for 50+ runs; form 52.7 runs/inn recency-weighted ODI (n_eff 29.2; last 5: 107, 11, 136, 5, 0), bats in 93% of games played; at Eden Gardens, Kolkata: 4 inns avg 63.0. Notes: 5 market source(s) for fair price; model 0.681 vs market 0.534; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Australia vs New Zealand / G9182 batter_fours / Henry Nicholls under 7.5** - why: Model 63% vs market 49% for under 7.5 fours; form 8.5 fours/inn recency-weighted MULTI (n_eff 27.6; last 5: 0, 6, 12, 1, 24), bats in 98% of games played; venue unknown/unmatched (venue terms neutral); vs Australia: 7 inns avg 4.3; context adj: opposition strength -5%, vs this opposition -6%. Notes: 1 market source(s) for fair price; model 0.631 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
@@ -61,4 +59,4 @@ Matches starting in next 168h: **24**, markets priced: **363**, value bets: **17
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 125.1s. Snapshot: `odds_20261231T123050Z.jsonl.gz`
+Runtime 149.6s. Snapshot: `odds_20261231T133058Z.jsonl.gz`
