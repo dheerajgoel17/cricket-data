@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loadFixture } from "./helpers.mjs";
-import { availabilityTag, headToHead, parseSquadPage, squadProfileIndex, xiFrequency } from "@cricket/engine/preview.js";
+import { availabilityTag, headToHead, opponentSquad, parseSquadPage, squadProfileIndex, xiFrequency } from "@cricket/engine/preview.js";
 import { pageState, stateAt } from "@cricket/engine/live.js";
 
 test("availabilityTag: regular / rotation / rare / missed_last from XI counts only", () => {
@@ -66,4 +66,18 @@ test("XI links prefer verified source identity and full names over initial-only 
   assert.equal(squadProfileIndex(store, named, { pidOf: () => "shawaal" }, 1), 1);
   assert.equal(squadProfileIndex(store, named, { pidOf: () => "sikander" }, 1, labels), null);
   assert.equal(squadProfileIndex(store, named, { sourceOf: () => "other-person" }, 1, labels), null);
+});
+
+test("the next opponent's sheet gives verified profile rows, and nothing when the sheet does not name them", () => {
+  const store = { P: { id: ["a1", "b1", "b2", "w1"], g: [0, 0, 0, 1], nm: ["A Batter", "B Bowler", "B Seamer", "B Bowler"] } };
+  const identity = { pidOf: (sid) => ({ s1: "b1", s2: "b2" })[sid] };
+  const match = { squads: [
+    { team: "Blues", key: "blues", kind: "named", players: [{ id: "s1", name: "B Bowler" }, { id: "s2", name: "B Seamer" }, { id: "s9", name: "New Cap" }] },
+    { team: "Reds", key: "reds", kind: "confirmed", players: [{ id: "", name: "A Batter" }] },
+  ] };
+  assert.deepEqual(opponentSquad(store, match, "Blues", identity, 0), { team: "Blues", confirmed: false, ids: new Set([1, 2]) }); // the unknown player is left out
+  assert.deepEqual(opponentSquad(store, match, "Reds", identity, 0), { team: "Reds", confirmed: true, ids: new Set([0]) });
+  assert.equal(opponentSquad(store, match, "Greens", identity, 0), null);
+  assert.equal(opponentSquad(store, null, "Blues", identity, 0), null);
+  assert.equal(opponentSquad(store, { squads: [] }, "Blues", identity, 0), null);
 });

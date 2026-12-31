@@ -1,10 +1,10 @@
 // Match-preview helpers: optional XI frequency (not shown as availability on Preview), head-to-head, series squad parse.
 // Pure over the store / live match. Injury / tournament squad links live in match-news.js. Never invents a probable XI (the blog's match-preview articles, match-article.js, only report the press's, attributed).
 
-import { namesMatch, teamKey } from "./live.js";
+import { matchSquads, namesMatch, teamKey } from "./live.js";
 import { norm } from "./util.js";
 
-export { matchSquads } from "./live.js";
+export { matchSquads };
 
 /** Prefer stable source identity, then a unique exact label on this gender. Never pick the first initial match. */
 export function squadProfileIndex(store, player, identity, gender, displayNames = {}) {
@@ -31,6 +31,17 @@ export function squadProfileIndex(store, player, identity, gender, displayNames 
   return initial.length === 1 ? initial[0] : null;
 }
 
+
+/**
+ * The other side of a player's next match as the match sheet names it (the confirmed eleven once there is one, else the named squad): the profile index of
+ * each of its players this data knows, by verified id first (`squadProfileIndex`). Null when no sheet names `opp`, so no squad is ever guessed.
+ */
+export function opponentSquad(store, match, opp, identity, gender) {
+  if (!match || !opp) return null;
+  const side = (match.squads?.length ? match.squads : matchSquads(match)).find((s) => teamKey(s.team) === teamKey(opp));
+  const ids = new Set((side?.players || []).map((p) => squadProfileIndex(store, p, identity, gender)).filter((i) => i != null));
+  return ids.size ? { team: opp, confirmed: side.kind === "confirmed", ids } : null;
+}
 
 const IR = 1, IW = 2;
 const score = (inns) => (inns.length ? inns.map((i) => `${i[IR]}/${i[IW]}`).join(" & ") : null);

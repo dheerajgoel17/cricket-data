@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-31 — web and app: head to head starts with the next opponent
+
+- **Paths:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`, `engine/preview.js` (`opponentSquad`).
+- **Changed:** when the next match's sheet names the opposition, the player page's Head to head section opens with the records against those players only, titled `In the <team> squad` (or `XI` once it is confirmed), above the unchanged full tables; if none of them is on record it says so. Same `PairTable` with an optional `sheet` title, no new variant or token.
+- **Callers:** Player page (web and app); design-system "Matchup splits" preview.
+
 ## 2026-12-31 — web and app: matchup splits say how much they cover
 
 - **Paths:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`.

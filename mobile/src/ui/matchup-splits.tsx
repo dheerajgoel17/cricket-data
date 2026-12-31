@@ -154,9 +154,11 @@ const share = (v: number | null) => (v == null ? "-" : `${Math.round(v * 100)}%`
 type PairRow = { opp: number; balls: number; runs: number; outs: number; sr: number | null; dot: number | null; boundary: number | null; low: boolean };
 type PairSide = { side: keyof typeof PAIR_SIDES; cover: { covered: number; total: number }; rows: PairRow[] };
 
-function PairTable({ side, rows, cover, fmt, name }: PairSide & { fmt: string; name: (opp: number) => string }) {
+/** `sheet`: the next opponent's sheet the rows are narrowed to ("Sharks squad"); the full table below it carries the coverage note. */
+function PairTable({ side, rows, cover, fmt, name, sheet }: PairSide & { fmt: string; name: (opp: number) => string; sheet?: string }) {
   const [all, setAll] = useState(false);
-  const { label, column } = PAIR_SIDES[side];
+  const { column } = PAIR_SIDES[side];
+  const label = sheet ? `In the ${sheet}: ${PAIR_SIDES[side].label.toLowerCase()}` : PAIR_SIDES[side].label;
   const shown = all ? rows : rows.slice(0, PAIRS_SHOWN);
   return (
     <View style={styles.block} accessibilityLabel={label}>
@@ -165,13 +167,13 @@ function PairTable({ side, rows, cover, fmt, name }: PairSide & { fmt: string; n
         onRowPress={(i) => push(`/player/${shown[i].opp}?fmt=${FORMATS.indexOf(fmt)}`)}
         rows={shown.map((r) => [name(r.opp), r.balls, r.runs, r.outs, r.low || r.sr == null ? "-" : r.sr.toFixed(0), share(r.low ? null : r.dot), share(r.low ? null : r.boundary)])} />
       {rows.length > PAIRS_SHOWN ? <View style={styles.more}><Button variant="secondary" size="sm" label={all ? "Show fewer" : `Show all ${rows.length}`} onPress={() => setAll(!all)} /></View> : null}
-      <Text style={styles.caption}>Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler’s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.</Text>
+      {sheet ? null : <Text style={styles.caption}>Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler’s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.</Text>}
     </View>
   );
 }
 
 /** The site's `PlayerHeadToHead`: records against named bowlers and batters in this format (career, official ball-by-ball only). */
-export function PlayerHeadToHead({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {
+export function PlayerHeadToHead({ store, playerIdx, fmt, facing }: { store: any; playerIdx: number; fmt: string; facing?: { team: string; confirmed: boolean; ids: Set<number> } | null }) {
   const names = useStore().data?.names;
   const q = useQuery({
     queryKey: ["player-pairs", playerIdx, fmt],
@@ -180,13 +182,18 @@ export function PlayerHeadToHead({ store, playerIdx, fmt }: { store: any; player
     staleTime: 60 * 60_000,
   });
   if (!q.data?.length) return null;
+  const sheet = facing ? `${facing.team} ${facing.confirmed ? "XI" : "squad"}` : "";
+  const next = facing ? q.data.map((s) => ({ ...s, rows: s.rows.filter((r) => facing.ids.has(r.opp)) })).filter((s) => s.rows.length) : [];
+  const name = (opp: number) => playerLabel(store, names, opp);
   return (
     <View style={styles.section}>
       <View style={styles.headRow}>
         <Text style={styles.title} accessibilityRole="header">Head to head</Text>
         <Text style={styles.aside}>{fmt} career</Text>
       </View>
-      {q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={(opp) => playerLabel(store, names, opp)} />)}
+      {next.map((s) => <PairTable key={`next-${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={name} sheet={sheet} />)}
+      {facing && !next.length ? <Text style={styles.sub}>No balls on record against anyone in the {sheet}.</Text> : null}
+      {q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={name} />)}
     </View>
   );
 }

@@ -44,6 +44,7 @@ import { useFixtures, useRunPlan } from "@/hooks/useEngine";
 import { useLiveDoc } from "@/hooks/useLive";
 import { useLiveHot } from "@/lib/live-polling";
 import { liveForFixture, lineNotIn, linePlayerTeam, lineStanding, playerFixtureAt } from "@cricket/engine/live.js";
+import { opponentSquad } from "@cricket/engine/preview.js";
 import { sameVenue } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch, teamIndexByName } from "@cricket/engine/next-match.js";
 import { bookVariant } from "@/lib/books";
@@ -456,6 +457,8 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const [la, lb] = String(inPlay?.match || "").split(/\s+vs\s+/i);
   const trail = inPlay ? { a: la, b: lb, start: inPlay.start_utc, live: inPlay.books.some((b: any) => b.live && !b.held) } : next?.start ? { a: next.team || ha, b: next.opp || hb, start: next.start } : null;
   const liveMatch = next ? liveForFixture(live.data, { a: ha, b: hb, start: next.start, fmt }) : null;
+  // the next opponent as the match sheet names it; keyed on the sheet's own text, as every poll hands a new object
+  const facing = useMemo(() => opponentSquad(store, liveMatch, next?.opp, identity, store.P.g?.[idx]), [store, identity, idx, next?.opp, JSON.stringify(liveMatch?.squads)]); // eslint-disable-line react-hooks/exhaustive-deps
   const asLine = book ? { pid, player: name, book_name: book.book_name, team: book.team, stat, line, inn: book.inn } : null;
   const settled = next ? gameOfMatch(entries.filter((e) => teamKey(e.opp) === teamKey(next.opp)), next.start)?.value : undefined;
   const standing = book && next?.priced && asLine ? lineStanding(liveMatch, asLine, identity, { stored: book.result, settled }) : null;
@@ -635,7 +638,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
 
       <PlayerMatchupSplits store={store} playerIdx={idx} fmt={fmt} />
 
-      <PlayerHeadToHead store={store} playerIdx={idx} fmt={fmt} />
+      <PlayerHeadToHead store={store} playerIdx={idx} fmt={fmt} facing={facing} />
 
       <div ref={tabRef} className="flex scroll-mt-[calc(var(--header-h)+var(--control)+var(--space-tight)*2)] flex-col gap-stack">
         <div><PillGroup sub layoutId="pl-tab" label="Sections" value={tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0]} onChange={switchTab} items={tabItems} /></div>
