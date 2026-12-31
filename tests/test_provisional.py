@@ -463,3 +463,55 @@ def test_update_drops_a_card_older_than_the_retry_floor(tmp_path, make_zip, monk
         assert cli._cmd_update(args, browser=None) == 0
         assert seen["extra_ids"] == expect, f"floor {days} days"
     assert cli.INCOMPLETE_RETRY_DAYS == 90  # the default the flag and the help text carry
+
+
+def scraped(match_id, gender, team_a="Auckland", team_b="Northern Brave", runs=150, day="2026-12-27"):
+    """A hand-made scraped match as the source names it: a women's side carries its suffix."""
+    tail = " Women" if gender == "female" else ""
+    return MatchRecord(match_id=match_id, date=day, match_type="T20", gender=gender, team_a=team_a + tail, team_b=team_b + tail, source="test",
+                       players=[PlayerPerf(match_id="", date=day, player=f"A {gender}", runs=runs)])
+
+
+def landed(match_id, gender, day="2026-12-27"):
+    """The same fixture in the Base store, which names a women's side with no suffix."""
+    return MatchRecord(match_id, day, "T20", gender=gender, team_a="Auckland", team_b="Northern Brave")
+
+
+def pending_ids(store):
+    return sorted(d["match_id"] for d in pending_provisional(store))
+
+
+def test_the_womens_match_is_not_taken_for_a_second_copy_of_the_mens(tmp_path):
+    s = Store(tmp_path)
+    for match_id, gender in (("page-men", "male"), ("page-women", "female")):
+        write_provisional(s, scraped(match_id, gender))
+    assert pending_ids(s) == ["page-men", "page-women"]
+
+
+def test_one_match_saved_under_two_page_names_is_still_one_of_each_gender(tmp_path):
+    s = Store(tmp_path)
+    for gender in ("male", "female"):
+        for page in ("2nd-t20-", "2nd-match-"):
+            write_provisional(s, scraped(f"page-{gender}-{page}", gender))
+    kept = pending_ids(s)
+    assert [k.split("-")[1] for k in kept] == ["female", "male"]
+
+
+def test_a_landed_match_dedupes_only_its_own_gender_a_day_either_side(tmp_path):
+    for day in ("2026-12-26", "2026-12-27", "2026-12-28"):
+        for gender, other in (("female", "male"), ("male", "female")):
+            s = Store(tmp_path / f"{day}-{gender}")
+            write_provisional(s, scraped("page-men", "male"))
+            write_provisional(s, scraped("page-women", "female"))
+            s.upsert([landed("77", gender, day)])
+            assert pending_ids(s) == ["page-men" if other == "male" else "page-women"], (day, gender)
+
+
+def test_a_landed_womens_match_does_not_delete_the_mens_scrape(tmp_path):
+    s = Store(tmp_path)
+    write_provisional(s, scraped("page-men", "male"))
+    s.upsert([landed("w", "female")])
+    assert reconcile(s, today=date(2026, 12, 28))["landed"] == 0
+    assert pending_ids(s) == ["page-men"]
+    s.upsert([landed("m", "male")])
+    assert reconcile(s, today=date(2026, 12, 29))["landed"] == 1 and pending_ids(s) == []

@@ -40,6 +40,22 @@ def test_matches_optional_columns_are_written_as_their_own_column_files(tmp_path
         assert len(doc[name]) == len(M["id"]) and doc[name] == _load(out)[0][name]
 
 
+def test_a_cut_chase_keeps_its_length_beside_the_over_tapes(tmp_path):
+    docs, _ = synth.make_dataset()
+    docs["t20_03"]["innings"][1]["target"] = {"runs": 61, "overs": 12.3}
+    docs["t20_03"]["innings"][1]["powerplays"] = [{"from": 0.1, "to": 3.6, "type": "mandatory"}]  # shortened before the chase
+    docs["t20_04"]["innings"][1]["target"] = {"runs": 61, "overs": 12}
+    docs["t20_04"]["innings"][1]["powerplays"] = [{"from": 0.1, "to": 5.6, "type": "mandatory"}]  # the full six: cut during the chase
+    data = tmp_path / "data"
+    (data / "provisional").mkdir(parents=True)
+    out = tmp_path / "out"
+    B.build(synth.write_zip(docs, tmp_path / "all.zip"), data, out, None, workers=1)
+    M, _ix = _load(out)
+    # only the chases that were not the format's own length; 0 = no one target held from the first ball
+    assert M["tgo"] == {str(M["id"].index("t20_03")): 12.3, str(M["id"].index("t20_04")): 0}
+    assert "tgo" not in json.loads((out / "matches.json").read_text())
+
+
 def test_build_outputs_and_meta(tmp_path):
     z, data, out, exp = _out(tmp_path)
     meta = B.build(z, data, out, None, workers=1)
