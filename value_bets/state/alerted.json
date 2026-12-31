@@ -138,5 +138,15 @@
   "edge": 0.0944,
   "start_utc": "2027-01-02T08:15:00Z",
   "alerted_at": "2026-12-31T17:33:56.788674+00:00"
+ },
+ "male|Canterbury|Central Stags|2027-01-02|batter_runs||C Heaphy under 22.5|22.5|under": {
+  "edge": 0.0675,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-31T19:33:25.215087+00:00"
+ },
+ "male|Canterbury|Central Stags|2027-01-02|batter_runs||Curtis Heaphy under 22.5|22.5|under": {
+  "edge": 0.0644,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-31T19:33:25.215087+00:00"
  }
 }
