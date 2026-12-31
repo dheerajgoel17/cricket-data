@@ -159,15 +159,18 @@ const share = (v: number | null) => (v == null ? "-" : `${Math.round(v * 100)}%`
 type PairRow = { opp: number; balls: number; runs: number; outs: number; sr: number | null; dot: number | null; boundary: number | null; low: boolean };
 
 /** One side of a player's named records: the opponents most met first, with how much of the record the ball-by-ball covers. */
-export function PairTable({ side, rows, cover, fmt, name }: {
+export function PairTable({ side, rows, cover, fmt, name, sheet }: {
   side: keyof typeof PAIR_SIDES;
   rows: PairRow[];
   cover: { covered: number; total: number };
   fmt: string;
   name: (opp: number) => React.ReactNode;
+  /** The next opponent's sheet these rows are narrowed to ("Sharks squad"); the full table below it carries the coverage note. */
+  sheet?: string;
 }) {
   const [all, setAll] = useState(false);
-  const { label, column } = PAIR_SIDES[side];
+  const { column } = PAIR_SIDES[side];
+  const label = sheet ? `In the ${sheet}: ${PAIR_SIDES[side].label.toLowerCase()}` : PAIR_SIDES[side].label;
   return (
     <div className="flex min-w-0 flex-col gap-snug" aria-label={label}>
       <p className="text-footnote tabular-nums text-muted-foreground">{label} · {rows.length}</p>
@@ -176,15 +179,20 @@ export function PairTable({ side, rows, cover, fmt, name }: {
         r.low || r.sr == null ? "-" : r.sr.toFixed(0), share(r.low ? null : r.dot), share(r.low ? null : r.boundary),
       ])} />
       {rows.length > PAIRS_SHOWN ? <Button variant="secondary" className="w-fit rounded-full" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</Button> : null}
-      <p className="text-footnote text-muted-foreground">
-        Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler&apos;s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.
-      </p>
+      {sheet ? null : (
+        <p className="text-footnote text-muted-foreground">
+          Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler&apos;s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.
+        </p>
+      )}
     </div>
   );
 }
 
-/** The player's records against named bowlers and batters in this format (career, official ball-by-ball only). */
-export function PlayerHeadToHead({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {
+/** The next opponent's players a match sheet names (`opponentSquad` in the engine). */
+export type Facing = { team: string; confirmed: boolean; ids: Set<number> } | null;
+
+/** The player's records against named bowlers and batters in this format (career, official ball-by-ball only), the next opponent's players first. */
+export function PlayerHeadToHead({ store, playerIdx, fmt, facing }: { store: any; playerIdx: number; fmt: string; facing?: Facing }) {
   const q = useQuery({
     queryKey: ["player-pairs", playerIdx, fmt],
     queryFn: () => store.headToHead(playerIdx, fmt) as Promise<{ side: keyof typeof PAIR_SIDES; cover: { covered: number; total: number }; rows: PairRow[] }[]>,
@@ -192,13 +200,15 @@ export function PlayerHeadToHead({ store, playerIdx, fmt }: { store: any; player
     staleTime: 60 * 60_000,
   });
   if (!q.data?.length) return null;
+  const sheet = facing ? `${facing.team} ${facing.confirmed ? "XI" : "squad"}` : "";
+  const next = facing ? q.data.map((s) => ({ ...s, rows: s.rows.filter((r) => facing.ids.has(r.opp)) })).filter((s) => s.rows.length) : [];
+  const name = (opp: number) => <Link to={`/player/${opp}`} className="hover:underline"><PlayerName idx={opp} /></Link>;
   return (
     <Section title="Head to head" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt} career</span>}>
       <div className="flex min-w-0 flex-col gap-stack">
-        {q.data.map((s) => (
-          <PairTable key={`${s.side}-${playerIdx}-${fmt}`} side={s.side} rows={s.rows} cover={s.cover} fmt={fmt}
-            name={(opp) => <Link to={`/player/${opp}`} className="hover:underline"><PlayerName idx={opp} /></Link>} />
-        ))}
+        {next.map((s) => <PairTable key={`next-${s.side}-${playerIdx}-${fmt}`} side={s.side} rows={s.rows} cover={s.cover} fmt={fmt} name={name} sheet={sheet} />)}
+        {facing && !next.length ? <p className="text-footnote text-muted-foreground">No balls on record against anyone in the {sheet}.</p> : null}
+        {q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} side={s.side} rows={s.rows} cover={s.cover} fmt={fmt} name={name} />)}
       </div>
     </Section>
   );
@@ -216,10 +226,12 @@ export function MatchupSplitsDemo() {
   return (
     <div className="flex min-w-0 flex-col gap-stack">
       <HeatTable title="Matchup demo" cols={["Pace", "Spin"]} rows={heat} caption={COVERAGE} />
-      <PairTable side="vs" fmt="T20" cover={{ covered: 41, total: 44 }} name={(opp) => ["A Seamer", "A Spinner"][opp]} rows={[
-        { opp: 0, balls: 38, runs: 51, outs: 2, sr: 134.2, dot: 0.34, boundary: 0.18, low: false },
-        { opp: 1, balls: 4, runs: 6, outs: 0, sr: 150, dot: 0.5, boundary: 0.25, low: true },
-      ]} />
+      {["Sharks squad", undefined].map((sheet) => (
+        <PairTable key={sheet ?? "career"} side="vs" fmt="T20" sheet={sheet} cover={{ covered: 41, total: 44 }} name={(opp) => ["A Seamer", "A Spinner"][opp]} rows={[
+          { opp: 0, balls: 38, runs: 51, outs: 2, sr: 134.2, dot: 0.34, boundary: 0.18, low: false },
+          { opp: 1, balls: 4, runs: 6, outs: 0, sr: 150, dot: 0.5, boundary: 0.25, low: true },
+        ]} />
+      ))}
     </div>
   );
 }

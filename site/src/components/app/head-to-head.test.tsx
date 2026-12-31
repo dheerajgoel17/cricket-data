@@ -20,12 +20,12 @@ const bat = col(["p", "m", "i", "t", "q", "o", "r", "b", "f", "s", "k", "tb", "m
 const rows = Array.from({ length: 11 }, (_, k) => [0, 0, k + 1, 1, k < 10 ? 30 - k : 4, 36, 1, 9, 3, 1]);
 const vs = col(["p", "f", "o", "n", "b", "r", "w", "d", "x4", "x6"], rows);
 
-function open(extra: Record<string, unknown> = {}) {
+function open(extra: Record<string, unknown> = {}, facing?: { team: string; confirmed: boolean; ids: Set<number> }) {
   const asked: string[] = [];
   const store = new Store({}, { ...index, ...extra }, M, async (path: string) => { asked.push(path); return path === "p/00-vs.json" ? { vs } : { bat, bowl: {}, fld: {} }; });
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <MemoryRouter><PlayerHeadToHead store={store} playerIdx={0} fmt="T20" /></MemoryRouter>
+      <MemoryRouter><PlayerHeadToHead store={store} playerIdx={0} fmt="T20" facing={facing} /></MemoryRouter>
     </QueryClientProvider>,
   );
   return asked;
@@ -44,6 +44,20 @@ describe("player head to head", () => {
     const last = within(within(table).getAllByRole("row")[11]).getAllByRole("cell").map((c) => c.textContent);
     expect(last).toEqual(["Player 11", "4", "36", "1", "-", "-", "-"]); // under six balls: no rates
     expect(asked).toEqual(["p/00.json", "p/00-vs.json"]); // he has not bowled, so no bowling file is fetched
+  });
+
+  it("lists the next opponent's players first, above the full record", async () => {
+    open({}, { team: "Blues", confirmed: false, ids: new Set([11, 2, 99]) }); // 99 has never bowled to him
+    const next = await screen.findByLabelText("In the Blues squad: bowlers faced");
+    expect(within(next).getByText("In the Blues squad: bowlers faced · 2")).toBeTruthy();
+    expect(within(next).getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell")[0].textContent)).toEqual(["Player 2", "Player 11"]); // most balls first
+    expect(within(next).queryByText(/Ball-by-ball for/)).toBeNull(); // the coverage note stays on the full table
+    expect(within(screen.getByLabelText("Bowlers faced")).getByText("Bowlers faced · 11")).toBeTruthy();
+  });
+
+  it("says so when nobody in the next opponent's eleven is on record", async () => {
+    open({}, { team: "Blues", confirmed: true, ids: new Set([99]) });
+    expect(await screen.findByText("No balls on record against anyone in the Blues XI.")).toBeTruthy();
   });
 
   it("draws nothing on a build without the records", async () => {
