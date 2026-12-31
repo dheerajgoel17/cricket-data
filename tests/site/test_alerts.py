@@ -162,7 +162,8 @@ def test_the_run_judges_all_three_and_writes_only_what_changed(tmp_path, monkeyp
     gh.request = request
     monkeypatch.setattr(A, "GitHub", lambda token, dry=False: gh)
     monkeypatch.setenv("GITHUB_TOKEN", "t")
-    assert A.main(["--repo", "o/r", "--schedule", str(tmp_path / "upcoming.csv"), "--tips", str(tmp_path / "tips.json"), "--now", "2026-12-16T12:00Z"]) == 0
+    assert A.main(["--repo", "o/r", "--schedule", str(tmp_path / "upcoming.csv"), "--tips", str(tmp_path / "tips.json"), "--now", "2026-12-16T12:00Z",
+                   "--data", str(tmp_path / "data"), "--archive", str(tmp_path / "archive")]) == 0  # not the repository's own, which change daily
     out = capsys.readouterr().out
     assert "live-too-long: 1 finding, issue opened" in out and "tips-open: 0 findings, issue none" in out and "site-failing: 2 findings, issue opened" in out
     assert sorted(i["labels"][0] for i in gh.issues.values()) == ["alert-live-too-long", "alert-site-failing"]

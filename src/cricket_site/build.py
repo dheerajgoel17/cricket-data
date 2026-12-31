@@ -35,7 +35,7 @@ from pathlib import Path
 from . import identity, profiles, registers, sheet, testend
 from .crex_assets import display_name as ca_display_name
 from .crex_assets import league_key
-from .crex_doc import balls_doc
+from .crex_doc import balls_doc, match_innings, tape_pairs, without_super_overs
 from .parse import (
     FORMAT_NAMES,
     FORMATS,
@@ -252,6 +252,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
             deliveries.setdefault(r["match_id"], []).append(r)
     marks: dict[tuple, list] = {}  # the provisional matches kept so far, by the same key
     for d in pending_provisional(store):
+        d = without_super_overs(d)  # a super over is no innings of the match: its figures leave the player rows too
         stat["files"] += 1
         g = gen.get(d.get("gender", ""), 0)
         key = (d.get("date", ""), frozenset((_norm_team(one_team(d["team_a"])), _norm_team(one_team(d["team_b"])))), g)
@@ -288,6 +289,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
              "umpires": [], "tv_umpires": [], "reserve_umpires": [], "match_referees": [], "reviews": [],
              "wides": 0, "noballs": 0, "balls": 0, "lbw": 0, "bwk": 0}
         registry: dict[str, str] = {}
+        by_source: dict[str, str] = {}  # the card rows name players by source id
         for p in d.get("players", []):
             stat["rows"] += 1
             pid = p.get("player_id", "")
@@ -296,6 +298,8 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
                 stat["rows_linked_by_crex"] = stat.get("rows_linked_by_crex", 0) + bool(pid)
             if pid:
                 registry[p.get("player", "")] = pid
+                if sid := p.get("source_player_id"):
+                    by_source[sid] = pid
                 m["xi"].append(pid)  # scraped squads list everyone named for the match, batting or not
             if not pid:
                 stat["rows_unlinked"] += 1
@@ -315,9 +319,9 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
             sides[p.get("team", "")] = sides.get(p.get("team", ""), 0) + 1
         m["xq"] = squad_quality(list(sides.values()), lo=10)  # scraped squads: stricter, a side with 1-2 players is a failed scrape
         if mid in deliveries:
-            _with_deliveries(m, d, fmt, deliveries[mid], registry, stat)
+            _with_deliveries(m, d, fmt, deliveries[mid], registry, by_source, stat)
         elif m["bat"]:
-            _inn_from_totals(m, d, fmt, stat)
+            _inn_from_totals(m, d, fmt, stat, by_source, registry)
         if full := sheet.scraped_sheet(d, deliveries.get(mid), _side):
             m["sheet"] = _packed(full)
         out.append(m)
@@ -326,11 +330,12 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
     return out, stat
 
 
-def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dict[str, str], stat: dict) -> None:
+def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dict[str, str], by_source: dict[str, str], stat: dict) -> None:
     """Replace a provisional match's totals-only rows with the full parse of its Source A deliveries.
 
     Gives it innings, batting order, partnerships, extras-style aggregates and a valid ``q`` like a Base
-    match. Skipped (the match stays totals-only) if the deliveries do not form two innings of this fixture.
+    match. Deliveries that do not give the scorecard's runs, wickets and balls are not read at all: the match
+    takes the scorecard's totals instead and is marked ``bx``.
     """
     info = {"dates": [d["date"]], "match_type": {0: "T20", 1: "ODI", 2: "Test", 3: "T20", 4: "T10", 5: "ODI", 6: "MDM"}[fmt],
             "overs": {4: 10, 5: 60}.get(fmt, 0),
@@ -343,6 +348,16 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
         return
     if not parsed or len(parsed["innings"]) < 1:
         return
+    pairs = tape_pairs(d, parsed["innings"])
+    if pairs is None:  # short or wrong: the scorecard is the record, and nothing is derived from these balls
+        m["bx"] = 1
+        stat["deliveries_short"] = stat.get("deliveries_short", 0) + 1
+        if m["bat"]:
+            _inn_from_totals(m, d, fmt, stat, by_source, registry)
+        return
+    for inn, card in pairs:
+        if card.get("runs") is not None:
+            inn["runs"] = card["runs"]  # the card's total, which has the penalty runs
     c = _compact(parsed)
     for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "fowb", "tg", "bat", "bowl", "parts",
               "umpires", "tv_umpires", "reserve_umpires", "match_referees", "reviews",
@@ -371,83 +386,54 @@ def _toss(m: dict, ix: tuple) -> tuple[int, int]:
     return won, (1 if "bat" in dec else 0 if "field" in dec or "bowl" in dec else -1) if won >= 0 else -1
 
 
-def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
-    """Innings aggregates from the scraped scorecard when ball-by-ball is missing.
+def _totals_inn(team: str, opp: str, runs: int, wkts: int | None, balls: int | None, ex: int | None, falls: tuple[list, list],
+                bats: list[tuple], conceded: list[int]) -> dict:
+    """One innings built from figures, no deliveries. ``bats``: (player id or "", runs, balls, fours, sixes) of
+    everyone who faced or scored; ``conceded``: each bowler's runs."""
+    fow, fowb = falls
+    sc = [r for _, r, *_ in bats]
+    ts = max(sc, default=0)
+    mp = None
+    if len(fow) == (wkts or 0) and all(x is not None and x <= runs for x in fow):
+        prev, best = 0, 0
+        for x in fow:
+            best, prev = max(best, x - prev), x
+        mp = max(best, runs - prev)
+    return {
+        "team": team, "opp": opp, "runs": runs, "wkts": wkts, "balls": balls,
+        "f4": sum(b[3] for b in bats), "f6": sum(b[4] for b in bats),
+        "n30": sum(30 <= x < 50 for x in sc), "n50": sum(50 <= x < 100 for x in sc),
+        "n100": sum(x >= 100 for x in sc), "n10": sum(x >= 10 for x in sc),
+        "nsd": sum(1 <= x <= 9 for x in sc), "nduck": None,  # dismissals (and so ducks) are not on a totals-only card
+        "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [],
+        "mb": max((b[2] for b in bats), default=0),
+        "md": None, "b100": sum(1 for rc in conceded if rc >= 100), "b50": sum(1 for b in bats if b[2] >= 50),
+        "mp": mp,
+        "fow": fow, "fowb": fowb,
+        "tops": [pid for pid, r, *_ in bats if pid and r == ts and ts > 0],
+    }
+
+
+def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict, by_source: dict[str, str] | None = None, by_name: dict[str, str] | None = None) -> None:
+    """Innings aggregates from the scraped scorecard when ball-by-ball is missing or short.
 
     Match fours / sixes / runs and the 80% void rule can be read off player totals. Highest over,
     most conceded, extras, run-outs, most wickets and the over tape cannot: they stay empty and the
-    engine must not treat those zeros as results.
+    engine must not treat those zeros as results. A multi-day match is read innings by innings from its
+    card rows, since its player rows add a side's two innings together.
     """
     teams = [d.get("team_a", ""), d.get("team_b", "")]
     if not all(teams):
         return
-    n = _int_getter
-    side = {t: {"runs": 0, "balls": 0, "f4": 0, "f6": 0, "scores": [], "bowl_wkts": 0, "run_outs": 0, "bowl_balls": 0, "bowl_rc": 0, "tops": [],
-                "bat_balls": [], "bowl_rcs": []} for t in teams}
-    for p in d.get("players", []):
-        t = p.get("team", "")
-        if t not in side:
-            continue
-        get = n(p)
-        r, b, f4, f6 = get("runs"), get("balls"), get("fours"), get("sixes")
-        if r or b:
-            s = side[t]
-            s["runs"] += r
-            s["balls"] += b
-            s["f4"] += f4
-            s["f6"] += f6
-            s["scores"].append(r)
-            s["bat_balls"].append(b)
-            pid = p.get("player_id") or ""
-            if pid:
-                s["tops"].append((pid, r))
-        if get("balls_bowled") > 0:
-            side[t]["bowl_rcs"].append(get("runs_conceded"))
-        side[t]["bowl_wkts"] += get("wickets")
-        side[t]["run_outs"] += get("run_outs")  # a run-out is no bowler's wicket: without it an all-out innings reads 9 down
-        side[t]["bowl_balls"] += get("balls_bowled")
-        side[t]["bowl_rc"] += get("runs_conceded")
-    stated = {_norm_team(x.get("team", "")): x for x in d.get("innings") or [] if x.get("runs") is not None}  # the source's own innings summary
-    inns = []
-    for t in teams:
-        o = teams[1] if t == teams[0] else teams[0]
-        sc = side[t]["scores"]
-        if not sc and not side[t]["runs"]:
-            continue
-        balls = side[o]["bowl_balls"] or side[t]["balls"]
-        ts = max(sc) if sc else 0
-        runs, wkts = side[t]["runs"], min(10, side[o]["bowl_wkts"] + side[o]["run_outs"])
-        ex = None
-        fow, fowb = [], []
-        if (st := stated.get(_norm_team(t))) is not None:  # player rows alone miss extras and run-outs: the stated summary has them
-            ex = max(0, st["runs"] - runs)
-            runs, wkts, balls = st["runs"], st["wickets"], st["balls"]
-            from cricket_data.crex_scorecard import stated_falls  # local, as the other cricket_data imports
-
-            fow, fowb = stated_falls(st)  # from the card's own rows: the stored lists beside them are not trusted
-        mp = None
-        if len(fow) == (wkts or 0) and all(x is not None and x <= runs for x in fow):
-            prev, best = 0, 0
-            for x in fow:
-                best, prev = max(best, x - prev), x
-            mp = max(best, runs - prev)
-        inns.append({
-            "team": t, "opp": o, "runs": runs, "wkts": wkts, "balls": balls,
-            "f4": side[t]["f4"], "f6": side[t]["f6"],
-            "n30": sum(30 <= x < 50 for x in sc), "n50": sum(50 <= x < 100 for x in sc),
-            "n100": sum(x >= 100 for x in sc), "n10": sum(x >= 10 for x in sc),
-            "nsd": sum(1 <= x <= 9 for x in sc), "nduck": None,  # dismissals (and so ducks) are not on a totals-only card
-            "ho": None, "mc": None, "ts": ts, "ex": ex, "ro": None, "mw": None, "ov": [],
-            "mb": max(side[t]["bat_balls"], default=0),
-            "md": None, "b100": sum(1 for rc in side[t]["bowl_rcs"] if rc >= 100), "b50": sum(1 for b in side[t]["bat_balls"] if b >= 50),
-            "mp": mp,
-            "fow": fow, "fowb": fowb,
-            "tops": [pid for pid, r in side[t]["tops"] if r == ts and ts > 0],
-        })
+    played = [x for x in match_innings(d) if x.get("runs") is not None]  # the source's own innings summary
+    if len({_norm_team(x.get("team", "")) for x in played}) < len(played):
+        inns = _inns_from_cards(m, teams, played, by_source or {}, by_name or {})
+    else:
+        inns = _inns_from_players(d, teams, {_norm_team(x.get("team", "")): x for x in played})
+        first = _norm_team(played[0].get("team", "") if played else _batting_first(d))  # the card lists them as played
+        inns.sort(key=lambda i: 0 if _norm_team(i["team"]) == first else 1)
     if len(inns) < 2 and not (len(inns) == 1 and re.search(r"\bno result\b|\babandon", d.get("result") or "", re.I)):
         return
-    first = _batting_first(d)
-    inns.sort(key=lambda i: 0 if _norm_team(i["team"]) == _norm_team(first) else 1)
     m["first"] = inns[0]["team"]
     m["ts"] = max(i["ts"] for i in inns)
     m["inn"] = [pack_inn(i) for i in inns]
@@ -458,6 +444,83 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict) -> None:
     winner = next((t for t in teams if d.get("winner") and _norm_team(t) == _norm_team(d["winner"])), "")  # in the innings' own spelling
     m["q"] = qualifies({"fmt": fmt, "overs": m["overs"], "bpo": m["bpo"], "innings": inns, "res": m["res"], "days": m["days"], "winner": winner, "dls": _dls_margin(d)})
     stat["with_totals_innings"] = stat.get("with_totals_innings", 0) + 1
+
+
+def _inns_from_players(d: dict, teams: list[str], stated: dict[str, dict]) -> list[dict]:
+    """A side's one innings from its player rows, with the stated runs, wickets and balls where the card has them."""
+    from cricket_data.crex_scorecard import stated_falls  # local, as the other cricket_data imports
+
+    n = _int_getter
+    side = {t: {"runs": 0, "balls": 0, "bats": [], "bowl_wkts": 0, "run_outs": 0, "bowl_balls": 0, "bowl_rcs": []} for t in teams}
+    for p in d.get("players", []):
+        t = p.get("team", "")
+        if t not in side:
+            continue
+        get = n(p)
+        r, b = get("runs"), get("balls")
+        if r or b:
+            side[t]["runs"] += r
+            side[t]["balls"] += b
+            side[t]["bats"].append((p.get("player_id") or "", r, b, get("fours"), get("sixes")))
+        if get("balls_bowled") > 0:
+            side[t]["bowl_rcs"].append(get("runs_conceded"))
+        side[t]["bowl_wkts"] += get("wickets")
+        side[t]["run_outs"] += get("run_outs")  # a run-out is no bowler's wicket: without it an all-out innings reads 9 down
+        side[t]["bowl_balls"] += get("balls_bowled")
+    inns = []
+    for t in teams:
+        o = teams[1] if t == teams[0] else teams[0]
+        if not side[t]["bats"]:
+            continue
+        balls = side[o]["bowl_balls"] or side[t]["balls"]
+        runs, wkts = side[t]["runs"], min(10, side[o]["bowl_wkts"] + side[o]["run_outs"])
+        ex = None
+        falls: tuple[list, list] = ([], [])
+        if (st := stated.get(_norm_team(t))) is not None:  # player rows alone miss extras and run-outs: the stated summary has them
+            ex = max(0, st["runs"] - runs)
+            runs, wkts, balls = st["runs"], st["wickets"], st["balls"]
+            falls = stated_falls(st)  # from the card's own rows: the stored lists beside them are not trusted
+        inns.append(_totals_inn(t, o, runs, wkts, balls, ex, falls, side[t]["bats"], side[t]["bowl_rcs"]))
+    return inns
+
+
+def _figures(rows: list[tuple], cols: tuple[int, ...]) -> dict:
+    """Each player's figures added over ``rows``; a player with nothing but zeros is left out."""
+    got: dict = {}
+    for r in rows:
+        got[r[0]] = [a + r[c] for a, c in zip(got.get(r[0], [0] * len(cols)), cols, strict=True)]
+    return {k: v for k, v in got.items() if any(v)}
+
+
+def _inns_from_cards(m: dict, teams: list[str], played: list[dict], by_source: dict[str, str], by_name: dict[str, str]) -> list[dict]:
+    """One innings per scorecard innings, each from its own card rows, and the players' innings split the same way.
+    Nothing unless every innings kept its rows: a split is never guessed, and two innings are never shown as one.
+    A card row is a player by its source id, else by the name the card gives it. The player rows are split only when
+    the split ones add up to exactly what they were; otherwise they stay a side's two innings added, so nobody's figures are lost."""
+    from cricket_data.crex_scorecard import _batter, _bowler, stated_falls
+
+    side = {_norm_team(t): t for t in teams}
+    if not all((x.get("card") or {}).get("bat") and _norm_team(x.get("team", "")) in side for x in played):
+        return []
+    names = {key: name for x in played for key, name in (x["card"].get("names") or {}).items()}
+
+    def who(key: str) -> str:
+        return by_source.get(key) or by_name.get(names.get(key, ""), "")
+
+    inns, bat, bowl = [], [], []
+    for k, x in enumerate(played, 1):  # innings are numbered from 1, as the deliveries' parser does
+        team = side[_norm_team(x["team"])]
+        opp = teams[1] if team == teams[0] else teams[0]
+        batted = [b for b in map(_batter, x["card"]["bat"]) if b.runs or b.balls]
+        bowled = [w for w in map(_bowler, x["card"].get("bowl") or []) if w.balls]
+        rows = [(who(b.pid), b.runs, b.balls, b.fours, b.sixes) for b in batted]
+        inns.append(_totals_inn(team, opp, x["runs"], x.get("wickets"), x.get("balls"), max(0, x["runs"] - sum(b.runs for b in batted)),
+                                stated_falls(x), rows, [w.runs for w in bowled]))
+        bat += [(pid, k, team, opp, 0, r, b, f4, f6, -1, -1, -1) for pid, r, b, f4, f6 in rows if pid]
+        bowl += [(pid, k, opp, team, w.wickets, w.runs, w.balls) for w in bowled if (pid := who(w.pid))]
+    if _figures(bat, (5, 6)) == _figures(m["bat"], (5, 6)) and _figures(bowl, (4, 5, 6)) == _figures(m["bowl"], (4, 5, 6)):
+        m["bat"], m["bowl"] = bat, bowl
+    return inns
 
 
 # ------------------------------------------------------------------ assembly
@@ -727,6 +790,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
             return 0
 
     inn_col, ov_col, fow_col, fowb_col, tg_col, dd_col = [], [], [], [], [], []
+    short: list[int] = []  # matches whose stored ball-by-ball does not give the scorecard's totals
     nstat = len(INN_STATS)
     unnamed = event_ix.get("")
     evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
@@ -744,6 +808,8 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         tg = m.get("tg")
         tg_col.append(tg if tg is not None else [None for _ in m["inn"]])
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
+        if m.get("bx"):
+            short.append(len(inn_col) - 1)
         for r in m["bat"]:
             pid = r[0]
             try:
@@ -822,7 +888,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         _push(cols, UMPIRE_MATCH_KEYS, (int(m.get("wides") or 0), int(m.get("noballs") or 0), int(m.get("balls") or 0),
                                         int(m.get("lbw") or 0), int(m.get("bwk") or 0),
                                         [uix[u] for u in on_field]))
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "tg": tg_col, "dd": dd_col, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "tg": tg_col, "dd": dd_col, "bx": short, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
             "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix,
             "uids": uids, "uix": uix, "ustat": ustat, "umshards": umshards}
 
@@ -1095,6 +1161,8 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["fowb"] = A.get("fowb") or [[] for _ in A["ms"]]
     cols["tg"] = A.get("tg") or [[None for _ in row] for row in A["inn"]]
     cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
+    if A.get("bx"):  # indexes, not a column: ball data short of the scorecard, so nothing was read from it
+        cols["bx"] = A["bx"]
     # The per-innings tapes are optional: views that draw them fetch their own file through store.loadColumns (engine/store.js),
     # so the home first load only gets the core rows. Same columnar JSON shape, one file per column.
     for name in ("ov", "fow", "fowb"):
@@ -1878,6 +1946,7 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
     meta = write(out, A, names, {
         "newest_base": newest, "provisional_matches": len(prov), "newest_provisional": newest_prov,
         "provisional_included": bool(prov), "provisional_rows_unlinked": pstat["rows_unlinked"],
+        "provisional_ball_data_short": pstat.get("deliveries_short", 0),
         "provisional_rows_linked": pstat.get("rows_linked_by_crex", 0),
         "identity_linked": len(ident["s"]), "identity_review": len(review), "profiles": len(pdoc["p"]), **cover,
         "zip_matches": len(canonical)}, load_cricinfo(people_path))
