@@ -12,6 +12,8 @@ Rules baked in here (see docs/SITE.md):
 """
 from __future__ import annotations
 
+import math
+
 # T20 = T20 + T20I, ODI = ODI + 50-over List A, Test = Tests only, FC = domestic multi-day ("MDM"): first-class is its own format and never counts as a Test.
 # The Hundred (5-ball overs), T10 and 60-over are their own formats so their numbers never leak into T20/ODI.
 FORMATS = {"T20": 0, "IT20": 0, "ODI": 1, "ODM": 1, "Test": 2, "T10": 4, "MDM": 6}
@@ -186,6 +188,25 @@ def _is_legal(extras: dict) -> bool:
     return "wides" not in extras and "noballs" not in extras
 
 
+def _balls_in(overs: float) -> int:
+    """Balls in an "overs.balls" figure of six-ball overs: 16.3 is 99."""
+    return int(overs) * 6 + min(6, round((overs - int(overs)) * 10))
+
+
+def _cut_known_at_start(fmt: int, overs: float, innings: dict) -> bool:
+    """Whether a rain-cut chase's length was already set when it began, told by its opening powerplay: a side that knows of the cut
+    plays a shorter one (T20 about 30% of the overs, one-day 20% rounded up to an over). A full-length or over-long one was played
+    before the cut. False when there is nothing to tell by: no powerplay, another format, or a cut too small to shorten it."""
+    spans = [p for p in innings.get("powerplays") or [] if p.get("type") == "mandatory"]
+    if fmt not in (0, 1) or not spans:
+        return False
+    first = min(spans, key=lambda p: p["from"])
+    seen = _balls_in(first["to"]) - _balls_in(first["from"]) + 1
+    n = _balls_in(overs) / 6
+    most, full = (6 * int(0.3 * n + 0.5) + 2, 36) if fmt == 0 else (6 * math.ceil(round(0.2 * n, 6)), 60)
+    return seen < full and seen <= most
+
+
 def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None:
     """Parse one Base match. Optional ``style_of(bowler_id)`` / ``hand_of(batter_id)`` fill live
     pace/spin and LHB/RHB buckets when profiles are already known; otherwise delivery pairs in
@@ -250,6 +271,10 @@ def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None
         tgt = inn.get("target") if isinstance(inn.get("target"), dict) else None
         runs_tgt = (tgt or {}).get("runs")
         r["tg"] = int(runs_tgt) if isinstance(runs_tgt, (int, float)) and runs_tgt > 0 else None
+        overs_tgt = (tgt or {}).get("overs")  # the chase's length as set, "16.3" overs.balls; differs from the format's when rain cut it
+        r["tgo"] = overs_tgt if isinstance(overs_tgt, (int, float)) and overs_tgt > 0 else None
+        if r["tgo"] is not None and r["tgo"] < sched_overs and not _cut_known_at_start(fmt, r["tgo"], inn):
+            r["tgo"] = 0  # cut, but no one target held from the first ball: the chase chart draws nothing
         r["team"], r["opp"], r["no"] = team, opp, k
         innings.append(r)
         wides += r["wides"]

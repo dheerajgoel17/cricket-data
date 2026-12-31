@@ -6,7 +6,7 @@ Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   meta.json      freshness, counts, rules
   index.json     players / teams / venues / events / umpires tables
   matches.json   one column per field, one entry per match (+ per-innings market aggregates); without the optional tapes below
-  matches-ov.json / matches-fow.json / matches-fowb.json   the optional per-innings columns (`ov`, `fow`, `fowb`), same columnar shape,
+  matches-ov.json / matches-fow.json / matches-fowb.json   the optional per-innings columns (`ov`, `fow`, `fowb`; -ov also `tgo`, the length of a cut chase), same columnar shape,
                  fetched by the views that draw them (`store.loadColumns`), never on the home first load
   p/NN.json      player shards: batting rows, bowling spells, fielding and XI; the optional families sit in their own
                  p/NN-mw.json (batter vs pace/spin), p/NN-bw.json (bowler vs LHB/RHB), p/NN-ph.json (PP / middle / death) and
@@ -85,6 +85,7 @@ def _compact(m: dict) -> dict:
     out["fow"] = [i.get("fow") or [] for i in m["innings"]]
     out["fowb"] = [i.get("fowb") or [] for i in m["innings"]]
     out["tg"] = [i.get("tg") for i in m["innings"]]  # chase target runs per innings (null when bat-first / unknown)
+    out["tgo"] = [i.get("tgo") for i in m["innings"]]  # chase length in overs as the target set it (null when not stated)
     out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"), v.get("ph"), v.get("mw"))
                   for i in m["innings"] for p, v in i["bat"].items()]
     out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"], v.get("kd"), v.get("bw"))
@@ -357,7 +358,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
         if card.get("runs") is not None:
             inn["runs"] = card["runs"]  # the card's total, which has the penalty runs
     c = _compact(parsed)
-    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "fowb", "tg", "bat", "bowl", "parts",
+    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "fowb", "tg", "tgo", "bat", "bowl", "parts",
               "umpires", "tv_umpires", "reserve_umpires", "match_referees", "reviews",
               "wides", "noballs", "balls", "lbw", "bwk"):
         m[k] = c[k]
@@ -789,6 +790,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
 
     inn_col, ov_col, fow_col, fowb_col, tg_col, dd_col = [], [], [], [], [], []
     short: list[int] = []  # matches whose stored ball-by-ball does not give the scorecard's totals
+    tgo_col: dict[str, float] = {}  # sparse: only the chases whose length is not the format's own
     nstat = len(INN_STATS)
     unnamed = event_ix.get("")
     evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
@@ -805,6 +807,9 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         fowb_col.append(m.get("fowb") or [])
         tg = m.get("tg")
         tg_col.append(tg if tg is not None else [None for _ in m["inn"]])
+        chase = (m.get("tgo") or [None, None])[1:2]
+        if chase and chase[0] is not None and chase[0] != INN_LEN.get(m["fmt"]):
+            tgo_col[str(mi)] = chase[0]
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
         if m.get("bx"):
             short.append(len(inn_col) - 1)
@@ -886,7 +891,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         _push(cols, UMPIRE_MATCH_KEYS, (int(m.get("wides") or 0), int(m.get("noballs") or 0), int(m.get("balls") or 0),
                                         int(m.get("lbw") or 0), int(m.get("bwk") or 0),
                                         [uix[u] for u in on_field]))
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "tg": tg_col, "dd": dd_col, "bx": short, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "tg": tg_col, "tgo": tgo_col, "dd": dd_col, "bx": short, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
             "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix,
             "uids": uids, "uix": uix, "ustat": ustat, "umshards": umshards}
 
@@ -1149,7 +1154,8 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     # The per-innings tapes are optional: views that draw them fetch their own file through store.loadColumns (engine/store.js),
     # so the home first load only gets the core rows. Same columnar JSON shape, one file per column.
     for name in ("ov", "fow", "fowb"):
-        (out / f"matches-{name}.json").write_text(dump({name: cols.pop(name)}), encoding="utf-8")
+        extra = {"tgo": A["tgo"]} if name == "ov" and A.get("tgo") else {}  # read by the chase chart only, so no other page pays for it
+        (out / f"matches-{name}.json").write_text(dump({name: cols.pop(name), **extra}), encoding="utf-8")
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
     ps = A["pstat"]
     pcols = {"id": A["pids"], "nm": [names.get(p, p) for p in A["pids"]],

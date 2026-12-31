@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { wicketsAtOver, chaseState, chaseTape, chaseWinProb, winProbSeries, matchIndexForFixture } from "../packages/engine/chase-state.js";
+import { wicketsAtOver, chaseState, chaseTape, chaseWinProb, winProbSeries, matchIndexForFixture, chaseInputs, roughPct } from "../packages/engine/chase-state.js";
 
 test("matchIndexForFixture does not hand an upcoming fixture the previous day's meeting", () => {
   const store = {
@@ -58,4 +58,47 @@ test("The Hundred counts five balls to a set and rates the chase per six balls",
   assert.equal(chaseWinProb({ ...s, rrr: 8.8 }, "Hundred"), 0.5);
   assert.equal(chaseWinProb({ ...s, rrr: 7.5 }, "T20"), 0.5);
   assert.equal(chaseState({ ov, fow: [], tg: 141, over: 10, fmt: "T20" }).ballsLeft, 60); // other formats are unchanged
+});
+
+test("a rain-cut chase is rated against the overs it was given, part overs included", () => {
+  const ov = [10, 20, 30, 40, 50, 60];
+  const cut = chaseState({ ov, fow: [], tg: 120, over: 6, fmt: "T20", overs: 12 });
+  assert.deepEqual({ need: cut.need, ballsLeft: cut.ballsLeft, rrr: cut.rrr }, { need: 60, ballsLeft: 36, rrr: 10 });
+  assert.equal(chaseState({ ov, fow: [], tg: 120, over: 6, fmt: "T20", overs: 16.3 }).ballsLeft, 63); // 99 balls, 36 bowled
+  assert.equal(chaseState({ ov, fow: [], tg: 120, over: 6, fmt: "T20" }).ballsLeft, 84);
+  const series = (overs) => winProbSeries({ ov, fow: [], tg: 120, fmt: "T20", overs }).at(-1).p;
+  assert.ok(series(12) < series(null), "the same score is a harder chase with fewer overs");
+});
+
+test("chaseInputs uses the stated target and never guesses one in a weather-decided match", () => {
+  const store = {
+    index: { formats: ["T20"] },
+    M: {
+      f: [0, 0, 0], dls: [0, 1, 1], tg: [[null, null], [null, null], [null, 90]], tgo: { 2: 12 },
+      inn: [[[0, 150], [1, 140]], [[0, 150], [1, 80]], [[0, 150], [1, 80]]],
+      ov: [[[], [7]], [[], [7]], [[], [7]]], fow: [[[], []], [[], []], [[], []]],
+    },
+  };
+  assert.deepEqual(chaseInputs(store, 0), { ov: [7], fow: [], tg: 151, fmt: "T20", overs: null });
+  assert.equal(chaseInputs(store, 1), null);
+  assert.deepEqual(chaseInputs(store, 2), { ov: [7], fow: [], tg: 90, fmt: "T20", overs: 12 });
+  assert.equal(chaseInputs(store, -1), null);
+  store.M.tgo = { 2: 0 }; // cut after the chase began: no one target held, so nothing is drawn
+  assert.equal(chaseInputs(store, 2), null);
+});
+
+test("a shorter chase is even money at a higher rate, a full one is unchanged", () => {
+  const full = chaseState({ ov: [7], fow: [], tg: 150, over: 1, fmt: "T20" });
+  assert.equal("stretch" in full, false);
+  const half = chaseState({ ov: [7], fow: [], tg: 100, over: 1, fmt: "T20", overs: 10 });
+  assert.equal(half.stretch, 2);
+  const even = 7.5 * 2 ** 0.4; // 9.90 a six-ball over for a 10-over chase
+  assert.equal(chaseWinProb({ ...half, rrr: even }, "T20"), 0.5);
+  assert.ok(chaseWinProb({ ...half, rrr: 7.5 }, "T20") > 0.75);
+  const odi = chaseState({ ov: [7], fow: [], tg: 120, over: 1, fmt: "ODI", overs: 25 });
+  assert.equal(chaseWinProb({ ...odi, rrr: 5.5 * 2 ** 0.6 }, "ODI"), 0.5);
+});
+
+test("the chance shown is to the nearest 5 and never certain", () => {
+  assert.deepEqual([0.01, 0.337, 0.5, 0.62, 0.63, 0.99].map(roughPct), [5, 35, 50, 60, 65, 95]);
 });

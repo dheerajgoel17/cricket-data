@@ -1,8 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { FORMATS } from "@cricket/engine/util.js";
-import { matchIndexForFixture, winProbSeries } from "@cricket/engine/chase-state.js";
+import { chaseInputs, matchIndexForFixture, roughPct, winProbSeries } from "@cricket/engine/chase-state.js";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import { EmptyState } from "./empty-state";
@@ -46,7 +45,7 @@ export function WinProbPlot({
       </motion.svg>
       <figcaption className="flex justify-between px-gutter text-caption text-muted-foreground">
         <span className="label-cap tabular-nums">Ov 1</span>
-        <span className="label-cap tabular-nums">{Math.round(last.p * 100)}% chase</span>
+        <span className="label-cap tabular-nums">about {roughPct(last.p)}% chase</span>
         <span className="label-cap tabular-nums">Ov {last.over}</span>
       </figcaption>
     </figure>
@@ -62,16 +61,10 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
     const m = matchIndexForFixture(store, fx);
     if (m < 0) return null;
     const M = store.M;
-    const ov = M.ov?.[m]?.[1];
-    const fow = M.fow?.[m]?.[1] || [];
-    let tg = M.tg?.[m]?.[1];
-    if (!(tg > 0) && M.inn?.[m]?.[0]) {
-      // bat-first total + 1 when target column absent on older builds
-      const runs = M.inn[m][0][1];
-      if (Number.isFinite(runs)) tg = runs + 1;
-    }
-    const fmt = FORMATS[M.f[m]] || fx.fmt || "T20";
-    const series = winProbSeries({ ov, fow, tg, fmt });
+    const chase = chaseInputs(store, m, fx.fmt || "T20");
+    if (!chase) return null;
+    const fmt = chase.fmt;
+    const series = winProbSeries(chase);
     if (!series.length) return null;
     const teamIx = M.inn[m]?.[1]?.[0];
     const team = teamIx >= 0 ? store.teamName?.(teamIx, true) || "Chase" : "Chase";
@@ -84,7 +77,7 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
       <div className={className}>
         <EmptyState
           title="Chase win probability not available"
-          body="Needs a published chase target and over tape. Provisional totals-only cards and first innings stay blank rather than inventing a line."
+          body="Needs a published chase target and over tape. Totals-only cards, first innings and chases that rain cut after they began stay blank rather than inventing a line."
         />
       </div>
     );
@@ -96,7 +89,7 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
       </p>
       <WinProbPlot series={model.series} label={`${model.team} chase win probability`} />
       <p className="px-gutter text-caption text-muted-foreground">
-        Estimated from required rate vs a format-typical chase rate. Not a book price. See docs/WIN_PROB_BACKTEST.md.
+        Estimated from required rate vs a typical chase rate for the format and length. Not a book price. See docs/WIN_PROB_BACKTEST.md.
       </p>
     </section>
   );
