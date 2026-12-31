@@ -189,6 +189,10 @@ void; a batter who is not found is left alone.
 The score at a fall of wicket comes from the scorecard's own batter rows (each gives the ball of the fall, then the score), and only when they give one for every wicket. Without them it
 comes from the ball-by-ball: the balls marked as wickets, where a score or a wicket that the next balls take back does not count. The `fow` list stored beside a scraped card is not read.
 
+Fall-of-wicket grades saved before that reader were corrected once (`scripts/regrade_fow.py`; `scripts/check_fow_regrade.py` recomputes them
+with no grading code). `value_bets/regrade/fow_unverified.json` lists the grades left as saved because the first check could not confirm them
+(`held`); do not rely on them. `now` says what can be read today. The script never changes a held row.
+
 `value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and counts each market at the line it opened at, once however often it moved;
 every price change stays in the in-play log.
 
