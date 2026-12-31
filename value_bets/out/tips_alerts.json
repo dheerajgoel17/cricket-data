@@ -1,24 +1,14 @@
 {
- "generated_at_utc": "2026-12-31T08:15:46Z",
+ "generated_at_utc": "2026-12-31T08:21:30Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
-  {
-   "match": "Melbourne Renegades v Hobart Hurricanes",
-   "match_id": "hbh-vs-mlr-11th-t20-big-bash-league-2026-27-match-updates-130B",
-   "start_utc": "2026-12-24T08:15Z",
-   "format": "T20",
-   "ended_utc": "2026-12-24T11:52:31Z",
-   "hours_after_end": 164.4,
-   "kind": "fancy",
-   "market": "match_total_boundary_free_overs"
-  },
   {
    "match": "Australia v New Zealand",
    "match_id": "aus-vs-nz-3rd-test-new-zealand-tour-of-australia-2026-27-match-updates-1180",
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 22.8,
+   "hours_after_end": 22.9,
    "kind": "prop",
    "market": ""
   },
@@ -28,7 +18,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 22.8,
+   "hours_after_end": 22.9,
    "kind": "prop",
    "market": ""
   },
@@ -38,7 +28,7 @@
    "start_utc": "2026-12-26T08:00Z",
    "format": "Test",
    "ended_utc": "2026-12-30T18:00:00Z",
-   "hours_after_end": 14.3,
+   "hours_after_end": 14.4,
    "kind": "prop",
    "market": ""
   }
@@ -63,7 +53,6 @@
   "asm-vs-up-67th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143C": "2026-12-24T13:31:11Z",
   "auck-vs-cant-4th-t20-super-smash-2026-27-match-updates-14TO": "2026-12-30T06:17:04Z",
   "auck-vs-nb-2nd-t20-super-smash-2026-27-match-updates-14TM": "2026-12-27T06:51:00Z",
-  "ban-w-vs-nz-w-3rd-odi-bangladesh-women-tour-of-new-zealand-2026-match-updates-12KA": "2026-12-23T08:20:43Z",
   "ben-vs-ker-66th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143B": "2026-12-24T13:31:11Z",
   "ben-vs-tri-83rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143S": "2026-12-27T13:21:45Z",
   "bihr-vs-rlys-109th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144F": "2026-12-29T13:53:02Z",
