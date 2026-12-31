@@ -71,7 +71,7 @@ export function FixtureWinProb({ fx, className }: { fx: any; className?: string 
       if (Number.isFinite(runs)) tg = runs + 1;
     }
     const fmt = FORMATS[M.f[m]] || fx.fmt || "T20";
-    const series = winProbSeries({ ov, fow, tg, fmt, bpo: M.o?.[m] ? 6 : 6 });
+    const series = winProbSeries({ ov, fow, tg, fmt });
     if (!series.length) return null;
     const teamIx = M.inn[m]?.[1]?.[0];
     const team = teamIx >= 0 ? store.teamName?.(teamIx, true) || "Chase" : "Chase";

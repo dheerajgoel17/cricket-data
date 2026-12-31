@@ -131,7 +131,7 @@ The player page (`/player/<idx>`) is `site/src/pages/Player.tsx`, shaped like Ma
 
 ## Chase win probability
 
-Fixture **Ground** tab shows a chase win-probability line when `matches.json` has a second-innings over tape and chase target (`tg`). The curve is the backtested required-rate heuristic in `engine/chase-state.js` (docs/WIN_PROB_BACKTEST.md) — labelled as an estimate, not a book price. Missing target/tape (provisional totals-only) uses EmptyState rather than zeros.
+Fixture **Ground** tab shows a chase win-probability line when `matches.json` has a second-innings over tape and chase target (`tg`). The curve is the backtested required-rate heuristic in `engine/chase-state.js` (docs/WIN_PROB_BACKTEST.md; The Hundred is rated over 100 balls against its own even-money rate) — labelled as an estimate, not a book price. Missing target/tape (provisional totals-only) uses EmptyState rather than zeros.
 
 ## Known limits (read the numbers as history)
 * Provisional matches carry player totals (no batting order, dismissals or fall of wickets). They feed player props. Match Fancy uses a scraped match only when it **qualified** (`q = 1`: innings from ball-by-ball, or from the scorecard totals with 80% of overs). Totals-only rows stay out, so missing fours are never shown as 0. Highest over / most conceded / most wickets / extras / run-outs / the over tape (5/6/10/15 over runs, first over) need deliveries; a scrape without them is omitted from those markets. Live so-far for a session is the innings total only while `overs ≤ N` (or all out before N); once play is past N the live total is no longer the session score, so the overlay is blank rather than an inflated figure. The sample label says when scraped matches are included, and through which date.
