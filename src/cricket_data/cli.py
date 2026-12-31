@@ -32,7 +32,7 @@ from .provisional import (
 )
 from .registry import freshness, iter_combined, link_players
 from .scraper_monitor import ScraperFailure, ScraperRunReport, save_report
-from .scrapers import FINISHED_PER_RUN, ScraperSource, archive_finish_slugs, finished_fixture_slugs
+from .scrapers import FINISHED_PER_RUN, ScraperSource, _side, archive_finish_slugs, finished_fixture_slugs
 from .sources import InboxSource, load_extra_sources
 from .store import Store
 
@@ -127,12 +127,12 @@ def _reconciled_slugs(store: Store) -> set[str]:
 
 def _landed_pairs(store: Store, since: date) -> set[tuple[str, frozenset]]:
     """(date, both sides) of every Base match and complete scraped match since ``since``."""
-    side = lambda n: re.sub(r"[^a-z0-9]", "", (n or "").lower())  # noqa: E731
+    sides = lambda m: frozenset(_side(m.get(k, ""), m.get("gender", "")) for k in ("team_a", "team_b"))  # noqa: E731
     months = sorted({since.isoformat()[:7], date.today().isoformat()[:7]})
-    pairs = {(m["date"], frozenset((side(m["team_a"]), side(m["team_b"])))) for month in months for m in store.read("matches", month)
+    pairs = {(m["date"], sides(m)) for month in months for m in store.read("matches", month)
              if m["date"] >= since.isoformat() and m.get("source") == "cricsheet"}
     # a match saved under another of the source's page addresses ("eliminator-1" and "eliminator-1st-match") is the same match: not saved twice
-    pairs |= {(d.get("date", ""), frozenset((side(d.get("team_a", "")), side(d.get("team_b", "")))))
+    pairs |= {(d.get("date", ""), sides(d))
               for _, d in read_docs(store) if d.get("date", "") >= since.isoformat() and provisional_complete(d)}
     return pairs
 

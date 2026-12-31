@@ -15,6 +15,14 @@ Agents and humans: add an entry in the same PR as the change (see `.cursor/rules
 - **Changed:** the player page lists records against named bowlers and batters, with how many innings the ball-by-ball covers; composed from the existing `DataTable`, `Button` and `Section`, no new variant or token. The Matchups row "Avg" held runs per ball; it is now "Average", runs per dismissal (empty while never out).
 - **Callers:** Player page (web and app); the design-system matchup preview.
 
+## 2026-12-30 — app: data credit and licence
+
+- The app's Leagues tab ends with an About group (`Section` + `ListRow`, no new variant) opening the info sheet's new `data` topic; the info sheet can now carry one outside link (`Info.link`). The site already said this on its terms page.
+
+## 2026-12-30 — web and app: chase win chance stated roughly
+
+- The chase chart's figure reads `about N% chase`, to the nearest 5 (`roughPct`, `engine/chase-state.js`), and its empty state names a chase rain cut after it began. Copy only: no component, variant or token change.
+
 ## 2026-12-30 — web and app: Match Fancy stops before its own match
 
 - A finished match's Match Fancy rows, market page, ground note and share card are scored on the matches before it; they counted the match itself (`historyCut`, `engine/fancy-edge.js`; same rule as the player rows). No component or token change.

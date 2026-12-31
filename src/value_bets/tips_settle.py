@@ -239,27 +239,43 @@ def _says_women(tip: dict) -> bool:
     return any(re.fullmatch(r"[A-Z]{2,4}W", w) and w[:-1] in _NATIONAL for w in words[:3])
 
 
-def _men_play_too(tip: dict, match: dict, fixtures: list[dict]) -> bool:
-    """Is this women's match half of a double header, the men of the same two sides playing within a day of it (``fixtures``: the schedule and the
-    finished matches)? Such a pick is the men's unless it says women, even while their match is still to finish."""
+def _other_half(tip: dict, match: dict, fixtures: list[dict]) -> list[dict]:
+    """The other half of a double header: the same two sides in the other gender within a day of ``match`` (``fixtures``: the schedule and the
+    finished matches), of those the pick's team can be in."""
     def pair(row: dict) -> frozenset:
         return frozenset(archive.team_key(_WOMEN.sub("", row.get(k) or "").strip()) for k in ("team_a", "team_b"))
 
-    day, team = date.fromisoformat(match["date"]), str(tip.get("team") or "")
+    female = match.get("gender") == "female"
+    other, day, team = "male" if female else "female", date.fromisoformat(match["date"]), str(tip.get("team") or "")
+    found = []
     for row in fixtures:
         when = str(row.get("start_utc") or row.get("date") or "")[:10]
-        if row.get("gender") != "male" or not when or abs((date.fromisoformat(when) - day).days) > 1 or not same_pair(pair(match), pair(row)):
+        if row.get("gender") != other or not when or abs((date.fromisoformat(when) - day).days) > 1 or not same_pair(pair(match), pair(row)):
             continue
-        if not team or _team_match(team, (row["team_a"], row["team_b"]), False, prefix=True):
-            return True
-    return False
+        if not team or _team_match(team, (row["team_a"], row["team_b"]), not female, prefix=True):
+            found.append(row)
+    return found
 
 
 def _gradable(tip: dict, matches: list[dict], fixtures: list[dict]) -> list[dict]:
-    """The finished matches a pick may be graded on. A player pick is decided by who is in the squad, so it keeps them all."""
-    if tip.get("player_id") or tip.get("player_name") or _says_women(tip):
+    """The finished matches a pick may be graded on. Of a double header, a player pick goes by whose squad has the player; any other, or a player
+    in both squads or neither, is the men's unless it says women, even while that match is still to finish. A parlay that says women keeps both:
+    its legs may be either."""
+    women, name, pid = _says_women(tip), tip.get("player_name") or "", tip.get("player_id") or ""
+    if women and tip.get("kind") == "parlay":
         return matches
-    return [m for m in matches if m.get("gender") != "female" or not _men_play_too(tip, m, fixtures)]
+
+    def meant(match: dict) -> bool:
+        other = _other_half(tip, match, fixtures)
+        if not other:
+            return True
+        if name or pid:
+            here, there = bool(_player(match, name, pid)), any(_player(row, name, pid) for row in other)
+            if here != there:
+                return here
+        return (match.get("gender") == "female") == women
+
+    return [m for m in matches if meant(m)]
 
 
 def _named_side(name: str) -> str:
@@ -558,11 +574,13 @@ def _bbl_opener_hits(tip: dict, matches: list[dict], index: list[dict]) -> list 
 
 
 def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[dict, str | None, dict | None]]:
-    """One match listed twice (the canonical file and a provisional one that spells a side differently): keep the canonical one."""
+    """One match listed twice (the canonical file and a provisional one that spells a side differently): keep the canonical one. The men's and
+    the women's matches of two sides are two."""
     out: list[tuple[dict, str | None, dict | None]] = []
     for hit in sorted(hits, key=lambda h: str(h[0].get("match_id") or "").startswith("crex-")):
         keys = frozenset(archive.team_key(n) for n in (hit[0]["team_a"], hit[0]["team_b"]))
-        if not any(o[0]["date"] == hit[0]["date"] and same_pair(keys, frozenset(archive.team_key(n) for n in (o[0]["team_a"], o[0]["team_b"]))) for o in out):
+        if not any(o[0]["date"] == hit[0]["date"] and (o[0].get("gender") == "female") == (hit[0].get("gender") == "female")
+                   and same_pair(keys, frozenset(archive.team_key(n) for n in (o[0]["team_a"], o[0]["team_b"]))) for o in out):
             out.append(hit)
     return out
 
@@ -1316,6 +1334,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 hits = [(m, side, None)]
         if winner_market:  # a code like AUS carries no women's tag unless the channel wrote one
             team_w = bool(_WOMEN.search(tip.get("team") or "") or re.fullmatch(r"(?:[A-Z]{2,4})W", tip.get("team") or "") and (tip.get("team") or "")[:-1] in _NATIONAL)  # PAKW
+            team_w = team_w or _says_women(tip) and any(h[0].get("gender") == "female" for h in hits)  # "#WBBL Otago": the post says it, the name does not
             same_gender = [h for h in hits if team_w == (h[0].get("gender") == "female")]
             full_name = len(tip.get("team") or "") >= 6 and not team_w  # RENEGADES is a whole name, so a women's match it alone fits is that match (a short code like AUS stays the men's)
             hits = same_gender or (hits if full_name and len({h[0].get("gender") for h in hits}) == 1 else [])

@@ -1,9 +1,11 @@
 import csv
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
+import pytest
 from conftest import make_match
 
+from cricket_data import cli
 from cricket_data.cli import main
 from cricket_data.cricsheet import parse_match
 from cricket_data.models import MatchRecord, PlayerPerf
@@ -15,6 +17,7 @@ from cricket_data.provisional import (
     write_provisional,
 )
 from cricket_data.registry import meeting_mark, pending_provisional
+from cricket_data.scrapers import archive_finish_slugs, finished_fixture_slugs
 from cricket_data.store import Store
 
 
@@ -463,3 +466,120 @@ def test_update_drops_a_card_older_than_the_retry_floor(tmp_path, make_zip, monk
         assert cli._cmd_update(args, browser=None) == 0
         assert seen["extra_ids"] == expect, f"floor {days} days"
     assert cli.INCOMPLETE_RETRY_DAYS == 90  # the default the flag and the help text carry
+
+
+def scraped(match_id, gender, team_a="Auckland", team_b="Northern Brave", runs=150, day="2026-12-27"):
+    """A hand-made scraped match as the source names it: a women's side carries its suffix."""
+    tail = " Women" if gender == "female" else ""
+    return MatchRecord(match_id=match_id, date=day, match_type="T20", gender=gender, team_a=team_a + tail, team_b=team_b + tail, source="test",
+                       players=[PlayerPerf(match_id="", date=day, player=f"A {gender}", runs=runs)])
+
+
+def landed(match_id, gender, day="2026-12-27"):
+    """The same fixture in the Base store, which names a women's side with no suffix."""
+    return MatchRecord(match_id, day, "T20", gender=gender, team_a="Auckland", team_b="Northern Brave")
+
+
+def pending_ids(store):
+    return sorted(d["match_id"] for d in pending_provisional(store))
+
+
+def test_the_womens_match_is_not_taken_for_a_second_copy_of_the_mens(tmp_path):
+    s = Store(tmp_path)
+    for match_id, gender in (("page-men", "male"), ("page-women", "female")):
+        write_provisional(s, scraped(match_id, gender))
+    assert pending_ids(s) == ["page-men", "page-women"]
+
+
+def test_one_match_saved_under_two_page_names_is_still_one_of_each_gender(tmp_path):
+    s = Store(tmp_path)
+    for gender in ("male", "female"):
+        for page in ("2nd-t20-", "2nd-match-"):
+            write_provisional(s, scraped(f"page-{gender}-{page}", gender))
+    kept = pending_ids(s)
+    assert [k.split("-")[1] for k in kept] == ["female", "male"]
+
+
+def test_a_landed_match_dedupes_only_its_own_gender_a_day_either_side(tmp_path):
+    for day in ("2026-12-26", "2026-12-27", "2026-12-28"):
+        for gender, other in (("female", "male"), ("male", "female")):
+            s = Store(tmp_path / f"{day}-{gender}")
+            write_provisional(s, scraped("page-men", "male"))
+            write_provisional(s, scraped("page-women", "female"))
+            s.upsert([landed("77", gender, day)])
+            assert pending_ids(s) == ["page-men" if other == "male" else "page-women"], (day, gender)
+
+
+def test_a_landed_womens_match_does_not_delete_the_mens_scrape(tmp_path):
+    s = Store(tmp_path)
+    write_provisional(s, scraped("page-men", "male"))
+    s.upsert([landed("w", "female")])
+    assert reconcile(s, today=date(2026, 12, 28))["landed"] == 0
+    assert pending_ids(s) == ["page-men"]
+    s.upsert([landed("m", "male")])
+    assert reconcile(s, today=date(2026, 12, 29))["landed"] == 1 and pending_ids(s) == []
+
+
+def womens_scrape(winner="Auckland", day="2026-12-27", gender="female"):
+    rec = scraped("page-women", gender, day=day)
+    rec.winner = f"{winner} Women"
+    return rec
+
+
+def official(match_id, gender, winner="Auckland", day="2026-12-27"):
+    rec = landed(match_id, gender, day)
+    rec.winner = winner
+    return rec
+
+
+def reconcile_log(root):
+    with open(root / "reconcile_log.csv", encoding="utf-8", newline="") as fh:
+        return [(r["canonical_id"], r["winner_ok"]) for r in csv.DictReader(fh)]
+
+
+@pytest.mark.parametrize("day", ["2026-12-26", "2026-12-27", "2026-12-28"])
+def test_a_womens_scrape_lands_on_the_official_row_that_has_no_suffix(tmp_path, day):
+    s = Store(tmp_path)
+    write_provisional(s, womens_scrape())
+    s.upsert([official("m", "male", day=day)])  # the men's match of the same two sides is not it
+    assert reconcile(s, today=date(2026, 12, 29))["landed"] == 0
+    s.upsert([official("w", "female", day=day)])
+    assert reconcile(s, today=date(2026, 12, 29)) == {"landed": 1, "mismatched": 0, "pending": 0, "stale": 0, "permanent_kept": 0}
+    assert reconcile_log(tmp_path) == [("w", "true")] and load_provisional(s) == []
+
+
+def test_a_womens_winner_who_disagrees_is_still_flagged(tmp_path):
+    s = Store(tmp_path)
+    write_provisional(s, womens_scrape(winner="Northern Brave"))
+    s.upsert([official("w", "female")])
+    assert reconcile(s, today=date(2026, 12, 28))["mismatched"] == 1
+    assert reconcile_log(tmp_path) == [("w", "false")]
+
+
+def test_a_side_marked_women_in_a_mens_record_is_not_taken_for_the_mens_side(tmp_path):
+    s = Store(tmp_path)
+    rec = scraped("page-odd", "female")
+    rec.gender = "male"
+    write_provisional(s, rec)
+    s.upsert([official("m", "male")])
+    assert reconcile(s, today=date(2026, 12, 28))["landed"] == 0
+
+
+def test_a_finished_womens_match_the_official_store_has_is_not_scraped_again_and_leaves_the_mens_queued(tmp_path):
+    s = Store(tmp_path)
+    row = official("w", "female")
+    row.source = "cricsheet"
+    s.upsert([row])
+    path = tmp_path / "upcoming.csv"
+    path.write_text(
+        "start_utc,match_id,series,format,gender,team_a,team_b,venue,status,url,result\n"
+        "2026-12-27T01:00Z,w,S,T20,female,Auckland Women,Northern Brave Women,V,Completed,/cricket-live-score/page-women,x\n"
+        "2026-12-27T05:00Z,m,S,T20,male,Auckland,Northern Brave,V,Completed,/cricket-live-score/page-men,x\n", encoding="utf-8")
+    archive = tmp_path / "archive" / "2026-12"
+    archive.mkdir(parents=True)
+    (archive / "w.json").write_text(json.dumps({"fixture": {"url": "/cricket-live-score/page-women", "gender": "female", "start": "2026-12-27T01:00Z",
+                                                            "a": "Auckland Women", "b": "Northern Brave Women", "result": "x"}}), encoding="utf-8")
+    done = cli._landed_pairs(s, date(2026, 12, 20))
+    now = datetime(2026, 12, 28, tzinfo=timezone.utc)
+    assert finished_fixture_slugs(path, date(2026, 12, 20), set(), done, now=now) == ["page-men"]
+    assert archive_finish_slugs(tmp_path / "archive", date(2026, 12, 20), set(), done, now=now) == []
