@@ -184,14 +184,14 @@
 "2026-11-29T20:54:05"
 ],
 "crex-ads-vs-brh-15th-match-big-bash-league-2011-12-match-updates-2Z4": [
-1,
-"2026-12-31T01:10:04",
+2,
+"2026-12-31T01:42:16",
 2,
 "no feed"
 ],
 "crex-ads-vs-brh-15th-t20-big-bash-league-2026-27-match-updates-130F": [
-1,
-"2026-12-31T01:10:04",
+2,
+"2026-12-31T01:42:16",
 2,
 "codes: no rule for ball code 'nbb4'"
 ],
@@ -750,8 +750,8 @@
 "2026-11-29T16:52:12"
 ],
 "crex-asm-vs-up-67th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143C": [
-1,
-"2026-12-31T01:10:04",
+2,
+"2026-12-31T01:42:16",
 2,
 "bat: innings 1 Aryan Juyal [1, 7, 0, 0] vs card [1, 6, 0, 0] (runs, balls, 4s, 6s)"
 ],
@@ -1454,8 +1454,8 @@
 "2026-12-29T17:07:48"
 ],
 "crex-brh-vs-hbh-32nd-match-big-bash-league-2012-13-match-updates-361": [
-1,
-"2026-12-31T01:10:04",
+2,
+"2026-12-31T01:42:16",
 2,
 "no feed"
 ],
@@ -1594,8 +1594,8 @@
 "bat: innings 2 Leon Islam [6, 5, 1, 0] vs card [6, 5, 0, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-cmw-vs-osw-3rd-t20-womens-super-smash-2026-27-match-updates-155F": [
-1,
-"2026-12-31T01:10:04",
+2,
+"2026-12-31T01:42:16",
 2,
 "bat: innings 2 Saffron Wilson [25, 23, 3, 0] vs card [26, 28, 3, 0] (runs, balls, 4s, 6s)"
 ],
@@ -2436,8 +2436,10 @@
 "2026-12-27T03:10:12"
 ],
 "crex-har-vs-ser-80th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143M": [
-4,
-"2026-12-29T03:38:04"
+1,
+"2026-12-31T01:42:16",
+2,
+"codes: no rule for ball code 'WDW'"
 ],
 "crex-har-vs-up-65th-match-syed-mushtaq-ali-trophy-2024-match-updates-R37": [
 1,
@@ -2511,6 +2513,12 @@
 1,
 "2026-12-23T23:16:50"
 ],
+"crex-hp-vs-raj-72nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143E": [
+0,
+"2026-12-31T01:42:16",
+2,
+""
+],
 "crex-hp-vs-ser-27th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJK": [
 1,
 "2026-12-27T14:19:31"
@@ -2576,8 +2584,10 @@
 "2026-12-22T17:04:50"
 ],
 "crex-hyh-vs-pem-28th-t20-national-t20-cup-silver-2026-match-updates-15O8": [
-5,
-"2026-12-26T22:55:41"
+1,
+"2026-12-31T01:42:16",
+2,
+"bat: innings 1 Akbar Khan [4, 11, 0, 0] vs card [4, 10, 0, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-hyh-vs-qub-16th-t20-national-t20-cup-silver-2026-match-updates-15NW": [
 5,
@@ -2710,6 +2720,12 @@
 "crex-ind-vs-sl-1st-t20i-sri-lanka-tour-of-india-2026-match-updates-11AT": [
 2,
 "2026-12-22T21:57:38"
+],
+"crex-ind-vs-sl-2nd-t20i-sri-lanka-tour-of-india-2026-match-updates-11AU": [
+0,
+"2026-12-31T01:42:16",
+2,
+""
 ],
 "crex-ind-vs-sl-3rd-t20i-sri-lanka-tour-of-india-2026-match-updates-11AV": [
 1,
@@ -2894,8 +2910,10 @@
 "2026-12-25T15:05:03"
 ],
 "crex-isl-vs-lae-26th-t20-national-t20-cup-silver-2026-match-updates-15O6": [
-3,
-"2026-12-25T16:19:52"
+1,
+"2026-12-31T01:42:16",
+2,
+"bat: innings 2 Umar Siddique [25, 30, 3, 0] vs card [25, 30, 3, 1] (runs, balls, 4s, 6s)"
 ],
 "crex-isl-vs-pem-29th-t20-national-t20-cup-silver-2026-match-updates-15O9": [
 0,
@@ -2990,10 +3008,6 @@
 "crex-jk-vs-saur-47th-t20-syed-mushtaq-ali-trophy-elite-2026-match-updates-13Z8": [
 1,
 "2026-12-23T00:59:48"
-],
-"crex-jk-vs-saur-73rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143F": [
-2,
-"2026-12-29T07:06:30"
 ],
 "crex-jk-vs-up-25th-match-syed-mushtaq-ali-trophy-elite-2025-match-updates-WJM": [
 1,
@@ -3126,8 +3140,10 @@
 "2026-12-29T21:55:12"
 ],
 "crex-ker-vs-up-19th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1420": [
-21,
-"2026-12-30T11:03:53"
+1,
+"2026-12-31T01:42:16",
+2,
+"bat: innings 1 Karan Sharma [46, 56, 5, 0] vs card [41, 62, 5, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-kmg-vs-lbl-18th-t20-nepal-premier-league-2026-match-updates-14HF": [
 1,
