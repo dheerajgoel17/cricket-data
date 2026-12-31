@@ -114,6 +114,7 @@ export class Store {
       if (!p) {
         p = this.get(file).then((doc) => {
           if (doc && Array.isArray(doc[name])) this.M[name] = doc[name];
+          if (doc?.tgo) this.M.tgo = doc.tgo; // rain-cut chase lengths ride with the over tapes
         }).catch(() => {
           // A build with no file for this column (an older/minimal data build) just leaves it absent: the views already show their no-data state.
           // A failed read is not kept (the next ask tries again).

@@ -3,6 +3,10 @@
 Each poll reads a channel's newest page. A post on that page is "seen"; a post we saw before whose id falls inside the page's id
 range but is no longer on it was deleted. Telegram gives a session-read post's exact edit time; a preview page only says "edited".
 
+What was captured first is never written over: a first read is inserted only when the post has no row yet, later writes carry
+just what changed, and a page read that changes nothing writes nothing. A page also lists posts far older than the watch window
+(KEEP); one the channel cursor has already passed was archived by an earlier poll and is left alone.
+
 The maintainer's rules (Dec 14):
 * a post edited within a minute of posting counts as edited; a later edit leaves the original as the pick;
 * a post deleted within a minute is void; one deleted later is graded as posted.
@@ -68,11 +72,13 @@ def delete_rule(posted_at: Any, last_seen_at: Any, missing_at: Any) -> str:
     return "review"
 
 
-def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: datetime | None = None) -> tuple[list[dict], list[dict]]:
+def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: datetime | None = None,
+            cursors: dict[str, Any] | None = None) -> tuple[list[dict], list[dict]]:
     """Compare this poll's pages with what earlier polls saw (``book``, from `load_book`; updated in place).
 
     ``seen`` holds every post on the pages read this run: id, channel, tipster_key, posted_at, text, and when known edited_at
-    (a time), edited (a flag), image (bytes) and photo_url. Returns (archive rows to upsert, events).
+    (a time), edited (a flag), image (bytes) and photo_url. ``cursors`` is each channel's last message id before this poll.
+    Returns (archive rows to write, events); a row marked ``_new`` is inserted only if the post has no row yet.
     An event is {"kind": "edited" | "deleted", "id", "rule", ...}; the caller acts on "use_edit" and "void".
     The book lives in the private table, never in the public poll state: it is built from post text.
     """
@@ -80,6 +86,7 @@ def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: da
     rows: list[dict[str, Any]] = []
     events: list[dict[str, Any]] = []
     spans: dict[str, tuple[int, int]] = {}
+    owners: dict[str, str] = {}
     present: set[str] = set()
     for post in seen:
         channel = str(post.get("channel") or "").lstrip("@")
@@ -91,16 +98,20 @@ def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: da
             continue
         lo, hi = spans.get(channel, (mid, mid))
         spans[channel] = (min(lo, mid), max(hi, mid))
+        owners[channel] = post.get("tipster_key") or owners.get(channel, "")
         pid = f"tg:{channel}:{mid}"
         present.add(pid)
         text = str(post.get("text") or "")
         posted = _ts(post.get("posted_at"))
         known = book.get(pid)
         row: dict[str, Any] = {"id": pid, "source": "telegram", "tipster_key": post.get("tipster_key") or "", "channel": channel,
-                               "message_id": mid, "posted_at": _iso(posted), "last_seen_at": _iso(now)}
+                               "message_id": mid, "last_seen_at": _iso(now)}
         if known is None:
+            # The book only holds the watch window, so an older post looks new on every read of its page.
+            if posted and now - posted > KEEP and mid <= int((cursors or {}).get(channel) or 0):
+                continue
             book[pid] = {"at": _iso(posted), "first": _iso(now), "last": _iso(now), "h": _hash(text)}
-            row.update(first_seen_at=_iso(now), text=text)
+            row.update(_new=True, posted_at=_iso(posted), first_seen_at=_iso(now), text=text)
             if post.get("image") or post.get("photo_url"):
                 row["_image"] = post.get("image") or b""
                 row["_photo_url"] = post.get("photo_url") or ""
@@ -114,18 +125,24 @@ def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: da
                 row["rule"] = rule
             rows.append(row)
             continue
+        # last_seen_at only has to move until a read more than a minute after posting is on record (`delete_rule`).
+        recorded, at = _ts(known.get("last")), _ts(known.get("at"))
+        changed = not (recorded and at and recorded - at > MINUTE)
         known["last"] = _iso(now)
         if known.get("gone"):  # it came back (a deletion seen in error, or a page that skipped it)
             known.pop("gone", None)
             row["deleted_seen_at"] = None
             row["rule"] = None
+            changed = True
         if _hash(text) != known.get("h"):
             edited = _ts(post.get("edited_at"))
             rule = edit_rule(posted, edited) if edited else "keep_original"
             known.update(h=_hash(text), edited=_iso(edited or now))
             row.update(edited_at=_iso(edited or now), edited_text=text, rule=rule)
             events.append({"kind": "edited", "id": pid, "rule": rule, "post": post, "edited_at": _iso(edited or now)})
-        rows.append(row)
+            changed = True
+        if changed:
+            rows.append(row)
     for pid, known in list(book.items()):
         channel, _, mid = pid[3:].rpartition(":")
         at = _ts(known.get("at"))
@@ -139,7 +156,9 @@ def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: da
             continue  # not on this page: says nothing
         known["gone"] = _iso(now)
         rule = delete_rule(known.get("at"), known.get("last"), now)
-        rows.append({"id": pid, "source": "telegram", "channel": channel, "message_id": int(mid), "deleted_seen_at": _iso(now), "rule": rule})
+        # tipster_key is required by the table: without it the whole write is refused.
+        rows.append({"id": pid, "source": "telegram", "tipster_key": owners.get(channel, ""), "channel": channel, "message_id": int(mid),
+                     "deleted_seen_at": _iso(now), "rule": rule})
         events.append({"kind": "deleted", "id": pid, "rule": rule, "posted_at": known.get("at"), "last_seen_at": known.get("last"),
                        "missing_at": _iso(now)})
     return rows, events
@@ -198,7 +217,8 @@ def _upload(base: str, key: str, path: str, body: bytes) -> bool:
 
 
 def write(rows: list[dict[str, Any]]) -> dict[str, int]:
-    """Upload new images and upsert the rows. Without the service key nothing is written (a pull request never writes)."""
+    """Upload new images and write the rows: a ``_new`` one never replaces an existing row, any other updates only the columns it
+    carries. Without the service key nothing is written (a pull request never writes)."""
     out = {"rows": 0, "images": 0, "failed": 0}
     sb = _sb()
     if not sb or not rows:
@@ -220,16 +240,18 @@ def write(rows: list[dict[str, Any]]) -> dict[str, int]:
         row.pop("_photo_url", None)
         row["updated_at"] = datetime.now(timezone.utc).isoformat()
         clean.append(row)
-    # PostgREST needs one key set per batch: group the rows by their keys.
-    groups: dict[tuple[str, ...], list[dict[str, Any]]] = {}
+    # PostgREST needs one key set per batch: group the rows by their keys (and by how a conflict is handled).
+    groups: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
     for row in clean:
-        groups.setdefault(tuple(sorted(row)), []).append(row)
-    for batch in groups.values():
+        new = bool(row.pop("_new", False))
+        groups.setdefault((new, *sorted(row)), []).append(row)
+    for (new, *_), batch in groups.items():
+        resolution = "ignore-duplicates" if new else "merge-duplicates"
         for i in range(0, len(batch), 200):
             part = batch[i:i + 200]
             req = urllib.request.Request(f"{base}/rest/v1/tip_posts?on_conflict=id", data=json.dumps(part, default=str).encode("utf-8"),
                                          method="POST", headers={"Authorization": f"Bearer {key}", "apikey": key, "Content-Type": "application/json",
-                                                                 "Prefer": "resolution=merge-duplicates,return=minimal", "User-Agent": UA})
+                                                                 "Prefer": f"resolution={resolution},return=minimal", "User-Agent": UA})
             try:
                 with urllib.request.urlopen(req, timeout=30):  # noqa: S310
                     out["rows"] += len(part)
