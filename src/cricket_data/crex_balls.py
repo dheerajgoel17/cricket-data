@@ -690,6 +690,9 @@ TRIED = "_tried.json"  # data/balls/_tried.json: {match_id: [attempts, last atte
 PARSER = 2  # bump when the reading of the feed changes: a match an older parser could not store is due again at once
 NO_FEED = "no feed"
 NO_FEED_HOURS = 72  # a page with no feed rarely gains one
+MISMATCH = ("bat:", "innings:", "codes:")  # how a read that does not add up to the card says so
+MISMATCH_HOURS = 72  # an older match's feed that does not add up rarely changes (a newer parser makes it due at once)
+MISMATCH_DAYS = 7  # a newer match may still be settling, so it keeps the short wait
 
 
 def attempts(mid: str, tried: dict) -> int:
@@ -703,27 +706,30 @@ def match_keys(*paths) -> set[str]:
     return {str(p).rstrip("/").rsplit("-", 1)[-1] for p in paths if p}
 
 
-def tries_due(mid: str, tried: dict, now, retry_after_hours: int = 12, free_tries: int = 2) -> bool:
-    """Is a match that failed before due for another try? (The first `free_tries` attempts need no wait.)"""
-    from datetime import datetime, timedelta
+def tries_due(mid: str, tried: dict, now, retry_after_hours: int = 12, free_tries: int = 2, day: str = "") -> bool:
+    """Is a match that failed before due for another try? (The first `free_tries` attempts need no wait.) ``day`` is the match's date."""
+    from datetime import date, datetime, timedelta
 
     n = attempts(mid, tried)
     if not n:
         return True
     row = tried[mid]
-    if len(row) > 3 and row[3] == NO_FEED:
+    why = row[3] if len(row) > 3 else ""
+    if why == NO_FEED:
         retry_after_hours = max(retry_after_hours, NO_FEED_HOURS)
+    elif why.startswith(MISMATCH) and day and (now.date() - date.fromisoformat(day)).days > MISMATCH_DAYS:
+        retry_after_hours = max(retry_after_hours, MISMATCH_HOURS)
     return n < free_tries or not row[1] or now - datetime.fromisoformat(row[1]) >= timedelta(hours=retry_after_hours)
 
 
 def pick_targets(cands: list[tuple[str, str, str]], tried: dict, now, limit: int = 0, retry_after_hours: int = 12, free_tries: int = 2,
-                 first: set[str] = frozenset()) -> list[tuple[str, str, str]]:
+                 first: set[str] = frozenset(), ahead: set[str] = frozenset()) -> list[tuple[str, str, str]]:
     """Candidates to scrape this run: a match that failed `free_tries` times waits `retry_after_hours` before the next try; newest dates first, so a failing
     pile never starves an older match that has not been tried (the run used to take the first `limit` by file name, and the same failing ones took them all).
-    ``first`` (match keys) go ahead of the rest among those with as many attempts."""
-    # fewest attempts first; within the same attempts the wanted ones, then the newest date
-    due_c = sorted((c for c in cands if tries_due(c[0], tried, now, retry_after_hours, free_tries)),
-                   key=lambda c: (attempts(c[0], tried), not (match_keys(c[0]) & first), -int(c[1].replace("-", "") or 0)))
+    ``first`` (match keys) go ahead of the rest among those with as many attempts; ``ahead`` (match ids) go before everything else."""
+    # the ``ahead`` ones; then fewest attempts first; within the same attempts the wanted ones, then the newest date
+    due_c = sorted((c for c in cands if tries_due(c[0], tried, now, retry_after_hours, free_tries, c[1])),
+                   key=lambda c: (c[0] not in ahead, attempts(c[0], tried), not (match_keys(c[0]) & first), -int(c[1].replace("-", "") or 0)))
     return due_c[:limit] if limit else due_c
 
 

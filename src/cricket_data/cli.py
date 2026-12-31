@@ -358,8 +358,9 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         urgent = [t for t in pick_targets(targets, tried, now, first=waiting) if match_keys(t[0]) & waiting and attempts(t[0], tried) < 2]
         urgent = urgent[: a.limit] if a.limit else urgent
         taken = {t[0] for t in urgent}
-        rest = pick_targets([t for t in targets if t[0] not in taken], tried, now, first=priced)
-        history = [t for t in history if t[0] not in taken and tries_due(t[0], tried, now)]
+        # a stored match whose totals are wrong goes before one with nothing stored: its over figures stay wrong until it is read again
+        rest = pick_targets([t for t in targets if t[0] not in taken], tried, now, first=priced, ahead=stale)
+        history = [t for t in history if t[0] not in taken and tries_due(t[0], tried, now, day=t[1])]
         if not a.limit:
             targets = urgent + share_slots(history, rest, 0)
         else:
