@@ -78,5 +78,30 @@
   "edge": 0.1159,
   "start_utc": "2027-01-01T08:15:00Z",
   "alerted_at": "2026-12-31T01:34:04.650862+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_runs||Jordan Silk under 15.5|15.5|under": {
+  "edge": 0.0629,
+  "start_utc": "2027-01-01T05:00:00Z",
+  "alerted_at": "2026-12-31T02:33:32.895098+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_runs||Lachlan Shaw under 16.5|16.5|under": {
+  "edge": 0.0539,
+  "start_utc": "2027-01-01T05:00:00Z",
+  "alerted_at": "2026-12-31T02:33:32.895098+00:00"
+ },
+ "male|Brisbane Heat|Hobart Hurricanes|2027-01-01|batter_runs||Hugh Weibgen under 18.5|18.5|under": {
+  "edge": 0.0638,
+  "start_utc": "2027-01-01T08:15:00Z",
+  "alerted_at": "2026-12-31T02:33:32.895098+00:00"
+ },
+ "female|Auckland Women|Northern Districts|2027-01-01|batter_runs||Jess Watkin under 17.5|17.5|under": {
+  "edge": 0.0666,
+  "start_utc": "2027-01-01T23:00:00Z",
+  "alerted_at": "2026-12-31T02:33:32.895098+00:00"
+ },
+ "female|Otago Women|Wellington Women|2027-01-01|batter_milestone||Ellyse Perry 50+ no|49.5|under": {
+  "edge": 0.0636,
+  "start_utc": "2027-01-01T23:30:00Z",
+  "alerted_at": "2026-12-31T02:33:32.895098+00:00"
  }
 }
