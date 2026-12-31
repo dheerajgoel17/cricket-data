@@ -1,7 +1,7 @@
 ---
 slug: "brisbane-heat-vs-hobart-hurricanes-t20-preview-2027-01-01"
 title: "Brisbane Heat vs Hobart Hurricanes: BBL preview"
-excerpt: "Brisbane Heat host winless Hobart Hurricanes at the Gabba, with Usman Khawaja returning and Spencer Johnson in form."
+excerpt: "Brisbane Heat host winless Hobart Hurricanes at The Gabba, with Usman Khawaja back in the Heat squad and Spencer Johnson in form."
 category: "Match preview"
 date: "2027-01-01"
 author: "The Fancy Desk"
@@ -10,15 +10,17 @@ coverText: ["Brisbane Heat","Hobart Hurricanes","T20"]
 coverAlt: "Brisbane Heat v Hobart Hurricanes T20 match preview"
 featured: false
 tags: ["match preview","Brisbane Heat","Hobart Hurricanes","Big Bash League 2026-27"]
-keyPoints: ["Brisbane Heat have won 3 of their last 5 matches","Hobart Hurricanes have lost all 5 of their last 5 matches","Brisbane Heat lead the last 8 meetings 5-3","Usman Khawaja returns for Brisbane Heat"]
+keyPoints: ["Brisbane Heat have won 3 of their last 5; Hobart Hurricanes have lost all 5","Heat lead the last 8 meetings 5-3","Usman Khawaja returns for the Heat after missing two games","Spencer Johnson has taken eight wickets in three matches"]
 previewFixture: "2027-01-01-brisbane-heat-v-hobart-hurricanes"
-previewInputs: "1f8n5wb"
-previewUpdated: "2026-12-31T09:20Z"
+previewInputs: "a708ut"
+previewUpdated: "2026-12-31T16:20Z"
 ---
 
 ## Match overview
 
-Brisbane Heat face Hobart Hurricanes in the Big Bash League at The Gabba on Friday 1 January 2027.
+Brisbane Heat meet Hobart Hurricanes in the Big Bash League 2026-27 at The Gabba, Brisbane, with the first ball at 6:15pm local on Friday 1 January, 2027, according to cricket.com.au.
+
+cricket.com.au reports that the Heat have home ground advantage, while the Hurricanes arrive winless and hoping to kick their tournament into gear.
 
 *From: cricket.com.au.*
 
@@ -26,21 +28,23 @@ Brisbane Heat face Hobart Hurricanes in the Big Bash League at The Gabba on Frid
 
 Brisbane Heat have won 3 and lost 2 of their last 5 matches, including a win over Hobart Hurricanes on 17 December 2026.
 
-Hobart Hurricanes have lost all 5 of their last 5 matches, with their most recent defeat coming against Melbourne Stars on 29 December 2026.
+Hobart Hurricanes have lost all 5 of their last 5 matches, most recently against Melbourne Stars on 29 December 2026.
 
-In the last 8 meetings between the sides, Brisbane Heat have won 5 and Hobart Hurricanes have won 3.
+Brisbane Heat have won 5 of the last 8 meetings between the sides, with Hobart Hurricanes winning 3.
 
 ## Expected XIs
 
-The preview reports one change from the loss to Melbourne Stars, with Iain Carlisle replacing Cameron Gannon.
+cricket.com.au reports that Usman Khawaja returns to the Heat squad after missing the previous two games for family reasons, while Oli Patterson drops out.
 
 *From: cricket.com.au.*
 
 ## Key players
 
-Cricket.com.au's preview highlights Spencer Johnson, noting he has taken eight wickets in three matches after a slow start, and says his ability to bowl important overs is pivotal to Brisbane's fortunes.
+cricket.com.au highlights Spencer Johnson, who has taken eight wickets in three matches after one wicket in his first two, and notes his role in the important overs alongside Xavier Bartlett and Tom Curran.
 
-Cricket.com.au's preview also singles out Will Prestwidge, who blasted 68 runs off 46 balls against Melbourne Stars in his last outing, and says he has a big chance with Mitch Owen sidelined.
+cricket.com.au singles out Will Prestwidge, who made 68 runs off 46 balls against Melbourne Stars in his last outing with Mitch Owen sidelined.
+
+cricket.com.au says Hurricanes skipper Nathan Ellis will be a key figure after returning from injury against the Stars.
 
 *From: cricket.com.au.*
 
