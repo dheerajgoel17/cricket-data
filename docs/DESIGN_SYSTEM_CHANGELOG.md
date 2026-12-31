@@ -3,6 +3,10 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-30 — app: data credit and licence
+
+- The app's Leagues tab ends with an About group (`Section` + `ListRow`, no new variant) opening the info sheet's new `data` topic; the info sheet can now carry one outside link (`Info.link`). The site already said this on its terms page.
+
 ## 2026-12-30 — web and app: chase win chance stated roughly
 
 - The chase chart's figure reads `about N% chase`, to the nearest 5 (`roughPct`, `engine/chase-state.js`), and its empty state names a chase rain cut after it began. Copy only: no component, variant or token change.
