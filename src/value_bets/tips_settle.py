@@ -1124,8 +1124,9 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                 i["ov"], i["slack"] = (official, 0) if official and len(official) == len(t["ov"]) else (t["ov"], slack)
                 if "fow" not in i and len(falls := _fow_from_rows(mine) or []) == i["wkts"]:  # the tape's, only when the card gives none
                     i["fow"] = falls
-                i["bat"] = t["bat"]
-                i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
+                if not slack:  # a short tape may have short-changed a batter or lost a boundary: the card's player rows decide
+                    i["bat"] = t["bat"]
+                    i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
         if score["fmt"] not in MULTI_DAY_FMTS and m.get("players"):
             batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
             if batters and sum(int(p.get("balls") or 0) for p in batters) >= i["balls"]:

@@ -13,7 +13,7 @@ One innings::
 """
 from __future__ import annotations
 
-from .crex_doc import balls_doc
+from .crex_doc import balls_doc, match_innings
 from .parse import BOWLER_WICKETS, NOT_A_WICKET
 
 SHARDS = 256
@@ -182,13 +182,13 @@ def scraped_sheet(d: dict, rows: list[dict] | None, side) -> list[dict]:
     not in the deliveries (``c b Bowler``). What the deliveries cannot account for is left out, never guessed: maidens and
     partnerships unless every run, ball and wicket of the innings is there, the fall of wickets unless every ball and wicket is.
     """
-    inns = d.get("innings") or []
+    inns = match_innings(d)
     if inns and all(i.get("card") for i in inns):
         return [from_rows(i) for i in inns]
     if not rows:
         return []
     try:
-        sheet = from_doc(balls_doc(rows, {}))
+        sheet = from_doc(balls_doc(rows, {"match_type": d.get("match_type")}))
     except (KeyError, TypeError, ValueError):
         return []
     players = [p for p in d.get("players") or [] if p.get("player") and p.get("team")]
