@@ -81,6 +81,14 @@ export async function createStore({ base = "data/", fetchJson, urlFor, wrapKey, 
   return store;
 }
 
+const checkedSets = new WeakMap();
+/** The scraped matches whose ball-by-ball passed the scorecard check (`bb`), as a set. */
+function checkedBalls(M) {
+  let set = checkedSets.get(M);
+  if (!set) checkedSets.set(M, (set = new Set(M.bb || [])));
+  return set;
+}
+
 export class Store {
   constructor(meta, index, M, get) {
     this.meta = meta;
@@ -326,7 +334,7 @@ export class Store {
 
   _row(m, t, extra) {
     const M = this.M;
-    return { m, date: M.d[m], fmt: M.f[m], g: M.g[m], intl: M.i[m], e: M.e[m], v: M.v[m], pv: M.pv[m], q: M.q[m],
+    return { m, date: M.d[m], fmt: M.f[m], g: M.g[m], intl: M.i[m], e: M.e[m], v: M.v[m], pv: M.pv[m], q: M.q[m], bb: checkedBalls(M).has(m),
       home: this.venueType(m, t), bf: this.battedFirst(m, t), ti: teamInningNo(M.inn?.[m], t, extra?.i), ...extra };
   }
 
