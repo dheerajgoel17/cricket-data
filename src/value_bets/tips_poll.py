@@ -150,7 +150,15 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
     from cricket_data.registry import pending_provisional
     from cricket_data.store import Store
 
-    from .tips_settle import _live_body, _match_days, _req, _sb, is_cashout_opponent, loss_removal_live_proof
+    from .tips_settle import (
+        _gradable,
+        _live_body,
+        _match_days,
+        _req,
+        _sb,
+        is_cashout_opponent,
+        loss_removal_live_proof,
+    )
 
     entries = {r["id"]: {**r, **r["pick"]} for r in picks}
     candidates = []
@@ -191,11 +199,12 @@ def _confirm_opponent_quotes(picks: list[dict], updates: list[dict]) -> None:
                            if m["start_utc"][:10] in days)
     live = (_live_body() or {}) if any(loss for _, _, _, loss in candidates) else {}
     for update, parent, quote, loss in candidates:
-        if is_cashout_opponent(parent, quote, matches, unique=loss):
+        meant = _gradable(parent, matches, matches)  # of a double header, the half the position is on
+        if is_cashout_opponent(parent, quote, meant, unique=loss):
             update["opponent_quote"] = quote
             if loss and (proof := loss_removal_live_proof(parent, quote, update["posted_at"], live, datetime.now(timezone.utc))):
                 update["loss_live_proof"] = proof
-        elif not loss and is_cashout_opponent(parent, quote, matches, same=True):
+        elif not loss and is_cashout_opponent(parent, quote, meant, same=True):
             update["same_quote"] = quote
 
 
