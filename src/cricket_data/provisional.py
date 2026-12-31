@@ -23,6 +23,8 @@ from dataclasses import fields
 from datetime import date, timedelta
 from pathlib import Path
 
+from cricket_site.sides import plain_side
+
 from . import quarantine
 from .models import MatchRecord, MatchStatus, PlayerPerf
 from .store import Store
@@ -194,10 +196,11 @@ def load_provisional(store: Store) -> list[tuple[Path, MatchRecord]]:
 
 
 def _same_fixture(a: MatchRecord | dict, b: MatchRecord | dict) -> bool:
-    """The same two sides, and not one the men's match and the other the women's: Base names a women's side with no suffix."""
+    """The same two sides, and not one the men's match and the other the women's: Base names a women's side with no suffix, a scrape with " Women"."""
     def read(x):
         g = (lambda k: x.get(k)) if isinstance(x, dict) else (lambda k: getattr(x, k))
-        return {_norm(g("team_a")), _norm(g("team_b"))}, g("gender")
+        gender = g("gender")
+        return {_norm(plain_side(g("team_a"), gender)), _norm(plain_side(g("team_b"), gender))}, gender
     (teams_a, gender_a), (teams_b, gender_b) = read(a), read(b)
     return teams_a == teams_b and {gender_a, gender_b} != {"male", "female"}
 
@@ -269,7 +272,7 @@ def reconcile(store: Store, today: date | None = None) -> dict[str, int]:
             compared += 1
             if (int(c["runs"]), int(c["wickets"])) != (p.runs, p.wickets):
                 mism += 1
-        winner_ok = not prov.winner or _norm(prov.winner) == _norm(canon["winner"])
+        winner_ok = not prov.winner or _norm(plain_side(prov.winner, prov.gender)) == _norm(canon["winner"])
         
         # Log the reconciliation
         new = not log_path.exists()

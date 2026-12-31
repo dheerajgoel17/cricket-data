@@ -23,6 +23,14 @@ ONE_TEAM = {
 }
 
 
+def plain_side(name, gender):
+    """A women's side as the official archive names it: a scraped match writes "Auckland Women", the archive "Auckland" with ``gender`` female.
+    Only ``gender`` female loses the suffix, so compare the gender too: it alone tells the plain name apart from the men's side. Anything else is returned as it is."""
+    if gender != "female" or not isinstance(name, str):
+        return name
+    return re.sub(r"\s+Women$", "", name.strip(), flags=re.I)
+
+
 def one_team(name: str) -> str:
     """The name a team's history is filed under; any other name is returned as it is."""
     return ONE_TEAM.get(re.sub(r"\s+Women$", "", (name or "").strip()), name)
