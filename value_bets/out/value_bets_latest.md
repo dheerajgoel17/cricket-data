@@ -1,4 +1,4 @@
-# Cricket value bets - 2027-01-01 03:33 IST
+# Cricket value bets - 2027-01-01 04:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -12,9 +12,9 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedf**: ok, 256 prices, 7 events
 - **feedj**: ok, 684 prices, 12 events
 - **feedh**: ok, 1782 prices, 26 events
-- **feedi**: ok, 2039 prices, 23 events
+- **feedi**: ok, 2045 prices, 24 events
 
-Matches starting in next 168h: **25**, markets priced: **397**, value bets: **18** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **25**, markets priced: **395**, value bets: **18** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -63,4 +63,4 @@ Matches starting in next 168h: **25**, markets priced: **397**, value bets: **18
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 146.3s. Snapshot: `odds_20261231T220336Z.jsonl.gz`
+Runtime 188.4s. Snapshot: `odds_20261231T223045Z.jsonl.gz`
