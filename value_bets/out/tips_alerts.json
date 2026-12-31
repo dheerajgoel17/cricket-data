@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-31T09:41:25Z",
+ "generated_at_utc": "2026-12-31T09:57:48Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -8,7 +8,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 24.2,
+   "hours_after_end": 24.5,
    "kind": "prop",
    "market": ""
   },
@@ -18,7 +18,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 24.2,
+   "hours_after_end": 24.5,
    "kind": "prop",
    "market": ""
   },
@@ -28,7 +28,7 @@
    "start_utc": "2026-12-26T08:00Z",
    "format": "Test",
    "ended_utc": "2026-12-30T18:00:00Z",
-   "hours_after_end": 15.7,
+   "hours_after_end": 16.0,
    "kind": "prop",
    "market": ""
   }
@@ -43,7 +43,6 @@
   "ahw-vs-cmw-4th-t20-womens-super-smash-2026-27-match-updates-155G": "2026-12-30T02:22:31Z",
   "ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": "2026-12-27T02:21:45Z",
   "ajj-vs-lab-25th-t20-national-t20-cup-silver-2026-match-updates-15O5": "2026-12-24T10:01:49Z",
-  "ajj-vs-lae-21st-t20-national-t20-cup-silver-2026-match-updates-15O1": "2026-12-23T09:47:36Z",
   "andr-vs-brd-108th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144E": "2026-12-29T07:23:34Z",
   "andr-vs-utk-92nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Y": "2026-12-27T13:50:53Z",
   "andr-vs-vid-75th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143H": "2026-12-24T13:46:37Z",
@@ -72,6 +71,7 @@
   "chg-vs-raj-85th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143N": "2026-12-27T13:50:53Z",
   "chw-vs-nbw-6th-t20-womens-super-smash-2026-27-match-updates-155I": "2026-12-30T04:22:15Z",
   "chw-vs-wbw-1st-t20-womens-super-smash-2026-27-match-updates-155D": "2026-12-27T02:21:45Z",
+  "cib-vs-frt-12th-t20-d3-t20-trophy-2026-27-match-updates-15N1": "2026-12-31T09:52:23Z",
   "cib-vs-ser-5th-t20-d3-t20-trophy-2026-27-match-updates-15MU": "2026-12-26T10:22:51Z",
   "cmw-vs-osw-3rd-t20-womens-super-smash-2026-27-match-updates-155F": "2026-12-27T02:53:52Z",
   "cs-vs-nb-6th-t20-super-smash-2026-27-match-updates-14TQ": "2026-12-30T08:17:56Z",
@@ -143,7 +143,6 @@
   "pep-vs-sib-22nd-t20-national-t20-cup-silver-2026-match-updates-15O2": "2026-12-23T10:20:19Z",
   "prs-vs-syt-17th-t20-big-bash-league-2026-27-match-updates-130H": "2026-12-30T11:35:03Z",
   "pun-vs-raj-103rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1445": "2026-12-29T13:53:02Z",
-  "qub-vs-rar-23rd-t20-national-t20-cup-silver-2026-match-updates-15O3": "2026-12-23T09:47:36Z",
   "rlys-vs-tn-77th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143J": "2026-12-24T13:46:37Z",
   "ser-vs-wal-11th-t20-d3-t20-trophy-2026-27-match-updates-15N0": "2026-12-30T15:23:01Z",
   "thai-vs-uzb-3rd-t20i-uzbekistan-tour-of-thailand-2026-match-updates-15QB": "2026-12-25T05:47:42Z",
