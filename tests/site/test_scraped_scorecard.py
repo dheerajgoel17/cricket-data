@@ -159,6 +159,26 @@ def test_a_multi_day_match_keeps_every_innings_and_splits_each_players_figures(t
     assert [(r[1], r[4], r[5]) for r in m["bowl"] if r[0] == "id-b1"] == [(1, 1, 30), (3, 0, 41)]
 
 
+def test_players_without_a_source_id_are_split_by_the_names_on_the_card(tmp_path):
+    doc = first_class()
+    keys = {p["source_player_id"]: p["player"] for p in doc["players"]}
+    for inn in doc["innings"]:
+        inn["card"]["names"] = keys
+    for p in doc["players"]:
+        del p["source_player_id"]
+    m, _ = built(tmp_path, doc, None)
+    assert batting(m)[("id-a1", 1)] == (20, 30, 2, 0) and batting(m)[("id-a1", 3)] == (40, 80, 3, 1)
+    assert [(r[1], r[4], r[5]) for r in m["bowl"] if r[0] == "id-b1"] == [(1, 1, 30), (3, 0, 41)]
+
+
+def test_figures_the_card_rows_cannot_account_for_are_never_dropped(tmp_path):
+    doc = first_class()
+    doc["players"][0]["source_player_id"] = "another-key"  # on no card row, and the card gives no name for it
+    m, _ = built(tmp_path, doc, None)
+    assert totals(m) == [("Alpha", 30, 1, 60), ("Beta", 55, 0, 90), ("Alpha", 41, 0, 80), ("Beta", 17, 0, 30)]  # the innings are still the card's
+    assert batting(m)[("id-a1", 0)] == (60, 110, 5, 1)  # his two innings stay added, as the player rows have them
+
+
 def test_a_multi_day_match_without_card_rows_shows_no_innings_rather_than_a_merged_one(tmp_path):
     doc = first_class()
     del doc["innings"][2]["card"]

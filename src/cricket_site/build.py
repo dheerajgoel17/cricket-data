@@ -296,7 +296,8 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
                 stat["rows_linked_by_crex"] = stat.get("rows_linked_by_crex", 0) + bool(pid)
             if pid:
                 registry[p.get("player", "")] = pid
-                by_source[p.get("source_player_id", "")] = pid
+                if sid := p.get("source_player_id"):
+                    by_source[sid] = pid
                 m["xi"].append(pid)  # scraped squads list everyone named for the match, batting or not
             if not pid:
                 stat["rows_unlinked"] += 1
@@ -318,7 +319,7 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
         if mid in deliveries:
             _with_deliveries(m, d, fmt, deliveries[mid], registry, by_source, stat)
         elif m["bat"]:
-            _inn_from_totals(m, d, fmt, stat, by_source)
+            _inn_from_totals(m, d, fmt, stat, by_source, registry)
         if full := sheet.scraped_sheet(d, deliveries.get(mid), _side):
             m["sheet"] = _packed(full)
         out.append(m)
@@ -350,7 +351,7 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
         m["bx"] = 1
         stat["deliveries_short"] = stat.get("deliveries_short", 0) + 1
         if m["bat"]:
-            _inn_from_totals(m, d, fmt, stat, by_source)
+            _inn_from_totals(m, d, fmt, stat, by_source, registry)
         return
     for inn, card in pairs:
         if card.get("runs") is not None:
@@ -411,7 +412,7 @@ def _totals_inn(team: str, opp: str, runs: int, wkts: int | None, balls: int | N
     }
 
 
-def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict, by_source: dict[str, str] | None = None) -> None:
+def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict, by_source: dict[str, str] | None = None, by_name: dict[str, str] | None = None) -> None:
     """Innings aggregates from the scraped scorecard when ball-by-ball is missing or short.
 
     Match fours / sixes / runs and the 80% void rule can be read off player totals. Highest over,
@@ -424,7 +425,7 @@ def _inn_from_totals(m: dict, d: dict, fmt: int, stat: dict, by_source: dict[str
         return
     played = [x for x in match_innings(d) if x.get("runs") is not None]  # the source's own innings summary
     if len({_norm_team(x.get("team", "")) for x in played}) < len(played):
-        inns = _inns_from_cards(m, teams, played, by_source or {})
+        inns = _inns_from_cards(m, teams, played, by_source or {}, by_name or {})
     else:
         inns = _inns_from_players(d, teams, {_norm_team(x.get("team", "")): x for x in played})
         first = _norm_team(played[0].get("team", "") if played else _batting_first(d))  # the card lists them as played
@@ -481,26 +482,42 @@ def _inns_from_players(d: dict, teams: list[str], stated: dict[str, dict]) -> li
     return inns
 
 
-def _inns_from_cards(m: dict, teams: list[str], played: list[dict], by_source: dict[str, str]) -> list[dict]:
+def _figures(rows: list[tuple], cols: tuple[int, ...]) -> dict:
+    """Each player's figures added over ``rows``; a player with nothing but zeros is left out."""
+    got: dict = {}
+    for r in rows:
+        got[r[0]] = [a + r[c] for a, c in zip(got.get(r[0], [0] * len(cols)), cols, strict=True)]
+    return {k: v for k, v in got.items() if any(v)}
+
+
+def _inns_from_cards(m: dict, teams: list[str], played: list[dict], by_source: dict[str, str], by_name: dict[str, str]) -> list[dict]:
     """One innings per scorecard innings, each from its own card rows, and the players' innings split the same way.
-    Nothing unless every innings kept its rows: a split is never guessed, and two innings are never shown as one."""
+    Nothing unless every innings kept its rows: a split is never guessed, and two innings are never shown as one.
+    A card row is a player by its source id, else by the name the card gives it. The player rows are split only when
+    the split ones add up to exactly what they were; otherwise they stay a side's two innings added, so nobody's figures are lost."""
     from cricket_data.crex_scorecard import _batter, _bowler, stated_falls
 
     side = {_norm_team(t): t for t in teams}
     if not all((x.get("card") or {}).get("bat") and _norm_team(x.get("team", "")) in side for x in played):
         return []
+    names = {key: name for x in played for key, name in (x["card"].get("names") or {}).items()}
+
+    def who(key: str) -> str:
+        return by_source.get(key) or by_name.get(names.get(key, ""), "")
+
     inns, bat, bowl = [], [], []
     for k, x in enumerate(played, 1):  # innings are numbered from 1, as the deliveries' parser does
         team = side[_norm_team(x["team"])]
         opp = teams[1] if team == teams[0] else teams[0]
         batted = [b for b in map(_batter, x["card"]["bat"]) if b.runs or b.balls]
         bowled = [w for w in map(_bowler, x["card"].get("bowl") or []) if w.balls]
-        rows = [(by_source.get(b.pid, ""), b.runs, b.balls, b.fours, b.sixes) for b in batted]
+        rows = [(who(b.pid), b.runs, b.balls, b.fours, b.sixes) for b in batted]
         inns.append(_totals_inn(team, opp, x["runs"], x.get("wickets"), x.get("balls"), max(0, x["runs"] - sum(b.runs for b in batted)),
                                 stated_falls(x), rows, [w.runs for w in bowled]))
         bat += [(pid, k, team, opp, 0, r, b, f4, f6, -1, -1, -1) for pid, r, b, f4, f6 in rows if pid]
-        bowl += [(by_source[w.pid], k, opp, team, w.wickets, w.runs, w.balls) for w in bowled if w.pid in by_source]
-    m["bat"], m["bowl"] = bat, bowl
+        bowl += [(pid, k, opp, team, w.wickets, w.runs, w.balls) for w in bowled if (pid := who(w.pid))]
+    if _figures(bat, (5, 6)) == _figures(m["bat"], (5, 6)) and _figures(bowl, (4, 5, 6)) == _figures(m["bowl"], (4, 5, 6)):
+        m["bat"], m["bowl"] = bat, bowl
     return inns
 
 
