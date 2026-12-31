@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-31T15:14:44Z",
+ "generated_at_utc": "2026-12-31T15:24:48Z",
  "tip_late_hours": 6.0,
  "open_after_end": [
   {
@@ -8,7 +8,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 29.7,
+   "hours_after_end": 29.9,
    "kind": "prop",
    "market": ""
   },
@@ -18,7 +18,7 @@
    "start_utc": "2026-12-25T23:30Z",
    "format": "Test",
    "ended_utc": "2026-12-30T09:30:00Z",
-   "hours_after_end": 29.7,
+   "hours_after_end": 29.9,
    "kind": "prop",
    "market": ""
   },
@@ -28,12 +28,13 @@
    "start_utc": "2026-12-26T08:00Z",
    "format": "Test",
    "ended_utc": "2026-12-30T18:00:00Z",
-   "hours_after_end": 21.2,
+   "hours_after_end": 21.4,
    "kind": "prop",
    "market": ""
   }
  ],
  "ended": {
+  "acm-vs-bls-13th-t20-d3-t20-trophy-2026-27-match-updates-15N2": "2026-12-31T15:19:47Z",
   "acm-vs-cib-3rd-t20-d3-t20-trophy-2026-27-match-updates-15MS": "2026-12-24T15:53:01Z",
   "acm-vs-frt-10th-t20-d3-t20-trophy-2026-27-match-updates-15MZ": "2026-12-29T16:21:46Z",
   "acm-vs-ser-1st-t20-d3-t20-trophy-2026-27-match-updates-15MQ": "2026-12-23T17:24:02Z",
