@@ -194,10 +194,12 @@ def load_provisional(store: Store) -> list[tuple[Path, MatchRecord]]:
 
 
 def _same_fixture(a: MatchRecord | dict, b: MatchRecord | dict) -> bool:
-    def teams(x):
-        g = (lambda k: x[k]) if isinstance(x, dict) else (lambda k: getattr(x, k))
-        return {_norm(g("team_a")), _norm(g("team_b"))}
-    return teams(a) == teams(b)
+    """The same two sides, and not one the men's match and the other the women's: Base names a women's side with no suffix."""
+    def read(x):
+        g = (lambda k: x.get(k)) if isinstance(x, dict) else (lambda k: getattr(x, k))
+        return {_norm(g("team_a")), _norm(g("team_b"))}, g("gender")
+    (teams_a, gender_a), (teams_b, gender_b) = read(a), read(b)
+    return teams_a == teams_b and {gender_a, gender_b} != {"male", "female"}
 
 
 def find_canonical(store: Store, prov: MatchRecord) -> dict[str, str] | None:
