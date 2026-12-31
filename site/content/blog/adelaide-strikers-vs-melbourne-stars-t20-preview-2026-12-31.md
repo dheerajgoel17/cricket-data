@@ -1,7 +1,7 @@
 ---
 slug: "adelaide-strikers-vs-melbourne-stars-t20-preview-2026-12-31"
 title: "Adelaide Strikers vs Melbourne Stars: BBL preview"
-excerpt: "Melbourne Stars, unbeaten in three of four, face Adelaide Strikers at Adelaide Oval on New Year's Eve."
+excerpt: "Melbourne Stars, top of the table, visit Adelaide Oval to face the Strikers on New Year's Eve, with both teams in strong form."
 category: "Match preview"
 date: "2026-12-31"
 author: "The Fancy Desk"
@@ -11,27 +11,31 @@ coverAlt: "Adelaide Strikers v Melbourne Stars T20 match preview"
 featured: false
 tags: ["match preview","Adelaide Strikers","Melbourne Stars","Big Bash League 2026-27"]
 previewFixture: "2026-12-31-adelaide-strikers-v-melbourne-stars"
-previewInputs: "1jcpfuv"
-previewUpdated: "2026-12-31T00:20Z"
+previewInputs: "1ppby56"
+previewUpdated: "2026-12-31T01:20Z"
 ---
 
 ## Match overview
 
-Adelaide Strikers host Melbourne Stars in Big Bash League 2026-27 at Adelaide Oval on December 31.
-
-The Stars won the reverse fixture at the MCG by five wickets. The Strikers are looking to bounce back after a three-run loss to Brisbane Heat, while the Stars arrive on a two-match winning run.
+The Stars are top of the table, while the Strikers sit fifth, according to CricTracker and Cricket World.
 
 ## Venue, pitch and conditions
 
-Cricket World reports the average first innings total at Adelaide Oval in the Big Bash League is 167, with the average second innings total 151.
+Cricket World reports an average first-innings total of 167 and second-innings total of 151 at the ground in the Big Bash League.
 
-*From: CricTracker, Sporting Life, Cricket World.*
+*From: Sporting Life, CricTracker, Cricket World.*
 
 ## Form and head-to-head
 
-Adelaide Strikers have won three of their last five matches, with wins over Melbourne Renegades and Sydney Thunder (twice) and losses to Melbourne Stars and Brisbane Heat. Melbourne Stars have also won three of their last five, beating Adelaide Strikers, Perth Scorchers and Hobart Hurricanes, with losses to Hobart Hurricanes and Brisbane Heat.
+Adelaide Strikers have won 3 and lost 2 of their last 5 matches, including a 3-run defeat to Brisbane Heat in their most recent game. Melbourne Stars have also won 3 and lost 2 of their last 5, but won their last two against Perth Scorchers and Hobart Hurricanes.
 
-In the last eight head-to-head meetings, Melbourne Stars have won six and Adelaide Strikers two.
+In the last 8 meetings between the sides, Melbourne Stars have won 6 and Adelaide Strikers 2. The Stars won the reverse fixture this season by five wickets.
+
+## Expected XIs
+
+Cricket.com.au notes that Sam Harper's absence saw Liam Blackford keep wicket in the Stars' last fixture.
+
+*From: cricket.com.au, CricTracker.*
 
 ## Toss view
 
@@ -41,17 +45,17 @@ Cricket World's prediction expects Melbourne Stars to win the toss.
 
 ## What the previews predict
 
-Cricket World's prediction expects Melbourne Stars to win the toss and names Haris Rauf as player of the match, with team scores batting first of Adelaide Strikers 165+ and Melbourne Stars 160+. Sporting Life's preview focuses on both teams scoring 180+ runs in Adelaide.
+Cricket World's prediction expects Melbourne Stars to win, naming Haris Rauf as player of the match and predicting first-innings scores of 165+ for the Strikers and 160+ for the Stars.
 
-*From: Cricket World, Sporting Life, CricTracker.*
+Sporting Life's preview expects high-scoring conditions at Adelaide Oval, suggesting both teams could score 180+ runs.
+
+*From: Sporting Life, Cricket World.*
 
 ## Key players
 
-Cricket.com.au highlights Ben Stokes as the Strikers' marquee signing looking to go big in the New Year's Eve fixture, and Matthew Spoors for the Stars after his all-round performance in the win over Hobart Hurricanes.
+Cricket.com.au and Betseeker single out Tom Rogers for the Stars, noting his 108 runs for once out, while Cricket World identifies Jamie Overton as the Stars' top wicket-taker with 5 scalps. Betseeker also notes Matthew Spoors' all-round performance of 38 not out and 3-18 against the Hurricanes.
 
-Cricket World's prediction names Hilton Cartwright and Mackenzie Harvey as top batter picks, Liam Hatcher and Haris Rauf as top bowler picks, and Glenn Maxwell and Mark Chapman for most sixes.
-
-*From: cricket.com.au, CricTracker, Cricket World, Betseeker.*
+*From: cricket.com.au, CricTracker, Betseeker, Cricket World.*
 
 ## Sources and credits
 
@@ -60,5 +64,5 @@ This preview is our own summary of what these outlets published; team form, head
 - [Adelaide Strikers v Melbourne Stars: match preview](https://www.cricket.com.au/news/4629211/big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
 - [Cricket betting tips: Big Bash daily preview - Adelaide Strikers vs Melbourne Stars](https://www.sportinglife.com/cricket/news/cricket-betting-tips-big-bash-daily-preview-adelaide-strikers-vs-melbourne-stars/235936) (Sporting Life)
 - [BBL 2026-27: Match 18, STR vs STA Match Prediction – Who will win today’s BBL match between Adelaide Strikers vs Melbourne Stars?](https://www.crictracker.com/cricket-match-predictions/bbl-2026-27-match-18-str-vs-sta-match-prediction-who-will-win-todays-bbl-match-between-adelaide-strikers-vs-melbourne-stars-9442/) (CricTracker)
-- [Match Predictions: Big Bash League 2026-27 - 18th Match - Adelaide Strikers vs Melbourne Stars - December 31st](https://www.cricketworld.com/match-predictions-big-bash-league-2026-27-18th-match-adelaide-strikers-vs-melbourne-stars-december-31st/115021.htm) (Cricket World)
 - [BBL Tips - Adelaide Strikers v Melbourne Stars - Match 18](https://www.betseeker.com.au/cricket-tips/bbl-tips/bbl-tips-adelaide-strikers-v-melbourne-stars-match-18/) (Betseeker)
+- [Match Predictions: Big Bash League 2026-27 - 18th Match - Adelaide Strikers vs Melbourne Stars - December 31st](https://www.cricketworld.com/match-predictions-big-bash-league-2026-27-18th-match-adelaide-strikers-vs-melbourne-stars-december-31st/115021.htm) (Cricket World)
