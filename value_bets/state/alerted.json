@@ -118,5 +118,20 @@
   "edge": 0.0515,
   "start_utc": "2027-01-02T02:45:00Z",
   "alerted_at": "2026-12-31T04:33:23.889156+00:00"
+ },
+ "female|Auckland Women|Northern Districts|2027-01-01|batter_runs||Eve Wolland under 14.5|14.5|under": {
+  "edge": 0.0678,
+  "start_utc": "2027-01-01T23:00:00Z",
+  "alerted_at": "2026-12-31T06:33:12.514953+00:00"
+ },
+ "female|Otago Women|Wellington Women|2027-01-01|batter_runs||Ellyse Perry under 30.5|30.5|under": {
+  "edge": 0.0779,
+  "start_utc": "2027-01-01T23:30:00Z",
+  "alerted_at": "2026-12-31T06:33:12.514953+00:00"
+ },
+ "male|Otago Volts|Wellington Firebirds|2027-01-02|batter_runs||Max Chu under 19.5|19.5|under": {
+  "edge": 0.0535,
+  "start_utc": "2027-01-02T03:15:00Z",
+  "alerted_at": "2026-12-31T06:33:12.514953+00:00"
  }
 }
