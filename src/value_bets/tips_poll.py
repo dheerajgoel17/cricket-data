@@ -719,7 +719,7 @@ def collect(
         """Record the page; return the edited posts whose edit came within a minute, to be read again as edited."""
         if book is None or post_log is None:
             return []
-        rows, events = tips_posts.observe(book, seen)
+        rows, events = tips_posts.observe(book, seen, cursors=state.get("tg"))
         post_log["rows"].extend(rows)
         post_log["events"].extend(events)
         return [e["post"] for e in events if e["kind"] == "edited" and e["rule"] == "use_edit"]
