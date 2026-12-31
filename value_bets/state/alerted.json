@@ -73,5 +73,10 @@
   "edge": 0.0523,
   "start_utc": "2027-01-02T03:15:00Z",
   "alerted_at": "2026-12-31T00:33:49.412944+00:00"
+ },
+ "male|Brisbane Heat|Hobart Hurricanes|2027-01-01|batter_sixes||Bevon Jacobs under 0.5|0.5|under": {
+  "edge": 0.1159,
+  "start_utc": "2027-01-01T08:15:00Z",
+  "alerted_at": "2026-12-31T01:34:04.650862+00:00"
  }
 }
