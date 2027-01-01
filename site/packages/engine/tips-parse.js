@@ -92,6 +92,23 @@ const AMOUNT = new RegExp(
 // "Low" is sizing only in a stake instruction, not in match commentary.
 const LOW_STAKE = /(?:^\W*(?:low[ \t]+stakes?|(?:take|taking)[ \t]+(?:\d+(?:\.\d+)?[ \t]+)?low(?:[ \t]+here)?(?:[ \t]+also)?)|\b(?:over|under|yes|not|no)[ \t]+\d+(?:\.\d+)?[ \t]+low(?:[ \t]+stakes?)?)[ \t]*[!.]*[ \t]*$/i;
 
+// Sizing said in words; the same list as the Python reader (tests/fixtures/stake_cases.json runs both).
+const STAKE_WORDS = { "very small": 0.2, tiny: 0.2, small: 0.5, big: 2, double: 2, heavy: 2 };
+const STAKE_NOUN = /(?:\b(very\s+small|tiny|small|big|double|heavy)\s+(?:stakes?|bets?|plays?|limit|units?|one|position|entry)\b|(?:^|\s)(very\s+small|small|big|double)\s*[!.]*\s*$)/i;
+const TINY = /\b(?:play|take|bet|lena|khelna)\s+(?:very\s+small|tiny)\b|^\W*(?:very\s+small|tiny)(?:\s+(?:here|one|stakes?))?\W*$/im;
+const SMALL = new RegExp(
+  "\\bkam\\s+se\\s+(?:lena|le\\b|khelna|khelo|lagana)|\\bkam\\s+se\\W*$" +
+  "|\\bbada\\s+(?:mat|na|nahi)\\s+(?:khelna|khelo|lena|lagana|lagao)" +
+  "|\\b(?:don'?t|do\\s+not|not)\\s+(?:play|go|bet)\\s+(?:very\\s+)?(?:big|heavy|high)\\b" +
+  "|\\bplay(?:ing)?\\s+(?:it\\s+)?(?:with\\s+(?:less|small)|less|small|lite|light)\\b(?!\\s+(?:than|runs?|overs?|wickets?|boundar))" +
+  "|\\btake\\s+(?:it\\s+)?(?:with\\s+)?(?:less|small)\\s+(?:here|stakes?|amount)\\b" +
+  "|\\bwith\\s+(?:less|small|low)\\s+(?:stakes?|amount)\\b|\\b(?:less\\s+stakes?|stake\\s+(?:less|small))\\b" +
+  "|\\b(?:lena|lagana|khelna)\\s+small\\b|\\bsmall\\s+(?:lena|khelna|lagana)\\b", "im");
+const STAKE_LINE = /^\W*(small|big|heavy|double)(?:\s+(?:here|one|stakes?))?\W*$/im;
+const GOING_BIG = /\b(?:go|going)\s+(?:big|heavy)\s+(?:here|on\s+(?:this|it))\b|^\W*(?:go|going)\s+(?:big|heavy)\W*$/im;
+const MORE_UNITS = /^\W*(?:add(?:ing)?\s+)?(\d(?:\.\d+)?)\s+more(?:\s+here)?\W*$/im; // "0.5 More": that much again on the position
+const MAX_AMOUNT_UNITS = 10; // a bigger figure on a post is a balance or a return on a slip, not a stake
+
 function extractUnits(raw, stakeText = raw) {
   const t = String(raw || "");
   const patterns = [
@@ -112,15 +129,26 @@ function extractUnits(raw, stakeText = raw) {
     if (/(?:@|\bodds)\s*$/i.test(beforeNumber) && n < 5 && String(m[1]).includes(".")) continue;
     return Math.round(n * 10000) / 10000;
   }
+  const lines = String(stakeText);
+  const more = MORE_UNITS.exec(lines);
+  if (more && Number(more[1]) > 0 && Number(more[1]) <= 5) return Number(more[1]);
   const amount = AMOUNT.exec(t)?.groups;
   if (amount) {  // 1 unit is 10,000, so 12,500 is 1.25 units
     const value = Number((amount.a || amount.b || amount.c).replace(/,/g, "")) / UNIT_AMOUNT;
-    if (value > 0 && value <= 1000) return Math.round(value * 10000) / 10000;
+    const season = amount.c && /^(?:19|20)\d{2}$/.test(amount.c); // "Bbl bet 2026" is the season, not 0.2026 units
+    if (value > 0 && value <= MAX_AMOUNT_UNITS && !season) return Math.round(value * 10000) / 10000;
   }
   if (/\bhalf\s+stakes?\b/i.test(t)) return 0.5;
   const wordU = /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:full\s+)?(?:units?|u|points?|stakes?)\b/i.exec(t);
   if (wordU && WORD_NUM[wordU[1].toLowerCase()] != null) return WORD_NUM[wordU[1].toLowerCase()];
-  if (String(stakeText).split(/\r?\n/).some((line) => LOW_STAKE.test(line))) return 0.5;
+  if (TINY.test(lines)) return 0.2;
+  if (SMALL.test(lines)) return 0.5; // before the size words, so "don't go big" is not read as big
+  const noun = STAKE_NOUN.exec(t.replace(/\s+/g, " "));
+  if (noun) return STAKE_WORDS[(noun[1] || noun[2]).toLowerCase().replace(/\s+/g, " ")];
+  const alone = STAKE_LINE.exec(lines);
+  if (alone) return STAKE_WORDS[alone[1].toLowerCase()];
+  if (GOING_BIG.test(lines)) return 2;
+  if (lines.split(/\r?\n/).some((line) => LOW_STAKE.test(line))) return 0.5;
   return 1;
 }
 

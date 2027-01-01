@@ -131,6 +131,19 @@ def test_base_zip_supplies_next_day_score_for_open_tip(tmp_path: Path):
     assert (tip_id, result["status"], result["result_value"]) == ("tip", "won", 6)
 
 
+def test_base_deliveries_that_contradict_the_result_grade_nothing(tmp_path: Path):
+    data = tmp_path / "data"
+    Store(data).upsert([MatchRecord("123", DAY, "T20", gender="female", team_a="North Stars", team_b="South", result="win", winner="South")])
+    over = {"over": 0, "deliveries": [{"batter": "A", "non_striker": "B", "bowler": "C", "runs": {"total": 1, "batter": 1, "extras": 0}} for _ in range(6)]}
+    doc = {"info": {"dates": [DAY], "teams": ["North Stars", "South"], "match_type": "T20", "outcome": {"winner": "South", "by": {"wickets": 10}}},
+           "innings": [{"team": "North Stars", "overs": [over]}, {"team": "South", "overs": [over]}]}  # "won by wickets" with no more runs: a ball is missing
+    archive = tmp_path / "base.zip"
+    with ZipFile(archive, "w") as z:
+        z.writestr("123.json", json.dumps(doc))
+    tip = {**TIP, "id": "tip", "posted_at": "2026-11-28T12:00:00Z", "text": "North Stars over 5 in 1 over", "line": 5}
+    assert list(settlement_patches([tip], tmp_path / "archive", data, archive)) == []
+
+
 def test_player_archive_match_without_start_or_match_key():
     from value_bets.util import parse_ts
 

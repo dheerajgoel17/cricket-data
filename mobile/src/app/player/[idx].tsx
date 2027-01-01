@@ -64,6 +64,7 @@ import { color, control, font, radius, rhythm, space, type, fs, tint, t, d, dStr
 import { TabFade } from "@/ui/tab-fade";
 import { WindowPills } from "@/ui/window-pills";
 import { MIN_TONE_GAMES, rateText } from "@cricket/engine/props-view.js";
+import { isPid } from "@cricket/engine/player-ref.js";
 import { PlayerPhaseHeat, PlayerPhaseRecord } from "@/ui/phase-heat";
 
 const HOME_AWAY: [string, string][] = [["", "any"], ["home", "home"], ["away", "away"], ["neutral", "neutral"]];
@@ -84,7 +85,8 @@ export default function PlayerPage() {
   const params = useLocalSearchParams<{ idx: string; stat?: string; line?: string; fmt?: string; scope?: string; team?: string; start?: string; pid?: string; side?: string }>();
   // the id wins over the position in the link (`playerPath`)
   const ids = useStore().data?.store?.P?.id as string[] | undefined;
-  const idx = params.pid && ids ? ids.indexOf(params.pid) : Number(params.idx);
+  const pid = params.pid ?? (isPid(params.idx) ? params.idx : undefined);  // a link may name the player by permanent id in either place
+  const idx = pid && ids ? ids.indexOf(pid) : Number(params.idx);
   const inset = useScreenInsets(false);
   const refresh = useRefresh(inset.top + 56);
   const [stat, setStat] = useState(params.stat ?? "");
