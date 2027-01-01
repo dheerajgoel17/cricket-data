@@ -1,4 +1,4 @@
-# Cricket value bets - 2027-01-01 23:00 IST
+# Cricket value bets - 2027-01-02 00:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -7,14 +7,14 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **smarkets**: ok, 420 prices
 - **feedl**: ok, 731 prices, 21 events
 - **feedk**: ok, 248 prices, 7 events
-- **feedg**: ok, 32 prices, 5 events
+- **feedg**: ok, 64 prices, 6 events
 - **feede**: ok, 490 prices, 16 events
 - **feedf**: ok, 388 prices, 9 events
-- **feedh**: ok, 1968 prices, 32 events
 - **feedj**: ok, 638 prices, 12 events
-- **feedi**: ok, 1975 prices, 27 events
+- **feedh**: ok, 1968 prices, 35 events
+- **feedi**: ok, 2023 prices, 28 events
 
-Matches starting in next 168h: **28**, markets priced: **379**, value bets: **18** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **28**, markets priced: **384**, value bets: **18** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -32,9 +32,9 @@ Matches starting in next 168h: **28**, markets priced: **379**, value bets: **18
 | 01-02 08:45 IST | Wellington Firebirds vs Otago Volts | 1st innings - Chu, Max total | Max Chu under 19.5 | 1.90 @ feedf_p | 1.76 | 0.6397 | 7.7% | 2.00% | medium |
 | 01-02 08:45 IST | Wellington Firebirds vs Otago Volts | 1st innings - Abbas, Muhammad total | Muhammad Abbas under 21.5 | 1.90 @ feedf_p | 1.77 | 0.6407 | 7.0% | 1.95% | medium |
 | 01-02 08:45 IST | Wellington Firebirds vs Otago Volts | 1st innings - Tashkoff, Jesse total | Jesse Tashkoff under 18.5 | 1.90 @ feedf_p | 1.78 | 0.63 | 6.9% | 1.91% | medium |
-| 01-02 13:45 IST | Sydney Thunder vs Perth Scorchers | G9181 batter_sixes | David Warner under 0.5 | 2.30 @ feedi_d | 2.11 | 0.5359 | 8.9% | 1.71% | medium |
 | 01-03 14:00 IST | India vs Zimbabwe | G9181 batter_sixes | Rohit Gurunath Sharma under 0.5 | 2.62 @ feedi_d | 2.38 | 0.5006 | 10.4% | 1.60% | low |
-| 01-03 14:00 IST | India vs Zimbabwe | Virat Kohli To Score 50 | Virat Kohli 50+ no | 1.80 @ feede_lb | 1.67 | 0.681 | 8.1% | 2.00% | medium |
+| 01-03 14:00 IST | India vs Zimbabwe | Virat Kohli To Score 50 | Virat Kohli 50+ no | 1.80 @ feede_lb | 1.64 | 0.681 | 9.8% | 2.00% | medium |
+| 01-03 14:00 IST | India vs Zimbabwe | To score 50 - Rohit Sharma | Rohit Sharma 50+ no | 1.67 @ feedj_d | 1.59 | 0.6781 | 5.0% | 1.87% | medium |
 | 01-04 05:00 IST | Australia vs New Zealand | G9182 batter_fours | Henry Nicholls under 7.5 | 1.91 @ feedi_d | 1.82 | 0.6308 | 5.2% | 1.42% | low |
 
 ### Why / notes per bet
@@ -52,9 +52,9 @@ Matches starting in next 168h: **28**, markets priced: **379**, value bets: **18
 - **Wellington Firebirds vs Otago Volts / 1st innings - Chu, Max total / Max Chu under 19.5** - why: Model 64% vs market 51% for under 19.5 runs; form 21.1 runs/inn recency-weighted T20 (n_eff 14.0; last 5: 3, 10, 20, 37, 12), bats in 87% of games played; at Basin Reserve, Wellington: 4 inns avg 18.8; weather: rain chance up to 100%, high humidity 96%, cloud cover 100%. Notes: 5 market source(s) for fair price; model 0.640 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 20.4 mm forecast during the match - shortened match or void props possible
 - **Wellington Firebirds vs Otago Volts / 1st innings - Abbas, Muhammad total / Muhammad Abbas under 21.5** - why: Model 64% vs market 50% for under 21.5 runs; form 22.0 runs/inn recency-weighted T20 (n_eff 14.1; last 5: 46, 7, 7, 14, 43), bats in 93% of games played; at Basin Reserve, Wellington: 13 inns avg 19.6; weather: rain chance up to 100%, high humidity 96%, cloud cover 100%. Notes: 4 market source(s) for fair price; model 0.641 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 20.4 mm forecast during the match - shortened match or void props possible
 - **Wellington Firebirds vs Otago Volts / 1st innings - Tashkoff, Jesse total / Jesse Tashkoff under 18.5** - why: Model 63% vs market 51% for under 18.5 runs; form 16.8 runs/inn recency-weighted T20 (n_eff 13.3; last 5: 12, 0, 0, 1, 31), bats in 95% of games played; at Basin Reserve, Wellington: 12 inns avg 20.5; weather: rain chance up to 100%, high humidity 96%, cloud cover 100%. Notes: 5 market source(s) for fair price; model 0.630 vs market 0.507; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 100% rain chance, 20.4 mm forecast during the match - shortened match or void props possible
-- **Sydney Thunder vs Perth Scorchers / G9181 batter_sixes / David Warner under 0.5** - why: Model 54% vs market 42% for under 0.5 sixes; form 1.0 sixes/inn recency-weighted T20 (n_eff 56.9; last 5: 0, 2, 0, 2, 2), bats in 99% of games played; at Sydney Showground Stadium Sydney: 11 inns avg 1.6; vs Perth Scorchers: 5 inns avg 0.6; context adj: venue environment -3%. Notes: 2 market source(s) for fair price; model 0.536 vs market 0.422; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Zimbabwe / G9181 batter_sixes / Rohit Gurunath Sharma under 0.5** - why: Model 50% vs market 35% for under 0.5 sixes; form 2.2 sixes/inn recency-weighted ODI (n_eff 31.8; last 5: 0, 11, 4, 0, 0), bats in 95% of games played; at Eden Gardens, Kolkata: 3 inns avg 1.0; context adj: venue environment -4%. Notes: 1 market source(s) for fair price; model 0.501 vs market 0.355; assumes bet void if player doesn't bat/bowl - check book rules
-- **India vs Zimbabwe / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 68% vs market 53% for 50+ runs; form 52.7 runs/inn recency-weighted ODI (n_eff 29.1; last 5: 107, 11, 136, 5, 0), bats in 93% of games played; at Eden Gardens, Kolkata: 4 inns avg 63.0. Notes: 5 market source(s) for fair price; model 0.681 vs market 0.534; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Zimbabwe / Virat Kohli To Score 50 / Virat Kohli 50+ no** - why: Model 68% vs market 55% for 50+ runs; form 52.7 runs/inn recency-weighted ODI (n_eff 29.1; last 5: 107, 11, 136, 5, 0), bats in 93% of games played; at Eden Gardens, Kolkata: 4 inns avg 63.0. Notes: 5 market source(s) for fair price; model 0.681 vs market 0.551; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **India vs Zimbabwe / To score 50 - Rohit Sharma / Rohit Sharma 50+ no** - why: Model 68% vs market 59% for 50+ runs; form 50.1 runs/inn recency-weighted ODI (n_eff 31.8; last 5: 25, 179, 116, 7, 0), bats in 95% of games played; at Eden Gardens, Kolkata: 3 inns avg 21.3. Notes: 5 market source(s) for fair price; model 0.678 vs market 0.589; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Australia vs New Zealand / G9182 batter_fours / Henry Nicholls under 7.5** - why: Model 63% vs market 49% for under 7.5 fours; form 8.5 fours/inn recency-weighted MULTI (n_eff 27.6; last 5: 0, 6, 12, 1, 24), bats in 98% of games played; venue unknown/unmatched (venue terms neutral); vs Australia: 7 inns avg 4.3; context adj: opposition strength -5%, vs this opposition -6%. Notes: 1 market source(s) for fair price; model 0.631 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
@@ -62,4 +62,4 @@ Matches starting in next 168h: **28**, markets priced: **379**, value bets: **18
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), Pirates (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 151.8s. Snapshot: `odds_20270101T173059Z.jsonl.gz`
+Runtime 155.1s. Snapshot: `odds_20270101T183047Z.jsonl.gz`
