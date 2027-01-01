@@ -399,7 +399,21 @@ _AMOUNT = re.compile(
 _STAKE_WORDS = {"very small": 0.2, "tiny": 0.2, "small": 0.5, "big": 2.0, "double": 2.0, "heavy": 2.0}
 _STAKE_WORD = re.compile(
     r"(?:\b(?P<w>very\s+small|tiny|small|big|double|heavy)\s+(?:stakes?|bets?|plays?|limit|units?|one|position|entry)\b"
-    r"|\s(?P<w2>very\s+small|small|big|double)\s*[!.]*\s*$)", re.I)  # the text is one line by now: the word may close it
+    r"|(?:^|\s)(?P<w2>very\s+small|small|big|double)\s*[!.]*\s*$)", re.I)  # the text is one line by now: the word may close it
+# Sizing said in words (owner's list, 1 January 2027): "small", "play with less" and "kam se lena" are half a unit, "very small" a fifth, "heavy" two.
+_TINY = re.compile(r"\b(?:play|take|bet|lena|khelna)\s+(?:very\s+small|tiny)\b|^\W*(?:very\s+small|tiny)(?:\s+(?:here|one|stakes?))?\W*$", re.I | re.M)
+_SMALL = re.compile(
+    r"\bkam\s+se\s+(?:lena|le\b|khelna|khelo|lagana)|\bkam\s+se\W*$"
+    r"|\bbada\s+(?:mat|na|nahi)\s+(?:khelna|khelo|lena|lagana|lagao)"
+    r"|\b(?:don'?t|do\s+not|not)\s+(?:play|go|bet)\s+(?:very\s+)?(?:big|heavy|high)\b"
+    r"|\bplay(?:ing)?\s+(?:it\s+)?(?:with\s+(?:less|small)|less|small|lite|light)\b(?!\s+(?:than|runs?|overs?|wickets?|boundar))"
+    r"|\btake\s+(?:it\s+)?(?:with\s+)?(?:less|small)\s+(?:here|stakes?|amount)\b"
+    r"|\bwith\s+(?:less|small|low)\s+(?:stakes?|amount)\b|\b(?:less\s+stakes?|stake\s+(?:less|small))\b"
+    r"|\b(?:lena|lagana|khelna)\s+small\b|\bsmall\s+(?:lena|khelna|lagana)\b", re.I | re.M)
+_STAKE_LINE = re.compile(r"^\W*(?P<w>small|big|heavy|double)(?:\s+(?:here|one|stakes?))?\W*$", re.I | re.M)  # the word is the whole line
+_GOING_BIG = re.compile(r"\b(?:go|going)\s+(?:big|heavy)\s+(?:here|on\s+(?:this|it))\b|^\W*(?:go|going)\s+(?:big|heavy)\W*$", re.I | re.M)
+_MORE_UNITS = re.compile(r"^\W*(?:add(?:ing)?\s+)?(\d(?:\.\d+)?)\s+more(?:\s+here)?\W*$", re.I | re.M)  # "0.5 More": that much again on the position
+_MAX_AMOUNT_UNITS = 10  # a bigger figure on a post is a balance or a return on a slip, not a stake
 
 
 # "Low" is sizing only in a stake instruction, not in match commentary.
@@ -435,20 +449,32 @@ def _extract_units(raw: str, *, stake_text: str | None = None) -> float:
         if re.search(r"(?:@|\bodds)\s*$", before_number, re.I) and n < 5 and "." in m.group(1):
             continue
         return round(n, 4)
+    lines = raw if stake_text is None else stake_text
+    if (more := _MORE_UNITS.search(lines)) and 0 < float(more[1]) <= 5:
+        return round(float(more[1]), 4)
     amount = _AMOUNT.search(raw)
     if amount:  # 1 unit is 10,000, so 12,500 is 1.25 units
         value = float((amount["a"] or amount["b"] or amount["c"]).replace(",", "")) / _UNIT_AMOUNT
         year = amount["c"] and re.fullmatch(r"(?:19|20)\d{2}", amount["c"])  # "Bbl bet 2026" is the season, not 0.2026 units
-        if 0 < value <= 1000 and not year:
+        if 0 < value <= _MAX_AMOUNT_UNITS and not year:
             return round(value, 4)
     if re.search(r"\bhalf\s+stakes?\b", raw, re.I):
         return 0.5
-    if m := _STAKE_WORD.search(raw):  # no number anywhere: "small" is half a unit, "very small" a fifth, "big" or "double" two (never a word like "Big Bash")
-        return _STAKE_WORDS[re.sub(r"\s+", " ", (m["w"] or m["w2"]).lower())]
     word_u = re.search(r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:full\s+)?(?:units?|u|points?|stakes?)\b", raw, re.I)
-    if word_u and word_u.group(1).lower() in _WORD_NUM:
+    if word_u and word_u.group(1).lower() in _WORD_NUM:  # a number said in words beats a size word
         return float(_WORD_NUM[word_u.group(1).lower()])
-    if any(_LOW_STAKE.search(line) for line in (raw if stake_text is None else stake_text).splitlines()):
+    # no number anywhere: the size words (never a word like "Big Bash")
+    if _TINY.search(lines):
+        return 0.2
+    if _SMALL.search(lines):  # before the size words, so "don't go big" is not read as big
+        return 0.5
+    if m := _STAKE_WORD.search(raw):
+        return _STAKE_WORDS[re.sub(r"\s+", " ", (m["w"] or m["w2"]).lower())]
+    if m := _STAKE_LINE.search(lines):
+        return _STAKE_WORDS[m["w"].lower()]
+    if _GOING_BIG.search(lines):
+        return 2.0
+    if any(_LOW_STAKE.search(line) for line in lines.splitlines()):
         return 0.5
     return 1.0
 
@@ -501,7 +527,7 @@ _ONE_VOID_AT_TOSS = re.compile(r"\b(?:one|other)\b[^\n.!?]{0,20}\bvoid(?:ed)?\b[
 def valid_only_if_bats_first(text: str) -> bool:
     """A team line that stands only if that side bats first ("Valid only if MI E Bats First", or a pair where "one will be void after toss";
     the _bf market suffix)."""
-    return bool(re.search(r"\bvalid only if\b[^()]*\bbats?\s+first\b", text or "", re.I) or _ONE_VOID_AT_TOSS.search(text or ""))
+    return bool(re.search(r"\b(?:valid|stands?)\s+only\s+(?:if|when)\b[^()]*\bbats?\s+first\b", text or "", re.I) or _ONE_VOID_AT_TOSS.search(text or ""))
 
 
 def clean_sides(a: str, b: str, player: str = "") -> tuple[str, str]:
@@ -902,6 +928,8 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                     **match_bits,
                 }
 
+    if (pick and pick.get("team") and re.fullmatch(r"overs_\d+|team_total_[a-z]+", str(pick.get("market") or "")) and valid_only_if_bats_first(raw)):
+        pick = {**pick, "market": pick["market"] + "_bf"}  # whichever pattern read the line, the post's toss condition goes with it
     if pick and not all(v is None or (isinstance(v, (int, float)) and math.isfinite(v)) for v in (pick.get("line"), pick.get("odds"))):
         pick = None  # a number too large for float() is not a line or a price
     intent = classify_tip_intent(text, pick)

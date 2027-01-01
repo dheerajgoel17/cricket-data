@@ -327,7 +327,7 @@ def test_team_stat_lines_first_innings_side_first_and_dismissals():
 
 def test_a_line_followed_by_the_word_stake_is_not_the_stake_size():
     got = parse_tip_text("Dubai capitals forus under 11.5 Stake less Taking risk here Live ilt20 match")
-    assert (got["market"], got["line"], got["units"]) == ("team_total_fours", 11.5, 1.0)
+    assert (got["market"], got["line"], got["units"]) == ("team_total_fours", 11.5, 0.5)  # "stake less" is half a unit; 11.5 stays the line
 
 
 def test_fall_of_first_n_wickets_with_a_stated_price():
