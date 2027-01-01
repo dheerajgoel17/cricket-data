@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-01",
   "date": "2026-10-28",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -136,6 +137,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "5HR",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -155,6 +157,7 @@
       "runs": "62",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "879",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -174,6 +177,7 @@
       "runs": "37",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "766",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -193,6 +197,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "76M",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -212,6 +217,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "9PP",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -231,6 +237,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "M33",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -250,6 +257,7 @@
       "runs": "1",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "QL2",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -269,6 +277,7 @@
       "runs": "0",
       "runs_conceded": "50",
       "sixes": "0",
+      "source_player_id": "9PJ",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -288,6 +297,7 @@
       "runs": "0",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "76F",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -307,6 +317,7 @@
       "runs": "0",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "QHZ",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -326,6 +337,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "76W",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -345,6 +357,7 @@
       "runs": "0",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "73R",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "1"
@@ -364,6 +377,7 @@
       "runs": "0",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "8MV",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "2"
@@ -383,6 +397,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "M5L",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -402,6 +417,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "11X",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "2"
@@ -421,6 +437,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "751",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "1"
@@ -440,6 +457,7 @@
       "runs": "45",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "HJ",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -459,6 +477,7 @@
       "runs": "107",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "M5K",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -478,6 +497,7 @@
       "runs": "46",
       "runs_conceded": "0",
       "sixes": "4",
+      "source_player_id": "JS",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -497,6 +517,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "8NA",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -516,6 +537,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5XY",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"
@@ -535,6 +557,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9PT",
       "stumpings": "0",
       "team": "Lions",
       "wickets": "0"

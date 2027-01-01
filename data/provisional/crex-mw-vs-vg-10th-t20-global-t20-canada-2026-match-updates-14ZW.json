@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-01",
   "date": "2026-10-29",
   "event": "Global T20 Canada",
   "gender": "male",
@@ -150,6 +151,7 @@
       "runs": "86",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "JR",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -169,6 +171,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GFP",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -188,6 +191,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "6R6",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -207,6 +211,7 @@
       "runs": "82",
       "runs_conceded": "2",
       "sixes": "5",
+      "source_player_id": "20N",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -226,6 +231,7 @@
       "runs": "0",
       "runs_conceded": "7",
       "sixes": "0",
+      "source_player_id": "7YQ",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "1"
@@ -245,6 +251,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9V",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -264,6 +271,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "AMK",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -283,6 +291,7 @@
       "runs": "0",
       "runs_conceded": "6",
       "sixes": "0",
+      "source_player_id": "2XE",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "0"
@@ -302,6 +311,7 @@
       "runs": "0",
       "runs_conceded": "9",
       "sixes": "0",
+      "source_player_id": "9M8",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "1"
@@ -321,6 +331,7 @@
       "runs": "0",
       "runs_conceded": "17",
       "sixes": "0",
+      "source_player_id": "84K",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "1"
@@ -340,6 +351,7 @@
       "runs": "0",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "IJE",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "3"
@@ -359,6 +371,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "21W",
       "stumpings": "0",
       "team": "Montreal Warriors",
       "wickets": "3"
@@ -378,6 +391,7 @@
       "runs": "0",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "8OG",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "1"
@@ -397,6 +411,7 @@
       "runs": "6",
       "runs_conceded": "10",
       "sixes": "0",
+      "source_player_id": "FDI",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "1"
@@ -416,6 +431,7 @@
       "runs": "8",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "I3",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "1"
@@ -435,6 +451,7 @@
       "runs": "18",
       "runs_conceded": "27",
       "sixes": "1",
+      "source_player_id": "1JS",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -454,6 +471,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "QKB",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -473,6 +491,7 @@
       "runs": "1",
       "runs_conceded": "38",
       "sixes": "0",
+      "source_player_id": "GFF",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -492,6 +511,7 @@
       "runs": "17",
       "runs_conceded": "19",
       "sixes": "1",
+      "source_player_id": "C0U",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -511,6 +531,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1KL",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -530,6 +551,7 @@
       "runs": "20",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "JE",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -549,6 +571,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "21L",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -568,6 +591,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1J5",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -587,6 +611,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "4M",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
