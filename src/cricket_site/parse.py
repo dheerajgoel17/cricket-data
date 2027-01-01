@@ -169,6 +169,16 @@ def kind_code(kind: str) -> int:
     return KIND_CODE.get(kind, KIND_CODE["other"])
 
 
+# Two feeds' names for one competition, each pair seen on the same matches. `league_key` (crex_assets.py) and `seriesKey` (engine/tournament.js) read them alike,
+# so a fixture under either name meets its history.
+SAME_COMPETITION = {
+    "Men's CWC Challenge League A": "CWC Challenge League",
+    "Men's T20 World Cup Asia Sub-Regional Qualifier A": "ICC Men's T20 World Cup Sub Regional Asia Qualifier A",
+    "Men's T20 World Cup Asia Sub-Regional Qualifier B": "ICC Men's T20 World Cup Sub Regional Asia Qualifier B",
+    "Bhutan T20I Tri-Series": "Bhutan Tri-Nation T20I Series",
+    "ODI Tri Series in Pakistan": "Pakistan ODI Tri-Series",
+}
+
 # One competition under its sponsors' and divisions' names: its history, records and league page are one. A women's competition keeps its own name.
 EVENT_NAMES = {
     "NatWest T20 Blast": "Vitality Blast", "Vitality Blast Men": "Vitality Blast", "T20 Blast": "Vitality Blast",
@@ -178,6 +188,7 @@ EVENT_NAMES = {
     "MiWAY T20 Challenge": "CSA T20 Challenge", "Ram Slam T20 Challenge": "CSA T20 Challenge",
     "The Marsh Cup": "One-Day Cup (Australia)", "Australia Domestic One-Day Cup": "One-Day Cup (Australia)",
     "Marsh Sheffield Shield": "Sheffield Shield",
+    **SAME_COMPETITION,
 }
 
 
