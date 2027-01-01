@@ -36,6 +36,9 @@ Every recommended edge we scrape is stored for model review — **not** shown on
 * **Where:** Supabase table `public.edge_bets` (migration `supabase/migrations/20261104_edge_bets.sql`). Service role only (no anon/authenticated policies). Rows are never deleted.
 * **When:** hourly `value-bets.yml` upserts model rows from the pipeline, upserts fancy after `fancy-alerts.mjs`, backfills `alerts_history.jsonl` (`--backfill-history`, idempotent), then `python -m value_bets.ledger --settle --summary` after archive results. History tips without `player_id` are matched to archive lines by name at settle time.
 * **Settlement:** player O/U and milestones from archive `results` (same cleared/missed/push rule as `lineVerdict`); top batter/bowler from the best archive result in that match/team. Fancy rows stay `open` until a market-total settle pass exists. Markets with no player/stat join land as `unsettled`.
+* **One match, several price files:** a match can be filed twice (two spellings or two dates), so the bet reads all of them: same sides, same gender, and either the same schedule match id or, when a file has none, starts within 2 hours (a double header is further apart). Files that disagree on a figure are not combined. Nothing is written back to the archive.
+* **No void for a missing figure:** the results run can miss a player who did take part, so a bet with no figure stays `open` (it counts nothing either way).
+* **Each bet counts once:** the same bet entered under two spellings of a match keeps both rows; the summary counts one (`repeats_not_counted` says how many it left out).
 * **P&L:** won `+odds−1`, lost `−1`, push/void `0`. Aggregates in `value_bets/out/edge_pnl_summary.json`.
 * **Module:** `src/value_bets/ledger.py`. Needs `SUPABASE_URL` + `SUPABASE_SERVICE_KEY` (no-op when unset).
 
