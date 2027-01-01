@@ -20,6 +20,7 @@ from typing import Any
 from cricket_data.crex_scorecard import stated_falls
 from cricket_data.registry import _provisional_docs, pending_provisional
 from cricket_data.store import Store
+from cricket_site import ball_checks
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
 from cricket_site.guard import max_len_s
@@ -1119,6 +1120,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
         doc = json.loads(base.read(f"{mid}.json"))
+        if ball_checks.problems(doc):
+            return None  # the deliveries contradict themselves or the result: nothing is graded from them until someone looks
         full = parse_match(mid, doc)
         if full:
             full["stand"] = _stand_json(doc)
@@ -1142,6 +1145,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     # The provisional file supplies official innings totals including extras. Only
     # use a delivery tape when its ending score and ball count corroborate it.
     tape_doc = balls_doc(deliveries, info) if deliveries else None
+    if tape_doc and any(p.code in ("over-gap", "short-over") for p in ball_checks.problems(tape_doc)):
+        tape_doc = None  # deliveries are missing: an over read from this tape could be wrong, whatever its totals say
     tape = parse_match(mid, tape_doc) if tape_doc else None
     for n, row in enumerate(stated):
         team = next((name for name in info["teams"] if archive.team_key(name) == archive.team_key(row["team"])), None)
