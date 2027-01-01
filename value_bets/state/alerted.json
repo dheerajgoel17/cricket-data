@@ -168,5 +168,10 @@
   "edge": 0.0629,
   "start_utc": "2027-01-02T02:45:00Z",
   "alerted_at": "2027-01-01T11:33:02.933516+00:00"
+ },
+ "male|Mumbai|Uttar Pradesh|2027-01-02|batter_runs||Rinku Singh under 35.5|35.5|under": {
+  "edge": 0.0676,
+  "start_utc": "2027-01-02T03:00:00Z",
+  "alerted_at": "2027-01-01T12:32:54.226666+00:00"
  }
 }

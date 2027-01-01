@@ -2,7 +2,10 @@
 import json
 from datetime import datetime, timezone
 
+import pytest
+
 from value_bets import inplay_archive as ia
+from value_bets.tips_settle import _fancy_value
 
 SCHEDULE = [{"start_utc": "2026-12-05T04:00Z", "team_a": "Northland", "team_b": "Southland", "format": "T20", "gender": "male"}]
 
@@ -90,6 +93,20 @@ def test_session_over_fall_and_odd_even_values():
     assert value("x", kind="player_runs", player="A Bat") == (31, False)
     assert value("x", kind="player_runs", player="B Sat") == (None, True)  # named, never batted
     assert value("x", kind="player_runs", player="C Who") == (None, False)
+
+
+@pytest.mark.parametrize("balls, stands", [(96, True), (95, False)])
+def test_a_cut_innings_counts_at_exactly_80_percent_though_a_tip_on_it_would_not(balls, stands):
+    """Saved lines keep the exchange rule (PROJECT_GUIDE section 1): 16 of 20 overs, 96 balls, is 80% and counts; 95 balls voids.
+    Northland are 120/4 when cut, so the sixth wicket never fell and its line settles on the 120 if the innings counts."""
+    card = {"fmt": 0, "bpo": 6, "overs": 20, "dls": 0, "res": 0, "winner": "Southland",
+            "innings": [{"team": "Northland", "runs": 120, "wkts": 4, "balls": balls, "fow": [20, 45, 80, 101]},
+                        {"team": "Southland", "runs": 121, "wkts": 3, "balls": 120, "fow": []}]}
+    for market, stat in (("1st Innings, Northland Total Runs", "runs"), ("Northland Runs at Fall of 6th Wicket", "fow6")):
+        spec = ia.parse_market({"kind": "market", "market": market})
+        got = ia.value_of(spec, {"team_a": "Northland", "team_b": "Southland"}, card, 119.5, False)
+        assert got == ((120, False) if stands else (None, True)), market
+        assert _fancy_value(card, "Northland", stat, 0, 0, False) == (None, True), market  # a tipster's tip needs MORE than 80%
 
 
 def test_an_over_of_a_short_tape_needs_the_totals_on_both_sides_of_it():
