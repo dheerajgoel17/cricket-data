@@ -176,8 +176,11 @@ async def _fetch_async(
                     if until and (not date or date >= until):
                         continue
                     photo = bool(getattr(msg, "photo", None))
+                    entry: dict[str, Any] = {}
                     if observed is not None:  # every post on the page, old ones too: edits and deletions are found by comparing pages
-                        observed.append({"channel": key, "tipster_key": tipster_key, "id": mid, "posted_at": date.isoformat() if date else "",
+                        entry = _context(msg)
+                        observed.append(entry)
+                        entry.update({"channel": key, "tipster_key": tipster_key, "id": mid, "posted_at": date.isoformat() if date else "",
                                          "text": caption, "reply_to": getattr(msg, "reply_to_msg_id", None), "has_photo": photo,
                                          "edited_at": edited.isoformat() if (edited := _as_utc(getattr(msg, "edit_date", None))) else None,
                                          "_msg": msg if photo and mid > after else None})
@@ -188,6 +191,8 @@ async def _fetch_async(
                     needs_context = pick and pick.get("market") == "runline"
                     raw: list[bytes] = []
                     ocr = await tips_ocr.ocr_telethon_message(client, msg, psm=6 if needs_context else 3, sink=raw) if photo and (audit or needs_context or not caption_is_pick) else ""
+                    if ocr and observed is not None:
+                        entry["ocr"] = ocr
                     if caption_is_pick:
                         # OCR often contains account controls or old lines alongside a valid caption.
                         text = tips_ocr.market_context(caption, ocr, pick["line"]) if needs_context else caption
@@ -279,6 +284,19 @@ def fetch_private_channels(
         return []
     return asyncio.run(_fetch_async(channels, cursors or {}, since=since, until=until, diagnostics=diagnostics, avatars=avatars, audit=audit, media=media, observed=observed))
 
+
+
+def _context(msg: Any) -> dict[str, Any]:
+    """What the message itself carries beyond its words: who it was forwarded from and the link preview. No extra request."""
+    fwd = getattr(msg, "fwd_from", None)
+    page = getattr(getattr(msg, "media", None), "webpage", None)
+    found = {
+        "forwarded_from": str(getattr(fwd, "from_name", "") or getattr(getattr(fwd, "from_id", None), "channel_id", "") or "") if fwd else "",
+        "link": getattr(page, "url", None),
+        "link_title": getattr(page, "title", None),
+        "link_text": getattr(page, "description", None),
+    }
+    return {k: v for k, v in found.items() if v}
 
 
 def public_photo_ocr(channel: str, message_id: int) -> str:
