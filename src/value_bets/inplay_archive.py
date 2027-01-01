@@ -273,8 +273,9 @@ def value_of(spec: dict, match: dict, card: dict, line: float | None, multi: boo
     rows = rows[spec["inn"] - 1:spec["inn"]] if spec["inn"] else rows
     if len(rows) != 1:
         return None, False
-    tape, n = rows[0].get("ov") or [], spec["n"]
-    if rows[0].get("slack") or n < 1 or len(tape) < n:
+    # a single over needs the running totals on both sides of it: a tape one run short gives them only where its stamps can be believed
+    tape, n = rows[0].get("at") or ([] if rows[0].get("slack") else rows[0].get("ov") or []), spec["n"]
+    if n < 1 or len(tape) < n or None in tape[max(n - 2, 0):n]:
         return None, False
     return tape[n - 1] - (tape[n - 2] if n > 1 else 0), False
 
