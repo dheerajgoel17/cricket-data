@@ -14,6 +14,8 @@ def test_the_two_lists_are_the_websites():
     aliases = re.search(r"const VENUE_ALIASES = new Map\(\[(.*?)\n\]\);", js, re.S).group(1)
     assert set(re.findall(r'"([^"]+)"', shared)) == R.SHARED_GROUNDS
     assert dict(re.findall(r'\["([^"]+)", "([^"]+)"\]', aliases)) == R.GROUND_ALIASES
+    towns = re.search(r"const TOWN_ALIASES = \[(.*?)\n\];", js, re.S).group(1)
+    assert {(a, b): c for a, b, c in re.findall(r'\["([^"]+)", "([^"]+)", "([^"]+)"\]', towns)} == R.TOWN_ALIASES
 
 
 def test_a_shared_name_keeps_its_town_and_a_renamed_ground_is_one():
@@ -57,3 +59,27 @@ def test_the_history_counts_one_ground_once():
         return History._features(H, {}, {}, venue, {}, "A", "B", "male", "T20", ground, None)["home"]
 
     assert (home("County Ground, Bristol"), home("County Ground, Northampton"), home("County Ground")) == (1.0, -1.0, 0.0)
+
+
+def test_a_renamed_or_twice_spelled_ground_is_one():
+    one = R.ground_key
+    assert one("Westpac Stadium, Wellington") == one("Sky Stadium, Wellington") == one("Hnry Stadium, Wellington")
+    assert one("ENGIE Stadium, Sydney") == one("Sydney Showground Stadium") == one("Sydney Showground Stadium Sydney")
+    assert one("Karwan Cricket Ground, Ajman") == one("Karwan Sports Club Cricket Ground, Ajman")
+    assert one("National Bank Cricket Arena, Karachi") == one("National Stadium, Karachi") != one("National Stadium, Hamilton")
+    assert one("Saurashtra Cricket Association Stadium, Rajkot") == one("Niranjan Shah Cricket Stadium, Rajkot, Gujarat")
+    assert one("VCA Stadium, Civil Lines, Nagpur") == one("Vidarbha Cricket Association Ground, Nagpur")
+    assert one("Sardar Patel Stadium, Motera, Ahmedabad") == one("Narendra Modi Stadium, Ahmedabad")
+
+
+def test_a_ground_that_only_looks_the_same_is_never_joined():
+    one = R.ground_key
+    # two feeds named different grounds for the same match: one of them is wrong, so neither name is an alias
+    assert one("Punjab Cricket Association IS Bindra Stadium, Mohali") != one("Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh")
+    assert one("Bayuemas Oval, Kuala Lumpur") != one("Selangor Turf Club, Kuala Lumpur")
+    assert one("Namibia Cricket Ground, Windhoek") != one("High Performance Oval, Windhoek")
+    # a name without the town that tells it apart
+    assert one("VCA Stadium, Jamtha, Nagpur") != one("VCA Stadium, Civil Lines, Nagpur")
+    assert one("Sardar Patel Stadium, Valsad") != one("Narendra Modi Stadium")
+    # numbered grounds are separate grounds
+    assert one("Botswana Cricket Association Oval 1, Gaborone") != one("Botswana Cricket Association Oval 2, Gaborone")

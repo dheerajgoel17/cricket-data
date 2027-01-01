@@ -144,6 +144,30 @@ GROUND_ALIASES = {
     "the county ground": "county ground",
     "sharad pawar cricket academy bkc": "bandra kurla complex",
     "sharad pawar cricket academy ground": "bandra kurla complex",
+    # one ground: the same matches under both names in two feeds, or a published rename
+    "karwan cricket ground": "karwan sports club cricket ground",
+    "seven districts ground": "seven districts sports club",
+    "jsca international cricket stadium complex": "jsca international stadium complex",
+    "grand prairie cricket stadium": "grand prairie stadium",
+    "niranjan shah cricket stadium": "niranjan shah stadium",
+    "saurashtra cricket stadium": "niranjan shah stadium",
+    "dr y s rajasekhara reddy aca vdca cricket stadium": "andhra cricket visakhapatnam district cricket association stadium",
+    "engie stadium": "sydney showground stadium",
+    "sydney showground stadium sydney": "sydney showground stadium",
+    "westpac stadium": "hnry stadium",
+    "sky stadium": "hnry stadium",
+    "zahur ahmed chowdhury stadium": "bir sreshtho flight lieutenant matiur rahman stadium",
+    "national bank cricket arena": "national stadium",
+    "punjab cricket stadium": "punjab cricket is bindra stadium",
+    "beausejour stadium": "darren sammy national cricket stadium",
+    "daren sammy national cricket stadium": "darren sammy national cricket stadium",
+    "subrata roy sahara stadium": "maharashtra cricket stadium",
+    "jade stadium": "ami stadium",
+}
+# A name that says which ground only together with its town: (name, words of the town) -> name.
+TOWN_ALIASES = {
+    ("vca stadium", "civil lines"): "vidarbha cricket ground",  # the old Nagpur ground, not the one at Jamtha
+    ("sardar patel stadium", "ahmedabad"): "narendra modi stadium",
 }
 
 
@@ -161,6 +185,8 @@ def ground_key(venue) -> str | None:
     head, _, rest = venue.partition(",")
     name = _ground_words(re.sub(r"\bassociation\b", "", head, count=1, flags=re.I))
     name = GROUND_ALIASES.get(name, name)
+    town_words = f" {_ground_words(rest)} "
+    name = next((to for (other, where), to in TOWN_ALIASES.items() if other == name and f" {where} " in town_words), name)
     if not name:
         return None
     town = _ground_words(rest) if name in SHARED_GROUNDS else ""
