@@ -20,6 +20,7 @@ from typing import Any
 from cricket_data.crex_scorecard import stated_falls
 from cricket_data.registry import _provisional_docs, pending_provisional
 from cricket_data.store import Store
+from cricket_site import ball_checks
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
 from cricket_site.guard import max_len_s
@@ -32,7 +33,7 @@ from cricket_site.parse import (
     parse_match,
 )
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
-from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
+from cricket_site.sides import ONE_TEAM, UNSCOPED_GEOGRAPHY, alike, same_pair
 
 from . import archive, ledger, tips_auction, tips_glossary, tipster_settings
 from .tips_parse import (
@@ -428,6 +429,13 @@ def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
     return hits[0] if len(hits) == 1 else None
 
 
+def _initials(side: str) -> set[str]:
+    """The initials a side goes by under any of its names ("Northern Brave" is still written "ND", for Northern Districts)."""
+    bare = _WOMEN.sub("", side).strip()
+    names = (bare, ONE_TEAM.get(bare, bare), *(old for old, new in ONE_TEAM.items() if new == bare))
+    return {"".join(word[0] for word in re.findall(r"[A-Za-z]+", n)).upper() for n in names}
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female) or _other_gender(name, female, sides):
         return None
@@ -452,8 +460,7 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     exact = [s for s in sides if archive.team_key(s) == key]
     hits = exact or [
         s for s in sides if (alike(name, s) and not _other_franchise(name, s) and _fits_national(name, s)) or (
-            re.fullmatch(r"[A-Z]{2}", name)
-            and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
+            re.fullmatch(r"[A-Z]{2}", name) and name in _initials(s)
         ) or _code_hit(name, s, female, prefix)
     ]
     if len(hits) == 1:
@@ -1269,6 +1276,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
         doc = json.loads(base.read(f"{mid}.json"))
+        if ball_checks.problems(doc):
+            return None  # the deliveries contradict themselves or the result: nothing is graded from them until someone looks
         full = parse_match(mid, doc)
         if full:
             full["stand"] = _stand_json(doc)
@@ -1294,6 +1303,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     # The provisional file supplies official innings totals including extras. Only
     # use a delivery tape when its ending score and ball count corroborate it.
     tape_doc = balls_doc(deliveries, info) if deliveries else None
+    if tape_doc and any(p.code in ("over-gap", "short-over") for p in ball_checks.problems(tape_doc)):
+        tape_doc = None  # deliveries are missing: an over read from this tape could be wrong, whatever its totals say
     tape = parse_match(mid, tape_doc) if tape_doc else None
     for n, row in enumerate(stated):
         team = next((name for name in info["teams"] if archive.team_key(name) == archive.team_key(row["team"])), None)
@@ -1317,7 +1328,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                         i["fow"] = falls
                 if not slack:  # a short tape may have short-changed a batter or lost a boundary: the card's player rows decide
                     i["bat"] = t["bat"]
-                    i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
+                    i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) and str(b.get("non_boundary")) != "1" for b in mine) for k in (4, 6))
         if score["fmt"] not in MULTI_DAY_FMTS and m.get("players"):
             batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
             if batters and sum(int(p.get("balls") or 0) for p in batters) >= i["balls"]:
