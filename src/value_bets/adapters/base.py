@@ -2,6 +2,8 @@ import random
 import re
 import time
 
+from cricket_site.sides import women_only
+
 from ..util import decimal_ok, iso, ist, parse_ts
 
 FIELDS = ["source", "source_type", "event_id", "match", "team_a", "team_b", "gender_hint", "competition",
@@ -52,7 +54,7 @@ def split_teams(name):
 
 
 def gender_hint(*names):
-    return "female" if any(n and WOMEN_RE.search(n) for n in names) else None
+    return "female" if any(n and (WOMEN_RE.search(n) or women_only(n)) for n in names) else None
 
 
 _TEST_ASHES = re.compile(r"\btests?\b|ashes", re.I)

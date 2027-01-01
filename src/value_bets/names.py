@@ -7,7 +7,14 @@ from typing import NamedTuple
 
 from rapidfuzz import fuzz, process
 
-from cricket_site.sides import UNSCOPED_GEOGRAPHY, WOMEN, compatible_sides, normalize_age, side_key
+from cricket_site.sides import (
+    UNSCOPED_GEOGRAPHY,
+    WOMEN,
+    compatible_sides,
+    normalize_age,
+    side_key,
+    women_only,
+)
 
 from . import config
 
@@ -24,7 +31,7 @@ def norm_team(s):
     """-> (normalized base name, gender or None)."""
     if not s:
         return "", None
-    g = "female" if WOMEN.search(s) else None
+    g = "female" if WOMEN.search(s) or women_only(s) else None
     t = normalize_age(WOMEN.sub(" ", s))
     t = SUFFIX.sub(" ", t)
     t = strip_accents(t).lower().replace("&", " and ")

@@ -31,7 +31,7 @@ from . import identity as ident
 from . import link_suggest as ls
 from .crex_assets import fold
 from .guard import DUP_S, _ts
-from .sides import find_scheduled, side_key
+from .sides import find_scheduled, side_key, women_only
 
 SHARED_NOTE = "Second record for "
 SINCE = "2022-01-01"
@@ -294,7 +294,7 @@ def name_contexts(ctxs: list[dict]) -> tuple[set[str], str, list[dict]]:
     for c in ctxs or []:
         for side in re.split(r"\s+vs\s+", str(c.get("match") or ""), flags=re.I):
             teams.add(ls.clean_team(side))
-        women = women or bool(ls.WOMEN.search(f"{c.get('match', '')} {c.get('competition', '')}"))
+        women = women or bool(ls.WOMEN.search(f"{c.get('match', '')} {c.get('competition', '')}")) or women_only(c.get("match"))
     return teams, "female" if women else "male", list(ctxs or [])[:5]
 
 
