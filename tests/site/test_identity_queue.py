@@ -193,3 +193,47 @@ def test_a_missing_review_file_says_not_checked_not_zero(tmp_path):
     out = tmp_path / "missing-review.json"
     assert Q.main(["--data", str(tmp_path), "--vb", str(tmp_path / "no-value-bets"), "--out", str(out)]) == 0
     assert json.loads(out.read_text())["inputs"]["review"] is False
+
+
+def unlinked(data, rows):
+    (data / "provisional_unmatched.csv").write_text(
+        "date,match_id,team,player,reason,candidates\n" + "".join(f"2026-11-01,doc,{team},{player},{reason},{cands}\n" for team, player, reason, cands in rows), encoding="utf-8")
+
+
+def official(name, team, n=5):
+    return {"name": name, "g": Counter({"male": n}), "n": n, "last": "2026-10-01", "teams": Counter({team: n}), "nat": Counter()}
+
+
+def test_an_unlinked_scraped_name_shows_every_candidate_with_evidence_and_links_none(tmp_path):
+    data = tmp_path / "data"
+    write_docs(data, [
+        # no id: two on the side fit "Abhi Reddy", and the source's number R1 is linked elsewhere under this very name
+        {"player": "Abhi Reddy", "team": "Hyderabad", "date": "2026-11-01", "source_player_id": "R1"},
+        {"player_id": "p2", "player": "A Ved Reddy", "team": "Hyderabad", "date": "2026-11-01", "source_player_id": "R2"},  # in the same match: someone else
+        {"player": "K Singh", "team": "Nowhere", "date": "2026-11-01"},
+    ])
+    (data / "provisional" / "other.json").write_text(json.dumps({"match_id": "other", "players": [
+        {"player_id": "p3", "player": "Abhi Reddy", "team": "India U19", "date": "2026-10-01", "source_player_id": "R1"}]}), encoding="utf-8")
+    unlinked(data, [("Hyderabad", "Abhi Reddy", "ambiguous", "A Prateek Reddy=p1;A Ved Reddy=p2"), ("Nowhere", "K Singh", "no_candidate", "")])
+    base = {"p1": official("A Prateek Reddy", "hyderabad"), "p2": official("A Ved Reddy", "hyderabad")}
+    before = (data / "provisional" / "doc.json").read_text()
+    q = build(None, data, base=base, data_check={})
+    reddy, singh = q["scraped"]
+    assert (reddy["name"], reddy["team"], reddy["status"], reddy["rows"]) == ("Abhi Reddy", "Hyderabad", "ambiguous", 1)
+    by_id = {c["player_id"]: c for c in reddy["candidates"]}
+    assert set(by_id) == {"p1", "p2", "p3"} and [c["player_id"] for c in reddy["candidates"] if not c["against"]] == ["p1", "p3"]
+    assert any("player number R1" in e for e in by_id["p3"]["evidence"])
+    assert any("5 official matches" in e for e in by_id["p1"]["evidence"]) and any("roster" in e for e in by_id["p1"]["evidence"])
+    assert any("already has a row in 1" in a for a in by_id["p2"]["against"]) and any("number R2, not R1" in a for a in by_id["p2"]["against"])
+    assert [x["source_id"] for x in reddy["source_ids"]] == ["R1"] and "<player_id>,R1," in reddy["accept"] and "player_identity.csv" in reddy["accept"]
+    assert (singh["status"], singh["candidates"]) == ("no_candidate", []) and "player_aliases.csv" in singh["accept"]  # no source number to key on
+    c = q["counts"]
+    assert (c["scraped_players_no_id"], c["scraped_rows_no_id"], c["scraped_ambiguous"], c["scraped_one_candidate"], c["scraped_no_candidate"]) == (2, 2, 1, 0, 1)
+    assert c["without_reason"] == 0 and (data / "provisional" / "doc.json").read_text() == before and not (data / "mappings").exists()
+    assert "2 names (2 rows): 1 could be more than one player" in Q.to_markdown(q)
+
+
+def test_without_the_linkers_list_the_scraped_section_says_not_checked(tmp_path):
+    q = build(None, tmp_path, base={}, data_check={})
+    assert q["scraped"] == [] and not q["inputs"]["unlinked_rows"]
+    assert "provisional_unmatched.csv was not found" in Q.to_markdown(q)
