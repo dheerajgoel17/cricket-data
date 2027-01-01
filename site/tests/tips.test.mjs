@@ -433,3 +433,15 @@ test("an add-on joins its position instead of counting again", () => {
   assert.equal(addOnPositions([{ ...entry, status: "open", pnl_u: null }, { ...more, parent_id: "a" }]).size, 0);
   assert.equal(addOnPositions([entry, more].map((row) => ({ ...row, posted_at: row.posted_at.replace("12-26", "12-18") }))).size, 0);
 });
+
+test("a 'More on' post that quotes its pick is added to it, not dropped as a repeat", () => {
+  const entry = { id: "a", source: "twitter", tipster_key: "sample", posted_at: "2026-12-26T10:00:00Z", kind: "fancy", market: "match_winner", team: "Stars", side: "over",
+    line: 0.5, action: "back", odds: 1.8, units: 1, status: "lost", pnl_u: -1, match_key: "Stars vs Heat", text: "Stars to win @ 1.8" };
+  const more = { ...entry, id: "b", posted_at: "2026-12-26T10:40:00Z", odds: 2.4, text: "More on Stars @ 2.40\n\nStars to win @ 1.8" };
+  const kept = dedupeTips([entry, more]);
+  assert.deepEqual(kept.map((t) => t.id), ["a", "b"]);
+  assert.deepEqual([...addOnPositions(kept)], [["a", { units: 2, pnl_u: -2 }], ["b", { status: "position_entry", pnl_u: null }]]);
+  assert.equal(dedupeTips([entry, more, { ...more, id: "c", source: "telegram", posted_at: "2026-12-26T10:40:30Z" }]).length, 2);  // the add-on posted twice counts once
+  const before = (row) => ({ ...row, posted_at: row.posted_at.replace("12-26", "12-18") });
+  assert.equal(dedupeTips([before(entry), before(more)]).length, 1);
+});

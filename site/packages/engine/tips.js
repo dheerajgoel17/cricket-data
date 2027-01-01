@@ -277,7 +277,7 @@ export function dedupeTips(tips) {
     for (const t of [...list].sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
       const words = canonText(t);
       const home = clusters.find((c) => Date.parse(t.posted_at) - Date.parse(c[0].posted_at) <= SAME_POST_MS &&
-        sameWords(words, canonText(c[0])));
+        sameWords(words, canonText(c[0])) && !(fromRules(t) && addsStake(t) && !addsStake(c[0])));  // "More on X" quoting X is more money, not X again
       if (home) home.push(t); else clusters.push([t]);
     }
     for (const c of clusters) {
