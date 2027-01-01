@@ -227,7 +227,7 @@ test("one Not cross-post survives source-specific Back and Lay labels at even od
   ]) assert.equal(dedupeTips([tg, { ...x, ...distinct }]).length, 2);
 });
 
-test("dedupeTips: an EdgeGod sheet row and its Telegram copy are separate picks even when the wording differs", async () => {
+test("dedupeTips: before 20 December an EdgeGod sheet row and its Telegram copy stay separate picks", async () => {
   const { dedupeTips } = await import("../packages/engine/tips.js");
   const sheet = { id: "sheet:edgegod:20261204:aa", source: "sheet", tipster_key: "edgegod", kind: "fancy", market: "team_total_runs",
     team: "England A", side: "over", line: 281.5, action: "back", posted_at: "2026-12-04T07:30:00Z",
@@ -379,4 +379,35 @@ test("dedupeTips: a corrected sheet row replaces its stale row but leaves the Te
     odds: 2, units: 1, pnl_u: -1, text: "Rovman Powell 20 Yes PPP OVERS @2.00 1U" };
   assert.deepEqual(dedupeTips([stale, tg, corrected]).map((t) => t.id), [tg.id, corrected.id]);
   assert.deepEqual(dedupeTips([corrected, stale, tg]).map((t) => t.id), [corrected.id, tg.id]);
+});
+
+test("dedupeTips: from 20 December a sheet row and its channel post are one tip", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const sheet = { id: "sheet:s:20261228:aa", source: "sheet", tipster_key: "s", kind: "fancy", market: "overs_20", team: "Adelaide Strikers",
+    match_key: "Brisbane Heat vs Adelaide Strikers", start_utc: "2026-12-28T08:15:00+00:00", side: "over", line: 167.5, action: "back",
+    status: "won", odds: 1.9, units: 2, pnl_u: 1.8, posted_at: "2026-12-28T08:45:00Z", text: "BH vs AS\nAdelaide 20 Over Runs 168 Yes" };
+  const post = { ...sheet, id: "tg:c:1", source: "telegram", market: "team_total_runs", start_utc: "2026-12-28T08:15:00Z",
+    posted_at: "2026-12-28T05:19:00Z", text: "Adelaide 168 yes 2U" };
+  const ids = (rows) => dedupeTips(rows).map((t) => t.id);
+  assert.deepEqual(ids([sheet, post]), [post.id]);                                      // same price: the post is the record
+  assert.deepEqual(ids([post, { ...sheet, odds: 1.85 }]), [sheet.id]);                  // two prices: the lower one
+  assert.deepEqual(ids([sheet, { ...post, status: "open", pnl_u: null }]), [sheet.id]); // the graded copy counts until the post is graded
+  const exit = { id: "repair:x", tipster_key: "s", parent_id: sheet.id, source: "telegram", posted_at: "2026-12-28T09:00:00Z" };
+  assert.deepEqual(ids([sheet, post, exit]), [sheet.id, exit.id]);                      // the copy with the exit carries the position
+  for (const other of [{ line: 168.5 }, { team: "Brisbane Heat" }, { side: "under" }, { market: "overs_15" }, { tipster_key: "t" },
+    { start_utc: "2026-12-29T08:15:00Z" }, { match_key: "Hobart vs Perth" }, { start_utc: null }, { match_key: "" }]) {
+    assert.equal(dedupeTips([sheet, { ...post, ...other }]).length, 2, JSON.stringify(other));
+  }
+  // A post from before the day keeps the count it had, even beside a sheet row dated after it.
+  assert.equal(dedupeTips([sheet, { ...post, posted_at: "2026-12-19T18:29:00Z" }]).length, 2);
+});
+
+test("dedupeTips: a sheet row that sums an entry and its add-on leaves the two posts", async () => {
+  const { dedupeTips } = await import("../packages/engine/tips.js");
+  const pick = { tipster_key: "s", kind: "fancy", market: "match_winner", team: "Melbourne Stars", side: "over", line: 0.5, action: "back",
+    match_key: "Adelaide Strikers vs Melbourne Stars", start_utc: "2026-12-31T08:15:00Z", status: "lost" };
+  const entry = { ...pick, id: "tg:c:8", source: "telegram", odds: 1.91, units: 2, pnl_u: -2, posted_at: "2026-12-31T10:07:00Z", text: "Stars to win 2U" };
+  const more = { ...pick, id: "tg:c:10", source: "telegram", odds: 2.78, units: 0.5, pnl_u: -0.5, posted_at: "2026-12-31T10:24:00Z", text: "0.5 more" };
+  const sheet = { ...pick, id: "sheet:s:20261231:bb", source: "sheet", odds: 2.5, units: 2.5, pnl_u: -2.5, posted_at: "2026-12-31T08:45:00Z", text: "AS vs MS\nStars" };
+  assert.deepEqual(dedupeTips([sheet, entry, more]).map((t) => t.id), [entry.id, more.id]);
 });

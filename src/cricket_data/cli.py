@@ -358,7 +358,7 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
         urgent = [t for t in pick_targets(targets, tried, now, first=waiting) if match_keys(t[0]) & waiting and attempts(t[0], tried) < 2]
         urgent = urgent[: a.limit] if a.limit else urgent
         taken = {t[0] for t in urgent}
-        # a stored match whose totals are wrong goes before one with nothing stored: its over figures stay wrong until it is read again
+        # a stored match whose totals are wrong takes every other slot: its over figures stay wrong until it is read again
         rest = pick_targets([t for t in targets if t[0] not in taken], tried, now, first=priced, ahead=stale)
         history = [t for t in history if t[0] not in taken and tries_due(t[0], tried, now, day=t[1])]
         if not a.limit:
@@ -393,7 +393,7 @@ def cmd_crex_balls(a: argparse.Namespace) -> int:
     if (a.provisional_days or a.tests or a.sides) and not (a.match or a.dry_run):  # a Test backfill that failed should also wait its turn, not retry every run
         tried_path.parent.mkdir(parents=True, exist_ok=True)
         live_ids = {m for m in tried} | {t[0] for t in targets}
-        kept = record_tries(tried, targets[: res["attempted"]], store.balls_match_ids(), datetime.utcnow(), res["why"], reread=stale)
+        kept = record_tries(tried, targets[: res["attempted"]], res["saved_ids"], datetime.utcnow(), res["why"], reread=stale)  # a stored match read again counts only if this run proved it
         tried_path.write_text(json_mod.dumps({k: v for k, v in kept.items() if k in live_ids}, sort_keys=True, indent=0), encoding="utf-8")
     print(f"crex-balls: {res['saved']} {'confirmed, nothing written' if a.dry_run else 'saved'} ({res['healed']} healed), {res['no_feed']} without a feed, {res['rejected']} rejected, "
           f"{res['failed']} failed, {res['warnings']} bowler warning(s)")

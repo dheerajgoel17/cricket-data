@@ -184,3 +184,17 @@ def test_a_scraped_match_with_short_balls_gets_no_split(tmp_path):
 def test_a_scraped_match_with_no_scorecard_to_check_its_balls_against_gets_no_split(tmp_path):
     M, _, _, splits, _ = _scraped_with_styles(tmp_path, rows(), card=False)
     assert "bb" not in M and splits == []
+
+
+def stored_ball(seq, **fields):
+    return {"innings": "1", "seq": str(seq), "over": "0", "legal": "1", "bat_runs": "0", "extra_type": "", "extra_runs": "0", "total": "0",
+            "wicket": "0", "dismissed": "", "dismissal": "", "striker": "s", "non_striker": "n", "bowler": "b", "team_name": "A", **fields}
+
+
+def test_penalty_runs_ride_on_a_delivery_and_byes_off_a_no_ball_are_split():
+    award = {"extra_type": "pen", "legal": "0", "extra_runs": "5", "total": "5"}
+    rows = [stored_ball(1, **award), stored_ball(2, extra_type="nb+b", legal="0", extra_runs="5", total="5"),
+            stored_ball(3, bat_runs="4", total="4", non_boundary="1"), stored_ball(4, **award)]
+    first, second = balls_doc(rows, {})["innings"][0]["overs"][0]["deliveries"]  # the two awards are no deliveries
+    assert first["extras"] == {"noballs": 1, "byes": 4, "penalty": 5} and first["runs"] == {"batter": 0, "extras": 10, "total": 10}
+    assert second["extras"] == {"penalty": 5} and second["runs"] == {"batter": 4, "extras": 5, "total": 9, "non_boundary": True}

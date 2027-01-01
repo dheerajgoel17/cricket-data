@@ -341,3 +341,32 @@ test("a verified loss removal is carried on its open entry; an unreviewed one is
     global.fetch = original;
   }
 });
+
+test("a sheet row and its post count once when the month or report window falls between them", async () => {
+  const pick = { tipster_key: "a", kind: "fancy", market: "match_total_runs", match_key: "A vs B", start_utc: "2027-01-01T05:00:00Z",
+    side: "over", line: 300.5, action: "back", status: "won", odds: 1.9, units: 1, pnl_u: 0.9, team: "", player_name: "" };
+  const post = { ...pick, id: "post", source: "telegram", posted_at: "2026-12-31T12:00:00Z", text: "Total runs over 300.5" };
+  const row = { ...pick, id: "row", source: "sheet", posted_at: "2027-01-01T04:30:00Z", text: "A vs B\nTotal runs over 300.5" };
+  const original = global.fetch;
+  // Answers the posted_at filters the way the database would, so a window too narrow to see the other copy shows up.
+  global.fetch = async (url) => ({ ok: true, json: async () => {
+    const at = String(url);
+    if (at.includes("/tipsters?") || at.includes("parent_id=not.is.null") || at.includes("status=eq.open")) return [];
+    const q = new URL(at).searchParams.getAll("posted_at");
+    return [row, post].filter((t) => q.every((f) => {
+      const [op, iso] = [f.slice(0, f.indexOf(".")), f.slice(f.indexOf(".") + 1)];
+      return op === "gte" ? Date.parse(t.posted_at) >= Date.parse(iso) : Date.parse(t.posted_at) < Date.parse(iso);
+    }));
+  } });
+  const client = { base: "https://example.invalid", key: "k" };
+  const december = { from: "2026-12-01T00:00:00Z", to: "2027-01-01T00:00:00Z" }, january = { from: "2027-01-01T00:00:00Z", to: "2027-02-01T00:00:00Z" };
+  try {
+    assert.deepEqual((await loadTips({ record: "1", ...december }, client)).record.map((t) => t.id), ["post"]);
+    assert.deepEqual((await loadTips({ record: "1", ...january }, client)).record, []);
+    const month = await loadTips(january, client);
+    assert.deepEqual([month.tips, month.tipsters], [[], []]);
+    assert.deepEqual((await loadTips({}, client)).tips.map((t) => t.id), ["post"]);
+  } finally {
+    global.fetch = original;
+  }
+});

@@ -12,6 +12,7 @@ import unicodedata
 import urllib.request
 
 from cricket_data.hosts import host
+from cricket_site.parse import SAME_COMPETITION
 
 UA = "Mozilla/5.0 (compatible; cricket-props-hub/0.1; +https://github.com/dheerajgoel17/cricket-data)"
 _PLAYER = re.compile(r"/player/(.+)-([0-9A-Z]+)(?:/matches)?$")
@@ -224,10 +225,14 @@ LEAGUE_ALIASES = {
 }
 
 
+_SAME = {" ".join(fold(a).split()): " ".join(fold(b).split()) for a, b in SAME_COMPETITION.items()}
+
+
 def league_key(name: str) -> str:
     """A league's name reduced to the words that tell it apart: no season, no "the" / "men's" / "ICC", "women" kept, Twenty20 = T20, so Base's "Women's Big Bash League" and
     the source's `womens-big-bash-league` meet while the men's league and the women's one do not. The words keep their order."""
     f = re.sub(r"\s+", " ", _YEAR.sub(" ", fold((name or "").replace("&", " and ")))).strip()
+    f = _SAME.get(f, f)
     f = LEAGUE_ALIASES.get(f, f)
     f = re.sub(r"\bplay ?offs?\b", "playoff", re.sub(r"\bcricket world cup\b", "world cup", re.sub(r"\bc?wc\b", "world cup", f)))
     f = re.sub(r"\btrophy (?:elite|plate)\b", "trophy", f)  # a trophy's divisions are one competition (parse.one_event)
