@@ -89,6 +89,11 @@ jobs:
       NEWS_RSS_SEARCH_URL: ${{ vars.NEWS_RSS_SEARCH_URL }}  # news headlines the tip reader may look up when it cannot place a team
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_SERVICE_KEY: ${{ github.event_name != 'pull_request' && secrets.SUPABASE_SERVICE_KEY || '' }}  # a pull request never writes the database
+      # Second, private copy of the post archive in R2 (docs/OPERATIONS.md). Off until all four are set.
+      R2_ENDPOINT: ${{ github.event_name != 'pull_request' && secrets.R2_ENDPOINT || '' }}
+      R2_BUCKET: ${{ github.event_name != 'pull_request' && vars.R2_BUCKET || '' }}
+      R2_ACCESS_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.R2_ACCESS_KEY_ID || '' }}
+      R2_SECRET_ACCESS_KEY: ${{ github.event_name != 'pull_request' && secrets.R2_SECRET_ACCESS_KEY || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
