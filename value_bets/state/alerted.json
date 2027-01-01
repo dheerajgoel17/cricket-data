@@ -1,9 +1,4 @@
 {
- "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_milestone||Josh Philippe 50+ no|49.5|under": {
-  "edge": 0.0716,
-  "start_utc": "2027-01-01T05:00:00Z",
-  "alerted_at": "2026-12-28T06:33:58.373155+00:00"
- },
  "male|India|Zimbabwe|2027-01-03|batter_milestone||Virat Kohli 50+ no|49.5|under": {
   "edge": 0.0801,
   "start_utc": "2027-01-03T08:30:00Z",
@@ -68,16 +63,6 @@
   "edge": 0.1159,
   "start_utc": "2027-01-01T08:15:00Z",
   "alerted_at": "2026-12-31T01:34:04.650862+00:00"
- },
- "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_runs||Jordan Silk under 15.5|15.5|under": {
-  "edge": 0.0629,
-  "start_utc": "2027-01-01T05:00:00Z",
-  "alerted_at": "2026-12-31T02:33:32.895098+00:00"
- },
- "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_runs||Lachlan Shaw under 16.5|16.5|under": {
-  "edge": 0.0539,
-  "start_utc": "2027-01-01T05:00:00Z",
-  "alerted_at": "2026-12-31T02:33:32.895098+00:00"
  },
  "male|Brisbane Heat|Hobart Hurricanes|2027-01-01|batter_runs||Hugh Weibgen under 18.5|18.5|under": {
   "edge": 0.0638,
@@ -188,10 +173,5 @@
   "edge": 0.0527,
   "start_utc": "2027-01-02T03:15:00Z",
   "alerted_at": "2027-01-01T00:33:56.580031+00:00"
- },
- "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_runs||Oliver Davies under 18.5|18.5|under": {
-  "edge": 0.0533,
-  "start_utc": "2027-01-01T05:00:00Z",
-  "alerted_at": "2027-01-01T04:33:01.491686+00:00"
  }
 }
