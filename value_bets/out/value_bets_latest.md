@@ -1,18 +1,18 @@
-# Cricket value bets - 2027-01-01 11:00 IST
+# Cricket value bets - 2027-01-01 12:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 24 prices
-- **smarkets**: ok, 425 prices
+- **smarkets**: ok, 409 prices
 - **feedl**: ok, 690 prices, 13 events
 - **feedk**: ok, 308 prices, 8 events
 - **feedg**: ok, 40 prices, 5 events
 - **feede**: ok, 272 prices, 11 events
-- **feedf**: ok, 384 prices, 12 events
 - **feedj**: ok, 567 prices, 11 events
+- **feedf**: ok, 392 prices, 12 events
 - **feedh**: ok, 1485 prices, 21 events
-- **feedi**: ok, 1592 prices, 17 events
+- **feedi**: ok, 1591 prices, 17 events
 
 Matches starting in next 168h: **16**, markets priced: **332**, value bets: **18** (new alerts: 0). Min edge 5%.
 
@@ -58,8 +58,8 @@ Matches starting in next 168h: **16**, markets priced: **332**, value bets: **18
 - **Australia vs New Zealand / G9182 batter_fours / Henry Nicholls under 7.5** - why: Model 63% vs market 49% for under 7.5 fours; form 8.5 fours/inn recency-weighted MULTI (n_eff 27.6; last 5: 0, 6, 12, 1, 24), bats in 98% of games played; venue unknown/unmatched (venue terms neutral); vs Australia: 7 inns avg 4.3; context adj: opposition strength -5%, vs this opposition -6%. Notes: 1 market source(s) for fair price; model 0.631 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 01-02 13:00 IST Sydney Thunder vs Perth Scorchers / To score at least 50 Runs / Cameron Bancroft 50+ yes @ 7.50 (feedk_leoal): edge 32.7%, model 0.1363, market 0.2101
+- 01-02 13:00 IST Sydney Thunder vs Perth Scorchers / To score at least 50 Runs / Cameron Bancroft 50+ yes @ 7.50 (feedk_leoal): edge 30.3%, model 0.1363, market 0.2045
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Khan Research Laboratories (male), Markhor It Solutions (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 141.5s. Snapshot: `odds_20270101T053050Z.jsonl.gz`
+Runtime 115.6s. Snapshot: `odds_20270101T063041Z.jsonl.gz`
