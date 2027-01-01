@@ -22,6 +22,7 @@ import urllib.request
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from functools import partial
 from pathlib import Path
 
 from cricket_data.registry import pending_provisional
@@ -31,7 +32,7 @@ from cricket_site.sides import find_scheduled, match_gender, same_pair
 
 from . import archive, config
 from .adapters.feede import STRETCH
-from .tips_settle import _fancy_value, _player, _scorecard
+from .tips_settle import _fancy_value, _player, _scorecard, exchange_qualifies
 from .util import parse_ts
 
 ROOT = config.ROOT / "inplay"
@@ -266,12 +267,13 @@ def value_of(spec: dict, match: dict, card: dict, line: float | None, multi: boo
         return None, False
     if not multi:  # "2nd innings" of a limited-overs match is the match's second innings, which the side's own row already is
         spec = {**spec, "inn": 0}
+    fancy = partial(_fancy_value, valid=exchange_qualifies)  # the tips' stricter rain rule is not the exchange's
     if spec["stat"] == "session":
-        return _fancy_value(card, side, "runs", spec["inn"], spec["n"], False, line=line)
+        return fancy(card, side, "runs", spec["inn"], spec["n"], False, line=line)
     if spec["stat"] == "innings":
-        return _fancy_value(card, side, "runs", spec["inn"], 0, False, line=line)
+        return fancy(card, side, "runs", spec["inn"], 0, False, line=line)
     if spec["stat"] == "fow":
-        return _fancy_value(card, side, f"fow{spec['n']}", spec["inn"], 0, False, line=line)
+        return fancy(card, side, f"fow{spec['n']}", spec["inn"], 0, False, line=line)
     rows = [i for i in card.get("innings") or [] if i["team"] == side]
     rows = rows[spec["inn"] - 1:spec["inn"]] if spec["inn"] else rows
     if len(rows) != 1:
