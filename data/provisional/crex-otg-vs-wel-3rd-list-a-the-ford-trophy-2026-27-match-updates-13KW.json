@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-01",
   "date": "2026-10-29",
   "event": "The Ford Trophy",
   "gender": "male",
@@ -147,6 +148,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MR8",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -166,6 +168,7 @@
       "runs": "1",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "7KL",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -185,6 +188,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "BGU",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -204,6 +208,7 @@
       "runs": "45",
       "runs_conceded": "48",
       "sixes": "0",
+      "source_player_id": "14H",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -223,6 +228,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CTG",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -242,6 +248,7 @@
       "runs": "29",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "KN",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -261,6 +268,7 @@
       "runs": "52",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D7I",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -280,6 +288,7 @@
       "runs": "27",
       "runs_conceded": "26",
       "sixes": "0",
+      "source_player_id": "1T8",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "0"
@@ -299,6 +308,7 @@
       "runs": "9",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "5F3",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -318,6 +328,7 @@
       "runs": "8",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "5EZ",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -337,6 +348,7 @@
       "runs": "4",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "FOK",
       "stumpings": "0",
       "team": "Wellington",
       "wickets": "1"
@@ -356,6 +368,7 @@
       "runs": "0",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "M4V",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "2"
@@ -375,6 +388,7 @@
       "runs": "0",
       "runs_conceded": "41",
       "sixes": "0",
+      "source_player_id": "4X7",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "3"
@@ -394,6 +408,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "4XA",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -413,6 +428,7 @@
       "runs": "12",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "674",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "1"
@@ -432,6 +448,7 @@
       "runs": "0",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "5GE",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "3"
@@ -451,6 +468,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "5F4",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -470,6 +488,7 @@
       "runs": "74",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "4Y2",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -489,6 +508,7 @@
       "runs": "71",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "A3Y",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -508,6 +528,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "A3Z",
       "stumpings": "1",
       "team": "Otago",
       "wickets": "0"
@@ -521,12 +542,13 @@
       "match_id": "crex-otg-vs-wel-3rd-list-a-the-ford-trophy-2026-27-match-updates-13KW",
       "opponent": "Wellington",
       "player": "Tom Jones",
-      "player_id": "",
+      "player_id": "8f1ee082",
       "points": "3",
       "run_outs": "1",
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "D77",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"
@@ -546,6 +568,7 @@
       "runs": "21",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "B7M",
       "stumpings": "0",
       "team": "Otago",
       "wickets": "0"

@@ -92,6 +92,18 @@ def test_session_over_fall_and_odd_even_values():
     assert value("x", kind="player_runs", player="C Who") == (None, False)
 
 
+def test_an_over_of_a_short_tape_needs_the_totals_on_both_sides_of_it():
+    row = {"team": "Northland", "runs": 31, "wkts": 0, "balls": 30, "ov": [6, 12, 18, 24, 30], "slack": 1, "at": [6, None, None, 25, 31]}
+    match = {"team_a": "Northland", "team_b": "Southland", "result": "win", "players": []}
+
+    def over(n, innings):
+        card = {"fmt": 0, "bpo": 6, "overs": 20, "dls": 0, "res": 0, "winner": "Southland", "innings": [innings]}
+        return ia.value_of(ia.parse_market({"kind": "market", "market": f"Northland Runs in Over {n}"}), match, card, 6.5, False)[0]
+
+    assert [over(n, row) for n in (1, 2, 3, 4, 5)] == [6, None, None, None, 6]
+    assert over(1, {k: v for k, v in row.items() if k != "at"}) is None  # no stamps to place the run: no single over is read
+
+
 def test_verdicts():
     assert ia.verdict_of(over_line(10.5), 11) == {"result": 11, "verdict": "over"}
     assert ia.verdict_of(over_line(11), 11)["verdict"] == "push"
@@ -216,3 +228,116 @@ def test_every_line_a_market_moved_through_is_filed_and_graded(tmp_path, monkeyp
     assert [(p["line"], p.get("score"), p["verdict"]) for p in points] == [(10.5, "4/0 (1)", "over"), (14.5, None, "under")]
     cells = ia.summarise(root)["over_runs"]  # one market, counted once, at the line it opened at
     assert cells["over"] == {"1.8-2.0": {"n": 1, "hit": 1}}
+
+
+# Which meeting: over 2 was 15 - 4 = 11 in the game of the 5th and 9 - 3 = 6 in the game of the 6th, against a line of 10.5.
+def meeting(mid, date):
+    return {"match_id": mid, "date": date, "team_a": "Northland", "team_b": "Southland", "gender": "male", "result": "win", "players": []}
+
+
+FIFTH, SIXTH = meeting("m1", "2026-12-05"), meeting("m2", "2026-12-06")
+CARDS = {m: {"fmt": 0, "bpo": 6, "innings": [{"team": "Northland", "runs": ov[-1], "wkts": 0, "balls": 12, "ov": ov}]} for m, ov in (("m1", [4, 15]), ("m2", [3, 9]))}
+OWN = [f"{runs}/{wkts}" for runs, wkts in ((30, 0), (34, 0), (38, 1), (41, 1), (47, 2), (52, 2), (55, 3), (60, 3), (66, 4), (70, 4))]
+OTHER = [f"{runs}/{wkts}" for runs, wkts in ((31, 1), (35, 1), (39, 2), (44, 2), (49, 3), (53, 3), (58, 4), (61, 5), (67, 5), (72, 6))]
+
+
+def balls(mid, scores):
+    return [{"match_id": mid, "score": s} for s in scores]
+
+
+def in_data(monkeypatch, matches, deliveries=()):
+    class Data:
+        def __init__(self, root):
+            pass
+
+        def read(self, kind, month):
+            return list(deliveries) if (kind, month) == ("balls", "2026-12") else []
+
+    monkeypatch.setattr(ia, "Store", Data)
+    monkeypatch.setattr(ia, "pending_provisional", lambda store: list(matches))
+    monkeypatch.setattr(ia, "_scorecard", lambda m, rows, base: CARDS[m["match_id"]])
+
+
+def saved_file(root, start, scores=()):
+    """A file of one over line; with ``scores``, also a point per score, as the minute job's history gives them."""
+    doc = {"id": f"{start[:10]}-northland-v-southland", "start": start, "a": "Northland", "b": "Southland", "fmt": "T20", "gender": "male",
+           "lines": [{**over_line(10.5), "at": start, "opened": {"line": 10.5, "at": start}}]}
+    if scores:
+        doc["moves"] = {"m": {"kind": "ou", "market": "Northland Runs in Over 2", "points": [{"at": start, "line": 10.5, "score": s} for s in scores]}}
+    path = root / start[:7] / f"{doc['id']}.json"
+    ia._write(path, doc)
+    return path
+
+
+def graded(root, schedule=()):
+    return ia.grade(root, root, None, datetime(2026, 12, 10, tzinfo=timezone.utc), list(schedule))
+
+
+def verdict(path):
+    record = json.loads(path.read_text())["lines"][0]
+    return record.get("result"), record.get("verdict")
+
+
+def test_only_the_earlier_meeting_in_the_data_grades_nothing(tmp_path, monkeypatch):
+    path = saved_file(tmp_path, "2026-12-06T06:30Z")
+    in_data(monkeypatch, [FIFTH])  # the file's own game is not in yet: the 5th's 11 runs would have read "over"
+    assert graded(tmp_path) == 0 and verdict(path) == (None, None)
+    in_data(monkeypatch, [SIXTH])
+    assert graded(tmp_path) == 1 and verdict(path) == (6, "under")
+
+
+def test_the_saved_scores_say_which_meeting(tmp_path, monkeypatch):
+    # an evening start: the 5th's game could carry the date by the calendar, so only the scores tell them apart
+    path = saved_file(tmp_path, "2026-12-05T23:30Z", OWN)
+    in_data(monkeypatch, [FIFTH], balls("m1", OTHER))
+    assert graded(tmp_path) == 0 and verdict(path) == (None, None)
+    in_data(monkeypatch, [FIFTH, SIXTH], balls("m1", OTHER) + balls("m2", OWN))  # both in: the one the scores run through
+    assert graded(tmp_path) == 11 and verdict(path) == (6, "under")
+
+
+def test_scores_fit_at_four_in_five_and_not_below(tmp_path, monkeypatch):
+    path = saved_file(tmp_path, "2026-12-06T06:30Z", OWN)
+    in_data(monkeypatch, [SIXTH], balls("m2", OWN[:7] + OTHER[7:]))
+    assert graded(tmp_path) == 0
+    in_data(monkeypatch, [SIXTH], balls("m2", OWN[:8] + OTHER[8:]))
+    assert graded(tmp_path) == 11 and verdict(path) == (6, "under")
+
+
+def test_the_meeting_before_dated_as_the_start_is_not_taken(tmp_path, monkeypatch):
+    # a 23:30 UTC start is the 7th in the Pacific and the 6th in the Caribbean, and the meeting of the night before is dated the 6th in the first
+    before = {"start_utc": "2026-12-05T23:30Z", "team_a": "Northland", "team_b": "Southland", "gender": "male"}
+    path = saved_file(tmp_path, "2026-12-06T23:30Z")
+    in_data(monkeypatch, [SIXTH])
+    assert graded(tmp_path, [before]) == 0  # the schedule knows of it
+    earlier = saved_file(tmp_path, "2026-12-05T23:30Z")
+    assert graded(tmp_path) == 0 and verdict(path) == (None, None)  # so does the file saved for it
+    earlier.unlink()
+    assert graded(tmp_path) == 1 and verdict(path) == (6, "under")  # no other meeting known
+
+
+def test_two_meetings_on_one_day_share_a_file_and_are_left(tmp_path, monkeypatch):
+    schedule = [{"start_utc": at, "team_a": "Northland", "team_b": "Southland", "gender": "male"} for at in ("2026-12-06T01:30Z", "2026-12-06T06:00Z")]
+    saved_file(tmp_path, "2026-12-06T01:30Z", OWN)
+    in_data(monkeypatch, [SIXTH], balls("m2", OWN))  # the first game is in while the second is on
+    assert graded(tmp_path, schedule) == 0
+    assert graded(tmp_path, schedule[:1]) == 11
+
+
+def test_an_evening_in_the_americas_waits_for_the_scores(tmp_path, monkeypatch):
+    path = saved_file(tmp_path, "2026-12-06T00:30Z")
+    in_data(monkeypatch, [FIFTH])  # dated the day before, as the sides' meeting of the day before would be
+    assert graded(tmp_path) == 0 and verdict(path) == (None, None)
+    saved_file(tmp_path, "2026-12-06T00:30Z", OWN)
+    in_data(monkeypatch, [FIFTH], balls("m1", OWN))
+    assert graded(tmp_path) == 11 and verdict(path) == (11, "over")
+
+
+def test_the_official_balls_are_read_for_the_score_check(tmp_path):
+    import zipfile
+    four, out, single, hurt = ({"runs": {"total": 4}}, {"runs": {"total": 0}, "wickets": [{"kind": "bowled"}]}, {"runs": {"total": 1}},
+                               {"runs": {"total": 0}, "wickets": [{"kind": "retired hurt"}]})
+    with zipfile.ZipFile(tmp_path / "base.zip", "w") as z:
+        z.writestr("m1.json", json.dumps({"innings": [{"overs": [{"deliveries": [four, out, single, hurt]}]}]}))
+    with zipfile.ZipFile(tmp_path / "base.zip") as z:
+        assert ia._passed("m1", balls("m1", OTHER), z) == {(4, 0), (4, 1), (5, 1)}
+        assert ia._passed("m2", balls("m2", ["30/0 (5)"]), z) == {(30, 0)}  # not in the archive: the scraped balls

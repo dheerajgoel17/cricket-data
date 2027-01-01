@@ -6,11 +6,14 @@ Everything here is stdlib-only. Output (all JSON, columnar, deterministic):
   meta.json      freshness, counts, rules
   index.json     players / teams / venues / events / umpires tables
   matches.json   one column per field, one entry per match (+ per-innings market aggregates); without the optional tapes below
-  matches-ov.json / matches-fow.json / matches-fowb.json   the optional per-innings columns (`ov`, `fow`, `fowb`), same columnar shape,
+  matches-ov.json / matches-fow.json / matches-fowb.json   the optional per-innings columns (`ov`, `fow`, `fowb`; -ov also `tgo`, the length of a cut chase), same columnar shape,
                  fetched by the views that draw them (`store.loadColumns`), never on the home first load
+  matches-core.json / matches-inn.json   matches.json again in two parts for the site (``split_matches``): the player page reads only the first
   p/NN.json      player shards: batting rows, bowling spells, fielding and XI; the optional families sit in their own
                  p/NN-mw.json (batter vs pace/spin), p/NN-bw.json (bowler vs LHB/RHB), p/NN-ph.json (PP / middle / death) and
-                 p/NN-pt.json (partnerships) files and are loaded with store.loadPlayerFamilies when a view reads them
+                 p/NN-pt.json (partnerships) files and are loaded with store.loadPlayerFamilies when a view reads them;
+                 p/NN-vs.json / p/NN-vb.json hold career records against named bowlers / batters and p/NN-phs.json career
+                 powerplay / middle / death records (both from official ball-by-ball only)
   sc/NNN.json    full scorecards ({match id: innings}, ``sheet.py``), 256 shards by id; read when a finished match's page is opened
   um/NN.json     umpire shards: on-field stands + DRS reviews (same NSHARD as players)
   ev/E.json      the batting, bowling and fielding rows of one named competition (E = its index in `index.events`), same columns as the player files; read only by the Leagues stats so a season needs one file, not every player file. `index.ev` lists the E that exist
@@ -21,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import sys
@@ -68,7 +72,7 @@ from .sides import (
 
 NSHARD = 64
 SCHEMA = 1
-PLAYER_FAMILIES = ("mw", "pt", "ph", "bw")
+PLAYER_FAMILIES = ("mw", "pt", "ph", "bw", "vs", "vb", "phs")
 NEUTRAL_VENUE = re.compile(r"dubai|sharjah|abu dhabi|zayed|dhabi|al amerat|muscat|doha", re.I)
 
 
@@ -85,6 +89,7 @@ def _compact(m: dict) -> dict:
     out["fow"] = [i.get("fow") or [] for i in m["innings"]]
     out["fowb"] = [i.get("fowb") or [] for i in m["innings"]]
     out["tg"] = [i.get("tg") for i in m["innings"]]  # chase target runs per innings (null when bat-first / unknown)
+    out["tgo"] = [i.get("tgo") for i in m["innings"]]  # chase length in overs as the target set it (null when not stated)
     out["bat"] = [(p, i["no"], i["team"], i["opp"], v["o"], v["r"], v["b"], v["f"], v["s"], v["k"], v["tb"], v["mt"], v.get("pr"), v.get("ph"), v.get("mw"))
                   for i in m["innings"] for p, v in i["bat"].items()]
     out["bowl"] = [(p, i["no"], i["opp"], i["team"], v["w"], v["rc"], v["bb"], v.get("kd"), v.get("bw"))
@@ -92,6 +97,7 @@ def _compact(m: dict) -> dict:
     # delivery-level batter–bowler triples for profile join (style/hand); dropped after apply_matchups
     out["xp"] = [(i["no"], bt, bw, cell["r"], cell["b"], cell["out"], cell["f"], cell["s"], cell["d"])
                  for i in m["innings"] for (bt, bw), cell in (i.get("xp") or {}).items()]
+    out["phs"] = [(side, p, k, *fig) for i in m["innings"] for (side, p, k), fig in (i.get("phs") or {}).items()]  # read by phase_records
     out["fld"] = [(p, i["no"], i["opp"], i["team"], v["ct"], v["st"]) for i in m["innings"] for p, v in i["fld"].items()]
     out["xi"] = m.get("xi", [])
     out["xq"] = m.get("xq", 0)
@@ -192,6 +198,34 @@ def apply_matchups(matches: list[dict], pdoc: dict) -> None:
         m["bat"] = [tuple(r[:14]) + (pack_mw(bat_mw.get((r[0], r[1]))),) for r in m["bat"]]
         # keep kd (7); replace/append bw at 8
         m["bowl"] = [tuple(r[:8]) + (pack_bw(bowl_bw.get((r[0], r[1]))),) for r in m["bowl"]]
+
+def head_to_head(matches: list[dict]) -> dict[tuple[int, str, str], list[int]]:
+    """Career record of every batter against every bowler he has faced, per format, from the official ball-by-ball (``xp``; call before
+    ``apply_matchups`` drops it). Scraped matches carry no pairs, so they add nothing. Figures are ``H2H_KEYS[3:]``: balls include
+    no-balls and never wides, runs are off the bat, outs are only those credited to the bowler (a run out is not)."""
+    pairs: dict[tuple[int, str, str], list[int]] = {}
+    for m in matches:
+        for _inn, bt, bw, r, b, out, f, s, d in m.get("xp") or []:
+            if not (b or out):
+                continue
+            cell = pairs.setdefault((m["fmt"], bt, bw), [0] * len(H2H_KEYS[3:]))
+            for i, v in enumerate((1, b, r, out, d, f, s)):
+                cell[i] += v
+    return pairs
+
+
+def phase_records(matches: list[dict]) -> dict[tuple[int, str, int, int], list[int]]:
+    """Every player's career record per format, side (0 batting, 1 bowling) and phase (0 powerplay, 1 middle, 2 death), from the official
+    ball-by-ball (``phs``, popped here). Figures are ``PHS_KEYS[4:]``: innings in the phase, balls, runs, dots, fours, sixes, outs
+    (every dismissal for a batter, the bowler's wickets for a bowler). Phases are the fixed over ranges, also in a shortened innings."""
+    records: dict[tuple[int, str, int, int], list[int]] = {}
+    for m in matches:
+        for side, pid, k, *fig in m.pop("phs", None) or []:
+            cell = records.setdefault((m["fmt"], pid, side, k), [0] * len(PHS_KEYS[4:]))
+            for i, v in enumerate((1, *fig)):
+                cell[i] += v
+    return records
+
 
 # ------------------------------------------------------------------ provisional
 def _norm_team(s: str) -> str:
@@ -328,12 +362,24 @@ def load_provisional(data_dir: Path, canonical: list[dict], name_pid: dict[str, 
     return out, stat
 
 
+def _covers(got: list[tuple], card: list[tuple]) -> bool:
+    """Is every catch and stumping of ``card`` also in ``got``? Rows are (player, innings, team, opponent, catches, stumpings).
+
+    Stored deliveries name no fielder, so only a caught-and-bowled is credited from them: that must never replace the scorecard."""
+    have: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    for r in got:
+        have[r[0]][0] += r[4]
+        have[r[0]][1] += r[5]
+    return all(have[r[0]][0] >= r[4] and have[r[0]][1] >= r[5] for r in card)
+
+
 def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dict[str, str], by_source: dict[str, str], stat: dict) -> None:
     """Replace a provisional match's totals-only rows with the full parse of its Source A deliveries.
 
     Gives it innings, batting order, partnerships, extras-style aggregates and a valid ``q`` like a Base
     match. Deliveries that do not give the scorecard's runs, wickets and balls are not read at all: the match
-    takes the scorecard's totals instead and is marked ``bx``.
+    takes the scorecard's totals instead and is marked ``bx``. One whose deliveries match a scorecard is marked ``bb`` and gets its batter-bowler
+    pairs for the pace / spin and left / right splits; named head-to-head and phase records stay official-only.
     """
     info = {"dates": [d["date"]], "match_type": {0: "T20", 1: "ODI", 2: "Test", 3: "T20", 4: "T10", 5: "ODI", 6: "MDM"}[fmt],
             "overs": {4: 10, 5: 60}.get(fmt, 0),
@@ -357,11 +403,13 @@ def _with_deliveries(m: dict, d: dict, fmt: int, rows: list[dict], registry: dic
         if card.get("runs") is not None:
             inn["runs"] = card["runs"]  # the card's total, which has the penalty runs
     c = _compact(parsed)
-    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "fowb", "tg", "bat", "bowl", "parts",
+    for k in ("first", "q", "mc", "ts", "ho", "mw", "inn", "ov", "fow", "fowb", "tg", "tgo", "bat", "bowl", "parts",
               "umpires", "tv_umpires", "reserve_umpires", "match_referees", "reviews",
               "wides", "noballs", "balls", "lbw", "bwk"):
         m[k] = c[k]
-    if c["fld"]:  # the deliveries' own fielding credits; else the scraped totals stay
+    if all(card for _, card in pairs):  # with no scorecard there is nothing to check the balls against, so no splits from them
+        m["xp"], m["bb"] = c["xp"], 1
+    if c["fld"] and _covers(c["fld"], m["fld"]):  # the deliveries' own fielding credits, unless they miss one the scorecard gives
         m["fld"] = c["fld"]
     stat["with_deliveries"] += 1
 
@@ -612,6 +660,10 @@ REV_KEYS = ("u", "m", "d", "uc", "b")  # umpire, match, decision, umpires_call (
 PROG_KEYS = ("p", "m", "i", "b", "r", "x1", "x2", "x3", "x4", "x5", "x6", "x7")
 # companion columns on p/NN.json (`ph`): one row per batting innings with deliveries, fixed 3 phases × runs/balls/4s/6s (PP / middle / death). 0 balls = he did not face in that phase. Test/FC and totals-only scrapes have none.
 PH_KEYS = ("p", "m", "i", "r0", "b0", "f0", "s0", "r1", "b1", "f1", "s1", "r2", "b2", "f2", "s2")
+# p/NN-vs.json (p the batter, o the bowler) and p/NN-vb.json (p the bowler, o the batter): career in format f; n innings they met, b balls, r runs off the bat, w outs, d dots
+H2H_KEYS = ("p", "f", "o", "n", "b", "r", "w", "d", "x4", "x6")
+# p/NN-phs.json: player p in format f, side s (0 batting, 1 bowling), phase k (0 PP, 1 middle, 2 death): n innings, b balls, r runs, d dots, w outs
+PHS_KEYS = ("p", "f", "s", "k", "n", "b", "r", "d", "x4", "x6", "w")
 # companion columns on p/NN.json (`mw` / `bw`): batter vs pace/spin and bowler vs LHB/RHB from profiles (style/hand), not ball-tracking. Each cell is r,b,out,f,s,d; 0 balls = no sample in that bucket.
 MW_KEYS = ("p", "m", "i", "pr", "pb", "po", "pf", "ps", "pd", "sr", "sb", "so", "sf", "ss", "sd")
 BW_KEYS = ("p", "m", "i", "lr", "lb", "lo", "lf", "ls", "ld", "rr", "rb", "ro", "rf", "rs", "rd")
@@ -696,7 +748,8 @@ def _one_team_names(m: dict) -> None:
         m[k] = [(r[0], r[1], one_team(r[2]), one_team(r[3]), *r[4:]) for r in m.get(k, [])]
 
 
-def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = None, days: dict[str, list[dict]] | None = None) -> dict:
+def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = None, days: dict[str, list[dict]] | None = None,
+             pairs: dict[tuple[int, str, str], list[int]] | None = None, phases: dict[tuple[int, str, int, int], list[int]] | None = None) -> dict:
     ms = sorted(canonical + provisional, key=lambda m: (m["date"], m["id"]))
     days_by_id, days_by_pair = _days_index(days or {})
     for m in ms:
@@ -764,7 +817,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
     pids = sorted({r[0] for m in ms for r in m["bat"]} | {r[0] for m in ms for r in m["bowl"]})
     pix = {p: i for i, p in enumerate(pids)}
 
-    shards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list), "pt": defaultdict(list), "xi": defaultdict(list), "pr": defaultdict(list), "ph": defaultdict(list), "mw": defaultdict(list), "bw": defaultdict(list)})
+    shards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list), "pt": defaultdict(list), "xi": defaultdict(list), "pr": defaultdict(list), "ph": defaultdict(list), "mw": defaultdict(list), "bw": defaultdict(list), "vs": defaultdict(list), "vb": defaultdict(list), "phs": defaultdict(list)})
     # umpire / referee registry ids from Base officials + named DRS reviews (provisional matches carry empty lists)
     uids = sorted({uid for m in ms for key in OFFICIAL_KEYS for uid in (m.get(key) or [])}
                   | {r[0] for m in ms for r in (m.get("reviews") or []) if r and r[0]})
@@ -787,8 +840,18 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         except ValueError:
             return 0
 
+    met = [(pix[bt], f, pix[bw], fig) for (f, bt, bw), fig in (pairs or {}).items() if bt in pix and bw in pix]
+    for name, rows in (("vs", met), ("vb", [(bw, f, bt, fig) for bt, f, bw, fig in met])):
+        for p, f, o, fig in sorted(rows, key=lambda r: (r[0], r[1], -r[3][1], r[2])):  # per player and format, most balls first
+            _push(shards[shard_of(pids[p])][name], H2H_KEYS, (p, f, o, *fig))
+
+    for p, f, side, k, fig in sorted((pix[pid], f, side, k, fig) for (f, pid, side, k), fig in (phases or {}).items() if pid in pix):
+        _push(shards[shard_of(pids[p])]["phs"], PHS_KEYS, (p, f, side, k, *fig))
+
     inn_col, ov_col, fow_col, fowb_col, tg_col, dd_col = [], [], [], [], [], []
     short: list[int] = []  # matches whose stored ball-by-ball does not give the scorecard's totals
+    checked: list[int] = []  # scraped matches whose stored ball-by-ball does, and is counted in the matchup splits
+    tgo_col: dict[str, float] = {}  # sparse: only the chases whose length is not the format's own
     nstat = len(INN_STATS)
     unnamed = event_ix.get("")
     evshards: dict[int, dict] = defaultdict(lambda: {"bat": defaultdict(list), "bowl": defaultdict(list), "fld": defaultdict(list)})
@@ -805,9 +868,14 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         fowb_col.append(m.get("fowb") or [])
         tg = m.get("tg")
         tg_col.append(tg if tg is not None else [None for _ in m["inn"]])
+        chase = (m.get("tgo") or [None, None])[1:2]
+        if chase and chase[0] is not None and chase[0] != INN_LEN.get(m["fmt"]):
+            tgo_col[str(mi)] = chase[0]
         dd_col.append(_match_days(m, days_by_id, days_by_pair))
         if m.get("bx"):
             short.append(len(inn_col) - 1)
+        if m.get("bb") and m["pv"]:
+            checked.append(len(inn_col) - 1)
         for r in m["bat"]:
             pid = r[0]
             try:
@@ -886,7 +954,7 @@ def assemble(canonical: list[dict], provisional: list[dict], geo: dict | None = 
         _push(cols, UMPIRE_MATCH_KEYS, (int(m.get("wides") or 0), int(m.get("noballs") or 0), int(m.get("balls") or 0),
                                         int(m.get("lbw") or 0), int(m.get("bwk") or 0),
                                         [uix[u] for u in on_field]))
-    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "tg": tg_col, "dd": dd_col, "bx": short, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
+    return {"ms": ms, "cols": cols, "inn": inn_col, "ov": ov_col, "fow": fow_col, "fowb": fowb_col, "tg": tg_col, "tgo": tgo_col, "dd": dd_col, "bx": short, "bb": checked, "teams": teams, "venues": venues, "events": events, "hosts": hosts,
             "pids": pids, "pix": pix, "pstat": pstat, "shards": shards, "evshards": evshards, "aliases": aliases, "team_ix": team_ix,
             "uids": uids, "uix": uix, "ustat": ustat, "umshards": umshards}
 
@@ -1119,6 +1187,21 @@ def link_identity(cx: dict, names: dict[str, str], vb_dir: Path | None, data_dir
     return table, review, {"photo_shared": len(also), "priced_players": len(books), "priced_with_photo": len(faces(cx, set(books), stock or set()))}
 
 
+def split_matches(cols: dict) -> tuple[dict, dict]:
+    """``matches.json`` again in two parts, for the site. ``matches-core.json`` is the match columns with each innings cut to its batting side (``it``, per match:
+    0 for side ``a``, 1 for side ``b``, else -1 - team). ``matches-inn.json`` is the other innings figures, one list per field of parse.INN_STATS over every
+    innings in order (``cols``), and each innings' top scorers (``tops``). The player page reads only the first (engine/store.js ``slim``). Both carry one
+    ``stamp``, so parts of two builds are never joined."""
+    inn = cols["inn"]
+    rows = [r for match in inn for r in match]
+    width = 1 + len(INN_STATS)
+    stamp = hashlib.sha1(json.dumps([cols["id"], inn], separators=(",", ":")).encode()).hexdigest()[:12]
+    sides = [[0 if r[0] == a else 1 if r[0] == b else -1 - r[0] for r in match] for match, a, b in zip(inn, cols["a"], cols["b"], strict=True)]
+    core = {k: v for k, v in cols.items() if k != "inn"}
+    core.update(it=sides, stamp=stamp)
+    return core, {"stamp": stamp, "cols": [[r[k] for r in rows] for k in range(1, width)], "tops": [r[width:] for r in rows]}
+
+
 def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo: dict[str, str] | None = None) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     (out / "p").mkdir(exist_ok=True)
@@ -1146,11 +1229,16 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
     cols["dd"] = A.get("dd") or [[] for _ in A["ms"]]
     if A.get("bx"):  # indexes, not a column: ball data short of the scorecard, so nothing was read from it
         cols["bx"] = A["bx"]
+    if A.get("bb"):  # indexes: scraped matches whose stored deliveries passed the scorecard check
+        cols["bb"] = A["bb"]
     # The per-innings tapes are optional: views that draw them fetch their own file through store.loadColumns (engine/store.js),
     # so the home first load only gets the core rows. Same columnar JSON shape, one file per column.
     for name in ("ov", "fow", "fowb"):
-        (out / f"matches-{name}.json").write_text(dump({name: cols.pop(name)}), encoding="utf-8")
+        extra = {"tgo": A["tgo"]} if name == "ov" and A.get("tgo") else {}  # read by the chase chart only, so no other page pays for it
+        (out / f"matches-{name}.json").write_text(dump({name: cols.pop(name), **extra}), encoding="utf-8")
     (out / "matches.json").write_text(dump(cols), encoding="utf-8")
+    for name, doc in zip(("matches-core.json", "matches-inn.json"), split_matches(cols), strict=True):
+        (out / name).write_text(dump(doc), encoding="utf-8")
     ps = A["pstat"]
     pcols = {"id": A["pids"], "nm": [names.get(p, p) for p in A["pids"]],
              "g": [ps[p]["g"] for p in A["pids"]], "last": [ps[p]["last"] for p in A["pids"]],
@@ -1167,7 +1255,7 @@ def write(out: Path, A: dict, names: dict[str, str], meta_extra: dict, cricinfo:
              "teams": [{"n": t, "g": g} for t, g in A["teams"]], "venues": A["venues"], "events": A["events"],
              "hosts": A["hosts"], "umpires": ucols,
              "kinds": KINDS, "formats": FORMAT_NAMES, "reviews": list(REVIEW_DECISIONS),
-             "nshard": NSHARD, "pp": 1, "tg": 1, "um": 1, "ph": 1, "mw": 1, "sc": sheet.SHARDS, "ev": sorted(A.get("evshards", {}))}
+             "nshard": NSHARD, "pp": 1, "tg": 1, "um": 1, "ph": 1, "mw": 1, "vs": 1, "phs": 1, "sc": sheet.SHARDS, "ev": sorted(A.get("evshards", {}))}
     if A.get("venueAliases"):
         index["venueAliases"] = A["venueAliases"]
     (out / "index.json").write_text(dump(index), encoding="utf-8")
@@ -1879,8 +1967,11 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
         add_checked_source_profiles(cx, data_dir)
     ident, review, cover = link_identity(cx, names, vb_dir, data_dir, stock, Counter(p for m in canonical for p in m.get("xi", [])))
     pdoc = profiles.build_json(profiles.load(data_dir), ident["s"])  # role / batting hand / bowling style per player, from data/profiles (fetched by cricket_site.profiles)
+    pairs = head_to_head(canonical)  # named batter v bowler records; reads the delivery pairs apply_matchups then drops
+    phases = phase_records(canonical)  # career powerplay / middle / death records, batting and bowling
     apply_matchups(canonical, pdoc)  # batter vs pace/spin + bowler vs LHB/RHB from profile style/hand
     prov, pstat = load_provisional(data_dir, canonical, cx["names"])
+    apply_matchups(prov, pdoc)  # the same split for scraped matches with checked ball-by-ball
     geo = _load_geo(geo_path)
     venue_aliases: dict[str, list[str]] = {}
     if people_path:
@@ -1895,7 +1986,7 @@ def build(zpath: Path, data_dir: Path, out: Path, vb_dir: Path | None = None, wo
                 old_key, new_key = _norm_venue(old), _norm_venue(new)
                 if old_key in geo and new_key not in geo:
                     geo[new_key] = geo[old_key]
-    A = assemble(canonical, prov, geo, load_days(data_dir))
+    A = assemble(canonical, prov, geo, load_days(data_dir), pairs, phases)
     if venue_aliases:
         vix = {v: i for i, v in enumerate(A["venues"])}
         A["venueAliases"] = {v: sorted(names) for v, names in venue_aliases.items() if v in vix}

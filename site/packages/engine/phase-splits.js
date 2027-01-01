@@ -1,6 +1,7 @@
 // Team PP / middle / death from matches.json `ov`, and batter × phase helpers for `ph` companion columns.
 // Pure: a missing tape is null — never a fake zero. Keep windows equal to parse.py PHASE_WINDOWS.
-import { FORMATS, SAME_SIDE, WOMEN_TAG } from "./util.js";
+import { MIN_SAMPLE } from "./matchups.js";
+import { FORMATS, round, SAME_SIDE, WOMEN_TAG } from "./util.js";
 
 function teamKey(n) {
   const k = String(n || "").toLowerCase().replace(WOMEN_TAG, "").replace(/[^a-z0-9]/g, "");
@@ -226,4 +227,56 @@ export function teamPhaseRows(players, { fmt } = {}) {
     }
     return { label: p.name, p: p.p, runs: acc.map((v, k) => (seen[k] ? v : null)) };
   }).filter((row) => row.runs.some((v) => v != null));
+}
+
+/** The overs of each phase as words, for under a table (the Hundred counts balls); empty for a format with no phases. */
+export function phaseRanges(fmt) {
+  const windows = phaseWindows(fmt);
+  if (!windows) return "";
+  const hundred = (typeof fmt === "number" ? FORMATS[fmt] : fmt) === "Hundred";
+  const [pp, middle, death] = windows.map(([a, b]) => (hundred ? `${(a - 1) * 5 + 1}-${b * 5}` : `${a}-${b}`));
+  return `PP ${hundred ? "balls" : "overs"} ${pp}, middle ${middle}, death ${death}`;
+}
+
+/**
+ * One player's career record by phase on one side (0 batting, 1 bowling) in one format, from a `p/NN-phs.json` column file. Batting has a strike rate,
+ * bowling an economy (runs conceded an over); `outs` is every dismissal for a batter and the bowler's wickets for a bowler. Nothing under a rate is null.
+ */
+export function phaseRecordRows(cols, playerIdx, fmtIdx, side) {
+  const out = [];
+  for (let k = 0; k < (cols?.p?.length || 0); k++) {
+    if (cols.p[k] !== playerIdx || cols.f[k] !== fmtIdx || cols.s[k] !== side) continue;
+    const balls = cols.b[k], runs = cols.r[k], outs = cols.w[k];
+    out.push({
+      phase: cols.k[k], label: PHASES[cols.k[k]].short, innings: cols.n[k], balls, runs, outs,
+      sr: !side && balls > 0 ? round((100 * runs) / balls, 1) : null,
+      econ: side && balls > 0 ? round((6 * runs) / balls, 2) : null,
+      average: outs > 0 ? round(runs / outs, 1) : null,
+      dot: balls > 0 ? round(cols.d[k] / balls, 4) : null,
+      boundary: balls > 0 ? round((cols.x4[k] + cols.x6[k]) / balls, 4) : null,
+      low: balls < MIN_SAMPLE,
+    });
+  }
+  return out.sort((a, b) => a.phase - b.phase);
+}
+
+/** The header of a phase record table: the side (0 batting, 1 bowling), then a column per phase. */
+export const phaseRecordColumns = (side) => [side ? "Bowling" : "Batting", ...PHASES.map((p) => p.short)];
+
+/** One side of a phase record as table rows, a column per phase. "-" where there is nothing, and for a rate under `MIN_SAMPLE` balls. */
+export function phaseRecordGrid(rows, side) {
+  const by = PHASES.map((_, k) => rows.find((r) => r.phase === k));
+  const line = (name, show) => [name, ...by.map((r) => (r ? show(r) : "-"))];
+  const rate = (name, key, show) => line(name, (r) => (r.low || r[key] == null ? "-" : show(r[key])));
+  const share = (v) => `${Math.round(v * 100)}%`;
+  return [
+    line("Innings", (r) => String(r.innings)),
+    line("Balls", (r) => String(r.balls)),
+    line("Runs", (r) => String(r.runs)),
+    line(side ? "Wickets" : "Outs", (r) => String(r.outs)),
+    side ? rate("Economy", "econ", (v) => v.toFixed(2)) : rate("Strike rate", "sr", (v) => v.toFixed(0)),
+    rate("Average", "average", (v) => v.toFixed(1)),
+    rate("Dot balls", "dot", share),
+    rate("4s and 6s", "boundary", share),
+  ];
 }

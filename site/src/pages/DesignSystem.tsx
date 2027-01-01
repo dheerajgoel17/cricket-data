@@ -50,6 +50,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CardGrid, Crumbs, DataTable, DetailSplit, Muted, OddsText, PageTitle, Panel, StatGridCards, StatTile, StickyFilterBand, StickyPanel, TABLE_HEAD } from "@/components/app/page";
 import { MatchupSplitsDemo } from "@/components/app/matchup-splits";
+import { PhaseRecordDemo } from "@/components/app/phase-heat";
 import { hotDayCells } from "@/lib/hot-lines";
 import { Ball, LiveBoard } from "@/components/app/live-board";
 import { DateStrip } from "@/components/app/date-strip";
@@ -732,6 +733,11 @@ export function DesignSystemPage() {
         <PreviewFrame title="Matchup splits" description="Batter vs pace/spin and bowler vs LHB/RHB heat cells (rateClass). Style/hand from player profiles — not ball-tracking. Compact table when HeatGrid is not on this branch." source="components/app/matchup-splits.tsx · engine/matchups.js" canvasClassName="items-stretch">
           <div className="w-full min-w-0">
             <MatchupSplitsDemo />
+          </div>
+        </PreviewFrame>
+        <PreviewFrame title="Phase record" description="A player's powerplay / middle / death figures, batting and bowling, with innings per phase and how many innings the ball-by-ball covers. Player page, web and app." canvasClassName="items-stretch">
+          <div className="w-full min-w-0">
+            <PhaseRecordDemo />
           </div>
         </PreviewFrame>
         <PreviewFrame title="ChartBars" description="Last fixtures vs a line — hit / miss / push / DNP / void. Fancy ValueBars width recipe (flex-1, no y-axis ticks); line badge on the right. Player + ResultView." canvasClassName="items-stretch bg-card" source="components/app/chart.tsx">

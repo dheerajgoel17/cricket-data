@@ -51,7 +51,7 @@ async function boot(isHome: boolean) {
   const k = await gateKey();
   setWrapKey(k);
   const fetchJson = async (path: string) => {
-    const response = await fetch(dataUrl(`/data/${path}`), { credentials: "same-origin", priority: path === "matches.json" ? "low" : "auto" });
+    const response = await fetch(dataUrl(`/data/${path}`), { credentials: "same-origin", priority: path === "matches.json" || path === "matches-inn.json" ? "low" : "auto" });
     if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
     return readJson(response);
   };
@@ -122,6 +122,13 @@ export function DataProvider({ children, eagerHistory = false, bypass = false }:
   }
   if (!data) return firstHome && !eagerHistory ? <div dangerouslySetInnerHTML={{ __html: firstHome }} /> : <AppSkeleton />;
   return <Ctx.Provider value={{ ...data, loadHistory }}>{children}</Ctx.Provider>;
+}
+
+/** The pages below read `store` in place of the shared one (the player page's slim view of the match table, store.js `slim`). */
+export function StoreView({ store, children }: { store: Data["store"]; children: ReactNode }) {
+  const d = useContext(Ctx);
+  if (!d) throw new Error("StoreView outside DataProvider");
+  return <Ctx.Provider value={d.store === store ? d : { ...d, store }}>{children}</Ctx.Provider>;
 }
 
 export function useData() {

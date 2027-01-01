@@ -9,6 +9,9 @@ from collections import defaultdict
 import numpy as np
 import pandas as pd
 
+from cricket_site.registers import ground_key
+from cricket_site.sides import plain_side
+
 from . import config
 
 FMT = {"T20": "T20", "IT20": "T20", "ODI": "ODI", "ODM": "ODI", "Test": "MULTI", "MDM": "MULTI"}
@@ -92,17 +95,20 @@ class History:
 
     # ---------------- team model ----------------
     def _elo_pass(self):
+        """Ratings, venue counts and meetings per (side, gender). A women's side is keyed without its suffix (``plain_side``), so its scraped matches and its official
+        ones are one team; ``rating`` and ``_features`` read a name the same way, whichever spelling they are asked for."""
         R = defaultdict(lambda: 1500.0)
         N = defaultdict(int)
         venue = defaultdict(int)
         h2h = defaultdict(list)  # (g, fmt, a, b) sorted -> [(date, winner)]
         rows = []
         for r in self.matches.itertuples(index=False):
-            a, b, g, f = r.team_a, r.team_b, r.gender, r.fmt
+            g, f = r.gender, r.fmt
+            a, b, won = (plain_side(t, g) for t in (r.team_a, r.team_b, r.winner))
             feats = self._features(R, N, venue, h2h, a, b, g, f, r.venue, r.date)
             res = r.result if isinstance(r.result, str) else ""
-            if isinstance(r.winner, str) and r.winner in (a, b):
-                y = 1.0 if r.winner == a else 0.0
+            if isinstance(won, str) and won in (a, b):
+                y = 1.0 if won == a else 0.0
             elif res in ("draw", "tie"):
                 y = 0.5
             else:
@@ -119,26 +125,28 @@ class History:
                     R[kb] -= k * (y - e)
                     N[ka] += 1
                     N[kb] += 1
-                h2h[(g, f) + tuple(sorted((a, b)))].append((r.date, r.winner if y != 0.5 else None))
-            if isinstance(r.venue, str):
-                venue[(a, g, r.venue)] += 1
-                venue[(b, g, r.venue)] += 1
+                h2h[(g, f) + tuple(sorted((a, b)))].append((r.date, won if y != 0.5 else None))
+            if ground := ground_key(r.venue):
+                venue[(a, g, ground)] += 1
+                venue[(b, g, ground)] += 1
         self.R, self.N, self.venue, self.h2h = R, N, venue, h2h
         self.train = pd.DataFrame(rows)
 
     def rating(self, team, g, f, R=None, N=None):
         R = self.R if R is None else R
         N = self.N if N is None else N
+        team = plain_side(team, g)
         if N.get((team, g, f), 0) >= 8:
             return R.get((team, g, f), 1500.0), N.get((team, g, f), 0)
         return R.get((team, g, "ALL"), 1500.0), N.get((team, g, "ALL"), 0)
 
     def _features(self, R, N, venue, h2h, a, b, g, f, ven, date):
+        a, b = plain_side(a, g), plain_side(b, g)
         ra, na = self.rating(a, g, f, R, N)
         rb, nb = self.rating(b, g, f, R, N)
         home = 0.0
-        if isinstance(ven, str):
-            va, vb = venue.get((a, g, ven), 0), venue.get((b, g, ven), 0)
+        if ground := ground_key(ven):
+            va, vb = venue.get((a, g, ground), 0), venue.get((b, g, ground), 0)
             if va >= 3 and va > 2 * vb:
                 home = 1.0
             elif vb >= 3 and vb > 2 * va:

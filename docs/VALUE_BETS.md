@@ -93,6 +93,9 @@ When hunting a **new odds engine** (not another brand on Feed J / K / E / H / I)
   form (half-life 540 d, same format and gender, other formats at ¼ weight). Role proxies: batting/bowling frequency, balls faced and
   overs per spell. Player-at-venue and player-vs-opposition splits are shrunk toward the player's own form (k = 6). Venue environment
   (k = 60). Opposition bowling and batting strength (half-life 365 d, k = 40). Team H2H batting context (k = 40). International flag.
+* A ground is keyed by the website's rules (`registers.ground_key`, the Python copy of `sameVenue` in `engine/markets.js`): old and sponsor
+  names are one ground, and a name several grounds share ("County Ground", "National Stadium") keeps its town. The match-winner model's home
+  counts use the same key. Weather keeps its own location key, which is the full venue string.
 * `propmodel.py`: a negative-binomial GLM per stat × format. Context terms are kept only if they improve 2023–24 validation log-loss
   (forward selection); 2025–26 is held out for the test.
 * Milestone ladders are anchored on the same player's de-vigged O/U market. Top batter/bowler use a Monte Carlo that is then
@@ -183,11 +186,22 @@ A market without tracked moves (matches from before 2026-12-07) is graded at its
 
 When the match's scorecard is in the data, a record gains `result` and `verdict` (`over`, `under`, `push`, or the winning label of a yes/no or odd/even pick) or `void`. Graded: batter runs
 and "to score N", a team's runs in one over (and odd/even), first-N-overs runs, runs at a fall of wicket and innings totals. Left ungraded: single balls, dismissal method, combinations, a
-multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify as exactly one. A batter named in the side who never batted is
+multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify for certain (below). A batter named in the side who never batted is
 void; a batter who is not found is left alone.
 
+**Which meeting.** A series has the same two sides a day or two apart, and the hourly run can find the earlier game in the data before the one the lines were quoted on. So a file is graded only from
+a match it can be tied to. The scores saved with the quotes are the proof: at least four in five of those of 30 or more (ten or more of them) are among the scores the match's balls pass through, and
+that also picks between two matches in the data. Without ten such scores or the balls to check them, only a lone match is taken, dated the day the file starts on (or the next day, for a start from
+20:00 UTC), with no other known meeting of the sides (another saved file, or the schedule) that could carry that date. Two meetings starting on one day share a file, so such a file is left ungraded.
+Everything unsure stays ungraded.
+
 The score at a fall of wicket comes from the scorecard's own batter rows (each gives the ball of the fall, then the score), and only when they give one for every wicket. Without them it
-comes from the ball-by-ball: the balls marked as wickets, where a score or a wicket that the next balls take back does not count. The `fow` list stored beside a scraped card is not read.
+comes from the ball-by-ball. The `fow` list stored beside a scraped card is not read.
+
+The score printed on each ball is now and then a ball late or early, so it never overrides balls that add up. An over's runs, a first-N-overs total and a fall of wicket are the balls added
+up when they make the card's total. When they are one run short of it, the printed score says where the run went missing: a running total is read where its stamp fits one such place, a
+single over only when the totals on both sides of it are read, and a first-N-overs line with no trusted stamp is graded only if the missing run could not change it. A fall of wicket is then the
+printed one (a score or wicket the next balls take back does not count), and only while every one of them is within that run of the balls. Tips are graded the same way.
 
 Fall-of-wicket grades saved before that reader were corrected once (`scripts/regrade_fow.py`; `scripts/check_fow_regrade.py` recomputes them
 with no grading code). Only matches from 20 December 2026 (India time) were corrected, by the owner's decision: **earlier fall-of-wicket grades

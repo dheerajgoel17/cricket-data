@@ -93,3 +93,88 @@ def canonical_venues(venues, venues_path: Path | None, venue_names_path: Path | 
             by_old[name] = canonical
         others[canonical] = aliases
     return by_old, others
+
+
+# One ground, many spellings: the website's rules (``sameVenue`` / ``venueStem`` in site/packages/engine/markets.js) for Python, so the pricing
+# model keys a ground the way the site shows it. A test holds both lists equal; add a name in both places.
+SHARED_GROUNDS = frozenset({
+    "county ground",
+    "nehru stadium",
+    "national stadium",
+    "university oval",
+    "gymkhana club ground",
+    "queen s park",
+})
+GROUND_ALIASES = {
+    "optus stadium": "perth stadium",
+    "the gabba": "brisbane cricket ground",
+    "gabba": "brisbane cricket ground",
+    "marvel stadium": "docklands stadium",
+    "gmhba stadium": "kardinia park",
+    "emirates old trafford": "old trafford",
+    "rose bowl": "the rose bowl",
+    "ageas bowl": "the rose bowl",
+    "the ageas bowl": "the rose bowl",
+    "utilita bowl": "the rose bowl",
+    "feroz shah kotla": "arun jaitley stadium",
+    "feroz shah kotla ground": "arun jaitley stadium",
+    "motera stadium": "narendra modi stadium",
+    "chinnaswamy stadium": "m chinnaswamy stadium",
+    "carrara oval": "metricon stadium",
+    "carrara stadium": "metricon stadium",
+    "heritage bank stadium": "metricon stadium",
+    "people first stadium": "metricon stadium",
+    "kennington oval": "the oval",
+    "lord s cricket ground": "lord s",
+    "edgbaston cricket ground": "edgbaston",
+    "sher e bangla national stadium": "shere bangla national stadium",
+    "st lawrence ground canterbury": "st lawrence ground",
+    "cricket academy": "icc academy",
+    "high performance center oval": "high performance oval",
+    "al amerat cricket ground ministry turf 1": "al amerat cricket ground oman cricket ministry turf 1",
+    "al amerat cricket ground ministry turf 2": "al amerat cricket ground oman cricket ministry turf 2",
+    "zayed cricket stadium": "sheikh zayed stadium",
+    "the wanderers stadium": "wanderers stadium",
+    "western australia cricket ground": "waca",
+    "old hararians sports club": "old hararians",
+    "university of otago oval": "university oval",
+    "sedgars park": "jb marks oval",
+    "senwes park": "jb marks oval",
+    "north west cricket stadium": "jb marks oval",
+    "the county ground": "county ground",
+    "sharad pawar cricket academy bkc": "bandra kurla complex",
+    "sharad pawar cricket academy ground": "bandra kurla complex",
+}
+
+
+def _ground_words(value: str) -> str:
+    """``norm`` of the engine: marks dropped, lower case, everything else than letters and digits a space."""
+    text = "".join(c for c in unicodedata.normalize("NFKD", value) if not "\u0300" <= c <= "\u036f").lower()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", text)).strip()
+
+
+def ground_key(venue) -> str | None:
+    """The one key of a ground: its name without the town, renames applied. A name several grounds share keeps the town after a ``|``
+    ("county ground|bristol"), so two "County Ground"s are never one. None for no name."""
+    if not isinstance(venue, str):
+        return None
+    head, _, rest = venue.partition(",")
+    name = _ground_words(re.sub(r"\bassociation\b", "", head, count=1, flags=re.I))
+    name = GROUND_ALIASES.get(name, name)
+    if not name:
+        return None
+    town = _ground_words(rest) if name in SHARED_GROUNDS else ""
+    return f"{name}|{town}" if town else name
+
+
+def match_ground(venue, keys) -> str | None:
+    """The key in ``keys`` (from ``ground_key``) for the ground ``venue`` names, or None. A shared name matches on its town only ("Nairobi
+    Kenya" is Nairobi); with no town to tell by, or two towns that fit, it is nobody's."""
+    key = ground_key(venue)
+    if key is None or key in keys:
+        return key
+    name, _, town = key.partition("|")
+    if name not in SHARED_GROUNDS or not town:
+        return None
+    found = [k for k in keys if (p := k.partition("|"))[0] == name and p[2] and (f" {town} " in f" {p[2]} " or f" {p[2]} " in f" {town} ")]
+    return found[0] if len(found) == 1 else None

@@ -1,5 +1,5 @@
 // The words behind the small "i" buttons: what a number on a row means. Short, and the same as the site's glossary (site/src/pages/Simple.tsx).
-export interface Info { title: string; points: [term: string, text: string][] }
+export interface Info { title: string; points: [term: string, text: string][]; link?: { label: string; url: string } }
 
 export const INFO: Record<string, Info> = {
   "player-props": {
@@ -58,5 +58,16 @@ export const INFO: Record<string, Info> = {
       ["Counted", "Games he did not play, or that were void, are left out of every rate."],
       ["Windows", "L5, L10 and so on look back over that many games; All is every game on the chart."],
     ],
+  },
+  // the base data set's licence asks for its name, the licence and a note that we changed it (DATA_LICENSE.md); the site says the same on its terms page
+  data: {
+    title: "Data credit and licence",
+    points: [
+      ["Match data", "Derived from Cricsheet, as are the player and venue registers."],
+      ["Licence", "Open Data Commons Attribution License 1.0 (ODC-By 1.0)."],
+      ["Changed by us", "Ball-by-ball records are reshaped into match and player summaries, with computed columns added."],
+      ["Newest matches", "A match it has not published yet comes from other sources until it does."],
+    ],
+    link: { label: "Read the licence", url: "https://opendatacommons.org/licenses/by/1.0/" },
   },
 };

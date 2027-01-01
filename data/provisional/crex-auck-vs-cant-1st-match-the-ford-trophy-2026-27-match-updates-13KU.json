@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-01",
   "date": "2026-10-28",
   "event": "The Ford Trophy",
   "gender": "male",
@@ -402,7 +403,7 @@
       "match_id": "crex-auck-vs-cant-1st-match-the-ford-trophy-2026-27-match-updates-13KU",
       "opponent": "Auckland",
       "player": "Matt Rowe",
-      "player_id": "",
+      "player_id": "dac46e22",
       "points": "41",
       "run_outs": "0",
       "runs": "21",
@@ -602,7 +603,7 @@
       "match_id": "crex-auck-vs-cant-1st-match-the-ford-trophy-2026-27-match-updates-13KU",
       "opponent": "",
       "player": "Jock McKenzie",
-      "player_id": "",
+      "player_id": "a1ad8978",
       "points": "10",
       "run_outs": "0",
       "runs": "0",

@@ -12,6 +12,9 @@ Rules baked in here (see docs/SITE.md):
 """
 from __future__ import annotations
 
+import math
+import re
+
 # T20 = T20 + T20I, ODI = ODI + 50-over List A, Test = Tests only, FC = domestic multi-day ("MDM"): first-class is its own format and never counts as a Test.
 # The Hundred (5-ball overs), T10 and 60-over are their own formats so their numbers never leak into T20/ODI.
 FORMATS = {"T20": 0, "IT20": 0, "ODI": 1, "ODM": 1, "Test": 2, "T10": 4, "MDM": 6}
@@ -178,12 +181,37 @@ EVENT_NAMES = {
 }
 
 
+# A trophy's divisions ("Syed Mushtaq Ali Trophy Elite", "... Plate") are one competition, like County Championship Division One and Two above.
+# `seriesKey` (engine/tournament.js) and `league_key` (crex_assets.py) read a schedule's series name the same way, so the two still meet.
+_DIVISION = re.compile(r"(?<= Trophy) (?:Elite|Plate)$")
+
+
 def one_event(name: str) -> str:
-    return EVENT_NAMES.get((name or "").strip(), name)
+    plain = _DIVISION.sub("", (name or "").strip())
+    return EVENT_NAMES.get(plain, plain or name)
 
 
 def _is_legal(extras: dict) -> bool:
     return "wides" not in extras and "noballs" not in extras
+
+
+def _balls_in(overs: float) -> int:
+    """Balls in an "overs.balls" figure of six-ball overs: 16.3 is 99."""
+    return int(overs) * 6 + min(6, round((overs - int(overs)) * 10))
+
+
+def _cut_known_at_start(fmt: int, overs: float, innings: dict) -> bool:
+    """Whether a rain-cut chase's length was already set when it began, told by its opening powerplay: a side that knows of the cut
+    plays a shorter one (T20 about 30% of the overs, one-day 20% rounded up to an over). A full-length or over-long one was played
+    before the cut. False when there is nothing to tell by: no powerplay, another format, or a cut too small to shorten it."""
+    spans = [p for p in innings.get("powerplays") or [] if p.get("type") == "mandatory"]
+    if fmt not in (0, 1) or not spans:
+        return False
+    first = min(spans, key=lambda p: p["from"])
+    seen = _balls_in(first["to"]) - _balls_in(first["from"]) + 1
+    n = _balls_in(overs) / 6
+    most, full = (6 * int(0.3 * n + 0.5) + 2, 36) if fmt == 0 else (6 * math.ceil(round(0.2 * n, 6)), 60)
+    return seen < full and seen <= most
 
 
 def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None:
@@ -250,6 +278,10 @@ def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None
         tgt = inn.get("target") if isinstance(inn.get("target"), dict) else None
         runs_tgt = (tgt or {}).get("runs")
         r["tg"] = int(runs_tgt) if isinstance(runs_tgt, (int, float)) and runs_tgt > 0 else None
+        overs_tgt = (tgt or {}).get("overs")  # the chase's length as set, "16.3" overs.balls; differs from the format's when rain cut it
+        r["tgo"] = overs_tgt if isinstance(overs_tgt, (int, float)) and overs_tgt > 0 else None
+        if r["tgo"] is not None and r["tgo"] < sched_overs and not _cut_known_at_start(fmt, r["tgo"], inn):
+            r["tgo"] = 0  # cut, but no one target held from the first ball: the chase chart draws nothing
         r["team"], r["opp"], r["no"] = team, opp, k
         innings.append(r)
         wides += r["wides"]
@@ -278,12 +310,20 @@ def parse_match(mid: str, doc: dict, style_of=None, hand_of=None) -> dict | None
     return m
 
 
+def _tally(phs: dict, key: tuple, *fig: int) -> None:
+    """Add one ball's figures (balls, runs, dots, fours, sixes, out) to a player's cell for a side and phase."""
+    cell = phs.setdefault(key, [0] * len(fig))
+    for i, v in enumerate(fig):
+        cell[i] += v
+
+
 def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of=None, hand_of=None) -> dict:
     pid = lambda n: people.get(n) or ""  # noqa: E731 - unknown registry ids are dropped by the exporter
     B: dict[str, dict] = {}
     W: dict[str, dict] = {}
     F: dict[str, dict] = {}  # fielding credits: catches (a caught-and-bowled is the bowler's) and stumpings
     XP: dict[tuple[str, str], dict] = {}  # (batter name, bowler name) -> matchup cell; joined to profiles at build
+    PHS: dict[tuple[int, str, int], list[int]] = {}  # (0 batting / 1 bowling, name, phase) -> _tally cell
     order: list[str] = []
     parts: list[dict] = []
     reviews: list[dict] = []
@@ -350,6 +390,9 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
                 w["bb"] += 1
                 legal += 1
                 over_legal += 1
+            if ph_i is not None:  # for the batter a ball is faced (no wides) and runs are his own; for the bowler it is legal and runs are those he conceded
+                _tally(PHS, (0, bt, ph_i), faced, rr["batter"], faced and not rr["batter"], four, six, 0)
+                _tally(PHS, (1, bw, ph_i), leg, conceded, leg and not conceded, four, six, 0)
             rev = dl.get("review")
             if isinstance(rev, dict):
                 dec = REVIEW_CODE.get((rev.get("decision") or "").strip().lower())
@@ -384,6 +427,10 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
                         seg = None
                     continue
                 wkts += 1
+                if ph_i is not None:
+                    _tally(PHS, (0, out, ph_i), 0, 0, 0, 0, 0, 1)
+                    if kind in BOWLER_WICKETS:
+                        _tally(PHS, (1, bw, ph_i), 0, 0, 0, 0, 0, 1)
                 fow.append(runs)
                 fowb.append(legal)  # balls so far this innings (legal deliveries), including this ball when it was legal
                 if kind == "run out":
@@ -441,8 +488,9 @@ def _parse_innings(inn: dict, people: dict, bpo: int = 6, windows=None, style_of
             continue
         bowl[i] = {**v, "bw": pack_bw(v.get("bw"))}
     xp = {(pid(bt), pid(bw)): cell for (bt, bw), cell in XP.items() if pid(bt) and pid(bw)}
+    phs = {(side, pid(name), k): fig for (side, name, k), fig in PHS.items() if pid(name)}
     return {"bat": bat, "bowl": bowl, "fld": {pid(p): v for p, v in F.items() if pid(p)},
-            "xp": xp,
+            "xp": xp, "phs": phs,
             "parts": [p for p in parts if p], "runs": runs, "wkts": wkts, "balls": legal, "ho": ho, "ex": extras, "ro": runouts, "ov": ov, "fow": fow, "fowb": fowb,
             "wides": wides, "noballs": noballs, "lbw": lbw, "bwk": bwk, "reviews": reviews,
             "declared": bool(inn.get("declared")), "order": [pid(p) for p in order]}

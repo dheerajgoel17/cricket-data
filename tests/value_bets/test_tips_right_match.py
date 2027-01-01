@@ -131,3 +131,39 @@ DATE,SERIES,MATCH,BET,BET TYPE,PreMatch/InPlay,OVERS/UNDERS/NA,STAKE,ODDS,RESULT
 """
     tips, _ = tips_edgegod.parse_rows(csv_text, since=date(2026, 12, 1), fixtures=[])
     assert [(t["text"].splitlines()[0], tips_settle._says_women(t)) for t in tips] == [("PRS vs ADS (Women)", True), ("PRS vs ADS", False)]
+
+
+def squad(match, *names):
+    """The match with its players' rows, as the settler reads it: ``names`` batted."""
+    return {**match, "match_id": f"page-{match['gender']}", "players": [{"player": n, "runs": 40, "balls": 30} for n in names]}
+
+
+def test_both_halves_in_a_player_pick_goes_to_the_match_whose_squad_has_the_player():
+    women, men = squad(WOMEN, "Sophie Devine"), squad(MEN, "Chad Bowes")
+    fixtures = [MEN_TO_COME, women, men]
+    pick = {**TIP, "kind": "prop", "stat": "runs", "line": 29.5, "match_a": "Otago", "match_b": "Canterbury", "match_key": "Otago vs Canterbury"}
+    for name, matches in (("Chad Bowes", [women, men]), ("Sophie Devine", [men, women])):
+        got = grade({**pick, "player_name": name, "text": f"{name} over 29.5 runs"}, matches, fixtures)
+        assert (got["result_value"], got["status"]) == (40, "won"), name
+    bowes = {**pick, "player_name": "Chad Bowes", "text": "Chad Bowes over 29.5 runs"}
+    assert grade(bowes, [women], [MEN_TO_COME, women]) is None  # his match is still to finish: the women's card does not void him
+
+
+def test_both_halves_in_a_team_pick_is_the_mens_unless_it_says_women():
+    women, men = squad(WOMEN), squad(MEN)
+    mens = {**TIP, "market": "team_total_fours", "team": "Otago", "line": 11.5, "text": "Otago over 11.5 fours"}
+    womens = {**mens, "line": 8.5, "text": "OTG W over 8.5 fours"}
+    for matches in ([women, men], [men, women]):
+        assert grade(mens, matches, matches)["result_value"] == 12
+        assert grade(womens, matches, matches)["result_value"] == 9
+    assert grade(womens, [men], [{**MEN_TO_COME, "gender": "female"}, men]) is None  # says women, and the women are still to play
+    winner = {**TIP, "market": "match_winner", "team": "Otago", "line": 0.5, "text": "#WBBL Otago to win"}
+    got = grade(winner, [men, {**women, "winner": "Otago Women"}], [men, women])
+    assert (got["match_key"], got["status"]) == ("Otago Women vs Canterbury Women", "won")
+
+
+def test_an_opposing_quote_is_confirmed_on_a_double_header():
+    women, men = squad(WOMEN), squad(MEN)
+    entry = {**TIP, "market": "match_winner", "team": "Otago", "line": 0.5, "text": "Otago Backed @ 1.9"}
+    for matches in ([women, men], [men, women]):
+        assert tips_settle.is_cashout_opponent(entry, "Canterbury", tips_settle._gradable(entry, matches, matches), unique=True)

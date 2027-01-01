@@ -1,7 +1,4 @@
 {
-  "shared_x": {
-    "tg:Rockingbets0105:2840": "x:2134683488825819429"
-  },
   "sheet": {
     "edgegod": [
       "sheet:edgegod:20261101:0dc1409152af",
@@ -64,7 +61,6 @@
       "sheet:edgegod:20261116:d7636a720883",
       "sheet:edgegod:20261117:4c672deaaedd",
       "sheet:edgegod:20261117:6e6297cb1de9",
-      "sheet:edgegod:20261117:b54e77db2cbd",
       "sheet:edgegod:20261118:15e768d16c5e",
       "sheet:edgegod:20261118:93efeb04d064",
       "sheet:edgegod:20261119:7fcd452b9bdf",
@@ -239,22 +235,28 @@
       "sheet:edgegod:20261230:d9e774e983be",
       "sheet:edgegod:20261230:ffd7bf5521da",
       "sheet:edgegod:20261231:005a86fd43ab",
-      "sheet:edgegod:20261231:5eac97444963"
+      "sheet:edgegod:20261231:4bdccda25635",
+      "sheet:edgegod:20261231:5eac97444963",
+      "sheet:edgegod:20261231:61571065531c",
+      "sheet:edgegod:20261231:674207c3bbf2",
+      "sheet:edgegod:20261231:96f9351761ec",
+      "sheet:edgegod:20270101:4f259edc816c",
+      "sheet:edgegod:20270101:8b61307c921e",
+      "sheet:edgegod:20270101:efb10e68b933"
     ]
   },
   "tg": {
-    "-1002046338074": 4384,
-    "-1003486087344": 1304,
-    "-1004459104170": 747,
-    "Rockingbets0105": 2871,
+    "-1002046338074": 4385,
+    "-1003486087344": 1320,
+    "-1004459104170": 748,
+    "Rockingbets0105": 2883,
     "ValueBets_28": 4182,
-    "match_adda_plays": 275
+    "match_adda_plays": 280
   },
   "x": {
-    "CricketRahul7": 2138088546808582474,
-    "Cricket___07": 2138251253536940293,
-    "TradeCric": 2138313487151665306,
+    "CricketRahul7": 2138685773390159981,
+    "TradeCric": 2138549941480161689,
     "iamenaam": 2138230525533749250,
-    "kad75263": 2135288403294138553
+    "kad75263": 2138608702995452323
   }
 }

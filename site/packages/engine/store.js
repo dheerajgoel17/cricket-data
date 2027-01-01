@@ -1,11 +1,38 @@
 // Loads the generated data files and joins player rows to their match. Works in the browser and in node tests:
 // pass `fetchJson(relativePath)`; the default uses fetch().
 import { teamInningNo } from "./filters.js";
-import { norm, sheetBucket } from "./util.js";
+import { ballCoverage, headToHeadRows } from "./matchups.js";
+import { phaseRecordRows, phaseWindows } from "./phase-splits.js";
+import { FORMATS, norm, sheetBucket } from "./util.js";
 import { unwrap } from "./wrap.js";
 
 /** Optional matches.json columns: each is its own file under data/, so only the views that read it fetch it. */
 export const MATCH_COLUMN_FILES = { ov: "matches-ov.json", fow: "matches-fow.json", fowb: "matches-fowb.json" };
+
+/** An innings row of the slim match file holds its batting side and nothing else. Reading any other figure throws, so no view can show a zero for one that is not loaded. */
+const SIDE_ONLY = Object.create(Array.prototype);
+for (let k = 1; k < 32; k++) Object.defineProperty(SIDE_ONLY, k, { get() { throw new Error("innings figures are not loaded: await store.ready before reading them"); } });
+
+/** `matches-core.json` (build.py `split_matches`) in the shape of matches.json, each innings cut to its batting side. */
+function fromCore({ it, ...M }) {
+  M.inn = it.map((sides, m) => sides.map((s) => Object.setPrototypeOf([s === 0 ? M.a[m] : s === 1 ? M.b[m] : -1 - s], SIDE_ONLY)));
+  return M;
+}
+
+/** The rest of each innings (`matches-inn.json`) joined onto a slim table; false when the two are not parts of one build. */
+function addInnings(M, doc) {
+  if (!M.stamp) return true; // already whole
+  if (doc?.stamp !== M.stamp) return false;
+  let k = 0;
+  M.inn = M.inn.map((rows) => rows.map(([side]) => {
+    const row = [side];
+    for (const col of doc.cols) row.push(col[k]);
+    row.push(...doc.tops[k++]);
+    return row;
+  }));
+  delete M.stamp;
+  return true;
+}
 
 /**
  * @param {{ base?: string, fetchJson?: (p: string) => Promise<any>, urlFor?: (url: string) => string, wrapKey?: string, deferMatches?: boolean, lazyMatches?: boolean }} [opts]
@@ -37,11 +64,29 @@ export async function createStore({ base = "data/", fetchJson, urlFor, wrapKey, 
   };
   if (matchesP) store.ready = matchesP.then(attach);
   else {
-    let history;
-    Object.defineProperty(store, "ready", { get: () => history ||= get("matches.json").then(attach) });
+    // The site reads the same table in two parts (build.py `split_matches`): smaller together, and the player page needs only the first.
+    // A build without them has matches.json alone, which is what every other reader of the data takes.
+    let part, history, view;
+    const core = () => part ||= get("matches-core.json").then(fromCore);
+    const whole = () => get("matches.json").then(attach);
+    const both = () => Promise.all([core(), get("matches-inn.json")]).then(([M, doc]) => (addInnings(M, doc) ? attach(M) : whole()), whole);
+    Object.defineProperty(store, "ready", { get: () => history ||= both() });
+    // A view of this store over the first part, for a page that reads only each innings' side. The store's own `M` stays absent until the whole table is in.
+    store.slim = () => history || (view ||= core().then((M) => {
+      store.columns = M; // the resolver's activity counts need only the match columns
+      return Object.assign(Object.create(store), { M, n: M.id.length, _columns: new Map() });
+    }, () => store.ready));
   }
   if (!deferMatches) await store.ready;
   return store;
+}
+
+const checkedSets = new WeakMap();
+/** The scraped matches whose ball-by-ball passed the scorecard check (`bb`), as a set. */
+function checkedBalls(M) {
+  let set = checkedSets.get(M);
+  if (!set) checkedSets.set(M, (set = new Set(M.bb || [])));
+  return set;
 }
 
 export class Store {
@@ -79,6 +124,7 @@ export class Store {
       if (!p) {
         p = this.get(file).then((doc) => {
           if (doc && Array.isArray(doc[name])) this.M[name] = doc[name];
+          if (doc?.tgo) this.M.tgo = doc.tgo; // rain-cut chase lengths ride with the over tapes
         }).catch(() => {
           // A build with no file for this column (an older/minimal data build) just leaves it absent: the views already show their no-data state.
           // A failed read is not kept (the next ask tries again).
@@ -111,6 +157,34 @@ export class Store {
     }
     await p;
     return d;
+  }
+
+  /**
+   * A player's records against named opponents in one format (official ball-by-ball, career): `vs` as batter, `vb` as bowler, each with how many of
+   * his innings the ball-by-ball covers, the side he has more balls on first. A side with nothing covered loads no file; a side with no records is left out.
+   */
+  async headToHead(pidx, fmt) {
+    const f = FORMATS.indexOf(fmt), n = this.shardOf(pidx);
+    const { bat, bowl } = await this.playerRows(pidx);
+    const sides = await Promise.all([["vs", bat], ["vb", bowl]].map(async ([side, list]) => {
+      const cover = ballCoverage(list, f);
+      return { side, cover, rows: cover.covered ? headToHeadRows((await this._shardFamily(n, side))[side], pidx, f) : [] };
+    }));
+    const balls = (s) => s.rows.reduce((sum, r) => sum + r.balls, 0);
+    return sides.filter((s) => s.rows.length).sort((x, y) => balls(y) - balls(x));
+  }
+
+  /** A player's career record by phase in one format, one entry per side with its coverage, the side he has more balls on first. Empty for a Test. */
+  async phaseRecords(pidx, fmt) {
+    const f = FORMATS.indexOf(fmt);
+    if (!phaseWindows(fmt)) return [];
+    const { bat, bowl } = await this.playerRows(pidx);
+    const covers = [ballCoverage(bat, f), ballCoverage(bowl, f)];
+    if (!covers.some((c) => c.covered)) return [];
+    const cols = (await this._shardFamily(this.shardOf(pidx), "phs")).phs;
+    const balls = (s) => s.rows.reduce((sum, r) => sum + r.balls, 0);
+    return covers.map((cover, side) => ({ side, cover, rows: cover.covered ? phaseRecordRows(cols, pidx, f, side) : [] }))
+      .filter((s) => s.rows.length).sort((x, y) => balls(y) - balls(x));
   }
 
   /** Load the optional player families (`mw`, `pt`, `ph`, `bw`) this view reads for one player. */
@@ -260,7 +334,7 @@ export class Store {
 
   _row(m, t, extra) {
     const M = this.M;
-    return { m, date: M.d[m], fmt: M.f[m], g: M.g[m], intl: M.i[m], e: M.e[m], v: M.v[m], pv: M.pv[m], q: M.q[m],
+    return { m, date: M.d[m], fmt: M.f[m], g: M.g[m], intl: M.i[m], e: M.e[m], v: M.v[m], pv: M.pv[m], q: M.q[m], bb: checkedBalls(M).has(m),
       home: this.venueType(m, t), bf: this.battedFirst(m, t), ti: teamInningNo(M.inn?.[m], t, extra?.i), ...extra };
   }
 

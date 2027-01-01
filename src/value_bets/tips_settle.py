@@ -239,27 +239,43 @@ def _says_women(tip: dict) -> bool:
     return any(re.fullmatch(r"[A-Z]{2,4}W", w) and w[:-1] in _NATIONAL for w in words[:3])
 
 
-def _men_play_too(tip: dict, match: dict, fixtures: list[dict]) -> bool:
-    """Is this women's match half of a double header, the men of the same two sides playing within a day of it (``fixtures``: the schedule and the
-    finished matches)? Such a pick is the men's unless it says women, even while their match is still to finish."""
+def _other_half(tip: dict, match: dict, fixtures: list[dict]) -> list[dict]:
+    """The other half of a double header: the same two sides in the other gender within a day of ``match`` (``fixtures``: the schedule and the
+    finished matches), of those the pick's team can be in."""
     def pair(row: dict) -> frozenset:
         return frozenset(archive.team_key(_WOMEN.sub("", row.get(k) or "").strip()) for k in ("team_a", "team_b"))
 
-    day, team = date.fromisoformat(match["date"]), str(tip.get("team") or "")
+    female = match.get("gender") == "female"
+    other, day, team = "male" if female else "female", date.fromisoformat(match["date"]), str(tip.get("team") or "")
+    found = []
     for row in fixtures:
         when = str(row.get("start_utc") or row.get("date") or "")[:10]
-        if row.get("gender") != "male" or not when or abs((date.fromisoformat(when) - day).days) > 1 or not same_pair(pair(match), pair(row)):
+        if row.get("gender") != other or not when or abs((date.fromisoformat(when) - day).days) > 1 or not same_pair(pair(match), pair(row)):
             continue
-        if not team or _team_match(team, (row["team_a"], row["team_b"]), False, prefix=True):
-            return True
-    return False
+        if not team or _team_match(team, (row["team_a"], row["team_b"]), not female, prefix=True):
+            found.append(row)
+    return found
 
 
 def _gradable(tip: dict, matches: list[dict], fixtures: list[dict]) -> list[dict]:
-    """The finished matches a pick may be graded on. A player pick is decided by who is in the squad, so it keeps them all."""
-    if tip.get("player_id") or tip.get("player_name") or _says_women(tip):
+    """The finished matches a pick may be graded on. Of a double header, a player pick goes by whose squad has the player; any other, or a player
+    in both squads or neither, is the men's unless it says women, even while that match is still to finish. A parlay that says women keeps both:
+    its legs may be either."""
+    women, name, pid = _says_women(tip), tip.get("player_name") or "", tip.get("player_id") or ""
+    if women and tip.get("kind") == "parlay":
         return matches
-    return [m for m in matches if m.get("gender") != "female" or not _men_play_too(tip, m, fixtures)]
+
+    def meant(match: dict) -> bool:
+        other = _other_half(tip, match, fixtures)
+        if not other:
+            return True
+        if name or pid:
+            here, there = bool(_player(match, name, pid)), any(_player(row, name, pid) for row in other)
+            if here != there:
+                return here
+        return (match.get("gender") == "female") == women
+
+    return [m for m in matches if meant(m)]
 
 
 def _named_side(name: str) -> str:
@@ -558,11 +574,13 @@ def _bbl_opener_hits(tip: dict, matches: list[dict], index: list[dict]) -> list 
 
 
 def _one_each(hits: list[tuple[dict, str | None, dict | None]]) -> list[tuple[dict, str | None, dict | None]]:
-    """One match listed twice (the canonical file and a provisional one that spells a side differently): keep the canonical one."""
+    """One match listed twice (the canonical file and a provisional one that spells a side differently): keep the canonical one. The men's and
+    the women's matches of two sides are two."""
     out: list[tuple[dict, str | None, dict | None]] = []
     for hit in sorted(hits, key=lambda h: str(h[0].get("match_id") or "").startswith("crex-")):
         keys = frozenset(archive.team_key(n) for n in (hit[0]["team_a"], hit[0]["team_b"]))
-        if not any(o[0]["date"] == hit[0]["date"] and same_pair(keys, frozenset(archive.team_key(n) for n in (o[0]["team_a"], o[0]["team_b"]))) for o in out):
+        if not any(o[0]["date"] == hit[0]["date"] and (o[0].get("gender") == "female") == (hit[0].get("gender") == "female")
+                   and same_pair(keys, frozenset(archive.team_key(n) for n in (o[0]["team_a"], o[0]["team_b"]))) for o in out):
             out.append(hit)
     return out
 
@@ -732,6 +750,8 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
             return None, False
         row = rows[0]
         if len(row.get("ov", [])) >= overs:
+            if (at := row.get("at")) and at[overs - 1] is not None:
+                return at[overs - 1], False
             value = row["ov"][overs - 1]
             return (None, False) if line is not None and row.get("slack") and value <= line < value + row["slack"] else (value, False)
         if overs == INN_LEN.get(m["fmt"]) and row["balls"] >= overs * m["bpo"]:  # the whole innings is the session: no tape needed
@@ -763,12 +783,18 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
 
 
+def _over_totals(row: dict) -> tuple[list[int], int]:
+    """An innings' running totals after each over, and the runs they may lack: none when every stamp placed them (``_trusted_totals``)."""
+    at = row.get("at")
+    return (at, 0) if at and None not in at else (row.get("ov") or [], row.get("slack") or 0)
+
+
 def _impact_overs(innings: list[dict], bpo: int, line: float | None = None) -> int | None:
     """Overs with 10 or more runs across the match. Needs every innings' over-by-over tape; an unfinished last over that already holds 10 runs is ambiguous, so it stays
     open. A tape that lacks a run (``slack``) could turn an over of 9 into a ten: the count is given unless the line sits where those overs could move it."""
     count = flex = 0
     for row in innings:
-        cum = row.get("ov")
+        cum, slack = _over_totals(row)
         if not cum or len(cum) != row["balls"] // bpo:
             return None
         prev, nines = 0, 0
@@ -776,7 +802,7 @@ def _impact_overs(innings: list[dict], bpo: int, line: float | None = None) -> i
             count += total - prev >= 10
             nines += total - prev == 9
             prev = total
-        flex += min(nines, row.get("slack") or 0)
+        flex += min(nines, slack)
         if row["balls"] % bpo and row["runs"] - prev >= 10:
             return None
     return None if line is not None and count <= line < count + flex else count
@@ -784,16 +810,16 @@ def _impact_overs(innings: list[dict], bpo: int, line: float | None = None) -> i
 
 def _highest_over(innings: list[dict], bpo: int, line: float | None = None) -> int | None:
     """The most runs in one over across the match (a part over counts as it was bowled). Needs every innings' over-by-over tape."""
-    best = 0
+    best = slack = 0
     for row in innings:
-        cum = row.get("ov")
+        cum, short = _over_totals(row)
         if not cum or len(cum) != row["balls"] // bpo:
             return None
+        slack += short
         prev = 0
         for total in [*cum, *([row["runs"]] if row["balls"] % bpo else [])]:
             best = max(best, total - prev)
             prev = total
-    slack = sum(row.get("slack") or 0 for row in innings)
     return None if line is not None and slack and best <= line < best + slack else best
 
 
@@ -1004,9 +1030,9 @@ def _fow_from_rows(rows: list[dict]) -> list[int] | None:
     return marked if len(marked) == len(count) else count
 
 
-def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
-    """Running score after each completed over, read from the official score printed on every ball. The same ball rows' own ``total`` can drift by a run or two; the printed
-    score is what the scoreboard said, so it is used whenever the innings ends on the stated total."""
+def _stamped_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
+    """Running score after each completed over as stamped on the ball rows, when the innings ends on the stated total. A stamp can be a ball late or early, so it is only
+    read for balls that do not add up to that total (``_trusted_totals``)."""
     ordered = sorted(rows, key=lambda b: int(b["seq"]))
     try:
         if not ordered or int(str(ordered[-1]["score"]).split("/")[0]) != runs:
@@ -1018,8 +1044,17 @@ def _official_overs(rows: list[dict], runs: int, bpo: int) -> list[int] | None:
             last[int(b["over"])] = int(str(b["score"]).split("/")[0])
     except (KeyError, ValueError):
         return None
-    done = [last[k] for k in sorted(last) if legal[k] >= bpo]
-    return done if len(done) == sum(1 for k in last if legal[k] >= bpo) else None
+    return [last[k] for k in sorted(last) if legal[k] >= bpo]
+
+
+def _trusted_totals(summed: list[int], stamped: list[int]) -> list[int | None]:
+    """The stamped running totals that can be believed when the balls are one run short of the card; None for the rest. The run is missing from one ball, so a right stamp
+    reads the same as the balls added up before that over and one more from it on. The over where it changes is the one most stamps agree with: a stamp off that pattern
+    is wrong, and an over the best fits disagree about stays unknown."""
+    gap = [s - b for s, b in zip(stamped, summed, strict=True)]
+    miss = [sum(g != (k >= j) for k, g in enumerate(gap)) for j in range(len(gap) + 1)]
+    best = [j for j, n in enumerate(miss) if n == min(miss)]
+    return [s if all(g == (k >= j) for j in best) else None for k, (s, g) in enumerate(zip(stamped, gap, strict=True))]
 
 
 def _boundary_free_overs(doc: dict, score: dict) -> int | None:
@@ -1120,10 +1155,14 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
             slack = i["runs"] - t["runs"]  # a run or two the tape lacks (a penalty, a missed extra) still gives the right overs, but not a line it could change
             if all(t[k] == i[k] for k in ("team", "balls", "wkts")) and t["team"] == i["team"] and 0 <= slack <= 1:
                 mine = [b for b in deliveries if str(b.get("innings")) == str(n + 1)]  # boundaries off the bat, counted ball by ball
-                official = _official_overs(mine, i["runs"], score["bpo"])
-                i["ov"], i["slack"] = (official, 0) if official and len(official) == len(t["ov"]) else (t["ov"], slack)
-                if "fow" not in i and len(falls := _fow_from_rows(mine) or []) == i["wkts"]:  # the tape's, only when the card gives none
-                    i["fow"] = falls
+                i["ov"], i["slack"] = t["ov"], slack  # balls that add up to the card are the overs; the stamped score is read only to place a missing run
+                if slack and (stamped := _stamped_overs(mine, i["runs"], score["bpo"])) and len(stamped) == len(t["ov"]):
+                    i["at"] = _trusted_totals(t["ov"], stamped)
+                if "fow" not in i:  # the card gives none: the tape's, from its balls, or one run short, from stamps that stay within that run of them
+                    summed = _fow_from_doc(tape_doc)[n]
+                    falls = (_fow_from_rows(mine) or []) if slack else summed
+                    if len(falls) == len(summed) == i["wkts"] and all(0 <= f - b <= slack for f, b in zip(falls, summed, strict=True)):
+                        i["fow"] = falls
                 if not slack:  # a short tape may have short-changed a batter or lost a boundary: the card's player rows decide
                     i["bat"] = t["bat"]
                     i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
@@ -1316,6 +1355,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 hits = [(m, side, None)]
         if winner_market:  # a code like AUS carries no women's tag unless the channel wrote one
             team_w = bool(_WOMEN.search(tip.get("team") or "") or re.fullmatch(r"(?:[A-Z]{2,4})W", tip.get("team") or "") and (tip.get("team") or "")[:-1] in _NATIONAL)  # PAKW
+            team_w = team_w or _says_women(tip) and any(h[0].get("gender") == "female" for h in hits)  # "#WBBL Otago": the post says it, the name does not
             same_gender = [h for h in hits if team_w == (h[0].get("gender") == "female")]
             full_name = len(tip.get("team") or "") >= 6 and not team_w  # RENEGADES is a whole name, so a women's match it alone fits is that match (a short code like AUS stays the men's)
             hits = same_gender or (hits if full_name and len({h[0].get("gender") for h in hits}) == 1 else [])

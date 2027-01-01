@@ -3,6 +3,37 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2026-12-31 — web and app: head to head starts with the next opponent
+
+- **Paths:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`, `engine/preview.js` (`opponentSquad`).
+- **Changed:** when the next match's sheet names the opposition, the player page's Head to head section opens with the records against those players only, titled `In the <team> squad` (or `XI` once it is confirmed), above the unchanged full tables; if none of them is on record it says so. Same `PairTable` with an optional `sheet` title, no new variant or token.
+- **Callers:** Player page (web and app); design-system "Matchup splits" preview.
+
+## 2026-12-31 — web and app: matchup splits say how much they cover
+
+- **Paths:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`.
+- **Changed:** the caption under each pace / spin and left / right table now ends `Ball-by-ball for X of Y <format> innings.`, the wording head to head and the phase record use. Scraped matches with ball-by-ball that matches their scorecard are now counted in these two tables. Copy and data only: no component, variant or token change.
+
+## 2026-12-30 — web and app: player phase record
+
+- **Path:** `phase-heat.tsx` (web and app: new `PlayerPhaseRecord`; web `PhaseRecordTable`), `engine/phase-splits.js` (`phaseRecordRows`, `phaseRecordGrid`, `phaseRecordColumns`, `phaseRanges`), `store.phaseRecords`.
+- **Changed:** the player page shows career powerplay, middle and death figures, batting and bowling, a column per phase, with dot and boundary shares, innings per phase and ball-by-ball coverage; composed from the existing `DataTable` and `Section`, no new variant or token.
+- **Callers:** Player page (web and app); design-system "Phase record" preview.
+
+## 2026-12-30 — web and app: player head to head, and the matchup "Average" row
+
+- **Path:** `matchup-splits.tsx` (web and app: new `PlayerHeadToHead`), `engine/matchups.js` (`rate`, `headToHeadRows`, `ballCoverage`), `store.headToHead`.
+- **Changed:** the player page lists records against named bowlers and batters, with how many innings the ball-by-ball covers; composed from the existing `DataTable`, `Button` and `Section`, no new variant or token. The Matchups row "Avg" held runs per ball; it is now "Average", runs per dismissal (empty while never out).
+- **Callers:** Player page (web and app); the design-system matchup preview.
+
+## 2026-12-30 — app: data credit and licence
+
+- The app's Leagues tab ends with an About group (`Section` + `ListRow`, no new variant) opening the info sheet's new `data` topic; the info sheet can now carry one outside link (`Info.link`). The site already said this on its terms page.
+
+## 2026-12-30 — web and app: chase win chance stated roughly
+
+- The chase chart's figure reads `about N% chase`, to the nearest 5 (`roughPct`, `engine/chase-state.js`), and its empty state names a chase rain cut after it began. Copy only: no component, variant or token change.
+
 ## 2026-12-30 — web and app: Match Fancy stops before its own match
 
 - A finished match's Match Fancy rows, market page, ground note and share card are scored on the matches before it; they counted the match itself (`historyCut`, `engine/fancy-edge.js`; same rule as the player rows). No component or token change.

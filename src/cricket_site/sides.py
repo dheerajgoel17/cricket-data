@@ -23,6 +23,14 @@ ONE_TEAM = {
 }
 
 
+def plain_side(name, gender):
+    """A women's side as the official archive names it: a scraped match writes "Auckland Women", the archive "Auckland" with ``gender`` female.
+    Only ``gender`` female loses the suffix, so compare the gender too: it alone tells the plain name apart from the men's side. Anything else is returned as it is."""
+    if gender != "female" or not isinstance(name, str):
+        return name
+    return re.sub(r"\s+Women$", "", name.strip(), flags=re.I)
+
+
 def one_team(name: str) -> str:
     """The name a team's history is filed under; any other name is returned as it is."""
     return ONE_TEAM.get(re.sub(r"\s+Women$", "", (name or "").strip()), name)
@@ -36,9 +44,24 @@ SAME_SIDE = {"aucklandaces": "auckland", "canterburykings": "canterbury", "welli
              "tasmaniantigers": "tasmania", "newsouthwalesblues": "newsouthwales", "queenslandbulls": "queensland",
              "northwest": "northwestdragons", "northwestcricket": "northwestdragons", "peshawarwhites": "peshawarregionwhites", "peshawarblues": "peshawarregionblues", "sialkotblues": "sialkotregionblues", "pdc": "puducherry", "pondicherry": "puducherry", "sascorpions": "southaustralia", "southaustraliascorpions": "southaustralia", "africa": "southafrica", "limpopo": "limpopoimpalas",
              "centraldistrictsstags": "centralstags", "northerndistrictsknights": "northernbrave", "centralhinds": "centralstags", "aucklandhearts": "auckland",
+             "southaustralianscorpions": "southaustralia", "scorpionssa": "southaustralia", "southaustralian": "southaustralia",
+             "nsw": "newsouthwales", "nswbreakers": "newsouthwales", "newsouthwalesbreakers": "newsouthwales", "queenslandfire": "queensland",
              "otagosparks": "otago", "wellingtonblaze": "wellington", "canterburymagicians": "canterbury",
              "peyperknights": "knights", "vkbknights": "knights", "bolandpaarlrocks": "rocks", "dpworldlions": "lions", "fidelitytitans": "titans",
              "hollywoodbetsdolphins": "dolphins", "warriorseasterncape": "warriors"}
+
+# Nicknames only a women's side goes by, as keys of the name as written (no alias applied). The name itself then says the match is a women's match, for the books
+# that never write "Women". A name a men's side shares (Northern Brave, Tasmanian Tigers, the Hundred's sides) is not one of these. Kept equal to ``WOMEN_ONLY`` in
+# site/packages/engine/util.js (tests/value_bets/test_vb_women_sides.py).
+WOMEN_ONLY = frozenset({"aucklandhearts", "canterburymagicians", "wellingtonblaze", "otagosparks", "centralhinds",
+                        "actmeteors", "nswbreakers", "newsouthwalesbreakers", "queenslandfire", "sascorpions", "southaustraliascorpions", "southaustralianscorpions", "scorpionssa",
+                        "theblaze", "centralsparks"})
+
+
+def women_only(name) -> bool:
+    """Is a side of ``name`` (one side, or "A vs B") one that only a women's team goes by?"""
+    return any(re.sub(r"[^a-z0-9]", "", s.lower()) in WOMEN_ONLY for s in re.split(r"\s+vs?\.?\s+", str(name or ""), flags=re.I))
+
 
 _YOUTH_COMP = re.compile(r"\b(?:u|under)[\s-]?(1[2-9]|2[0-3])s?\b", re.I)
 
@@ -78,7 +101,7 @@ def base_sides(a: str, b: str, fmt: str) -> tuple[str, str]:
 
 def match_gender(a: str | None, b: str | None, competition: str | None = None, hint: str | None = None) -> str:
     """A women's side or competition is evidence; a provider's default male is not."""
-    if hint == "female" or any(WOMEN.search(n or "") for n in (a, b, competition)) or _WOMEN_COMP.search(competition or ""):
+    if hint == "female" or any(WOMEN.search(n or "") for n in (a, b, competition)) or _WOMEN_COMP.search(competition or "") or women_only(a) or women_only(b):
         return "female"
     return "male"
 

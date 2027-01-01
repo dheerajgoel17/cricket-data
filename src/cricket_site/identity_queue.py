@@ -12,7 +12,8 @@ existing identity code.
 
 Inputs are optional: a missing review/fixtures file leaves that section marked "not checked", and no online request is made. The queue
 merges the site build's unlinked priced players (``identity_review.json``), priced book names the odds job could not
-place (``value_bets_latest.json``) and the known conflicts in ``state/data_check.json``. Fixture conflicts are
+place (``value_bets_latest.json``), the scraped players the linker left without an id (``provisional_unmatched.csv``)
+and the known conflicts in ``state/data_check.json``. Fixture conflicts are
 computed with the same ``sides`` helpers the guard uses (same side key / pair, 12 h window, ``find_scheduled``),
 never a new match registry. Stdlib only.
 """
@@ -31,11 +32,14 @@ from . import identity as ident
 from . import link_suggest as ls
 from .crex_assets import fold
 from .guard import DUP_S, _ts
-from .sides import find_scheduled, side_key
+from .sides import find_scheduled, side_key, women_only
 
 SHARED_NOTE = "Second record for "
 SINCE = "2022-01-01"
 LIMIT_NAMES = 40
+UNLINKED_WHY = {"ambiguous": "two or more players on this side fit the name",
+                "duplicate_id": "the player it resolves to already has another row in the same match",
+                "no_candidate": "no player on this side's roster fits the name"}
 
 
 def _read(path: Path, default):
@@ -116,10 +120,13 @@ def _add(entry: dict, row: dict) -> None:
 
 
 def evidence_index(data_dir: Path) -> dict:
-    """Names, teams and dates behind each scraped (our id, source id) pair, our id and source id."""
+    """Names, teams and dates behind each scraped (our id, source id) pair, our id and source id; the matches each id is in, and the source id
+    and gender of every row with no id yet."""
     pair: dict[tuple[str, str], dict] = {}
     by_pid: dict[str, dict] = {}
     by_sid: dict[str, dict] = {}
+    games: dict[str, set[str]] = defaultdict(set)
+    blank: dict[tuple[str, str, str], tuple[str, str]] = {}
     for f in sorted((Path(data_dir) / "provisional").glob("*.json")):
         doc = _read(f, {})
         rows = doc.get("players") if isinstance(doc, dict) else None
@@ -128,11 +135,15 @@ def evidence_index(data_dir: Path) -> dict:
             sid = str(row.get("source_player_id") or "").strip()
             if pid:
                 _add(by_pid.setdefault(pid, _new_entry()), row)
+                games[pid].add(str(doc.get("match_id") or ""))
+            else:
+                gender = "female" if doc.get("gender") == "female" or ls.WOMEN.search(str(row.get("team") or "")) else "male"
+                blank[(str(doc.get("match_id") or ""), str(row.get("player") or ""), str(row.get("team") or ""))] = (sid, gender)
             if sid:
                 _add(by_sid.setdefault(sid, _new_entry()), row)
             if pid and sid:
                 _add(pair.setdefault((pid, sid), _new_entry()), row)
-    return {"pair": pair, "pid": by_pid, "sid": by_sid}
+    return {"pair": pair, "pid": by_pid, "sid": by_sid, "games": games, "blank": blank}
 
 
 def load_profiles(data_dir: Path) -> dict[str, dict]:
@@ -294,7 +305,7 @@ def name_contexts(ctxs: list[dict]) -> tuple[set[str], str, list[dict]]:
     for c in ctxs or []:
         for side in re.split(r"\s+vs\s+", str(c.get("match") or ""), flags=re.I):
             teams.add(ls.clean_team(side))
-        women = women or bool(ls.WOMEN.search(f"{c.get('match', '')} {c.get('competition', '')}"))
+        women = women or bool(ls.WOMEN.search(f"{c.get('match', '')} {c.get('competition', '')}")) or women_only(c.get("match"))
     return teams, "female" if women else "male", list(ctxs or [])[:5]
 
 
@@ -330,6 +341,91 @@ def unmatched_items(unmatched: dict[str, list[dict]], base: dict, since: str = S
             "candidates": candidates, "candidates_more": max(0, len(cands) - len(candidates)),
             "accept": f"check the name and team, then add `{raw},<player_id>` to value_bets/mappings/players.csv",
         })
+    return out
+
+
+# ------------------------------------------------------------------ scraped players the linker left without an id
+def read_unlinked(data_dir: Path) -> list[dict] | None:
+    """The rows of ``provisional_unmatched.csv`` (``registry.link_players`` rewrites it every run); None when there is no file."""
+    path = Path(data_dir) / "provisional_unmatched.csv"
+    if not path.exists():
+        return None
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+def scraped_items(rows: list[dict], idx: dict, profiles: dict[str, dict], base: dict, priced: set[str], priced_names: set[str]) -> list[dict]:
+    """One item per unlinked (gender, name, team), with the players it could be and the evidence for and against each. Nothing is chosen.
+
+    A candidate comes from the source's own player number on the row (already linked elsewhere under another spelling), from the linker's own
+    list for an ambiguous name, or from a Base player of that surname who played for the side. Sharing a match with the name, or carrying
+    another source number, counts against."""
+    sid_pids: dict[str, set[str]] = defaultdict(set)
+    pid_sids: dict[str, set[str]] = defaultdict(set)
+    for pid, sid in idx["pair"]:
+        sid_pids[sid].add(pid)
+        pid_sids[pid].add(sid)
+    groups: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
+    for r in rows:
+        sid, gender = idx["blank"].get((r.get("match_id", ""), r.get("player", ""), r.get("team", "")), ("", ""))
+        gender = gender or ("female" if ls.WOMEN.search(r.get("team", "")) else "male")
+        groups[(gender, fold(r.get("player", "")), ls.clean_team(r.get("team", "")))].append({**r, "sid": sid})
+    out = []
+    for (gender, key, team), mine in sorted(groups.items()):
+        name, side = mine[-1].get("player", ""), mine[-1].get("team", "")
+        sids = sorted({r["sid"] for r in mine if r["sid"]})
+        games = {r.get("match_id", "") for r in mine}
+        reasons = {r.get("reason", "") for r in mine}
+        found: dict[str, list[str]] = {}
+        rostered: set[str] = set()  # the linker matched these names itself, so a looser spelling is not held against them
+        for sid in sids:
+            for pid in sorted(sid_pids.get(sid, ())):
+                found.setdefault(pid, []).append(f"the source's player number {sid} is on rows linked to this player: {_summary(idx['pair'][(pid, sid)])}")
+        for r in mine:
+            for part in str(r.get("candidates") or "").split(";"):
+                label, _, pid = part.rpartition("=")
+                if pid and r.get("reason") == "ambiguous":
+                    rostered.add(pid)
+                    found.setdefault(pid, [f"the linker found '{label}' on this side's roster"])
+                elif pid and r.get("reason") == "duplicate_id":
+                    found.setdefault(pid, ["the name resolves to this player"])
+        for pid, _strength in ls.base_candidates(name, gender, base, SINCE) if base else []:
+            if pid not in found and ls.evidence(pid, {team}, base):
+                found[pid] = ["an official player of this surname who played for the side"]
+        candidates = []
+        for pid, why in found.items():
+            b, seen = (base or {}).get(pid), idx["pid"].get(pid)
+            label = b["name"] if b else _most_common_name(seen)
+            against = []
+            if shared := games & idx["games"].get(pid, set()):
+                against.append(f"already has a row in {len(shared)} of the matches this name is in")
+            others = sorted(pid_sids.get(pid, set()) - set(sids))
+            if sids and others and not pid_sids.get(pid, set()) & set(sids):
+                against.append(f"their rows carry the source's player number {', '.join(others[:3])}, not {', '.join(sids[:3])}")
+            if b:
+                why = [*why, f"{b['n']} official matches, last {b['last'] or '?'}", *ls.evidence(pid, {team}, base)]
+                if fit := ls.strength(name, b["name"]):
+                    why.append(f"name fit: {fit}")
+                elif pid not in rostered:
+                    against.append(f"the name '{name}' does not fit '{b['name']}'")
+            elif (context := _summary(seen)) and not any(context in w for w in why):
+                why = [*why, context]
+            candidates.append({"player_id": pid, "name": label, "evidence": why, "against": against})
+        candidates.sort(key=lambda c: (bool(c["against"]), c["name"], c["player_id"]))
+        status = "ambiguous" if "ambiguous" in reasons or len(candidates) > 1 else "one_candidate" if candidates else "no_candidate"
+        days = sorted(r.get("date", "") for r in mine)
+        where = f"add `<player_id>,{sids[0]},<what you checked>` to data/mappings/player_identity.csv" if len(sids) == 1 else f"add `{name},{side},<player_id>` to data/mappings/player_aliases.csv"
+        out.append({
+            "queue_id": f"scraped:{gender}:{key}:{team}", "kind": "scraped_player_no_id", "name": name, "team": side, "gender": gender,
+            "rows": len(mine), "first": days[0], "last": days[-1], "status": status,
+            "reason": "; ".join(sorted(UNLINKED_WHY.get(x, x) for x in reasons)),
+            "priced": key in priced_names or any(c["player_id"] in priced for c in candidates),
+            "source_ids": [{"source_id": sid, "evidence": _source_evidence(sid, idx, profiles)} for sid in sids],
+            "candidates": candidates, "accept": f"check a candidate by hand, then {where}",
+        })
+    order = {"ambiguous": 0, "one_candidate": 1, "no_candidate": 2}
+    out.sort(key=lambda i: i["last"], reverse=True)  # newest first inside each group: the sort below is stable
+    out.sort(key=lambda i: (not i["priced"], order[i["status"]], -i["rows"]))
     return out
 
 
@@ -458,12 +554,16 @@ def build_queue(review: list[dict] | None = None, data_dir: Path = Path("data"),
         data_check = _read(data_dir / "state" / "data_check.json", {}) or {}
     idx = evidence_index(data_dir)
     profiles = load_profiles(data_dir)
+    books = ident.collect_books((vb_dir / "out") if vb_dir else None)
     if priced is None:
-        priced = set(ident.collect_books((vb_dir / "out") if vb_dir else None))
+        priced = set(books)
     if matched_names is None and vb_dir is not None:
         matched_names = ls.unmatched_names(vb_dir)
-    if matched_names and base is None:
+    unlinked = read_unlinked(data_dir)
+    if (matched_names or unlinked) and base is None:
         base = ls.load_base(data_dir)
+    priced_names = {fold(n) for b in books.values() for n in b.get("names") or []} | {fold(n) for n in matched_names or {}}
+    scraped = scraped_items(unlinked or [], idx, profiles, base or {}, priced, priced_names)
     unmatched = unmatched_items(matched_names or {}, base or {})
     items = player_items(review or [], data_check, links, idx, profiles)
     conflicts = conflict_items(data_check, links, idx, profiles, priced)
@@ -474,14 +574,16 @@ def build_queue(review: list[dict] | None = None, data_dir: Path = Path("data"),
         "note": ("The hand-checked CSV is the only way a link is accepted. This queue is read-only: it does not write "
                  "identity.json, a mapping or a fixture. Add a reviewed line with a note, then rebuild."),
         "inputs": {"review": review is not None, "fixtures": fixtures is not None,
-                   "value_bets": matched_names is not None, "data_check": dc_supplied},
+                   "value_bets": matched_names is not None, "data_check": dc_supplied, "unlinked_rows": unlinked is not None},
         "counts": {"priced_players_no_source_link": len(items), "priced_names_no_base_player": len(unmatched),
                    "identity_conflicts": len(conflicts), "fixture_conflicts": len(fixture),
                    "priced_identity_conflicts": sum(1 for c in conflicts if c.get("priced")),
                    "hand_links": len(links), "hand_link_problems": len(problems),
-                   "without_reason": sum(1 for it in [*items, *unmatched, *conflicts, *fixture] if not it.get("reason"))},
+                   "scraped_players_no_id": len(scraped), "scraped_rows_no_id": len(unlinked or []),
+                   **{f"scraped_{k}": sum(1 for i in scraped if i["status"] == k) for k in ("ambiguous", "one_candidate", "no_candidate")},
+                   "without_reason": sum(1 for it in [*items, *unmatched, *conflicts, *fixture, *scraped] if not it.get("reason"))},
         "hand_link_problems": problems,
-        "players": items, "unmatched": unmatched, "identity_conflicts": conflicts, "fixture_conflicts": fixture,
+        "players": items, "unmatched": unmatched, "identity_conflicts": conflicts, "fixture_conflicts": fixture, "scraped": scraped,
     }
     return queue
 
@@ -502,6 +604,7 @@ def to_markdown(q: dict) -> str:
              f"{c.get('priced_names_no_base_player', 0)} priced book names have no Base player; "
              f"{c.get('identity_conflicts', 0)} known identity conflicts ({c.get('priced_identity_conflicts', 0)} priced); "
              f"{c.get('fixture_conflicts', 0)} fixture conflicts; "
+             f"{c.get('scraped_players_no_id', 0)} scraped names have no player id; "
              f"{c.get('hand_link_problems', 0)} problems in the hand-checked CSV."]
     lines += ["", "#### Priced players with no source link", "",
               "| player | our id | reason | candidates (evidence in the JSON) |", "|---|---|---|---|"]
@@ -549,6 +652,21 @@ def to_markdown(q: dict) -> str:
         lines.append("- none in the fixtures data given")
     elif not fxs:
         lines.append("- no fixtures.json was supplied, so fixture conflicts were not checked")
+    scraped = q.get("scraped") or []
+    lines += ["", "#### Scraped players with no player id", ""]
+    if not inputs.get("unlinked_rows", True):
+        lines.append("- provisional_unmatched.csv was not found, so this section was not checked")
+    else:
+        lines += [f"{c.get('scraped_players_no_id', 0)} names ({c.get('scraped_rows_no_id', 0)} rows): {c.get('scraped_ambiguous', 0)} could be more than one player, "
+                  f"{c.get('scraped_one_candidate', 0)} have one candidate, {c.get('scraped_no_candidate', 0)} have none.", "",
+                  "| name | team | rows | last | candidates (all evidence in the JSON) |", "|---|---|---|---|---|"]
+        shown = [i for i in scraped if i.get("candidates")]
+        for it in shown[:LIMIT_NAMES]:
+            cands = "; ".join(f"`{x['player_id']}` {_md(x['name'])}: {_md(x['evidence'][0])}" + (f" (against: {_md(x['against'][0])})" if x.get("against") else "")
+                              for x in it["candidates"][:3])
+            lines.append(f"| {_md(it['name'])} | {_md(it['team'])} | {it['rows']} | {it['last']} | {cands} |")
+        if len(shown) > LIMIT_NAMES:
+            lines.append(f"| … {len(shown) - LIMIT_NAMES} more in the JSON | | | | |")
     problems = q.get("hand_link_problems") or []
     if problems:
         lines += ["", "#### Hand-checked CSV problems", "", *[f"- {_md(p)}" for p in problems[:LIMIT_NAMES]]]

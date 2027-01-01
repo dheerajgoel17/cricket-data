@@ -36,7 +36,7 @@ export function matchupCell(raw) {
 function rate(cell) {
   if (!cell || !(cell.b > 0)) return null;
   return {
-    avg: round(cell.r / cell.b, 3),
+    avg: cell.out > 0 ? round(cell.r / cell.out, 1) : null,
     sr: round((100 * cell.r) / cell.b, 1),
     boundary: round((cell.f + cell.s) / cell.b, 4),
     dot: round(cell.d / cell.b, 4),
@@ -127,4 +127,37 @@ export function matchupFairBoundary(row) {
 /** Empty placeholder cells so a missing profile bucket is not drawn as zero. */
 export function emptyMatchupPair() {
   return [Z.slice(), Z.slice()];
+}
+
+/**
+ * One player's records against named opponents in one format, most balls first, from a `p/NN-vs.json` (as batter) or `p/NN-vb.json` (as bowler) column
+ * file: `p` the player, `o` the opponent, `f` the format. Runs are off the bat and outs are the bowler's. A rate with nothing under it is null.
+ */
+export function headToHeadRows(cols, playerIdx, fmtIdx) {
+  const out = [];
+  for (let k = 0; k < (cols?.p?.length || 0); k++) {
+    if (cols.p[k] !== playerIdx || cols.f[k] !== fmtIdx) continue;
+    const balls = cols.b[k], runs = cols.r[k], outs = cols.w[k];
+    out.push({
+      opp: cols.o[k], innings: cols.n[k], balls, runs, outs,
+      sr: balls > 0 ? round((100 * runs) / balls, 1) : null,
+      average: outs > 0 ? round(runs / outs, 1) : null,
+      dot: balls > 0 ? round(cols.d[k] / balls, 4) : null,
+      boundary: balls > 0 ? round((cols.x4[k] + cols.x6[k]) / balls, 4) : null,
+      low: balls < MIN_SAMPLE,
+    });
+  }
+  return out.sort((a, b) => b.balls - a.balls || a.opp - b.opp);
+}
+
+/** How much of a player's innings (or spells) in one format came with ball-by-ball, which the named records are counted from. A scraped row (`pv`) has none. */
+export function ballCoverage(rows, fmtIdx) {
+  const list = (rows || []).filter((r) => r.fmt === fmtIdx);
+  return { covered: list.filter((r) => !r.pv).length, total: list.length };
+}
+
+/** The same for the pace / spin and left / right splits, which also count a scraped innings whose ball-by-ball passed the scorecard check (`bb`). */
+export function splitCoverage(rows, fmtIdx) {
+  const list = (rows || []).filter((r) => r.fmt === fmtIdx);
+  return { covered: list.filter((r) => !r.pv || r.bb).length, total: list.length };
 }

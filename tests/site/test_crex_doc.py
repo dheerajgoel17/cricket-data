@@ -74,6 +74,29 @@ def test_build_gives_a_provisional_match_innings_and_markets_when_it_has_deliver
     assert M["fi"][m] != -1 and M["q"][m] == 1  # the chase reached the target inside 80% of the overs: complete
 
 
+def test_a_caught_and_bowled_on_the_balls_does_not_replace_the_scorecards_catches(tmp_path):
+    """The deliveries name no fielder, so their only credit is a caught-and-bowled: the scorecard's catches and stumpings stay."""
+    data = tmp_path / "data"
+    (data / "provisional").mkdir(parents=True)
+    reg = people()
+    balls = rows()
+    caught = next(r for r in balls if r["dismissal"] == "caught")
+    caught["dismissal"] = "caught and bowled"
+    bowler, keeper, fielder = reg[caught["bowler_name"]], *[p for n, p in sorted(reg.items()) if n != caught["bowler_name"]][:2]
+    credits = {bowler: (1, 0), keeper: (1, 1), fielder: (2, 0)}
+    players = [{"player": n, "player_id": pid, "team": "West Indies Champions", "opponent": "India Champions",
+                "runs": "1", "balls": "1", "catches": str(credits.get(pid, (0, 0))[0]), "stumpings": str(credits.get(pid, (0, 0))[1])}
+               for n, pid in reg.items()]
+    d = {"match_id": "crex-x", "date": "2026-10-13", "match_type": "T20", "team_type": "club", "gender": "male",
+         "event": "WCL", "venue": "Sharjah", "team_a": "India Champions", "team_b": "West Indies Champions",
+         "winner": "West Indies Champions", "status": "provisional", "players": players}
+    (data / "provisional" / "crex-x.json").write_text(json.dumps(d))
+    Store(data).upsert_balls("crex-x", "2026-10-13", balls)
+    loaded, stat = B.load_provisional(data, [])
+    assert stat["with_deliveries"] == 1
+    assert {(r[0], r[4], r[5]) for r in loaded[0]["fld"]} == {(p, ct, st) for p, (ct, st) in credits.items()}
+
+
 def test_rows_saved_before_the_name_columns_still_build(tmp_path):
     old = [{k: v for k, v in r.items() if not k.endswith("_name")} for r in stored(rows())]
     doc = balls_doc(old, INFO)  # no KeyError: ids stand in for names
@@ -112,3 +135,52 @@ def test_team_spelled_differently_from_cricsheet_does_not_break_the_build(tmp_pa
     m = prov[0]
     assert m["first"] in m["teams"] and all(i[0] in m["teams"] and i[1] in m["teams"] for i in m["inn"])
 
+
+
+def _scraped_with_styles(tmp_path, ball_rows, card=True):
+    """The fixture match as a scraped one, with its second batting side's bowler on file as a pace bowler."""
+    docs, _ = synth.make_dataset()
+    z = synth.write_zip(docs, tmp_path / "all_json.zip")
+    data = tmp_path / "data"
+    for d in ("provisional", "profiles", "mappings"):
+        (data / d).mkdir(parents=True)
+    reg = people()
+    first = parse_match("crex-x", balls_doc(stored(rows()), dict(INFO, registry={"people": reg})))
+    (batter, bowler), cell = max(first["innings"][0]["xp"].items(), key=lambda kv: kv[1]["b"])
+    players = [{"player": n, "player_id": pid, "team": "India Champions", "opponent": "West Indies Champions", "runs": "1", "balls": "1"}
+               for n, pid in reg.items()]
+    d = {"match_id": "crex-x", "date": "2026-10-13", "match_type": "T20", "team_type": "club", "gender": "male", "event": "WCL",
+         "venue": "Sharjah", "team_a": "India Champions", "team_b": "West Indies Champions", "winner": "West Indies Champions",
+         "status": "provisional", "players": players}
+    if card:
+        d["innings"] = [{"team": i["team"], "runs": i["runs"], "wickets": i["wkts"], "balls": i["balls"]} for i in first["innings"]]
+    (data / "provisional" / "crex-x.json").write_text(json.dumps(d))
+    (data / "profiles" / "profiles.csv").write_text("source_id,role,bat,bowl,checked\nsBat,,RHB,,2026-01-01\nsBowl,,RHB,RF,2026-01-01\n", encoding="utf-8")
+    (data / "mappings" / "player_identity.csv").write_text(f"player_id,source_id,note\n{batter},sBat,\n{bowler},sBowl,\n", encoding="utf-8")
+    Store(data).upsert_balls("crex-x", "2026-10-13", ball_rows)
+    out = tmp_path / "out"
+    B.build(z, data, out, None, workers=1)
+    M = json.loads((out / "matches.json").read_text())
+    ix = json.loads((out / "index.json").read_text())["players"]["id"]
+    splits = [(mw, k) for f in (out / "p").glob("*-mw.json") for mw in [json.loads(f.read_text())["mw"]] for k in range(len(mw.get("p", [])))
+              if mw["p"][k] == ix.index(batter) and mw["m"][k] == M["id"].index("prov-x")]
+    pairs = [p for f in (out / "p").glob("*-vs.json") for p in json.loads(f.read_text())["vs"].get("p", []) if p == ix.index(batter)]
+    return M, M["id"].index("prov-x"), cell, splits, pairs
+
+
+def test_a_scraped_match_with_checked_balls_gets_the_pace_and_spin_split(tmp_path):
+    M, m, cell, splits, pairs = _scraped_with_styles(tmp_path, rows())
+    assert M["bb"] == [m] and "bx" not in M
+    ((mw, k),) = splits
+    assert (mw["pb"][k], mw["sb"][k]) == (cell["b"], 0)  # exactly the balls he faced from that bowler
+    assert pairs == []  # named head-to-head records stay official-only
+
+
+def test_a_scraped_match_with_short_balls_gets_no_split(tmp_path):
+    M, m, _, splits, _ = _scraped_with_styles(tmp_path, rows()[:-30])
+    assert M["bx"] == [m] and "bb" not in M and splits == []
+
+
+def test_a_scraped_match_with_no_scorecard_to_check_its_balls_against_gets_no_split(tmp_path):
+    M, _, _, splits, _ = _scraped_with_styles(tmp_path, rows(), card=False)
+    assert "bb" not in M and splits == []

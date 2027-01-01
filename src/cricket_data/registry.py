@@ -10,7 +10,9 @@ registry id. `link_players` fills `player_id` in provisional files from, in orde
   4. a team Base has no roster for at all (Afghanistan, many associates): the one Base player with exactly this full name on any team, else
      a minted id (`minted_id`), so the side's matches build a history and its players can be priced like any other;
   5. a newcomer to a side Base does cover: a full name that nobody in Base could be (`new_to_base`) gets a minted id too.
-Anything else stays blank and is listed in data/provisional_unmatched.csv.
+  6. a name the team's roster does not hold (a player who has moved), when the source's own player number on the row already belongs to exactly one
+     player in the scraped rows and one of those rows spells the name the same (`_source_history`).
+Anything else stays blank and is listed in data/provisional_unmatched.csv; an ambiguous name is never settled this way.
 A name guess (surname + initial and the like) also has to be one person (`_same_person`): a Base id does not take a match from long before its debut, nor a
 second given name. Rows linked wrongly before are moved to the name's own minted id; a hand-checked alias or source key always wins.
 """
@@ -342,6 +344,20 @@ def _named_by_checked_key(docs: list[dict], source_players: dict[str, str]) -> d
     return {k: next(iter(v)) for k, v in ids.items() if len(v) == 1}
 
 
+def _source_history(docs: list[dict]) -> dict[str, tuple[str, str, set[str]]]:
+    """Source player key -> (player id, gender, name keys), for a key whose linked rows all name one player who carries no other key. A key seen on two
+    players says nothing, and neither does a player with two keys: that is two namesakes under one id, or an old wrong link."""
+    ids: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    names: dict[str, set[str]] = defaultdict(set)
+    for doc in docs:
+        for pl in doc.get("players", []):
+            if (sid := pl.get("source_player_id", "")) and pl.get("player_id") and not pl.get("split_from"):
+                ids[sid].add((pl["player_id"], _gender(doc.get("gender", ""), pl.get("team", ""))))
+                names[sid].add(_key(pl.get("player", "")))
+    keys = Counter(pid for found in ids.values() for pid in {p for p, _ in found})
+    return {sid: (pid, g, names[sid]) for sid, found in ids.items() if len(found) == 1 for pid, g in found if keys[pid] == 1}
+
+
 def link_players(store: Store, today: date | None = None) -> dict[str, int]:
     """Fill player_id in every provisional JSON file; write data/provisional_unmatched.csv."""
     rosters, aliases = build_rosters(store), load_aliases(store)
@@ -362,6 +378,7 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
     base = base_players(store)
     owners = _owners(docs, base, rosters, aliases)
     keyed = _named_by_checked_key(docs, source_players)
+    history = _source_history(docs)
     for path, doc in zip(paths, docs, strict=True):
         stats["files"] += 1
         changed = False
@@ -436,6 +453,9 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
                 g = _gender(doc.get("gender", ""), pl.get("team", ""))
                 if new_to_base(pl.get("player", ""), pl.get("team", ""), rosters, everyone, g) and (m := minted_id(pl["player"], g)) not in base_ids:
                     pid, minted_now = m, True
+                elif (seen := history.get(pl.get("source_player_id", ""))) and seen[1] == g and _key(pl.get("player", "")) in seen[2] \
+                        and _same_person(seen[0], pl, doc.get("date", ""), base, owners):
+                    pid, reason = seen[0], "source_history"
             if minted_now and (known := named.get((_gender(doc.get("gender", ""), pl.get("team", "")), _key(pl["player"])))
                                or keyed.get((_gender(doc.get("gender", ""), pl.get("team", "")), _key(pl["player"]), _team(pl.get("team", ""))))):
                 pid, minted_now = known, False
@@ -466,8 +486,10 @@ def link_players(store: Store, today: date | None = None) -> dict[str, int]:
 
 
 # ---------------------------------------------------------------- combined reads
-def _fixture_key(d: str, a: str, b: str) -> tuple[str, frozenset]:
-    return d, frozenset({_team(a), _team(b)})
+def _fixture_key(d: str, m: dict) -> tuple[str, frozenset, str]:
+    """(date, sides, gender): the men's and the women's matches of two sides are two fixtures, though ``_team`` gives both the same names."""
+    a, b = m["team_a"], m["team_b"]
+    return d, frozenset({_team(a), _team(b)}), _gender(m.get("gender", ""), a)
 
 
 def _provisional_docs(store: Store) -> list[dict]:
@@ -499,7 +521,7 @@ def pending_provisional(store: Store) -> list[dict]:
     canon: dict[tuple, list[dict]] = defaultdict(list)
     for m in sorted(months):
         for r in store.read("matches", m):
-            canon[_fixture_key(r["date"], r["team_a"], r["team_b"])].append(r)
+            canon[_fixture_key(r["date"], r)].append(r)
     claimed = claimed_canonicals(store)
     out, seen, days = [], set(), defaultdict(list)
     taped = store.balls_match_ids()  # a fixture saved under two page names: keep the one whose ball-by-ball is stored
@@ -510,7 +532,7 @@ def pending_provisional(store: Store) -> list[dict]:
             continue
         if not (d.get("team_a") and d.get("team_b") and d.get("match_id")):
             continue  # without two sides and an id a saved match is not a fixture
-        keys = [_fixture_key((x + timedelta(days=i)).isoformat(), d["team_a"], d["team_b"]) for i in (-1, 0, 1)]
+        keys = [_fixture_key((x + timedelta(days=i)).isoformat(), d) for i in (-1, 0, 1)]
         if keys[1] in canon or d["match_id"] in seen:
             continue
         mark = meeting_mark(d)

@@ -4,16 +4,6 @@
   "start_utc": "2027-01-01T05:00:00Z",
   "alerted_at": "2026-12-28T06:33:58.373155+00:00"
  },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-31|batter_runs||Mackenzie Harvey under 17.5|17.5|under": {
-  "edge": 0.0642,
-  "start_utc": "2026-12-31T08:15:00Z",
-  "alerted_at": "2026-12-30T00:33:03.659518+00:00"
- },
- "male|Adelaide Strikers|Melbourne Stars|2026-12-31|batter_runs||Ben Stokes under 18.5|18.5|under": {
-  "edge": 0.0729,
-  "start_utc": "2026-12-31T08:15:00Z",
-  "alerted_at": "2026-12-30T08:32:45.877163+00:00"
- },
  "male|India|Zimbabwe|2027-01-03|batter_milestone||Virat Kohli 50+ no|49.5|under": {
   "edge": 0.0801,
   "start_utc": "2027-01-03T08:30:00Z",
@@ -118,5 +108,90 @@
   "edge": 0.0515,
   "start_utc": "2027-01-02T02:45:00Z",
   "alerted_at": "2026-12-31T04:33:23.889156+00:00"
+ },
+ "female|Auckland Women|Northern Districts|2027-01-01|batter_runs||Eve Wolland under 14.5|14.5|under": {
+  "edge": 0.0678,
+  "start_utc": "2027-01-01T23:00:00Z",
+  "alerted_at": "2026-12-31T06:33:12.514953+00:00"
+ },
+ "female|Otago Women|Wellington Women|2027-01-01|batter_runs||Ellyse Perry under 30.5|30.5|under": {
+  "edge": 0.0779,
+  "start_utc": "2027-01-01T23:30:00Z",
+  "alerted_at": "2026-12-31T06:33:12.514953+00:00"
+ },
+ "male|Otago Volts|Wellington Firebirds|2027-01-02|batter_runs||Max Chu under 19.5|19.5|under": {
+  "edge": 0.0535,
+  "start_utc": "2027-01-02T03:15:00Z",
+  "alerted_at": "2026-12-31T06:33:12.514953+00:00"
+ },
+ "male|Citizens Bank|Walton|2027-01-01|batter_runs||Liton Das under 21.5|21.5|under": {
+  "edge": 0.0505,
+  "start_utc": "2027-01-01T07:45:00Z",
+  "alerted_at": "2026-12-31T11:33:00.931793+00:00"
+ },
+ "female|Auckland Women|Northern Districts|2027-01-01|batter_runs||Caitlin Gurrey under 21.5|21.5|under": {
+  "edge": 0.0774,
+  "start_utc": "2027-01-01T23:00:00Z",
+  "alerted_at": "2026-12-31T11:33:00.931793+00:00"
+ },
+ "male|Perth Scorchers|Sydney Thunder|2027-01-02|batter_sixes||David Warner under 0.5|0.5|under": {
+  "edge": 0.0944,
+  "start_utc": "2027-01-02T08:15:00Z",
+  "alerted_at": "2026-12-31T17:33:56.788674+00:00"
+ },
+ "male|Canterbury|Central Stags|2027-01-02|batter_runs||C Heaphy under 22.5|22.5|under": {
+  "edge": 0.0675,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-31T19:33:25.215087+00:00"
+ },
+ "male|Canterbury|Central Stags|2027-01-02|batter_runs||Curtis Heaphy under 22.5|22.5|under": {
+  "edge": 0.0644,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2026-12-31T19:33:25.215087+00:00"
+ },
+ "female|Auckland Women|Northern Districts|2027-01-01|batter_runs||Tash Wakelin under 14.5|14.5|under": {
+  "edge": 0.0602,
+  "start_utc": "2027-01-01T23:00:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Canterbury|Central Stags|2027-01-02|batter_runs||Leo Carter under 17.5|17.5|under": {
+  "edge": 0.0777,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Canterbury|Central Stags|2027-01-02|batter_runs||Josh Clarkson under 20.5|20.5|under": {
+  "edge": 0.0767,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Canterbury|Central Stags|2027-01-02|batter_runs||Chad Bowes under 22.5|22.5|under": {
+  "edge": 0.0759,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Auckland Aces|Northern Districts|2027-01-02|batter_runs||Joe Carter under 17.5|17.5|under": {
+  "edge": 0.0574,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Auckland Aces|Northern Districts|2027-01-02|batter_runs||Nicholas Frederick Kelly under 23.5|23.5|under": {
+  "edge": 0.0515,
+  "start_utc": "2027-01-02T02:45:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Otago Volts|Wellington Firebirds|2027-01-02|batter_runs||Muhammad Abbas under 21.5|21.5|under": {
+  "edge": 0.0703,
+  "start_utc": "2027-01-02T03:15:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Otago Volts|Wellington Firebirds|2027-01-02|batter_runs||Jesse Tashkoff under 18.5|18.5|under": {
+  "edge": 0.0527,
+  "start_utc": "2027-01-02T03:15:00Z",
+  "alerted_at": "2027-01-01T00:33:56.580031+00:00"
+ },
+ "male|Melbourne Renegades|Sydney Sixers|2027-01-01|batter_runs||Oliver Davies under 18.5|18.5|under": {
+  "edge": 0.0533,
+  "start_utc": "2027-01-01T05:00:00Z",
+  "alerted_at": "2027-01-01T04:33:01.491686+00:00"
  }
 }

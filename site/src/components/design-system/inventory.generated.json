@@ -71,6 +71,7 @@
       "mobile/src/ui/motion.tsx",
       "mobile/src/ui/team-badge.tsx",
       "mobile/src/ui/tournament-stats.tsx",
+      "mobile/src/ui/list.tsx",
       "mobile/src/ui/upcoming-league.tsx",
       "mobile/src/components/tab-dock-scroll.tsx"
     ]
@@ -1433,11 +1434,14 @@
     "platform": "native",
     "route": false,
     "exports": [
+      "PlayerHeadToHead",
       "PlayerMatchupSplits"
     ],
     "dependencies": [
       "mobile/src/ui/text.tsx",
-      "mobile/src/ui/empty-state.tsx"
+      "mobile/src/ui/empty-state.tsx",
+      "mobile/src/ui/button.tsx",
+      "mobile/src/ui/data-table.tsx"
     ]
   },
   {
@@ -1584,9 +1588,11 @@
     "route": false,
     "exports": [
       "PlayerPhaseHeat",
+      "PlayerPhaseRecord",
       "TeamPhaseHeat"
     ],
     "dependencies": [
+      "mobile/src/ui/data-table.tsx",
       "mobile/src/ui/heat-grid.tsx",
       "mobile/src/ui/text.tsx"
     ]
@@ -2954,11 +2960,15 @@
     "route": false,
     "exports": [
       "MatchupSplitsDemo",
+      "PairTable",
+      "PlayerHeadToHead",
       "PlayerMatchupSplits"
     ],
     "dependencies": [
+      "site/src/components/ui/button.tsx",
       "site/src/components/app/empty-state.tsx",
-      "site/src/components/app/page.tsx"
+      "site/src/components/app/page.tsx",
+      "site/src/components/app/player-name.tsx"
     ]
   },
   {
@@ -3066,7 +3076,10 @@
     "platform": "web",
     "route": false,
     "exports": [
+      "PhaseRecordDemo",
+      "PhaseRecordTable",
       "PlayerPhaseHeat",
+      "PlayerPhaseRecord",
       "TeamPhaseHeat"
     ],
     "dependencies": [
@@ -4068,6 +4081,7 @@
       "site/src/components/ui/tabs.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/matchup-splits.tsx",
+      "site/src/components/app/phase-heat.tsx",
       "site/src/components/app/live-board.tsx",
       "site/src/components/app/date-strip.tsx",
       "site/src/components/app/pill-group.tsx",
