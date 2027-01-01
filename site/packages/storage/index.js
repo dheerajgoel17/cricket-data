@@ -60,3 +60,18 @@ export function saveCombo(list, name, query, max = 20) {
 }
 
 export const removeCombo = (list, name) => list.filter((c) => c.name !== name);
+
+// ---- saved keys that name a player by permanent id -------------------------------------------------------------------------------------------
+// A position in the data moves between builds, so keys are to name a player by permanent id (`player:@<pid>`, `prop:@<pid>:<stat>:<line>:<fmt>`).
+// This build only reads that form; it still writes positions, so an installed app and an open tab keep working while both forms exist.
+
+/** A saved or recent key in this build's position form. A key naming a player by id is translated, any other is returned as it is; null when the id is not in this data. */
+export function positionKey(key, ids) {
+  const hit = /^(player|prop):@([0-9a-f]{8})(?=:|$)/.exec(String(key));
+  if (!hit) return key;
+  const at = ids ? ids.indexOf(hit[2]) : -1;
+  return at < 0 ? null : `${hit[1]}:${at}${String(key).slice(hit[0].length)}`;
+}
+
+/** The saved entries that mean `key`, in whichever form each was written. */
+export const heldAs = (list, key, ids) => list.filter((k) => k === key || positionKey(k, ids) === key);

@@ -14,3 +14,5 @@ export function pushRecent(list: string[], key: string, max?: number): string[];
 export interface FilterCombo { name: string; query: string; at: number }
 export function saveCombo(list: FilterCombo[], name: string, query: string, max?: number): FilterCombo[];
 export function removeCombo(list: FilterCombo[], name: string): FilterCombo[];
+export function positionKey(key: string, ids?: string[]): string | null;
+export function heldAs(list: string[], key: string, ids?: string[]): string[];

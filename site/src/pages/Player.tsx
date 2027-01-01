@@ -4,6 +4,7 @@ import { FilterSheet } from "@/components/app/filter-sheet";
 import { LineTrail } from "@/components/app/market-panel";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { InPlayBadge } from "@/components/app/live-spot";
+import { isPid } from "@cricket/engine/player-ref.js";
 import { playerLines } from "@cricket/engine/inplay-lines.js";
 import { FilterButton } from "@/components/app/chip";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -122,7 +123,7 @@ function Gauge({ p, n, caption }: { p: number | null; n: number; caption: string
 export function PlayerPage() {
   const { store } = useData();
   const { id } = useParams();
-  const idx = Number(id);
+  const idx = isPid(id) ? store.P.id.indexOf(id) : Number(id);  // a link by permanent id, or by position
   if (!(idx >= 0 && idx < store.P.id.length)) return <EmptyState title="Unknown player" body="This player is not in the stats data." />;
   return <PlayerScreen key={idx} idx={idx} />;
 }
