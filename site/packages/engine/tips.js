@@ -253,7 +253,8 @@ function exchangeCopyKey(t) {
 }
 
 /**
- * One bet posted twice on the same channel family (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours. A sheet row and a Telegram row are separate picks even when they describe the same line (owner ruling, 2026-12-21).
+ * One bet posted twice on the same channel family (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours.
+ * A sheet row and a channel post of the same pick are one tip from 20 December (India) on, whatever their words (`sheetCopies`); before that day they stay two (owner rulings, 2026-12-21 and 2027-01-01).
  * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy an exit or add replies to, then the copy with a price of its own (not the 1.85 default), else the earliest.
  * A cross-post a moment later that changes only the line is the same bet too. Rows are never deleted; the feed and the record just count the bet once.
  * Returns the rows in their order.
@@ -264,7 +265,7 @@ export function dedupeTips(tips) {
   const groups = new Map();
   for (const t of rows) {
     if (!t?.tipster_key || t.kind === "parlay" || !t.side || t.line == null || !canonText(t) || !Number.isFinite(Date.parse(t.posted_at))) continue;
-    // Owner ruling: a sheet pick and a Telegram pick are separate bets even when they describe the same line.
+    // The word rules below stay inside one source: the sheet rewords every pick, so `sheetCopies` matches it by fixture instead.
     const source = t.source === "sheet" ? "sheet" : "other";
     const key = [pickKey(t), t.action || "back", source].join("|");
     if (!groups.has(key)) groups.set(key, []);
@@ -351,5 +352,45 @@ export function dedupeTips(tips) {
       drop.add(keep === a ? b : a);
     }
   }
+  for (const t of sheetCopies(rows.filter((row) => row && !drop.has(row)), parents)) drop.add(t);
   return rows.filter((t) => !drop.has(t));
+}
+
+/** 20 December in India. A sheet row and a channel post from here on are counted once; earlier ones keep the count they had. */
+const SHEET_ONCE_FROM = Date.parse("2026-12-19T18:30:00Z");
+// The sheet calls a team's T20 total "20 overs". At the same line on the same match the two are one number: a longer match's 20-over line sits nowhere near its innings line.
+const TEAM_TOTALS = new Set(["overs_20", "team_total_runs", "team_total_runs_bf"]);
+const fold = (v) => String(v || "").trim().toLowerCase();
+/** One pick on one match, as either source records it; "" when the row does not name its match and start, so it is never merged on a guess. */
+function fixturePickKey(t) {
+  const start = Date.parse(t.start_utc), at = Date.parse(t.posted_at);
+  if (!t.tipster_key || !t.match_key || t.kind === "parlay" || t.parent_id || !t.side || t.line == null ||
+      !Number.isFinite(start) || !(at >= SHEET_ONCE_FROM)) return "";
+  return [t.tipster_key, t.match_key, start, t.kind, TEAM_TOTALS.has(t.market) ? "team_total" : t.market || "", fold(t.team), fold(t.player_name),
+    fold(t.stat), t.side, Number(t.line), t.inn || 0, t.action || "back"].join("|");
+}
+
+/**
+ * The copies to leave out where a sheet row and a channel post are one pick. With one channel post the better copy stays: the one with an exit under it, else the graded one, else the lower odds, else the channel's.
+ * With two or more the posts are the position (an entry and what was added to it), so the sheet row, which sums them, is the one left out.
+ */
+function sheetCopies(rows, parents) {
+  const groups = new Map();
+  for (const t of rows) {
+    const key = fixturePickKey(t);
+    if (!key) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(t);
+  }
+  const odds = (t) => Number(t.odds) || Infinity;
+  const better = (a, b) => parents.has(b.id) - parents.has(a.id) || gradeRank(b) - gradeRank(a) || odds(a) - odds(b) ||
+    (a.source === "sheet") - (b.source === "sheet");
+  const out = [];
+  for (const list of groups.values()) {
+    const sheet = list.filter((t) => t.source === "sheet"), channel = list.filter((t) => t.source !== "sheet");
+    if (!sheet.length || !channel.length) continue;
+    if (channel.length === 1) out.push(...[...sheet, ...channel].sort(better).slice(1));
+    else out.push(...sheet);
+  }
+  return out;
 }
