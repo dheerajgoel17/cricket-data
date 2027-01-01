@@ -1,7 +1,18 @@
 {
- "generated_at_utc": "2027-01-01T06:40:34Z",
+ "generated_at_utc": "2027-01-01T09:52:14Z",
  "tip_late_hours": 6.0,
- "open_after_end": [],
+ "open_after_end": [
+  {
+   "match": "South Africa v England",
+   "match_id": "1525672",
+   "start_utc": "2026-12-26T12:00Z",
+   "format": "Test",
+   "ended_utc": "2026-12-30T22:00:00Z",
+   "hours_after_end": 35.9,
+   "kind": "prop",
+   "market": ""
+  }
+ ],
  "ended": {
   "1525672": "2027-01-01T00:29:40Z",
   "1528713": "2027-01-01T00:29:40Z",
@@ -102,7 +113,6 @@
   "hyd-vs-jhkd-95th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1441": "2026-12-27T13:50:53Z",
   "hyd-vs-mum-79th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143L": "2026-12-24T13:46:37Z",
   "hyd-vs-saur-104th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144A": "2026-12-29T13:53:02Z",
-  "hyh-vs-pem-28th-t20-national-t20-cup-silver-2026-match-updates-15O8": "2026-12-24T09:19:46Z",
   "idn-w-vs-phi-w-1st-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q4": "2026-12-29T03:53:44Z",
   "idn-w-vs-phi-w-2nd-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q5": "2026-12-29T09:28:38Z",
   "idn-w-vs-phi-w-3rd-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q6": "2026-12-30T04:49:25Z",
@@ -131,6 +141,7 @@
   "mgly-vs-mnp-13th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XU": "2026-12-24T13:46:37Z",
   "mgly-vs-sikm-final-vijay-hazare-trophy-plate-2026-match-updates-13XX": "2026-12-27T13:50:53Z",
   "miz-vs-nagl-15th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XW": "2026-12-24T13:46:37Z",
+  "mlr-vs-sys-19th-t20-big-bash-league-2026-27-match-updates-130J": "2027-01-01T08:49:28Z",
   "mlr-vs-syt-14th-t20-big-bash-league-2026-27-match-updates-130E": "2026-12-27T12:25:07Z",
   "mls-vs-prs-13th-t20-big-bash-league-2026-27-match-updates-130D": "2026-12-26T14:21:23Z",
   "mp-vs-rlys-93rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Z": "2026-12-27T13:50:53Z",
