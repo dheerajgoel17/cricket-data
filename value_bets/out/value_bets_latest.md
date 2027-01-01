@@ -1,4 +1,4 @@
-# Cricket value bets - 2027-01-01 19:00 IST
+# Cricket value bets - 2027-01-01 20:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -8,13 +8,13 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedl**: ok, 689 prices, 15 events
 - **feedk**: ok, 248 prices, 7 events
 - **feedg**: ok, 32 prices, 4 events
-- **feede**: ok, 378 prices, 14 events
+- **feede**: ok, 434 prices, 15 events
 - **feedf**: ok, 388 prices, 9 events
 - **feedj**: ok, 638 prices, 12 events
-- **feedh**: ok, 1644 prices, 22 events
-- **feedi**: ok, 1801 prices, 17 events
+- **feedi**: ok, 1780 prices, 18 events
+- **feedh**: ok, 1754 prices, 24 events
 
-Matches starting in next 168h: **18**, markets priced: **337**, value bets: **19** (new alerts: 0). Min edge 5%.
+Matches starting in next 168h: **19**, markets priced: **351**, value bets: **19** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -64,4 +64,4 @@ Matches starting in next 168h: **18**, markets priced: **337**, value bets: **19
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female)
 
-Runtime 135.5s. Snapshot: `odds_20270101T133052Z.jsonl.gz`
+Runtime 134.9s. Snapshot: `odds_20270101T143048Z.jsonl.gz`
