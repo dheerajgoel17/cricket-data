@@ -448,13 +448,16 @@ def test_a_newer_parser_reads_old_failures_again_and_open_tips_go_first():
     assert after["crex-a-vs-b-1-AAA"] == [1, "2026-12-30T12:00:00", crex_balls.PARSER, "bat: innings 1"]
 
 
-def test_a_stored_match_with_wrong_totals_is_read_before_one_with_nothing():
+def test_stored_matches_with_wrong_totals_take_every_other_slot():
     now = datetime(2026, 12, 30, 12, 0)
     cands = [("crex-new-gap", "2026-12-29", "u"), ("crex-old-wrong", "2024-01-05", "u"), ("crex-new-wrong", "2026-12-01", "u")]
     tried = {"crex-new-wrong": [1, "2026-12-30T11:00:00", crex_balls.PARSER, "bat: x"]}
     wrong = {"crex-old-wrong", "crex-new-wrong"}
     got = [c[0] for c in crex_balls.pick_targets(cands, tried, now, ahead=wrong)]
-    assert got == ["crex-old-wrong", "crex-new-wrong", "crex-new-gap"]  # wrong ones first, the untried of them ahead
+    assert got == ["crex-old-wrong", "crex-new-gap", "crex-new-wrong"]  # a wrong one first (the untried ahead), then one with nothing
+    many = [(f"crex-wrong-{n}", "2026-12-01", "u") for n in range(4)] + [("crex-new-gap", "2026-12-29", "u")]
+    got = [c[0] for c in crex_balls.pick_targets(many, {}, now, limit=2, ahead={c[0] for c in many[:4]})]
+    assert got == ["crex-wrong-0", "crex-new-gap"]
 
 
 def test_an_older_card_mismatch_waits_three_days():
@@ -530,3 +533,107 @@ def test_a_stored_match_short_of_its_stated_total_is_read_once_more(tmp_path):
     failed = crex_balls.record_tries({}, target, set(), now, reread={"crex-short"})
     assert crex_balls.reread_due("crex-short", failed)
     assert not crex_balls.reread_due("crex-short", crex_balls.record_tries(failed, target, set(), now, reread={"crex-short"}))
+
+
+@pytest.mark.parametrize("code,expected", [
+    ("WDW", (0, "wd", 1, False, True)),  # a wicket on a wide, as the ball card writes it ...
+    ("wd+W", (0, "wd", 1, False, True)),  # ... and as the over summary does
+    ("NBW", (0, "nb", 1, False, True)),
+    ("nb+W", (0, "nb", 1, False, True)),
+    ("4B+NB", (0, "nb+b", 5, False, False)),  # four byes and the no-ball
+    ("1b+nb", (0, "nb+b", 2, False, False)),
+    ("nbb4", (0, "nb+b", 5, False, False)),
+    ("1LB+NB", (0, "nb+lb", 2, False, False)),
+    ("5P", (0, "pen", 5, False, False)),
+])
+def test_decode_compound_codes(code, expected):
+    assert decode(code) == expected
+    assert crex_balls.unknown_codes([legal_ball(1, 1, "0.1", code, "x")]) == []
+
+
+def test_a_wicket_on_a_wide_takes_the_card_numbered_by_the_legal_balls_so_far():
+    # three legal balls, then a wide that runs the non-striker out: the ball is numbered 46.4 like the next one, its card 46.3
+    feed = over_of(1, 46, "x", "111", 1) + [legal_ball(10, 4, "46.4", "WDW", "x"), legal_ball(11, 5, "46.4", "0", "x")]
+    out = {"type": "w", "id": 12, "inning": 0, "o": "46.3", "wicketDesc": "run out (F)", "player_fkey": "s2"}
+    wide = next(b for b in parse_balls(feed + [out], "K") if b.extra_type == "wd")
+    assert (wide.total, wide.legal, wide.wicket, wide.dismissed, wide.dismissal) == (1, 0, 1, "s2", "run out")
+
+
+def test_byes_off_a_no_ball_charge_the_bowler_one_run():
+    t = totals(parse_balls([legal_ball(1, 1, "0.1", "4B+NB", "x")], "K"))[1]
+    assert (t["runs"], t["legal"], t["bat"]["s1"], t["bowl"]["x"]) == (5, 0, [0, 1, 0, 0], [0, 1])
+
+
+def test_four_run_with_overthrows_is_the_batters_runs_but_not_a_boundary():
+    balls = parse_balls(over_of(1, 0, "x", ["4", "0+4", "1+4", "2+4"], 1), "K")
+    assert [(b.bat_runs, b.non_boundary) for b in balls] == [(4, 0), (4, 1), (5, 0), (6, 1)]
+    assert totals(balls)[1]["bat"]["s1"] == [19, 4, 1, 0]  # 4 + 4 + 5 + 6, and only the first is a boundary
+
+
+def test_penalty_runs_are_their_own_entry_in_the_over_the_source_numbers_them():
+    feed = [legal_ball(100, 1, "15.1", "1", "x"), legal_ball(102, 2, "15.2", "0", "x")]
+    award = {"type": "b", "id": 101, "inning": 0, "delivery": -1, "on": 0, "o": "15.2", "b": "5P", "bf": "x", "pf": "s1"}  # filed under over 0
+    summary = {"type": "o", "id": 200, "inning": 0, "on": 15, "rb": "1.5P.2"}  # the scorer corrected the dot to a two
+    balls = parse_balls(feed + [award, summary], "K")
+    assert [(b.over, b.bat_runs, b.extra_type, b.total, b.legal) for b in balls] == [(15, 1, "", 1, 1), (15, 0, "pen", 5, 0), (15, 2, "", 2, 1)]
+    t = totals(balls)[1]
+    assert (t["runs"], t["legal"], t["bat"]["s1"], t["bowl"]["x"]) == (8, 2, [3, 3, 0, 0], [2, 3])  # the card counts the award as faced
+
+
+def test_a_ball_added_afterwards_goes_to_the_over_its_number_names():
+    late = {"type": "b", "id": 9, "inning": 0, "delivery": -1, "on": 0, "o": "31.3", "b": "4", "bf": "y", "pf": "s1"}  # filed under over 0
+    got = parse_balls([legal_ball(1, 1, "0.1", "1", "x"), late], "K")
+    assert [(b.over, b.bat_runs) for b in got] == [(0, 1), (31, 4)]
+
+
+def test_a_wicket_card_with_only_the_dismissal_number_is_read():
+    out = {"type": "w", "id": 2, "inning": 0, "o": "0.1", "dismissal": 1, "wicketDesc": ""}
+    assert parse_balls([legal_ball(1, 1, "0.1", "W", "x"), out], "K")[0].dismissal == "bowled"
+
+
+class Stalls:
+    """One feed per read, in order: a scroll that stalls serves only the newest events."""
+
+    def __init__(self, *reads):
+        self.reads = list(reads)
+
+    def capture(self, url, part, **kw):
+        return SimpleNamespace(html="", status=200), [self.reads.pop(0)]
+
+    def render(self, url, marker=None, **kw):
+        return SimpleNamespace(html="<card>", status=200)
+
+
+def test_a_read_that_begins_mid_match_is_made_again_and_the_two_put_together():
+    early, late = legal_ball(1, 1, "0.1", "4", "x"), legal_ball(3, 3, "1.1", "1", "x")
+    assert crex_balls.fetch_events(Stalls([late], [early, late]), "u") == [late, early]
+    assert crex_balls.fetch_events(Stalls([early]), "u") == [early]  # it reaches the first over: read once
+
+
+def test_a_read_still_cut_short_says_so(tmp_path, monkeypatch):
+    monkeypatch.setattr(crex_scorecard, "parse_scorecard", lambda html: card())
+    tail = [e for e in FIXTURE["events"] if not (e["type"] == "b" and e["inning"] == 0 and e["on"] == 0)]
+    target = [("crex-x", "2026-10-13", "https://src.test/x-match-updates-13W5")]
+    res = collect(Stalls(tail, tail), Store(tmp_path), target, verbose=False)
+    assert res["why"]["crex-x"] == "cut short: the feed starts at innings 1 over 2" and res["saved_ids"] == set()
+    few = [e for e in tail if e["type"] == "b"][:10]
+    res = collect(Stalls(few, few), Store(tmp_path), target, verbose=False)
+    assert res["why"]["crex-x"].startswith("cut short") and res["no_feed"] == 0  # not "no feed": the match has one
+
+
+def test_every_failed_read_keeps_a_reason_even_an_exception_without_words(tmp_path):
+    class Broken:
+        def capture(self, url, part, **kw):
+            raise TimeoutError
+
+    res = collect(Broken(), Store(tmp_path), [("crex-x", "2026-10-13", "u")], verbose=False)
+    assert res["why"]["crex-x"] == "TimeoutError" and res["failed"] == 1
+
+
+def test_a_saved_match_is_named_and_a_rejected_one_is_not(tmp_path, monkeypatch):
+    res, _ = run_collect(tmp_path, monkeypatch, FIXTURE["events"], card())
+    assert res["saved_ids"] == {"crex-x"}
+    sc = card()
+    sc.innings[1].batters[0].runs += 7
+    res, _ = run_collect(tmp_path, monkeypatch, FIXTURE["events"], sc)  # already stored by the run above, rejected now
+    assert res["saved_ids"] == set()
