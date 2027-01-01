@@ -1,4 +1,4 @@
-# Cricket value bets - 2027-01-01 06:00 IST
+# Cricket value bets - 2027-01-01 07:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
@@ -10,11 +10,11 @@ Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. St
 - **feedg**: ok, 48 prices, 6 events
 - **feede**: ok, 292 prices, 12 events
 - **feedf**: ok, 444 prices, 13 events
-- **feedj**: ok, 554 prices, 11 events
-- **feedh**: ok, 1782 prices, 26 events
-- **feedi**: ok, 2040 prices, 24 events
+- **feedh**: ok, 1782 prices, 24 events
+- **feedj**: ok, 684 prices, 12 events
+- **feedi**: ok, 2080 prices, 22 events
 
-Matches starting in next 168h: **25**, markets priced: **380**, value bets: **22** (new alerts: 9). Min edge 5%.
+Matches starting in next 168h: **25**, markets priced: **397**, value bets: **23** (new alerts: 0). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -22,6 +22,7 @@ Matches starting in next 168h: **25**, markets priced: **380**, value bets: **22
 | 01-01 09:45 IST | Melbourne Renegades vs Sydney Sixers | JR Philippe (Sydney Sixers) to Score a Fifty in the Match | JR Philippe 50+ no | 1.35 @ feedl | 1.26 | 0.8493 | 7.0% | 2.00% | medium |
 | 01-01 10:30 IST | Melbourne Renegades vs Sydney Sixers | 1st innings - Shaw, Lachlan total | Lachlan Shaw under 16.5 | 1.90 @ feedf_p | 1.80 | 0.6216 | 5.4% | 1.50% | medium |
 | 01-01 13:15 IST | Citizens Bank vs Walton | 1st innings - Das, Liton total | Liton Das under 21.5 | 1.90 @ feedf_p | 1.81 | 0.6176 | 5.0% | 1.40% | medium |
+| 01-01 13:45 IST | Brisbane Heat vs Hobart Hurricanes | G9181 batter_sixes | Bevon Jacobs under 0.5 | 2.75 @ feedi_d | 2.44 | 0.4822 | 12.6% | 1.80% | medium |
 | 01-02 04:30 IST | Northern Brave W vs Auckland Hearts W | 1st innings - Gurrey, Caitlin total | Caitlin Gurrey under 21.5 | 1.90 @ feedf_p | 1.77 | 0.6417 | 7.1% | 1.98% | medium |
 | 01-02 04:30 IST | Northern Brave W vs Auckland Hearts W | 1st innings - Wakelin, Tash total | Tash Wakelin under 14.5 | 1.90 @ feedf_p | 1.79 | 0.6289 | 6.0% | 1.67% | medium |
 | 01-02 07:45 IST | Northern Brave vs Auckland Aces | To score 50 - Sean Solia | Sean Solia 50+ no | 1.25 @ feedi_d | 1.18 | 0.8939 | 5.9% | 2.00% | medium |
@@ -46,6 +47,7 @@ Matches starting in next 168h: **25**, markets priced: **380**, value bets: **22
 - **Melbourne Renegades vs Sydney Sixers / JR Philippe (Sydney Sixers) to Score a Fifty in the Match / JR Philippe 50+ no** - why: Model 85% vs market 75% for 50+ runs; form 26.4 runs/inn recency-weighted T20 (n_eff 41.2; last 5: 28, 40, 42, 94, 19), bats in 92% of games played; at Melbourne Cricket Ground, Melbourne: 10 inns avg 22.3; vs Melbourne Renegades: 14 inns avg 34.0; context adj: opposition strength +3%. Notes: 5 market source(s) for fair price; model 0.849 vs market 0.746; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 - **Melbourne Renegades vs Sydney Sixers / 1st innings - Shaw, Lachlan total / Lachlan Shaw under 16.5** - why: Model 62% vs market 50% for under 16.5 runs; form 16.4 runs/inn recency-weighted T20 (n_eff 13.9; last 5: 36, 1, 47, 15, 4), bats in 86% of games played; at Melbourne Cricket Ground, Melbourne: 2 inns avg 14.5; vs Melbourne Renegades: 1 inns avg 1.0; context adj: opposition strength +3%. Notes: 3 market source(s) for fair price; model 0.622 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Citizens Bank vs Walton / 1st innings - Das, Liton total / Liton Das under 21.5** - why: Model 62% vs market 50% for under 21.5 runs; form 22.7 runs/inn recency-weighted T20 (n_eff 54.1; last 5: 5, 23, 44, 35, 5), bats in 97% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 74 inns avg 22.2; context adj: opposition strength -6%. Notes: 3 market source(s) for fair price; model 0.618 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
+- **Brisbane Heat vs Hobart Hurricanes / G9181 batter_sixes / Bevon Jacobs under 0.5** - why: Model 48% vs market 35% for under 0.5 sixes; form 1.7 sixes/inn recency-weighted T20 (n_eff 30.8; last 5: 6, 1, 2, 2, 0), bats in 90% of games played; at The Gabba, Brisbane: 2 inns avg 3.0; vs Hobart Hurricanes: 1 inns avg 2.0; context adj: venue environment -1%; weather: high humidity 79%. Notes: 2 market source(s) for fair price; model 0.482 vs market 0.350; assumes bet void if player doesn't bat/bowl - check book rules
 - **Northern Brave W vs Auckland Hearts W / 1st innings - Gurrey, Caitlin total / Caitlin Gurrey under 21.5** - why: Model 64% vs market 50% for under 21.5 runs; form 22.6 runs/inn recency-weighted T20 (n_eff 17.9; last 5: 15, 15, 29, 29, 4), bats in 92% of games played; at Seddon Park, Hamilton: 15 inns avg 21.7; vs Auckland Women: 1 inns avg 29.0; context adj: opposition strength +4%; weather: rain chance up to 62%, high humidity 75%, cloud cover 100%. Notes: 4 market source(s) for fair price; model 0.642 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 62% rain chance, 0.2 mm forecast during the match - shortened match or void props possible
 - **Northern Brave W vs Auckland Hearts W / 1st innings - Wakelin, Tash total / Tash Wakelin under 14.5** - why: Model 63% vs market 50% for under 14.5 runs; form 14.0 runs/inn recency-weighted T20 (n_eff 8.1; last 5: 17, 6, 0, 19, 2), bats in 88% of games played; at Seddon Park, Hamilton: 5 inns avg 25.2; context adj: opposition strength +4%; weather: rain chance up to 62%, high humidity 75%, cloud cover 100%. Notes: 3 market source(s) for fair price; model 0.629 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules; RAIN RISK: up to 62% rain chance, 0.2 mm forecast during the match - shortened match or void props possible
 - **Northern Brave vs Auckland Aces / To score 50 - Sean Solia / Sean Solia 50+ no** - why: Model 89% vs market 81% for 50+ runs; form 19.8 runs/inn recency-weighted T20 (n_eff 24.3; last 5: 45, 10, 10, 15, 8), bats in 92% of games played; at Seddon Park, Hamilton: 6 inns avg 19.0; vs Northern Districts: 14 inns avg 18.9; context adj: opposition strength +4%; weather: rain chance up to 94%, high humidity 78%, cloud cover 100%. Notes: 5 market source(s) for fair price; model 0.894 vs market 0.809; milestone: assumes loses if player doesn't bat/bowl (void if not in XI); RAIN RISK: up to 94% rain chance, 0.6 mm forecast during the match - shortened match or void props possible
@@ -66,8 +68,8 @@ Matches starting in next 168h: **25**, markets priced: **380**, value bets: **22
 - **Australia vs New Zealand / G9182 batter_fours / Henry Nicholls under 7.5** - why: Model 63% vs market 49% for under 7.5 fours; form 8.5 fours/inn recency-weighted MULTI (n_eff 27.6; last 5: 0, 6, 12, 1, 24), bats in 98% of games played; venue unknown/unmatched (venue terms neutral); vs Australia: 7 inns avg 4.3; context adj: opposition strength -5%, vs this opposition -6%. Notes: 1 market source(s) for fair price; model 0.631 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
 
 ### Suspect edges (> 30%, NOT alerted - likely a pricing/mapping error)
-- 01-02 13:00 IST Sydney Thunder vs Perth Scorchers / To score at least 50 Runs / Cameron Bancroft 50+ yes @ 7.50 (feedk_leoal): edge 32.7%, model 0.1363, market 0.2101
+- 01-02 13:00 IST Sydney Thunder vs Perth Scorchers / To score at least 50 Runs / Cameron Bancroft 50+ yes @ 7.50 (feedk_leoal): edge 30.3%, model 0.1363, market 0.2045
 
 Unmatched team names (add to mappings/teams.csv): Central Districts Stags (male), Central Hinds (W) (female), Central Hinds (Wom) (female), Central Hinds (Women) (female), Central Hinds (female), Central Hinds W (female), Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 191.2s. Snapshot: `odds_20270101T003047Z.jsonl.gz`
+Runtime 142.1s. Snapshot: `odds_20270101T013048Z.jsonl.gz`
