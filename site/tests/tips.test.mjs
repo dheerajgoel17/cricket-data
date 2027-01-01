@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { gradeTip, normalizeIngestTip, tipPnlU, tipSideOutcome, tipsterAggregates } from "@cricket/engine/tips.js";
+import { addOnPositions, dedupeTips, gradeTip, normalizeIngestTip, tipPnlU, tipSideOutcome, tipsterAggregates } from "@cricket/engine/tips.js";
 import { parseTipText, tipMarketText } from "@cricket/engine/tips-parse.js";
 
 test("side outcome and pnl (hand-computed)", () => {
@@ -410,4 +410,26 @@ test("dedupeTips: a sheet row that sums an entry and its add-on leaves the two p
   const more = { ...pick, id: "tg:c:10", source: "telegram", odds: 2.78, units: 0.5, pnl_u: -0.5, posted_at: "2026-12-31T10:24:00Z", text: "0.5 more" };
   const sheet = { ...pick, id: "sheet:s:20261231:bb", source: "sheet", odds: 2.5, units: 2.5, pnl_u: -2.5, posted_at: "2026-12-31T08:45:00Z", text: "AS vs MS\nStars" };
   assert.deepEqual(dedupeTips([sheet, entry, more]).map((t) => t.id), [entry.id, more.id]);
+});
+
+test("copies at different prices count once, at the lower one", () => {
+  const post = (id, odds, source) => ({ id, source, tipster_key: "sample", posted_at: `2026-12-26T10:0${id}:00Z`, kind: "fancy", market: "match_winner", team: "Stars", side: "over",
+    line: 0.5, odds, units: 1, status: "won", pnl_u: odds - 1, match_key: "Stars vs Heat", text: "Stars to win" });
+  assert.deepEqual(dedupeTips([post("1", 1.9, "telegram"), post("2", 1.7, "twitter")]).map((t) => t.id), ["2"]);
+  const before = (row) => ({ ...row, posted_at: row.posted_at.replace("12-26", "12-18") });  // before 20 December the count stays as it was
+  assert.deepEqual(dedupeTips([before(post("1", 1.9, "telegram")), before(post("2", 1.7, "twitter"))]).map((t) => t.id), ["1"]);
+  assert.deepEqual(dedupeTips([post("1", 1.85, "telegram"), post("2", 2.1, "twitter")]).map((t) => t.id), ["2"]); // 1.85 is the price filled in for a post that names none
+});
+
+test("an add-on joins its position instead of counting again", () => {
+  const entry = { id: "a", tipster_key: "sample", posted_at: "2026-12-26T10:00:00Z", kind: "fancy", market: "overs_6", team: "Stars", side: "over", line: 44.5,
+    action: "back", odds: 2, units: 1, status: "won", pnl_u: 1, match_key: "Stars vs Heat", text: "Stars 6 over 45 yes" };
+  const more = { ...entry, id: "b", posted_at: "2026-12-26T10:05:00Z", units: 0.5, pnl_u: 0.5, text: "0.5 More" };
+  assert.deepEqual([...addOnPositions([entry, { ...more, parent_id: "a" }])], [["a", { units: 1.5, pnl_u: 1.5 }], ["b", { status: "position_entry", pnl_u: null }]]);
+  assert.deepEqual([...addOnPositions([entry, { ...more, text: "Stars 6 over 45 yes, add more" }])].map(([id]) => id), ["a", "b"]);
+  // another pick, another day, a reply that adds nothing, or an open entry: left as they are
+  for (const other of [{ ...more, line: 50.5 }, { ...more, posted_at: "2026-12-28T10:05:00Z" }, { ...more, parent_id: "a", text: "still on" }])
+    assert.equal(addOnPositions([entry, other]).size, 0);
+  assert.equal(addOnPositions([{ ...entry, status: "open", pnl_u: null }, { ...more, parent_id: "a" }]).size, 0);
+  assert.equal(addOnPositions([entry, more].map((row) => ({ ...row, posted_at: row.posted_at.replace("12-26", "12-18") }))).size, 0);
 });
