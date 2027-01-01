@@ -52,7 +52,7 @@ export function onNewToken(known: string | undefined, fn: () => void): (token: {
   };
 }
 
-const SCREENS = /^\/(saved|notifications|fixture\/[A-Za-z0-9%._~-]+(\/fancy)?|player\/\d+(\?[A-Za-z0-9_=&.%-]*)?)$/;
+const SCREENS = /^\/(saved|notifications|fixture\/[A-Za-z0-9%._~-]+(\/fancy)?|player\/(\d+|[0-9a-f]{8})(\?[A-Za-z0-9_=&.%-]*)?)$/;
 
 /** The screen a tapped notification opens: only the app's own match, player and saved screens, whatever the message says. */
 export function appPathFromData(data: unknown): string | null {

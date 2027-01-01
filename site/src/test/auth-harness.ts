@@ -88,6 +88,10 @@ export function mockSupabaseModule() {
                       items.get(uid)?.delete(key);
                       return Promise.resolve({ error: null });
                     },
+                    in(_c2: string, keys: string[]) {
+                      for (const key of keys) items.get(uid)?.delete(key);
+                      return Promise.resolve({ error: null });
+                    },
                   };
                 },
               };

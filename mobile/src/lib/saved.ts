@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { pushRecent, removeCombo, saveCombo, toggleKey } from "@cricket/storage";
+import { heldAs, positionKey, pushRecent, removeCombo, saveCombo } from "@cricket/storage";
 
 type FilterCombo = { name: string; query: string; at: number };
 import { useAuth } from "@/lib/auth";
 import { getSupabase } from "@/lib/supabase";
 import { storage } from "@/lib/storage";
+import { useStore } from "@/lib/use-store";
 
 const SAVED = "cph-saved", COMBOS = "cph-combos", RECENTS = "cph-recents", MERGED = "cph-saved-merged";
 const NONE: string[] = [], NO_COMBOS: FilterCombo[] = [];
@@ -13,6 +14,11 @@ const NONE: string[] = [], NO_COMBOS: FilterCombo[] = [];
 function useStored<T>(key: string, empty: T): T {
   return useSyncExternalStore((fn) => storage.subscribe(key, fn), () => storage.get(key, empty), () => empty);
 }
+
+/** The loaded data's player ids (never loads the data by itself). */
+const useIds = () => useStore({ enabled: false }).data?.store?.P?.id as string[] | undefined;
+/** Keys by this build's position, whichever form each was stored in. */
+const byPosition = (keys: string[], ids?: string[]) => [...new Set(keys.map((k) => positionKey(k, ids)).filter((k): k is string => k != null))];
 
 export const propKey = (idx: number, stat: string, line: number, fmt: number | string) => `prop:${idx}:${stat}:${line}:${fmt}`;
 
@@ -72,6 +78,7 @@ async function mergeLocalOnce(userId: string) {
 
 /** Account watchlist. Logged out: empty; `toggle` opens sign-in and returns false. */
 export function useSaved() {
+  const ids = useIds();
   const { user, requireSignIn } = useAuth();
   const client = useQueryClient();
   const uid = user?.id ?? null;
@@ -86,19 +93,20 @@ export function useSaved() {
     if (!requireSignIn() || !uid) return false;
     const sb = getSupabase();
     if (!sb) return false;
-    const r = toggleKey(client.getQueryData<string[]>(savedKey(uid)) ?? NONE, key);
-    setKeys(client, uid, () => r.list);
+    const cur = client.getQueryData<string[]>(savedKey(uid)) ?? NONE;
+    const held = heldAs(cur, key, ids), on = !held.length;
+    setKeys(client, uid, () => (on ? [...cur, key] : cur.filter((k) => !held.includes(k))));
     const reread = () => void client.invalidateQueries({ queryKey: savedKey(uid) });
-    if (r.on) {
+    if (on) {
       void addSaved(client, uid, key).then((ok) => { if (!ok) reread(); });
     } else {
-      void sb.from("saved_items").delete().eq("user_id", uid).eq("key", key).then(({ error }) => {
+      void sb.from("saved_items").delete().eq("user_id", uid).in("key", held).then(({ error }) => {
         reread();
         if (!error) tell(false);
       });
     }
-    return r.on;
-  }, [client, requireSignIn, uid]);
+    return on;
+  }, [client, ids, requireSignIn, uid]);
 
   /** Removes every saved line; the list comes back if the delete fails. */
   const clearAll = useCallback(() => {
@@ -112,7 +120,8 @@ export function useSaved() {
     });
   }, [client, list, uid]);
 
-  return { list, has: (k: string) => list.includes(k), toggle, clearAll };
+  const view = useMemo(() => byPosition(list, ids), [list, ids]);
+  return { list: view, has: (k: string) => view.includes(k), toggle, clearAll };
 }
 
 export function useCombos() {
@@ -155,6 +164,7 @@ export function useCombos() {
 }
 
 export function useRecents() {
-  return { recents: useStored(RECENTS, NONE) as string[] };
+  const stored = useStored(RECENTS, NONE) as string[], ids = useIds();
+  return { recents: useMemo(() => byPosition(stored, ids), [stored, ids]) };
 }
 export const pushRecentPlayer = (idx: number) => storage.set(RECENTS, pushRecent(storage.get(RECENTS, NONE), `player:${idx}`));

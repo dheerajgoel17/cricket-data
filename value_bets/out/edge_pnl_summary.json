@@ -1,7 +1,7 @@
 {
- "generated_at_utc": "2027-01-01T10:36:29Z",
- "n": 404,
- "pnl_u": 17.282,
+ "generated_at_utc": "2027-01-01T11:38:40Z",
+ "n": 405,
+ "pnl_u": 16.282,
  "by": {
   "model|?|batter_fours": {
    "n": 121,
@@ -20,12 +20,12 @@
    "pnl_u": -0.32
   },
   "model|?|batter_runs": {
-   "n": 84,
+   "n": 85,
    "won": 37,
-   "lost": 33,
+   "lost": 34,
    "push": 0,
    "void": 14,
-   "pnl_u": -0.913
+   "pnl_u": -1.913
   },
   "model|?|bowler_wickets": {
    "n": 22,
