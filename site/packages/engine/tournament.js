@@ -322,9 +322,21 @@ const SEASON = /\b(?:19|20)\d{2}(?: \d{2,4})?\b/g; // "2026", "2026 27"; any oth
 const spelled = (name) => norm(name).replace(SEASON, " ").replace(/\bc?wc\b/g, "world cup").replace(/\bcricket world cup\b/g, "world cup").replace(/\bplay ?offs?\b/g, "playoff").replace(/\btrophy (?:elite|plate)\b/g, "trophy");
 const ALIAS = { bbl: "big bash", wbbl: "women big bash", wpl: "women premier", ipl: "indian premier", psl: "pakistan super", cpl: "caribbean premier", lpl: "lanka premier", bpl: "bangladesh premier", ilt20: "international" };
 
+/** Two feeds' names for one competition (`SAME_COMPETITION` in `src/cricket_site/parse.py`). */
+const SAME_COMPETITION = [
+  ["Men's CWC Challenge League A", "CWC Challenge League"],
+  ["Men's T20 World Cup Asia Sub-Regional Qualifier A", "ICC Men's T20 World Cup Sub Regional Asia Qualifier A"],
+  ["Men's T20 World Cup Asia Sub-Regional Qualifier B", "ICC Men's T20 World Cup Sub Regional Asia Qualifier B"],
+  ["Bhutan T20I Tri-Series", "Bhutan Tri-Nation T20I Series"],
+  ["ODI Tri Series in Pakistan", "Pakistan ODI Tri-Series"],
+];
+const plainName = (name) => spelled(name).split(" ").filter(Boolean).join(" ");
+const SAME = new Map(SAME_COMPETITION.map(([a, b]) => [plainName(a), plainName(b)]));
+
 /** A competition's name reduced to the words that tell it apart, so the schedule's "Women's Big Bash League 2026-27" and the data's "Women's Big Bash League" meet. `female` adds "women" for a women's fixture whose series name does not say it. Same rule as `league_key` in `src/cricket_site/crex_assets.py`. */
 export function seriesKey(name, female = false) {
-  const t = [...new Set(spelled(name).split(" ").flatMap((w) => (ALIAS[w] ? ALIAS[w].split(" ") : [w])).map((w) => (w === "womens" ? "women" : w)).filter((w) => w && !STOP.has(w)))];
+  const plain = plainName(name);
+  const t = [...new Set((SAME.get(plain) ?? plain).split(" ").flatMap((w) => (ALIAS[w] ? ALIAS[w].split(" ") : [w])).map((w) => (w === "womens" ? "women" : w)).filter((w) => w && !STOP.has(w)))];
   const k = t.filter((w) => w !== "women"); // the words keep their order ("India tour of England" is not "England tour of India"); "women" goes first
   return [...(female || t.includes("women") ? ["women"] : []), ...k].join(" ");
 }
