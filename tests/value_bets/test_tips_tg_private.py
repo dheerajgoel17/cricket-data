@@ -1,6 +1,16 @@
 import asyncio
+from pathlib import Path
 
 from value_bets.tips_tg_private import _channel_entity, _channel_peer
+
+
+def test_a_pull_request_run_is_apart_from_the_live_poll_and_has_no_telegram_session():
+    text = (Path(__file__).resolve().parents[2] / ".github/workflows/tips-poll.yml").read_text()
+    group = next(line for line in text.splitlines() if line.startswith("  group: tips-poll"))
+    assert "github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) ||" in group
+    for name in ("TIPS_TG_API_ID", "TIPS_TG_API_HASH", "TIPS_TG_SESSION"):
+        assert f"{name}: ${{{{ github.event_name != 'pull_request' && secrets.{name} || '' }}}}" in text
+        assert text.count(f"secrets.{name}") == 1
 
 
 def test_private_channel_uses_entity_cached_by_dialog():
