@@ -10,6 +10,7 @@ import { tipPosted } from "@cricket/engine/tip-label.js";
 const UA = "cricket-props-hub-tips/0.1 (server)";
 const FETCH_MS = 8000;
 const CASHOUT_STATUSES = ["won", "lost", "push"];
+const COPY_DAYS = 3;  // how far past a record window to look for the other copy of a pick
 
 function empty(extra = {}) {
   return { asOf: new Date().toISOString(), tips: [], tipsters: [], ...extra };
@@ -112,7 +113,9 @@ export async function loadTips(query = {}, client = db()) {
   if (String(query.record) === "1") {
     if (!from || !to) return empty({ error: "record needs from and to" });
     const cols = "id,parent_id,trade_leg,posted_at,created_at,source,start_utc,tipster_key,tipster_name,status,pnl_u,result_value,settled_at,match_key,kind,market,team,side,line,inn,player_id,player_name,stat,text,units,odds,action";
-    const win = `posted_at=gte.${encodeURIComponent(from)}&posted_at=lt.${encodeURIComponent(to)}`;
+    // A sheet row and the channel post it repeats can be posted a day apart, so copies are counted once over a wider read and the window is cut afterwards.
+    const edge = (iso, days) => new Date(Date.parse(iso) + days * 86_400_000).toISOString();
+    const win = `posted_at=gte.${encodeURIComponent(edge(from, -COPY_DAYS))}&posted_at=lt.${encodeURIComponent(edge(to, COPY_DAYS))}`;
     const rowsOf = async (filter) => {
       const rows = [];
       for (let offset = 0; offset < 10000; offset += 1000) {
@@ -138,8 +141,8 @@ export async function loadTips(query = {}, client = db()) {
     return {
       asOf: new Date().toISOString(), tips: [], tipsters: [],
       record: settledTips.map((t) => (positions.has(t.id) ? { ...t, ...positions.get(t.id) } : t))
-        .filter((t) => CASHOUT_STATUSES.includes(t.status) && Number.isFinite(t.pnl_u)).map(words),
-      open: dedupeTips(open.filter(isTip)).map(words),
+        .filter((t) => CASHOUT_STATUSES.includes(t.status) && Number.isFinite(t.pnl_u) && inWindow(t)).map(words),
+      open: dedupeTips(open.filter(isTip)).filter(inWindow).map(words),
       first: Array.isArray(firstRow) && firstRow[0] ? firstRow[0].posted_at : "",
     };
   }
@@ -148,7 +151,10 @@ export async function loadTips(query = {}, client = db()) {
   const [ar, faces, ur] = await Promise.all([read(`tips?${aggQs}`), read("tipsters?select=tipster_key,avatar,sources"),
     read("tips?select=*,tipsters(avatar)&parent_id=not.is.null&order=posted_at.desc&limit=300")]);
   const settled = ar.ok ? await ar.json() : [];
-  const settledTips = dedupeTips(Array.isArray(settled) ? settled.filter(isTip) : []);  // one bet posted on two channels counts once
+  const graded = Array.isArray(settled) ? settled.filter(isTip) : [];
+  const settledTips = dedupeTips(graded);  // one bet posted on two channels counts once
+  const counted = new Set(settledTips.map((t) => t.id));
+  const copies = new Set(graded.filter((t) => !counted.has(t.id)).map((t) => t.id));  // left out of the list too, whichever day its other copy is on
   const positions = cashoutPositions(settledTips);
   const project = (t) => positions.has(t.id) ? { ...t, ...positions.get(t.id) } : t;
   const rawTips = [];
@@ -196,7 +202,7 @@ export async function loadTips(query = {}, client = db()) {
     closedBy.set(parent.id, { exit_odds: u.odds, exit_how: /green/i.test(u.text || "") ? "green" : "exit",
       ...(estimated ? { exit_price_estimated: true } : {}) });
   }
-  const tips = dedupeTips(rawTips).slice(0, limit).map((row) => ({ ...withFace(row), ...closedBy.get(row.id), ...removedBy.get(row.id) }));
+  const tips = dedupeTips(rawTips.filter((t) => !copies.has(t.id))).slice(0, limit).map((row) => ({ ...withFace(row), ...closedBy.get(row.id), ...removedBy.get(row.id) }));
 
   const tipsterRows = faces.ok ? await faces.json() : [];
   const byKey = new Map((Array.isArray(tipsterRows) ? tipsterRows : []).map((t) => [t.tipster_key, t]));
