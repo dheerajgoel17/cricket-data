@@ -12,6 +12,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from collections import defaultdict
+from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from math import prod
 from pathlib import Path
@@ -49,18 +50,22 @@ from .tips_parse import (
 from .util import now_utc, parse_ts
 
 
-def qualifies(m: dict) -> int:
-    """The 80% rule, judged against the overs scheduled when the bet was struck (docs/BETTING_RULES.md 2.2).
+def exchange_qualifies(m: dict) -> int:
+    """The 80% rule of the exchanges (at least 80%), judged against the overs scheduled when the bet was struck (docs/BETTING_RULES.md 2.2).
 
     A pick posted before the start of a match that was then cut before a ball (rain: 50 overs became 30) was priced for the full length, so
     the books measure 80% against the full length: a 10% cut still stands, a 40% cut voids. ``judge_overs`` carries that length; without it the
-    scorecard's own scheduled overs are used (a pick posted after the cut is priced for the new length).
+    scorecard's own scheduled overs are used (a pick posted after the cut is priced for the new length). Saved in-play lines and the site's
+    own statistics are graded by this rule."""
+    return _qualifies_as_scheduled({**m, "overs": m["judge_overs"]} if m.get("judge_overs") else m)
 
-    For tips an innings cut short must have had MORE than 80% of those balls (owner ruling, 1 Jan 2027): 16 of 20 overs is not enough. The
-    site's own statistics keep the exchange rule (at least 80%)."""
-    priced = {**m, "overs": m["judge_overs"]} if m.get("judge_overs") else m
-    if not _qualifies_as_scheduled(priced):
+
+def qualifies(m: dict) -> int:
+    """The rule for tipster tips: `exchange_qualifies`, and an innings cut short must have had MORE than 80% of its scheduled balls
+    (owner ruling, 1 Jan 2027): 16 of 20 overs is not enough."""
+    if not exchange_qualifies(m):
         return 0
+    priced = {**m, "overs": m["judge_overs"]} if m.get("judge_overs") else m
     if priced["fmt"] in MULTI_DAY_FMTS:
         return 1
     full = INN_LEN[priced["fmt"]]
@@ -877,7 +882,8 @@ def _archive_player(tip: dict, arc: dict) -> tuple[str | None, Any]:
     return pid, value
 
 
-def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first: bool, day: int = 0, line: float | None = None) -> tuple[Any, bool]:
+def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first: bool, day: int = 0, line: float | None = None,
+                 valid: Callable[[dict], int] = qualifies) -> tuple[Any, bool]:
     innings = m.get("innings") or []
     if not innings:
         return None, False
@@ -886,7 +892,7 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
     if stat.startswith("fow"):  # the side's score when its nth wicket fell; an innings that ends with fewer wickets counts its final total
         rows = [i for i in innings if i["team"] == side]
         rows = rows[inn - 1:inn] if inn else rows
-        short = m["fmt"] not in MULTI_DAY_FMTS and not qualifies(m)
+        short = m["fmt"] not in MULTI_DAY_FMTS and not valid(m)
         if len(rows) != 1 or m.get("incomplete"):
             return None, short
         fow, n = rows[0].get("fow"), int(stat[3:])
@@ -934,7 +940,7 @@ def _fancy_value(m: dict, side: str, stat: str, inn: int, overs: int, bat_first:
         sched = (m.get("judge_overs") or m.get("overs") or INN_LEN.get(m["fmt"], 0)) * m["bpo"]
         if not (sched and all(i["wkts"] >= 10 or i["balls"] >= sched for i in rows)):
             return None, True
-    elif not qualifies(m):
+    elif not valid(m):
         return None, True
     field = {"runs": "runs", "fours": "f4", "sixes": "f6", "dismissals": "wkts"}[stat]
     return (sum(i[field] for i in rows), False) if all(i.get(field) is not None for i in rows) else (None, False)
