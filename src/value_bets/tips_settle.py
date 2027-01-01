@@ -26,7 +26,7 @@ from cricket_site.crex_doc import balls_doc
 from cricket_site.guard import max_len_s
 from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, NOT_A_WICKET, OVERS_QUAL, parse_match
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
-from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
+from cricket_site.sides import ONE_TEAM, UNSCOPED_GEOGRAPHY, alike, same_pair
 
 from . import archive, ledger, tips_auction, tips_glossary, tipster_settings
 from .tips_parse import (
@@ -375,6 +375,13 @@ def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
     return hits[0] if len(hits) == 1 else None
 
 
+def _initials(side: str) -> set[str]:
+    """The initials a side goes by under any of its names ("Northern Brave" is still written "ND", for Northern Districts)."""
+    bare = _WOMEN.sub("", side).strip()
+    names = (bare, ONE_TEAM.get(bare, bare), *(old for old, new in ONE_TEAM.items() if new == bare))
+    return {"".join(word[0] for word in re.findall(r"[A-Za-z]+", n)).upper() for n in names}
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female) or _other_gender(name, female, sides):
         return None
@@ -399,8 +406,7 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     exact = [s for s in sides if archive.team_key(s) == key]
     hits = exact or [
         s for s in sides if (alike(name, s) and not _other_franchise(name, s) and _fits_national(name, s)) or (
-            re.fullmatch(r"[A-Z]{2}", name)
-            and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
+            re.fullmatch(r"[A-Z]{2}", name) and name in _initials(s)
         ) or _code_hit(name, s, female, prefix)
     ]
     if len(hits) == 1:
