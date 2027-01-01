@@ -33,7 +33,7 @@ export function GridTable({ g, teamIdx, line }: { g: Grid; teamIdx: number; line
           const k = vals.filter((v: number) => v > line).length;
           return (
             <tr key={p} className="border-b border-hairline last:border-b-0">
-              <td className="sticky left-0 z-10 whitespace-nowrap bg-card px-3 py-tight"><Link to={`/player/${p}`} className="flex items-center gap-tight hover:text-primary"><PlayerBadge idx={p} size="xs" /><PlayerName idx={p} /></Link></td>
+              <td className="sticky left-0 z-10 whitespace-nowrap bg-card px-3 py-tight"><Link to={store.playerPath(p)} className="flex items-center gap-tight hover:text-primary"><PlayerBadge idx={p} size="xs" /><PlayerName idx={p} /></Link></td>
               <td className="px-2 text-center font-label text-primary">{vals.length ? `${k}/${vals.length}` : "–"}</td>
               {g.fx.map((m) => { const x = map.get(m); return (
                 <td key={m} className={cn("px-1 py-hair text-center", !x && xi?.has(m) && store.M.xq?.[m] !== 0 && "bg-secondary/60")}>{x ? <span className={cn("inline-block min-w-8 rounded-md px-1.5 py-hair font-label", heatClass(heatStep(x[g.def.key], line)))}>{x[g.def.key]}</span>
@@ -66,7 +66,7 @@ export function TrendCards({ grids, line, minHit, stat }: { grids: { g: Grid; te
         <motion.li key={`${i.p}-${i.team}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(n, 6) * 0.025, duration: T_ENTER }}
           className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
           <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-card">
-            <Link to={`/player/${i.p}`}>
+            <Link to={store.playerPath(i.p)}>
               <ItemMedia><PlayerBadge idx={i.p} size="md" /></ItemMedia>
               <ItemContent className="min-w-0 gap-hair">
                 <ItemTitle className="max-w-full"><span className="truncate"><PlayerName idx={i.p} /></span><TeamFlag name={store.teamName(i.team)} /></ItemTitle>

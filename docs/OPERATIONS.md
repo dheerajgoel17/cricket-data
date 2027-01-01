@@ -177,7 +177,7 @@ The status page and the data guard say what is wrong only to someone who looks. 
 One open issue per label. A finding that was not listed before adds a comment, so the owner hears of a second stuck match too; a changed wording only edits the body; a duplicate opened by two runs at once is closed. When the condition clears the issue gets a "Cleared" comment and closes itself; the next episode opens a new issue. A condition that could not be judged this run (file missing or stale, API error) leaves its issue as it is. Alert text names matches, formats, market keys and run numbers only: never a hostname, a secret or a tip's text. Permissions are `contents: read`, `issues: write`, `actions: read`; only `GITHUB_TOKEN`. To see what it would do without writing: `GITHUB_TOKEN=<a read token> PYTHONPATH=src python -m cricket_site.alerts --repo <owner>/<name> --dry-run`. To silence one alert, close its issue: the next run reopens it only if the condition still holds, so fix the cause (the schedule row, the settlement gap, the failing step).
 
 ## Health checks
-* Site: `/data/meta.json` (`built_at`, `newest_base`, `newest_provisional`), `/sitemap.xml`, a deep link like `/player/<idx>`.
+* Site: `/data/meta.json` (`built_at`, `newest_base`, `newest_provisional`), `/sitemap.xml`, a deep link like `/player/<player id>`.
 * API: `POST /api/ask {"question":"..."}` returns a plan (503 = no key; 429 = rate limit; 502 = provider error: client falls back).
 * Supabase: `select count(*) from assets;` should approach ~5.5k after the backfill.
 * CI: all four checks on PRs (`build`, `site-js`, `test (3.10)`, `test (3.12)`).

@@ -97,7 +97,7 @@ export function GridTable({ g, teamIdx, line }: { g: Grid; teamIdx: number; line
           const vals = g.fx.filter((m) => map.has(m)).map((m) => map.get(m)[g.def.key] as number);
           const k = vals.filter((v) => v > line).length;
           return (
-            <Press scale={1} key={p} onPress={() => push(`/player/${p}`)} accessibilityRole="button" accessibilityLabel={label(p)} style={({ pressed }) => [styles.cell, styles.rowStart, pressed && state.pressed]}>
+            <Press scale={1} key={p} onPress={() => push(store.playerPath(p))} accessibilityRole="button" accessibilityLabel={label(p)} style={({ pressed }) => [styles.cell, styles.rowStart, pressed && state.pressed]}>
               <View style={{ width: NAME_W, flexDirection: "row", alignItems: "center", gap: space.tight }}>
                 <PlayerAvatar pid={store.P.id[p]} team={store.teamName(teamIdx)} size={28} name={label(p)} />
                 <Text style={styles.name} numberOfLines={1}>{label(p)}</Text>
@@ -158,7 +158,7 @@ export function TrendList({ grids, line, minHit, stat }: { grids: { g: Grid; tea
       {list.map((i, n) => (
         <TrendRow key={`${i.p}-${i.team}`} i={n} pid={store.P.id[i.p]} team={store.teamName(i.team)} name={who(i.p)} line={line} rate={i.rate} fair={odds(i.rate ? 1 / i.rate : null)}
           desc={<><Text style={{ color: color.primary }}>O {line} {label}</Text><Text style={{ color: color["muted-foreground"] }}> · {i.k}/{i.vals.length}</Text></>}
-          last={i.vals.slice(-10).map((v: number) => ({ v, s: v > line ? "hit" : v < line ? "miss" : "push" }))} onPress={() => push(`/player/${i.p}`)} />
+          last={i.vals.slice(-10).map((v: number) => ({ v, s: v > line ? "hit" : v < line ? "miss" : "push" }))} onPress={() => push(store.playerPath(i.p))} />
       ))}
     </View>
   );

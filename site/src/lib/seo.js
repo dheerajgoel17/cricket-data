@@ -88,6 +88,7 @@ export function pageMeta(pathname, pageTitle = "") {
   if (NOINDEX_PREFIXES.some((p) => path === p.slice(0, -1) || path.startsWith(p))) {
     return { description: DEFAULT_DESC, noindex: true };
   }
+  if (/^\/player\/\d{1,6}\/?$/.test(path)) return { description: DEFAULT_DESC, noindex: true }; // an old link by position: it names no one for sure
   const seg = path.split("/").filter(Boolean)[0] || "";
   const hidden = UNLISTED[UNLISTED_ALIAS[seg] || seg];
   const fixed = ROUTES[seg];

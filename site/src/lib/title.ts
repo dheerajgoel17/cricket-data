@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { CARD_V, cardPath } from "@cricket/engine/card-path.js";
+import { isPid } from "@cricket/engine/player-ref.js";
 import { fixtureScoreTitle } from "@cricket/engine/live.js";
 import { fullTitle, pageMeta, shareMetas } from "./seo.js";
 
@@ -45,7 +46,7 @@ export function syncMeta(pathname: string, canonicalPathname = pathname) {
   const url = `${location.origin}${path}`;
   const kind = /^\/(player|fixture|venue)\/([^/?#]+)/.exec(path);
   const image = share.image ? `${location.origin}${share.image}` : kind
-    ? `${location.origin}${cardPath(kind[1] === "player" ? { p: kind[2] } : kind[1] === "venue" ? { v: kind[2] } : { f: kind[2] })}`
+    ? `${location.origin}${cardPath(kind[1] === "player" ? (isPid(kind[2]) ? { pid: kind[2] } : { p: kind[2] }) : kind[1] === "venue" ? { v: kind[2] } : { f: kind[2] })}`
     : `${location.origin}/og.png?v=${CARD_V}`;
   const ogUrl = kind ? `${location.origin}/share${path}` : url;
   let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');

@@ -504,7 +504,7 @@ function TopBatters({ ms, scope, teamName }: { ms: number[]; scope: number; team
         <Text style={styles.note}>{scope < 0 ? `highest score in the match, last ${t.n} matches` : `${teamName} batting first, last ${t.n} matches`}</Text>
       </View>
       {t.rows.map((r) => (
-        <Press scale={1} key={r.player} onPress={() => push(`/player/${r.player}`)} accessibilityRole="button" style={({ pressed }) => [styles.topRow, pressed && state.pressed]}>
+        <Press scale={1} key={r.player} onPress={() => push(store.playerPath(r.player))} accessibilityRole="button" style={({ pressed }) => [styles.topRow, pressed && state.pressed]}>
           <View style={[styles.topFill, { width: `${(r.pSole / max) * 100}%` }]} />
           <PlayerAvatar pid={store.P.id[r.player]} team={store.teamName(store.P.tm[r.player])} size={36} name={r.name} />
           <View style={{ flex: 1, minWidth: 0 }}>

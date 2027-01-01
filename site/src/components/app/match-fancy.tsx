@@ -570,7 +570,7 @@ function TopBatters({ ms, scope, teamName }: { ms: number[]; scope: number; team
           <motion.li key={r.player} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.03, duration: T_ENTER, ease: EASE }} className="relative border-t border-hairline">
             <motion.span aria-hidden className="absolute inset-y-0 left-0 origin-left bg-primary/10" style={{ width: `${(r.pSole / max) * 100}%` }} initial={reduce ? false : { scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: T_ENTER, delay: Math.min(i, 8) * 0.03, ease: EASE }} />
             <Item asChild size="sm" className="relative rounded-none border-0 px-inset py-snug transition-colors active:bg-accent">
-              <Link to={`/player/${r.player}`}>
+              <Link to={store.playerPath(r.player)}>
                 <ItemMedia><PlayerBadge idx={r.player} size="sm" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair"><ItemTitle className="max-w-full text-body font-label"><span className="truncate">{r.name}</span></ItemTitle><ItemDescription className="text-callout">{r.sole} sole{r.tied ? ` + ${r.tied} tied` : ""} of {t.n}</ItemDescription></ItemContent>
                 <ItemActions className="grid justify-items-end text-right"><AnimatedNumber className="text-body font-label tabular-nums text-primary" value={r.pSole} format={pct1} /><span className="text-footnote text-muted-foreground">fair {odds(r.fairSole)}</span></ItemActions>

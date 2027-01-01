@@ -182,15 +182,16 @@ test("a page with no prebuilt HTML gets its own title, or 404 when the data has 
   process.env.DATA_WRAP_KEY = "test-only";
   try {
     const shell = '<html><head><title>Fancy.cash: free cricket stats and data</title><meta name="robots" content="index, follow, max-image-preview:large" /><meta property="og:title" content="Fancy.cash: free cricket stats and data" /></head><body></body></html>';
-    const index = { players: { nm: ["Ada One", "Bo Two"] }, teams: [{ n: "Alpha" }], venues: ["Green Park"], events: ["Test League"] };
+    const index = { players: { id: ["0a1b2c3d", "9b6e1b3f"], nm: ["Ada One", "Bo Two"] }, teams: [{ n: "Alpha" }], venues: ["Green Park"], events: ["Test League"] };
     const env = { DATA_WRAP_KEY: "test-only", ASSETS: assets({ "/": shell, "/data/index.json": JSON.stringify(index) }) };
     const get = (path) => worker.fetch(new Request("https://fallback.example" + path, { headers: { "user-agent": "Mozilla/5.0 Chrome/120.0" } }), env);
-    const known = await get("/player/1");
+    const known = await get("/player/9b6e1b3f");
     assert.equal(known.status, 200);
     const html = await known.text();
     assert.match(html, /<title>Bo Two: stats, hit rates and form \| Fancy\.cash<\/title>/);
     assert.match(html, /og:title" content="Bo Two: stats, hit rates and form \| Fancy\.cash"/);
     assert.match(await (await get("/venue/0")).text(), /<title>Green Park: ground stats/);
+    assert.match(await (await get("/player/1")).text(), /<title>Old player link \| Fancy\.cash<\/title>/);
     const gone = await get("/player/7");
     assert.equal(gone.status, 404);
     const body = await gone.text();

@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2027-01-01 — web and app: player links go by permanent id
+
+- **Paths:** `site/src/pages/Player.tsx`, `mobile/src/app/player/[idx].tsx`, `mobile/src/app/saved.tsx`, `engine/player-ref.js`, `@cricket/storage`.
+- **Changed:** every player link and saved key names the player by id. An old number-only link shows "This is an old player link" with the number's current holder by name and a button; the app's Saved lines screen lists older saved items by stat and line, without a name, with "Remove old items". Both use the existing `EmptyState` and `Button`; no new variant.
+- **Callers:** every player link (web and app), the player page, Saved lines.
+
 ## 2026-12-31 — web and app: head to head starts with the next opponent
 
 - **Paths:** `site/src/components/app/matchup-splits.tsx`, `mobile/src/ui/matchup-splits.tsx`, `engine/preview.js` (`opponentSquad`).

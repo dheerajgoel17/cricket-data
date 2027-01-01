@@ -202,7 +202,7 @@ export function PlayerHeadToHead({ store, playerIdx, fmt, facing }: { store: any
   if (!q.data?.length) return null;
   const sheet = facing ? `${facing.team} ${facing.confirmed ? "XI" : "squad"}` : "";
   const next = facing ? q.data.map((s) => ({ ...s, rows: s.rows.filter((r) => facing.ids.has(r.opp)) })).filter((s) => s.rows.length) : [];
-  const name = (opp: number) => <Link to={`/player/${opp}`} className="hover:underline"><PlayerName idx={opp} /></Link>;
+  const name = (opp: number) => <Link to={store.playerPath(opp)} className="hover:underline"><PlayerName idx={opp} /></Link>;
   return (
     <Section title="Head to head" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt} career</span>}>
       <div className="flex min-w-0 flex-col gap-stack">

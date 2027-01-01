@@ -52,18 +52,14 @@ function PropRowView({ r, i, soFar, out, bars = true, linePhase, win = "l10" }: 
   const sideLetter = propSideLabel(r.stat, under);
   const price = under ? r.under : r.over;
   const quote = binary ? [r.over > 1 && "Yes " + odds(r.over), r.under > 1 && "No " + odds(r.under)].filter(Boolean).join(" · ") : "";
-  const open = r.idx >= 0 ? () => binary ? push(`/player/${r.idx}?pid=${encodeURIComponent(r.pid)}`) : openPlayer(r) : undefined;
+  const open = r.idx >= 0 ? () => binary ? push(`/player/${r.pid || r.idx}`) : openPlayer(r) : undefined;
   const scope = (scopeTag as any)(r.fmt, r.inn) as string;
   const stamp = !out ? sideStamp(r.side, soFar?.verdict ?? null) : null;
   const { user, openSignIn } = useAuth();
   const qc = useQueryClient();
   const save = () => {
     if (!user) { openSignIn(); return; }
-    // saved by position, as the site does, so it is looked up in this app's own list first
-    void qc.ensureQueryData(storeQuery).then(({ store }) => {
-      const at = store.P.id.indexOf(r.pid);
-      return at < 0 ? false : addSaved(qc, user.id, propKey(at, r.stat, r.line, fmtIndex(r.fmt)));
-    }).catch(() => false).then((ok) => {
+    void (r.pid ? addSaved(qc, user.id, propKey(r.pid, r.stat, r.line, fmtIndex(r.fmt))) : Promise.resolve(false)).catch(() => false).then((ok) => {
       toast(ok ? "Saved" : "Could not save. Try again.");
       void Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Error);
     });

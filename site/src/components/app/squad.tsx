@@ -56,7 +56,7 @@ export function Squad({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
         {shown.map((r: any) => (
           <li key={r.p} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
             <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-card">
-              <Link to={`/player/${r.p}`}>
+              <Link to={store.playerPath(r.p)}>
                 <ItemMedia><PlayerBadge idx={r.p} size="md" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair">
                   <ItemTitle className="max-w-full"><span className="truncate"><PlayerName idx={r.p} /></span></ItemTitle>

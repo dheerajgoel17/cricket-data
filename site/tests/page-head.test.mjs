@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { namesOf, shellFor, withBody, withHead } from "../cloudflare/page-head.js";
 import { wrapBody } from "../src/lib/seo-body.js";
 
-const names = namesOf({ players: { nm: ["Ada One", "\u0001"] }, teams: [{ n: "Alpha" }, "Beta"], venues: ["Green Park"], events: ["Test League"] });
+const names = namesOf({ players: { id: ["0a1b2c3d", "9b6e1b3f"], nm: ["Ada One", "\u0001"] }, teams: [{ n: "Alpha" }, "Beta"], venues: ["Green Park"], events: ["Test League"] });
 
 test("every page of the app answers 200, anything else 404", () => {
   for (const path of ["/", "/props", "/tips/", "/design-system", "/privacy", "/responsible", "/admin/ads", "/auth/callback", "/fixture/x-y-1", "/fixture/x-y-1/fancy", "/venue/0/preview"]) {
@@ -15,12 +15,15 @@ test("every page of the app answers 200, anything else 404", () => {
 });
 
 test("a player, team, ground or competition the data knows gets its own title", () => {
-  assert.equal(shellFor("/player/0", names).title, "Ada One: stats, hit rates and form");
-  assert.match(shellFor("/player/0", names).description, /^Ada One: hit rates/);
+  assert.equal(shellFor("/player/0a1b2c3d", names).title, "Ada One: stats, hit rates and form");
+  assert.match(shellFor("/player/0a1b2c3d", names).description, /^Ada One: hit rates/);
+  assert.deepEqual([shellFor("/player/0", names).title, shellFor("/player/0", names).noindex], ["Old player link", true], "a position names no one for sure");
   assert.equal(shellFor("/team/1", names).title, "Beta: stats and player grid");
   assert.equal(shellFor("/venue/0", names).title, "Green Park: ground stats");
   assert.equal(shellFor("/league/0", names).title, "Test League: stats, top run-scorers, wicket-takers and totals");
-  assert.equal(shellFor("/player/1", names).status, 404, "a name that is only control characters is no name");
+  assert.equal(shellFor("/player/9b6e1b3f", names).status, 404, "a name that is only control characters is no name");
+  assert.equal(shellFor("/player/ffffffff", names).status, 404);
+  assert.equal(shellFor("/player/999", names).status, 404);
   assert.deepEqual(shellFor("/player/999", null), { status: 200 }, "an unread index never makes a real page a 404");
   assert.equal(namesOf({ players: {} }), null);
 });

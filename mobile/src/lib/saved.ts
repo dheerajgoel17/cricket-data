@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { pushRecent, removeCombo, saveCombo, toggleKey } from "@cricket/storage";
+import { parseSavedKey, playerKey, propKey, pushRecent, removeCombo, saveCombo, toggleKey } from "@cricket/storage";
 
 type FilterCombo = { name: string; query: string; at: number };
 import { useAuth } from "@/lib/auth";
@@ -14,12 +14,7 @@ function useStored<T>(key: string, empty: T): T {
   return useSyncExternalStore((fn) => storage.subscribe(key, fn), () => storage.get(key, empty), () => empty);
 }
 
-export const propKey = (idx: number, stat: string, line: number, fmt: number | string) => `prop:${idx}:${stat}:${line}:${fmt}`;
-
-export function parsePropKey(key: string) {
-  const [kind, idx, stat, line, fmt] = key.split(":");
-  return kind === "prop" && idx !== undefined && stat && line !== undefined && fmt !== undefined ? { idx: Number(idx), stat, line: Number(line), fmt: Number(fmt) } : null;
-}
+export { parseSavedKey, playerKey, propKey };
 
 const changed = new Set<(added: boolean) => void>();
 /** Told after the account's saved list was written (`added`: a save, not a removal). Notifications watch the list this way. */
@@ -112,7 +107,18 @@ export function useSaved() {
     });
   }, [client, list, uid]);
 
-  return { list, has: (k: string) => list.includes(k), toggle, clearAll };
+  /** Removes just these keys (the saved screen's old, position-only ones). */
+  const removeKeys = useCallback((keys: string[]) => {
+    const sb = getSupabase();
+    if (!uid || !sb || !keys.length) return;
+    setKeys(client, uid, (cur) => cur.filter((k) => !keys.includes(k)));
+    void sb.from("saved_items").delete().eq("user_id", uid).in("key", keys).then(({ error }) => {
+      void client.invalidateQueries({ queryKey: savedKey(uid) });
+      if (!error) tell(false);
+    });
+  }, [client, uid]);
+
+  return { list, has: (k: string) => list.includes(k), toggle, clearAll, removeKeys };
 }
 
 export function useCombos() {
@@ -157,4 +163,4 @@ export function useCombos() {
 export function useRecents() {
   return { recents: useStored(RECENTS, NONE) as string[] };
 }
-export const pushRecentPlayer = (idx: number) => storage.set(RECENTS, pushRecent(storage.get(RECENTS, NONE), `player:${idx}`));
+export const pushRecentPlayer = (pid: string) => storage.set(RECENTS, pushRecent(storage.get(RECENTS, NONE), playerKey(pid)));

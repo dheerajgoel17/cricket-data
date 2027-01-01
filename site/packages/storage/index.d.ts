@@ -14,3 +14,9 @@ export function pushRecent(list: string[], key: string, max?: number): string[];
 export interface FilterCombo { name: string; query: string; at: number }
 export function saveCombo(list: FilterCombo[], name: string, query: string, max?: number): FilterCombo[];
 export function removeCombo(list: FilterCombo[], name: string): FilterCombo[];
+export function playerKey(pid: string): string;
+export function propKey(pid: string, stat: string, line: number, fmt: number | string): string;
+export type SavedKey =
+  | { kind: "player"; pid?: string; legacy?: boolean }
+  | { kind: "prop"; pid?: string; legacy?: boolean; stat: string; line: number; fmt: number };
+export function parseSavedKey(key: string): SavedKey | null;

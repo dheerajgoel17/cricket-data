@@ -43,7 +43,7 @@ export function AdminCardPage() {
         <p className="text-footnote text-muted-foreground">Paste a player prop link (/player/…?stat=&line=) or a Match Fancy link (/fixture/…/fancy?fm=). The type is read from the link.</p>
       </header>
       <div className="flex flex-col gap-snug sm:flex-row sm:items-center">
-        <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="https://…/player/123?stat=runs&line=24.5" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} className="h-control rounded-full" />
+        <Input value={text} onChange={(e) => setText(e.target.value)} placeholder="https://…/player/ab12cd34?stat=runs&line=24.5" inputMode="url" autoCapitalize="off" autoCorrect="off" spellCheck={false} className="h-control rounded-full" />
         {kind && <span className="w-fit shrink-0 rounded-full bg-secondary px-snug py-tight text-footnote font-label">{kind}</span>}
       </div>
       {text.trim() && !link && <p className="text-callout text-muted-foreground">That is not a player or Match Fancy link. A fancy link needs <code>?fm=</code>.</p>}

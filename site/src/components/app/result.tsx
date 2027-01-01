@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { StatusLabel } from "@/components/app/status-label";
+import { useData } from "@/lib/data";
 import { Link } from "react-router-dom";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -69,6 +70,7 @@ export function ResultView({ r, source }: { r: any; source?: string }) {
 }
 
 function PlayerProp({ r }: { r: any }) {
+  const { store } = useData();
   const s = r.summary, side = r.plan.side || "over";
   const logs = r.chart ? [...r.chart.entries].reverse() : [];
   return (
@@ -86,7 +88,7 @@ function PlayerProp({ r }: { r: any }) {
         <div className="flex flex-col gap-stack">
           <ChartBars entries={r.chart.entries.slice(-20)} line={r.chart.line} side={r.chart.side} height={260} animateKey={r.title} />
           <HitRateCurve entries={r.chart.entries.slice(-20)} line={r.chart.line} side={r.chart.side} />
-          <div className="text-center"><Link className="text-callout text-primary" to={`/player/${r.player.idx}?stat=${r.plan.stat}${Number.isInteger(r.fmt) ? `&fmt=${r.fmt}` : ""}${r.line != null ? `&line=${r.line}` : ""}&side=${r.chart.side}`}>Open the full player page →</Link></div>
+          <div className="text-center"><Link className="text-callout text-primary" to={`${store.playerPath(r.player.idx)}?stat=${r.plan.stat}${Number.isInteger(r.fmt) ? `&fmt=${r.fmt}` : ""}${r.line != null ? `&line=${r.line}` : ""}&side=${r.chart.side}`}>Open the full player page →</Link></div>
         </div>
       </Panel> : null}
       {r.corr ? (

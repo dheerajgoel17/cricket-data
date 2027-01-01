@@ -159,7 +159,7 @@ function LeaderCard({ l, test }: { l: Leader; test: boolean }) {
   const { store } = useData();
   const r = l.row, team = store.teams[r.t]?.n ?? "";
   return (
-    <Link to={`/player/${r.p}`} title={l.cols.map((c, i) => `${c}${SPACE}${r.cells[i]}`).join(" · ")} onClick={() => track("stats_leader", { board: l.id })}
+    <Link to={store.playerPath(r.p)} title={l.cols.map((c, i) => `${c}${SPACE}${r.cells[i]}`).join(" · ")} onClick={() => track("stats_leader", { board: l.id })}
       className={cn(CARD, "flex w-(--fixture-card) shrink-0 snap-start flex-col gap-snug p-inset transition-colors active:bg-accent lg:w-auto")}>
       <span className={HEAD}>{l.label}</span>
       <span className="flex items-center gap-snug">
@@ -206,13 +206,13 @@ function BoardCard({ b }: { b: Board }) {
             const player = r.p != null, name = player ? resolvePlayerLabel(store.playerName(r.p!), { catalogName: names?.[store.P.id[r.p!]] }) : store.teamName(r.t, true), crest = store.teams[r.t]?.n ?? "";
             const sub = r.m == null ? (player ? side(r.t) : "") : `${player ? `${side(r.t)} ` : ""}v ${side(r.q)}${r.date ? ` · ${day(r.date, false)}` : ""}`;
             return (
-              <TableRow key={`${r.rank}-${r.p ?? r.t}-${r.m ?? ""}`} className={cn("border-hairline", player && "cursor-pointer")} onClick={(e) => { if (player && !(e.target as HTMLElement).closest("a")) nav(`/player/${r.p}`); }}>
+              <TableRow key={`${r.rank}-${r.p ?? r.t}-${r.m ?? ""}`} className={cn("border-hairline", player && "cursor-pointer")} onClick={(e) => { if (player && !(e.target as HTMLElement).closest("a")) nav(store.playerPath(r.p!)); }}>
                 <TableCell className="w-6 py-tight pl-inset pr-0 text-footnote tabular-nums text-muted-foreground">{r.rank}</TableCell>
                 <TableCell className="w-full max-w-0 px-snug py-tight">
                   <span className="flex items-center gap-snug">
                     {player ? <PlayerBadge idx={r.p!} size="md" className="max-sm:hidden" /> : <TeamBadge name={crest} size="md" className="max-sm:hidden" />}
                     <span className="grid min-w-0 gap-hair">
-                      <span className="truncate font-label">{player ? <Link to={`/player/${r.p}`} title={name} className="hover:underline"><PlayerName idx={r.p!} /></Link> : name}</span>
+                      <span className="truncate font-label">{player ? <Link to={store.playerPath(r.p!)} title={name} className="hover:underline"><PlayerName idx={r.p!} /></Link> : name}</span>
                       <span className="flex items-center gap-tight truncate text-footnote text-muted-foreground">{player && r.m == null && <TeamBadge name={crest} size="xs" />}{sub}</span>
                     </span>
                   </span>

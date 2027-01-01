@@ -55,7 +55,10 @@ import { PageHeader, RoundButton } from "@/ui/page-header";
 import { PlayerPortrait } from "@/ui/player-avatar";
 import { Segmented } from "@/ui/segmented";
 import { pricedFromBooks, SideBook } from "@/ui/side-book";
-import { pushRecentPlayer } from "@/lib/saved";
+import { playerKey, pushRecentPlayer } from "@/lib/saved";
+import { playerRef } from "@cricket/engine/player-ref.js";
+import { playerLabel } from "@/lib/player-label";
+import { Button } from "@/ui/button";
 import { AnimatedToolbar } from "@/ui/animated-toolbar";
 import { PropStar, Star, useSaveToggle } from "@/ui/star";
 import { TeamBadge } from "@/ui/team-badge";
@@ -82,9 +85,11 @@ const FILTER_GROUPS: { key: keyof Filters; label: string; options?: [string, str
  */
 export default function PlayerPage() {
   const params = useLocalSearchParams<{ idx: string; stat?: string; line?: string; fmt?: string; scope?: string; team?: string; start?: string; pid?: string; side?: string }>();
-  // the id wins over the position in the link (`playerPath`)
+  // `/player/<id>` (or `?pid=`); a position alone is an old link, which moves between builds and is never shown as the player it once named
   const ids = useStore().data?.store?.P?.id as string[] | undefined;
-  const idx = params.pid && ids ? ids.indexOf(params.pid) : Number(params.idx);
+  const ref = ids ? playerRef(params.idx, params.pid, ids) : null;
+  const idx = ref && !("legacy" in ref) ? (ref.idx as number) : -1;
+  const legacy = ref && "legacy" in ref ? (ref.legacy as number) : null;
   const inset = useScreenInsets(false);
   const refresh = useRefresh(inset.top + 56);
   const [stat, setStat] = useState(params.stat ?? "");
@@ -95,7 +100,7 @@ export default function PlayerPage() {
   const [filters, setFilters] = useState<Filters>({});
   const s = usePlayerScreen(idx, { stat, fmt, scope, line: lineQ, start: startQ, filters });
   const profile = profileParts(useQuery(profilesQuery).data, s.pid).join(" · ");
-  useEffect(() => { if (s.indexed) pushRecentPlayer(idx); }, [idx, s.indexed]);
+  useEffect(() => { if (s.indexed) pushRecentPlayer(s.pid); }, [s.pid, s.indexed]);
   const pricedSet = useMemo(() => new Set(s.pricedStats), [s.pricedStats]);
 
   const target = useRef<ComponentRef<typeof View>>(null);
@@ -123,7 +128,7 @@ export default function PlayerPage() {
     const line = sharePick.current.line ?? lineQ ?? (s.book ? s.book.main.line : null);
     const side = sharePick.current.side;
     const price = Math.max(0, ...(s.book?.lines?.find((l: any) => line != null && Math.abs(l.line - line) < 0.01)?.books || []).map((b: any) => b[side] || 0)) || null;
-    const url = sharePlayerUrl(SITE_URL, idx, s.stat, line, side);
+    const url = sharePlayerUrl(SITE_URL, s.pid, s.stat, line, side);
     void Share.share({ message: shareText({ entries, line, side, fmt: s.fmt, price, ground: s.next?.ground, opp: s.next?.opp, url }) || url, title: s.name });
   };
   const game = (e: any, st: string, label: string, auxLabel?: string) => push({ pathname: "/info/[topic]", params: { topic: "game", d: e.date, o: e.opp, v: e.venueName ?? "", x: e.value == null ? ({ void: "VOID: in the XI, did not bat/bowl", na: "N/A: XI not recorded", dnp: "DNP: not in the XI" } as any)[st] ?? "–" : String(e.value), l: label, a: auxLabel && e.value != null ? `${auxLabel}: ${e.aux ?? "–"}` : "", p: e.pos ? `No. ${e.pos}` : "", n: s.name } });
@@ -133,7 +138,7 @@ export default function PlayerPage() {
     <PageAtmosphere accent={accent}>
       <BlurTargetView ref={target} style={styles.root}>
         <Animated.ScrollView refreshControl={refresh} onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: chromePad, paddingBottom: inset.bottom + space.section }}>
-          {s.storeError ? <View style={styles.pad}><ErrorState title="Could not load history" onRetry={() => s.refetchStore()} /></View> : !s.loadingStore && !s.indexed ? <View style={styles.pad}><EmptyState title="Unknown player" body="This player is not in the stats data." /></View> : (
+          {s.storeError ? <View style={styles.pad}><ErrorState title="Could not load history" onRetry={() => s.refetchStore()} /></View> : !s.loadingStore && !s.indexed ? <View style={styles.pad}>{legacy != null ? <OldPlayerLink at={legacy} store={s.store} /> : <EmptyState title="Unknown player" body="This player is not in the stats data." />}</View> : (
             <>
               {/* Hero wash scrolls with identity; negative margin pulls tint under clear sticky chrome at rest. */}
               <View
@@ -168,7 +173,7 @@ export default function PlayerPage() {
         {/* merge = clear at rest; scrim goes solid when hero has scrolled past */}
         <BlurBar merge blurTarget={target} style={{ paddingTop: inset.top }}>
           <PageHeader title={s.name || "Player"} subtitle={s.side || undefined} titleStyle={headerTitleFx} subtitleStyle={headerSubFx} buttons={2} right={s.indexed ? (
-            <PlayerActions idx={idx} onShare={share} />
+            <PlayerActions pid={s.pid} onShare={share} />
           ) : undefined} />
           {s.fmts.length > 1 ? <LineTabs<string> label="Format" items={s.fmts.map(([i, f]) => [String(i), f] as [string, string])} value={String(s.fmtVal)} onChange={(v) => { setFmt(Number(v)); setLineQ(undefined); setScope(undefined); }} /> : null}
           <CapsuleTabs label="Stat" items={STAT_OPTIONS.map(([k, l]) => [k, l, !pricedSet.has(k)] as [string, string, boolean])} value={s.stat} onChange={(k) => { setStat(k); setLineQ(undefined); }} />
@@ -184,9 +189,20 @@ export default function PlayerPage() {
   );
 }
 
+/** An old link by position: says so, and offers the player who holds that number now by name, never as if the link had meant them. */
+function OldPlayerLink({ at, store }: { at: number; store: any }) {
+  const pid: string | undefined = store?.P?.id?.[at];
+  const name = pid ? playerLabel(store, null, at) : "";
+  return (
+    <EmptyState art="search" title="This is an old player link"
+      body={`Player links have changed, and this one no longer says for sure who it meant.${pid ? ` Its number now belongs to ${name}, so check the name before you go on.` : ""} You can also search for the player.`}
+      action={pid ? <Button label={`Open ${name}`} onPress={() => router.replace(store.playerPath(at) as never)} /> : <Button label="Search" onPress={() => push("/search")} />} />
+  );
+}
+
 /** The header's two actions (save, share) as one animated toolbar: tap as before, or hold and slide to open a button into its labelled pill. */
-function PlayerActions({ idx, onShare }: { idx: number; onShare: () => void }) {
-  const { on, press } = useSaveToggle(idx);
+function PlayerActions({ pid, onShare }: { pid: string; onShare: () => void }) {
+  const { on, press } = useSaveToggle(pid ? playerKey(pid) : null);
   return (
     <AnimatedToolbar items={[
       { key: "save", label: on ? "Saved" : "Save", icon: <Star on={on} size={19} />, onPress: press, active: on, haptic: false },
@@ -321,7 +337,7 @@ function Loaded({ s, filters, onFilters, onGame, onStat, sharePick, openOn }: { 
         <View style={styles.controls}>
           <Segmented<"over" | "under"> items={[["over", "O"], ["under", "U"]]} value={side} onChange={setSide} label="Side" width={112} />
           <LineStepper value={line} label="O/U" onSet={setLine} onStep={step} />
-          <PropStar idx={idx} stat={stat} line={line} fmt={fmtIndex(fmt)} />
+          <PropStar pid={pid} stat={stat} line={line} fmt={fmtIndex(fmt)} />
           {book?.main && Math.abs(book.main.line - line) >= 0.01 ? (
             <Press scale={1} onPress={() => { void Haptics.selectionAsync(); setLine(book.main.line); }} accessibilityRole="button" accessibilityLabel={`Use main line ${book.main.line}`} style={({ pressed }) => [styles.mainChip, pressed && state.pressed]}>
               <Text style={styles.mainChipText}>main {book.main.line}</Text>

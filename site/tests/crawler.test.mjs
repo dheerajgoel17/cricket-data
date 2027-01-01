@@ -43,6 +43,7 @@ test("a copied player page with a line in the query still names that prop", () =
   assert.equal(crawlerSharePath(new URL("https://x.test/player/12?stat=runs&line=24.5")), "player/12/runs/24.5");
   assert.equal(crawlerSharePath(new URL("https://x.test/player/12?stat=runs&line=24.5&side=under")), "player/12/runs/24.5/under");
   assert.equal(crawlerSharePath(new URL("https://x.test/player/12")), "player/12");
+  assert.equal(crawlerSharePath(new URL("https://x.test/player/9b6e1b3f?stat=runs&line=24.5")), "player/9b6e1b3f/runs/24.5");
   assert.equal(crawlerSharePath(new URL("https://x.test/fixture/a-v-b")), "fixture/a-v-b");
 });
 

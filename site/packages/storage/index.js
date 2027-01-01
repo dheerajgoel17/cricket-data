@@ -60,3 +60,25 @@ export function saveCombo(list, name, query, max = 20) {
 }
 
 export const removeCombo = (list, name) => list.filter((c) => c.name !== name);
+
+// ---- saved players and lines ---------------------------------------------------------------------------------------------------------------------
+// A saved player or line names the player by permanent id: `player:@<pid>`, `prop:@<pid>:<stat>:<line>:<fmt>`. Keys written before 1 Jan 2027 hold a
+// position in the data instead (`player:<n>`), which may belong to someone else by now: they are reported as `legacy` and never resolved to a player.
+// The `@` keeps installed app builds, which read that part as a number, from taking a new key for a position.
+export const playerKey = (pid) => `player:@${pid}`;
+export const propKey = (pid, stat, line, fmt) => `prop:@${pid}:${stat}:${line}:${fmt}`;
+
+/**
+ * `{ kind: "player" | "prop", pid, stat?, line?, fmt? }`, `{ kind, legacy: true, ... }` for a position-only key, null for anything else (teams included).
+ * @param {string} key
+ * @returns {{ kind: "player", pid?: string, legacy?: boolean } | { kind: "prop", pid?: string, legacy?: boolean, stat: string, line: number, fmt: number } | null}
+ */
+export function parseSavedKey(key) {
+  const [kind, who = "", stat, line, fmt] = String(key).split(":");
+  if (kind !== "player" && kind !== "prop") return null;
+  const pid = /^@[0-9a-f]{8}$/.test(who) ? who.slice(1) : null;
+  if (!pid && !/^\d+$/.test(who)) return null;
+  const whose = pid ? { pid } : { legacy: true };
+  if (kind === "player") return { kind: "player", ...whose };
+  return stat && line !== undefined && fmt !== undefined ? { kind: "prop", ...whose, stat, line: Number(line), fmt: Number(fmt) } : null;
+}

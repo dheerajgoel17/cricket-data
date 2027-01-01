@@ -151,7 +151,7 @@ export function MatchPreview({ fx, teams, fmt, match }: { fx: any; teams: [strin
             const idx = store ? squadProfileIndex(store, p, identity!, gender, names) : null;
             const pid = idx != null ? store!.P.id[idx] : "";
             return (
-              <Press key={`${p.id || p.name}-${i}`} scale={1} disabled={idx == null} onPress={() => push(`/player/${idx}`)} accessibilityRole={idx == null ? undefined : "link"} style={[styles.player, i > 0 && styles.sep]}>
+              <Press key={`${p.id || p.name}-${i}`} scale={1} disabled={idx == null} onPress={() => push(store.playerPath(idx!))} accessibilityRole={idx == null ? undefined : "link"} style={[styles.player, i > 0 && styles.sep]}>
                 <PlayerFace pid={pid} size={36} />
                 <View style={styles.fill}>
                   <Text style={styles.name} numberOfLines={1}>{p.name || "–"}</Text>

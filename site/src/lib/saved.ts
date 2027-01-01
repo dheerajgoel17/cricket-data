@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createStorage, pushRecent, removeCombo, saveCombo, toggleKey, webAdapter, type FilterCombo } from "@cricket/storage";
+import { createStorage, parseSavedKey, playerKey, propKey, pushRecent, removeCombo, saveCombo, toggleKey, webAdapter, type FilterCombo } from "@cricket/storage";
 import { useAuth } from "@/lib/auth";
 import { getSupabase } from "@/lib/supabase";
 
@@ -14,12 +14,7 @@ function useStored<T>(key: string, empty: T): T {
   return useSyncExternalStore((fn) => appStorage.subscribe(key, fn), () => appStorage.get(key, empty), () => empty);
 }
 
-/** The key one priced line is saved under: the player's index, stat, line and format. A different line of the same stat is a different prop. */
-export const propKey = (idx: number, stat: string, line: number, fmt: number | string) => `prop:${idx}:${stat}:${line}:${fmt}`;
-export function parsePropKey(key: string) {
-  const [kind, idx, stat, line, fmt] = key.split(":");
-  return kind === "prop" && idx !== undefined && stat && line !== undefined && fmt !== undefined ? { idx: Number(idx), stat, line: Number(line), fmt: Number(fmt) } : null;
-}
+export { parseSavedKey, playerKey, propKey };
 
 async function fetchKeys(userId: string): Promise<string[]> {
   const sb = getSupabase();
@@ -60,7 +55,7 @@ async function mergeLocalOnce(userId: string) {
 }
 
 /**
- * Saved players, teams and props (account). Keys look like "player:123", "team:4" or "prop:<player>:<stat>:<line>:<fmt>".
+ * Saved players, teams and props (account). Keys are "player:@<pid>", "prop:@<pid>:<stat>:<line>:<fmt>" (`@cricket/storage`) and "team:<index>".
  * Logged out: empty list; `toggle` opens sign-in and returns false.
  */
 export function useSaved() {
@@ -157,9 +152,9 @@ export function useCombos() {
   return { combos, save, remove };
 }
 
-/** Players opened recently, newest first ("player:123") — still on this device. */
+/** Players opened recently, newest first ("player:@<pid>") — still on this device. */
 export function useRecents() {
   const recents = useStored(RECENTS, NONE);
   return { recents, push: useCallback((key: string) => appStorage.set(RECENTS, pushRecent(appStorage.get(RECENTS, NONE), key)), []) };
 }
-export const pushRecentPlayer = (idx: number) => appStorage.set(RECENTS, pushRecent(appStorage.get(RECENTS, NONE), `player:${idx}`));
+export const pushRecentPlayer = (pid: string) => appStorage.set(RECENTS, pushRecent(appStorage.get(RECENTS, NONE), playerKey(pid)));

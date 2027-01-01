@@ -1,11 +1,12 @@
 // What the Worker answers for a page path that has no prebuilt HTML of its own (`scripts/seo.mjs` prebuilds the main pages, upcoming matches and the
 // sitemap's players, teams, competitions and grounds): the app shell, with
-//  - status 404 and a "Page not found" title when the path is not a page of the app (a typo, an old link, a player number past the end of the data),
+//  - status 404 and a "Page not found" title when the path is not a page of the app (a typo, an old link, a position past the end of the data),
 //  - the page's own title and description when it is a player, team, competition or ground that the data knows,
 //  - the shell's tags unchanged otherwise (a match page: its id is the match identity, which this file does not judge).
 // The browser still runs the app, which shows the same not-found screen or the page itself; this only fixes what link previews, search engines and the tab see first.
 import { BRAND, DEFAULT_DESC, ROUTES, TAGLINE, UNLISTED, fullTitle, pageMeta } from "../src/lib/seo.js";
 import { bodyHtml, swapBody } from "../src/lib/seo-body.js";
+import { isPid } from "@cricket/engine/player-ref.js";
 
 /** One-segment pages of the app that are not in ROUTES or UNLISTED: each redirects in the app (`src/App.tsx`), so the link is not broken. */
 const REDIRECTS = ["fixtures", "stats", "features", "saved", "ask", "privacy", "terms", "disclaimer", "responsible"];
@@ -29,6 +30,7 @@ export function namesOf(index) {
   if (!Array.isArray(players) || !Array.isArray(teams) || !Array.isArray(venues) || !Array.isArray(events)) return null;
   return {
     player: players.map(clean),
+    playerAt: new Map((index.players.id || []).map((id, i) => [id, i])),
     team: teams.map((t) => clean(typeof t === "string" ? t : t?.n)),
     venue: venues.map((v) => clean(typeof v === "string" ? v : v?.n)),
     league: events.map(clean),
@@ -48,10 +50,12 @@ export function shellFor(pathname, names) {
   if (seg.length === 2 && TWO.has(`${first}/${second}`)) return { status: 200 };
   if (first === "fixture" && seg.length >= 2) return { status: 200 };
   const kind = TITLE[first] ? first : null;
-  const entity = kind && /^\d{1,6}$/.test(second || "") && (seg.length === 2 || (kind === "venue" && seg.length === 3 && seg[2] === "preview"));
+  const byId = kind === "player" && isPid(second); // a player's page is `/player/<id>`; a number there is an old address by position
+  const entity = kind && (byId || /^\d{1,6}$/.test(second || "")) && (seg.length === 2 || (kind === "venue" && seg.length === 3 && seg[2] === "preview"));
   if (entity) {
     if (!names) return { status: 200 };
-    const name = names[kind][Number(second)];
+    if (kind === "player" && !byId && names.player[Number(second)]) return { status: 200, title: "Old player link", description: DEFAULT_DESC, noindex: true };
+    const name = byId ? names.player[names.playerAt.get(second)] : kind === "player" ? undefined : names[kind][Number(second)];
     if (name) {
       const title = TITLE[kind](name);
       return { status: 200, title, description: pageMeta(`/${kind}/${second}`, title).description, noindex: false };

@@ -32,6 +32,14 @@ const base = `http://localhost:${server.address().port}`;
 const raw = (path, headers) => new Promise((ok, no) => { const r = request(`${base}${path}`, { headers }, (res) => { let body = ""; res.on("data", (c) => (body += c)); res.on("end", () => ok({ status: res.statusCode, headers: res.headers, body })); }); r.on("error", no); r.end(); });
 test.after(() => server.close());
 
+test("a link by permanent id names the player, and its card draws", async () => {
+  const html = await (await fetch(`${base}/share/player/aaaa1111/runs/24.5`)).text();
+  assert.match(html, /<title>Harry Brook: runs over 24\.5 at 1\.83 \| Fancy\.cash<\/title>/);
+  const image = /og:image" content="[^"]*?(\/card\/[^"]+)"/.exec(html)[1];
+  assert.match(image, /\/pid\/aaaa1111\//);
+  assert.equal((await fetch(base + image)).headers.get("content-type"), "image/jpeg");
+});
+
 test("a shared prop link gives the tags a preview needs, no redirect a crawler would follow, and a card image under 300 KB", async () => {
   const html = await (await fetch(`${base}/share/player/0/runs/24.5`)).text();
   assert.match(html, /<title>Harry Brook: runs over 24\.5 at 1\.83 \| Fancy\.cash<\/title>/);

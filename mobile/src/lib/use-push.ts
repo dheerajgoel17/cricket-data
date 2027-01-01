@@ -12,7 +12,7 @@ async function loadWatch(client: QueryClient, uid: string | null): Promise<Watch
   const keys = await fetchKeys(uid);
   if (!keys.length) return NO_WATCH;
   const { store } = (await client.ensureQueryData(storeQuery)) as any;
-  return watchFromKeys(keys, { pid: (i) => store.P.id[i], team: (i) => (store.teams[i] ? store.teamName(i) : undefined) });
+  return watchFromKeys(keys, { at: (pid) => store.P.id.indexOf(pid), team: (i) => (store.teams[i] ? store.teamName(i) : undefined) });
 }
 
 export function usePushSync() {

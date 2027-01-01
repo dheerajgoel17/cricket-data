@@ -33,7 +33,7 @@ function Leaders({ store, teamIdx, fmt }: { store: any; teamIdx: number; fmt: st
     const rows = squadLeaders(figures, key) as any[];
     return rows.length ? (
       <InsightCard title={title} aside={`Last ${TEAM_WINDOW} ${fmt}`}>
-        <RankRows rows={rows.map((f) => { const name = playerLabel(store, names!, f.p); return { key: f.p, onPress: () => push(`/player/${f.p}?fmt=${FORMATS.indexOf(fmt)}`), media: <PlayerAvatar pid={store.P.id[f.p]} team={store.teamName(teamIdx)} size={40} name={name} />, title: name, sub: sub(f), value: f[key] }; })} />
+        <RankRows rows={rows.map((f) => { const name = playerLabel(store, names!, f.p); return { key: f.p, onPress: () => push(`${store.playerPath(f.p)}?fmt=${FORMATS.indexOf(fmt)}`), media: <PlayerAvatar pid={store.P.id[f.p]} team={store.teamName(teamIdx)} size={40} name={name} />, title: name, sub: sub(f), value: f[key] }; })} />
       </InsightCard>
     ) : null;
   };
