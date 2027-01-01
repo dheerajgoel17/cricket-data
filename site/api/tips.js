@@ -2,7 +2,7 @@ import { isUnpricedExit } from "@cricket/engine/tips-parse.js";
 // GET /api/tips — tipster feed + tipster aggregates. Service role read (RLS blocks anon). Empty without SUPABASE_*.
 // Query: tipster=, status=, source=, from=, to= (ISO times: posted in [from, to)), limit= (default 100, max 300). `first` is the earliest settled post, for the page's month filter; `curve` is the units of the last 100 settled tips (oldest first) of the tipster and window, whatever the status.
 import { classifyTipIntent, isRecapPost } from "@cricket/engine/tips-parse.js";
-import { dedupeTips, tipsterAggregates } from "@cricket/engine/tips.js";
+import { addOnPositions, dedupeTips, tipsterAggregates } from "@cricket/engine/tips.js";
 import { wireSync } from "@cricket/engine/wrap-node.js";
 import { tipsterSetting } from "@cricket/engine/tipster-settings.js";
 import { tipPosted } from "@cricket/engine/tip-label.js";
@@ -155,8 +155,10 @@ export async function loadTips(query = {}, client = db()) {
   const settledTips = dedupeTips(graded);  // one bet posted on two channels counts once
   const counted = new Set(settledTips.map((t) => t.id));
   const copies = new Set(graded.filter((t) => !counted.has(t.id)).map((t) => t.id));  // left out of the list too, whichever day its other copy is on
-  const positions = cashoutPositions(settledTips);
-  const project = (t) => positions.has(t.id) ? { ...t, ...positions.get(t.id) } : t;
+  const closes = cashoutPositions(settledTips);
+  const closed = (t) => closes.has(t.id) ? { ...t, ...closes.get(t.id) } : t;
+  const adds = addOnPositions(settledTips.map(closed));  // "0.5 More" is more on the same tip, not a second one
+  const project = (t) => adds.has(t.id) ? { ...closed(t), ...adds.get(t.id) } : closed(t);
   const rawTips = [];
   const pageSize = Math.max(100, limit);
   for (let offset = 0; rawTips.length < limit; offset += pageSize) {

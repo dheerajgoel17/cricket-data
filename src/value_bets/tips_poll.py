@@ -18,6 +18,7 @@ from typing import Any
 from . import (
     tips_auction,
     tips_edgegod,
+    tips_followups,
     tips_parse,
     tips_posts,
     tips_read,
@@ -787,10 +788,16 @@ def collect(
             from . import tips_avatar
 
             face = tips_avatar.upload_from_url(t["tipster_key"], tips_tg_public.public_avatar_url(chan))
+        changes = tips_followups.follow_ups(posts)  # a withdrawal or a corrected line within a minute of a pick
+        answers, by_id = {c["by"] for c in changes.values()}, {str(post["id"]): post for post in posts}
         for p in sorted(posts, key=lambda post: int(post["id"])):
-            if _too_new(p, now, since):
+            change = changes.get(str(p["id"]))
+            if _too_new(p, now, since) or (change and _too_new(by_id[change["by"]], now, since)):
                 break  # this and later posts wait for the next run; the cursor stays before them
             mid = int(p["id"])
+            if str(mid) in answers:  # it acted on its pick above: not a pick of its own
+                tg_state[chan] = max(int(tg_state.get(chan) or 0), mid)
+                continue
             caption = p.get("text") or ""
             ext_id = tips_parse.tip_id_telegram(chan, mid)
             parent = tips_parse.tip_id_telegram(chan, p["reply_to"]) if p.get("reply_to") else ""
@@ -848,6 +855,8 @@ def collect(
                 thread=thread,
                 caption=caption,
             )
+            if change:
+                rows = tips_followups.apply(rows, change)
             if not rows and tips_parse.is_parlay_post(caption):
                 stats["unreadable_parlays"] = stats.get("unreadable_parlays", 0) + 1
             if audit_posts is not None:
@@ -892,10 +901,18 @@ def collect(
         announced: dict[int, list[dict]] = {}
         priv_posts.sort(key=lambda post: (str(post["channel"]), int(post["id"])))  # parents before replies
         waiting_chans: set[str] = set()
+        channels = {str(p.get("channel") or "") for p in priv_posts}
+        changes = {c: tips_followups.follow_ups([p for p in priv_posts if str(p.get("channel") or "") == c]) for c in channels}
+        answers = {(c, change["by"]) for c, found in changes.items() for change in found.values()}
+        by_id = {(str(p.get("channel") or ""), str(p.get("id"))): p for p in priv_posts}
         for p in priv_posts:
             chan = str(p.get("channel") or "")
-            if chan in waiting_chans or _too_new(p, now, since):
+            change = changes[chan].get(str(p.get("id")))
+            if chan in waiting_chans or _too_new(p, now, since) or (change and _too_new(by_id[(chan, change["by"])], now, since)):
                 waiting_chans.add(chan)  # this and later posts of the channel wait for the next run
+                continue
+            if (chan, str(p.get("id"))) in answers:
+                tg_state[chan] = max(int(tg_state.get(chan) or 0), int(p["id"]))
                 continue
             mid = int(p["id"])
             owner = next((t for t in private if str(t.get("tg_channel") or "").lstrip("@") == chan
@@ -927,6 +944,8 @@ def collect(
             )
             if p.get("reply_to") and rows:
                 rows = drop_receipts(rows, announced.get(int(p["reply_to"]), []))
+            if change:
+                rows = tips_followups.apply(rows, change)
             announced[mid] = rows
             if evidence is not None:
                 parsed = tips_parse.parse_tip_text(p.get("audit_text") or "") or {}
@@ -972,11 +991,17 @@ def collect(
             floor = datetime.now(timezone.utc).timestamp() - 60 * 86400
             posts = [p for p in posts if (stamp := tips_tg_public._parse_dt(str(p.get("posted_at") or ""))) is None or stamp.timestamp() >= floor]
         diagnostics[f"twitter:{t['tipster_key']}"] = {**timeline, "posts": len(posts)}
-        young = [int(p["id"]) for p in posts if str(p.get("id") or "").isdigit() and _too_new(p, now, since)]
+        changes = tips_followups.follow_ups(posts)
+        answers, by_id = {c["by"] for c in changes.values()}, {str(p.get("id")): p for p in posts}
+        young = [int(p["id"]) for p in posts if str(p.get("id") or "").isdigit() and (
+            _too_new(p, now, since) or (str(p["id"]) in changes and _too_new(by_id[changes[str(p["id"])]["by"]], now, since)))]
         for p in posts:
             sid = str(p["id"])
             if young and sid.isdigit() and int(sid) >= min(young):
                 continue  # read on the next run, once it has stood a minute
+            if sid in answers:
+                x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
+                continue
             ext_id = tips_parse.tip_id_twitter(sid)
             if ext_id in shared_ids:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
@@ -1003,6 +1028,8 @@ def collect(
                 thread=("Quoted post: " + p["quoted_text"].strip()[:1200]) if p.get("quoted_text") else "",
                 caption=caption,
             )
+            if change := changes.get(sid):
+                rows = tips_followups.apply(rows, change)
             tips.extend(rows)
             try:
                 x_state[handle] = max(int(x_state.get(handle) or 0), int(sid))
