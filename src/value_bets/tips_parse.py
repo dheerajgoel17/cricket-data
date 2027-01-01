@@ -95,6 +95,8 @@ _WINNER_PREFIX = re.compile(
     r"(?P<sel>[A-Za-z][A-Za-z0-9 .&'-]{0,45}?)(?:\s+(?:again|more))?\s+"
     r"(?:(?:@|at\b)\s*)?(?P<odds>\d+(?:\.\d+)?|evens?)(?=$|[\s✅🔻#])", re.I,
 )
+# "Karnataka win @1.78" / "Perth Scorchers to win @ 1.9": a winner backed, named by the side alone on the first line with its price.
+_WINS_AT = re.compile(r"^(?P<team>[A-Za-z][A-Za-z .&'-]{2,40}?)\s+(?:to\s+)?win\s*@\s*(?P<odds>\d+(?:\.\d+)?)[^\w\n]*$", re.I)
 _ANNOUNCED_PP = re.compile(
     r"^(?P<player>[A-Za-z][A-Za-z .'-]{1,40})\s+PP\s+(?P<line>\d+(?:\.\d+)?)\s+(?P<side>yes|not|no|over|under)\b", re.I,
 )
@@ -844,6 +846,11 @@ def parse_tip_text(text: str) -> dict[str, Any] | None:
                 "market": "match_draw" if draw else "match_winner", "side": "over" if back else "under", "line": 0.5,
                 **stake_bits, "action": "back" if back else "lay", **match_bits}
         pick["odds"] = paisa_odds(raw) or _extract_odds(f"@ {won['odds']}") or 1.85
+    head = re.sub(r"^[^A-Za-z0-9]+", "", (text.strip().splitlines() or [""])[0])
+    if not pick and (named := _WINS_AT.match(head)) and _names_side(named["team"]) and not (_RESULT_MARK.search(text) or _RESULTISH.search(text)):
+        pick = {"kind": "fancy", "team": _clean(named["team"]), "inn": 0, "market": "match_winner", "side": "over", "line": 0.5,
+                **stake_bits, "action": "back", **match_bits}
+        pick["odds"] = float(named["odds"])
     totals = list(_MATCH_TOTAL.finditer(raw))
     mtotal = next((m for m in totals if m["stat"].lower() != "runs"), totals[0] if totals else None)
     if not pick and mtotal:

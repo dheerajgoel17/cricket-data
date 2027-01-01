@@ -25,3 +25,16 @@ def test_a_toss_condition_marks_the_line_bat_first(condition):
 
 def test_a_line_with_no_condition_is_not_marked():
     assert not parse_tip_text("PS W v ST W\n\nPS W 20 Over Runs\n\n158 Not")["market"].endswith("_bf")
+
+
+@pytest.mark.parametrize("post,team,odds", [
+    ("Karnataka win @1.78", "Karnataka", 1.78), ("Karnataka to win @ 1.78\n\nRisky hai", "Karnataka", 1.78), ("Perth Scorchers win @1.9", "Perth Scorchers", 1.9),
+])
+def test_a_side_backed_to_win_at_a_price(post, team, odds):
+    got = parse_tip_text(post)
+    assert (got["market"], got["team"], got["odds"], got["side"], got["action"], got["units"]) == ("match_winner", team, odds, "over", "back", 1)
+
+
+@pytest.mark.parametrize("post", ["India win ✅", "India win @1.5 ✅", "We win @ 1.8", "Karnataka win @1.78\n\nDone in style, thank you boys"])
+def test_a_win_that_is_not_a_pick_stays_unread(post):
+    assert (parse_tip_text(post) or {}).get("market") != "match_winner"
