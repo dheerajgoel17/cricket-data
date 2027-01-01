@@ -26,10 +26,13 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
+from . import tips_evidence_store
+
 MINUTE = timedelta(seconds=60)
 KEEP = timedelta(days=3)  # how long a post is watched for edits and deletions
 MAX_IMAGE = 5_000_000
 UA = "cricket-data-tips/1.0"
+CONTEXT = ("reply_to", "has_photo", "forwarded_from", "link", "link_title", "link_text", "ocr")
 
 
 def _ts(raw: Any) -> datetime | None:
@@ -77,7 +80,7 @@ def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: da
     """Compare this poll's pages with what earlier polls saw (``book``, from `load_book`; updated in place).
 
     ``seen`` holds every post on the pages read this run: id, channel, tipster_key, posted_at, text, and when known edited_at
-    (a time), edited (a flag), image (bytes) and photo_url. ``cursors`` is each channel's last message id before this poll.
+    (a time), edited (a flag), image (bytes), photo_url and the CONTEXT fields. ``cursors`` is each channel's last message id before this poll.
     Returns (archive rows to write, events); a row marked ``_new`` is inserted only if the post has no row yet.
     An event is {"kind": "edited" | "deleted", "id", "rule", ...}; the caller acts on "use_edit" and "void".
     The book lives in the private table, never in the public poll state: it is built from post text.
@@ -115,6 +118,8 @@ def observe(book: dict[str, dict[str, Any]], seen: list[dict[str, Any]], now: da
             if post.get("image") or post.get("photo_url"):
                 row["_image"] = post.get("image") or b""
                 row["_photo_url"] = post.get("photo_url") or ""
+            if context := {k: post[k] for k in CONTEXT if post.get(k)}:
+                row["_context"] = context  # for the evidence copy only: the table has no column for it
             # A post read for the first time may already carry its edit: the text we have is the edited one.
             if _ts(post.get("edited_at")):
                 rule = edit_rule(posted, post.get("edited_at"))
@@ -225,8 +230,11 @@ def write(rows: list[dict[str, Any]]) -> dict[str, int]:
         return out
     base, key = sb
     clean: list[dict[str, Any]] = []
+    copies: list[tuple[dict[str, Any], bytes, dict[str, Any] | None]] = []
     for row in rows:
         row = dict(row)
+        context = row.pop("_context", None)
+        body = b""
         photo = "_image" in row or "_photo_url" in row
         if photo:
             body = _image_bytes(row)
@@ -240,6 +248,7 @@ def write(rows: list[dict[str, Any]]) -> dict[str, int]:
         row.pop("_photo_url", None)
         row["updated_at"] = datetime.now(timezone.utc).isoformat()
         clean.append(row)
+        copies.append((dict(row), body, context))
     # PostgREST needs one key set per batch: group the rows by their keys (and by how a conflict is handled).
     groups: dict[tuple[Any, ...], list[dict[str, Any]]] = {}
     for row in clean:
@@ -258,6 +267,8 @@ def write(rows: list[dict[str, Any]]) -> dict[str, int]:
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 out["failed"] += len(part)
                 print(f"::warning::tip post archive: write failed ({type(exc).__name__})")
+    if tips_evidence_store.configured():  # after the table: the bucket is a second copy and never holds up the first
+        out["evidence"] = tips_evidence_store.keep(copies)
     return out
 
 

@@ -590,6 +590,12 @@ Every Telegram post the poller reads is kept in the private table `tip_posts` (m
 
 Turning it on: apply the migration (it also makes the bucket), then merge. Without the table the poll warns once per run and goes on without the archive.
 
+### Second copy in Cloudflare R2 (evidence and review)
+
+`src/value_bets/tips_evidence_store.py` also copies each new version of a post to a private R2 bucket: the text, each image once (named by its content), the text read from the image, the reply, forward and link-preview details, and a review mark for a post that could not be settled (image with no readable text, or an edit or deletion needing a decision). Writes are create-only and nothing is deleted. It is off until the four settings below exist, and a bucket that fails never holds up the poll (a warning; that copy is not retried, the table still has the post).
+
+To turn it on: create a bucket with public access off, then an R2 API token limited to Object Read & Write on that bucket alone. Add the repository secrets `R2_ENDPOINT` (the account's S3 endpoint), `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and the variable `R2_BUCKET`. Read what is waiting, on your own machine with the same four settings: `python -m value_bets.tips_evidence_store --review`, then `--fetch tg/<channel>/<message> --out <folder outside the repository>` and `--done <item>`. Posts captured before it was turned on are only in the table and `tip-media`.
+
 ## Incident review — Tips feed controls diverged from Props, 29 November 2026
 
 ### What users saw
