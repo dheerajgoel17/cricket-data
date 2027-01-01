@@ -228,10 +228,10 @@
 "2026-12-23T21:05:57"
 ],
 "crex-acm-vs-frt-10th-t20-d3-t20-trophy-2026-27-match-updates-15MZ": [
+1,
+"2027-01-01T21:00:43",
 3,
-"2026-12-31T15:07:19",
-2,
-"codes: no rule for ball code 'WDW'"
+"bat: innings 1 Khalid Hasan [84, 56, 5, 6] vs card [81, 49, 5, 6] (runs, balls, 4s, 6s)"
 ],
 "crex-acm-vs-wal-7th-t20-d3-t20-trophy-2026-27-match-updates-15MW": [
 2,
@@ -268,8 +268,8 @@
 "2026-11-29T20:54:05"
 ],
 "crex-ads-vs-brh-15th-match-big-bash-league-2011-12-match-updates-2Z4": [
-1,
-"2027-01-01T18:59:42",
+2,
+"2027-01-01T21:00:43",
 3,
 "no feed"
 ],
@@ -295,6 +295,12 @@
 1,
 "2026-12-23T13:01:13"
 ],
+"crex-ads-w-vs-hbh-w-9th-t20-t20-spring-challenge-2026-match-updates-13EA": [
+0,
+"2027-01-01T21:00:43",
+3,
+""
+],
 "crex-ads-w-vs-mlr-w-28th-t20-womens-big-bash-league-2026-match-updates-12XV": [
 1,
 "2026-12-22T21:57:38"
@@ -306,6 +312,12 @@
 "crex-ads-w-vs-prs-w-1st-semi-final-t20-spring-challenge-2026-match-updates-13EK": [
 0,
 "2027-01-01T17:26:45",
+3,
+""
+],
+"crex-ads-w-vs-prs-w-6th-match-t20-spring-challenge-2026-match-updates-13E7": [
+0,
+"2027-01-01T21:00:43",
 3,
 ""
 ],
@@ -704,9 +716,9 @@
 "2026-12-28T09:21:14"
 ],
 "crex-ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": [
-5,
-"2027-01-01T07:06:51",
-2,
+1,
+"2027-01-01T21:00:43",
+3,
 "bat: innings 1 Ayaan Lambat [2, 13, 0, 0] vs card [2, 12, 0, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-ajj-vs-isl-6th-match-national-t20-cup-silver-2026-match-updates-15NM": [
@@ -994,9 +1006,9 @@
 "2026-11-29T16:52:12"
 ],
 "crex-asm-vs-up-67th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143C": [
+1,
+"2027-01-01T21:00:43",
 3,
-"2026-12-31T15:07:19",
-2,
 "bat: innings 1 Aryan Juyal [1, 7, 0, 0] vs card [1, 6, 0, 0] (runs, balls, 4s, 6s)"
 ],
 "crex-auck-vs-cant-17th-match-the-ford-trophy-2025-26-match-updates-WA7": [
@@ -1062,9 +1074,9 @@
 "2026-12-23T12:07:14"
 ],
 "crex-auck-vs-otg-14th-match-super-smash-2017-18-match-updates-8B8": [
-2,
-"2026-12-30T16:26:02",
-2,
+1,
+"2027-01-01T21:00:43",
+3,
 "no feed"
 ],
 "crex-auck-vs-wel-11th-match-the-ford-trophy-2026-27-match-updates-13L4": [
@@ -2603,6 +2615,12 @@
 1,
 "2026-12-24T03:17:21"
 ],
+"crex-es-vs-kng-37th-t20-csa-pro-t20-cup-2026-match-updates-14J9": [
+0,
+"2027-01-01T21:00:43",
+3,
+""
+],
 "crex-es-vs-lio-57th-t20-csa-pro-t20-cup-2026-match-updates-1505": [
 1,
 "2026-12-24T11:07:58"
@@ -2746,8 +2764,8 @@
 "2026-12-13T20:56:45"
 ],
 "crex-frt-vs-ser-8th-t20-d3-t20-trophy-2026-27-match-updates-15MX": [
-1,
-"2027-01-01T18:59:42",
+2,
+"2027-01-01T21:00:43",
 3,
 "bat: innings 2 Akbar Ali [92, 48, 11, 3] vs card [95, 50, 11, 3] (runs, balls, 4s, 6s)"
 ],
@@ -2974,8 +2992,8 @@
 ""
 ],
 "crex-hbh-vs-syt-21st-match-big-bash-league-2014-15-match-updates-3FP": [
-1,
-"2027-01-01T18:59:42",
+2,
+"2027-01-01T21:00:43",
 3,
 "no feed"
 ],
@@ -4243,6 +4261,12 @@
 1,
 "2026-12-25T01:02:32"
 ],
+"crex-mlr-w-vs-prs-w-3rd-match-t20-spring-challenge-2026-match-updates-13E4": [
+0,
+"2027-01-01T21:00:43",
+3,
+""
+],
 "crex-mlr-w-vs-sys-w-20th-t20-womens-big-bash-league-2026-match-updates-12XN": [
 1,
 "2026-12-23T11:12:51"
@@ -4256,6 +4280,12 @@
 "crex-mls-w-vs-sys-w-18th-t20-t20-spring-challenge-2026-match-updates-13EJ": [
 1,
 "2026-12-24T19:14:03"
+],
+"crex-mls-w-vs-syt-w-4th-match-t20-spring-challenge-2026-match-updates-13E5": [
+0,
+"2027-01-01T21:00:43",
+3,
+""
 ],
 "crex-mnp-vs-nagl-11th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XS": [
 0,
