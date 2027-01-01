@@ -59,7 +59,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: tips-poll${{ inputs.ai_audit && '-audit' || (inputs.dry_run || inputs.explain) && format('-dry-run-{0}', github.run_id) || '' }}
+  # A pull request's dry run has its own group (one per pull request, a newer push replaces the queued one), so it never delays or replaces a live poll
+  group: tips-poll${{ github.event_name == 'pull_request' && format('-pr-{0}', github.event.pull_request.number) || inputs.ai_audit && '-audit' || (inputs.dry_run || inputs.explain) && format('-dry-run-{0}', github.run_id) || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -81,10 +82,11 @@ jobs:
       TIPS_X_FEED_BASE: ${{ vars.TIPS_X_FEED_BASE }}
       TIPS_X_API_BASE: ${{ vars.TIPS_X_API_BASE }}
       TIPS_X_RELAY_URL: ${{ vars.TIPS_X_RELAY == '1' && vars.SITE_URL && format('{0}/api/x-feed', vars.SITE_URL) || '' }}
-      TIPS_TG_API_ID: ${{ secrets.TIPS_TG_API_ID }}
-      TIPS_TG_API_HASH: ${{ secrets.TIPS_TG_API_HASH }}
+      # a pull request runs beside the live loop and Telegram can revoke a session used by two runs at once, so its dry run reads no private channel
+      TIPS_TG_API_ID: ${{ github.event_name != 'pull_request' && secrets.TIPS_TG_API_ID || '' }}
+      TIPS_TG_API_HASH: ${{ github.event_name != 'pull_request' && secrets.TIPS_TG_API_HASH || '' }}
       TIPS_MATCH_ADDA_BINDING: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && secrets.TIPS_MATCH_ADDA_BINDING || '' }}
-      TIPS_TG_SESSION: ${{ secrets.TIPS_TG_SESSION }}
+      TIPS_TG_SESSION: ${{ github.event_name != 'pull_request' && secrets.TIPS_TG_SESSION || '' }}
       TIPS_EDGEGOD_SHEET_CSV: ${{ vars.TIPS_EDGEGOD_SHEET_CSV }}
       NEWS_RSS_SEARCH_URL: ${{ vars.NEWS_RSS_SEARCH_URL }}  # news headlines the tip reader may look up when it cannot place a team
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}

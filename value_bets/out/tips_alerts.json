@@ -1,7 +1,18 @@
 {
- "generated_at_utc": "2027-01-01T05:59:10Z",
+ "generated_at_utc": "2027-01-01T10:35:00Z",
  "tip_late_hours": 6.0,
- "open_after_end": [],
+ "open_after_end": [
+  {
+   "match": "South Africa v England",
+   "match_id": "1525672",
+   "start_utc": "2026-12-26T12:00Z",
+   "format": "Test",
+   "ended_utc": "2026-12-30T22:00:00Z",
+   "hours_after_end": 36.6,
+   "kind": "prop",
+   "market": ""
+  }
+ ],
  "ended": {
   "1525672": "2027-01-01T00:29:40Z",
   "1528713": "2027-01-01T00:29:40Z",
@@ -45,7 +56,6 @@
   "ads-vs-mls-18th-t20-big-bash-league-2026-27-match-updates-130I": "2026-12-31T11:54:07Z",
   "ahw-vs-cmw-4th-t20-womens-super-smash-2026-27-match-updates-155G": "2026-12-30T02:22:31Z",
   "ahw-vs-nbw-2nd-t20-womens-super-smash-2026-27-match-updates-155E": "2026-12-27T02:21:45Z",
-  "ajj-vs-lab-25th-t20-national-t20-cup-silver-2026-match-updates-15O5": "2026-12-24T10:01:49Z",
   "andr-vs-brd-108th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144E": "2026-12-29T07:23:34Z",
   "andr-vs-utk-92nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Y": "2026-12-27T13:50:53Z",
   "andr-vs-vid-75th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143H": "2026-12-24T13:46:37Z",
@@ -82,7 +92,6 @@
   "del-vs-hp-86th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143O": "2026-12-27T13:50:53Z",
   "del-vs-mah-102nd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1444": "2026-12-29T13:53:02Z",
   "fac-vs-pem-30th-t20-national-t20-cup-silver-2026-match-updates-15OA": "2026-12-25T09:46:49Z",
-  "fac-vs-rar-27th-t20-national-t20-cup-silver-2026-match-updates-15O7": "2026-12-24T10:01:49Z",
   "frt-vs-ser-8th-t20-d3-t20-trophy-2026-27-match-updates-15MX": "2026-12-28T16:52:44Z",
   "frt-vs-wal-2nd-t20-d3-t20-trophy-2026-27-match-updates-15MR": "2026-12-24T11:25:01Z",
   "gha-vs-mit-7th-list-a-presidents-one-day-cup-2026-27-match-updates-15PF": "2026-12-30T15:23:01Z",
@@ -102,7 +111,6 @@
   "hyd-vs-jhkd-95th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-1441": "2026-12-27T13:50:53Z",
   "hyd-vs-mum-79th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143L": "2026-12-24T13:46:37Z",
   "hyd-vs-saur-104th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144A": "2026-12-29T13:53:02Z",
-  "hyh-vs-pem-28th-t20-national-t20-cup-silver-2026-match-updates-15O8": "2026-12-24T09:19:46Z",
   "idn-w-vs-phi-w-1st-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q4": "2026-12-29T03:53:44Z",
   "idn-w-vs-phi-w-2nd-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q5": "2026-12-29T09:28:38Z",
   "idn-w-vs-phi-w-3rd-t20i-philippines-women-tour-of-indonesia-2026-match-updates-15Q6": "2026-12-30T04:49:25Z",
@@ -113,7 +121,6 @@
   "ind-w-vs-sa-w-1st-t20i-india-women-tour-of-south-africa-2026-match-updates-146E": "2026-12-26T19:19:24Z",
   "ind-w-vs-sa-w-2nd-t20i-india-women-tour-of-south-africa-2026-match-updates-146F": "2026-12-29T19:49:37Z",
   "ind-w-vs-sa-w-3rd-t20i-india-women-tour-of-south-africa-2026-match-updates-146G": "2026-12-30T19:22:31Z",
-  "isl-vs-lae-26th-t20-national-t20-cup-silver-2026-match-updates-15O6": "2026-12-24T10:01:49Z",
   "isl-vs-pem-29th-t20-national-t20-cup-silver-2026-match-updates-15O9": "2026-12-25T12:52:21Z",
   "isl-vs-pep-29th-t20-national-t20-cup-silver-2026-match-updates-15O9": "2026-12-25T10:21:42Z",
   "jk-vs-jhkd-105th-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-144B": "2026-12-29T13:53:02Z",
@@ -131,6 +138,7 @@
   "mgly-vs-mnp-13th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XU": "2026-12-24T13:46:37Z",
   "mgly-vs-sikm-final-vijay-hazare-trophy-plate-2026-match-updates-13XX": "2026-12-27T13:50:53Z",
   "miz-vs-nagl-15th-list-a-vijay-hazare-trophy-plate-2026-match-updates-13XW": "2026-12-24T13:46:37Z",
+  "mlr-vs-sys-19th-t20-big-bash-league-2026-27-match-updates-130J": "2027-01-01T08:49:28Z",
   "mlr-vs-syt-14th-t20-big-bash-league-2026-27-match-updates-130E": "2026-12-27T12:25:07Z",
   "mls-vs-prs-13th-t20-big-bash-league-2026-27-match-updates-130D": "2026-12-26T14:21:23Z",
   "mp-vs-rlys-93rd-list-a-vijay-hazare-trophy-elite-2026-27-match-updates-143Z": "2026-12-27T13:50:53Z",

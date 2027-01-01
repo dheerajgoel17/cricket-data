@@ -20,12 +20,20 @@ from typing import Any
 from cricket_data.crex_scorecard import stated_falls
 from cricket_data.registry import _provisional_docs, pending_provisional
 from cricket_data.store import Store
+from cricket_site import ball_checks
 from cricket_site.build import _dls_margin
 from cricket_site.crex_doc import balls_doc
 from cricket_site.guard import max_len_s
-from cricket_site.parse import INN_LEN, KIND_CODE, MULTI_DAY_FMTS, NOT_A_WICKET, OVERS_QUAL, parse_match
+from cricket_site.parse import (
+    INN_LEN,
+    KIND_CODE,
+    MULTI_DAY_FMTS,
+    NOT_A_WICKET,
+    _ended_naturally,
+    parse_match,
+)
 from cricket_site.parse import qualifies as _qualifies_as_scheduled
-from cricket_site.sides import UNSCOPED_GEOGRAPHY, alike, same_pair
+from cricket_site.sides import ONE_TEAM, UNSCOPED_GEOGRAPHY, alike, same_pair
 
 from . import archive, ledger, tips_auction, tips_glossary, tipster_settings
 from .tips_parse import (
@@ -46,8 +54,37 @@ def qualifies(m: dict) -> int:
 
     A pick posted before the start of a match that was then cut before a ball (rain: 50 overs became 30) was priced for the full length, so
     the books measure 80% against the full length: a 10% cut still stands, a 40% cut voids. ``judge_overs`` carries that length; without it the
-    scorecard's own scheduled overs are used (a pick posted after the cut is priced for the new length)."""
-    return _qualifies_as_scheduled({**m, "overs": m["judge_overs"]} if m.get("judge_overs") else m)
+    scorecard's own scheduled overs are used (a pick posted after the cut is priced for the new length).
+
+    For tips an innings cut short must have had MORE than 80% of those balls (owner ruling, 1 Jan 2027): 16 of 20 overs is not enough. The
+    site's own statistics keep the exchange rule (at least 80%)."""
+    priced = {**m, "overs": m["judge_overs"]} if m.get("judge_overs") else m
+    if not _qualifies_as_scheduled(priced):
+        return 0
+    if priced["fmt"] in MULTI_DAY_FMTS:
+        return 1
+    full = INN_LEN[priced["fmt"]]
+    scheduled = (priced["overs"] if 0 < priced["overs"] <= full else full) * priced["bpo"]
+    return int(all(_over_80(priced["innings"][k]["balls"], scheduled) or _ended_naturally(priced, k) for k in (0, 1)))
+
+
+def _over_80(balls: int, scheduled: int) -> bool:
+    return balls * 5 > scheduled * 4
+
+
+def _reduced(score: dict) -> bool:
+    """Was the match shortened from outside: a revised target, fewer overs than the format's, or no result?"""
+    return bool(score.get("dls") or _cut_before_start(score) or score.get("res") not in (0, 1))
+
+
+# "Bet void if rain", "no bet if overs are reduced", "valid only if the full 20 overs are played": the post's own condition beats the 80% rule.
+_WEATHER = r"(?:rain(?:s|ed)?|reduc\w*|shorten\w*|curtail\w*|d/?l\s?s?)"
+_RAIN_VOID = re.compile(
+    rf"\b(?:void(?:ed)?|cancel(?:led)?|no\s+bet)\b[^.!?\n]{{0,30}}\b(?:if|in\s+case\s+of)\b[^.!?\n]{{0,30}}\b{_WEATHER}\b"
+    rf"|\bif\b[^.!?\n]{{0,30}}\b{_WEATHER}\b[^.!?\n]{{0,30}}\b(?:void(?:ed)?|cancel(?:led)?|no\s+bet)\b"
+    r"|\b(?:valid|stands?)\s+only\s+(?:if|for)\b[^.!?\n]{0,20}\bfull\b",
+    re.I,
+)
 
 
 def _cut_before_start(score: dict) -> bool:
@@ -257,6 +294,22 @@ def _other_half(tip: dict, match: dict, fixtures: list[dict]) -> list[dict]:
     return found
 
 
+def _women_of(tip: dict, match: dict) -> bool:
+    """Do the pick's own words put a side of this match in the women's game ("IND W", "India Women", "#INDWvSLW", a women's league)?"""
+    words = " ".join(str(tip.get(k) or "") for k in ("team", "match_a", "match_b", "match_key", "text"))
+    if _WOMEN_LEAGUE.search(re.sub(r"\bladies\b", " ", words, flags=re.I)):  # "Ladies and gentlemen" is not a league
+        return True
+    for side in (match["team_a"], match["team_b"]):
+        if re.search(rf"\b{re.escape(side)}\s+(?:women(?:'?s)?\b|\(w\))", words, re.I):
+            return True
+        for code in (c for c, name in _NATIONAL.items() if name == side):
+            if re.search(rf"\b{code} W\b|\b{code}Wv[A-Z]{{2,4}}W\b|\b[A-Z]{{2,4}}Wv{code}W\b", words):
+                return True
+            if f"{code}W" in (str(tip.get(k) or "").strip() for k in ("team", "match_a", "match_b")):
+                return True
+    return False
+
+
 def _gradable(tip: dict, matches: list[dict], fixtures: list[dict]) -> list[dict]:
     """The finished matches a pick may be graded on. Of a double header, a player pick goes by whose squad has the player; any other, or a player
     in both squads or neither, is the men's unless it says women, even while that match is still to finish. A parlay that says women keeps both:
@@ -266,6 +319,8 @@ def _gradable(tip: dict, matches: list[dict], fixtures: list[dict]) -> list[dict
         return matches
 
     def meant(match: dict) -> bool:
+        if match.get("gender") == "male" and _women_of(tip, match):
+            return False
         other = _other_half(tip, match, fixtures)
         if not other:
             return True
@@ -374,6 +429,13 @@ def _fixture_city_hit(name: str, sides: tuple[str, str]) -> str | None:
     return hits[0] if len(hits) == 1 else None
 
 
+def _initials(side: str) -> set[str]:
+    """The initials a side goes by under any of its names ("Northern Brave" is still written "ND", for Northern Districts)."""
+    bare = _WOMEN.sub("", side).strip()
+    names = (bare, ONE_TEAM.get(bare, bare), *(old for old, new in ONE_TEAM.items() if new == bare))
+    return {"".join(word[0] for word in re.findall(r"[A-Za-z]+", n)).upper() for n in names}
+
+
 def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = False) -> str | None:
     if not name or (_WOMEN.search(name) and not female) or _other_gender(name, female, sides):
         return None
@@ -398,8 +460,7 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     exact = [s for s in sides if archive.team_key(s) == key]
     hits = exact or [
         s for s in sides if (alike(name, s) and not _other_franchise(name, s) and _fits_national(name, s)) or (
-            re.fullmatch(r"[A-Z]{2}", name)
-            and "".join(word[0] for word in re.findall(r"[A-Za-z]+", _WOMEN.sub("", s))).upper() == name
+            re.fullmatch(r"[A-Z]{2}", name) and name in _initials(s)
         ) or _code_hit(name, s, female, prefix)
     ]
     if len(hits) == 1:
@@ -670,6 +731,8 @@ def _player(match: dict, name: str, pid: str, surname_only: bool = True) -> dict
             hits = [p for p in rows if same_initial(p) and _one_letter_off(surname, (p.get("player") or "").split()[-1].lower())]
         if not hits and surname_only and len(words) == 1 and len(surname) >= 4:  # "Pretorius" for "LG Pretorius": the surname alone, when one player in the match has it
             hits = [p for p in rows if (p.get("player") or "").split()[-1:] and (p.get("player") or "").split()[-1].lower() == surname]
+            if not hits:
+                hits = [p for p in rows if (p.get("player") or "").split()[-1:] and _swapped(surname, (p.get("player") or "").split()[-1].lower())]
     if not hits and name:  # a two-word surname ("De Kock" for "Q de Kock"), when exactly one player's name ends with it
         key = ledger._name_key(name)
         suffix = [p for p in rows if ledger._name_key(p.get("player") or "").endswith(key)]
@@ -689,12 +752,21 @@ def _not_in_squads(match: dict, name: str, pid: str) -> bool:
     return not any((p.get("player") or "").split()[-1:] and (_s := (p.get("player") or "").split()[-1].lower()) and (_s == surname or _one_letter_off(surname, _s)) for p in rows)
 
 
+def _swapped(a: str, b: str) -> bool:
+    """Same word but for two neighbouring letters typed in the other order ("Sathgare" for "Satghare"); at least five letters."""
+    if len(a) != len(b) or len(a) < 5:
+        return False
+    off = [i for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y]
+    return len(off) == 2 and off[1] == off[0] + 1 and a[off[0]] == b[off[1]] and a[off[1]] == b[off[0]]
+
+
 def _one_letter_off(a: str, b: str) -> bool:
-    """Same word but for one substituted, missing or extra letter; both at least five letters so short names never blur together."""
+    """Same word but for one substituted, missing or extra letter, or two neighbours swapped; both at least five letters so short names never
+    blur together."""
     if a == b or min(len(a), len(b)) < 5 or abs(len(a) - len(b)) > 1:
         return False
     if len(a) == len(b):
-        return sum(x != y for x, y in zip(a, b, strict=True)) == 1
+        return sum(x != y for x, y in zip(a, b, strict=True)) == 1 or _swapped(a, b)
     short, long_ = sorted((a, b), key=len)
     return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
 
@@ -707,6 +779,91 @@ def _summed_innings(tip: dict, fmt: str, value: Any, arc: dict | None = None, pi
         return False
     return (fmt in ("Test", "FC", "MDM") and not int(tip.get("inn") or 0) and (tip.get("stat") or "") != "points"
             and value is not None and value >= float(tip.get("line") or 0))
+
+
+# Words that say a Test player line counts both innings together.
+_BOTH_INNINGS = re.compile(
+    r"\b(?:both\s+inn\w*|(?:2|two)\s+inn(?:s|ings)|(?:whole|full|entire)\s+match|runs\s+in\s+(?:the\s+)?match|total\s+match\s+runs|(?<!test\s)match\s+(?:total\s+)?runs)\b",
+    re.I,
+)
+_SAID_PRE = re.compile(r"\bpre[ -]?match\b", re.I)
+_SAID_LIVE = re.compile(r"\b(?:in[ -]?play|live\s+(?:bet|tip|entry))\b", re.I)
+
+
+def _before_start(tip: dict, match: dict, arc: dict | None) -> bool | None:
+    """Was the post made before the match started? None when neither its words nor the start time say."""
+    text, posted = tip.get("text") or "", parse_ts(tip.get("posted_at"))
+    if _SAID_LIVE.search(text):
+        return False
+    if _SAID_PRE.search(text):
+        return True
+    if not posted:
+        return None
+    if start := parse_ts(tip.get("start_utc")) or (arc or {}).get("start"):
+        return posted < start
+    # no start time: only a post made before the match's day had begun anywhere on earth is surely early
+    first_light = parse_ts(f"{match.get('date')}T00:00:00+00:00")
+    return True if first_light and posted < first_light - timedelta(hours=14) else None
+
+
+def _innings_meant(tip: dict, match: dict, arc: dict | None, score: dict, team: str, pid: str) -> int | None:
+    """Which innings of the player's side a Test runs pick is on when it names none (owner ruling, 1 Jan 2027): 1 for a pre-match pick, the
+    one being played or next to come for a live pick, 0 for both together when the words or a book's whole-match line say so, None when it
+    cannot be told (no ball timings for a live pick)."""
+    if _BOTH_INNINGS.search(tip.get("text") or "") or any(
+            x.get("whole") and x.get("pid") == pid and x.get("stat") == "runs" and x.get("line") == tip.get("line") for x in (arc or {}).get("lines") or []):
+        return 0
+    early = _before_start(tip, match, arc)
+    if early:
+        return 1
+    posted, spans = parse_ts(tip.get("posted_at")), score.get("inn_at") or {}
+    if early is None or not posted or not spans:
+        return None
+    mine = _side_innings(score, team)
+    for turn, no in enumerate(mine, 1):
+        if no not in spans:
+            return None
+        if posted.timestamp() * 1000 <= spans[no][1]:
+            return turn
+    return 2 if len(mine) == 1 else None
+
+
+def _side_innings(score: dict, team: str) -> list[int]:
+    """The match innings numbers in which ``team`` batted, in order."""
+    return [i.get("no") or n + 1 for n, i in enumerate(score.get("innings") or []) if archive.team_key(i.get("team")) == archive.team_key(team)]
+
+
+def _turn_runs(tip: dict, arc: dict | None, score: dict, p: dict, turn: int) -> tuple[int | None, bool]:
+    """(runs, did not bat) of the player's innings in his side's ``turn``-th turn; (None, False) when neither the archive nor the card say."""
+    if arc:
+        _, value = _archive_player({**tip, "inn": turn, "stat": "runs", "player_id": p.get("player_id"), "player_name": p["player"]}, arc)
+        if value is not None:
+            return value, False
+    rows, mine = score.get("bat") or [], _side_innings(score, p.get("team") or "")
+    if not rows or not p.get("player_id") or not mine:
+        return None, False
+    row = next((b for b in rows if len(mine) >= turn and b.get("pid") == p["player_id"] and b.get("inn") == mine[turn - 1]), None)
+    return (int(row["r"]), False) if row else (None, True)
+
+
+def _either_innings(tip: dict, arc: dict | None, score: dict, p: dict) -> int | None:
+    """For a Test runs pick that cannot be tied to an innings: the player's first-innings runs when he batted twice and both figures fall the
+    same side of the line, so the innings meant cannot change the result. None otherwise."""
+    if len(_side_innings(score, p.get("team") or "")) != 2:
+        return None
+    figures = [_turn_runs(tip, arc, score, p, turn) for turn in (1, 2)]
+    if any(value is None or absent for value, absent in figures) or len({ledger.line_verdict(v, tip["line"]) for v, _ in figures}) != 1:
+        return None
+    return figures[0][0]
+
+
+def _innings_times(deliveries: list[dict]) -> dict[int, tuple[int, int]]:
+    """When each innings' first and last stored ball were seen (milliseconds), from the live collector's timings."""
+    seen: dict[int, list[int]] = defaultdict(list)
+    for b in deliveries:
+        if str(b.get("at") or "").isdigit() and str(b.get("innings") or "").isdigit():
+            seen[int(b["innings"])].append(int(b["at"]))
+    return {no: (min(at), max(at)) for no, at in seen.items()}
 
 
 def _archive_player(tip: dict, arc: dict) -> tuple[str | None, Any]:
@@ -827,7 +984,7 @@ _WHOLE_MATCH = ("runs", "boundaries", "fours", "sixes", "boundary_free_overs")
 
 
 def _stands_whole(tip: dict, m: dict, stat: str) -> bool:
-    """A rain-hit (DLS) match total stands when 80% of the two innings' scheduled balls, counted together, were bowled (owner ruling,
+    """A rain-hit (DLS) match total stands when more than 80% of the two innings' scheduled balls, counted together, were bowled (owner ruling,
     Renegades v Hurricanes). A match-runs Yes / No (fancy) keeps the usual rules unless the tipster's ``fancy_80`` setting says otherwise."""
     overs = m.get("judge_overs") or m.get("overs") or INN_LEN.get(m["fmt"], 0)
     if (not m.get("dls") or stat not in _WHOLE_MATCH or m["fmt"] in MULTI_DAY_FMTS or len(m.get("innings") or []) != 2
@@ -836,7 +993,7 @@ def _stands_whole(tip: dict, m: dict, stat: str) -> bool:
     if (stat == "runs" and re.search(r"\b(?:yes|no|not|lambi)\b", tip.get("text") or "", re.I)
             and not tipster_settings.setting(tip.get("tipster_key") or "", "fancy_80")):
         return False
-    return sum(i["balls"] for i in m["innings"]) >= round(OVERS_QUAL * 2 * overs * m["bpo"])
+    return _over_80(sum(i["balls"] for i in m["innings"]), 2 * overs * m["bpo"])
 
 
 def _match_total(m: dict, stat: str, line: float | None = None, *, stands: bool = False) -> tuple[Any, bool]:
@@ -1119,6 +1276,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     mid = m["match_id"]
     if base and f"{mid}.json" in base.NameToInfo:
         doc = json.loads(base.read(f"{mid}.json"))
+        if ball_checks.problems(doc):
+            return None  # the deliveries contradict themselves or the result: nothing is graded from them until someone looks
         full = parse_match(mid, doc)
         if full:
             full["stand"] = _stand_json(doc)
@@ -1126,6 +1285,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
             full["first_over_runs"] = _opening_overs(doc, full)
             full["bowler_dots"] = _max_bowler_dots(doc)
             full["six_hitters"] = _six_hitters(doc)
+            outcome = (doc.get("info") or {}).get("outcome") or {}
+            full["eliminator"] = outcome.get("eliminator") or outcome.get("bowl_out") or ""  # "" = a tie that stayed a tie
             falls = _fow_from_doc(doc)
             if len(falls) == len(full["innings"]):
                 for row, fow in zip(full["innings"], falls, strict=True):
@@ -1142,6 +1303,8 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
     # The provisional file supplies official innings totals including extras. Only
     # use a delivery tape when its ending score and ball count corroborate it.
     tape_doc = balls_doc(deliveries, info) if deliveries else None
+    if tape_doc and any(p.code in ("over-gap", "short-over") for p in ball_checks.problems(tape_doc)):
+        tape_doc = None  # deliveries are missing: an over read from this tape could be wrong, whatever its totals say
     tape = parse_match(mid, tape_doc) if tape_doc else None
     for n, row in enumerate(stated):
         team = next((name for name in info["teams"] if archive.team_key(name) == archive.team_key(row["team"])), None)
@@ -1165,7 +1328,7 @@ def _scorecard(m: dict, deliveries: list[dict], base: zipfile.ZipFile | None) ->
                         i["fow"] = falls
                 if not slack:  # a short tape may have short-changed a batter or lost a boundary: the card's player rows decide
                     i["bat"] = t["bat"]
-                    i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) for b in mine) for k in (4, 6))
+                    i["_f4"], i["_f6"] = (sum(str(b.get("bat_runs")) == str(k) and str(b.get("non_boundary")) != "1" for b in mine) for k in (4, 6))
         if score["fmt"] not in MULTI_DAY_FMTS and m.get("players"):
             batters = [p for p in m["players"] if archive.team_key(p.get("team")) == archive.team_key(team)]
             if batters and sum(int(p.get("balls") or 0) for p in batters) >= i["balls"]:
@@ -1373,6 +1536,13 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         tied = len(hits) == 1 and wmarket == "match_winner" and hits[0][0].get("result") == "tie" and (
             hits[0][0].get("match_type") in _TWO_WAY_FORMATS
         )
+        decider = ""  # a Super Over's winner counts for the match winner (owner ruling, 1 Jan 2027)
+        if tied:
+            card = (scorecard(hits[0][0]) if scorecard else None) or {}
+            decider = card.get("eliminator") or ""
+            if not decider and "eliminator" not in card and hits[0][0].get("source") not in (None, "", "cricsheet"):
+                return None  # only the official file says whether a Super Over followed
+            tied = not decider
         if cashout and not tied:
             return None
         if len(hits) == 1 and (tied or hits[0][0].get("result") == "no result"):
@@ -1381,10 +1551,12 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             return {"kind": "fancy", "team": side or "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": wmarket,
                     "match_key": f"{a} vs {b}", "match_a": a, "match_b": b, "status": "void", "result_value": None, "pnl_u": 0.0,
                     "settled_at": now_utc().isoformat()}
-        if len(hits) == 1 and hits[0][0].get("result") in ("win", "draw"):
+        if len(hits) == 1 and (decider or hits[0][0].get("result") in ("win", "draw")):
             match, side, _ = hits[0]
             if wmarket == "match_draw":
                 value = int(match["result"] == "draw")
+            elif decider:
+                value = int(archive.team_key(decider) == archive.team_key(side))
             else:
                 value = int(match["result"] == "win" and archive.team_key(match.get("winner")) == archive.team_key(side))
             resolved = {"kind": "fancy", "team": side or "", "inn": 0, "player_id": None, "player_name": "", "stat": "", "market": wmarket}
@@ -1434,7 +1606,19 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
         if len(candidates) == 1:
             match, _, arc = candidates[0]
             p = _player(match, player, pid)
-            if p and match.get("result") in ("win", "tie", "draw", "no result") and not int(tip.get("inn") or 0):
+            turn = None  # the innings of his side a Test runs pick is on; 0 = both together
+            card = None
+            if p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0) and (
+                    str(match.get("match_type") or "") == "Test" and (tip.get("stat") or "runs") == "runs"):
+                card = (scorecard(match) if scorecard else None) or {}
+                turn = _innings_meant(tip, match, arc, card, p.get("team") or "", p.get("player_id") or "")
+                if turn:
+                    value, voided = _turn_runs(tip, arc, card, p, turn)
+                    if value is not None or voided:
+                        resolved = {"player_id": p.get("player_id") or None, "player_name": p["player"], "stat": "runs", "inn": turn}
+            if turn:
+                pass  # graded on that innings, or left open until its card says
+            elif p and match.get("result") in ("win", "tie", "draw", "no result") and not int(tip.get("inn") or 0):
                 prop_stat = tip.get("stat") or "runs"
                 participation = {"runs": "balls", "balls": "balls", "fours": "balls", "sixes": "balls",
                                  "wickets": "balls_bowled", "runs_conceded": "balls_bowled"}
@@ -1451,7 +1635,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             elif not p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0) and _not_in_squads(match, player, pid):
                 voided = True  # named by the tipster but in neither side's XI: the book voids a player who did not play
                 resolved = {"player_id": None, "player_name": player, "stat": tip.get("stat") or "runs"}
-            if value is None and not voided and arc:
+            if value is None and not voided and arc and not turn:
                 player_id, value = _archive_player({**tip, "player_name": player, **resolved}, arc)
                 if player_id:
                     resolved["player_id"] = player_id
@@ -1461,15 +1645,20 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                 score = scorecard(match) or {}
                 stat = tip.get("stat") or "runs"
                 field = {"runs": "r", "balls": "b", "fours": "f", "sixes": "s"}.get(stat)
-                row = next((b for b in score.get("bat") or [] if b.get("pid") == p.get("player_id")
-                            and int(b.get("inn") or 0) == int(tip.get("inn") or 0)), None)
-                if field and row and row.get(field) is not None:
+                # "2nd innings" is the side's second turn, which is not match innings 2 for the side that batted second.
+                mine, named = _side_innings(score, p.get("team") or ""), int(tip.get("inn") or 0)
+                no = mine[named - 1] if 0 < named <= len(mine) else None
+                row = next((b for b in score.get("bat") or [] if no and b.get("pid") == p.get("player_id") and b.get("inn") == no), None)
+                if field and not row and mine and score.get("bat") and p.get("player_id"):
+                    voided = True  # the side's turn came and went (or never came) without him batting in it
+                    resolved.update(player_id=p.get("player_id") or None, player_name=p["player"], stat=stat)
+                elif field and row and row.get(field) is not None:
                     value = int(row[field])
                     if not _prop_stands(tip, match, p, stat, value, scorecard, arc):
                         value, voided = None, True
                     resolved.update(player_id=p.get("player_id") or None, player_name=p["player"], stat=stat)
-            if _summed_innings(tip, str(match.get("match_type") or ""), value, arc, resolved.get("player_id") or ""):
-                value = None
+            if turn is None and _summed_innings(tip, str(match.get("match_type") or ""), value, arc, resolved.get("player_id") or ""):
+                value = _either_innings(tip, arc, card, p) if card else None  # a two-innings total says nothing; two equal results do
             hits = candidates
         elif not candidates:
             a, b = archive._sides({"match": tip.get("match_key")})
@@ -1491,9 +1680,20 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                     archives.append((item, player_id, result))
             if len(archives) == 1:
                 arc, player_id, value = archives[0]
-                value = None if _summed_innings(tip, arc.get("fmt") or "", value, arc, player_id) else value
+                turn = None
+                if arc.get("fmt") == "Test" and not int(tip.get("inn") or 0) and (tip.get("stat") or "runs") == "runs":
+                    turn = _innings_meant(tip, {"date": arc["start"].date().isoformat()}, arc, {}, "", player_id)
+                if turn:
+                    value = arc["results"].get((player_id, "runs", turn))
+                    resolved["inn"] = turn
+                elif turn is None:
+                    value = None if _summed_innings(tip, arc.get("fmt") or "", value, arc, player_id) else value
                 a, b = archive._sides(arc)
                 resolved.update(match_key=arc["match"], match_a=a, match_b=b, player_id=player_id)
+    if len(hits) == 1 and scorecard and not voided and _RAIN_VOID.search(tip.get("text") or ""):
+        card = scorecard(hits[0][0])
+        if card and _reduced(card) and _before_start(tip, hits[0][0], hits[0][2]):
+            voided, value = True, None
     if value is None and not voided:
         return None
     if len(hits) == 1:
@@ -1701,6 +1901,9 @@ def settlement_patches(open_tips: list[dict], archive_root: Path, data_root: Pat
         mid = m["match_id"]
         if mid not in scores:
             scores[mid] = _scorecard(m, deliveries[mid], base)
+            if scores[mid] and (timed := deliveries[mid] or [b for r in provisional_by_signature.get(_match_signature(m), []) for b in deliveries[r["match_id"]]]
+                                if m.get("match_type") == "Test" else []):
+                scores[mid]["inn_at"] = _innings_times(timed)
             if not scores[mid] and m.get("source") == "cricsheet" and (signature := _match_signature(m)):
                 alternatives = provisional_by_signature[signature]
                 if len(alternatives) == len(canonical_by_signature[signature]) == 1:
