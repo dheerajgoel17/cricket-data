@@ -255,7 +255,7 @@ function exchangeCopyKey(t) {
 /**
  * One bet posted twice on the same channel family (Telegram and X, or a re-post) is one tip: the same tipster and pick, the same words (ignoring links, hashtags and a trailing footer), within 12 hours.
  * A sheet row and a channel post of the same pick are one tip from 20 December (India) on, whatever their words (`sheetCopies`); before that day they stay two (owner rulings, 2026-12-21 and 2027-01-01).
- * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy an exit or add replies to, then the copy with a price of its own (not the 1.85 default), else the earliest.
+ * A graded copy (won / lost / push) is kept over a void one, and a void one over an ungraded one; among those, the copy an exit or add replies to, then the lowest price a copy states for itself (not the 1.85 default; owner ruling, 2027-01-01), else the earliest.
  * A cross-post a moment later that changes only the line is the same bet too. Rows are never deleted; the feed and the record just count the bet once.
  * Returns the rows in their order.
  */
@@ -277,7 +277,7 @@ export function dedupeTips(tips) {
     for (const t of [...list].sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at))) {
       const words = canonText(t);
       const home = clusters.find((c) => Date.parse(t.posted_at) - Date.parse(c[0].posted_at) <= SAME_POST_MS &&
-        sameWords(words, canonText(c[0])));
+        sameWords(words, canonText(c[0])) && !(fromRules(t) && addsStake(t) && !addsStake(c[0])));  // "More on X" quoting X is more money, not X again
       if (home) home.push(t); else clusters.push([t]);
     }
     for (const c of clusters) {
@@ -292,8 +292,9 @@ export function dedupeTips(tips) {
         ? [...sheetGraded].sort((a, b) => (Date.parse(b.created_at || "") || 0) - (Date.parse(a.created_at || "") || 0)
             || Date.parse(b.posted_at) - Date.parse(a.posted_at))[0]
         : null;
-      const keep = graded.find((t) => parents.has(t.id)) || newestSheet ||
-        graded.find((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS) || graded[0];
+      const priced = graded.filter((t) => Number.isFinite(Number(t.odds)) && Number(t.odds) !== DEFAULT_ODDS)
+        .sort((a, b) => fromRules(a) && fromRules(b) ? Number(a.odds) - Number(b.odds) : 0);  // an earlier pair keeps the copy it counted
+      const keep = graded.find((t) => parents.has(t.id)) || newestSheet || priced[0] || graded[0];
       for (const t of c) if (t !== keep) drop.add(t);
     }
   }
@@ -356,8 +357,43 @@ export function dedupeTips(tips) {
   return rows.filter((t) => !drop.has(t));
 }
 
+// "0.5 More", "add more", "again", "More on Perth": the words of a post that puts more on a pick already out.
+const addsStake = (t) => {
+  const words = canonText(t);
+  return MORE_STAKE.test(words) || /^(?:add(?:ing)? )?\d(?:\.\d+)? more\b|^more on\b/.test(words);
+};
+const samePosition = (a, b) => a.match_key === b.match_key && pickKey(a) === pickKey(b) && (a.action || "back") === (b.action || "back");
+const round4 = (v) => Math.round(v * 10000) / 10000;
+
+/**
+ * More money on a position is not another tip (owner ruling, 2027-01-01): the add-on's units and P&L join its entry, and the add-on itself is not
+ * counted (status `position_entry`). An add-on says it adds stake, is on the same pick of the same match with the same grade, and either replies
+ * to the entry or follows it within 12 hours. Exits and cash-outs are not add-ons. Only posts from 20 December 2026 (India) are joined.
+ * Returns the changes by row id; rows are not altered.
+ */
+export function addOnPositions(tips) {
+  const graded = (Array.isArray(tips) ? tips : []).filter((t) => t?.tipster_key && fromRules(t) && t.kind !== "parlay" && t.side && t.line != null && t.match_key &&
+    ["won", "lost", "push", "void"].includes(t.status)).sort((a, b) => Date.parse(a.posted_at) - Date.parse(b.posted_at));
+  const byId = new Map(graded.map((t) => [t.id, t]));
+  const changes = new Map();
+  for (const t of graded) {
+    if (t.trade_leg || !addsStake(t)) continue;
+    const fits = (e) => e && e !== t && !e.parent_id && !e.trade_leg && e.tipster_key === t.tipster_key && e.status === t.status &&
+      changes.get(e.id)?.status !== "position_entry" && samePosition(e, t);
+    const entry = t.parent_id ? byId.get(t.parent_id) : graded.find((e) => fits(e) && Date.parse(e.posted_at) < Date.parse(t.posted_at) &&
+      Date.parse(t.posted_at) - Date.parse(e.posted_at) <= SAME_POST_MS);
+    if (!fits(entry)) continue;
+    const held = changes.get(entry.id) || { units: Number(entry.units) || 1, pnl_u: Number(entry.pnl_u) || 0 };
+    changes.set(entry.id, { units: round4(held.units + (Number(t.units) || 1)), pnl_u: round4(held.pnl_u + (Number(t.pnl_u) || 0)) });
+    changes.set(t.id, { status: "position_entry", pnl_u: null });
+  }
+  return changes;
+}
+
 /** 20 December in India. A sheet row and a channel post from here on are counted once; earlier ones keep the count they had. */
 const SHEET_ONCE_FROM = Date.parse("2026-12-19T18:30:00Z");
+// The counting rules of 2027-01-01 (lower price, add-ons) reach back to the same day and no further.
+const fromRules = (t) => Date.parse(t?.posted_at) >= SHEET_ONCE_FROM;
 // The sheet calls a team's T20 total "20 overs". At the same line on the same match the two are one number: a longer match's 20-over line sits nowhere near its innings line.
 const TEAM_TOTALS = new Set(["overs_20", "team_total_runs", "team_total_runs_bf"]);
 const fold = (v) => String(v || "").trim().toLowerCase();
