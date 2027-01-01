@@ -708,7 +708,7 @@ Before and after a change that is meant to save something: `scripts/measure_db.s
 The development cycle closed on 1 January 2027 and the product is in monitoring mode: no new features. Check each point before relying on it.
 
 * Merged that day: PRs 934 to 941, 943 and 944. Still open: 931 (links and saved items by permanent player id; it waits for an app update to be released and checked) and 927 (ledger; on hold).
-* The AI model key (`DEPLOY_API_KEY`) has been rejected with HTTP 401 since 1 January: no new match-preview stories, and tips are read by the rules alone (see "Tip reading"). No change of provider and no added cost has been approved.
+* The AI model key (`DEPLOY_API_KEY`) was rejected with HTTP 401 for most of 1 January and was renewed that day; a test match preview and the tip reader's golden cases then passed. Tips posted during the outage were read by the rules alone.
 * The second copy of tip posts in R2 is off: none of its four settings exist.
 * Ball by ball: 57 of the 139 finished scraped matches dated from 20 December had none stored.
 * Corrections to grades saved before the day's fixes are not applied; they wait for the owner's approval.

@@ -42,3 +42,8 @@ relay/.env.local
 # Encrypted tips evidence bundles downloaded from the Tips poll artifact (gh run download): private, never committed
 state/tips-evidence/
 node_modules
+
+# machine and build files
+.DS_Store
+/*.apk
+/supabase/.temp/
