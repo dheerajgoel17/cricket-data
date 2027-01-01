@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { createStorage, pushRecent, removeCombo, saveCombo, toggleKey, webAdapter, type FilterCombo } from "@cricket/storage";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createStorage, heldAs, positionKey, pushRecent, removeCombo, saveCombo, webAdapter, type FilterCombo } from "@cricket/storage";
 import { useAuth } from "@/lib/auth";
+import { useDataMaybe } from "@/lib/data";
 import { getSupabase } from "@/lib/supabase";
 
 /** Device storage for recents only (and a one-time migrate of old local favourites into the account). */
@@ -69,6 +70,9 @@ export function useSaved() {
   const [ready, setReady] = useState(false);
   const uid = user?.id ?? null;
   const gen = useRef(0);
+  const ids = useDataMaybe()?.store?.P?.id as string[] | undefined;
+  // what the screens read: every key by this build's position, whichever form it was saved in
+  const view = useMemo(() => [...new Set(list.map((k) => positionKey(k, ids)).filter((k): k is string => k != null))], [list, ids]);
 
   useEffect(() => {
     if (!uid) { setList(NONE); setReady(true); return; }
@@ -91,21 +95,21 @@ export function useSaved() {
     if (!requireSignIn() || !uid) return false;
     const sb = getSupabase();
     if (!sb) return false;
-    const r = toggleKey(list, key);
-    setList(r.list);
-    if (r.on) {
+    const held = heldAs(list, key, ids), on = !held.length;
+    setList(on ? [...list, key] : list.filter((k) => !held.includes(k)));
+    if (on) {
       void sb.from("saved_items").upsert({ user_id: uid, key }, { onConflict: "user_id,key", ignoreDuplicates: true }).then(({ error }) => {
         if (error) setList((cur) => cur.filter((k) => k !== key));
       });
     } else {
-      void sb.from("saved_items").delete().eq("user_id", uid).eq("key", key).then(({ error }) => {
-        if (error) setList((cur) => (cur.includes(key) ? cur : [...cur, key]));
+      void sb.from("saved_items").delete().eq("user_id", uid).in("key", held).then(({ error }) => {
+        if (error) setList((cur) => [...new Set([...cur, ...held])]);
       });
     }
-    return r.on;
-  }, [list, requireSignIn, uid]);
+    return on;
+  }, [list, ids, requireSignIn, uid]);
 
-  return { list, has: (k: string) => list.includes(k), toggle, ready };
+  return { list: view, has: (k: string) => view.includes(k), toggle, ready };
 }
 
 /** Saved filter combinations on the account (name + query string). Logged out: save opens sign-in. */
@@ -159,7 +163,9 @@ export function useCombos() {
 
 /** Players opened recently, newest first ("player:123") — still on this device. */
 export function useRecents() {
-  const recents = useStored(RECENTS, NONE);
+  const stored = useStored(RECENTS, NONE);
+  const ids = useDataMaybe()?.store?.P?.id as string[] | undefined;
+  const recents = useMemo(() => [...new Set(stored.map((k) => positionKey(k, ids)).filter((k): k is string => k != null))], [stored, ids]);
   return { recents, push: useCallback((key: string) => appStorage.set(RECENTS, pushRecent(appStorage.get(RECENTS, NONE), key)), []) };
 }
 export const pushRecentPlayer = (idx: number) => appStorage.set(RECENTS, pushRecent(appStorage.get(RECENTS, NONE), `player:${idx}`));
