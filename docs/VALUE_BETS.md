@@ -186,8 +186,14 @@ A market without tracked moves (matches from before 2026-12-07) is graded at its
 
 When the match's scorecard is in the data, a record gains `result` and `verdict` (`over`, `under`, `push`, or the winning label of a yes/no or odd/even pick) or `void`. Graded: batter runs
 and "to score N", a team's runs in one over (and odd/even), first-N-overs runs, runs at a fall of wicket and innings totals. Left ungraded: single balls, dismissal method, combinations, a
-multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify as exactly one. A batter named in the side who never batted is
+multi-day market that does not say which innings, a batter line of a multi-day match, and any match the data cannot identify for certain (below). A batter named in the side who never batted is
 void; a batter who is not found is left alone.
+
+**Which meeting.** A series has the same two sides a day or two apart, and the hourly run can find the earlier game in the data before the one the lines were quoted on. So a file is graded only from
+a match it can be tied to. The scores saved with the quotes are the proof: at least four in five of those of 30 or more (ten or more of them) are among the scores the match's balls pass through, and
+that also picks between two matches in the data. Without ten such scores or the balls to check them, only a lone match is taken, dated the day the file starts on (or the next day, for a start from
+20:00 UTC), with no other known meeting of the sides (another saved file, or the schedule) that could carry that date. Two meetings starting on one day share a file, so such a file is left ungraded.
+Everything unsure stays ungraded.
 
 The score at a fall of wicket comes from the scorecard's own batter rows (each gives the ball of the fall, then the score), and only when they give one for every wicket. Without them it
 comes from the ball-by-ball. The `fow` list stored beside a scraped card is not read.

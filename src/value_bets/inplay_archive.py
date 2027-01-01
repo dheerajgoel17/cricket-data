@@ -3,7 +3,8 @@
 The minute job keeps one snapshot of what the books offer in play, holding a suspended or pulled market's last quotes (``holdLines``). This reads that snapshot once an hour and files every
 line under its match: one record per book and market (batter or side, innings and name), its first saved quote (``opened``) beside its latest. Once the match's scorecard is in the data, each
 record gets ``result`` and ``verdict`` (over / under / push) or ``void``, by the same scorecard readers that settle tips. A market whose scope or value cannot be read for certain stays
-ungraded. Nothing here is a pre-match line: ``value_bets/archive`` and ``book_lines.json`` are never touched.
+ungraded. Which of the two sides' meetings the lines were quoted on has to be certain too (``own_match``). Nothing here is a pre-match line: ``value_bets/archive`` and ``book_lines.json``
+are never touched.
 
 ``moves`` holds every line a market stood at, from the history the minute job keeps (``file_moves``), each graded on its own; the first is the line it opened at.
 
@@ -35,6 +36,8 @@ from .util import parse_ts
 
 ROOT = config.ROOT / "inplay"
 MULTI_DAY = ("Test", "FC")
+SAME_START = 5400  # seconds: two listings of the sides this close are one meeting (``find_scheduled``'s window)
+_SCORE = re.compile(r"^\s*(\d+)/(\d+)")
 _ORD = r"(?:st|nd|rd|th)"
 # market name -> (what it counts, group names); the side is matched against the match's two names afterwards
 _MARKETS = (
@@ -312,16 +315,68 @@ def _markets(doc: dict) -> list[tuple[dict, list[dict]]]:
     return [(x, bets_of(x)) for x in doc["lines"]] + [(m, m["points"]) for m in (doc.get("moves") or {}).values()]
 
 
-def grade(root: Path, data_root: Path, base_zip: Path | None, now: datetime) -> int:
+def _scores(rows) -> set[tuple[int, int]]:
+    """The (runs, wickets) of the scores written on ``rows``."""
+    return {(int(hit[1]), int(hit[2])) for row in rows if (hit := _SCORE.match(str(row.get("score") or "")))}
+
+
+def _passed(match_id: str, deliveries: list[dict], base: zipfile.ZipFile | None) -> set[tuple[int, int]]:
+    """Every (runs, wickets) a match stood at: by the official record when the archive has it, else by the scraped balls."""
+    name = f"{match_id}.json"
+    if not base or name not in base.NameToInfo:
+        return _scores(deliveries)
+    out = set()
+    for innings in json.loads(base.read(name)).get("innings") or []:
+        runs = wickets = 0
+        for ball in (b for over in innings.get("overs") or [] for b in over["deliveries"]):
+            runs += ball["runs"]["total"]
+            wickets += sum(w.get("kind") not in ("retired hurt", "retired not out") for w in ball.get("wickets") or [])
+            out.add((runs, wickets))
+    return out
+
+
+def _dates(start: datetime) -> tuple[str, ...]:
+    """The dates the data can give a match that starts then. It dates a match by its own country's calendar: the start's date, or the next one from 20:00 UTC (a Pacific morning). An evening
+    in the Americas is dated the day before, as is the sides' meeting of the day before, so that one is left to the scores."""
+    return tuple((start + timedelta(days=d)).strftime("%Y-%m-%d") for d in ((0, 1) if start.hour >= 20 else (0,)))
+
+
+def own_match(doc: dict, start: datetime, found: list[dict], starts: list[datetime], passed) -> dict | None:
+    """The one of ``found`` that the lines of ``doc`` were quoted on, or None when that is not certain. A series has the same two sides a day or two apart, and an earlier game can be in the
+    data before the file's own. ``starts`` are the known starts of the two sides' meetings; ``passed(match)`` gives the (runs, wickets) a match stood at.
+
+    * Two meetings starting on one day share a file, so no one match is right for all of its lines.
+    * The scores saved with the quotes are the proof: four in five or more of the file's own game are among them. A match whose balls they do not fit is not it.
+    * Where that cannot be checked (fewer than ten saved scores of 30 or more, or no balls), only a lone match dated as the start is, with no other known meeting that could be dated so.
+    """
+    others = [at for at in starts if abs((at - start).total_seconds()) > SAME_START]
+    if any(at.date() == start.date() for at in others):
+        return None
+    saved = {s for s in _scores(p for m in (doc.get("moves") or {}).values() for p in m.get("points") or []) if s[0] >= 30}  # low scores come up in every match
+    tapes = [passed(m) for m in found] if len(saved) >= 10 else []
+    if any(tapes):
+        fit = [m for m, tape in zip(found, tapes, strict=True) if len(saved & tape) >= 0.8 * len(saved)]
+        if fit or all(tapes):  # proven, or every candidate disproven
+            return fit[0] if len(fit) == 1 and sum(m["date"] == fit[0]["date"] for m in found) == 1 else None
+    if len(found) != 1 or found[0]["date"] not in _dates(start) or any(found[0]["date"] in _dates(at) for at in others):
+        return None
+    return found[0]
+
+
+def grade(root: Path, data_root: Path, base_zip: Path | None, now: datetime, schedule: list[dict] = ()) -> int:
     """Grade the ungraded numbers of matches that have started, from the scorecards in the data. Returns how many were graded."""
-    docs = []
+    docs, meetings = [], []
     for path in sorted(root.glob("*/*.json")):
         doc = _load(path)
         start = parse_ts(doc.get("start"))
+        if start:
+            meetings.append((_pair(doc["a"], doc["b"]), doc.get("gender") == "female", start))
         if start and start < now and now - start < timedelta(days=21) and any(_ungraded(bets) and parse_market(x) for x, bets in _markets(doc)):
             docs.append((path, doc, start))
     if not docs:
         return 0
+    meetings += [(_pair(f.get("team_a"), f.get("team_b")), match_gender(f.get("team_a"), f.get("team_b"), f.get("series"), f.get("gender")) == "female", at)
+                 for f in schedule if (at := parse_ts(f.get("start_utc")))]
     days = {(start + timedelta(days=d)).strftime("%Y-%m-%d") for _, _, start in docs for d in range(-1, 6)}
     store = Store(data_root)
     matches = [m for m in pending_provisional(store) if m["date"] in days]
@@ -338,11 +393,14 @@ def grade(root: Path, data_root: Path, base_zip: Path | None, now: datetime) -> 
         for path, doc, start in docs:
             multi = doc.get("fmt") in MULTI_DAY
             near = {(start + timedelta(days=d)).strftime("%Y-%m-%d") for d in (-1, 0, 1)}
+            female = doc.get("gender") == "female"
             found = [m for m in matches if m["date"] in near and same_pair(_pair(m["team_a"], m["team_b"]), _pair(doc["a"], doc["b"]))
-                     and (m.get("gender") == "female") == (doc.get("gender") == "female")]
-            if len(found) != 1 or not found[0].get("result"):  # none yet, two that fit (never guess), or a match still on: an unfinished innings must not void a line
+                     and (m.get("gender") == "female") == female]
+            starts = [at for pair, other, at in meetings if other == female and same_pair(pair, _pair(doc["a"], doc["b"]))]
+            own = own_match(doc, start, found, starts, lambda m: _passed(m["match_id"], deliveries[m["match_id"]], base))
+            if not own or not own.get("result"):  # none yet, no telling which meeting (never guess), or a match still on: an unfinished innings must not void a line
                 continue
-            match = {**found[0], "players": found[0].get("players") or players[found[0]["match_id"]]}
+            match = {**own, "players": own.get("players") or players[own["match_id"]]}
             card = _scorecard(match, deliveries[match["match_id"]], base)
             if not card:
                 continue
@@ -455,7 +513,7 @@ def main(argv: list[str] | None = None) -> int:
     now = datetime.now(timezone.utc)
     moves = file_moves(root, [] if args.snapshot else read_trails(now), schedule)
     base = Path(args.base) if args.base and Path(args.base).is_file() else None
-    graded = grade(root, data, base, now)
+    graded = grade(root, data, base, now, schedule)
     if root.is_dir():
         _write(root / "summary.json", summarise(root))
     print(json.dumps({"saved": len(saved), "moves": moves, "graded": graded}))
