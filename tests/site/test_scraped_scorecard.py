@@ -5,7 +5,7 @@ import json
 from cricket_data.store import Store
 from cricket_site import build as B
 from cricket_site.parse import INN_FIELDS
-from value_bets.tips_settle import _scorecard
+from value_bets.tips_settle import _fancy_value, _highest_over, _impact_overs, _scorecard, _trusted_totals
 
 MID, DAY = "crex-alp-vs-bet-test", "2026-11-14"
 R, W, BALLS, F4, F6 = (INN_FIELDS.index(k) + 1 for k in ("runs", "wkts", "balls", "f4", "f6"))  # packed rows carry the opponent after the team
@@ -193,3 +193,50 @@ def test_a_short_tape_gives_no_batter_figures_to_a_tip_grade():
     score = _scorecard(doc, short, None)
     assert [i["runs"] for i in score["innings"]] == [20, 12]
     assert max(b["r"] for b in score["innings"][0]["bat"].values()) == 19  # the card's row; the tape would say 18
+
+
+def strings(deliveries: list[dict]) -> list[dict]:
+    return [{k: str(v) for k, v in r.items()} for r in deliveries]  # as the store reads them back
+
+
+def test_balls_that_add_up_to_the_card_give_the_overs_whatever_their_stamps_say():
+    doc = scorecard()
+    del doc["innings"][0]["card"]  # no fall of wickets on the card, so it is the tape's
+    rows = strings(both())
+    rows[5]["score"] = "12/0"  # Alpha's first over ends on 14 (4 1 0 6 1 2); the last ball carries the score a ball late
+    rows[10]["score"] = "23/1"  # the wicket fell on 19; that ball carries a score ahead of it
+    alpha = _scorecard(doc, rows, None)["innings"][0]
+    assert (alpha["ov"], alpha["slack"], alpha["fow"]) == ([14, 20], 0, [19]) and "at" not in alpha
+
+
+def test_a_tape_one_run_short_takes_the_missing_run_from_the_stamps():
+    doc = scorecard()
+    del doc["innings"][0]["card"]
+    rows = strings(both())
+    rows[1]["bat_runs"] = rows[1]["total"] = "0"  # the second ball lost its single: the balls make 13 and 19, the stamps still 14 and 20
+    score = _scorecard(doc, rows, None)
+    alpha = score["innings"][0]
+    assert (alpha["ov"], alpha["slack"], alpha["at"], alpha["fow"]) == ([13, 19], 1, [14, 20], [19])
+    assert _fancy_value(score, "Alpha", "runs", 0, 1, False, line=13.5) == (14, False)
+
+
+def test_a_stamp_that_cannot_place_the_missing_run_is_not_believed():
+    balls = [6, 12, 18, 24, 30]  # one run short: a right stamp reads the same up to the over it went missing in, one more from there on
+    assert _trusted_totals(balls, [6, 12, 19, 25, 31]) == [6, 12, 19, 25, 31]  # missing in the third over
+    assert _trusted_totals(balls, [6, 12, 21, 25, 31]) == [6, 12, None, 25, 31]  # 21 is three above the balls
+    assert _trusted_totals(balls, [6, 13, 18, 25, 31]) == [6, None, None, 25, 31]  # missing in the second over or the fourth: nothing between is known
+
+
+def test_a_total_that_stays_unknown_keeps_the_one_run_margin():
+    row = {"team": "Alpha", "runs": 31, "wkts": 0, "balls": 30, "ov": [6, 12, 18, 24, 30], "slack": 1, "at": [6, None, None, 25, 31]}
+    card = {"fmt": 0, "bpo": 6, "overs": 20, "dls": 0, "res": 0, "winner": "Beta", "innings": [row]}
+
+    def first(overs, line):
+        return _fancy_value(card, "Alpha", "runs", 0, overs, False, line=line)
+
+    assert first(4, 24.5) == (25, False)  # placed by the stamps
+    assert first(2, 12.5) == (None, False) and first(2, 20.5) == (12, False)  # 12 or 13: only a line between them waits
+    assert _highest_over([row], 6, line=6.5) is None and _highest_over([row], 6, line=9.5) == 6
+    assert _impact_overs([row], 6, line=0.5) == 0
+    placed = {**row, "at": [6, 12, 19, 25, 31]}  # every total placed: the third over was 7, no margin needed
+    assert _highest_over([placed], 6, line=6.5) == 7

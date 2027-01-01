@@ -92,6 +92,18 @@ def test_session_over_fall_and_odd_even_values():
     assert value("x", kind="player_runs", player="C Who") == (None, False)
 
 
+def test_an_over_of_a_short_tape_needs_the_totals_on_both_sides_of_it():
+    row = {"team": "Northland", "runs": 31, "wkts": 0, "balls": 30, "ov": [6, 12, 18, 24, 30], "slack": 1, "at": [6, None, None, 25, 31]}
+    match = {"team_a": "Northland", "team_b": "Southland", "result": "win", "players": []}
+
+    def over(n, innings):
+        card = {"fmt": 0, "bpo": 6, "overs": 20, "dls": 0, "res": 0, "winner": "Southland", "innings": [innings]}
+        return ia.value_of(ia.parse_market({"kind": "market", "market": f"Northland Runs in Over {n}"}), match, card, 6.5, False)[0]
+
+    assert [over(n, row) for n in (1, 2, 3, 4, 5)] == [6, None, None, None, 6]
+    assert over(1, {k: v for k, v in row.items() if k != "at"}) is None  # no stamps to place the run: no single over is read
+
+
 def test_verdicts():
     assert ia.verdict_of(over_line(10.5), 11) == {"result": 11, "verdict": "over"}
     assert ia.verdict_of(over_line(11), 11)["verdict"] == "push"

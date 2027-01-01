@@ -190,7 +190,12 @@ multi-day market that does not say which innings, a batter line of a multi-day m
 void; a batter who is not found is left alone.
 
 The score at a fall of wicket comes from the scorecard's own batter rows (each gives the ball of the fall, then the score), and only when they give one for every wicket. Without them it
-comes from the ball-by-ball: the balls marked as wickets, where a score or a wicket that the next balls take back does not count. The `fow` list stored beside a scraped card is not read.
+comes from the ball-by-ball. The `fow` list stored beside a scraped card is not read.
+
+The score printed on each ball is now and then a ball late or early, so it never overrides balls that add up. An over's runs, a first-N-overs total and a fall of wicket are the balls added
+up when they make the card's total. When they are one run short of it, the printed score says where the run went missing: a running total is read where its stamp fits one such place, a
+single over only when the totals on both sides of it are read, and a first-N-overs line with no trusted stamp is graded only if the missing run could not change it. A fall of wicket is then the
+printed one (a score or wicket the next balls take back does not count), and only while every one of them is within that run of the balls. Tips are graded the same way.
 
 `value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and counts each market at the line it opened at, once however often it moved;
 every price change stays in the in-play log.
