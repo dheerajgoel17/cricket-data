@@ -203,6 +203,11 @@ up when they make the card's total. When they are one run short of it, the print
 single over only when the totals on both sides of it are read, and a first-N-overs line with no trusted stamp is graded only if the missing run could not change it. A fall of wicket is then the
 printed one (a score or wicket the next balls take back does not count), and only while every one of them is within that run of the balls. Tips are graded the same way.
 
+Fall-of-wicket grades saved before that reader were corrected once (`scripts/regrade_fow.py`; `scripts/check_fow_regrade.py` recomputes them
+with no grading code). Only matches from 20 December 2026 (India time) were corrected, by the owner's decision: **earlier fall-of-wicket grades
+are still as the old reader saved them**, many of them wrong, and `summary.json` still counts them. `value_bets/regrade/fow_unverified.json` lists the grades left as saved because the first check could not confirm them
+(`held`); do not rely on them. `now` says what can be read today. The script never changes a held row.
+
 `value_bets/inplay/summary.json` counts, by kind of market, side and price band, how often that price came in (pushes and voids left out). It is internal and counts each market at the line it opened at, once however often it moved;
 every price change stays in the in-play log.
 
