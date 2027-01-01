@@ -55,3 +55,10 @@ test("a women's in-play offer does not reach the men's match", () => {
   assert.equal(liveRows(merged, men).length, 0);
   assert.ok((merged.live || []).every((m) => m.gender === "female"));
 });
+
+test("a women's-only nickname says the gender a book leaves out", () => {
+  for (const match of ["Auckland Hearts vs Canterbury Magicians", "ACT Meteors vs NSW Breakers", "Scorpions (SA) vs Giants"]) assert.equal(genderOf({ match }), "female", match);
+  assert.equal(genderOf({ home: "Otago Sparks", away: "Wellington Blaze" }), "female");
+  for (const match of ["Northern Brave vs Central Stags", "Tasmanian Tigers vs Victoria", "Welsh Fire vs Oval Invincibles", "Brampton Blazers vs Surrey Jaguars"]) assert.equal(genderOf({ match }), "", match);
+  assert.equal(genderOf({ match: "Auckland Hearts vs Canterbury Magicians", gender: "male" }), "male"); // a row's own gender still comes first here
+});
