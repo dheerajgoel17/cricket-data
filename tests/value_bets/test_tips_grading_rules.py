@@ -149,6 +149,16 @@ def test_a_live_test_runs_pick_follows_the_innings_timings():
     assert grade(runs(posted_at="2026-12-27T18:00:00+00:00"), timed) is None  # after both: cannot be meant
 
 
+def test_a_live_pick_that_loses_on_either_innings_is_graded_without_ball_timings():
+    live = f"{DAY}T10:00:00+00:00"
+    assert grade(runs(posted_at=live, line=81.5)) == ("lost", 12, None)  # 12 and 80: under 81.5 whichever innings was meant
+    assert grade(runs(posted_at=live, line=8.5)) == ("won", 12, None)  # both over 8.5
+    assert grade(runs(posted_at=live, line=8.5, side="under")) == ("lost", 12, None)
+    assert grade(runs(posted_at=live, line=28.5)) is None  # 12 loses, 80 wins
+    once = test_card(bat=[{"pid": "p1", "inn": 1, "r": 12}])  # did not bat the second time: a pick on it would be void, not lost
+    assert grade(runs(posted_at=live, line=81.5), once) is None
+
+
 def test_a_named_innings_is_the_sides_own_turn():
     # South batted second, so its first innings is match innings 2 and its second is match innings 4
     assert grade(runs("BR Chaser", inn=2, line=28.5)) == ("won", 40, None)  # 40 in match innings 4

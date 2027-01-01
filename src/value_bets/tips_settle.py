@@ -839,6 +839,17 @@ def _turn_runs(tip: dict, arc: dict | None, score: dict, p: dict, turn: int) -> 
     return (int(row["r"]), False) if row else (None, True)
 
 
+def _either_innings(tip: dict, arc: dict | None, score: dict, p: dict) -> int | None:
+    """For a Test runs pick that cannot be tied to an innings: the player's first-innings runs when he batted twice and both figures fall the
+    same side of the line, so the innings meant cannot change the result. None otherwise."""
+    if len(_side_innings(score, p.get("team") or "")) != 2:
+        return None
+    figures = [_turn_runs(tip, arc, score, p, turn) for turn in (1, 2)]
+    if any(value is None or absent for value, absent in figures) or len({ledger.line_verdict(v, tip["line"]) for v, _ in figures}) != 1:
+        return None
+    return figures[0][0]
+
+
 def _innings_times(deliveries: list[dict]) -> dict[int, tuple[int, int]]:
     """When each innings' first and last stored ball were seen (milliseconds), from the live collector's timings."""
     seen: dict[int, list[int]] = defaultdict(list)
@@ -1585,6 +1596,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
             match, _, arc = candidates[0]
             p = _player(match, player, pid)
             turn = None  # the innings of his side a Test runs pick is on; 0 = both together
+            card = None
             if p and match.get("result") in ("win", "tie", "draw") and not int(tip.get("inn") or 0) and (
                     str(match.get("match_type") or "") == "Test" and (tip.get("stat") or "runs") == "runs"):
                 card = (scorecard(match) if scorecard else None) or {}
@@ -1635,7 +1647,7 @@ def settle_one(tip: dict, index: list[dict], matches: list[dict] = (), *, scorec
                         value, voided = None, True
                     resolved.update(player_id=p.get("player_id") or None, player_name=p["player"], stat=stat)
             if turn is None and _summed_innings(tip, str(match.get("match_type") or ""), value, arc, resolved.get("player_id") or ""):
-                value = None
+                value = _either_innings(tip, arc, card, p) if card else None  # a two-innings total says nothing; two equal results do
             hits = candidates
         elif not candidates:
             a, b = archive._sides({"match": tip.get("match_key")})
