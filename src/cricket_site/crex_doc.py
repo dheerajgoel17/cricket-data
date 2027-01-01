@@ -105,6 +105,13 @@ def tape_pairs(d: dict, parsed: list[dict]) -> list[tuple[dict, dict]] | None:
     return None if any(left.values()) else pairs
 
 
+def _award(delivery: dict, runs: int) -> None:
+    delivery["runs"]["extras"] += runs
+    delivery["runs"]["total"] += runs
+    extras = delivery.setdefault("extras", {})
+    extras["penalty"] = extras.get("penalty", 0) + runs
+
+
 def balls_doc(rows: list[dict], info: dict) -> dict:
     """``rows``: stored delivery rows of one match (string values). ``info``: the Base-style ``info`` block. In a
     limited-overs match (``info["match_type"]`` says which) a third or later innings is a super over."""
@@ -115,15 +122,26 @@ def balls_doc(rows: list[dict], info: dict) -> dict:
     for no in sorted(by_inn):
         deliveries = sorted(by_inn[no], key=lambda r: int(r["seq"]))
         overs: dict[int, list[dict]] = {}
+        held, dl = 0, None  # penalty runs awarded between balls: Base keeps them on a delivery, never as one of their own
         for r in deliveries:
             bat, extra, total = int(r["bat_runs"]), int(r["extra_runs"]), int(r["total"])
             g = r.get  # rows saved before the *_name columns existed still convert (by Source A id, so no site players)
+            if r["extra_type"] == "pen" and str(g("legal")) == "0":
+                held += extra
+                continue
             striker = g("striker_name") or r["striker"]
             dl = {"batter": striker, "bowler": g("bowler_name") or r["bowler"],
                   "non_striker": g("non_striker_name") or r["non_striker"] or striker,
                   "runs": {"batter": bat, "extras": extra, "total": total}}
             if r["extra_type"] in EXTRA_KEY:
                 dl["extras"] = {EXTRA_KEY[r["extra_type"]]: extra}
+            elif r["extra_type"].startswith("nb+"):  # byes off a no-ball: one run is the no-ball, the rest are byes
+                dl["extras"] = {"noballs": 1, EXTRA_KEY[r["extra_type"][3:]]: extra - 1}
+            if str(g("non_boundary")) == "1":
+                dl["runs"]["non_boundary"] = True
+            if held:
+                _award(dl, held)
+                held = 0
             score = str(g("score") or "").split("/")[0]
             if score.isdigit():  # the source's running score: right even where a ball's own runs are short
                 dl["score"] = int(score)
@@ -131,6 +149,8 @@ def balls_doc(rows: list[dict], info: dict) -> dict:
                 dl["wickets"] = [{"player_out": g("dismissed_name") or r["dismissed"] or striker,
                                   "kind": r["dismissal"] or "caught"}]
             overs.setdefault(int(r["over"]), []).append(dl)
+        if held and dl:
+            _award(dl, held)
         innings.append({"team": deliveries[0].get("team_name", ""),
                         "overs": [{"over": o, "deliveries": overs[o]} for o in sorted(overs)]})
         if no > 2 and info.get("match_type") and info["match_type"] not in MULTI_DAY_TYPES:
