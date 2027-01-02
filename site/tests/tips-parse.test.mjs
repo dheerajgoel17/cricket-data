@@ -394,3 +394,13 @@ test("a rate in paisa is the profit on one unit", () => {
   assert.equal(parseTipText("Backing Alpha at 75 paisa ✅").odds, 1.75); // 0.75 won per unit, never 74
   assert.equal(parseTipText("Backing Beta plus at 40 paisa").odds, 1.4);
 });
+
+test("a backing verb is not part of the team's name", () => {
+  assert.equal(parseTipText("Backing Sydney Sixers To Score Over 171.5 @ Evens").team, "Sydney Sixers");
+});
+
+test("thanking the followers is not a new tip", () => {
+  const text = "Hobart 2 Overs 9 Runs Against Marnus 🏏\n\nGood On Ya Lads 👍🏻\n\n#BBL16";
+  // The poller sends its own reading of the post; the website must still call it a result, not a tip.
+  assert.equal(classifyTipIntent(text, { kind: "fancy", side: "over", line: 2 }), "result_update");
+});

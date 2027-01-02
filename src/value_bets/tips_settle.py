@@ -473,6 +473,10 @@ def _team_match(name: str, sides: tuple[str, str], female: bool, prefix: bool = 
     if not hits:
         if city := _fixture_city_hit(name, sides):
             return city
+        last = name.split()[-1].lower()
+        if f"{last}s" in _NICKNAMES and not last.endswith("s"):  # "Sixer" for the Sixers; two such sides stay open
+            if side := _team_match(f"{name}s", sides, female, prefix):
+                return side
         plural = len(name) > 6 and name.upper().endswith("S") and name.split()[-1].lower() not in _NICKNAMES  # "Melbourne star" would be any Star
         return _team_match(name[:-1], sides, female, prefix) if plural else None  # THUNDERS for Thunder
     return None

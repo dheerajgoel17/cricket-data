@@ -274,7 +274,7 @@ def exit_selection(text: str) -> str | None:
 _RECAP = re.compile(
     r"\b(?:cash(?:ed|out|\s+out)\b|green(?:ed|ing)?\s+up|my\s+pnl|personally|"
     r"done\s*(?:&|and)\s*dusted|(?:easy|easiest|another|session|big)\s+win|"
-    r"(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did)|you beauty|streak broken)\b", re.I,
+    r"(?:won(?!['’]t\b|\s+in\s+\d+\s+out\s+of\b)|lost|booked|banked)\b|what you guys (?:done|did)|you beauty|streak broken|good on (?:ya|you|u),? (?:lads|boys|guys))\b", re.I,
 )
 _SLIP = re.compile(
     r"\b(?:P&L|potential win\s+\d|select match:\s*all|show details|stakes[ \t]+(?:total|\d+)|"
@@ -693,7 +693,17 @@ def tip_market_text(text: str, tipster_key: str) -> str:
     return text
 
 
+_BACKING_LEAD = re.compile(r"^(?:backing|backed)\s+(?=\S)", re.I)
+
+
 def parse_tip_text(text: str) -> dict[str, Any] | None:
+    out = _parse_tip_text(text)
+    if out and out.get("team"):  # "Backing Sydney Sixers To Score ...": the verb is not part of the team's name
+        out["team"] = _BACKING_LEAD.sub("", out["team"])
+    return out
+
+
+def _parse_tip_text(text: str) -> dict[str, Any] | None:
     from .tips_auction import is_auction_bid
 
     if is_auction_bid(text or "") or is_conditional_entry(text):
