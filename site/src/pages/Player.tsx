@@ -126,16 +126,13 @@ function PlayerHeader({ idx, name, team, teamIx, test, fmts }: { idx: number; na
   const profiles = useQuery({ queryKey: ["profiles"], queryFn: () => loadJson("/data/profiles.json"), staleTime: 60 * 60_000 });
   const profile = profileParts(profiles.data, store.P.id[idx]).join(" · ");
   return (
-    <section className="flex items-end justify-between gap-snug">
-      <div className="grid min-w-0 flex-1 content-start gap-hair pt-snug">
-        <h1 className="large-title"><PlayerName idx={idx} always fallback={name} /></h1>
+    <section className="flex items-end justify-between gap-snug border-b border-hairline">
+      <div className="grid min-w-0 flex-1 content-start gap-hair py-snug">
+        <h1 className="text-title font-emphasis tracking-tight"><PlayerName idx={idx} always fallback={name} /></h1>
         <p className="text-callout leading-snug text-muted-foreground lg:text-body"><span className="block truncate">{team}</span>{profile && <span className="block">{profile}</span>}</p>
-        <div className="flex items-center gap-snug pt-tight">
-          <Link to={`/team/${teamIx}`} aria-label={`${team} page`} className="grid min-h-(--touch) place-items-center active:opacity-70"><TeamBadge name={team} size="lg" /></Link>
-          <StarButton kind="player" idx={idx} className="size-(--touch)" />
-        </div>
+        <Link to={`/team/${teamIx}`} aria-label={`${team} page`} className="grid size-(--touch) place-items-center rounded-full bg-card pt-0 active:opacity-70"><TeamBadge name={team} size="lg" /></Link>
       </div>
-      <PlayerPortrait idx={idx} team={team} test={test} className="w-28 self-end" />
+      <PlayerPortrait idx={idx} team={team} test={test} className="w-40 self-end" />
     </section>
   );
 }
@@ -261,6 +258,7 @@ function PlayerScreen({ idx }: { idx: number }) {
           <p className="truncate text-footnote text-muted-foreground">{statLabel}{side ? ` · ${abbr(side)}` : ""}</p>
         </div>
         <span className="hidden flex-1 lg:block" aria-hidden />
+        <StarButton kind="player" idx={idx} className="size-control" />
         <button type="button" aria-label="Share" onClick={share} className="grid size-control shrink-0 place-items-center rounded-full bg-secondary text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <ArrowUpOnSquareIcon className="size-5" />
         </button>
@@ -270,6 +268,9 @@ function PlayerScreen({ idx }: { idx: number }) {
       </div>
       {/* Sticky chrome stays solid elevated when stuck (shell flush). Wash is hero-bound only — scrolls away with identity (app EntityHeroWash twin). */}
       <FilterBar sticky active={activeFilters.map(([k, v], i) => ({ key: String(i), label: k || "Filter", value: String(v), onRemove: () => navigateWith(CHIP_CLEAR[k] || CLEAR_HISTORY) }))} onClear={clearFilters}>
+          <ChipRow>
+            <PillGroup sub layoutId="pl-stat" label="Prop" value={stat} onChange={(k) => { track("player_stat", { stat: k, offered: pricedSet.has(k) ? 1 : 0 }); navigateWith({ stat: k, line: "", side: q.side }); }} items={statItems} />
+          </ChipRow>
           <div className="flex min-w-0 flex-col gap-snug px-gutter empty:hidden md:flex-row md:items-center">
             {fmts.length > 1 && (
               <PillGroup sub layoutId="pl-fmt" label="Format" value={String(fmtVal)} onChange={(v) => navigateWith({ fmt: v, line: "", scope: "", start: "" })}
@@ -280,12 +281,6 @@ function PlayerScreen({ idx }: { idx: number }) {
                 items={[0, 1, 2].map((n) => [String(n), SCOPE_LABEL[n]] as [string, string])} />
             )}
           </div>
-          <ChipRow end={<FilterButton count={activeFilters.length} onClick={() => {
-            setDraftFilters(Object.fromEntries(Object.keys(CLEAR_HISTORY).map((key) => [key, q[key] || ""])));
-            setFiltersOpen(true);
-          }} />}>
-            <PillGroup chips layoutId="pl-stat" label="Prop" value={stat} onChange={(k) => { track("player_stat", { stat: k, offered: pricedSet.has(k) ? 1 : 0 }); navigateWith({ stat: k, line: "", side: q.side }); }} items={statItems} />
-          </ChipRow>
       </FilterBar>
       <HeroWash page side={side} className="-mx-gutter px-gutter">
         <PlayerHeader {...{ idx, name, fmts }} team={side} teamIx={sideIx} test={isMultiDay(fmtVal)} />
@@ -413,9 +408,11 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
 
   // games against the next opponent are one more window (n = -1), first in the row
   const versus: any[] = vsSide(entries, next?.opp);
-  const ws = !entries.length ? [] : [...(versus.length ? [{ ...windowRate(versus, 0, line, side), n: -1, label: "H2H" }] : []), ...windowRates(entries, line, side)];
+  const season = String(entries.at(-1)?.date || "").slice(0, 4);
+  const thisYear: any[] = entries.filter((e) => String(e.date).startsWith(season));
+  const ws = !entries.length ? [] : [{ ...windowRate(thisYear, 0, line, side), n: -2, label: season }, ...(versus.length ? [{ ...windowRate(versus, 0, line, side), n: -1, label: "H2H" }] : []), ...windowRates(entries, line, side, [5, 10, 20, 0])];
   const cur = ws.find((w: any) => w.n === win) || ws[ws.length - 1];
-  const shown: any[] = !cur ? [] : cur.n === -1 ? versus : cur.n ? entries.slice(-cur.n) : entries;
+  const shown: any[] = !cur ? [] : cur.n === -2 ? thisYear : cur.n === -1 ? versus : cur.n ? entries.slice(-cur.n) : entries;
   const bookAt = book ? book.lines.find((l: any) => l.line === line) : null;
   const bestPrice = bookAt ? Math.max(0, ...bookAt.books.map((b: any) => b[side] || 0)) : 0;
   const prior = bookAt?.prob == null ? null : side === "over" ? bookAt.prob : 1 - bookAt.prob; // the market's no-vig chance of this side
@@ -491,7 +488,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               <StatCell label="Hit rate" value={<Arrow up={cur.p == null || cur.played < MIN_TONE_GAMES ? null : cur.p >= 0.5}><AnimatedNumber value={cur.p} format={(n) => rateText(n, cur.played)} /></Arrow>} />
               <StatCell label="Fair price" value={cur.p ? odds(1 / cur.p) : "–"} />
               {next ? <StatCell label="Opponent" to={next.id ? `/fixture/${next.id}` : undefined} name={`Open match: ${next.match}`}
-                value={<>{next.opp ? abbr(next.opp) : next.match}{next.phase && next.phase !== "upcoming" ? <MatchStatus phase={next.phase} className="ml-tight text-footnote" /> : null}</>}
+                value={<>{next.opp ? `vs ${abbr(next.opp)}` : next.match}{next.id ? " ›" : ""}{next.phase && next.phase !== "upcoming" ? <MatchStatus phase={next.phase} className="ml-tight text-footnote" /> : null}</>}
                 sub={out ? <span className="text-muted-foreground">Not in XI</span> : standing != null ? <StandingMark standing={standing} line={line} /> : whenLabel(next.start) ? <span className="text-muted-foreground">{whenLabel(next.start)}</span> : null} /> : null}
             </div>
             <HitRing hits={cur.hits} played={cur.played} tone={cur.played < MIN_TONE_GAMES ? "var(--muted-foreground)" : (cur.p ?? 0) >= 0.5 ? "var(--primary)" : "var(--miss)"}
@@ -500,18 +497,21 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
         </section>
         <DetailSplit className={!book ? "lg:grid-cols-1" : undefined}>
           <section className="flex min-w-0 flex-col gap-stack">
-            <ChartBars entries={shown} line={line} side={side} height={phone ? 220 : 300} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
-            <div className="flex gap-tight overflow-x-auto rounded-full border border-hairline p-hair [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Games">
+            <ChartBars entries={shown} line={line} side={side} axis height={phone ? 220 : 300} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
+            <div className="flex items-center gap-snug">
+            <div className="flex min-w-0 flex-1 gap-tight overflow-x-auto rounded-full border border-hairline p-hair [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Games">
               {ws.map((w: any) => {
                 const on = cur.n === w.n;
                 return (
                   <button key={w.n} type="button" role="radio" aria-checked={on} onClick={() => setWin(w.n)}
-                    className={cn("grid min-w-[3rem] flex-1 justify-items-center gap-hair rounded-full px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
+                    className={cn("grid min-w-[2.75rem] flex-1 justify-items-center gap-hair rounded-full px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
                     <span className="label-cap text-caption text-muted-foreground">{w.label}</span>
                     <b className={cn("font-condensed text-callout font-emphasis tabular-nums", w.played < MIN_TONE_GAMES ? "text-foreground" : bandText[band(w.p) as keyof typeof bandText])}>{rateText(w.p, w.played)}</b>
                   </button>
                 );
               })}
+            </div>
+            <FilterButton label="" count={active.length} onClick={onMoreFilters} />
             </div>
           {mix.out > 0 || cur.played < 5 ? (
             <p className={cn("text-center text-footnote", cur.played < 5 ? "text-amber" : "text-muted-foreground")} role="status">
@@ -532,6 +532,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               {cur.played < 5 ? <>{mix.out > 0 ? " " : ""}Too few for a steady read{active.length ? ": relax a filter" : ""}.{active.length > 0 ? <> <button type="button" className="font-label underline-offset-2 hover:underline" onClick={() => navigateWith(CLEAR_HISTORY)}>Clear filters</button></> : null}</> : null}
             </p>
           ) : null}
+            <h2 className="text-body font-emphasis">Chart filters</h2>
             <div className="flex items-center gap-snug overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0" aria-label="Chart filters">
               {next ? <NextFilters next={next} q={q} navigateWith={navigateWith} /> : null}
               {["home", "away"].map((v) => <Chip key={v} on={q.vt === v} onClick={() => { track("player_filter", { kind: "vt", on: q.vt === v ? 0 : 1 }); navigateWith({ vt: q.vt === v ? "" : v }); }}>{v === "home" ? "Home" : "Away"}</Chip>)}
