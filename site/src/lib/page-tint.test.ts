@@ -38,6 +38,14 @@ describe("page tint", () => {
     expect(tintOf([27, 218, 142]).h).toBeCloseTo(toHsl([27, 218, 142])[0], 5); // a green is left alone
   });
 
+  it("keeps the body near neutral and quietens the hues that turn brown", () => {
+    const spread = (v: string) => Math.max(...rgb(v)) - Math.min(...rgb(v));
+    const gold = pageTheme("#F2B705")!, blue = pageTheme("#1A2B5C")!;
+    expect(spread(gold["--background"])).toBeLessThan(6); // 8% of a 6.5% light: 3 steps of 255
+    expect(spread(blue["--background"])).toBeLessThan(8);
+    expect(spread(gold["--page-wash"])).toBeGreaterThan(spread(gold["--background"]) * 3); // the colour is at the top
+  });
+
   it("lifts every surface the same hue one step at a time, and keeps white ink readable", () => {
     const t = pageTheme("#F2B705")!;
     const L = (k: string) => luminance(rgb(t[k]));
@@ -46,6 +54,9 @@ describe("page tint", () => {
     expect(L("--popover")).toBeLessThan(L("--accent"));
     const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     for (const k of ["--background", "--card", "--popover", "--secondary", "--accent"]) expect(contrast(1, L(k))).toBeGreaterThan(7);
+    // secondary ink over the wash passes AA too
+    const wash = rgb(t["--page-wash"]);
+    expect(contrast(luminance(wash.map((c) => Math.round(255 * 0.62 + c * 0.38)) as [number, number, number]), L("--page-wash"))).toBeGreaterThan(4.5);
     // secondary ink is white at 62%: blended over the canvas it must still pass AA
     const bg = rgb(t["--background"]);
     const ink = bg.map((c) => Math.round(255 * 0.62 + c * 0.38)) as [number, number, number];

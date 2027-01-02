@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2027-01-02 — web: entity colour at the top only
+
+- **Path:** `site/src/lib/page-tint.ts` (`pageTheme`), `site/src/index.css` (`.page-tinted`), `Shell.tsx`.
+- **Changed:** player, team and ground pages carry the side's colour as a wash at the top of the page that fades into a near-neutral canvas; cards and controls keep only a trace of the hue. Orange to olive kits, which went brown when darkened, are quieter. No component change.
+- **Callers:** Player, team and ground pages. The app keeps its full tint for now.
+
 ## 2027-01-01 — web and app: player links go by permanent id
 
 - **Paths:** `site/src/pages/Player.tsx`, `mobile/src/app/player/[idx].tsx`, `mobile/src/app/saved.tsx`, `engine/player-ref.js`, `@cricket/storage`.
