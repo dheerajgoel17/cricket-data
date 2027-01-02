@@ -10,9 +10,8 @@ import { cn } from "@/lib/utils";
  * shifted the strip). DNP / VOID / N-A is a grey stub. More than 20 bars scroll sideways with the newest in view.
  * Bars are keyed from the newest, so on a change of stat, window or line each one grows or shrinks to its new height rather than being redrawn.
  */
-export function ChartBars({ entries, line, side, label, onSelect, height = 340, animateKey, axis }: {
+export function ChartBars({ entries, line, side, label, onSelect, height = 340, animateKey }: {
   entries: any[]; line: number; side: string; label?: string; onSelect?: (e: any, state: string) => void; height?: number; animateKey?: string;
-  /** The player page: a fixed scale on the left (highest, line, 0) and a solid line, in place of the value on the right. */ axis?: boolean;
 }) {
   const vals = entries.filter((e) => e.value != null).map((e) => e.value as number);
   const top = Math.max(2, Math.ceil(Math.max(line + 0.5, ...vals, 1)));
@@ -22,18 +21,10 @@ export function ChartBars({ entries, line, side, label, onSelect, height = 340, 
   const col = wide ? "w-[30px] shrink-0" : "min-w-0 flex-1";
   return (
     <figure className="m-0 w-full font-condensed" aria-label={label || "Form chart"}>
-      <div className="flex gap-tight">
-      {axis ? (
-        <div className="relative w-8 shrink-0 text-footnote tabular-nums text-muted-foreground" style={{ height }} aria-hidden>
-          <span className="absolute left-0 top-0">{top}</span>
-          {line < top * 0.88 && line > top * 0.08 ? <span className="absolute left-0 translate-y-1/2 text-foreground" style={{ bottom: `${(line / top) * 100}%` }}>{line}</span> : null}
-          <span className="absolute bottom-0 left-0">0</span>
-        </div>
-      ) : null}
-      <div ref={scroller} className={cn("w-full min-w-0 flex-1", wide && "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
+      <div ref={scroller} className={cn("w-full min-w-0", wide && "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
         <div className={cn("flex flex-col gap-tight", wide ? "w-max min-w-full" : "w-full")}>
           <div className="relative flex w-full items-end gap-tight" style={{ height }}>
-            {(axis ? [] : [0.5, 1]).map((g) => (
+            {[0.5, 1].map((g) => (
               <div key={g} className="pointer-events-none absolute inset-x-0 border-t border-hairline" style={{ bottom: `${g * 100}%` }} />
             ))}
             {entries.map((e, i) => {
@@ -46,12 +37,12 @@ export function ChartBars({ entries, line, side, label, onSelect, height = 340, 
                   className={cn("flex h-full cursor-pointer items-end border-0 bg-transparent p-0 hover:brightness-110", col)}>
                   {e.value == null
                     ? <div className="mx-auto h-5 w-full max-w-24 self-end rounded-[3px] bg-dnp" />
-                    : <div style={{ height: `${pct}%`, animationDelay: `${Math.min(i, 20) * 30}ms` }} className={cn("bar-rise mx-auto flex w-full max-w-24 items-end justify-center rounded-[3px] pb-hair text-callout font-label motion-safe:transition-[height,background-color] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]", e.value === 0 || s === "miss" ? "bg-miss text-background" : s === "push" ? "bg-amber text-background" : "bg-hit text-background")}>{e.value}</div>}
+                    : <div style={{ height: `${pct}%` }} className={cn("mx-auto flex w-full max-w-24 items-end justify-center rounded-[3px] pb-hair text-callout font-label motion-safe:transition-[height,background-color] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]", e.value === 0 || s === "miss" ? "bg-miss text-background" : s === "push" ? "bg-amber text-background" : "bg-hit text-background")}>{e.value}</div>}
                 </button>
               );
             })}
-            <div className={cn("pointer-events-none absolute inset-x-0 z-[2] border-t", axis ? "border-foreground/70" : "border-dashed border-foreground/35")} style={{ bottom: `${(Math.min(line, top) / top) * 100}%` }}>
-              {axis ? null : <span className="absolute -top-2.5 right-0 rounded-sm bg-background/80 px-tight text-body tabular-nums">{line}</span>}
+            <div className="pointer-events-none absolute inset-x-0 z-[2] border-t border-dashed border-foreground/35" style={{ bottom: `${(Math.min(line, top) / top) * 100}%` }}>
+              <span className="absolute -top-2.5 right-0 rounded-sm bg-background/80 px-tight text-body tabular-nums">{line}</span>
             </div>
           </div>
           <div className="flex w-full gap-tight">
@@ -63,7 +54,6 @@ export function ChartBars({ entries, line, side, label, onSelect, height = 340, 
             ))}
           </div>
         </div>
-      </div>
       </div>
     </figure>
   );

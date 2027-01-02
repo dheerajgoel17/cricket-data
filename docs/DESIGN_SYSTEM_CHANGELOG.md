@@ -3,17 +3,11 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
-## 2027-01-02 — web: player page charts on one scroll, with motion
+## 2027-01-02 — web: entity colour at the top only
 
-- **Paths:** `site/src/components/app/motion-bits.tsx`, `player-charts.tsx`, `compare-bars.tsx` (`StackedColumns`), `phase-heat.tsx`, `matchup-splits.tsx`, `chart.tsx`, `viz.tsx`, `site/src/pages/Player.tsx`, `site/src/index.css` (`bar-rise`).
-- **Added:** `Grow`, `Ring`, `Panel`, `useSeen`; `SplitBars`, `LiftChart`, `GameLog`; `StackedColumns`. **Changed:** the player page has no section tabs; phase record is rings, matchups are split bars, head to head is a bar list with dismissal dots, splits and the game log are bar charts; `ChartBars` bars rise on first draw, the how-out donut sweeps in, `CompareBars` bars grow. `StackedBars` stays for the team page.
-- **Callers:** Player page; design-system "Player charts" preview. App unchanged.
-
-## 2027-01-02 — web: player page rebuilt around the chart
-
-- **Paths:** `site/src/pages/Player.tsx`, `site/src/components/app/player-panels.tsx`.
-- **Added:** `StatCell`, `HitRing`, `PriceList`. The player page no longer uses the hit-rate meter blocks, the line ladder table or the match card above the chart (the opponent and live standing are a strip cell; `NextMatch` stays for a selection with no games). History tables sit behind one disclosure row.
-- **Callers:** Player page; design-system "Player panels" preview. App unchanged.
+- **Path:** `site/src/lib/page-tint.ts` (`pageTheme`), `site/src/index.css` (`.page-tinted`), `Shell.tsx`.
+- **Changed:** player, team and ground pages carry the side's colour as a wash at the top of the page that fades into a near-neutral canvas; cards and controls keep only a trace of the hue. Orange to olive kits, which went brown when darkened, are quieter. No component change.
+- **Callers:** Player, team and ground pages. The app keeps its full tint for now.
 
 ## 2027-01-01 — web and app: player links go by permanent id
 
@@ -1890,9 +1884,3 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/lib/hot-lines.ts` (`mixHomeRows`).
 - **Changed:** within a fixture's mixed rows, a player or fancy row whose line is in-play now comes before every pre-match row (rule 9a, `inPlayFirst`). The mix had ordered by the match being on, which every row of one fixture shares. Which ten rows are chosen is unchanged. No component or token change.
 - **Callers:** HotHome (phone list and desktop table), app Home.
-
-### 2027-01-02 — Player page comparisons as bars; entity colour at the top only
-
-- **Components:** new `compare-bars.tsx` (`CompareBars`, `StackedBars`); `heat-grid.tsx` removed from the web; `PairTable`; `pageTheme` (`lib/page-tint.ts`).
-- **Changed:** runs by phase are one stacked bar per innings, newest first; pace/spin, LHB/RHB and phase record are bars measured within their own row, replacing a colour scale that compared unlike measures; named records show runs (balls), outs and strike rate, with dot and boundary shares behind a row tap and small samples folded. Player, team and ground pages carry the colour as a top wash over a near-neutral page, quieter for orange to olive hues.
-- **Callers:** Player page, team squad, `/design-system`. The app keeps its heat grids and full tint for now.

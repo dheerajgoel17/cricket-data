@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import { Store } from "@cricket/engine/store.js";
@@ -27,9 +27,7 @@ describe("PlayerPhaseRecord", () => {
   it("shows batting and bowling by phase with coverage, and no rates under six balls", async () => {
     const { asked } = open({ phs: 1 });
     const batting = await screen.findByLabelText("Batting");
-    expect(within(batting).getByText("Ball-by-ball 1/2 T20 innings")).toBeTruthy();
-    fireEvent.click(within(batting).getByRole("button", { name: "More" }));
-    fireEvent.click(within(screen.getByLabelText("Bowling")).getByRole("button", { name: "More" }));
+    expect(within(batting).getByText("Ball-by-ball for 1 of 2 T20 innings.")).toBeTruthy();
     const row = (table: HTMLElement, name: string) => within(table).getByText(name).closest("tr")?.textContent;
     expect([row(batting, "Balls"), row(batting, "Strike rate"), row(batting, "Dot balls")]).toEqual(["Balls20--", "Strike rate150--", "Dot balls40%--"]);
     const bowling = screen.getByLabelText("Bowling");

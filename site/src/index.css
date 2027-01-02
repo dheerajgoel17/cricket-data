@@ -535,7 +535,3 @@ html, body, #root {
   @media (prefers-reduced-motion: reduce) { .journal-site-nav, .journal-prose .fj-table-wrap { animation-duration: auto !important; } }
 }
 @keyframes journal-edge-fade { from, 90% { --journal-edge: transparent; } to { --journal-edge: black; } }
-
-/* A chart's bars rise from the baseline when first drawn (later changes of height are CSS transitions on the bar itself). */
-@keyframes bar-rise { from { transform: scaleY(0); } }
-@media (prefers-reduced-motion: no-preference) { .bar-rise { transform-origin: bottom; animation: bar-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards; } }

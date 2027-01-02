@@ -148,7 +148,7 @@ it("the Data topic documents every stats widget the product renders", () => {
       </AuthProvider>
     </QueryClientProvider>,
   );
-  for (const name of ["Manhattan + Worm", "StackedBars", "DismissalMix", "Umpire summary strip", "HitRateCurve", "WinProbPlot", "Matchup splits", "ChartBars"]) {
+  for (const name of ["Manhattan + Worm", "HeatGrid", "DismissalMix", "Umpire summary strip", "HitRateCurve", "WinProbPlot", "Matchup splits", "ChartBars"]) {
     expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: name === "Umpire summary strip" ? "Umpire strip" : name }).length).toBeGreaterThan(0);
   }

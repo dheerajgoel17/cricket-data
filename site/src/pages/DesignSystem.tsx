@@ -67,11 +67,10 @@ import { setTitle, syncMeta } from "@/lib/title";
 import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import { InningsChartsPanel, type InnChart } from "@/components/app/innings-charts";
-import { StackedBars } from "@/components/app/compare-bars";
-import { HitRing, PriceList, StatCell } from "@/components/app/player-panels";
-import { GameLog, LiftChart, SplitBars } from "@/components/app/player-charts";
+import { HeatGrid } from "@/components/app/heat-grid";
 import { DismissalMix } from "@/components/app/viz";
 import { HitRateCurve } from "@/components/app/hit-rate-curve";
+import { heatGridRows } from "@/lib/heat";
 
 const BOOK_DEMO = [
   { source: "book_a", over: 1.9, under: 1.95 },
@@ -145,7 +144,7 @@ const PAGE_BLURB: Record<string, string> = {
 
 const PAGE_WHEN: Record<string, string> = {
   type: "Pick Satoshi for names and UI copy; Barlow Condensed only for scores, odds, hit rates, and label-cap rails.",
-  color: "Use semantic tokens (primary, miss, amber, dnp). Canvas is elevated #0C0C0E — never true black. Headers sit on the same canvas (app PageAtmosphere / BlurBar merge). Entity tint is a wash at the top of the page over a near-neutral canvas (HeroWash / EntityHeroWash) — never a fixed screen wash.",
+  color: "Use semantic tokens (primary, miss, amber, dnp). Canvas is elevated #0C0C0E — never true black. Headers sit on the same canvas (app PageAtmosphere / BlurBar merge). Entity tint is hero-bound (HeroWash / EntityHeroWash) — never a fixed screen wash.",
   space: "Space siblings with parent gap tokens; do not add ad-hoc margins between blocks.",
   motion: "Reuse tokens.motion and the selection spring; honour prefers-reduced-motion.",
   buttons: "One primary action per region. Prefer h-control rounded-full for product CTAs. Match / row status marks use StatusLabel tones — never fork LIVE colours at the call site.",
@@ -224,9 +223,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("WinProbPlot"), label: "WinProbPlot" },
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("Manhattan + Worm"), label: "Manhattan + Worm" },
-    { id: slugify("StackedBars"), label: "StackedBars" },
-    { id: slugify("Player panels"), label: "Player panels" },
-    { id: slugify("Player charts"), label: "Player charts" },
+    { id: slugify("HeatGrid"), label: "HeatGrid" },
     { id: slugify("DismissalMix"), label: "DismissalMix" },
     { id: slugify("Umpire summary strip"), label: "Umpire strip" },
     { id: slugify("HitRateCurve"), label: "HitRateCurve" },
@@ -733,12 +730,12 @@ export function DesignSystemPage() {
             <Panel title="Panel"><Muted>Not for bleed stats tables.</Muted></Panel>
           </div>
         </PreviewFrame>
-        <PreviewFrame title="Matchup splits" description="Batter vs pace/spin and bowler vs LHB/RHB as CompareBars facing each other (each bar measured against its own row), then the named records with the dot and boundary shares behind a row tap. Style/hand from player profiles — not ball-tracking." source="components/app/matchup-splits.tsx · engine/matchups.js" canvasClassName="items-stretch">
+        <PreviewFrame title="Matchup splits" description="Batter vs pace/spin and bowler vs LHB/RHB heat cells (rateClass). Style/hand from player profiles — not ball-tracking. Compact table when HeatGrid is not on this branch." source="components/app/matchup-splits.tsx · engine/matchups.js" canvasClassName="items-stretch">
           <div className="w-full min-w-0">
             <MatchupSplitsDemo />
           </div>
         </PreviewFrame>
-        <PreviewFrame title="Phase record" description="A player's powerplay / middle / death figures as CompareBars, batting and bowling, with innings per phase and how many innings the ball-by-ball covers. Player page, web and app." canvasClassName="items-stretch">
+        <PreviewFrame title="Phase record" description="A player's powerplay / middle / death figures, batting and bowling, with innings per phase and how many innings the ball-by-ball covers. Player page, web and app." canvasClassName="items-stretch">
           <div className="w-full min-w-0">
             <PhaseRecordDemo />
           </div>
@@ -776,32 +773,16 @@ export function DesignSystemPage() {
           </div>
         </PreviewFrame>
 
-        <PreviewFrame title="Player charts" description="Average by split against the line, lift of other props, and the game log; each draws itself once on screen." canvasClassName="items-stretch bg-background" source="components/app/player-charts.tsx">
-          <div className="grid w-full max-w-md gap-section">
-            <SplitBars line={22.5} at={22.5} splits={{ venue_type: [{ label: "home", n: 12, mean: 28.4, pOver: 0.58 }, { label: "away", n: 9, mean: 19.1, pOver: 0.33 }] }} />
-            <LiftChart title="When it hits" note="Hollow: usual rate. Solid: in those games." rows={[{ label: "Fours", line: 2.5, base: 0.41, cond: 0.78, lift: 0.37 }]} />
-            <GameLog line={22.5} side="over" onOpen={() => {}} entries={[{ opp: "Auckland", date: "2026-12-27", value: 63 }, { opp: "Central Stags", date: "2026-12-30", value: 3 }]} />
-          </div>
-        </PreviewFrame>
-        <PreviewFrame title="Player panels" description="The player page's figure cell, cleared-of-played ring and price list." canvasClassName="items-stretch bg-background" source="components/app/player-panels.tsx">
-          <div className="grid w-full max-w-md gap-stack">
-            <div className="flex items-start gap-snug">
-              <div className="grid flex-1 grid-cols-2 gap-snug"><StatCell label="L10 avg" value="24.8" /><StatCell label="Fair price" value="1.67" /></div>
-              <HitRing hits={6} played={10} tone="var(--primary)" onOpen={() => {}} />
-            </div>
-            <PriceList line={22.5} onPick={() => {}} rows={[{ source: "bet365", line: 22.5, over: 1.85, under: 1.85 }, { source: "bet365", line: 23.5, over: 1.9, under: 1.9 }]} />
-          </div>
-        </PreviewFrame>
-        <PreviewFrame title="StackedBars" description="One bar per row split into its parts, the total at its end; all rows share one scale and the parts are shades of ink, never hit / miss colours. Player and squad runs by phase." canvasClassName="items-stretch bg-background" source="components/app/compare-bars.tsx">
+        <PreviewFrame title="HeatGrid" description="Two-dimensional token heat (primary / miss / amber via rateClass). Cells are {text, p} with p from relativeHeat across the grid. Ground / player / squad phase runs. App twin mobile/src/ui/heat-grid.tsx. No unnamed variants." canvasClassName="items-stretch bg-background" source="components/app/heat-grid.tsx">
           <div className="w-full min-w-0 py-snug">
-            <StackedBars
+            <HeatGrid
               title="Phase runs"
-              series={["PP", "Middle", "Death"]}
-              rows={[
-                { label: "Auckland", note: "27/12", values: [52, 11, null] },
-                { label: "Lancashire", note: "26/06", values: [9, 25, 15] },
-                { label: "Central Stags", note: "30/12", values: [null, 3, null] },
-              ]}
+              cols={["PP", "Middle", "Death"]}
+              rows={heatGridRows([
+                { label: "This match", values: [48, 72, 41] },
+                { label: "1st inns avg", values: [45, 68, 40] },
+                { label: "2nd inns avg", values: [42, 61, 38] },
+              ])}
             />
           </div>
         </PreviewFrame>
