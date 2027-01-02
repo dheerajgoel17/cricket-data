@@ -2286,6 +2286,18 @@
     ]
   },
   {
+    "path": "site/src/components/app/compare-bars.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "CompareBars",
+      "StackedBars"
+    ],
+    "dependencies": [
+      "site/src/components/app/page.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/cricket-icons.tsx",
     "platform": "web",
     "route": false,
@@ -2525,17 +2537,6 @@
       "GroundMark"
     ],
     "dependencies": []
-  },
-  {
-    "path": "site/src/components/app/heat-grid.tsx",
-    "platform": "web",
-    "route": false,
-    "exports": [
-      "HeatGrid"
-    ],
-    "dependencies": [
-      "site/src/components/app/page.tsx"
-    ]
   },
   {
     "path": "site/src/components/app/hero-wash.tsx",
@@ -2967,6 +2968,7 @@
     ],
     "dependencies": [
       "site/src/components/ui/button.tsx",
+      "site/src/components/app/compare-bars.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/player-name.tsx"
@@ -3084,7 +3086,7 @@
       "TeamPhaseHeat"
     ],
     "dependencies": [
-      "site/src/components/app/heat-grid.tsx",
+      "site/src/components/app/compare-bars.tsx",
       "site/src/components/app/page.tsx"
     ]
   },
@@ -4095,7 +4097,7 @@
       "site/src/components/ui/input.tsx",
       "site/src/components/ui/table.tsx",
       "site/src/components/app/innings-charts.tsx",
-      "site/src/components/app/heat-grid.tsx",
+      "site/src/components/app/compare-bars.tsx",
       "site/src/components/app/viz.tsx",
       "site/src/components/app/hit-rate-curve.tsx"
     ]

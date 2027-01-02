@@ -6,61 +6,30 @@ import { batterMatchupRows, bowlerHandRows, matchupHeatValue, MIN_SAMPLE, splitC
 import { FORMATS } from "@cricket/engine/util.js";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { heatGridRows, rateClass } from "@/lib/heat";
+import { heatText } from "@/lib/heat";
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { CompareBars } from "./compare-bars";
 import { EmptyState } from "./empty-state";
-import { DataTable, Section, TABLE_HEAD } from "./page";
+import { Section, TABLE_BLEED, TABLE_HEAD } from "./page";
 import { PlayerName } from "./player-name";
 
 const COVERAGE = "Style / hand from player profiles — not ball-tracking.";
 
-function HeatTable({ title, cols, rows, caption }: {
-  title: string;
-  cols: string[];
-  rows: { label: string; cells: { text: string; p: number | null }[] }[];
-  caption?: string;
-}) {
-  if (!rows.length) return null;
+type Metric = { key: "sr" | "avg" | "boundary" | "dot"; label: string };
+const BAT_METRICS: Metric[] = [{ key: "sr", label: "Strike rate" }, { key: "avg", label: "Average" }, { key: "boundary", label: "Boundary %" }];
+const BOWL_METRICS: Metric[] = [{ key: "sr", label: "Econ (r/b×100)" }, { key: "boundary", label: "Boundary %" }, { key: "dot", label: "Dot %" }];
+
+/** One side's matchup splits: a measure per row, the two kinds of opponent facing each other, each headed by its balls. */
+function MatchupBars({ title, measure, splits, metrics, caption }: { title: string; measure: string; splits: any[]; metrics: Metric[]; caption: string }) {
   return (
     <div className="flex min-w-0 flex-col gap-snug" aria-label={title}>
-      <div className="-mx-gutter overflow-x-auto border-y border-hairline lg:mx-0">
-        <table className="w-full min-w-0 border-collapse text-callout">
-          <thead>
-            <tr>
-              <th className={cn(TABLE_HEAD, "px-gutter py-tight text-left lg:px-snug")} scope="col"> </th>
-              {cols.map((c) => (
-                <th key={c} className={cn(TABLE_HEAD, "px-tight py-tight text-center")} scope="col">{c}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r, ri) => (
-              <tr key={`${r.label}-${ri}`} className="border-t border-hairline">
-                <th className="max-w-28 truncate px-gutter py-tight text-left text-callout font-label lg:px-snug" scope="row">{r.label}</th>
-                {r.cells.map((cell, i) => (
-                  <td key={cols[i] || i} className="px-tight py-tight">
-                    <span
-                      title={`${r.label} ${cols[i] || ""} ${cell.text}`}
-                      className={cn("grid h-10 min-w-12 place-items-center rounded-md font-condensed text-caption font-label tabular-nums", rateClass(cell.p))}
-                    >
-                      {cell.text}
-                    </span>
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {caption ? <p className="text-footnote text-muted-foreground">{caption}</p> : null}
+      <CompareBars
+        columns={[measure, ...splits.map((r) => `${r.short} · ${r.n} balls`)]}
+        rows={metrics.map((m) => [m.label, ...splits.map((r) => heatText(matchupHeatValue(r, m.key)))])}
+      />
+      <p className="text-footnote text-muted-foreground">{caption}</p>
     </div>
   );
-}
-
-function rowsToHeat(rows: any[], metrics: { key: string; label: string }[]) {
-  return heatGridRows(metrics.map((m) => ({
-    label: m.label,
-    values: rows.map((r) => matchupHeatValue(r, m.key as "sr" | "avg" | "boundary" | "dot")),
-  })));
 }
 
 function sampleNote(rows: { n: number; low?: boolean }[], cover: { covered: number; total: number }, fmt: string) {
@@ -116,36 +85,11 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
     );
   }
 
-  const batHeat = bat.length
-    ? rowsToHeat(bat, [
-      { key: "sr", label: "Strike rate" },
-      { key: "avg", label: "Average" },
-      { key: "boundary", label: "Boundary %" },
-    ])
-    : [];
-  const bowlHeat = bowl.length
-    ? rowsToHeat(bowl, [
-      { key: "sr", label: "Econ (r/b×100)" },
-      { key: "boundary", label: "Boundary %" },
-      { key: "dot", label: "Dot %" },
-    ])
-    : [];
-
   return (
     <Section title="Matchups" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt}</span>}>
       <div className="flex min-w-0 flex-col gap-stack">
-        {bat.length ? (
-          <div className="flex min-w-0 flex-col gap-snug">
-            <p className="text-footnote text-muted-foreground">Batter · {bat.map((r: any) => `${r.short} ${r.n}`).join(" · ")}</p>
-            <HeatTable title="Batter matchups" cols={bat.map((r: any) => r.short)} rows={batHeat} caption={sampleNote(bat, data.batCover, fmt)} />
-          </div>
-        ) : null}
-        {bowl.length ? (
-          <div className="flex min-w-0 flex-col gap-snug">
-            <p className="text-footnote text-muted-foreground">Bowler · {bowl.map((r: any) => `${r.short} ${r.n}`).join(" · ")}</p>
-            <HeatTable title="Bowler matchups" cols={bowl.map((r: any) => r.short)} rows={bowlHeat} caption={sampleNote(bowl, data.bowlCover, fmt)} />
-          </div>
-        ) : null}
+        {bat.length ? <MatchupBars title="Batter matchups" measure="Batting" splits={bat} metrics={BAT_METRICS} caption={sampleNote(bat, data.batCover, fmt)} /> : null}
+        {bowl.length ? <MatchupBars title="Bowler matchups" measure="Bowling" splits={bowl} metrics={BOWL_METRICS} caption={sampleNote(bowl, data.bowlCover, fmt)} /> : null}
       </div>
     </Section>
   );
@@ -158,7 +102,40 @@ const share = (v: number | null) => (v == null ? "-" : `${Math.round(v * 100)}%`
 
 type PairRow = { opp: number; balls: number; runs: number; outs: number; sr: number | null; dot: number | null; boundary: number | null; low: boolean };
 
-/** One side of a player's named records: the opponents most met first, with how much of the record the ball-by-ball covers. */
+/** One opponent: runs off balls, outs and strike rate at a glance; the row opens for the dot and boundary shares. */
+function PairRowView({ row, max, name }: { row: PairRow; max: number; name: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const sr = row.low ? null : row.sr;
+  return (
+    <>
+      <tr className="cursor-pointer border-t border-hairline transition-colors hover:bg-accent" onClick={() => setOpen(!open)}>
+        <td className="px-snug py-snug text-callout" onClick={(e) => e.stopPropagation()}>{name}</td>
+        <td className="num-cond px-tight py-snug text-right text-callout whitespace-nowrap">{row.runs} <span className="text-muted-foreground">({row.balls})</span></td>
+        <td className="num-cond px-tight py-snug text-right text-callout">{row.outs}</td>
+        <td className="px-tight py-snug">
+          <span className="flex items-center gap-snug">
+            <span aria-hidden className="h-2 min-w-0 flex-1"><span className="block h-full rounded-sm bg-foreground/70" style={{ width: `${max && sr ? (sr / max) * 100 : 0}%` }} /></span>
+            <span className="num-cond min-w-8 text-right text-callout">{sr == null ? "-" : sr.toFixed(0)}</span>
+          </span>
+        </td>
+        <td className="py-snug pr-tight text-right">
+          <button type="button" aria-expanded={open} aria-label="Dot and boundary shares" onClick={(e) => { e.stopPropagation(); setOpen(!open); }} className="grid size-6 place-items-center rounded-full text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <ChevronDownIcon aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} />
+          </button>
+        </td>
+      </tr>
+      {open ? (
+        <tr>
+          <td colSpan={5} className="px-snug pb-snug text-footnote tabular-nums text-muted-foreground">
+            {row.low ? `Under ${MIN_SAMPLE} balls: no rates.` : `Dot balls ${share(row.dot)} · hit for 4 or 6 ${share(row.boundary)}`}
+          </td>
+        </tr>
+      ) : null}
+    </>
+  );
+}
+
+/** One side of a player's named records: the opponents most met first, small samples folded away, with how much of the record the ball-by-ball covers. */
 export function PairTable({ side, rows, cover, fmt, name, sheet }: {
   side: keyof typeof PAIR_SIDES;
   rows: PairRow[];
@@ -171,14 +148,30 @@ export function PairTable({ side, rows, cover, fmt, name, sheet }: {
   const [all, setAll] = useState(false);
   const { column } = PAIR_SIDES[side];
   const label = sheet ? `In the ${sheet}: ${PAIR_SIDES[side].label.toLowerCase()}` : PAIR_SIDES[side].label;
+  const enough = rows.filter((r) => !r.low);
+  const first = (sheet || !enough.length ? rows : enough).slice(0, PAIRS_SHOWN); // the next opponent's list is short: nobody is folded out of it
+  const max = Math.max(0, ...enough.map((r) => r.sr ?? 0));
+  const head = cn(TABLE_HEAD, "px-tight py-tight");
   return (
     <div className="flex min-w-0 flex-col gap-snug" aria-label={label}>
       <p className="text-footnote tabular-nums text-muted-foreground">{label} · {rows.length}</p>
-      <DataTable bleed columns={[column, "Balls", "Runs", "Outs", "SR", "Dot", "4s+6s"]} rows={(all ? rows : rows.slice(0, PAIRS_SHOWN)).map((r) => [
-        <span className="block whitespace-normal">{name(r.opp)}</span>, r.balls, r.runs, r.outs,
-        r.low || r.sr == null ? "-" : r.sr.toFixed(0), share(r.low ? null : r.dot), share(r.low ? null : r.boundary),
-      ])} />
-      {rows.length > PAIRS_SHOWN ? <Button variant="secondary" className="w-fit rounded-full" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</Button> : null}
+      <div className={TABLE_BLEED}>
+        <table className="w-full table-fixed border-collapse">
+          <thead>
+            <tr>
+              <th scope="col" className={cn(head, "px-snug text-left")}>{column}</th>
+              <th scope="col" className={cn(head, "w-20 text-right")}>Runs (balls)</th>
+              <th scope="col" className={cn(head, "w-11 text-right")}>Outs</th>
+              <th scope="col" className={cn(head, "w-24 text-right sm:w-2/5")}>SR</th>
+              <th scope="col" className="w-8"><span className="sr-only">More</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {(all ? rows : first).map((r) => <PairRowView key={r.opp} row={r} max={max} name={name(r.opp)} />)}
+          </tbody>
+        </table>
+      </div>
+      {rows.length > first.length ? <Button variant="secondary" className="w-fit rounded-full" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</Button> : null}
       {sheet ? null : (
         <p className="text-footnote text-muted-foreground">
           Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler&apos;s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.
@@ -219,13 +212,9 @@ export function MatchupSplitsDemo() {
     { short: "Pace", n: 48, sr: 142.5, avg: 34.2, boundary: 0.22, low: false },
     { short: "Spin", n: 22, sr: 118.0, avg: 26, boundary: 0.14, low: false },
   ];
-  const heat = rowsToHeat(bat, [
-    { key: "sr", label: "Strike rate" },
-    { key: "boundary", label: "Boundary %" },
-  ]);
   return (
     <div className="flex min-w-0 flex-col gap-stack">
-      <HeatTable title="Matchup demo" cols={["Pace", "Spin"]} rows={heat} caption={COVERAGE} />
+      <MatchupBars title="Matchup demo" measure="Batting" splits={bat} metrics={BAT_METRICS} caption={COVERAGE} />
       {["Sharks squad", undefined].map((sheet) => (
         <PairTable key={sheet ?? "career"} side="vs" fmt="T20" sheet={sheet} cover={{ covered: 41, total: 44 }} name={(opp) => ["A Seamer", "A Spinner"][opp]} rows={[
           { opp: 0, balls: 38, runs: 51, outs: 2, sr: 134.2, dot: 0.34, boundary: 0.18, low: false },

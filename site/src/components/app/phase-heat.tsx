@@ -5,9 +5,11 @@ import { FORMATS } from "@cricket/engine/util.js";
 import { squadPlayers } from "@cricket/engine/squad.js";
 import { MIN_SAMPLE } from "@cricket/engine/matchups.js";
 import { phaseRanges, phaseRecordColumns, phaseRecordGrid, phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
-import { heatGridRows } from "@/lib/heat";
-import { HeatGrid } from "./heat-grid";
-import { DataTable, Section } from "./page";
+import { shortDate } from "@/lib/format";
+import { CompareBars, StackedBars } from "./compare-bars";
+import { Section } from "./page";
+
+const PHASE_SERIES = ["PP", "Middle", "Death"];
 
 /** Last-N batting innings × phase for one player. Hidden when the shard has no `ph`. */
 export function PlayerPhaseHeat({ store, playerIdx, fmt }: { store: any; playerIdx: number; fmt: string }) {
@@ -21,11 +23,11 @@ export function PlayerPhaseHeat({ store, playerIdx, fmt }: { store: any; playerI
     enabled: !!store && playerIdx >= 0 && !!phaseWindows(fmt),
     staleTime: 60 * 60_000,
   });
-  const rows = q.data as { label: string; runs: (number | null)[] }[] | undefined;
+  const rows = q.data as { opp: string; date: string; runs: (number | null)[] }[] | undefined;
   if (!rows?.length) return null;
   return (
     <Section title="Phase runs" aside={<span className="text-footnote tabular-nums text-muted-foreground">Last {rows.length}</span>}>
-      <HeatGrid title="Phase runs" cols={["PP", "Middle", "Death"]} rows={heatGridRows(rows.map((r: { label: string; runs: (number | null)[] }) => ({ label: r.label, values: r.runs })))} />
+      <StackedBars title="Phase runs" series={PHASE_SERIES} rows={[...rows].reverse().map((r) => ({ label: r.opp, note: shortDate(r.date), values: r.runs }))} />
     </Section>
   );
 }
@@ -38,7 +40,7 @@ export function PhaseRecordTable({ side, rows, cover, fmt }: PhaseRecordSide & {
   const columns = phaseRecordColumns(side) as string[];
   return (
     <div className="flex min-w-0 flex-col gap-snug" aria-label={columns[0]}>
-      <DataTable bleed columns={columns} rows={phaseRecordGrid(rows, side) as string[][]} />
+      <CompareBars columns={columns} rows={phaseRecordGrid(rows, side) as string[][]} />
       <p className="text-footnote text-muted-foreground">Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings.</p>
     </div>
   );
@@ -96,7 +98,7 @@ export function TeamPhaseHeat({ store, teamIdx, fmt }: { store: any; teamIdx: nu
   if (!rows?.length) return null;
   return (
     <Section title="Phase runs" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt}</span>}>
-      <HeatGrid title="Phase runs" cols={["PP", "Middle", "Death"]} rows={heatGridRows(rows.map((r: { label: string; runs: (number | null)[] }) => ({ label: r.label, values: r.runs })))} />
+      <StackedBars title="Phase runs" series={PHASE_SERIES} rows={rows.map((r) => ({ label: r.label, values: r.runs }))} />
     </Section>
   );
 }

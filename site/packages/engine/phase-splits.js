@@ -201,6 +201,7 @@ export function playerPhaseRows(bat, { fmt, lastN = 8, teamName } = {}) {
   return slice.map((r) => ({
     // A player can face the same side several times in the last eight innings; the date keeps every row distinct.
     label: [teamName ? teamName(r.opp, true) : "", String(r.date || "").slice(5)].filter(Boolean).join(" · "),
+    opp: teamName ? teamName(r.opp, true) : "",
     date: r.date,
     m: r.m,
     i: r.i,

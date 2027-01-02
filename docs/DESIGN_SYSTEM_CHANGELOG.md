@@ -1878,3 +1878,9 @@ The round search button in `AppHeader` grows leftwards into a field with a Cance
 - **Path:** `site/src/lib/hot-lines.ts` (`mixHomeRows`).
 - **Changed:** within a fixture's mixed rows, a player or fancy row whose line is in-play now comes before every pre-match row (rule 9a, `inPlayFirst`). The mix had ordered by the match being on, which every row of one fixture shares. Which ten rows are chosen is unchanged. No component or token change.
 - **Callers:** HotHome (phone list and desktop table), app Home.
+
+### 2027-01-02 — Player page comparisons as bars; entity colour at the top only
+
+- **Components:** new `compare-bars.tsx` (`CompareBars`, `StackedBars`); `heat-grid.tsx` removed from the web; `PairTable`; `pageTheme` (`lib/page-tint.ts`).
+- **Changed:** runs by phase are one stacked bar per innings, newest first; pace/spin, LHB/RHB and phase record are bars measured within their own row, replacing a colour scale that compared unlike measures; named records show runs (balls), outs and strike rate, with dot and boundary shares behind a row tap and small samples folded. Player, team and ground pages carry the colour as a top wash over a near-neutral page, quieter for orange to olive hues.
+- **Callers:** Player page, team squad, `/design-system`. The app keeps its heat grids and full tint for now.

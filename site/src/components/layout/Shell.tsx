@@ -16,7 +16,7 @@ import { HeaderSlotProvider, usePageWashColor, useScrolled } from "@/lib/header-
 /** The page-level tint (player, team): one gradient from the very top, behind the header and the sticky chips, so the colour flows through them (they go solid once the page scrolls). Scrolls away with the page. */
 function PageWashLayer() {
   const hex = usePageWashColor();
-  // The whole page takes the entity's colour (Apple Music album pages): the canvas, secondary ink, card and control surfaces and the primary action are all re-derived from it (lib/page-tint.ts), so the header, sticky bands, sidebar and dock follow with no per-component rule.
+  // The page takes the entity's colour (Apple Music album pages): a wash at the top, and a trace of the hue in the canvas, surfaces, secondary ink and primary action (lib/page-tint.ts), so the header, sticky bands, sidebar and dock follow with no per-component rule.
   const theme = hex ? pageTheme(hex) : null;
   useEffect(() => {
     if (!theme) return;
@@ -25,7 +25,7 @@ function PageWashLayer() {
     root.classList.add("page-tinted");
     return () => { for (const k of Object.keys(theme)) root.style.removeProperty(k); root.classList.remove("page-tinted"); };
   }, [theme && JSON.stringify(theme)]); // eslint-disable-line react-hooks/exhaustive-deps
-  return null; // the canvas itself is the colour: no gradient on top (it double-tinted the page)
+  return null; // the wash is the body's background (index.css, .page-tinted)
 }
 
 export function Shell() {

@@ -1,8 +1,8 @@
 /**
- * Dynamic page theme for entity pages (player, team), after Apple Music album pages: one colour re-themes the canvas, the card and control surfaces, the
- * secondary ink and the primary action. The product is dark only, so the canvas is always a deep, quiet version of the entity's colour (same hue, saturation
- * held between 30% and 55%, lightness about 14%) and every surface is the same hue a step lighter, so the page reads as one tone, never as a grey wash over a
- * colour. The ink stays white; secondary ink is white at 62% so the tint shows through it; the action turns white. Hit / miss / amber stay as they are.
+ * Dynamic page theme for entity pages (player, team), after Apple Music album pages. One colour does two things: a wash of it behind the top of the page, where
+ * the identity is, and a trace of its hue in the canvas and surfaces below. A whole page in the colour read as mud for many kits (orange, gold, olive), so the
+ * body of the page stays near neutral and those hues are kept quieter in the wash too. The product is dark only. The ink stays white; secondary ink is white at
+ * 62%; the action turns white. Hit / miss / amber stay as they are. The app takes `tintOf` alone.
  */
 type Rgb = [number, number, number];
 
@@ -54,18 +54,21 @@ export function pageTheme(hex: string): Record<string, string> | null {
   const accent = parseHex(hex);
   if (!accent) return null;
   const { h, s, l } = tintOf(accent);
-  const step = (d: number, k = 0.9) => css(fromHsl(h, s * k, l + d));
+  const muddy = h >= 12 && h <= 100; // orange to olive: brown when darkened
+  const trace = muddy ? 0.08 : 0.14, base = 0.065;
+  const step = (d: number) => css(fromHsl(h, trace, base + d));
   return {
-    "--background": css(fromHsl(h, s, l)),
-    "--card": step(0.04),
-    "--muted": step(0.04),
-    "--popover": step(0.08),
-    "--secondary": step(0.08),
-    "--accent": step(0.11),
-    "--segment-thumb": step(0.2, 0.7),
-    "--input": step(0.22, 0.7),
+    "--background": step(0),
+    "--card": step(0.045),
+    "--muted": step(0.045),
+    "--popover": step(0.085),
+    "--secondary": step(0.085),
+    "--accent": step(0.115),
+    "--segment-thumb": step(0.22),
+    "--input": step(0.24),
     "--muted-foreground": "rgb(255 255 255 / 0.62)",
     "--action": "rgb(255 255 255)",
     "--action-foreground": css(fromHsl(h, s, 0.08)),
+    "--page-wash": css(fromHsl(h, muddy ? Math.min(s, 0.3) : s, l + 0.04)),
   };
 }

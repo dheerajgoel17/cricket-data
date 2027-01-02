@@ -39,10 +39,13 @@ describe("player head to head", () => {
     expect(within(table).getByText(/Ball-by-ball for 2 of 3 T20 innings\./)).toBeTruthy();
     expect(within(table).getAllByRole("row")).toHaveLength(11); // the header and ten
     const first = within(within(table).getAllByRole("row")[1]).getAllByRole("cell").map((c) => c.textContent);
-    expect(first).toEqual(["Player 1", "30", "36", "1", "120", "30%", "13%"]); // 36 off 30, 9 dots, 3 + 1 boundaries
+    expect(first).toEqual(["Player 1", "36 (30)", "1", "120", ""]); // 36 off 30
+    fireEvent.click(within(table).getAllByRole("button", { name: "Dot and boundary shares" })[0]);
+    expect(within(table).getByText("Dot balls 30% · hit for 4 or 6 13%")).toBeTruthy(); // 9 dots, 3 + 1 boundaries
+    fireEvent.click(within(table).getAllByRole("button", { name: "Dot and boundary shares" })[0]);
     fireEvent.click(within(table).getByRole("button", { name: "Show all 11" }));
     const last = within(within(table).getAllByRole("row")[11]).getAllByRole("cell").map((c) => c.textContent);
-    expect(last).toEqual(["Player 11", "4", "36", "1", "-", "-", "-"]); // under six balls: no rates
+    expect(last).toEqual(["Player 11", "36 (4)", "1", "-", ""]); // under six balls: folded until asked for, and no rates
     expect(asked).toEqual(["p/00.json", "p/00-vs.json"]); // he has not bowled, so no bowling file is fetched
   });
 

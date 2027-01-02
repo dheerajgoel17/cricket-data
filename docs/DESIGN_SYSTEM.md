@@ -151,7 +151,8 @@ Reuse → extend → create (and create a native twin when web cannot run on RN)
 | Research ladder | `LadderTable` | Unpriced research tab |
 | Game log list | bleed `ul` + `min-h-row` | Player game history |
 | Heat grid | `GridTable` in `Card` | Fixture grid widget (not full-bleed); the team page uses the squad list instead |
-| Phase heat | `HeatGrid` (`heat-grid.tsx`; app twin `mobile/src/ui/heat-grid.tsx`) | 2-D token heat for PP / middle / death. Cells `{text, p}` via `relativeHeat` + `rateClass`. Ground, player, squad. |
+| Comparison bars | `CompareBars`, `StackedBars` (`compare-bars.tsx`) | Web: phase runs (stacked), pace/spin, LHB/RHB and phase record (per-row bars). Shades of ink, never hit / miss colours; a bar is scaled only against its own row or unit. |
+| Phase heat (app) | `mobile/src/ui/heat-grid.tsx` | App only until the bars are ported: 2-D token heat via `relativeHeat`. |
 | Squad list | `SquadList` (app) / `Squad` (site) | Team page: role chips with counts (All / Bat / Bowl / AR) over player rows (avatar, name, role); logic in `engine/squad.js` |
 | List / competition row | list rows on Competitions / Saved | Directory navigation |
 | Scorecard | live board scorecard | Fixture live / final card |
