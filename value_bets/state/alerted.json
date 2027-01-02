@@ -93,5 +93,20 @@
   "edge": 0.0577,
   "start_utc": "2027-01-04T07:05:00Z",
   "alerted_at": "2027-01-02T08:32:53.001395+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_milestone||BA Stokes 50+ no|49.5|under": {
+  "edge": 0.1382,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T09:32:43.874445+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_milestone||O Davies 50+ no|49.5|under": {
+  "edge": 0.0829,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T09:32:43.874445+00:00"
+ },
+ "male|India|Zimbabwe|2027-01-03|batter_fours||Virat Kohli under 4.5|4.5|under": {
+  "edge": 0.0537,
+  "start_utc": "2027-01-03T08:30:00Z",
+  "alerted_at": "2027-01-02T09:32:43.874445+00:00"
  }
 }
