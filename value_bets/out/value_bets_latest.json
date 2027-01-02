@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2027-01-02T10:30:41Z",
- "generated_at_ist": "2027-01-02 16:00 IST",
- "runtime_secs": 111.9,
+ "generated_at_utc": "2027-01-02T11:30:46Z",
+ "generated_at_ist": "2027-01-02 17:00 IST",
+ "runtime_secs": 115.8,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2027-01-02",
-  "commit": "836a68c72b"
+  "commit": "88f2e0f606"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 12,
-   "secs": 0.3,
-   "listed": 6,
+   "secs": 0.1,
+   "listed": 5,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 158,
-   "secs": 1.5,
-   "listed": 16,
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "rows": 222,
+   "secs": 0.9,
+   "listed": 19,
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feedl": {
    "status": "ok",
-   "rows": 367,
-   "secs": 6.2,
+   "rows": 396,
+   "secs": 7.0,
    "listed": 55,
-   "events": 11,
+   "events": 13,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feedk": {
    "status": "ok",
    "rows": 224,
-   "secs": 11.4,
-   "listed": 6,
+   "secs": 10.5,
+   "listed": 5,
    "events": 4,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 80,
-   "secs": 19.5,
-   "listed": 57,
+   "secs": 19.8,
+   "listed": 55,
    "events": 4,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feede": {
    "status": "ok",
-   "rows": 252,
-   "secs": 19.9,
-   "listed": 7,
-   "events": 7,
+   "rows": 330,
+   "secs": 24.6,
+   "listed": 9,
+   "events": 9,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feedj": {
    "status": "ok",
    "rows": 404,
-   "secs": 38.6,
+   "secs": 46.1,
    "listed": 14,
    "events": 5,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feedf": {
    "status": "ok",
-   "rows": 468,
-   "secs": 45.6,
+   "rows": 576,
+   "secs": 52.2,
    "listed": 9,
-   "events": 7,
+   "events": 9,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feedh": {
    "status": "ok",
-   "rows": 1053,
-   "secs": 67.3,
+   "rows": 1282,
+   "secs": 73.5,
    "listed": 41,
-   "events": 20,
+   "events": 22,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1192,
-   "secs": 76.8,
-   "listed": 34,
-   "events": 15,
+   "rows": 1262,
+   "secs": 75.0,
+   "listed": 36,
+   "events": 17,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2027-01-02T10:30:41Z"
+   "last_ok_utc": "2027-01-02T11:30:46Z"
   }
  },
- "snapshot": "odds_20270102T103041Z.jsonl.gz",
+ "snapshot": "odds_20270102T113046Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -198,21 +198,20 @@
   "CROSS_FORMAT_WEIGHT": 0.0
  },
  "stats": {
-  "events_in_window": 16,
-  "rows_in_window": 3842,
-  "selections_with_model": 1349,
-  "selections_with_market_fair": 1648,
-  "markets_in_window": 251,
-  "value_bets": 12,
+  "events_in_window": 21,
+  "rows_in_window": 4442,
+  "selections_with_model": 1353,
+  "selections_with_market_fair": 1925,
+  "markets_in_window": 280,
+  "value_bets": 14,
   "dropped_by_filter": {
-   "odds_range": 50,
-   "model_market_gap": 956,
+   "odds_range": 56,
+   "model_market_gap": 926,
    "model_disagrees": 5,
-   "loose_name_match": 2,
    "rarely_selected": 2,
-   "small_sample": 7,
+   "loose_name_match": 2,
+   "small_sample": 8,
    "model_only_no_market": 14,
-   "policy_min_edge": 1,
    "top_wide_book": 1
   },
   "suspect_edges": 0,
@@ -220,67 +219,67 @@
   "model_vs_market": {
    "top_batter_team": {
     "n_prices": 393,
-    "mean_model_p": 0.078,
+    "mean_model_p": 0.079,
     "mean_market_p": 0.064,
-    "mean_logit_diff_model_minus_market": 0.538,
-    "mean_abs_logit_diff": 0.845,
-    "corr": 0.757
+    "mean_logit_diff_model_minus_market": 0.543,
+    "mean_abs_logit_diff": 0.843,
+    "corr": 0.751
    },
    "batter_milestone": {
-    "n_prices": 658,
-    "mean_model_p": 0.486,
-    "mean_market_p": 0.49,
-    "mean_logit_diff_model_minus_market": -0.034,
-    "mean_abs_logit_diff": 0.796,
-    "corr": 0.971
-   },
-   "top_batter_match": {
-    "n_prices": 481,
-    "mean_model_p": 0.022,
-    "mean_market_p": 0.033,
-    "mean_logit_diff_model_minus_market": -0.215,
-    "mean_abs_logit_diff": 0.968,
-    "corr": 0.538
+    "n_prices": 688,
+    "mean_model_p": 0.487,
+    "mean_market_p": 0.491,
+    "mean_logit_diff_model_minus_market": -0.033,
+    "mean_abs_logit_diff": 0.758,
+    "corr": 0.973
    },
    "top_bowler_team": {
     "n_prices": 293,
     "mean_model_p": 0.121,
     "mean_market_p": 0.109,
-    "mean_logit_diff_model_minus_market": 0.01,
-    "mean_abs_logit_diff": 0.402,
-    "corr": 0.688
+    "mean_logit_diff_model_minus_market": 0.011,
+    "mean_abs_logit_diff": 0.406,
+    "corr": 0.691
+   },
+   "top_batter_match": {
+    "n_prices": 477,
+    "mean_model_p": 0.022,
+    "mean_market_p": 0.033,
+    "mean_logit_diff_model_minus_market": -0.203,
+    "mean_abs_logit_diff": 0.963,
+    "corr": 0.533
    },
    "top_bowler_match": {
-    "n_prices": 330,
-    "mean_model_p": 0.042,
-    "mean_market_p": 0.041,
-    "mean_logit_diff_model_minus_market": -0.289,
-    "mean_abs_logit_diff": 1.602,
-    "corr": 0.135
+    "n_prices": 320,
+    "mean_model_p": 0.043,
+    "mean_market_p": 0.042,
+    "mean_logit_diff_model_minus_market": -0.308,
+    "mean_abs_logit_diff": 1.585,
+    "corr": 0.11
    },
    "batter_runs": {
-    "n_prices": 556,
+    "n_prices": 598,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": -0.0,
-    "mean_abs_logit_diff": 0.435,
-    "corr": 0.165
+    "mean_abs_logit_diff": 0.427,
+    "corr": 0.161
    },
    "batter_sixes": {
-    "n_prices": 101,
-    "mean_model_p": 0.49,
-    "mean_market_p": 0.494,
-    "mean_logit_diff_model_minus_market": -0.017,
-    "mean_abs_logit_diff": 0.345,
-    "corr": 0.832
+    "n_prices": 81,
+    "mean_model_p": 0.488,
+    "mean_market_p": 0.493,
+    "mean_logit_diff_model_minus_market": -0.022,
+    "mean_abs_logit_diff": 0.364,
+    "corr": 0.84
    },
    "batter_fours": {
-    "n_prices": 102,
+    "n_prices": 82,
     "mean_model_p": 0.499,
-    "mean_market_p": 0.5,
-    "mean_logit_diff_model_minus_market": -0.005,
-    "mean_abs_logit_diff": 0.33,
-    "corr": 0.675
+    "mean_market_p": 0.501,
+    "mean_logit_diff_model_minus_market": -0.006,
+    "mean_abs_logit_diff": 0.346,
+    "corr": 0.601
    },
    "bowler_wickets": {
     "n_prices": 40,
@@ -424,8 +423,22 @@
     "Fortune"
    ],
    "sources": [
+    "feedf_p",
     "feedh_d",
     "smarkets"
+   ]
+  },
+  {
+   "event": "male|Citizens Bank|Fortune Barishal|2027-01-03",
+   "start_ist": "2027-01-03 13:00 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": [
+    "Citizens Bank",
+    "Fortune Barishal"
+   ],
+   "sources": [
+    "feedi_d"
    ]
   },
   {
@@ -496,6 +509,22 @@
    ]
   },
   {
+   "event": "male|Seven Rings|Walton|2027-01-03",
+   "start_ist": "2027-01-03 18:30 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Seven Rings",
+    "Walton"
+   ],
+   "sources": [
+    "feedf_p",
+    "feedh_d",
+    "feedi_d",
+    "smarkets"
+   ]
+  },
+  {
    "event": "male|Australia|New Zealand|2027-01-03",
    "start_ist": "2027-01-04 05:00 IST",
    "format": "MULTI",
@@ -517,6 +546,33 @@
    ]
   },
   {
+   "event": "female|ACT Meteors Women|queensland fire|2027-01-03",
+   "start_ist": "2027-01-04 05:00 IST",
+   "format": null,
+   "format_source": "unknown",
+   "teams_matched": null,
+   "sources": [
+    "feede_lb",
+    "feedf_p",
+    "feedh_d",
+    "feedi_d",
+    "feedl",
+    "smarkets"
+   ]
+  },
+  {
+   "event": "female|Auckland Women|central hinds|2027-01-03",
+   "start_ist": "2027-01-04 05:10 IST",
+   "format": "T20",
+   "format_source": "name",
+   "teams_matched": null,
+   "sources": [
+    "feede_lb",
+    "feedh_d",
+    "smarkets"
+   ]
+  },
+  {
    "event": "male|Melbourne Renegades|Melbourne Stars|2027-01-04",
    "start_ist": "2027-01-04 12:35 IST",
    "format": "T20",
@@ -534,52 +590,65 @@
     "moviodds_bet365",
     "smarkets"
    ]
+  },
+  {
+   "event": "male|Brisbane Heat|Perth Scorchers|2027-01-04",
+   "start_ist": "2027-01-04 15:45 IST",
+   "format": "T20",
+   "format_source": "fixtures",
+   "teams_matched": [
+    "Brisbane Heat",
+    "Perth Scorchers"
+   ],
+   "sources": [
+    "smarkets"
+   ]
   }
  ],
  "value_bets": [
   {
-   "event_key": "male|Adelaide Strikers|Sydney Sixers|2027-01-03",
-   "match": "Sydney Sixers vs Adelaide Strikers",
-   "start_utc": "2027-01-03T08:15:00Z",
-   "start_ist": "2027-01-03 13:45 IST",
+   "event_key": "male|Citizens Bank|Fortune|2027-01-03",
+   "match": "Citizens Bank vs Fortune",
+   "start_utc": "2027-01-03T07:30:00Z",
+   "start_ist": "2027-01-03 13:00 IST",
    "format": "T20",
    "gender": "male",
-   "market_type": "batter_milestone",
-   "market": "To score 50 - Josh Philippe",
+   "market_type": "batter_runs",
+   "market": "1st innings - Hridoy, Towhid total",
    "team_scope": "",
-   "selection": "Josh Philippe 50+ no",
-   "player_matched_as": "JR Philippe",
-   "player_id": "39086549",
-   "player_team": "Sydney Sixers",
+   "selection": "Towhid Hridoy under 24.5",
+   "player_matched_as": "Towhid Hridoy",
+   "player_id": "9e52a414",
+   "player_team": "Fortune",
    "stat": "runs",
    "inn": 0,
-   "line": 49.5,
+   "line": 24.5,
    "side": "under",
-   "best_odds": 1.444,
-   "best_source": "feedi_d",
-   "effective_odds_after_commission": 1.444,
+   "best_odds": 1.9,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.9,
    "lay_odds": null,
    "back_liquidity": null,
-   "overround": 0.0735,
-   "implied_prob": 0.6925,
-   "fair_odds": 1.272,
-   "fair_prob": 0.7864,
-   "model_prob": 0.8595,
-   "market_prob": 0.7266,
+   "overround": 0.0526,
+   "implied_prob": 0.5263,
+   "fair_odds": 1.783,
+   "fair_prob": 0.5609,
+   "model_prob": 0.6352,
+   "market_prob": 0.5,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.1356,
-   "edge_pct": 13.56,
-   "kelly_quarter_stake_pct": 2.0,
-   "n_sources": 5,
+   "edge": 0.0656,
+   "edge_pct": 6.56,
+   "kelly_quarter_stake_pct": 1.82,
+   "n_sources": 2,
    "confidence": "medium",
-   "why": "Model 86% vs market 73% for 50+ runs; form 26.3 runs/inn recency-weighted T20 (n_eff 42.2; last 5: 22, 28, 40, 42, 94), bats in 92% of games played; at Manuka Oval, Canberra: 3 inns avg 64.3; vs Adelaide Strikers: 13 inns avg 24.8; context adj: opposition strength -1%",
-   "notes": "5 market source(s) for fair price; model 0.859 vs market 0.727; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 64% vs market 50% for under 24.5 runs; form 26.6 runs/inn recency-weighted T20 (n_eff 58.5; last 5: 12, 70, 4, 65, 4), bats in 92% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 44 inns avg 28.7; vs Citizens Bank: 1 inns avg 12.0; context adj: opposition strength -4%; weather: cloud cover 99%",
+   "notes": "2 market source(s) for fair price; model 0.635 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
    "model_detail": {
-    "n_eff": 42.2,
-    "expected": 25.39,
+    "n_eff": 58.5,
+    "expected": 25.25,
     "nb_alpha": 1.213,
-    "p_bats_or_bowls": 0.921,
-    "venue_matched": "manuka oval",
+    "p_bats_or_bowls": 0.924,
+    "venue_matched": "shere bangla national stadium",
     "context_terms": [
      "p_bat",
      "oppstr_runs"
@@ -589,8 +658,8 @@
    "weather": {
     "rain_prob_max_pct": 0,
     "rain_mm_in_window": 0.0,
-    "humidity_pct": 72,
-    "cloud_pct": 20,
+    "humidity_pct": 67,
+    "cloud_pct": 99,
     "source": "Open-Meteo forecast"
    }
   },
@@ -619,18 +688,18 @@
    "back_liquidity": null,
    "overround": 0.0805,
    "implied_prob": 0.6944,
-   "fair_odds": 1.271,
-   "fair_prob": 0.7867,
+   "fair_odds": 1.246,
+   "fair_prob": 0.8026,
    "model_prob": 0.8595,
-   "market_prob": 0.7272,
+   "market_prob": 0.756,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.1329,
-   "edge_pct": 13.29,
+   "edge": 0.1557,
+   "edge_pct": 15.57,
    "kelly_quarter_stake_pct": 2.0,
    "n_sources": 5,
    "confidence": "medium",
-   "why": "Model 86% vs market 73% for 50+ runs; form 26.3 runs/inn recency-weighted T20 (n_eff 42.2; last 5: 22, 28, 40, 42, 94), bats in 92% of games played; at Manuka Oval, Canberra: 3 inns avg 64.3; vs Adelaide Strikers: 13 inns avg 24.8; context adj: opposition strength -1%",
-   "notes": "5 market source(s) for fair price; model 0.859 vs market 0.727; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 86% vs market 76% for 50+ runs; form 26.3 runs/inn recency-weighted T20 (n_eff 42.2; last 5: 22, 28, 40, 42, 94), bats in 92% of games played; at Manuka Oval, Canberra: 3 inns avg 64.3; vs Adelaide Strikers: 13 inns avg 24.8; context adj: opposition strength -1%",
+   "notes": "5 market source(s) for fair price; model 0.859 vs market 0.756; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
     "n_eff": 42.2,
     "expected": 25.39,
@@ -659,40 +728,97 @@
    "format": "T20",
    "gender": "male",
    "market_type": "batter_milestone",
-   "market": "To score 50 - Matthew Short",
+   "market": "BA Stokes (Adelaide Strikers) to Score a Fifty in the Match",
    "team_scope": "",
-   "selection": "Matthew Short 50+ no",
-   "player_matched_as": "Matthew Short",
-   "player_id": "a90e53ec",
+   "selection": "BA Stokes 50+ no",
+   "player_matched_as": "Ben Stokes",
+   "player_id": "e087956b",
    "player_team": "Adelaide Strikers",
    "stat": "runs",
    "inn": 0,
    "line": 49.5,
    "side": "under",
-   "best_odds": 1.444,
-   "best_source": "feedi_d",
-   "effective_odds_after_commission": 1.444,
+   "best_odds": 1.35,
+   "best_source": "feedl",
+   "effective_odds_after_commission": 1.35,
    "lay_odds": null,
    "back_liquidity": null,
-   "overround": 0.0735,
-   "implied_prob": 0.6925,
-   "fair_odds": 1.316,
-   "fair_prob": 0.7597,
-   "model_prob": 0.8084,
-   "market_prob": 0.7198,
+   "overround": 0.0797,
+   "implied_prob": 0.7407,
+   "fair_odds": 1.186,
+   "fair_prob": 0.8431,
+   "model_prob": 0.9019,
+   "market_prob": 0.7951,
    "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.097,
-   "edge_pct": 9.7,
+   "edge": 0.1382,
+   "edge_pct": 13.82,
    "kelly_quarter_stake_pct": 2.0,
    "n_sources": 5,
    "confidence": "medium",
-   "why": "Model 81% vs market 72% for 50+ runs; form 30.3 runs/inn recency-weighted T20 (n_eff 59.2; last 5: 18, 6, 4, 25, 78), bats in 97% of games played; at Manuka Oval, Canberra: 5 inns avg 38.8; vs Sydney Sixers: 12 inns avg 21.0; context adj: opposition strength -1%",
-   "notes": "5 market source(s) for fair price; model 0.808 vs market 0.720; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "why": "Model 90% vs market 80% for 50+ runs; form 22.4 runs/inn recency-weighted T20 (n_eff 9.8; last 5: 59, 25, 6, 19, 34), bats in 92% of games played; at Manuka Oval, Canberra: 3 inns avg 19.3; context adj: opposition strength -1%",
+   "notes": "5 market source(s) for fair price; model 0.902 vs market 0.795; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
    "model_detail": {
-    "n_eff": 59.2,
-    "expected": 29.95,
+    "n_eff": 9.8,
+    "expected": 20.92,
     "nb_alpha": 1.213,
-    "p_bats_or_bowls": 0.969,
+    "p_bats_or_bowls": 0.92,
+    "venue_matched": "manuka oval",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 72,
+    "cloud_pct": 20,
+    "source": "Open-Meteo forecast"
+   }
+  },
+  {
+   "event_key": "male|Adelaide Strikers|Sydney Sixers|2027-01-03",
+   "match": "Sydney Sixers vs Adelaide Strikers",
+   "start_utc": "2027-01-03T08:15:00Z",
+   "start_ist": "2027-01-03 13:45 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_milestone",
+   "market": "O Davies (Sydney Sixers) to Score a Fifty in the Match",
+   "team_scope": "",
+   "selection": "O Davies 50+ no",
+   "player_matched_as": "O Davies",
+   "player_id": "0ea54eca",
+   "player_team": "Sydney Sixers",
+   "stat": "runs",
+   "inn": 0,
+   "line": 49.5,
+   "side": "under",
+   "best_odds": 1.27,
+   "best_source": "feedl",
+   "effective_odds_after_commission": 1.27,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0815,
+   "implied_prob": 0.7874,
+   "fair_odds": 1.173,
+   "fair_prob": 0.8527,
+   "model_prob": 0.9043,
+   "market_prob": 0.8105,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0829,
+   "edge_pct": 8.29,
+   "kelly_quarter_stake_pct": 2.0,
+   "n_sources": 5,
+   "confidence": "medium",
+   "why": "Model 90% vs market 81% for 50+ runs; form 19.7 runs/inn recency-weighted T20 (n_eff 14.2; last 5: 11, 0, 56, 7, 35), bats in 93% of games played; at Manuka Oval, Canberra: 10 inns avg 15.9; vs Adelaide Strikers: 8 inns avg 18.2; context adj: opposition strength -1%",
+   "notes": "5 market source(s) for fair price; model 0.904 vs market 0.810; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)",
+   "model_detail": {
+    "n_eff": 14.2,
+    "expected": 20.52,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.933,
     "venue_matched": "manuka oval",
     "context_terms": [
      "p_bat",
@@ -792,7 +918,7 @@
    "implied_prob": 0.5263,
    "fair_odds": 1.781,
    "fair_prob": 0.5616,
-   "model_prob": 0.6369,
+   "model_prob": 0.6368,
    "market_prob": 0.5,
    "fair_basis": "blend 0.45 model + 0.55 market",
    "edge": 0.067,
@@ -1217,10 +1343,69 @@
     "cloud_pct": 89,
     "source": "Open-Meteo forecast"
    }
+  },
+  {
+   "event_key": "male|Seven Rings|Walton|2027-01-03",
+   "match": "Seven Rings Cement vs Walton",
+   "start_utc": "2027-01-03T13:00:00Z",
+   "start_ist": "2027-01-03 18:30 IST",
+   "format": "T20",
+   "gender": "male",
+   "market_type": "batter_runs",
+   "market": "1st innings - Das, Liton total",
+   "team_scope": "",
+   "selection": "Liton Das under 22.5",
+   "player_matched_as": "Litton Das",
+   "player_id": "0404d43c",
+   "player_team": "Walton",
+   "stat": "runs",
+   "inn": 0,
+   "line": 22.5,
+   "side": "under",
+   "best_odds": 1.9,
+   "best_source": "feedf_p",
+   "effective_odds_after_commission": 1.9,
+   "lay_odds": null,
+   "back_liquidity": null,
+   "overround": 0.0526,
+   "implied_prob": 0.5263,
+   "fair_odds": 1.784,
+   "fair_prob": 0.5604,
+   "model_prob": 0.6343,
+   "market_prob": 0.5,
+   "fair_basis": "blend 0.45 model + 0.55 market",
+   "edge": 0.0648,
+   "edge_pct": 6.48,
+   "kelly_quarter_stake_pct": 1.8,
+   "n_sources": 3,
+   "confidence": "medium",
+   "why": "Model 63% vs market 50% for under 22.5 runs; form 23.0 runs/inn recency-weighted T20 (n_eff 55.0; last 5: 42, 5, 23, 44, 35), bats in 97% of games played; at Sher-e-Bangla National Stadium, Mirpur, Dhaka: 75 inns avg 22.5; vs Seven Rings: 1 inns avg 5.0; context adj: opposition strength -7%; weather: high humidity 87%",
+   "notes": "3 market source(s) for fair price; model 0.634 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules",
+   "model_detail": {
+    "n_eff": 55.0,
+    "expected": 23.26,
+    "nb_alpha": 1.213,
+    "p_bats_or_bowls": 0.966,
+    "venue_matched": "shere bangla national stadium",
+    "context_terms": [
+     "p_bat",
+     "oppstr_runs"
+    ]
+   },
+   "rain_risk": false,
+   "weather": {
+    "rain_prob_max_pct": 0,
+    "rain_mm_in_window": 0.0,
+    "humidity_pct": 87,
+    "cloud_pct": 50,
+    "source": "Open-Meteo forecast"
+   }
   }
  ],
  "suspect_not_alerted": [],
  "unmatched_teams": [
+  "Central Hinds (W) (female)",
+  "Central Hinds (female)",
   "Hyderabad Kingsmen Academy (male)",
   "Khan Research Laboratories (male)",
   "Khan Research Labs (male)",
@@ -1229,12 +1414,18 @@
   "Oil & Gas Development Company Limited (male)",
   "Oil And Gas Development Company Limited (male)",
   "Pirates (male)",
+  "Queensland Fire (W) (female)",
+  "Queensland Fire (Wom) (female)",
+  "Queensland Fire (Women) (female)",
+  "Queensland Fire (female)",
+  "Queensland Fire W (female)",
   "State Bank (male)",
   "Sui Northern Gas (male)",
   "Sui Northern Gas Pipelines Limited (male)"
  ],
  "unmatched_players_in_window": [
   "A Markram",
+  "Abby Treder",
   "Abdullah Fazal",
   "Abdullah Shafique",
   "Abhishek Desai",
@@ -1242,39 +1433,102 @@
   "Abuzar Tariq",
   "Ahaan Anuj Poddar",
   "Ahaan Poddar",
+  "Amie Hucker",
+  "Amy Hunter",
   "Aneesh KV",
+  "Anesu Catherine Mushangwe",
+  "Anesu Mushangwe",
+  "AnesuCatherine Mushangwe",
+  "Aniela Apperley",
+  "Anika Tauwhare",
+  "Anisul Islam",
   "Anmol Malhotra",
+  "Annie O Neil",
+  "Annie O'Neil",
+  "Annie Wikman",
+  "Ashtuti Kumar",
   "Austin Anlezark",
+  "Ayaan Lambat",
+  "Ayaka Kato Stafford",
+  "Ayaka Kato-Stafford",
+  "AyakaKato Stafford",
   "Babar Azam",
+  "Bella Armstrong",
   "Ben McKinney",
   "Bevan Bennett",
+  "Bonnie Berry",
+  "Bree Illing",
+  "Brooke Halliday",
   "CD Green",
   "CR Gnaneshwar",
+  "Carly Leeson",
+  "Cate Pedersen",
+  "Catherine White",
+  "Charli Knott",
   "Chengalpet Rajan Gnaneshwar",
   "Connor Carroll",
   "Dhruva Kumar Reddy",
   "Dylan McLachlan",
   "Dylan Mclachlan",
+  "Elizabeth Buchanan",
+  "Elizabeth Jaine Cohr",
+  "Ella GC Drumm",
+  "Emma McLeod",
+  "Eve Louise Meachen",
   "Faham Ul Haq",
   "Fergus ONeill",
+  "Filippa SueSee",
+  "Filippa Suesee",
+  "Flora Devonshire",
+  "Fran Jonas",
+  "Gaby Lewis",
+  "Georgia Atkinson",
+  "Georgia Elwiss",
+  "Georgia Redmayne",
+  "Georgia Voll",
+  "Grace Collins",
+  "Grace Dignam",
+  "Grace Foreman",
+  "Grace Harris",
+  "Grace Lyons",
+  "Grace Parsons",
+  "Grace Scrivens",
   "Gursimran Singh",
   "Gursimran Singh Gill",
-  "Harjas Singh",
+  "Hannah Rowe",
   "Harvey",
   "Haseebullah Khan",
   "Hasnain Nadeem",
   "Havneet Singh",
+  "Holly Ferling",
   "Imam-ul-Haq",
+  "Izzy Gaze",
   "Jack Leach",
   "Jagarlapudi Ram",
   "Jagarlapudi Saketh Ram",
   "Jaymeet Patel",
+  "Jess Jonassen",
+  "Jessica Brooke Ogden",
+  "Jessica Smith",
+  "Jessie Hollard",
+  "Josie Penfold",
   "KV Aneesh",
+  "Kat Thomas",
+  "Kate Gaging",
+  "Kerry-Anne Tomlinson",
   "Kohli",
+  "Lauren Winfield",
+  "Lilli Hamilton",
+  "Lily Bassingthwaighte",
+  "Lily Bassingthwaite",
+  "Lucinda Bourke",
+  "Lucy Hamilton",
+  "Maddy Green",
   "Madhav Bajaj",
   "Madhav Prakash Bajaj",
   "Marathala Dhanush",
   "Mc Andrew,NathanJohn",
+  "Mikayla Wrigley",
   "Mohammad Farooq",
   "Mohammad Haris",
   "Mohammad Huraira",
@@ -1282,12 +1536,20 @@
   "Mohammad Tayyab Arif",
   "Mohammad Zubair",
   "Mohsin Riaz",
+  "Molly Penfold",
   "Narasimha Raju",
+  "Nicola Hancock",
   "O' Neill,Fergus",
+  "Olivia Anderson",
+  "Olivia Porter",
   "P Avinash",
+  "Paris Bowdler",
+  "Prue Catton",
   "Pyla Avinash",
+  "Rachel Carroll",
   "Raja Hamza Waheed",
   "Raza Hasan",
+  "Rosemary Mair",
   "Saad Baig",
   "Sahaj Dhawan",
   "Saim Ayub",
@@ -1298,18 +1560,26 @@
   "Shahzaib Khan",
   "Shamyl Hussain",
   "Sharjeel Khan",
+  "Shivani Mehta",
   "Shreyas",
+  "Sianna Ginger",
+  "Sienna Ginger",
   "Smit Patel",
+  "Stella Wilde",
   "Stokes",
+  "Sue See,Filippa",
   "T Bharath",
   "TF Rogers",
+  "Talia Hurley",
   "Thomas Rogers",
   "Tom Rogers",
   "Tom Straker",
   "Venkata Sasikanth",
   "Vishwapratap Singh",
   "Wiaan Mulder",
-  "Yasir Khan"
+  "Yasir Khan",
+  "Yasmeen Kareem",
+  "Zoe Cooke"
  ],
  "unmatched_players_detail": {
   "Tom Straker": [
@@ -1333,18 +1603,994 @@
     "start": "2027-01-04T07:05:00Z"
    }
   ],
-  "Mc Andrew,NathanJohn": [
+  "Georgia Elwiss": [
    {
-    "match": "Sydney Sixers vs Adelaide Strikers",
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
     "competition": "",
-    "start": "2027-01-03T08:15:00Z"
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
    }
   ],
-  "O' Neill,Fergus": [
+  "Grace Dignam": [
    {
-    "match": "Sydney Sixers vs Adelaide Strikers",
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
     "competition": "",
-    "start": "2027-01-03T08:15:00Z"
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Grace Lyons": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire W vs ACT Meteors W",
+    "competition": "Australia NCL Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Holly Ferling": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Amy Hunter": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Paris Bowdler": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Rachel Carroll": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Shivani Mehta": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Zoe Cooke": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Olivia Porter": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire W vs ACT Meteors W",
+    "competition": "Australia NCL Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Anesu Catherine Mushangwe": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Annie Wikman": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire W vs ACT Meteors W",
+    "competition": "Australia NCL Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Carly Leeson": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Lucy Hamilton": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Mikayla Wrigley": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Nicola Hancock": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Sienna Ginger": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Annie O Neil": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire W vs ACT Meteors W",
+    "competition": "Australia NCL Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Ayaka Kato Stafford": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Bonnie Berry": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Catherine White": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Charli Knott": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire W vs ACT Meteors W",
+    "competition": "Australia NCL Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Filippa SueSee": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Georgia Redmayne": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire W vs ACT Meteors W",
+    "competition": "Australia NCL Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Georgia Voll": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire W vs ACT Meteors W",
+    "competition": "Australia NCL Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Grace Collins": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Grace Harris": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Grace Parsons": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Jess Jonassen": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "Women's NCL",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Lauren Winfield": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Lilli Hamilton": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Lily Bassingthwaite": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Lucinda Bourke": [
+   {
+    "match": "Queensland Fire (W) vs ACT Meteors (W)",
+    "competition": "national-cricket-league-women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Emma McLeod": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Flora Devonshire": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Gaby Lewis": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Georgia Atkinson": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Grace Foreman": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Hannah Rowe": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Jessica Brooke Ogden": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Jessie Hollard": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Kate Gaging": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Kerry-Anne Tomlinson": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Rosemary Mair": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Yasmeen Kareem": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Grace Scrivens": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Abby Treder": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Aniela Apperley": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Ashtuti Kumar": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Cate Pedersen": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Elizabeth Jaine Cohr": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Amie Hucker": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Anika Tauwhare": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Ayaan Lambat": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Bella Armstrong": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Bree Illing": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Brooke Halliday": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Elizabeth Buchanan": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Ella GC Drumm": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Eve Louise Meachen": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Fran Jonas": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Izzy Gaze": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Jessica Smith": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Josie Penfold": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Kat Thomas": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Maddy Green": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Women's Super Smash",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Molly Penfold": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Olivia Anderson": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Prue Catton": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
+   }
+  ],
+  "Talia Hurley": [
+   {
+    "match": "Auckland Hearts (W) vs Central Hinds (W)",
+    "competition": "super-smash-women",
+    "start": "2027-01-03T23:40:00Z"
+   },
+   {
+    "match": "Auckland Hearts vs Central Hinds",
+    "competition": "Super Smash, Women",
+    "start": "2027-01-03T23:40:00Z"
    }
   ],
   "TF Rogers": [
@@ -1368,6 +2614,20 @@
     "start": "2027-01-04T07:05:00Z"
    }
   ],
+  "O' Neill,Fergus": [
+   {
+    "match": "Sydney Sixers vs Adelaide Strikers",
+    "competition": "",
+    "start": "2027-01-03T08:15:00Z"
+   }
+  ],
+  "Mc Andrew,NathanJohn": [
+   {
+    "match": "Sydney Sixers vs Adelaide Strikers",
+    "competition": "",
+    "start": "2027-01-03T08:15:00Z"
+   }
+  ],
   "CD Green": [
    {
     "match": "Australia vs New Zealand",
@@ -1389,14 +2649,7 @@
     "start": "2027-01-03T08:30:00Z"
    }
   ],
-  "Havneet Singh": [
-   {
-    "match": "Punjab vs Andhra",
-    "competition": "",
-    "start": "2027-01-03T03:00:00Z"
-   }
-  ],
-  "Gursimran Singh": [
+  "Satyanarayana Raju": [
    {
     "match": "Punjab vs Andhra",
     "competition": "",
@@ -1417,7 +2670,14 @@
     "start": "2027-01-03T03:00:00Z"
    }
   ],
-  "Satyanarayana Raju": [
+  "Havneet Singh": [
+   {
+    "match": "Punjab vs Andhra",
+    "competition": "",
+    "start": "2027-01-03T03:00:00Z"
+   }
+  ],
+  "Gursimran Singh": [
    {
     "match": "Punjab vs Andhra",
     "competition": "",
@@ -1434,6 +2694,44 @@
     "match": "Karnataka vs Gujarat",
     "competition": "Vijay Hazare Trophy",
     "start": "2027-01-03T03:00:00Z"
+   }
+  ],
+  "Stella Wilde": [
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire vs ACT Meteors",
+    "competition": "National Cricket League, Women",
+    "start": "2027-01-03T23:30:00Z"
+   },
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "AnesuCatherine Mushangwe": [
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Sue See,Filippa": [
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "AyakaKato Stafford": [
+   {
+    "match": "Queensland Fire (Wom) vs ACT Meteors (Wom)",
+    "competition": "",
+    "start": "2027-01-03T23:30:00Z"
    }
   ],
   "A Markram": [
@@ -1497,6 +2795,13 @@
     "match": "Sydney Sixers vs Adelaide Strikers",
     "competition": "Big Bash League",
     "start": "2027-01-03T08:15:00Z"
+   }
+  ],
+  "Anisul Islam": [
+   {
+    "match": "Seven Rings Cement vs Walton",
+    "competition": "D3 Trophy T20",
+    "start": "2027-01-03T13:00:00Z"
    }
   ],
   "Kohli": [
@@ -1871,13 +3176,6 @@
     "start": "2027-01-03T03:00:00Z"
    }
   ],
-  "Harjas Singh": [
-   {
-    "match": "Sydney Sixers vs Adelaide Strikers",
-    "competition": "Big Bash League",
-    "start": "2027-01-03T08:15:00Z"
-   }
-  ],
   "Dylan McLachlan": [
    {
     "match": "Melbourne Stars vs Melbourne Renegades",
@@ -1890,6 +3188,48 @@
     "match": "South Africa vs England",
     "competition": "South Africa vs England",
     "start": "2027-01-03T08:30:00Z"
+   }
+  ],
+  "Lily Bassingthwaighte": [
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Sianna Ginger": [
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Filippa Suesee": [
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Annie O'Neil": [
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Ayaka Kato-Stafford": [
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
+   }
+  ],
+  "Anesu Mushangwe": [
+   {
+    "match": "Queensland Fire (Women) vs ACT Meteors (Women)",
+    "competition": "Australian Championship. Women",
+    "start": "2027-01-03T23:30:00Z"
    }
   ],
   "Bevan Bennett": [
@@ -2116,33 +3456,37 @@
   }
  },
  "log": [
-  "[16:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[16:00 IST] history: 25263 matches, last 2027-01-02, players 460069",
-  "[16:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 12, 'secs': 0.3, 'listed': 6}",
-  "[16:02 IST] source smarkets: {'status': 'ok', 'rows': 158, 'secs': 1.5, 'listed': 16}",
-  "[16:02 IST] source feedl: {'status': 'ok', 'rows': 367, 'secs': 6.2, 'listed': 55, 'events': 11}",
-  "[16:02 IST] source feedk: {'status': 'ok', 'rows': 224, 'secs': 11.4, 'listed': 6, 'events': 4}",
-  "[16:02 IST] source feedg: {'status': 'ok', 'rows': 80, 'secs': 19.5, 'listed': 57, 'events': 4}",
-  "[16:02 IST] source feede: {'status': 'ok', 'rows': 252, 'secs': 19.9, 'listed': 7, 'events': 7}",
-  "[16:02 IST] source feedj: {'status': 'ok', 'rows': 404, 'secs': 38.6, 'listed': 14, 'events': 5}",
-  "[16:02 IST] source feedf: {'status': 'ok', 'rows': 468, 'secs': 45.6, 'listed': 9, 'events': 7}",
-  "[16:02 IST] source feedh: {'status': 'ok', 'rows': 1053, 'secs': 67.3, 'listed': 41, 'events': 20}",
-  "[16:02 IST] source feedi: {'status': 'ok', 'rows': 1192, 'secs': 76.8, 'listed': 34, 'events': 15}",
-  "[16:02 IST] prop model: trained through 2026-12-27, 15 stat/format models",
-  "[16:02 IST] 322 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[16:02 IST] 328 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[16:02 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
-  "[16:02 IST] name map: Karnataka vs Gujarat CC -> Karnataka vs Gujarat (2027-01-03T03:00:00Z)",
-  "[16:02 IST] name map: Ghani Value Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:00:00Z)",
-  "[16:02 IST] name map: Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:00:00Z)",
-  "[16:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Labs -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
-  "[16:02 IST] name map: Ghani Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:00:00Z)",
-  "[16:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:00:00Z)",
-  "[16:02 IST] held back 45 player and 102 fancy lines first priced after their match started (not pre-match prices)",
-  "[16:02 IST] book lines: 316 player lines from 8 source(s)",
-  "[16:02 IST] 342 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[16:02 IST] weather: forecasts for 8 events, 0 failed",
-  "[16:02 IST] prop model: 614 prop selections modelled, 40 milestone ladder prices anchored to O/U",
-  "[16:02 IST] ledger upsert model: {'upserted': 12, 'skipped_settled': 0}"
+  "[17:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[17:01 IST] history: 25266 matches, last 2027-01-02, players 460136",
+  "[17:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 12, 'secs': 0.1, 'listed': 5}",
+  "[17:02 IST] source smarkets: {'status': 'ok', 'rows': 222, 'secs': 0.9, 'listed': 19}",
+  "[17:02 IST] source feedl: {'status': 'ok', 'rows': 396, 'secs': 7.0, 'listed': 55, 'events': 13}",
+  "[17:02 IST] source feedk: {'status': 'ok', 'rows': 224, 'secs': 10.5, 'listed': 5, 'events': 4}",
+  "[17:02 IST] source feedg: {'status': 'ok', 'rows': 80, 'secs': 19.8, 'listed': 55, 'events': 4}",
+  "[17:02 IST] source feede: {'status': 'ok', 'rows': 330, 'secs': 24.6, 'listed': 9, 'events': 9}",
+  "[17:02 IST] source feedj: {'status': 'ok', 'rows': 404, 'secs': 46.1, 'listed': 14, 'events': 5}",
+  "[17:02 IST] source feedf: {'status': 'ok', 'rows': 576, 'secs': 52.2, 'listed': 9, 'events': 9}",
+  "[17:02 IST] source feedh: {'status': 'ok', 'rows': 1282, 'secs': 73.5, 'listed': 41, 'events': 22}",
+  "[17:02 IST] source feedi: {'status': 'ok', 'rows': 1262, 'secs': 75.0, 'listed': 36, 'events': 17}",
+  "[17:02 IST] prop model: trained through 2026-12-27, 15 stat/format models",
+  "[17:02 IST] 322 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[17:02 IST] 328 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[17:02 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
+  "[17:02 IST] name map: Seven Rings Cement vs Walton -> Seven Rings vs Walton (2027-01-03T13:00:00Z)",
+  "[17:02 IST] name map: Karnataka vs Gujarat CC -> Karnataka vs Gujarat (2027-01-03T03:00:00Z)",
+  "[17:02 IST] name map: Ghani Value Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:00:00Z)",
+  "[17:02 IST] name map: Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:00:00Z)",
+  "[17:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Labs -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
+  "[17:02 IST] name map: Citizens Bank vs Fortune Barishal -> Citizens Bank vs Fortune (2027-01-03T07:30:00Z)",
+  "[17:02 IST] name map: Ghani Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:00:00Z)",
+  "[17:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:00:00Z)",
+  "[17:02 IST] name map: Citizens Bank vs Fortune Barishal -> Citizens Bank vs Fortune (2027-01-03T07:30:00Z)",
+  "[17:02 IST] one name per match: 13 rows renamed",
+  "[17:02 IST] held back 45 player and 102 fancy lines first priced after their match started (not pre-match prices)",
+  "[17:02 IST] book lines: 321 player lines from 8 source(s)",
+  "[17:02 IST] 342 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[17:02 IST] weather: forecasts for 9 events, 0 failed",
+  "[17:02 IST] prop model: 628 prop selections modelled, 40 milestone ladder prices anchored to O/U",
+  "[17:02 IST] ledger upsert model: {'upserted': 14, 'skipped_settled': 0}"
  ]
 }
