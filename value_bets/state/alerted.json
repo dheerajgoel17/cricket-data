@@ -28,5 +28,25 @@
   "edge": 0.0944,
   "start_utc": "2027-01-02T08:15:00Z",
   "alerted_at": "2026-12-31T17:33:56.788674+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_runs||Lachlan Shaw under 17.5|17.5|under": {
+  "edge": 0.0719,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T04:33:03.445085+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_runs||Mackenzie Harvey under 16.5|16.5|under": {
+  "edge": 0.067,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T04:33:03.445085+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_runs||Ben Stokes under 19.5|19.5|under": {
+  "edge": 0.0547,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T04:33:03.445085+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_runs||Josh Philippe under 23.5|23.5|under": {
+  "edge": 0.0526,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T04:33:03.445085+00:00"
  }
 }
