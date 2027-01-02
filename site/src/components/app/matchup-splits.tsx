@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { heatText } from "@/lib/heat";
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
-import { CompareBars } from "./compare-bars";
+import { Grow } from "./motion-bits";
 import { EmptyState } from "./empty-state";
-import { Section, TABLE_BLEED, TABLE_HEAD } from "./page";
+import { Section } from "./page";
 import { PlayerName } from "./player-name";
 
 const COVERAGE = "Style and hand from player profiles.";
@@ -19,14 +19,34 @@ type Metric = { key: "sr" | "avg" | "boundary" | "dot"; label: string };
 const BAT_METRICS: Metric[] = [{ key: "sr", label: "Strike rate" }, { key: "avg", label: "Average" }, { key: "boundary", label: "Boundary %" }];
 const BOWL_METRICS: Metric[] = [{ key: "sr", label: "Econ (r/b×100)" }, { key: "boundary", label: "Boundary %" }, { key: "dot", label: "Dot %" }];
 
-/** One side's matchup splits: a measure per row, the two kinds of opponent facing each other, each headed by its balls. */
+/** One side's matchup splits: per measure, the two figures either side of one bar split in proportion, the larger side in the brand colour. */
 function MatchupBars({ title, measure, splits, metrics, caption }: { title: string; measure: string; splits: any[]; metrics: Metric[]; caption: string }) {
+  const [a, b] = splits;
+  if (!a) return null;
   return (
-    <div className="flex min-w-0 flex-col gap-snug" aria-label={title}>
-      <CompareBars
-        columns={[measure, ...splits.map((r) => `${r.short} · ${r.n} balls`)]}
-        rows={metrics.map((m) => [m.label, ...splits.map((r) => heatText(matchupHeatValue(r, m.key)))])}
-      />
+    <div className="flex min-w-0 flex-col gap-stack" aria-label={title}>
+      <div className="flex items-baseline justify-between text-footnote">
+        <span><b className="font-label">{a.short}</b> <span className="text-muted-foreground">{a.n} balls</span></span>
+        <span className="text-muted-foreground">{measure}</span>
+        <span>{b ? <><b className="font-label">{b.short}</b> <span className="text-muted-foreground">{b.n} balls</span></> : null}</span>
+      </div>
+      {metrics.map((m, k) => {
+        const va = matchupHeatValue(a, m.key), vb = b ? matchupHeatValue(b, m.key) : null;
+        const x = va ?? 0, y = vb ?? 0, left = x + y ? (x / (x + y)) * 100 : 50;
+        return (
+          <div key={m.key} className="grid gap-tight">
+            <div className="flex items-baseline justify-between">
+              <b className={cn("num-cond text-title font-emphasis", x >= y ? "text-foreground" : "text-muted-foreground")}>{heatText(va)}</b>
+              <span className="text-footnote text-muted-foreground">{m.label}</span>
+              <b className={cn("num-cond text-title font-emphasis", y > x ? "text-foreground" : "text-muted-foreground")}>{b ? heatText(vb) : ""}</b>
+            </div>
+            <div className="flex h-2 gap-px overflow-hidden rounded-full">
+              <Grow to={left} order={k} className={cn("h-full rounded-l-full", x >= y ? "bg-primary" : "bg-foreground/25")} />
+              <span className={cn("h-full flex-1 rounded-r-full", y > x ? "bg-primary" : "bg-foreground/25")} />
+            </div>
+          </div>
+        );
+      })}
       <p className="text-footnote text-muted-foreground">{caption}</p>
     </div>
   );
@@ -93,41 +113,33 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
 
 /** Opponents listed before "Show all". */
 const PAIRS_SHOWN = 5;
-const PAIR_SIDES = { vs: { label: "Bowlers faced", column: "Bowler" }, vb: { label: "Batters bowled to", column: "Batter" } } as const;
+const PAIR_SIDES = { vs: { label: "Bowlers faced" }, vb: { label: "Batters bowled to" } } as const;
 const share = (v: number | null) => (v == null ? "-" : `${Math.round(v * 100)}%`);
 
 type PairRow = { opp: number; balls: number; runs: number; outs: number; sr: number | null; dot: number | null; boundary: number | null; low: boolean };
 
-/** One opponent: runs off balls, outs and strike rate at a glance; the row opens for the dot and boundary shares. */
-function PairRowView({ row, max, name }: { row: PairRow; max: number; name: React.ReactNode }) {
+/** One opponent: runs off balls, a red dot for each time out, and the strike rate as a bar; the row opens for the dot and boundary shares. */
+function PairRowView({ row, max, name, order }: { row: PairRow; max: number; name: React.ReactNode; order: number }) {
   const [open, setOpen] = useState(false);
   const sr = row.low ? null : row.sr;
   return (
-    <>
-      <tr className="cursor-pointer border-t border-hairline transition-colors hover:bg-accent" onClick={() => setOpen(!open)}>
-        <td className="px-snug py-snug text-callout" onClick={(e) => e.stopPropagation()}>{name}</td>
-        <td className="num-cond px-tight py-snug text-right text-callout whitespace-nowrap">{row.runs} <span className="text-muted-foreground">({row.balls})</span></td>
-        <td className="num-cond px-tight py-snug text-right text-callout">{row.outs}</td>
-        <td className="px-tight py-snug">
-          <span className="flex items-center gap-snug">
-            <span aria-hidden className="h-2 min-w-0 flex-1"><span className="block h-full rounded-sm bg-foreground/70" style={{ width: `${max && sr ? (sr / max) * 100 : 0}%` }} /></span>
-            <span className="num-cond min-w-8 text-right text-callout">{sr == null ? "-" : sr.toFixed(0)}</span>
-          </span>
-        </td>
-        <td className="py-snug pr-tight text-right">
-          <button type="button" aria-expanded={open} aria-label="Dot and boundary shares" onClick={(e) => { e.stopPropagation(); setOpen(!open); }} className="grid size-6 place-items-center rounded-full text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <ChevronDownIcon aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} />
-          </button>
-        </td>
-      </tr>
-      {open ? (
-        <tr>
-          <td colSpan={5} className="px-snug pb-snug text-footnote tabular-nums text-muted-foreground">
-            {row.low ? `Under ${MIN_SAMPLE} balls: no rates.` : `Dot balls ${share(row.dot)} · hit for 4 or 6 ${share(row.boundary)}`}
-          </td>
-        </tr>
-      ) : null}
-    </>
+    <li className="grid cursor-pointer gap-hair border-t border-hairline py-snug first:border-t-0" onClick={() => setOpen(!open)}>
+      <div className="flex items-center gap-snug">
+        <span className="min-w-0 truncate text-callout font-label" onClick={(e) => e.stopPropagation()}>{name}</span>
+        <span className="flex shrink-0 gap-hair" role="img" aria-label={`${row.outs} out`}>
+          {Array.from({ length: Math.min(row.outs, 6) }, (_, k) => <span key={k} className="size-2 rounded-full bg-miss" />)}
+        </span>
+        <span className="num-cond ml-auto shrink-0 text-callout">{row.runs} <span className="text-muted-foreground">({row.balls})</span></span>
+        <button type="button" aria-expanded={open} aria-label="Dot and boundary shares" onClick={(e) => { e.stopPropagation(); setOpen(!open); }} className="grid size-6 shrink-0 place-items-center rounded-full text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <ChevronDownIcon aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} />
+        </button>
+      </div>
+      <div className="flex items-center gap-snug">
+        <span className="h-2 min-w-0 flex-1 rounded-full bg-hairline"><Grow to={max && sr ? (sr / max) * 100 : 0} order={order} className="h-full rounded-full bg-foreground/75" /></span>
+        <span className="num-cond w-16 shrink-0 text-right text-footnote text-muted-foreground">{sr == null ? "-" : `SR ${sr.toFixed(0)}`}</span>
+      </div>
+      {open ? <p className="text-footnote tabular-nums text-muted-foreground">{row.low ? `Under ${MIN_SAMPLE} balls: no rates.` : `Dot balls ${share(row.dot)} · hit for 4 or 6 ${share(row.boundary)}`}</p> : null}
+    </li>
   );
 }
 
@@ -142,31 +154,16 @@ export function PairTable({ side, rows, cover, fmt, name, sheet }: {
   sheet?: string;
 }) {
   const [all, setAll] = useState(false);
-  const { column } = PAIR_SIDES[side];
   const label = sheet ? `In the ${sheet}: ${PAIR_SIDES[side].label.toLowerCase()}` : PAIR_SIDES[side].label;
   const enough = rows.filter((r) => !r.low);
   const first = (sheet || !enough.length ? rows : enough).slice(0, PAIRS_SHOWN); // the next opponent's list is short: nobody is folded out of it
   const max = Math.max(0, ...enough.map((r) => r.sr ?? 0));
-  const head = cn(TABLE_HEAD, "px-tight py-tight");
   return (
     <div className="flex min-w-0 flex-col gap-snug" aria-label={label}>
       <p className="text-footnote tabular-nums text-muted-foreground">{label} · {rows.length}</p>
-      <div className={TABLE_BLEED}>
-        <table className="w-full table-fixed border-collapse">
-          <thead>
-            <tr>
-              <th scope="col" className={cn(head, "px-snug text-left")}>{column}</th>
-              <th scope="col" className={cn(head, "w-20 text-right")}>Runs (balls)</th>
-              <th scope="col" className={cn(head, "w-11 text-right")}>Outs</th>
-              <th scope="col" className={cn(head, "w-24 text-right sm:w-2/5")}>SR</th>
-              <th scope="col" className="w-8"><span className="sr-only">More</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {(all ? rows : first).map((r) => <PairRowView key={r.opp} row={r} max={max} name={name(r.opp)} />)}
-          </tbody>
-        </table>
-      </div>
+      <ul>
+        {(all ? rows : first).map((r, k) => <PairRowView key={r.opp} row={r} max={max} name={name(r.opp)} order={k} />)}
+      </ul>
       {rows.length > first.length ? <Button variant="secondary" className="w-fit rounded-full" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</Button> : null}
       {sheet ? null : (
         <p className="text-footnote text-muted-foreground">

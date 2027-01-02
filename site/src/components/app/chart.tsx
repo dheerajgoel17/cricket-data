@@ -46,7 +46,7 @@ export function ChartBars({ entries, line, side, label, onSelect, height = 340, 
                   className={cn("flex h-full cursor-pointer items-end border-0 bg-transparent p-0 hover:brightness-110", col)}>
                   {e.value == null
                     ? <div className="mx-auto h-5 w-full max-w-24 self-end rounded-[3px] bg-dnp" />
-                    : <div style={{ height: `${pct}%` }} className={cn("mx-auto flex w-full max-w-24 items-end justify-center rounded-[3px] pb-hair text-callout font-label motion-safe:transition-[height,background-color] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]", e.value === 0 || s === "miss" ? "bg-miss text-background" : s === "push" ? "bg-amber text-background" : "bg-hit text-background")}>{e.value}</div>}
+                    : <div style={{ height: `${pct}%`, animationDelay: `${Math.min(i, 20) * 30}ms` }} className={cn("bar-rise mx-auto flex w-full max-w-24 items-end justify-center rounded-[3px] pb-hair text-callout font-label motion-safe:transition-[height,background-color] motion-safe:duration-250 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)]", e.value === 0 || s === "miss" ? "bg-miss text-background" : s === "push" ? "bg-amber text-background" : "bg-hit text-background")}>{e.value}</div>}
                 </button>
               );
             })}

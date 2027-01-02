@@ -5,6 +5,7 @@ import { useState } from "react";
 import { odds } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { BookBadge } from "./book-badge";
+import { Ring } from "./motion-bits";
 
 /** One figure in the player's stat strip. With `to` or `onClick` the whole cell is the control. */
 export function StatCell({ label, value, sub, to, name }: { label: string; value: ReactNode; sub?: ReactNode; to?: string; name?: string }) {
@@ -24,13 +25,7 @@ export function HitRing({ hits, played, tone, onOpen }: { hits: number; played: 
   const arc = played ? hits / played : 0;
   return (
     <button type="button" onClick={onOpen} className="grid shrink-0 justify-items-center gap-hair rounded-2xl border border-hairline bg-card px-snug py-snug outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      <span className="relative grid size-14 place-items-center">
-        <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden>
-          <circle cx="24" cy="24" r="20" fill="none" stroke="var(--border)" strokeWidth="4" />
-          <circle cx="24" cy="24" r="20" fill="none" stroke={tone} strokeWidth="4" strokeDasharray={`${(125.66 * arc).toFixed(1)} 126`} />
-        </svg>
-        <span className="num-cond text-callout font-emphasis">{hits}/{played}</span>
-      </span>
+      <Ring share={arc} tone={tone} className="size-14"><span className="text-callout">{hits}/{played}</span></Ring>
       <span className="text-footnote text-muted-foreground">Matchup ›</span>
     </button>
   );

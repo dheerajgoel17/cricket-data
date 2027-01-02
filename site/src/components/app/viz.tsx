@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { rateClass } from "@/lib/heat";
 import { pc } from "@/lib/format";
+import { motion } from "motion/react";
 import { howOutSlices, toneVar, UNKNOWN_KIND } from "@cricket/engine/how-out.js";
 
 type Slice = { key: string; n: number; color: string };
@@ -20,7 +21,7 @@ export function OutcomeDonut({ slices, center, caption }: { slices: Slice[]; cen
         {live.map((s) => {
           const frac = s.n / total, dash = frac * c, gap = c - dash, rot = acc * 360 - 90;
           acc += frac;
-          return <circle key={s.key} cx="24" cy="24" r={r} fill="none" stroke={s.color} strokeWidth="4" strokeDasharray={`${dash} ${gap}`} transform={`rotate(${rot} 24 24)`} />;
+          return <motion.circle key={s.key} cx="24" cy="24" r={r} fill="none" stroke={s.color} strokeWidth="4" initial={{ strokeDasharray: `0 ${c}` }} animate={{ strokeDasharray: `${dash} ${gap}` }} transition={{ duration: 0.7, delay: 0.2 }} transform={`rotate(${rot} 24 24)`} />;
         })}
         <text x="24" y="28" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">{center}</text>
       </svg>

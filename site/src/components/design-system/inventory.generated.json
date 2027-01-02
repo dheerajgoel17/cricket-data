@@ -2291,9 +2291,11 @@
     "route": false,
     "exports": [
       "CompareBars",
-      "StackedBars"
+      "StackedBars",
+      "StackedColumns"
     ],
     "dependencies": [
+      "site/src/components/app/motion-bits.tsx",
       "site/src/components/app/page.tsx"
     ]
   },
@@ -2968,7 +2970,7 @@
     ],
     "dependencies": [
       "site/src/components/ui/button.tsx",
-      "site/src/components/app/compare-bars.tsx",
+      "site/src/components/app/motion-bits.tsx",
       "site/src/components/app/empty-state.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/player-name.tsx"
@@ -2986,6 +2988,17 @@
       "SCAN",
       "ScanFigure",
       "ValueBars"
+    ],
+    "dependencies": []
+  },
+  {
+    "path": "site/src/components/app/motion-bits.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "Grow",
+      "Panel",
+      "Ring"
     ],
     "dependencies": []
   },
@@ -3088,6 +3101,7 @@
     "dependencies": [
       "site/src/components/ui/button.tsx",
       "site/src/components/app/compare-bars.tsx",
+      "site/src/components/app/motion-bits.tsx",
       "site/src/components/app/page.tsx"
     ]
   },
@@ -3116,6 +3130,22 @@
     ]
   },
   {
+    "path": "site/src/components/app/player-charts.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "GameLog",
+      "LiftChart",
+      "SplitBars"
+    ],
+    "dependencies": [
+      "site/src/components/ui/button.tsx",
+      "site/src/components/app/badges.tsx",
+      "site/src/components/app/motion-bits.tsx",
+      "site/src/components/app/pill-group.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/player-name.tsx",
     "platform": "web",
     "route": false,
@@ -3135,7 +3165,8 @@
     ],
     "dependencies": [
       "site/src/components/ui/button.tsx",
-      "site/src/components/app/book-badge.tsx"
+      "site/src/components/app/book-badge.tsx",
+      "site/src/components/app/motion-bits.tsx"
     ]
   },
   {
@@ -4114,6 +4145,7 @@
       "site/src/components/app/innings-charts.tsx",
       "site/src/components/app/compare-bars.tsx",
       "site/src/components/app/player-panels.tsx",
+      "site/src/components/app/player-charts.tsx",
       "site/src/components/app/viz.tsx",
       "site/src/components/app/hit-rate-curve.tsx"
     ]
@@ -4273,6 +4305,8 @@
     "dependencies": [
       "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/filter-sheet.tsx",
+      "site/src/components/app/motion-bits.tsx",
+      "site/src/components/app/player-charts.tsx",
       "site/src/components/app/player-panels.tsx",
       "site/src/components/app/market-panel.tsx",
       "site/src/components/app/live-spot.tsx",
@@ -4286,7 +4320,6 @@
       "site/src/components/app/chart.tsx",
       "site/src/components/app/hit-rate-curve.tsx",
       "site/src/components/app/hero-wash.tsx",
-      "site/src/components/app/animated-height.tsx",
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/star.tsx",
       "site/src/components/app/player-name.tsx",

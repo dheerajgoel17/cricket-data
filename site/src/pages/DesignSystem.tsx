@@ -69,6 +69,7 @@ import { EASE } from "@/lib/motion";
 import { InningsChartsPanel, type InnChart } from "@/components/app/innings-charts";
 import { StackedBars } from "@/components/app/compare-bars";
 import { HitRing, PriceList, StatCell } from "@/components/app/player-panels";
+import { GameLog, LiftChart, SplitBars } from "@/components/app/player-charts";
 import { DismissalMix } from "@/components/app/viz";
 import { HitRateCurve } from "@/components/app/hit-rate-curve";
 
@@ -225,6 +226,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: slugify("Manhattan + Worm"), label: "Manhattan + Worm" },
     { id: slugify("StackedBars"), label: "StackedBars" },
     { id: slugify("Player panels"), label: "Player panels" },
+    { id: slugify("Player charts"), label: "Player charts" },
     { id: slugify("DismissalMix"), label: "DismissalMix" },
     { id: slugify("Umpire summary strip"), label: "Umpire strip" },
     { id: slugify("HitRateCurve"), label: "HitRateCurve" },
@@ -774,6 +776,13 @@ export function DesignSystemPage() {
           </div>
         </PreviewFrame>
 
+        <PreviewFrame title="Player charts" description="Average by split against the line, lift of other props, and the game log; each draws itself once on screen." canvasClassName="items-stretch bg-background" source="components/app/player-charts.tsx">
+          <div className="grid w-full max-w-md gap-section">
+            <SplitBars line={22.5} at={22.5} splits={{ venue_type: [{ label: "home", n: 12, mean: 28.4, pOver: 0.58 }, { label: "away", n: 9, mean: 19.1, pOver: 0.33 }] }} />
+            <LiftChart title="When it hits" note="Hollow: usual rate. Solid: in those games." rows={[{ label: "Fours", line: 2.5, base: 0.41, cond: 0.78, lift: 0.37 }]} />
+            <GameLog line={22.5} side="over" onOpen={() => {}} entries={[{ opp: "Auckland", date: "2026-12-27", value: 63 }, { opp: "Central Stags", date: "2026-12-30", value: 3 }]} />
+          </div>
+        </PreviewFrame>
         <PreviewFrame title="Player panels" description="The player page's figure cell, cleared-of-played ring and price list." canvasClassName="items-stretch bg-background" source="components/app/player-panels.tsx">
           <div className="grid w-full max-w-md gap-stack">
             <div className="flex items-start gap-snug">

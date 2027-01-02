@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2027-01-02 — web: player page charts on one scroll, with motion
+
+- **Paths:** `site/src/components/app/motion-bits.tsx`, `player-charts.tsx`, `compare-bars.tsx` (`StackedColumns`), `phase-heat.tsx`, `matchup-splits.tsx`, `chart.tsx`, `viz.tsx`, `site/src/pages/Player.tsx`, `site/src/index.css` (`bar-rise`).
+- **Added:** `Grow`, `Ring`, `Panel`, `useSeen`; `SplitBars`, `LiftChart`, `GameLog`; `StackedColumns`. **Changed:** the player page has no section tabs; phase record is rings, matchups are split bars, head to head is a bar list with dismissal dots, splits and the game log are bar charts; `ChartBars` bars rise on first draw, the how-out donut sweeps in, `CompareBars` bars grow. `StackedBars` stays for the team page.
+- **Callers:** Player page; design-system "Player charts" preview. App unchanged.
+
 ## 2027-01-02 — web: player page rebuilt around the chart
 
 - **Paths:** `site/src/pages/Player.tsx`, `site/src/components/app/player-panels.tsx`.

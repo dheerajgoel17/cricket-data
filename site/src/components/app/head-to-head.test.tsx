@@ -37,15 +37,16 @@ describe("player head to head", () => {
     const table = await screen.findByLabelText("Bowlers faced");
     expect(within(table).getByText("Bowlers faced · 11")).toBeTruthy();
     expect(within(table).getByText(/Ball-by-ball 2\/3 T20 innings\./)).toBeTruthy();
-    expect(within(table).getAllByRole("row")).toHaveLength(6); // the header and five
-    const first = within(within(table).getAllByRole("row")[1]).getAllByRole("cell").map((c) => c.textContent);
-    expect(first).toEqual(["Player 1", "36 (30)", "1", "120", ""]); // 36 off 30
+    expect(within(table).getAllByRole("listitem")).toHaveLength(5);
+    const first = within(table).getAllByRole("listitem")[0];
+    expect(first.textContent).toBe("Player 136 (30)SR 120"); // 36 off 30
+    expect(within(first).getByRole("img", { name: "1 out" })).toBeTruthy();
     fireEvent.click(within(table).getAllByRole("button", { name: "Dot and boundary shares" })[0]);
     expect(within(table).getByText("Dot balls 30% · hit for 4 or 6 13%")).toBeTruthy(); // 9 dots, 3 + 1 boundaries
     fireEvent.click(within(table).getAllByRole("button", { name: "Dot and boundary shares" })[0]);
     fireEvent.click(within(table).getByRole("button", { name: "Show all 11" }));
-    const last = within(within(table).getAllByRole("row")[11]).getAllByRole("cell").map((c) => c.textContent);
-    expect(last).toEqual(["Player 11", "36 (4)", "1", "-", ""]); // under six balls: folded until asked for, and no rates
+    const last = within(table).getAllByRole("listitem")[10];
+    expect(last.textContent).toBe("Player 1136 (4)-"); // under six balls: folded until asked for, and no rates
     expect(asked).toEqual(["p/00.json", "p/00-vs.json"]); // he has not bowled, so no bowling file is fetched
   });
 
@@ -53,7 +54,7 @@ describe("player head to head", () => {
     open({}, { team: "Blues", confirmed: false, ids: new Set([11, 2, 99]) }); // 99 has never bowled to him
     const next = await screen.findByLabelText("In the Blues squad: bowlers faced");
     expect(within(next).getByText("In the Blues squad: bowlers faced · 2")).toBeTruthy();
-    expect(within(next).getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell")[0].textContent)).toEqual(["Player 2", "Player 11"]); // most balls first
+    expect(within(next).getAllByRole("listitem").map((r) => within(r).getByRole("link").textContent)).toEqual(["Player 2", "Player 11"]); // most balls first
     expect(within(next).queryByText(/Ball-by-ball/)).toBeNull(); // the coverage note stays on the full table
     expect(screen.queryByLabelText("Bowlers faced")).toBeNull(); // the full record waits to be asked for
     fireEvent.click(screen.getByRole("button", { name: "All opponents" }));

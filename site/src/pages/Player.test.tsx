@@ -58,35 +58,30 @@ const indexOf = (name: string) => {
 const open = (name: string, query: string) => visit(`/player/${data.store.P.id[indexOf(name)]}?${query}`);
 
 describe("Player page widgets", () => {
-  it("a batter's page keeps the hit-rate curve, how-out mix and phase runs behind their tabs", async () => {
+  it("shows every chart on one scroll, with no tabs: hit-rate curve, how-out mix, phase runs and the game log", async () => {
     open("HC Brook", "stat=runs&fmt=0");
-    await screen.findByRole("figure", { name: /^Runs (over|under)/ }, { timeout: 5000 });
-    expect(screen.queryByLabelText("Runs hit rate by line")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Game log, phases, matchups" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Splits" }));
-    expect(await screen.findByLabelText("Runs hit rate by line")).toBeInTheDocument();
+    expect(await screen.findByLabelText("Runs hit rate by line", {}, { timeout: 5000 })).toBeInTheDocument();
     // ten scripted T20 innings, every one bowled: one kind, so the mix draws bars captioned "How out"
     expect(screen.getByText("How out")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: "Phases" }));
     const [heat] = await screen.findAllByLabelText("Phase runs", {}, { timeout: 5000 });
     expect(within(heat).getByText("Last 8")).toBeInTheDocument();
     expect(within(heat).getByText("PP")).toBeInTheDocument();
     expect(within(heat).getByText("Death")).toBeInTheDocument();
+    expect(screen.getByLabelText("Game log")).toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: "Game log" })).not.toBeInTheDocument();
   }, 15_000);
 
-  it("reads top to bottom: the figures, the chart, the window, the filters; history waits behind one row", async () => {
+  it("reads top to bottom: the figures, the chart, the window; the line changes in place", async () => {
     open("HC Brook", "stat=runs&fmt=0");
     const chart = await screen.findByRole("figure", { name: /^Runs (over|under)/ }, { timeout: 5000 });
     expect(screen.getByText("Fair price").compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(chart.compareDocumentPosition(screen.getByRole("radiogroup", { name: "Games" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Game log, phases, matchups" })).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("radio", { name: "Game log" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Change the line" }));
     expect(screen.getByRole("radiogroup", { name: "Side" })).toBeInTheDocument();
   }, 15_000);
 
   it("a bowler's page shows the wicket kinds from the spells' kd", async () => {
-    open("B Bowl1", "stat=wickets&fmt=0&tab=splits");
+    open("B Bowl1", "stat=wickets&fmt=0");
     expect(await screen.findByText("Wicket kinds", {}, { timeout: 5000 })).toBeInTheDocument();
   }, 15_000);
 });

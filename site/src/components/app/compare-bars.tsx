@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Grow } from "./motion-bits";
 import { TABLE_BLEED, TABLE_HEAD } from "./page";
 
 /*
@@ -6,6 +7,8 @@ import { TABLE_BLEED, TABLE_HEAD } from "./page";
  * and the fills are shades of the page's ink: size says more or less, colour never says good or bad.
  */
 const SHADES = ["bg-foreground/85", "bg-foreground/55", "bg-foreground/30"];
+/** Ordered parts (powerplay, middle, death): the brand hue from light to full. */
+const STEPS = ["bg-primary/35", "bg-primary/65", "bg-primary"];
 
 const size = (v: string) => { const n = parseFloat(v); return Number.isFinite(n) && n > 0 ? n : 0; };
 
@@ -13,7 +16,7 @@ const size = (v: string) => { const n = parseFloat(v); return Number.isFinite(n)
 function Bar({ value, max, shade, end, stack }: { value: number; max: number; shade: string; end?: boolean; stack?: boolean }) {
   return (
     <span aria-hidden className={cn("flex h-2 min-w-0 flex-1", end && "justify-end", stack && "max-sm:w-full max-sm:flex-none")}>
-      <span className={cn("h-full rounded-sm", shade)} style={{ width: `${max ? (value / max) * 100 : 0}%` }} />
+      <Grow to={max ? (value / max) * 100 : 0} className={cn("h-full rounded-sm", shade)} />
     </span>
   );
 }
@@ -102,6 +105,41 @@ export function StackedBars({ title, series, rows }: {
               <span className="sr-only">{r.values.map((v, i) => `${series[i]} ${v ?? "did not bat"}`).join(", ")}</span>
             </span>
             <b className="num-cond text-right text-body font-emphasis">{totals[ri] ?? "–"}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** One column per innings, split into its parts from the bottom up, oldest on the left; all on one scale. */
+export function StackedColumns({ title, series, rows }: {
+  title: string;
+  series: string[];
+  rows: { label: string; note?: string; values: (number | null)[] }[];
+}) {
+  if (!rows.length) return null;
+  const totals = rows.map((r) => (r.values.every((v) => v == null) ? null : r.values.reduce<number>((n, v) => n + (v ?? 0), 0)));
+  const max = Math.max(1, ...totals.map((t) => t ?? 0));
+  return (
+    <div className="flex min-w-0 flex-col gap-snug" aria-label={title}>
+      <ul className="flex flex-wrap gap-snug" aria-label="Key">
+        {series.map((s, i) => (
+          <li key={s} className="flex items-center gap-tight text-footnote text-muted-foreground"><span aria-hidden className={cn("size-2.5 rounded-full", STEPS[i])} />{s}</li>
+        ))}
+      </ul>
+      <ul className="flex items-end gap-tight">
+        {rows.map((r, ri) => (
+          <li key={`${r.label}-${ri}`} className="flex min-w-0 flex-1 flex-col items-center gap-tight">
+            <b className="num-cond text-footnote font-emphasis">{totals[ri] ?? "–"}</b>
+            <span className="flex h-40 w-full max-w-9 flex-col justify-end">
+              <Grow axis="height" order={ri} to={((totals[ri] ?? 0) / max) * 100} className="flex w-full flex-col-reverse gap-px overflow-hidden rounded-t-md">
+                {r.values.map((v, i) => (v ? <span key={series[i]} title={`${series[i]} ${v}`} className={cn("block w-full", STEPS[i])} style={{ flexGrow: v }} /> : null))}
+              </Grow>
+            </span>
+            <span className="w-full truncate text-center text-caption text-muted-foreground">{r.label}</span>
+            {r.note ? <span className="text-caption text-muted-foreground">{r.note}</span> : null}
+            <span className="sr-only">{r.values.map((v, i) => `${series[i]} ${v ?? "did not bat"}`).join(", ")}</span>
           </li>
         ))}
       </ul>
