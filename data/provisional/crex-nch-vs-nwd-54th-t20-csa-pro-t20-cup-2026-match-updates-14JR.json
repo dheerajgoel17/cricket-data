@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-25",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -132,6 +133,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "DA6",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -151,6 +153,7 @@
       "runs": "19",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "75F",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -170,6 +173,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HVS",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -189,6 +193,7 @@
       "runs": "51",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "M4P",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -208,6 +213,7 @@
       "runs": "74",
       "runs_conceded": "15",
       "sixes": "5",
+      "source_player_id": "D7O",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -227,6 +233,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "761",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -246,6 +253,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HH",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -265,6 +273,7 @@
       "runs": "0",
       "runs_conceded": "1",
       "sixes": "0",
+      "source_player_id": "KVS",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "1"
@@ -284,6 +293,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1FU",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -303,6 +313,7 @@
       "runs": "0",
       "runs_conceded": "5",
       "sixes": "0",
+      "source_player_id": "Q8B",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "2"
@@ -322,6 +333,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73A",
       "stumpings": "0",
       "team": "Northern Cape Heat",
       "wickets": "0"
@@ -341,6 +353,7 @@
       "runs": "0",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "1FH",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "1"
@@ -360,6 +373,7 @@
       "runs": "0",
       "runs_conceded": "16",
       "sixes": "0",
+      "source_player_id": "1EQ",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -379,6 +393,7 @@
       "runs": "1",
       "runs_conceded": "57",
       "sixes": "0",
+      "source_player_id": "CEM",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -398,6 +413,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "5I2",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -417,6 +433,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "2PH",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "2"
@@ -436,6 +453,7 @@
       "runs": "9",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "1F6",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -455,6 +473,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "FHK",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -474,6 +493,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1ES",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -493,6 +513,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HE",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -512,6 +533,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9PO",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"
@@ -531,6 +553,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KKA",
       "stumpings": "0",
       "team": "North West Dragons",
       "wickets": "0"

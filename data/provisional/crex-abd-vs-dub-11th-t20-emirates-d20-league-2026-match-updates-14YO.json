@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-24",
   "event": "Emirates D20 League",
   "gender": "male",
@@ -166,6 +167,7 @@
       "runs": "71",
       "runs_conceded": "19",
       "sixes": "4",
+      "source_player_id": "QCW",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -185,6 +187,7 @@
       "runs": "67",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "QJ6",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -204,6 +207,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CQP",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -223,6 +227,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QCI",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -242,6 +247,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QK3",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -261,6 +267,7 @@
       "runs": "10",
       "runs_conceded": "16",
       "sixes": "1",
+      "source_player_id": "NUD",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "0"
@@ -280,6 +287,7 @@
       "runs": "0",
       "runs_conceded": "46",
       "sixes": "0",
+      "source_player_id": "QK8",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "2"
@@ -299,6 +307,7 @@
       "runs": "0",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "GW3",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "1"
@@ -318,6 +327,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "AP9",
       "stumpings": "0",
       "team": "Abu Dhabi",
       "wickets": "3"
@@ -356,6 +366,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "D2K",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "4"
@@ -375,6 +386,7 @@
       "runs": "5",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "QC6",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -394,6 +406,7 @@
       "runs": "2",
       "runs_conceded": "28",
       "sixes": "0",
+      "source_player_id": "CCA",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "2"
@@ -413,6 +426,7 @@
       "runs": "1",
       "runs_conceded": "40",
       "sixes": "0",
+      "source_player_id": "15W",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -432,6 +446,7 @@
       "runs": "2",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "M1Y",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -451,6 +466,7 @@
       "runs": "42",
       "runs_conceded": "19",
       "sixes": "4",
+      "source_player_id": "7TE",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -470,6 +486,7 @@
       "runs": "10",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7TG",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -489,6 +506,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MX9",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -508,6 +526,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "7Q4",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -527,6 +546,7 @@
       "runs": "28",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "8LM",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"
@@ -546,6 +566,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "QCD",
       "stumpings": "0",
       "team": "Dubai",
       "wickets": "0"

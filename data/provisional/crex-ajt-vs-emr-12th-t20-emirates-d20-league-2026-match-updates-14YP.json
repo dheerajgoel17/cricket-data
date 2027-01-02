@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-24",
   "event": "Emirates D20 League",
   "gender": "male",
@@ -146,6 +147,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "CU1",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "0"
@@ -165,6 +167,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "MWF",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "0"
@@ -184,6 +187,7 @@
       "runs": "17",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "GDM",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "0"
@@ -203,6 +207,7 @@
       "runs": "7",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "7QA",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "0"
@@ -222,6 +227,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QJ3",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "0"
@@ -241,6 +247,7 @@
       "runs": "9",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "QC8",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "1"
@@ -260,6 +267,7 @@
       "runs": "21",
       "runs_conceded": "18",
       "sixes": "2",
+      "source_player_id": "DR6",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "1"
@@ -279,6 +287,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "G62",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "0"
@@ -298,6 +307,7 @@
       "runs": "1",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "MWJ",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "1"
@@ -317,6 +327,7 @@
       "runs": "2",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "QJ5",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "1"
@@ -336,6 +347,7 @@
       "runs": "1",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "QCN",
       "stumpings": "0",
       "team": "Emirates Red",
       "wickets": "0"
@@ -355,6 +367,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "QIW",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "0"
@@ -374,6 +387,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "QJB",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "3"
@@ -393,6 +407,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "8KL",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "2"
@@ -412,6 +427,7 @@
       "runs": "0",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "AAD",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "3"
@@ -431,6 +447,7 @@
       "runs": "26",
       "runs_conceded": "16",
       "sixes": "1",
+      "source_player_id": "GDB",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "0"
@@ -450,6 +467,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "D7P",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "2"
@@ -469,6 +487,7 @@
       "runs": "18",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AFG",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "0"
@@ -488,6 +507,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "3EM",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "0"
@@ -507,6 +527,7 @@
       "runs": "1",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AA5",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "0"
@@ -526,6 +547,7 @@
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "QCG",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "0"
@@ -545,6 +567,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "AFE",
       "stumpings": "0",
       "team": "Ajman",
       "wickets": "0"

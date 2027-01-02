@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-25",
   "event": "Global T20 Canada",
   "gender": "male",
@@ -146,6 +147,7 @@
       "runs": "37",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "JK",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -165,6 +167,7 @@
       "runs": "4",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1KL",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -184,6 +187,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "21L",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -203,6 +207,7 @@
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1J5",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -222,6 +227,7 @@
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "4M",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -241,6 +247,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "EOI",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -260,6 +267,7 @@
       "runs": "0",
       "runs_conceded": "15",
       "sixes": "0",
+      "source_player_id": "GFF",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -279,6 +287,7 @@
       "runs": "0",
       "runs_conceded": "49",
       "sixes": "0",
+      "source_player_id": "I3",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "0"
@@ -298,6 +307,7 @@
       "runs": "0",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "QKA",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "1"
@@ -317,6 +327,7 @@
       "runs": "0",
       "runs_conceded": "32",
       "sixes": "0",
+      "source_player_id": "QKB",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "1"
@@ -336,6 +347,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "FDI",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "2"
@@ -355,6 +367,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "8OG",
       "stumpings": "0",
       "team": "Vancouver Guardians",
       "wickets": "2"
@@ -374,6 +387,7 @@
       "runs": "15",
       "runs_conceded": "15",
       "sixes": "2",
+      "source_player_id": "64",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -393,6 +407,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "LXA",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "1"
@@ -412,6 +427,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "7U9",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "2"
@@ -431,6 +447,7 @@
       "runs": "0",
       "runs_conceded": "43",
       "sixes": "0",
+      "source_player_id": "QK9",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -450,6 +467,7 @@
       "runs": "14",
       "runs_conceded": "27",
       "sixes": "1",
+      "source_player_id": "L0",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -469,6 +487,7 @@
       "runs": "29",
       "runs_conceded": "23",
       "sixes": "3",
+      "source_player_id": "7TQ",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -488,6 +507,7 @@
       "runs": "0",
       "runs_conceded": "12",
       "sixes": "0",
+      "source_player_id": "6O5",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -507,6 +527,7 @@
       "runs": "16",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "6WC",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -526,6 +547,7 @@
       "runs": "64",
       "runs_conceded": "0",
       "sixes": "5",
+      "source_player_id": "1M",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -545,6 +567,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "69B",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -564,6 +587,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9Q",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
@@ -583,6 +607,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "1D2",
       "stumpings": "0",
       "team": "Mississauga Skyhawks",
       "wickets": "0"
