@@ -24,11 +24,6 @@
   "start_utc": "2027-01-03T08:30:00Z",
   "alerted_at": "2026-12-30T15:54:06.755411+00:00"
  },
- "male|Perth Scorchers|Sydney Thunder|2027-01-02|batter_sixes||David Warner under 0.5|0.5|under": {
-  "edge": 0.0944,
-  "start_utc": "2027-01-02T08:15:00Z",
-  "alerted_at": "2026-12-31T17:33:56.788674+00:00"
- },
  "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_runs||Lachlan Shaw under 17.5|17.5|under": {
   "edge": 0.0719,
   "start_utc": "2027-01-03T08:15:00Z",
@@ -83,5 +78,10 @@
   "edge": 0.0519,
   "start_utc": "2027-01-03T08:15:00Z",
   "alerted_at": "2027-01-02T07:33:02.908449+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_milestone||JR Philippe 50+ no|49.5|under": {
+  "edge": 0.1329,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T08:22:38.160634+00:00"
  }
 }
