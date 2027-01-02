@@ -1,121 +1,121 @@
 {
- "generated_at_utc": "2027-01-02T04:30:59Z",
- "generated_at_ist": "2027-01-02 10:00 IST",
- "runtime_secs": 126.6,
+ "generated_at_utc": "2027-01-02T05:30:46Z",
+ "generated_at_ist": "2027-01-02 11:00 IST",
+ "runtime_secs": 157.3,
  "data": {
   "status": "refresh disabled (running against a local cricket-data checkout)",
   "history_last_match": "2027-01-02",
-  "commit": "2d476b4510"
+  "commit": "6b058876df"
  },
  "sources": {
   "moviodds_bet365": {
    "status": "ok",
    "rows": 14,
-   "secs": 0.3,
+   "secs": 0.8,
    "listed": 8,
    "books": [
     "bet365"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "smarkets": {
    "status": "ok",
-   "rows": 197,
-   "secs": 1.1,
+   "rows": 177,
+   "secs": 1.0,
    "listed": 16,
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feedl": {
    "status": "ok",
    "rows": 403,
-   "secs": 7.4,
-   "listed": 58,
-   "events": 13,
+   "secs": 7.2,
+   "listed": 59,
+   "events": 12,
    "books": [
     "VBET"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feedk": {
    "status": "ok",
    "rows": 224,
-   "secs": 13.0,
+   "secs": 13.3,
    "listed": 7,
    "events": 5,
    "books": [
     "LeoVegas"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feedg": {
    "status": "ok",
    "rows": 80,
-   "secs": 20.8,
-   "listed": 47,
+   "secs": 20.5,
+   "listed": 55,
    "events": 4,
    "books": [
     "ReddyBook Fancy"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feede": {
    "status": "ok",
    "rows": 272,
-   "secs": 21.7,
+   "secs": 21.3,
    "listed": 8,
    "events": 8,
    "books": [
     "Ladbrokes"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feedj": {
    "status": "ok",
    "rows": 390,
-   "secs": 31.7,
+   "secs": 33.7,
    "listed": 14,
    "events": 4,
    "books": [
     "bc.game"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feedf": {
    "status": "ok",
    "rows": 396,
-   "secs": 49.2,
+   "secs": 50.7,
    "listed": 11,
    "events": 8,
    "books": [
     "FairWin247 Fancy",
     "FairWin247 Premium"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feedh": {
    "status": "ok",
    "rows": 1167,
-   "secs": 67.5,
-   "listed": 40,
-   "events": 25,
+   "secs": 62.0,
+   "listed": 39,
+   "events": 21,
    "books": [
     "Dafabet"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   },
   "feedi": {
    "status": "ok",
-   "rows": 1306,
-   "secs": 88.1,
-   "listed": 38,
-   "events": 18,
+   "rows": 1260,
+   "secs": 79.5,
+   "listed": 34,
+   "events": 15,
    "books": [
     "1xBet"
    ],
-   "last_ok_utc": "2027-01-02T04:30:59Z"
+   "last_ok_utc": "2027-01-02T05:30:46Z"
   }
  },
- "snapshot": "odds_20270102T043059Z.jsonl.gz",
+ "snapshot": "odds_20270102T053046Z.jsonl.gz",
  "settings": {
   "MIN_EDGE": 0.05,
   "WINDOW_HOURS": 168.0,
@@ -199,22 +199,22 @@
  },
  "stats": {
   "events_in_window": 17,
-  "rows_in_window": 4099,
+  "rows_in_window": 4053,
   "selections_with_model": 1472,
-  "selections_with_market_fair": 1743,
+  "selections_with_market_fair": 1742,
   "markets_in_window": 258,
-  "value_bets": 9,
+  "value_bets": 8,
   "dropped_by_filter": {
-   "odds_range": 73,
-   "model_market_gap": 966,
-   "model_disagrees": 4,
-   "policy_max_odds": 3,
+   "odds_range": 68,
+   "model_market_gap": 971,
+   "policy_max_odds": 2,
+   "model_disagrees": 2,
    "rarely_selected": 2,
    "suspect_edge": 1,
+   "model_alone_no_value": 1,
    "model_only_no_market": 17,
    "small_sample": 2,
-   "loose_name_match": 1,
-   "policy_min_edge": 1
+   "loose_name_match": 1
   },
   "suspect_edges": 1,
   "innings_milestones_unmodelled": 328,
@@ -223,41 +223,41 @@
     "n_prices": 482,
     "mean_model_p": 0.079,
     "mean_market_p": 0.064,
-    "mean_logit_diff_model_minus_market": 0.52,
-    "mean_abs_logit_diff": 0.799,
-    "corr": 0.784
+    "mean_logit_diff_model_minus_market": 0.524,
+    "mean_abs_logit_diff": 0.801,
+    "corr": 0.78
    },
    "batter_milestone": {
-    "n_prices": 646,
+    "n_prices": 638,
     "mean_model_p": 0.488,
     "mean_market_p": 0.49,
     "mean_logit_diff_model_minus_market": -0.018,
-    "mean_abs_logit_diff": 0.729,
+    "mean_abs_logit_diff": 0.722,
     "corr": 0.976
    },
+   "top_bowler_match": {
+    "n_prices": 417,
+    "mean_model_p": 0.042,
+    "mean_market_p": 0.04,
+    "mean_logit_diff_model_minus_market": -0.295,
+    "mean_abs_logit_diff": 1.582,
+    "corr": 0.194
+   },
    "top_batter_match": {
-    "n_prices": 581,
+    "n_prices": 584,
     "mean_model_p": 0.023,
     "mean_market_p": 0.032,
     "mean_logit_diff_model_minus_market": -0.201,
-    "mean_abs_logit_diff": 0.915,
-    "corr": 0.585
-   },
-   "top_bowler_match": {
-    "n_prices": 416,
-    "mean_model_p": 0.042,
-    "mean_market_p": 0.04,
-    "mean_logit_diff_model_minus_market": -0.281,
-    "mean_abs_logit_diff": 1.58,
-    "corr": 0.194
+    "mean_abs_logit_diff": 0.921,
+    "corr": 0.579
    },
    "top_bowler_team": {
     "n_prices": 332,
     "mean_model_p": 0.12,
     "mean_market_p": 0.108,
     "mean_logit_diff_model_minus_market": 0.008,
-    "mean_abs_logit_diff": 0.397,
-    "corr": 0.693
+    "mean_abs_logit_diff": 0.395,
+    "corr": 0.692
    },
    "batter_runs": {
     "n_prices": 582,
@@ -268,20 +268,20 @@
     "corr": 0.137
    },
    "batter_sixes": {
-    "n_prices": 74,
+    "n_prices": 54,
     "mean_model_p": 0.5,
     "mean_market_p": 0.5,
     "mean_logit_diff_model_minus_market": 0.0,
-    "mean_abs_logit_diff": 0.329,
-    "corr": 0.854
+    "mean_abs_logit_diff": 0.36,
+    "corr": 0.86
    },
    "batter_fours": {
-    "n_prices": 82,
+    "n_prices": 62,
     "mean_model_p": 0.497,
-    "mean_market_p": 0.499,
-    "mean_logit_diff_model_minus_market": -0.005,
-    "mean_abs_logit_diff": 0.356,
-    "corr": 0.634
+    "mean_market_p": 0.498,
+    "mean_logit_diff_model_minus_market": -0.007,
+    "mean_abs_logit_diff": 0.364,
+    "corr": 0.576
    },
    "bowler_wickets": {
     "n_prices": 40,
@@ -551,57 +551,6 @@
   }
  ],
  "value_bets": [
-  {
-   "event_key": "male|Perth Scorchers|Sydney Thunder|2027-01-02",
-   "match": "Sydney Thunder vs Perth Scorchers",
-   "start_utc": "2027-01-02T08:15:00Z",
-   "start_ist": "2027-01-02 13:45 IST",
-   "format": "T20",
-   "gender": "male",
-   "market_type": "batter_sixes",
-   "market": "G9181 batter_sixes",
-   "team_scope": "",
-   "selection": "David Warner under 0.5",
-   "player_matched_as": "David Warner",
-   "player_id": "dcce6f09",
-   "player_team": "Sydney Thunder",
-   "stat": "sixes",
-   "inn": 0,
-   "line": 0.5,
-   "side": "under",
-   "best_odds": 2.3,
-   "best_source": "feedi_d",
-   "effective_odds_after_commission": 2.3,
-   "lay_odds": null,
-   "back_liquidity": null,
-   "overround": 0.0713,
-   "implied_prob": 0.4348,
-   "fair_odds": 2.112,
-   "fair_prob": 0.4735,
-   "model_prob": 0.5359,
-   "market_prob": 0.4225,
-   "fair_basis": "blend 0.45 model + 0.55 market",
-   "edge": 0.0891,
-   "edge_pct": 8.91,
-   "kelly_quarter_stake_pct": 1.71,
-   "n_sources": 2,
-   "confidence": "medium",
-   "why": "Model 54% vs market 42% for under 0.5 sixes; form 1.0 sixes/inn recency-weighted T20 (n_eff 56.8; last 5: 0, 2, 0, 2, 2), bats in 99% of games played; at Sydney Showground Stadium Sydney: 11 inns avg 1.6; vs Perth Scorchers: 5 inns avg 0.6; context adj: venue environment -3%",
-   "notes": "2 market source(s) for fair price; model 0.536 vs market 0.422; assumes bet void if player doesn't bat/bowl - check book rules",
-   "model_detail": {
-    "n_eff": 56.8,
-    "expected": 1.05,
-    "nb_alpha": 1.536,
-    "p_bats_or_bowls": 0.99,
-    "venue_matched": "sydney showground stadium",
-    "context_terms": [
-     "env_sixes",
-     "p_bat"
-    ]
-   },
-   "rain_risk": null,
-   "weather": null
-  },
   {
    "event_key": "male|Adelaide Strikers|Sydney Sixers|2027-01-03",
    "match": "Sydney Sixers vs Adelaide Strikers",
@@ -1062,10 +1011,10 @@
    "selection": "Cameron Bancroft 50+ yes",
    "odds": 7.5,
    "source": "feedk_leoal",
-   "fair_prob": 0.1783,
+   "fair_prob": 0.174,
    "model_prob": 0.1363,
-   "market_prob": 0.2127,
-   "edge_pct": 33.73,
+   "market_prob": 0.2048,
+   "edge_pct": 30.48,
    "fair_basis": "blend 0.45 model + 0.55 market",
    "market_fair_from": "anchored on feedk_leoal O/U 19.5 (de-vigged 0.500)"
   }
@@ -1208,14 +1157,14 @@
     "start": "2027-01-04T07:05:00Z"
    }
   ],
-  "Mc Andrew,NathanJohn": [
+  "O' Neill,Fergus": [
    {
     "match": "Sydney Sixers vs Adelaide Strikers",
     "competition": "",
     "start": "2027-01-03T08:15:00Z"
    }
   ],
-  "O' Neill,Fergus": [
+  "Mc Andrew,NathanJohn": [
    {
     "match": "Sydney Sixers vs Adelaide Strikers",
     "competition": "",
@@ -1243,13 +1192,6 @@
     "start": "2027-01-03T23:30:00Z"
    }
   ],
-  "Jack Leach": [
-   {
-    "match": "South Africa vs England",
-    "competition": "",
-    "start": "2027-01-03T08:30:00Z"
-   }
-  ],
   "Wiaan Mulder": [
    {
     "match": "South Africa vs England",
@@ -1257,14 +1199,21 @@
     "start": "2027-01-03T08:30:00Z"
    }
   ],
-  "Jagarlapudi Saketh Ram": [
+  "Jack Leach": [
+   {
+    "match": "South Africa vs England",
+    "competition": "",
+    "start": "2027-01-03T08:30:00Z"
+   }
+  ],
+  "Gursimran Singh": [
    {
     "match": "Punjab vs Andhra",
     "competition": "",
     "start": "2027-01-03T03:00:00Z"
    }
   ],
-  "T Bharath": [
+  "Havneet Singh": [
    {
     "match": "Punjab vs Andhra",
     "competition": "",
@@ -1278,14 +1227,14 @@
     "start": "2027-01-03T03:00:00Z"
    }
   ],
-  "Gursimran Singh": [
+  "T Bharath": [
    {
     "match": "Punjab vs Andhra",
     "competition": "",
     "start": "2027-01-03T03:00:00Z"
    }
   ],
-  "Havneet Singh": [
+  "Jagarlapudi Saketh Ram": [
    {
     "match": "Punjab vs Andhra",
     "competition": "",
@@ -1998,33 +1947,33 @@
   }
  },
  "log": [
-  "[10:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
-  "[10:01 IST] history: 25262 matches, last 2027-01-02, players 460047",
-  "[10:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 14, 'secs': 0.3, 'listed': 8}",
-  "[10:02 IST] source smarkets: {'status': 'ok', 'rows': 197, 'secs': 1.1, 'listed': 16}",
-  "[10:02 IST] source feedl: {'status': 'ok', 'rows': 403, 'secs': 7.4, 'listed': 58, 'events': 13}",
-  "[10:02 IST] source feedk: {'status': 'ok', 'rows': 224, 'secs': 13.0, 'listed': 7, 'events': 5}",
-  "[10:02 IST] source feedg: {'status': 'ok', 'rows': 80, 'secs': 20.8, 'listed': 47, 'events': 4}",
-  "[10:02 IST] source feede: {'status': 'ok', 'rows': 272, 'secs': 21.7, 'listed': 8, 'events': 8}",
-  "[10:02 IST] source feedj: {'status': 'ok', 'rows': 390, 'secs': 31.7, 'listed': 14, 'events': 4}",
-  "[10:02 IST] source feedf: {'status': 'ok', 'rows': 396, 'secs': 49.2, 'listed': 11, 'events': 8}",
-  "[10:02 IST] source feedh: {'status': 'ok', 'rows': 1167, 'secs': 67.5, 'listed': 40, 'events': 25}",
-  "[10:02 IST] source feedi: {'status': 'ok', 'rows': 1306, 'secs': 88.1, 'listed': 38, 'events': 18}",
-  "[10:02 IST] prop model: trained through 2026-12-27, 15 stat/format models",
-  "[10:02 IST] 322 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
-  "[10:02 IST] 328 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
-  "[10:02 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
-  "[10:02 IST] name map: Karnataka vs Gujarat CC -> Karnataka vs Gujarat (2027-01-03T03:00:00Z)",
-  "[10:02 IST] name map: Ghani Value Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:30:00Z)",
-  "[10:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Labs -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
-  "[10:02 IST] name map: Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
-  "[10:02 IST] name map: Ghani Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:30:00Z)",
-  "[10:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
-  "[10:02 IST] held back 28 player and 77 fancy lines first priced after their match started (not pre-match prices)",
-  "[10:02 IST] book lines: 311 player lines from 8 source(s)",
-  "[10:02 IST] 326 innings-scoped prices published as book lines, kept out of the value-bet pricing",
-  "[10:03 IST] weather: forecasts for 5 events, 0 failed",
-  "[10:03 IST] prop model: 603 prop selections modelled, 40 milestone ladder prices anchored to O/U",
-  "[10:03 IST] ledger upsert model: {'upserted': 9, 'skipped_settled': 0}"
+  "[11:00 IST] data: {'status': 'refresh disabled (running against a local cricket-data checkout)'}",
+  "[11:01 IST] history: 25262 matches, last 2027-01-02, players 460047",
+  "[11:02 IST] source moviodds_bet365: {'status': 'ok', 'rows': 14, 'secs': 0.8, 'listed': 8}",
+  "[11:02 IST] source smarkets: {'status': 'ok', 'rows': 177, 'secs': 1.0, 'listed': 16}",
+  "[11:02 IST] source feedl: {'status': 'ok', 'rows': 403, 'secs': 7.2, 'listed': 59, 'events': 12}",
+  "[11:02 IST] source feedk: {'status': 'ok', 'rows': 224, 'secs': 13.3, 'listed': 7, 'events': 5}",
+  "[11:02 IST] source feedg: {'status': 'ok', 'rows': 80, 'secs': 20.5, 'listed': 55, 'events': 4}",
+  "[11:02 IST] source feede: {'status': 'ok', 'rows': 272, 'secs': 21.3, 'listed': 8, 'events': 8}",
+  "[11:02 IST] source feedj: {'status': 'ok', 'rows': 390, 'secs': 33.7, 'listed': 14, 'events': 4}",
+  "[11:02 IST] source feedf: {'status': 'ok', 'rows': 396, 'secs': 50.7, 'listed': 11, 'events': 8}",
+  "[11:02 IST] source feedh: {'status': 'ok', 'rows': 1167, 'secs': 62.0, 'listed': 39, 'events': 21}",
+  "[11:02 IST] source feedi: {'status': 'ok', 'rows': 1260, 'secs': 79.5, 'listed': 34, 'events': 15}",
+  "[11:02 IST] prop model: trained through 2026-12-27, 15 stat/format models",
+  "[11:02 IST] 322 multi-day player prices from books that do not quote the match total tagged as 1st-innings lines",
+  "[11:02 IST] 328 multi-day single-innings milestone prices kept separate from match-aggregate markets (not modelled)",
+  "[11:02 IST] player performance markets not read yet: {'feedk': ['Player Performance']}",
+  "[11:02 IST] name map: Karnataka vs Gujarat CC -> Karnataka vs Gujarat (2027-01-03T03:00:00Z)",
+  "[11:02 IST] name map: Ghani Value Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:30:00Z)",
+  "[11:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Labs -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
+  "[11:02 IST] name map: Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
+  "[11:02 IST] name map: Ghani Glass vs Sui Northern Gas Pipelines Limited -> Ghani vs SNGPL (2027-01-03T04:30:00Z)",
+  "[11:02 IST] name map: Hyderabad Kingsmen Academy vs Khan Research Laboratories -> Kingsmen Academy vs KRL (2027-01-03T04:30:00Z)",
+  "[11:02 IST] held back 28 player and 77 fancy lines first priced after their match started (not pre-match prices)",
+  "[11:02 IST] book lines: 311 player lines from 8 source(s)",
+  "[11:02 IST] 326 innings-scoped prices published as book lines, kept out of the value-bet pricing",
+  "[11:03 IST] weather: forecasts for 5 events, 0 failed",
+  "[11:03 IST] prop model: 603 prop selections modelled, 40 milestone ladder prices anchored to O/U",
+  "[11:03 IST] ledger upsert model: {'upserted': 8, 'skipped_settled': 0}"
  ]
 }
