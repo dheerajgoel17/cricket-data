@@ -1,20 +1,20 @@
-# Cricket value bets - 2027-01-02 13:50 IST
+# Cricket value bets - 2027-01-02 14:00 IST
 
 Decimal odds. Edge = fair probability x odds (after exchange commission) - 1. Stake = quarter-Kelly % of bankroll (capped). Not betting advice; models are rough.
 
 ## Sources
 - **moviodds_bet365**: ok, 12 prices
 - **smarkets**: ok, 173 prices
-- **feedl**: ok, 351 prices, 11 events
+- **feedl**: ok, 367 prices, 11 events
 - **feedk**: ok, 224 prices, 4 events
 - **feede**: ok, 252 prices, 7 events
 - **feedg**: ok, 80 prices, 4 events
 - **feedj**: ok, 370 prices, 5 events
 - **feedf**: ok, 432 prices, 7 events
-- **feedi**: ok, 1161 prices, 16 events
-- **feedh**: ok, 1027 prices, 20 events
+- **feedh**: ok, 1027 prices, 19 events
+- **feedi**: ok, 1161 prices, 15 events
 
-Matches starting in next 168h: **15**, markets priced: **238**, value bets: **13** (new alerts: 1). Min edge 5%.
+Matches starting in next 168h: **15**, markets priced: **238**, value bets: **15** (new alerts: 2). Min edge 5%.
 
 | Start (IST) | Match | Market | Selection | Odds @ source | Fair | Model p | Edge | Stake | Conf |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,6 +31,8 @@ Matches starting in next 168h: **15**, markets priced: **238**, value bets: **13
 | 01-03 14:00 IST | India vs Zimbabwe | 1st innings - Iyer, Shreyas total | Shreyas Iyer under 31.5 | 1.90 @ feedf_p | 1.78 | 0.636 | 6.6% | 1.84% | medium |
 | 01-03 14:00 IST | India vs Zimbabwe | 1st innings - Kohli, Virat total | Virat Kohli under 44.5 | 1.90 @ feedf_p | 1.80 | 0.6251 | 5.7% | 1.58% | medium |
 | 01-04 05:00 IST | Australia vs New Zealand | G9182 batter_fours | Henry Nicholls under 7.5 | 1.91 @ feedi_d | 1.82 | 0.6308 | 5.1% | 1.41% | low |
+| 01-04 12:35 IST | Melbourne Stars vs Melbourne Renegades | GJ Maxwell (Melbourne Stars) to Score a Fifty in the Match | GJ Maxwell 50+ no | 1.44 @ feedl | 1.19 | 0.8854 | 21.4% | 2.00% | medium |
+| 01-04 12:35 IST | Melbourne Stars vs Melbourne Renegades | J Fraser-McGurk (Melbourne Renegades) to Score a Fifty in the Match | J Fraser-McGurk 50+ no | 1.29 @ feedl | 1.22 | 0.8575 | 5.8% | 2.00% | medium |
 
 ### Why / notes per bet
 - **Sydney Sixers vs Adelaide Strikers / To score 50 - Josh Philippe / Josh Philippe 50+ no** - why: Model 86% vs market 73% for 50+ runs; form 26.3 runs/inn recency-weighted T20 (n_eff 42.2; last 5: 22, 28, 40, 42, 94), bats in 92% of games played; at Manuka Oval, Canberra: 3 inns avg 64.3; vs Adelaide Strikers: 13 inns avg 24.8; context adj: opposition strength -1%. Notes: 5 market source(s) for fair price; model 0.859 vs market 0.727; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
@@ -46,7 +48,9 @@ Matches starting in next 168h: **15**, markets priced: **238**, value bets: **13
 - **India vs Zimbabwe / 1st innings - Iyer, Shreyas total / Shreyas Iyer under 31.5** - why: Model 64% vs market 50% for under 31.5 runs; form 33.9 runs/inn recency-weighted ODI (n_eff 22.5; last 5: 22, 0, 30, 15, 0), bats in 89% of games played; at Eden Gardens, Kolkata: 2 inns avg 52.5; weather: cloud cover 89%. Notes: 3 market source(s) for fair price; model 0.636 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **India vs Zimbabwe / 1st innings - Kohli, Virat total / Virat Kohli under 44.5** - why: Model 63% vs market 50% for under 44.5 runs; form 52.7 runs/inn recency-weighted ODI (n_eff 29.1; last 5: 107, 11, 136, 5, 0), bats in 93% of games played; at Eden Gardens, Kolkata: 4 inns avg 63.0; weather: cloud cover 89%. Notes: 4 market source(s) for fair price; model 0.625 vs market 0.500; assumes bet void if player doesn't bat/bowl - check book rules
 - **Australia vs New Zealand / G9182 batter_fours / Henry Nicholls under 7.5** - why: Model 63% vs market 49% for under 7.5 fours; form 8.5 fours/inn recency-weighted MULTI (n_eff 27.5; last 5: 0, 6, 12, 1, 24), bats in 98% of games played; venue unknown/unmatched (venue terms neutral); vs Australia: 7 inns avg 4.3; context adj: opposition strength -5%, vs this opposition -6%. Notes: 1 market source(s) for fair price; model 0.631 vs market 0.485; assumes bet void if player doesn't bat/bowl - check book rules
+- **Melbourne Stars vs Melbourne Renegades / GJ Maxwell (Melbourne Stars) to Score a Fifty in the Match / GJ Maxwell 50+ no** - why: Model 89% vs market 81% for 50+ runs; form 20.0 runs/inn recency-weighted T20 (n_eff 75.9; last 5: 1, 9, 5, 22, 53), bats in 91% of games played; at Melbourne Cricket Ground, Melbourne: 41 inns avg 32.7; vs Melbourne Renegades: 20 inns avg 27.7; context adj: opposition strength +3%. Notes: 4 market source(s) for fair price; model 0.885 vs market 0.809; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
+- **Melbourne Stars vs Melbourne Renegades / J Fraser-McGurk (Melbourne Renegades) to Score a Fifty in the Match / J Fraser-McGurk 50+ no** - why: Model 86% vs market 79% for 50+ runs; form 22.5 runs/inn recency-weighted T20 (n_eff 39.7; last 5: 33, 29, 35, 136, 8), bats in 96% of games played; at Melbourne Cricket Ground, Melbourne: 7 inns avg 9.9; vs Melbourne Stars: 10 inns avg 16.6. Notes: 4 market source(s) for fair price; model 0.857 vs market 0.789; milestone: assumes loses if player doesn't bat/bowl (void if not in XI)
 
 Unmatched team names (add to mappings/teams.csv): Hyderabad Kingsmen Academy (male), Khan Research Laboratories (male), Khan Research Labs (male), Markhor IT Solutions (male), Markhor It Solutions (male), Oil & Gas Development Company Limited (male), Oil And Gas Development Company Limited (male), Pirates (male), State Bank (male), Sui Northern Gas (male), Sui Northern Gas Pipelines Limited (male)
 
-Runtime 108.7s. Snapshot: `odds_20270102T082050Z.jsonl.gz`
+Runtime 124.7s. Snapshot: `odds_20270102T083049Z.jsonl.gz`

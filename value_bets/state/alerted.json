@@ -83,5 +83,15 @@
   "edge": 0.1329,
   "start_utc": "2027-01-03T08:15:00Z",
   "alerted_at": "2027-01-02T08:22:38.160634+00:00"
+ },
+ "male|Melbourne Renegades|Melbourne Stars|2027-01-04|batter_milestone||GJ Maxwell 50+ no|49.5|under": {
+  "edge": 0.2145,
+  "start_utc": "2027-01-04T07:05:00Z",
+  "alerted_at": "2027-01-02T08:32:53.001395+00:00"
+ },
+ "male|Melbourne Renegades|Melbourne Stars|2027-01-04|batter_milestone||J Fraser-McGurk 50+ no|49.5|under": {
+  "edge": 0.0577,
+  "start_utc": "2027-01-04T07:05:00Z",
+  "alerted_at": "2027-01-02T08:32:53.001395+00:00"
  }
 }
