@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-25",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -147,6 +148,7 @@
       "runs": "9",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QEP",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -166,6 +168,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "HWG",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -185,6 +188,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PD6",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -204,6 +208,7 @@
       "runs": "3",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "HV1",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "2"
@@ -223,6 +228,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "KKD",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -242,6 +248,7 @@
       "runs": "11",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "HV2",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -261,6 +268,7 @@
       "runs": "12",
       "runs_conceded": "37",
       "sixes": "1",
+      "source_player_id": "QI9",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "1"
@@ -280,6 +288,7 @@
       "runs": "27",
       "runs_conceded": "26",
       "sixes": "1",
+      "source_player_id": "9PM",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "2"
@@ -299,6 +308,7 @@
       "runs": "30",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "HV4",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -318,6 +328,7 @@
       "runs": "8",
       "runs_conceded": "21",
       "sixes": "0",
+      "source_player_id": "QEO",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -337,6 +348,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "QGS",
       "stumpings": "0",
       "team": "South Africa Emerging",
       "wickets": "0"
@@ -356,6 +368,7 @@
       "runs": "2",
       "runs_conceded": "30",
       "sixes": "0",
+      "source_player_id": "9PJ",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -375,6 +388,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "76F",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -394,6 +408,7 @@
       "runs": "0",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "QHZ",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "2"
@@ -413,6 +428,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "76W",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -432,6 +448,7 @@
       "runs": "4",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "M33",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -451,6 +468,7 @@
       "runs": "36",
       "runs_conceded": "8",
       "sixes": "3",
+      "source_player_id": "76M",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "1"
@@ -470,6 +488,7 @@
       "runs": "7",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HR",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -489,6 +508,7 @@
       "runs": "33",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "879",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -508,6 +528,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "766",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -527,6 +548,7 @@
       "runs": "22",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9PP",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"
@@ -546,6 +568,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9PY",
       "stumpings": "0",
       "team": "Eastern Storm",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-24",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -144,6 +145,7 @@
       "runs": "8",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "CMI",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -163,6 +165,7 @@
       "runs": "5",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "A7Q",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -182,6 +185,7 @@
       "runs": "50",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "CRD",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -201,6 +205,7 @@
       "runs": "25",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "5XV",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -220,6 +225,7 @@
       "runs": "21",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "5HV",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -239,6 +245,7 @@
       "runs": "8",
       "runs_conceded": "23",
       "sixes": "0",
+      "source_player_id": "M3Q",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "1"
@@ -258,6 +265,7 @@
       "runs": "1",
       "runs_conceded": "19",
       "sixes": "0",
+      "source_player_id": "8KC",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -277,6 +285,7 @@
       "runs": "2",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "QK7",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -290,12 +299,13 @@
       "match_id": "crex-eci-vs-war-50th-t20-csa-pro-t20-cup-2026-match-updates-14JM",
       "opponent": "Eastern Cape Iinyathi",
       "player": "Matthew Boast",
-      "player_id": "",
+      "player_id": "18583f4e",
       "points": "40",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "31",
       "sixes": "0",
+      "source_player_id": "82L",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "2"
@@ -315,6 +325,7 @@
       "runs": "6",
       "runs_conceded": "24",
       "sixes": "0",
+      "source_player_id": "87Z",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -328,12 +339,13 @@
       "match_id": "crex-eci-vs-war-50th-t20-csa-pro-t20-cup-2026-match-updates-14JM",
       "opponent": "Eastern Cape Iinyathi",
       "player": "Gideon Peters",
-      "player_id": "",
+      "player_id": "360f4e4b",
       "points": "0",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "750",
       "stumpings": "0",
       "team": "Warriors",
       "wickets": "0"
@@ -353,6 +365,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "1F1",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "3"
@@ -372,6 +385,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "AT0",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "3"
@@ -391,6 +405,7 @@
       "runs": "0",
       "runs_conceded": "25",
       "sixes": "0",
+      "source_player_id": "752",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "1"
@@ -404,12 +419,13 @@
       "match_id": "crex-eci-vs-war-50th-t20-csa-pro-t20-cup-2026-match-updates-14JM",
       "opponent": "Warriors",
       "player": "Ayabulela Gqamane",
-      "player_id": "3c1b4d3b",
+      "player_id": "a83c44b8",
       "points": "10",
       "run_outs": "0",
       "runs": "0",
       "runs_conceded": "29",
       "sixes": "0",
+      "source_player_id": "1EX",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"
@@ -429,6 +445,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "74L",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"
@@ -448,6 +465,7 @@
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "76L",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"
@@ -467,6 +485,7 @@
       "runs": "56",
       "runs_conceded": "0",
       "sixes": "3",
+      "source_player_id": "8IP",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"
@@ -486,6 +505,7 @@
       "runs": "23",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "NA6",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"
@@ -505,6 +525,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "75H",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"
@@ -524,6 +545,7 @@
       "runs": "44",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "758",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"
@@ -543,6 +565,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "PE8",
       "stumpings": "0",
       "team": "Eastern Cape Iinyathi",
       "wickets": "0"

@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-25",
   "event": "Men's CWC Challenge League A",
   "gender": "male",
@@ -142,12 +143,13 @@
       "match_id": "crex-den-vs-png-37th-list-a-mens-cwc-challenge-league-a-2024-26-match-updates-14V2",
       "opponent": "Papua New Guinea",
       "player": "Musa Mahmood",
-      "player_id": "",
+      "player_id": "6709b2de",
       "points": "41",
       "run_outs": "0",
       "runs": "31",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9J2",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -167,6 +169,7 @@
       "runs": "73",
       "runs_conceded": "37",
       "sixes": "3",
+      "source_player_id": "AUZ",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -186,6 +189,7 @@
       "runs": "114",
       "runs_conceded": "38",
       "sixes": "3",
+      "source_player_id": "9J0",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -205,6 +209,7 @@
       "runs": "22",
       "runs_conceded": "60",
       "sixes": "1",
+      "source_player_id": "AV0",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -224,6 +229,7 @@
       "runs": "13",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "9J7",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -243,6 +249,7 @@
       "runs": "26",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "9J8",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -262,6 +269,7 @@
       "runs": "3",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "LD4",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -281,6 +289,7 @@
       "runs": "7",
       "runs_conceded": "47",
       "sixes": "0",
+      "source_player_id": "AV1",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "2"
@@ -300,6 +309,7 @@
       "runs": "0",
       "runs_conceded": "42",
       "sixes": "0",
+      "source_player_id": "9IN",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "4"
@@ -319,6 +329,7 @@
       "runs": "0",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "AV7",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -338,6 +349,7 @@
       "runs": "0",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "9L9",
       "stumpings": "0",
       "team": "Denmark",
       "wickets": "0"
@@ -357,6 +369,7 @@
       "runs": "14",
       "runs_conceded": "57",
       "sixes": "1",
+      "source_player_id": "1V5",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "1"
@@ -376,6 +389,7 @@
       "runs": "0",
       "runs_conceded": "59",
       "sixes": "0",
+      "source_player_id": "OM",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "1"
@@ -395,6 +409,7 @@
       "runs": "0",
       "runs_conceded": "64",
       "sixes": "0",
+      "source_player_id": "8MP",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "3"
@@ -414,6 +429,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "83S",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"
@@ -433,6 +449,7 @@
       "runs": "10",
       "runs_conceded": "20",
       "sixes": "0",
+      "source_player_id": "QKD",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"
@@ -452,6 +469,7 @@
       "runs": "61",
       "runs_conceded": "41",
       "sixes": "1",
+      "source_player_id": "OK",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"
@@ -471,6 +489,7 @@
       "runs": "9",
       "runs_conceded": "33",
       "sixes": "0",
+      "source_player_id": "NT",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"
@@ -490,6 +509,7 @@
       "runs": "70",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "O0",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"
@@ -509,6 +529,7 @@
       "runs": "83",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "NS",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"
@@ -528,6 +549,7 @@
       "runs": "54",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "83Z",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"
@@ -547,6 +569,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "LXY",
       "stumpings": "0",
       "team": "Papua New Guinea",
       "wickets": "0"

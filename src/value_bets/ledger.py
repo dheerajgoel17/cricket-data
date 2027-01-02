@@ -23,6 +23,7 @@ import urllib.request
 from pathlib import Path
 
 from cricket_site import linescope
+from cricket_site.sides import match_gender
 
 from . import archive, booklines, config, store
 from .util import IST, UTC, now_utc, parse_ts
@@ -40,6 +41,8 @@ SETTLE_STAT = {
 }
 TOP_MKTS = frozenset(k for k in SETTLE_STAT if k.startswith("top_"))
 OU_OR_MS = frozenset(k for k in SETTLE_STAT if k not in TOP_MKTS)
+# two price files (or two rows) of the same sides are one match when they start this close; a double header starts further apart
+ONE_MATCH = 2 * 3600
 
 
 def bet_key(v: dict) -> str:
@@ -420,20 +423,51 @@ def _archive_index(root: Path) -> list[dict]:
             "start": st,
             "match": d.get("match") or "",
             "fmt": (d.get("fixture") or {}).get("fmt") or next((line.get("fmt") for line in lines if line.get("fmt")), ""),
+            "gender": archive._archived_gender(d),
+            "match_id": str((d.get("fixture") or {}).get("match_id") or ""),
             "results": results,
-            "has_results": bool(results),
             "lines": lines,
         })
     return out
 
 
-def _find_archive(index: list[dict], match: str, start_utc) -> dict | None:
+def _one_match(a: dict, b: dict) -> bool:
+    """Are two files of the same sides the same match? Never across genders or when they disagree on a result; the schedule's id decides where both have one, else the start."""
+    if a["gender"] != b["gender"] or any(b["results"].get(k, v) != v for k, v in a["results"].items()):
+        return False
+    if a["match_id"] and b["match_id"]:
+        return a["match_id"] == b["match_id"]
+    return abs((a["start"] - b["start"]).total_seconds()) <= ONE_MATCH
+
+
+def _find_archive(index: list[dict], match: str, start_utc, gender: str = "") -> dict | None:
+    """Every price file of a bet's match, read as one (nothing is written back to them).
+
+    One match can be filed more than once, under two spellings or two dates, and one file may hold a line or a result the others lack. A men's and a women's match
+    of the same sides are never read together: the closest start of the bet's gender leads, and only its own match's files are added to it."""
     st = parse_ts(start_utc)
     a, b = archive._sides({"match": match})
     if not st or not (a and b):
         return None
     k = frozenset((archive.team_key(a), archive.team_key(b)))
-    return next((g for g in index if g["k"] == k and abs((g["start"] - st).total_seconds()) < archive.SAME), None)
+    want = match_gender(a, b, None, gender)
+    near = sorted((g for g in index if g["k"] == k and abs((g["start"] - st).total_seconds()) < archive.SAME),
+                  key=lambda g: (g["gender"] != want, abs((g["start"] - st).total_seconds())))
+    if not near:
+        return None
+    out = {**near[0], "results": dict(near[0]["results"]), "lines": list(near[0]["lines"])}
+    held = {(x.get("pid"), x.get("stat"), x.get("inn", 0), x.get("line")) for x in out["lines"]}
+    for g in near[1:]:
+        if not _one_match(out, g):
+            continue
+        out["match_id"] = out["match_id"] or g["match_id"]
+        out["results"].update(g["results"])
+        for x in g["lines"]:
+            key = (x.get("pid"), x.get("stat"), x.get("inn", 0), x.get("line"))
+            if key not in held:
+                held.add(key)
+                out["lines"].append(x)
+    return out
 
 
 def _settle_ou_ms(row: dict, value) -> dict | None:
@@ -472,8 +506,6 @@ def _settle_top(row: dict, arc: dict) -> dict | None:
         return None
     mine = arc["results"].get((pid, stat, inn))
     if mine is None:
-        if arc.get("has_results"):
-            return {"status": "void", "result_value": None, "pnl_u": 0.0}
         return None
     team = (row.get("team") or "").strip()
     mt = row.get("market_type") or ""
@@ -528,7 +560,10 @@ def _patch_settled(base: str, key: str, bet_key: str, upd: dict, settled_at: str
 
 
 def settle(root: Path | None = None) -> dict:
-    """Settle open model rows from archive results; fancy stays open until a later pass can price the market total."""
+    """Settle open model rows from archive results; fancy stays open until a later pass can price the market total.
+
+    A bet is never voided for want of a figure. The results run can miss a player who did take part (checked on 2026-12-31: bets voided that way had a figure in the
+    match data), so the bet stays open: open and void both count nothing in the P&L."""
     creds = _creds()
     if not creds:
         return {"skipped": True, "reason": "SUPABASE_URL / SUPABASE_SERVICE_KEY not set", "settled": 0}
@@ -536,13 +571,13 @@ def settle(root: Path | None = None) -> dict:
     index = _archive_index(root or config.ARCHIVE)
     open_rows = _list_open(base, key)
     settled_at = now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")
-    n = {"settled": 0, "left_open": 0, "void": 0, "fancy_skipped": 0}
+    n = {"settled": 0, "left_open": 0, "fancy_skipped": 0}
     for row in open_rows:
         if row.get("kind") == "fancy":
             n["fancy_skipped"] += 1
             continue
         mt = row.get("market_type") or ""
-        arc = _find_archive(index, row.get("match") or "", row.get("start_utc"))
+        arc = _find_archive(index, row.get("match") or "", row.get("start_utc"), row.get("gender") or "")
         if not arc:
             n["left_open"] += 1
             continue
@@ -557,8 +592,6 @@ def settle(root: Path | None = None) -> dict:
             elif (pid, stat, inn) in arc["results"]:
                 upd = _settle_ou_ms(row, arc["results"][(pid, stat, inn)])
                 upd["player_id"] = pid  # fill in for history backfills
-            elif arc["has_results"]:
-                upd = {"status": "void", "result_value": None, "pnl_u": 0.0, "player_id": pid}
         elif mt in TOP_MKTS:
             upd = _settle_top(row, arc)
             if upd and not row.get("player_id"):
@@ -570,15 +603,14 @@ def settle(root: Path | None = None) -> dict:
             continue
         _patch_settled(base, key, row["bet_key"], upd, settled_at)
         n["settled"] += 1
-        if upd["status"] == "void":
-            n["void"] += 1
     return n
 
 
 def _fetch_all_settled(base: str, key: str) -> list[dict]:
     out, start = [], 0
     while True:
-        url = (f"{base}/rest/v1/edge_bets?select=kind,format,market_type,status,pnl_u,edge_pct"
+        url = (f"{base}/rest/v1/edge_bets?select=kind,format,market_type,status,pnl_u,edge_pct,"
+               "bet_key,match,start_utc,gender,player_id,selection,line,side,inn,scope,first_seen_at"
                f"&status=in.(won,lost,push,void)&order=settled_at&limit=1000&offset={start}")
         _, body = _req("GET", url, key)
         rows = json.loads(body)
@@ -586,6 +618,28 @@ def _fetch_all_settled(base: str, key: str) -> list[dict]:
         if len(rows) < 1000:
             return out
         start += 1000
+
+
+def _repeats(rows: list[dict]) -> set[str]:
+    """``bet_key`` of every row that is a bet already counted, entered again under another spelling of the match.
+
+    The rows stay in the table. Of the copies, a graded one is counted before a void one, then the first seen."""
+    seen: dict[tuple, list] = {}
+    out: set[str] = set()
+    for r in sorted(rows, key=lambda r: (r.get("status") == "void", r.get("first_seen_at") or "")):
+        a, b = archive._sides({"match": r.get("match")})
+        st = parse_ts(r.get("start_utc"))
+        if not st or not (a and b):
+            continue
+        who = r.get("player_id") or _name_key(player_name_from_selection(r.get("selection") or "")) or r.get("selection")
+        key = (r.get("kind"), r.get("market_type"), r.get("scope"), who, r.get("line"), r.get("side"), r.get("inn") or 0,
+               frozenset((archive.team_key(a), archive.team_key(b))), match_gender(a, b, None, r.get("gender")))
+        starts = seen.setdefault(key, [])
+        if any(abs((st - t).total_seconds()) <= ONE_MATCH for t in starts):
+            out.add(r["bet_key"])
+        else:
+            starts.append(st)
+    return out
 
 
 def summary(path: Path | None = None) -> dict:
@@ -596,6 +650,8 @@ def summary(path: Path | None = None) -> dict:
         return {**empty, "skipped": True}
     base, key = creds
     rows = _fetch_all_settled(base, key)
+    again = _repeats(rows)
+    rows = [r for r in rows if r.get("bet_key") not in again]
     by: dict[str, dict] = {}
     total = 0.0
     for r in rows:
@@ -608,7 +664,7 @@ def summary(path: Path | None = None) -> dict:
         p = float(r.get("pnl_u") or 0)
         b["pnl_u"] = round(b["pnl_u"] + p, 4)
         total += p
-    doc = {"generated_at_utc": empty["generated_at_utc"], "n": len(rows), "pnl_u": round(total, 4), "by": by}
+    doc = {"generated_at_utc": empty["generated_at_utc"], "n": len(rows), "repeats_not_counted": len(again), "pnl_u": round(total, 4), "by": by}
     out = path or (config.OUT / "edge_pnl_summary.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=1) + "\n")

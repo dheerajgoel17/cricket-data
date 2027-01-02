@@ -1,4 +1,5 @@
 {
+  "checked": "2027-01-02",
   "date": "2026-10-25",
   "event": "CSA Pro T20 Cup",
   "gender": "male",
@@ -139,6 +140,7 @@
       "runs": "73",
       "runs_conceded": "0",
       "sixes": "6",
+      "source_player_id": "15C",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -158,6 +160,7 @@
       "runs": "69",
       "runs_conceded": "0",
       "sixes": "2",
+      "source_player_id": "DCO",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -177,6 +180,7 @@
       "runs": "12",
       "runs_conceded": "34",
       "sixes": "0",
+      "source_player_id": "HVD",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "2"
@@ -196,6 +200,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5I1",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -215,6 +220,7 @@
       "runs": "0",
       "runs_conceded": "13",
       "sixes": "0",
+      "source_player_id": "5G3",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -234,6 +240,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "748",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -253,6 +260,7 @@
       "runs": "0",
       "runs_conceded": "11",
       "sixes": "0",
+      "source_player_id": "744",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -272,6 +280,7 @@
       "runs": "0",
       "runs_conceded": "18",
       "sixes": "0",
+      "source_player_id": "QJD",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -291,6 +300,7 @@
       "runs": "0",
       "runs_conceded": "2",
       "sixes": "0",
+      "source_player_id": "74H",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -310,6 +320,7 @@
       "runs": "0",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "5XZ",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "0"
@@ -329,6 +340,7 @@
       "runs": "0",
       "runs_conceded": "22",
       "sixes": "0",
+      "source_player_id": "8IM",
       "stumpings": "0",
       "team": "Tuskers",
       "wickets": "1"
@@ -368,6 +380,7 @@
       "runs": "0",
       "runs_conceded": "35",
       "sixes": "0",
+      "source_player_id": "DGA",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -387,6 +400,7 @@
       "runs": "3",
       "runs_conceded": "45",
       "sixes": "0",
+      "source_player_id": "733",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -406,6 +420,7 @@
       "runs": "12",
       "runs_conceded": "12",
       "sixes": "1",
+      "source_player_id": "CMH",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -425,6 +440,7 @@
       "runs": "2",
       "runs_conceded": "14",
       "sixes": "0",
+      "source_player_id": "5HC",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -444,6 +460,7 @@
       "runs": "0",
       "runs_conceded": "44",
       "sixes": "0",
+      "source_player_id": "HB2",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "3"
@@ -463,6 +480,7 @@
       "runs": "43",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "73Y",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -482,6 +500,7 @@
       "runs": "32",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "M4Q",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -501,6 +520,7 @@
       "runs": "6",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "5HA",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -520,6 +540,7 @@
       "runs": "12",
       "runs_conceded": "0",
       "sixes": "1",
+      "source_player_id": "8IL",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
@@ -539,6 +560,7 @@
       "runs": "0",
       "runs_conceded": "0",
       "sixes": "0",
+      "source_player_id": "76A",
       "stumpings": "0",
       "team": "Western Province",
       "wickets": "0"
