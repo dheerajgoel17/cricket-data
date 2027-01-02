@@ -251,31 +251,32 @@ async function page(request, env, url) {
   return new Response(body, { status: head.status, headers });
 }
 
-// The names in the site's index, read once per deploy (a new deploy is a new isolate); null when the file cannot be read, and then no entity page turns into a 404.
-const names = new WeakMap();
-function loadNames(env) {
-  if (!names.has(env.ASSETS)) {
-    const read = env.ASSETS.fetch(new Request("https://assets.invalid/data/index.json"))
-      .then(async (r) => (r.ok ? namesOf(unwrapJson(await r.json(), env.DATA_WRAP_KEY || "")) : null)).catch(() => null)
-      .then((n) => { if (!n) names.delete(env.ASSETS); return n; });
-    names.set(env.ASSETS, read);
-  }
-  return names.get(env.ASSETS);
+// A file read once per deploy (a new deploy is a new isolate). Only the finished value is kept, never the promise: the runtime cancels a request's reads when it
+// ends, so a promise shared across requests can stay unsettled for good and fail every later request of the isolate.
+function oncePerDeploy(read) {
+  const done = new WeakMap();
+  return async (env) => {
+    const kept = done.get(env.ASSETS);
+    if (kept) return kept;
+    const value = await read(env).catch(() => null);
+    if (value) done.set(env.ASSETS, value);
+    return value;
+  };
 }
+
+// The names in the site's index; null when the file cannot be read, and then no entity page turns into a 404.
+const loadNames = oncePerDeploy(async (env) => {
+  const r = await env.ASSETS.fetch(new Request("https://assets.invalid/data/index.json"));
+  return r.ok ? namesOf(unwrapJson(await r.json(), env.DATA_WRAP_KEY || "")) : null;
+});
 
 // The build lists the content hash of every data file (`data-manifest.json`, the same values the page carries as `window.__DV`).
 // A `?v=` URL is kept as immutable only when it names the bytes this deploy holds: a page of the previous build (or a deploy still rolling out)
 // asking for its own hash gets the current file once, uncached, and never leaves an old body behind under a new hashed URL.
-const manifests = new WeakMap(); // one read per deploy (a new deploy is a new isolate)
-function loadManifest(env) {
-  if (!manifests.has(env.ASSETS)) {
-    const read = env.ASSETS.fetch(new Request("https://assets.invalid/data-manifest.json"))
-      .then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      .then((m) => { if (!m) manifests.delete(env.ASSETS); return m; });
-    manifests.set(env.ASSETS, read);
-  }
-  return manifests.get(env.ASSETS);
-}
+const loadManifest = oncePerDeploy(async (env) => {
+  const r = await env.ASSETS.fetch(new Request("https://assets.invalid/data-manifest.json"));
+  return r.ok ? r.json() : null;
+});
 
 async function dataFile(request, env, url) {
   const asset = await env.ASSETS.fetch(request);
