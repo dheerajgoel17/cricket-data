@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from cricket_site import identity as I
 
@@ -329,3 +330,8 @@ def test_a_stray_card_does_not_move_a_long_history_and_two_ids_on_one_record_pro
     assert table["s"] == {"a": "C1"}
     table, _, _, _ = I.build({}, sitemap, names, {}, {}, cards(a=(["C1", "C2"], "Niraj Yadav", 9)), {"a": 9})
     assert table["s"] == {}
+
+
+def test_the_committed_overrides_put_katene_clarke_on_the_long_record():
+    links = I.load_overrides(Path(__file__).resolve().parents[2] / "data")
+    assert links["1e1a8922"] == "4VJ" and "52b400dd" not in links
