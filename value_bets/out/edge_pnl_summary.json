@@ -1,16 +1,16 @@
 {
- "generated_at_utc": "2027-01-02T09:38:06Z",
- "n": 445,
+ "generated_at_utc": "2027-01-02T10:36:37Z",
+ "n": 446,
  "repeats_not_counted": 27,
- "pnl_u": 3.471,
+ "pnl_u": 2.471,
  "by": {
   "model|?|batter_runs": {
-   "n": 116,
+   "n": 117,
    "won": 47,
-   "lost": 55,
+   "lost": 56,
    "push": 0,
    "void": 14,
-   "pnl_u": -13.887
+   "pnl_u": -14.887
   },
   "model|?|batter_fours": {
    "n": 121,
