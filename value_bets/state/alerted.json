@@ -78,5 +78,10 @@
   "edge": 0.0569,
   "start_utc": "2027-01-03T08:30:00Z",
   "alerted_at": "2027-01-02T06:32:47.822924+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_runs||Oliver Davies under 18.5|18.5|under": {
+  "edge": 0.0519,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T07:33:02.908449+00:00"
  }
 }
