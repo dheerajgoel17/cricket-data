@@ -229,6 +229,13 @@ jobs:
         run: |
           rm -f site/public/data/crex_index.json
           python -m cricket_site.wrap --dir site/public/data
+      - name: Restore earlier builds' page files
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: site/.asset-history
+          key: site-assets-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: site-assets-${{ github.ref_name }}-
       - name: Deploy to Cloudflare
         if: github.event_name != 'pull_request'
         working-directory: site
@@ -252,6 +259,7 @@ jobs:
             test -n "$LIVE_SOURCE_BASE" && test -n "$SUPABASE_URL" && test -n "$SUPABASE_ANON_KEY"
           test -s public/data/identity.json
           npm run build
+          node scripts/keep-assets.mjs dist/assets .asset-history
           umask 077
           file=$(mktemp)
           trap 'rm -f "$file"' EXIT
@@ -259,6 +267,12 @@ jobs:
           worker=cricket-props-fallback
           if [ "$GITHUB_REF_NAME" != main ]; then worker=cricket-props-performance-preview; fi
           npx --yes wrangler@4.166.0 deploy --name "$worker" --config cloudflare/wrangler.jsonc --secrets-file "$file"
+      - name: Save page files for the next deploy
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: site/.asset-history
+          key: site-assets-${{ github.ref_name }}-${{ github.run_id }}
       # The match-state writer (state/worker.js) bundles the same engine files as the site, so a fix to the live feed or the phase rules reaches the table only when it
       # is deployed too. It used to be deployed by hand and fell behind the site. Its secrets live in Cloudflare and a deploy keeps them; it binds the site's
       # Snapshots object, so it goes after the site. Only when its code may have changed (a push to main touching site/** or state/**, or a run by hand): the hourly
