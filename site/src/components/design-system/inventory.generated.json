@@ -3086,6 +3086,7 @@
       "TeamPhaseHeat"
     ],
     "dependencies": [
+      "site/src/components/ui/button.tsx",
       "site/src/components/app/compare-bars.tsx",
       "site/src/components/app/page.tsx"
     ]

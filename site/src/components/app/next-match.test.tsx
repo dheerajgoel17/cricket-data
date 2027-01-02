@@ -42,8 +42,7 @@ describe("NextMatch", () => {
 
   it("states that no book is offering odds for this stat", () => {
     render(<UnpricedNote statLabel="Sixes" />);
-    expect(screen.getByRole("status")).toHaveTextContent("No book is offering odds for Sixes on this match");
-    expect(screen.getByRole("status")).toHaveTextContent("not a listed market");
+    expect(screen.getByRole("status")).toHaveTextContent("No book lists Sixes for this match.");
   });
 
   it("says no book is offering this stat, and still shows history rates (hand-computed 1/1 = fair 1.00)", () => {

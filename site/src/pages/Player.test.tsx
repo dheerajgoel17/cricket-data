@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -58,26 +58,23 @@ const indexOf = (name: string) => {
 const open = (name: string, query: string) => visit(`/player/${data.store.P.id[indexOf(name)]}?${query}`);
 
 describe("Player page widgets", () => {
-  it("a batter's page shows the hit-rate curve, how-out mix and phase runs", async () => {
+  it("a batter's page keeps the hit-rate curve, how-out mix and phase runs behind their tabs", async () => {
     open("HC Brook", "stat=runs&fmt=0");
-    expect(await screen.findByLabelText("Runs hit rate by line", {}, { timeout: 5000 })).toBeInTheDocument();
+    await screen.findByRole("figure", { name: /^Runs (over|under)/ }, { timeout: 5000 });
+    expect(screen.queryByLabelText("Runs hit rate by line")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Splits" }));
+    expect(await screen.findByLabelText("Runs hit rate by line")).toBeInTheDocument();
     // ten scripted T20 innings, every one bowled: one kind, so the mix draws bars captioned "How out"
     expect(screen.getByText("How out")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Phases" }));
     const [heat] = await screen.findAllByLabelText("Phase runs", {}, { timeout: 5000 });
     expect(within(heat).getByText("Last 8")).toBeInTheDocument();
     expect(within(heat).getByText("PP")).toBeInTheDocument();
     expect(within(heat).getByText("Death")).toBeInTheDocument();
   }, 15_000);
 
-  it("puts the chart above the stat tiles below lg, so it is on the first screen of a phone", async () => {
-    open("HC Brook", "stat=runs&fmt=0");
-    const tiles = (await screen.findByText("Fair price", {}, { timeout: 5000 })).closest('[class~="max-lg:order-1"]');
-    expect(tiles).toBeTruthy();
-    expect(screen.getByRole("figure", { name: /^Runs (over|under)/ }).className).not.toMatch(/order/);
-  }, 15_000);
-
   it("a bowler's page shows the wicket kinds from the spells' kd", async () => {
-    open("B Bowl1", "stat=wickets&fmt=0");
+    open("B Bowl1", "stat=wickets&fmt=0&tab=splits");
     expect(await screen.findByText("Wicket kinds", {}, { timeout: 5000 })).toBeInTheDocument();
   }, 15_000);
 });
@@ -90,13 +87,13 @@ describe("Player page address", () => {
     // the holder of the number today is offered by name, with the rest of the link kept; nothing is opened for the reader
     expect(screen.getByRole("link", { name: /^Open .*Brook/ })).toHaveAttribute("href", `/player/${pid}?stat=runs&fmt=0`);
     expect(screen.getByTestId("address")).toHaveTextContent(`/player/${at}?stat=runs&fmt=0`);
-    expect(screen.queryByLabelText("Runs hit rate by line")).not.toBeInTheDocument();
+    expect(screen.queryByRole("figure", { name: /^Runs (over|under)/ })).not.toBeInTheDocument();
   });
 
   it("goes by the id a link carries, not its position, and rewrites the address to it", async () => {
     const pid = data.store.P.id[indexOf("HC Brook")], stale = indexOf("B Bowl1"); // an older build's number, now someone else's
     visit(`/player/${stale}?stat=runs&fmt=0&pid=${pid}`);
-    expect(await screen.findByLabelText("Runs hit rate by line", {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByRole("figure", { name: /^Runs (over|under)/ }, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByTestId("address")).toHaveTextContent(`/player/${pid}?stat=runs&fmt=0`);
     expect(screen.getByTestId("address").textContent).not.toContain("pid=");
   }, 15_000);

@@ -71,6 +71,7 @@ import { LineStepper } from "@/components/app/line-stepper";
 import { DismissalMix, OutcomeDonut } from "@/components/app/viz";
 import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
 import { PlayerPhaseHeat, PlayerPhaseRecord } from "@/components/app/phase-heat";
+import { phaseWindows } from "@cricket/engine/phase-splits.js";
 import { PlayerHeadToHead, PlayerMatchupSplits } from "@/components/app/matchup-splits";
 import { Tick, TrendArrow } from "@/components/app/tick";
 import { AnimatedNumber } from "@/components/app/animated-number";
@@ -90,34 +91,9 @@ const CARD = "";
 /** The URL's query string as it is right now (the chart keeps line / side in the URL with replaceState, so the router's copy can be stale). */
 const liveQ = () => Object.fromEntries(new URLSearchParams(location.search));
 
-function Metric({ k, v, tone, className, text }: { k: string; v: ReactNode; tone?: "up" | "down"; className?: string; text?: boolean }) {
-  return (
-    <div className={cn("grid min-w-0 gap-hair", className)}>
-      <span className="label-cap text-callout leading-tight text-muted-foreground">{k}</span>
-      <b className={cn(text ? "line-clamp-2 break-words font-condensed text-[1.375rem] font-label leading-tight" : "break-words font-condensed text-[1.375rem] font-label leading-none tabular-nums", tone === "up" && "text-primary", tone === "down" && "text-miss")}>{v}</b>
-    </div>
-  );
-}
-
 /** A value with a small trend arrow: green up when it beats the line, red down when it does not (no arrow when there is nothing to compare). */
 function Arrow({ up, children }: { up: boolean | null; children: ReactNode }) {
   return <span className="inline-flex items-center gap-hair">{up == null ? null : <TrendArrow up={up} />}{children}</span>;
-}
-
-/** Hit-rate ring: green from 60%, amber from 40%, red below; grey on a sample too thin to judge. */
-function Gauge({ p, n, caption }: { p: number | null; n: number; caption: string }) {
-  const arc = p == null ? 0 : Math.max(0, Math.min(1, p));
-  const tone = n < MIN_TONE_GAMES ? "var(--muted-foreground)" : arc >= 0.6 ? "var(--primary)" : arc >= 0.4 ? "var(--amber)" : "var(--miss)";
-  const ring = (stroke: string, dash: string) => <circle cx="24" cy="24" r="19" fill="none" stroke={stroke} strokeWidth="4" strokeDasharray={dash} strokeLinecap="round" transform="rotate(135 24 24)" />;
-  return (
-    <div className="grid shrink-0 justify-items-center gap-hair">
-      <svg viewBox="0 0 48 48" className="size-16 lg:size-20" role="img" aria-label={`${caption} ${p == null ? "none" : rateText(arc, n)}`}>
-        {ring("var(--border)", "89.6 29.9")}<motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }}>{ring(tone, `${(89.6 * arc).toFixed(1)} 200`)}</motion.g>
-        <text x="24" y="28" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">{p == null ? "–" : rateText(arc, n)}</text>
-      </svg>
-      <span className="text-caption text-muted-foreground">{caption}</span>
-    </div>
-  );
 }
 
 /** `/player/<player id>`. An older address holds a position in the data, which moves between builds, so it is never shown as the player it once named. */
@@ -151,16 +127,17 @@ function PlayerHeader({ idx, name, team, teamIx, test, fmts }: { idx: number; na
   const profiles = useQuery({ queryKey: ["profiles"], queryFn: () => loadJson("/data/profiles.json"), staleTime: 60 * 60_000 });
   const profile = profileParts(profiles.data, store.P.id[idx]).join(" · ");
   return (
+    // one short row on a phone, where the header already names the player; the name, then the facts, from lg
     <section className="flex items-end justify-between gap-snug">
-      <div className="grid min-w-0 flex-1 content-start gap-tight pt-snug">
-        <h1 className="large-title"><PlayerName idx={idx} always fallback={name} /></h1>
-        <p className="text-body leading-snug text-muted-foreground"><span className="block truncate">{team}</span>{profile && <span className="block">{profile}</span>}</p>
-        <div className="flex items-center gap-snug pt-snug">
-          <Link to={`/team/${teamIx}`} aria-label={`${team} page`} className="grid min-h-(--touch) place-items-center active:opacity-70"><TeamBadge name={team} size="xl" /></Link>
-          <StarButton kind="player" idx={idx} className="size-(--touch)" />
+      <div className="flex min-w-0 flex-1 items-center gap-snug self-center pt-snug lg:grid lg:content-start lg:gap-tight lg:self-start">
+        <h1 className="large-title max-lg:hidden"><PlayerName idx={idx} always fallback={name} /></h1>
+        <p className="min-w-0 flex-1 text-callout leading-snug text-muted-foreground max-lg:order-2 lg:text-body"><span className="block truncate">{team}</span>{profile && <span className="block">{profile}</span>}</p>
+        <div className="contents lg:flex lg:items-center lg:gap-snug lg:pt-snug">
+          <Link to={`/team/${teamIx}`} aria-label={`${team} page`} className="grid min-h-(--touch) shrink-0 place-items-center active:opacity-70 max-lg:order-1"><TeamBadge name={team} size="lg" /></Link>
+          <StarButton kind="player" idx={idx} className="size-(--touch) shrink-0 max-lg:order-3" />
         </div>
       </div>
-      <PlayerPortrait idx={idx} team={team} test={test} className="w-36 self-end lg:w-28" />
+      <PlayerPortrait idx={idx} team={team} test={test} className="w-20 self-end lg:w-28" />
     </section>
   );
 }
@@ -415,7 +392,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const [side, setSide] = useState<string>(c ? c.side : "over");
   const [win, setWin] = useKept<number>("player-window", entries.length >= 10 ? 10 : 0) // the last 10 games first;
   const phone = useIsMobile();
-  const [tab, setTab] = useState<string>(["logs", "splits", "corr", "lines"].includes(q.tab) ? q.tab : "logs");
+  const [tab, setTab] = useState<string>(["logs", "splits", "phases", "matchups", "corr", "lines"].includes(q.tab) ? q.tab : "logs");
   const [game, setGame] = useState<{ e: any; s: string } | null>(null);
   const [logCount, setLogCount] = useState(30);
   const tabRef = useRef<HTMLDivElement>(null);
@@ -428,6 +405,8 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const tabItems: [string, string][] = [
     ["logs", "Game log"],
     ["splits", "Splits"],
+    ...(phaseWindows(fmt) ? [["phases", "Phases"] as [string, string]] : []),
+    ["matchups", "Matchups"],
     ...(res.corr ? [["corr", "When it hits"] as [string, string]] : []),
     ...(!book ? [["lines", "Research"] as [string, string]] : []),
   ];
@@ -504,34 +483,10 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
         </>
       ) : (
       <>
-        {/* Match Fancy shape: the chart runs the full width; the split (what the line means | the Lines rail) sits under it. Phones and tablets put the chart straight under the match, above the stat tiles, so it is on the first screen. */}
+        {/* One screen answers one question: the match, the line, how often it cleared, the chart. Prices sit under it; everything else is a tab. */}
         <section className="flex min-w-0 flex-col gap-stack">
           {next ? <NextMatch {...{ next, line, side, book: next.priced ? book : null, statLabel: res.statLabel, fmt, standing, out }} /> : null}
-          <div className={cn("flex items-center justify-between gap-stack pb-snug max-lg:order-1", CARD)}>
-            <div className="grid min-w-0 flex-1 grid-cols-3 gap-x-snug gap-y-snug">
-              <Metric k={`${cur.label} avg`} v={<Arrow up={cur.mean == null ? null : cur.mean > line}><AnimatedNumber value={cur.mean} format={(n) => num(Math.round(n * 100) / 100)} /></Arrow>} />
-              <Metric k={book ? "Line" : "Research line"} v={`${side === "over" ? "O" : "U"} ${line}`} />
-              <Metric k="Hit rate" v={<Arrow up={cur.p == null || cur.played < MIN_TONE_GAMES ? null : cur.p >= 0.5}><AnimatedNumber value={cur.p} format={(n) => rateText(n, cur.played)} /></Arrow>} />
-              <Metric k="Fair price" v={cur.p ? odds(1 / cur.p) : "–"} />
-              <Metric text className="col-span-2" k="Prop" v={book ? (quotedLive && inPlay ? <span className="grid justify-items-start gap-hair"><span>{res.statLabel}</span><InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} heldAt={inPlay.books.map((b: any) => b.heldAt || "").sort().at(-1)} /></span> : res.statLabel) : <span className="grid gap-hair"><span>{res.statLabel}</span><span className="text-callout font-label text-muted-foreground">Not listed</span></span>} />
-            </div>
-            <div className="hidden shrink-0 rounded-2xl border border-hairline bg-card px-snug py-snug sm:block">
-              {mixSlices.length >= 3
-                ? <OutcomeDonut caption={`${cur.label} hit rate`} center={rateText(cur.p, cur.played)} slices={mixSlices} />
-                : <Gauge p={cur.p} n={cur.played} caption={`${cur.label} hit rate`} />}
-            </div>
-          </div>
-          {dismissProfile?.n ? (
-            <div className={cn("pb-snug max-lg:order-1", CARD)}>
-              <DismissalMix profile={dismissProfile} caption={dismissCaption} />
-            </div>
-          ) : null}
           {!book ? <UnpricedNote statLabel={res.statLabel} /> : null}
-          <ChartBars entries={shown} line={line} side={side} height={phone ? 240 : 340} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
-          <div className="empty:hidden max-lg:order-2"><HitRateCurve entries={shown} line={line} side={side} onPick={pickLine} label={`${res.statLabel} hit rate by line`} /></div>
-        </section>
-        <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
-        <section className="flex min-w-0 flex-col gap-stack">
           {/* Fancy shape: centred O/U stepper; side + star beside; booked lines live in the ladder (no Alt lines chip). */}
           <div className="flex flex-wrap items-center justify-center gap-snug lg:justify-start">
             <PillGroup segmented layoutId="pl-side" label="Side" value={side} onChange={(v) => { setSide(v); keep({ line, side: v }); }} items={[["over", "O"], ["under", "U"]]} />
@@ -540,6 +495,8 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
             {book && book.main && book.main.line !== line && (
               <Button variant="secondary" size="sm" className="rounded-full" onClick={() => pickLine(book.main.line)}>main {book.main.line}</Button>
             )}
+            {quotedLive && inPlay ? <InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} heldAt={inPlay.books.map((b: any) => b.heldAt || "").sort().at(-1)} /> : null}
+            <span className="text-callout text-muted-foreground lg:ml-auto">Avg <b className="num-cond text-body font-emphasis text-foreground"><Arrow up={cur.mean == null ? null : cur.mean > line}><AnimatedNumber value={cur.mean} format={(n) => num(Math.round(n * 100) / 100)} /></Arrow></b></span>
           </div>
           <div className="flex gap-tight overflow-x-auto border-y border-hairline py-tight [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Games">
             {ws.map((w: any) => {
@@ -553,6 +510,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               );
             })}
           </div>
+          <ChartBars entries={shown} line={line} side={side} height={phone ? 240 : 320} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
           {mix.out > 0 || cur.played < 5 ? (
             <p className={cn("text-center text-footnote", cur.played < 5 ? "text-amber" : "text-muted-foreground")} role="status">
               {mix.out > 0 ? (
@@ -572,6 +530,9 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               {cur.played < 5 ? <>{mix.out > 0 ? " " : ""}Too few for a steady read{active.length ? ": relax a filter" : ""}.{active.length > 0 ? <> <button type="button" className="font-label underline-offset-2 hover:underline" onClick={() => navigateWith(CLEAR_HISTORY)}>Clear filters</button></> : null}</> : null}
             </p>
           ) : null}
+        </section>
+        <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
+        <section className="flex min-w-0 flex-col gap-stack">
           {/* Ground-style bordered blocks: hit-rate meters, then Over / Under book lanes. */}
           <div className="overflow-hidden border border-hairline">
             <div className="grid min-w-0 grid-cols-2 divide-x divide-hairline">
@@ -651,13 +612,6 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
 
       <SponsorFeed chart slot="player_page" />
 
-      <PlayerPhaseHeat store={store} playerIdx={idx} fmt={fmt} />
-      <PlayerPhaseRecord store={store} playerIdx={idx} fmt={fmt} />
-
-      <PlayerMatchupSplits store={store} playerIdx={idx} fmt={fmt} />
-
-      <PlayerHeadToHead store={store} playerIdx={idx} fmt={fmt} facing={facing} />
-
       <div ref={tabRef} className="flex scroll-mt-[calc(var(--header-h)+var(--control)+var(--space-tight)*2)] flex-col gap-stack">
         <div><PillGroup sub layoutId="pl-tab" label="Sections" value={tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0]} onChange={switchTab} items={tabItems} /></div>
         <AnimatedHeight>
@@ -689,7 +643,31 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
                 {logs.length > logCount ? <Button variant="secondary" className="h-control self-center rounded-full" onClick={() => setLogCount(logCount + 30)}>Show more ({logs.length - logCount} left)</Button> : null}
               </>
             )}
-            {tab === "splits" && <SplitTables splits={res.splits} />}
+            {tab === "splits" && (
+              <>
+                <div className="empty:hidden"><HitRateCurve entries={shown} line={line} side={side} onPick={pickLine} label={`${res.statLabel} hit rate by line`} /></div>
+                {dismissProfile?.n ? <div className={cn("pb-snug", CARD)}><DismissalMix profile={dismissProfile} caption={dismissCaption} /></div> : null}
+                <SplitTables splits={res.splits} />
+              </>
+            )}
+            {(tab === "phases" || tab === "matchups") && (
+              <>
+                <div className="peer flex flex-col gap-section empty:hidden">
+                  {tab === "phases" ? (
+                    <>
+                      <PlayerPhaseHeat store={store} playerIdx={idx} fmt={fmt} />
+                      <PlayerPhaseRecord store={store} playerIdx={idx} fmt={fmt} />
+                    </>
+                  ) : (
+                    <>
+                      <PlayerMatchupSplits store={store} playerIdx={idx} fmt={fmt} />
+                      <PlayerHeadToHead store={store} playerIdx={idx} fmt={fmt} facing={facing} />
+                    </>
+                  )}
+                </div>
+                <p className="hidden text-callout text-muted-foreground peer-empty:block">Nothing on record yet.</p>
+              </>
+            )}
           </motion.div>
         </AnimatedHeight>
       </div>

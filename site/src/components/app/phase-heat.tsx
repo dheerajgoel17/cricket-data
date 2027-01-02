@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { FORMATS } from "@cricket/engine/util.js";
 import { squadPlayers } from "@cricket/engine/squad.js";
-import { MIN_SAMPLE } from "@cricket/engine/matchups.js";
 import { phaseRanges, phaseRecordColumns, phaseRecordGrid, phaseWindows, playerPhaseRows, teamPhaseRows } from "@cricket/engine/phase-splits.js";
 import { shortDate } from "@/lib/format";
+import { Button } from "@/components/ui/button";
 import { CompareBars, StackedBars } from "./compare-bars";
 import { Section } from "./page";
 
@@ -35,13 +35,21 @@ export function PlayerPhaseHeat({ store, playerIdx, fmt }: { store: any; playerI
 type PhaseRecordRow = { phase: number; label: string; innings: number; balls: number; runs: number; outs: number; sr: number | null; econ: number | null; average: number | null; dot: number | null; boundary: number | null; low: boolean };
 export type PhaseRecordSide = { side: number; cover: { covered: number; total: number }; rows: PhaseRecordRow[] };
 
-/** One side of a player's phase record, a column per phase, with how much of the record the ball-by-ball covers. */
+/** The measures shown before "More", by side (batting, bowling). */
+const LEAD = [["Runs", "Strike rate", "Average"], ["Wickets", "Economy", "Average"]];
+
+/** One side of a player's phase record, a column per phase: the three measures that matter first, the rest on request, and how much the ball-by-ball covers. */
 export function PhaseRecordTable({ side, rows, cover, fmt }: PhaseRecordSide & { fmt: string }) {
+  const [all, setAll] = useState(false);
   const columns = phaseRecordColumns(side) as string[];
+  const grid = phaseRecordGrid(rows, side) as string[][];
   return (
     <div className="flex min-w-0 flex-col gap-snug" aria-label={columns[0]}>
-      <CompareBars columns={columns} rows={phaseRecordGrid(rows, side) as string[][]} />
-      <p className="text-footnote text-muted-foreground">Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings.</p>
+      <CompareBars columns={columns} rows={all ? grid : grid.filter((r) => LEAD[side].includes(r[0]))} />
+      <div className="flex items-center justify-between gap-snug">
+        <p className="text-footnote text-muted-foreground">Ball-by-ball {cover.covered}/{cover.total} {fmt} innings</p>
+        <Button variant="link" className="h-auto p-0 text-footnote" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Less" : "More"}</Button>
+      </div>
     </div>
   );
 }
@@ -59,9 +67,7 @@ export function PlayerPhaseRecord({ store, playerIdx, fmt }: { store: any; playe
     <Section title="Phase record" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt} career</span>}>
       <div className="flex min-w-0 flex-col gap-stack">
         {q.data.map((s) => <PhaseRecordTable key={s.side} {...s} fmt={fmt} />)}
-        <p className="text-footnote text-muted-foreground">
-          {phaseRanges(fmt)}. Batters: runs off the bat, every dismissal. Bowlers: runs they conceded, their own wickets, economy per six balls. Rates from {MIN_SAMPLE} balls.
-        </p>
+        <p className="text-footnote text-muted-foreground">{phaseRanges(fmt)}</p>
       </div>
     </Section>
   );

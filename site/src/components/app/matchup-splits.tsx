@@ -13,7 +13,7 @@ import { EmptyState } from "./empty-state";
 import { Section, TABLE_BLEED, TABLE_HEAD } from "./page";
 import { PlayerName } from "./player-name";
 
-const COVERAGE = "Style / hand from player profiles — not ball-tracking.";
+const COVERAGE = "Style and hand from player profiles.";
 
 type Metric = { key: "sr" | "avg" | "boundary" | "dot"; label: string };
 const BAT_METRICS: Metric[] = [{ key: "sr", label: "Strike rate" }, { key: "avg", label: "Average" }, { key: "boundary", label: "Boundary %" }];
@@ -32,13 +32,9 @@ function MatchupBars({ title, measure, splits, metrics, caption }: { title: stri
   );
 }
 
-function sampleNote(rows: { n: number; low?: boolean }[], cover: { covered: number; total: number }, fmt: string) {
+function sampleNote(rows: { n: number; low?: boolean }[], cover: { covered: number; total: number }) {
   const thin = rows.some((r) => r.low || r.n < MIN_SAMPLE);
-  const n = rows.reduce((s, r) => s + (r.n || 0), 0);
-  const balls = `Ball-by-ball for ${cover.covered} of ${cover.total} ${fmt} innings.`;
-  return thin
-    ? `${COVERAGE} Small sample (n=${n} balls; need ≥${MIN_SAMPLE} per bucket). ${balls}`
-    : `${COVERAGE} n=${n} balls. ${balls}`;
+  return `${thin ? "Small sample. " : ""}${COVERAGE} Ball-by-ball ${cover.covered}/${cover.total} innings.`;
 }
 
 /** Batter pace/spin + bowler LHB/RHB matchup heat on the player page. */
@@ -88,15 +84,15 @@ export function PlayerMatchupSplits({ store, playerIdx, fmt }: {
   return (
     <Section title="Matchups" aside={<span className="text-footnote tabular-nums text-muted-foreground">{fmt}</span>}>
       <div className="flex min-w-0 flex-col gap-stack">
-        {bat.length ? <MatchupBars title="Batter matchups" measure="Batting" splits={bat} metrics={BAT_METRICS} caption={sampleNote(bat, data.batCover, fmt)} /> : null}
-        {bowl.length ? <MatchupBars title="Bowler matchups" measure="Bowling" splits={bowl} metrics={BOWL_METRICS} caption={sampleNote(bowl, data.bowlCover, fmt)} /> : null}
+        {bat.length ? <MatchupBars title="Batter matchups" measure="Batting" splits={bat} metrics={BAT_METRICS} caption={sampleNote(bat, data.batCover)} /> : null}
+        {bowl.length ? <MatchupBars title="Bowler matchups" measure="Bowling" splits={bowl} metrics={BOWL_METRICS} caption={sampleNote(bowl, data.bowlCover)} /> : null}
       </div>
     </Section>
   );
 }
 
 /** Opponents listed before "Show all". */
-const PAIRS_SHOWN = 10;
+const PAIRS_SHOWN = 5;
 const PAIR_SIDES = { vs: { label: "Bowlers faced", column: "Bowler" }, vb: { label: "Batters bowled to", column: "Batter" } } as const;
 const share = (v: number | null) => (v == null ? "-" : `${Math.round(v * 100)}%`);
 
@@ -174,7 +170,7 @@ export function PairTable({ side, rows, cover, fmt, name, sheet }: {
       {rows.length > first.length ? <Button variant="secondary" className="w-fit rounded-full" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show all ${rows.length}`}</Button> : null}
       {sheet ? null : (
         <p className="text-footnote text-muted-foreground">
-          Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler&apos;s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.
+          Ball-by-ball {cover.covered}/{cover.total} {fmt} innings. No run outs.
         </p>
       )}
     </div>
@@ -186,6 +182,7 @@ export type Facing = { team: string; confirmed: boolean; ids: Set<number> } | nu
 
 /** The player's records against named bowlers and batters in this format (career, official ball-by-ball only), the next opponent's players first. */
 export function PlayerHeadToHead({ store, playerIdx, fmt, facing }: { store: any; playerIdx: number; fmt: string; facing?: Facing }) {
+  const [everyone, setEveryone] = useState(false);
   const q = useQuery({
     queryKey: ["player-pairs", playerIdx, fmt],
     queryFn: () => store.headToHead(playerIdx, fmt) as Promise<{ side: keyof typeof PAIR_SIDES; cover: { covered: number; total: number }; rows: PairRow[] }[]>,
@@ -201,7 +198,8 @@ export function PlayerHeadToHead({ store, playerIdx, fmt, facing }: { store: any
       <div className="flex min-w-0 flex-col gap-stack">
         {next.map((s) => <PairTable key={`next-${s.side}-${playerIdx}-${fmt}`} side={s.side} rows={s.rows} cover={s.cover} fmt={fmt} name={name} sheet={sheet} />)}
         {facing && !next.length ? <p className="text-footnote text-muted-foreground">No balls on record against anyone in the {sheet}.</p> : null}
-        {q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} side={s.side} rows={s.rows} cover={s.cover} fmt={fmt} name={name} />)}
+        {next.length && !everyone ? <Button variant="secondary" className="w-fit rounded-full" onClick={() => setEveryone(true)}>All opponents</Button>
+          : q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} side={s.side} rows={s.rows} cover={s.cover} fmt={fmt} name={name} />)}
       </div>
     </Section>
   );

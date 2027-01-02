@@ -38,10 +38,7 @@ export function UnpricedNote({ statLabel, className }: { statLabel: string; clas
   return (
     <p role="status" className={cn("flex gap-snug text-callout", className)}>
       <InformationCircleIcon aria-hidden className="relative top-px size-4 shrink-0 text-muted-foreground" />
-      <span>
-        <span className="font-label text-foreground">No book is offering odds for {statLabel}</span>
-        {" "}on this match. Hit rates and fair prices are from the player's history, not a listed market.
-      </span>
+      <span>No book lists {statLabel} for this match.</span>
     </p>
   );
 }
