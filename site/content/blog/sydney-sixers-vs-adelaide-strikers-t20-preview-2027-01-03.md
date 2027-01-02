@@ -1,7 +1,7 @@
 ---
 slug: "sydney-sixers-vs-adelaide-strikers-t20-preview-2027-01-03"
 title: "Sydney Sixers vs Adelaide Strikers: BBL preview"
-excerpt: "Both sides sit on 3-2 and a win at Manuka Oval could lift either to the top of the Big Bash ladder, according to The Canberra Times."
+excerpt: "Sydney Sixers face Adelaide Strikers at Manuka Oval, with both teams eyeing top spot in the Big Bash League."
 category: "Match preview"
 date: "2027-01-03"
 author: "The Fancy Desk"
@@ -10,41 +10,41 @@ coverText: ["Sydney Sixers","Adelaide Strikers","T20"]
 coverAlt: "Sydney Sixers v Adelaide Strikers T20 match preview"
 featured: false
 tags: ["match preview","Sydney Sixers","Adelaide Strikers","Big Bash League 2026-27"]
-keyPoints: ["Both teams have won 3 of their last 5 matches","Sixers lead the head-to-head 5-3 over the last 8 meetings","A win could take either side to four wins and top spot","Chris Jordan's final over sealed a one-run Sixers win over the Renegades"]
+keyPoints: ["Winner could go top of the BBL ladder","Sixers without Sean Abbott, Riley Kingsell added","Strikers recall Henry Thornton, Tom Straker out","Josh Philippe and Mark Chapman in strong form"]
 previewFixture: "2027-01-03-sydney-sixers-v-adelaide-strikers"
-previewInputs: "7itx6e"
-previewUpdated: "2027-01-02T07:20Z"
+previewInputs: "t5oa9n"
+previewUpdated: "2027-01-02T09:20Z"
 ---
 
 ## Match overview
 
-A win would take either side to four wins, with net run rate deciding who goes top.
+Sydney Sixers meet Adelaide Strikers at Manuka Oval on Sunday, with the winner potentially climbing to the top of the Big Bash League table, according to The Canberra Times. Both sides have three wins from five matches so far.
+
+The Canberra Times notes that a victory would take either team to four wins, with net run rate likely to decide who goes top above Brisbane Heat or Sydney Thunder.
 
 *From: The Canberra Times.*
-
-> "I was actually quite angry with myself for dropping a catch really" (The Canberra Times)
 
 ## Form and head-to-head
 
-The Sixers have won 3 of their last 5 matches, most recently beating the Melbourne Renegades by one run on New Year's Day, a result cricket.com.au describes as a fightback for the ages.
+Sydney Sixers have won three of their five matches, most recently a one-run win over Melbourne Renegades on New Year's Day. Adelaide Strikers also have three wins from five, beating Melbourne Stars on New Year's Eve.
 
-The Strikers have also won 3 of their last 5, beating the Melbourne Stars on December 31 after a loss to the Brisbane Heat on December 28.
+In the last eight meetings between the sides, Sydney Sixers have won five and Adelaide Strikers three. Adelaide Strikers won the most recent encounter by three wickets in December 2025, according to cricket.com.au.
 
-In the last 8 meetings between the sides, the Sixers hold a 5-3 edge.
+## Expected XIs
 
-## What the previews predict
+Cricket.com.au reports that Sydney Sixers will be without Sean Abbott, who is being managed for the clash, with Riley Kingsell added to the squad.
 
-The Canberra Times frames the match as a contest for top spot, noting that a win would take either side to four wins and leave net run rate to decide the ladder.
+Adelaide Strikers have recalled Henry Thornton, with Tom Straker making way, according to cricket.com.au.
 
-*From: The Canberra Times.*
+*From: cricket.com.au.*
 
 ## Key players
 
-The Canberra Times highlights Chris Jordan, whose near-perfect final over sealed the Sixers' one-run win over the Renegades; Jordan finished with 3-26 after dropping a catch earlier.
+Cricket.com.au notes Philippe's strong record at Manuka Oval, with scores of 84, 64 and 45 in three matches there.
 
-The Canberra Times also lists Jack Edwards (10) and Ben Dwarshuis (9) among the top five wicket-takers for the Sixers.
+Jack Edwards and Ben Dwarshuis are among the top five wicket-takers for the Sixers, according to The Canberra Times.
 
-*From: The Canberra Times.*
+*From: The Canberra Times, cricket.com.au.*
 
 ## Sources and credits
 
@@ -52,3 +52,4 @@ This preview is our own summary of what these outlets published; team form, head
 
 - ['I was actually quite angry with myself': Sixers come to Canberra with top spot on the line](https://www.canberratimes.com.au/story/9416315/sydney-sixers-eye-bbl-top-spot-against-adelaide-strikers/) (The Canberra Times)
 - [Heist at the 'G: Sixers steal last ball New Year's Day win from 'Gades](https://www.cricket.com.au/news/4629842/match-report-melbourne-renegades-v-sydney-sixers-bbl16-stats-highlights-latest-news-sutherland-fraser-mcgurk-edwards-philippe) (cricket.com.au)
+- [Sydney Sixers v Adelaide Strikers: match preview](https://www.cricket.com.au/news/4630123/sydney-sixers-v-adelaide-strikers-big-bash-league-bbl16-match-preview-venue-team-news-how-to-watch-broadcast-get-tickets) (cricket.com.au)
