@@ -3125,6 +3125,20 @@
     "dependencies": []
   },
   {
+    "path": "site/src/components/app/player-panels.tsx",
+    "platform": "web",
+    "route": false,
+    "exports": [
+      "HitRing",
+      "PriceList",
+      "StatCell"
+    ],
+    "dependencies": [
+      "site/src/components/ui/button.tsx",
+      "site/src/components/app/book-badge.tsx"
+    ]
+  },
+  {
     "path": "site/src/components/app/player-picker.tsx",
     "platform": "web",
     "route": false,
@@ -4099,6 +4113,7 @@
       "site/src/components/ui/table.tsx",
       "site/src/components/app/innings-charts.tsx",
       "site/src/components/app/compare-bars.tsx",
+      "site/src/components/app/player-panels.tsx",
       "site/src/components/app/viz.tsx",
       "site/src/components/app/hit-rate-curve.tsx"
     ]
@@ -4258,15 +4273,13 @@
     "dependencies": [
       "site/src/components/app/filter-bar.tsx",
       "site/src/components/app/filter-sheet.tsx",
+      "site/src/components/app/player-panels.tsx",
       "site/src/components/app/market-panel.tsx",
       "site/src/components/app/live-spot.tsx",
       "site/src/components/app/chip.tsx",
       "site/src/components/ui/button.tsx",
       "site/src/components/ui/input.tsx",
       "site/src/components/ui/sheet.tsx",
-      "site/src/components/ui/table.tsx",
-      "site/src/components/app/book-table.tsx",
-      "site/src/components/app/line-ladder.tsx",
       "site/src/components/app/next-match.tsx",
       "site/src/components/app/forms.tsx",
       "site/src/components/app/badges.tsx",
@@ -4277,6 +4290,7 @@
       "site/src/components/app/pill-group.tsx",
       "site/src/components/app/star.tsx",
       "site/src/components/app/player-name.tsx",
+      "site/src/components/app/match-status.tsx",
       "site/src/components/app/portrait.tsx",
       "site/src/components/app/page.tsx",
       "site/src/components/app/empty-state.tsx",

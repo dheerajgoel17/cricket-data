@@ -3,6 +3,12 @@
 Append-only history of shared UI components, tokens, and catalogue stages. Newest first.
 Agents and humans: add an entry in the same PR as the change (see `.cursor/rules/design-system-centralization.mdc`).
 
+## 2027-01-02 — web: player page rebuilt around the chart
+
+- **Paths:** `site/src/pages/Player.tsx`, `site/src/components/app/player-panels.tsx`.
+- **Added:** `StatCell`, `HitRing`, `PriceList`. The player page no longer uses the hit-rate meter blocks, the line ladder table or the match card above the chart (the opponent and live standing are a strip cell; `NextMatch` stays for a selection with no games). History tables sit behind one disclosure row.
+- **Callers:** Player page; design-system "Player panels" preview. App unchanged.
+
 ## 2027-01-01 — web and app: player links go by permanent id
 
 - **Paths:** `site/src/pages/Player.tsx`, `mobile/src/app/player/[idx].tsx`, `mobile/src/app/saved.tsx`, `engine/player-ref.js`, `@cricket/storage`.

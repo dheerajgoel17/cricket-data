@@ -1,25 +1,24 @@
 import { ChipRow, FilterBar } from "@/components/app/filter-bar";
 import { FilterSheet } from "@/components/app/filter-sheet";
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { HitRing, PriceList, StatCell } from "@/components/app/player-panels";
+import { vsSide } from "@cricket/engine/next-match.js";
 import { LineTrail } from "@/components/app/market-panel";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { InPlayBadge } from "@/components/app/live-spot";
 import { playerLines } from "@cricket/engine/inplay-lines.js";
-import { FilterButton } from "@/components/app/chip";
+import { Chip, FilterButton } from "@/components/app/chip";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { playerRef } from "@cricket/engine/player-ref.js";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "motion/react";
-import { InformationCircleIcon, ArrowUpOnSquareIcon } from "@heroicons/react/24/outline";
+import { InformationCircleIcon, ArrowUpOnSquareIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { SCOPE_LABEL, TEST_KEEP_MS, bookFormatFor, bookLinesFor, bookScopesFor, bookStatsFor, keepMsFor, sameFixture, scopeTag, teamKey } from "@cricket/engine/lines.js";
-import { BookTable } from "@/components/app/book-table";
-import { LadderRow, SideBook, pricedFromBooks } from "@/components/app/line-ladder";
+import { SCOPE_LABEL, TEST_KEEP_MS, bookFormatFor, bookLinesFor, bookScopesFor, bookStatsFor, keepMsFor, sameFixture, teamKey } from "@cricket/engine/lines.js";
 import { SPLITS } from "@cricket/engine/props.js";
 import { STATS } from "@cricket/engine/rules.js";
 import { sideEdge } from "@cricket/engine/stats.js";
@@ -48,8 +47,7 @@ import { liveForFixture, lineNotIn, linePlayerTeam, lineStanding, playerFixtureA
 import { opponentSquad } from "@cricket/engine/preview.js";
 import { sameVenue } from "@cricket/engine/markets.js";
 import { matchPhase, matchSide, pickPricedMatch, teamIndexByName } from "@cricket/engine/next-match.js";
-import { bookVariant } from "@/lib/books";
-import { MatchupRates, NextFilters, NextMatch, UnpricedNote } from "@/components/app/next-match";
+import { MatchupRates, NextFilters, NextMatch, UnpricedNote, whenLabel } from "@/components/app/next-match";
 import { Field, HOME_AWAY, NativeSelect } from "@/components/app/forms";
 import { TeamBadge } from "@/components/app/badges";
 import { ChartBars } from "@/components/app/chart";
@@ -59,21 +57,22 @@ import { AnimatedHeight } from "@/components/app/animated-height";
 import { PillGroup } from "@/components/app/pill-group";
 import { PropStar, StarButton } from "@/components/app/star";
 import { PlayerName, isHexPlayerId, resolvePlayerLabel } from "@/components/app/player-name";
+import { MatchStatus } from "@/components/app/match-status";
 import { PlayerPortrait } from "@/components/app/portrait";
 import { sendShare, sendShareImage, sharePlayerUrl } from "@/lib/share";
 import { shareText } from "@cricket/engine/share-text.js";
-import { Crumbs, DataTable, DetailSplit, StickyPanel, TABLE_BLEED, TABLE_HEAD } from "@/components/app/page";
+import { Crumbs, DataTable, DetailSplit, StickyPanel, TABLE_BLEED } from "@/components/app/page";
 import { EmptyState } from "@/components/app/empty-state";
 import { SponsorFeed } from "@/components/app/sponsor-banner";
 import { LadderTable, SplitTables } from "@/components/app/result";
 import { PlayerSkeleton } from "@/components/app/skeletons";
 import { LineStepper } from "@/components/app/line-stepper";
-import { DismissalMix, OutcomeDonut } from "@/components/app/viz";
+import { DismissalMix } from "@/components/app/viz";
 import { bowlKindProfile, howOutProfile } from "@cricket/engine/how-out.js";
 import { PlayerPhaseHeat, PlayerPhaseRecord } from "@/components/app/phase-heat";
 import { phaseWindows } from "@cricket/engine/phase-splits.js";
 import { PlayerHeadToHead, PlayerMatchupSplits } from "@/components/app/matchup-splits";
-import { Tick, TrendArrow } from "@/components/app/tick";
+import { StandingMark, TrendArrow } from "@/components/app/tick";
 import { AnimatedNumber } from "@/components/app/animated-number";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { EASE, T_ENTER } from "@/lib/motion";
@@ -127,17 +126,16 @@ function PlayerHeader({ idx, name, team, teamIx, test, fmts }: { idx: number; na
   const profiles = useQuery({ queryKey: ["profiles"], queryFn: () => loadJson("/data/profiles.json"), staleTime: 60 * 60_000 });
   const profile = profileParts(profiles.data, store.P.id[idx]).join(" · ");
   return (
-    // one short row on a phone, where the header already names the player; the name, then the facts, from lg
     <section className="flex items-end justify-between gap-snug">
-      <div className="flex min-w-0 flex-1 items-center gap-snug self-center pt-snug lg:grid lg:content-start lg:gap-tight lg:self-start">
-        <h1 className="large-title max-lg:hidden"><PlayerName idx={idx} always fallback={name} /></h1>
-        <p className="min-w-0 flex-1 text-callout leading-snug text-muted-foreground max-lg:order-2 lg:text-body"><span className="block truncate">{team}</span>{profile && <span className="block">{profile}</span>}</p>
-        <div className="contents lg:flex lg:items-center lg:gap-snug lg:pt-snug">
-          <Link to={`/team/${teamIx}`} aria-label={`${team} page`} className="grid min-h-(--touch) shrink-0 place-items-center active:opacity-70 max-lg:order-1"><TeamBadge name={team} size="lg" /></Link>
-          <StarButton kind="player" idx={idx} className="size-(--touch) shrink-0 max-lg:order-3" />
+      <div className="grid min-w-0 flex-1 content-start gap-hair pt-snug">
+        <h1 className="large-title"><PlayerName idx={idx} always fallback={name} /></h1>
+        <p className="text-callout leading-snug text-muted-foreground lg:text-body"><span className="block truncate">{team}</span>{profile && <span className="block">{profile}</span>}</p>
+        <div className="flex items-center gap-snug pt-tight">
+          <Link to={`/team/${teamIx}`} aria-label={`${team} page`} className="grid min-h-(--touch) place-items-center active:opacity-70"><TeamBadge name={team} size="lg" /></Link>
+          <StarButton kind="player" idx={idx} className="size-(--touch)" />
         </div>
       </div>
-      <PlayerPortrait idx={idx} team={team} test={test} className="w-20 self-end lg:w-28" />
+      <PlayerPortrait idx={idx} team={team} test={test} className="w-28 self-end" />
     </section>
   );
 }
@@ -293,7 +291,8 @@ function PlayerScreen({ idx }: { idx: number }) {
         <PlayerHeader {...{ idx, name, fmts }} team={side} teamIx={sideIx} test={isMultiDay(fmtVal)} />
       </HeroWash>
       {loading ? <PlayerSkeleton />
-        : res.data.ok ? <Loaded key={`${stat}-${fmtVal}-${JSON.stringify(plan.filters)}-${plan.venue}-${plan.competition}-${book ? 1 : 0}`} {...{ idx, name, pid, stat, next: nextMatch, res: res.data, q, book, navigateWith, scope, fmt: FORMATS[fmtVal] }} />
+        : res.data.ok ? <Loaded key={`${stat}-${fmtVal}-${JSON.stringify(plan.filters)}-${plan.venue}-${plan.competition}-${book ? 1 : 0}`} {...{ idx, name, pid, stat, next: nextMatch, res: res.data, q, book, navigateWith, scope, fmt: FORMATS[fmtVal] }}
+            onMoreFilters={() => { setDraftFilters(Object.fromEntries(Object.keys(CLEAR_HISTORY).map((key) => [key, q[key] || ""]))); setFiltersOpen(true); }} />
         : <EmptyState title="Could not load games" body={String(res.data.error || "Try again in a moment.")} />}
       <FilterSheet open={filtersOpen} onOpenChange={setFiltersOpen} description="Choose which past matches to include in the player's history."
         canClear={Object.values(draftFilters).some(Boolean)} onClear={() => setDraftFilters(CLEAR_HISTORY)}
@@ -383,7 +382,7 @@ function useNextMatch(doc: any, pid: string, idx: number, fmt: string, team: str
   }, [doc, pid, idx, fmt, team, player, lastGame, prefer, fixtures.data, live.data, state.data, store, identity, linked]);
 }
 
-function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope, fmt }: any) {
+function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope, fmt, onMoreFilters }: any) {
   const { store, identity } = useData();
   const live = useLiveDoc();
   const c = res.chart;
@@ -395,6 +394,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
   const [tab, setTab] = useState<string>(["logs", "splits", "phases", "matchups", "corr", "lines"].includes(q.tab) ? q.tab : "logs");
   const [game, setGame] = useState<{ e: any; s: string } | null>(null);
   const [logCount, setLogCount] = useState(30);
+  const [more, setMore] = useState(!!q.tab); // the history tables wait behind one row
   const tabRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const keep = (patch: Record<string, unknown>) => { const next = new URLSearchParams(location.search); for (const [k, v] of Object.entries(patch)) { if (v === "" || v == null) next.delete(k); else next.set(k, String(v)); } history.replaceState(history.state, "", `${location.pathname}?${next}`); }; // the router's own state stays, or Back loses what this page was showing
@@ -411,36 +411,25 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
     ...(!book ? [["lines", "Research"] as [string, string]] : []),
   ];
 
-  const ws = entries.length ? windowRates(entries, line, side) : [];
+  // games against the next opponent are one more window (n = -1), first in the row
+  const versus: any[] = vsSide(entries, next?.opp);
+  const ws = !entries.length ? [] : [...(versus.length ? [{ ...windowRate(versus, 0, line, side), n: -1, label: "H2H" }] : []), ...windowRates(entries, line, side)];
   const cur = ws.find((w: any) => w.n === win) || ws[ws.length - 1];
-  const shown = cur ? (cur.n ? entries.slice(-cur.n) : entries) : [];
-  // the ladder is only worth a table when two or more lines are offered; a book's Fancy market is another bet, not another line
-  const ladderLines = book ? book.lines.filter((l: any) => l.books.some((b: any) => !/^fancy$/i.test(bookVariant(b.source) || ""))).length : 0;
-  const ladder = ladderLines > 1;
+  const shown: any[] = !cur ? [] : cur.n === -1 ? versus : cur.n ? entries.slice(-cur.n) : entries;
   const bookAt = book ? book.lines.find((l: any) => l.line === line) : null;
-  const pricedAt = bookAt ? pricedFromBooks(bookAt.line, bookAt.books) : null;
-  const overFace = pricedAt?.over != null ? pricedAt.books.find((b) => b.over === pricedAt.over) : null;
-  const underFace = pricedAt?.under != null ? pricedAt.books.find((b) => b.under === pricedAt.under) : null;
   const bestPrice = bookAt ? Math.max(0, ...bookAt.books.map((b: any) => b[side] || 0)) : 0;
   const prior = bookAt?.prob == null ? null : side === "over" ? bookAt.prob : 1 - bookAt.prob; // the market's no-vig chance of this side
   const edge = bookAt && cur ? sideEdge(cur.hits, cur.played, prior, bestPrice) : null;
+  const prices = (book?.lines || []).flatMap((l: any) => l.books.map((b: any) => ({ source: b.source, line: l.line, over: b.over ?? null, under: b.under ?? null })));
   const active = (res.filters || []).filter(([k]: [string]) => !FILTER_SKIP.has(k));
   const logs = [...entries].reverse();
   const stepLine = (d: number) => { const v = Math.max(0.5, Math.round((line + d) * 100) / 100); setLine(v); keep({ line: v, side }); };
   const pickLine = (v: number) => { setLine(v); keep({ line: v, side }); };
-  const ladderSummary = (l: number) => {
-    const o = windowRate(entries, cur?.n ?? 0, l, "over"), u = windowRate(entries, cur?.n ?? 0, l, "under");
-    return { pOver: o.p, pUnder: u.p, fairOver: o.p ? 1 / o.p : null, fairUnder: u.p ? 1 / u.p : null };
-  };
   const mix = { hit: 0, miss: 0, push: 0, out: 0 };
   for (const e of shown) {
     const s = barState(e, line, side);
     if (s === "hit") mix.hit += 1; else if (s === "miss") mix.miss += 1; else if (s === "push") mix.push += 1; else mix.out += 1;
   }
-  const mixSlices = [
-    { key: "hit", n: mix.hit, color: "var(--primary)" }, { key: "miss", n: mix.miss, color: "var(--miss)" },
-    { key: "push", n: mix.push, color: "var(--amber)" }, { key: "out", n: mix.out, color: "var(--dnp)" },
-  ].filter((s) => s.n > 0);
   const played = shown.filter((e: any) => e.value != null);
   const statSide = (STATS as Record<string, { side?: string }>)[stat]?.side;
   const dismissProfile = statSide === "bat" ? howOutProfile(played)
@@ -483,34 +472,47 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
         </>
       ) : (
       <>
-        {/* One screen answers one question: the match, the line, how often it cleared, the chart. Prices sit under it; everything else is a tab. */}
+        {/* The order of the screen: the figures, the chart on the line, the window, the filters, the prices. History waits behind one row. */}
         <section className="flex min-w-0 flex-col gap-stack">
-          {next ? <NextMatch {...{ next, line, side, book: next.priced ? book : null, statLabel: res.statLabel, fmt, standing, out }} /> : null}
-          {!book ? <UnpricedNote statLabel={res.statLabel} /> : null}
-          {/* Fancy shape: centred O/U stepper; side + star beside; booked lines live in the ladder (no Alt lines chip). */}
-          <div className="flex flex-wrap items-center justify-center gap-snug lg:justify-start">
-            <PillGroup segmented layoutId="pl-side" label="Side" value={side} onChange={(v) => { setSide(v); keep({ line, side: v }); }} items={[["over", "O"], ["under", "U"]]} />
-            <LineStepper value={line} label="O/U" onStep={stepLine} />
-            <PropStar pid={store.P.id[idx]} stat={stat} line={line} fmt={fmtIndex(fmt)} className="bg-card" />
-            {book && book.main && book.main.line !== line && (
-              <Button variant="secondary" size="sm" className="rounded-full" onClick={() => pickLine(book.main.line)}>main {book.main.line}</Button>
-            )}
-            {quotedLive && inPlay ? <InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} heldAt={inPlay.books.map((b: any) => b.heldAt || "").sort().at(-1)} /> : null}
-            <span className="text-callout text-muted-foreground lg:ml-auto">Avg <b className="num-cond text-body font-emphasis text-foreground"><Arrow up={cur.mean == null ? null : cur.mean > line}><AnimatedNumber value={cur.mean} format={(n) => num(Math.round(n * 100) / 100)} /></Arrow></b></span>
+          <div className="flex items-start gap-snug">
+            <div className="grid min-w-0 flex-1 grid-cols-3 gap-x-snug gap-y-snug">
+              <StatCell label={`${cur.label} avg`} value={<Arrow up={cur.mean == null ? null : cur.mean > line}><AnimatedNumber value={cur.mean} format={(n) => num(Math.round(n * 100) / 100)} /></Arrow>} />
+              <StatCell label={book ? "Line" : "Research line"} value={
+                <Popover>
+                  <PopoverTrigger asChild><button type="button" aria-label="Change the line" className="font-emphasis outline-none focus-visible:ring-2 focus-visible:ring-ring">{side === "over" ? "O" : "U"} {line} ›</button></PopoverTrigger>
+                  <PopoverContent align="start" className="flex w-auto max-w-[calc(100vw-2rem)] flex-wrap items-center gap-snug">
+                    <PillGroup segmented layoutId="pl-side" label="Side" value={side} onChange={(v) => { setSide(v); keep({ line, side: v }); }} items={[["over", "O"], ["under", "U"]]} />
+                    <LineStepper value={line} label="O/U" onStep={stepLine} />
+                    <PropStar pid={store.P.id[idx]} stat={stat} line={line} fmt={fmtIndex(fmt)} className="bg-card" />
+                    {book?.main && book.main.line !== line ? <Button variant="secondary" size="sm" className="rounded-full" onClick={() => pickLine(book.main.line)}>main {book.main.line}</Button> : null}
+                  </PopoverContent>
+                </Popover>} />
+              <StatCell label="Prop" value={res.statLabel} sub={!book ? <span role="status" className="text-muted-foreground">Not listed</span> : quotedLive && inPlay ? <InPlayBadge held={inPlay.books.every((b: any) => !b.live || b.held)} heldAt={inPlay.books.map((b: any) => b.heldAt || "").sort().at(-1)} /> : null} />
+              <StatCell label="Hit rate" value={<Arrow up={cur.p == null || cur.played < MIN_TONE_GAMES ? null : cur.p >= 0.5}><AnimatedNumber value={cur.p} format={(n) => rateText(n, cur.played)} /></Arrow>} />
+              <StatCell label="Fair price" value={cur.p ? odds(1 / cur.p) : "–"} />
+              {next ? <StatCell label="Opponent" to={next.id ? `/fixture/${next.id}` : undefined} name={`Open match: ${next.match}`}
+                value={<>{next.opp ? abbr(next.opp) : next.match}{next.phase && next.phase !== "upcoming" ? <MatchStatus phase={next.phase} className="ml-tight text-footnote" /> : null}</>}
+                sub={out ? <span className="text-muted-foreground">Not in XI</span> : standing != null ? <StandingMark standing={standing} line={line} /> : whenLabel(next.start) ? <span className="text-muted-foreground">{whenLabel(next.start)}</span> : null} /> : null}
+            </div>
+            <HitRing hits={cur.hits} played={cur.played} tone={cur.played < MIN_TONE_GAMES ? "var(--muted-foreground)" : (cur.p ?? 0) >= 0.5 ? "var(--primary)" : "var(--miss)"}
+              onOpen={() => { setMore(true); switchTab("matchups"); }} />
           </div>
-          <div className="flex gap-tight overflow-x-auto border-y border-hairline py-tight [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Games">
-            {ws.map((w: any) => {
-              const on = cur.n === w.n;
-              return (
-                <button key={w.n} type="button" role="radio" aria-checked={on} onClick={() => setWin(w.n)}
-                  className={cn("grid min-w-[3.25rem] flex-1 justify-items-center gap-hair rounded-md px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
-                  <span className="label-cap text-caption text-muted-foreground">{w.label}</span>
-                  <b className={cn("font-condensed text-callout font-emphasis tabular-nums", w.played < MIN_TONE_GAMES ? "text-foreground" : bandText[band(w.p) as keyof typeof bandText])}>{rateText(w.p, w.played)}</b>
-                </button>
-              );
-            })}
-          </div>
-          <ChartBars entries={shown} line={line} side={side} height={phone ? 240 : 320} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
+        </section>
+        <DetailSplit className={!book ? "lg:grid-cols-1" : undefined}>
+          <section className="flex min-w-0 flex-col gap-stack">
+            <ChartBars entries={shown} line={line} side={side} height={phone ? 220 : 300} animateKey={`${win}-${shown.length}`} onSelect={(e, s) => setGame({ e, s })} label={`${res.statLabel} ${side} ${line}`} />
+            <div className="flex gap-tight overflow-x-auto rounded-full border border-hairline p-hair [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="radiogroup" aria-label="Games">
+              {ws.map((w: any) => {
+                const on = cur.n === w.n;
+                return (
+                  <button key={w.n} type="button" role="radio" aria-checked={on} onClick={() => setWin(w.n)}
+                    className={cn("grid min-w-[3rem] flex-1 justify-items-center gap-hair rounded-full px-tight py-tight outline-none focus-visible:ring-2 focus-visible:ring-ring", on ? "bg-secondary" : "hover:bg-secondary/50")}>
+                    <span className="label-cap text-caption text-muted-foreground">{w.label}</span>
+                    <b className={cn("font-condensed text-callout font-emphasis tabular-nums", w.played < MIN_TONE_GAMES ? "text-foreground" : bandText[band(w.p) as keyof typeof bandText])}>{rateText(w.p, w.played)}</b>
+                  </button>
+                );
+              })}
+            </div>
           {mix.out > 0 || cur.played < 5 ? (
             <p className={cn("text-center text-footnote", cur.played < 5 ? "text-amber" : "text-muted-foreground")} role="status">
               {mix.out > 0 ? (
@@ -530,89 +532,30 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
               {cur.played < 5 ? <>{mix.out > 0 ? " " : ""}Too few for a steady read{active.length ? ": relax a filter" : ""}.{active.length > 0 ? <> <button type="button" className="font-label underline-offset-2 hover:underline" onClick={() => navigateWith(CLEAR_HISTORY)}>Clear filters</button></> : null}</> : null}
             </p>
           ) : null}
-        </section>
-        <DetailSplit className={!ladder ? "lg:grid-cols-1" : undefined}>
-        <section className="flex min-w-0 flex-col gap-stack">
-          {/* Ground-style bordered blocks: hit-rate meters, then Over / Under book lanes. */}
-          <div className="overflow-hidden border border-hairline">
-            <div className="grid min-w-0 grid-cols-2 divide-x divide-hairline">
-              {(["over", "under"] as const).map((lane) => {
-                const hist = windowRate(entries, cur.n, line, lane);
-                const p = hist.p, fair = p ? 1 / p : null;
-                return (
-                  <button key={lane} type="button" onClick={() => { setSide(lane); keep({ line, side: lane }); }}
-                    className={cn("flex min-w-0 flex-col gap-tight px-snug py-snug text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", side === lane ? "bg-secondary/40" : "hover:bg-secondary/20")}>
-                    <div className="label-cap text-caption text-muted-foreground">{lane} {line}</div>
-                    <b className={cn("text-title font-emphasis tabular-nums", lane === "over" ? "text-primary" : "text-foreground")}>{p == null || hist.played < MIN_TONE_GAMES ? rateText(p, hist.played) : `${(p * 100).toFixed(1)}%`}</b>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-hairline"><div className={cn("h-full rounded-full", lane === "over" ? "bg-primary" : "bg-foreground/70")} style={{ width: `${(p ?? 0) * 100}%` }} /></div>
-                    <div className="text-footnote text-muted-foreground">{hist.played < MIN_TONE_GAMES ? "" : `${hist.hits} of ${hist.played} · `}fair {odds(fair)}</div>
-                  </button>
-                );
-              })}
+            <div className="flex items-center gap-snug overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&>*]:shrink-0" aria-label="Chart filters">
+              {next ? <NextFilters next={next} q={q} navigateWith={navigateWith} /> : null}
+              {["home", "away"].map((v) => <Chip key={v} on={q.vt === v} onClick={() => { track("player_filter", { kind: "vt", on: q.vt === v ? 0 : 1 }); navigateWith({ vt: q.vt === v ? "" : v }); }}>{v === "home" ? "Home" : "Away"}</Chip>)}
+              <Chip on={false} onClick={onMoreFilters}>More</Chip>
             </div>
-            {(pricedAt || (book && !bookAt)) && (
-              <div className="border-t border-hairline" aria-label="Book prices">
-                {pricedAt ? (
-                  <>
-                    <div className="grid grid-cols-2 divide-x divide-hairline">
-                      {(["over", "under"] as const).map((lane) => (
-                        <div key={lane} className="grid justify-items-start gap-hair px-snug py-snug text-left">
-                          <span className="label-cap text-caption text-muted-foreground">{lane} {line}</span>
-                          <SideBook priced={pricedAt} side={lane} />
-                        </div>
-                      ))}
-                    </div>
-                    {pricedAt.books.some((b) => b.source !== overFace?.source && b.source !== underFace?.source) ? (
-                      <div className="border-t border-hairline px-snug py-snug">
-                        <BookTable books={pricedAt.books} shown={[overFace?.source, underFace?.source]} />
-                      </div>
-                    ) : null}
-                  </>
-                ) : (
-                  <p className="px-snug py-snug text-callout text-muted-foreground">{quotedLive ? "The line has moved to" : "The books price"} {book.main.line}, not {line}. <Button variant="link" className="h-auto p-0 text-callout" onClick={() => pickLine(book.main.line)}>Use {book.main.line}</Button></p>
-                )}
-              </div>
-            )}
-            {trail ? <LineTrail a={trail.a} b={trail.b} start={trail.start} live={trail.live ?? liveMatch?.status === "live"} pick={{ player: name, stat }} className="px-gutter py-snug empty:hidden" /> : null}
-            {next ? <div className="border-t border-hairline"><MatchupRates inline {...{ next, entries, line, side }} /></div> : null}
-          </div>
-        </section>
-
-        {ladder && (
-          <StickyPanel label="Line ladder">
-            <div className="hidden items-baseline justify-between gap-snug border-b border-hairline px-gutter py-snug lg:flex">
-              <h2 className="text-body font-emphasis">Lines{scopeTag(fmt, scope) ? ` · ${scopeTag(fmt, scope)}` : ""}</h2>
-              <span className="flex items-center gap-snug text-footnote text-muted-foreground">
-                {edge != null && <span className={cn("font-label tabular-nums", edge >= 0 ? "text-primary" : "text-miss")}>{edge >= 0 ? "+" : ""}{Math.round(edge * 100)}%</span>}
-                <span>Tap a row</span>
-              </span>
-            </div>
-            <Table className="table-fixed">
-              <TableHeader>
-                <TableRow className="hover:bg-transparent">
-                  <TableHead className={cn(TABLE_HEAD, "w-[3rem]")}>Line</TableHead>
-                  <TableHead className={cn(TABLE_HEAD, "min-w-0")}>Over</TableHead>
-                  <TableHead className={cn(TABLE_HEAD, "min-w-0")}>Under</TableHead>
-                  <TableHead className={cn(TABLE_HEAD, "w-[3.75rem]")} title="Hit rate on the chart">Hit O</TableHead>
-                  <TableHead className={cn(TABLE_HEAD, "w-[3.75rem]")} title="Hit rate on the chart">Hit U</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {book.lines.map((l: any) => (
-                  <LadderRow key={l.line} line={l.line} summary={ladderSummary(l.line)}
-                    priced={pricedFromBooks(l.line, l.books)} selected={l.line === line} onPick={() => pickLine(l.line)} />
-                ))}
-              </TableBody>
-            </Table>
-          </StickyPanel>
-        )}
-      </DetailSplit>
+          </section>
+          {book ? (
+            <StickyPanel label="Prices">
+              <PriceList rows={prices} line={line} onPick={pickLine} />
+              {edge != null ? <p className="px-snug py-tight text-footnote text-muted-foreground">Edge at {line}: <b className={cn("font-label tabular-nums", edge >= 0 ? "text-primary" : "text-miss")}>{edge >= 0 ? "+" : ""}{Math.round(edge * 100)}%</b></p> : null}
+              {trail ? <LineTrail a={trail.a} b={trail.b} start={trail.start} live={trail.live ?? liveMatch?.status === "live"} pick={{ player: name, stat }} className="px-gutter py-snug empty:hidden" /> : null}
+            </StickyPanel>
+          ) : null}
+        </DetailSplit>
       </>
       )}
 
       <SponsorFeed chart slot="player_page" />
 
       <div ref={tabRef} className="flex scroll-mt-[calc(var(--header-h)+var(--control)+var(--space-tight)*2)] flex-col gap-stack">
+        <button type="button" aria-expanded={more} onClick={() => setMore(!more)} className="flex min-h-row items-center justify-between gap-snug border-y border-hairline text-left text-body font-label outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          Game log, phases, matchups<ChevronDownIcon aria-hidden className={cn("size-4 text-muted-foreground transition-transform", more && "rotate-180")} />
+        </button>
+        {more && <>
         <div><PillGroup sub layoutId="pl-tab" label="Sections" value={tabItems.some(([k]) => k === tab) ? tab : tabItems[0][0]} onChange={switchTab} items={tabItems} /></div>
         <AnimatedHeight>
           <motion.div key={tab} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: T_ENTER, ease: EASE }} className="flex flex-col gap-stack">
@@ -670,6 +613,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
             )}
           </motion.div>
         </AnimatedHeight>
+        </>}
       </div>
 
       <Sheet open={!!game} onOpenChange={(o) => !o && setGame(null)}>

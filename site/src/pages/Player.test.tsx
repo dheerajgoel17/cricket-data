@@ -62,6 +62,7 @@ describe("Player page widgets", () => {
     open("HC Brook", "stat=runs&fmt=0");
     await screen.findByRole("figure", { name: /^Runs (over|under)/ }, { timeout: 5000 });
     expect(screen.queryByLabelText("Runs hit rate by line")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Game log, phases, matchups" }));
     fireEvent.click(screen.getByRole("radio", { name: "Splits" }));
     expect(await screen.findByLabelText("Runs hit rate by line")).toBeInTheDocument();
     // ten scripted T20 innings, every one bowled: one kind, so the mix draws bars captioned "How out"
@@ -71,6 +72,17 @@ describe("Player page widgets", () => {
     expect(within(heat).getByText("Last 8")).toBeInTheDocument();
     expect(within(heat).getByText("PP")).toBeInTheDocument();
     expect(within(heat).getByText("Death")).toBeInTheDocument();
+  }, 15_000);
+
+  it("reads top to bottom: the figures, the chart, the window, the filters; history waits behind one row", async () => {
+    open("HC Brook", "stat=runs&fmt=0");
+    const chart = await screen.findByRole("figure", { name: /^Runs (over|under)/ }, { timeout: 5000 });
+    expect(screen.getByText("Fair price").compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(chart.compareDocumentPosition(screen.getByRole("radiogroup", { name: "Games" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Game log, phases, matchups" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("radio", { name: "Game log" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Change the line" }));
+    expect(screen.getByRole("radiogroup", { name: "Side" })).toBeInTheDocument();
   }, 15_000);
 
   it("a bowler's page shows the wicket kinds from the spells' kd", async () => {

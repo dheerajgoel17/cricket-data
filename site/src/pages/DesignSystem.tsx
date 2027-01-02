@@ -68,6 +68,7 @@ import { cn } from "@/lib/utils";
 import { EASE } from "@/lib/motion";
 import { InningsChartsPanel, type InnChart } from "@/components/app/innings-charts";
 import { StackedBars } from "@/components/app/compare-bars";
+import { HitRing, PriceList, StatCell } from "@/components/app/player-panels";
 import { DismissalMix } from "@/components/app/viz";
 import { HitRateCurve } from "@/components/app/hit-rate-curve";
 
@@ -223,6 +224,7 @@ const PAGE_TOC: Record<string, TocItem[]> = {
     { id: `datatable-bleed-${TABLE_HEAD.includes("footnote") ? "table-head" : "head"}`, label: "DataTable" },
     { id: slugify("Manhattan + Worm"), label: "Manhattan + Worm" },
     { id: slugify("StackedBars"), label: "StackedBars" },
+    { id: slugify("Player panels"), label: "Player panels" },
     { id: slugify("DismissalMix"), label: "DismissalMix" },
     { id: slugify("Umpire summary strip"), label: "Umpire strip" },
     { id: slugify("HitRateCurve"), label: "HitRateCurve" },
@@ -772,6 +774,15 @@ export function DesignSystemPage() {
           </div>
         </PreviewFrame>
 
+        <PreviewFrame title="Player panels" description="The player page's figure cell, cleared-of-played ring and price list." canvasClassName="items-stretch bg-background" source="components/app/player-panels.tsx">
+          <div className="grid w-full max-w-md gap-stack">
+            <div className="flex items-start gap-snug">
+              <div className="grid flex-1 grid-cols-2 gap-snug"><StatCell label="L10 avg" value="24.8" /><StatCell label="Fair price" value="1.67" /></div>
+              <HitRing hits={6} played={10} tone="var(--primary)" onOpen={() => {}} />
+            </div>
+            <PriceList line={22.5} onPick={() => {}} rows={[{ source: "bet365", line: 22.5, over: 1.85, under: 1.85 }, { source: "bet365", line: 23.5, over: 1.9, under: 1.9 }]} />
+          </div>
+        </PreviewFrame>
         <PreviewFrame title="StackedBars" description="One bar per row split into its parts, the total at its end; all rows share one scale and the parts are shades of ink, never hit / miss colours. Player and squad runs by phase." canvasClassName="items-stretch bg-background" source="components/app/compare-bars.tsx">
           <div className="w-full min-w-0 py-snug">
             <StackedBars
