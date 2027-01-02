@@ -48,5 +48,35 @@
   "edge": 0.0526,
   "start_utc": "2027-01-03T08:15:00Z",
   "alerted_at": "2027-01-02T04:33:03.445085+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_milestone||Matthew Short 50+ no|49.5|under": {
+  "edge": 0.1607,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T06:32:47.822924+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_milestone||Josh Philippe 50+ no|49.5|under": {
+  "edge": 0.1578,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T06:32:47.822924+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_milestone||Ben Stokes 50+ no|49.5|under": {
+  "edge": 0.1475,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T06:32:47.822924+00:00"
+ },
+ "male|Adelaide Strikers|Sydney Sixers|2027-01-03|batter_milestone||Oliver Davies 50+ no|49.5|under": {
+  "edge": 0.096,
+  "start_utc": "2027-01-03T08:15:00Z",
+  "alerted_at": "2027-01-02T06:32:47.822924+00:00"
+ },
+ "male|India|Zimbabwe|2027-01-03|batter_runs||Shreyas Iyer under 31.5|31.5|under": {
+  "edge": 0.0663,
+  "start_utc": "2027-01-03T08:30:00Z",
+  "alerted_at": "2027-01-02T06:32:47.822924+00:00"
+ },
+ "male|India|Zimbabwe|2027-01-03|batter_runs||Virat Kohli under 44.5|44.5|under": {
+  "edge": 0.0569,
+  "start_utc": "2027-01-03T08:30:00Z",
+  "alerted_at": "2027-01-02T06:32:47.822924+00:00"
  }
 }
