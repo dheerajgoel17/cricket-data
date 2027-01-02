@@ -47,3 +47,4 @@ node_modules
 .DS_Store
 /*.apk
 /supabase/.temp/
+site/.asset-history/

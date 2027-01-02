@@ -713,3 +713,7 @@ The development cycle closed on 1 January 2027 and the product is in monitoring 
 * Ball by ball: 57 of the 139 finished scraped matches dated from 20 December had none stored.
 * Corrections to grades saved before the day's fixes are not applied; they wait for the owner's approval.
 * Known and unchanged: one Telegram channel and some X accounts fail to read, and manual tips test runs share the live Telegram session.
+
+## Page files across deploys
+A deploy replaces the static files, and a tab opened before it asks for page files by their old names. `site.yml` therefore carries the page files of the last 7 days into each deploy (`site/scripts/keep-assets.mjs`, history kept in the Actions cache). If the cache is gone, only the current files are published and an old tab reloads itself.
+
