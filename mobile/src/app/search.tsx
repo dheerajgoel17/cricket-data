@@ -13,7 +13,7 @@ import { useStore } from "@/lib/use-store";
 import { playerLabel } from "@/lib/player-label";
 import { fixturePath, goBack, push } from "@/lib/nav";
 import { fixturesQuery } from "@/lib/queries";
-import { useRecents } from "@/lib/saved";
+import { parseSavedKey, useRecents } from "@/lib/saved";
 import { leaguesOf } from "@/lib/search-leagues";
 import { EmptyState } from "@/ui/empty-state";
 import { useScreenInsets } from "@/ui/insets";
@@ -53,7 +53,7 @@ export default function Search() {
       grounds: (rz.venues?.(t, 4) ?? []) as { idx: number; name: string }[],
     };
   }, [query, rz, fx.data, store]);
-  const seen = useMemo(() => (store ? recents.filter((k) => k.startsWith("player:")).map((k) => Number(k.split(":")[1])).filter((i) => i >= 0 && i < store.P.id.length).slice(0, 5) : []), [recents, store]);
+  const seen = useMemo(() => (store ? recents.map((k) => parseSavedKey(k)).flatMap((k) => (k?.kind === "player" && k.pid ? [store.P.id.indexOf(k.pid) as number] : [])).filter((i) => i >= 0).slice(0, 5) : []), [recents, store]);
 
   const open = (path: string) => { Keyboard.dismiss(); push(path); };
   const go = (path: string) => { Keyboard.dismiss(); router.navigate(path as never); };
@@ -73,7 +73,7 @@ export default function Search() {
           <>
             {store && seen.length ? (
               <Section title="Recently viewed">
-                {seen.map((i, n) => <ListRow key={i} first={n === 0} left={<PlayerAvatar pid={store.P.id[i]} team={team(i)} size={40} name={label(i)} />} title={label(i)} sub={team(i)} onPress={() => open(`/player/${i}`)} />)}
+                {seen.map((i, n) => <ListRow key={i} first={n === 0} left={<PlayerAvatar pid={store.P.id[i]} team={team(i)} size={40} name={label(i)} />} title={label(i)} sub={team(i)} onPress={() => open(store.playerPath(i))} />)}
               </Section>
             ) : null}
             <Section title="Go to">
@@ -91,7 +91,7 @@ export default function Search() {
             ) : null}
             {found.players.length ? (
               <Section title="Players">
-                {found.players.map((p: any, n: number) => <ListRow key={p.idx} first={n === 0} left={<PlayerAvatar pid={store.P.id[p.idx]} team={store.teamName(p.team)} size={40} name={label(p.idx)} />} title={label(p.idx)} sub={store.teamName(p.team)} onPress={() => open(`/player/${p.idx}`)} />)}
+                {found.players.map((p: any, n: number) => <ListRow key={p.idx} first={n === 0} left={<PlayerAvatar pid={store.P.id[p.idx]} team={store.teamName(p.team)} size={40} name={label(p.idx)} />} title={label(p.idx)} sub={store.teamName(p.team)} onPress={() => open(store.playerPath(p.idx))} />)}
               </Section>
             ) : null}
             {found.teams.length ? (

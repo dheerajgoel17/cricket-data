@@ -7,12 +7,12 @@ export const CRAWLER = new RegExp(`${PREVIEW.source}|${ASSISTANT_UA.source}`, "i
 
 export const config = { matcher: ["/data/:path*", "/api/:path*", "/player/:path*", "/fixture/:path*", "/venue/:path*"] };
 
-/** `/player/12?stat=runs&line=24.5[&side=under]` -> `player/12/runs/24.5[/under]` so a copied player-page URL still draws the prop, not an empty name card. */
+/** `/player/ab12cd34?stat=runs&line=24.5[&side=under]` -> `player/ab12cd34/runs/24.5[/under]` so a copied player-page URL still draws the prop, not an empty name card. */
 export function crawlerSharePath(url) {
   const path = url.pathname.replace(/^\//, "");
   const stat = url.searchParams.get("stat");
   const line = url.searchParams.get("line");
-  if (/^player\/\d+$/.test(path) && stat && Number.isFinite(Number(line))) {
+  if (/^player\/(\d{1,6}|[0-9a-f]{8})$/.test(path) && stat && Number.isFinite(Number(line))) {
     const side = url.searchParams.get("side") === "under" ? "/under" : "";
     return `${path}/${stat}/${line}${side}`;
   }

@@ -86,7 +86,7 @@ function Loaded() {
   const hrefOf = (m: TickerMove) => {
     if (m.href) return m.href;
     const i = m.t === "line" ? idx.get(m.pid || "") : undefined;
-    return i == null ? (m.t === "line" ? "/props" : "/fancy") : `/player/${i}?stat=${m.stat}&line=${m.what === "line" ? m.to : m.line}&fmt=${fmtIndex(m.fmt as any)}&start=${encodeURIComponent(m.start_utc)}${m.inn ? `&scope=${m.inn}` : ""}`;
+    return i == null ? (m.t === "line" ? "/props" : "/fancy") : `${store.playerPath(i)}?stat=${m.stat}&line=${m.what === "line" ? m.to : m.line}&fmt=${fmtIndex(m.fmt as any)}&start=${encodeURIComponent(m.start_utc)}${m.inn ? `&scope=${m.inn}` : ""}`;
   };
   return <LineTape moves={moves} hrefOf={hrefOf} />;
 }

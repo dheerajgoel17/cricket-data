@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createStore } from "@cricket/engine/store.js";
 import { Resolver } from "@cricket/engine/resolve.js";
@@ -12,7 +12,7 @@ import { Resolver } from "@cricket/engine/resolve.js";
 const data = vi.hoisted(() => ({ store: null as any, rz: null as any }));
 vi.mock("@/lib/data", () => ({
   useData: () => ({ store: data.store, rz: data.rz, names: {}, photos: {}, identity: null }),
-  useDataMaybe: () => null,
+  useDataMaybe: () => ({ store: data.store, names: {} }),
   loadJson: async () => null,
 }));
 vi.mock("@/lib/feeds", () => ({ loadLines: async () => null, loadLive: async () => null, loadRail: async () => null, loadState: async () => null, loadArchive: async () => null, loadInplay: async () => null }));
@@ -32,19 +32,30 @@ beforeAll(async () => {
   data.rz = new Resolver(data.store);
 });
 
-function open(name: string, query: string) {
-  const idx = data.store.P.nm.indexOf(name);
-  expect(idx).toBeGreaterThanOrEqual(0);
-  window.history.replaceState({}, "", `/player/${idx}?${query}`);
+function Address() {
+  const { pathname, search } = useLocation();
+  return <output data-testid="address">{pathname + search}</output>;
+}
+
+function visit(url: string) {
+  window.history.replaceState({}, "", url);
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <MemoryRouter initialEntries={[`/player/${idx}?${query}`]}>
+      <MemoryRouter initialEntries={[url]}>
         <Routes><Route path="/player/:id" element={<PlayerPage />} /></Routes>
+        <Address />
       </MemoryRouter>
     </QueryClientProvider>,
   );
 }
+
+const indexOf = (name: string) => {
+  const idx = data.store.P.nm.indexOf(name);
+  expect(idx).toBeGreaterThanOrEqual(0);
+  return idx as number;
+};
+const open = (name: string, query: string) => visit(`/player/${data.store.P.id[indexOf(name)]}?${query}`);
 
 describe("Player page widgets", () => {
   it("a batter's page shows the hit-rate curve, how-out mix and phase runs", async () => {
@@ -69,4 +80,29 @@ describe("Player page widgets", () => {
     open("B Bowl1", "stat=wickets&fmt=0");
     expect(await screen.findByText("Wicket kinds", {}, { timeout: 5000 })).toBeInTheDocument();
   }, 15_000);
+});
+
+describe("Player page address", () => {
+  it("never shows a position-only link as the player it may once have named", () => {
+    const at = indexOf("HC Brook"), pid = data.store.P.id[at];
+    visit(`/player/${at}?stat=runs&fmt=0`);
+    expect(screen.getByRole("heading", { name: "This is an old player link" })).toBeInTheDocument();
+    // the holder of the number today is offered by name, with the rest of the link kept; nothing is opened for the reader
+    expect(screen.getByRole("link", { name: /^Open .*Brook/ })).toHaveAttribute("href", `/player/${pid}?stat=runs&fmt=0`);
+    expect(screen.getByTestId("address")).toHaveTextContent(`/player/${at}?stat=runs&fmt=0`);
+    expect(screen.queryByLabelText("Runs hit rate by line")).not.toBeInTheDocument();
+  });
+
+  it("goes by the id a link carries, not its position, and rewrites the address to it", async () => {
+    const pid = data.store.P.id[indexOf("HC Brook")], stale = indexOf("B Bowl1"); // an older build's number, now someone else's
+    visit(`/player/${stale}?stat=runs&fmt=0&pid=${pid}`);
+    expect(await screen.findByLabelText("Runs hit rate by line", {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.getByTestId("address")).toHaveTextContent(`/player/${pid}?stat=runs&fmt=0`);
+    expect(screen.getByTestId("address").textContent).not.toContain("pid=");
+  }, 15_000);
+
+  it("says a player is unknown rather than picking one", () => {
+    visit("/player/ffffffff");
+    expect(screen.getByRole("heading", { name: "Unknown player" })).toBeInTheDocument();
+  });
 });

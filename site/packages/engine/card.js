@@ -87,7 +87,7 @@ export function propForm(rows, line, teamName, opts = {}) {
   return out;
 }
 
-/** The line the books hang for this player (soonest match, runs first) so a /share/player/<idx> URL is not an empty name card. */
+/** The line the books hang for this player (soonest match, runs first) so a /share/player/<id> URL is not an empty name card. */
 function listedLine(pid, doc) {
   for (const stat of LISTED_STATS) {
     const fmt = bookFormatFor(doc, pid, stat, undefined, keepMsFor("Test"));

@@ -1,5 +1,6 @@
 import io
 import json
+import re
 import zipfile
 from datetime import datetime, timezone
 
@@ -1401,3 +1402,12 @@ def test_south_african_book_spellings_are_one_first_class_fixture_under_base_nam
     assert all(r["a_ix"] >= 0 and r["b_ix"] >= 0 for r in rows)
     ids = {r["a"]: r["id"] for r in rows}  # each page opens the file holding the most lines
     assert ids["Knights"] == "2026-12-27-peyper-knights-v-titans" and ids["Boland"] == "2026-12-27-rocks-v-western-province"
+
+
+def test_the_sitemap_names_players_by_permanent_id_never_by_position(tmp_path):
+    A = {"pids": ["1a000000", "9b6e1b3f"], "pstat": {"1a000000": {"n": 2}, "9b6e1b3f": {"n": 9}}, "ms": [], "events": [], "team_ix": {}, "venues": []}
+    out = tmp_path / "public" / "data"
+    out.mkdir(parents=True)
+    B.build_sitemap(out, A, {}, "https://example.test/")
+    sm = (tmp_path / "public" / "sitemap.xml").read_text()
+    assert re.findall(r"<loc>https://example\.test/player/([^<]+)</loc>", sm) == ["9b6e1b3f", "1a000000"]  # most played first

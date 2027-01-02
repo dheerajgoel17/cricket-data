@@ -16,7 +16,7 @@ vi.mock("./badges", () => ({
 
 const window = (p: number, played: number) => ({ p, hits: Math.round(p * played), played, mean: 20 });
 const row: any = {
-  idx: 1, pid: "p1", inn: 0, name: "AM Tribe", team: "Jersey", stat: "runs", line: 39.5, fmt: "ODI",
+  idx: 1, pid: "9b6e1b3f", inn: 0, name: "AM Tribe", team: "Jersey", stat: "runs", line: 39.5, fmt: "ODI",
   start: "2026-10-30T12:00:00Z", over: 1.85, quotes: [], venue: "Wankhede Stadium, Mumbai",
   season: window(0.6, 20), h2h: window(0.5, 4), ven: window(0.4, 5), l10: window(0.7, 10),
   edge: 0.051, side: "over", last: [{ v: 53, s: "hit" }, { v: 12, s: "miss" }], max: 80,
@@ -139,7 +139,7 @@ describe("PropLines", () => {
     render(<MemoryRouter><PropTable rows={[row]} win="l10" onWin={() => {}} bars soFarOf={() => null} outOf={() => false} /></MemoryRouter>);
     fireEvent.click(screen.getByRole("button", { name: "Add to watchlist" }));
     expect(screen.getByRole("button", { name: "Remove from watchlist" })).toHaveAttribute("aria-pressed", "true");
-    await waitFor(() => expect(savedKeys()).toContain("prop:1:runs:39.5:1"));
+    await waitFor(() => expect(savedKeys()).toContain("prop:@9b6e1b3f:runs:39.5:1"));
   });
 
   it("opens sign-in instead of starring when logged out", () => {
@@ -207,7 +207,7 @@ describe("PropLines", () => {
     expect(screen.getByText("No 2.00")).toBeInTheDocument();
     expect(screen.queryByText("0.5")).toBeNull();
     expect(screen.getByText("History unavailable", { selector: "li *" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "AM Tribe" }).map((a) => a.getAttribute("href"))).toContain("/player/1?stat=boundaries&line=9.5&fmt=1&start=2026-10-30T12%3A00%3A00Z");
+    expect(screen.getAllByRole("link", { name: "AM Tribe" }).map((a) => a.getAttribute("href"))).toContain("/player/9b6e1b3f?stat=boundaries&line=9.5&fmt=1&start=2026-10-30T12%3A00%3A00Z");
     await waitFor(() => expect(screen.getByRole("button", { name: "Add to watchlist" })).toBeInTheDocument());
   });
 

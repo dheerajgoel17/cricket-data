@@ -6,16 +6,13 @@ import { storeQuery } from "@/lib/data";
 import { enable, readRegistration, readSettings, saveSettings, subscribeRegistration, subscribeSettings, sync } from "@/lib/push";
 import { DEFAULT_SETTINGS, NO_WATCH, watchFromKeys, type PushSettings, type Watch } from "@/lib/push-core";
 import { fetchKeys } from "@/lib/saved";
-import { positionKey } from "@cricket/storage";
 
 async function loadWatch(client: QueryClient, uid: string | null): Promise<Watch> {
   if (!uid) return NO_WATCH;
   const keys = await fetchKeys(uid);
   if (!keys.length) return NO_WATCH;
   const { store } = (await client.ensureQueryData(storeQuery)) as any;
-  // a line saved by permanent id is watched like one saved by position
-  const here = keys.map((k) => positionKey(k, store.P.id)).filter((k): k is string => k != null);
-  return watchFromKeys(here, { pid: (i) => store.P.id[i], team: (i) => (store.teams[i] ? store.teamName(i) : undefined) });
+  return watchFromKeys(keys, { at: (pid) => store.P.id.indexOf(pid), team: (i) => (store.teams[i] ? store.teamName(i) : undefined) });
 }
 
 export function usePushSync() {

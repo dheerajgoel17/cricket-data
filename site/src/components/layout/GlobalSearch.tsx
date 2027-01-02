@@ -7,7 +7,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { Kbd } from "@/components/ui/kbd";
 import { useData } from "@/lib/data";
 import { useFixtures } from "@/hooks/useEngine";
-import { useRecents } from "@/lib/saved";
+import { parseSavedKey, useRecents } from "@/lib/saved";
 import { dayKey, dayLabel } from "@/lib/format";
 import { norm } from "@/lib/hot-lines";
 import { PlayerBadge, TeamBadge } from "@/components/app/badges";
@@ -66,7 +66,7 @@ export function SearchDialog({ open, onOpenChange, onCloseAutoFocus }: { open: b
     const games = (fixtures.data || []).filter((f: any) => f.id && (norm(f.a).includes(q) || norm(f.b).includes(q) || norm(f.series || "").includes(q))).sort((x: any, y: any) => gap(x) - gap(y)).slice(0, 4);
     return { teams: team ? [team] : [], players: rz.players(t, {}, 6) as any[], venues: rz.venues(t, 4) as any[], fixtures: games as any[] };
   }, [query, rz, fixtures.data]);
-  const seen = useMemo(() => recents.filter((k) => k.startsWith("player:")).map((k) => +k.split(":")[1]).filter((i) => i >= 0 && i < store.P.id.length).slice(0, 5), [recents, store]);
+  const seen = useMemo(() => recents.map((k) => parseSavedKey(k)).flatMap((k) => (k?.kind === "player" && k.pid ? [store.P.id.indexOf(k.pid)] : [])).filter((i) => i >= 0).slice(0, 5), [recents, store]);
   const go = (to: string) => {
     onOpenChange(false);
     setText("");
@@ -82,14 +82,14 @@ export function SearchDialog({ open, onOpenChange, onCloseAutoFocus }: { open: b
         {query === text && text.trim().length >= 2 && n === 0 && <CommandEmpty>No player, team, match or ground matches “{text.trim()}”</CommandEmpty>}
         {text.trim().length < 2 && (
           <>
-            {seen.length > 0 && <CommandGroup heading="Recently viewed">{seen.map((i) => <CommandItem key={`r${i}`} value={`recent ${i}`} onSelect={() => go(`/player/${i}`)}><PlayerBadge idx={i} size="xs" /><PlayerName idx={i} /><span className="ml-auto text-footnote text-muted-foreground">{store.teamName(store.P.tm[i])}</span></CommandItem>)}</CommandGroup>}
+            {seen.length > 0 && <CommandGroup heading="Recently viewed">{seen.map((i) => <CommandItem key={`r${i}`} value={`recent ${i}`} onSelect={() => go(store.playerPath(i))}><PlayerBadge idx={i} size="xs" /><PlayerName idx={i} /><span className="ml-auto text-footnote text-muted-foreground">{store.teamName(store.P.tm[i])}</span></CommandItem>)}</CommandGroup>}
             <CommandGroup heading="Go to">{[["Player props", "/props"], ["Fancy lines", "/fancy"], ["Fixtures", "/"], ["Tips", "/tips"], ["Leagues", "/leagues"]].map(([l, to]) => <CommandItem key={to} value={`go ${l}`} onSelect={() => go(to)}>{l}</CommandItem>)}</CommandGroup>
           </>
         )}
         {items.fixtures.length > 0 && <CommandGroup heading="Matches">{items.fixtures.map((f: any) => <CommandItem key={`f${f.id}`} value={`${text} f${f.id}`} onSelect={() => go(`/fixture/${f.id}`)}><TeamBadge name={f.a} size="xs" />{f.a} v {f.b}<span className="ml-auto text-footnote text-muted-foreground">{dayLabel(dayKey(f))}</span></CommandItem>)}</CommandGroup>}
         {items.venues.length > 0 && <CommandGroup heading="Grounds">{items.venues.map((v: any) => <CommandItem key={`v${v.idx}`} value={`${text} v${v.idx}`} onSelect={() => go(`/venue/${v.idx}`)}>{v.name}</CommandItem>)}</CommandGroup>}
         {items.teams.length > 0 && <CommandGroup heading="Teams">{items.teams.map((t: any) => <CommandItem key={`t${t.idx}`} value={`${text} t${t.idx}`} onSelect={() => go(`/team/${t.idx}`)}><TeamBadge name={t.name} size="xs" />{t.name}</CommandItem>)}</CommandGroup>}
-        {items.players.length > 0 && <CommandGroup heading="Players">{items.players.map((p: any) => <CommandItem key={`p${p.idx}`} value={`${text} p${p.idx}`} onSelect={() => go(`/player/${p.idx}`)}><PlayerBadge idx={p.idx} size="xs" /><PlayerName idx={p.idx} always fallback={p.name} /><span className="ml-auto text-footnote text-muted-foreground">{store.teamName(p.team)}</span></CommandItem>)}</CommandGroup>}
+        {items.players.length > 0 && <CommandGroup heading="Players">{items.players.map((p: any) => <CommandItem key={`p${p.idx}`} value={`${text} p${p.idx}`} onSelect={() => go(store.playerPath(p.idx))}><PlayerBadge idx={p.idx} size="xs" /><PlayerName idx={p.idx} always fallback={p.name} /><span className="ml-auto text-footnote text-muted-foreground">{store.teamName(p.team)}</span></CommandItem>)}</CommandGroup>}
       </CommandList>
     </CommandDialog>
   );

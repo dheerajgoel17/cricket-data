@@ -188,15 +188,16 @@ export function pages({ site, index, fixtures, sitemap }) {
   }
   const names = { player: index?.players?.nm || [], team: (index?.teams || []).map((t) => (t.g ? `${t.n} Women` : t.n)), league: index?.events || [], venue: index?.venues || [] };
   const seen = { player: 0, team: 0, league: 0, venue: 0 };
+  const playerAt = new Map((index?.players?.id || []).map((id, i) => [id, i]));
   for (const p of sitemap) {
-    const m = /^\/(player|team|league|venue)\/(\d+)$/.exec(p);
+    const m = /^\/(player)\/([0-9a-f]{8})$/.exec(p) || /^\/(team|league|venue)\/(\d+)$/.exec(p); // players by permanent id
     if (!m || seen[m[1]] >= LIMITS[m[1]]) continue;
-    const name = names[m[1]][Number(m[2])];
+    const name = names[m[1]][m[1] === "player" ? playerAt.get(m[2]) : Number(m[2])];
     if (!name) continue;
     seen[m[1]]++;
     const title = { player: `${name}: stats, hit rates and form`, team: `${name}: stats and player grid`, league: `${name}: stats, top run-scorers, wicket-takers and totals`, venue: `${name}: ground stats` }[m[1]];
     const ldType = { player: { "@type": "Person", jobTitle: "Cricketer" }, team: { "@type": "SportsTeam", sport: "Cricket" }, league: { "@type": "SportsOrganization", sport: "Cricket" }, venue: { "@type": "Place" } }[m[1]];
-    const card = m[1] === "player" ? { p: m[2] } : m[1] === "venue" ? { v: m[2] } : null;
+    const card = m[1] === "player" ? { pid: m[2] } : m[1] === "venue" ? { v: m[2] } : null;
     out.push([`${m[1]}/${m[2]}`, { title, description: pageMeta(p, title).description, url: abs(p), ogUrl: (m[1] === "player" || m[1] === "venue") ? abs(`/share/${m[1]}/${m[2]}`) : "", image: card && site ? `${site}${cardPath(card)}` : image, h1: title,
       jsonld: [{ "@context": "https://schema.org", ...ldType, name, url: abs(p) || undefined }, ...(site ? [crumbs(site, [[BRAND, "/"], [name, p]])] : [])] }]);
   }

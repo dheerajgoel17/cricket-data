@@ -115,7 +115,7 @@ function LeaderCard({ l, test, width }: { l: any; test: boolean; width: number }
   const r = l.row, team = store.teams[r.t]?.n ?? "";
   const who = playerLabel(store, names, r.p);
   return (
-    <Press scale={1} onPress={() => push(`/player/${r.p}`)} accessibilityRole="button" accessibilityLabel={`${l.label}: ${who}, ${r.v}`} style={({ pressed }) => [styles.leader, { width }, pressed && state.pressed]}>
+    <Press scale={1} onPress={() => push(store.playerPath(r.p!))} accessibilityRole="button" accessibilityLabel={`${l.label}: ${who}, ${r.v}`} style={({ pressed }) => [styles.leader, { width }, pressed && state.pressed]}>
       <Text style={styles.cap}>{l.label}</Text>
       <View style={styles.leaderRow}>
         <PlayerAvatar pid={store.P.id[r.p]} team={team} test={test} size={52} name={who} />
@@ -157,7 +157,7 @@ function BoardCard({ b }: { b: any }) {
         const name = player ? playerLabel(store, names, r.p) : store.teamName(r.t, true);
         const sub = r.m == null ? (player ? side(r.t) : "") : `${player ? `${side(r.t)} ` : ""}v ${side(r.q)}${r.date ? ` · ${day(r.date, false)}` : ""}`;
         return (
-          <Press scale={1} key={`${r.rank}-${r.p ?? r.t}-${r.m ?? ""}`} disabled={!player} onPress={() => push(`/player/${r.p}`)} accessibilityRole={player ? "button" : "text"} style={({ pressed }) => [styles.tr, styles.trSep, pressed && state.pressed]}>
+          <Press scale={1} key={`${r.rank}-${r.p ?? r.t}-${r.m ?? ""}`} disabled={!player} onPress={() => push(store.playerPath(r.p!))} accessibilityRole={player ? "button" : "text"} style={({ pressed }) => [styles.tr, styles.trSep, pressed && state.pressed]}>
             <Text style={[styles.rank, { width: 22 }]}>{r.rank}</Text>
             <View style={styles.who}>
               {player ? <PlayerAvatar pid={store.P.id[r.p]} team={crest} size={32} name={name} /> : <TeamBadge name={crest} size={32} />}

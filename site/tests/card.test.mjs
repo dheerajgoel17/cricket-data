@@ -129,6 +129,9 @@ test("share paths name the player, his stat and line, or a fixture, and nothing 
   assert.deepEqual(parseShare("venue/3"), { card: { v: "3" }, page: "/venue/3" });
   assert.deepEqual(parseShare("player%2F12"), { card: { p: "12" }, page: "/player/12" });
   assert.equal(parseShare("player/x"), null);
+  // a player by permanent id, including one whose id is all digits
+  assert.deepEqual(parseShare("player/9b6e1b3f/runs/24.5"), { card: { pid: "9b6e1b3f", stat: "runs", line: "24.5" }, page: "/player/9b6e1b3f?stat=runs&line=24.5" });
+  assert.deepEqual(parseShare("player/01234567"), { card: { pid: "01234567" }, page: "/player/01234567" });
   assert.equal(parseShare("admin/1"), null);
   assert.equal(parseShare("player/12/runs/abc").card.stat, undefined); // a line that is not a number is dropped
 });

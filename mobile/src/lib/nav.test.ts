@@ -10,8 +10,8 @@ describe("links", () => {
     expect(playerPath({ idx: 197, stat: "runs", line: 28.5, fmt: "ODI", start: "2026-11-04T02:00:00Z" })).toBe("/player/197?stat=runs&line=28.5&fmt=1&start=2026-11-04T02%3A00%3A00Z");
   });
 
-  test("a row's id travels with the link, so an older player list cannot open someone else", () => {
-    expect(playerPath({ idx: 7, pid: "ab12", stat: "runs", line: 1.5, fmt: "T20" })).toBe("/player/7?stat=runs&line=1.5&fmt=0&pid=ab12");
+  test("the link names the player by permanent id, so an older player list cannot open someone else", () => {
+    expect(playerPath({ idx: 7, pid: "ab12cd34", stat: "runs", line: 1.5, fmt: "T20" })).toBe("/player/ab12cd34?stat=runs&line=1.5&fmt=0");
   });
 
   test("an Under row opens its page on Under", () => {

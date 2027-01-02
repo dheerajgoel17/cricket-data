@@ -7,13 +7,14 @@ import { ROUTES, UNLISTED, fullTitle, pageMeta, clipDesc, shareMetas, THEME, CAR
 const TPL = "<html><head><!--seo-head--></head><body><div id=\"root\"><!--seo-body--></div></body></html>";
 const BLOG_TPL = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const fx = [{ id: "2026-10-29-afghanistan-v-zimbabwe", a: "Afghanistan", b: "Zimbabwe", start: "2026-10-29T14:30Z", venue: "Sharjah Cricket Stadium, Sharjah", status: "Upcoming" }];
-const index = { players: { nm: ["A Name", "Harry Brook"] }, teams: [{ n: "India", g: 0 }, { n: "India", g: 1 }], events: ["Global T20 Canada 2026"], venues: ["Sharjah Cricket Stadium, Sharjah"] };
+const index = { players: { id: ["0a1b2c3d", "9b6e1b3f"], nm: ["A Name", "Harry Brook"] }, teams: [{ n: "India", g: 0 }, { n: "India", g: 1 }], events: ["Global T20 Canada 2026"], venues: ["Sharjah Cricket Stadium, Sharjah"] };
 const SITE = "https://fancy.cash";
 
 test("titles carry the brand once, and a page that names itself gets a description built from the name", () => {
   assert.equal(fullTitle("About"), "About | Fancy.cash");
   assert.equal(fullTitle("Fancy.cash: free cricket"), "Fancy.cash: free cricket");
-  assert.match(pageMeta("/player/1", "Harry Brook: stats, hit rates and form | Fancy.cash").description, /^Harry Brook: hit rates over any line, recent form and listed lines/);
+  assert.equal(pageMeta("/player/1").noindex, true); // an old link by position
+  assert.match(pageMeta("/player/9b6e1b3f", "Harry Brook: stats, hit rates and form | Fancy.cash").description, /^Harry Brook: hit rates over any line, recent form and listed lines/);
   assert.equal(pageMeta("/about", "x").description, ROUTES.about.description);
   assert.equal(pageMeta("/privacy-policy", "x").description, UNLISTED["privacy-policy"].description);
   assert.equal(pageMeta("/privacy-policy").noindex, true);
@@ -43,7 +44,7 @@ test("share tags cover Facebook, X, LinkedIn, WhatsApp, Discord and Slack: image
 });
 
 test("every page gets its own title, description, canonical link and structured data", () => {
-  const list = pages({ site: SITE, index, fixtures: fx, sitemap: ["/", "/player/1", "/team/1", "/league/0", "/player/9", "/venue/0"] });
+  const list = pages({ site: SITE, index, fixtures: fx, sitemap: ["/", "/player/9b6e1b3f", "/team/1", "/league/0", "/player/ffffffff", "/player/1", "/venue/0"] });
   const by = Object.fromEntries(list);
   const f = render(TPL, by["fixture/2026-10-29-afghanistan-v-zimbabwe"]);
   assert.match(f, /<title>Afghanistan v Zimbabwe: stats, props and listed lines \| Fancy.cash<\/title>/);
@@ -57,9 +58,10 @@ test("every page gets its own title, description, canonical link and structured 
   assert.equal(event.offers, undefined); // no tickets are sold here
   assert.match(f, /Sharjah Cricket Stadium/);
   assert.match(f, /<h1>Afghanistan v Zimbabwe/);
-  assert.match(render(TPL, by["player/1"]), /<title>Harry Brook: stats, hit rates and form/);
+  assert.match(render(TPL, by["player/9b6e1b3f"]), /<title>Harry Brook: stats, hit rates and form/);
+  assert.match(render(TPL, by["player/9b6e1b3f"]), /og:url" content="https:\/\/fancy.cash\/share\/player\/9b6e1b3f"/);
   assert.match(render(TPL, by["team/1"]), /India Women: stats and player grid/); // the women's side keeps its name
-  assert.ok(by["league/0"] && !by["player/9"]); // a player the data does not know gets no page
+  assert.ok(by["league/0"] && !by["player/ffffffff"] && !by["player/1"]); // a player the data does not know, or a position, gets no page
   assert.match(render(TPL, by["venue/0"]), /<title>Sharjah Cricket Stadium, Sharjah: ground stats/);
   assert.ok(!by.saved && !by.privacy && !by.docs);
   // the legal and contact pages have their own title and text, not the home page's

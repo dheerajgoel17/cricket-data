@@ -61,17 +61,24 @@ export function saveCombo(list, name, query, max = 20) {
 
 export const removeCombo = (list, name) => list.filter((c) => c.name !== name);
 
-// ---- saved keys that name a player by permanent id -------------------------------------------------------------------------------------------
-// A position in the data moves between builds, so keys are to name a player by permanent id (`player:@<pid>`, `prop:@<pid>:<stat>:<line>:<fmt>`).
-// This build only reads that form; it still writes positions, so an installed app and an open tab keep working while both forms exist.
+// ---- saved players and lines ---------------------------------------------------------------------------------------------------------------------
+// A saved player or line names the player by permanent id: `player:@<pid>`, `prop:@<pid>:<stat>:<line>:<fmt>`. Keys written before 1 Jan 2027 hold a
+// position in the data instead (`player:<n>`), which may belong to someone else by now: they are reported as `legacy` and never resolved to a player.
+// The `@` keeps installed app builds, which read that part as a number, from taking a new key for a position.
+export const playerKey = (pid) => `player:@${pid}`;
+export const propKey = (pid, stat, line, fmt) => `prop:@${pid}:${stat}:${line}:${fmt}`;
 
-/** A saved or recent key in this build's position form. A key naming a player by id is translated, any other is returned as it is; null when the id is not in this data. */
-export function positionKey(key, ids) {
-  const hit = /^(player|prop):@([0-9a-f]{8})(?=:|$)/.exec(String(key));
-  if (!hit) return key;
-  const at = ids ? ids.indexOf(hit[2]) : -1;
-  return at < 0 ? null : `${hit[1]}:${at}${String(key).slice(hit[0].length)}`;
+/**
+ * `{ kind: "player" | "prop", pid, stat?, line?, fmt? }`, `{ kind, legacy: true, ... }` for a position-only key, null for anything else (teams included).
+ * @param {string} key
+ * @returns {{ kind: "player", pid?: string, legacy?: boolean } | { kind: "prop", pid?: string, legacy?: boolean, stat: string, line: number, fmt: number } | null}
+ */
+export function parseSavedKey(key) {
+  const [kind, who = "", stat, line, fmt] = String(key).split(":");
+  if (kind !== "player" && kind !== "prop") return null;
+  const pid = /^@[0-9a-f]{8}$/.test(who) ? who.slice(1) : null;
+  if (!pid && !/^\d+$/.test(who)) return null;
+  const whose = pid ? { pid } : { legacy: true };
+  if (kind === "player") return { kind: "player", ...whose };
+  return stat && line !== undefined && fmt !== undefined ? { kind: "prop", ...whose, stat, line: Number(line), fmt: Number(fmt) } : null;
 }
-
-/** The saved entries that mean `key`, in whichever form each was written. */
-export const heldAs = (list, key, ids) => list.filter((k) => k === key || positionKey(k, ids) === key);

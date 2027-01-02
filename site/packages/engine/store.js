@@ -200,6 +200,8 @@ export class Store {
   }
   venueName(i) { return this.venues[i]; }
   playerName(i) { return this.P.nm[i]; }
+  /** The address of a player's page: by permanent id, never by position (`player-ref.js`). */
+  playerPath(i) { return `/player/${this.P.id[i] ?? i}`; }
   genderOfTeam(i) { return this.teams[i]?.g ?? 0; }
 
   /** home / away / neutral for team `t` in match `m`; null when the host is unknown. */

@@ -52,9 +52,10 @@ function useScorecardPlayers(sides?: Side[], match?: any) {
 }
 
 function Who({ name, idx, short, strike, style }: { name: string; idx?: number; short?: boolean; strike?: boolean; style?: object }) {
+  const store = useStorePeek()?.store;
   const text = (short ? shortName(name) : name) + (strike ? "*" : "");
   const label = <Text style={[styles.name, strike && { color: color.primary }, style]} numberOfLines={1}>{text}</Text>;
-  return idx != null ? <Press scale={0.97} hitSlop={NAME_SLOP} onPress={() => push(`/player/${idx}`)} accessibilityRole="link" accessibilityLabel={name}>{label}</Press> : label;
+  return idx != null && store ? <Press scale={0.97} hitSlop={NAME_SLOP} onPress={() => push(store.playerPath(idx))} accessibilityRole="link" accessibilityLabel={name}>{label}</Press> : label;
 }
 
 const ov = (p: any) => {

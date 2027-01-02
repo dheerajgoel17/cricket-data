@@ -1348,13 +1348,13 @@ def journal_dates() -> dict[str, str]:
 
 
 def build_sitemap(out: Path, A: dict, names: dict[str, str], site_url: str, fixtures: list[dict] | None = None) -> int:
-    """sitemap.xml + robots.txt next to the site (real paths such as /player/12: the app uses path routes)."""
+    """sitemap.xml + robots.txt next to the site (real paths such as /player/<id>: the app uses path routes)."""
     if not site_url:
         return 0
     base = site_url.rstrip("/")
     urls = [f"{base}/{p}" for p in ("", "props", "fancy", "leagues", "players", "umpires", "teams", "competitions", "trends", "odds", "glossary", "about", "pair")]
     top = sorted(range(len(A["pids"])), key=lambda i: -A["pstat"][A["pids"][i]]["n"])[:3000]
-    urls += [f"{base}/player/{i}" for i in top]
+    urls += [f"{base}/player/{A['pids'][i]}" for i in top]  # by permanent id: a position moves between builds
     uids = A.get("uids") or []
     ustat = A.get("ustat") or {}
     utop = sorted(range(len(uids)), key=lambda i: -ustat.get(uids[i], {}).get("n", 0))[:800]

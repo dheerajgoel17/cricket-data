@@ -363,6 +363,7 @@
       "mobile/src/ui/player-avatar.tsx",
       "mobile/src/ui/segmented.tsx",
       "mobile/src/ui/side-book.tsx",
+      "mobile/src/ui/button.tsx",
       "mobile/src/ui/animated-toolbar.tsx",
       "mobile/src/ui/star.tsx",
       "mobile/src/ui/team-badge.tsx",

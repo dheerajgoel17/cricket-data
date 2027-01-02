@@ -155,7 +155,7 @@ type PairRow = { opp: number; balls: number; runs: number; outs: number; sr: num
 type PairSide = { side: keyof typeof PAIR_SIDES; cover: { covered: number; total: number }; rows: PairRow[] };
 
 /** `sheet`: the next opponent's sheet the rows are narrowed to ("Sharks squad"); the full table below it carries the coverage note. */
-function PairTable({ side, rows, cover, fmt, name, sheet }: PairSide & { fmt: string; name: (opp: number) => string; sheet?: string }) {
+function PairTable({ side, rows, cover, fmt, name, path, sheet }: PairSide & { fmt: string; name: (opp: number) => string; path: (opp: number) => string; sheet?: string }) {
   const [all, setAll] = useState(false);
   const { column } = PAIR_SIDES[side];
   const label = sheet ? `In the ${sheet}: ${PAIR_SIDES[side].label.toLowerCase()}` : PAIR_SIDES[side].label;
@@ -164,7 +164,7 @@ function PairTable({ side, rows, cover, fmt, name, sheet }: PairSide & { fmt: st
     <View style={styles.block} accessibilityLabel={label}>
       <Text style={styles.sub}>{label} · {rows.length}</Text>
       <DataTable bleed columns={[column, "Balls", "Runs", "Outs", "SR", "Dot", "4s+6s"]} flex={[2.2, 1, 1, 1, 1, 1, 1]}
-        onRowPress={(i) => push(`/player/${shown[i].opp}?fmt=${FORMATS.indexOf(fmt)}`)}
+        onRowPress={(i) => push(`${path(shown[i].opp)}?fmt=${FORMATS.indexOf(fmt)}`)}
         rows={shown.map((r) => [name(r.opp), r.balls, r.runs, r.outs, r.low || r.sr == null ? "-" : r.sr.toFixed(0), share(r.low ? null : r.dot), share(r.low ? null : r.boundary)])} />
       {rows.length > PAIRS_SHOWN ? <View style={styles.more}><Button variant="secondary" size="sm" label={all ? "Show fewer" : `Show all ${rows.length}`} onPress={() => setAll(!all)} /></View> : null}
       {sheet ? null : <Text style={styles.caption}>Ball-by-ball for {cover.covered} of {cover.total} {fmt} innings. Runs off the bat; outs are the bowler’s wickets, so no run outs. Rates from {MIN_SAMPLE} balls.</Text>}
@@ -191,9 +191,9 @@ export function PlayerHeadToHead({ store, playerIdx, fmt, facing }: { store: any
         <Text style={styles.title} accessibilityRole="header">Head to head</Text>
         <Text style={styles.aside}>{fmt} career</Text>
       </View>
-      {next.map((s) => <PairTable key={`next-${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={name} sheet={sheet} />)}
+      {next.map((s) => <PairTable key={`next-${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={name} path={(o) => store.playerPath(o)} sheet={sheet} />)}
       {facing && !next.length ? <Text style={styles.sub}>No balls on record against anyone in the {sheet}.</Text> : null}
-      {q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={name} />)}
+      {q.data.map((s) => <PairTable key={`${s.side}-${playerIdx}-${fmt}`} {...s} fmt={fmt} name={name} path={(o) => store.playerPath(o)} />)}
     </View>
   );
 }

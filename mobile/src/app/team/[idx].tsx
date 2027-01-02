@@ -106,7 +106,7 @@ export default function Team() {
       )}
       <View style={[styles.chrome, { paddingTop: inset.top }]}>
         <ChromeScrim y={y} target={target} />
-        <PageHeader title={name} titleStyle={titleFx} subtitleStyle={subFx} subtitle={known ? (store.teams[i].g ? "Women's cricket" : "Men's cricket") : undefined} right={known ? <StarButton idx={i} kind="team" /> : undefined} />
+        <PageHeader title={name} titleStyle={titleFx} subtitleStyle={subFx} subtitle={known ? (store.teams[i].g ? "Women's cricket" : "Men's cricket") : undefined} right={known ? <StarButton idx={i} /> : undefined} />
       </View>
       <TabFade withTabBar={false} />
     </PageAtmosphere>

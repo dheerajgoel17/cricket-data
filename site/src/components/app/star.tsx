@@ -2,7 +2,8 @@ import { StarIcon as StarOutline } from "@heroicons/react/24/outline";
 import { StarIcon as StarSolid } from "@heroicons/react/24/solid";
 import { toast } from "sonner";
 import { motion } from "motion/react";
-import { propKey, useSaved } from "@/lib/saved";
+import { playerKey, propKey, useSaved } from "@/lib/saved";
+import { useData } from "@/lib/data";
 import { useAuth } from "@/lib/auth";
 import { tap } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,8 @@ function StarMark({ on, className }: { on: boolean; className?: string }) {
 export function StarButton({ kind, idx, className }: { kind: "player" | "team"; idx: number; className?: string }) {
   const { has, toggle } = useSaved();
   const { user, openSignIn } = useAuth();
-  const key = `${kind}:${idx}`;
+  const { store } = useData();
+  const key = kind === "player" ? playerKey(store.P.id[idx]) : `team:${idx}`;
   const on = has(key);
   return (
     <motion.button type="button" aria-label={on ? "Remove from watchlist" : "Save"} aria-pressed={on} whileTap={{ scale: 0.88 }} whileHover={{ scale: 1.06 }}
@@ -32,10 +34,10 @@ export function StarButton({ kind, idx, className }: { kind: "player" | "team"; 
 }
 
 /** Watchlist star for one priced line. Logged out: opens sign-in; never navigates. */
-export function PropStar({ idx, stat, line, fmt, className }: { idx: number; stat: string; line: number; fmt: number; className?: string }) {
+export function PropStar({ pid, stat, line, fmt, className }: { pid: string; stat: string; line: number; fmt: number; className?: string }) {
   const { has, toggle } = useSaved();
   const { user, openSignIn } = useAuth();
-  const key = propKey(idx, stat, line, fmt);
+  const key = propKey(pid, stat, line, fmt);
   const on = has(key);
   return (
     <button type="button" aria-label={on ? "Remove from watchlist" : "Add to watchlist"} aria-pressed={on}

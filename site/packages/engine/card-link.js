@@ -1,5 +1,5 @@
 // Turns a pasted link into what the poster endpoint takes (pure; shared by the card tool page and its tests).
-//   player: /player/<idx>?stat=runs&line=24.5[&side=under] · /share/player/<idx>/<stat>/<line>[/under] · /card/vN/player|pid/<..>/<stat>/<line>[/under].jpg
+//   player: /player/<id>?stat=runs&line=24.5[&side=under] · /share/player/<id>/<stat>/<line>[/under] · /card/vN/player|pid/<..>/<stat>/<line>[/under].jpg
 //   fancy:  /fixture/<id>/fancy?fm=match_sixes&sc=-1 (sc = team index, absent = the whole match)
 // Returns { kind: "player", p | pid, stat, line, side? } | { kind: "fancy", f, fm, sc } | null. A player link with no stat/line has `stat` and `line` null (the endpoint then uses his booked prop).
 const num = (s) => (s != null && s !== "" && Number.isFinite(Number(s)) ? Number(s) : null);
@@ -16,7 +16,7 @@ export function parseCardLink(input) {
   }
   if (seg[0] === "player" || seg[0] === "pid") {
     const id = seg[1] || "";
-    const who = /^\d+$/.test(id) && seg[0] === "player" ? { p: Number(id) } : /^[0-9a-f]{8}$/.test(id) ? { pid: id } : null;
+    const who = /^[0-9a-f]{8}$/.test(id) ? { pid: id } : /^\d{1,6}$/.test(id) && seg[0] === "player" ? { p: Number(id) } : null; // the id first: it may be all digits
     if (!who) return null;
     const stat = seg[2] || sp.get("stat") || null, line = num(seg[3] ?? sp.get("line"));
     const sideRaw = seg[4] || sp.get("side") || null;

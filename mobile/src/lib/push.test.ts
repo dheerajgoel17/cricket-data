@@ -32,8 +32,11 @@ beforeAll(() => {
 });
 
 test("saved keys become ids and names; what the data does not know is left out", () => {
-  const w = watchFromKeys(["prop:0:runs:24.5:0", "player:1", "team:0", "prop:9:runs:1.5:0", "junk"], { pid: (i) => ["p0", "p1"][i], team: (i) => ["Alpha"][i] });
-  expect(w).toEqual({ lines: [{ pid: "p0", stat: "runs", line: 24.5, fmt: "T20", idx: 0 }], players: ["p1"], teams: ["Alpha"] });
+  const ids = ["000000a0", "000000a1"];
+  const keys = ["prop:@000000a0:runs:24.5:0", "player:@000000a1", "team:0", "prop:@ffffffff:runs:1.5:0", "junk"];
+  // keys saved by position name no one for sure: they are never read as whoever holds that number now
+  const w = watchFromKeys([...keys, "prop:0:wickets:1.5:0", "player:0"], { at: (pid) => ids.indexOf(pid), team: (i) => ["Alpha"][i] });
+  expect(w).toEqual({ lines: [{ pid: "000000a0", stat: "runs", line: 24.5, fmt: "T20", idx: 0 }], players: ["000000a1"], teams: ["Alpha"] });
 });
 
 test("quiet hours go to the server as UTC minutes, or not at all", () => {
@@ -43,7 +46,7 @@ test("quiet hours go to the server as UTC minutes, or not at all", () => {
 });
 
 test("a tap opens only the app's own screens", () => {
-  for (const url of ["/saved", "/fixture/2026-12-24-a-v-b", "/player/7?stat=runs&line=24.5&fmt=0&pid=p1"]) expect(appPathFromData({ url })).toBe(url);
+  for (const url of ["/saved", "/fixture/2026-12-24-a-v-b", "/player/7?stat=runs&line=24.5&fmt=0&pid=p1", "/player/0a1b2c3d?stat=runs"]) expect(appPathFromData({ url })).toBe(url);
   for (const url of ["https://example.com", "//x", "/auth/callback", "/fixture/../saved/x", 4, undefined]) expect(appPathFromData({ url })).toBeNull();
 });
 

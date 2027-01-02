@@ -114,7 +114,7 @@ function SquadList({ live, store, identity, gender, names }: { live?: any; store
             <li key={`${p.id || p.name}-${i}`} className="relative after:absolute after:bottom-0 after:left-[calc(var(--gutter)+3.5rem)] after:right-0 after:h-px after:bg-hairline last:after:hidden">
               {idx != null ? (
               <Item asChild size="sm" className="rounded-none border-0 px-gutter py-snug transition-colors active:bg-accent">
-                <Link to={`/player/${idx}`} aria-label={`${p.name} player page`}>
+                <Link to={store.playerPath(idx)} aria-label={`${p.name} player page`}>
                 <ItemMedia><PlayerFace idx={idx} size="md" /></ItemMedia>
                 <ItemContent className="min-w-0 gap-hair">
                   <ItemTitle className="max-w-full"><span className="truncate">{p.name || "–"}</span></ItemTitle>

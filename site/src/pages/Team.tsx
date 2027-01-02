@@ -43,13 +43,14 @@ const BARS = 8;
 const matchCount = (n: number) => `${n} ${n === 1 ? "match" : "matches"}`;
 
 function Leaders({ teamIdx, fmt }: { teamIdx: number; fmt: string }) {
+  const { store } = useData();
   const figures = useSquadFigures(teamIdx, fmt).data;
   if (!figures) return null;
   const card = (title: string, key: "runs" | "wkts", sub: (f: any) => string) => {
     const rows = squadLeaders(figures, key) as any[];
     return rows.length ? (
       <InsightCard title={title} aside={`Last ${TEAM_WINDOW} ${fmt}`}>
-        <RankRows rows={rows.map((f) => ({ key: f.p, to: `/player/${f.p}?fmt=${FORMATS.indexOf(fmt)}`, media: <PlayerBadge idx={f.p} size="md" />, title: <PlayerName idx={f.p} />, sub: sub(f), value: f[key] }))} />
+        <RankRows rows={rows.map((f) => ({ key: f.p, to: `${store.playerPath(f.p)}?fmt=${FORMATS.indexOf(fmt)}`, media: <PlayerBadge idx={f.p} size="md" />, title: <PlayerName idx={f.p} />, sub: sub(f), value: f[key] }))} />
       </InsightCard>
     ) : null;
   };

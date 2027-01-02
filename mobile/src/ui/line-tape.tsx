@@ -100,7 +100,7 @@ export function LineTape() {
   const open = (m: TickerMove) => {
     if (m.fixture) return push(`/fixture/${m.fixture}`);
     const i = m.t === "line" ? (store?.P?.id || []).indexOf(m.pid) : -1;
-    if (i >= 0) return push(`/player/${i}?stat=${m.stat}&line=${m.what === "line" ? m.to : m.line}&fmt=${fmtIndex(m.fmt as any)}&start=${encodeURIComponent(m.start_utc)}${m.inn ? `&scope=${m.inn}` : ""}`);
+    if (i >= 0) return push(`/player/${m.pid}?stat=${m.stat}&line=${m.what === "line" ? m.to : m.line}&fmt=${fmtIndex(m.fmt as any)}&start=${encodeURIComponent(m.start_utc)}${m.inn ? `&scope=${m.inn}` : ""}`);
     const f = (fixtures.data || []).find((x: any) => x.id && sameFixture(m, x, lines.data));
     if (f) push(`/fixture/${f.id}${m.t === "fancy" ? "?tab=fancy" : ""}`);
   };

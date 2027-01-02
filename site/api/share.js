@@ -1,10 +1,11 @@
-// GET /share/player/<idx>[/<stat>/<line>[/under]]  or  /share/fixture/<id>  or  /share/venue/<idx>
+// GET /share/player/<player id>[/<stat>/<line>[/under]]  or  /share/fixture/<id>  or  /share/venue/<idx>
 // (vercel.json rewrites to /api/share?path=...) -> a tiny page link previews read:
 // the title, description and the dynamic card. The JPEG is in the body too (tap it for the real page).
 // No meta-refresh and no location.replace: crawlers that run scripts would follow those and then read the app shell.
 // A person opening the link in a browser gets a server-side 302 to the real page instead (decided on the request headers,
 // so the response is never cached at the edge); preview bots and anything that is not a browser get the tags page, with an Open button.
 import { cardFields, cardPath, cardText } from "@cricket/engine/card.js";
+import { isPid } from "@cricket/engine/player-ref.js";
 import { shareMetas } from "../src/lib/seo.js";
 import { loadData } from "./load-data.js";
 
@@ -15,10 +16,11 @@ export function parseShare(path) {
   let raw = String(path || "");
   try { raw = decodeURIComponent(raw); } catch { /* keep raw */ }
   const seg = raw.split("/").filter(Boolean);
-  if (seg[0] === "player" && /^\d+$/.test(seg[1] || "")) {
+  if (seg[0] === "player" && (isPid(seg[1]) || /^\d{1,6}$/.test(seg[1] || ""))) { // a position is still drawn for links already sent; its page says it is an old link
+    const who = isPid(seg[1]) ? { pid: seg[1] } : { p: seg[1] };
     const withLine = seg[2] && seg[3] && Number.isFinite(Number(seg[3]));
     const side = seg[4] === "under" || seg[4] === "over" ? seg[4] : null;
-    const card = withLine ? { p: seg[1], stat: seg[2], line: seg[3], ...(side ? { side } : {}) } : { p: seg[1] };
+    const card = withLine ? { ...who, stat: seg[2], line: seg[3], ...(side ? { side } : {}) } : who;
     const q = withLine ? `?stat=${encodeURIComponent(seg[2])}&line=${encodeURIComponent(seg[3])}${side === "under" ? "&side=under" : ""}` : "";
     return { card, page: `/player/${seg[1]}${q}` };
   }

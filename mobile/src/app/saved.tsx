@@ -7,7 +7,7 @@ import { rowStatLabel } from "@cricket/engine/props-view.js";
 import { useAuth } from "@/lib/auth";
 import { push } from "@/lib/nav";
 import { playerLabel } from "@/lib/player-label";
-import { parsePropKey, useSaved } from "@/lib/saved";
+import { parseSavedKey, useSaved } from "@/lib/saved";
 import { useStore } from "@/lib/use-store";
 import { Button } from "@/ui/button";
 import { ExpandableFab } from "@/ui/expandable-fab";
@@ -34,20 +34,31 @@ type Line = { id: string; key: string; idx: number; stat: string; line: number; 
 export default function Saved() {
   const inset = useScreenInsets(false);
   const { user, openSignIn } = useAuth();
-  const { list, toggle, clearAll } = useSaved();
+  const { list, toggle, clearAll, removeKeys } = useSaved();
   const stats = useStore();
   const store: any = stats.data?.store;
   const lines = useMemo<Line[]>(() => list.flatMap((key) => {
-    const p = parsePropKey(key);
-    return p ? [{ id: key, key, idx: p.idx, stat: p.stat, line: p.line, fmt: FORMATS[p.fmt] ?? "" }] : [];
+    const p = parseSavedKey(key);
+    const idx = p?.kind === "prop" && p.pid && store ? store.P.id.indexOf(p.pid) : -1;
+    return p?.kind === "prop" && idx >= 0 ? [{ id: key, key, idx, stat: p.stat, line: p.line, fmt: FORMATS[p.fmt] ?? "" }] : [];
+  }), [list, store]);
+  // saved by position before 1 Jan 2027: the number may be someone else's by now, so the line is described without a name and never shown as a player's
+  const old = useMemo(() => list.flatMap((key) => {
+    const p = parseSavedKey(key);
+    return p?.legacy ? [{ key, text: p.kind === "prop" ? `${rowStatLabel(p.stat)} ${p.line} (${FORMATS[p.fmt] ?? ""})` : "a player" }] : [];
   }), [list]);
+  const notice = old.length ? (
+    <EmptyState compact title={old.length === 1 ? "1 older saved item is hidden" : `${old.length} older saved items are hidden`}
+      body={`Player links have changed and these no longer say for sure who they meant: ${old.map((o) => o.text).join(", ")}. Save them again, then remove the old ones.`}
+      action={<Button size="sm" variant="secondary" label="Remove old items" onPress={() => { removeKeys(old.map((o) => o.key)); toast("Removed"); }} />} />
+  ) : null;
 
   const body = !user ? (
     <EmptyState title="Sign in to see your saved lines" body="Lines you star or swipe to save are kept on your account." action={<Button label="Sign in" onPress={openSignIn} />} />
   ) : !store ? <Working label="Loading…" fill /> : !lines.length ? (
-    <EmptyState title="No saved lines yet" body="Swipe a prop row left, or tap its star, to keep the line here." />
+    notice ?? <EmptyState title="No saved lines yet" body="Swipe a prop row left, or tap its star, to keep the line here." />
   ) : (
-    <WalletStack
+    <>{notice}<WalletStack
       data={lines}
       inset={{ top: space.snug, bottom: inset.bottom + space.stack + FAB_ROOM }}
       renderCard={(l) => (
@@ -65,7 +76,7 @@ export default function Saved() {
       )}
       renderDetails={(l, { close }) => (
         <View style={styles.actions}>
-          <Button flex={1} label="Open player" onPress={() => push("/player/" + l.idx)} />
+          <Button flex={1} label="Open player" onPress={() => push(store.playerPath(l.idx))} />
           <Button flex={1} variant="secondary" label="Remove" onPress={() => {
             close();
             // the card settles back first, then leaves the list
@@ -73,7 +84,7 @@ export default function Saved() {
           }} />
         </View>
       )}
-    />
+    /></>
   );
   return (
     <PageAtmosphere style={{ paddingTop: inset.top }}>

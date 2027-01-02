@@ -4,11 +4,11 @@ import { FilterSheet } from "@/components/app/filter-sheet";
 import { LineTrail } from "@/components/app/market-panel";
 import { useLinesLive } from "@/hooks/useLinesLive";
 import { InPlayBadge } from "@/components/app/live-spot";
-import { isPid } from "@cricket/engine/player-ref.js";
 import { playerLines } from "@cricket/engine/inplay-lines.js";
 import { FilterButton } from "@/components/app/chip";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
+import { playerRef } from "@cricket/engine/player-ref.js";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "motion/react";
 import { InformationCircleIcon, ArrowUpOnSquareIcon } from "@heroicons/react/24/outline";
@@ -120,12 +120,29 @@ function Gauge({ p, n, caption }: { p: number | null; n: number; caption: string
   );
 }
 
+/** `/player/<player id>`. An older address holds a position in the data, which moves between builds, so it is never shown as the player it once named. */
 export function PlayerPage() {
   const { store } = useData();
   const { id } = useParams();
-  const idx = isPid(id) ? store.P.id.indexOf(id) : Number(id);  // a link by permanent id, or by position
-  if (!(idx >= 0 && idx < store.P.id.length)) return <EmptyState title="Unknown player" body="This player is not in the stats data." />;
-  return <PlayerScreen key={idx} idx={idx} />;
+  const { search, state } = useLocation();
+  const query = new URLSearchParams(search);
+  const ref = playerRef(id, query.get("pid"), store.P.id);
+  query.delete("pid");
+  const tail = String(query) ? `?${query}` : "";
+  if (ref && "legacy" in ref) return <OldPlayerLink at={ref.legacy as number} tail={tail} />;
+  if (!ref || (ref.idx as number) < 0) return <EmptyState titleAs="h1" title="Unknown player" body="This player is not in the stats data." />;
+  if (ref.moved) return <Navigate replace state={state} to={`/player/${ref.pid}${tail}`} />;
+  return <PlayerScreen key={ref.idx as number} idx={ref.idx as number} />;
+}
+
+function OldPlayerLink({ at, tail }: { at: number; tail: string }) {
+  const { store } = useData();
+  const pid: string | undefined = store.P.id[at];
+  return (
+    <EmptyState titleAs="h1" art="search" title="This is an old player link"
+      body={<>Player links have changed, and this one no longer says for sure who it meant.{pid ? <> Its number now belongs to <PlayerName idx={at} always />, so check the name before you go on.</> : null} You can also search for the player.</>}
+      action={pid ? <Button asChild><Link to={`/player/${pid}${tail}`}>Open <PlayerName idx={at} always /></Link></Button> : undefined} />
+  );
 }
 
 /** Compact identity hero: photo, name, match-side team, profile, star. Share lives in HeaderActions; desktop nav is Crumbs. `team` is the side for this match (kit + crest + label); `teamIx` is that side's team page. */
@@ -163,7 +180,7 @@ function PlayerScreen({ idx }: { idx: number }) {
   const fm = store.P.fm[idx];
   const fmts = FORMATS.map((f: string, i: number) => [i, f] as [number, string]).filter(([i]) => (fm >> i) & 1);
   const askedStat = q.stat || "";
-  useEffect(() => { pushRecentPlayer(idx); }, [idx]);
+  useEffect(() => { pushRecentPlayer(store.P.id[idx]); }, [store, idx]);
 
   const lines = useQuery(linesQuery);
   const merged = useLinesLive();
@@ -234,7 +251,7 @@ function PlayerScreen({ idx }: { idx: number }) {
   const sharePrice = Math.max(0, ...(book?.lines?.find((l: any) => shareLine != null && Math.abs(l.line - shareLine) < 0.01)?.books || []).map((b: any) => b[plan.side] || 0)) || null; // best price of the side on show at that line
   const share = () => {
     track("share", { kind: "player" });
-    const u = sharePlayerUrl(location.origin, idx, stat, shareLine, plan.side);
+    const u = sharePlayerUrl(location.origin, store.P.id[idx], stat, shareLine, plan.side);
     // the card carries the pick (over or under); the words are the numbers behind it, then the link (one string, so every app keeps both)
     const text = shareText({ entries: res.data?.ok ? res.data.chart?.entries : [], line: shareLine, side: plan.side, fmt: FORMATS[fmtVal], price: sharePrice, ground: nextMatch?.ground, opp: nextMatch?.opp, url: u }) || u;
     if (shareLine == null) { void sendShare(text, name, () => toast("Copied")); return; }
@@ -519,7 +536,7 @@ function Loaded({ idx, name, pid, stat, next, res, q, book, navigateWith, scope,
           <div className="flex flex-wrap items-center justify-center gap-snug lg:justify-start">
             <PillGroup segmented layoutId="pl-side" label="Side" value={side} onChange={(v) => { setSide(v); keep({ line, side: v }); }} items={[["over", "O"], ["under", "U"]]} />
             <LineStepper value={line} label="O/U" onStep={stepLine} />
-            <PropStar idx={idx} stat={stat} line={line} fmt={fmtIndex(fmt)} className="bg-card" />
+            <PropStar pid={store.P.id[idx]} stat={stat} line={line} fmt={fmtIndex(fmt)} className="bg-card" />
             {book && book.main && book.main.line !== line && (
               <Button variant="secondary" size="sm" className="rounded-full" onClick={() => pickLine(book.main.line)}>main {book.main.line}</Button>
             )}

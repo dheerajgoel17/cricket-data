@@ -279,7 +279,7 @@ export function PropProgress({ r, soFar, out }: { r: Row; soFar: SoFar | null; o
   return quote && (!soFar || soFar.state === "live") ? <BatterSpot r={r} /> : null;
 }
 
-const propHref = (r: Row) => r.stat === "caught" ? "/player/" + r.idx : propLineHref(r);
+const propHref = (r: Row) => r.stat === "caught" ? `/player/${r.pid || r.idx}` : propLineHref(r);
 
 const rowKey = (r: Row) => [r.pid || r.name, r.line, r.stat, r.fmt, r.start, r.inn, Number(r.quotes.some((q) => q.live))].join("|");
 
@@ -359,7 +359,7 @@ export function RateCell({ p, n }: { p: number | null; n?: number }) {
 
 /** Player deep-link used by PropLines dense + Home dense mix. */
 export function propLineHref(r: Row) {
-  return `/player/${r.idx}?stat=${r.stat}&line=${r.line}&fmt=${fmtIndex(r.fmt)}${r.start ? `&start=${encodeURIComponent(r.start)}` : ""}${r.inn ? `&scope=${r.inn}` : ""}`;
+  return `/player/${r.pid || r.idx}?stat=${r.stat}&line=${r.line}&fmt=${fmtIndex(r.fmt)}${r.start ? `&start=${encodeURIComponent(r.start)}` : ""}${r.inn ? `&scope=${r.inn}` : ""}`;
 }
 
 /** Header without horizontal pad — callers set pl/pr so edges are not double-padded with cell px. */
@@ -460,7 +460,7 @@ function DensePropTable({ rows, win, onWin, bars, soFarOf, outOf, linePhase }: {
                 <td className={TD_MID} title={r.venue}><span className="grid min-w-0 gap-hair"><RateCell p={r.ven.p} n={r.ven.played} />{ground ? <span className="truncate text-caption text-muted-foreground">{ground}</span> : null}</span></td>
                 <td className={cn(TD_MID, "text-right font-condensed text-title font-label tabular-nums", out || r.expected == null ? "text-muted-foreground" : "text-foreground")}>{out || r.expected == null ? "–" : <><span>{expectedLabel(r.expected)}</span>{r.model_prob != null ? <span className="block label-cap text-caption font-label text-muted-foreground">NB p {modelProbLabel(r.model_prob)}</span> : null}</>}</td>
                 <td className={cn(TD_MID, "text-right font-condensed text-title font-label tabular-nums", edgeTone)}>{out || r.edge == null ? "–" : <><span>{`${r.edge > 0 ? "+" : ""}${(r.edge * 100).toFixed(1)}`}</span><span className="block label-cap text-caption font-label text-muted-foreground">{edgeTag(r.edge, r.side)}</span></>}</td>
-                <td className={cn(TD_END, "w-10 pl-tight")}>{r.idx >= 0 && r.stat !== "caught" ? <PropStar idx={r.idx} stat={r.stat} line={r.line} fmt={fmtIndex(r.fmt)} /> : null}</td>
+                <td className={cn(TD_END, "w-10 pl-tight")}>{r.idx >= 0 && r.pid && r.stat !== "caught" ? <PropStar pid={r.pid} stat={r.stat} line={r.line} fmt={fmtIndex(r.fmt)} /> : null}</td>
               </tr>
             );
           })}

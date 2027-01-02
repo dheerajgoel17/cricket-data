@@ -47,7 +47,7 @@ export function MatchMarkets({ store, ms, fmt, team, where, chips = TEAM_MARKET_
         <View style={styles.bleed}>
           <Text style={[styles.meta, styles.pad]}>{team == null ? "Highest score in the match" : "Highest score for the side, batting first"} · {tops.n} {fmt}</Text>
           {tops.rows.map((r: any) => (
-            <Press key={r.player} scale={1} onPress={() => push(`/player/${r.player}`)} accessibilityRole="link" accessibilityLabel={`${r.name}, ${(r.pSole * 100).toFixed(1)}%`} style={styles.top}>
+            <Press key={r.player} scale={1} onPress={() => push(store.playerPath(r.player))} accessibilityRole="link" accessibilityLabel={`${r.name}, ${(r.pSole * 100).toFixed(1)}%`} style={styles.top}>
               <View pointerEvents="none" style={[styles.share, { width: `${(r.pSole / max) * 100}%` }]} />
               <PlayerAvatar pid={store.P.id[r.player]} size={32} name={r.name} />
               <View style={styles.fill}>

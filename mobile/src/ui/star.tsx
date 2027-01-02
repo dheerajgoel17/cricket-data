@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSeque
 import * as Haptics from "expo-haptics";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/lib/auth";
-import { propKey, useSaved } from "@/lib/saved";
+import { playerKey, propKey, useSaved } from "@/lib/saved";
 import { toast } from "@/ui/toast";
 import { Press } from "@/ui/press";
 import { color, control, duration, state } from "@/ui/tokens";
@@ -24,14 +24,14 @@ export function Star({ on, size }: { on: boolean; size: number }) {
   return <Animated.View style={pop}><Ionicons name={on ? "star" : "star-outline"} size={size} color={on ? color.amber : color.foreground} /></Animated.View>;
 }
 
-/** Save a player or a team (account): whether it is saved and the toggle with its toast and haptic. Logged out: `press` opens sign-in. */
-export function useSaveToggle(idx: number, kind: "player" | "team" = "player") {
+/** Save a player or a team (account): whether it is saved and the toggle with its toast and haptic. `key` is null until the player's id is known. Logged out: `press` opens sign-in. */
+export function useSaveToggle(key: string | null) {
   const { has, toggle } = useSaved();
   const { user, openSignIn } = useAuth();
-  const key = `${kind}:${idx}`;
-  const on = has(key);
+  const on = key != null && has(key);
   const press = () => {
     if (!user) { openSignIn(); return; }
+    if (!key) return;
     const now = toggle(key);
     toast(now ? "Saved" : "Removed");
     void (now ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
@@ -39,9 +39,9 @@ export function useSaveToggle(idx: number, kind: "player" | "team" = "player") {
   return { on, press };
 }
 
-/** Save a player or a team (account). Logged out: opens sign-in. */
-export function StarButton({ idx, kind = "player", size = 40 }: { idx: number; kind?: "player" | "team"; size?: number }) {
-  const { on, press } = useSaveToggle(idx, kind);
+/** Save a team (account). Logged out: opens sign-in. A player is saved from the player page's toolbar. */
+export function StarButton({ idx, size = 40 }: { idx: number; size?: number }) {
+  const { on, press } = useSaveToggle(`team:${idx}`);
   return (
     <Press accessibilityRole="button" accessibilityLabel={on ? "Remove from watchlist" : "Save"} accessibilityState={{ selected: on }} onPress={press}
       style={({ pressed }) => [styles.round, { width: size, height: size, borderRadius: size / 2 }, pressed && state.pressed]}>
@@ -51,15 +51,16 @@ export function StarButton({ idx, kind = "player", size = 40 }: { idx: number; k
 }
 
 /** Watchlist star for one priced line. Logged out: opens sign-in. */
-export function PropStar({ idx, stat, line, fmt }: { idx: number; stat: string; line: number; fmt: number }) {
+export function PropStar({ pid, stat, line, fmt }: { pid: string; stat: string; line: number; fmt: number }) {
   const { has, toggle } = useSaved();
   const { user, openSignIn } = useAuth();
-  const key = propKey(idx, stat, line, fmt);
-  const on = has(key);
+  const key = pid ? propKey(pid, stat, line, fmt) : null;
+  const on = key != null && has(key);
   return (
     <Press accessibilityRole="button" accessibilityLabel={on ? "Remove from watchlist" : "Add to watchlist"} accessibilityState={{ selected: on }}
       onPress={() => {
         if (!user) { openSignIn(); return; }
+        if (!key) return;
         const now = toggle(key);
         toast(now ? "Saved" : "Removed");
         void (now ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));

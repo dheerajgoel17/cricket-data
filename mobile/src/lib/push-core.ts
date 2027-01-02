@@ -1,6 +1,7 @@
 // The pure half of notifications (no native module, no network): what the app keeps, what it sends to `/api/push`, and which screen a tap may open.
 import { MAX_LINES, MAX_PLAYERS, MAX_TEAMS, PUSH_DEFAULTS } from "@cricket/engine/push.js";
 import { FORMATS } from "@cricket/engine/util.js";
+import { parseSavedKey } from "@cricket/storage";
 
 export type PushSettings = {
   /** The master switch. Off until the person turns it on. */
@@ -24,18 +25,18 @@ export const clock = (minute: number) => `${String(Math.floor(minute / 60)).padS
 export type Watch = { lines: { pid: string; stat: string; line: number; fmt: string; idx: number }[]; players: string[]; teams: string[]; fixtures?: string[]; events?: Record<string, { at: number; kinds: string[] }> };
 export const NO_WATCH: Watch = { lines: [], players: [], teams: [] };
 
-/** The saved keys (`prop:idx:stat:line:fmt`, `player:idx`, `team:idx`) as the ids and names the server matches. A key the stats data does not know is left out. */
-export function watchFromKeys(keys: string[], who: { pid: (idx: number) => string | undefined; team: (idx: number) => string | undefined }): Watch {
+/** The saved keys (`@cricket/storage`) as the ids and names the server matches. A key that names no one for sure (an old one, by position) is left out. */
+export function watchFromKeys(keys: string[], who: { at: (pid: string) => number; team: (idx: number) => string | undefined }): Watch {
   const w: Watch = { lines: [], players: [], teams: [] };
   for (const key of keys) {
-    const [kind, i, stat, line, fmt] = key.split(":");
-    const idx = Number(i);
-    if (!Number.isInteger(idx) || idx < 0) continue;
-    if (kind === "team") { const name = who.team(idx); if (name) w.teams.push(name.slice(0, 60)); continue; }
-    const pid = who.pid(idx);
-    if (!pid) continue;
-    if (kind === "player") w.players.push(pid);
-    else if (kind === "prop" && stat && FORMATS[Number(fmt)] && Number.isFinite(Number(line))) w.lines.push({ pid, stat, line: Number(line), fmt: FORMATS[Number(fmt)], idx });
+    const [kind, i] = key.split(":");
+    if (kind === "team") { const name = /^\d+$/.test(i) ? who.team(Number(i)) : undefined; if (name) w.teams.push(name.slice(0, 60)); continue; }
+    const saved = parseSavedKey(key);
+    if (!saved?.pid) continue;
+    if (saved.kind === "player") { w.players.push(saved.pid); continue; }
+    // `idx` (this build's position) only builds the link an older app opens; the server matches on the id
+    const idx = who.at(saved.pid);
+    if (idx >= 0 && FORMATS[saved.fmt] && Number.isFinite(saved.line)) w.lines.push({ pid: saved.pid, stat: saved.stat, line: saved.line, fmt: FORMATS[saved.fmt], idx });
   }
   // the newest saves are last in the list: they are the ones kept past the server's limit
   return { lines: w.lines.slice(-MAX_LINES), players: w.players.slice(-MAX_PLAYERS), teams: w.teams.slice(-MAX_TEAMS) };

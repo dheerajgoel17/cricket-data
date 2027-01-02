@@ -33,11 +33,12 @@ function usePlayerIdx(name: string, team?: string, sides?: Side[]) {
 }
 
 function Who({ name, team, sides, strike, short, plain, className }: { name: string; team?: string; sides?: Side[]; strike?: boolean; short?: boolean; /** No underline: a name inside a list row. */ plain?: boolean; className?: string }) {
+  const { store } = useData();
   const idx = usePlayerIdx(name, team, sides);
   const text = short ? shortName(name) : name;
   const label = <>{text}{strike ? <span className="text-primary">*</span> : null}</>;
   const cls = cn("truncate font-label", strike && "text-primary", className);
-  return idx != null ? <Link to={`/player/${idx}`} title={short ? name : undefined} className={cn(cls, plain ? "transition-colors hover:text-primary active:opacity-70" : "py-hair underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-primary active:opacity-70")}>{label}</Link> : <span title={short ? name : undefined} className={cls}>{label}</span>;
+  return idx != null ? <Link to={store.playerPath(idx)} title={short ? name : undefined} className={cn(cls, plain ? "transition-colors hover:text-primary active:opacity-70" : "py-hair underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-primary active:opacity-70")}>{label}</Link> : <span title={short ? name : undefined} className={cls}>{label}</span>;
 }
 
 /** Desktop strip portrait: the player in his team's shirt, no circle or background, so the figure can stand on the strip's bottom edge (`PlayerPortrait`); the helmet when the name is unknown. */

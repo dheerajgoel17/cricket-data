@@ -162,7 +162,7 @@ export function PlayersPage() {
       {t.length < 2 ? <EmptyState compact title="Type at least two letters" body="Search finds players by name (typos ok)." />
         : !rows.length ? <EmptyState compact title={`No player matches “${t}”`} body="Try another spelling." /> : (
           <DirectoryList label="Players" rows={rows.map((p: any) => ({
-            key: p.idx, to: `/player/${p.idx}`, media: <PlayerBadge idx={p.idx} size="md" className="size-control" />, title: p.name,
+            key: p.idx, to: store.playerPath(p.idx), media: <PlayerBadge idx={p.idx} size="md" className="size-control" />, title: p.name,
             sub: `${store.teamName(p.team)} · ${FORMATS.filter((_: string, i: number) => (store.P.fm[p.idx] >> i) & 1).join(" ")}${p.last ? ` · last ${p.last}` : ""}`,
             end: `${store.P.n[p.idx]} inns`,
           }))} />)}
