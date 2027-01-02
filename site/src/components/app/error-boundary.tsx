@@ -2,7 +2,7 @@ import { Component, type ErrorInfo, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { reportError } from "@/lib/analytics";
 
-/** A page that throws (or whose script is gone after a deploy) shows a way back instead of a blank screen; a script that is gone reloads once by itself, since the new deploy has it. */
+/** A page that throws (or whose script is gone after a deploy) shows a way back instead of a blank screen; a script that is gone reloads by itself, since the new deploy has it. */
 export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
@@ -19,11 +19,11 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
   }
 }
 
-/** Reload the page once (a second failure in the same tab is left for the boundary to show). */
-export function reloadOnce() {
+/** Reload the page after a deploy removed its script. Again later is fine (another deploy); twice within a minute would be a loop, so the boundary shows instead. */
+export function reloadOnce(now = Date.now()) {
   try {
-    if (sessionStorage.getItem("reloaded-after-deploy")) return;
-    sessionStorage.setItem("reloaded-after-deploy", "1");
+    if (now - Number(sessionStorage.getItem("reloaded-after-deploy") || 0) < 60_000) return;
+    sessionStorage.setItem("reloaded-after-deploy", String(now));
   } catch { /* storage blocked: reload anyway */ }
   location.reload();
 }
